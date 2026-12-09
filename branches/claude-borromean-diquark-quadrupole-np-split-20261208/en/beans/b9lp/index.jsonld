@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "b9lp",
+  "dcterms:title": "Prove lp_binding_sparse (BraidKnot/BindingConcentration.lean:82)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-05T12:30:00Z",
+  "dcterms:modified": "2026-07-05T12:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9ms/",
+    "dcterms:identifier": "b9ms",
+    "dcterms:title": "9b binding-side Lean formalization campaign — prove everything tractable around Step 9b"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/b9lp--prove-lp-binding-sparse-braidknot-bindingconcentrati.md"
+  },
+  "dcterms:description": "Basic-feasible-solution 1-sparsity of a single-equality-constraint l1 LP (vertex => <=1 nonzero). Pure combinatorial LP. LP-dual shadow-price structure feeding binding. Verify lean-direct."
+}

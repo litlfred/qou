@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4edg",
+  "dcterms:title": "Cite 1909.06744v1.pdf at alg:delta-lambda-closure (folio/quantum-observable-universe/appendix-m…",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T16:13:16Z",
+  "dcterms:modified": "2026-11-15T14:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-19m0/",
+    "dcterms:identifier": "qou-19m0",
+    "dcterms:title": "Cite queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4edg--cite-190906744v1pdf-at-algdelta-lambda-closure-con.md"
+  },
+  "dcterms:description": "mba-sidecar-delta-lambda-closure names the signed Springer dimension in an algorithm block with no source; Thm 2.1(iv) is the statement being invoked.\n\nSource: `library/arxiv-1909.06744v1/1909.06744v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-1909.06744v1/  ->  [shoji2019]\n  Springer correspondence for symmetric spaces\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [shoji2019] as the citation key when you do it.\n\nDONE 2026-11-15 on branch claude/exposition-cite-queue-2026-11-15 (thread \"Polish the paper's exposition\"). Citation added with a locator checked against the held library text; wording scoped to what the source proves."
+}

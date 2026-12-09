@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ga2i",
+  "dcterms:title": "Drain predicted-spectra result-completeness backlog",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:29:41Z",
+  "dcterms:modified": "2026-12-07T23:29:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ga2i--drain-predicted-spectra-result-completeness-backlo.md"
+  },
+  "dcterms:description": "Thread 'Drain predicted-spectra proofs' (session https://claude.ai/code/session_01Qmmkt7AFG3AyTidGqXNHjU). 45 open findings in folio/quantum-observable-universe/predicted-spectra on main a30b4065 (baseline listed 55; 10 already drained). Split: A agreement reviews (stale/unreviewed), B disagree fixes (math, owner card first), C untracked conjectures."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1j51",
+  "dcterms:title": "GAP: flavour p vs n rests on C1 with no instance",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T07:53:57Z",
+  "dcterms:modified": "2026-12-05T09:45:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1j51--gap-flavour-p-vs-n-rests-on-c1-with-no-instance.md"
+  },
+  "dcterms:description": "Every construction step proved flavour-blind (photonPair_trace_n_eq_p, neutrality, max-symmetry rule). Q_beta exists only via DecayFunctionalIsWeightTrace (C1). Related qou-99qc. Report D.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (commit 26bf9820a, PR #11213): C1 narrowed to one condition, proved as iff: isWeightTrace_iff_eq_epsIso (QOU/Nuclear/FlavourDecayIsospinCommutator.lean) — C1 <=> weak vertex enters the convention-D K^{⊗3} trace on W_p⊕W_n as [E,F]. Derived: eps_flavour(V^3) = -h tr V^3/[2]^3. Negative (b): no K-twist -> 0; symmetric coefficients -> 0; u<->d swap negates eps. STILL OPEN: why the vertex is [E,F]. Audit docs/audits/2026-12-04-gg-gap-flavour-c1.md.\n\n\n## 2026-12-05 — status check (thread \"Derive n–p flavour ranks and EM term\")\nC1 is now a theorem under named choice N33 (owner card 2026-12-04 23:43Z; DecayConjectures.sectorDecay_isWeightTrace). The [E,F] shape is forced by \"the insertion is Cartan\" (flavour-C1 labelled-trace note §5). Sign: #11717/#11677 label bit. Nothing mathematical remains beyond N33, which is a definition, not a conjecture. Left at todo for the owner/coordinator to close."
+}

@@ -1,0 +1,2196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SW-8 general: the Ocneanu Markov weights w_lam(q,z) at every n (qou-uer7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uer7",
+  "dcterms:title": "SW-8 general: the Ocneanu Markov weights w_lam(q,z) at every n",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T16:51:49Z",
+  "dcterms:modified": "2026-08-24T06:42:37Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uer7--sw-8-general-the-ocneanu-markov-weights-w-lamqz-at.md"
+  },
+  "dcterms:description": "## What SW-7 left, and what it did not\n\n`heckeWedderburnDataOfWeights` (PR to follow) builds `HeckeWedderburnData` at\nEVERY n from `heckeWedderburn` (SW-7, merged c18a357142). But the weight family\n`w : Partition (n+1) -> R` is a **parameter of that construction, not a result of\nit**. `markov_eq` holds by `rfl` because `markov` is DEFINED as\n`sum_lam w_lam chi_lam`. So the structural half is done and the content is not.\n\n## The actual open item\n\nWhich `w` makes the functional a genuine MARKOV TRACE. Two properties single it\nout:\n\n- trace property: `tr(xy) = tr(yx)`;\n- Markov condition: `tr(x . sigma_n) = z . tr(x)`.\n\nAt n=3 both are proved — `HeckeMarkov3.markovWeight0/1/2 (q z)` with\n`markovWeights_markov_sigma1`. At general n they are open. The classical answer is\nOcneanu's weight, a ratio of q-hook products over the diagram, and getting it\nwill want the branching rule rather than more linear algebra.\n\n## Do not read the structure instance as delivering this\n\n`heckeWedderburnDataOfWeights` will happily accept ANY `w`, including nonsense,\nand the resulting term is still a well-typed `HeckeWedderburnData`. A downstream\nconsumer could therefore call `markov` a Markov trace without it being one. The\nnaming keeps `weight` visibly an input and the module docstring says so; anyone\nwiring this into an R2 result should supply a `w` with the two properties PROVED,\nnot merely chosen.\n\n\n## Attempted 2026-08-23 — NOT closed; the corpus's candidate formula FAILS validation\n\nWent to formalise the general weight and validated the existing candidate first.\nIt does not hold up.\n\n### Established exactly (sympy over Q(q,z), no floats)\n\n1. **The normalisation is `sum_lam d_lam . w_lam = 1`, not `sum_lam w_lam = 1`.**\n   Verified against the Lean-proved n=3 weights. This is what `markovTrace3_one`\n   encodes (trace of the identity in block lam is d_lam) and what\n   `HeckeWedderburnData.markov_eq` expects. Landing exactly on 1 also\n   cross-checks that the weights were transcribed correctly.\n2. **The denominator of every proved weight IS the q-hook product**\n   `prod_x [h(x)]_{q^2}`: (3) and (1^3) give [2]_{q^2}[3]_{q^2}, (2,1) gives\n   [3]_{q^2}. The Ocneanu SHAPE is right at n=3.\n\n### What fails\n\n`computations/mass_at_3A_proper.py::jones_wenzl_weight` implements\n\n    omega_lam = z^(n-1) prod_x (1 - z q^{2c(x)}) / (1 - q^{2h(x)})\n\nand its docstring claims `sum_lam omega_lam = 1`. Across **160 convention\ncombinations** — exponent in {1,2}, q -> {q, q^2, -q, 1/q}, ten z-substitutions,\nboth plausible targets (w_lam and d_lam.w_lam) — it NEVER reproduces the proved\nn=3 weights and NEVER sums to 1.\n\nProbe: `computations/schurweyl/ocneanu_weight_validation.py` (exact arithmetic).\n\n### Why nothing was formalised\n\nThe candidate is the only general formula in the corpus and it fails the one case\nthat is Lean-proved. Formalising it would launder a fit. This area already\nproduced a correction cycle (`qou-2tuv`) — a reason for more care, not less.\n\n### Next honest step\n\nDERIVE rather than recall: solve the defining conditions (trace property,\n`tr(x.sigma_n) = z tr(x)`, normalisation) at n=4 in exact arithmetic, read the\nnumerator structure off against the hook-product denominator that IS confirmed,\nand only then formalise.\n\n**Separable finding:** the `jones_wenzl_weight` defect is a live bug in a\nproduction compute path, independent of SW-8.\n\n\n## Status 2026-08-23 — the weights at general n are DERIVED and partly Lean-proved (PR #5575)\n\nClosed form, derived in exact Q(q,z) rather than recalled:\n\n    W_lam(q,z) = prod_{(i,j) in lam} [ q^{2i}(q^2 - 1 - qz) + q^{2j+1} z ]\n                 / prod_{(i,j) in lam} [ q^{2h(i,j)} - 1 ]\n\nLean (sorry-free, axiom-clean): `QOU/SchurWeyl/OcneanuWeight.lean` (generic `[Field R]`,\nno R) + `OcneanuWeightMarkov3.lean` (the R comparisons). Reproduces `markovWeight0/1/2`\nexactly; `Sum_lam d_lam W_lam = 1` at n=3 AND n=4 — the n=4 identity being the\nout-of-sample one, since n<=3 cannot constrain the framing monomial at all.\n\nAlso proved: at convention D's `z = q^3/(q^2+1)`, every partition with >=3 rows has\nweight ZERO. That z is the k=2 member of the family `z = q^{2k+1}/(1+q^2+...+q^{2k})`\nkilling content `-k`; convention C's `sqrt(q)/(q+1)` is not a member at any integer\ncontent.\n\n### The trap, for whoever picks this up\n\n**Every partition of n <= 3 has distinct cell contents.** The first repeat is the two\ncontent-0 cells of (2,2). So a weight formula fitted to n<=3 is off by a monomial and\nlooks correct — mine was, by q^2 on exactly (2,2), (3,2), (2,2,1). Any future work on\nthis must check at n >= 4.\n\n### STILL OPEN — the reason this bean is not closed\n\nThe **Markov property at general n**: `tr(xy) = tr(yx)` and `tr(x sigma_n) = z tr(x)`\nfor the functional `Sum_lam W_lam chi_lam` built from this closed form. Verified\nnumerically (exactly, in Q(q,z)) through n=6, and cross-checked against the corpus's\nindependent linear-solve inversion at n=2..5 — but **not proved**.\n\nUntil it is proved, `heckeWedderburnDataOfWeights` is deliberately NOT instantiated with\n`ocneanuWeight`. Doing so would let a consumer read the functional as a Markov trace on\nthe strength of a numerical check, which is what `HeckeWedderburnDataGeneral`'s own\ndocstring warns against. That instantiation is the next real deliverable and it needs the\ntheorem, not the probe.\n\nLikely route: the branching identity `W_mu^(n) = Sum_{lam = mu+box} W_lam^(n+1)` is a\nclean statement about the closed form alone (a hook-length/content telescoping) and\nimplies trace-consistency across the tower; combined with the q-JM diagonal action\n(`seminormalRep_qJM_diag`, already proved) it should give the Markov condition without\never assembling a seminormal matrix.\n\n### Defects surfaced, beaned not fixed\n\n- `qou-bsec` — `jones_wenzl_weight` is wrong and LIVE (mass_at_3A_proper.py:592).\n- `qou-pc7l` — `ocneanu_weights.py` docstring declares convention C, code runs D.\n\n\n## Update — the bridge to `schurPrincipal` is proved (same PR #5575)\n\n`OcneanuWeightWenzl.lean`, sorry-free, axiom-clean, generic `[Field R]`:\n\n    ocneanuWeight q (q^3/(q^2+1)) mu = schurPrincipal 2 (q^2) mu / (q^2+1)^|mu|\n\nWhy it matters: `QOU/QBeta/WenzlWeightVanishing.lean` names ONE external citation —\n*\"Wenzl's theorem, the external input and the only one, is that these ARE the\nOcneanu/Markov trace weights\"* — and `docs/audits/2026-08-16-two-row-cap-proved-and-\ndeltalambda-magnitude.md` records that the two-row cap and everything built on it are proved\nABOUT `schurPrincipal`, so reading them as statements about the mass channel is that citation,\ninvisible to `#print axioms`.\n\nThe bridge **relocates** that citation (it does not discharge it) onto the single statement\n\n    ocneanuWeight satisfies tr(x sigma_n) = z tr(x) at general n\n\nabout a formula that was derived from the Markov conditions and is Lean-proved to reproduce\nthe corpus's own proved n=3 weights. **Proving that one statement would discharge the corpus's\nonly external input here outright.** That makes it the highest-value open item on this bean,\nnot merely the next one.\n\n## Discipline failure to record\n\nI proved `ocneanuWeight_conventionD_eq_zero_of_three_rows` and grepped the corpus\n**afterwards**. `schurPrincipal_eq_zero_iff` had been there since 2026-08-16, sorry-free and\nmore general (any level r), together with `wenzlLevel_conventionD`. Wrong order; the\ncorpus-grep checklist exists for exactly this. The duplicate is retained only because its\nhypotheses are strictly weaker (no root-of-unity condition), and its docstring says all of\nthis. The sharper iff is now the corpus theorem transported along the bridge, not a second\nproof.\n\n## Convention D, restated cleanly\n\nAt `z_D`, `W_lam = s_lam(1, q^2) / [2]_{q^2}^n` — the normalised 2-variable principal Schur\nspecialisation. Verified against three mutually independent routes through n=8 (hook-content,\nbialternant determinant, SSYT sum over entries in {1,2}); all identical. Consequences that then\nstop being coincidences: the >=3-row vanishing is \"s_lam in 2 variables is 0 for l(lam) > 2\";\nthe normalisation `Sum_lam f^lam W_lam = 1` is the Schur expansion `p_1^n = Sum_lam f^lam\ns_lam` at (1, q^2); and the branching identity is the **Pieri rule** `s_mu * e_1 = Sum_{lam =\nmu + box} s_lam`.\n\nThat last point supersedes the \"next step\" recorded above. Proving branching directly as a\nrational-function identity over addable corners is the hard road; it is Pieri in disguise, and\nat convention D it collapses further to a 2-term identity over <=2-row partitions, since the\nthird addable corner (2,0) contributes zero.\n\n\n## Update — branching at convention D is PROVED (same PR #5575)\n\n`OcneanuWeightBranching.lean`, sorry-free, axiom-clean, generic `[Field R]`:\n\n    ocneanuWeight q z_D (twoRow m k)\n      = ocneanuWeight q z_D (twoRow (m+1) k) + ocneanuWeight q z_D (twoRow m (k+1))\n\nplus the diagonal case k = m (where `twoRow m (m+1)` is not a partition, so only one term\nsurvives). The third addable corner (2,0) contributes zero by\n`ocneanuWeight_conventionD_eq_zero_of_three_rows`.\n\nThe Pieri reframing recorded in the previous update was right and it paid: the general-corner\nroute was never needed.\n\n- `schurPrincipal_twoRow` — the hook-content product over a two-row diagram TELESCOPES:\n  `schurPrincipal 2 Q (twoRow m k) = Q^k (1 + Q + ... + Q^{m-k})`. Row-1's numerator and\n  denominator cancel outright (one `prod_range_reflect`); the rest collapses to a single ratio.\n- `qBracket_pieri` — branching then reduces to `[d+1](1+Q) = [d+2] + Q[d]`, which is\n  `s_mu * e_1 = Sum_{lam = mu+box} s_lam` in two variables. d=0 needs no case split in the\n  ARITHMETIC (empty sum kills the term); only at the diagram level.\n- `markovWeight2_conventionD` — a real cross-check, not decoration: it chains the n=3 theorem\n  through the bridge and the new general two-row formula to `q^2/(q^2+1)^2`. Uses both the\n  independently-proved n=3 weight and the new telescoping, so an off-by-one in the latter would\n  fail there.\n\n### This is ONE of the two halves, and the other is still open\n\nBranching is **consistency of the weight family under restriction** `H_{n+1} -> H_n`. It is NOT\nthe Markov condition `tr(x sigma_n) = z tr(x)`, and it does not imply it. That remains the open\nitem, and it is still the highest-value one on this bean: per `OcneanuWeightWenzl`, proving it\nwould discharge the corpus's only external citation (Wenzl) outright.\n\n### Scope note\n\nEverything here is at convention D and on <=2-row diagrams. That is not a limitation of the proof\ntechnique so much as the whole content of convention D — the >=3-row weights vanish, so <=2 rows\nIS the trace. A general-convention branching identity would need the full corner sum and the\nhook-ratio-in-corner-contents identity; not attempted, and not needed for the canonical convention.\n\n\n## Update — the Markov condition has a route, and its arithmetic core is proved (PR #5575)\n\nLast update I recorded that I had no route to the general-n Markov condition I would defend.\nI have one now, and it changes the shape of what is left.\n\n### The reduction\n\nFor x in H_n, decompose V_lam over its removals and set A_mu = P_mu sigma_n P_mu. A_mu commutes\nwith H_{n-1}; Hecke branching is multiplicity-free, so the commutant of H_{n-1} in End(V_mu) is\nthe Gelfand-Tsetlin algebra and A_mu is DIAGONAL in the seminormal basis, with (T,T) entry the\nHoefsmit parameter a(c(lam/mu) - c_T(n)). Since H_n = (+)_mu End(V_mu) the diagonal entries x_TT\nrange freely, so coefficients match pointwise; and n being T's largest entry, its cell is a\nREMOVABLE corner of mu. Hence\n\n    for every mu |- n and every removable corner r of mu:\n      sum_{s addable corner of mu} w_{mu+s} a(c(s) - c(r)) = z w_mu\n\n— a finite identity in the corner contents of ONE partition. Tested exactly at SYMBOLIC z (not\njust convention D) for every partition of n = 1..6 and every removable corner:\n`computations/schurweyl/ocneanu_markov_corner_reduction.py`.\n\n### What is now proved in Lean\n\n`OcneanuWeightMarkovCorner.lean`, sorry-free, axiom-clean: `markov_corner_row0`,\n`markov_corner_row1`, `markov_corner_row1_diag`. At convention D the identity is two equations\nwith at most two terms each (the third addable corner (2,0) has weight zero), and against\n`schurPrincipal_twoRow` both collapse to elementary geometric-sum facts —\n[d+2] - 1 = x[d+1] and [d+1] = [d] + x^d.\n\n### 🛑 What is NOT proved, and it is the whole remaining gap\n\n**The reduction is not formalised.** Steps (i) A_mu diagonal and (ii) the Hoefsmit entry are what\n`seminormalRep` encodes, but neither is proved in Lean. So the three theorems above do NOT prove\nthe Markov condition. They prove its arithmetic core.\n\n**This is still progress worth naming:** the open item has changed from \"prove the Markov\ncondition\" — a statement about an algebra, its trace, and an arbitrary element x — to \"prove that\nP_mu sigma_n P_mu is diagonal in the seminormal basis, with the Hoefsmit entry\". That is a\nstatement about the explicit matrices `seminormalRep` already defines, and the corpus already has\n`seminormalRep_qJM_diag` (Ram 4.1) which is the same flavour of result. Different shape, and a\nmore tractable-looking one.\n\n### Next\n\nFormalise the reduction: (i) the diagonality of A_mu, (ii) its entry. Then the Markov condition\nfollows from the corner identities already proved — and that discharges the corpus's only external\ncitation (Wenzl), per `OcneanuWeightWenzl`.\n\n\n## Update — the reduction's STRUCTURAL half is now Lean, and my justification for it was heavier than needed\n\n`SeminormalBlockTrace.lean`, sorry-free, axiom-clean:\n\n- `genMat_eq_zero_of_cellOf_succ_eq` — sigma_k's off-diagonal entries cross blocks.\n- `cellOf_eq_of_genMat_ne_zero` — earlier generators preserve blocks.\n- `trace_mul_genMat` — hence for any block-preserving X,\n      tr(X . sigma_k) = sum_T X_TT * seminormalParam q (axialDist T k).\n\nThat third one is exactly the step the corner reduction runs on: it is what turns\nchi^lam(x . sigma_n) into a sum of diagonal entries weighted by Hoefsmit parameters.\n\n### CORRECTION to the justification recorded in this bean\n\nThe update above justified the diagonality by *\"A_mu commutes with H_{n-1}; branching is\nmultiplicity-free, so the commutant is the Gelfand-Tsetlin algebra\"* — Okounkov-Vershik. That is\n**correct but far heavier than necessary**, and it is not what the Lean does.\n\n`genMat` is defined with exactly two nonzero entries per column: the diagonal, and the swap partner\n`swapTableau T k`. The swap partner moves `k+1` into the cell that held `k`\n(`cellOf_swapTableau_succ`), and that is a different cell (`cellOf_ne`). Twelve lines, no\nrepresentation theory. Fact 2 is the same argument against `cellOf_swapTableau_of_ne`.\n\nRecording rather than quietly switching: the OV justification is what this bean and\n`OcneanuWeightMarkovCorner`'s docstring claim, so a reader comparing them should be able to see\nwhich route the Lean actually takes. Both files now carry the note.\n\n### What remains — and it is now a different, smaller thing\n\n`trace_mul_genMat` is about **one** `V_lam`. The Markov condition is about the weighted sum over all\n`lam |- n+1`. What is missing is the **assembly**: the lam-indexed decomposition (`heckeWedderburn`)\nplus the weights (`ocneanuWeight`), combined with the corner identities already proved in\n`OcneanuWeightMarkovCorner`. No new mathematics is identified as missing — the three pieces exist;\nthey have not been put together.\n\nState of the arc:\n\n| piece | status |\n|---|---|\n| closed-form weight, derived + checked vs proved n=3 | **Lean** |\n| bridge to `schurPrincipal` at convention D | **Lean** |\n| branching (trace-tower consistency) | **Lean** |\n| Markov corner identities (the arithmetic core) | **Lean** |\n| block structure + trace identity (the structural half of the reduction) | **Lean** |\n| **assembly into the Markov condition** | **OPEN — the only remaining gap** |\n\nProving that assembly discharges the corpus's only external citation (Wenzl), per\n`OcneanuWeightWenzl`.\n\n\n## Update — block-preservation lifted to the subalgebra, and a gap I had not named\n\n`SeminormalBlockTrace.lean` extended, sorry-free, axiom-clean: `BlockPreserving` (closed under\nzero/one/add/neg/smul/mul), `blockSubalgebra`, generator membership, hence\n\n    adjoin_earlyGens_le_blockSubalgebra : Algebra.adjoin R (earlyGens q N) <= blockSubalgebra N\n    trace_mul_genMat_of_adjoin : X in adjoin -> (X * genMat q k).trace\n                                   = sum_T X_TT * seminormalParam q (axialDist T k)\n\n### CORRECTION — \"only the assembly remains\" was one gap short\n\nThe previous update's table listed the assembly as **the only remaining gap**. That was wrong, and\nthe missing item is on the structural side, not the assembly side:\n\n**Identifying `Algebra.adjoin R (earlyGens q N)` with the image of the Hecke inclusion\n`H_{N-1} -> H_N` under `seminormalRep`.** Without it, `trace_mul_genMat_of_adjoin` applies only to\nmatrices already known to lie in that adjoin — there is no route from an actual `x in H_{N-1}` to\nthe hypothesis. I did not notice this until writing the theorem's statement down, which is the\nusual way: the gap was invisible while the result was prose.\n\nCorrected state of the arc:\n\n| piece | status |\n|---|---|\n| closed-form weight, derived + checked vs proved n=3 | **Lean** |\n| bridge to `schurPrincipal` at convention D | **Lean** |\n| branching (trace-tower consistency) | **Lean** |\n| Markov corner identities (arithmetic core) | **Lean** |\n| block structure + trace identity, for one V_lam | **Lean** |\n| `adjoin(earlyGens)` = image of the Hecke inclusion | **OPEN** |\n| assembly: lam-indexed sum with weights | **OPEN** |\n\nTwo gaps, not one. Neither has been shown to need new mathematics; both are work.\n\n\n## Update — the inclusion gap is CLOSED; back to one remaining gap\n\nThe second gap I named one update ago is shut. `heckeIncl` is an `AlgHom` and\n`adjoin_range_sigma_eq_top` says the sigma generate, so the composite's image lands in the block\nsubalgebra:\n\n    seminormalRep_heckeIncl_mem_blockSubalgebra :\n      seminormalRep q _ _ (m+1) hN (heckeIncl R q q^-1 m y) in blockSubalgebra (m+2)\n\nand hence for every y in H_m(q),\n\n    trace_heckeIncl_mul_lastGen :\n      tr(rho(iota y) . rho(sigma_{m+1})) = sum_T rho(iota y)_TT * seminormalParam q (axialDist T (m+1))\n\nThat is chi^lam(x . sigma_n) = sum_T x_TT a(c(lam/mu) - c_T(n)) for a single V_lam, with the\nhypothesis **discharged for a genuine Hecke element** rather than assumed of a matrix.\n\nWorth noting for whoever picks this up: everything needed was already in the corpus — `heckeIncl`,\n`heckeIncl_sigma`, `adjoin_range_sigma_eq_top`, `seminormalRep_sigma`, `seminormalGen`. It wanted\nwiring, not new mathematics. The gap looked larger than it was.\n\n| piece | status |\n|---|---|\n| closed-form weight, derived + checked vs proved n=3 | **Lean** |\n| bridge to `schurPrincipal` at convention D | **Lean** |\n| branching (trace-tower consistency) | **Lean** |\n| Markov corner identities (arithmetic core) | **Lean** |\n| block structure + trace identity, one V_lam | **Lean** |\n| `adjoin(earlyGens)` contains the Hecke-inclusion image | **Lean** |\n| assembly: lam-indexed sum with weights | **OPEN — the only gap** |\n\nThe assembly needs `heckeWedderburn` (the lam-indexed decomposition) and `ocneanuWeight` (the\nweights) combined with `OcneanuWeightMarkovCorner`'s corner identities. No new mathematics is\nidentified as missing there either — but I said that about the inclusion gap too, and it still took\na session's work, so read \"no new mathematics\" as a claim about difficulty class, not about effort.\n\n\n## Update — the tableau side of the branching compatibility (ingredients only)\n\n`SytInsertMaxTransport.lean`, sorry-free, axiom-clean, no ring at all:\n\n  cellOf_insertMax, axialDist_insertMax, swapAdmissible_insertMax_iff,\n  swapTableau_insertMax, insertMax_injective\n\n`genMat`'s entry rules read exactly four things about a tableau — cellOf, axialDist, SwapAdmissible,\nswapTableau — so \"the seminormal rep of lam restricted to a corner's block IS the seminormal rep of\nmu\" reduces to their compatibility with `insertMax`. These are those four, plus injectivity.\n\n**Corpus-grep paid.** I was about to build the branching bijection from scratch;\n`QOU.Mathlib.SYTBranchingRule` already has it — `branchInv`, surjective AND injective — along with\n`insertMax`, `eraseCorner`, `IsCornerCell`, `card_eraseCorner`, `syt_ext`. Only the five transport\nlemmas were genuinely absent. Anyone continuing this should grep `QOU/Mathlib/SYT*` before writing\nanything about tableaux.\n\n**These are ingredients, not the conclusion.** Still unwritten:\n\n1. the block equality `genMat_lam q k (insertMax S'') (insertMax S') = genMat_mu q k S'' S'` — a\n   case analysis over genMat's three branches using the five lemmas;\n2. the outer reindexing `{(lam, corner)} <-> {(mu, addable corner)}` — `branchInv` gives the inner\n   half (fixing lam), not the exchange of the outer index;\n3. the lam-sum with weights, where the corner identities of `OcneanuWeightMarkovCorner` get used.\n\nSo the \"assembly\" I have been calling one gap is really these three steps. Item 1 looks\nmechanical given the transport lemmas; items 2 and 3 are where the remaining thought is.\n\nNote on `check-sidecars.sh`: it labels this file \"archimedean construct present, ℝ justified\". The\nfile contains no ℝ and no ring — the flag comes from `≤` inside `Set.Icc`, the same weak-marker\nfalse positive measured under `qou-9e7p`.\n\n\n## Update — step 1 done, step 2's first half done\n\n`SeminormalBlockEquality.lean`, sorry-free, axiom-clean.\n\n**Step 1** — `genMat_insertMax`: a generator avoiding the top entry has, on the block of the corner\n`c`, exactly the matrix it has downstairs on `mu \\ c`. Case analysis over genMat's three branches,\neach discharged by one of the transport lemmas plus injectivity.\n\nPlus the image characterisation, which turned out nearly free (`insertMax_eraseMax` repackaged):\n`cellOf_insertMax_top` and `exists_insertMax_of_cellOf_top` — the block of `c` is EXACTLY\ninsertMax's image.\n\n**Step 2, first half** — `compress_seminormalRep_heckeIncl`:\n\n    compress c hc (rho_mu (iota y)) = rho_{mu\\c} y     for EVERY y in H_{m+1}(q)\n\nvia `compress_mul` (compression is multiplicative on block-preserving matrices: the sum over SYT mu\ncollapses to the block, and the block IS insertMax's image, so it becomes a sum over SYT (mu\\c))\nplus an adjoin-induction over `adjoin_range_sigma_eq_top`.\n\nThe image characterisation is what makes `compress_mul` work — that is why it was worth landing in\nthe same pass.\n\n### Remaining\n\n| step | status |\n|---|---|\n| 1. block equality at a generator | **Lean** |\n| 2a. lift to every Hecke element | **Lean** |\n| 2b. outer reindexing `{(lam, corner)} <-> {(mu, addable corner)}` | **OPEN** |\n| 3. the lam-sum with weights, consuming the corner identities | **OPEN** |\n\n2b is combinatorial bookkeeping over `Nat.Partition`/`YoungDiagram` — `branchInv` gives the inner\nhalf (lam fixed, corner varying) but not the exchange of the outer index. 3 is where\n`ocneanuWeight` and `OcneanuWeightMarkovCorner` finally meet. Neither is written, and I have not\nattempted either, so I am not going to estimate them.\n\n\n## Update — step 2b: the missing `addCell`, and why it was missing\n\n`QOU/Mathlib/YoungDiagramAddCell.lean`, sorry-free, axiom-clean, pure combinatorics:\n\n    IsAddableCell, addCell, card_addCell, isCornerCell_addCell,\n    isAddableCell_eraseCorner, eraseCorner_addCell, addCell_eraseCorner\n\n**Why the corpus did not already have it.** `eraseCorner` exists; there was no inverse. That is fine\nfor `branchInv`, which fixes `lam` and varies the corner — it only ever REMOVES. Step 2b needs the\nOUTER exchange, `{(lam, removable corner)} <-> {(mu, addable corner)}`, and the backwards direction\nhas to BUILD `lam` from `(mu, s)`. Nothing in the corpus could do that.\n\n**Not assembled: the equivalence itself.** The dependent `Sigma` packaging — the second component's\ntype depends on the first — is its own piece of work, and I stopped before it rather than half-do\nit. What is landed is the construction plus both round-trips, which is what that packaging consumes.\n\nAlso worth noting for whoever does the packaging: `Finset.sum_nbij'` may be the better route than an\n`Equiv`, since the assembly wants a sum reindexing and the dependent-Sigma `Equiv` is the painful\nform of the same content.\n\n| step | status |\n|---|---|\n| 1. block equality at a generator | **Lean** |\n| 2a. lift to every Hecke element | **Lean** |\n| 2b. `addCell` + round-trips | **Lean** |\n| 2b. the reindexing equivalence / sum-reindex | **OPEN** |\n| 3. the lam-sum with weights | **OPEN** |\n\n\n## Update — step 2b is CLOSED\n\n`cornerAddEquiv n : CornerPair n ≃ AddPair n`, sorry-free, axiom-clean:\n`(lam, removable corner) <-> (lam \\ c, that corner, now addable)`.\n\n**The phrasing is the whole trick, and it cost me an attempt.** The natural spelling is a `Sigma`\nover the diagram, `Sigma L : {mu // |mu| = n+1}, {c // IsCornerCell L.1 c}`. Don't. The second\ncomponent's type then depends on the first, so `left_inv` lands on a `HEq` between corner-proofs\nover two diagrams that are equal but not syntactically so, and discharging it needs a transport\nwhose motive does not typecheck — the card-proof inside the diagram depends on the diagram. I hit\nthat, backed out, and rephrased **both sides as subtypes of one product type**. The dependency\ndisappears and the round-trips become plain `Subtype.ext` on a pair. Same content, no HEq.\n\nRecorded in the file's docstring too, because the `Sigma` spelling is the one anyone would reach\nfor first.\n\n| step | status |\n|---|---|\n| 1. block equality at a generator | **Lean** |\n| 2a. lift to every Hecke element | **Lean** |\n| 2b. `addCell` + round-trips + the exchange equivalence | **Lean** |\n| 3. the lam-sum with weights | **OPEN — the only gap** |\n\nStep 3 is where `ocneanuWeight` and `OcneanuWeightMarkovCorner`'s corner identities finally meet.\nIt will also want Fintype instances on `CornerPair`/`AddPair`, transportable from `Nat.Partition`\nvia `partitionShapeEquiv`, to turn `cornerAddEquiv` into a sum reindexing.\n\nI have said \"only one gap left\" twice this session and been wrong once. This time the remaining\nitem is a single named theorem rather than a category of work, but I have not attempted it.\n\n\n## Update — the sum reindexing is landed\n\n`QOU/Mathlib/YoungDiagramCornerReindex.lean`, sorry-free, axiom-clean:\n\n- `fintypeDiagramsOfCard n` — diagrams of size `n`, transported from `Nat.Partition n`\n  via `partitionShapeEquiv`.\n- `fintypeCornerPair n` — via `cornerPairEquivSigma`, an all-`rfl` repackaging into the\n  Sigma form. The Sigma spelling is painful for the *bijection* (HEq, see above) but\n  harmless for this, because nothing moves.\n- `fintypeAddPair n` — transported along `cornerAddEquiv` itself. This is the part worth\n  keeping: nothing ever has to bound the addable cells of a diagram directly; the\n  removable side already did that work.\n- `sum_cornerPair_eq_sum_addPair` — the exchange under a sum.\n\nOne correction to my own note above: I suggested `Finset.sum_nbij'` might beat an `Equiv`\nhere. It doesn't — once the phrasing is subtype-of-a-product the `Equiv` is three `rfl`s\nand the reindexing is one `Fintype.sum_equiv`. The `Equiv` was the painful form only in\nthe Sigma spelling.\n\nSeparate file rather than appended to `YoungDiagramAddCell`: finiteness is the one part\nof this that is not pure ℕ × ℕ combinatorics (it comes off the RSK/Schensted cone, and\nthe corner-set `Fintype` comes from `SYTBranchingRule`), so `AddCell` stays importable by\ncallers that only want `addCell` and the round-trips.\n\n| step | status |\n|---|---|\n| 1. block equality at a generator | **Lean** |\n| 2a. lift to every Hecke element | **Lean** |\n| 2b. the exchange + its sum reindexing | **Lean** |\n| 3. the λ-sum with weights | **OPEN — the only gap** |\n\n\n## Step 3 is CLOSED — the assembly is formalised\n\n`QOU/SchurWeyl/MarkovAssembly.lean`, `markov_of_corner_identity`, sorry-free and axiom-clean:\n\n    ∑_{|λ| = m+2} w_λ · tr(ρ_λ(ι y) · σ_{m+1}) = z · ∑_{|ν| = m+1} w_ν · tr(ρ_ν(y))\n\nfor every `y ∈ H_{m+1}(q)` and **every** weight function `w`, with the per-corner identity\nas an explicit hypothesis — not an axiom, not a `sorry`.\n\n**What that is worth, stated precisely.** What is proved is the *reduction*: the Markov\ncondition for the weighted seminormal trace **is** that finite arithmetic identity in the\ncorner contents of one partition. Everything representation-theoretic is now discharged in\nLean — branching, the block structure of the last generator, the Hoefsmit entry, the\nreindexing. `OcneanuWeightMarkovCorner` proves the hypothesis at convention D for the ≤2-row\ndiagrams the trace lives on; the general-`n` statement is what\n`ocneanu_markov_corner_reduction.py` tests exactly at symbolic `z` through `n = 6`.\n\n**So the standing caveat has moved, and I have narrowed it in the two files that carry it.**\n`OcneanuWeightMarkovCorner` and `SeminormalBlockEquality` both said the λ-sum was paper-only;\nboth now say what is actually still outside Lean, which is the corner identity at general `n`.\n\nTwo bricks landed on the way, both in `SeminormalCornerTrace` / `YoungDiagramCornerReindex`:\n\n- `trace_heckeIncl_mul_lastGen_corner` — the block trace as a sum over corners, with\n  `branchEquiv` (packaging `branchInv`'s two bijectivity halves, which `SYTBranchingRule`\n  proved separately because it only needed the cardinality) and `axialDist_insertMax_top`.\n- `sum_corner_eq_sum_addable` — the exchange as a **double**-sum reindexing, which is the form\n  the block trace actually needs. The summand is a function of the erased diagram *as a\n  subtype element carrying its card proof*; that is what lets the two sides' card proofs meet\n  without transport (both are proofs of a Prop, hence definitionally equal), and the last step\n  of that proof is `rfl`.\n\nPlus `addCellOrSelf` (`addCell` made total, so it can appear in a summand quantified over all\ncells) and `isCornerCell_cellOf_card`, which is what lets the corner identity apply at\n`r = ` the cell carrying each downstairs tableau's top entry.\n\n| step | status |\n|---|---|\n| 1. block equality at a generator | **Lean** |\n| 2a. lift to every Hecke element | **Lean** |\n| 2b. the exchange + its double-sum reindexing | **Lean** |\n| 3. the λ-sum with weights | **Lean** |\n| the corner identity at general `n` | **open** — proved at convention D for ≤2 rows; tested exactly through n=6 |\n\nTwo mechanical notes worth keeping. `Equiv.sum_comp` times out at `whnf` on these sums — it\nwants the two `Fintype` instances definitionally equal and they are noncomputable\n(`Set.Finite.fintype`); `Fintype.sum_equiv`, which asks only for a pointwise equality, goes\nthrough instantly. And a Sigma-valued intermediate function needs a `set F : … := … with hF`\nbinding: written inline it has no inferable type and its projections do not resolve.\n\n\n## The general-`n` corner identity at convention D may be MUCH closer than the PR says\n\nNoticed while replying to the two sibling coordination comments. `markov_of_corner_identity`\nquantifies its hypothesis over **all** `ν` of size `m+1`, and I had been reading that as\n\"needs the general-`n` identity\". It may not, at convention D, because of the vanishing:\n\n- **`ν` with ≥3 rows.** `w_ν = 0`, so the RHS is `z·0 = 0`. Adding a cell cannot *reduce* the\n  row count, so every `ν+s` also has ≥3 rows and every `w_{ν+s} = 0` — the LHS is `0` too.\n  The hypothesis holds **trivially**, not by any corner arithmetic.\n- **`ν` with ≤2 rows.** Its addable cells are `(0,m)`, `(1,k)` and `(2,0)`; the third makes a\n  3-row diagram, weight `0`. So the sum has exactly the **two** surviving terms that\n  `markov_corner_row0` / `markov_corner_row1` / `markov_corner_row1_diag` already prove.\n\nIf that holds up, `ocneanuWeight` at convention D satisfies the Markov property **at general\n`n`, unconditionally** — which is the open item the PR headline names, and the last external\ncitation the whole tranche was aimed at.\n\n**Not attempted, and I am not claiming it.** Two things have to be built and either could be\nharder than the sketch: a classification putting every `ν` in one of the two buckets, and an\nenumeration of the addable cells of `twoRow m k` as the subtype the hypothesis sums over\n(with `(2,0)` shown to contribute zero). The second is the fiddly one. Also worth checking\nbefore starting: whether `markov_corner_row1`'s statement without `0 < k` lines up with the\n`k = 0` (single-row `ν`) case, where row 1 has no removable corner — the file's own docstring\nflags that the identity there \"corresponds to no corner and carries no Markov content\", which\nis about the *removable* side but is the kind of edge the enumeration will hit.\n\nThis supersedes my previous \"next step\" note, which said to attack the corner identity at\ngeneral `n` directly from `schurPrincipal`'s hook-content form. That is the right move for\n**arbitrary** `z`; at convention D specifically, the vanishing may do the work.\n\n\n## The convention-D shortcut WORKED — the Markov condition is unconditional at every `n`\n\n`QOU/SchurWeyl/MarkovConventionD.lean`, `SeminormalRep.markov_conventionD`, sorry-free,\naxioms `[propext, Classical.choice, Quot.sound]`:\n\n    ∑_{|λ|=m+2} W_λ · tr(ρ_λ(ι y) · σ_{m+1}) = z_D · ∑_{|ν|=m+1} W_ν · tr(ρ_ν(y))\n\nfor every `y ∈ H_{m+1}(q)`, `W = ocneanuWeight q z_D`, `z_D = q³/(q²+1)`. The per-corner\nidentity that `MarkovAssembly` took as a hypothesis is **discharged**, for every diagram and\nevery removable corner, with no general-`n` arithmetic — exactly as the sketch predicted:\n\n- **≥3 rows**: both sides zero, no corner arithmetic at all.\n- **≤2 rows**: the diagram *is* a `twoRow`; of its ≤3 addable cells, `(2,0)` makes three rows\n  and drops out; what survives is the two-term statement already proved.\n\nThe two pieces the sketch said had to be built are `TwoRowCorners.lean` (addable/removable\ncharacterisations, the addable-cell sum as ≤3 explicit terms, and the `addCell` identities) and\n`eq_twoRow_of_rowLen_two_eq_zero`. The `k = 0` edge I flagged did not bite: `markov_corner_row0`\ncovers it as `k < m`, and the `k = m` diagonal is `markov_corner_row1_diag`.\n\n**What this closes, stated exactly.** Wenzl's theorem — this tranche's one external input — says\nthese *are* the Ocneanu/Markov weights, which is **two** legs: the Markov property and the\nnormalisation `tr(1) = 1`.\n\n- **Markov property: proved** at convention D, every `n`.\n- **Normalisation: NOT proved** at general `n`. Lean has `∑_λ f^λ W_λ = 1` at `n = 3` and\n  `n = 4` only; it is verified numerically through `n = 9`, which is not a proof.\n- **Arbitrary `z`**: the per-corner identity remains open;\n  `ocneanu_markov_corner_reduction.py` tests it symbolically through `n = 6`.\n\nSo do **not** write \"Wenzl's theorem is discharged\". Write \"the Markov-property leg is discharged\nat convention D; the normalisation leg at general `n` is open.\" That second leg is the next item,\nand it is a different shape — an identity in `f^λ` and the weights, not a corner recursion.\n\n\n## The normalisation leg is closed too — both defining properties now hold at every `n`\n\n`QOU/SchurWeyl/MarkovNormalisation.lean`, `sum_dim_weight_eq_one`, sorry-free, axiom-clean:\n\n    ∑_{|λ| = n} f^λ · W_λ = 1   for every n,  W = ocneanuWeight q z_D\n\nwhich is `tr(1) = 1`, since `tr(1) = ∑_λ W_λ · dim V_λ` and `dim V_λ = f^λ`.\n\n**I said in the last note that this was \"a different shape — an identity in `f^λ` and the weights,\nnot a corner recursion\". That was wrong, and being wrong about it is why it landed quickly:** it\nis the *same* exchange, run without the Hoefsmit factor. `ocneanuWeight_addable_sum` gives\n`∑_{s addable} W_{ν+s} = W_ν` for every diagram (same ≥3-rows / `twoRow` split, `(2,0)` dropping\nout), `numStandardYoungTableaux_branching` expands `f^λ`, and `sum_corner_eq_sum_addable` closes\nit — so the sum is *constant in `n`* and equals its value at `n = 0`. The base case is `⊥` with\n`f = 1` (`numStandardYoungTableaux_bot`, **already in the corpus**) and `W = 1`.\n\nComplement, not replacement: `OcneanuWeightMarkov3`'s normalisation lemmas do the same identity at\n`n = 3, 4` for **arbitrary** `z`. Neither subsumes the other.\n\n### Status of the external input\n\n| | |\n|---|---|\n| Markov property `tr(x·σ_n) = z·tr(x)` | **Lean**, convention D, every `n` |\n| Normalisation `tr(1) = 1` | **Lean**, convention D, every `n` |\n| Uniqueness — that a Markov trace with a given `z` is *the* one | **not proved** |\n| Both properties at **arbitrary** `z` | **not proved**; symbolic tests to `n = 6` |\n\nSo Wenzl's theorem is no longer an input *for the two properties the downstream mass channel\nactually uses*. It is still an input for the word \"**the**\". Do not compress this to \"Wenzl\ndischarged\" — the uniqueness step is a real statement and nobody has written it here.\n\nThe natural next item is that uniqueness: a Markov trace is determined on `H_n` by the two\nproperties plus cyclicity, by induction on reduced words. #5592's coset recursion\n(`pyhecke.tl.markov_trace_basis`, `w = u·d` with `d` minimal in `S_{n-1}w`) is exactly that\ninduction done computationally, and is the obvious thing to formalise against.\n\n\n## Scoping the uniqueness leg — two findings, one of them a trap\n\nCorpus-grepped before starting, and the picture is better than I assumed in the last note.\n\n**1. The spanning family already exists.** `HeckeCoset.span_cosetFam_eq_top (m) : Submodule.span K\n(Set.range (cosetFam m)) = ⊤`, with `cosetFam (m+1) (b, j) = ι(cosetFam m b) · descProd m j` and\n`descProd m j = σ_m σ_{m-1} ⋯ σ_{m-j+1}`. That is exactly the induction skeleton uniqueness needs:\n\n- `j = 0` — `T_{m+1}(ι x) = T_m x` by consistency.\n- `j ≥ 1` — `descProd m j` has the top generator `σ_m` on the left and the rest inside `ι(H_m)`,\n  so cyclicity moves the tail across and the Markov property collapses it to `z · T_m(…)`.\n\nThen extend off the family by `Submodule.span_induction`. So the hard structural half — the coset\ndecomposition — is **not** work I would have to do; #5592's `w = u·d` coset recursion is the same\ninduction done computationally, and is the obvious cross-check.\n\n**2. `MarkovTraceTower` is NOT the axiomatisation its name suggests — do not build on it.**\n`QOU/Braiding/HnMarkovTrace.lean:45` declares `class MarkovTraceTower (q : ℝ)` carrying **only**\n`z`, `z_pos`, and `trM_sigma1_sq : ℕ → ℝ` with a stabilisation property. It is a statement about\nthe trace of the **single element `σ₁²`**, not a trace functional on `H_n` at all. A uniqueness\ntheorem needs a real structure — a family of linear maps with cyclicity, normalisation, Markov and\nconsistency — which does not exist in the corpus yet. I nearly targeted `MarkovTraceTower` on the\nstrength of the name.\n\n**Estimate, stated as an estimate:** the structure plus the induction plus the `descProd`\nmanipulation. Not a five-line bridge, but not the multi-session job I implied either, given (1).\nWhere it should live is a real question — this PR is already 26 files, so a follow-up branch may\nserve the reviewer better than the combine-into-one-branch default.\n\n\n## Uniqueness is proved — but read what it does and does not give\n\n`QOU/SchurWeyl/MarkovTraceUnique.lean`, `markovTrace_unique`, sorry-free, **generic\n`[CommRing K]`** (no ordering, nothing archimedean):\n\n> any two Markov traces on the Hecke tower with the same `z` agree, on every `H_n(q)`.\n\nThe scoping note two entries up was right: `HeckeCoset.span_cosetFam_eq_top` does the structural\nwork, and the proof is one induction over that family. `descProd_eq_last_mul_incl` is the only new\ningredient — `r_j = σ_m · ι(t)` for `1 ≤ j ≤ m+1` — after which cyclicity moves the tail and the\nMarkov property collapses the rest.\n\n**The `j ≤ m+1` bound is load-bearing.** The factorisation is *false* past it: `descProd 0 2 =\nσ₀·σ₀`, and `σ₀ ∉ ι(H_0) = K·1`. `cosetIndex` only ever supplies `j : Fin (m+2)`, so the family\nstays in range — but a future generalisation that drops the bound will break here, not obviously.\n\n**It does NOT identify the Ocneanu weight with anything yet, and I want that recorded before\nsomeone reads the theorem name.** It is a statement *about* `MarkovTraceFamily`, and **no instance\nis built**. The identification needs the weighted seminormal trace packaged as one, which needs two\nproperties not yet proved for it:\n\n- **cyclicity** `tr(xy) = tr(yx)` — blockwise from `Matrix.trace_mul_comm`; `seminormalRep` is an\n  `AlgHom`, so this should be short.\n- **consistency** `tr_{n+1}(ι x) = tr_n x` — the corner decomposition *without* the `σ` factor.\n  Needs a small new lemma (\"trace of a block-preserving matrix = sum of the compressed block\n  traces\"), then `compress_seminormalRep_heckeIncl` and `ocneanuWeight_addable_sum` close it.\n\nIndex conventions will need care there: this file's `tr (n+1)` is on `Hecke K q qi (n+1) =\nH_{n+2}(q)`, while `markov_conventionD` is indexed by diagram size.\n\n| | |\n|---|---|\n| Markov property | **Lean**, convention D, every `n` |\n| Normalisation | **Lean**, convention D, every `n` |\n| Uniqueness (abstract) | **Lean**, generic `CommRing` |\n| The seminormal trace **as** a `MarkovTraceFamily` | **open** — cyclicity + consistency + packaging |\n| Either property at arbitrary `z` | **open**; symbolic tests to `n = 6` |\n\n\n## CLOSED — the Ocneanu weight *is* the Markov trace, and Wenzl is no longer an input at convention D\n\n`QOU/SchurWeyl/MarkovTraceInstance.lean`, sorry-free, axiom-clean:\n\n    ocneanuMarkovTrace  : MarkovTraceFamily ℝ q q⁻¹ (q³/(q²+1))\n    eq_wtrace_of_markov : ∀ T : MarkovTraceFamily ℝ q q⁻¹ (q³/(q²+1)), ∀ n x,\n                            T.tr n x = wtrace … n x\n\nEvery Markov trace on the Hecke tower with parameter `z_D` **is** the Ocneanu-weighted seminormal\ntrace. That is exactly what `QBeta/WenzlWeightVanishing.lean` calls *\"the external input, and the\nonly one\"*.\n\n**Building the instance also retires my own caveat from two entries up.** I flagged uniqueness as\npossibly vacuous — a theorem about a structure nobody had inhabited. It is inhabited now, so the\nuniqueness statement has content and the identification follows from it.\n\nThe two fields that were missing:\n\n- **cyclicity** — `seminormalRep` is an `AlgHom`, so `Matrix.trace_mul_comm` blockwise. Short, as\n  predicted.\n- **consistency** — the corner decomposition again, minus the `σ` factor. `trace_eq_sum_compress`\n  needs **no** block-preserving hypothesis, which I had assumed it would: the trace is a sum over\n  `SYT μ` and `branchEquiv` is a bijection onto it, so the split is unconditional.\n\n### Final status\n\n| | |\n|---|---|\n| Markov property | **Lean**, convention D, every `n` |\n| Normalisation | **Lean**, convention D, every `n` |\n| Uniqueness | **Lean**, generic `[CommRing K]` |\n| The instance, and the identification | **Lean**, convention D |\n| Either property at **arbitrary `z`** | **open** — symbolic tests to `n = 6` |\n| Root-of-unity regime | **out of scope by construction** — `H_n(q)` is not semisimple there and partitions stop indexing the irreducibles; needs a different statement, not a better proof (cf. `qou-4lft`) |\n\n**Do not quote this as \"Wenzl's theorem is proved\".** It is proved *at convention D*, under\n`q ≠ 0`, `q² ≠ 1`, `q² + 1 ≠ 0`, and `q²` not a root of unity. Convention D is canonical per the\n2026-08-15 owner ruling, so that is the case the corpus needs — but the qualifier is real.\n\nFollow-on work, none of it blocking: arbitrary `z` (the per-corner identity is the whole gap);\ninstantiating `HeckeWedderburnData` with `ocneanuWeight` (sibling `sw8` is on the structure side);\nand re-reading the downstream two-row-cap audit now that the identification is not a citation.\n\n\n## Follow-up: the identification does NOT discharge `IsOcneanuWeightSystem`, and that is proved\n\nI went to cash the result downstream — remove the `[IsOcneanuWeightSystem …]` hypothesis that\n`QBeta/WenzlWeightVanishing.lean` puts on every statement about the *actual* weight — and it does\nnot work. `QOU/SchurWeyl/OcneanuWeightSystemScope.lean`, `not_isOcneanuWeightSystem`, sorry-free.\n\n**The shape does not match.** The class asks for a **single** normaliser, `Z` quantified *outside*\nthe `∀ μ`:\n\n    weight_eq_schurPrincipal : ∃ Z, Z ≠ 0 ∧ ∀ μ, y μ = schurPrincipal r Q μ / Z\n\nThe true relation carries one that depends on the **size**: `… / (q²+1)^{|μ|}`. Evaluating at `⊥`\n(`|μ| = 0`, weight `1`) forces `Z = 1`; at a single cell (`|μ| = 1`, weight nonzero) forces\n`q²+1 = 1`, hence `q = 0`.\n\nThis is the AGENTS.md §\"Grep the claim SHAPE\" failure mode caught before it cost anything — a\ntopic-grep would have said \"the class carries Wenzl's theorem, my work proves Wenzl's theorem,\ntherefore discharge\"; the *arity* of `Z` says otherwise.\n\n**Scope, stated as scope-(b) with its invariant named.** It rests on the bridge plus\n`ocneanuWeight_bot` and the one-cell non-vanishing, not on a failed search. Two things it does not\nsay:\n\n- **Not \"the class is wrong.\"** For an *unnormalised* `y` a single `Z` is exactly right — take\n  `Z = 1`, `y = schurPrincipal r Q`. The class is inhabitable; it is not inhabited by a\n  per-size-normalised family.\n- **Not \"the corpus is inconsistent.\"** It is a gap between the class's *prose* (the header\n  describes the weights as \"normalised so that `Σ_λ f^λ y_λ = 1`\") and its *fields* (no\n  normalisation, and a `Z` that cannot vary with `|μ|`). Per-size normalisation is *proved* for\n  `ocneanuWeight`, so the two cannot both hold of one family.\n\nResolution — index `Z` by the size, or drop the normalisation from the prose — is an authoring\ndecision for whoever owns that class. **Deliberately not made here**, and not something I should\ndecide unilaterally in someone else's file.\n\nAlso confirmed while checking: the factor-of-`q` between `z_D` and Wenzl's `z_W` is **not** a\ndiscrepancy. `wenzlLevel_conventionD` already records `z_W = q·z_D` at `Q = q²`, which matches\n`Q²/(1+Q) = q⁴/(1+q²)` exactly. I checked this before touching anything, because a bare\n`z_W ≠ z_D` would have undermined the whole tranche.\n\n\n## Scoping the arbitrary-`z` corner identity — read this before starting it\n\nRead straight off `ocneanuWeight`'s definition, so it is checkable rather than recalled:\n\n    ocneanuWeight q z μ = ∏_{x∈μ} [q^{2i}(q²−1−qz) + q^{2j+1}z]  /  ∏_{x∈μ} [q^{2h(x)} − 1]\n\n**The numerator is the easy half and stays easy at arbitrary `z`.** Each factor depends only on\nthat cell's `(i, j)` — *not* on the diagram — so adding a cell `s` multiplies the numerator by\nexactly one new factor `N(s) = q^{2s₁}(q²−1−qz) + q^{2s₂+1}z`.\n\n**The denominator is the whole problem.** Hook lengths are diagram-dependent: adding `s` increments\n`h(x)` by one for every `x` in `s`'s arm (same row, to the left) and every `x` in its leg (same\ncolumn, above), and introduces `h(s) = 1`. So\n\n    w_{ν+s} / w_ν  =  N(s) / [ (q²−1) · ∏_{x ∈ arm(s) ∪ leg(s)} (q^{2(h(x)+1)}−1)/(q^{2h(x)}−1) ]\n\nand the corner identity becomes a statement about that arm-and-leg product summed over addable `s`.\n\n**Why convention D was cheap and this is not.** At `z_D` the ≥3-row weights vanish, so only\n`twoRow` survives, and there the hook-content product **telescopes completely**\n(`schurPrincipal_twoRow`: `Q^k(1+Q+⋯+Q^{m−k})`). At arbitrary `z` nothing vanishes, every partition\nis in play, and the arm/leg product is the general hook-ratio identity with no telescoping shortcut.\n\n**Estimate: this is the largest remaining piece, and larger than everything in this tranche\ncombined.** It wants its own bean and its own branch, and the first brick is almost certainly a\nLean lemma for how `hookLength` changes under `addCell` — which does not exist in the corpus (I\nadded `hook_twoRow_row0`/`row1` for the two-row case only). Nothing downstream is blocked on it:\nconvention D is canonical per the 2026-08-15 ruling.\n\n## 2026-11-20T21:28:46Z — arbitrary z is CLOSED, every n (PR #8689)\n\nQOU/SchurWeyl/OcneanuMarkovTraceEveryZ.lean: SeminormalRep.ocneanuMarkovTraceEveryZ gives a\nMarkovTraceFamily at every z (field K, q and q² not roots of unity), and\nocneanuMarkovTraceColimit the OcneanuTrace.MarkovTrace on H_∞(q). Route: interpolation in z,\nnot a hook identity — ocneanuWeight is polynomial in z, equals wenzlWeight r (q²) at\nz_r (ocneanuWeight_wenzlZ), the z_r are infinitely many, and normalisation / branching / the\nrep-level Markov condition are each linear in the weight with z-free coefficients. The standing\n\"do not finish arbitrary z\" note was about the Wenzl route; it does not apply to this one.\nAxioms: propext, Classical.choice, Quot.sound.\n\n## 2026-11-21T04:10:22Z — faithfulness settled (PR #8709)\n\nOcneanuTraceFaithful.lean: the weighted seminormal trace on H_{n+1}(q) is faithful iff every\nweight of size n+1 is nonzero (any weight, any characteristic, via heckeProductF); the Ocneanu\nweight vanishes only through its numerator; so the every-z trace is faithful for all z outside a\nfinite set per level (Jones' genericity). Convention D lies in that set from n+1 = 3 on."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-uer7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-uer7</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>SW-8 general: the Ocneanu Markov weights w_lam(q,z) at every n</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-23T16:51:49Z">2026-08-23 16:51 UTC</time></span>
+      <span>Updated <time datetime="2026-08-24T06:42:37Z">2026-08-24 06:42 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uer7--sw-8-general-the-ocneanu-markov-weights-w-lamqz-at.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-uer7--sw-8-general-the-ocneanu-markov-weights-w-lamqz-at.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-uer7</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-23T16:51:49Z">2026-08-23 16:51 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-24T06:42:37Z">2026-08-24 06:42 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>What SW-7 left, and what it did not</h2>
+<p><code>heckeWedderburnDataOfWeights</code> (PR to follow) builds <code>HeckeWedderburnData</code> at
+EVERY n from <code>heckeWedderburn</code> (SW-7, merged c18a357142). But the weight family
+<code>w : Partition (n+1) -> R</code> is a <strong>parameter of that construction, not a result of
+it</strong>. <code>markov_eq</code> holds by <code>rfl</code> because <code>markov</code> is DEFINED as
+<code>sum_lam w_lam chi_lam</code>. So the structural half is done and the content is not.</p>
+<h2>The actual open item</h2>
+<p>Which <code>w</code> makes the functional a genuine MARKOV TRACE. Two properties single it
+out:</p>
+<ul>
+<li>trace property: <code>tr(xy) = tr(yx)</code>;</li>
+<li>Markov condition: <code>tr(x . sigma_n) = z . tr(x)</code>.</li>
+</ul>
+<p>At n=3 both are proved — <code>HeckeMarkov3.markovWeight0/1/2 (q z)</code> with
+<code>markovWeights_markov_sigma1</code>. At general n they are open. The classical answer is
+Ocneanu's weight, a ratio of q-hook products over the diagram, and getting it
+will want the branching rule rather than more linear algebra.</p>
+<h2>Do not read the structure instance as delivering this</h2>
+<p><code>heckeWedderburnDataOfWeights</code> will happily accept ANY <code>w</code>, including nonsense,
+and the resulting term is still a well-typed <code>HeckeWedderburnData</code>. A downstream
+consumer could therefore call <code>markov</code> a Markov trace without it being one. The
+naming keeps <code>weight</code> visibly an input and the module docstring says so; anyone
+wiring this into an R2 result should supply a <code>w</code> with the two properties PROVED,
+not merely chosen.</p>
+<h2>Attempted 2026-08-23 — NOT closed; the corpus's candidate formula FAILS validation</h2>
+<p>Went to formalise the general weight and validated the existing candidate first.
+It does not hold up.</p>
+<h3>Established exactly (sympy over Q(q,z), no floats)</h3>
+<ol>
+<li><strong>The normalisation is <code>sum_lam d_lam . w_lam = 1</code>, not <code>sum_lam w_lam = 1</code>.</strong>
+Verified against the Lean-proved n=3 weights. This is what <code>markovTrace3_one</code>
+encodes (trace of the identity in block lam is d_lam) and what
+<code>HeckeWedderburnData.markov_eq</code> expects. Landing exactly on 1 also
+cross-checks that the weights were transcribed correctly.</li>
+<li><strong>The denominator of every proved weight IS the q-hook product</strong>
+<code>prod_x [h(x)]_{q^2}</code>: (3) and (1^3) give [2]<em>{q^2}[3]</em>{q^2}, (2,1) gives
+[3]_{q^2}. The Ocneanu SHAPE is right at n=3.</li>
+</ol>
+<h3>What fails</h3>
+<p><code>computations/mass_at_3A_proper.py::jones_wenzl_weight</code> implements</p>
+<pre><code>omega_lam = z^(n-1) prod_x (1 - z q^{2c(x)}) / (1 - q^{2h(x)})
+</code></pre>
+<p>and its docstring claims <code>sum_lam omega_lam = 1</code>. Across <strong>160 convention
+combinations</strong> — exponent in {1,2}, q -> {q, q^2, -q, 1/q}, ten z-substitutions,
+both plausible targets (w_lam and d_lam.w_lam) — it NEVER reproduces the proved
+n=3 weights and NEVER sums to 1.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_weight_validation.py"><code>computations/schurweyl/ocneanu_weight_validation.py</code></a> (exact arithmetic).</p>
+<h3>Why nothing was formalised</h3>
+<p>The candidate is the only general formula in the corpus and it fails the one case
+that is Lean-proved. Formalising it would launder a fit. This area already
+produced a correction cycle (<a href="../qou-2tuv/"><code>qou-2tuv</code></a>) — a reason for more care, not less.</p>
+<h3>Next honest step</h3>
+<p>DERIVE rather than recall: solve the defining conditions (trace property,
+<code>tr(x.sigma_n) = z tr(x)</code>, normalisation) at n=4 in exact arithmetic, read the
+numerator structure off against the hook-product denominator that IS confirmed,
+and only then formalise.</p>
+<p><strong>Separable finding:</strong> the <code>jones_wenzl_weight</code> defect is a live bug in a
+production compute path, independent of SW-8.</p>
+<h2>Status 2026-08-23 — the weights at general n are DERIVED and partly Lean-proved (<a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
+<p>Closed form, derived in exact Q(q,z) rather than recalled:</p>
+<pre><code>W_lam(q,z) = prod_{(i,j) in lam} [ q^{2i}(q^2 - 1 - qz) + q^{2j+1} z ]
+             / prod_{(i,j) in lam} [ q^{2h(i,j)} - 1 ]
+</code></pre>
+<p>Lean (sorry-free, axiom-clean): <code>QOU/SchurWeyl/OcneanuWeight.lean</code> (generic <code>[Field R]</code>,
+no R) + <code>OcneanuWeightMarkov3.lean</code> (the R comparisons). Reproduces <code>markovWeight0/1/2</code>
+exactly; <code>Sum_lam d_lam W_lam = 1</code> at n=3 AND n=4 — the n=4 identity being the
+out-of-sample one, since n&#x3C;=3 cannot constrain the framing monomial at all.</p>
+<p>Also proved: at convention D's <code>z = q^3/(q^2+1)</code>, every partition with >=3 rows has
+weight ZERO. That z is the k=2 member of the family <code>z = q^{2k+1}/(1+q^2+...+q^{2k})</code>
+killing content <code>-k</code>; convention C's <code>sqrt(q)/(q+1)</code> is not a member at any integer
+content.</p>
+<h3>The trap, for whoever picks this up</h3>
+<p><strong>Every partition of n &#x3C;= 3 has distinct cell contents.</strong> The first repeat is the two
+content-0 cells of (2,2). So a weight formula fitted to n&#x3C;=3 is off by a monomial and
+looks correct — mine was, by q^2 on exactly (2,2), (3,2), (2,2,1). Any future work on
+this must check at n >= 4.</p>
+<h3>STILL OPEN — the reason this bean is not closed</h3>
+<p>The <strong>Markov property at general n</strong>: <code>tr(xy) = tr(yx)</code> and <code>tr(x sigma_n) = z tr(x)</code>
+for the functional <code>Sum_lam W_lam chi_lam</code> built from this closed form. Verified
+numerically (exactly, in Q(q,z)) through n=6, and cross-checked against the corpus's
+independent linear-solve inversion at n=2..5 — but <strong>not proved</strong>.</p>
+<p>Until it is proved, <code>heckeWedderburnDataOfWeights</code> is deliberately NOT instantiated with
+<code>ocneanuWeight</code>. Doing so would let a consumer read the functional as a Markov trace on
+the strength of a numerical check, which is what <code>HeckeWedderburnDataGeneral</code>'s own
+docstring warns against. That instantiation is the next real deliverable and it needs the
+theorem, not the probe.</p>
+<p>Likely route: the branching identity <code>W_mu^(n) = Sum_{lam = mu+box} W_lam^(n+1)</code> is a
+clean statement about the closed form alone (a hook-length/content telescoping) and
+implies trace-consistency across the tower; combined with the q-JM diagonal action
+(<code>seminormalRep_qJM_diag</code>, already proved) it should give the Markov condition without
+ever assembling a seminormal matrix.</p>
+<h3>Defects surfaced, beaned not fixed</h3>
+<ul>
+<li><a href="../qou-bsec/"><code>qou-bsec</code></a> — <code>jones_wenzl_weight</code> is wrong and LIVE (mass_at_3A_proper.py:592).</li>
+<li><a href="../qou-pc7l/"><code>qou-pc7l</code></a> — <code>ocneanu_weights.py</code> docstring declares convention C, code runs D.</li>
+</ul>
+<h2>Update — the bridge to <code>schurPrincipal</code> is proved (same <a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
+<p><code>OcneanuWeightWenzl.lean</code>, sorry-free, axiom-clean, generic <code>[Field R]</code>:</p>
+<pre><code>ocneanuWeight q (q^3/(q^2+1)) mu = schurPrincipal 2 (q^2) mu / (q^2+1)^|mu|
+</code></pre>
+<p>Why it matters: <code>QOU/QBeta/WenzlWeightVanishing.lean</code> names ONE external citation —
+<em>"Wenzl's theorem, the external input and the only one, is that these ARE the
+Ocneanu/Markov trace weights"</em> — and <code>docs/audits/2026-08-16-two-row-cap-proved-and- deltalambda-magnitude.md</code> records that the two-row cap and everything built on it are proved
+ABOUT <code>schurPrincipal</code>, so reading them as statements about the mass channel is that citation,
+invisible to <code>#print axioms</code>.</p>
+<p>The bridge <strong>relocates</strong> that citation (it does not discharge it) onto the single statement</p>
+<pre><code>ocneanuWeight satisfies tr(x sigma_n) = z tr(x) at general n
+</code></pre>
+<p>about a formula that was derived from the Markov conditions and is Lean-proved to reproduce
+the corpus's own proved n=3 weights. <strong>Proving that one statement would discharge the corpus's
+only external input here outright.</strong> That makes it the highest-value open item on this bean,
+not merely the next one.</p>
+<h2>Discipline failure to record</h2>
+<p>I proved <code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code> and grepped the corpus
+<strong>afterwards</strong>. <code>schurPrincipal_eq_zero_iff</code> had been there since 2026-08-16, sorry-free and
+more general (any level r), together with <code>wenzlLevel_conventionD</code>. Wrong order; the
+corpus-grep checklist exists for exactly this. The duplicate is retained only because its
+hypotheses are strictly weaker (no root-of-unity condition), and its docstring says all of
+this. The sharper iff is now the corpus theorem transported along the bridge, not a second
+proof.</p>
+<h2>Convention D, restated cleanly</h2>
+<p>At <code>z_D</code>, <code>W_lam = s_lam(1, q^2) / [2]_{q^2}^n</code> — the normalised 2-variable principal Schur
+specialisation. Verified against three mutually independent routes through n=8 (hook-content,
+bialternant determinant, SSYT sum over entries in {1,2}); all identical. Consequences that then
+stop being coincidences: the >=3-row vanishing is "s_lam in 2 variables is 0 for l(lam) > 2";
+the normalisation <code>Sum_lam f^lam W_lam = 1</code> is the Schur expansion <code>p_1^n = Sum_lam f^lam s_lam</code> at (1, q^2); and the branching identity is the <strong>Pieri rule</strong> <code>s_mu * e_1 = Sum_{lam = mu + box} s_lam</code>.</p>
+<p>That last point supersedes the "next step" recorded above. Proving branching directly as a
+rational-function identity over addable corners is the hard road; it is Pieri in disguise, and
+at convention D it collapses further to a 2-term identity over &#x3C;=2-row partitions, since the
+third addable corner (2,0) contributes zero.</p>
+<h2>Update — branching at convention D is PROVED (same <a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
+<p><code>OcneanuWeightBranching.lean</code>, sorry-free, axiom-clean, generic <code>[Field R]</code>:</p>
+<pre><code>ocneanuWeight q z_D (twoRow m k)
+  = ocneanuWeight q z_D (twoRow (m+1) k) + ocneanuWeight q z_D (twoRow m (k+1))
+</code></pre>
+<p>plus the diagonal case k = m (where <code>twoRow m (m+1)</code> is not a partition, so only one term
+survives). The third addable corner (2,0) contributes zero by
+<code>ocneanuWeight_conventionD_eq_zero_of_three_rows</code>.</p>
+<p>The Pieri reframing recorded in the previous update was right and it paid: the general-corner
+route was never needed.</p>
+<ul>
+<li><code>schurPrincipal_twoRow</code> — the hook-content product over a two-row diagram TELESCOPES:
+<code>schurPrincipal 2 Q (twoRow m k) = Q^k (1 + Q + ... + Q^{m-k})</code>. Row-1's numerator and
+denominator cancel outright (one <code>prod_range_reflect</code>); the rest collapses to a single ratio.</li>
+<li><code>qBracket_pieri</code> — branching then reduces to <code>[d+1](1+Q) = [d+2] + Q[d]</code>, which is
+<code>s_mu * e_1 = Sum_{lam = mu+box} s_lam</code> in two variables. d=0 needs no case split in the
+ARITHMETIC (empty sum kills the term); only at the diagram level.</li>
+<li><code>markovWeight2_conventionD</code> — a real cross-check, not decoration: it chains the n=3 theorem
+through the bridge and the new general two-row formula to <code>q^2/(q^2+1)^2</code>. Uses both the
+independently-proved n=3 weight and the new telescoping, so an off-by-one in the latter would
+fail there.</li>
+</ul>
+<h3>This is ONE of the two halves, and the other is still open</h3>
+<p>Branching is <strong>consistency of the weight family under restriction</strong> <code>H_{n+1} -> H_n</code>. It is NOT
+the Markov condition <code>tr(x sigma_n) = z tr(x)</code>, and it does not imply it. That remains the open
+item, and it is still the highest-value one on this bean: per <code>OcneanuWeightWenzl</code>, proving it
+would discharge the corpus's only external citation (Wenzl) outright.</p>
+<h3>Scope note</h3>
+<p>Everything here is at convention D and on &#x3C;=2-row diagrams. That is not a limitation of the proof
+technique so much as the whole content of convention D — the >=3-row weights vanish, so &#x3C;=2 rows
+IS the trace. A general-convention branching identity would need the full corner sum and the
+hook-ratio-in-corner-contents identity; not attempted, and not needed for the canonical convention.</p>
+<h2>Update — the Markov condition has a route, and its arithmetic core is proved (<a href="https://github.com/litlfred/qou/pull/5575">PR #5575</a>)</h2>
+<p>Last update I recorded that I had no route to the general-n Markov condition I would defend.
+I have one now, and it changes the shape of what is left.</p>
+<h3>The reduction</h3>
+<p>For x in H_n, decompose V_lam over its removals and set A_mu = P_mu sigma_n P_mu. A_mu commutes
+with H_{n-1}; Hecke branching is multiplicity-free, so the commutant of H_{n-1} in End(V_mu) is
+the Gelfand-Tsetlin algebra and A_mu is DIAGONAL in the seminormal basis, with (T,T) entry the
+Hoefsmit parameter a(c(lam/mu) - c_T(n)). Since H_n = (+)_mu End(V_mu) the diagonal entries x_TT
+range freely, so coefficients match pointwise; and n being T's largest entry, its cell is a
+REMOVABLE corner of mu. Hence</p>
+<pre><code>for every mu |- n and every removable corner r of mu:
+  sum_{s addable corner of mu} w_{mu+s} a(c(s) - c(r)) = z w_mu
+</code></pre>
+<p>— a finite identity in the corner contents of ONE partition. Tested exactly at SYMBOLIC z (not
+just convention D) for every partition of n = 1..6 and every removable corner:
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/schurweyl/ocneanu_markov_corner_reduction.py"><code>computations/schurweyl/ocneanu_markov_corner_reduction.py</code></a>.</p>
+<h3>What is now proved in Lean</h3>
+<p><code>OcneanuWeightMarkovCorner.lean</code>, sorry-free, axiom-clean: <code>markov_corner_row0</code>,
+<code>markov_corner_row1</code>, <code>markov_corner_row1_diag</code>. At convention D the identity is two equations
+with at most two terms each (the third addable corner (2,0) has weight zero), and against
+<code>schurPrincipal_twoRow</code> both collapse to elementary geometric-sum facts —
+[d+2] - 1 = x[d+1] and [d+1] = [d] + x^d.</p>
+<h3>🛑 What is NOT proved, and it is the whole remaining gap</h3>
+<p><strong>The reduction is not formalised.</strong> Steps (i) A_mu diagonal and (ii) the Hoefsmit entry are what
+<code>seminormalRep</code> encodes, but neither is proved in Lean. So the three theorems above do NOT prove
+the Markov condition. They prove its arithmetic core.</p>
+<p><strong>This is still progress worth naming:</strong> the open item has changed from "prove the Markov
+condition" — a statement about an algebra, its trace, and an arbitrary element x — to "prove that
+P_mu sigma_n P_mu is diagonal in the seminormal basis, with the Hoefsmit entry". That is a
+statement about the explicit matrices <code>seminormalRep</code> already defines, and the corpus already has
+<code>seminormalRep_qJM_diag</code> (Ram 4.1) which is the same flavour of result. Different shape, and a
+more tractable-looking one.</p>
+<h3>Next</h3>
+<p>Formalise the reduction: (i) the diagonality of A_mu, (ii) its entry. Then the Markov condition
+follows from the corner identities already proved — and that discharges the corpus's only external
+citation (Wenzl), per <code>OcneanuWeightWenzl</code>.</p>
+<h2>Update — the reduction's STRUCTURAL half is now Lean, and my justification for it was heavier than needed</h2>
+<p><code>SeminormalBlockTrace.lean</code>, sorry-free, axiom-clean:</p>
+<ul>
+<li><code>genMat_eq_zero_of_cellOf_succ_eq</code> — sigma_k's off-diagonal entries cross blocks.</li>
+<li><code>cellOf_eq_of_genMat_ne_zero</code> — earlier generators preserve blocks.</li>
+<li><code>trace_mul_genMat</code> — hence for any block-preserving X,
+tr(X . sigma_k) = sum_T X_TT * seminormalParam q (axialDist T k).</li>
+</ul>
+<p>That third one is exactly the step the corner reduction runs on: it is what turns
+chi^lam(x . sigma_n) into a sum of diagonal entries weighted by Hoefsmit parameters.</p>
+<h3>CORRECTION to the justification recorded in this bean</h3>
+<p>The update above justified the diagonality by <em>"A_mu commutes with H_{n-1}; branching is
+multiplicity-free, so the commutant is the Gelfand-Tsetlin algebra"</em> — Okounkov-Vershik. That is
+<strong>correct but far heavier than necessary</strong>, and it is not what the Lean does.</p>
+<p><code>genMat</code> is defined with exactly two nonzero entries per column: the diagonal, and the swap partner
+<code>swapTableau T k</code>. The swap partner moves <code>k+1</code> into the cell that held <code>k</code>
+(<code>cellOf_swapTableau_succ</code>), and that is a different cell (<code>cellOf_ne</code>). Twelve lines, no
+representation theory. Fact 2 is the same argument against <code>cellOf_swapTableau_of_ne</code>.</p>
+<p>Recording rather than quietly switching: the OV justification is what this bean and
+<code>OcneanuWeightMarkovCorner</code>'s docstring claim, so a reader comparing them should be able to see
+which route the Lean actually takes. Both files now carry the note.</p>
+<h3>What remains — and it is now a different, smaller thing</h3>
+<p><code>trace_mul_genMat</code> is about <strong>one</strong> <code>V_lam</code>. The Markov condition is about the weighted sum over all
+<code>lam |- n+1</code>. What is missing is the <strong>assembly</strong>: the lam-indexed decomposition (<code>heckeWedderburn</code>)
+plus the weights (<code>ocneanuWeight</code>), combined with the corner identities already proved in
+<code>OcneanuWeightMarkovCorner</code>. No new mathematics is identified as missing — the three pieces exist;
+they have not been put together.</p>
+<p>State of the arc:</p>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>closed-form weight, derived + checked vs proved n=3</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>bridge to <code>schurPrincipal</code> at convention D</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>branching (trace-tower consistency)</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>Markov corner identities (the arithmetic core)</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>block structure + trace identity (the structural half of the reduction)</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td><strong>assembly into the Markov condition</strong></td>
+<td><strong>OPEN — the only remaining gap</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Proving that assembly discharges the corpus's only external citation (Wenzl), per
+<code>OcneanuWeightWenzl</code>.</p>
+<h2>Update — block-preservation lifted to the subalgebra, and a gap I had not named</h2>
+<p><code>SeminormalBlockTrace.lean</code> extended, sorry-free, axiom-clean: <code>BlockPreserving</code> (closed under
+zero/one/add/neg/smul/mul), <code>blockSubalgebra</code>, generator membership, hence</p>
+<pre><code>adjoin_earlyGens_le_blockSubalgebra : Algebra.adjoin R (earlyGens q N) &#x3C;= blockSubalgebra N
+trace_mul_genMat_of_adjoin : X in adjoin -> (X * genMat q k).trace
+                               = sum_T X_TT * seminormalParam q (axialDist T k)
+</code></pre>
+<h3>CORRECTION — "only the assembly remains" was one gap short</h3>
+<p>The previous update's table listed the assembly as <strong>the only remaining gap</strong>. That was wrong, and
+the missing item is on the structural side, not the assembly side:</p>
+<p><strong>Identifying <code>Algebra.adjoin R (earlyGens q N)</code> with the image of the Hecke inclusion
+<code>H_{N-1} -> H_N</code> under <code>seminormalRep</code>.</strong> Without it, <code>trace_mul_genMat_of_adjoin</code> applies only to
+matrices already known to lie in that adjoin — there is no route from an actual <code>x in H_{N-1}</code> to
+the hypothesis. I did not notice this until writing the theorem's statement down, which is the
+usual way: the gap was invisible while the result was prose.</p>
+<p>Corrected state of the arc:</p>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>closed-form weight, derived + checked vs proved n=3</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>bridge to <code>schurPrincipal</code> at convention D</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>branching (trace-tower consistency)</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>Markov corner identities (arithmetic core)</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>block structure + trace identity, for one V_lam</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td><code>adjoin(earlyGens)</code> = image of the Hecke inclusion</td>
+<td><strong>OPEN</strong></td>
+</tr>
+<tr>
+<td>assembly: lam-indexed sum with weights</td>
+<td><strong>OPEN</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two gaps, not one. Neither has been shown to need new mathematics; both are work.</p>
+<h2>Update — the inclusion gap is CLOSED; back to one remaining gap</h2>
+<p>The second gap I named one update ago is shut. <code>heckeIncl</code> is an <code>AlgHom</code> and
+<code>adjoin_range_sigma_eq_top</code> says the sigma generate, so the composite's image lands in the block
+subalgebra:</p>
+<pre><code>seminormalRep_heckeIncl_mem_blockSubalgebra :
+  seminormalRep q _ _ (m+1) hN (heckeIncl R q q^-1 m y) in blockSubalgebra (m+2)
+</code></pre>
+<p>and hence for every y in H_m(q),</p>
+<pre><code>trace_heckeIncl_mul_lastGen :
+  tr(rho(iota y) . rho(sigma_{m+1})) = sum_T rho(iota y)_TT * seminormalParam q (axialDist T (m+1))
+</code></pre>
+<p>That is chi^lam(x . sigma_n) = sum_T x_TT a(c(lam/mu) - c_T(n)) for a single V_lam, with the
+hypothesis <strong>discharged for a genuine Hecke element</strong> rather than assumed of a matrix.</p>
+<p>Worth noting for whoever picks this up: everything needed was already in the corpus — <code>heckeIncl</code>,
+<code>heckeIncl_sigma</code>, <code>adjoin_range_sigma_eq_top</code>, <code>seminormalRep_sigma</code>, <code>seminormalGen</code>. It wanted
+wiring, not new mathematics. The gap looked larger than it was.</p>
+<table>
+<thead>
+<tr>
+<th>piece</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>closed-form weight, derived + checked vs proved n=3</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>bridge to <code>schurPrincipal</code> at convention D</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>branching (trace-tower consistency)</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>Markov corner identities (arithmetic core)</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>block structure + trace identity, one V_lam</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td><code>adjoin(earlyGens)</code> contains the Hecke-inclusion image</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>assembly: lam-indexed sum with weights</td>
+<td><strong>OPEN — the only gap</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The assembly needs <code>heckeWedderburn</code> (the lam-indexed decomposition) and <code>ocneanuWeight</code> (the
+weights) combined with <code>OcneanuWeightMarkovCorner</code>'s corner identities. No new mathematics is
+identified as missing there either — but I said that about the inclusion gap too, and it still took
+a session's work, so read "no new mathematics" as a claim about difficulty class, not about effort.</p>
+<h2>Update — the tableau side of the branching compatibility (ingredients only)</h2>
+<p><code>SytInsertMaxTransport.lean</code>, sorry-free, axiom-clean, no ring at all:</p>
+<p>cellOf_insertMax, axialDist_insertMax, swapAdmissible_insertMax_iff,
+swapTableau_insertMax, insertMax_injective</p>
+<p><code>genMat</code>'s entry rules read exactly four things about a tableau — cellOf, axialDist, SwapAdmissible,
+swapTableau — so "the seminormal rep of lam restricted to a corner's block IS the seminormal rep of
+mu" reduces to their compatibility with <code>insertMax</code>. These are those four, plus injectivity.</p>
+<p><strong>Corpus-grep paid.</strong> I was about to build the branching bijection from scratch;
+<code>QOU.Mathlib.SYTBranchingRule</code> already has it — <code>branchInv</code>, surjective AND injective — along with
+<code>insertMax</code>, <code>eraseCorner</code>, <code>IsCornerCell</code>, <code>card_eraseCorner</code>, <code>syt_ext</code>. Only the five transport
+lemmas were genuinely absent. Anyone continuing this should grep <code>QOU/Mathlib/SYT*</code> before writing
+anything about tableaux.</p>
+<p><strong>These are ingredients, not the conclusion.</strong> Still unwritten:</p>
+<ol>
+<li>the block equality <code>genMat_lam q k (insertMax S'') (insertMax S') = genMat_mu q k S'' S'</code> — a
+case analysis over genMat's three branches using the five lemmas;</li>
+<li>the outer reindexing <code>{(lam, corner)} &#x3C;-> {(mu, addable corner)}</code> — <code>branchInv</code> gives the inner
+half (fixing lam), not the exchange of the outer index;</li>
+<li>the lam-sum with weights, where the corner identities of <code>OcneanuWeightMarkovCorner</code> get used.</li>
+</ol>
+<p>So the "assembly" I have been calling one gap is really these three steps. Item 1 looks
+mechanical given the transport lemmas; items 2 and 3 are where the remaining thought is.</p>
+<p>Note on <code>check-sidecars.sh</code>: it labels this file "archimedean construct present, ℝ justified". The
+file contains no ℝ and no ring — the flag comes from <code>≤</code> inside <code>Set.Icc</code>, the same weak-marker
+false positive measured under <a href="../qou-9e7p/"><code>qou-9e7p</code></a>.</p>
+<h2>Update — step 1 done, step 2's first half done</h2>
+<p><code>SeminormalBlockEquality.lean</code>, sorry-free, axiom-clean.</p>
+<p><strong>Step 1</strong> — <code>genMat_insertMax</code>: a generator avoiding the top entry has, on the block of the corner
+<code>c</code>, exactly the matrix it has downstairs on <code>mu \ c</code>. Case analysis over genMat's three branches,
+each discharged by one of the transport lemmas plus injectivity.</p>
+<p>Plus the image characterisation, which turned out nearly free (<code>insertMax_eraseMax</code> repackaged):
+<code>cellOf_insertMax_top</code> and <code>exists_insertMax_of_cellOf_top</code> — the block of <code>c</code> is EXACTLY
+insertMax's image.</p>
+<p><strong>Step 2, first half</strong> — <code>compress_seminormalRep_heckeIncl</code>:</p>
+<pre><code>compress c hc (rho_mu (iota y)) = rho_{mu\c} y     for EVERY y in H_{m+1}(q)
+</code></pre>
+<p>via <code>compress_mul</code> (compression is multiplicative on block-preserving matrices: the sum over SYT mu
+collapses to the block, and the block IS insertMax's image, so it becomes a sum over SYT (mu\c))
+plus an adjoin-induction over <code>adjoin_range_sigma_eq_top</code>.</p>
+<p>The image characterisation is what makes <code>compress_mul</code> work — that is why it was worth landing in
+the same pass.</p>
+<h3>Remaining</h3>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. block equality at a generator</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2a. lift to every Hecke element</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2b. outer reindexing <code>{(lam, corner)} &#x3C;-> {(mu, addable corner)}</code></td>
+<td><strong>OPEN</strong></td>
+</tr>
+<tr>
+<td>3. the lam-sum with weights, consuming the corner identities</td>
+<td><strong>OPEN</strong></td>
+</tr>
+</tbody>
+</table>
+<p>2b is combinatorial bookkeeping over <code>Nat.Partition</code>/<code>YoungDiagram</code> — <code>branchInv</code> gives the inner
+half (lam fixed, corner varying) but not the exchange of the outer index. 3 is where
+<code>ocneanuWeight</code> and <code>OcneanuWeightMarkovCorner</code> finally meet. Neither is written, and I have not
+attempted either, so I am not going to estimate them.</p>
+<h2>Update — step 2b: the missing <code>addCell</code>, and why it was missing</h2>
+<p><code>QOU/Mathlib/YoungDiagramAddCell.lean</code>, sorry-free, axiom-clean, pure combinatorics:</p>
+<pre><code>IsAddableCell, addCell, card_addCell, isCornerCell_addCell,
+isAddableCell_eraseCorner, eraseCorner_addCell, addCell_eraseCorner
+</code></pre>
+<p><strong>Why the corpus did not already have it.</strong> <code>eraseCorner</code> exists; there was no inverse. That is fine
+for <code>branchInv</code>, which fixes <code>lam</code> and varies the corner — it only ever REMOVES. Step 2b needs the
+OUTER exchange, <code>{(lam, removable corner)} &#x3C;-> {(mu, addable corner)}</code>, and the backwards direction
+has to BUILD <code>lam</code> from <code>(mu, s)</code>. Nothing in the corpus could do that.</p>
+<p><strong>Not assembled: the equivalence itself.</strong> The dependent <code>Sigma</code> packaging — the second component's
+type depends on the first — is its own piece of work, and I stopped before it rather than half-do
+it. What is landed is the construction plus both round-trips, which is what that packaging consumes.</p>
+<p>Also worth noting for whoever does the packaging: <code>Finset.sum_nbij'</code> may be the better route than an
+<code>Equiv</code>, since the assembly wants a sum reindexing and the dependent-Sigma <code>Equiv</code> is the painful
+form of the same content.</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. block equality at a generator</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2a. lift to every Hecke element</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2b. <code>addCell</code> + round-trips</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2b. the reindexing equivalence / sum-reindex</td>
+<td><strong>OPEN</strong></td>
+</tr>
+<tr>
+<td>3. the lam-sum with weights</td>
+<td><strong>OPEN</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Update — step 2b is CLOSED</h2>
+<p><code>cornerAddEquiv n : CornerPair n ≃ AddPair n</code>, sorry-free, axiom-clean:
+<code>(lam, removable corner) &#x3C;-> (lam \ c, that corner, now addable)</code>.</p>
+<p><strong>The phrasing is the whole trick, and it cost me an attempt.</strong> The natural spelling is a <code>Sigma</code>
+over the diagram, <code>Sigma L : {mu // |mu| = n+1}, {c // IsCornerCell L.1 c}</code>. Don't. The second
+component's type then depends on the first, so <code>left_inv</code> lands on a <code>HEq</code> between corner-proofs
+over two diagrams that are equal but not syntactically so, and discharging it needs a transport
+whose motive does not typecheck — the card-proof inside the diagram depends on the diagram. I hit
+that, backed out, and rephrased <strong>both sides as subtypes of one product type</strong>. The dependency
+disappears and the round-trips become plain <code>Subtype.ext</code> on a pair. Same content, no HEq.</p>
+<p>Recorded in the file's docstring too, because the <code>Sigma</code> spelling is the one anyone would reach
+for first.</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. block equality at a generator</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2a. lift to every Hecke element</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2b. <code>addCell</code> + round-trips + the exchange equivalence</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>3. the lam-sum with weights</td>
+<td><strong>OPEN — the only gap</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Step 3 is where <code>ocneanuWeight</code> and <code>OcneanuWeightMarkovCorner</code>'s corner identities finally meet.
+It will also want Fintype instances on <code>CornerPair</code>/<code>AddPair</code>, transportable from <code>Nat.Partition</code>
+via <code>partitionShapeEquiv</code>, to turn <code>cornerAddEquiv</code> into a sum reindexing.</p>
+<p>I have said "only one gap left" twice this session and been wrong once. This time the remaining
+item is a single named theorem rather than a category of work, but I have not attempted it.</p>
+<h2>Update — the sum reindexing is landed</h2>
+<p><code>QOU/Mathlib/YoungDiagramCornerReindex.lean</code>, sorry-free, axiom-clean:</p>
+<ul>
+<li><code>fintypeDiagramsOfCard n</code> — diagrams of size <code>n</code>, transported from <code>Nat.Partition n</code>
+via <code>partitionShapeEquiv</code>.</li>
+<li><code>fintypeCornerPair n</code> — via <code>cornerPairEquivSigma</code>, an all-<code>rfl</code> repackaging into the
+Sigma form. The Sigma spelling is painful for the <em>bijection</em> (HEq, see above) but
+harmless for this, because nothing moves.</li>
+<li><code>fintypeAddPair n</code> — transported along <code>cornerAddEquiv</code> itself. This is the part worth
+keeping: nothing ever has to bound the addable cells of a diagram directly; the
+removable side already did that work.</li>
+<li><code>sum_cornerPair_eq_sum_addPair</code> — the exchange under a sum.</li>
+</ul>
+<p>One correction to my own note above: I suggested <code>Finset.sum_nbij'</code> might beat an <code>Equiv</code>
+here. It doesn't — once the phrasing is subtype-of-a-product the <code>Equiv</code> is three <code>rfl</code>s
+and the reindexing is one <code>Fintype.sum_equiv</code>. The <code>Equiv</code> was the painful form only in
+the Sigma spelling.</p>
+<p>Separate file rather than appended to <code>YoungDiagramAddCell</code>: finiteness is the one part
+of this that is not pure ℕ × ℕ combinatorics (it comes off the RSK/Schensted cone, and
+the corner-set <code>Fintype</code> comes from <code>SYTBranchingRule</code>), so <code>AddCell</code> stays importable by
+callers that only want <code>addCell</code> and the round-trips.</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. block equality at a generator</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2a. lift to every Hecke element</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2b. the exchange + its sum reindexing</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>3. the λ-sum with weights</td>
+<td><strong>OPEN — the only gap</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Step 3 is CLOSED — the assembly is formalised</h2>
+<p><code>QOU/SchurWeyl/MarkovAssembly.lean</code>, <code>markov_of_corner_identity</code>, sorry-free and axiom-clean:</p>
+<pre><code>∑_{|λ| = m+2} w_λ · tr(ρ_λ(ι y) · σ_{m+1}) = z · ∑_{|ν| = m+1} w_ν · tr(ρ_ν(y))
+</code></pre>
+<p>for every <code>y ∈ H_{m+1}(q)</code> and <strong>every</strong> weight function <code>w</code>, with the per-corner identity
+as an explicit hypothesis — not an axiom, not a <code>sorry</code>.</p>
+<p><strong>What that is worth, stated precisely.</strong> What is proved is the <em>reduction</em>: the Markov
+condition for the weighted seminormal trace <strong>is</strong> that finite arithmetic identity in the
+corner contents of one partition. Everything representation-theoretic is now discharged in
+Lean — branching, the block structure of the last generator, the Hoefsmit entry, the
+reindexing. <code>OcneanuWeightMarkovCorner</code> proves the hypothesis at convention D for the ≤2-row
+diagrams the trace lives on; the general-<code>n</code> statement is what
+<code>ocneanu_markov_corner_reduction.py</code> tests exactly at symbolic <code>z</code> through <code>n = 6</code>.</p>
+<p><strong>So the standing caveat has moved, and I have narrowed it in the two files that carry it.</strong>
+<code>OcneanuWeightMarkovCorner</code> and <code>SeminormalBlockEquality</code> both said the λ-sum was paper-only;
+both now say what is actually still outside Lean, which is the corner identity at general <code>n</code>.</p>
+<p>Two bricks landed on the way, both in <code>SeminormalCornerTrace</code> / <code>YoungDiagramCornerReindex</code>:</p>
+<ul>
+<li><code>trace_heckeIncl_mul_lastGen_corner</code> — the block trace as a sum over corners, with
+<code>branchEquiv</code> (packaging <code>branchInv</code>'s two bijectivity halves, which <code>SYTBranchingRule</code>
+proved separately because it only needed the cardinality) and <code>axialDist_insertMax_top</code>.</li>
+<li><code>sum_corner_eq_sum_addable</code> — the exchange as a <strong>double</strong>-sum reindexing, which is the form
+the block trace actually needs. The summand is a function of the erased diagram <em>as a
+subtype element carrying its card proof</em>; that is what lets the two sides' card proofs meet
+without transport (both are proofs of a Prop, hence definitionally equal), and the last step
+of that proof is <code>rfl</code>.</li>
+</ul>
+<p>Plus <code>addCellOrSelf</code> (<code>addCell</code> made total, so it can appear in a summand quantified over all
+cells) and <code>isCornerCell_cellOf_card</code>, which is what lets the corner identity apply at
+<code>r = </code> the cell carrying each downstairs tableau's top entry.</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. block equality at a generator</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2a. lift to every Hecke element</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>2b. the exchange + its double-sum reindexing</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>3. the λ-sum with weights</td>
+<td><strong>Lean</strong></td>
+</tr>
+<tr>
+<td>the corner identity at general <code>n</code></td>
+<td><strong>open</strong> — proved at convention D for ≤2 rows; tested exactly through n=6</td>
+</tr>
+</tbody>
+</table>
+<p>Two mechanical notes worth keeping. <code>Equiv.sum_comp</code> times out at <code>whnf</code> on these sums — it
+wants the two <code>Fintype</code> instances definitionally equal and they are noncomputable
+(<code>Set.Finite.fintype</code>); <code>Fintype.sum_equiv</code>, which asks only for a pointwise equality, goes
+through instantly. And a Sigma-valued intermediate function needs a <code>set F : … := … with hF</code>
+binding: written inline it has no inferable type and its projections do not resolve.</p>
+<h2>The general-<code>n</code> corner identity at convention D may be MUCH closer than the PR says</h2>
+<p>Noticed while replying to the two sibling coordination comments. <code>markov_of_corner_identity</code>
+quantifies its hypothesis over <strong>all</strong> <code>ν</code> of size <code>m+1</code>, and I had been reading that as
+"needs the general-<code>n</code> identity". It may not, at convention D, because of the vanishing:</p>
+<ul>
+<li><strong><code>ν</code> with ≥3 rows.</strong> <code>w_ν = 0</code>, so the RHS is <code>z·0 = 0</code>. Adding a cell cannot <em>reduce</em> the
+row count, so every <code>ν+s</code> also has ≥3 rows and every <code>w_{ν+s} = 0</code> — the LHS is <code>0</code> too.
+The hypothesis holds <strong>trivially</strong>, not by any corner arithmetic.</li>
+<li><strong><code>ν</code> with ≤2 rows.</strong> Its addable cells are <code>(0,m)</code>, <code>(1,k)</code> and <code>(2,0)</code>; the third makes a
+3-row diagram, weight <code>0</code>. So the sum has exactly the <strong>two</strong> surviving terms that
+<code>markov_corner_row0</code> / <code>markov_corner_row1</code> / <code>markov_corner_row1_diag</code> already prove.</li>
+</ul>
+<p>If that holds up, <code>ocneanuWeight</code> at convention D satisfies the Markov property <strong>at general
+<code>n</code>, unconditionally</strong> — which is the open item the PR headline names, and the last external
+citation the whole tranche was aimed at.</p>
+<p><strong>Not attempted, and I am not claiming it.</strong> Two things have to be built and either could be
+harder than the sketch: a classification putting every <code>ν</code> in one of the two buckets, and an
+enumeration of the addable cells of <code>twoRow m k</code> as the subtype the hypothesis sums over
+(with <code>(2,0)</code> shown to contribute zero). The second is the fiddly one. Also worth checking
+before starting: whether <code>markov_corner_row1</code>'s statement without <code>0 &#x3C; k</code> lines up with the
+<code>k = 0</code> (single-row <code>ν</code>) case, where row 1 has no removable corner — the file's own docstring
+flags that the identity there "corresponds to no corner and carries no Markov content", which
+is about the <em>removable</em> side but is the kind of edge the enumeration will hit.</p>
+<p>This supersedes my previous "next step" note, which said to attack the corner identity at
+general <code>n</code> directly from <code>schurPrincipal</code>'s hook-content form. That is the right move for
+<strong>arbitrary</strong> <code>z</code>; at convention D specifically, the vanishing may do the work.</p>
+<h2>The convention-D shortcut WORKED — the Markov condition is unconditional at every <code>n</code></h2>
+<p><code>QOU/SchurWeyl/MarkovConventionD.lean</code>, <code>SeminormalRep.markov_conventionD</code>, sorry-free,
+axioms <code>[propext, Classical.choice, Quot.sound]</code>:</p>
+<pre><code>∑_{|λ|=m+2} W_λ · tr(ρ_λ(ι y) · σ_{m+1}) = z_D · ∑_{|ν|=m+1} W_ν · tr(ρ_ν(y))
+</code></pre>
+<p>for every <code>y ∈ H_{m+1}(q)</code>, <code>W = ocneanuWeight q z_D</code>, <code>z_D = q³/(q²+1)</code>. The per-corner
+identity that <code>MarkovAssembly</code> took as a hypothesis is <strong>discharged</strong>, for every diagram and
+every removable corner, with no general-<code>n</code> arithmetic — exactly as the sketch predicted:</p>
+<ul>
+<li><strong>≥3 rows</strong>: both sides zero, no corner arithmetic at all.</li>
+<li><strong>≤2 rows</strong>: the diagram <em>is</em> a <code>twoRow</code>; of its ≤3 addable cells, <code>(2,0)</code> makes three rows
+and drops out; what survives is the two-term statement already proved.</li>
+</ul>
+<p>The two pieces the sketch said had to be built are <code>TwoRowCorners.lean</code> (addable/removable
+characterisations, the addable-cell sum as ≤3 explicit terms, and the <code>addCell</code> identities) and
+<code>eq_twoRow_of_rowLen_two_eq_zero</code>. The <code>k = 0</code> edge I flagged did not bite: <code>markov_corner_row0</code>
+covers it as <code>k &#x3C; m</code>, and the <code>k = m</code> diagonal is <code>markov_corner_row1_diag</code>.</p>
+<p><strong>What this closes, stated exactly.</strong> Wenzl's theorem — this tranche's one external input — says
+these <em>are</em> the Ocneanu/Markov weights, which is <strong>two</strong> legs: the Markov property and the
+normalisation <code>tr(1) = 1</code>.</p>
+<ul>
+<li><strong>Markov property: proved</strong> at convention D, every <code>n</code>.</li>
+<li><strong>Normalisation: NOT proved</strong> at general <code>n</code>. Lean has <code>∑_λ f^λ W_λ = 1</code> at <code>n = 3</code> and
+<code>n = 4</code> only; it is verified numerically through <code>n = 9</code>, which is not a proof.</li>
+<li><strong>Arbitrary <code>z</code></strong>: the per-corner identity remains open;
+<code>ocneanu_markov_corner_reduction.py</code> tests it symbolically through <code>n = 6</code>.</li>
+</ul>
+<p>So do <strong>not</strong> write "Wenzl's theorem is discharged". Write "the Markov-property leg is discharged
+at convention D; the normalisation leg at general <code>n</code> is open." That second leg is the next item,
+and it is a different shape — an identity in <code>f^λ</code> and the weights, not a corner recursion.</p>
+<h2>The normalisation leg is closed too — both defining properties now hold at every <code>n</code></h2>
+<p><code>QOU/SchurWeyl/MarkovNormalisation.lean</code>, <code>sum_dim_weight_eq_one</code>, sorry-free, axiom-clean:</p>
+<pre><code>∑_{|λ| = n} f^λ · W_λ = 1   for every n,  W = ocneanuWeight q z_D
+</code></pre>
+<p>which is <code>tr(1) = 1</code>, since <code>tr(1) = ∑_λ W_λ · dim V_λ</code> and <code>dim V_λ = f^λ</code>.</p>
+<p><strong>I said in the last note that this was "a different shape — an identity in <code>f^λ</code> and the weights,
+not a corner recursion". That was wrong, and being wrong about it is why it landed quickly:</strong> it
+is the <em>same</em> exchange, run without the Hoefsmit factor. <code>ocneanuWeight_addable_sum</code> gives
+<code>∑_{s addable} W_{ν+s} = W_ν</code> for every diagram (same ≥3-rows / <code>twoRow</code> split, <code>(2,0)</code> dropping
+out), <code>numStandardYoungTableaux_branching</code> expands <code>f^λ</code>, and <code>sum_corner_eq_sum_addable</code> closes
+it — so the sum is <em>constant in <code>n</code></em> and equals its value at <code>n = 0</code>. The base case is <code>⊥</code> with
+<code>f = 1</code> (<code>numStandardYoungTableaux_bot</code>, <strong>already in the corpus</strong>) and <code>W = 1</code>.</p>
+<p>Complement, not replacement: <code>OcneanuWeightMarkov3</code>'s normalisation lemmas do the same identity at
+<code>n = 3, 4</code> for <strong>arbitrary</strong> <code>z</code>. Neither subsumes the other.</p>
+<h3>Status of the external input</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markov property <code>tr(x·σ_n) = z·tr(x)</code></td>
+<td><strong>Lean</strong>, convention D, every <code>n</code></td>
+</tr>
+<tr>
+<td>Normalisation <code>tr(1) = 1</code></td>
+<td><strong>Lean</strong>, convention D, every <code>n</code></td>
+</tr>
+<tr>
+<td>Uniqueness — that a Markov trace with a given <code>z</code> is <em>the</em> one</td>
+<td><strong>not proved</strong></td>
+</tr>
+<tr>
+<td>Both properties at <strong>arbitrary</strong> <code>z</code></td>
+<td><strong>not proved</strong>; symbolic tests to <code>n = 6</code></td>
+</tr>
+</tbody>
+</table>
+<p>So Wenzl's theorem is no longer an input <em>for the two properties the downstream mass channel
+actually uses</em>. It is still an input for the word "<strong>the</strong>". Do not compress this to "Wenzl
+discharged" — the uniqueness step is a real statement and nobody has written it here.</p>
+<p>The natural next item is that uniqueness: a Markov trace is determined on <code>H_n</code> by the two
+properties plus cyclicity, by induction on reduced words. <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>'s coset recursion
+(<code>pyhecke.tl.markov_trace_basis</code>, <code>w = u·d</code> with <code>d</code> minimal in <code>S_{n-1}w</code>) is exactly that
+induction done computationally, and is the obvious thing to formalise against.</p>
+<h2>Scoping the uniqueness leg — two findings, one of them a trap</h2>
+<p>Corpus-grepped before starting, and the picture is better than I assumed in the last note.</p>
+<p><strong>1. The spanning family already exists.</strong> <code>HeckeCoset.span_cosetFam_eq_top (m) : Submodule.span K (Set.range (cosetFam m)) = ⊤</code>, with <code>cosetFam (m+1) (b, j) = ι(cosetFam m b) · descProd m j</code> and
+<code>descProd m j = σ_m σ_{m-1} ⋯ σ_{m-j+1}</code>. That is exactly the induction skeleton uniqueness needs:</p>
+<ul>
+<li><code>j = 0</code> — <code>T_{m+1}(ι x) = T_m x</code> by consistency.</li>
+<li><code>j ≥ 1</code> — <code>descProd m j</code> has the top generator <code>σ_m</code> on the left and the rest inside <code>ι(H_m)</code>,
+so cyclicity moves the tail across and the Markov property collapses it to <code>z · T_m(…)</code>.</li>
+</ul>
+<p>Then extend off the family by <code>Submodule.span_induction</code>. So the hard structural half — the coset
+decomposition — is <strong>not</strong> work I would have to do; <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>'s <code>w = u·d</code> coset recursion is the same
+induction done computationally, and is the obvious cross-check.</p>
+<p><strong>2. <code>MarkovTraceTower</code> is NOT the axiomatisation its name suggests — do not build on it.</strong>
+<code>QOU/Braiding/HnMarkovTrace.lean:45</code> declares <code>class MarkovTraceTower (q : ℝ)</code> carrying <strong>only</strong>
+<code>z</code>, <code>z_pos</code>, and <code>trM_sigma1_sq : ℕ → ℝ</code> with a stabilisation property. It is a statement about
+the trace of the <strong>single element <code>σ₁²</code></strong>, not a trace functional on <code>H_n</code> at all. A uniqueness
+theorem needs a real structure — a family of linear maps with cyclicity, normalisation, Markov and
+consistency — which does not exist in the corpus yet. I nearly targeted <code>MarkovTraceTower</code> on the
+strength of the name.</p>
+<p><strong>Estimate, stated as an estimate:</strong> the structure plus the induction plus the <code>descProd</code>
+manipulation. Not a five-line bridge, but not the multi-session job I implied either, given (1).
+Where it should live is a real question — this PR is already 26 files, so a follow-up branch may
+serve the reviewer better than the combine-into-one-branch default.</p>
+<h2>Uniqueness is proved — but read what it does and does not give</h2>
+<p><code>QOU/SchurWeyl/MarkovTraceUnique.lean</code>, <code>markovTrace_unique</code>, sorry-free, <strong>generic
+<code>[CommRing K]</code></strong> (no ordering, nothing archimedean):</p>
+<blockquote>
+<p>any two Markov traces on the Hecke tower with the same <code>z</code> agree, on every <code>H_n(q)</code>.</p>
+</blockquote>
+<p>The scoping note two entries up was right: <code>HeckeCoset.span_cosetFam_eq_top</code> does the structural
+work, and the proof is one induction over that family. <code>descProd_eq_last_mul_incl</code> is the only new
+ingredient — <code>r_j = σ_m · ι(t)</code> for <code>1 ≤ j ≤ m+1</code> — after which cyclicity moves the tail and the
+Markov property collapses the rest.</p>
+<p><strong>The <code>j ≤ m+1</code> bound is load-bearing.</strong> The factorisation is <em>false</em> past it: <code>descProd 0 2 = σ₀·σ₀</code>, and <code>σ₀ ∉ ι(H_0) = K·1</code>. <code>cosetIndex</code> only ever supplies <code>j : Fin (m+2)</code>, so the family
+stays in range — but a future generalisation that drops the bound will break here, not obviously.</p>
+<p><strong>It does NOT identify the Ocneanu weight with anything yet, and I want that recorded before
+someone reads the theorem name.</strong> It is a statement <em>about</em> <code>MarkovTraceFamily</code>, and <strong>no instance
+is built</strong>. The identification needs the weighted seminormal trace packaged as one, which needs two
+properties not yet proved for it:</p>
+<ul>
+<li><strong>cyclicity</strong> <code>tr(xy) = tr(yx)</code> — blockwise from <code>Matrix.trace_mul_comm</code>; <code>seminormalRep</code> is an
+<code>AlgHom</code>, so this should be short.</li>
+<li><strong>consistency</strong> <code>tr_{n+1}(ι x) = tr_n x</code> — the corner decomposition <em>without</em> the <code>σ</code> factor.
+Needs a small new lemma ("trace of a block-preserving matrix = sum of the compressed block
+traces"), then <code>compress_seminormalRep_heckeIncl</code> and <code>ocneanuWeight_addable_sum</code> close it.</li>
+</ul>
+<p>Index conventions will need care there: this file's <code>tr (n+1)</code> is on <code>Hecke K q qi (n+1) = H_{n+2}(q)</code>, while <code>markov_conventionD</code> is indexed by diagram size.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markov property</td>
+<td><strong>Lean</strong>, convention D, every <code>n</code></td>
+</tr>
+<tr>
+<td>Normalisation</td>
+<td><strong>Lean</strong>, convention D, every <code>n</code></td>
+</tr>
+<tr>
+<td>Uniqueness (abstract)</td>
+<td><strong>Lean</strong>, generic <code>CommRing</code></td>
+</tr>
+<tr>
+<td>The seminormal trace <strong>as</strong> a <code>MarkovTraceFamily</code></td>
+<td><strong>open</strong> — cyclicity + consistency + packaging</td>
+</tr>
+<tr>
+<td>Either property at arbitrary <code>z</code></td>
+<td><strong>open</strong>; symbolic tests to <code>n = 6</code></td>
+</tr>
+</tbody>
+</table>
+<h2>CLOSED — the Ocneanu weight <em>is</em> the Markov trace, and Wenzl is no longer an input at convention D</h2>
+<p><code>QOU/SchurWeyl/MarkovTraceInstance.lean</code>, sorry-free, axiom-clean:</p>
+<pre><code>ocneanuMarkovTrace  : MarkovTraceFamily ℝ q q⁻¹ (q³/(q²+1))
+eq_wtrace_of_markov : ∀ T : MarkovTraceFamily ℝ q q⁻¹ (q³/(q²+1)), ∀ n x,
+                        T.tr n x = wtrace … n x
+</code></pre>
+<p>Every Markov trace on the Hecke tower with parameter <code>z_D</code> <strong>is</strong> the Ocneanu-weighted seminormal
+trace. That is exactly what <code>QBeta/WenzlWeightVanishing.lean</code> calls <em>"the external input, and the
+only one"</em>.</p>
+<p><strong>Building the instance also retires my own caveat from two entries up.</strong> I flagged uniqueness as
+possibly vacuous — a theorem about a structure nobody had inhabited. It is inhabited now, so the
+uniqueness statement has content and the identification follows from it.</p>
+<p>The two fields that were missing:</p>
+<ul>
+<li><strong>cyclicity</strong> — <code>seminormalRep</code> is an <code>AlgHom</code>, so <code>Matrix.trace_mul_comm</code> blockwise. Short, as
+predicted.</li>
+<li><strong>consistency</strong> — the corner decomposition again, minus the <code>σ</code> factor. <code>trace_eq_sum_compress</code>
+needs <strong>no</strong> block-preserving hypothesis, which I had assumed it would: the trace is a sum over
+<code>SYT μ</code> and <code>branchEquiv</code> is a bijection onto it, so the split is unconditional.</li>
+</ul>
+<h3>Final status</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markov property</td>
+<td><strong>Lean</strong>, convention D, every <code>n</code></td>
+</tr>
+<tr>
+<td>Normalisation</td>
+<td><strong>Lean</strong>, convention D, every <code>n</code></td>
+</tr>
+<tr>
+<td>Uniqueness</td>
+<td><strong>Lean</strong>, generic <code>[CommRing K]</code></td>
+</tr>
+<tr>
+<td>The instance, and the identification</td>
+<td><strong>Lean</strong>, convention D</td>
+</tr>
+<tr>
+<td>Either property at <strong>arbitrary <code>z</code></strong></td>
+<td><strong>open</strong> — symbolic tests to <code>n = 6</code></td>
+</tr>
+<tr>
+<td>Root-of-unity regime</td>
+<td><strong>out of scope by construction</strong> — <code>H_n(q)</code> is not semisimple there and partitions stop indexing the irreducibles; needs a different statement, not a better proof (cf. <a href="../qou-4lft/"><code>qou-4lft</code></a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Do not quote this as "Wenzl's theorem is proved".</strong> It is proved <em>at convention D</em>, under
+<code>q ≠ 0</code>, <code>q² ≠ 1</code>, <code>q² + 1 ≠ 0</code>, and <code>q²</code> not a root of unity. Convention D is canonical per the
+2026-08-15 owner ruling, so that is the case the corpus needs — but the qualifier is real.</p>
+<p>Follow-on work, none of it blocking: arbitrary <code>z</code> (the per-corner identity is the whole gap);
+instantiating <code>HeckeWedderburnData</code> with <code>ocneanuWeight</code> (sibling <code>sw8</code> is on the structure side);
+and re-reading the downstream two-row-cap audit now that the identification is not a citation.</p>
+<h2>Follow-up: the identification does NOT discharge <code>IsOcneanuWeightSystem</code>, and that is proved</h2>
+<p>I went to cash the result downstream — remove the <code>[IsOcneanuWeightSystem …]</code> hypothesis that
+<code>QBeta/WenzlWeightVanishing.lean</code> puts on every statement about the <em>actual</em> weight — and it does
+not work. <code>QOU/SchurWeyl/OcneanuWeightSystemScope.lean</code>, <code>not_isOcneanuWeightSystem</code>, sorry-free.</p>
+<p><strong>The shape does not match.</strong> The class asks for a <strong>single</strong> normaliser, <code>Z</code> quantified <em>outside</em>
+the <code>∀ μ</code>:</p>
+<pre><code>weight_eq_schurPrincipal : ∃ Z, Z ≠ 0 ∧ ∀ μ, y μ = schurPrincipal r Q μ / Z
+</code></pre>
+<p>The true relation carries one that depends on the <strong>size</strong>: <code>… / (q²+1)^{|μ|}</code>. Evaluating at <code>⊥</code>
+(<code>|μ| = 0</code>, weight <code>1</code>) forces <code>Z = 1</code>; at a single cell (<code>|μ| = 1</code>, weight nonzero) forces
+<code>q²+1 = 1</code>, hence <code>q = 0</code>.</p>
+<p>This is the AGENTS.md §"Grep the claim SHAPE" failure mode caught before it cost anything — a
+topic-grep would have said "the class carries Wenzl's theorem, my work proves Wenzl's theorem,
+therefore discharge"; the <em>arity</em> of <code>Z</code> says otherwise.</p>
+<p><strong>Scope, stated as scope-(b) with its invariant named.</strong> It rests on the bridge plus
+<code>ocneanuWeight_bot</code> and the one-cell non-vanishing, not on a failed search. Two things it does not
+say:</p>
+<ul>
+<li><strong>Not "the class is wrong."</strong> For an <em>unnormalised</em> <code>y</code> a single <code>Z</code> is exactly right — take
+<code>Z = 1</code>, <code>y = schurPrincipal r Q</code>. The class is inhabitable; it is not inhabited by a
+per-size-normalised family.</li>
+<li><strong>Not "the corpus is inconsistent."</strong> It is a gap between the class's <em>prose</em> (the header
+describes the weights as "normalised so that <code>Σ_λ f^λ y_λ = 1</code>") and its <em>fields</em> (no
+normalisation, and a <code>Z</code> that cannot vary with <code>|μ|</code>). Per-size normalisation is <em>proved</em> for
+<code>ocneanuWeight</code>, so the two cannot both hold of one family.</li>
+</ul>
+<p>Resolution — index <code>Z</code> by the size, or drop the normalisation from the prose — is an authoring
+decision for whoever owns that class. <strong>Deliberately not made here</strong>, and not something I should
+decide unilaterally in someone else's file.</p>
+<p>Also confirmed while checking: the factor-of-<code>q</code> between <code>z_D</code> and Wenzl's <code>z_W</code> is <strong>not</strong> a
+discrepancy. <code>wenzlLevel_conventionD</code> already records <code>z_W = q·z_D</code> at <code>Q = q²</code>, which matches
+<code>Q²/(1+Q) = q⁴/(1+q²)</code> exactly. I checked this before touching anything, because a bare
+<code>z_W ≠ z_D</code> would have undermined the whole tranche.</p>
+<h2>Scoping the arbitrary-<code>z</code> corner identity — read this before starting it</h2>
+<p>Read straight off <code>ocneanuWeight</code>'s definition, so it is checkable rather than recalled:</p>
+<pre><code>ocneanuWeight q z μ = ∏_{x∈μ} [q^{2i}(q²−1−qz) + q^{2j+1}z]  /  ∏_{x∈μ} [q^{2h(x)} − 1]
+</code></pre>
+<p><strong>The numerator is the easy half and stays easy at arbitrary <code>z</code>.</strong> Each factor depends only on
+that cell's <code>(i, j)</code> — <em>not</em> on the diagram — so adding a cell <code>s</code> multiplies the numerator by
+exactly one new factor <code>N(s) = q^{2s₁}(q²−1−qz) + q^{2s₂+1}z</code>.</p>
+<p><strong>The denominator is the whole problem.</strong> Hook lengths are diagram-dependent: adding <code>s</code> increments
+<code>h(x)</code> by one for every <code>x</code> in <code>s</code>'s arm (same row, to the left) and every <code>x</code> in its leg (same
+column, above), and introduces <code>h(s) = 1</code>. So</p>
+<pre><code>w_{ν+s} / w_ν  =  N(s) / [ (q²−1) · ∏_{x ∈ arm(s) ∪ leg(s)} (q^{2(h(x)+1)}−1)/(q^{2h(x)}−1) ]
+</code></pre>
+<p>and the corner identity becomes a statement about that arm-and-leg product summed over addable <code>s</code>.</p>
+<p><strong>Why convention D was cheap and this is not.</strong> At <code>z_D</code> the ≥3-row weights vanish, so only
+<code>twoRow</code> survives, and there the hook-content product <strong>telescopes completely</strong>
+(<code>schurPrincipal_twoRow</code>: <code>Q^k(1+Q+⋯+Q^{m−k})</code>). At arbitrary <code>z</code> nothing vanishes, every partition
+is in play, and the arm/leg product is the general hook-ratio identity with no telescoping shortcut.</p>
+<p><strong>Estimate: this is the largest remaining piece, and larger than everything in this tranche
+combined.</strong> It wants its own bean and its own branch, and the first brick is almost certainly a
+Lean lemma for how <code>hookLength</code> changes under <code>addCell</code> — which does not exist in the corpus (I
+added <code>hook_twoRow_row0</code>/<code>row1</code> for the two-row case only). Nothing downstream is blocked on it:
+convention D is canonical per the 2026-08-15 ruling.</p>
+<h2>2026-11-20T21:28:46Z — arbitrary z is CLOSED, every n (<a href="https://github.com/litlfred/qou/pull/8689">PR #8689</a>)</h2>
+<p>QOU/SchurWeyl/OcneanuMarkovTraceEveryZ.lean: SeminormalRep.ocneanuMarkovTraceEveryZ gives a
+MarkovTraceFamily at every z (field K, q and q² not roots of unity), and
+ocneanuMarkovTraceColimit the OcneanuTrace.MarkovTrace on H_∞(q). Route: interpolation in z,
+not a hook identity — ocneanuWeight is polynomial in z, equals wenzlWeight r (q²) at
+z_r (ocneanuWeight_wenzlZ), the z_r are infinitely many, and normalisation / branching / the
+rep-level Markov condition are each linear in the weight with z-free coefficients. The standing
+"do not finish arbitrary z" note was about the Wenzl route; it does not apply to this one.
+Axioms: propext, Classical.choice, Quot.sound.</p>
+<h2>2026-11-21T04:10:22Z — faithfulness settled (<a href="https://github.com/litlfred/qou/pull/8709">PR #8709</a>)</h2>
+<p>OcneanuTraceFaithful.lean: the weighted seminormal trace on H_{n+1}(q) is faithful iff every
+weight of size n+1 is nonzero (any weight, any characteristic, via heckeProductF); the Ocneanu
+weight vanishes only through its numerator; so the every-z trace is faithful for all z outside a
+finite set per level (Jones' genericity). Convention D lies in that set from n+1 = 3 on.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

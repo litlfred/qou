@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qcz12",
+  "dcterms:title": "qcz12 (INFRA): [2]_q-adic valuation on Z[q^pm1] + basic properties",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-24T21:52:00Z",
+  "dcterms:modified": "2026-07-24T21:04:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qcz10/",
+    "dcterms:identifier": "qcz10",
+    "dcterms:title": "HEAVY ROUTE: concrete Z[q^pm1] model + [2]_q-adic valuation (convergence attack)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz12--valuation-infra-laurent.md"
+  },
+  "dcterms:description": "Define v_[2](P) = max{k : (T 1 + 1)^k divides P} on LaurentPolynomial Z. Route:\nLaurent ~= Polynomial after clearing a q-power; (q+1) is prime in Z[q] so use\nPolynomial.rootMultiplicity at q=-1 (v_[2](P) = multiplicity of (X+1) in the\ncleared numerator = rootMultiplicity (-1)). Prove:\n- v(P * (T 1 + 1)) = v(P) + 1  (even branch RAISES valuation by 1 under /[2]).\n- v of the odd-branch output.\nGenuine reusable infra even if the descent (qcz13) walls. Preflight:\nlean_leansearch 'rootMultiplicity', 'Polynomial.multiplicity (X - a)'. Heavy —\nLaurentPolynomial<->Polynomial bridge is fiddly; timebox.\n\nDONE (infra): qTwoValuation (rootMultiplicity at q=-1) + qTwoValuation_mul_qplus_one (v(P*(q+1))=v(P)+1, i.e. even branch lowers v by 1). Sorry-free. Confirms the wall: even step -1, odd step uncontrolled — no monotone measure follows (qcz13 wall stands)."
+}

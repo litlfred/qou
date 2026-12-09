@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8kh4",
+  "dcterms:title": "Corpus wiring: content-block triple for the proved (star) identity",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T01:20:36Z",
+  "dcterms:modified": "2026-07-26T01:34:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8kh4--corpus-wiring-content-block-triple-for-the-proved.md"
+  },
+  "dcterms:description": ""
+}

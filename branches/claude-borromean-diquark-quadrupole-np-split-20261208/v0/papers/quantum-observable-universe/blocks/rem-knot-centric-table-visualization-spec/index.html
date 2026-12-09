@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:knot-centric-table-visualization-spec</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-knot-centric-table-visualization-spec",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:knot-centric-table-visualization-spec",
+  "kind": "remark",
+  "title": "Interactive visualization specification for the knot-centric periodic table",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
+    "papers/quantum-observable-universe/blocks/rem-knot-atom-diagrams"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-shell-transition-knot",
+  "tags": [
+    "periodic-table",
+    "knot-centric",
+    "visualization",
+    "simulator",
+    "appendix"
+  ],
+  "text": "knot-centric-table-visualization-spec.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-knot-centric-table-visualization-spec/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:knot-centric-table-visualization-spec</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-knot-centric-table-visualization-spec</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:knot-centric-table-visualization-spec">en/quantum-observable-universe/#rem:knot-centric-table-visualization-spec</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Interactive visualization specification for the knot-centric periodic table.</strong> Where the static appendix table freezes the periodic structure at
+the observed <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> value, an interactive rendering lets a reader
+watch the row and shell structure deform continuously as <code class="language-math math-inline">q</code> slides
+from <code class="language-math math-inline">1</code> to <code class="language-math math-inline">q_0</code>: the equal-width rows and absent magic
+shells at <code class="language-math math-inline">q = 1</code> reorganize into the observed table with its
+magic-receptive shells.</p>
+<p><strong>Visualization specification (for implementation).</strong></p>
+<p>The visualization should be an interactive HTML page
+(<code>simulators/knot_periodic_table.html</code>).  Its feature
+groups fall into three physical layers the static table cannot expose
+side by side — the nuclear Borromean composition of each element, the
+shell structure of its electrons (the level words <code class="language-math math-inline">e_n</code>), and the way both respond to
+the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code> — so the specification below unfolds from
+layout and tiles through the nuclear and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> panels to the <code class="language-math math-inline">q</code>
+control that ties them together:</p>
+<ol>
+<li>
+<p><strong>Layout</strong>: 7 rows (one per stability-pair interval),
+vertically aligned on a shared grid.  Columns follow
+Mayer--Jensen <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> sub-shell filling order, with gaps
+between sub-shells.</p>
+</li>
+<li>
+<p><strong>Element tiles</strong>: clickable tiles showing the element
+symbol, <code class="language-math math-inline">Z</code>, <code class="language-math math-inline">N</code>, <code class="language-math math-inline">k_\alpha</code>, and a small SVG of the
+nuclear Borromean structure.</p>
+</li>
+<li>
+<p><strong>Nuclear side panel</strong>: when an element is selected, show
+the full <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-borromean-baryon">Borromean baryon</a> composition:</p>
+<ul>
+<li>Number of <code class="language-math math-inline">\alpha</code> clusters (<code class="language-math math-inline">k_\alpha</code>)</li>
+<li>Which HO level the last nucleon occupies</li>
+<li>Whether it's in a magic-receptive shell</li>
+<li>Stability pair membership (<code class="language-math math-inline">\diamond</code>, <code class="language-math math-inline">\star</code>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Electron side panel</strong>: show the electron level word:</p>
+<ul>
+<li>Current shell <code class="language-math math-inline">n</code> and sub-shell <code class="language-math math-inline">\ell</code></li>
+<li>The level word <code class="language-math math-inline">e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n</code> and its
+writhe <code class="language-math math-inline">n + 2</code></li>
+<li>Visual: the closure of <code class="language-math math-inline">e_n</code>, starting from the Hopf link at <code class="language-math math-inline">n = 1</code>,
+linked to a Borromean anchor</li>
+</ul>
+</li>
+<li>
+<p><strong>Controls</strong>:</p>
+<ul>
+<li>Toggle between standard and knot-centric layouts</li>
+<li>Filter by stability pair, magic-receptive status, <code class="language-math math-inline">k_\alpha</code></li>
+<li><code class="language-math math-inline">q</code> slider to show how the table changes with aether
+parameter (at <code class="language-math math-inline">q = 1</code>: all rows equal width,
+no magic shells; at <code class="language-math math-inline">q = q_0</code>: observed table)</li>
+</ul>
+</li>
+<li>
+<p><strong>Knot notation</strong>: use the visual conventions from
+<a href="../../../../../en/quantum-observable-universe/#rem:knot-atom-diagrams">knot atom diagrams</a>:</p>
+<ul>
+<li>Solid glyph = forward-time particle</li>
+<li>Outlined glyph = backward-time (antiparticle)</li>
+<li>Circle = unknot (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">neutrino</a>)</li>
+<li>Interlocked circles = Hopf link</li>
+<li>Borromean symbol = 3 interlocked rings (quark composite)</li>
+</ul>
+</li>
+<li>
+<p><strong>Data source</strong>: read from the knot-periodic table
+(<a href="../../../../../en/quantum-observable-universe/#prose:knot-periodic-table">knot-periodic table</a>) for
+<code class="language-math math-inline">Z</code>, <code class="language-math math-inline">N</code>, <code class="language-math math-inline">N_{\mathrm{pred}}</code>, <code class="language-math math-inline">\Delta N</code>, <code class="language-math math-inline">k_\alpha</code>,
+masses, and <code class="language-math math-inline">B/A</code>.</p>
+</li>
+<li>
+<p><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-transfer-matrix-operator">Transfer matrix</a> overlay</strong>: optional display mode showing
+the number of transfer matrix steps <code class="language-math math-inline">\binom{A}{2}</code> and
+Skein polynomial degree bound <code class="language-math math-inline">A^2 - 1</code> for each element,
+color-coded by computational complexity.</p>
+</li>
+<li>
+<p><strong>Shell eigenvalue display</strong>: optional overlay showing
+<code class="language-math math-inline">\lambda_+^n</code> at the element's outermost electron shell,
+with the Chebyshev recurrence index and binding energy
+<code class="language-math math-inline">\mathfrak{E}_{\mathrm{bind}} \propto \lambda_+^{-n}</code>.</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-periodic-table/knot-centric-table-visualization-spec.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-periodic-table/knot-centric-table-visualization-spec.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:knot-centric-table-visualization-spec</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Interactive visualization specification for the knot-centric periodic table</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues</li><li>papers/quantum-observable-universe/blocks/rem-knot-atom-diagrams</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-shell-transition-knot</dd>
+<dt>tags</dt><dd><ul><li>periodic-table</li><li>knot-centric</li><li>visualization</li><li>simulator</li><li>appendix</li></ul></dd>
+<dt>text</dt><dd>knot-centric-table-visualization-spec.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

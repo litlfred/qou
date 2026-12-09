@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cy3j",
+  "dcterms:title": "Phase 3: Write §2-§4 (flavor reps, meson octet, baryon decuplet)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:29:46Z",
+  "dcterms:modified": "2026-08-04T18:01:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vwu9/",
+    "dcterms:identifier": "qou-vwu9",
+    "dcterms:title": "Eightfold Way 3-Chapter Architecture"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cy3j--phase-3-write-2-4-flavor-reps-meson-octet-baryon-d.md"
+  },
+  "dcterms:description": ""
+}

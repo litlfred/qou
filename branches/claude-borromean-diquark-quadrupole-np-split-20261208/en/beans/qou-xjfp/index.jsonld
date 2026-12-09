@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xjfp",
+  "dcterms:title": "Triage batch: non-arXiv orphans (103)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T15:38:27Z",
+  "dcterms:modified": "2026-11-28T23:31:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xjfp--triage-batch-non-arxiv-orphans-103.md"
+  },
+  "dcterms:description": "## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10235 (all 247 non-arXiv `library/` holdings audited/linked + 20 works registered) (`755b6242ee5eb9938c65eeda6998c606d11f98e7`)."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4wjm",
+  "dcterms:title": "Conjecture carrier: conj:gauge-hecke-realization (no instance of GaugeHeckeRealization)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:37:09Z",
+  "dcterms:modified": "2026-12-07T23:37:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4wjm--conjecture-carrier-conjgauge-hecke-realization-no.md"
+  },
+  "dcterms:description": "Tracks conj:gauge-hecke-realization (folio/quantum-observable-universe/appendix-standard-model/gauge-hecke-realization.ts). Open work: provide an instance of the Lean class GaugeHeckeRealization for the knot-state groupoid into H_n(q), or restate. Opened by the result-completeness drain (qou-s3bd), 2026-12-07."
+}

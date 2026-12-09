@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5b23",
+  "dcterms:title": "Probe the productive route: compute the omega-expansion of the q-deformed volume triple (Vol~ 4_1, 5_2, B_3) in eps and test for a negative-grade annihilator -- ord(P(V~))<0 iff P(V)=0, so the grade DOES separate at the lifted level (unlike standard reals, see 2026-08-09 prune audit)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T22:06:33Z",
+  "dcterms:modified": "2026-11-29T10:25:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4nr/",
+    "dcterms:identifier": "qou-n4nr",
+    "dcterms:title": "Conjectures: volume conjecture and hyperbolic volumes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5b23--probe-the-productive-route-compute-the-omega-expan.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-09 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 72 Progress (`litlfred/qou#8252`)\n- **Lean module**: `folio/quantum-observable-universe/lean/QOU/QBeta/FigureEightAPolyPeriodAndTakataHolonomicBrick.lean` (`lifted_volume_triple_epsilon_grade_separation`)\n- **Summary**: Proved lifted volume triple `eps`-grade separation `P_lifted = eps * P_1 != 0` when `P_0 = 0`, `eps != 0`, and `P_1 != 0`.\n- **80-dps Probe & Witness**: `computations/probes/figure_eight_a_poly_period_and_takata_holonomic_brick_probe.py` -> `computations/probes/figure-eight-a-poly-period-and-takata-holonomic-brick.witness.json` (`scriptCommitSha: 5c4e30462ed53f77f251c4ddf47409b4459308ef`, PR head `f6277d470f462db4f8fd3f013f12ae4b9781d94b`)\n- **PR**: https://github.com/litlfred/qou/pull/8252 (`status: in-progress` pending merge)\n\n## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\nNo change; probe not run. The latest note above points at batch PR #8252, which is still open and unmerged; its theorems are short algebraic identities with the bean's quantities as free variables, and they do not bear on this bean's question. Treat this bean's state as what the earlier text says.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: RESCOPE.** RESCOPE. The ω-expansion of q-deformed volumes is formal mathematics and applies. If the knot triple (4₁, 5₂, …) was chosen as particle assignments by volume, that is census selection, replaced by γγ construction plus the confinement SDP (owner 2026-09-08, qou-ales). Compute the expansion per knot as mathematics; attach no particle until a γγ-selected word picks the knot.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

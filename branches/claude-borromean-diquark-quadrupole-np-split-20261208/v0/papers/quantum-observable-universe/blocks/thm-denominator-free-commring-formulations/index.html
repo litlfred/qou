@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:denominator-free-commring-formulations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-denominator-free-commring-formulations",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:denominator-free-commring-formulations",
+  "kind": "theorem",
+  "title": "Denominator-free commutative-ring formulations: divided-power Hurwitz cumulants, odd-Euler Picard–Fuchs operators, bar-symmetric Habiro series, and the universal localization subring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge",
+    "papers/quantum-observable-universe/blocks/thm-garoufalidis-zagier-torsion-denominators"
+  ],
+  "cites": [
+    "references/grothendieck1966",
+    "references/habiro2008",
+    "references/garoufalidis-zagier2023",
+    "references/zagier-dilogarithm"
+  ],
+  "tags": [
+    "surreals",
+    "commutative-ring",
+    "divided-powers",
+    "hurwitz-series",
+    "habiro-ring",
+    "picard-fuchs",
+    "figure-eight-knot"
+  ],
+  "leanRef": "qou:QOU.Core.DenominatorFreeCommRingFormulations.denominator_free_commring_formulations",
+  "text": "denominator-free-commring-formulations.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-denominator-free-commring-formulations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:denominator-free-commring-formulations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-denominator-free-commring-formulations</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:denominator-free-commring-formulations">en/quantum-observable-universe/#thm:denominator-free-commring-formulations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Denominator-free commutative-ring formulations: divided-power Hurwitz cumulants, odd-Euler Picard–Fuchs operators, bar-symmetric Habiro series, and the universal localization subring.</strong></p>
+<h2>Four distinct origins of denominators, and how each clears over any commutative ring</h2>
+<p>Across the period, saddle, and invariant formulas of the preceding sections, rational denominators enter through four mathematically distinct mechanisms: factorial weights <code class="language-math math-inline">1/n!</code> in exponential and Borel generating series, odd-integer integration weights <code class="language-math math-inline">1/(2n + 1)^w</code> in the <code class="language-math math-inline">X = 1/16</code> Catalan resolvents of <a href="../../../../../en/quantum-observable-universe/#thm:huygens-abel-catalan-period-bridge">the Huygens–Abel–Catalan period bridge</a>, root-of-unity evaluations in Kashaev sums, and rational functions of <code class="language-math math-inline">q</code> in normalized knot traces. Separating those four mechanisms places each construction over an arbitrary commutative ring <code class="language-math math-inline">R</code> without field division and isolates the exact minimal localization where inversion is unavoidable.</p>
+<p><em>Let <code class="language-math math-inline">R</code> be any commutative ring. Then:</em></p>
+<ol>
+<li><em><strong>Grothendieck–Berthelot divided-power Hurwitz ring and pure-integer <code class="language-math math-inline">4_1</code> even cumulants.</strong></em> <em>Equip the formal divided-power module <code class="language-math math-inline">R\langle\langle u\rangle\rangle</code> (basis <code class="language-math math-inline">\gamma_n = u^{[n]}</code>) with the binomial Hurwitz product</em></li>
+</ol>
+<pre><code class="language-math math-display">  (f \star g)_n \;=\; \sum_{i=0}^n \binom{n}{i}\,f_i\,g_{n-i}
+  \qquad\text{so that}\qquad
+  \gamma_i \star \gamma_j \;=\; \binom{i+j}{i}\,\gamma_{i+j}.</code></pre>
+<p><em>Then <code class="language-math math-inline">R\langle\langle u\rangle\rangle</code> is a commutative ring in every characteristic, the shift derivative <code class="language-math math-inline">(\partial_{\mathrm{DP}} f)_n = f_{n+1}</code> satisfies the Leibniz rule <code class="language-math math-inline">\partial_{\mathrm{DP}}(f \star g) = (\partial_{\mathrm{DP}} f) \star g + f \star (\partial_{\mathrm{DP}} g)</code>, the unit-coefficient series <code class="language-math math-inline">\exp_{\mathrm{DP}}(a u) = \sum_{n=0}^\infty a^n \gamma_n</code> satisfies <code class="language-math math-inline">\exp_{\mathrm{DP}}(a u) \star \exp_{\mathrm{DP}}(b u) = \exp_{\mathrm{DP}}((a + b)u)</code> with inverse <code class="language-math math-inline">\exp_{\mathrm{DP}}(-u) \in R\langle\langle u\rangle\rangle^\times</code> and no <code class="language-math math-inline">1/n!</code> denominators, and the factorial ring homomorphism <code class="language-math math-inline">\tau_{\mathrm{H}} \colon R[[u]] \to R\langle\langle u\rangle\rangle</code> (<code class="language-math math-inline">f_n \mapsto n!\,f_n</code>) lifts the <code class="language-math math-inline">(27/4)^m</code>-rescaled even <code class="language-math math-inline">4_1</code> cumulant series of <a href="../../../../../en/quantum-observable-universe/#thm:garoufalidis-zagier-torsion-denominators">the Reidemeister-torsion denominator theorem</a> into <code class="language-math math-inline">R = \mathbb{Z}</code> as</em></p>
+<pre><code class="language-math math-display">  \Phi_{4_1}^{\mathrm{even}} \;=\; \gamma_2 + 147\,\gamma_4 + 155919\,\gamma_6 + 627382323\,\gamma_8 \;\in\; \mathbb{Z}\langle\langle u\rangle\rangle.</code></pre>
+<ol start="2">
+<li><em><strong>Odd-Euler Picard–Fuchs differential formulation of the Catalan period tower.</strong></em> <em>In <code class="language-math math-inline">R[[X]]</code>, let <code class="language-math math-inline">B(X) = \sum_{n=0}^\infty \binom{2n}{n} X^n</code> and let <code class="language-math math-inline">\mathcal{D}_{\mathrm{odd}} = 2\vartheta_X + 1</code> (<code class="language-math math-inline">\vartheta_X = X\,\partial_X</code>), which multiplies the <code class="language-math math-inline">n</code>-th coefficient by <code class="language-math math-inline">2n + 1</code>. Then <code class="language-math math-inline">B(X)</code> satisfies the division-free Picard–Fuchs equation <code class="language-math math-inline">(1 - 4X)\vartheta_X B(X) - 2X B(X) = 0</code> over every <code class="language-math math-inline">R</code>; any pair <code class="language-math math-inline">(P_1, P_2) \in R[[X]]^2</code> satisfying <code class="language-math math-inline">\mathcal{D}_{\mathrm{odd}} P_1 = B(X)</code> and <code class="language-math math-inline">\mathcal{D}_{\mathrm{odd}} P_2 = P_1</code> obeys <code class="language-math math-inline">(2n + 1)^2 [X^n]P_2 = \binom{2n}{n}</code> and the order-<code class="language-math math-inline">3</code> Picard–Fuchs equation</em></li>
+</ol>
+<pre><code class="language-math math-display">  \bigl[(1 - 4X)\vartheta_X - 2X\bigr]\,(2\vartheta_X + 1)^2 P_2 \;=\; 0,</code></pre>
+<p><em>is unique whenever <code class="language-math math-inline">R</code> has no <code class="language-math math-inline">\mathbb{N}</code>-torsion, admits no solution in <code class="language-math math-inline">\mathbb{Z}[[X]]</code> (since <code class="language-math math-inline">3 \nmid \binom{2}{1} = 2</code>), and is inhabited over <code class="language-math math-inline">\mathbb{Q}</code> (or <code class="language-math math-inline">\mathbb{Z}[(2n + 1)^{-1}_{n \ge 1}]</code>) by the Catalan period series for <code class="language-math math-inline">\pi/3</code> and <code class="language-math math-inline">\mathrm{Vol}(4_1)/2</code>.</em></p>
+<ol start="3">
+<li><em><strong>Bar-symmetric pure-integer Habiro expansion in <code class="language-math math-inline">R[[u]]</code>.</strong></em> <em>Define Chebyshev chord polynomials <code class="language-math math-inline">A_j(u) \in R[u]</code> by <code class="language-math math-inline">A_0 = 2</code>, <code class="language-math math-inline">A_1 = 2 + u</code>, and <code class="language-math math-inline">A_{j+2} = (2 + u) A_{j+1} - A_j</code>, so <code class="language-math math-inline">A_j(q + q^{-1} - 2) = q^j + q^{-j}</code> for every unit <code class="language-math math-inline">q \in R^\times</code>. Because <code class="language-math math-inline">u \mid \bigl(2 - A_{j+1}(u)\bigr)</code> in <code class="language-math math-inline">R[u]</code>, the <code class="language-math math-inline">m</code>-th cyclotomic product <code class="language-math math-inline">\prod_{j=1}^m \bigl(2 - A_j(u)\bigr)</code> is divisible by <code class="language-math math-inline">u^m</code>, stabilizing <code class="language-math math-inline">u</code>-adically in <code class="language-math math-inline">R[[u]]</code> without denominators to</em></li>
+</ol>
+<pre><code class="language-math math-display">  J(4_1; u) \;=\; 1 - u + 4 u^2 - 35 u^3 + 543 u^4 - 13162 u^5 + 459507 u^6 - \cdots \;\in\; R[[u]].</code></pre>
+<ol start="4">
+<li><em><strong>Universal affine localization subring.</strong></em> <em>Let <code class="language-math math-inline">I = (q, q - 1, q^2 + 1) \in (R^\times)^3</code> be an <code class="language-math math-inline">R</code>-point of the affine scheme <code class="language-math math-inline">\mathrm{Spec}\,\mathbb{Z}[q, q^{-1}, (q - 1)^{-1}, (q^2 + 1)^{-1}]</code>, and write <code class="language-math math-inline">h = q - q^{-1}</code>. Then <code class="language-math math-inline">\hbar_q = 1 - q^{-1} = q^{-1}(q - 1) \in R^\times</code>, <code class="language-math math-inline">u = q + q^{-1} - 2 = q^{-1}(q - 1)^2 \in R^\times</code>, the Markov weight <code class="language-math math-inline">z = q^3(q^2 + 1)^{-1} \in R^\times</code>, the dimensionless ratios <code class="language-math math-inline">e_0 = q^{-1}(q - 1)^{-1}</code> and <code class="language-math math-inline">e_{\mathrm{osc}} = (q - 1)^{-2}</code> satisfying <code class="language-math math-inline">q^2 \hbar_q e_0 = 1</code> and <code class="language-math math-inline">(q - 1)^2 e_{\mathrm{osc}} = 1</code>, the <code class="language-math math-inline">(q^2 + 1)</code>-cancelled Borromean factor</em></li>
+</ol>
+<pre><code class="language-math math-display">  F_{\mathrm{Bor}}(q) \;=\; (4 + h^2 - 3 h^4 - h^6)(q^4 + q^2 + 1)\,q^{-4}(q^2 + 1)^{-1} \;\in\; R,</code></pre>
+<p><em>and the untwisted spin-<code class="language-math math-inline">1</code> triple-tensor projector ranks <code class="language-math math-inline">(4, 4)</code> are all defined inside <code class="language-math math-inline">R</code> and commute functorially with every ring homomorphism <code class="language-math math-inline">\varphi \colon R \to S</code>.</em></p>
+<h2>Why replacing division by operators and localizations sharpens the arithmetic</h2>
+<p>Replacing <code class="language-math math-inline">(2\vartheta_X + 1)^{-2} B(X)</code> by the differential relation <code class="language-math math-inline">(2\vartheta_X + 1)^2 P_2 = B(X)</code> separates the universal differential identity — which holds mod <code class="language-math math-inline">p</code> for every prime <code class="language-math math-inline">p</code>, including <code class="language-math math-inline">p = 2</code> where <code class="language-math math-inline">2\vartheta_X + 1 \equiv 1</code> — from the arithmetic obstruction to integrating term-by-term over <code class="language-math math-inline">\mathbb{Z}</code>, namely the odd denominators <code class="language-math math-inline">(2n + 1)^{-2}</code> starting with <code class="language-math math-inline">3 \nmid 2</code> at <code class="language-math math-inline">n = 1</code>. In the same way, Habiro's cyclotomic expansion <span class="cite" data-keys="habiro2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/habiro2008/">Habiro 2008</a>]</span> shows that Kashaev's finite sum <code class="language-math math-inline">\sum_{m=0}^M \prod_{j=1}^m (2 - q^j - q^{-j})</code> needs no root of unity at all once rewritten in the bar-symmetric chord <code class="language-math math-inline">u = q + q^{-1} - 2</code>, while factoring <code class="language-math math-inline">h^2 + 4 = (q + q^{-1})^2 = q^{-2}(q^2 + 1)^2</code> against <code class="language-math math-inline">[3]_q! = q^{-3}(q^2 + 1)(q^4 + q^2 + 1)</code> cancels one factor of <code class="language-math math-inline">q^2 + 1</code> identically, showing that every rational <code class="language-math math-inline">q</code>-observable above already lives over the three-unit localization <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}, (q - 1)^{-1}, (q^2 + 1)^{-1}]</code>.</p>
+<h2>Scope</h2>
+<p>Divided-power rings in positive and mixed characteristic originate with Grothendieck's crystalline programme <span class="cite" data-keys="grothendieck1966">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/grothendieck1966/">Grothendieck 1966</a>]</span>, cyclotomic knot expansions in <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> with Habiro <span class="cite" data-keys="habiro2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/habiro2008/">Habiro 2008</a>]</span>, and the modular and <code class="language-math math-inline">p</code>-adic structure of <code class="language-math math-inline">4_1</code> perturbative series with Garoufalidis and Zagier <span class="cite" data-keys="zagier-dilogarithm garoufalidis-zagier2023">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/zagier-dilogarithm/">Zagier 2007</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/garoufalidis-zagier2023/">Garoufalidis and Zagier 2023</a>]</span>. What is unified here is the explicit four-part commutative-ring dictionary: binomial Hurwitz series lifting the first four even <code class="language-math math-inline">4_1</code> cumulants to <code class="language-math math-inline">\mathbb{Z}\langle\langle u\rangle\rangle</code>, the order-<code class="language-math math-inline">3</code> Picard–Fuchs annihilator and <code class="language-math math-inline">\mathbb{Z}</code>-obstruction for the Catalan period tower, the explicit <code class="language-math math-inline">u</code>-adic Habiro series <code class="language-math math-inline">J(4_1; u) \in R[[u]]</code> through <code class="language-math math-inline">u^6</code>, and functorial base change on <code class="language-math math-inline">\mathrm{Spec}\,\mathbb{Z}[q, q^{-1}, (q - 1)^{-1}, (q^2 + 1)^{-1}]</code>.</p>
+<p>Note the boundary of each denominator-free lift: odd-rung <code class="language-math math-inline">4_1</code> cumulants <code class="language-math math-inline">(2m+1)!\,z_{2m+1}</code> retain Bernoulli prime denominators <code class="language-math math-inline">p \ge 5</code> starting at <code class="language-math math-inline">3!\,z_3 = 1081/120</code> (prime <code class="language-math math-inline">5</code>), and evaluating <code class="language-math math-inline">J(4_1; u)</code> at a real parameter <code class="language-math math-inline">q_0 > 1</code> diverges factorially as an asymptotic expansion even though every formal coefficient in <code class="language-math math-inline">R[[u]]</code> is an integer.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/denominator-free-commring-formulations.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/denominator-free-commring-formulations.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:denominator-free-commring-formulations</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Denominator-free commutative-ring formulations: divided-power Hurwitz cumulants, odd-Euler Picard–Fuchs operators, bar-symmetric Habiro series, and the universal localization subring</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge</li><li>papers/quantum-observable-universe/blocks/thm-garoufalidis-zagier-torsion-denominators</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/grothendieck1966</li><li>references/habiro2008</li><li>references/garoufalidis-zagier2023</li><li>references/zagier-dilogarithm</li></ul></dd>
+<dt>tags</dt><dd><ul><li>surreals</li><li>commutative-ring</li><li>divided-powers</li><li>hurwitz-series</li><li>habiro-ring</li><li>picard-fuchs</li><li>figure-eight-knot</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.DenominatorFreeCommRingFormulations.denominator_free_commring_formulations</dd>
+<dt>text</dt><dd>denominator-free-commring-formulations.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

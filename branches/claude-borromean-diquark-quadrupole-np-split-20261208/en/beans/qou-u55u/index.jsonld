@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u55u",
+  "dcterms:title": "Decide lean.ref convention: file path vs declaration namespace (12 refs)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T16:33:45Z",
+  "dcterms:modified": "2026-11-29T16:52:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u55u--decide-leanref-convention-file-path-vs-declaration.md"
+  },
+  "dcterms:description": "Refs such as qou:QOU.MassTheory.brings_riemann_hurwitz name a file path while the declaration lives in another namespace (QOU.ArchimedeanUniverse, QOU.Archimedean, QOU.BraidsKnots, QOU.Information, QOU.BraidKnot.IsotopeKnot, QOU.ParticleInteractions, QOU.QuantumObservableUniverse, QOU). Seven of the twelve blocks have no sibling .lean, so resolution currently goes through the path. Owner to choose: re-point refs to fully qualified names (and confirm the resolver's grep fallback finds them) or move namespaces to match paths; then one pass over all 12.\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\nDone in #10374 (owner ruling 2026-11-29)."
+}

@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIDDEN ASSUMPTION: F_Bor's /q^3 is asserted, breaks bar-symmetry, and carries 37% of m_p (qou-24w9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-24w9",
+  "dcterms:title": "HIDDEN ASSUMPTION: F_Bor's /q^3 is asserted, breaks bar-symmetry, and carries 37% of m_p",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-18T20:45:53Z",
+  "dcterms:modified": "2026-11-24T16:42:46Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-24w9--hidden-assumption-f-bors-q3-is-asserted-breaks-bar.md"
+  },
+  "dcterms:description": "## Measured 2026-08-18 (owner asked: is there a hidden assumption in /q^3?)\n\nYes. Five findings, one of which RETRACTS my own earlier claim.\n\n### 1. It is ASSERTED, not derived\n\n`m_p_substrate_identity_50dps.py:175-177`:\n\n    def F_Bor(q):\n        \"\"\"The natural categorical observable F_Bor(q) := |tr_M(b_Bor,q)| . [3]_q! / q^3.\"\"\"\n        return trM_borromean(q) * qfact_three(q) / q ** 3\n\nA `:=` and the word \"natural\". `|tr_M|` is Lean-proved (BorromeanMarkovTrace)\nand `[3]_q!` is a closed form, but the exponent 3 has no derivation trail.\n\n### 2. The existing justification is INVERTED\n\n`docs/audits/2026-06-24-fbor-q3-exact-habiro-ratio-fit.md` calls /q^3 \"the exact\nq-factorial BALANCING (NOT a fit)\". Its algebra is right and its meaning is\nbackwards. With the balanced q-integer this file actually uses\n(`q_int(q,n) = (q^n - q^-n)/(q - q^-1)`):\n\n    [3]_q!        = q^3 + 2q + 2q^-1 + q^-3      bar-symmetric: TRUE\n    [3]_q! / q^3  = 1 + 2q^-2 + 2q^-4 + q^-6     bar-symmetric: FALSE\n\n(the second line reproduces the audit's expansion exactly). So `[3]_q!` was\nALREADY balanced, and dividing by q^3 BREAKS the bar-symmetry. /q^3 is not a\nbalancing; it is an un-balancing.\n\nThat matters because bar-symmetry is the symmetry a Markov-trace/ribbon object\nis expected to carry -- so the normalisation is fighting the structure, not\nimplementing it.\n\n### 3. It is load-bearing at 37 %\n\n    F_Bor = |tr_M| . [3]_q! / q^3   ->  m_p = 938.272089427    (-2.9e-10 % vs CODATA)\n    F_Bor = |tr_M| . [3]_q!         ->  m_p = 1285.38954269    (+37.00 %)\n\nRemoving it does not perturb m_p, it destroys it. A factor worth 37 % justified\nby the word \"natural\" is exactly a hidden assumption.\n\n### 4. Nothing available can currently fix the exponent\n\n  - CLASSICAL LIMIT IS BLIND. [3]_q! -> 6 and [3]_q!/q^3 -> 6 as q -> 1; the\n    ratio q^3 -> 1. Any q^a is invisible at q=1, so the classical boundary\n    cannot determine a.\n  - THE WRITHE CANNOT SOURCE IT. The Borromean word (s1 s2^-1)^3 has writhe 0,\n    so no q^writhe factor arises.\n  - THE PER-STRAND READING IS UNFALSIFIABLE HERE. \"q^-3 = q^-n at n=3\" fits by\n    construction: q^3 occurs exactly ONCE in the file (line 177), there is no\n    qfact_two/qfact_four and no second F-observable at a different strand count.\n    With one instance, any exponent can be rationalised as some f(3).\n\n### 5. RETRACTION of my own qou-gzs0 Q2 claim\n\nI recorded that \"q^-3 = q^{T/2} at T = -6 EXACTLY -- framing shape, not\nq^writhe\". The exactness is VACUOUS: -3 = -6/2 is arithmetic, and EVERY integer\npower q^a equals q^{(2a)/2}. So \"has framing shape\" is satisfied by any q-power\nand is not evidence of anything. The observation carried no content and I\npresented it as a structural identification. Retracted; the qou-gzs0 Q1 result\n(the 5.36 % ladder is ~4e4 too coarse for the L2 gaps) is unaffected and stands.\n\n### The well-posed derivation target\n\nDerive the exponent from the MARKOV TRACE NORMALISATION for an n-strand closure\n(standard HOMFLY/Jones normalisation carries an (n-1)-power factor and a\nwrithe-power; the writhe half is 0 here, so any q-power must come from the\nstrand/trace half). Then CHECK IT AGAINST A SECOND KNOT AT A DIFFERENT STRAND\nCOUNT -- that second instance is what makes the rule falsifiable, and the corpus\ndoes not currently have one.\n\nUntil then /q^3 should be labelled a normalisation CONVENTION carrying 37 % of\nm_p, not \"the natural categorical observable\".\n\n## Tried to prove it: the exponent IS canonical, but it is applied TWICE (2026-08-18)\n\n`QOU/MassTheory/PoincareCenteringOfQ3.lean` -- lean-direct exit 0, four\ntheorems, #print axioms standard-Mathlib only, no sorry / axiom / native_decide.\n\n### The candidate derivation, and it half-works\n\nThe UNBALANCED [n]_q! is the Poincare polynomial of S_n,\n\n    [n]_q!^unbal = SUM_{w in S_n} q^{l(w)},   deg = l(w_0) = n(n-1)/2\n\nso q^{-l(w_0)} is its canonical CENTERING. Converting to the balanced\nconvention carries exactly that factor -- verified symbolically n = 1..6:\n\n    [n]_q!^bal  =  q^{-n(n-1)/2} . [n]_{q^2}!^unbal\n\nAt n = 3 that is q^{-3}: the exponent in question. So it is NOT arbitrary --\n3 = l(w_0), the length of the longest element of S_3, which is a canonical\nHecke-theoretic quantity.\n\n### But the code already uses balanced integers, so /q^3 centers a SECOND time\n\n`m_p_substrate_identity_50dps.q_int` is (q^n - q^-n)/(q - q^-1) -- BALANCED. So\n`qfact_three` is already the once-centered object and F_Bor divides again:\n\n    balanced_is_already_centered   [3]_q!^bal      = P(q) / q^3\n    code_form_is_doubly_centered   [3]_q!^bal/q^3  = P(q) / q^6\n\nwith P(q) = 1 + 2q^2 + 2q^4 + q^6 the Poincare polynomial of S_3 in q^2. The\ncode's object sits at q^{-2 l(w_0)} -- twice the canonical centering.\n\nThat is also exactly WHY the bar-symmetry breaks: `balanced_is_bar_symmetric`\nshows the once-centered form IS invariant under q -> q^-1, and the second\ndivision destroys it. The two findings are the same fact seen twice.\n\n### Why one instance cannot settle it\n\n`ell_w0_eq_n_iff_three` : n(n-1) = 2n  <->  n = 0 or n = 3.\n\nl(w_0) coincides with n EXACTLY at n = 3. So the corpus's single 3-strand\nobservable cannot distinguish \"center by l(w_0)\" from \"one power per strand\" --\nthey agree there and nowhere else. A 2- or 4-strand F-observable would decide\nit; none exists.\n\n### VERDICT: identified, not derived\n\nI did not prove the /q^3. What I proved is what it IS: a second Poincare\ncentering, applied on top of the one already inside the balanced convention, and\nthat second application is the step that breaks bar-symmetry. No standard\nconvention calls for it.\n\nThe numerics still require it (dropping it moves m_p to +37.0 %), so the open\nquestion is sharpened rather than closed: what derives a DOUBLE centering? Until\nthat is answered, /q^3 remains a normalisation convention carrying 37 % of m_p.\n\nScope (a). Does not refute F_Bor and does not touch the Lean-proved\n|tr_M(beta_Bor)|.\n\n## Second derivation attempt: the corpus's OWN rule predicts no q-power (2026-08-18)\n\n### What \"double centering\" means, stated exactly\n\nP(q) = 1 + 2q^2 + 2q^4 + q^6 is the Poincare polynomial of S_3 in q^2,\nSUM_w q^{2 l(w)} -- one-sided, degrees 0..6, palindromic. Centering means\nmultiplying by q^{-l(w_0)} = q^-3 to spread it symmetrically about q^0:\n\n    P(q)  --/q^3-->  q^-3 + 2q^-1 + 2q + q^3   = [3]_q!^bal   SYMMETRIC\n          --/q^3-->  1 + 2q^-2 + 2q^-4 + q^-6  = the code's factor\n\nThe second division overshoots the symmetric point by exactly the amount that\nreached it, landing one-sided again on the negative side. Sharpest form\n(verified symbolically, residual 0):\n\n    [3]_q!^bal / q^3  =  P(1/q)\n\ni.e. the code's normalisation is the BAR-CONJUGATE of the Poincare polynomial.\nThat is what \"double centering\" means: raw -> symmetric -> bar-conjugate.\n\n### What the sanctioned normalisations give -- all of them say \"no q-power\"\n\nbeta_Bor = (sigma_1^-1 sigma_2)^3 (borromean-markov-trace-closed-form.md:2):\n6 crossings, 3 negative + 3 positive, so **writhe e(beta) = 0**.\n\n  - CORPUS RULE. markov-axioms-primitive.md:13 states link invariance \"is\n    restored by the WRITHE PREFACTOR OUTSIDE THE TRACE\". Any writhe prefactor at\n    e = 0 is 1. So the corpus's own Markov axioms predict NO q-power for\n    beta_Bor.\n  - JONES/TL. V = (-A^3)^{-w} <L>/delta; at w = 0 the framing factor is 1.\n  - HOMFLY (Jones 1987). prefactor ((1-lambda q)/(sqrt(lambda)(1-q)))^{n-1} .\n    sqrt(lambda)^{e(beta)}: the framing half dies at e = 0, and the (n-1) half is\n    a delta-factor (delta = [2]_q = q + q^-1), NOT a pure q-power.\n\nNone yields q^-3. The one rule the corpus itself sanctions gives exactly 1.\n\nCAVEAT ON SOURCES: the paper-search MCP was disconnected, so the Jones/HOMFLY\nstatements are standard-reference knowledge plus in-repo text, NOT a fresh\nliterature fetch. The CORPUS-internal half (markov-axioms-primitive.md, the\nbraid word) is directly cited and is the load-bearing part.\n\n### Verdict: derivation FAILED, and now for a reason\n\nAttempt 1 (Poincare centering) identified the exponent as l(w_0) but showed it\nis applied twice. Attempt 2 shows the corpus's own normalisation rule -- writhe\nprefactor -- gives 1 for this braid, because its writhe is 0.\n\nSo /q^3 is not merely unjustified; it CONFLICTS with the normalisation rule the\ncorpus states, on the corpus's own braid word. That is a stronger negative than\n\"no derivation trail\".\n\nUNTESTED CANDIDATE, recorded not claimed: q^-3 = q^{-l(w_0)} is also\nq^{-writhe(Delta)} for the Garside half-twist Delta of B_3 (3 crossings). If the\nintended normalisation were \"divide by the Garside element's writhe\" rather than\nthe braid's own, that would produce 3. beta_Bor is not Delta and the corpus\nstates the rule in terms of the braid's writhe, so this is a guess at intent,\nnot a derivation.\n\n## Both attempts now Lean-proved (2026-08-19)\n\nAdded to `QOU/MassTheory/PoincareCenteringOfQ3.lean` -- lean-direct exit 0,\n#print axioms standard-Mathlib on all eight decls, no sorry / axiom /\nnative_decide.\n\n### Attempt 1 (double centering), sharpest form\n\n    code_form_eq_poincare_bar :  [3]_q!^bal / q^3  =  P(q^-1)\n\nP is palindromic, so one centering reaches the symmetric point and the second\novershoots it by the same amount, landing on P at the INVERSE variable. That is\nwhat \"double centering\" means, now as a theorem rather than a computation.\n\nTogether with the existing three:\n    balanced_is_already_centered   [3]_q!^bal      = P(q)/q^3\n    code_form_is_doubly_centered   [3]_q!^bal/q^3  = P(q)/q^6\n    balanced_is_bar_symmetric      the once-centered form is q -> q^-1 invariant\n\n### Attempt 2 (the writhe obstruction) -- an IMPOSSIBILITY, not just an absence\n\n    borromean_writhe_zero              writhe (sigma_1^-1 sigma_2)^3 = 0\n    writhe_prefactor_is_one            a ^ writhe(beta_Bor) = 1, for ANY a\n    no_writhe_prefactor_yields_inv_cube\n        a ^ writhe(beta_Bor) != (q^3)^-1   whenever q^3 != 1\n\nmarkov-axioms-primitive.md states link invariance is restored by the writhe\nprefactor outside the trace. Such a prefactor is a function of the writhe alone\nand multiplicative in it, w -> a^w. Since beta_Bor's writhe is 0, EVERY such\nprefactor is 1 regardless of a -- so none can be q^-3 unless q^3 = 1, which\nfails at q_0 ~ 1.11.\n\nThis upgrades the finding from \"no derivation trail\" to \"UNREACHABLE by the\nnormalisation rule the corpus states, on the corpus's own braid word\". The\nnegative is now a theorem quantified over all writhe prefactors, not an\nobservation about the ones I happened to check.\n\nStill open and unchanged: what DOES derive q^-3, given the numerics require it\n(dropping it moves m_p to +37.0 %). The Garside-element guess (l(w_0) = 3 =\ncrossings of the B_3 half-twist Delta) remains recorded, not claimed.\n\n## Which normalisation is DERIVABLE? -- the option table, measured (2026-08-19)\n\nOwner asked which convention QOU can derive. Computed the required N (from\nF_Bor = |tr_M| . N and the m_p target) and tested every structurally-motivated\ncandidate. Required N = 4.4755738777400674, |tr_M(b_Bor)| = 0.99856216383679.\n\n  option                              N          m_p (MeV)     vs CODATA   bar-sym  derivable\n  1 writhe rule (w=0), N=1            1.0000     204.88        -78.16 %    YES      YES (corpus rule)\n  2 Markov/TL delta^(n-1) = [2]^2     4.0437     847.14         -9.71 %    YES      YES (standard)\n  3 [3]_q! , no division              6.1206    1285.39        +37.00 %    YES      YES (Poincare/dim)\n  4 [3]_q!/q^3   CURRENT              4.4756     938.272089    -2.9e-10 %  no       NO (proved)\n  5 [3]_q!/q^(3/2) half-centering     5.2338    1098.28        +17.05 %    no       partly\n  6 q.[2]^2      near-miss            4.4884     940.98         +0.29 %    no       NO\n\n### The structural result\n\nEvery DERIVABLE option is bar-symmetric, and every bar-symmetric option MISSES.\nThe only option that hits is the one proved non-derivable. That is not a gap in\nthe search -- it follows from the earlier theorems: tr_M and [3]_q! are both\nbar-symmetric, so any braid-derived N is bar-symmetric, and the required N is\nnot (F_Bor(q^-1) = q^6 F_Bor(q)).\n\nSearched bar-symmetric products [2]^b [3]^c [4]^e over b,c,e in [-4,4]x[-4,4]x\n[-2,2] (~400 candidates). Closest is [2]^3[3]^2[4]^-2 at 0.34 %. That is\nNUMEROLOGY, not evidence: three free exponents over ~400 candidates spanning a\nwide range will produce a sub-percent hit by chance, which is the\nsearch-space-entropy argument AGENTS.md uses against the 12-constant PSLQ basis.\nIt is recorded so nobody mistakes it for a find.\n\n### The one principled bar-symmetric candidate\n\ndelta^(n-1) = [2]_q^2 -- the standard Markov/Temperley-Lieb strand\nnormalisation, the loop value raised to (n-1). It is DERIVABLE, bar-symmetric,\nand misses by 9.71 %. That is the honest best available, and 9.71 % is far too\nlarge to be a residual.\n\n### What this means\n\nThe question \"which normalisation is derivable from QOU?\" has a definite answer:\n  - DERIVABLE: the writhe rule (gives 1), and the Markov/TL strand\n    normalisation (gives [2]^2). Both bar-symmetric, both miss badly.\n  - NOT DERIVABLE: the one in use.\n\nSo this is not a matter of finding the right derivation -- the derivable options\nare enumerated and none reproduces m_p. Either the mass identity needs a factor\nthat is genuinely a declared convention (and should be labelled one), or\nsomething upstream of F_Bor -- the hbar_q convention, the muon anchor, or the\ntrace convention -- is absorbing a q-power that belongs elsewhere. The second is\nworth checking: 1/hbar_q^2 is ALSO bar-asymmetric (hbar_q = 1 - 1/q), and the\ntwo asymmetries combine to a net q^-2 across m_mu . F_Bor.\n\n## The hbar_q repair hypothesis: TESTED and REFUTED (2026-08-19)\n\n`computations/qbeta/fbor_normalisation_barsymmetry_probe.py` +\n`fbor-normalisation-barsymmetry.witness.json` (2 assertions, both pass).\n\nLast note here proposed the remaining repair: since `1/hbar_q^2` is ALSO\nbar-asymmetric (hbar_q = 1 - 1/q) and the two asymmetries combine to a net q^-2\nacross m_mu . F_Bor, perhaps the q-power is simply MISPLACED -- use the\nbar-symmetric hbar_sym^2 = (q^{1/2} - q^{-1/2})^2 = q - 2 + 1/q and drop /q^3,\ngiving a fully bar-symmetric mass identity.\n\nI proposed it, tested it, and it fails.\n\n### Why it is a real test rather than a reshuffle\n\nq_0 is NOT free -- it is solved from the proton pin. So the alternative was\nre-solved for its own q, and then scored on m_mu/m_e, which was NOT used in the\nsolve. That ratio is the corpus's own 9.5-sigma cross-check (proton-pinned =>\nm_mu is a prediction), so it discriminates.\n\n### Result\n\n    CURRENT  hbar = 1 - 1/q, with /q^3      (bar-ASYMMETRIC)\n       q                  = 1.10997858275138\n       m_mu/m_e predicted = 206.768326370674\n       error              = 211.16 ppb          <- the known mu-p tension\n\n    ALTERNATIVE  hbar^2 = q - 2 + 1/q, no /q^3  (bar-SYMMETRIC)\n       q re-solved        = 1.12303052937477\n       m_mu/m_e predicted = 150.604111821442\n       error              = -2.716e8 ppb  (-27.16 %)\n\n    ratio: the symmetric form is 1 286 334x WORSE on the cross-check.\n\n### What this changes -- and it is a real update\n\nThe bar-symmetric alternative reproduces the proton pin (it has a q that does),\nbut misses the untouched muon ratio by 27 %. So the /q^3 is NOT a misplaced\nq-power that symmetry would repair.\n\nThe status of the factor is therefore sharper than \"unjustified convention\":\n\n  NOT DERIVABLE   -- proved (unreachable by the writhe rule; double Poincare\n                     centering; sole bar-asymmetric step)\n  NOT ARBITRARY   -- it and the hbar_q convention JOINTLY satisfy TWO\n                     independent observables (m_p pin and m_mu ratio) to ~200\n                     ppb, where the natural symmetric alternative misses the\n                     second by six orders of magnitude\n\nA wrong normalisation would generally not survive an independent cross-check.\nThis one does. So the honest target is no longer \"replace it with a derivable\none\" -- the derivable options are enumerated and all fail (option table above).\nIt is \"explain why THIS combination is the one that works\".\n\nThat is a harder and more interesting question, and it is the one I would put to\nthe owner: the factor behaves like it encodes something real that the current\nderivation vocabulary cannot express.\n\n\n## WHERE /q^3 COMES FROM — it is the q-Schur Plancherel weight of the trivial block (2026-08-19)\n\nOwner asked what the corpus and the literature say about the options. The\noption table above was INCOMPLETE: it never considered normalising by a single\nWedderburn BLOCK weight. The corpus does exactly that, and the missing entry is\nthe one in use.\n\n`computations/qbeta/fbor_q3_is_qschur_plancherel_weight_probe.py` (8/8, proton\npin, convention D).\n\n### The provenance, and it is not arbitrary at all\n\n`phase5/phase2b_dim_v21_bridge_derivation.py:29` states\n\n    F_Bor = |tr_M| . [3]_q!/q^3 = |tr_M| / y_(3),   y_lam = q^{c(lam)}/[n]_q!\n\nand that is an EXACT identity: `c((3)) = 0+1+2 = 3` is the CONTENT SUM of the\ntrivial partition. Measured: `1/y^Schur_(3) = 4.475573877740067446` = the\ncurrent factor, to the last digit.\n\nThis also explains the bar-asymmetry structurally, which nothing before did:\nbar sends `lam -> lam'`, and `c(lam') = -c(lam)`. So the factor is\nbar-asymmetric BECAUSE it is a single-block weight, and the block it picks is\nthe chirality-extremal one. That is the first candidate to escape the\nbar-symmetry wall this bean hit — the wall was an artifact of only considering\nnormalisers built from tr_M and [3]_q!, both bar-even.\n\n### The catch, measured\n\n`y_lam = q^{c(lam)}/[n]_q!` is the q-SCHUR PLANCHEREL family\n(`QSchurYLambdaClosedForm.lean` — and note the identification with the\ncategorical weight there is a CONJECTURE CLASS, not a theorem). The `tr_M` in\n`F_Bor` is the WENZL/MARKOV trace. At the proton pin:\n\n    sum_lam y^Wenzl_lam . chi^lam(beta_Bor) = 0.99856216383678726595\n                                              = the Lean tr_M, residual 1.8e-71\n    sum_lam y^Schur_lam . chi^lam(beta_Bor) = 0.66872287272701215631\n\n    sum_lam dim_lam . y^Wenzl_lam = 1  EXACTLY   (= tr_M(1), the Markov\n                                                  normalisation)\n    sum_lam dim_lam . y^Schur_lam = 0.66967281337086841549\n\nThe first line is a THREE-WAY independent check — Lean closed form, the Wenzl\nweight formula, and the Phase-1c character — agreeing to 71 digits. So the\nWenzl family is unambiguously the one that decomposes this trace, and the\nq-Schur family is not.\n\nSo `/q^3` is a CROSS-FAMILY IMPORT: a q-Schur block weight applied to a Markov\ntrace. AGENTS.md's notation register forbids exactly this (\"three\npartition-weight families y_lam / w_lam / w~_lam are distinct at q != 1 --\nnever conflate\").\n\n### Two options collapse into one\n\n    1/y^Wenzl_(2,1) = [2]_q^2   EXACTLY (22 digits, both pins)\n\nSo \"normalise by the standard-rep block weight\" and \"the Markov/TL strand\nnormalisation delta^(n-1)\" are the SAME option, not two. It remains the best\nprincipled bar-symmetric candidate and still misses by 9.71 %.\n\n    1/y^Wenzl_(3)   = 1.9786142409559419401  ->  m_p = 411.38  (-56.2 %)\n    y^Wenzl_(1,1,1) = 0  in convention D — the bar-partner of the trivial block\n                         is not available as a normaliser at all.\n\n### Updated option table (proton pin, convention D)\n\n  option                                        N            m_p (MeV)   family\n  writhe rule (w=0)                             1.0000       204.88      corpus rule\n  1/y^Wenzl_(3)   trivial block                 1.9786       411.38      Wenzl\n  1/y^Wenzl_(2,1) = [2]_q^2 = TL delta^(n-1)    4.0437       847.14      Wenzl\n  [3]_q!  no division                           6.1206      1285.39      Poincare\n  1/y^Schur_(3) = [3]_q!/q^3   CURRENT          4.4756       938.272089  q-SCHUR\n\nEvery entry from the Wenzl family — the family that actually decomposes tr_M —\nmisses. The only hit is the q-Schur import.\n\n### What the literature says\n\n  * The Wenzl weight is the HOOK-CONTENT formula, and the witness records it as\n    such: `s_{lam,X}(Q) = Q^{n(lam)} prod_x (1 - X Q^{c(x)})/(1 - Q^{h(x)})`.\n    That is Stanley's principal specialisation\n    `s_lam(1,q,...,q^{N-1}) = q^{n(lam)} prod_x [N+c(x)]/[h(x)] = q^{n(lam)}\n    dim_q(lam)` — so a q-power carrying CONTENT is standard in this setting;\n    what the q-Schur closed form drops is the hook/dimension half.\n  * The weights at the minimal idempotents were first computed by Ocneanu (that\n    work is lost) and reproved by Geck; Jones (Ann. Math. 126 (1987) 335-388)\n    is the canonical source for the Markov trace -> HOMFLY construction.\n  * HOMFLY framing: `H(D) = v^{-w(D)} P(D)`, so the framing correction is a\n    WRITHE power and is 1 at w = 0 — which is what the Lean theorem\n    `no_writhe_prefactor_yields_inv_cube` already says for beta_Bor.\n  * The remaining standard normaliser is the `(n-1)`-power of the loop value,\n    i.e. `delta^{n-1} = [2]_q^2` — the option that collapses with the Wenzl\n    standard block above.\n\n  Sources fetched 2026-08-19 via WebSearch (arxiv.org is egress-blocked from\n  this sandbox, so the Ocneanu/Geck and hook-content statements are from search\n  summaries of arXiv math/9806163 \"Weights of Markov Traces on Hecke Algebras\"\n  and ncatlab's hook-content page, NOT from the full texts).\n\n### What this changes for the open question\n\n\"Which normalisation is derivable?\" now has a sharper answer than\n\"none of them\". The factor IS a canonical object — the q-Schur Plancherel\nweight of the trivial block, exponent = content sum — imported across a family\nboundary. So the live question becomes:\n\n    is there a reason the MASS channel should be normalised by the q-Schur\n    Plancherel weight rather than by the Markov weight of its own trace?\n\nThat is answerable in principle (the two families differ by the hook/dimension\nhalf of the hook-content formula), and it is a much better-posed target than\n\"what derives 3\". Not attempted here.\n\nScope-(a). Does not refute F_Bor; does not touch the Lean-proved |tr_M|.\n\n## 2026-11-16 — Lean 4 Plancherel Normalisation & Three-Way Reconstruction Formalized (PR #8169)\n\n- **Lean 4 formalization** (`folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean`, `0` `sorry`, wired into `QOU.lean`):\n  - `qschur_trivial_inv_eq_fbor_normaliser` & `qschur_bar_conjugate_duality`: proves `(y_{(3)}^Schur(q))⁻¹ = [3]_q!^bal / q³` and `y_{(1,1,1)}^Schur(q) = y_{(3)}^Schur(q⁻¹)` with `(y_{(1,1,1)}^Schur(q))⁻¹ = q⁶ · (y_{(3)}^Schur(q))⁻¹`.\n  - `wenzl_weights_trace_normalised`, `wenzl_standard_block_inv_eq_two_bracket_sq`, & `wenzl_reconstructs_borromean_trM`: proves exact trace normalisation `1·y_{(3)}^Wenzl + 2·y_{(2,1)}^Wenzl + 1·y_{(1,1,1)}^Wenzl = 1`, `(y_{(2,1)}^Wenzl(q))⁻¹ = (q + q⁻¹)² = [2]_q²`, and exact algebraic reconstruction `y_{(3)}^Wenzl(q)·1 + y_{(2,1)}^Wenzl(q)·χ^{(2,1)}(β_Bor, q) + y_{(1,1,1)}^Wenzl(q)·1 = tr_M(β_Bor, q)`.\n  - `net_bar_asymmetry_mmu_fbor`: proves `(1/ℏ_q²)([3]_q!^bal / q³) = [3]_q!^bal / (q² ℏ_sym²)`.\n- **50-dps probe & witness**: `computations/probes/plancherel_normalisation_and_scale_bounds_probe.py` and `computations/probes/plancherel-normalisation-and-scale-bounds-probe.witness.json` (PR `litlfred/qou#8169`, head `32d6039de208cfa3dab898932c88023a55ef3267`).\n\nClosed post-merge: landed on origin/main in PR #9362 (a4e574d1382)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-24w9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-24w9</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>HIDDEN ASSUMPTION: F_Bor's /q^3 is asserted, breaks bar-symmetry, and carries 37% of m_p</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-18T20:45:53Z">2026-08-18 20:45 UTC</time></span>
+      <span>Updated <time datetime="2026-11-24T16:42:46Z">2026-11-24 16:42 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-24w9--hidden-assumption-f-bors-q3-is-asserted-breaks-bar.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-24w9--hidden-assumption-f-bors-q3-is-asserted-breaks-bar.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-24w9</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-2002/">Anchors, mu-p pin tension and calibration</a> <a href="../qou-2002/"><code>qou-2002</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-18T20:45:53Z">2026-08-18 20:45 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T16:42:46Z">2026-11-24 16:42 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Measured 2026-08-18 (owner asked: is there a hidden assumption in /q^3?)</h2>
+<p>Yes. Five findings, one of which RETRACTS my own earlier claim.</p>
+<h3>1. It is ASSERTED, not derived</h3>
+<p><code>m_p_substrate_identity_50dps.py:175-177</code>:</p>
+<pre><code>def F_Bor(q):
+    """The natural categorical observable F_Bor(q) := |tr_M(b_Bor,q)| . [3]_q! / q^3."""
+    return trM_borromean(q) * qfact_three(q) / q ** 3
+</code></pre>
+<p>A <code>:=</code> and the word "natural". <code>|tr_M|</code> is Lean-proved (BorromeanMarkovTrace)
+and <code>[3]_q!</code> is a closed form, but the exponent 3 has no derivation trail.</p>
+<h3>2. The existing justification is INVERTED</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-06-24-fbor-q3-exact-habiro-ratio-fit.md"><code>docs/audits/2026-06-24-fbor-q3-exact-habiro-ratio-fit.md</code></a> calls /q^3 "the exact
+q-factorial BALANCING (NOT a fit)". Its algebra is right and its meaning is
+backwards. With the balanced q-integer this file actually uses
+(<code>q_int(q,n) = (q^n - q^-n)/(q - q^-1)</code>):</p>
+<pre><code>[3]_q!        = q^3 + 2q + 2q^-1 + q^-3      bar-symmetric: TRUE
+[3]_q! / q^3  = 1 + 2q^-2 + 2q^-4 + q^-6     bar-symmetric: FALSE
+</code></pre>
+<p>(the second line reproduces the audit's expansion exactly). So <code>[3]_q!</code> was
+ALREADY balanced, and dividing by q^3 BREAKS the bar-symmetry. /q^3 is not a
+balancing; it is an un-balancing.</p>
+<p>That matters because bar-symmetry is the symmetry a Markov-trace/ribbon object
+is expected to carry -- so the normalisation is fighting the structure, not
+implementing it.</p>
+<h3>3. It is load-bearing at 37 %</h3>
+<pre><code>F_Bor = |tr_M| . [3]_q! / q^3   ->  m_p = 938.272089427    (-2.9e-10 % vs CODATA)
+F_Bor = |tr_M| . [3]_q!         ->  m_p = 1285.38954269    (+37.00 %)
+</code></pre>
+<p>Removing it does not perturb m_p, it destroys it. A factor worth 37 % justified
+by the word "natural" is exactly a hidden assumption.</p>
+<h3>4. Nothing available can currently fix the exponent</h3>
+<ul>
+<li>CLASSICAL LIMIT IS BLIND. [3]_q! -> 6 and [3]_q!/q^3 -> 6 as q -> 1; the
+ratio q^3 -> 1. Any q^a is invisible at q=1, so the classical boundary
+cannot determine a.</li>
+<li>THE WRITHE CANNOT SOURCE IT. The Borromean word (s1 s2^-1)^3 has writhe 0,
+so no q^writhe factor arises.</li>
+<li>THE PER-STRAND READING IS UNFALSIFIABLE HERE. "q^-3 = q^-n at n=3" fits by
+construction: q^3 occurs exactly ONCE in the file (line 177), there is no
+qfact_two/qfact_four and no second F-observable at a different strand count.
+With one instance, any exponent can be rationalised as some f(3).</li>
+</ul>
+<h3>5. RETRACTION of my own <a href="../qou-gzs0/">qou-gzs0</a> Q2 claim</h3>
+<p>I recorded that "q^-3 = q^{T/2} at T = -6 EXACTLY -- framing shape, not
+q^writhe". The exactness is VACUOUS: -3 = -6/2 is arithmetic, and EVERY integer
+power q^a equals q^{(2a)/2}. So "has framing shape" is satisfied by any q-power
+and is not evidence of anything. The observation carried no content and I
+presented it as a structural identification. Retracted; the <a href="../qou-gzs0/">qou-gzs0</a> Q1 result
+(the 5.36 % ladder is ~4e4 too coarse for the L2 gaps) is unaffected and stands.</p>
+<h3>The well-posed derivation target</h3>
+<p>Derive the exponent from the MARKOV TRACE NORMALISATION for an n-strand closure
+(standard HOMFLY/Jones normalisation carries an (n-1)-power factor and a
+writhe-power; the writhe half is 0 here, so any q-power must come from the
+strand/trace half). Then CHECK IT AGAINST A SECOND KNOT AT A DIFFERENT STRAND
+COUNT -- that second instance is what makes the rule falsifiable, and the corpus
+does not currently have one.</p>
+<p>Until then /q^3 should be labelled a normalisation CONVENTION carrying 37 % of
+m_p, not "the natural categorical observable".</p>
+<h2>Tried to prove it: the exponent IS canonical, but it is applied TWICE (2026-08-18)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PoincareCenteringOfQ3.lean"><code>QOU/MassTheory/PoincareCenteringOfQ3.lean</code></a> -- lean-direct exit 0, four
+theorems, #print axioms standard-Mathlib only, no sorry / axiom / native_decide.</p>
+<h3>The candidate derivation, and it half-works</h3>
+<p>The UNBALANCED [n]_q! is the Poincare polynomial of S_n,</p>
+<pre><code>[n]_q!^unbal = SUM_{w in S_n} q^{l(w)},   deg = l(w_0) = n(n-1)/2
+</code></pre>
+<p>so q^{-l(w_0)} is its canonical CENTERING. Converting to the balanced
+convention carries exactly that factor -- verified symbolically n = 1..6:</p>
+<pre><code>[n]_q!^bal  =  q^{-n(n-1)/2} . [n]_{q^2}!^unbal
+</code></pre>
+<p>At n = 3 that is q^{-3}: the exponent in question. So it is NOT arbitrary --
+3 = l(w_0), the length of the longest element of S_3, which is a canonical
+Hecke-theoretic quantity.</p>
+<h3>But the code already uses balanced integers, so /q^3 centers a SECOND time</h3>
+<p><code>m_p_substrate_identity_50dps.q_int</code> is (q^n - q^-n)/(q - q^-1) -- BALANCED. So
+<code>qfact_three</code> is already the once-centered object and F_Bor divides again:</p>
+<pre><code>balanced_is_already_centered   [3]_q!^bal      = P(q) / q^3
+code_form_is_doubly_centered   [3]_q!^bal/q^3  = P(q) / q^6
+</code></pre>
+<p>with P(q) = 1 + 2q^2 + 2q^4 + q^6 the Poincare polynomial of S_3 in q^2. The
+code's object sits at q^{-2 l(w_0)} -- twice the canonical centering.</p>
+<p>That is also exactly WHY the bar-symmetry breaks: <code>balanced_is_bar_symmetric</code>
+shows the once-centered form IS invariant under q -> q^-1, and the second
+division destroys it. The two findings are the same fact seen twice.</p>
+<h3>Why one instance cannot settle it</h3>
+<p><code>ell_w0_eq_n_iff_three</code> : n(n-1) = 2n  &#x3C;->  n = 0 or n = 3.</p>
+<p>l(w_0) coincides with n EXACTLY at n = 3. So the corpus's single 3-strand
+observable cannot distinguish "center by l(w_0)" from "one power per strand" --
+they agree there and nowhere else. A 2- or 4-strand F-observable would decide
+it; none exists.</p>
+<h3>VERDICT: identified, not derived</h3>
+<p>I did not prove the /q^3. What I proved is what it IS: a second Poincare
+centering, applied on top of the one already inside the balanced convention, and
+that second application is the step that breaks bar-symmetry. No standard
+convention calls for it.</p>
+<p>The numerics still require it (dropping it moves m_p to +37.0 %), so the open
+question is sharpened rather than closed: what derives a DOUBLE centering? Until
+that is answered, /q^3 remains a normalisation convention carrying 37 % of m_p.</p>
+<p>Scope (a). Does not refute F_Bor and does not touch the Lean-proved
+|tr_M(beta_Bor)|.</p>
+<h2>Second derivation attempt: the corpus's OWN rule predicts no q-power (2026-08-18)</h2>
+<h3>What "double centering" means, stated exactly</h3>
+<p>P(q) = 1 + 2q^2 + 2q^4 + q^6 is the Poincare polynomial of S_3 in q^2,
+SUM_w q^{2 l(w)} -- one-sided, degrees 0..6, palindromic. Centering means
+multiplying by q^{-l(w_0)} = q^-3 to spread it symmetrically about q^0:</p>
+<pre><code>P(q)  --/q^3-->  q^-3 + 2q^-1 + 2q + q^3   = [3]_q!^bal   SYMMETRIC
+      --/q^3-->  1 + 2q^-2 + 2q^-4 + q^-6  = the code's factor
+</code></pre>
+<p>The second division overshoots the symmetric point by exactly the amount that
+reached it, landing one-sided again on the negative side. Sharpest form
+(verified symbolically, residual 0):</p>
+<pre><code>[3]_q!^bal / q^3  =  P(1/q)
+</code></pre>
+<p>i.e. the code's normalisation is the BAR-CONJUGATE of the Poincare polynomial.
+That is what "double centering" means: raw -> symmetric -> bar-conjugate.</p>
+<h3>What the sanctioned normalisations give -- all of them say "no q-power"</h3>
+<p>beta_Bor = (sigma_1^-1 sigma_2)^3 (borromean-markov-trace-closed-form.md:2):
+6 crossings, 3 negative + 3 positive, so <strong>writhe e(beta) = 0</strong>.</p>
+<ul>
+<li>CORPUS RULE. markov-axioms-primitive.md:13 states link invariance "is
+restored by the WRITHE PREFACTOR OUTSIDE THE TRACE". Any writhe prefactor at
+e = 0 is 1. So the corpus's own Markov axioms predict NO q-power for
+beta_Bor.</li>
+<li>JONES/TL. V = (-A^3)^{-w} /delta; at w = 0 the framing factor is 1.</li>
+<li>HOMFLY (Jones 1987). prefactor ((1-lambda q)/(sqrt(lambda)(1-q)))^{n-1} .
+sqrt(lambda)^{e(beta)}: the framing half dies at e = 0, and the (n-1) half is
+a delta-factor (delta = [2]_q = q + q^-1), NOT a pure q-power.</li>
+</ul>
+<p>None yields q^-3. The one rule the corpus itself sanctions gives exactly 1.</p>
+<p>CAVEAT ON SOURCES: the paper-search MCP was disconnected, so the Jones/HOMFLY
+statements are standard-reference knowledge plus in-repo text, NOT a fresh
+literature fetch. The CORPUS-internal half (markov-axioms-primitive.md, the
+braid word) is directly cited and is the load-bearing part.</p>
+<h3>Verdict: derivation FAILED, and now for a reason</h3>
+<p>Attempt 1 (Poincare centering) identified the exponent as l(w_0) but showed it
+is applied twice. Attempt 2 shows the corpus's own normalisation rule -- writhe
+prefactor -- gives 1 for this braid, because its writhe is 0.</p>
+<p>So /q^3 is not merely unjustified; it CONFLICTS with the normalisation rule the
+corpus states, on the corpus's own braid word. That is a stronger negative than
+"no derivation trail".</p>
+<p>UNTESTED CANDIDATE, recorded not claimed: q^-3 = q^{-l(w_0)} is also
+q^{-writhe(Delta)} for the Garside half-twist Delta of B_3 (3 crossings). If the
+intended normalisation were "divide by the Garside element's writhe" rather than
+the braid's own, that would produce 3. beta_Bor is not Delta and the corpus
+states the rule in terms of the braid's writhe, so this is a guess at intent,
+not a derivation.</p>
+<h2>Both attempts now Lean-proved (2026-08-19)</h2>
+<p>Added to <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PoincareCenteringOfQ3.lean"><code>QOU/MassTheory/PoincareCenteringOfQ3.lean</code></a> -- lean-direct exit 0,
+#print axioms standard-Mathlib on all eight decls, no sorry / axiom /
+native_decide.</p>
+<h3>Attempt 1 (double centering), sharpest form</h3>
+<pre><code>code_form_eq_poincare_bar :  [3]_q!^bal / q^3  =  P(q^-1)
+</code></pre>
+<p>P is palindromic, so one centering reaches the symmetric point and the second
+overshoots it by the same amount, landing on P at the INVERSE variable. That is
+what "double centering" means, now as a theorem rather than a computation.</p>
+<p>Together with the existing three:
+balanced_is_already_centered   [3]_q!^bal      = P(q)/q^3
+code_form_is_doubly_centered   [3]_q!^bal/q^3  = P(q)/q^6
+balanced_is_bar_symmetric      the once-centered form is q -> q^-1 invariant</p>
+<h3>Attempt 2 (the writhe obstruction) -- an IMPOSSIBILITY, not just an absence</h3>
+<pre><code>borromean_writhe_zero              writhe (sigma_1^-1 sigma_2)^3 = 0
+writhe_prefactor_is_one            a ^ writhe(beta_Bor) = 1, for ANY a
+no_writhe_prefactor_yields_inv_cube
+    a ^ writhe(beta_Bor) != (q^3)^-1   whenever q^3 != 1
+</code></pre>
+<p>markov-axioms-primitive.md states link invariance is restored by the writhe
+prefactor outside the trace. Such a prefactor is a function of the writhe alone
+and multiplicative in it, w -> a^w. Since beta_Bor's writhe is 0, EVERY such
+prefactor is 1 regardless of a -- so none can be q^-3 unless q^3 = 1, which
+fails at q_0 ~ 1.11.</p>
+<p>This upgrades the finding from "no derivation trail" to "UNREACHABLE by the
+normalisation rule the corpus states, on the corpus's own braid word". The
+negative is now a theorem quantified over all writhe prefactors, not an
+observation about the ones I happened to check.</p>
+<p>Still open and unchanged: what DOES derive q^-3, given the numerics require it
+(dropping it moves m_p to +37.0 %). The Garside-element guess (l(w_0) = 3 =
+crossings of the B_3 half-twist Delta) remains recorded, not claimed.</p>
+<h2>Which normalisation is DERIVABLE? -- the option table, measured (2026-08-19)</h2>
+<p>Owner asked which convention QOU can derive. Computed the required N (from
+F_Bor = |tr_M| . N and the m_p target) and tested every structurally-motivated
+candidate. Required N = 4.4755738777400674, |tr_M(b_Bor)| = 0.99856216383679.</p>
+<p>option                              N          m_p (MeV)     vs CODATA   bar-sym  derivable
+1 writhe rule (w=0), N=1            1.0000     204.88        -78.16 %    YES      YES (corpus rule)
+2 Markov/TL delta^(n-1) = [2]^2     4.0437     847.14         -9.71 %    YES      YES (standard)
+3 [3]_q! , no division              6.1206    1285.39        +37.00 %    YES      YES (Poincare/dim)
+4 [3]_q!/q^3   CURRENT              4.4756     938.272089    -2.9e-10 %  no       NO (proved)
+5 [3]_q!/q^(3/2) half-centering     5.2338    1098.28        +17.05 %    no       partly
+6 q.[2]^2      near-miss            4.4884     940.98         +0.29 %    no       NO</p>
+<h3>The structural result</h3>
+<p>Every DERIVABLE option is bar-symmetric, and every bar-symmetric option MISSES.
+The only option that hits is the one proved non-derivable. That is not a gap in
+the search -- it follows from the earlier theorems: tr_M and [3]_q! are both
+bar-symmetric, so any braid-derived N is bar-symmetric, and the required N is
+not (F_Bor(q^-1) = q^6 F_Bor(q)).</p>
+<p>Searched bar-symmetric products [2]^b [3]^c [4]^e over b,c,e in [-4,4]x[-4,4]x
+[-2,2] (~400 candidates). Closest is [2]^3[3]^2[4]^-2 at 0.34 %. That is
+NUMEROLOGY, not evidence: three free exponents over ~400 candidates spanning a
+wide range will produce a sub-percent hit by chance, which is the
+search-space-entropy argument AGENTS.md uses against the 12-constant PSLQ basis.
+It is recorded so nobody mistakes it for a find.</p>
+<h3>The one principled bar-symmetric candidate</h3>
+<p>delta^(n-1) = [2]_q^2 -- the standard Markov/Temperley-Lieb strand
+normalisation, the loop value raised to (n-1). It is DERIVABLE, bar-symmetric,
+and misses by 9.71 %. That is the honest best available, and 9.71 % is far too
+large to be a residual.</p>
+<h3>What this means</h3>
+<p>The question "which normalisation is derivable from QOU?" has a definite answer:</p>
+<ul>
+<li>DERIVABLE: the writhe rule (gives 1), and the Markov/TL strand
+normalisation (gives [2]^2). Both bar-symmetric, both miss badly.</li>
+<li>NOT DERIVABLE: the one in use.</li>
+</ul>
+<p>So this is not a matter of finding the right derivation -- the derivable options
+are enumerated and none reproduces m_p. Either the mass identity needs a factor
+that is genuinely a declared convention (and should be labelled one), or
+something upstream of F_Bor -- the hbar_q convention, the muon anchor, or the
+trace convention -- is absorbing a q-power that belongs elsewhere. The second is
+worth checking: 1/hbar_q^2 is ALSO bar-asymmetric (hbar_q = 1 - 1/q), and the
+two asymmetries combine to a net q^-2 across m_mu . F_Bor.</p>
+<h2>The hbar_q repair hypothesis: TESTED and REFUTED (2026-08-19)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/fbor_normalisation_barsymmetry_probe.py"><code>computations/qbeta/fbor_normalisation_barsymmetry_probe.py</code></a> +
+<code>fbor-normalisation-barsymmetry.witness.json</code> (2 assertions, both pass).</p>
+<p>Last note here proposed the remaining repair: since <code>1/hbar_q^2</code> is ALSO
+bar-asymmetric (hbar_q = 1 - 1/q) and the two asymmetries combine to a net q^-2
+across m_mu . F_Bor, perhaps the q-power is simply MISPLACED -- use the
+bar-symmetric hbar_sym^2 = (q^{1/2} - q^{-1/2})^2 = q - 2 + 1/q and drop /q^3,
+giving a fully bar-symmetric mass identity.</p>
+<p>I proposed it, tested it, and it fails.</p>
+<h3>Why it is a real test rather than a reshuffle</h3>
+<p>q_0 is NOT free -- it is solved from the proton pin. So the alternative was
+re-solved for its own q, and then scored on m_mu/m_e, which was NOT used in the
+solve. That ratio is the corpus's own 9.5-sigma cross-check (proton-pinned =>
+m_mu is a prediction), so it discriminates.</p>
+<h3>Result</h3>
+<pre><code>CURRENT  hbar = 1 - 1/q, with /q^3      (bar-ASYMMETRIC)
+   q                  = 1.10997858275138
+   m_mu/m_e predicted = 206.768326370674
+   error              = 211.16 ppb          &#x3C;- the known mu-p tension
+
+ALTERNATIVE  hbar^2 = q - 2 + 1/q, no /q^3  (bar-SYMMETRIC)
+   q re-solved        = 1.12303052937477
+   m_mu/m_e predicted = 150.604111821442
+   error              = -2.716e8 ppb  (-27.16 %)
+
+ratio: the symmetric form is 1 286 334x WORSE on the cross-check.
+</code></pre>
+<h3>What this changes -- and it is a real update</h3>
+<p>The bar-symmetric alternative reproduces the proton pin (it has a q that does),
+but misses the untouched muon ratio by 27 %. So the /q^3 is NOT a misplaced
+q-power that symmetry would repair.</p>
+<p>The status of the factor is therefore sharper than "unjustified convention":</p>
+<p>NOT DERIVABLE   -- proved (unreachable by the writhe rule; double Poincare
+centering; sole bar-asymmetric step)
+NOT ARBITRARY   -- it and the hbar_q convention JOINTLY satisfy TWO
+independent observables (m_p pin and m_mu ratio) to ~200
+ppb, where the natural symmetric alternative misses the
+second by six orders of magnitude</p>
+<p>A wrong normalisation would generally not survive an independent cross-check.
+This one does. So the honest target is no longer "replace it with a derivable
+one" -- the derivable options are enumerated and all fail (option table above).
+It is "explain why THIS combination is the one that works".</p>
+<p>That is a harder and more interesting question, and it is the one I would put to
+the owner: the factor behaves like it encodes something real that the current
+derivation vocabulary cannot express.</p>
+<h2>WHERE /q^3 COMES FROM — it is the q-Schur Plancherel weight of the trivial block (2026-08-19)</h2>
+<p>Owner asked what the corpus and the literature say about the options. The
+option table above was INCOMPLETE: it never considered normalising by a single
+Wedderburn BLOCK weight. The corpus does exactly that, and the missing entry is
+the one in use.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/fbor_q3_is_qschur_plancherel_weight_probe.py"><code>computations/qbeta/fbor_q3_is_qschur_plancherel_weight_probe.py</code></a> (8/8, proton
+pin, convention D).</p>
+<h3>The provenance, and it is not arbitrary at all</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/phase5/phase2b_dim_v21_bridge_derivation.py#L29"><code>phase5/phase2b_dim_v21_bridge_derivation.py:29</code></a> states</p>
+<pre><code>F_Bor = |tr_M| . [3]_q!/q^3 = |tr_M| / y_(3),   y_lam = q^{c(lam)}/[n]_q!
+</code></pre>
+<p>and that is an EXACT identity: <code>c((3)) = 0+1+2 = 3</code> is the CONTENT SUM of the
+trivial partition. Measured: <code>1/y^Schur_(3) = 4.475573877740067446</code> = the
+current factor, to the last digit.</p>
+<p>This also explains the bar-asymmetry structurally, which nothing before did:
+bar sends <code>lam -> lam'</code>, and <code>c(lam') = -c(lam)</code>. So the factor is
+bar-asymmetric BECAUSE it is a single-block weight, and the block it picks is
+the chirality-extremal one. That is the first candidate to escape the
+bar-symmetry wall this bean hit — the wall was an artifact of only considering
+normalisers built from tr_M and [3]_q!, both bar-even.</p>
+<h3>The catch, measured</h3>
+<p><code>y_lam = q^{c(lam)}/[n]_q!</code> is the q-SCHUR PLANCHEREL family
+(<code>QSchurYLambdaClosedForm.lean</code> — and note the identification with the
+categorical weight there is a CONJECTURE CLASS, not a theorem). The <code>tr_M</code> in
+<code>F_Bor</code> is the WENZL/MARKOV trace. At the proton pin:</p>
+<pre><code>sum_lam y^Wenzl_lam . chi^lam(beta_Bor) = 0.99856216383678726595
+                                          = the Lean tr_M, residual 1.8e-71
+sum_lam y^Schur_lam . chi^lam(beta_Bor) = 0.66872287272701215631
+
+sum_lam dim_lam . y^Wenzl_lam = 1  EXACTLY   (= tr_M(1), the Markov
+                                              normalisation)
+sum_lam dim_lam . y^Schur_lam = 0.66967281337086841549
+</code></pre>
+<p>The first line is a THREE-WAY independent check — Lean closed form, the Wenzl
+weight formula, and the Phase-1c character — agreeing to 71 digits. So the
+Wenzl family is unambiguously the one that decomposes this trace, and the
+q-Schur family is not.</p>
+<p>So <code>/q^3</code> is a CROSS-FAMILY IMPORT: a q-Schur block weight applied to a Markov
+trace. AGENTS.md's notation register forbids exactly this ("three
+partition-weight families y_lam / w_lam / w~_lam are distinct at q != 1 --
+never conflate").</p>
+<h3>Two options collapse into one</h3>
+<pre><code>1/y^Wenzl_(2,1) = [2]_q^2   EXACTLY (22 digits, both pins)
+</code></pre>
+<p>So "normalise by the standard-rep block weight" and "the Markov/TL strand
+normalisation delta^(n-1)" are the SAME option, not two. It remains the best
+principled bar-symmetric candidate and still misses by 9.71 %.</p>
+<pre><code>1/y^Wenzl_(3)   = 1.9786142409559419401  ->  m_p = 411.38  (-56.2 %)
+y^Wenzl_(1,1,1) = 0  in convention D — the bar-partner of the trivial block
+                     is not available as a normaliser at all.
+</code></pre>
+<h3>Updated option table (proton pin, convention D)</h3>
+<p>option                                        N            m_p (MeV)   family
+writhe rule (w=0)                             1.0000       204.88      corpus rule
+1/y^Wenzl_(3)   trivial block                 1.9786       411.38      Wenzl
+1/y^Wenzl_(2,1) = [2]_q^2 = TL delta^(n-1)    4.0437       847.14      Wenzl
+[3]<em>q!  no division                           6.1206      1285.39      Poincare
+1/y^Schur</em>(3) = [3]_q!/q^3   CURRENT          4.4756       938.272089  q-SCHUR</p>
+<p>Every entry from the Wenzl family — the family that actually decomposes tr_M —
+misses. The only hit is the q-Schur import.</p>
+<h3>What the literature says</h3>
+<ul>
+<li>The Wenzl weight is the HOOK-CONTENT formula, and the witness records it as
+such: <code>s_{lam,X}(Q) = Q^{n(lam)} prod_x (1 - X Q^{c(x)})/(1 - Q^{h(x)})</code>.
+That is Stanley's principal specialisation
+<code>s_lam(1,q,...,q^{N-1}) = q^{n(lam)} prod_x [N+c(x)]/[h(x)] = q^{n(lam)} dim_q(lam)</code> — so a q-power carrying CONTENT is standard in this setting;
+what the q-Schur closed form drops is the hook/dimension half.</li>
+<li>The weights at the minimal idempotents were first computed by Ocneanu (that
+work is lost) and reproved by Geck; Jones (Ann. Math. 126 (1987) 335-388)
+is the canonical source for the Markov trace -> HOMFLY construction.</li>
+<li>HOMFLY framing: <code>H(D) = v^{-w(D)} P(D)</code>, so the framing correction is a
+WRITHE power and is 1 at w = 0 — which is what the Lean theorem
+<code>no_writhe_prefactor_yields_inv_cube</code> already says for beta_Bor.</li>
+<li>The remaining standard normaliser is the <code>(n-1)</code>-power of the loop value,
+i.e. <code>delta^{n-1} = [2]_q^2</code> — the option that collapses with the Wenzl
+standard block above.</li>
+</ul>
+<p>Sources fetched 2026-08-19 via WebSearch (arxiv.org is egress-blocked from
+this sandbox, so the Ocneanu/Geck and hook-content statements are from search
+summaries of arXiv math/9806163 "Weights of Markov Traces on Hecke Algebras"
+and ncatlab's hook-content page, NOT from the full texts).</p>
+<h3>What this changes for the open question</h3>
+<p>"Which normalisation is derivable?" now has a sharper answer than
+"none of them". The factor IS a canonical object — the q-Schur Plancherel
+weight of the trivial block, exponent = content sum — imported across a family
+boundary. So the live question becomes:</p>
+<pre><code>is there a reason the MASS channel should be normalised by the q-Schur
+Plancherel weight rather than by the Markov weight of its own trace?
+</code></pre>
+<p>That is answerable in principle (the two families differ by the hook/dimension
+half of the hook-content formula), and it is a much better-posed target than
+"what derives 3". Not attempted here.</p>
+<p>Scope-(a). Does not refute F_Bor; does not touch the Lean-proved |tr_M|.</p>
+<h2>2026-11-16 — Lean 4 Plancherel Normalisation &#x26; Three-Way Reconstruction Formalized (<a href="https://github.com/litlfred/qou/pull/8169">PR #8169</a>)</h2>
+<ul>
+<li><strong>Lean 4 formalization</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean"><code>folio/quantum-observable-universe/lean/QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean</code></a>, <code>0</code> <code>sorry</code>, wired into <code>QOU.lean</code>):
+<ul>
+<li><code>qschur_trivial_inv_eq_fbor_normaliser</code> &#x26; <code>qschur_bar_conjugate_duality</code>: proves <code>(y_{(3)}^Schur(q))⁻¹ = [3]_q!^bal / q³</code> and <code>y_{(1,1,1)}^Schur(q) = y_{(3)}^Schur(q⁻¹)</code> with <code>(y_{(1,1,1)}^Schur(q))⁻¹ = q⁶ · (y_{(3)}^Schur(q))⁻¹</code>.</li>
+<li><code>wenzl_weights_trace_normalised</code>, <code>wenzl_standard_block_inv_eq_two_bracket_sq</code>, &#x26; <code>wenzl_reconstructs_borromean_trM</code>: proves exact trace normalisation <code>1·y_{(3)}^Wenzl + 2·y_{(2,1)}^Wenzl + 1·y_{(1,1,1)}^Wenzl = 1</code>, <code>(y_{(2,1)}^Wenzl(q))⁻¹ = (q + q⁻¹)² = [2]_q²</code>, and exact algebraic reconstruction <code>y_{(3)}^Wenzl(q)·1 + y_{(2,1)}^Wenzl(q)·χ^{(2,1)}(β_Bor, q) + y_{(1,1,1)}^Wenzl(q)·1 = tr_M(β_Bor, q)</code>.</li>
+<li><code>net_bar_asymmetry_mmu_fbor</code>: proves <code>(1/ℏ_q²)([3]_q!^bal / q³) = [3]_q!^bal / (q² ℏ_sym²)</code>.</li>
+</ul>
+</li>
+<li><strong>50-dps probe &#x26; witness</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/plancherel_normalisation_and_scale_bounds_probe.py"><code>computations/probes/plancherel_normalisation_and_scale_bounds_probe.py</code></a> and <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/plancherel-normalisation-and-scale-bounds-probe.witness.json"><code>computations/probes/plancherel-normalisation-and-scale-bounds-probe.witness.json</code></a> (PR <a href="https://github.com/litlfred/qou/issues/8169"><code>litlfred/qou#8169</code></a>, head <a href="https://github.com/litlfred/qou/commit/32d6039de208cfa3dab898932c88023a55ef3267"><code>32d6039de208cfa3dab898932c88023a55ef3267</code></a>).</li>
+</ul>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9362">PR #9362</a> (a4e574d1382).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

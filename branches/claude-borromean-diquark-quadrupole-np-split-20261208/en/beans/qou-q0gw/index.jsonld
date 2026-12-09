@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q0gw",
+  "dcterms:title": "α-decay Q_α: split inherited binding-slope error from α-specific (B_α, preformation)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-27T19:46:04Z",
+  "dcterms:modified": "2026-11-29T10:25:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q0gw--%CE%B1-decay-q-%CE%B1-split-inherited-binding-slope-error.md"
+  },
+  "dcterms:description": "Accuracy-scorecard vector 5 (α-decay): derived Q_α is 585 % off (median 320 %) on 1,051 emitters; WKB half-lives at Q_exp are 0.35 dex. Goal: derive, no fitting; separate what Q_α inherits from the binding term (qou-brng / C2) from what is α-specific.\n\n## Finding 1 (2026-11-27, probe computations/probes/alpha_qalpha_inheritance/)\nQ_α = B_α − ΔB, ΔB = B(Z,N) − B(Z−2,N−2) (Lean QOU.Nuclear.AlphaQInheritance, sorry-free, generic CommRing).\n- Production mass table (mass-table-comprehensive, Q-CLT −8G m_e Σ ln|V|) has ONE alpha-line slope on all 1,051 pairs: ΔB_pred = 9.5366 MeV (2.384 MeV/nucleon). So Q_pred is a single number for every emitter and carries no information about which nuclei α-decay.\n- Error split at medians: total +15.08 MeV = α-cluster +1.03 (M3a B_α 29.33 vs 28.30) + inherited +14.05 (ΔB 9.54 vs 23.59). Median row-wise inherited share 93 %.\n- Model mixing: the scorecard pairs the M3a K4 ⁴He with the Q-CLT chain parent/daughter. The chain's own ⁴He (B(8Be) − ΔB = 6.84 MeV) gives Q_α = −2.70 MeV for every nucleus (no α emitters at all). Neither pairing is self-consistent; the 585 % number measures the mixture.\n- Target for the binding term (comparison only, not an input): with the derived Coulomb slope ΔE_C (Form-B α_q, CAL-3 r0_FCC; median 34.82 MeV), the nuclear α-line slope must be ≈ 57.86 MeV = 14.47 MeV/nucleon (median). This is a sharp number for qou-brng / C2 in place of \"A ≥ 5 underbound ~69 %\".\n\n## α-specific remainder\n- B_α: M3a 29.33, 64 m_e G 29.96, AME 28.30 (+3.6 % / +5.9 %).\n- WKB: open-shell 0.14–0.89 dex at Q_exp, ²¹⁰Po closed by Mayer–Jensen S_α = 1/20 (+0.044 dex). Open-shell S_α = 1 is an assumption, not derived.\n\n## Next\n1. Report the split to C2 / B1 threads; Q_α accuracy waits on the binding slope (inherited, not α work).\n2. Scorecard: show Q_α with a self-consistent B_α (same model for parent, daughter, α), label the current row as mixed.\n3. Derive open-shell preformation (seniority overlap for 2g9/2, 1i11/2...) with the same Mayer–Jensen rule as ²¹⁰Po; record if it worsens the fit.\n\n\n## 2026-11-27 update\n- Scorecard relabel: PR #9672. The mixed rows are labelled, and a chain-only row gives Q_alpha = -2.70 MeV for every nucleus (0/1051 exothermic).\n- Preformation bound (Lean AlphaPreformationBound, sorry-free): since 0<S<=1, T = T_WKB/S >= T_WKB. Of the 7 bare-WKB emitters, 4 cannot be closed by any preformation (8Be, 222Rn, 226Ra, 238U, S_req 7.7/1.39/1.55/2.54). Their miss is on the barrier side: Q, radius or deformation. 3 can be closed (212Po S_req 0.447, 214Po 0.726, 210Po 0.0553, the last already matched by MJ 1/20).\n- Scope (a) negative: reading the 210Po Mayer-Jensen rule literally for 212Po/214Po gives S=0.01 and dex +1.65/+1.86. That is worse than bare WKB. Open-shell pair coherence is missing from the counting rule.\n- Still open: a derived open-shell (coherent-pair) preformation for 212Po/214Po, and the barrier-side miss for the deformed actinides.\n\n\n\n2026-11-27 note from the Coulomb (G3) thread, PR #9691: the 34.82 MeV α-line Coulomb slope used the uniform-ball f = (3/5)^{3/2} = 0.464758. With the derived q-Hankel f = 0.520011 (PR #9665) and the same CAL-3 length, every Coulomb energy scales by 1.118885, so the slope is about 38.96 MeV and the nuclear-part target shifts with it. The length is still conditional: its coefficient was selected and A^{1/3} was assumed. Re-derive the split once G3 lands.\n\n2026-11-28 (merge-steward): PR #10004 (`AlphaSeniorityPreformation.lean` 0 sorry + 3 two-step SHA-stamped 80-dps proton-pinned witnesses, 19/19 passed) landed on `origin/main` (`ef0b7571363f020ecc4cb69a0c66b14e42c96c88`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

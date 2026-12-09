@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dl1k",
+  "dcterms:title": "Lean-prove CategoricalLagrangian -> q-Laplacian / QNavierStokes -> MassTraceIdentity / MassTraceMarkov -> Two-Term Nucleon Splitting Bridge over real QOU types",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-18T19:52:23Z",
+  "dcterms:modified": "2026-11-18T20:19:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-7xl8/",
+    "dcterms:identifier": "qou-7xl8",
+    "dcterms:title": "EPIC: Two-Term Categorical Mass & Splitting Decomposition (Δm_QCD + Δm_QED from ℒ_q = \\U0001D49F_∇² + ψ*⊗\\U0001D49F_∇ψ) — Formalize-First Lean Proofs, Cottingham Self-Energy, and 211 ppb μ–p Tension"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dl1k--lean-prove-categoricallagrangian-q-laplacian-qnavi.md"
+  },
+  "dcterms:description": "In `folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean` (importing `QOU.QuantumObservableUniverses.QDifferentialGeometry`, `QOU.Torsion.MassTraceIdentity`, `QOU.Torsion.MassTraceMarkov`, and `QOU.MassTheory.NeutronProtonEMSign`):\n1. Prove directly on `QOU.CategoricalDiracOperator` and `QOU.CategoricalLagrangian` in any `R`-linear preadditive category `C` (`[Category C] [MonoidalCategory C] [BraidedCategory C] [Preadditive C] [Linear R C]`) that:\n   - `dirac.dirac ≫ dirac.dirac` expands bilinearly in `End_C(fh.obj)` into the 3-term `q`-Laplacian morphism sum `qinv² • (nabla ≫ nabla) + (qinv * (1 - qinv)) • (nabla ≫ reeb + reeb ≫ nabla) + (1 - qinv)² • (reeb ≫ reeb)`,\n   - `lagrangian` expands into the 5-term morphism sum in `End_C(fh.obj)` combining the 3-term bosonic square and the 2-term fermionic matter coupling `qinv • (costate ≫ state ≫ nabla) + (1 - qinv) • (costate ≫ state ≫ reeb)`,\n   - Any `R`-linear trace functional `τ : (fh.obj ⟶ fh.obj) →ₗ[R] R` maps `L.lagrangian` to the two-term additive sum `τ(𝒟_∇²) + τ(ψ* ⊗ 𝒟_∇ψ)`, and for two states `(ψ_n, ψ_p)` sharing the same connection `∇`, the bosonic term `τ(𝒟_∇²)` cancels in `τ(ℒ_q(∇, ψ_n)) - τ(ℒ_q(∇, ψ_p))` or isolates the spin-braid + charge-asymmetric difference!\n2. Connect via `MassTraceIdentity` (`yekutieli2015`, `broda2002`) and `MassTraceMarkov` (`pimsner-popa-1986`, `jones2015vonneumann`) to `NeutronProtonEMSign`.\n3. NO fake `Int`/`Bool` wrapper structs without `QOU` imports! If any sub-bridge is open, document the exact remaining Lean goal state on this bean.\n\n\n\n## Completion & Adversarial Verification Record (2026-11-18)\n- **Lean Module:** `folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean`\n- **Verification:**\n  - `bash scripts/lean-verify.sh folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverses/CategoricalLagrangianTwoTermBridge.lean`: `✓ exit 0 — checks` (`0` sorries, `0` warnings)\n  - `python3 scripts/lean-borrowed-name-audit.py --strict`: `0 CRITICAL, 0 major, 0 advisory`\n  - `python3 scripts/lean-definition-collapsed-audit.py --strict`: `0 CRITICAL, 0 advisory`\n  - Adversarial review (`qou-gt6w`, `lane-7b4f`): **PASS** (`#print axioms`: `⊆ [propext, Classical.choice, Quot.sound]`, `0` axioms on `trace_lagrangian_two_term_split`)."
+}

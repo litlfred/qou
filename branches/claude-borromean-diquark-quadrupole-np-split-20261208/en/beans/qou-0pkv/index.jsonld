@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0pkv",
+  "dcterms:title": "Define the Bring residue before bring-residue-resolvent can be proved",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T15:00:00Z",
+  "dcterms:modified": "2026-12-07T15:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0pkv--define-the-bring-residue-before-bring-residue-reso.md"
+  },
+  "dcterms:description": "`prop:bring-residue-resolvent` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nThe statement says 'the residue / Schwarz integral on Bring's surface' yields F_n = 1/(1 - h_q q^n), but no block or Lean declaration defines that integral. The Lean defines F_n as (1 - h_q q^n)^{-1} and proves (1 - h_q q^n) F_n = 1, a tautology. 'Simple pole of order n' contradicts itself.\n\n## Suggested fix\n\nDefine the residue/Schwarz integral, then evaluate it; until then mark the block open or a conjecture.\n\n## Done when\n\nThe statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.\n\n## Note (2026-12-07)\n\nNo honest definition makes this provable (see litlfred/qou#13017 body). Handed to thread \"Critically audit and narrow the conjectures\" for a kind change."
+}

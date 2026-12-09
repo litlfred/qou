@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vol(4_1) &lt; Vol(5_2) reduces to an ALGEBRAIC angle inequality — no certified transcendental needed (qou-52ch)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-52ch",
+  "dcterms:title": "Vol(4_1) < Vol(5_2) reduces to an ALGEBRAIC angle inequality — no certified transcendental needed",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T08:45:00Z",
+  "dcterms:modified": "2026-08-30T14:17:41Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-52ch--vol41-lt-vol52-reduces-to-an-algebraic-angle-ineq.md"
+  },
+  "dcterms:description": "Follows `qou-f8lit` (#6084, #6138). **Correcting my own characterisation first:**\nI closed #6138's report by calling this item *\"blocked on method — certified Λ at\nangles that are not rational multiples of π.\"* Measured, that was a claim about a\nsurface I had not walked. It is wrong twice over: the corpus already carries the\nmachinery, and the route does not need certified Λ at all.\n\n## The reduction (MEASURED, not proved)\n\n[`computations/knots/five_two_volume_chord_reduction_probe.py`](../computations/knots/five_two_volume_chord_reduction_probe.py)\n\nRivin concavity (`QOU.Knot.Rivin.strictConcaveOn_tetVolLine`, **proved**, lean-direct\nexit 0, zero sorry warnings) makes the ideal-tetrahedron volume\n`f(a) = Λ(a₁)+Λ(a₂)+Λ(a₃)` strictly concave along every line in the angle simplex.\nTake the segment\n\n    r = (π/3, π/3, π/3)        f(r) = Cl₂(π/3)     the regular tetrahedron\n    → simplex BOUNDARY         f     = 0           degenerate: Λ(0)+Λ(b)+Λ(π−b) = 0\n\nThe 5₂ angle triple sits on that segment at fraction `t` from `r`, so concavity puts\n`f` **above** the chord:\n\n    VOL_5_2 = 3·f(a) ≥ 3(1−t)·Cl₂(π/3)        VOL_4_1 = 2·Cl₂(π/3)\n\n**`Cl₂(π/3)` cancels.** The comparison is `3(1−t) > 2`, i.e. `t < 1/3`, and since the\nboundary is reached first by the *smallest* angle, `t = 1 − 3·a_min/π`. So:\n\n> **`VOL_4_1 < VOL_5_2`  ⟸  every dihedral angle of the 5₂ tetrahedron exceeds `2π/9`.**\n\nNo certified transcendental value appears on either side. That is the whole point:\nthe blocker I named — certifying Λ off `π/3` — is not on the path.\n\n## Numbers (60 dps, mpmath, no float64)\n\n    dihedral angles   1.0300194897   1.4077154426   0.7038577213\n    2π/9              0.6981317008\n    smallest margin   0.0057260205        (0.82 %)\n    t                 0.3278653865   vs 1/3, slack 0.0054679468\n    3(1−t)            2.0164038404   vs 2\n    chord LB VOL_5_2  2.0465321530   vs VOL_4_1 = 2.0298832128   (clears by 0.82 %)\n    VOL_5_2 actual    2.8281220883\n\n**It is tight — 0.82 %.** That is the number to carry: any Lean bracket on the angles\nmust be good to well under a percent, which rules out coarse estimates but is\ncomfortable for rational brackets on an algebraic quantity.\n\n## Why the inequality is algebraic\n\n`a_min = arg((y₁−1)/y₁)` with `y₁` the non-real root of `X³−2X²+3X−1`, so\n\n    a_min > 2π/9   ⟺   Im(z)/Re(z) > tan(2π/9),   z = (y₁−1)/y₁,  Re(z) > 0\n\nand `tan(2π/9)` is algebraic: with `θ = 2π/9`, `3θ = 2π/3` and `tan(2π/3) = −√3`, the\ntriple-angle formula gives `τ³ + 3√3·τ² − 3τ − √3 = 0`. So **both** sides are roots of\ncubics (one over `ℚ`, one over `ℚ(√3)`) and admit rational brackets — `nlinarith` with\n`Real.sq_sqrt 3` territory, not special-function territory.\n\n`QOU.Knot.FiveTwoShapeBounds` (landed #6084) already brackets `y₁`, and **the existing\nbracket is already sufficient — no refinement needed.**\n\n### CORRECTION — my first answer here said the opposite, and was wrong\n\nI first interval-evaluated the condition over a rational **box** for `(Re y₁, Im y₁)`,\nconcluded the existing bounds fall short by `0.0176`, and wrote that denominators of\n**200** were required (`156/200 < Re < 157/200`, `261/200 < Im < 262/200`), noting\npointedly that den=100 \"still falls short\". **All of that is an artefact of the\nrelaxation.** Re and Im are not independent — both are functions of the single real\nroot `t` of `X³−2X²+3X−1`:\n\n    Re = (2 − t)/2            Im = √(3t² − 4t + 8)/2\n\nso a box over `(Re, Im)` discards the constraint linking them, and here it discards\nenough to **invert the answer**.\n\n### The correct analysis\n\n    Re² − Re + Im²  =  (4t² − 6t + 8)/4\n\n    ratio(t)  =  Im / (Re² − Re + Im²)  =  2√(3t² − 4t + 8) / (4t² − 6t + 8)\n\n`ratio` is strictly **increasing** across the bracket (`ratio′ ≈ 0.25–0.28` on\n`[0.39, 0.46]`), so a **lower** bracket on `t` alone settles it:\n\n    critical t (ratio = tan 2π/9)   0.3943107684\n    EXISTING realRoot_gt : 2/5 < t  ratio(2/5) = 0.8406972467\n    tan(2π/9)                       0.8390996312\n    margin                          0.0015976155      SUFFICIENT\n\n**Consequences for the Lean, all in the easier direction.** No new bracketing. The\n*upper* bracket `realRoot_lt` and the separate `Re`/`Im` bounds are not needed for this\neither — the whole angle condition rests on `2/5 < realRoot` plus monotonicity of a\nrational-plus-one-square-root function.\n\n### And it retroactively vindicates a docstring I was about to correct\n\n`FiveTwoShapeBounds` §3 says *\"the margins are deliberately loose … there is no reason\nto chase digits.\"* I had this queued as a false claim to fix, on the strength of the\nbox analysis. Its stated **reason** is still wrong (it cites \"34 % headroom\" for a\nconsumer whose chord bound clears by 0.82 %), but its **advice** is right, and my\ncorrection would have been the error. Fix the number, keep the conclusion.\n\n## The Lean gap, stated so nobody reads this as done\n\nEvery ingredient exists, but the assembly has one identified hole:\n\n* `strictConcaveOn_tetVolLine` is stated on `tetLineDomain`, and the chord's far\n  endpoint is a **degenerate** tetrahedron *on the boundary*. Extending to the closed\n  segment needs a continuity step — `QOU.Knot.continuous_Lob` exists — plus\n  `FlatTetrahedra.BlochWigner_lob_eq_zero_of_im_eq_zero` for the endpoint value.\n* The `a_min` identification needs all three angles bracketed (the reduction is\n  cleaner as *\"all three exceed 2π/9\"*, which avoids proving which one is minimal).\n\n**This is a measurement, not a proof.** Scope (a): the reduction holds numerically at\n60 dps and the route is unobstructed as far as measured; it is not established in Lean.\n\n## What it closes if it lands\n\n`QOU.Encounter.FiveTwoVolumeBridge` deliberately states the 4₁/5₂ comparison as an\n**equivalence** because the corpus does not prove the inequality — `MostowRigidity`'s\nversion discharged by `norm_num` on two truncated decimals, which proves nothing about\nthe exact constants (that was the #6084 finding). This would make it a real inequality.\n\n## Gate status\n\nPrecision gates: the five REDs (`q0-anchor flip`, `q0-anchor refill ratchet`,\n`float64-padding ratchet`, `q0-value drift ratchet`, `witness scriptFile provenance`)\nare **byte-identically present on clean `main`** — measured by stashing this branch and\nre-running the full gate, not inferred from \"my diff has no witness\". The probe itself\ncarries no `float()` and no numpy.\n\n**Trap worth re-recording:** a `precision-gates.sh` run **writes 9 witness files** as a\nside effect. Restore the whole `computations/` tree after any gate run, not the one file\nyou were looking at — otherwise a dirty tree reads as real work.\n\n## 2026-08-30 — two Lean modules landed; and the remainder is NOT \"just arithmetic\"\n\n### Landed (#6141, both `lean`-direct exit 0, `#print axioms` clean, guard-registered)\n\n**`QOU/Archimedean/LobMonotonicity.lean`** (4 decls). `Λ′ < 0` exactly where\n`2 sin t > 1`, hence `StrictAntiOn Λ (Icc (π/6) (5π/6))`, plus\n`Lob_sub_Lob_add_pos` in the form the chord consumes. The corpus already proved\n`Λ′ = −log(2 sin t)`; only the consequence was missing.\n\n**`QOU/Knot/FiveTwoAngleSum.lean`** (5 decls). `VOL_5_2 = 3·(Λ a₁ + Λ a₂ + Λ a₃)`,\ntranslating the Bloch–Wigner definition into the **angle functional** that\n`strictConcaveOn_tetVolLine` is stated for.\n\n### The boundary-continuity gap does not exist\n\nEarlier entries called the chord's degenerate far endpoint the one genuinely new\nLean. It is not: `volChart` is the honest Λ-sum on all of `ℝ×ℝ`, and\n`volChart_eq_zero_of_not_mem` proves it **exactly 0** on the boundary, sorry-free,\nvia `Lob_pi_sub` + `Lob_zero`. The far point can instead be taken strictly\nINTERIOR at `s ≈ 3.02` (boundary is at `3.0500`), where only `f ≥ 0` is needed —\nand that follows from the two lemmas above with no value of `Λ`.\n\n### I nearly duplicated `fiveTwoTet`\n\nIt already exists in `FiveTwoVolumeConstant.lean`, with the triangulation and a\ncorrection recording that the middle tetrahedron is `1/(1−y₁)`, not `y₁`, the\nvolume claim surviving via `rotate_angles`. Lean rejected the duplicate.\n**My corpus-grep had been at topic level, not at DECLARATION level** — \"does the\ncorpus bound VOL_5_2?\" rather than \"does `fiveTwoTet` exist?\".\n\n### CORRECTION — the remaining step is bigger than I said\n\nI signed off the previous turn calling the remainder *\"assembly, arithmetic\nagainst `FiveTwoShapeBounds`, not new mathematics.\"* Measured, that is wrong.\n`FiveTwoShapeBounds` brackets `Re` and `Im` of the **shape**; the chord needs\nbrackets on the **angles**, which are `arg` of derived complex numbers. The\ncorpus has **no** numeric `arg`/`arctan` bracketing at all — only qualitative\nfacts (`arg_nonneg_of_im_nonneg`, `arg_ne_pi_of_im_ne_zero`).\n\nThe route, with each prerequisite checked against Mathlib rather than assumed:\n\n    arg z > 2π/9  ⟺  tan(arg z) > tan(2π/9)      [both in (0, π/2)]\n                  ⟺  Im z / Re z > τ,  τ = tan(2π/9)\n\n    Complex.tan_arg : Real.tan (arg x) = x.im / x.re        EXISTS\n    strictMonoOn_tan, tan_lt_tan_of_nonneg_of_lt_pi_div_two EXISTS\n    Real.tan_pi_div_three                                   EXISTS\n    Real.tan_two_mul                                        EXISTS\n    tan_three_mul                                           **DOES NOT EXIST**\n\nSo the one genuinely missing piece is a **triple-angle step for `tan`**, derived\nfrom `tan_two_mul` + `tan_add`, used to pin `τ` by `τ³ + 3√3τ² − 3τ − √3 = 0`\n(from `tan(3·2π/9) = tan(2π/3) = −√3`) and then bracket it rationally.\n\nThat is a real tranche, not arithmetic. Naming it precisely so the next attempt\nstarts from the gap rather than rediscovering it.\n\n### Remaining checklist\n\n1. `tan_three_mul` (derive) → the cubic for `τ = tan(2π/9)` → rational bracket.\n2. Angle brackets for `a₁, a₂, a₃` via `Complex.tan_arg` + `FiveTwoShapeBounds`.\n3. Domain membership of `0, 1, s₀` in `tetLineDomain` at `s₀ = 151/50`.\n4. Far point `f(s₀) ≥ 0` — the two `LobMonotonicity` lemmas, already landed.\n5. Chord from `strictConcaveOn_tetVolLine`; conclude via `VOL_5_2_eq_three_mul_lob_sum`.\n\nSteps 4 and 5 are done or one-liners. **1 and 2 are the work.**\n\n## 2026-08-30 — the cubic I recorded for `tan(2π/9)` was WRONG BY TWO SIGNS\n\nCorrected above, in two places, and in the #6141 body.\n\n    RECORDED   τ³ − 3√3τ² − 3τ + √3   evaluates to  −3.85299750422\n    CORRECT    τ³ + 3√3τ² − 3τ − √3   evaluates to  −6.9e−41   (i.e. exact)\n\nFrom `tan(3θ) = (3t − t³)/(1 − 3t²) = tan(2π/3) = −√3`:\n\n    3t − t³ = −√3(1 − 3t²) = −√3 + 3√3 t²   ⟹   t³ + 3√3 t² − 3t − √3 = 0\n\nI dropped the sign when moving the terms across. **I asserted this in three\ndurable artifacts — this bean twice and the PR body — without ever evaluating\nit**, which is the defect class this whole arc exists to document, and the\nfourth instance of it today. A hand-derived identity is a claim; one line of\n`mpmath` is the check.\n\n### It also turns out not to be needed for the bound\n\nPinning `τ` by its cubic is one route. The chord only needs an UPPER bound on\n`τ` beneath `Im(z)/Re(z)`, and there is rational room:\n\n    τ = tan(2π/9)  = 0.8390996312\n    21/25          = 0.84             ← any rational in between works\n    Im(z)/Re(z)    = 0.8489044917\n\nSo `τ < 21/25 < Im/Re` suffices, and `21/25` has 0.6 % clearance on the left\nand 0.6 % on the right. The cubic is still the natural way to *establish*\n`τ < 21/25` in Lean (sign-check at a rational, as `FiveTwoShapeBounds` does for\n`realRoot`) — but the target is now a single rational inequality rather than a\nfull bracket, which is strictly less work than the checklist above assumed.\n\n## 2026-08-30 — the `z⁹` route replaces the whole tan/arctan plan\n\nFound while starting the `tan_three_mul` derivation the checklist above calls\nfor. **That derivation is not needed, and neither is the cubic.**\n\n`2π/9` is exactly one ninth of a full turn, so for `z` whose argument is pinned\nto a window narrow enough to fix the branch,\n\n    arg z > 2π/9   ⟺   9·arg z > 2π   ⟺   Im(z⁹) > 0\n\nbecause `arg(z⁹) = 9·arg z (mod 2π)` and positive imaginary part is exactly\n`arg ∈ (0, π)`. The branch window is `arg z ∈ (π/6, π/4)`, i.e.\n\n    √3·Im(z) > Re(z)     and     Im(z) < Re(z)\n\nboth **algebraic**, and they put `9·arg z` in `(3π/2, 9π/4) ⊂ (π, 3π)`.\n\n### What it replaces\n\n| | tan route | `z⁹` route |\n|---|---|---|\n| Mathlib lemma | `tan_three_mul` — **does not exist** | `Complex.arg_pow_coe_angle` — **exists** |\n| extra derivation | cubic `τ³ + 3√3τ² − 3τ − √3 = 0` for `tan(2π/9)` | none |\n| numeric target | rational bracket `τ < 21/25`, 0.6 % clearance | polynomial sign check |\n| robustness | ratio margin 0.0098 | sign of `Im(z⁹)` survives a **1e-3 box** on both coordinates of `z` |\n\n### And it closes on the bracket already proved\n\n    at t = 2/5 (QOU.Knot.FiveTwoShapeBounds.realRoot_gt):\n      Im(z⁹) = 0.0022520546  > 0          ✓\n      branch window                        ✓ both\n    at the true root:\n      Im(z⁹) = 0.0145327484\n      arg(z⁹) = 0.0515341845 = 9·arg z − 2π   ✓ (branch confirmed)\n\nCritical `t` is **0.3943107684** — the same value the tan analysis gave, as it\nmust be. So only a LOWER bracket on `realRoot` is needed, and `2/5` is it.\n\n### Revised checklist (supersedes the one above)\n\n1. ~~`tan_three_mul` → cubic for `τ` → rational bracket~~ **not needed**\n2. Branch window `√3·Im(z) > Re(z)`, `Im(z) < Re(z)` from `FiveTwoShapeBounds`.\n3. `Im(z⁹) > 0` — polynomial in `Re(z)`, `Im(z)`, from the same brackets.\n4. `arg z > 2π/9` via `Complex.arg_pow_coe_angle` + `arg_nonneg_iff`.\n5. Domain membership, far point, chord — **already done or one-liners**.\n\nThe `Real.Angle` bookkeeping in step 4 is the only fiddly part left, and it is\nstandard rather than missing.\n\n**Recorded because the previous checklist would have sent the next attempt\nstraight into deriving a Mathlib lemma that the problem does not require** —\nand because I only looked for this route after the sign error forced me to\nre-derive the cubic by hand. Checking a wrong answer found a better question.\n\n## 2026-08-30 — CORRECTION: the `z⁹` route does NOT close on `2/5`, and the\n## mod-cubic reduction gives the real answer\n\nThe entry above says *\"the `z⁹` route closes on `2/5 < realRoot` ALONE.\"*\n**Wrong.** It came from evaluating `Im(z⁹)` along `z(t) = 1 − 1/y(t)` at\n`t = 2/5`, and `|y₁|² = 1/t` — the identity that makes that parametrisation\nright — **holds only AT the root**, because it *is* the cubic in disguise\n(`t·(t²−2t+3) = 1`). Away from the root, `z(t)` is not the shape of anything.\n\nSame error shape as interval-evaluating `(Re, Im)` as independent variables,\none level down: **evaluating along a parametrisation that is not constrained\nthe way the actual object is.** Second instance on this item.\n\n### Done correctly: reduce modulo the cubic\n\nWith `|y₁|² = 1/t` (valid at the root, i.e. exactly where we work):\n\n    Re(z) = (t² − 2t + 2)/2          Im(z) = t·√(3t² − 4t + 8)/2\n\n`Im(z⁹) = Im(z)·Q(Re², Im²)` with `Q(A,B) = 9A⁴ − 84A³B + 126A²B² − 36AB³ + B⁴`,\nand `Re²`, `Im²` are polynomial in `t`. So `Im(z⁹) > 0` is a degree-15\npolynomial condition — which, **reduced modulo the cubic, collapses to**\n\n    Q(t) ≡ −3t² + 6t − 2\n\nExact at the root: both the degree-15 form and the quadratic give\n`0.025846128265761922117`.\n\n### The three conditions, and two of them are FREE\n\n| condition | reduced mod cubic | needs |\n|---|---|---|\n| `Im(z) < Re(z)` (arg < π/4) | `−2t² + 2t = −2t(t−1)` | `0 < t < 1` — **`realRoot_pos` + `realRoot_lt_one`, already proved** |\n| `√3·Im(z) > Re(z)` (arg > π/6) | `8t² − 8t + 4 = 8(t−½)² + 2` | **nothing — unconditional** |\n| `Im(z⁹) > 0` | `−3t² + 6t − 2` | `t > (3−√3)/3 = 0.4226497` |\n\nSo the whole angle condition rests on **one** inequality, and the existing\n`realRoot_gt : 2/5 < realRoot` fails it (`Q_red(2/5) = −0.08`).\n\n### The bracket that is actually needed\n\n    t > 2/5     g = -0.056        Q_red = -0.080   BAD\n    t > 17/40   g = -0.0094844    Q_red = +0.0081  usable, tight\n    t > 3/7     g = -0.0029155    Q_red = +0.0204  ← use this\n    t > 43/100  g = -0.000293     Q_red = +0.0253  usable, g very tight\n\n`3/7` balances both margins. It is proved exactly as `realRoot_gt` is —\n`g(3/7) < 0` plus monotonicity — so this is a tighter constant in an existing\nproof, not a new technique. Rate the earlier \"no refinement needed\" claim as\nsuperseded: that was true for the *tan* route's ratio test and false for this one.\n\n### Revised remaining Lean\n\n1. `realRoot_gt' : 3/7 < realRoot` — same shape as `realRoot_gt`, tighter constant.\n2. `−3t² + 6t − 2 > 0` from (1) — `nlinarith`.\n3. The two free branch conditions — from `realRoot_pos` / `realRoot_lt_one` / nothing.\n4. `arg z > 2π/9` via `Complex.arg_pow_coe_angle` + `arg_nonneg_iff`.\n5. Chord, far point, conclusion — already done or one-liners.\n\nStep 4's `Real.Angle` bookkeeping remains the only fiddly part.\n\n## 2026-08-30 — PROVED: `2π/9 < fiveTwoTet.angle₃`\n\n`QOU/Knot/FiveTwoNinthPower.lean`, **26 declarations**, `lean`-direct exit 0,\n`#print axioms` clean on every one (no `sorryAx`), axiom guard 26/26.\n\nThe chain, and no step touches a value of a transcendental function:\n\n    z := 1 − y₁⁻¹              arg z IS tetAngle₃ y₁  (zz_arg_eq_angle₃)\n    z³ = z − 1                 Landen image of y₁'s cubic; z³−z+1 = (y³−2y²+3y−1)/y³\n    z⁹ = −3z² + 4z − 2         one reduction — no degree-9 expansion\n    Im(z⁹) = Im z · (4 − 6 Re z)\n    ‖y₁‖²·t = 1                straight off `saddle.hprod`\n    Re z = (t²−2t+2)/2         so `Re z < 2/3` IS the quadratic −3t²+6t−2 > 0\n    arg z ∈ (π/6, π/4)         both from §2's reduced polynomials, by squaring\n    arg(z⁹) ≡ 9·arg z (mod 2π) window forces winding number exactly 1\n    ⟹ 2π/9 < arg z\n\n### The plan's remaining \"hard part\" evaporated\n\nThe checklist expected the degree-15 polynomial and its reduction modulo the\ncubic to be the work. **Both are unnecessary** — they were the shape of the\nproblem before noticing that `z` has its own cubic. Noticing it turned a\ndegree-15 identity into `(z−1)³`.\n\n### The two numeric inputs, both small\n\n* `realRoot_gt_three_sevenths` — `2/5` is genuinely not enough (the quadratic is\n  negative there); `3/7` is, proved exactly as `realRoot_gt` is.\n* The two branch inequalities lift from §2 by squaring, with exact cofactors:\n  `(2Re)² − (2Im)² = (−2t²+2t) + (−2t−4)·cubic`, and\n  `3(2Im)² − (2Re)² = (8t²−8t+4) + (8t+8)·cubic`.\n\n### Corrected a stale header while landing this\n\n`FiveTwoShapeBounds`'s module header asserted the route \"needs interval\narithmetic on `sin` at irrational arguments — machinery the corpus does not\nhave, and its own project.\" **False, and it named the wrong obstruction**: no\n`Λ` value is needed, because `Cl₂(π/3)` cancels from both sides of the chord.\nCorrected in place, with the `2/5`-is-insufficient consequence recorded there.\n\n### NOT proved\n\nThat `angle₃` is the **smallest** of the three angles. It is numerically\n(`0.7039` against `1.0300` and `1.4077`), and the chord bound wants the minimum.\nEither prove the ordering, or prove all three exceed `2π/9` — the latter is\nprobably easier, since the other two are nowhere near the bound.\n\nThat, plus assembling the chord itself, is what stands between here and\n`VOL_4_1 < VOL_5_2`.\n\n## 2026-08-30 — the \"NOT proved\" item is closed: ALL THREE angles exceed `2π/9`\n\nThe entry above left the ordering open — that `angle₃` is the smallest, which\nthe chord bound needs. **The ordering does not have to be proved.** Both other\nangles clear the bound by a cheaper route: they exceed `π/4`, and\n`π/4 > 2π/9` because `1/4 > 2/9`.\n\n    angle₁ > π/4    ⟸ Im(y₁) > Re(y₁), which reduces to 2t² + 4 > 0 —\n                      unconditional, given Re(y₁) > 0 (from t < 1)\n    angle₁ < π/2    ⟸ Re(y₁) > 0\n    angle₃ < π/4    already proved (zz_arg_lt_pi_div_four)\n    angle₂ > π/4    ⟸ angle_sum minus the two above\n\n`all_angles_gt_two_pi_div_nine` therefore holds, and the chord hypothesis is\nsatisfied for the minimum whichever it is.\n\nModule now **32 declarations**, all `#print axioms` clean, guard 32/32.\n\n**What actually remains for `VOL_4_1 < VOL_5_2`** is only the chord assembly\nitself: instantiate `strictConcaveOn_tetVolLine` on the segment from the regular\npoint, discharge the far point at `s ≈ 3.02` with `LobMonotonicity` +\n`Lob_nonneg_of_lt_pi_div_two`, and read off through\n`VOL_5_2_eq_three_mul_lob_sum`. Every input to that is now proved.\n\n## 2026-08-30 — the chord assembly, planned out: `s₀ = 3` EXACTLY, and one input missing\n\nWorked the assembly while the merge was rate-limited. It lands on a pleasingly\ntight configuration, and on exactly one gap.\n\n### `s₀ = 3` is forced, and it is the right value\n\nChord from the regular point (`t = 0`) to a far point (`t = s₀`), with the 5₂\ntriple at `t = 1`:\n\n    f(1) > (1 − 1/s₀)·f(0) + (1/s₀)·f(s₀)          [StrictConcaveOn]\n    f(0) = 3Λ(π/3) = Cl₂(π/3)                      [three_Lob_pi_div_three]\n    3·f(1) = VOL_5_2                               [VOL_5_2_eq_three_mul_lob_sum]\n    VOL_4_1 = 2·Cl₂(π/3)\n\n`3(1 − 1/s₀) ≥ 2 ⟺ s₀ ≥ 3`, so `s₀ = 3` is the smallest that works. And\ndomain membership at `s₀ = 3` — `π/3 + 3(a₃ − π/3) > 0` — is **exactly**\n`3a₃ > 2π/3`, i.e. `a₃ > 2π/9`: the theorem just proved, with nothing to spare.\nThe two conditions meet at the same point.\n\nStrictness is free: `StrictConcaveOn` gives `>`, so `f(3) ≥ 0` suffices — no\nneed for `> 0`.\n\n### The one missing input: `f(3) ≥ 0`\n\nAt `s = 3` the angles are `bᵢ = 3aᵢ − 2π/3`, numerically\n`(0.9957, 2.1288, 0.01718)`, summing to π, with `f(3) = 0.0841`. Proving\n`f(3) ≥ 0` needs one of:\n\n* **General nonnegativity of the Λ-sum** — `Λα + Λβ + Λγ ≥ 0` for\n  `α, β, γ > 0` summing to π. **Not in the corpus.** Grepped: only\n  `volChart_regular_pos` (the regular point) and the max theorems. The natural\n  proof uses the apparatus that *is* there — `volChart` continuous on the\n  compact `closedSimplex`, `= 0` on its boundary\n  (`volChart_eq_zero_of_not_mem`), concave inside — plus the fact that a\n  concave function on a convex compact set attains its **minimum at an extreme\n  point**, and the closed simplex's three vertices all sit on the boundary\n  where the value is 0. That last step is the piece to find or build in Mathlib.\n\n* **Or the specific route**, folding `b₂ > π/2` with `Lob_pi_sub` into\n  `(Λb₁ − Λ(b₁+b₃)) + Λb₃` and using `LobMonotonicity` + the corpus's\n  `Lob_nonneg_of_lt_pi_div_two`. That needs `b₁ > π/6`, i.e. **`a₁ > 5π/18`**\n  (50°) — and the bound proved here is `a₁ > π/4` (45°), which is **not\n  enough**. `5π/18` has no convenient tangent, so this route wants its own\n  argument.\n\n**The general lemma is the better target**: it is a real gap in the corpus\n(ideal tetrahedra having non-negative volume is not currently stated), it is\nreusable, and it avoids inventing a bound at 50°.\n\n### Everything else is in place\n\nDomain membership at `0` (trivial) and at `3` (the theorem above), the two\nendpoint values, the angle-form bridge, and strictness. So the assembly is\n**one lemma away**, and that lemma is about Λ in general, not about 5₂.\n\n## 2026-08-30 — `lob_sum_nonneg` PROVED: the last missing input is in\n\n`0 ≤ Λ a + Λ b + Λ c` for `a, b, c > 0` summing to `π` — the ideal\ntetrahedron's volume is never negative. **The corpus did not have this**;\n`volChart_regular_pos` bounds one point and the max theorems bound above,\nnothing bounded the functional below.\n\nThe entry above proposed the extreme-point route (concave function on a convex\ncompact set attains its minimum at an extreme point). **Not needed** — an\nelementary argument works:\n\n    at most one angle exceeds π/2; if one does, Lob_pi_sub folds it and\n    Λ is CONCAVE on [0, π/2] with Λ 0 = 0, hence SUBADDITIVE there\n\n    Lob_pi_div_two               Λ(π/2) = 0, since Cl₂(π) = 0\n    concaveOn_Lob                from `deriv_deriv_Lob_neg`, already in corpus\n    Lob_nonneg_of_le_pi_div_two  concave + vanishing at both endpoints ⟹ ≥ 0\n    Lob_add_le                   concave + Λ0 = 0 ⟹ subadditive\n    lob_sum_nonneg               three-case split\n\n`deriv_deriv_Lob_neg` (`Λ'' < 0` on `(0, π/2)`) was already proved — I had not\nnoticed it when writing `LobMonotonicity`'s first pass, which only used the\nfirst derivative.\n\n**`Lob_nonneg_of_le_pi_div_two` is derived, not imported.** The corpus's\n`Lob_nonneg_of_lt_pi_div_two` sits in `QOU.Archimedean.HyperbolicVolume`\n(`OrthoschemeWedgePair`), whose cone is the orthoscheme/measure-theory\ndevelopment — far heavier than one line needs — and the derived version covers\nthe endpoint too.\n\nFive declarations, `lean`-direct exit 0, `#print axioms` clean on all five,\nguard 9/9 for the module.\n\n### Every input to the chord is now proved\n\n    f(0) = Cl₂(π/3)                three_Lob_pi_div_three\n    3·f(1) = VOL_5_2               VOL_5_2_eq_three_mul_lob_sum\n    0, 3 ∈ tetLineDomain           the second IS a₃ > 2π/9, proved\n    f(3) ≥ 0                       lob_sum_nonneg  ← this entry\n    strictness                     StrictConcaveOn\n    s₀ = 3, 3(1 − 1/3) = 2         exact\n\nWhat remains is assembling them: instantiate `strictConcaveOn_tetVolLine` with\n`(u,v,w) = (a₁−π/3, a₂−π/3, a₃−π/3)`, apply the chord at `t = 1` between `0`\nand `3`, and read off. No new mathematics.\n\n## 2026-08-30 — **`VOL_4_1 < VOL_5_2` PROVED. The arc closes.**\n\n`QOU/Knot/FiveTwoVolumeChord.lean` — `VOL_4_1_lt_VOL_5_2`, sorry-free,\n`#print axioms` clean.\n\n    t=0   regular tetrahedron    f(0) = 3Λ(π/3) = Cl₂(π/3)\n    t=1   the 5₂ tetrahedron     3·f(1) = VOL_5_2\n    t=3   angles 3aᵢ − 2π/3      f(3) ≥ 0            (lob_sum_nonneg)\n\n    1 = (2/3)·0 + (1/3)·3, so StrictConcaveOn gives\n      f(1) > (2/3)·Cl₂(π/3)  ⟹  VOL_5_2 > 2·Cl₂(π/3) = VOL_4_1\n\n**`t = 3` is forced from both sides with no slack.** The chord weight needs\n`3(1 − 1/s) ≥ 2`, i.e. `s ≥ 3`. Domain membership at `s = 3` unfolds to\n`3aᵢ > 2π/3`, i.e. **`aᵢ > 2π/9`** — precisely the theorem this arc spent its\nlength proving. The two constraints meet at one point. Strictness is free from\n`StrictConcaveOn`, so `f(3) ≥ 0` sufficed and no far-point positivity was needed.\n\n### Verified beyond the exit code\n\nAn `example` restating the theorem in **full unabbreviated form** typechecks,\nso the statement is about the corpus's own `VOL_4_1` and `VOL_5_2` and not an\nartifact of this module's local abbreviations. Worth doing: the module defines\n`a₁ a₂ a₃ u v w` privately, and a headline theorem stated in terms of local\nshorthands is exactly the shape that reads stronger than it is.\n\n### Scope, unchanged\n\n`VOL_4_1` and `VOL_5_2` are the corpus's **defined** constants, `2·Cl₂(π/3)`\nand `3·D(y₁)`. That they are the hyperbolic volumes of `S³ ∖ 4₁` and `S³ ∖ 5₂`\nis Thurston hyperbolisation plus Mostow rigidity, which neither Mathlib nor QOU\nhas. **This is an inequality between two real numbers, not between two\nmanifolds.**\n\nWhat it does replace is the `norm_num`-on-truncated-decimals version\n`MostowRigidity` carried, which proved nothing about the exact constants at all\n(`qou-f8lit`, #6084) — the finding that started this whole arc.\n\n### Arc summary\n\n    #6084  the wrong-constant audit; FiveTwoVolumeBridge stated as an\n           EQUIVALENCE because the corpus could not prove the inequality\n    #6138  correcting a stale claim that landed inside that correction\n    #6141  the reduction, the angle theorem, and now the inequality itself\n\nSix scope corrections along the way, five to claims of mine. The two that\nmattered: the `z⁹` route (found only because a sign error forced re-derivation\nby hand) and `z³ = z − 1` (which turned a degree-15 identity into `(z−1)³`).\n\n**`FiveTwoVolumeBridge` can now be upgraded from equivalence to inequality** —\nleft for a follow-up, since it touches a merged module.\n\n\n---\n\n## 2026-08-30 — CLOSED. `VOL_4_1 < VOL_5_2` is proved and merged (#6141).\n\n`QOU.Knot.FiveTwoVolumeChord.VOL_4_1_lt_VOL_5_2`, sorry-free, axiom-clean\n(`propext, Classical.choice, Quot.sound`), `lean`-direct exit 0. 47 declarations across\n`Archimedean/LobMonotonicity.lean`, `Knot/FiveTwoAngleSum.lean`,\n`Knot/FiveTwoNinthPower.lean` and `Knot/FiveTwoVolumeChord.lean`.\n\n**The route, for whoever needs it next.** Rivin strict concavity of the ideal-tetrahedron\nvolume along the line from the regular shape `(π/3, π/3, π/3)` to the 5₂ shape; the\n`Cl₂(π/3)` terms cancel against `VOL_4_1 = 2·Cl₂(π/3)`, leaving a domain-membership\ncondition at chord parameter `s = 3`, which is exactly `aᵢ > 2π/9` for all three angles.\nThat in turn came from `Im(z⁹) > 0` for `z := 1 − y₁⁻¹` (the Landen image, satisfying\n`z³ = z − 1`), reduced to `Re z < 2/3` and closed by `3/7 < realRoot`. `s₀ = 3` is forced\nfrom both sides with no slack — the chord weight needs `3(1 − 1/s) ≥ 2`, and domain\nmembership at `s = 3` *is* the `2π/9` bound.\n\n**No certified transcendental was needed anywhere**, which is what this bean's opening\ncorrection predicted and is worth restating: the earlier \"blocked on certified Λ at\nangles that are not rational multiples of π\" was a claim about a surface that had not\nbeen walked.\n\n**Downstream, same day (#6234):** `Encounter/FiveTwoVolumeBridge.lean` upgraded from its\ndeliberate equivalence to a real inequality (`vol_lt_of_realises`) and gained positivity\n(`VOL_5_2_pos`, `vol_pos_of_realises`, `vol_ne_zero_of_realises`) — via comparison\nagainst `Cl_2_pi_div_three_pos`, with no Bloch–Wigner positivity statement in the proof.\nGeneral `0 < D(z)` on the upper half plane stays open (`qou-f8lit` item 3)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-52ch/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-52ch</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Vol(4_1) &lt; Vol(5_2) reduces to an ALGEBRAIC angle inequality — no certified transcendental needed</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-30T08:45:00Z">2026-08-30 08:45 UTC</time></span>
+      <span>Updated <time datetime="2026-08-30T14:17:41Z">2026-08-30 14:17 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-52ch--vol41-lt-vol52-reduces-to-an-algebraic-angle-ineq.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-52ch--vol41-lt-vol52-reduces-to-an-algebraic-angle-ineq.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-52ch</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-30T08:45:00Z">2026-08-30 08:45 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T14:17:41Z">2026-08-30 14:17 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Follows <a href="../qou-f8lit/"><code>qou-f8lit</code></a> (<a href="https://github.com/litlfred/qou/issues/6084">#6084</a>, <a href="https://github.com/litlfred/qou/issues/6138">#6138</a>). <strong>Correcting my own characterisation first:</strong>
+I closed <a href="https://github.com/litlfred/qou/issues/6138">#6138</a>'s report by calling this item <em>"blocked on method — certified Λ at
+angles that are not rational multiples of π."</em> Measured, that was a claim about a
+surface I had not walked. It is wrong twice over: the corpus already carries the
+machinery, and the route does not need certified Λ at all.</p>
+<h2>The reduction (MEASURED, not proved)</h2>
+<p><a href="../computations/knots/five_two_volume_chord_reduction_probe.py"><code>computations/knots/five_two_volume_chord_reduction_probe.py</code></a></p>
+<p>Rivin concavity (<code>QOU.Knot.Rivin.strictConcaveOn_tetVolLine</code>, <strong>proved</strong>, lean-direct
+exit 0, zero sorry warnings) makes the ideal-tetrahedron volume
+<code>f(a) = Λ(a₁)+Λ(a₂)+Λ(a₃)</code> strictly concave along every line in the angle simplex.
+Take the segment</p>
+<pre><code>r = (π/3, π/3, π/3)        f(r) = Cl₂(π/3)     the regular tetrahedron
+→ simplex BOUNDARY         f     = 0           degenerate: Λ(0)+Λ(b)+Λ(π−b) = 0
+</code></pre>
+<p>The 5₂ angle triple sits on that segment at fraction <code>t</code> from <code>r</code>, so concavity puts
+<code>f</code> <strong>above</strong> the chord:</p>
+<pre><code>VOL_5_2 = 3·f(a) ≥ 3(1−t)·Cl₂(π/3)        VOL_4_1 = 2·Cl₂(π/3)
+</code></pre>
+<p><strong><code>Cl₂(π/3)</code> cancels.</strong> The comparison is <code>3(1−t) > 2</code>, i.e. <code>t &#x3C; 1/3</code>, and since the
+boundary is reached first by the <em>smallest</em> angle, <code>t = 1 − 3·a_min/π</code>. So:</p>
+<blockquote>
+<p><strong><code>VOL_4_1 &#x3C; VOL_5_2</code>  ⟸  every dihedral angle of the 5₂ tetrahedron exceeds <code>2π/9</code>.</strong></p>
+</blockquote>
+<p>No certified transcendental value appears on either side. That is the whole point:
+the blocker I named — certifying Λ off <code>π/3</code> — is not on the path.</p>
+<h2>Numbers (60 dps, mpmath, no float64)</h2>
+<pre><code>dihedral angles   1.0300194897   1.4077154426   0.7038577213
+2π/9              0.6981317008
+smallest margin   0.0057260205        (0.82 %)
+t                 0.3278653865   vs 1/3, slack 0.0054679468
+3(1−t)            2.0164038404   vs 2
+chord LB VOL_5_2  2.0465321530   vs VOL_4_1 = 2.0298832128   (clears by 0.82 %)
+VOL_5_2 actual    2.8281220883
+</code></pre>
+<p><strong>It is tight — 0.82 %.</strong> That is the number to carry: any Lean bracket on the angles
+must be good to well under a percent, which rules out coarse estimates but is
+comfortable for rational brackets on an algebraic quantity.</p>
+<h2>Why the inequality is algebraic</h2>
+<p><code>a_min = arg((y₁−1)/y₁)</code> with <code>y₁</code> the non-real root of <code>X³−2X²+3X−1</code>, so</p>
+<pre><code>a_min > 2π/9   ⟺   Im(z)/Re(z) > tan(2π/9),   z = (y₁−1)/y₁,  Re(z) > 0
+</code></pre>
+<p>and <code>tan(2π/9)</code> is algebraic: with <code>θ = 2π/9</code>, <code>3θ = 2π/3</code> and <code>tan(2π/3) = −√3</code>, the
+triple-angle formula gives <code>τ³ + 3√3·τ² − 3τ − √3 = 0</code>. So <strong>both</strong> sides are roots of
+cubics (one over <code>ℚ</code>, one over <code>ℚ(√3)</code>) and admit rational brackets — <code>nlinarith</code> with
+<code>Real.sq_sqrt 3</code> territory, not special-function territory.</p>
+<p><code>QOU.Knot.FiveTwoShapeBounds</code> (landed <a href="https://github.com/litlfred/qou/issues/6084">#6084</a>) already brackets <code>y₁</code>, and <strong>the existing
+bracket is already sufficient — no refinement needed.</strong></p>
+<h3>CORRECTION — my first answer here said the opposite, and was wrong</h3>
+<p>I first interval-evaluated the condition over a rational <strong>box</strong> for <code>(Re y₁, Im y₁)</code>,
+concluded the existing bounds fall short by <code>0.0176</code>, and wrote that denominators of
+<strong>200</strong> were required (<code>156/200 &#x3C; Re &#x3C; 157/200</code>, <code>261/200 &#x3C; Im &#x3C; 262/200</code>), noting
+pointedly that den=100 "still falls short". <strong>All of that is an artefact of the
+relaxation.</strong> Re and Im are not independent — both are functions of the single real
+root <code>t</code> of <code>X³−2X²+3X−1</code>:</p>
+<pre><code>Re = (2 − t)/2            Im = √(3t² − 4t + 8)/2
+</code></pre>
+<p>so a box over <code>(Re, Im)</code> discards the constraint linking them, and here it discards
+enough to <strong>invert the answer</strong>.</p>
+<h3>The correct analysis</h3>
+<pre><code>Re² − Re + Im²  =  (4t² − 6t + 8)/4
+
+ratio(t)  =  Im / (Re² − Re + Im²)  =  2√(3t² − 4t + 8) / (4t² − 6t + 8)
+</code></pre>
+<p><code>ratio</code> is strictly <strong>increasing</strong> across the bracket (<code>ratio′ ≈ 0.25–0.28</code> on
+<code>[0.39, 0.46]</code>), so a <strong>lower</strong> bracket on <code>t</code> alone settles it:</p>
+<pre><code>critical t (ratio = tan 2π/9)   0.3943107684
+EXISTING realRoot_gt : 2/5 &#x3C; t  ratio(2/5) = 0.8406972467
+tan(2π/9)                       0.8390996312
+margin                          0.0015976155      SUFFICIENT
+</code></pre>
+<p><strong>Consequences for the Lean, all in the easier direction.</strong> No new bracketing. The
+<em>upper</em> bracket <code>realRoot_lt</code> and the separate <code>Re</code>/<code>Im</code> bounds are not needed for this
+either — the whole angle condition rests on <code>2/5 &#x3C; realRoot</code> plus monotonicity of a
+rational-plus-one-square-root function.</p>
+<h3>And it retroactively vindicates a docstring I was about to correct</h3>
+<p><code>FiveTwoShapeBounds</code> §3 says <em>"the margins are deliberately loose … there is no reason
+to chase digits."</em> I had this queued as a false claim to fix, on the strength of the
+box analysis. Its stated <strong>reason</strong> is still wrong (it cites "34 % headroom" for a
+consumer whose chord bound clears by 0.82 %), but its <strong>advice</strong> is right, and my
+correction would have been the error. Fix the number, keep the conclusion.</p>
+<h2>The Lean gap, stated so nobody reads this as done</h2>
+<p>Every ingredient exists, but the assembly has one identified hole:</p>
+<ul>
+<li><code>strictConcaveOn_tetVolLine</code> is stated on <code>tetLineDomain</code>, and the chord's far
+endpoint is a <strong>degenerate</strong> tetrahedron <em>on the boundary</em>. Extending to the closed
+segment needs a continuity step — <code>QOU.Knot.continuous_Lob</code> exists — plus
+<code>FlatTetrahedra.BlochWigner_lob_eq_zero_of_im_eq_zero</code> for the endpoint value.</li>
+<li>The <code>a_min</code> identification needs all three angles bracketed (the reduction is
+cleaner as <em>"all three exceed 2π/9"</em>, which avoids proving which one is minimal).</li>
+</ul>
+<p><strong>This is a measurement, not a proof.</strong> Scope (a): the reduction holds numerically at
+60 dps and the route is unobstructed as far as measured; it is not established in Lean.</p>
+<h2>What it closes if it lands</h2>
+<p><code>QOU.Encounter.FiveTwoVolumeBridge</code> deliberately states the 4₁/5₂ comparison as an
+<strong>equivalence</strong> because the corpus does not prove the inequality — <code>MostowRigidity</code>'s
+version discharged by <code>norm_num</code> on two truncated decimals, which proves nothing about
+the exact constants (that was the <a href="https://github.com/litlfred/qou/issues/6084">#6084</a> finding). This would make it a real inequality.</p>
+<h2>Gate status</h2>
+<p>Precision gates: the five REDs (<code>q0-anchor flip</code>, <code>q0-anchor refill ratchet</code>,
+<code>float64-padding ratchet</code>, <code>q0-value drift ratchet</code>, <code>witness scriptFile provenance</code>)
+are <strong>byte-identically present on clean <code>main</code></strong> — measured by stashing this branch and
+re-running the full gate, not inferred from "my diff has no witness". The probe itself
+carries no <code>float()</code> and no numpy.</p>
+<p><strong>Trap worth re-recording:</strong> a <code>precision-gates.sh</code> run <strong>writes 9 witness files</strong> as a
+side effect. Restore the whole <code>computations/</code> tree after any gate run, not the one file
+you were looking at — otherwise a dirty tree reads as real work.</p>
+<h2>2026-08-30 — two Lean modules landed; and the remainder is NOT "just arithmetic"</h2>
+<h3>Landed (<a href="https://github.com/litlfred/qou/issues/6141">#6141</a>, both <code>lean</code>-direct exit 0, <code>#print axioms</code> clean, guard-registered)</h3>
+<p><strong><code>QOU/Archimedean/LobMonotonicity.lean</code></strong> (4 decls). <code>Λ′ &#x3C; 0</code> exactly where
+<code>2 sin t > 1</code>, hence <code>StrictAntiOn Λ (Icc (π/6) (5π/6))</code>, plus
+<code>Lob_sub_Lob_add_pos</code> in the form the chord consumes. The corpus already proved
+<code>Λ′ = −log(2 sin t)</code>; only the consequence was missing.</p>
+<p><strong><code>QOU/Knot/FiveTwoAngleSum.lean</code></strong> (5 decls). <code>VOL_5_2 = 3·(Λ a₁ + Λ a₂ + Λ a₃)</code>,
+translating the Bloch–Wigner definition into the <strong>angle functional</strong> that
+<code>strictConcaveOn_tetVolLine</code> is stated for.</p>
+<h3>The boundary-continuity gap does not exist</h3>
+<p>Earlier entries called the chord's degenerate far endpoint the one genuinely new
+Lean. It is not: <code>volChart</code> is the honest Λ-sum on all of <code>ℝ×ℝ</code>, and
+<code>volChart_eq_zero_of_not_mem</code> proves it <strong>exactly 0</strong> on the boundary, sorry-free,
+via <code>Lob_pi_sub</code> + <code>Lob_zero</code>. The far point can instead be taken strictly
+INTERIOR at <code>s ≈ 3.02</code> (boundary is at <code>3.0500</code>), where only <code>f ≥ 0</code> is needed —
+and that follows from the two lemmas above with no value of <code>Λ</code>.</p>
+<h3>I nearly duplicated <code>fiveTwoTet</code></h3>
+<p>It already exists in <code>FiveTwoVolumeConstant.lean</code>, with the triangulation and a
+correction recording that the middle tetrahedron is <code>1/(1−y₁)</code>, not <code>y₁</code>, the
+volume claim surviving via <code>rotate_angles</code>. Lean rejected the duplicate.
+<strong>My corpus-grep had been at topic level, not at DECLARATION level</strong> — "does the
+corpus bound VOL_5_2?" rather than "does <code>fiveTwoTet</code> exist?".</p>
+<h3>CORRECTION — the remaining step is bigger than I said</h3>
+<p>I signed off the previous turn calling the remainder <em>"assembly, arithmetic
+against <code>FiveTwoShapeBounds</code>, not new mathematics."</em> Measured, that is wrong.
+<code>FiveTwoShapeBounds</code> brackets <code>Re</code> and <code>Im</code> of the <strong>shape</strong>; the chord needs
+brackets on the <strong>angles</strong>, which are <code>arg</code> of derived complex numbers. The
+corpus has <strong>no</strong> numeric <code>arg</code>/<code>arctan</code> bracketing at all — only qualitative
+facts (<code>arg_nonneg_of_im_nonneg</code>, <code>arg_ne_pi_of_im_ne_zero</code>).</p>
+<p>The route, with each prerequisite checked against Mathlib rather than assumed:</p>
+<pre><code>arg z > 2π/9  ⟺  tan(arg z) > tan(2π/9)      [both in (0, π/2)]
+              ⟺  Im z / Re z > τ,  τ = tan(2π/9)
+
+Complex.tan_arg : Real.tan (arg x) = x.im / x.re        EXISTS
+strictMonoOn_tan, tan_lt_tan_of_nonneg_of_lt_pi_div_two EXISTS
+Real.tan_pi_div_three                                   EXISTS
+Real.tan_two_mul                                        EXISTS
+tan_three_mul                                           **DOES NOT EXIST**
+</code></pre>
+<p>So the one genuinely missing piece is a <strong>triple-angle step for <code>tan</code></strong>, derived
+from <code>tan_two_mul</code> + <code>tan_add</code>, used to pin <code>τ</code> by <code>τ³ + 3√3τ² − 3τ − √3 = 0</code>
+(from <code>tan(3·2π/9) = tan(2π/3) = −√3</code>) and then bracket it rationally.</p>
+<p>That is a real tranche, not arithmetic. Naming it precisely so the next attempt
+starts from the gap rather than rediscovering it.</p>
+<h3>Remaining checklist</h3>
+<ol>
+<li><code>tan_three_mul</code> (derive) → the cubic for <code>τ = tan(2π/9)</code> → rational bracket.</li>
+<li>Angle brackets for <code>a₁, a₂, a₃</code> via <code>Complex.tan_arg</code> + <code>FiveTwoShapeBounds</code>.</li>
+<li>Domain membership of <code>0, 1, s₀</code> in <code>tetLineDomain</code> at <code>s₀ = 151/50</code>.</li>
+<li>Far point <code>f(s₀) ≥ 0</code> — the two <code>LobMonotonicity</code> lemmas, already landed.</li>
+<li>Chord from <code>strictConcaveOn_tetVolLine</code>; conclude via <code>VOL_5_2_eq_three_mul_lob_sum</code>.</li>
+</ol>
+<p>Steps 4 and 5 are done or one-liners. <strong>1 and 2 are the work.</strong></p>
+<h2>2026-08-30 — the cubic I recorded for <code>tan(2π/9)</code> was WRONG BY TWO SIGNS</h2>
+<p>Corrected above, in two places, and in the <a href="https://github.com/litlfred/qou/issues/6141">#6141</a> body.</p>
+<pre><code>RECORDED   τ³ − 3√3τ² − 3τ + √3   evaluates to  −3.85299750422
+CORRECT    τ³ + 3√3τ² − 3τ − √3   evaluates to  −6.9e−41   (i.e. exact)
+</code></pre>
+<p>From <code>tan(3θ) = (3t − t³)/(1 − 3t²) = tan(2π/3) = −√3</code>:</p>
+<pre><code>3t − t³ = −√3(1 − 3t²) = −√3 + 3√3 t²   ⟹   t³ + 3√3 t² − 3t − √3 = 0
+</code></pre>
+<p>I dropped the sign when moving the terms across. <strong>I asserted this in three
+durable artifacts — this bean twice and the PR body — without ever evaluating
+it</strong>, which is the defect class this whole arc exists to document, and the
+fourth instance of it today. A hand-derived identity is a claim; one line of
+<code>mpmath</code> is the check.</p>
+<h3>It also turns out not to be needed for the bound</h3>
+<p>Pinning <code>τ</code> by its cubic is one route. The chord only needs an UPPER bound on
+<code>τ</code> beneath <code>Im(z)/Re(z)</code>, and there is rational room:</p>
+<pre><code>τ = tan(2π/9)  = 0.8390996312
+21/25          = 0.84             ← any rational in between works
+Im(z)/Re(z)    = 0.8489044917
+</code></pre>
+<p>So <code>τ &#x3C; 21/25 &#x3C; Im/Re</code> suffices, and <code>21/25</code> has 0.6 % clearance on the left
+and 0.6 % on the right. The cubic is still the natural way to <em>establish</em>
+<code>τ &#x3C; 21/25</code> in Lean (sign-check at a rational, as <code>FiveTwoShapeBounds</code> does for
+<code>realRoot</code>) — but the target is now a single rational inequality rather than a
+full bracket, which is strictly less work than the checklist above assumed.</p>
+<h2>2026-08-30 — the <code>z⁹</code> route replaces the whole tan/arctan plan</h2>
+<p>Found while starting the <code>tan_three_mul</code> derivation the checklist above calls
+for. <strong>That derivation is not needed, and neither is the cubic.</strong></p>
+<p><code>2π/9</code> is exactly one ninth of a full turn, so for <code>z</code> whose argument is pinned
+to a window narrow enough to fix the branch,</p>
+<pre><code>arg z > 2π/9   ⟺   9·arg z > 2π   ⟺   Im(z⁹) > 0
+</code></pre>
+<p>because <code>arg(z⁹) = 9·arg z (mod 2π)</code> and positive imaginary part is exactly
+<code>arg ∈ (0, π)</code>. The branch window is <code>arg z ∈ (π/6, π/4)</code>, i.e.</p>
+<pre><code>√3·Im(z) > Re(z)     and     Im(z) &#x3C; Re(z)
+</code></pre>
+<p>both <strong>algebraic</strong>, and they put <code>9·arg z</code> in <code>(3π/2, 9π/4) ⊂ (π, 3π)</code>.</p>
+<h3>What it replaces</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>tan route</th>
+<th><code>z⁹</code> route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mathlib lemma</td>
+<td><code>tan_three_mul</code> — <strong>does not exist</strong></td>
+<td><code>Complex.arg_pow_coe_angle</code> — <strong>exists</strong></td>
+</tr>
+<tr>
+<td>extra derivation</td>
+<td>cubic <code>τ³ + 3√3τ² − 3τ − √3 = 0</code> for <code>tan(2π/9)</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>numeric target</td>
+<td>rational bracket <code>τ &#x3C; 21/25</code>, 0.6 % clearance</td>
+<td>polynomial sign check</td>
+</tr>
+<tr>
+<td>robustness</td>
+<td>ratio margin 0.0098</td>
+<td>sign of <code>Im(z⁹)</code> survives a <strong>1e-3 box</strong> on both coordinates of <code>z</code></td>
+</tr>
+</tbody>
+</table>
+<h3>And it closes on the bracket already proved</h3>
+<pre><code>at t = 2/5 (QOU.Knot.FiveTwoShapeBounds.realRoot_gt):
+  Im(z⁹) = 0.0022520546  > 0          ✓
+  branch window                        ✓ both
+at the true root:
+  Im(z⁹) = 0.0145327484
+  arg(z⁹) = 0.0515341845 = 9·arg z − 2π   ✓ (branch confirmed)
+</code></pre>
+<p>Critical <code>t</code> is <strong>0.3943107684</strong> — the same value the tan analysis gave, as it
+must be. So only a LOWER bracket on <code>realRoot</code> is needed, and <code>2/5</code> is it.</p>
+<h3>Revised checklist (supersedes the one above)</h3>
+<ol>
+<li><del><code>tan_three_mul</code> → cubic for <code>τ</code> → rational bracket</del> <strong>not needed</strong></li>
+<li>Branch window <code>√3·Im(z) > Re(z)</code>, <code>Im(z) &#x3C; Re(z)</code> from <code>FiveTwoShapeBounds</code>.</li>
+<li><code>Im(z⁹) > 0</code> — polynomial in <code>Re(z)</code>, <code>Im(z)</code>, from the same brackets.</li>
+<li><code>arg z > 2π/9</code> via <code>Complex.arg_pow_coe_angle</code> + <code>arg_nonneg_iff</code>.</li>
+<li>Domain membership, far point, chord — <strong>already done or one-liners</strong>.</li>
+</ol>
+<p>The <code>Real.Angle</code> bookkeeping in step 4 is the only fiddly part left, and it is
+standard rather than missing.</p>
+<p><strong>Recorded because the previous checklist would have sent the next attempt
+straight into deriving a Mathlib lemma that the problem does not require</strong> —
+and because I only looked for this route after the sign error forced me to
+re-derive the cubic by hand. Checking a wrong answer found a better question.</p>
+<h2>2026-08-30 — CORRECTION: the <code>z⁹</code> route does NOT close on <code>2/5</code>, and the</h2>
+<h2>mod-cubic reduction gives the real answer</h2>
+<p>The entry above says <em>"the <code>z⁹</code> route closes on <code>2/5 &#x3C; realRoot</code> ALONE."</em>
+<strong>Wrong.</strong> It came from evaluating <code>Im(z⁹)</code> along <code>z(t) = 1 − 1/y(t)</code> at
+<code>t = 2/5</code>, and <code>|y₁|² = 1/t</code> — the identity that makes that parametrisation
+right — <strong>holds only AT the root</strong>, because it <em>is</em> the cubic in disguise
+(<code>t·(t²−2t+3) = 1</code>). Away from the root, <code>z(t)</code> is not the shape of anything.</p>
+<p>Same error shape as interval-evaluating <code>(Re, Im)</code> as independent variables,
+one level down: <strong>evaluating along a parametrisation that is not constrained
+the way the actual object is.</strong> Second instance on this item.</p>
+<h3>Done correctly: reduce modulo the cubic</h3>
+<p>With <code>|y₁|² = 1/t</code> (valid at the root, i.e. exactly where we work):</p>
+<pre><code>Re(z) = (t² − 2t + 2)/2          Im(z) = t·√(3t² − 4t + 8)/2
+</code></pre>
+<p><code>Im(z⁹) = Im(z)·Q(Re², Im²)</code> with <code>Q(A,B) = 9A⁴ − 84A³B + 126A²B² − 36AB³ + B⁴</code>,
+and <code>Re²</code>, <code>Im²</code> are polynomial in <code>t</code>. So <code>Im(z⁹) > 0</code> is a degree-15
+polynomial condition — which, <strong>reduced modulo the cubic, collapses to</strong></p>
+<pre><code>Q(t) ≡ −3t² + 6t − 2
+</code></pre>
+<p>Exact at the root: both the degree-15 form and the quadratic give
+<code>0.025846128265761922117</code>.</p>
+<h3>The three conditions, and two of them are FREE</h3>
+<table>
+<thead>
+<tr>
+<th>condition</th>
+<th>reduced mod cubic</th>
+<th>needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Im(z) &#x3C; Re(z)</code> (arg &#x3C; π/4)</td>
+<td><code>−2t² + 2t = −2t(t−1)</code></td>
+<td><code>0 &#x3C; t &#x3C; 1</code> — <strong><code>realRoot_pos</code> + <code>realRoot_lt_one</code>, already proved</strong></td>
+</tr>
+<tr>
+<td><code>√3·Im(z) > Re(z)</code> (arg > π/6)</td>
+<td><code>8t² − 8t + 4 = 8(t−½)² + 2</code></td>
+<td><strong>nothing — unconditional</strong></td>
+</tr>
+<tr>
+<td><code>Im(z⁹) > 0</code></td>
+<td><code>−3t² + 6t − 2</code></td>
+<td><code>t > (3−√3)/3 = 0.4226497</code></td>
+</tr>
+</tbody>
+</table>
+<p>So the whole angle condition rests on <strong>one</strong> inequality, and the existing
+<code>realRoot_gt : 2/5 &#x3C; realRoot</code> fails it (<code>Q_red(2/5) = −0.08</code>).</p>
+<h3>The bracket that is actually needed</h3>
+<pre><code>t > 2/5     g = -0.056        Q_red = -0.080   BAD
+t > 17/40   g = -0.0094844    Q_red = +0.0081  usable, tight
+t > 3/7     g = -0.0029155    Q_red = +0.0204  ← use this
+t > 43/100  g = -0.000293     Q_red = +0.0253  usable, g very tight
+</code></pre>
+<p><code>3/7</code> balances both margins. It is proved exactly as <code>realRoot_gt</code> is —
+<code>g(3/7) &#x3C; 0</code> plus monotonicity — so this is a tighter constant in an existing
+proof, not a new technique. Rate the earlier "no refinement needed" claim as
+superseded: that was true for the <em>tan</em> route's ratio test and false for this one.</p>
+<h3>Revised remaining Lean</h3>
+<ol>
+<li><code>realRoot_gt' : 3/7 &#x3C; realRoot</code> — same shape as <code>realRoot_gt</code>, tighter constant.</li>
+<li><code>−3t² + 6t − 2 > 0</code> from (1) — <code>nlinarith</code>.</li>
+<li>The two free branch conditions — from <code>realRoot_pos</code> / <code>realRoot_lt_one</code> / nothing.</li>
+<li><code>arg z > 2π/9</code> via <code>Complex.arg_pow_coe_angle</code> + <code>arg_nonneg_iff</code>.</li>
+<li>Chord, far point, conclusion — already done or one-liners.</li>
+</ol>
+<p>Step 4's <code>Real.Angle</code> bookkeeping remains the only fiddly part.</p>
+<h2>2026-08-30 — PROVED: <code>2π/9 &#x3C; fiveTwoTet.angle₃</code></h2>
+<p><code>QOU/Knot/FiveTwoNinthPower.lean</code>, <strong>26 declarations</strong>, <code>lean</code>-direct exit 0,
+<code>#print axioms</code> clean on every one (no <code>sorryAx</code>), axiom guard 26/26.</p>
+<p>The chain, and no step touches a value of a transcendental function:</p>
+<pre><code>z := 1 − y₁⁻¹              arg z IS tetAngle₃ y₁  (zz_arg_eq_angle₃)
+z³ = z − 1                 Landen image of y₁'s cubic; z³−z+1 = (y³−2y²+3y−1)/y³
+z⁹ = −3z² + 4z − 2         one reduction — no degree-9 expansion
+Im(z⁹) = Im z · (4 − 6 Re z)
+‖y₁‖²·t = 1                straight off `saddle.hprod`
+Re z = (t²−2t+2)/2         so `Re z &#x3C; 2/3` IS the quadratic −3t²+6t−2 > 0
+arg z ∈ (π/6, π/4)         both from §2's reduced polynomials, by squaring
+arg(z⁹) ≡ 9·arg z (mod 2π) window forces winding number exactly 1
+⟹ 2π/9 &#x3C; arg z
+</code></pre>
+<h3>The plan's remaining "hard part" evaporated</h3>
+<p>The checklist expected the degree-15 polynomial and its reduction modulo the
+cubic to be the work. <strong>Both are unnecessary</strong> — they were the shape of the
+problem before noticing that <code>z</code> has its own cubic. Noticing it turned a
+degree-15 identity into <code>(z−1)³</code>.</p>
+<h3>The two numeric inputs, both small</h3>
+<ul>
+<li><code>realRoot_gt_three_sevenths</code> — <code>2/5</code> is genuinely not enough (the quadratic is
+negative there); <code>3/7</code> is, proved exactly as <code>realRoot_gt</code> is.</li>
+<li>The two branch inequalities lift from §2 by squaring, with exact cofactors:
+<code>(2Re)² − (2Im)² = (−2t²+2t) + (−2t−4)·cubic</code>, and
+<code>3(2Im)² − (2Re)² = (8t²−8t+4) + (8t+8)·cubic</code>.</li>
+</ul>
+<h3>Corrected a stale header while landing this</h3>
+<p><code>FiveTwoShapeBounds</code>'s module header asserted the route "needs interval
+arithmetic on <code>sin</code> at irrational arguments — machinery the corpus does not
+have, and its own project." <strong>False, and it named the wrong obstruction</strong>: no
+<code>Λ</code> value is needed, because <code>Cl₂(π/3)</code> cancels from both sides of the chord.
+Corrected in place, with the <code>2/5</code>-is-insufficient consequence recorded there.</p>
+<h3>NOT proved</h3>
+<p>That <code>angle₃</code> is the <strong>smallest</strong> of the three angles. It is numerically
+(<code>0.7039</code> against <code>1.0300</code> and <code>1.4077</code>), and the chord bound wants the minimum.
+Either prove the ordering, or prove all three exceed <code>2π/9</code> — the latter is
+probably easier, since the other two are nowhere near the bound.</p>
+<p>That, plus assembling the chord itself, is what stands between here and
+<code>VOL_4_1 &#x3C; VOL_5_2</code>.</p>
+<h2>2026-08-30 — the "NOT proved" item is closed: ALL THREE angles exceed <code>2π/9</code></h2>
+<p>The entry above left the ordering open — that <code>angle₃</code> is the smallest, which
+the chord bound needs. <strong>The ordering does not have to be proved.</strong> Both other
+angles clear the bound by a cheaper route: they exceed <code>π/4</code>, and
+<code>π/4 > 2π/9</code> because <code>1/4 > 2/9</code>.</p>
+<pre><code>angle₁ > π/4    ⟸ Im(y₁) > Re(y₁), which reduces to 2t² + 4 > 0 —
+                  unconditional, given Re(y₁) > 0 (from t &#x3C; 1)
+angle₁ &#x3C; π/2    ⟸ Re(y₁) > 0
+angle₃ &#x3C; π/4    already proved (zz_arg_lt_pi_div_four)
+angle₂ > π/4    ⟸ angle_sum minus the two above
+</code></pre>
+<p><code>all_angles_gt_two_pi_div_nine</code> therefore holds, and the chord hypothesis is
+satisfied for the minimum whichever it is.</p>
+<p>Module now <strong>32 declarations</strong>, all <code>#print axioms</code> clean, guard 32/32.</p>
+<p><strong>What actually remains for <code>VOL_4_1 &#x3C; VOL_5_2</code></strong> is only the chord assembly
+itself: instantiate <code>strictConcaveOn_tetVolLine</code> on the segment from the regular
+point, discharge the far point at <code>s ≈ 3.02</code> with <code>LobMonotonicity</code> +
+<code>Lob_nonneg_of_lt_pi_div_two</code>, and read off through
+<code>VOL_5_2_eq_three_mul_lob_sum</code>. Every input to that is now proved.</p>
+<h2>2026-08-30 — the chord assembly, planned out: <code>s₀ = 3</code> EXACTLY, and one input missing</h2>
+<p>Worked the assembly while the merge was rate-limited. It lands on a pleasingly
+tight configuration, and on exactly one gap.</p>
+<h3><code>s₀ = 3</code> is forced, and it is the right value</h3>
+<p>Chord from the regular point (<code>t = 0</code>) to a far point (<code>t = s₀</code>), with the 5₂
+triple at <code>t = 1</code>:</p>
+<pre><code>f(1) > (1 − 1/s₀)·f(0) + (1/s₀)·f(s₀)          [StrictConcaveOn]
+f(0) = 3Λ(π/3) = Cl₂(π/3)                      [three_Lob_pi_div_three]
+3·f(1) = VOL_5_2                               [VOL_5_2_eq_three_mul_lob_sum]
+VOL_4_1 = 2·Cl₂(π/3)
+</code></pre>
+<p><code>3(1 − 1/s₀) ≥ 2 ⟺ s₀ ≥ 3</code>, so <code>s₀ = 3</code> is the smallest that works. And
+domain membership at <code>s₀ = 3</code> — <code>π/3 + 3(a₃ − π/3) > 0</code> — is <strong>exactly</strong>
+<code>3a₃ > 2π/3</code>, i.e. <code>a₃ > 2π/9</code>: the theorem just proved, with nothing to spare.
+The two conditions meet at the same point.</p>
+<p>Strictness is free: <code>StrictConcaveOn</code> gives <code>></code>, so <code>f(3) ≥ 0</code> suffices — no
+need for <code>> 0</code>.</p>
+<h3>The one missing input: <code>f(3) ≥ 0</code></h3>
+<p>At <code>s = 3</code> the angles are <code>bᵢ = 3aᵢ − 2π/3</code>, numerically
+<code>(0.9957, 2.1288, 0.01718)</code>, summing to π, with <code>f(3) = 0.0841</code>. Proving
+<code>f(3) ≥ 0</code> needs one of:</p>
+<ul>
+<li>
+<p><strong>General nonnegativity of the Λ-sum</strong> — <code>Λα + Λβ + Λγ ≥ 0</code> for
+<code>α, β, γ > 0</code> summing to π. <strong>Not in the corpus.</strong> Grepped: only
+<code>volChart_regular_pos</code> (the regular point) and the max theorems. The natural
+proof uses the apparatus that <em>is</em> there — <code>volChart</code> continuous on the
+compact <code>closedSimplex</code>, <code>= 0</code> on its boundary
+(<code>volChart_eq_zero_of_not_mem</code>), concave inside — plus the fact that a
+concave function on a convex compact set attains its <strong>minimum at an extreme
+point</strong>, and the closed simplex's three vertices all sit on the boundary
+where the value is 0. That last step is the piece to find or build in Mathlib.</p>
+</li>
+<li>
+<p><strong>Or the specific route</strong>, folding <code>b₂ > π/2</code> with <code>Lob_pi_sub</code> into
+<code>(Λb₁ − Λ(b₁+b₃)) + Λb₃</code> and using <code>LobMonotonicity</code> + the corpus's
+<code>Lob_nonneg_of_lt_pi_div_two</code>. That needs <code>b₁ > π/6</code>, i.e. <strong><code>a₁ > 5π/18</code></strong>
+(50°) — and the bound proved here is <code>a₁ > π/4</code> (45°), which is <strong>not
+enough</strong>. <code>5π/18</code> has no convenient tangent, so this route wants its own
+argument.</p>
+</li>
+</ul>
+<p><strong>The general lemma is the better target</strong>: it is a real gap in the corpus
+(ideal tetrahedra having non-negative volume is not currently stated), it is
+reusable, and it avoids inventing a bound at 50°.</p>
+<h3>Everything else is in place</h3>
+<p>Domain membership at <code>0</code> (trivial) and at <code>3</code> (the theorem above), the two
+endpoint values, the angle-form bridge, and strictness. So the assembly is
+<strong>one lemma away</strong>, and that lemma is about Λ in general, not about 5₂.</p>
+<h2>2026-08-30 — <code>lob_sum_nonneg</code> PROVED: the last missing input is in</h2>
+<p><code>0 ≤ Λ a + Λ b + Λ c</code> for <code>a, b, c > 0</code> summing to <code>π</code> — the ideal
+tetrahedron's volume is never negative. <strong>The corpus did not have this</strong>;
+<code>volChart_regular_pos</code> bounds one point and the max theorems bound above,
+nothing bounded the functional below.</p>
+<p>The entry above proposed the extreme-point route (concave function on a convex
+compact set attains its minimum at an extreme point). <strong>Not needed</strong> — an
+elementary argument works:</p>
+<pre><code>at most one angle exceeds π/2; if one does, Lob_pi_sub folds it and
+Λ is CONCAVE on [0, π/2] with Λ 0 = 0, hence SUBADDITIVE there
+
+Lob_pi_div_two               Λ(π/2) = 0, since Cl₂(π) = 0
+concaveOn_Lob                from `deriv_deriv_Lob_neg`, already in corpus
+Lob_nonneg_of_le_pi_div_two  concave + vanishing at both endpoints ⟹ ≥ 0
+Lob_add_le                   concave + Λ0 = 0 ⟹ subadditive
+lob_sum_nonneg               three-case split
+</code></pre>
+<p><code>deriv_deriv_Lob_neg</code> (<code>Λ'' &#x3C; 0</code> on <code>(0, π/2)</code>) was already proved — I had not
+noticed it when writing <code>LobMonotonicity</code>'s first pass, which only used the
+first derivative.</p>
+<p><strong><code>Lob_nonneg_of_le_pi_div_two</code> is derived, not imported.</strong> The corpus's
+<code>Lob_nonneg_of_lt_pi_div_two</code> sits in <code>QOU.Archimedean.HyperbolicVolume</code>
+(<code>OrthoschemeWedgePair</code>), whose cone is the orthoscheme/measure-theory
+development — far heavier than one line needs — and the derived version covers
+the endpoint too.</p>
+<p>Five declarations, <code>lean</code>-direct exit 0, <code>#print axioms</code> clean on all five,
+guard 9/9 for the module.</p>
+<h3>Every input to the chord is now proved</h3>
+<pre><code>f(0) = Cl₂(π/3)                three_Lob_pi_div_three
+3·f(1) = VOL_5_2               VOL_5_2_eq_three_mul_lob_sum
+0, 3 ∈ tetLineDomain           the second IS a₃ > 2π/9, proved
+f(3) ≥ 0                       lob_sum_nonneg  ← this entry
+strictness                     StrictConcaveOn
+s₀ = 3, 3(1 − 1/3) = 2         exact
+</code></pre>
+<p>What remains is assembling them: instantiate <code>strictConcaveOn_tetVolLine</code> with
+<code>(u,v,w) = (a₁−π/3, a₂−π/3, a₃−π/3)</code>, apply the chord at <code>t = 1</code> between <code>0</code>
+and <code>3</code>, and read off. No new mathematics.</p>
+<h2>2026-08-30 — <strong><code>VOL_4_1 &#x3C; VOL_5_2</code> PROVED. The arc closes.</strong></h2>
+<p><code>QOU/Knot/FiveTwoVolumeChord.lean</code> — <code>VOL_4_1_lt_VOL_5_2</code>, sorry-free,
+<code>#print axioms</code> clean.</p>
+<pre><code>t=0   regular tetrahedron    f(0) = 3Λ(π/3) = Cl₂(π/3)
+t=1   the 5₂ tetrahedron     3·f(1) = VOL_5_2
+t=3   angles 3aᵢ − 2π/3      f(3) ≥ 0            (lob_sum_nonneg)
+
+1 = (2/3)·0 + (1/3)·3, so StrictConcaveOn gives
+  f(1) > (2/3)·Cl₂(π/3)  ⟹  VOL_5_2 > 2·Cl₂(π/3) = VOL_4_1
+</code></pre>
+<p><strong><code>t = 3</code> is forced from both sides with no slack.</strong> The chord weight needs
+<code>3(1 − 1/s) ≥ 2</code>, i.e. <code>s ≥ 3</code>. Domain membership at <code>s = 3</code> unfolds to
+<code>3aᵢ > 2π/3</code>, i.e. <strong><code>aᵢ > 2π/9</code></strong> — precisely the theorem this arc spent its
+length proving. The two constraints meet at one point. Strictness is free from
+<code>StrictConcaveOn</code>, so <code>f(3) ≥ 0</code> sufficed and no far-point positivity was needed.</p>
+<h3>Verified beyond the exit code</h3>
+<p>An <code>example</code> restating the theorem in <strong>full unabbreviated form</strong> typechecks,
+so the statement is about the corpus's own <code>VOL_4_1</code> and <code>VOL_5_2</code> and not an
+artifact of this module's local abbreviations. Worth doing: the module defines
+<code>a₁ a₂ a₃ u v w</code> privately, and a headline theorem stated in terms of local
+shorthands is exactly the shape that reads stronger than it is.</p>
+<h3>Scope, unchanged</h3>
+<p><code>VOL_4_1</code> and <code>VOL_5_2</code> are the corpus's <strong>defined</strong> constants, <code>2·Cl₂(π/3)</code>
+and <code>3·D(y₁)</code>. That they are the hyperbolic volumes of <code>S³ ∖ 4₁</code> and <code>S³ ∖ 5₂</code>
+is Thurston hyperbolisation plus Mostow rigidity, which neither Mathlib nor QOU
+has. <strong>This is an inequality between two real numbers, not between two
+manifolds.</strong></p>
+<p>What it does replace is the <code>norm_num</code>-on-truncated-decimals version
+<code>MostowRigidity</code> carried, which proved nothing about the exact constants at all
+(<a href="../qou-f8lit/"><code>qou-f8lit</code></a>, <a href="https://github.com/litlfred/qou/issues/6084">#6084</a>) — the finding that started this whole arc.</p>
+<h3>Arc summary</h3>
+<pre><code>#6084  the wrong-constant audit; FiveTwoVolumeBridge stated as an
+       EQUIVALENCE because the corpus could not prove the inequality
+#6138  correcting a stale claim that landed inside that correction
+#6141  the reduction, the angle theorem, and now the inequality itself
+</code></pre>
+<p>Six scope corrections along the way, five to claims of mine. The two that
+mattered: the <code>z⁹</code> route (found only because a sign error forced re-derivation
+by hand) and <code>z³ = z − 1</code> (which turned a degree-15 identity into <code>(z−1)³</code>).</p>
+<p><strong><code>FiveTwoVolumeBridge</code> can now be upgraded from equivalence to inequality</strong> —
+left for a follow-up, since it touches a merged module.</p>
+<hr>
+<h2>2026-08-30 — CLOSED. <code>VOL_4_1 &#x3C; VOL_5_2</code> is proved and merged (<a href="https://github.com/litlfred/qou/issues/6141">#6141</a>).</h2>
+<p><code>QOU.Knot.FiveTwoVolumeChord.VOL_4_1_lt_VOL_5_2</code>, sorry-free, axiom-clean
+(<code>propext, Classical.choice, Quot.sound</code>), <code>lean</code>-direct exit 0. 47 declarations across
+<code>Archimedean/LobMonotonicity.lean</code>, <code>Knot/FiveTwoAngleSum.lean</code>,
+<code>Knot/FiveTwoNinthPower.lean</code> and <code>Knot/FiveTwoVolumeChord.lean</code>.</p>
+<p><strong>The route, for whoever needs it next.</strong> Rivin strict concavity of the ideal-tetrahedron
+volume along the line from the regular shape <code>(π/3, π/3, π/3)</code> to the 5₂ shape; the
+<code>Cl₂(π/3)</code> terms cancel against <code>VOL_4_1 = 2·Cl₂(π/3)</code>, leaving a domain-membership
+condition at chord parameter <code>s = 3</code>, which is exactly <code>aᵢ > 2π/9</code> for all three angles.
+That in turn came from <code>Im(z⁹) > 0</code> for <code>z := 1 − y₁⁻¹</code> (the Landen image, satisfying
+<code>z³ = z − 1</code>), reduced to <code>Re z &#x3C; 2/3</code> and closed by <code>3/7 &#x3C; realRoot</code>. <code>s₀ = 3</code> is forced
+from both sides with no slack — the chord weight needs <code>3(1 − 1/s) ≥ 2</code>, and domain
+membership at <code>s = 3</code> <em>is</em> the <code>2π/9</code> bound.</p>
+<p><strong>No certified transcendental was needed anywhere</strong>, which is what this bean's opening
+correction predicted and is worth restating: the earlier "blocked on certified Λ at
+angles that are not rational multiples of π" was a claim about a surface that had not
+been walked.</p>
+<p><strong>Downstream, same day (<a href="https://github.com/litlfred/qou/issues/6234">#6234</a>):</strong> <code>Encounter/FiveTwoVolumeBridge.lean</code> upgraded from its
+deliberate equivalence to a real inequality (<code>vol_lt_of_realises</code>) and gained positivity
+(<code>VOL_5_2_pos</code>, <code>vol_pos_of_realises</code>, <code>vol_ne_zero_of_realises</code>) — via comparison
+against <code>Cl_2_pi_div_three_pos</code>, with no Bloch–Wigner positivity statement in the proof.
+General <code>0 &#x3C; D(z)</code> on the upper half plane stays open (<a href="../qou-f8lit/"><code>qou-f8lit</code></a> item 3).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

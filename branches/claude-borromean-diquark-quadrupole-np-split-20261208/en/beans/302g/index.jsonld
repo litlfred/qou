@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "302g",
+  "dcterms:title": "OPEN-1: E_unit unit anchor — A-flattened counit variant (per-interface normalization); the tested defect was A-exploding but not excluded (§2f)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T12:11:31Z",
+  "dcterms:modified": "2026-07-07T12:14:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../il97/",
+    "dcterms:identifier": "il97",
+    "dcterms:title": "Session: norm-mass-binding-gap — post-reset workplan 2026-07-06 (branch restarted from main)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/302g--open-1-e-unit-unit-anchor-a-flattened-counit-varia.md"
+  },
+  "dcterms:description": "2026-07-07 RE-SCOPED (tranche 8, not independently tractable). The\nA-flattened counit route IS the Δ_λ gate: B=m_e Σ_λ y_λ χ^λ Δ_λ; counit =\nΔ_λ=1/y_λ (explodes, 7→515), trace = Δ_λ=1 (collapses, 0.14→0.017); an\nA-flat per-interface value needs a Δ_λ bracketed strictly between = the\nΔ_λ closure, which is the Track-A gate (6 failed ansätze, no 7th fit-based\nansatz allowed). So OPEN-1 folds into OPEN-2 (r18k): unified Δ_λ/E_unit\nproblem, gated. NOT independently attemptable without violating Rule-14.\nConsolidation written §2j. Productive Δ_λ route is GAP-A-3/A-4 categorical\n(owner-sanctioned), not counit re-normalization."
+}

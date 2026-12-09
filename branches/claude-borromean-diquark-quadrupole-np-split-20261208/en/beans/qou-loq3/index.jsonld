@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-loq3",
+  "dcterms:title": "Sorry: markov_identification sorry",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:49:55Z",
+  "dcterms:modified": "2026-09-03T15:07:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-loq3--sorry-markov-identification-sorry.md"
+  },
+  "dcterms:description": "QOU/FeynmanPathIntegrals/markov_identification.lean: 1 sorry. Needs path-integral / Markov trace identification infrastructure.\n\n\n\n## CLOSED 2026-09-03 — duplicate of qou-gzgi, discharged there\nThe field is derived, not assumed, in QOU/FeynmanPathIntegrals/MarkovIdentificationInstance.lean (MarkovIdentificationContext.ofMarkovTrace): at convention D every Markov trace equals the Ocneanu-weighted seminormal trace (SchurWeyl/MarkovTraceInstance.eq_wtrace_of_markov, general n, sorry-free), which IS tr_M = sum_lam w_lam tr_{S_lam}. The statement in markov_identification.lean was not weakened. Note: the '1 sorry' this bean cites never existed in the body (the docstring claimed one; corrected 2026-09-03 upstream)."
+}

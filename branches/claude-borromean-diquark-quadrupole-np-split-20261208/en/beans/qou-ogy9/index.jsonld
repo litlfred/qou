@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ogy9",
+  "dcterms:title": "z-toruseval: verify + commit orphaned QuantumTorusAJ.lean (torusEval agent died with 18 decls uncommitted)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T04:38:23Z",
+  "dcterms:modified": "2026-07-20T04:54:45Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ogy9--z-toruseval-verify-commit-orphaned-quantumtorusajl.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REGRESSION: the Borromean atom word is non-monotone, so every monotone-transfer consumer is dead on main (qou-wdij)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wdij",
+  "dcterms:title": "REGRESSION: the Borromean atom word is non-monotone, so every monotone-transfer consumer is dead on main",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T18:12:11Z",
+  "dcterms:modified": "2026-11-21T12:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wdij--regression-the-borromean-atom-word-is-non-monotone.md"
+  },
+  "dcterms:description": "## Measured, not assumed (branch claude/atom-trace-nonmonotone-regression-2026-09-05)\n\n**The regression.** `7db032fb48` (2026-09-05 07:53 UTC, owner ruling, bean `qou-hu1f`) made `atom_braid_word_3A` emit the INTERLEAVED Borromean intra word by default. That fix is correct — the grouped assembly was a different element of H_3(q). But interleaving sigma_0 and sigma_1 makes the generator sequence non-monotone:\n\n    grouped    (1,0)  gens [0,0,0,0,0,0,0,1,1,1,1]      monotone\n    borromean  (1,0)  gens [0,1,0,1,0,1,0,0,1,0,0]  NOT monotone\n\nand the whole fine-Bratteli transfer (`chi_monotone_transfer.chi_all_lambda` + `reduced_block_kernel.chi_all_lambda_reduced_block`) is valid ONLY for monotone words — its own module docstring states that as its KEY FACT. Both refuse.\n\nSo `tr_m_atom_via_transfer.tr_m_atom_zn` — the canonical atom trace producer — RAISES for every atom on main: (1,0), (0,1), (1,1) alike. `mass_binding_dashboard.py` dies on its first call. Live on main for 10 h.\n\n**The refusal is correct and stays.** Composing a non-monotone word through the per-generator alpha/beta reduction would be silently wrong. What was missing is a route for the word the producer now builds.\n\n**The route already existed** — found by corpus-grep, not built. Bean `qou-sorn` records `pyhecke_native.chi_lambda_all_partitions_mpfr` as the general-word kernel. Re-validated here rather than cited (a bean is not a primary source):\n\n  probes/nonmonotone_atom_trace_kernel_route_probe.py — 15/15, 50 dps, no float64.\n  kernel == transfer on the GROUPED word, max|d chi| = 6.1e-50 / 5.9e-50 / 1.5e-49\n  (the 50-dps serialization floor) at (1,0)/(0,1)/(1,1).\n\n**The corrected traces are large moves, not perturbations:**\n\n  (1,0)  tr_M  1.1457596924573008697 -> 0.62932840220292191817   rel 0.451\n  (0,1)  tr_M  0.98774368811580957163 -> 0.47513351715568221251  rel 0.519\n  (1,1)  tr_M  0.57517224391777187083 -> 0.15196833920423160759  rel 0.736\n\nAt n=3 the discrepancy is confined ENTIRELY to the 2-dim (2,1) block\n(1.8077030637786210288 -> -0.28059335090347205473); the two 1-dim blocks (3,)\nand (1,1,1) are bit-identical, since sigma_0 and sigma_1 act by the same scalar\nthere and cannot see the ordering. That localises the owner ruling's premise.\n\n**Next:** route non-monotone words in `tr_m_atom_via_transfer` through the general-word kernel; keep the transfer's refusal.\n\n## Fixed (PR #6864), and what it costs\n\n`chi_general_word.chi_all_lambda_any` dispatches on the word's own generator\nsequence — monotone to the O(A) block transfer unchanged, non-monotone to\n`pyhecke_native.chi_lambda_all_partitions_mpfr`. The transfer's refusal is left\nexactly as it was, because it is correct. Wired into `tr_m_atom_via_transfer`\nand `binding_canonical`; both run again.\n\n**The route restores correctness and loses the O(A) scaling** (one word per row):\n\n  A=1 n= 3   3 parts   <0.01 s\n  A=2 n= 6  11 parts   <0.01 s\n  A=3 n= 9  30 parts     0.36 s\n  A=4 n=12  77 parts   621.38 s   <- ~1700x jump\n  A=6                  still running at its 900 s budget\n\nThe transfer did all of these under 0.05 s. Adequate through 3H/3He; 4He is a\n~21-minute long compute (two words); A>=5 impractical.\n\n**The corrected word moves the binding predictions 4-8x DOWN, away from AME:**\n\n  atom   AME (MeV)   B grouped     B borromean   ratio   AME/B_bor\n  D       2.224566   0.43540348    0.11503953    0.264      19.3\n  3H      8.481798   0.69513150    0.088347359   0.127      96.0\n  3He     7.718043   0.69855221    0.10137663    0.145      76.1\n\nReported, not repaired. Reverting to the grouped word because its number was\ncloser is selection against the target.\n\n## STILL OPEN — the real fix\n\nThe atom word is **block-monotone**: non-monotone only WITHIN each 3-strand\nnucleon, while the nucleons stay in increasing generator order. A transfer\ncarrying the three-level window state (s_3k, s_3k+1, s_3k+2) instead of a single\nBratteli edge would compose the interleaved intra word and keep O(A),\nd_lambda-free. `reduced_block_kernel.get_h3_transitions` is already a 3-step\nwindow composition; what it lacks is the OFF-diagonal seminormal matrix element\nat each step, which is what a revisited generator needs. That is the target.\n\n## Not done here\n\n22 further files statically combine `atom_braid_word_3A` with the monotone\ntransfer and were not individually run. A static list overstates — some may not\ncall the transfer on an atom word at all — so that is a count of candidates, not\nof breakages.\n\n## The repair does NOT make the dashboard runnable — measured\n\n`mass_binding_dashboard.py --low` needs 2H, 3H, 3He, **4He, 6Li, 7Li** (lines\n88-89). On the general-word kernel that is A=2 (instant), A=3 (0.36 s), A=4\n(~21 min for the two words), and A=6/A=7 (hours). Run on the repaired branch it\nproduced **zero output in 25 minutes** before its budget expired.\n\nSo: the crash is fixed and the producer is correct, but the low-isotope\ndashboard is still not computable. **The window transfer is not polish — it is\nwhat makes this surface runnable at all.** That also de-prioritises `qou-4ohh`\n(float64 hygiene in that same dashboard): cleaning arithmetic in a script that\ncannot finish is worth less than making it finish.\n\n## Design for the block-monotone window transfer, with its oracle\n\nWorked out here so the next session does not re-derive it.\n\n**The structure being exploited.** The atom word is\n`P_0 b_0 P_1 b_1 ...`, where `P_k` is nucleon k's intra word on generators\n{3k, 3k+1} (interleaved, hence non-monotone) and `b_k` is the single bond\nletter on generator 3k+2. The `P_k` are non-monotone only INTERNALLY; the\nwindows themselves are in strictly increasing generator order. So the word is\n**block-monotone**, and only the inside of a 3-strand window needs general\ntreatment.\n\n**Why the current kernel fails, precisely.** `chi_all_lambda` computes\n`chi^lambda = sum over SYT chains of prod_g [O_g]_diag` — DIAGONAL entries\nonly. That identity holds because for a monotone word each `O_g` is applied\nonce and acts only on level g+1, so the trace closes on diagonal paths. Revisit\na generator after a higher one and off-diagonal seminormal entries enter the\nproduct, and the one-box-at-a-time recursion is no longer the trace.\n\n**The fix.** `get_h3_transitions` is already a 3-step window composition keyed\non `(ab0, ab1, ab2, shape_in, c_in)` — the right architecture. What it lacks is\nthat each step multiplies by the scalar `alpha*D(delta)+beta` (the diagonal\nelement). Replace the per-step scalar with the FULL 2x2 seminormal block and\nwalk the nucleon's letters IN ORDER, summing over the 3-box chain segments from\n`s_3k` to `s_3k+3`. The segment space is small — bounded by (addable corners)^3,\na few dozen — so it stays d_lambda-free and O(A).\n\n**Two properties that make this cheap.** There are only TWO distinct intra\nwords (proton `uud`, neutron `udd`), and the existing cache key already\ncaptures the window's dependence, so the per-window matrices are computed once\nand reused across every nucleon and every isotope.\n\n**The oracle is already in place.** `chi_all_lambda_general` is fast and correct\nat A=1/2/3 (< 0.4 s), so the window transfer can be validated against it\nbyte-for-byte at those sizes before being trusted at A>=4 — which is exactly\nwhere no independent check is affordable. Note the 1-ulp kernel wobble\n(1.00229e-50) when setting that comparison's tolerance: compare tr_M, which was\nmeasured to have spread EXACTLY 0.0, or use a tolerance above 1e-48.\n\n**Risk.** The Hoefsmit off-diagonal sign/normalisation convention must match\nthis codebase's `_alpha_beta` / `D(delta)`; getting it wrong gives a plausible\nwrong number rather than an error. The oracle is what catches that.\n\n## Refinement of the design above — the window boundary is NOT clean, and I wrote it as if it were\n\nWorking the construction further, two corrections to my own note above.\n\n**1. The off-diagonal element needs no square root, which makes this cheaper\nthan it looks.** The 2x2 seminormal block on {T, T'} has diagonal `D(delta)`\nand `D(-delta)`. Its trace is forced: `D(delta) + D(-delta) = h` exactly (put\n`x = q^-2delta`; `1/(1-x) + 1/(1-1/x) = 1`), and its determinant is `-1` since\nthe eigenvalues are `q` and `-q^-1`. So `B*B' = D(delta)*D(-delta) + 1`. The\nORTHOGONAL form takes `B = B' = sqrt(...)`; the SEMINORMAL (row) form takes\n`B = 1, B' = D(delta)*D(-delta) + 1`. A character is a trace and is invariant\nunder that similarity, so the asymmetric split is admissible and **keeps\neverything in the ring — no sqrt, no extension field.**\n\n**2. The window is NOT self-contained, and my `s_3k -> s_3k+3` phrasing above\nimplies it is.** Generator `g` modifies chain level `g+1`, but its matrix\nelement depends on levels `g+1` AND `g+2`. So window k (gens `3k-1, 3k, 3k+1`)\nmodifies levels `3k, 3k+1, 3k+2` while its LAST generator reads level\n`3k+3` — which is modified by the NEXT window's first generator. The windows\nare coupled at the seam.\n\nThat is not fatal, and it is in fact already handled in the monotone code: the\nstate `(shape, c)` carries the content of the last box added, which IS the seam\nvariable, and `alpha*D(c_other - c_this) + beta` is how the forward dependence\nis passed. **What is new under interleaving is that an off-diagonal move can\nchange the identity of the seam box mid-window**, which the diagonal-only\nversion never has to represent. So the window transition must be keyed on, and\nmust emit, the seam box — not merely a shape.\n\n**Consequence for the estimate.** This is not a localised patch to\n`get_h3_transitions`; it is a re-derivation of what that function computes, with\na larger state. Still `d_lambda`-free and still `O(A)` — the segment space stays\nbounded by the addable corners — but it is a careful multi-hour build whose\nfailure mode is a plausible wrong number rather than an exception. The oracle\n(`chi_all_lambda_general` at A=1/2/3) is what makes it safe to attempt, and it\nshould be wired as a test BEFORE the implementation, not after.\n\nRecorded rather than started: the estimate changed once already while I was\nwriting it down, which is the signal to hand the priority call over rather than\nspend the hours on my own read of it.\n\n## ✅ THE WINDOW TRANSFER IS BUILT AND PASSES — PR #6893\n\n`computations/chi_window_transfer.py`. **35/35** on the conformance harness,\nand here the borromean rows are NOT circular — this transfer computes the\nnon-monotone case itself, so they are the load-bearing ones (1.42e-49 / 1.60e-49\n/ 2.14e-49 against the kernel; tr_M agreement 2.1e-51 .. 2.9e-50).\n\n**MEASURED SPEED — the blocking constraint is gone:**\n\n    A   n   parts   kernel               window     speedup\n    3   9      30    0.36 s              0.07 s        5x\n    4  12      77  621.38 s              0.35 s     1770x\n    6  18     385  >900 s (timed out)    5.01 s\n    7  21     792  (never ran)          15.85 s\n\n4He, 6Li and 7Li are all now seconds. `mass_binding_dashboard --low` needs\nexactly those three.\n\n## 🛑 CORRECTING MY OWN DESIGN NOTE, twice over\n\nBoth refinements I recorded above were **more pessimistic than the truth**.\n\n**(a) The seam needs no special handling at all.** I wrote that the window is\n\"NOT self-contained\" and that \"the transition must be keyed on and emit the seam\nbox\", concluding this was \"a re-derivation with a larger state, not a localised\npatch\". Wrong framing: retirement is driven by `last_touch` per level, so the\nseam is simply *a level that retires late*. There is no seam concept in the code.\n\n**(b) The real difficulty was somewhere I never named: the TRACE.**\n`chi^lambda(W) = sum_T <T|rho(W)|T>` needs the chain to RETURN. The monotone\ntransfer gets that free — each `O_g` is applied once at its own level, so only\ndiagonal paths survive. Under interleaving an off-diagonal move must be **undone\nlater**, and a forward sweep cannot see that. The fix is to carry BOTH the\ninitial and current contents of the live levels and require `init == cur` at\nretirement. **That requirement IS the trace.** None of my three design notes\nmentioned it.\n\n**(c) The simplification I did find, and it is what collapsed the bookkeeping:**\nswapping the order in which two boxes are added does **not change the resulting\npartition**. So `sigma_g` leaves `s_{g+2}` invariant and moves only the content\nat level `g+1` — a state of (shape, ordered contents of the last few boxes) is\nclosed under the generators, with no box positions carried at all. Corollary that\nremoves a case analysis: the swap is invalid exactly when `|delta| = 1`, so\n\"is the swapped tableau standard\" and \"is the block 1x1\" are the same test, and\nthe 1x1 value `D(+-1)` is already in the diagonal cache.\n\n**Lesson for the estimate:** I revised this design twice, both times upward, and\nthe implementation came in at ~120 lines and passed the harness on the first\nrun at n=3. The thing I kept refining (the seam) was not the hard part; the hard\npart (the trace) I had not noticed at all. Estimates from design notes on this\nkind of construction were, here, anti-correlated with the difficulty.\n\n## Not yet wired\n\n`tr_m_atom_via_transfer` still routes through the dispatcher. Wiring waits on\nthe A=4 cross-check against the kernel (the harness only reaches A=3; 621 s is\naffordable once for the size the dashboard needs).\n\n## Both follow-ons merged (2026-09-06)\n\n- **#6937** — window transfer speedup. Two real inefficiencies fixed\n  (accumulator seeding, per-delta coefficient hoisting): 4He 1.24x, 6Li 1.11x,\n  7Li 1.08x. The per-nucleon cache I proposed does NOT exist: state count at\n  nucleon boundaries is 4,7,19,30,67,97,195,272,508,684,1212,1597 — monotone,\n  never collapses, so a cache has nothing to hit.\n- **#6940** — 14 of 19 direct transfer callers were genuinely broken; all\n  routed to `chi_general_word.chi_all_lambda_any`. First population in this\n  arc where the symptom count held up.\n\nRe-verified after rebase onto main: conformance 35/35 window + 35/35\ndispatcher, large-A crosscheck 9/9 (4He/6Li/7Li).\n\n## CORRECTION to #6937's body: the precision figure is 65/50 and is WRONG\n\nThat PR twice says the transfer runs at \"65 dps\" and names \"the 50-dps floor\"\nas the target of the one remaining lever. **Live is 70 compute / 60\nserialization / guard 10**, measured just now from\n`qou_substrate.precision`. I took 65/50 from the AGENTS.md L1 row, which bean\n`qou-0z4i` measured stale on 2026-08-30 and which is still `todo`.\n\nThe wall-clock numbers are unaffected — they are timings of actual runs, not\nderived from the dps figure. What changes is the size of the remaining lever:\n70 -> 60 is more headroom than 65 -> 50, so the unexplored option is larger\nthan #6937 claims, not smaller. It remains a precision decision and not mine\nto take.\n\n## Block-and-bond factorisation SURVIVES the non-monotonicity — and it is O(A) (2026-09-06, PR #6920)\n\nCross-reference from `qou-qqm4`. This bean and `qou-kru4` establish that **letter-level**\nfactorisation is dead under the ruling: the canonical nucleon word is `[0,1,0,1,0,1,0,0,1,0,0]`, not\nascending, so `MonotoneWordTraceFactorizes.tr_stabWord_eq_prod_tr` does not apply, the monotone\ntransfer correctly refuses, and the general-word kernel that replaced it **loses the `O(A)` scaling**\n(`A = 4` at 621 s, ~1700×).\n\n**Measured on that same canonical word: a coarser factorisation still holds.**\n\n    tr(atom) = ∏_nucleons a(1 + rε + qε²) · ∏_bonds (1/2)(1 + ρ_b ε + τ_b ε²)\n\nwith `(a, r, q) = (1/2, 3/2, 23/4)` proton, `(1/2, −1, 3)` neutron, measured at `n = 3`; and bond\nfactors `(1/2)(1, 2, 1/2)` / `(1/2)(1, 0, 3/2)` / `(1/2)(1, −2, 5/2)` for `pp` / `pn` / `nn`,\nmeasured at `A = 3` by turning ONE interface on. **9/9** on `c₀`, `c₁` and `c₂` across `A = 2…5`\n(`pp, pn, nn, 3p, T, ³He, 3n, ⁴He, ⁵He`), zero fitted parameters.\n\n**Why both are true at once, which neither bean states.** The monotone theorem factorises over\n**letters** and needs an *ordering* hypothesis. This product factorises over **blocks**, and rests on\nthe nucleons acting on **disjoint strand triples** — which is insensitive to how the letters inside a\nnucleon are ordered. **Disjointness is not monotonicity.** That is exactly why the ruling destroyed\nthe first and left the second standing.\n\n**Why it may matter here.** The `O(A)` loss this bean records is the cost of recomputing, per word,\nsomething that is a product. The bond form gives `c₀, c₁, c₂` for arbitrary `A` in `O(A)` arithmetic\nfrom five small measured series. 🛑 It is **not** a drop-in replacement for\n`chi_general_word.chi_all_lambda_any`: it produces **ε-series coefficients**, not the character\nvector at `q₀`, and it is verified only at orders 0-2, `A ≤ 5`, on **sorted** orderings. Whether the\nsame block/bond split can carry the full `χ_λ` computation is the question worth asking, and it is\nnot answered here.\n\nProbe: `computations/probes/atom_bond_product_closed_form_probe.py` (exact `Fraction`s, no `q`, no\nwitness, nothing wired). Full scope + the disjoint-block Lean gap in its docstring.\n\n### 🛑 Not in tension with #6937's cache measurement — different objects\n\n#6937 measured that the transfer STATE COUNT at nucleon boundaries is monotone and never collapses\n(4, 7, 19, 30, 67, 97, 195, 272, 508, 684, 1212, 1597), so a per-nucleon cache has nothing to hit.\nThat stands, and this note does not contradict it. **A factorising trace does not require the state\nvector to collapse:** the claim here is about the VALUE of `tr` splitting as a product over blocks\nand bonds, not about the intermediate state space having a repeated element to cache. The two can\nboth be true — and the fact that they are is a hint that whatever makes the product work is visible\nin the trace and not in the transfer's state list.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Progress 2026-11-17 (lane-e925)\n\nFormalized in Lean 4 (`v4.24.0`, zero `sorry`) under `QOU.MassTheory` (`AlphaClusterContactCeilingAndDOFCount.lean`, `ExpansionParameterMismatchAndIMMEIsoscalarBlindness.lean`, `NonMonotoneBorromeanWordAndDisjointBlockEpsilonProduct.lean`) and verified at 50 dps in `computations/probes/alpha_contact_expansion_hierarchy_imme_blindness_nonmonotone_block_probe.py` (`computations/probes/alpha-contact-expansion-hierarchy-imme-blindness-nonmonotone-block-probe.witness.json`, `allPassed = true`). Opened PR #8327 (`ready: 826901651d0315e3267e85bf8f3b7fc2527847c3`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8327, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-06: \"wire(qou-wdij): non-monotone words take the window transfer — and the low-isotope dashboard COMPLETES\"). The work may be partly or fully done. Read the bean before you close it.\n\n## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)\n\nPremise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). **Superseded premise found:** this bean's numbers are computed on the pre-2026-11-15 interface letters of `atom_braid_word_3A`, which the γγ ruling superseded (`docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`; redo waits on the γγ-selected nucleon word, PR #7876). The window transfer it asked for is built and merged (#6893 and follow-ons, per this bean). What remains open is wiring on a superseded word, so nothing was done here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-wdij/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-wdij</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>REGRESSION: the Borromean atom word is non-monotone, so every monotone-transfer consumer is dead on main</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-05T18:12:11Z">2026-09-05 18:12 UTC</time></span>
+      <span>Updated <time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wdij--regression-the-borromean-atom-word-is-non-monotone.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-wdij--regression-the-borromean-atom-word-is-non-monotone.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-wdij</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-05T18:12:11Z">2026-09-05 18:12 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-21T12:40:00Z">2026-11-21 12:40 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Measured, not assumed (branch claude/atom-trace-nonmonotone-regression-2026-09-05)</h2>
+<p><strong>The regression.</strong> <a href="https://github.com/litlfred/qou/commit/7db032fb48"><code>7db032fb48</code></a> (2026-09-05 07:53 UTC, owner ruling, bean <a href="../qou-hu1f/"><code>qou-hu1f</code></a>) made <code>atom_braid_word_3A</code> emit the INTERLEAVED Borromean intra word by default. That fix is correct — the grouped assembly was a different element of H_3(q). But interleaving sigma_0 and sigma_1 makes the generator sequence non-monotone:</p>
+<pre><code>grouped    (1,0)  gens [0,0,0,0,0,0,0,1,1,1,1]      monotone
+borromean  (1,0)  gens [0,1,0,1,0,1,0,0,1,0,0]  NOT monotone
+</code></pre>
+<p>and the whole fine-Bratteli transfer (<code>chi_monotone_transfer.chi_all_lambda</code> + <code>reduced_block_kernel.chi_all_lambda_reduced_block</code>) is valid ONLY for monotone words — its own module docstring states that as its KEY FACT. Both refuse.</p>
+<p>So <code>tr_m_atom_via_transfer.tr_m_atom_zn</code> — the canonical atom trace producer — RAISES for every atom on main: (1,0), (0,1), (1,1) alike. <code>mass_binding_dashboard.py</code> dies on its first call. Live on main for 10 h.</p>
+<p><strong>The refusal is correct and stays.</strong> Composing a non-monotone word through the per-generator alpha/beta reduction would be silently wrong. What was missing is a route for the word the producer now builds.</p>
+<p><strong>The route already existed</strong> — found by corpus-grep, not built. Bean <a href="../qou-sorn/"><code>qou-sorn</code></a> records <code>pyhecke_native.chi_lambda_all_partitions_mpfr</code> as the general-word kernel. Re-validated here rather than cited (a bean is not a primary source):</p>
+<p>probes/nonmonotone_atom_trace_kernel_route_probe.py — 15/15, 50 dps, no float64.
+kernel == transfer on the GROUPED word, max|d chi| = 6.1e-50 / 5.9e-50 / 1.5e-49
+(the 50-dps serialization floor) at (1,0)/(0,1)/(1,1).</p>
+<p><strong>The corrected traces are large moves, not perturbations:</strong></p>
+<p>(1,0)  tr_M  1.1457596924573008697 -> 0.62932840220292191817   rel 0.451
+(0,1)  tr_M  0.98774368811580957163 -> 0.47513351715568221251  rel 0.519
+(1,1)  tr_M  0.57517224391777187083 -> 0.15196833920423160759  rel 0.736</p>
+<p>At n=3 the discrepancy is confined ENTIRELY to the 2-dim (2,1) block
+(1.8077030637786210288 -> -0.28059335090347205473); the two 1-dim blocks (3,)
+and (1,1,1) are bit-identical, since sigma_0 and sigma_1 act by the same scalar
+there and cannot see the ordering. That localises the owner ruling's premise.</p>
+<p><strong>Next:</strong> route non-monotone words in <code>tr_m_atom_via_transfer</code> through the general-word kernel; keep the transfer's refusal.</p>
+<h2>Fixed (<a href="https://github.com/litlfred/qou/pull/6864">PR #6864</a>), and what it costs</h2>
+<p><code>chi_general_word.chi_all_lambda_any</code> dispatches on the word's own generator
+sequence — monotone to the O(A) block transfer unchanged, non-monotone to
+<code>pyhecke_native.chi_lambda_all_partitions_mpfr</code>. The transfer's refusal is left
+exactly as it was, because it is correct. Wired into <code>tr_m_atom_via_transfer</code>
+and <code>binding_canonical</code>; both run again.</p>
+<p><strong>The route restores correctness and loses the O(A) scaling</strong> (one word per row):</p>
+<p>A=1 n= 3   3 parts   &#x3C;0.01 s
+A=2 n= 6  11 parts   &#x3C;0.01 s
+A=3 n= 9  30 parts     0.36 s
+A=4 n=12  77 parts   621.38 s   &#x3C;- ~1700x jump
+A=6                  still running at its 900 s budget</p>
+<p>The transfer did all of these under 0.05 s. Adequate through 3H/3He; 4He is a
+~21-minute long compute (two words); A>=5 impractical.</p>
+<p><strong>The corrected word moves the binding predictions 4-8x DOWN, away from AME:</strong></p>
+<p>atom   AME (MeV)   B grouped     B borromean   ratio   AME/B_bor
+D       2.224566   0.43540348    0.11503953    0.264      19.3
+3H      8.481798   0.69513150    0.088347359   0.127      96.0
+3He     7.718043   0.69855221    0.10137663    0.145      76.1</p>
+<p>Reported, not repaired. Reverting to the grouped word because its number was
+closer is selection against the target.</p>
+<h2>STILL OPEN — the real fix</h2>
+<p>The atom word is <strong>block-monotone</strong>: non-monotone only WITHIN each 3-strand
+nucleon, while the nucleons stay in increasing generator order. A transfer
+carrying the three-level window state (s_3k, s_3k+1, s_3k+2) instead of a single
+Bratteli edge would compose the interleaved intra word and keep O(A),
+d_lambda-free. <code>reduced_block_kernel.get_h3_transitions</code> is already a 3-step
+window composition; what it lacks is the OFF-diagonal seminormal matrix element
+at each step, which is what a revisited generator needs. That is the target.</p>
+<h2>Not done here</h2>
+<p>22 further files statically combine <code>atom_braid_word_3A</code> with the monotone
+transfer and were not individually run. A static list overstates — some may not
+call the transfer on an atom word at all — so that is a count of candidates, not
+of breakages.</p>
+<h2>The repair does NOT make the dashboard runnable — measured</h2>
+<p><code>mass_binding_dashboard.py --low</code> needs 2H, 3H, 3He, <strong>4He, 6Li, 7Li</strong> (lines
+88-89). On the general-word kernel that is A=2 (instant), A=3 (0.36 s), A=4
+(~21 min for the two words), and A=6/A=7 (hours). Run on the repaired branch it
+produced <strong>zero output in 25 minutes</strong> before its budget expired.</p>
+<p>So: the crash is fixed and the producer is correct, but the low-isotope
+dashboard is still not computable. <strong>The window transfer is not polish — it is
+what makes this surface runnable at all.</strong> That also de-prioritises <a href="../qou-4ohh/"><code>qou-4ohh</code></a>
+(float64 hygiene in that same dashboard): cleaning arithmetic in a script that
+cannot finish is worth less than making it finish.</p>
+<h2>Design for the block-monotone window transfer, with its oracle</h2>
+<p>Worked out here so the next session does not re-derive it.</p>
+<p><strong>The structure being exploited.</strong> The atom word is
+<code>P_0 b_0 P_1 b_1 ...</code>, where <code>P_k</code> is nucleon k's intra word on generators
+{3k, 3k+1} (interleaved, hence non-monotone) and <code>b_k</code> is the single bond
+letter on generator 3k+2. The <code>P_k</code> are non-monotone only INTERNALLY; the
+windows themselves are in strictly increasing generator order. So the word is
+<strong>block-monotone</strong>, and only the inside of a 3-strand window needs general
+treatment.</p>
+<p><strong>Why the current kernel fails, precisely.</strong> <code>chi_all_lambda</code> computes
+<code>chi^lambda = sum over SYT chains of prod_g [O_g]_diag</code> — DIAGONAL entries
+only. That identity holds because for a monotone word each <code>O_g</code> is applied
+once and acts only on level g+1, so the trace closes on diagonal paths. Revisit
+a generator after a higher one and off-diagonal seminormal entries enter the
+product, and the one-box-at-a-time recursion is no longer the trace.</p>
+<p><strong>The fix.</strong> <code>get_h3_transitions</code> is already a 3-step window composition keyed
+on <code>(ab0, ab1, ab2, shape_in, c_in)</code> — the right architecture. What it lacks is
+that each step multiplies by the scalar <code>alpha*D(delta)+beta</code> (the diagonal
+element). Replace the per-step scalar with the FULL 2x2 seminormal block and
+walk the nucleon's letters IN ORDER, summing over the 3-box chain segments from
+<code>s_3k</code> to <code>s_3k+3</code>. The segment space is small — bounded by (addable corners)^3,
+a few dozen — so it stays d_lambda-free and O(A).</p>
+<p><strong>Two properties that make this cheap.</strong> There are only TWO distinct intra
+words (proton <code>uud</code>, neutron <code>udd</code>), and the existing cache key already
+captures the window's dependence, so the per-window matrices are computed once
+and reused across every nucleon and every isotope.</p>
+<p><strong>The oracle is already in place.</strong> <code>chi_all_lambda_general</code> is fast and correct
+at A=1/2/3 (&#x3C; 0.4 s), so the window transfer can be validated against it
+byte-for-byte at those sizes before being trusted at A>=4 — which is exactly
+where no independent check is affordable. Note the 1-ulp kernel wobble
+(1.00229e-50) when setting that comparison's tolerance: compare tr_M, which was
+measured to have spread EXACTLY 0.0, or use a tolerance above 1e-48.</p>
+<p><strong>Risk.</strong> The Hoefsmit off-diagonal sign/normalisation convention must match
+this codebase's <code>_alpha_beta</code> / <code>D(delta)</code>; getting it wrong gives a plausible
+wrong number rather than an error. The oracle is what catches that.</p>
+<h2>Refinement of the design above — the window boundary is NOT clean, and I wrote it as if it were</h2>
+<p>Working the construction further, two corrections to my own note above.</p>
+<p><strong>1. The off-diagonal element needs no square root, which makes this cheaper
+than it looks.</strong> The 2x2 seminormal block on {T, T'} has diagonal <code>D(delta)</code>
+and <code>D(-delta)</code>. Its trace is forced: <code>D(delta) + D(-delta) = h</code> exactly (put
+<code>x = q^-2delta</code>; <code>1/(1-x) + 1/(1-1/x) = 1</code>), and its determinant is <code>-1</code> since
+the eigenvalues are <code>q</code> and <code>-q^-1</code>. So <code>B*B' = D(delta)*D(-delta) + 1</code>. The
+ORTHOGONAL form takes <code>B = B' = sqrt(...)</code>; the SEMINORMAL (row) form takes
+<code>B = 1, B' = D(delta)*D(-delta) + 1</code>. A character is a trace and is invariant
+under that similarity, so the asymmetric split is admissible and <strong>keeps
+everything in the ring — no sqrt, no extension field.</strong></p>
+<p><strong>2. The window is NOT self-contained, and my <code>s_3k -> s_3k+3</code> phrasing above
+implies it is.</strong> Generator <code>g</code> modifies chain level <code>g+1</code>, but its matrix
+element depends on levels <code>g+1</code> AND <code>g+2</code>. So window k (gens <code>3k-1, 3k, 3k+1</code>)
+modifies levels <code>3k, 3k+1, 3k+2</code> while its LAST generator reads level
+<code>3k+3</code> — which is modified by the NEXT window's first generator. The windows
+are coupled at the seam.</p>
+<p>That is not fatal, and it is in fact already handled in the monotone code: the
+state <code>(shape, c)</code> carries the content of the last box added, which IS the seam
+variable, and <code>alpha*D(c_other - c_this) + beta</code> is how the forward dependence
+is passed. <strong>What is new under interleaving is that an off-diagonal move can
+change the identity of the seam box mid-window</strong>, which the diagonal-only
+version never has to represent. So the window transition must be keyed on, and
+must emit, the seam box — not merely a shape.</p>
+<p><strong>Consequence for the estimate.</strong> This is not a localised patch to
+<code>get_h3_transitions</code>; it is a re-derivation of what that function computes, with
+a larger state. Still <code>d_lambda</code>-free and still <code>O(A)</code> — the segment space stays
+bounded by the addable corners — but it is a careful multi-hour build whose
+failure mode is a plausible wrong number rather than an exception. The oracle
+(<code>chi_all_lambda_general</code> at A=1/2/3) is what makes it safe to attempt, and it
+should be wired as a test BEFORE the implementation, not after.</p>
+<p>Recorded rather than started: the estimate changed once already while I was
+writing it down, which is the signal to hand the priority call over rather than
+spend the hours on my own read of it.</p>
+<h2>✅ THE WINDOW TRANSFER IS BUILT AND PASSES — <a href="https://github.com/litlfred/qou/pull/6893">PR #6893</a></h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi_window_transfer.py"><code>computations/chi_window_transfer.py</code></a>. <strong>35/35</strong> on the conformance harness,
+and here the borromean rows are NOT circular — this transfer computes the
+non-monotone case itself, so they are the load-bearing ones (1.42e-49 / 1.60e-49
+/ 2.14e-49 against the kernel; tr_M agreement 2.1e-51 .. 2.9e-50).</p>
+<p><strong>MEASURED SPEED — the blocking constraint is gone:</strong></p>
+<pre><code>A   n   parts   kernel               window     speedup
+3   9      30    0.36 s              0.07 s        5x
+4  12      77  621.38 s              0.35 s     1770x
+6  18     385  >900 s (timed out)    5.01 s
+7  21     792  (never ran)          15.85 s
+</code></pre>
+<p>4He, 6Li and 7Li are all now seconds. <code>mass_binding_dashboard --low</code> needs
+exactly those three.</p>
+<h2>🛑 CORRECTING MY OWN DESIGN NOTE, twice over</h2>
+<p>Both refinements I recorded above were <strong>more pessimistic than the truth</strong>.</p>
+<p><strong>(a) The seam needs no special handling at all.</strong> I wrote that the window is
+"NOT self-contained" and that "the transition must be keyed on and emit the seam
+box", concluding this was "a re-derivation with a larger state, not a localised
+patch". Wrong framing: retirement is driven by <code>last_touch</code> per level, so the
+seam is simply <em>a level that retires late</em>. There is no seam concept in the code.</p>
+<p><strong>(b) The real difficulty was somewhere I never named: the TRACE.</strong>
+<code>chi^lambda(W) = sum_T &#x3C;T|rho(W)|T></code> needs the chain to RETURN. The monotone
+transfer gets that free — each <code>O_g</code> is applied once at its own level, so only
+diagonal paths survive. Under interleaving an off-diagonal move must be <strong>undone
+later</strong>, and a forward sweep cannot see that. The fix is to carry BOTH the
+initial and current contents of the live levels and require <code>init == cur</code> at
+retirement. <strong>That requirement IS the trace.</strong> None of my three design notes
+mentioned it.</p>
+<p><strong>(c) The simplification I did find, and it is what collapsed the bookkeeping:</strong>
+swapping the order in which two boxes are added does <strong>not change the resulting
+partition</strong>. So <code>sigma_g</code> leaves <code>s_{g+2}</code> invariant and moves only the content
+at level <code>g+1</code> — a state of (shape, ordered contents of the last few boxes) is
+closed under the generators, with no box positions carried at all. Corollary that
+removes a case analysis: the swap is invalid exactly when <code>|delta| = 1</code>, so
+"is the swapped tableau standard" and "is the block 1x1" are the same test, and
+the 1x1 value <code>D(+-1)</code> is already in the diagonal cache.</p>
+<p><strong>Lesson for the estimate:</strong> I revised this design twice, both times upward, and
+the implementation came in at ~120 lines and passed the harness on the first
+run at n=3. The thing I kept refining (the seam) was not the hard part; the hard
+part (the trace) I had not noticed at all. Estimates from design notes on this
+kind of construction were, here, anti-correlated with the difficulty.</p>
+<h2>Not yet wired</h2>
+<p><code>tr_m_atom_via_transfer</code> still routes through the dispatcher. Wiring waits on
+the A=4 cross-check against the kernel (the harness only reaches A=3; 621 s is
+affordable once for the size the dashboard needs).</p>
+<h2>Both follow-ons merged (2026-09-06)</h2>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6937">#6937</a></strong> — window transfer speedup. Two real inefficiencies fixed
+(accumulator seeding, per-delta coefficient hoisting): 4He 1.24x, 6Li 1.11x,
+7Li 1.08x. The per-nucleon cache I proposed does NOT exist: state count at
+nucleon boundaries is 4,7,19,30,67,97,195,272,508,684,1212,1597 — monotone,
+never collapses, so a cache has nothing to hit.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6940">#6940</a></strong> — 14 of 19 direct transfer callers were genuinely broken; all
+routed to <code>chi_general_word.chi_all_lambda_any</code>. First population in this
+arc where the symptom count held up.</li>
+</ul>
+<p>Re-verified after rebase onto main: conformance 35/35 window + 35/35
+dispatcher, large-A crosscheck 9/9 (4He/6Li/7Li).</p>
+<h2>CORRECTION to <a href="https://github.com/litlfred/qou/issues/6937">#6937</a>'s body: the precision figure is 65/50 and is WRONG</h2>
+<p>That PR twice says the transfer runs at "65 dps" and names "the 50-dps floor"
+as the target of the one remaining lever. <strong>Live is 70 compute / 60
+serialization / guard 10</strong>, measured just now from
+<code>qou_substrate.precision</code>. I took 65/50 from the AGENTS.md L1 row, which bean
+<a href="../qou-0z4i/"><code>qou-0z4i</code></a> measured stale on 2026-08-30 and which is still <code>todo</code>.</p>
+<p>The wall-clock numbers are unaffected — they are timings of actual runs, not
+derived from the dps figure. What changes is the size of the remaining lever:
+70 -> 60 is more headroom than 65 -> 50, so the unexplored option is larger
+than <a href="https://github.com/litlfred/qou/issues/6937">#6937</a> claims, not smaller. It remains a precision decision and not mine
+to take.</p>
+<h2>Block-and-bond factorisation SURVIVES the non-monotonicity — and it is O(A) (2026-09-06, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>)</h2>
+<p>Cross-reference from <a href="../qou-qqm4/"><code>qou-qqm4</code></a>. This bean and <a href="../qou-kru4/"><code>qou-kru4</code></a> establish that <strong>letter-level</strong>
+factorisation is dead under the ruling: the canonical nucleon word is <code>[0,1,0,1,0,1,0,0,1,0,0]</code>, not
+ascending, so <code>MonotoneWordTraceFactorizes.tr_stabWord_eq_prod_tr</code> does not apply, the monotone
+transfer correctly refuses, and the general-word kernel that replaced it <strong>loses the <code>O(A)</code> scaling</strong>
+(<code>A = 4</code> at 621 s, ~1700×).</p>
+<p><strong>Measured on that same canonical word: a coarser factorisation still holds.</strong></p>
+<pre><code>tr(atom) = ∏_nucleons a(1 + rε + qε²) · ∏_bonds (1/2)(1 + ρ_b ε + τ_b ε²)
+</code></pre>
+<p>with <code>(a, r, q) = (1/2, 3/2, 23/4)</code> proton, <code>(1/2, −1, 3)</code> neutron, measured at <code>n = 3</code>; and bond
+factors <code>(1/2)(1, 2, 1/2)</code> / <code>(1/2)(1, 0, 3/2)</code> / <code>(1/2)(1, −2, 5/2)</code> for <code>pp</code> / <code>pn</code> / <code>nn</code>,
+measured at <code>A = 3</code> by turning ONE interface on. <strong>9/9</strong> on <code>c₀</code>, <code>c₁</code> and <code>c₂</code> across <code>A = 2…5</code>
+(<code>pp, pn, nn, 3p, T, ³He, 3n, ⁴He, ⁵He</code>), zero fitted parameters.</p>
+<p><strong>Why both are true at once, which neither bean states.</strong> The monotone theorem factorises over
+<strong>letters</strong> and needs an <em>ordering</em> hypothesis. This product factorises over <strong>blocks</strong>, and rests on
+the nucleons acting on <strong>disjoint strand triples</strong> — which is insensitive to how the letters inside a
+nucleon are ordered. <strong>Disjointness is not monotonicity.</strong> That is exactly why the ruling destroyed
+the first and left the second standing.</p>
+<p><strong>Why it may matter here.</strong> The <code>O(A)</code> loss this bean records is the cost of recomputing, per word,
+something that is a product. The bond form gives <code>c₀, c₁, c₂</code> for arbitrary <code>A</code> in <code>O(A)</code> arithmetic
+from five small measured series. 🛑 It is <strong>not</strong> a drop-in replacement for
+<code>chi_general_word.chi_all_lambda_any</code>: it produces <strong>ε-series coefficients</strong>, not the character
+vector at <code>q₀</code>, and it is verified only at orders 0-2, <code>A ≤ 5</code>, on <strong>sorted</strong> orderings. Whether the
+same block/bond split can carry the full <code>χ_λ</code> computation is the question worth asking, and it is
+not answered here.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/atom_bond_product_closed_form_probe.py"><code>computations/probes/atom_bond_product_closed_form_probe.py</code></a> (exact <code>Fraction</code>s, no <code>q</code>, no
+witness, nothing wired). Full scope + the disjoint-block Lean gap in its docstring.</p>
+<h3>🛑 Not in tension with <a href="https://github.com/litlfred/qou/issues/6937">#6937</a>'s cache measurement — different objects</h3>
+<p><a href="https://github.com/litlfred/qou/issues/6937">#6937</a> measured that the transfer STATE COUNT at nucleon boundaries is monotone and never collapses
+(4, 7, 19, 30, 67, 97, 195, 272, 508, 684, 1212, 1597), so a per-nucleon cache has nothing to hit.
+That stands, and this note does not contradict it. <strong>A factorising trace does not require the state
+vector to collapse:</strong> the claim here is about the VALUE of <code>tr</code> splitting as a product over blocks
+and bonds, not about the intermediate state space having a repeated element to cache. The two can
+both be true — and the fact that they are is a hint that whatever makes the product work is visible
+in the trace and not in the transfer's state list.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Progress 2026-11-17 (lane-e925)</h2>
+<p>Formalized in Lean 4 (<code>v4.24.0</code>, zero <code>sorry</code>) under <code>QOU.MassTheory</code> (<code>AlphaClusterContactCeilingAndDOFCount.lean</code>, <code>ExpansionParameterMismatchAndIMMEIsoscalarBlindness.lean</code>, <code>NonMonotoneBorromeanWordAndDisjointBlockEpsilonProduct.lean</code>) and verified at 50 dps in <code>computations/probes/alpha_contact_expansion_hierarchy_imme_blindness_nonmonotone_block_probe.py</code> (<code>computations/probes/alpha-contact-expansion-hierarchy-imme-blindness-nonmonotone-block-probe.witness.json</code>, <code>allPassed = true</code>). Opened <a href="https://github.com/litlfred/qou/pull/8327">PR #8327</a> (<code>ready: 826901651d0315e3267e85bf8f3b7fc2527847c3</code>).</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8327">#8327</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-06: "wire(<a href="./">qou-wdij</a>): non-monotone words take the window transfer — and the low-isotope dashboard COMPLETES"). The work may be partly or fully done. Read the bean before you close it.</p>
+<h2>2026-11-21 — binding-hygiene drain (session <a href="https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY">https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY</a>)</h2>
+<p>Premise check against <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/owner-rulings.md"><code>docs/coordination/owner-rulings.md</code></a> on main <a href="https://github.com/litlfred/qou/commit/2ae54ab40"><code>2ae54ab40</code></a> (owner instruction 2026-11-21: no bean is worked on a superseded basis). <strong>Superseded premise found:</strong> this bean's numbers are computed on the pre-2026-11-15 interface letters of <code>atom_braid_word_3A</code>, which the γγ ruling superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>; redo waits on the γγ-selected nucleon word, <a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). The window transfer it asked for is built and merged (<a href="https://github.com/litlfred/qou/issues/6893">#6893</a> and follow-ons, per this bean). What remains open is wiring on a superseded word, so nothing was done here.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cb98",
+  "dcterms:title": "Cite [blitvic2012-clt] at prop:hecke-satisfies-blitvic-hypothesis",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:12Z",
+  "dcterms:modified": "2026-11-28T22:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-oahk/",
+      "dcterms:identifier": "qou-oahk",
+      "dcterms:title": "Agy: fetch and ingest open-access Hecke / q-Schur and other cited-but-not-held sources (Blitvic 2012 x2, Hitchin 2000, Green 1996)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cb98--cite-blitvic2012-clt-at-prophecke-satisfies-blitvi.md"
+  },
+  "dcterms:description": "hecke-satisfies-blitvic-hypothesis-proof.md:82 cites '[blitvic2012], eq. (1.2)', a locator that does not exist in the uploaded Blitvic document and cannot be checked against the un-uploaded one. Cite blitvic2012-clt Thm 2 eq. (12) at t=1, which the corpus can verify from its own uploads.\n\n**From the source**\n- Thm 2, eq. (12) — For a sequence satisfying the generalised commutation relation with E(mu)=q t^{-1}, E(mu^2)=1, the limiting mixed *-moments of the normalised partial sums are sum over pair partitions V of P_2(2n) of q^{cross(V)} t^{nest(V)} times the product term; odd moments vanish.\n  Use here: At t = 1 this is exactly the moment formula the Hecke-Blitvic proof block needs, with a locator that actually exists. It is also the literature statement the conditional q-CLT class in QCltNonCommutative.lean should cite, since that class is about a CLT and the currently-cited key is not the CLT paper.\n\nSource: `blitvic2012-clt` (bib key; PDF not committed to this repo)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8486, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n2026-11-21 (expo-chapter): BLOCKED on source. blitvic2012-clt (arXiv:1205.4003) is not in library/ (no INDEX row, no directory) and arxiv.org is refused by this session egress proxy, so Thm 2 eq. (12) cannot be checked. The json note says library/blitvic2012.pdf holds this paper; that file does not exist on main. Next step: ingest the PDF (uploads/ -> library/), then swap the locator at hecke-satisfies-blitvic-hypothesis-proof.md:82.\n\n## Literature Handoff (2026-11-28)\n- **OA Literature Handoff (`qou-oahk`, 2026-11-28, PR #10169 `161bf9431664`):** Ingested `arxiv-1205.4003v1` (`blitvic2012-clt`) and `arxiv-1111.6565v4` (`blitvic2012`) on `origin/main` — inspect `library/arxiv-1205.4003v1/sections/sec-001-11-main-results.md:70-158` for Theorem 2 / eq. (12).\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:55:00Z)\n- **Holder:** Sibling 11 (`e98f8bcc`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws7-braid-readout`\n- **Branch:** `claude/drain-cb98-2u6r-blitvic-hitchin-cites-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10177 (`[blitvic2012-clt]` Thm 2 eqs. 12-13) (`a2150ad0bce39c82db7a462bc1dcf78ba0a2ca94`)."
+}

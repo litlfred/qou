@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wxe1",
+  "dcterms:title": "Cite 9408099v1.pdf at prop:mi-sw-abelianisation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:36Z",
+  "dcterms:modified": "2026-11-15T14:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-19m0/",
+    "dcterms:identifier": "qou-19m0",
+    "dcterms:title": "Cite queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wxe1--cite-9408099v1pdf-at-propmi-sw-abelianisation.md"
+  },
+  "dcterms:description": "prop:mi-sw-abelianisation states the SW-period identity with an empty cites list; the existing seiberg1994 entry is itself cited nowhere in the corpus despite the machinery being used across two chapters. Fix the primary citation first.\n\n**From the source**\n- abstract + sec. 3-4 (exact moduli-space metric and BPS spectrum for SU(2) with matter) — For SU(2) N=2 gauge theory with matter hypermultiplets the exact quantum moduli space, its metric via the periods (a, a_D), and the exact stable massive spectrum are determined, with electric-magnetic duality manifest when conformal invariance is broken only by masses.\n  Use here: The literature home of the lambda_SW / a_D period formalism that prop:mi-sw-abelianisation and prop:sw-period-residue-sum use without citation; the matter case is the one with branch points and a spectral curve, matching the corpus's colour spectral-curve setting.\n\nSource: `library/arxiv-hep-th-9408099v1/9408099v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-hep-th-9408099v1/  ->  [seiberg-witten1994b]\n  Monopoles, duality and chiral symmetry breaking in N=2 supersymmetric QCD\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [seiberg-witten1994b] as the citation key when you do it.\n\nDONE 2026-11-15 on branch claude/exposition-cite-queue-2026-11-15 (thread \"Polish the paper's exposition\"). Citation added with a locator checked against the held library text; wording scoped to what the source proves."
+}
