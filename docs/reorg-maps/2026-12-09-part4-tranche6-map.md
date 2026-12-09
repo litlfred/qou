@@ -15,7 +15,7 @@
 | Headless leaf body sections / `orphan-reconnect` section labels across Part IV (`qou-6dtd`) | `1` `orphan-reconnect` (+ `13` split/shim targets) | `0` | `15` new Milnor `prose` leads (`0` voice leaks) |
 | Terminal `Notes et remarques` (`sec:info-complements`) leaves `> 35` blocks | `0` | `0` | `0` (`29 <= 35`) |
 | `ega-sga-remarks-audit.ts` mid-spine sink violations (`information-theory`) | `0` (`0/27`) | `0` (`0/27`) | `0` (`hardViolations=0, grown=0`) |
-| `QOU.lean` transitive root closure (`qou-trt3`) | `4,394 / 6,573` (`2,179` missing) | `4,442 / 6,573` (`2,131` missing) | `+48` root modules (`48` direct imports) |
+| `QOU.lean` transitive root closure (`qou-trt3`) | `4,425 / 6,573` (`2,148` missing) | `4,474 / 6,573` (`2,099` missing) | `+49` root modules (`48` direct + `1` transitive `QOU.Core`) |
 | Missing in `QOU.FluidDynamics` | `65 / 91` | `31 / 91` | `-34` |
 | Missing in `QOU.InformationTheory` | `22 / 64` | `8 / 64` | `-14` |
 
