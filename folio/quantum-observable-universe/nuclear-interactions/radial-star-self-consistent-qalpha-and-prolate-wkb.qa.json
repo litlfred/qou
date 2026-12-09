@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ba86c5ade89",
+          "ts": "81612726b3c2",
+          "lean": "26b8ba2cdf67",
+          "proof_md": "b1064867f4a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot04-ac5a",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T01:05:30.000Z",
+        "reviewed_sha": "17512756514167e9821596b6258d2fde843b5e85",
+        "notes": "Verified 1-to-1 item-by-item equivalence between thm:radial-star-self-consistent-qalpha-and-prolate-wkb (Items 1-4) and prf:radial-star-self-consistent-qalpha-and-prolate-wkb against Stage-T2 QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb (radial_star_qalpha_and_prolate_wkb_package, unpairedNucleons_alpha_invariant, kramersSign_alpha_invariant, kramersPairing_const_alpha_cancel, kramersPairing_alpha_envelope_vs_beta_stagger, radialStarPoly4_two_step_cleared, pionSphereKinetic_alpha_slope_cleared, selfConsistentQAlpha_step_artifact_cancellation, selfConsistentQAlpha_five_channel_decomposition, radialStar_kinetic_stabilization_and_magic_hoop_kink, clusterInertia_quadrupole_identity, centralK4_quadrupole_zero, polarValencePair_prolate_pos, froman_jet2_solid_angle_excess_pos, froman_jet4_solid_angle_sos_pos, froman_prolate_shortens_halflife_and_unblocks_seniority) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R] with 0 sorry, 0 [Field], 0 Matrix, 0 ModuleCat, 0 classical, and 0 Real imports."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T01:05:30.000Z"
+}

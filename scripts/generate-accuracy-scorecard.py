@@ -115,6 +115,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/type-b-higgs-pole-split-probe.witness.json", "§2, §3.1a (Type-B boundary pole m_mu and strong n-p companion rows, conditional)"),
     ("computations/probes/borromean-diquark-quadrupole-split-probe.witness.json", "§2, §3.1a, §3.4a (Borromean diquark–quadrupole m_n, Delta m_np, and free-neutron Q_beta companion rows, conditional)"),
     ("computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json", "§3.2c, §3.4b, §4 (radial-star one-cell edge share + pion-sphere Fermi kinetic + Kramers self-consistent 2,542 binding & 1,009 Q_beta rows, conditional)"),
+    ("computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json", "§3.5a–b, §4 (radial-star self-consistent 1,051-emitter Q_alpha & Froman prolate Lambda_FCC quadrupole WKB rows, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1061,6 +1062,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     tbhp = loaded["computations/probes/type-b-higgs-pole-split-probe.witness.json"]["data"]
     bdqs = loaded["computations/probes/borromean-diquark-quadrupole-split-probe.witness.json"]["data"]["borromean_diquark_quadrupole_split"]
     shbq = loaded["computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json"]["data"]
+    rsqp = loaded["computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -2557,6 +2559,30 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(mpf(10) ** _m(asp_m6['median_abs_dex_open6']), 2)}x` med | "
         f"Worsens vs bare WKB (`{_fmt_fixed(_m(asp_bare['mean_abs_dex_open6']), 3)}` mean / `{_fmt_fixed(_m(asp_bare['median_abs_dex_open6']), 3)}` med): `214Po` `{_fmt_fixed(_m(po214_m6['dex_half_life_residual']), 3, signed=True)}` vs `-0.139`; `222Rn,226Ra,238U` have $S_{{\\mathrm{{req}}}}>1$ |"
     )
+    rs_wkb = rsqp["froman_prolate_fcc_quadrupole_wkb"]
+    rs_u238 = rs_wkb["emitters"]["238U"]
+    rs_ra226 = rs_wkb["emitters"]["226Ra"]
+    rs_rn222 = rs_wkb["emitters"]["222Rn"]
+    rs_coh = rs_wkb["cohort_summary"]
+    prol_cond_link = (
+        f"**[Conditional]({gl_rel})** on "
+        "[`conj:prolate-fcc-quadrupole-wkb`](folio/quantum-observable-universe/nuclear-interactions/prolate-fcc-quadrupole-wkb.md)"
+    )
+    dex_u238_prol = _m(rs_u238["dex_prolate_plus_seniority"])
+    alpha_gamow_rows.append(
+        f"| **`238U` + Fröman Prolate $\\beta_2^{{\\mathrm{{FCC}}}}={_fmt_fixed(_m(rs_u238['daughter_beta2_FCC']), 3)}$ + $S_{{\\mathrm{{mid}}}}=25/54$** | `(92, 146, 238)` | "
+        f"`{_fmt_fixed(_m(rs_u238['Q_alpha_AME_MeV']), 4)}` | `{_fmt_sci(_m(rs_u238['T_half_exp_s']), 3)}` | "
+        f"`{_fmt_sci(_m(rs_u238['T_half_prolate_plus_seniority_s']), 3)}` | **`{_fmt_fixed(dex_u238_prol, 3, signed=True)}`** | "
+        f"**`{_fmt_fixed(mpf(10) ** abs(dex_u238_prol), 2)}x`** | {prol_cond_link}: zero-fit ${{}}_1F_1(\\tfrac{{1}}{{2}};\\tfrac{{3}}{{2}};3B_2)$ (`{_fmt_fixed(_m(rs_u238['froman_transmission_enhancement']), 2)}x` barrier gain) unblocks `+0.405` / `+0.739 dex` |"
+    )
+    med_prol_coh = _m(rs_coh["prolate_plus_seniority_median_abs_dex"])
+    alpha_gamow_rows.append(
+        f"| **Heavy cohort ($N=6$) + Fröman Prolate $\\Lambda_{{\\mathrm{{FCC}}}}$ + Seniority** | `210..214Po, 222Rn, 226Ra, 238U` | "
+        f"AME2020 | — | — | "
+        f"**Mean `{_fmt_fixed(_m(rs_coh['prolate_plus_seniority_mean_abs_dex']), 3)}` / Med `{_fmt_fixed(med_prol_coh, 3)}`** | "
+        f"**`{_fmt_fixed(mpf(10) ** med_prol_coh, 2)}x` med** | "
+        f"{prol_cond_link}: unblocks all 3 actinides (`222Rn` `{_fmt_fixed(_m(rs_rn222['dex_prolate_plus_seniority']), 3, signed=True)}`, `226Ra` `{_fmt_fixed(_m(rs_ra226['dex_prolate_plus_seniority']), 3, signed=True)}`, `238U` `{_fmt_fixed(dex_u238_prol, 3, signed=True)} dex` vs spherical `{_fmt_fixed(_m(rs_coh['sphere_plus_seniority_mean_abs_dex']), 3)}` / `{_fmt_fixed(_m(rs_coh['sphere_plus_seniority_median_abs_dex']), 3)}`) |"
+    )
 
     # The production mass table (1D chain, Q-CLT) has its own 4He. The rows below
     # labelled "mixed" pair chain parents/daughters with the K4-plaquette 4He
@@ -2673,6 +2699,30 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**Med `{_fmt_fixed(_m(ab_qa_s['median_abs_rel_err']) * HUNDRED, 1)}%`** (Mean `{_fmt_fixed(_m(ab_qa_s['mean_abs_rel_err']) * HUNDRED, 1)}%`) | "
         f"`{_fmt_ppq(_m(ab_qa_s['median_abs_rel_err']))}` | "
         f"{_st('sylvester_blob_qbeta_qalpha')}: same functional as Table 3.4b ($r=4$ Schur peel); lifts exothermic count `{int(t3d_qa_b['exothermic'])}` $\\to$ **`{int(ab_qa_s['exothermic'])}`** & cuts median `{_fmt_fixed(_m(t3d_qa_b['median_abs_rel_err']) * HUNDRED, 1)}%` $\\to$ **`{_fmt_fixed(_m(ab_qa_s['median_abs_rel_err']) * HUNDRED, 1)}%`** ($q_0^{{-4}}$ quartet arm: **`{_fmt_fixed(_m(ab_qa_q4['median_abs_rel_err']) * HUNDRED, 1)}%`**, Med `+{_fmt_fixed(_m(ab_qa_q4['median_Q_pred_MeV']), 2)} MeV`, `{int(ab_qa_q4['exothermic'])}/{ab_qa_n}` exo) |"
+    )
+    rs_qa = rsqp["radial_star_self_consistent_qalpha_1051_arms"]
+    rs_fix_td = rs_qa["fixed_a_td_hole_onecell_belt_occ"]
+    rs_fix_oh = rs_qa["fixed_a_oh_orig_onecell_belt_occ"]
+    rs_az_oc = rs_qa["az_star_td_onecell_belt_occ"]
+    rs_az_sh = rs_qa["az_star_td_onecell_belt_sharp"]
+    rs_pc_fcc = rs_qa["az_star_td_portcap_fcc_q0sq_belt_occ"]
+    rs_pc_nh = rs_qa["az_star_td_portcap_no_hoop"]
+    rs_n = int(rs_fix_td["n_emitters"])
+    alpha_derived_rows.append(
+        f"| **3D Radial-Star One-Cell + Equatorial Belt (`B^\\star`, self-consistent, $A \\ge 6$)** | `N = {rs_n}` | "
+        f"**`{int(rs_fix_td['exothermic_count'])}/{rs_n}`** (`{int(rs_fix_oh['exothermic_count'])}` $O_h$) | "
+        f"`212Po` sharp: **`+{_fmt_fixed(_m(rs_az_sh['Q_alpha_212Po_MeV']), 2)}`** vs `+{_fmt_fixed(_m(t3d_kink['212Po_Q_alpha_AME_MeV']), 2)} MeV` | "
+        f"Med **`{_fmt_fixed(_m(rs_fix_td['median_abs_rel_err_pct']), 1)}%`** (`(A,Z)` mean `{_fmt_fixed(_m(rs_az_oc['mean_abs_rel_err_pct']), 1)}%`) | "
+        f"`{_fmt_ppq(_m(rs_fix_td['median_abs_rel_err_pct']) / HUNDRED)}` | "
+        f"{sh_cond_links}: same `Table 3.2c` / `3.4b` $B^\\star$ + belt; `(A,Z)` star homogenization cuts med $|\\delta\\Delta B|$ `7.88` $\\to$ **`{_fmt_fixed(_m(rs_az_oc['median_abs_delta_dB_MeV']), 2)} MeV`** (`208Pb` `{_fmt_fixed(_m(rs_az_sh['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) |"
+    )
+    alpha_derived_rows.append(
+        f"| **3D Radial-Star Port-Cap + Kinetic + Belt (self-consistent, $A \\ge 6$)** | `N = {rs_n}` | "
+        f"**`{int(rs_pc_fcc['exothermic_count'])}/{rs_n}`** (`{int(rs_pc_nh['exothermic_count'])}` no-hoop) | "
+        f"Med **`+{_fmt_fixed(_m(rs_pc_fcc['median_Q_alpha_star_MeV']), 2)}`** vs `{_fmt_fixed(_m(ab_qa['median_Q_exp_MeV']), 2)} MeV` | "
+        f"**Med `{_fmt_fixed(_m(rs_pc_fcc['median_abs_rel_err_pct']), 1)}%`** (`{_fmt_fixed(_m(rs_pc_nh['median_abs_rel_err_pct']), 1)}%` no-hoop) | "
+        f"`{_fmt_ppq(_m(rs_pc_fcc['median_abs_rel_err_pct']) / HUNDRED)}` | "
+        f"**[Conditional]({gl_rel})** on [`conj:star-homogenized-one-cell-kinetic-binding`](folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.md), [`conj:three-strand-port-cap`](folio/quantum-observable-universe/observations/three-strand-port-cap.md): unattenuated $K_4$ $B^\\star(2,2)={_fmt_fixed(_m(rs_pc_fcc['B_alpha_star_MeV']), 2)}\\;\\mathrm{{MeV}}$ lifts `274` $\\to$ **`{int(rs_pc_fcc['exothermic_count'])}/{rs_n}`** exo while keeping `208Pb` stable (`{_fmt_fixed(_m(rs_pc_fcc['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) |"
     )
 
     part_c_by_nuc = {h["nuclide"]: h for h in ad["part_c_derived_qalpha_benchmark"]["heavy_emitters"]}
