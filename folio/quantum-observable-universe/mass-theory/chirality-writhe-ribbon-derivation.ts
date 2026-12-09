@@ -9,6 +9,12 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [],
+  cites: ["mathas1999", "kassel1995", "jones1987"],
+  provedIn: {
+    cite: "mathas1999",
+    locator:
+      "Ch. 3, Cor. 3.29 (central full twist Δ_n² = J_2⋯J_n acts on V_λ by q^{2κ_λ}, giving ribbon-twist eigenvalue q^{2κ_λ/n}); ribbon-category framing twist under writhe w in kassel1995, Ch. XIV",
+  },
   proofs: ["prf:chirality-writhe-ribbon-derivation"],
   computation: {
     engine: "mpmath",
@@ -25,6 +31,11 @@ export default proposition({
     "term-5",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "The central full-twist Jucys–Murphy eigenvalue $q^{2\\kappa_\\lambda}$ on $V_\\lambda$ and ribbon-framing twist under writhe $w$ are cited (`provedIn`) to Mathas Ch. 3, Cor. 3.29 and Kassel Ch. XIV; `ChiralityWritheRibbon.lean` derives the first-order $h$-expansion $1 + w\\langle c\\rangle_\\beta h + O(h^2)$ and discharges $n = 2, 3$ unconditionally.",
+    },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:e-infinity-page-identifications` from uses: the first-order writhe expansion of the ribbon-twist factor does not use the E-infinity page identification (transitive step of the 2026-12-01 propagation pass)." },
     {
       kind: "note",

@@ -1,4 +1,6 @@
 import HeckeTemperleyLieb.SeminormalDiagonalPoleOrder
+import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # prop:crystal-r-matrix-sub-lemma — pole order of the seminormal diagonal entry
@@ -79,5 +81,95 @@ theorem seminormalDiag_neg_one_and_one {q : K} (hq : q ≠ 0) (h2 : q ^ 2 ≠ 1)
     ring
   · norm_num
     field_simp
+
+/-- **Axial distance of consecutive SYT entries is never zero.**
+    If `T : ℕ → ℕ → ℕ` increases strictly along rows and down columns, and
+    `T r₁ c₁ = i`, `T r₂ c₂ = i + 1` inside the diagram (including the intermediate
+    corner `(r₂ − 1, c₂)` when `r₁ < r₂`), then `(c₂ : ℤ) − r₂ ≠ (c₁ : ℤ) − r₁`. -/
+theorem syt_axial_distance_ne_zero (T : ℕ → ℕ → ℕ)
+    (hrow : ∀ r c₁ c₂, c₁ < c₂ → T r c₁ < T r c₂)
+    (hcol : ∀ r₁ r₂ c, r₁ < r₂ → T r₁ c < T r₂ c)
+    (r₁ c₁ r₂ c₂ i : ℕ) (hi : T r₁ c₁ = i) (hi1 : T r₂ c₂ = i + 1) :
+    ((c₂ : ℤ) - (r₂ : ℤ)) - ((c₁ : ℤ) - (r₁ : ℤ)) ≠ 0 := by
+  intro hzero
+  rcases lt_trichotomy r₁ r₂ with hlt | rfl | hgt
+  · have hc : c₁ < c₂ := by omega
+    have hr1 : r₁ ≤ r₂ - 1 := by omega
+    have hlow : i < T (r₂ - 1) c₂ := by
+      rcases eq_or_lt_of_le hr1 with heq | hlt'
+      · rw [← hi, heq]
+        exact hrow (r₂ - 1) c₁ c₂ hc
+      · have h1 : T r₁ c₁ < T (r₂ - 1) c₁ := hcol r₁ (r₂ - 1) c₁ hlt'
+        have h2 : T (r₂ - 1) c₁ < T (r₂ - 1) c₂ := hrow (r₂ - 1) c₁ c₂ hc
+        omega
+    have hhigh : T (r₂ - 1) c₂ < i + 1 := by
+      rw [← hi1]
+      exact hcol (r₂ - 1) r₂ c₂ (by omega)
+    omega
+  · have hc : c₁ = c₂ := by omega
+    subst hc
+    omega
+  · have hc : c₂ < c₁ := by omega
+    have h1 : T r₂ c₂ < T r₁ c₂ := hcol r₂ r₁ c₂ hgt
+    have h2 : T r₁ c₂ < T r₁ c₁ := hrow r₁ c₂ c₁ hc
+    omega
+
+/-- The boxed pole-order indicator `1[ρ ≤ −1]`. -/
+def poleOrderIndicator (ρ : ℤ) : ℕ :=
+  if ρ ≤ -1 then 1 else 0
+
+/-- **Boxed pole-order theorem (`prop:crystal-r-matrix-sub-lemma`).**
+    For any ultrametric valuation `v` at `q = 0` (`q ≠ 0` and `v(q) < 1`, so a
+    pole of order `d` has valuation `v(q)^{−d}` and regularity at `q = 0` means
+    valuation `≤ 1`), and any nonzero axial distance `ρ ≠ 0`:
+    * when `ρ ≤ −1`, `v(a_T(i)) = v(q)⁻¹` (pole order `1 = poleOrderIndicator ρ`);
+    * when `1 ≤ ρ`, `v(a_T(i)) ≤ 1` (no pole, pole order `0 = poleOrderIndicator ρ`). -/
+theorem seminormalDiag_pole_order_valuation
+    {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
+    (v : Valuation K Γ₀) {q : K} (hq : q ≠ 0) (hvq : v q < 1)
+    (ρ : ℤ) (hρ : ρ ≠ 0) :
+    (ρ ≤ -1 → v (seminormalDiag q ρ) = (v q)⁻¹ ∧ poleOrderIndicator ρ = 1) ∧
+    (1 ≤ ρ → v (seminormalDiag q ρ) ≤ 1 ∧ poleOrderIndicator ρ = 0) := by
+  have hvq_pos : 0 < v q := (Valuation.pos_iff v).mpr hq
+  have hvq_pow_lt : ∀ n : ℕ, 1 ≤ n → v (q ^ n) < 1 := by
+    intro n hn
+    rw [map_pow]
+    exact pow_lt_one₀ hvq_pos.le hvq (by omega)
+  have hv_q2_sub : v (q ^ 2 - 1) = 1 := by
+    have hlt : v (q ^ 2) < v (1 : K) := by
+      rw [map_one]
+      exact hvq_pow_lt 2 (by omega)
+    rw [Valuation.map_sub_eq_of_lt_right v hlt, map_one]
+  refine ⟨fun hneg => ?_, fun hpos => ?_⟩
+  · obtain ⟨m, hm⟩ : ∃ m : ℕ, ρ = -((m : ℤ) + 1) :=
+      ⟨(-ρ - 1).toNat, by omega⟩
+    have hv_den : v (1 - q ^ (2 * (m + 1))) = 1 := by
+      have hlt : v (q ^ (2 * (m + 1))) < v (1 : K) := by
+        rw [map_one]
+        exact hvq_pow_lt (2 * (m + 1)) (by omega)
+      rw [Valuation.map_sub_eq_of_lt_left v hlt, map_one]
+    have hd_ne : 1 - q ^ (2 * (m + 1)) ≠ 0 := by
+      intro h0
+      rw [h0, map_zero] at hv_den
+      exact zero_ne_one hv_den
+    refine ⟨?_, by simp [poleOrderIndicator, hneg]⟩
+    rw [hm, seminormalDiag_of_le_neg_one hq m hd_ne, map_mul, map_inv₀, map_div₀,
+      hv_q2_sub, hv_den, div_one, mul_one]
+  · obtain ⟨m, hm⟩ : ∃ m : ℕ, ρ = (m : ℤ) + 1 :=
+      ⟨(ρ - 1).toNat, by omega⟩
+    have hv_den : v (q ^ (2 * (m + 1)) - 1) = 1 := by
+      have hlt : v (q ^ (2 * (m + 1))) < v (1 : K) := by
+        rw [map_one]
+        exact hvq_pow_lt (2 * (m + 1)) (by omega)
+      rw [Valuation.map_sub_eq_of_lt_right v hlt, map_one]
+    have hd_ne : q ^ (2 * (m + 1)) - 1 ≠ 0 := by
+      intro h0
+      rw [h0, map_zero] at hv_den
+      exact zero_ne_one hv_den
+    have hnot : ¬ ρ ≤ -1 := by omega
+    refine ⟨?_, by simp [poleOrderIndicator, hnot]⟩
+    rw [hm, seminormalDiag_of_ge_one hq m hd_ne, map_mul, map_pow, map_div₀,
+      hv_q2_sub, hv_den, div_one, mul_one]
+    exact pow_le_one₀ hvq_pos.le hvq.le
 
 end QOU.BraidKnot.CrystalRMatrix

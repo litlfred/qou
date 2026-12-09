@@ -548,6 +548,23 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "minor",
         "evidence": "The boxed claim agrees exactly: sl2Invariant is H_n, sl2Invariant_succ is the one-step substitution plus ring, sl2Invariant_eq_zeroth is the induction, over any CommRing as the proof says. The statement also carries the fork consequence (orbits of the recurrence grow at most geometrically, so a sequence with limsup |a_n|^(1/n) = infinity satisfies no depth-2 recurrence; ratio tends to e^(+-theta)), which the narrative proof argues and the Lean does not touch. Fix: either add the growth bound in Lean over R (|a_n| <= C * r^n from v_(n+1) = B v_n) and its contrapositive, or move the fork consequence to its own remark or proposition so this block's claim is the identity alone."
+      },
+      {
+        "field_hash": {
+          "md": "63142b8d104a",
+          "ts": "22ae8ded8568",
+          "lean": "ba22696f4b42",
+          "lean_statement": "416019d2e83c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p1-proof-narrative-drain-2026-12-09",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:34:47.726Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "1-to-1 match verified: sl2-period-conserved-quantity.lean proves one-step and global conservation of H_n over any CommRing R (sl2Invariant_succ, sl2Invariant_eq_zeroth), characteristic-root conic factorisation (sl2Invariant_root_factorization), geometric growth bound |a_n| <= max(|a_0|,|a_1|)*(|tau|+1)^n (sl2_geometric_growth_bound), and the super-geometric / factorial fork obstruction (no_sl2_recurrence_of_supergeometric), matching sl2-period-conserved-quantity-proof.md."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2708,6 +2725,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:36:40.076Z",
+  "updated_at": "2026-12-09T23:34:47.726Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
