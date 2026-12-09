@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-two-stage-weinberg-chiral-threshold-rg",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:two-stage-weinberg-chiral-threshold-rg",
+  "kind": "conjecture",
+  "title": "Two-stage Left--Right braided parity threshold identification $(M_R(q_0), M_U(q_0))$ and fixed-$\\mathcal{F}t$ bottle-vs-beam free-neutron lifetime $\\tau_n^\\star(q_0)$ assignment",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point"
+  ],
+  "cites": [
+    "references/amaldi-deboer-furstenau1991",
+    "references/senjanovic-mohapatra1975",
+    "references/mohapatra-senjanovic1980",
+    "references/yue-dewey-gilliam2013",
+    "references/gonzalez-ucntau2021",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "weinberg-angle",
+    "renormalization-group",
+    "left-right-symmetry",
+    "neutron-lifetime"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.TwoStageWeinbergThresholdRGClass",
+  "text": "two-stage-weinberg-chiral-threshold-conjecture.md",
+  "provenance": "authored"
+}

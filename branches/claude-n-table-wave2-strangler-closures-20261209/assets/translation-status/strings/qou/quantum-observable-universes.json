@@ -1,0 +1,1256 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "quantum-observable-universes",
+ "hashes": {
+  "ar": "dc4220b60ce7e7c5",
+  "es": "523d765d4e0692ca",
+  "fr": "823d3dc6a17ee49e",
+  "ru": "e2e8274dd8b6c6ac",
+  "zh": "a655a2c9085b9636"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Quantum Observable Universes",
+   "hash": "b91c0d8d4243c8b1",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأكوان الكمومية القابلة للرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Universos cuánticos observables",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Univers quantiques observables",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантовые наблюдаемые вселенные",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子可观测宇宙",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Quantum Observable Universe",
+   "hash": "e74bb1fa7f895304",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الكون الكمومي القابل للرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El universo cuántico observable",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'univers quantique observable",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантовая наблюдаемая вселенная",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子可观测宇宙",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Emergence from observability",
+   "hash": "d35a64fd19a2096e",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الانبثاق من قابلية الرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Emergencia a partir de la observabilidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Émergence à partir de l'observabilité",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Возникновение из наблюдаемости",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由可观测性涌现",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Volume from rigidity",
+   "hash": "6d381e70e97d4636",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الحجم انطلاقًا من الصلابة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El volumen a partir de la rigidez",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le volume par la rigidité",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Объём из жёсткости",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由刚性得到体积",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Spin labels",
+   "hash": "9ed3aded03390f03",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تسميات اللف المغزلي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Etiquetas de espín",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Étiquettes de spin",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спиновые метки",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "自旋标记",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Maximal torus and weight decomposition",
+   "hash": "2c1452e811b3c7f6",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الطوق الأعظمي وتفكيك الأوزان",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Toro maximal y descomposición en pesos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Tore maximal et décomposition en poids",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Максимальный тор и весовое разложение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "极大环面与权分解",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Vectors, hadrons, and the PawLei basis",
+   "hash": "2e65f77385f84f8a",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المتجهات والهادرونات وقاعدة PawLei",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Vectores, hadrones y la base PawLei",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Vecteurs, hadrons et base PawLei",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Векторы, адроны и базис PawLei",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "矢量、强子与 PawLei 基",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Differential structures: categorical Reeb",
+   "hash": "bae92c4e8b77a2ce",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنى التفاضلية: ريب الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estructuras diferenciales: Reeb categórico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Structures différentielles : Reeb catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Дифференциальные структуры: категорная структура Риба",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "微分结构：范畴里布结构",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Differential structures: fibre-adjoint involution",
+   "hash": "50fe78bdfa1f57e2",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنى التفاضلية: الالتفاف التبديلي الليفي-المرافق",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estructuras diferenciales: involución adjunta de fibra",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Structures différentielles : involution adjointe de fibre",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Дифференциальные структуры: послойно сопряжённая инволюция",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "微分结构：纤维伴随对合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Aether parameter and deformation",
+   "hash": "b6c6604ca8e7bb21",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وسيط الأثير والتشويه",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Parámetro del éter y deformación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Paramètre d'éther et déformation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Параметр эфира и деформация",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以太参数与形变",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Existence of a quantum observable universe",
+   "hash": "c132f1eacafee3b9",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وجود كون كمومي قابل للرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Existencia de un universo cuántico observable",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Existence d'un univers quantique observable",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Существование квантовой наблюдаемой вселенной",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子可观测宇宙的存在性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Heisenberg commutator",
+   "hash": "1a53903a09385fc3",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مبدِّل هايزنبرغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Conmutador de Heisenberg",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Commutateur de Heisenberg",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Коммутатор Гейзенберга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "海森堡对易子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The algebraic layer and the Reeb derivation",
+   "hash": "6beb80abe2ba5422",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الطبقة الجبرية واشتقاق ريب",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La capa algebraica y la derivación de Reeb",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La strate algébrique et la dérivation de Reeb",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Алгебраический слой и дифференцирование Риба",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "代数层与里布导子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Examples of quantum observable universes",
+   "hash": "28fbae93c7342555",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أمثلة على الأكوان الكمومية القابلة للرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ejemplos de universos cuánticos observables",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Exemples d'univers quantiques observables",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Примеры квантовых наблюдаемых вселенных",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子可观测宇宙的例子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical Dirac operator",
+   "hash": "2b7793efd8d5dc69",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مؤثر ديراك الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Operador de Dirac categórico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Opérateur de Dirac catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорный оператор Дирака",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴狄拉克算子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical Lagrangian",
+   "hash": "5e5dbeccd705f740",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اللاغرانجي الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Lagrangiano categórico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Lagrangien catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорный лагранжиан",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴拉格朗日量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical action",
+   "hash": "4628a16bc5558799",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الفعل الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Acción categórica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Action catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорное действие",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴作用量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Variational equations and wavefronts",
+   "hash": "b1babcd1c8ebb36c",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المعادلات التغايرية وجبهات الموجة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ecuaciones variacionales y frentes de onda",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Équations variationnelles et fronts d'onde",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вариационные уравнения и волновые фронты",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "变分方程与波前",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Particle types and observation",
+   "hash": "0a4199187d152f06",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أنواع الجسيمات والرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Tipos de partículas y observación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Types de particules et observation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Типы частиц и наблюдение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "粒子类型与观测",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Geometric interpretations",
+   "hash": "85895290a0283a15",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التفسيرات الهندسية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Interpretaciones geométricas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Interprétations géométriques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Геометрические интерпретации",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "几何诠释",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical instanton and self-duality",
+   "hash": "f7af97db3a4d9330",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اللحظون الفئوي والثنوية الذاتية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Instantón categórico y autodualidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Instanton catégorique et autodualité",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорный инстантон и самодвойственность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴瞬子与自对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Non-vanishing of $d_q^2$ and jet prolongation",
+   "hash": "62c6c8fd84887f63",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عدم انعدام $d_q^2$ وإطالة النفاثات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "No anulación de $d_q^2$ y prolongación de chorros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Non-annulation de $d_q^2$ et prolongement par jets",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Неравенство нулю $d_q^2$ и джетовое продолжение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$d_q^2$ 的非零性与射流延拓",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$q$-Deformed operators",
+   "hash": "4068c73863b05937",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المؤثرات المشوَّهة $q$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Operadores $q$-deformados",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Opérateurs $q$-déformés",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$q$-деформированные операторы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$q$-形变算子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Linear $q$-transforms: heat, Laplace, Fourier",
+   "hash": "97da709a11cb85da",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تحويلات $q$ الخطية: الحرارة، ولابلاس، وفورييه",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "$q$-transformadas lineales: calor, Laplace, Fourier",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "$q$-transformations linéaires : chaleur, Laplace, Fourier",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Линейные $q$-преобразования: теплопроводности, Лапласа, Фурье",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "线性 $q$-变换：热、拉普拉斯、傅里叶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$q$-Resolvent and categorical Wick rotation",
+   "hash": "e8d21454e4b91228",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المحلِّل $q$ ودوران فيك الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "$q$-resolvente y rotación de Wick categórica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "$q$-résolvante et rotation de Wick catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$q$-резольвента и категорный поворот Вика",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$q$-预解式与范畴威克转动",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$q$-Exponential and $q$-logarithm",
+   "hash": "ce016fc3d6362e2b",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأسّي $q$ واللوغاريتم $q$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "$q$-exponencial y $q$-logaritmo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "$q$-exponentielle et $q$-logarithme",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$q$-экспонента и $q$-логарифм",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$q$-指数与 $q$-对数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$q$-Dilogarithm",
+   "hash": "e3130b876680e32b",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اللوغاريتم الثنائي $q$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "$q$-dilogaritmo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "$q$-dilogarithme",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$q$-дилогарифм",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$q$-双对数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Braiding conventions: eigenvalue labelling, ribbon, orientation",
+   "hash": "87e58f8ce38f15ae",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اصطلاحات الضفر: تعليم القيم الذاتية، والشريط، والتوجيه",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Convenciones de trenzado: etiquetado de autovalores, cinta, orientación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Conventions de tressage : étiquetage des valeurs propres, ruban, orientation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Соглашения о сплетении: нумерация собственных значений, ленточная структура, ориентация",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫结约定：本征值标记、带状结构、定向",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Elaboration: categorical context",
+   "hash": "46acf121a66a0a23",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تفصيل: السياق الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Desarrollo: contexto categórico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Développement : contexte catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Развитие темы: категорный контекст",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "阐发：范畴背景",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Non-vanishing of $d_q^2$ and the $q$-jacobiator",
+   "hash": "0f9ca5cfb6799c27",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عدم انعدام $d_q^2$ والجاكوبياتور $q$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "No anulación de $d_q^2$ y el $q$-jacobiador",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Non-annulation de $d_q^2$ et $q$-jacobiateur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Неравенство нулю $d_q^2$ и $q$-якобиатор",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$d_q^2$ 的非零性与 $q$-雅可比子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Physical elaborations",
+   "hash": "55f1a5abdcd47a4a",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تفصيلات فيزيائية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Desarrollos físicos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Développements physiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Физические развития",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "物理阐发",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

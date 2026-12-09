@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-pn-crossing-trace-average",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:pn-crossing-trace-average",
+  "kind": "lemma",
+  "title": "The $\\mathfrak{p}\\mathfrak{n}$ weight is the trace average of one crossing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-atomic-braid",
+    "papers/quantum-observable-universe/blocks/def-atom-knot"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "atomic-braid",
+    "markov-trace",
+    "pn-crossing",
+    "linearity"
+  ],
+  "leanRef": "qou:QOU.Confinement.PnCrossing.pn_trace_average",
+  "text": "pn-crossing-trace-average.md",
+  "leanSource": "pn-crossing-trace-average.lean",
+  "provenance": "authored"
+}

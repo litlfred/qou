@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/one-voice-style-guide.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-wave2-strangler-closures-20261209",
+    "sha": "f1796ef147b92cdae846edb40dd51c9971e2f8fd",
+    "pr": "claude/n-table-wave2-strangler-closures-20261209",
+    "run": "48314275764"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/one-voice-style-guide",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "one-voice-style-guide",
+      "title": "One-Voice Style Guide — Author Voice Profile",
+      "description": "Author voice profile and narrative style guide. Reference when authoring or editing prose. Pairs with `one-voice-audit` (mechanical sweep for status leaks, emoji, and Unicode crashes).",
+      "instructionsPath": "skills/local/one-voice-style-guide.md",
+      "instructionLines": 726,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

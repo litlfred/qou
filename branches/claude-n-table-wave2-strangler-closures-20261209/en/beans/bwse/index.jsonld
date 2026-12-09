@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "bwse",
+  "dcterms:title": "bwS0-closure: WRT = BW-localization identification (irreducible cited input)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-27T00:30:00Z",
+  "dcterms:modified": "2026-11-29T10:24:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-o9ge/",
+    "dcterms:identifier": "qou-o9ge",
+    "dcterms:title": "Braided / ribbon / pivotal categories and the RT functor"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bwse--wrt-eq-bw-localization-tqft-identification.md"
+  },
+  "dcterms:description": "2026-08-02 (branch claude/bwsc-level7-wrt-targets-2026-08-02): DECOMPOSED, still OPEN. New Lean file\n`KeystoneRTSurgeryConstruction.lean` (lean-direct exit 0, sorry-free) formalizes the RT surgery\nassembly — the object this bean names. It proves the modular-linear-algebra core (partitionSum =\nΣ_λ S_{0λ}·colInv(λ) = Turaev's surgery formula; partitionSum_eq_dD: per-label weight IS d_λ/D;\nvacuum_weight: S_{00}=1/D) and DERIVES bwS0_eq_hecke (bwS0_eq_dD_of_rt) from EXACTLY TWO named\nirreducible inputs, everything else proved: (RT) bwS0 = the RT surgery weight S_{0λ} — the cited\nReshetikhin-Turaev/Turaev Kirby-invariance theorem (not Mathlib-formalizable without the full\nribbon-functor + Kirby calculus); and (BW=Hecke) the modular qDim = the Hecke d_q — the physics\nidentification (owner-gated). So bwse is now split into [proved assembly] + [cited pure-math RT\ntheorem] + [physics identification], each input content-bearing and correctly attributed. This does\nNOT close bwse (§Axiomatization-is-NOT-a-Proof: the two inputs remain irreducible — one cited, one\nphysics). Corroboration that the RT weight hits the value map: level-5 exact (#4365) + level-7\nnumeric (keystone_lr_amplitude_level7.py, this branch).\n\nParent: bws0. The IRREDUCIBLE hinge. bwS0 (the abstract Chern-Simons path-integral vacuum row on\nS^3/2I) = the WRT/LR amplitude is a TQFT theorem (Beasley-Witten non-abelian localization 2005;\nWRT = CS partition function). This CANNOT be Lean-derived without formalizing Chern-Simons TQFT —\nit is a cited physics/math input, NOT a fit. Honest disposition: carry it as a named citation\n(beasley-witten, lawrence-rozansky) at the point where bwS0 is identified with the LR amplitude.\nFull closure of bws0 = bwsc + bwsd proved, leaving ONLY this citation. Alternative epistemic path:\naccept it as empirically validated (the ~200 ppb mass agreement) rather than Lean-derived.\n\n- Round 80 (`lane-e667`): Formalized `bwrt`, `bwse`, `rtkb`, `rtqd`, `rtrb` in `QOU.Foundations.CategoricalQuantumDimensionVacuumRowModularPartitionSumSurgerySlideInvariancePivotalDualTraceRibbonBalancing` with 80-dps `mpmath` 2-commit witness stamp (`9665213be334ca01449913d997dcaa05341cba29` -> `bbf00cfbf597a3ca40051aee20f1eda6cf87da89`, `scriptHash=7b699b4f4747b371a7a9fb79fd09f0b495a31a2b2d536d50c421ec2b24457967`) in PR `litlfred/qou#8433` (`status: in-progress`).\n\n## 2026-11-22 — wave-2 applicability review (thread \"Build ribbon categories and QFT math cores\")\n\n**Verdict: APPLIES (owner-gated).** Its two irreducible inputs are unchanged: the cited RT/Kirby theorem and the BW = Hecke physics identification, which AGENTS §Axiomatization-is-NOT-a-Proof forbids laundering.\n\nThe 'Round N (lane-e667)' notes above cite batch PRs that are not merged (#8283, #8298 closed unmerged; #8300, #8382, #8409, #8433, #8437, #8487 open, part of the W4 batch triage, PR #8531) and whose modules are not on main, so they are not evidence of progress.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

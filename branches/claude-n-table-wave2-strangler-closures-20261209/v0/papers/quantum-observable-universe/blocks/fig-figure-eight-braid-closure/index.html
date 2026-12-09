@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fig:figure-eight-braid-closure</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-figure-eight-braid-closure",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:figure-eight-braid-closure",
+  "kind": "diagram",
+  "title": "The figure-eight knot $4_1$ as the closure of $(\\sigma_0\\sigma_1^{-1})^2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
+    "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table3-data"
+  ],
+  "tags": [
+    "figure",
+    "braid-closure",
+    "figure-eight",
+    "higgs"
+  ],
+  "text": "figure-eight-braid-closure-figure.md",
+  "meta": {
+    "file": "figures/braid-closures/fig-figure-eight.pdf",
+    "altFile": "figures/braid-closures/fig-figure-eight.svg",
+    "generator": "computations/figures/braid_closures/draw_braids.py",
+    "witness": "computations/figures/braid_closures/braid-closure-invariants.json",
+    "witnessKey": "V2"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/fig-figure-eight-braid-closure/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>fig:figure-eight-braid-closure</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/fig-figure-eight-braid-closure</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#fig:figure-eight-braid-closure">en/quantum-observable-universe/#fig:figure-eight-braid-closure</a>.</p>
+<section class="fa-node-text">
+<div class="fa-numbered fa-numbered-diagram" markdown="1">
+<p><strong>Figure (the figure-eight knot as a closed three-braid).</strong></p>
+<p>The word <code class="language-math math-inline">\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1}</code> of the figure-eight row of the <a href="../../../../../en/quantum-observable-universe/#rem:knot-particle-dictionary">knot–particle dictionary</a>, closed. The closure is one component with four crossings, the amphichiral knot <code class="language-math math-inline">4_1</code>.</p>
+<p><em>The braid <code class="language-math math-inline">V^2 = (\sigma_0\sigma_1^{-1})^2 \in B_3</code> with <code class="language-math math-inline">V = \sigma_0\sigma_1^{-1}</code> (left), its closure (middle), and a simplified diagram of the same knot (right): the figure-eight knot <code class="language-math math-inline">4_1</code>. Words are read left to right and drawn bottom to top; <code class="language-math math-inline">\sigma_i</code> is the positive crossing of strands <code class="language-math math-inline">i+1</code> and <code class="language-math math-inline">i+2</code>, in which the strand running bottom-left to top-right passes over. Colour marks the components of the closed link and is kept across the three panels.</em></p>
+<p><strong>Figure 5.</strong> <em>The figure-eight knot <code class="language-math math-inline">4_1</code> as the closure of <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^2</code></em> <a href="../../../../../en/quantum-observable-universe/#fig:figure-eight-braid-closure" class="block-anchor" aria-label="Link to Figure 5" title="Link to Figure 5"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/figure-eight-braid-closure-figure.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/figure-eight-braid-closure-figure.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Diagram</code> <code>doco:Figure</code></p>
+<dl>
+<dt>label</dt><dd>fig:figure-eight-braid-closure</dd>
+<dt>kind</dt><dd>diagram</dd>
+<dt>title</dt><dd>The figure-eight knot $4_1$ as the closure of $(\sigma_0\sigma_1^{-1})^2$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary</li><li>papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table3-data</li></ul></dd>
+<dt>tags</dt><dd><ul><li>figure</li><li>braid-closure</li><li>figure-eight</li><li>higgs</li></ul></dd>
+<dt>text</dt><dd>figure-eight-braid-closure-figure.md</dd>
+<dt>meta</dt><dd><code>{&quot;file&quot;:&quot;figures/braid-closures/fig-figure-eight.pdf&quot;,&quot;altFile&quot;:&quot;figures/braid-closures/fig-figure-eight.svg&quot;,&quot;generator&quot;:&quot;computations/figures/braid_closures/draw_braids.py&quot;,&quot;witness&quot;:&quot;computations/figures/braid_closures/braid-closure-invariants.json&quot;,&quot;witnessKey&quot;:&quot;V2&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

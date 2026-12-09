@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:coxeter-strong-exchange</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-coxeter-strong-exchange",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coxeter-strong-exchange",
+  "kind": "proof",
+  "title": "Proof of the strong exchange property",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coxeter-strong-exchange"
+  ],
+  "cites": [
+    "references/bjornerbrenti2005",
+    "references/humphreys1990"
+  ],
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.strong_exchange",
+  "text": "coxeter-strong-exchange-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-coxeter-strong-exchange/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:coxeter-strong-exchange</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-coxeter-strong-exchange</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:coxeter-strong-exchange">en/quantum-observable-universe/#prf:coxeter-strong-exchange</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the strong exchange property.</strong> The difficulty is that a word can be far from reduced, so its letters say little directly about lengths. The proof replaces lengths by something a word does control: which reflections it "crosses", counted with parity. Each letter of a word crosses one reflection, its inversion entry, and deleting that letter is the same as multiplying by that reflection. So the claim becomes: if <code class="language-math math-inline">t</code> shortens <code class="language-math math-inline">\pi(\omega)</code>, then <code class="language-math math-inline">\omega</code> crosses <code class="language-math math-inline">t</code> at least once. The plan is to show that the parity of the number of crossings depends only on the group element (Step 1), that this parity is <code class="language-math math-inline">1</code> exactly when <code class="language-math math-inline">t</code> shortens the element (Steps 2–3), and to conclude.</p>
+<p>Write <code class="language-math math-inline">\omega = (s_1, \dots, s_k)</code> with <code class="language-math math-inline">s_j := s_{i_j}</code>, and let <code class="language-math math-inline">T</code> be the set of reflections, the conjugates of elements of <code class="language-math math-inline">S</code>. For <code class="language-math math-inline">1 \le j \le k</code> put <code class="language-math math-inline">v_j := s_{j+1} \cdots s_k</code> and</p>
+<pre><code class="language-math math-display">t_j \;:=\; v_j^{-1}\, s_j\, v_j \in T .</code></pre>
+<p>The list <code class="language-math math-inline">(t_1, \dots, t_k)</code> is the right inversion sequence of <code class="language-math math-inline">\omega</code>. Deleting a letter is right multiplication by the matching entry:</p>
+<pre><code class="language-math math-display">\pi(\omega)\, t_j = s_1 \cdots s_k \cdot s_k \cdots s_{j+1}\, s_j\, s_{j+1} \cdots s_k = \pi(\omega \setminus j).</code></pre>
+<p>So it is enough to show that <code class="language-math math-inline">t</code> occurs in the inversion sequence. Let <code class="language-math math-inline">n(\omega, t)</code> be the number of indices <code class="language-math math-inline">j</code> with <code class="language-math math-inline">t_j = t</code>.</p>
+<p><em>Step 1: the parity of <code class="language-math math-inline">n(\omega, t)</code> depends only on <code class="language-math math-inline">\pi(\omega)</code>.</em> For <code class="language-math math-inline">s \in S</code> define <code class="language-math math-inline">\varphi_s</code> on <code class="language-math math-inline">T \times \mathbb{Z}/2</code> by <code class="language-math math-inline">\varphi_s(t', \varepsilon) = (s t' s,\; \varepsilon + [t' = s])</code>. Following <code class="language-math math-inline">(t, \varepsilon)</code> through <code class="language-math math-inline">\varphi_{s_k}, \varphi_{s_{k-1}}, \dots, \varphi_{s_1}</code>, the first coordinate before <code class="language-math math-inline">\varphi_{s_j}</code> is applied is <code class="language-math math-inline">v_j t v_j^{-1}</code>, and <code class="language-math math-inline">\varphi_{s_j}</code> adds <code class="language-math math-inline">1</code> exactly when <code class="language-math math-inline">s_j = v_j t v_j^{-1}</code>, that is, when <code class="language-math math-inline">t_j = t</code>. Hence</p>
+<pre><code class="language-math math-display">\varphi_{s_1} \circ \cdots \circ \varphi_{s_k}\,(t, \varepsilon) \;=\; \bigl(\pi(\omega)\, t\, \pi(\omega)^{-1},\; \varepsilon + n(\omega, t)\bigr).</code></pre>
+<p>The <code class="language-math math-inline">\varphi_s</code> satisfy the Coxeter relations. First, <code class="language-math math-inline">\varphi_s^2 = \mathrm{id}</code>, because <code class="language-math math-inline">s t' s = s</code> exactly when <code class="language-math math-inline">t' = s</code>, so the two parity increments are equal. Second, let <code class="language-math math-inline">m = m(s, s')</code> be finite and let <code class="language-math math-inline">\omega</code> be the alternating word <code class="language-math math-inline">s s' s s' \cdots</code> of length <code class="language-math math-inline">2m</code>, with letters <code class="language-math math-inline">u_1, \dots, u_{2m}</code>. Its product is <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">v_j = (u_1 \cdots u_j)^{-1}</code> and <code class="language-math math-inline">t_j = u_1 \cdots u_{j-1}\, u_j\, u_{j-1} \cdots u_1 = (s s')^{j-1} s</code>. Since <code class="language-math math-inline">(s s')^m = 1</code>, this gives <code class="language-math math-inline">t_{j+m} = t_j</code>. The inversion sequence is two equal halves, every <code class="language-math math-inline">n(\omega, t')</code> is even, and the composite above is the identity, that is, <code class="language-math math-inline">(\varphi_s \varphi_{s'})^m = \mathrm{id}</code>. By the presentation of <code class="language-math math-inline">W</code>, <code class="language-math math-inline">s \mapsto \varphi_s</code> extends to a homomorphism <code class="language-math math-inline">W \to \mathrm{Perm}(T \times \mathbb{Z}/2)</code>. Two words with the same product therefore give the same permutation, and <code class="language-math math-inline">\eta(w, t) := n(\omega, t) \bmod 2</code> is well defined for <code class="language-math math-inline">w = \pi(\omega)</code>.</p>
+<p><em>Step 2: <code class="language-math math-inline">\eta(t, t) = 1</code>.</em> Write <code class="language-math math-inline">t = u s u^{-1}</code> with <code class="language-math math-inline">s \in S</code>. The permutation of <code class="language-math math-inline">t</code> is <code class="language-math math-inline">\varphi_u \varphi_s \varphi_u^{-1}</code>. Here <code class="language-math math-inline">\varphi_u^{-1}</code> sends <code class="language-math math-inline">(t, \varepsilon)</code> to <code class="language-math math-inline">(s, \varepsilon + c)</code> for some <code class="language-math math-inline">c</code>, then <code class="language-math math-inline">\varphi_s</code> adds <code class="language-math math-inline">1</code>, and <code class="language-math math-inline">\varphi_u</code> returns to <code class="language-math math-inline">(t, \varepsilon + 1)</code>. So <code class="language-math math-inline">\eta(t, t) = 1</code>.</p>
+<p><em>Step 3: a descent forces <code class="language-math math-inline">\eta = 1</code>.</em> Concatenating words gives the cocycle rule <code class="language-math math-inline">n(\omega_1 \omega_2, t) = n(\omega_1, v t v^{-1}) + n(\omega_2, t)</code> with <code class="language-math math-inline">v = \pi(\omega_2)</code>, so, taking <code class="language-math math-inline">\omega_2</code> a word for <code class="language-math math-inline">t</code> and using <code class="language-math math-inline">t t t^{-1} = t</code>, we get <code class="language-math math-inline">\eta(w t, t) = \eta(w, t) + \eta(t, t) = \eta(w, t) + 1</code>. If <code class="language-math math-inline">\omega' = (s_1, \dots, s_\ell)</code> is a reduced word, its inversion entries are pairwise distinct. Suppose <code class="language-math math-inline">t_i = t_j</code> with <code class="language-math math-inline">i &#x3C; j</code>. The deletion formula gives <code class="language-math math-inline">s_1 \cdots \widehat{s_i} \cdots s_\ell = s_1 \cdots \widehat{s_j} \cdots s_\ell</code>. Cancelling the common prefix and suffix gives <code class="language-math math-inline">s_{i+1} \cdots s_j = s_i \cdots s_{j-1}</code>, so <code class="language-math math-inline">s_i \cdots s_j = s_{i+1} \cdots s_{j-1}</code>, and <code class="language-math math-inline">\pi(\omega')</code> has a word of length <code class="language-math math-inline">\ell - 2</code>, a contradiction. Hence <code class="language-math math-inline">\eta(w, t) = 1</code> exactly when <code class="language-math math-inline">t</code> occurs in the inversion sequence of a reduced word for <code class="language-math math-inline">w</code>, and then <code class="language-math math-inline">\ell(w t) &#x3C; \ell(w)</code> by the deletion formula. Conversely, if <code class="language-math math-inline">\eta(w, t) = 0</code> then <code class="language-math math-inline">\eta(w t, t) = 1</code>, so <code class="language-math math-inline">\ell(w) = \ell(w t \cdot t) &#x3C; \ell(w t)</code>. Therefore <code class="language-math math-inline">\ell(w t) &#x3C; \ell(w)</code> if and only if <code class="language-math math-inline">\eta(w, t) = 1</code>.</p>
+<p><em>Conclusion.</em> The hypothesis <code class="language-math math-inline">\ell(\pi(\omega)\, t) &#x3C; \ell(\pi(\omega))</code> gives <code class="language-math math-inline">\eta(\pi(\omega), t) = 1</code>, so <code class="language-math math-inline">n(\omega, t)</code> is odd, in particular positive. Some entry <code class="language-math math-inline">t_j</code> equals <code class="language-math math-inline">t</code>, and <code class="language-math math-inline">\pi(\omega)\, t = \pi(\omega \setminus j)</code>. In zero-based indexing, <code class="language-math math-inline">j &#x3C; k</code>. The word <code class="language-math math-inline">\omega</code> was arbitrary: Step 1 never used reducedness. This is the argument of Anders Björner and Francesco Brenti <span class="cite" data-keys="bjornerbrenti2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bjornerbrenti2005/">Björner and Brenti 2005</a>]</span>; see also James E. Humphreys <span class="cite" data-keys="humphreys1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/humphreys1990/">Humphreys 1990</a>]</span>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/coxeter-strong-exchange-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/coxeter-strong-exchange-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:coxeter-strong-exchange</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the strong exchange property</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-coxeter-strong-exchange</dd>
+<dt>cites</dt><dd><ul><li>references/bjornerbrenti2005</li><li>references/humphreys1990</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Machinery.CoxeterParabolic.strong_exchange</dd>
+<dt>text</dt><dd>coxeter-strong-exchange-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

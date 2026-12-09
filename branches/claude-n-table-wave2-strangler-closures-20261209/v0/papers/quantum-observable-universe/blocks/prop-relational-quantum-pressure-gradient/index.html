@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:relational-quantum-pressure-gradient</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-relational-quantum-pressure-gradient",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:relational-quantum-pressure-gradient",
+  "kind": "proposition",
+  "title": "Relational quantum-pressure gradient and the reduced Burau chiral transfer matrix",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+  ],
+  "cites": [
+    "references/madelung1927",
+    "references/bohm1952"
+  ],
+  "tags": [
+    "madelung",
+    "quantum-pressure",
+    "fluid-dynamics",
+    "burau",
+    "discrete"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid",
+  "text": "relational-quantum-pressure-gradient.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-relational-quantum-pressure-gradient/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:relational-quantum-pressure-gradient</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-relational-quantum-pressure-gradient</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:relational-quantum-pressure-gradient">en/quantum-observable-universe/#prop:relational-quantum-pressure-gradient</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition IV.1.5</span> <strong>Relational quantum-pressure gradient and the reduced Burau chiral transfer matrix.</strong> Let <code class="language-math math-inline">K</code> be a commutative ring, let <code class="language-math math-inline">V</code> and <code class="language-math math-inline">W</code> be finite sets carrying edge weights <code class="language-math math-inline">\kappa : V \times V \to K</code> and <code class="language-math math-inline">\mu : W \times W \to K</code>, and let <code class="language-math math-inline">(\Delta a)_A = \sum_{B \in V} \kappa_{AB}\,(a_B - a_A)</code> and <code class="language-math math-inline">Q_A(a) = -(\Delta a)_A\,a_A^{-1}</code> be the graph Laplacian and <a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">discrete quantum pressure</a> of Madelung <span class="cite" data-keys="madelung1927">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/madelung1927/">Madelung 1927</a>]</span> and Bohm <span class="cite" data-keys="bohm1952">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohm1952/">Bohm 1952</a>]</span>, where <code class="language-math math-inline">x^{-1}</code> denotes the inverse of a unit <code class="language-math math-inline">x \in K^{\times}</code>. Two distinct relational cochains govern an amplitude <code class="language-math math-inline">a : V \to K</code> on directed vertex pairs <code class="language-math math-inline">(A, B) \in V \times V</code>:</p>
+<ol>
+<li>For a potential <code class="language-math math-inline">\Phi : V \to K</code>, the difference <code class="language-math math-inline">\Phi_B - \Phi_A</code> is the <strong>osmotic velocity <code class="language-math math-inline">1</code>-cochain</strong> (the logarithmic amplitude-ratio <code class="language-math math-inline">1</code>-cochain when <code class="language-math math-inline">a_A = \operatorname{exp}_q(\Phi_A)</code>, so that <code class="language-math math-inline">\Phi_B - \Phi_A = \log_q(a_B / a_A)</code>), whose multiplicative counterpart is the <strong>state-weight ratio</strong> <code class="language-math math-inline">r_a(A, B) := a_B\,a_A^{-1}</code>.</li>
+<li>The difference of pressures</li>
+</ol>
+<pre><code class="language-math math-display">  (\nabla_{\mathrm{rel}} Q)_{AB}(a) := Q_B(a) - Q_A(a)</code></pre>
+<p>is the <strong>discrete quantum-pressure gradient</strong> (the negative of the discrete quantum force <code class="language-math math-inline">1</code>-cochain). Unlike the first-order osmotic velocity <code class="language-math math-inline">1</code>-cochain <code class="language-math math-inline">\Phi_B - \Phi_A</code>, the second-order cochain <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q)_{AB}</code> depends on the graph weights <code class="language-math math-inline">\kappa</code>; on the bulk of the <code class="language-math math-inline">\mathrm{Rep}\,U_q(\mathfrak{sl}_2)</code> fusion half-line, the ratios <code class="language-math math-inline">d_{n+1}/d_n</code> vary with <code class="language-math math-inline">n</code> whereas <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q)_{n,\,n+1} = 0</code> for all <code class="language-math math-inline">n \geq 1</code>.</p>
+<p>On the three-strand braid group <code class="language-math math-inline">B_3</code>, the two-dimensional reduced Burau representation acts on the <code class="language-math math-inline">(2, 1)</code> two-row irreducible summand of the Hecke algebra <code class="language-math math-inline">H_3</code> (projecting out the one-dimensional <code class="language-math math-inline">[3]</code> and <code class="language-math math-inline">[1^3]</code> summands) with quadratic Burau skein parameter <code class="language-math math-inline">t \in K^{\times}</code> satisfying <code class="language-math math-inline">(B_i + t\,I_2)(B_i - I_2) = 0</code>; under the symmetric Hecke relation <code class="language-math math-inline">(T_i - q_{1/2})(T_i + q_{1/2}^{-1}) = 0</code> this parameter is <code class="language-math math-inline">t = q_{1/2}^2</code>, whereas under the asymmetric relation <code class="language-math math-inline">(T_i - q)(T_i + 1) = 0</code> it is <code class="language-math math-inline">t = q</code>.</p>
+<p><strong>Proposition.</strong></p>
+<p><em>(a)</em> (<em>State-weight ratio <code class="language-math math-inline">1</code>-cocycle and osmotic velocity <code class="language-math math-inline">1</code>-cochain.</em>) For <code class="language-math math-inline">a_A, a_B \in K^{\times}</code> and <code class="language-math math-inline">c \in K^{\times}</code>, the state-weight ratio satisfies <code class="language-math math-inline">r_a(A, A) = 1</code>, <code class="language-math math-inline">r_a(A, B)\,r_a(B, A) = 1</code>, <code class="language-math math-inline">r_a(A, B)\,r_a(B, C) = r_a(A, C)</code>, <code class="language-math math-inline">r_{ca}(A, B) = r_a(A, B)</code>, and</p>
+<pre><code class="language-math math-display">  Q_A(a) = -\sum_{B \in V} \kappa_{AB}\,\bigl(r_a(A, B) - 1\bigr).</code></pre>
+<p>On <code class="language-math math-inline">V \times W</code> with product amplitude <code class="language-math math-inline">(a \otimes u)_{(A, A')} = a_A\,u_{A'}</code>, the ratio satisfies <code class="language-math math-inline">r_{a \otimes u}\bigl((A, A'), (B, A')\bigr) = r_a(A, B)</code> whenever <code class="language-math math-inline">u_{A'} \in K^{\times}</code>, and <code class="language-math math-inline">r_{a \otimes u}\bigl((A, A'), (A, B')\bigr) = r_u(A', B')</code> whenever <code class="language-math math-inline">a_A \in K^{\times}</code>. For every <code class="language-math math-inline">\Phi : V \to K</code> and <code class="language-math math-inline">c \in K</code>, the osmotic velocity <code class="language-math math-inline">1</code>-cochain <code class="language-math math-inline">\delta\Phi(A, B) := \Phi_B - \Phi_A</code> satisfies <code class="language-math math-inline">\delta\Phi(A, A) = 0</code>, <code class="language-math math-inline">\delta\Phi(B, A) = -\delta\Phi(A, B)</code>, <code class="language-math math-inline">\delta\Phi(A, B) + \delta\Phi(B, C) = \delta\Phi(A, C)</code>, and <code class="language-math math-inline">\delta(\Phi + c)(A, B) = \delta\Phi(A, B)</code>; for every map <code class="language-math math-inline">E : K \to K</code> satisfying <code class="language-math math-inline">E(x + y) = E(x)\,E(y)</code> with <code class="language-math math-inline">E(\Phi_A) \in K^{\times}</code>, the amplitude <code class="language-math math-inline">a_X = E(\Phi_X)</code> satisfies <code class="language-math math-inline">r_a(A, B) = E\bigl(\delta\Phi(A, B)\bigr)</code>.</p>
+<p><em>(b)</em> (<em>Exact <code class="language-math math-inline">1</code>-coboundary, scale invariance, and zero internal circulation.</em>) For all <code class="language-math math-inline">A, B, C \in V</code> and every <code class="language-math math-inline">c \in K^{\times}</code>, the discrete quantum-pressure gradient satisfies <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q)_{AA}(a) = 0</code>, <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q)_{BA}(a) = -(\nabla_{\mathrm{rel}} Q)_{AB}(a)</code>, <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q)_{AB}(a) + (\nabla_{\mathrm{rel}} Q)_{BC}(a) = (\nabla_{\mathrm{rel}} Q)_{AC}(a)</code>, and <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q)_{AB}(c\,a) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)</code>. Along every finite walk <code class="language-math math-inline">v_0, v_1, \dots, v_m</code> in <code class="language-math math-inline">V</code>,</p>
+<pre><code class="language-math math-display">  \sum_{k=0}^{m-1} (\nabla_{\mathrm{rel}} Q)_{v_k,\,v_{k+1}}(a) = Q_{v_m}(a) - Q_{v_0}(a),</code></pre>
+<p>which vanishes whenever <code class="language-math math-inline">v_m = v_0</code>.</p>
+<p><em>(c)</em> (<em>Stationary Bohm force balance and eigenvalue cancellation.</em>) If <code class="language-math math-inline">-(\Delta a)_A + U_A\,a_A = E\,a_A</code> and <code class="language-math math-inline">-(\Delta a)_B + U_B\,a_B = E\,a_B</code> with <code class="language-math math-inline">a_A, a_B \in K^{\times}</code>, then <code class="language-math math-inline">-(\nabla_{\mathrm{rel}} Q)_{AB}(a) = U_B - U_A</code>, independent of the global eigenvalue <code class="language-math math-inline">E</code>.</p>
+<p><em>(d)</em> (<em>Subsystem decoupling and harmonic star--mesh invariance.</em>) On the Cartesian product graph <code class="language-math math-inline">G \,\square\, H</code> with edge weights <code class="language-math math-inline">\kappa \,\square\, \mu</code> and product amplitude <code class="language-math math-inline">a \otimes u</code>, <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q)_{(A, A'),\,(B, A')}(a \otimes u) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)</code> whenever <code class="language-math math-inline">a_A, a_B, u_{A'} \in K^{\times}</code>, and <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q)_{(A, A'),\,(A, B')}(a \otimes u) = (\nabla_{\mathrm{rel}} Q)_{A'B'}(u)</code> whenever <code class="language-math math-inline">a_A, u_{A'}, u_{B'} \in K^{\times}</code>. Under one-vertex <a href="../../../../../en/quantum-observable-universe/#prop:kron-reduction">star--mesh elimination</a> at <code class="language-math math-inline">v \in V</code> with <code class="language-math math-inline">\kappa_{vv} = 0</code>, <code class="language-math math-inline">D_v = \sum_{C \in V} \kappa_{vC} \in K^{\times}</code>, and <code class="language-math math-inline">(\Delta a)_v = 0</code>, the reduced weights <code class="language-math math-inline">\kappa'_{XY} = \kappa_{XY} + \kappa_{Xv}\kappa_{vY} D_v^{-1}</code> on <code class="language-math math-inline">V \setminus \{v\}</code> satisfy <code class="language-math math-inline">(\nabla_{\mathrm{rel}} Q')_{AB}(a) = (\nabla_{\mathrm{rel}} Q)_{AB}(a)</code> for all <code class="language-math math-inline">A, B \in V</code>.</p>
+<p><em>(e)</em> (<em>Symmetric-graph reciprocity and zero net monopole source.</em>) If <code class="language-math math-inline">\kappa_{AB} = \kappa_{BA}</code> for all <code class="language-math math-inline">A, B \in V</code>, then <code class="language-math math-inline">\sum_{A \in V} b_A\,(\Delta a)_A = \sum_{A \in V} a_A\,(\Delta b)_A</code> for all <code class="language-math math-inline">a, b : V \to K</code>. If in addition <code class="language-math math-inline">a_A, b_A \in K^{\times}</code> for all <code class="language-math math-inline">A \in V</code>, then</p>
+<pre><code class="language-math math-display">  \sum_{A \in V} a_A\,b_A\,\bigl(Q_A(b) - Q_A(a)\bigr) = 0
+  \qquad\text{and}\qquad
+  \sum_{A \in V} a_A\,Q_A(a) = 0.</code></pre>
+<p><em>(f)</em> (<em>Reduced Burau chiral transfer matrix and quantum-pressure traces.</em>) For <code class="language-math math-inline">t, t^{-1} \in K</code> with <code class="language-math math-inline">t \cdot t^{-1} = 1</code>, define on <code class="language-math math-inline">K^2</code> the reduced Burau matrices</p>
+<pre><code class="language-math math-display">  B_1(t) = \begin{pmatrix} -t &#x26; 1 \\ 0 &#x26; 1 \end{pmatrix}, \qquad
+  B_2(t) = \begin{pmatrix} 1 &#x26; 0 \\ t &#x26; -t \end{pmatrix}, \qquad
+  B_2^{-1}(t^{-1}) = \begin{pmatrix} 1 &#x26; 0 \\ 1 &#x26; -t^{-1} \end{pmatrix},</code></pre>
+<p>and the chiral transfer step <code class="language-math math-inline">V(t, t^{-1}) := B_1(t)\,B_2^{-1}(t^{-1})</code> representing <code class="language-math math-inline">\sigma_1 \sigma_2^{-1} \in B_3</code>. Then <code class="language-math math-inline">(B_i(t) + t\,I_2)(B_i(t) - I_2) = 0</code> for <code class="language-math math-inline">i \in \{1, 2\}</code>, <code class="language-math math-inline">B_2(t)\,B_2^{-1}(t^{-1}) = I_2</code>, <code class="language-math math-inline">B_1(t) B_2(t) B_1(t) = B_2(t) B_1(t) B_2(t)</code>,</p>
+<pre><code class="language-math math-display">  V(t, t^{-1}) = \begin{pmatrix} 1 - t &#x26; -t^{-1} \\ 1 &#x26; -t^{-1} \end{pmatrix}, \qquad
+  \det V(t, t^{-1}) = 1, \qquad
+  V(t, t^{-1})^2 - \bigl(\operatorname{tr} V(t, t^{-1})\bigr)\,V(t, t^{-1}) + I_2 = 0,</code></pre>
+<p><code class="language-math math-inline">V(1, 1)^3 = I_2</code>, <code class="language-math math-inline">\operatorname{tr} V(t, t^{-1}) = 1 - (t + t^{-1})</code>, and the trace shift from the classical period-<code class="language-math math-inline">3</code> cycle satisfies</p>
+<pre><code class="language-math math-display">  \operatorname{tr} V(t, t^{-1}) - \operatorname{tr} V(1, 1) = 2 - (t + t^{-1}) = -t\,(1 - t^{-1})^2.</code></pre>
+<p>At <code class="language-math math-inline">t = q</code>, <code class="language-math math-inline">\operatorname{tr} V(q, q^{-1}) = 1 - [2]_q</code> is the boundary quantum pressure <code class="language-math math-inline">Q_0</code> of <code class="language-math math-inline">\mathrm{Rep}\,U_q(\mathfrak{sl}_2)</code> and <code class="language-math math-inline">\operatorname{tr} V(q, q^{-1}) - \operatorname{tr} V(1, 1) = 2 - [2]_q = -q\,\hbar_q^2</code> is the bulk quantum pressure <code class="language-math math-inline">Q_{\mathrm{bulk}}</code>.</p>
+<p><em>(g)</em> (<em>Elliptic <code class="language-math math-inline">q</code>-spiroid versus hyperbolic Arnold cat-map discriminant dichotomy.</em>) Over <code class="language-math math-inline">K</code>, the characteristic discriminants of <code class="language-math math-inline">V(t, t^{-1})</code> and of its sign flip <code class="language-math math-inline">V(-t, -t^{-1})</code> factor as</p>
+<pre><code class="language-math math-display">  \bigl(\operatorname{tr} V(t, t^{-1})\bigr)^2 - 4 = (t + t^{-1} + 1)\,(t + t^{-1} - 3),
+  \qquad
+  \bigl(\operatorname{tr} V(-t, -t^{-1})\bigr)^2 - 4 = (t + t^{-1} + 3)\,(t + t^{-1} - 1),</code></pre>
+<p>with <code class="language-math math-inline">V(-1, -1) = \begin{pmatrix} 2 &#x26; 1 \\ 1 &#x26; 1 \end{pmatrix}</code> the classical Arnold cat map. Over any strictly ordered commutative ring <code class="language-math math-inline">L</code>, the bounds <code class="language-math math-inline">2 \leq t + t^{-1} &#x3C; 3</code> imply <code class="language-math math-inline">\bigl(\operatorname{tr} V(t, t^{-1})\bigr)^2 - 4 &#x3C; 0</code> (elliptic bounded-rotation regime), whereas <code class="language-math math-inline">1 &#x3C; t + t^{-1}</code> implies <code class="language-math math-inline">\bigl(\operatorname{tr} V(-t, -t^{-1})\bigr)^2 - 4 > 0</code> (hyperbolic Anosov saddle regime).</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/relational-quantum-pressure-gradient.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:relational-quantum-pressure-gradient</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Relational quantum-pressure gradient and the reduced Burau chiral transfer matrix</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</dd>
+<dt>cites</dt><dd><ul><li>references/madelung1927</li><li>references/bohm1952</li></ul></dd>
+<dt>tags</dt><dd><ul><li>madelung</li><li>quantum-pressure</li><li>fluid-dynamics</li><li>burau</li><li>discrete</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.RelationalQuantumPressureGradient.relational_quantum_pressure_gradient_and_burau_spiroid</dd>
+<dt>text</dt><dd>relational-quantum-pressure-gradient.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

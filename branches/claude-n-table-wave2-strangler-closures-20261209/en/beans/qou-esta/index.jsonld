@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-esta",
+  "dcterms:title": "Session: deformed 1-loop sinh carrier (post-3622 frontier)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-12T15:27:33Z",
+  "dcterms:modified": "2026-07-12T15:27:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-esta--session-deformed-1-loop-sinh-carrier-post-3622-fro.md"
+  },
+  "dcterms:description": ""
+}

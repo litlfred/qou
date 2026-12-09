@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u8mu",
+  "dcterms:title": "M4: SU(4) [1^4] shell object as the He4 magic surplus carrier (non-Milnor)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T04:17:57Z",
+  "dcterms:modified": "2026-08-30T04:50:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u8mu--m4-su4-14-shell-object-as-the-he4-magic-surplus-ca.md"
+  },
+  "dcterms:description": ""
+}

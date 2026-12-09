@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dihs",
+  "dcterms:title": "Near-0 integrability of Faddeev kernel on Ioc 0 1 (sin_bound/exp_bound available; ContinuousOn.integrableOn_compact NOT in cone — use integrableOn_of_bounded)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:59:05Z",
+  "dcterms:modified": "2026-07-13T20:41:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dihs--near-0-integrability-of-faddeev-kernel-on-ioc-0-1.md"
+  },
+  "dcterms:description": ""
+}

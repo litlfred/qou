@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-deuteron-and-hall-post-three-body",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:deuteron-and-hall-post-three-body",
+  "kind": "proof",
+  "text": "deuteron-and-hall-post-three-body-proof.md",
+  "provenance": "authored"
+}

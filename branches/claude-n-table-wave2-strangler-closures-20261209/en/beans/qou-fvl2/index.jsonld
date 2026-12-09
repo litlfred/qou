@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fvl2",
+  "dcterms:title": "CONJECTURE: q-deformed Rédei symbol from SU_q(2) invariants of continued-fraction links of three primes",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-02T12:11:53Z",
+  "dcterms:modified": "2026-12-02T12:38:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fvl2--conjecture-q-deformed-r%C3%A9dei-symbol-from-su-q2-inv.md"
+  },
+  "dcterms:description": "Owner idea (2026-12-02, thread \"Critique Lawvere cuts and continued fractions\", issue #10849): for primes p1, p2 (or three primes), use continued fractions and SU_q(2) to say something new about relations between them.\n\nSTATUS: conjecture, not started. No empirical inputs.\n\nWhat is known (not new): CF of p2/p1 -> plumbing matrix -> linking form of L(p2,p1) = ±p1^{±1}/p2 -> Legendre (p1/p2); swapping gives quadratic reciprocity. Exact check, all prime pairs < 60 (120 pairs, 0 failures; script was scratch, not committed). WRT(L(p,q)) is a Gauss sum carrying the Legendre symbol (Jeffrey 1992). MGO q-rationals obey only [p2/p1]_q = 1/[p1/p2]_{q^-1}.\n\nCandidate conjecture: a 3-component link built from the CFs of three primes whose SU_q(2) invariant at some root of unity recovers the Rédei triple symbol [p1,p2,p3] (arithmetic analogue of Milnor mu(123), Morishita; arXiv 2403.17957, 2407.02063). Literature: arithmetic CS / Dijkgraaf–Witten use finite gauge groups only; no SU_q(2) version found.\n\nRisks: (1) Jones at q=i already encodes mod-2 linking / Arf (Murasugi), so a q=i version may be classical. (2) Dictionary mismatch: in arithmetic topology a prime is a knot, here a pair of primes is a lens space; choosing the dictionary to make Rédei come out is selection against the target.\n\nNext honest step: fix the dictionary a priori from a structural argument, then test.\n\n2026-12-02: moved into speculative-open-problems as conj:q-redei-triple-symbol (commit 076b05bf7, PR #10851). Still open."
+}

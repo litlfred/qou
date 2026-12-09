@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qhah",
+  "dcterms:title": "SF2: discriminator — viscous-time-scaled horizon + classical same-ν control (decides true self-sustainment)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T17:13:41Z",
+  "dcterms:modified": "2026-07-25T17:14:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-a3n3/",
+    "dcterms:identifier": "qou-a3n3",
+    "dcterms:title": "EPIC: Gevrey persistence — does the internal q-NS dynamics keep smooth data Gevrey as q→1⁺"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qhah--sf2-discriminator-viscous-time-scaled-horizon-clas.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ur6j",
+  "dcterms:title": "Rename fusion 'channel' -> 'process' across probes + audit (owner directive)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T06:42:15Z",
+  "dcterms:modified": "2026-08-30T06:52:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ur6j--rename-fusion-channel-process-across-probes-audit.md"
+  },
+  "dcterms:description": ""
+}

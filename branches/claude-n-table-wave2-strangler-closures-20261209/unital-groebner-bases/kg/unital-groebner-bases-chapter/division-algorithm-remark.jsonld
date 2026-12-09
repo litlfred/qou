@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/rem-ugb-division-algorithm-meaning",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ugb-division-algorithm-meaning",
+  "kind": "remark",
+  "title": "Remark (the meaning of the division algorithm)",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/thm-ugb-main",
+    "papers/unital-groebner-bases/blocks/lem-generator-choice",
+    "papers/unital-groebner-bases/blocks/def-division-algorithm"
+  ],
+  "interprets": "papers/unital-groebner-bases/blocks/def-division-algorithm",
+  "tags": [
+    "groebner-basis",
+    "division"
+  ],
+  "text": "division-algorithm-remark.md",
+  "meta": {
+    "paperLocation": "§2, p. 4"
+  },
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y087",
+  "dcterms:title": "GAP: theta_QCD — no corpus content; framing-phase speculation unexplored",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-31T20:15:08Z",
+  "dcterms:modified": "2026-09-03T15:40:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y087--gap-theta-qcd-no-corpus-content-framing-phase-spec.md"
+  },
+  "dcterms:description": "2026-09-03 (qou-bsu0): duplicate of tqcp (θ_QCD carrier, roasted there). Scrap left to the owner.\n\nScrapped 2026-09-03 on owner decision (session qou-ggdk): duplicate of tqcp (θ_QCD carrier, roasted there 2026-09-03).\n\nClosed 2026-09-03 on owner authorisation (session qou-ggdk, PR #6519): duplicate of tqcp (theta_QCD carrier, roasted there)."
+}

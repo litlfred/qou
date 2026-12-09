@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y4c6",
+  "dcterms:title": "Remark interpreting [garoufalidis-gu-marino2023peacock] at prop:stokes-dt-bps-bridge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:16Z",
+  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vva9/",
+    "dcterms:identifier": "qou-vva9",
+    "dcterms:title": "Remark-interpreting queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y4c6--remark-interpreting-garoufalidis-gu-marino2023peac.md"
+  },
+  "dcterms:description": "Correct 'proved … for the figure-eight 4₁' to match the document's own accounting (proofs for the q-difference equations; numerical illustration for 4₁ and 5₂), and re-state the Stokes=DT=BPS first equality as conditional on Conjecture 3(d). The downstream A_ω = 3 argument should carry that conditionality explicitly.\n\n**From the source**\n- Conjecture 3(d), p. 7 — The Stokes matrix S uniquely determines the Stokes matrices at each Stokes ray, and the Stokes constants are integers corresponding to Donaldson–Thomas invariants and BPS degeneracies.\n  Use here: The first equality of the Stokes = DT = BPS chain — correctly quoted, but it is a CONJECTURE.\n- Abstract, p. 1 — Proofs are supplied only for the q-difference equations and their fundamental solutions; the Stokes-matrix conjectures are illustrated numerically for 4₁ and 5₂.\n  Use here: Establishes that 'proved … for the figure-eight 4₁' is not supported by the source.\n\nSource: `library/arxiv-2012.00062v3/2012.00062v3.pdf` (`garoufalidis-gu-marino2023peacock`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8435, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-21 — handed to the exposition-remarks thread\n\nThe cite-remarks drain (issue litlfred/qou#8806) and the exposition-remarks drain (issue litlfred/qou#8803) split shared targets by file; mass-theory/stokes-dt-bps-bridge* belongs to the exposition-remarks thread, which folds this bean's ask into its edit there. Not touched by cite-remarks.\n\n## 2026-11-21T13:00:00Z expo-remarks drain\n\nVerified on main 2ae54ab40: handed over from cite-remarks; the site already carries the cite on main. Close as completed. Superseded-premise check: none found."
+}

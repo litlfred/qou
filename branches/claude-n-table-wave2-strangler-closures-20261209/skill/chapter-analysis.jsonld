@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/chapter-analysis.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-wave2-strangler-closures-20261209",
+    "sha": "f1796ef147b92cdae846edb40dd51c9971e2f8fd",
+    "pr": "claude/n-table-wave2-strangler-closures-20261209",
+    "run": "48314275764"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/chapter-analysis",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "chapter-analysis",
+      "title": "Chapter Analysis & Formalization",
+      "description": "Thorough analysis and Lean 4 formalization of a single manuscript chapter. Extracts all narrative definitions/propositions (excluding remarks), identifies missing glossary terms, writes comprehensive Lean stubs using mathlib, and proves classical-limit and structural theorems where possible.",
+      "instructionsPath": "skills/local/chapter-analysis.md",
+      "instructionLines": 192,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

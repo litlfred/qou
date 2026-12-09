@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:hoefsmit-ew-cell-content</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:hoefsmit-ew-cell-content",
+  "kind": "theorem",
+  "title": "Hoefsmit cell content of the far-commuting triple $(\\sigma_1, \\sigma_3, \\sigma_5)$: disjoint strand pairs and eight pure-pattern idempotents",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "tags": [
+    "hoefsmit",
+    "cell-content",
+    "seminormal-form",
+    "wedderburn-decomposition",
+    "electroweak",
+    "ew-triplet",
+    "disjoint-strand-pair",
+    "non-uniform-plancherel",
+    "n-six",
+    "closure-tier-b",
+    "phase-2-sprint-5-discharge"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.hoefsmit_ew_cell_content",
+  "text": "hoefsmit-ew-cell-content.md",
+  "leanSource": "hoefsmit-ew-cell-content.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:hoefsmit-ew-cell-content</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:hoefsmit-ew-cell-content">en/quantum-observable-universe/#thm:hoefsmit-ew-cell-content</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Hoefsmit cell content of the far-commuting triple <code class="language-math math-inline">(\sigma_1, \sigma_3, \sigma_5)</code>: disjoint strand pairs and eight pure-pattern idempotents.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring in which <code class="language-math math-inline">q</code> and <code class="language-math math-inline">[2]_q = q + q^{-1}</code> are invertible, and let <code class="language-math math-inline">\sigma_1, \sigma_3, \sigma_5</code> be three pairwise-commuting elements of a commutative <code class="language-math math-inline">R</code>-algebra, each satisfying the Hecke relation <code class="language-math math-inline">\sigma^2 = (q - q^{-1})\sigma + 1</code>. Write <code class="language-math math-inline">e^{s}(\sigma) = (\sigma + q^{-1})/[2]_q</code> (the symmetric idempotent, eigenvalue <code class="language-math math-inline">q</code>) and <code class="language-math math-inline">e^{a}(\sigma) = (q - \sigma)/[2]_q</code> (the antisymmetric idempotent, eigenvalue <code class="language-math math-inline">-q^{-1}</code>), and for <code class="language-math math-inline">\epsilon_1, \epsilon_2, \epsilon_3 \in \{s, a\}</code> set</em></p>
+<pre><code class="language-math math-display">  E(\epsilon_1, \epsilon_2, \epsilon_3) \;:=\; e^{\epsilon_1}(\sigma_1)\, e^{\epsilon_2}(\sigma_3)\, e^{\epsilon_3}(\sigma_5).</code></pre>
+<p><em>Then:</em></p>
+<ol>
+<li><em>(Disjoint strand pairs.) The strand pairs <code class="language-math math-inline">\{1,2\}, \{3,4\}, \{5,6\}</code> on which <code class="language-math math-inline">\sigma_1, \sigma_3, \sigma_5</code> act are pairwise disjoint and their union is <code class="language-math math-inline">\{1, \dots, 6\}</code>.</em></li>
+<li><em>(Pure-pattern idempotents.) The eight elements <code class="language-math math-inline">E(\epsilon_1, \epsilon_2, \epsilon_3)</code> are idempotent and pairwise orthogonal, and their sum is <code class="language-math math-inline">1</code>.</em></li>
+<li><em>(Six-pattern decomposition.) The six patterns other than <code class="language-math math-inline">(s,s,s)</code> and <code class="language-math math-inline">(a,a,a)</code> satisfy</em>
+<pre><code class="language-math math-display">  \sum_{(\epsilon_1, \epsilon_2, \epsilon_3) \neq (s,s,s),\,(a,a,a)} E(\epsilon_1, \epsilon_2, \epsilon_3) \;=\; 1 - E(s,s,s) - E(a,a,a).</code></pre>
+</li>
+<li><em>(Closure invariants of the carrier powers.) For <code class="language-math math-inline">k = 2, 3, 4</code>, the word <code class="language-math math-inline">\sigma^{2k}</code> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_2</code> of a single strand pair induces the identity permutation of the strand endpoints, so its closure has two components, and its writhe is <code class="language-math math-inline">2k</code>.</em></li>
+</ol>
+<h3>Computed tableau multiplicities</h3>
+<p>Enumerating the <code class="language-math math-inline">76</code> standard Young tableaux of size <code class="language-math math-inline">6</code> and classifying each of <code class="language-math math-inline">\sigma_1, \sigma_3, \sigma_5</code> on the Hoefsmit seminormal basis vector as sym, alt or mixed gives exactly <code class="language-math math-inline">20</code> tableaux on which all three act diagonally. Their sym/alt patterns occur with multiplicities</p>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">(s,s,s)</code></th>
+<th><code class="language-math math-inline">(a,s,s)</code></th>
+<th><code class="language-math math-inline">(s,a,s)</code></th>
+<th><code class="language-math math-inline">(s,s,a)</code></th>
+<th><code class="language-math math-inline">(a,a,s)</code></th>
+<th><code class="language-math math-inline">(a,s,a)</code></th>
+<th><code class="language-math math-inline">(s,a,a)</code></th>
+<th><code class="language-math math-inline">(a,a,a)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">4</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">3</code></td>
+<td><code class="language-math math-inline">3</code></td>
+<td><code class="language-math math-inline">1</code></td>
+<td><code class="language-math math-inline">2</code></td>
+<td><code class="language-math math-inline">4</code></td>
+</tr>
+</tbody>
+</table>
+<p>These counts are computed (by enumerating standard tableaux and eigenvalue classes); they are not derived in closed form.</p>
+<p>The naming of the six patterns and of the carrier powers <code class="language-math math-inline">\sigma_1^4, \sigma_3^6, \sigma_5^8</code> as the electroweak carriers <code class="language-math math-inline">W, Z, H</code>, together with the minimality of <code class="language-math math-inline">n = 6</code>, the interface-knot refinement, the dimension-collapse resolution, the Plancherel-weight special case and the <code class="language-math math-inline">N_v</code> implication, is collected in
+<a href="../../../../../en/quantum-observable-universe/#rem:hoefsmit-ew-cell-content-context">the Hoefsmit cell-content context</a>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/hoefsmit-ew-cell-content.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/hoefsmit-ew-cell-content.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:hoefsmit-ew-cell-content</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Hoefsmit cell content of the far-commuting triple $(\sigma_1, \sigma_3, \sigma_5)$: disjoint strand pairs and eight pure-pattern idempotents</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-braid-group</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hoefsmit</li><li>cell-content</li><li>seminormal-form</li><li>wedderburn-decomposition</li><li>electroweak</li><li>ew-triplet</li><li>disjoint-strand-pair</li><li>non-uniform-plancherel</li><li>n-six</li><li>closure-tier-b</li><li>phase-2-sprint-5-discharge</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.hoefsmit_ew_cell_content</dd>
+<dt>text</dt><dd>hoefsmit-ew-cell-content.md</dd>
+<dt>leanSource</dt><dd>hoefsmit-ew-cell-content.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

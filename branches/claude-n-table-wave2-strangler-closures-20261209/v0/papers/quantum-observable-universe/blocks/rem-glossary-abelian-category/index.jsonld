@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-abelian-category",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-abelian-category",
+  "kind": "remark",
+  "title": "Abelian category",
+  "tags": [
+    "glossary",
+    "category-theory"
+  ],
+  "defines": [
+    "abelian-category"
+  ],
+  "text": "glossary-abelian-category.md",
+  "provenance": "authored"
+}

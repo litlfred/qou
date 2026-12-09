@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual certificate existence for the operator-selection LP: formalize first, then symbolic (qou-k4f8)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k4f8",
+  "dcterms:title": "Dual certificate existence for the operator-selection LP: formalize first, then symbolic",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T12:50:00Z",
+  "dcterms:modified": "2026-11-22T21:54:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k4f8--dual-certificate-existence-for-the-operator-select.md"
+  },
+  "dcterms:description": "Follows `k4ul` (#5216, theorem proved) and `0tjt` (#5231, box shown\nnon-binding by the paper's own text). Those establish that\n`operator_selection_lp` holds **given** a dual certificate. This bean asks\nwhether one exists.\n\n## The question, stated exactly\n\n`k4ul`'s hypotheses require `s : Fin d → R` with\n\n```\ns ≥ 0        and        ∀ j,  t j = y_0_star + Σᵢ sᵢ · G i j\n```\n\n`G` is the Frobenius Gram matrix `Gᵢⱼ = tr_M(bᵢbⱼ)`, hence **symmetric**, so in\nvector form the second condition is\n\n```\nt = y₀ · 𝟙 + G s ,      s ≥ 0\n```\n\n— `d` equations in `d + 1` unknowns `(y₀, s)` with a sign constraint. Existence\nis **not** automatic: it asks whether `t` lies in the cone `{y₀𝟙 + Gs : s ≥ 0}`,\n`y₀ ∈ ℝ`. That is a genuine Farkas-type question about the substrate data.\n\n## Method: formalize first, then compute\n\nPer AGENTS.md. Do not start from numerics.\n\n1. **Lean, statement.** Define\n   `DualCertificateExists (t G) : Prop := ∃ y₀ s, (∀ i, 0 ≤ s i) ∧ ∀ j, t j = y₀ + Σᵢ s i * G i j`\n   and prove the two reductions that make it checkable:\n   - if `G` is invertible, `s = G⁻¹(t − y₀𝟙)`, so existence reduces to\n     `∃ y₀, ∀ i, 0 ≤ (G⁻¹(t − y₀𝟙))ᵢ` — a one-parameter sign condition;\n   - the certificate, once exhibited, discharges `k4ul`'s fields directly.\n   Both are elementary and need no Farkas — Farkas would only be needed for the\n   *converse* (non-existence ⇒ something), which is not wanted here.\n2. **Symbolic.** For `n = 2` (`d = 2`) and `n = 3` (`d = 6`), build the NF basis\n   of `H_n(q)`, compute `tᵢ = tr_M(bᵢ)` and `Gᵢⱼ = tr_M(bᵢbⱼ)` **symbolically in\n   `q`**, not at a pinned `q₀`. Then evaluate the sign condition from step 1.\n3. **Instantiate.** If a certificate exists for those `n`, supply it as a\n   `OperatorSelectionLpContext` instance — that turns `k4ul` from conditional\n   into an unconditional statement about the small cases.\n\n## Why symbolic before numeric\n\nA numeric check at `q₀` cannot distinguish \"the certificate exists\" from \"the\ncertificate exists at this `q₀`\". The proposition is stated for general `q`, and\nthe sign condition can change across `q`. This corpus has a `q-usage` QA axis\nprecisely because pinning `q` early hides that.\n\n## Starting points\n\n- `computations/aK_via_lp_dual_hecke_basis.py` + its witness\n  `a-K-via-lp-dual-hecke-basis.witness.json` — the closest existing artifact,\n  and it is **live**, not deprecated. Read before writing anything new.\n- `computations/alpha-k-jones-markov-h3.witness.json`,\n  `alpha-k-jones-markov-h4.witness.json` — Markov traces for `H₃`, `H₄`\n  already computed. These may already contain `t` for `n = 3, 4`.\n- `computations/_deprecated/symbolic-lp.py` — deprecated; check what replaced it\n  before reusing.\n\n`pyhecke` is **not importable** in this sandbox as of 2026-08-16, so the Hecke\nmachinery has to come from the checked-in computations or be rebuilt.\n\n## Stage 1 DONE (2026-08-16) — the Lean is in place, sorry-free\n\n`operator_selection_lp.lean` now carries the whole reduction. Compiled clean\nagainst the pinned mathlib (zero errors, zero warnings, hence no `sorry`).\n\n**The algebra was factored out first.** `sum_cost_mul_eq` is the dual\ndecomposition `Σⱼ tⱼxⱼ = y₀·n_target + Σᵢ sᵢ(Gx)ᵢ` over *raw data* — no order\non `R`, no sign hypotheses. Everything else is a corollary, including the\noptimality bound the main theorem used to inline.\n\n**The two reductions this bean asked for:**\n\n1. `dualCertificateExists_of_left_inverse` — given `K` with\n   `Σᵢ K k i · G i j = δₖⱼ`, the dual equation *determines* `s`:\n   `s i = Σₖ (t k − y₀)·K k i`. So existence collapses to: **does some single\n   scalar `y₀` make all `d` entries non-negative?** A `d`-dimensional\n   feasibility question becomes a one-parameter search.\n\n   Deliberately phrased with a *given* left inverse rather than `G⁻¹`: no\n   invertibility API, no determinant, no `Matrix` import (`Data/Matrix/Defs`\n   is **not** in the olean cache, though `Basic`/`Mul`/`NonsingularInverse`\n   are). The symbolic stage supplies `K` explicitly and `hK` is checked by\n   multiplication.\n\n2. `OperatorSelectionLpContext.ofCertificate` — builds the class from data\n   plus four checkable facts (`s ≥ 0`, the dual equation, the net constraint,\n   Frobenius positivity, per-index complementary slackness) and **derives**\n   `zero_gap` via `zero_gap_of_complementary_slackness`.\n\n   Deriving it is the point. `zero_gap` is the one field that looks like the\n   block's own conclusion, and hand-supplying it is exactly where the\n   §3b-cond self-assuming instance would creep back in — the defect `k4ul`\n   was filed for. A raw-data lemma is required here: a lemma assuming the\n   class could never supply one of its own fields.\n\n**Complementary slackness is the whole content of the gap.**\n`zero_gap_iff_complementary_slackness` shows that for feasible `x`, attaining\nthe dual bound is *equivalent* to `∀i, sᵢ(Gx)ᵢ = 0` — each Frobenius\nconstraint inactive (`sᵢ = 0`) or tight (`(Gx)ᵢ = 0`). One equation in the\nwhole data becomes `d` independent scalar equations. That is what makes the\ncertificate checkable rather than merely stateable.\n\n## Stage 2 DONE (2026-08-16) — and the answer is not the expected one\n\n`computations/operator_selection_lp_symbolic_qq.py`, exact in ℚ(q),\n`fractions.Fraction` throughout, **no floating point anywhere**. 18/18 checks.\nStdlib only — deliberately: `numpy`/`mpmath`/`pyhecke` are all unimportable\nhere, but more to the point, the whole question turns on whether `det G` is\n**zero**, not small, and `gram.py` documents at length that f64 cannot see the\ndifference (`|λ_min| = 3.9e-17` even at 60 dps through its NF path;\n`np.linalg.inv` returns entries to 7.6e15 with `‖G·G⁻¹−I‖ = 1.64` and raises\nnothing).\n\n### The planned reduction does not apply — `G` is singular\n\n`det G = 0` **identically in ℚ(q)** for `H₃`. Rank 5, nullity 1. So\n`dualCertificateExists_of_left_inverse` has no left inverse to be given, and\nthe \"invert `G`, search over `y₀`\" plan this bean wrote in stage 1 is not the\nright instrument. Independently confirmed what `gram.py` lines 100–155 assert.\n\nThe radical is `v = (−q³, q², q², −q, −q, 1) ∼ (−1/q)^len(wᵢ)` — the\nq-antisymmetriser, matching `gram.py`'s `RADICAL` up to the scalar `−q³`.\n\n### A certificate exists, trivially, and for a structural reason\n\n`tⱼ = tr_M(bⱼ) = tr_M(b₀·bⱼ) = G₀ⱼ` — **the cost vector is row 0 of the Gram\nmatrix**, because the basis contains the identity. So `y₀ = 0`, `s = e₀` is a\ndual certificate, for every `n`, with no computation. `DualCertificateExists`\nis TRUE and the answer to this bean's headline question is \"yes, vacuously\".\n\nVacuously because of what it certifies: the bound is `Σⱼtⱼxⱼ ≥ 0` derived\nfrom the constraint `(Gx)₀ ≥ 0`, and `(Gx)₀` **is** `Σⱼtⱼxⱼ`. The objective\nis bounded below by one of its own constraints.\n\n### `y₀* = 0` is forced — exactly, not numerically\n\nPair the dual equation with the radical: `⟨t,v⟩ = y₀⟨𝟙,v⟩ + sᵀGv = y₀⟨𝟙,v⟩`,\nand `⟨t,v⟩ = (Gv)₀ = 0`. With `⟨𝟙,v⟩ = −(q−1)(q²−q+1)`, which vanishes only at\n`q = 1` (the quadratic has no real root):\n\n> **`y₀ = 0` for every dual-feasible `(y₀, s)`, at every `q ≠ 1`.**\n\nNo symmetry of `G`, no `s ≥ 0`, no primal feasibility needed. And for `q > 0`\nthe certificate is *unique*: `s = e₀ + λv` needs `λq² ≥ 0` and `−λq ≥ 0`, so\n`λ = 0`.\n\nThe optimum is attained on the radical itself: `x* = c·v` with `c⟨𝟙,v⟩ =\nn_target` is feasible with **every** Frobenius constraint tight, and objective\n`0`. The LP selects the operator the Markov trace cannot see.\n\n### `H₂` is the contrast\n\n`det G = (q⁴+q²+1)/(q²+1)² ≠ 0`, nullity 0. Nothing forces `y₀`; there is a\none-parameter family. So the degeneracy is a fact about `H₃`, **not** an\nartifact of the LP formulation — which is what the `aK_via_lp_dual_full.py`\n→ `aK_via_lp_dual_hecke_basis.py` move assumed when it went to the full basis\nto escape \"degenerate duals (y_0^* = 0 for A ≥ 2)\".\n\n## Stage 3 DONE — the Lean instantiation is abstract, not hardcoded\n\nRather than embed a 6×6 ℚ(q) matrix in Lean, the three facts the computation\nverifies are exactly the hypotheses of two new theorems:\n\n- `dualCertificateExists_of_cost_eq_gram_row` (`ht`)\n- `y_0_eq_zero_of_radical` (`ht`, `hv`, `hone`) — holds over any commutative\n  ring without zero divisors; the `omit` on the order instances is deliberate\n- `OperatorSelectionLpContext.ofRadical` (`ht`, `hv`, `hc`) — builds a full\n  context whose `x*` is the scaled radical\n\nEach check in the script names the Lean hypothesis it discharges, so the two\nsides can be audited against each other.\n\n## The content finding\n\nThe dual objective is `n_target · y₀`. With `y₀ = 0` forced, **the LP's\noptimal value is 0 for every `n_target`** — so `y₀*` cannot be the shadow\nprice of the net constraint; it cannot respond to the constraint it prices.\n\n`aK_via_lp_dual_hecke_basis.py` already guards `abs(u0) > 1e-12` and records\n`a_K^chi_active` as undefined when it trips. **That guard is firing on a\nstructural identity, not on noise**, and `a_K^{dual_ratio} = y₀*_atom /\ny₀*_free` is `0/0` symbolically. Needs a separate bean and an owner decision —\nit questions `prop:mass-coefficient-shadow-price`, not just this block.\n\n## Still open\n\n- [x] Register the findings as a proper `*.witness.json` — **done 2026-08-22**,\n      see below.\n- [x] File the shadow-price finding against\n      `prop:mass-coefficient-shadow-price` — done 2026-08-22 as a `caveat`\n      authorNote, corrected for the wrong-LP error (`8na1`).\n\nFarkas (`qou/kl8z`) was never needed here, and now demonstrably so: the\ncertificate is exhibited by hand.\n\n## Blocker recheck 2026-08-21\n\nWitness registration is still blocked, and not by choice: `numpy`, `mpmath`,\n`sympy` and `scipy` are all unimportable in this container, so `WitnessBuilder`\n(via `qou_substrate.precision` → `mpmath`) cannot run and `pyhecke` cannot\nimport either. The `.results.json` files remain deliberately outside the witness\nnamespace rather than hand-forged. Needs one run in an environment with the\nnumeric stack; the computation itself is exact and stdlib-only, so nothing about\nthe result depends on that environment.\n\n## Correction 2026-08-22 — `pyhecke` IS importable, and the Gram is confirmed numerically\n\nTwo lines in this bean are wrong and have been carried forward since.\n\n**\"`pyhecke` is not importable in this sandbox as of 2026-08-16\"** — it is. It\nlives at `tools/pyhecke/python/pyhecke` and needs its siblings on the path:\n\n```sh\nPYTHONPATH=tools/pyhecke/python:tools/qou-substrate/python:computations/substrate:computations\n```\n\nThe same shape of error as the numpy/mpmath blocker recorded further up: a\nmissing path read as a missing capability.\n\n**\"Register the findings as a proper `*.witness.json` (needs an environment\nwith `mpmath`)\"** — `numpy`, `mpmath`, `sympy` and `scipy` all install from\nPyPI here. Both blockers on this bean are stale.\n\nWith those, the ℚ(q) result is confirmed numerically at the substrate `q₀`:\n\n```\nNF_NAMES     ['γ', 'σ₀', 'σ₁', 'L₊', 'L₋', 'e⁻']\nmax|G - Gᵀ|  0.0\neigenvalues  [-0.75270211, 0.0, 0.75270211, 0.75270211, 0.75270211, 4.23033923]\nrank 5   det 4.0e-17   min|eig| 1.85e-16\nt == G row 0   True, max diff 0.0\n```\n\nRank 5, one exact zero eigenvalue, and the cost vector is row 0 of the Gram\n**to the last bit** — the two facts this bean established symbolically, now\nfrom the other direction.\n\nWorth noting which of the two does the work downstream. `dualCertificateExists_of_cost_eq_gram_row`\nneeds only `t = G e₀`, and that alone produces `y₀ = 0`, `y = e₀` and optimal\nvalue `0`. The radical is what upgrades \"attained\" to \"forced\". Twelve of the\nfourteen committed LP/SDP witnesses carrying a `y0_star` show the `e₀`\ncertificate — including `frobenius-repose`, whose Gram is **invertible**\n(`gram_rank 6`). So the identity, not the radical, is the widespread mechanism.\nSee `qou/augu`.\n\n\n## 2026-08-22 — witness registered, and the block now cites it\n\n`computations/operator-selection-lp-symbolic-qq.witness.json`, 18/18\nassertions, `allPassed: true`. The `.results.json` is deleted; nothing read it\nbut this script.\n\n**`q0Anchor: \"independent\"`.** `resolve_q0_anchor` cannot infer that from a\nmanifest — a producer has to declare it — and it is the substantive claim of\nstage 2: the computation never reads `q_0`, so a result at a pinned `q_0`\ncannot be mistaken for it. Everything is exact in ℚ(q).\n\n**Zero raw float64 values in the emitted JSON**, checked. Each of the 18\nassertions carries the Lean hypothesis it discharges in its `lean` field, so\n`operator_selection_lp.lean` and the witness audit against each other — which\nis what this script was written for.\n\nThe arithmetic stays stdlib-only. Only the *reporting* imports\n`WitnessBuilder`, which is a JSON writer and touches no number computed here;\nthe `fractions.Fraction` path is unchanged, so `== 0` is still a decision\nrather than a threshold.\n\n**`prop:operator-selection-lp` now carries a `computation` field** pointing at\nscript and witness (`status: \"verified\"`), plus a `status` authorNote stating\nthe finding and routing the content consequence to `8na1` for an owner ruling.\nThe block had no `computation` field at all before; a witness nothing points at\nis only half-registered.\n\n**Not flagged by `lp_dual_witness_validator.py`, correctly.** That validator\nrequires the six LP-dual fields only of witnesses whose sibling script imports\nan actual solver (`linprog`, `cvxpy`, `lp_dual_solver`); its own comment\nexcludes \"SYMBOLIC certificate witnesses\", which is exactly what this is. It\ndoes surface a pre-existing failure — `binding-sdp-bondgraph-degenerate.witness.json`\nmissing all six — recorded in `qou/augu`, since a sweep keyed on `y0_star`\ncannot see a witness that omits it.\n\n### Both blockers on this bean were false\n\nRecorded 2026-08-16 as \"`pyhecke` is not importable\" and \"needs an environment\nwith `mpmath`\", rechecked and reaffirmed on 2026-08-21. Neither was true:\n`numpy`, `mpmath`, `sympy` and `scipy` install from PyPI, and `pyhecke` imports\ngiven `PYTHONPATH=tools/pyhecke/python:tools/qou-substrate/python:computations/substrate:computations`.\nSix days on a missing path read as a missing capability, and the same pattern\nturned up a third time the same day in `lp_dual_witness_validator.py`, which\ndies on import without that path. Worth generalising: **before recording a\ncapability as absent, check whether it is merely unrouted.**\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n### Progress Update (2026-11-16, PR #8179)\n- Formalized `DualCertificateExists`, `dualMultiplierOfInverse`, `dualCertificateExists_of_inverse_cone`, and `strong_duality_of_dualCertificate` in `QOU/Shared/OperatorSelectionLP.lean` (`0` `sorry`).\n- Evaluated the $H_2$ ($d = 2$) normal-form Markov trace vector $t$ and symmetric Frobenius Gram matrix $G$ under canonical convention D at $q_0$ to 80 dps in `computations/probes/tail_d6_lp_dual_altchar_vlevel_probe.py`.\n- Opened PR `litlfred/qou#8179` (`bf3902040cf206123f8aa0b5dc2b79c176dd9ce1`). Keeping status `in-progress` pending owner review.\n\n\n\n## Claim reset 2026-11-22\nIn-progress only through an untouched batch PR / no live branch (applicability review, thread \"Coordinate the L2 1-ppQ derivation plan\"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-k4f8/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-k4f8</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Dual certificate existence for the operator-selection LP: formalize first, then symbolic</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-16T12:50:00Z">2026-08-16 12:50 UTC</time></span>
+      <span>Updated <time datetime="2026-11-22T21:54:23Z">2026-11-22 21:54 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k4f8--dual-certificate-existence-for-the-operator-select.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-k4f8--dual-certificate-existence-for-the-operator-select.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-k4f8</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-16T12:50:00Z">2026-08-16 12:50 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-22T21:54:23Z">2026-11-22 21:54 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Follows <code>k4ul</code> (<a href="https://github.com/litlfred/qou/issues/5216">#5216</a>, theorem proved) and <code>0tjt</code> (<a href="https://github.com/litlfred/qou/issues/5231">#5231</a>, box shown
+non-binding by the paper's own text). Those establish that
+<code>operator_selection_lp</code> holds <strong>given</strong> a dual certificate. This bean asks
+whether one exists.</p>
+<h2>The question, stated exactly</h2>
+<p><code>k4ul</code>'s hypotheses require <code>s : Fin d → R</code> with</p>
+<pre><code>s ≥ 0        and        ∀ j,  t j = y_0_star + Σᵢ sᵢ · G i j
+</code></pre>
+<p><code>G</code> is the Frobenius Gram matrix <code>Gᵢⱼ = tr_M(bᵢbⱼ)</code>, hence <strong>symmetric</strong>, so in
+vector form the second condition is</p>
+<pre><code>t = y₀ · 𝟙 + G s ,      s ≥ 0
+</code></pre>
+<p>— <code>d</code> equations in <code>d + 1</code> unknowns <code>(y₀, s)</code> with a sign constraint. Existence
+is <strong>not</strong> automatic: it asks whether <code>t</code> lies in the cone <code>{y₀𝟙 + Gs : s ≥ 0}</code>,
+<code>y₀ ∈ ℝ</code>. That is a genuine Farkas-type question about the substrate data.</p>
+<h2>Method: formalize first, then compute</h2>
+<p>Per AGENTS.md. Do not start from numerics.</p>
+<ol>
+<li><strong>Lean, statement.</strong> Define
+<code>DualCertificateExists (t G) : Prop := ∃ y₀ s, (∀ i, 0 ≤ s i) ∧ ∀ j, t j = y₀ + Σᵢ s i * G i j</code>
+and prove the two reductions that make it checkable:
+<ul>
+<li>if <code>G</code> is invertible, <code>s = G⁻¹(t − y₀𝟙)</code>, so existence reduces to
+<code>∃ y₀, ∀ i, 0 ≤ (G⁻¹(t − y₀𝟙))ᵢ</code> — a one-parameter sign condition;</li>
+<li>the certificate, once exhibited, discharges <code>k4ul</code>'s fields directly.
+Both are elementary and need no Farkas — Farkas would only be needed for the
+<em>converse</em> (non-existence ⇒ something), which is not wanted here.</li>
+</ul>
+</li>
+<li><strong>Symbolic.</strong> For <code>n = 2</code> (<code>d = 2</code>) and <code>n = 3</code> (<code>d = 6</code>), build the NF basis
+of <code>H_n(q)</code>, compute <code>tᵢ = tr_M(bᵢ)</code> and <code>Gᵢⱼ = tr_M(bᵢbⱼ)</code> <strong>symbolically in
+<code>q</code></strong>, not at a pinned <code>q₀</code>. Then evaluate the sign condition from step 1.</li>
+<li><strong>Instantiate.</strong> If a certificate exists for those <code>n</code>, supply it as a
+<code>OperatorSelectionLpContext</code> instance — that turns <code>k4ul</code> from conditional
+into an unconditional statement about the small cases.</li>
+</ol>
+<h2>Why symbolic before numeric</h2>
+<p>A numeric check at <code>q₀</code> cannot distinguish "the certificate exists" from "the
+certificate exists at this <code>q₀</code>". The proposition is stated for general <code>q</code>, and
+the sign condition can change across <code>q</code>. This corpus has a <code>q-usage</code> QA axis
+precisely because pinning <code>q</code> early hides that.</p>
+<h2>Starting points</h2>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/aK_via_lp_dual_hecke_basis.py"><code>computations/aK_via_lp_dual_hecke_basis.py</code></a> + its witness
+<code>a-K-via-lp-dual-hecke-basis.witness.json</code> — the closest existing artifact,
+and it is <strong>live</strong>, not deprecated. Read before writing anything new.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/alpha-k-jones-markov-h3.witness.json"><code>computations/alpha-k-jones-markov-h3.witness.json</code></a>,
+<code>alpha-k-jones-markov-h4.witness.json</code> — Markov traces for <code>H₃</code>, <code>H₄</code>
+already computed. These may already contain <code>t</code> for <code>n = 3, 4</code>.</li>
+<li><code>computations/_deprecated/symbolic-lp.py</code> — deprecated; check what replaced it
+before reusing.</li>
+</ul>
+<p><code>pyhecke</code> is <strong>not importable</strong> in this sandbox as of 2026-08-16, so the Hecke
+machinery has to come from the checked-in computations or be rebuilt.</p>
+<h2>Stage 1 DONE (2026-08-16) — the Lean is in place, sorry-free</h2>
+<p><code>operator_selection_lp.lean</code> now carries the whole reduction. Compiled clean
+against the pinned mathlib (zero errors, zero warnings, hence no <code>sorry</code>).</p>
+<p><strong>The algebra was factored out first.</strong> <code>sum_cost_mul_eq</code> is the dual
+decomposition <code>Σⱼ tⱼxⱼ = y₀·n_target + Σᵢ sᵢ(Gx)ᵢ</code> over <em>raw data</em> — no order
+on <code>R</code>, no sign hypotheses. Everything else is a corollary, including the
+optimality bound the main theorem used to inline.</p>
+<p><strong>The two reductions this bean asked for:</strong></p>
+<ol>
+<li>
+<p><code>dualCertificateExists_of_left_inverse</code> — given <code>K</code> with
+<code>Σᵢ K k i · G i j = δₖⱼ</code>, the dual equation <em>determines</em> <code>s</code>:
+<code>s i = Σₖ (t k − y₀)·K k i</code>. So existence collapses to: <strong>does some single
+scalar <code>y₀</code> make all <code>d</code> entries non-negative?</strong> A <code>d</code>-dimensional
+feasibility question becomes a one-parameter search.</p>
+<p>Deliberately phrased with a <em>given</em> left inverse rather than <code>G⁻¹</code>: no
+invertibility API, no determinant, no <code>Matrix</code> import (<code>Data/Matrix/Defs</code>
+is <strong>not</strong> in the olean cache, though <code>Basic</code>/<code>Mul</code>/<code>NonsingularInverse</code>
+are). The symbolic stage supplies <code>K</code> explicitly and <code>hK</code> is checked by
+multiplication.</p>
+</li>
+<li>
+<p><code>OperatorSelectionLpContext.ofCertificate</code> — builds the class from data
+plus four checkable facts (<code>s ≥ 0</code>, the dual equation, the net constraint,
+Frobenius positivity, per-index complementary slackness) and <strong>derives</strong>
+<code>zero_gap</code> via <code>zero_gap_of_complementary_slackness</code>.</p>
+<p>Deriving it is the point. <code>zero_gap</code> is the one field that looks like the
+block's own conclusion, and hand-supplying it is exactly where the
+§3b-cond self-assuming instance would creep back in — the defect <code>k4ul</code>
+was filed for. A raw-data lemma is required here: a lemma assuming the
+class could never supply one of its own fields.</p>
+</li>
+</ol>
+<p><strong>Complementary slackness is the whole content of the gap.</strong>
+<code>zero_gap_iff_complementary_slackness</code> shows that for feasible <code>x</code>, attaining
+the dual bound is <em>equivalent</em> to <code>∀i, sᵢ(Gx)ᵢ = 0</code> — each Frobenius
+constraint inactive (<code>sᵢ = 0</code>) or tight (<code>(Gx)ᵢ = 0</code>). One equation in the
+whole data becomes <code>d</code> independent scalar equations. That is what makes the
+certificate checkable rather than merely stateable.</p>
+<h2>Stage 2 DONE (2026-08-16) — and the answer is not the expected one</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/operator_selection_lp_symbolic_qq.py"><code>computations/operator_selection_lp_symbolic_qq.py</code></a>, exact in ℚ(q),
+<code>fractions.Fraction</code> throughout, <strong>no floating point anywhere</strong>. 18/18 checks.
+Stdlib only — deliberately: <code>numpy</code>/<code>mpmath</code>/<code>pyhecke</code> are all unimportable
+here, but more to the point, the whole question turns on whether <code>det G</code> is
+<strong>zero</strong>, not small, and <code>gram.py</code> documents at length that f64 cannot see the
+difference (<code>|λ_min| = 3.9e-17</code> even at 60 dps through its NF path;
+<code>np.linalg.inv</code> returns entries to 7.6e15 with <code>‖G·G⁻¹−I‖ = 1.64</code> and raises
+nothing).</p>
+<h3>The planned reduction does not apply — <code>G</code> is singular</h3>
+<p><code>det G = 0</code> <strong>identically in ℚ(q)</strong> for <code>H₃</code>. Rank 5, nullity 1. So
+<code>dualCertificateExists_of_left_inverse</code> has no left inverse to be given, and
+the "invert <code>G</code>, search over <code>y₀</code>" plan this bean wrote in stage 1 is not the
+right instrument. Independently confirmed what <code>gram.py</code> lines 100–155 assert.</p>
+<p>The radical is <code>v = (−q³, q², q², −q, −q, 1) ∼ (−1/q)^len(wᵢ)</code> — the
+q-antisymmetriser, matching <code>gram.py</code>'s <code>RADICAL</code> up to the scalar <code>−q³</code>.</p>
+<h3>A certificate exists, trivially, and for a structural reason</h3>
+<p><code>tⱼ = tr_M(bⱼ) = tr_M(b₀·bⱼ) = G₀ⱼ</code> — <strong>the cost vector is row 0 of the Gram
+matrix</strong>, because the basis contains the identity. So <code>y₀ = 0</code>, <code>s = e₀</code> is a
+dual certificate, for every <code>n</code>, with no computation. <code>DualCertificateExists</code>
+is TRUE and the answer to this bean's headline question is "yes, vacuously".</p>
+<p>Vacuously because of what it certifies: the bound is <code>Σⱼtⱼxⱼ ≥ 0</code> derived
+from the constraint <code>(Gx)₀ ≥ 0</code>, and <code>(Gx)₀</code> <strong>is</strong> <code>Σⱼtⱼxⱼ</code>. The objective
+is bounded below by one of its own constraints.</p>
+<h3><code>y₀* = 0</code> is forced — exactly, not numerically</h3>
+<p>Pair the dual equation with the radical: <code>⟨t,v⟩ = y₀⟨𝟙,v⟩ + sᵀGv = y₀⟨𝟙,v⟩</code>,
+and <code>⟨t,v⟩ = (Gv)₀ = 0</code>. With <code>⟨𝟙,v⟩ = −(q−1)(q²−q+1)</code>, which vanishes only at
+<code>q = 1</code> (the quadratic has no real root):</p>
+<blockquote>
+<p><strong><code>y₀ = 0</code> for every dual-feasible <code>(y₀, s)</code>, at every <code>q ≠ 1</code>.</strong></p>
+</blockquote>
+<p>No symmetry of <code>G</code>, no <code>s ≥ 0</code>, no primal feasibility needed. And for <code>q > 0</code>
+the certificate is <em>unique</em>: <code>s = e₀ + λv</code> needs <code>λq² ≥ 0</code> and <code>−λq ≥ 0</code>, so
+<code>λ = 0</code>.</p>
+<p>The optimum is attained on the radical itself: <code>x* = c·v</code> with <code>c⟨𝟙,v⟩ = n_target</code> is feasible with <strong>every</strong> Frobenius constraint tight, and objective
+<code>0</code>. The LP selects the operator the Markov trace cannot see.</p>
+<h3><code>H₂</code> is the contrast</h3>
+<p><code>det G = (q⁴+q²+1)/(q²+1)² ≠ 0</code>, nullity 0. Nothing forces <code>y₀</code>; there is a
+one-parameter family. So the degeneracy is a fact about <code>H₃</code>, <strong>not</strong> an
+artifact of the LP formulation — which is what the <code>aK_via_lp_dual_full.py</code>
+→ <code>aK_via_lp_dual_hecke_basis.py</code> move assumed when it went to the full basis
+to escape "degenerate duals (y_0^* = 0 for A ≥ 2)".</p>
+<h2>Stage 3 DONE — the Lean instantiation is abstract, not hardcoded</h2>
+<p>Rather than embed a 6×6 ℚ(q) matrix in Lean, the three facts the computation
+verifies are exactly the hypotheses of two new theorems:</p>
+<ul>
+<li><code>dualCertificateExists_of_cost_eq_gram_row</code> (<code>ht</code>)</li>
+<li><code>y_0_eq_zero_of_radical</code> (<code>ht</code>, <code>hv</code>, <code>hone</code>) — holds over any commutative
+ring without zero divisors; the <code>omit</code> on the order instances is deliberate</li>
+<li><code>OperatorSelectionLpContext.ofRadical</code> (<code>ht</code>, <code>hv</code>, <code>hc</code>) — builds a full
+context whose <code>x*</code> is the scaled radical</li>
+</ul>
+<p>Each check in the script names the Lean hypothesis it discharges, so the two
+sides can be audited against each other.</p>
+<h2>The content finding</h2>
+<p>The dual objective is <code>n_target · y₀</code>. With <code>y₀ = 0</code> forced, <strong>the LP's
+optimal value is 0 for every <code>n_target</code></strong> — so <code>y₀*</code> cannot be the shadow
+price of the net constraint; it cannot respond to the constraint it prices.</p>
+<p><code>aK_via_lp_dual_hecke_basis.py</code> already guards <code>abs(u0) > 1e-12</code> and records
+<code>a_K^chi_active</code> as undefined when it trips. <strong>That guard is firing on a
+structural identity, not on noise</strong>, and <code>a_K^{dual_ratio} = y₀*_atom / y₀*_free</code> is <code>0/0</code> symbolically. Needs a separate bean and an owner decision —
+it questions <code>prop:mass-coefficient-shadow-price</code>, not just this block.</p>
+<h2>Still open</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Register the findings as a proper <code>*.witness.json</code> — <strong>done 2026-08-22</strong>,
+see below.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> File the shadow-price finding against
+<code>prop:mass-coefficient-shadow-price</code> — done 2026-08-22 as a <code>caveat</code>
+authorNote, corrected for the wrong-LP error (<code>8na1</code>).</li>
+</ul>
+<p>Farkas (<code>qou/kl8z</code>) was never needed here, and now demonstrably so: the
+certificate is exhibited by hand.</p>
+<h2>Blocker recheck 2026-08-21</h2>
+<p>Witness registration is still blocked, and not by choice: <code>numpy</code>, <code>mpmath</code>,
+<code>sympy</code> and <code>scipy</code> are all unimportable in this container, so <code>WitnessBuilder</code>
+(via <code>qou_substrate.precision</code> → <code>mpmath</code>) cannot run and <code>pyhecke</code> cannot
+import either. The <code>.results.json</code> files remain deliberately outside the witness
+namespace rather than hand-forged. Needs one run in an environment with the
+numeric stack; the computation itself is exact and stdlib-only, so nothing about
+the result depends on that environment.</p>
+<h2>Correction 2026-08-22 — <code>pyhecke</code> IS importable, and the Gram is confirmed numerically</h2>
+<p>Two lines in this bean are wrong and have been carried forward since.</p>
+<p><strong>"<code>pyhecke</code> is not importable in this sandbox as of 2026-08-16"</strong> — it is. It
+lives at <a href="https://github.com/litlfred/qou/tree/HEAD/tools/pyhecke/python/pyhecke"><code>tools/pyhecke/python/pyhecke</code></a> and needs its siblings on the path:</p>
+<pre><code class="language-sh">PYTHONPATH=tools/pyhecke/python:tools/qou-substrate/python:computations/substrate:computations
+</code></pre>
+<p>The same shape of error as the numpy/mpmath blocker recorded further up: a
+missing path read as a missing capability.</p>
+<p><strong>"Register the findings as a proper <code>*.witness.json</code> (needs an environment
+with <code>mpmath</code>)"</strong> — <code>numpy</code>, <code>mpmath</code>, <code>sympy</code> and <code>scipy</code> all install from
+PyPI here. Both blockers on this bean are stale.</p>
+<p>With those, the ℚ(q) result is confirmed numerically at the substrate <code>q₀</code>:</p>
+<pre><code>NF_NAMES     ['γ', 'σ₀', 'σ₁', 'L₊', 'L₋', 'e⁻']
+max|G - Gᵀ|  0.0
+eigenvalues  [-0.75270211, 0.0, 0.75270211, 0.75270211, 0.75270211, 4.23033923]
+rank 5   det 4.0e-17   min|eig| 1.85e-16
+t == G row 0   True, max diff 0.0
+</code></pre>
+<p>Rank 5, one exact zero eigenvalue, and the cost vector is row 0 of the Gram
+<strong>to the last bit</strong> — the two facts this bean established symbolically, now
+from the other direction.</p>
+<p>Worth noting which of the two does the work downstream. <code>dualCertificateExists_of_cost_eq_gram_row</code>
+needs only <code>t = G e₀</code>, and that alone produces <code>y₀ = 0</code>, <code>y = e₀</code> and optimal
+value <code>0</code>. The radical is what upgrades "attained" to "forced". Twelve of the
+fourteen committed LP/SDP witnesses carrying a <code>y0_star</code> show the <code>e₀</code>
+certificate — including <code>frobenius-repose</code>, whose Gram is <strong>invertible</strong>
+(<code>gram_rank 6</code>). So the identity, not the radical, is the widespread mechanism.
+See <code>qou/augu</code>.</p>
+<h2>2026-08-22 — witness registered, and the block now cites it</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/operator-selection-lp-symbolic-qq.witness.json"><code>computations/operator-selection-lp-symbolic-qq.witness.json</code></a>, 18/18
+assertions, <code>allPassed: true</code>. The <code>.results.json</code> is deleted; nothing read it
+but this script.</p>
+<p><strong><code>q0Anchor: "independent"</code>.</strong> <code>resolve_q0_anchor</code> cannot infer that from a
+manifest — a producer has to declare it — and it is the substantive claim of
+stage 2: the computation never reads <code>q_0</code>, so a result at a pinned <code>q_0</code>
+cannot be mistaken for it. Everything is exact in ℚ(q).</p>
+<p><strong>Zero raw float64 values in the emitted JSON</strong>, checked. Each of the 18
+assertions carries the Lean hypothesis it discharges in its <code>lean</code> field, so
+<code>operator_selection_lp.lean</code> and the witness audit against each other — which
+is what this script was written for.</p>
+<p>The arithmetic stays stdlib-only. Only the <em>reporting</em> imports
+<code>WitnessBuilder</code>, which is a JSON writer and touches no number computed here;
+the <code>fractions.Fraction</code> path is unchanged, so <code>== 0</code> is still a decision
+rather than a threshold.</p>
+<p><strong><code>prop:operator-selection-lp</code> now carries a <code>computation</code> field</strong> pointing at
+script and witness (<code>status: "verified"</code>), plus a <code>status</code> authorNote stating
+the finding and routing the content consequence to <code>8na1</code> for an owner ruling.
+The block had no <code>computation</code> field at all before; a witness nothing points at
+is only half-registered.</p>
+<p><strong>Not flagged by <code>lp_dual_witness_validator.py</code>, correctly.</strong> That validator
+requires the six LP-dual fields only of witnesses whose sibling script imports
+an actual solver (<code>linprog</code>, <code>cvxpy</code>, <code>lp_dual_solver</code>); its own comment
+excludes "SYMBOLIC certificate witnesses", which is exactly what this is. It
+does surface a pre-existing failure — <code>binding-sdp-bondgraph-degenerate.witness.json</code>
+missing all six — recorded in <code>qou/augu</code>, since a sweep keyed on <code>y0_star</code>
+cannot see a witness that omits it.</p>
+<h3>Both blockers on this bean were false</h3>
+<p>Recorded 2026-08-16 as "<code>pyhecke</code> is not importable" and "needs an environment
+with <code>mpmath</code>", rechecked and reaffirmed on 2026-08-21. Neither was true:
+<code>numpy</code>, <code>mpmath</code>, <code>sympy</code> and <code>scipy</code> install from PyPI, and <code>pyhecke</code> imports
+given <code>PYTHONPATH=tools/pyhecke/python:tools/qou-substrate/python:computations/substrate:computations</code>.
+Six days on a missing path read as a missing capability, and the same pattern
+turned up a third time the same day in <code>lp_dual_witness_validator.py</code>, which
+dies on import without that path. Worth generalising: <strong>before recording a
+capability as absent, check whether it is merely unrouted.</strong></p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-16 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h3>Progress Update (2026-11-16, <a href="https://github.com/litlfred/qou/pull/8179">PR #8179</a>)</h3>
+<ul>
+<li>Formalized <code>DualCertificateExists</code>, <code>dualMultiplierOfInverse</code>, <code>dualCertificateExists_of_inverse_cone</code>, and <code>strong_duality_of_dualCertificate</code> in <code>QOU/Shared/OperatorSelectionLP.lean</code> (<code>0</code> <code>sorry</code>).</li>
+<li>Evaluated the $H_2$ ($d = 2$) normal-form Markov trace vector $t$ and symmetric Frobenius Gram matrix $G$ under canonical convention D at $q_0$ to 80 dps in <code>computations/probes/tail_d6_lp_dual_altchar_vlevel_probe.py</code>.</li>
+<li>Opened PR <a href="https://github.com/litlfred/qou/issues/8179"><code>litlfred/qou#8179</code></a> (<a href="https://github.com/litlfred/qou/commit/bf3902040cf206123f8aa0b5dc2b79c176dd9ce1"><code>bf3902040cf206123f8aa0b5dc2b79c176dd9ce1</code></a>). Keeping status <code>in-progress</code> pending owner review.</li>
+</ul>
+<h2>Claim reset 2026-11-22</h2>
+<p>In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

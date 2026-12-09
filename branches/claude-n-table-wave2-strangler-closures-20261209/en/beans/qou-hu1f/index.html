@@ -1,0 +1,2415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The full-tower ruling has not been applied to the mass/binding surface, where H_3 is the whole object (qou-hu1f)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hu1f",
+  "dcterms:title": "The full-tower ruling has not been applied to the mass/binding surface, where H_3 is the whole object",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T20:54:56Z",
+  "dcterms:modified": "2026-11-28T15:48:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hu1f--the-full-tower-ruling-has-not-been-applied-to-the.md"
+  },
+  "dcterms:description": "Audit: [`2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md`](../docs/audits/2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md)\n\n## The gap\n\nThe owner ruled on 2026-09-03 that derivations must be carried on the **full\ntower** (both senses: all `n`, all orders in `q`).\n[`2026-09-03-sm-26-term-status.md` §10] applies that ruling to the\n**standard-model** surface only. It says nothing about mass, binding, or the\nnuclear chain -- and that is the surface where bean `qou-tower` has already\nmeasured that **there is no tower**.\n\nWorse, the collapse finding has no durable home: `build_atom_nf_mp` appears in\n**zero** files under `docs/` or `content/`. One bean, five probes.\n\n## Re-measured here (a bean is not a primary source)\n\nDirect against `compound_shift_nf.build_atom_nf_mp`:\n\n| nucleus | nominal strands `n = 3A` | NF components |\n|---|---|---|\n| hydrogen A=1 | 3 | **6** |\n| 4He A=4 | 12 | **6** |\n| **16O A=16** | **48** | **6** |\n\n16O is a case `qou-tower` never tested and is the sharpest instance.\n\n## Scope correction to qou-tower, which does NOT rescue the tower\n\n`qou-tower` says \"the production chain\". Measured, `build_atom_nf_mp` has seven\nconsumers: five probes plus `all_nuclides_sdp_admissibility_mp.py` and\n`qbeta_level_k_binding_operator_probe`. It is **not** the canonical mass path.\n\nBut `binding_canonical.py` is H_3 too, by a **different mechanism** -- it calls\nits own path `tower_binding_full (H_3 tower)` (:37), builds from \"the H_3\nbuilding blocks tr_M^3(p), tr_M^3(n)\" (:324), and bridges at H_3 (:341). So:\n\n- **NF route** -- the tower is built and destroyed (reduced to 6 per crossing);\n- **canonical route** -- the tower is never built (per-nucleon H_3 traces are\n  composed).\n\nDo not conflate them; `qou-tower`'s argument covers only the first.\n\n## The measurable next step, which nobody has run\n\n`qou-tower`'s full-tower walk measured **distributional** quantities (top-block\nshare, participation ratio, argmax partition) against magic numbers. It never\ncompared **a binding energy**. So the obvious question is open:\n\n> Does the A <= 4 full-tower walk reproduce the canonical H_3 binding numbers?\n\nIf yes, H_3 is a faithful order-zero rendering and the ruling is satisfied in\nsubstance. If no, the two routes disagree and that gap is the finding. Either\nanswer is worth having, and A <= 4 is reachable (A=5 needs `max_d^2` = 686 GB).\n\n\n---\n\n## 🛑 CORRECTION (same day) — I was wrong about the canonical route, and it was the important half\n\nThe entry above says `binding_canonical` is H_3 too and that on the canonical\nroute \"the tower is never built\". **False.** Its DEFAULT path\n(`use_transfer=True`) is the fine-Bratteli transfer matrix and sums the Frobenius\npairing over EVERY partition of `3A`. Measured, not read:\n\n| nucleus | `n = 3A` | `n_partitions` | `p(3A)` |\n|---|---|---|---|\n| 2H  | 6  | **11** | 11 |\n| 3He | 9  | **30** | 30 |\n| 4He | 12 | **77** | 77 |\n\nExact at every level. **The canonical binding path is full-tower in `n`** and\nalready satisfies that half of the 2026-09-03 ruling.\n\n**The trap, because it is reusable.** I cited `binding_canonical.py:37`, `:324`\n(\"the H_3 building blocks tr_M^3(p), tr_M^3(n)\") and `:341` (Wenzl bridge at\nH_3). Those lines exist — but **:324 and :341 are inside the\n`use_closed_form=True` branch**, a non-default alternative kept for one caller\nfamily. Three grep hits naming H_3, and I inferred the default from them without\nchecking which branch they sat in. **A grep hit inside a branch that does not run\nis not evidence about the path that does.**\n\n### What survives, and it is sharper than what I claimed\n\n- `build_atom_nf_mp` really does collapse to 6 components at every A — measured\n  here at hydrogen, 4He and **16O** (nominal `H_48` carried as six numbers).\n- The 2026-09-03 ruling has still been applied to **neither** route in any doc.\n- But the two routes are **different objects**: canonical = full tower in `n`;\n  NF = no tower at all. So the live question is not \"does the mass surface\n  honour the ruling\" — it is **do the two routes agree**, and any probe that\n  reasons from `build_atom_nf_mp` to a claim about *the framework's* binding is\n  reasoning about the wrong object.\n\n\n## The agreement test: RAN, and it is NOT yet interpretable — the two routes trace DIFFERENT WORDS\n\nCompared the NF route's Markov trace (`Σ_i nf[i]·TR_M[i]`, with\n`TR_M = [1, z, z, z², z², h·z²+z]` from `compound_shift_nf.tr_m_weights_mp`)\nagainst the canonical `tr_M_atom` (`Σ_{λ⊢3A} y_λ χ^λ`, all `p(3A)` partitions).\nmpmath end to end at 50 dps, proton pin both sides:\n\n| nucleus | A | NF trace (6-dim) | canonical tr_M_atom | rel diff |\n|---|---|---|---|---|\n| 1H  | 1 | 1.14633769063500507 | 1.14575969245730087 | **5.0e-4** |\n| 2H  | 2 | 0.404361815683575801 | 0.575172243917771871 | 0.297 |\n| 3He | 3 | 0.687073324770033545 | 0.40376703685142817 | 0.702 |\n| 3H  | 3 | 0.853070865421924793 | 0.229310102104556507 | 2.72 |\n| 4He | 4 | 1.58467953221993593 | 0.160974145442407382 | **8.84** |\n\n**🛑 Do NOT read this as \"the H_3 reduction is unfaithful\".** Checked before\nbelieving it, and the comparison is not apples-to-apples: `tr_m_atom_zn`'s\ndocstring says **\"Canonical color-weighted p-n convention\"**, and\n`compound_shift_nf.py` contains **zero** references to `m_pp` / `m_pn` / `m_nn`\nor colour at all. The two routes therefore build different words, and colour\nweighting enters exactly on the **interfaces**, which exist only for `A >= 2`\nand grow as `O(A²)` — which is also the shape of the divergence. So the growth\nwith A is consistent with the convention difference alone and is not evidence\nabout the tower.\n\nThis is the same trap `qou-82mc` records against itself (\"I nearly compared the\ncorpus mu3/mu4 signs against Ursell b3/b4 as if they were the same family\").\n\n### The one convention-independent number, and it is the interesting one\n\n**At A=1 there are no interfaces**, so colour weighting cannot apply and both\nsides trace the same 3-strand word in the same algebra — `n = 3`, so `H_{3A}` IS\n`H_3` and the \"collapse\" is not a collapse. They should agree to the arithmetic,\n~1e-50. They differ by **5.0e-4**, about 46 orders above the floor.\n\nThat residual is small, real, and unexplained. It is the cheap, well-posed\nquestion this comparison actually produced, and it is worth more than the big\nnumbers beside it.\n\n### What the test needs before it can answer the original question\n\nRun the NF route with the canonical colour convention (or the canonical with\ncolour off, `m_pp=m_pn=m_nn` neutralised in whatever sense makes the words\nidentical), so that the only difference left is the H_3 reduction. Until then\nthe A>=2 rows measure the convention, not the tower.\n\n\n## The A=1 residual is STRUCTURAL — not the q pin, and it sits on a documented corpus invariant\n\nForced both routes onto the identical `q = q_at(55)` (proton,\n`1.109978582751380807591669`):\n\n    NF trace                    1.1463376906350050736\n    canonical (default q)       1.1457596924573008697   rel 5.045e-4\n    canonical (forced same q)   1.1457596924573008697   rel 5.045e-4\n    canonical default vs forced-q                       rel 1.33e-49\n\n**The pin is not the cause** — forcing it moves the canonical value by 1.33e-49,\ni.e. nothing, and the gap is unchanged to every printed digit. At A=1 there are\nno interfaces (so colour cannot apply), `n = 3` (so `H_{3A}` IS `H_3` and there\nis no collapse), and `q` is identical. Same word, same algebra, same anchor,\n**5.045e-4 apart**.\n\n### It is the corpus's own bug-detector, currently failing\n\n[`2026-05-19-trm5-markov-bug.md`](../docs/audits/2026-05-19-trm5-markov-bug.md)\nfound a bug by running EXACTLY this comparison: *\"the y_λ values ... did NOT\nsatisfy `tr_M(b_i) = Σ_λ y_λ·χ_λ(b_i)` for the NF basis element\n`e_- = σ_0·σ_1·σ_0`. Least-squares residual ~0.12 instead of 0.\"* The fix was\n`TR_M[5]`: `z³` -> `h·z² + z`.\n\nSo this identity is a **known, load-bearing consistency invariant** between the\nNF Markov trace and the Frobenius pairing, and it was worth a bug fix once.\n\n**`TR_M[5]` is NOT the current culprit — checked.** That audit's arithmetic is\nconvention-C (`z = 0.4993`, giving 0.5514). Re-derived in convention D:\n`h·z² + z = 0.20907·0.375387 + 0.612688 = 0.691173`, and `tr_m_weights_mp`\nreturns `0.69116648`. The weight is internally consistent with its own\nderivation, in the live convention.\n\n### The decisive next test, named precisely\n\nRun that audit's own **per-basis-element** check under convention D: for each of\nthe six NF basis elements `b_i`, compare `TR_M[i]` against `Σ_λ y_λ χ_λ(b_i)`.\nWhichever element carries the 5.045e-4 localises it to the `TR_M` weights, the\n`y_λ`, or the reduced-block `χ`. A whole-word residual cannot separate those\nthree; a per-element one can.\n\nScope, stated: this says the invariant fails at 5.045e-4 on the A=1 atom word.\nIt does NOT say which side is wrong, and it is not yet a defect report against\neither.\n\n\n## LOCALISED: the invariant HOLDS; the two routes build the same letters in a DIFFERENT ORDER\n\n### Step 1 — the per-element check clears all the trace machinery\n\n`tr_M(b_i)` vs `Σ_λ y_λ χ_λ(b_i)` on all six NF basis elements at `n = 3`:\n\n| `b_i` | `TR_M[i]` | `Σ_λ y_λ χ_λ` | abs diff |\n|---|---|---|---|\n| `1` | 1.0 | 1.0 | 1.07e-50 |\n| `σ₀` | 0.6126880371464653 | 0.6126880371464653 | 8.11e-17 |\n| `σ₁` | 0.6126880371464653 | 0.6126880371464654 | 1.11e-16 |\n| `σ₀σ₁` | 0.3753866308623884 | 0.3753866308623887 | 2.89e-16 |\n| `σ₁σ₀` | 0.3753866308623884 | 0.3753866308623887 | 2.89e-16 |\n| `σ₀σ₁σ₀` | 0.6911664783584445 | 0.6911664783584451 | 5.39e-16 |\n\n**The invariant holds to the float64 floor on every element.** So the 5.045e-4 is\nNOT in `TR_M`, NOT in `y_λ`, NOT in `χ`. (Characters computed in float64 via\n`chi_lambda_braid_word`; adequate to LOCALISE a signal 12 orders above that\nfloor, and not offered as a precision claim.)\n\nIncidental: `y_λ(1,1,1) = 0.0` exactly at `n = 3` — the fully antisymmetric\nchannel carries zero Jones-Markov weight. Noted, not chased.\n\n### Step 2 — by elimination it is the WORD, and it is\n\n`atom_braid_word_3A(1, 0)` (canonical) against the proton branch of\n`build_atom_nf_mp` (NF), as `(d-tag, generator)`:\n\n    canonical gen sequence:  [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]\n    NF        gen sequence:  [0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0]\n\n    canonical multiset: {('-h',1):3, ('-h/2',0):1, ('-h/2',1):1, ('0',0):6}\n    NF        multiset: {('-h',1):3, ('-h/2',0):1, ('-h/2',1):1, ('0',0):6}\n\n    MULTISETS EQUAL : True\n    SEQUENCES EQUAL : False\n\n**Same eleven letters, different order.** The canonical word applies all seven\ngenerator-0 letters and then all four generator-1 letters; the NF word\ninterleaves them (three `σ₀ σ₁⁻¹` pairs, then uu / ud / ud / gluon / gluon).\n`H_3` is non-commutative, so these are different elements and the Markov trace\nhas no reason to agree — which accounts for the 5.045e-4 with **no defect\nanywhere in the trace machinery**.\n\n### Scope, and a stated limitation\n\n- This says the two routes trace **different braid words for a single nucleon**.\n  It does **not** say which ordering is correct. That is a physics/convention\n  judgement about what the nucleon braid IS, not something to assert from a\n  numerical disagreement.\n- **The NF sequence was transcribed BY HAND** from `compound_shift_nf.py`'s\n  proton branch, not extracted programmatically (that function returns the\n  reduced vector, not its word). The exact multiset match is strong evidence the\n  transcription is faithful — a wrong transcription reproducing all four letter\n  classes at the right multiplicities would be a coincidence — but it is a\n  transcription, and anyone building on this should re-derive it from the source.\n- The A>=2 rows remain uninterpretable for the separate colour-weighting reason\n  recorded above. This localisation is A=1 only.\n\n\n## 🛑 CORRECTION — \"same eleven letters, different order\" is WRONG. The caveat bit.\n\nThe entry above says the two routes apply the **same multiset** of letters in a\ndifferent order, and flags that the NF sequence was **transcribed by hand**.\nRetired that caveat by recording the letters from the RUNNING code (wrapping the\nmodule-level `compound_shift_nf.hm_mp`, no source change), and the hand\ntranscription was **wrong**:\n\n    canonical  11 letters\n    NF         12 letters      <- not 11\n    MULTISETS EQUAL: False     <- not True\n\nThe exact difference at (Z=1,N=0) is **one letter**:\n\n    canonical multiset: {('-h',1):3, ('-h/2',0):1, ('-h/2',1):1, ('0',0):6}\n    NF        multiset: {('-h',1):4, ('-h/2',0):1, ('-h/2',1):1, ('0',0):6}\n\n\"Different order\" was the *shape* of an answer I reached by eye, and the multiset\nmatch that made it convincing was an artifact of my own miscount. Recording it\nbecause I had explicitly named the transcription as the weak link and was still\npersuaded by the thing it undermined.\n\n## What is actually there: TWO structural differences, both in closed form\n\n### 1. A per-proton trailing letter, uncommented\n\nAt the very end of `build_atom_nf_mp`, after the per-nucleon and interface loops:\n\n    for _ in range(Z):\n        nf = hm_mp(nf, one, -h, 1, h)\n\nOne extra `('-h', 1)` **per proton**. Every other letter in that function carries\na comment (`σ₀`, `σ₁⁻¹`, `uu pair`, `ud mixed`, `gluon 1`, `gluon 2`); this loop\nhas none.\n\n### 2. The interface schedules differ — and this one connects to a proved result\n\nMeasured word lengths over 7 configurations, and both closed forms reproduce\n**all seven exactly**:\n\n| Z,N | A | canonical | `12A-1` | NF | `11A + C(A,2) + Z` |\n|---|---|---|---|---|---|\n| 1,0 | 1 | 11 | 11 | 12 | 12 |\n| 0,1 | 1 | 11 | 11 | 11 | 11 |\n| 1,1 | 2 | 23 | 23 | 24 | 24 |\n| 2,1 | 3 | 35 | 35 | 38 | 38 |\n| 1,2 | 3 | 35 | 35 | 37 | 37 |\n| 2,2 | 4 | 47 | 47 | 52 | 52 |\n| 3,1 | 4 | 47 | 47 | 53 | 53 |\n\n    gap = C(A,2) - A + Z + 1\n\nThe `C(A,2)` is **read from the code, not fitted**: `for prev in range(k)` runs\nover every previous nucleon, i.e. the complete graph. The canonical `12A-1` IS a\nfit over four values of A and should be confirmed at the source before being\nleaned on.\n\n**Why that matters beyond bookkeeping.** `QOU.Mass.CoordinationSaturation`\n(sorry-free) refutes `M = C(A,2)` as a coordination law — it gives `B/A =\nε(A-1)/2`, unbounded, no plateau, so observed saturation forces bounded degree.\nThe NF route's interface schedule is exactly that refuted complete graph, while\nthe canonical route's is linear in A. So the two routes differ on precisely the\naxis a proved Lean result already rules on.\n\n### Scope\n\n- This does **not** say the NF route is wrong. It says the two routes build\n  different braids, in two identified ways, and that one of those ways\n  (complete-graph interfaces) is the shape `CoordinationSaturation` excludes as\n  a *law*. Whether `build_atom_nf_mp` intends to be a coordination law at all is\n  not established here.\n- The A=1 residual (5.045e-4) is now fully explained by difference 1 alone: at\n  A=1 there are no interfaces, and the words differ by exactly the one trailing\n  proton letter.\n\n\n## The last fitted quantity is now measured — and BOTH schedules are already excluded in Lean\n\n`12A-1` was the one number above obtained by fitting four points. Confirmed at\nthe source and extended to A=6. Interface count = total minus `11A`:\n\n| Z,N | A | total | 11A | interfaces | A-1 | C(A,2) |\n|---|---|---|---|---|---|---|\n| 1,0 | 1 | 11 | 11 | 0 | 0 | 0 |\n| 1,1 | 2 | 23 | 22 | 1 | 1 | 1 |\n| 2,1 | 3 | 35 | 33 | **2** | 2 | 3 |\n| 2,2 | 4 | 47 | 44 | **3** | 3 | 6 |\n| 3,1 | 4 | 47 | 44 | **3** | 3 | 6 |\n| 3,2 | 5 | 59 | 55 | **4** | 4 | 10 |\n| 3,3 | 6 | 71 | 66 | **5** | 5 | 15 |\n\n**Canonical interfaces = A-1 exactly: a LINEAR CHAIN.** Independently corroborated\nby the function's own docstring, which accounts for `2A + 1` non-braid letters as\n\"two per nucleon ... plus one per interface\" — one interface at A=2, i.e. a chain.\nSo `11A + (A-1) = 12A - 1`; the fit was right and is now derived.\n\n### The two routes sit on the two coordination laws the corpus has ALREADY excluded\n\n    canonical:  11 letters/nucleon + (A-1) interfaces        <- LINEAR CHAIN\n    NF:         11 letters/nucleon + C(A,2) interfaces + Z   <- COMPLETE GRAPH\n\nAnd AGENTS.md records a proved, sorry-free Lean exclusion for **each**:\n\n- **Complete graph** — `QOU.Mass.CoordinationSaturation`: `M = C(A,2)` gives\n  `B/A = eps(A-1)/2`, unbounded, no plateau; observed saturation forces bounded\n  degree, so `z = A-1` is refuted **structurally**, not merely at 4He. That is\n  the NF route's schedule.\n- **Linear chain** — `QOU.MassTheory.ChainBondOrderDependence.orderIndependent_iff`:\n  the chain bond sum is arrangement-invariant iff `L_pp = L_pn = L_nn`, and a\n  nucleus has no arrangement (scope-(b), bean `qou-m07y`). That is the canonical\n  route's schedule.\n\n**Neither schedule is a coordination law the corpus can hold.** The two routes are\nnot \"one right, one wrong\" — they are the two shapes the extensive-term arc has\nseparately proved cannot carry the binding law.\n\n### Scope — what this does NOT say\n\n- Those Lean results exclude these graphs **as coordination laws for the\n  extensive binding term**. They do not, by themselves, say a word builder may\n  not use such a schedule for some other purpose. Whether either builder claims\n  to be a coordination law is **not** established here, and asserting it would be\n  the set-level-to-truth-value slide AGENTS.md names as `da-arity-conflation`.\n- It does not identify a defect in either builder, and does not say which word is\n  the nucleon.\n\n\n---\n\n## 🛑 RESOLVED, and it was never a defect: the per-proton letter is the ELECTRONS\n\nI called the trailing `for _ in range(Z)` loop \"the only letter in that function\nwith no comment\" and put it to the author as an open question. **It is fully\nexplained**, and the explanation is in the corpus — just not in the Python file.\n\n`tools/hecke-engine/src/gram.rs:673 build_atom_nf` is the Rust original of the\nsame construction, and there the loop reads:\n\n    // Electrons: pe crossing (EM channel, gen=1)\n    for _ in 0..z_count {\n        nf = hm(&nf, 1.0, -h, 1, h);\n    }\n\n**One proton-electron crossing per proton** — a neutral atom has `Z` electrons.\nThe Python port dropped the comment; nothing else.\n\n### The real finding this exposes: the two builders model DIFFERENT OBJECTS\n\nMeasured: `mass_at_3A_proper.py` contains **zero** occurrences of\n`electron` / `EM channel` / `pe`. Its own docstring accounts for every letter as\n\"two per nucleon ... plus one per interface\", with no electron term, and its name\nsays `3A` — three strands per nucleon, nothing else.\n\n    build_atom_nf / build_atom_nf_mp   nucleus + Z electron crossings  -> the ATOM\n    atom_braid_word_3A                 3A strands, no electrons        -> the NUCLEUS\n\nSo the A=1 residual of 5.045e-4 is **the hydrogen electron**. Not a bug, not a\nconvention mismatch — the two routes were never computing the same object, and\ncomparing their traces was comparing an atom against a nucleus.\n\n**A naming trap worth recording:** `atom_braid_word_3A` has \"atom\" in its name and\ncontains no electrons, while `build_atom_nf` has \"atom\" in its name and does. That\nfunction already carries a `NAME IS A MISNOMER` banner for a different reason (it\nreturns Hecke elements, not a braid word); this is a second way the name misleads.\n\n### What this does and does not change\n\n- **Retires** the \"uncommented per-proton letter\" as a question for the author.\n  The Python port should carry the Rust comment; that is a docs fix, not a\n  decision.\n- **Does NOT** explain the interface-schedule difference (chain `A-1` vs complete\n  graph `C(A,2)`). That is inter-nucleon, has nothing to do with electrons, and\n  remains exactly as recorded above.\n- **Does NOT** retract the probe: every assertion in\n  `nucleon_word_route_divergence_probe.py` still holds as measured. What changes\n  is the INTERPRETATION of the one-letter difference at A=1.\n\n## 🛑 THE RULING'S REAL BLAST RADIUS IS `atom_braid_word_3A`, AND IT IS 339 CALLERS\n\nFound 2026-09-05 from `qou-i229`/`qou-46ab`, by trying to regenerate an unrelated\nwitness and getting a different number.\n\nThis bean scoped consumers of **`build_atom_nf_mp`** and measured **7**. But the\nintra-ordering default the ruling changed lives on **`atom_braid_word_3A`**:\n\n    339  live Python callers (excluding _deprecated)\n      7  that name `intra_order` explicitly\n    332  that SILENTLY take the new `borromean` default\n     57  committed witnesses referencing it\n\n**Every witness among those generated before 2026-09-05 and not regenerated is\nnow stale**, and stale invisibly — the producer still runs, still passes its own\nassertions, and returns a different number.\n\n### The worked example\n\n`atomic-tr-m-mpfr-50dps.witness.json` (computed 2026-08-29) records\n`tr_M(proton) = 1.14575978231523894`. Re-running the producer today gives\n`0.62932842249489294`. Same pin, same anchor, same 11-letter word length, same\nkernel. Measured directly:\n\n    intra_order=grouped     1.1457598292260762   <- reproduces the witness\n    intra_order=borromean   0.6293284926174815   <- the ruling\n\nA factor of **1.82** on the proton and **2.08** on the neutron. Not the kernel\n(`--method hoefsmit-python` agrees) and not a native-extension issue (the\npure-Python fallback gives the same).\n\n### It has already propagated into published content\n\n`prop:q-hecke-seminormal-character-closure` was migrated C → D earlier the same\nday **from that stale witness**, so its five nuclei are now right in convention\nand wrong in ordering. The block is flagged rather than re-substituted: those\nfigures moved once already today on a witness that predates a ruling, and moving\nthem again before the ordering question is settled for that quantity would\ncompound rather than fix.\n\n### Date-partitioned (2026-09-05)\n\n    witnesses referencing atom_braid_word_3A (live)   57\n      computed BEFORE the ruling                      56   <- candidate stale\n      computed on/after                                1\n      no computedAt                                    0\n\nOldest run to 2026-05-09, so this is not a recent-drift problem — it is the whole\nhistory of the function's consumers.\n\n**56 is an UPPER BOUND, not the answer.** A witness referencing the function is\nonly stale if the intra-word core actually reaches a value it records: a producer\nmay call it for a crossing count, at a size where the core is degenerate, or pass\n`intra_order` explicitly. Confirming each means re-running its producer and\ndiffing — which is the job, and which is why the number to act on is smaller than\n56 and cannot be got at by grep.\n\n### ✅ THE PASS IS DONE (2026-09-05, owner-approved \"go\")\n\n53 producers re-run, one run each, committed witness as the baseline.\n\n    CHANGED (raw)   20      SAME  13      ERROR  16      TIMEOUT  4\n\n**But 20 is not 20.** A binary changed/unchanged test conflates a 1.8× ordering\nshift with library last-digit churn, so the raw verdict needed the same\ndiscrimination guard everything else in this bean has needed. Two passes:\n\n    relative magnitude > 1e-9        20 -> 11   (drops 9 metadata/mpmath churn,\n                                                 worst case rel 5e-48)\n    AND on a non-negligible value    11 ->  9   (drops 2 whose only changes are\n                                                 residuals at 1e-17 and 1e-51,\n                                                 i.e. numerical zeros)\n\n**9 witnesses were genuinely stale.** The separation is not marginal: 47 orders\nof magnitude between the noise ceiling and the material floor, relative shifts of\n0.61–1.9 on values from 1e0 to 7.6e3. `h6-deuteron-free-word-chi-lambda` shows it\ncleanly — `tr_M_bound` 0.5752 → 0.1520 and `tr_M_free` 1.1317 → 0.2990, a\nconsistent **3.8×**, exactly the intra-ordering factor measured on this bean.\n\nOnly the 9 are committed. The 11 non-material regenerations were reverted: each\nwould have traded a meaningless digit for a **degraded environment record** (this\ncontainer has no `pyhecke_native`, so 6 of the set drop it), and that is the wrong\nside of the trade when no number moves.\n\n### THE PAYOFF: the character-closure block is now correct on all three axes\n\n`atomic-tr-m-mpfr-50dps.witness.json` was one of the 9. Its regeneration supplied\nthe values that block had been flagged for:\n\n    atom       grouped (superseded)   borromean (the ruling)\n    proton     1.14575978232          0.62932842249\n    neutron    0.98774375682          0.47513351767\n    deuteron   0.57517232973          0.15196834396\n    tritium    0.22931014615          0.02914404235\n    3He        0.40376713691          0.05859625835\n\nA factor of **1.8 to 7.9, growing with A**. The block now carries convention D,\nthe borromean ordering, and the muon pin — all three from the producer.\n\n### THE RULING BREAKS PRODUCERS, NOT JUST NUMBERS\n\nThe 16 errors are the finding this pass did not expect. They split three ways:\n\n**(a) Genuinely broken BY the ruling — 6.** These are not stale numbers, they are\nproducers whose invariants the alternating word violates:\n\n    classical_floor_derivation_probe      ValueError: non-monotone word: gen 0 after 1\n    derived_chi_catalogue_build           duplicate catalogue cell ('borromean', (3,), ...)\n    probe_canonical_braid_interface_...   Unrecognised interface d=-0.104458...\n    he4_magnus_omega2_sign_sparse_probe   GATE FAIL: sign disagrees with triton\n    qbeta_level_k_binding_operator_probe  KeyError: (3, 2, 1)\n    qbeta_mixed_chain_closed_form_probe   KeyError: 'tr_M_at_q0'\n\n`classical_floor_derivation_probe` is the clearest: it **asserts the word is\nmonotone in the generator index**, which the grouped order satisfied and the\nalternating order cannot. That assertion encodes the superseded convention.\n\n**(b) Container limitations — 6.** 4 need `pyhecke_native` (absent here, and the\nbuild I made had an incompatible API); 2 fail importing `codata_constants`.\n\n**(c) Witness-gate exits — 4.** These producers ran and emitted; the non-zero exit\nis a raw-float64 or environment-record gate, not a computation failure. Their\ncontent was reverted unread by the harness and is still unknown.\n\n### THE RESIDUE PASS — and it grew the BROKEN count, not the regenerated one\n\nThe 4 gate-exit producers and the 4 timeouts, re-run (gates tolerated; 1200 s).\n\n**Gate-exits.** All four had genuine numeric change — verified by multiset\ncomparison, not just a length check, because two of them also gained a new\n`invocation` block and a schema addition is not mathematics.\n`per-irrep-pole-atom-crystal` shares **zero** numeric values with its\npredecessor. But three of the four now have **FAILING ASSERTIONS**:\n\n    markov_trace_axiomatic_multi_atom      char_fast_cross_check_ok\n    per_irrep_pole_atom_crystal            asserted_atoms_match_closed_form_shift\n    nastokes_multigen_cluster_additivity   R3_rel_lambda_robust_within_10pct\n\nThose are **not stale numbers**. They are the same class as the six errors —\nassertions that held under the grouped word and do not hold under the\nalternating one. Reverted rather than committed: a witness recording\n`passed: false` is a failure, and committing it would file a failure as a\nresult.\n\n**Timeouts.** `atomic_tr_m_helium4` completed in 481 s and is a genuine\nregeneration. `d_frame_interface_twelve_derivation_probe` completed in 450 s\nwith **no** change (reverted). Two still exceed 1200 s.\n\n### RUNNING TOTALS\n\n    regenerated (correct under the ruling)   11\n    BROKEN BY the ruling                      9   <- was 6\n    unchanged                                14\n    container limitations                     6\n    still timing out                          2\n\n**The broken count is the headline.** Nine producers do not merely print\ndifferent numbers — they assert properties the alternating word does not have.\n`classical_floor_derivation_probe` asserts the canonical word is **monotone in\nthe generator index**; `per_irrep_pole_atom_crystal` asserts its atoms match a\nclosed-form shift; `nastokes` asserts a 10 % robustness bound. Each encodes the\nsuperseded convention as a claim about the mathematics.\n\n- [x] Re-run and diff — 11 regenerated in total.\n- [x] Gate-exit producers re-run tolerating the gate.\n- [x] Timeouts retried at 1200 s — 1 completed, 1 no-change, 2 still over.\n### 🛑 THE \"9 BROKEN BY THE RULING\" IS ACTUALLY 3. I MISATTRIBUTED SIX.\n\nOwner-approved \"fix broken producers / work monotonicity\". The first thing that\nhad to go was my own classification, which was built by **reading error strings**\ninstead of testing.\n\nThe discriminator is obvious in hindsight: run each producer with the OLD\nordering forced (patching `atom_braid_word_3A`'s default, so the 332 producers\nthat never name `intra_order` are covered) and see whether the failure survives.\n\n    fails under BOTH        -> pre-existing, merely surfaced by the pass\n    fails only under borromean -> caused by the ruling\n\nExit code alone is not enough: three producers exit non-zero on a witness gate\nunder *both* orderings, which masks whether their assertions differ. Those were\nre-tested at ASSERTION level.\n\n    producer                                verdict\n    nastokes_multigen_cluster_additivity    RULING   16/16 grouped, 15/16 borromean\n                                                     (R3_rel_lambda_robust_within_10pct)\n    qbeta_level_k_binding_operator_probe    RULING   KeyError: (3, 2, 1)\n    classical_floor_derivation_probe        RULING, CONDITIONAL — see below\n    markov_trace_axiomatic_multi_atom       pre-existing  char_fast_cross_check_ok\n                                                          fails BOTH ways\n    per_irrep_pole_atom_crystal             pre-existing  asserted_atoms_match_\n                                                          closed_form_shift, BOTH ways\n    derived_chi_catalogue_build             pre-existing  non-idempotent\n    probe_canonical_braid_interface_comp.   pre-existing  convention mismatch\n    qbeta_mixed_chain_closed_form_probe     pre-existing  KeyError: 'tr_M_at_q0'\n    he4_magnus_omega2_sign_sparse_probe     UNDECIDED — grouped run timed out\n\n**The two I got most wrong, and how:**\n\n- `classical_floor_derivation_probe` does **not** assert monotonicity. It calls\n  the dispatcher, which correctly routes the non-monotone word to the general\n  kernel — which then fails on `ModuleNotFoundError: pyhecke_native`, absent from\n  this container. So it is ruling-caused only *because* the ruling changes which\n  kernel runs; with the native present it would work, slowly. My headline claim\n  that it \"asserts the canonical word is monotone\" was wrong, and the whole\n  \"decide this first, the others follow\" framing rested on it.\n- `derived_chi_catalogue_build`'s duplicate cell is `('borromean', (3,),\n  'borromean-baryon')` — a **knot** named borromean, word `[-1,+2,-1,+2,-1,+2]`,\n  nothing to do with `intra_order=\"borromean\"`. Its committed catalogue is dated\n  **2026-06-07**, months before the ruling, and already holds the key. I flagged\n  it by matching a string.\n\n**So five of the \"broken\" producers are pre-existing failures the regeneration\npass merely surfaced** — they are not in CI, so nobody was running into them.\nThat is a finding in its own right and a better one than the count I reported.\n\n### MONOTONICITY: answered — it is a COST, not a breakage\n\n`chi_monotone_transfer.py` carried, as a \"KEY FACT (verified, every atom D…⁷Li)\",\nthat the atom braid word has a monotone non-decreasing generator sequence.\nMeasured under both orderings:\n\n    grouped     [0,0,0,0,0,0,0,1,1,1,1,2,3,3,…]   monotone\n    borromean   [0,1,0,1,0,1,0,0,1,0,0,2,3,4,…]   NOT monotone\n\n**The ruling falsifies it.** Monotonicity *is* contiguity, so this is a fourth\ninstance of the pattern `docs/audits/2026-09-06-canonical-extremality-is-grouped-\nspecific.md` documents, alongside per-letter factorisation, the six `c₁` values\nand the `f₁/f₀` extremality. Docstring corrected to say so.\n\nIt is not breakage. `chi_all_lambda_any` dispatches on `word_is_monotone` and\nroutes non-monotone words to a general kernel that is **correct but `d_λ`-bound**\n— A=3 costs 0.36 s, A=4 costs 621 s, A≥5 impractical (`qou-wdij`). **That is\nexactly why two producers time out at 1200 s.** The ruling's real cost is\nscalability, and the fix that restores `O(A)` is the three-level-window transfer\nthat `chi_kernel_conformance_harness` was written to be the oracle for.\n\n### FIXED\n\n- `interface_composition.py` accepted only `d = -h/2` for a pn junction, while\n  `atom_braid_word_3A` defaults to `pn_convention=\"bring_color_weighted\"` and\n  emits `-h(1-δ/2)/2 = -0.104458…`. Verified to 1e-12 against\n  `flavor_split_leading`. Both spellings now accepted, δ derived rather than\n  hardcoded so the two cannot drift.\n  `probe_canonical_braid_interface_composition` now passes **6/6**, \"all atoms\n  closed-form == from-word: True\". Confirmed pre-existing: it failed identically\n  under grouped.\n\n- [x] Classification corrected — 3 ruling-caused, 5 pre-existing, 1 undecided.\n- [x] Monotonicity settled and the false KEY FACT corrected.\n- [x] The pn convention mismatch fixed.\n- [ ] `he4_magnus_omega2_sign_sparse_probe` — needs >300 s under grouped to\n      decide which bucket it is in.\n### ✅ BOTH GENUINE BREAKAGES FIXED — and each was hiding a finding\n\n**`qbeta_level_k_binding_operator_probe` — `KeyError: (3, 2, 1)`.** Section [5]\nhardcodes `(3,2,1)` and `(2,2,1,1)` and looks them up in `small`, the shapes\ncarrying a sub-unit eigenphase. Under the ruled word `small` is **empty** — the\nprobe's own stdout says so — and the lookup raised.\n\n**The absence is the result.** That section exists to show the 0.13 % sum\ncoincidence is a degeneracy-wall artefact; under the ruled word the coincidence\n*does not arise at all*, which is stronger. The guard reports that and the\nassertion passes on the absence rather than being skipped — skipping drops a\ncheck. With the crash gone the probe reports what it was hiding:\n\n    grouped     8/8\n    borromean   6/8\n      binding_character_is_largest_in_a_tl_kernel_block   fails\n      the_only_small_eigenphases_are_in_blind_blocks      fails\n\n**`nastokes_multigen_cluster_additivity` — `R3_rel_lambda_robust_within_10pct`.**\nOne boolean over `max(spreads)` across three independent measures, so a single\none moving turned the flag red without saying which:\n\n    measure       grouped   borromean\n    (0,1)         1.034x    1.059x     robust under both\n    (3,4)         1.099x    1.065x     robust under both\n    band-local    1.044x    2.099x     GROUPED-SPECIFIC\n\nPer-measure flags added alongside the aggregate (kept, so nothing silently\nloosens). Witness now reads 17/19 with `[band-local]` named. Note `(3,4)` sits\nat **1.099 under grouped** — 0.001 from the threshold — so the old single flag\nwas one digit of noise from failing for an unrelated reason.\n\n### THE GROUPED-SPECIFIC LIST IS NOW SEVEN\n\n    1. per-generator/per-letter factorisation      (prior)\n    2. the six c₁ values                           (prior)\n    3. f₁/f₀ extremality                           (prior)\n    4. MONOTONICITY of the generator sequence      (this pass)\n    5. binding character largest in a TL-kernel block   (this pass)\n    6. small eigenphases confined to blind blocks       (this pass)\n    7. band-local λ-robustness within 10 %              (this pass)\n\nEach was a property of **contiguity**, and each read as evidence of\ncorrectness until the ruling separated the two. Three of them were only\nvisible because a crash was removed.\n\nCorroboration from a sibling: `docs/audits/2026-09-06-the-classical-floor-is-\ninterface-parity.md` measures the ℏ_q⁰ floor **invariant** under both\n`intra_order` and `pn_convention` — which independently confirms that\n`classical_floor_derivation_probe`'s failure cannot be mathematical, exactly\nas the discriminator found.\n\n- [x] Both genuine ruling breakages fixed.\n- [ ] `he4_magnus_omega2_sign_sparse_probe` — still undecided; needs >300 s\n      under grouped to place it in a bucket.\n- [ ] The three pre-existing failures with no obvious fix\n      (`derived_chi_catalogue_build` non-idempotency,\n      `markov_trace_axiomatic_multi_atom` and `per_irrep_pole_atom_crystal`\n      failing their own assertions both ways) are unrelated to this bean and\n      want beans of their own.\n\n### METHOD NOTE, EARNED TWICE\n\nA blanket `git checkout -- computations/` run to clean witness churn destroyed\nthe qbeta source fix **twice** before it landed. Commit the source change\nBEFORE cleaning generated files; the two live in the same directory and a path\nthat matches one matches the other.\n- [ ] `binding_combiner_markov_peel_fallback` and `triton_magnus_omega2_sign_probe`\n      need >1200 s, or a smaller case.\n- [ ] Decide whether `intra_order` should have defaulted at all. A\n      behaviour-changing default across 339 callers is invisible by construction;\n      an explicit-argument-required signature would have surfaced all 332 at\n      import time instead of silently changing their numbers.\n\n## Last undecided producer classified — the pass is closed\n\n`he4_magnus_omega2_sign_sparse_probe` was the one producer left unplaced after\nthe regeneration pass. Forced to the OLD `grouped` ordering it ran **33+\nCPU-minutes without completing** inside a 2700 s budget — the same outcome it\nhas under `borromean`.\n\n    fails/does-not-complete under BOTH orderings  ->  PRE-EXISTING\n\nSo it is not a breakage of this ruling. Its cost is structural: it dispatches\nover all 77 partitions of 12, building `sigma_csr`/`germ_csr` at dimensions to\nd_λ = 7700, and its weight family (`d_q²/[n]_q!`, Plancherel) vanishes nowhere,\nso the row cap that bought 99.5x on the Wenzl bridge (`qou-fq0f`) cannot be\napplied to it as written. Recorded separately as **`qou-za3q`**, which also\nraises whether that weight is the intended one — it is named `y_λ` in its own\ndocstrings while being a different family.\n\nFinal tally for the pass: two genuine breakages (both fixed), and every other\nfailure pre-existing — `qou-pdfx`, `qou-g94g`, `qou-4sqq`, and now `qou-za3q`.\n\n## One producer the sweep missed\n\n`binding_canonical.py` was still emitting **grouped** values and nothing caught\nit: deuteron `tr_M_atom` 0.57517224391777 (grouped) where the ruling gives\n0.15196833920423. Surfaced only when it was re-run as a smoke-test of an\nunrelated change, not by the 56/57-witness sweep — because its witness does not\nreference `atom_braid_word_3A` by name, which is how that sweep selected its\ntargets. Regenerated; tritium, helium-3 and helium-4 moved with it.\n\nThat is a gap in the sweep's selector, not a one-off: any producer that reaches\nthe canonical word indirectly was invisible to it. Worth re-running the sweep\non a selector that keys on the VALUES (a grouped-era tr_M is recognisable) rather\nthan on the import name — the same argument\n`y_lambda_convention_c_fingerprint_audit.py` makes for convention detection.\nWhether `atom_braid_word_3A` should be changed to interleave. That is a\n685-call-site edit that moves every absolute trace in the corpus by `3.8×`–`14.3×`,\nand it needs an owner ruling, not a probe. This measurement is the thing that had\nto come first: it establishes that the fix is *bounded* (one multiplicative\nfactor per atom, in closed form) and that the log-ratio surface is not at risk\neither way.\n\n## FIXED (2026-09-05, owner ruling: \"fix atom_braid_word_3A now\")\n\n`atom_braid_word_3A` now emits `β_Bor` by default. The change is in\n`pyhecke.atom.nucleon_word_letters` — a new WORD-level builder, because\n`nucleon_gen_chains` returns the letters bucketed by generator and therefore\n*structurally cannot* express an interleaving; that is why the bug survived a\ncomment (`# B₃ confinement: (σ₀·σ₁⁻¹)³`) sitting directly above the code that\ncontradicted it. `intra_order=\"grouped\"` reaches the pre-2026-09-05 word, so\nevery published absolute number stays reproducible (verified to `6e-23`, the\nprecision of the literal I compared against).\n\n### What the change did to the live suite, measured rather than assumed\n\n- `the_character_ratio_derivation_path_is_the_bond_model_probe` — **numbers\n  bit-identical**: `0.508229789376739`, `0.205135640448650`,\n  `0.311386312072596`, `0.125684152895266`. A live confirmation of the\n  invariance on production code, not a rebuild of it.\n- `the_canonical_mass_trace_factorises_over_the_chain_probe` — 2 of 7 checks\n  went red exactly as predicted (the per-generator factorisation and the Jones\n  product); the bond constants, `L_pp + L_nn`, the 31 % figure and the offset\n  inversion did not move. Both red checks are properties of the GROUPED word,\n  so the probe now asks for it by name. Back to 7/7.\n- `the_canonical_closure_is_a_chain_of_torus_links_probe` — same story, 5/5.\n- float64 gate: **0 new hits** (26 pre-existing in `mass_at_3A_proper.py`,\n  identical count at HEAD; not touched).\n\n### A sharper fact the fix surfaced, which is not just bookkeeping\n\nThe chain form — \"every generator in exactly one contiguous run\", hence a\nlinear connected sum of `(2,k)` torus links — is *also* grouped-specific. Under\n`β_Bor` each nucleon's block is the **Borromean rings**: prime, non-split, not a\ntorus link. This arc's own stated criterion for where many-body binding could\nlive is \"a closure that fails to be composite — non-split, prime, with the kind\nof irreducibly multi-component linking the Borromean rings have\". The corrected\nword satisfies that criterion — **at the wrong level**. The nucleons are still\nstrung on a chain, blocks still overlap in one strand, and `L` is unchanged to\n`~1e-60`. So the Borromean structure is intra-nucleon and buys no many-body\nbinding. Recorded in the block, not overstated.\n\n## FORMALISED (2026-09-05): `QOU.Mass.IntraOrderingInvariance`, sorry-free\n\nOwner: \"prove assertions in lean.\" Twelve theorems, all\n`[propext, Classical.choice, Quot.sound]` — no `sorryAx`.\n\nThe load-bearing one is **`chainRatio_eq_of_intra`**: given the connected-sum\ninput (`tr_M(W_atom) = F · ∏ᵢ(z+dᵢ)`, `tr_M(W_free) = F`), two orderings with\nintra factors `F₁` and `F₂` give the *same* ratio — and **no hypothesis relates\n`F₁` to `F₂`**. That is the point. The measured factors are `14×` apart, and the\ninvariance still holds, because it is cancellation rather than a near-miss. Then\n`L_chain_eq_sum_of_intra` / `L_chain_indep_of_intra` carry it to `L` via\n`ChainTraceFactor.neg_log_prod`.\n\nThe other half: `chainDiff_scales` proves `F₁(1−P) = (F₁/F₂)·F₂(1−P)`, so\n`binding_canonical`'s difference route scales exactly by the intra ratio, and\n`chainDiff_ne` proves it genuinely differs when `F₁ ≠ F₂` and `P ≠ 1`.\n\n**`grouped_ne_borromean`** settles that the two words are different objects\nwithout appealing to `q₀` at all: at `q = 1`, where `h = 0` and both are\nelementary, the per-generator product is `1/4` and the Borromean closed form\n(reused from `QOU.BraidsAndKnots.BorromeanMarkovTrace`) is `1`. So the `82 %`\ngap is not a deformation artefact.\n\n### The definitions are pinned to the engine, which is the part that could have been fake\n\nA Lean proof about `groupedConfinement` is worth nothing unless that definition\nIS `tr_M(σ₀³σ₁⁻³)`. Probe §7 checks both against the 200-bit engine:\n\n    groupedConfinement    Lean def 0.1800645395355010983036   rel 1.4e-59\n    borromeanConfinement  Lean def 0.9985621638367872659512   rel 5.0e-60\n\nSo the theorems are about the measured words, not lookalike expressions.\n\n### Scope, stated tightly\n\nConnected-sum multiplicativity is **assumed, not proved** — same as\n`ChainTraceFactor`, which says so too. This file proves everything that follows\nfrom it, and nothing about whether the bond model is *right*: `B = α L` remains\nthe open interpretation of `rem:bond-log-ratio-is-a-free-energy`.\n\n### Toolchain note for whoever builds this next\n\n`lake exe cache get` **cannot run in this container**: the elan toolchain ships\nwithout `libleancpp`/`libLean`, so linking the `cache` executable fails with\n`/usr/bin/ld: cannot find -lleancpp`. Mathlib had to be built from source (3089\njobs, ~50 min). Nothing is wrong with the repo; budget for it or fix the\ntoolchain image.\n\n`QOU.lean` now imports the new module, which also brings\n`QOU.Mass.ChainTraceFactor` under the umbrella — nothing had imported it, so it\nwas invisible to every import-walking tool (blueprint, doc-gen) despite being\ncompiled by the `globs` target.\n\n## Overclaim corrected at rebase (2026-09-05) — the retraction was right, and it caught me too\n\nThe 2026-09-05 ordering work said `atom_braid_word_3A` \"emits `β_Bor`\" and that\n\"each nucleon's block **is** the Borromean rings\". Both are wrong, in exactly the\nway the retraction section above names, and they are corrected in the code\ndocstrings, the probe docstring and the content block.\n\n- The block is **eleven** letters, two of them averaged, hence not a braid and\n  not `β_Bor` under any arrangement. Only its six-letter confinement **core**\n  changed order.\n- \"The block is the Borromean rings\" was worse than loose: a block with averaged\n  letters has no single closure at all — `tr_M` of it is a weighted sum of\n  branch closures — so there is no link to identify.\n- The follow-on claim that the corrected block therefore satisfies this arc's\n  \"non-split, prime, irreducibly multi-component\" criterion is **withdrawn**. It\n  fails twice: a weighted sum of closures is not one link, and containing\n  `β_Bor` as a subword is not being prime. What is measured is only that `L` is\n  unchanged to `~1e-60`.\n\nThe measurements were never affected — probe §2 rebuilds both arrangements and\nreproduces `atom_braid_word_3A`'s own trace to `1e-60` under each, and the\nretraction's `1.145759692457300869689082` is the same number as this bean's\n`R_quark grouped` proton. It was the *prose* that outran them, which is the\nidentical failure the retraction records one section up. Twice in one day on one\nbean is the signal: **do not name an object from how it was constructed.**\n\n## 🛑 THE 5.045e-4 RESIDUAL WAS A COINCIDENCE — this bean's founding number is retracted\n\nFound at rebase, because fixing the ordering made\n`nf_vs_canonical_word_order_probe` go **3/5**. The failure was correct and the\nprobe was wrong.\n\n**This bean concluded \"the A=1 residual IS the word order\". Withdrawn.**\nDecomposed at 200 bits:\n\n    grouped intra, no electron   (pre-fix canonical)  1.1457596924573008697\n    interleaved intra + electron (the NF route)       1.1463376906350050736\n      -> rel 5.044672e-04                             the \"known residual\"\n\n    grouped intra + electron                          1.5534762115753358114\n      -> ordering alone, electron held fixed:  6.38x\n    interleaved intra, no electron (canonical now)    0.6293284022029219182\n      -> electron alone, ordering held fixed:  0.82\n\n`build_atom_nf` adds `Z` electron crossings on gen 1; `atom_braid_word_3A`\ndeliberately does not — it is the **nucleus**. So the two routes differed by\n**both** the ordering and the electron, and two large unrelated discrepancies\nlanded within `5e-4` of each other. `build_atom_nf_mp(1,0)` is now verified to\nbe exactly `atom_braid_word_3A(1,0)` plus one `σ₁⁻¹`, to `1e-40` — 25 digits\nagreeing, so this is identification, not a fit.\n\nThe ordering fix removed one term and exposed the other at full size. That is\nwhy the probe went red, and the red was informative.\n\n### How it survived a day: a hardcoded transcription\n\nCheck 4 compared the canonical word against a **hardcoded** `nf_seq` literal\ntranscribed from `build_atom_nf`'s source — and that transcription omitted the\nelectron. So it asserted \"same multiset, different order\" against a word whose\ntrace it does not reproduce. Nobody noticed because the two errors cancelled\ninto a plausible-looking `5e-4`.\n\n**Third instance on this bean of the same error class** — naming an object from\nhow it was constructed rather than instrumenting it. The first two are recorded\nabove; this one had been passing CI. The rule that keeps failing to stick:\n*if a probe prints a word, it must have obtained that word from the producer,\nnot from reading the producer.* Both checks are now measurements, 5/5.\n\n### What is NOT retracted\n\nThe ordering finding itself. `(σ₀σ₁⁻¹)³` is still `β_Bor` to `7e-61`, the\ngrouped arrangement is still `82 %` away, and the two arrangements still give\nproduction blocks differing by `6.38×` at `A = 1`. What changes is the *story\nabout the residual*: it was never evidence for the ordering, because it was\nnever a pure ordering effect. The ordering finding rests on the Lean closed\nform, which is untouched by any of this.\n\n## GATED (2026-09-05): `scripts/word-provenance-gate.py`\n\nThree instances of the same error on one bean in two days, one of them green in\nCI — that is a gate, not another bean note. Owner: \"add the gate.\"\n\n**What it catches.** A hardcoded braid word — a list of 2- or 3-tuple crossing\nletters, including `+`/`*` forms — assigned to a name, in a file that also\nreferences a word producer or a Markov-trace entry point. Escape hatch\n`# word-literal-ok: <reason>`, which may head a multi-line provenance note.\n\n**The mechanism is the annotation, not the detection.** Writing down *why* a\nliteral is trustworthy is the moment the author looks for the electron. An\nannotation reading \"transcribed from `<producer>`\" is the defect restated, and\nthe gate's message says so.\n\n### Validated against the real defect, not a mock\n\nRun against the actual committed `nf_vs_canonical_word_order_probe.py` at\n`08cb80478a9`, it flags `nf_seq` at line 182. **The gate would have caught the\nthing that shipped green.**\n\n### Precision: 151 -> 20, by narrowing three times\n\nThe first predicate fired on every isotope table in the corpus (`(Z, N)` pairs,\n`(\"2H\", 1, 1)` rows, decay tables). A gate at 151 hits, mostly noise, is one\nnobody can adopt. Narrowed to three routes — word-ish NAME, crossing-string\nVOCABULARY, `(c, d, gen)` SHAPE in a file naming a trace — with a `tabular`\nexclusion for literals carrying non-crossing strings. Every surviving hit is a\ngenuine word literal.\n\n### The self-test caught me twice, which is the point of having one\n\n- The escape hatch silently did not work for a marker heading a multi-line\n  comment block — the shape a real provenance note takes. Found because my own\n  annotation failed to suppress its hit.\n- **The first negative control did not discriminate.** Deleting the whole NAME\n  route left the self-test green, because the known positive `nf_seq` was also\n  caught by the crossing-string route. A self-test with one known positive\n  proves only that *something* matches. Now each route has its own positive, and\n  all five negative controls (disable NAME / TOKEN / SHAPE / detection / the\n  tabular exclusion) fail the self-test as they must.\n- The self-test count is derived, not written down: a hardcoded `4/4` was wrong\n  within an hour, which is the same stale-literal failure the gate is about.\n\n### Wiring, and why it is not blocking on the whole tree\n\n`.github/workflows/word-provenance-gate.yml` is **diff-scoped and blocking**,\nexactly as `probe-float64-gate.yml` is and for the same reason. It stops the\nnumber growing.\n\n`scripts/precision-gates.sh` carries it **advisory**, red at 20, to keep the\nbacklog visible. Those 20 are essentially all legitimate first-principles\nconstructions (`(σ₀σ₁⁻¹)³` and friends) that need a one-line annotation — and\nthey are deliberately **not** bulk-annotated here: writing \"trustworthy\nbecause…\" for a file I have not read is the same defect the gate catches. Drain\nper file, by whoever owns it. Two are annotated, in the probe I actually worked.\n\n### What it does not reach\n\nProse. Instances 1 and 2 were sentences in a bean and a docstring, and no static\ncheck touches those. The gate narrows the class; the rule still stands — **if\nyou state what word a producer emits, you must have called it.**\n\n\n## 2026-09-05 — a CONSUMER THAT STOPS, not one that scales: the alternating word\n## is non-monotone and `reduced_block_kernel` refuses it\n\nFound while sweeping the downstream of the chi-cache regeneration (`qou-92u9`),\nwhich this ruling made necessary.  Recorded here because it is a consequence of\nthe ordering change, not of that bean.\n\n`reduced_block_kernel.chi_all_lambda_reduced_block` (line ~147) raises\n\n    ValueError: non-monotone word: gen {g} after {last}\n\nwhen a word's generator indices are not non-decreasing.  Measured directly on\n`atom_braid_word_3A` under both orderings:\n\n    atom       grouped monotone   borromean monotone\n    proton           True               False\n    deuteron         True               False\n    tritium          True               False\n    helium-3         True               False\n    helium-4         True               False\n\n**Every atom, both directions.**  So for this route the ordering change is not a\nfactor to divide out — the code refuses the input.  `he3_pairknot_composite_lp`\nis the producer that hits it.\n\n**This is the executable form of a fact this bean already records.** The\nblast-radius section notes that `rem:canonical-trace-factorises-over-chain`'s\nper-generator form *\"assumes the grouped ordering — it needs each generator's\nletters contiguous\"*, and measured the factorisation failing by 2.8x (A=2) to\n13.3x (A=4).  Contiguity of each generator's letters **is** monotonicity of the\ngenerator sequence.  The bean measured the identity degrading; this is a\nconsumer that halts on the same premise.\n\n**Why it is worth adding rather than folding into that note.** The existing\nentry frames the consequence as an accuracy claim about one stated identity,\nwith the arc's conclusion \"unaffected\" because it rests on connected sum.  That\nis right for the identity.  It does not predict that a *producer* becomes\nunrunnable, which is a different kind of cost and lands on a different owner.\n\n**Not fixed here.**  Whether `reduced_block_kernel` should be generalised to\nnon-monotone words, or whether its callers should be re-routed, is a design\nquestion for whoever owns that module.  Tracked as an open item on\n`qou-92u9`'s sweep triage; noted here so the ordering ruling carries its own\nconsequence.\n\n### Item 2 of the grouped-specific list now has its canonical replacement (2026-09-06, PR #6920)\n\nCross-reference for whoever works this ledger next: **\"the six c1 values\" (item 2) is no longer\njust a hole.** The closed form on the CANONICAL word is derived and verified on 44 isotopes:\n\n    c1(Z,N) = (Z*S_p + N*S_n)/2 * (2^(-A-1) - 2^(-2A)) - 4*(I_pp - I_nn)*2^(-2A)\n\nwith S_X the per-nucleon deletion sum on that nucleon's own three strands. The ONLY\nordering-dependent input is (S_p, S_n): **borromean (6, -4)** -> (3Z - 2N), grouped (42, 32) ->\n(21Z + 16N). Verified A = 1..8, exact Fractions, both halves ([*](free) and [*](atom)) separately,\n44/44 each under BOTH orderings; A = 8 held out of the pattern search.\n\n**This is direct quantitative support for this bean's \"each was a property of contiguity\" reading.**\nPer-letter deletion contributions for one proton:\n\n    grouped     +2^3 +2^3 +2^3 +2^3  .  +2^3 +2^3 -2^1 -2^1 -2^1  .   = 48 - 6 = 42\n    borromean   +2^1 -2^1 +2^3 -2^1 +2^1 -2^3 +2^1  .  .  +2^1 +2^1   =          6\n\nContiguous sigma runs leave the same cycle count and add COHERENTLY; alternation interleaves them\nwith opposite-sign sigma^-1 deletions and they CANCEL. So contiguity is not merely correlated with\nthe seven properties — for this one it is the arithmetic mechanism, and the cancellation is\ncomputable per letter.\n\nNote the neutron sum CHANGES SIGN (32 -> -4), so canonical c1 is negative for neutron-rich isotopes\nwhere the grouped one was positive throughout. Any item on the list involving a p/n asymmetry is\nworth re-checking for a sign flip rather than just a magnitude change.\n\nAlso relevant to this ledger: the interface term -4(I_pp - I_nn)2^(-2A) is UNCHANGED by the\nreordering, and that is verified rather than assumed — interfaces are single letters outside the\nnucleon blocks, so nothing reordered within a nucleon can reach them. A candidate rule for triaging\nthe rest of the list: a quantity built only from INTER-nucleon structure should survive the ruling;\none built from intra-nucleon letter positions should be assumed broken until measured.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-15 — re-scoped by the γγ rule\n\nThe owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of `atom_braid_word_3A` (`d_k`, `μ_e`, the chain law `∏(z_D + d_k)`, the `b₃` magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (PR #7876). Record: `docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md`. The bean stays open.\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10047` (`claude/drain-znz5-gs-confluence-and-hu1f-20261128` @ `5f4f5f17a33e`) onto `origin/main` at `a44730a33719537b2c5049da4919b2875b9ac7c2` (`MISSING: 0`). Marked `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-hu1f/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-hu1f</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>The full-tower ruling has not been applied to the mass/binding surface, where H_3 is the whole object</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-04T20:54:56Z">2026-09-04 20:54 UTC</time></span>
+      <span>Updated <time datetime="2026-11-28T15:48:15Z">2026-11-28 15:48 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hu1f--the-full-tower-ruling-has-not-been-applied-to-the.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-hu1f--the-full-tower-ruling-has-not-been-applied-to-the.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-hu1f</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-04T20:54:56Z">2026-09-04 20:54 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T15:48:15Z">2026-11-28 15:48 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Audit: <a href="../docs/audits/2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md"><code>2026-09-04-full-tower-ruling-vs-the-h3-mass-surface.md</code></a></p>
+<h2>The gap</h2>
+<p>The owner ruled on 2026-09-03 that derivations must be carried on the <strong>full
+tower</strong> (both senses: all <code>n</code>, all orders in <code>q</code>).
+[<code>2026-09-03-sm-26-term-status.md</code> §10] applies that ruling to the
+<strong>standard-model</strong> surface only. It says nothing about mass, binding, or the
+nuclear chain -- and that is the surface where bean <a href="../qou-tower/"><code>qou-tower</code></a> has already
+measured that <strong>there is no tower</strong>.</p>
+<p>Worse, the collapse finding has no durable home: <code>build_atom_nf_mp</code> appears in
+<strong>zero</strong> files under <code>docs/</code> or <code>content/</code>. One bean, five probes.</p>
+<h2>Re-measured here (a bean is not a primary source)</h2>
+<p>Direct against <code>compound_shift_nf.build_atom_nf_mp</code>:</p>
+<table>
+<thead>
+<tr>
+<th>nucleus</th>
+<th>nominal strands <code>n = 3A</code></th>
+<th>NF components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hydrogen A=1</td>
+<td>3</td>
+<td><strong>6</strong></td>
+</tr>
+<tr>
+<td>4He A=4</td>
+<td>12</td>
+<td><strong>6</strong></td>
+</tr>
+<tr>
+<td><strong>16O A=16</strong></td>
+<td><strong>48</strong></td>
+<td><strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p>16O is a case <a href="../qou-tower/"><code>qou-tower</code></a> never tested and is the sharpest instance.</p>
+<h2>Scope correction to <a href="../qou-tower/">qou-tower</a>, which does NOT rescue the tower</h2>
+<p><a href="../qou-tower/"><code>qou-tower</code></a> says "the production chain". Measured, <code>build_atom_nf_mp</code> has seven
+consumers: five probes plus <code>all_nuclides_sdp_admissibility_mp.py</code> and
+<code>qbeta_level_k_binding_operator_probe</code>. It is <strong>not</strong> the canonical mass path.</p>
+<p>But <code>binding_canonical.py</code> is H_3 too, by a <strong>different mechanism</strong> -- it calls
+its own path <code>tower_binding_full (H_3 tower)</code> (:37), builds from "the H_3
+building blocks tr_M^3(p), tr_M^3(n)" (:324), and bridges at H_3 (:341). So:</p>
+<ul>
+<li><strong>NF route</strong> -- the tower is built and destroyed (reduced to 6 per crossing);</li>
+<li><strong>canonical route</strong> -- the tower is never built (per-nucleon H_3 traces are
+composed).</li>
+</ul>
+<p>Do not conflate them; <a href="../qou-tower/"><code>qou-tower</code></a>'s argument covers only the first.</p>
+<h2>The measurable next step, which nobody has run</h2>
+<p><a href="../qou-tower/"><code>qou-tower</code></a>'s full-tower walk measured <strong>distributional</strong> quantities (top-block
+share, participation ratio, argmax partition) against magic numbers. It never
+compared <strong>a binding energy</strong>. So the obvious question is open:</p>
+<blockquote>
+<p>Does the A &#x3C;= 4 full-tower walk reproduce the canonical H_3 binding numbers?</p>
+</blockquote>
+<p>If yes, H_3 is a faithful order-zero rendering and the ruling is satisfied in
+substance. If no, the two routes disagree and that gap is the finding. Either
+answer is worth having, and A &#x3C;= 4 is reachable (A=5 needs <code>max_d^2</code> = 686 GB).</p>
+<hr>
+<h2>🛑 CORRECTION (same day) — I was wrong about the canonical route, and it was the important half</h2>
+<p>The entry above says <code>binding_canonical</code> is H_3 too and that on the canonical
+route "the tower is never built". <strong>False.</strong> Its DEFAULT path
+(<code>use_transfer=True</code>) is the fine-Bratteli transfer matrix and sums the Frobenius
+pairing over EVERY partition of <code>3A</code>. Measured, not read:</p>
+<table>
+<thead>
+<tr>
+<th>nucleus</th>
+<th><code>n = 3A</code></th>
+<th><code>n_partitions</code></th>
+<th><code>p(3A)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2H</td>
+<td>6</td>
+<td><strong>11</strong></td>
+<td>11</td>
+</tr>
+<tr>
+<td>3He</td>
+<td>9</td>
+<td><strong>30</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td>4He</td>
+<td>12</td>
+<td><strong>77</strong></td>
+<td>77</td>
+</tr>
+</tbody>
+</table>
+<p>Exact at every level. <strong>The canonical binding path is full-tower in <code>n</code></strong> and
+already satisfies that half of the 2026-09-03 ruling.</p>
+<p><strong>The trap, because it is reusable.</strong> I cited <code>binding_canonical.py:37</code>, <code>:324</code>
+("the H_3 building blocks tr_M^3(p), tr_M^3(n)") and <code>:341</code> (Wenzl bridge at
+H_3). Those lines exist — but <strong>:324 and :341 are inside the
+<code>use_closed_form=True</code> branch</strong>, a non-default alternative kept for one caller
+family. Three grep hits naming H_3, and I inferred the default from them without
+checking which branch they sat in. <strong>A grep hit inside a branch that does not run
+is not evidence about the path that does.</strong></p>
+<h3>What survives, and it is sharper than what I claimed</h3>
+<ul>
+<li><code>build_atom_nf_mp</code> really does collapse to 6 components at every A — measured
+here at hydrogen, 4He and <strong>16O</strong> (nominal <code>H_48</code> carried as six numbers).</li>
+<li>The 2026-09-03 ruling has still been applied to <strong>neither</strong> route in any doc.</li>
+<li>But the two routes are <strong>different objects</strong>: canonical = full tower in <code>n</code>;
+NF = no tower at all. So the live question is not "does the mass surface
+honour the ruling" — it is <strong>do the two routes agree</strong>, and any probe that
+reasons from <code>build_atom_nf_mp</code> to a claim about <em>the framework's</em> binding is
+reasoning about the wrong object.</li>
+</ul>
+<h2>The agreement test: RAN, and it is NOT yet interpretable — the two routes trace DIFFERENT WORDS</h2>
+<p>Compared the NF route's Markov trace (<code>Σ_i nf[i]·TR_M[i]</code>, with
+<code>TR_M = [1, z, z, z², z², h·z²+z]</code> from <code>compound_shift_nf.tr_m_weights_mp</code>)
+against the canonical <code>tr_M_atom</code> (<code>Σ_{λ⊢3A} y_λ χ^λ</code>, all <code>p(3A)</code> partitions).
+mpmath end to end at 50 dps, proton pin both sides:</p>
+<table>
+<thead>
+<tr>
+<th>nucleus</th>
+<th>A</th>
+<th>NF trace (6-dim)</th>
+<th>canonical tr_M_atom</th>
+<th>rel diff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1H</td>
+<td>1</td>
+<td>1.14633769063500507</td>
+<td>1.14575969245730087</td>
+<td><strong>5.0e-4</strong></td>
+</tr>
+<tr>
+<td>2H</td>
+<td>2</td>
+<td>0.404361815683575801</td>
+<td>0.575172243917771871</td>
+<td>0.297</td>
+</tr>
+<tr>
+<td>3He</td>
+<td>3</td>
+<td>0.687073324770033545</td>
+<td>0.40376703685142817</td>
+<td>0.702</td>
+</tr>
+<tr>
+<td>3H</td>
+<td>3</td>
+<td>0.853070865421924793</td>
+<td>0.229310102104556507</td>
+<td>2.72</td>
+</tr>
+<tr>
+<td>4He</td>
+<td>4</td>
+<td>1.58467953221993593</td>
+<td>0.160974145442407382</td>
+<td><strong>8.84</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>🛑 Do NOT read this as "the H_3 reduction is unfaithful".</strong> Checked before
+believing it, and the comparison is not apples-to-apples: <code>tr_m_atom_zn</code>'s
+docstring says <strong>"Canonical color-weighted p-n convention"</strong>, and
+<code>compound_shift_nf.py</code> contains <strong>zero</strong> references to <code>m_pp</code> / <code>m_pn</code> / <code>m_nn</code>
+or colour at all. The two routes therefore build different words, and colour
+weighting enters exactly on the <strong>interfaces</strong>, which exist only for <code>A >= 2</code>
+and grow as <code>O(A²)</code> — which is also the shape of the divergence. So the growth
+with A is consistent with the convention difference alone and is not evidence
+about the tower.</p>
+<p>This is the same trap <a href="../qou-82mc/"><code>qou-82mc</code></a> records against itself ("I nearly compared the
+corpus mu3/mu4 signs against Ursell b3/b4 as if they were the same family").</p>
+<h3>The one convention-independent number, and it is the interesting one</h3>
+<p><strong>At A=1 there are no interfaces</strong>, so colour weighting cannot apply and both
+sides trace the same 3-strand word in the same algebra — <code>n = 3</code>, so <code>H_{3A}</code> IS
+<code>H_3</code> and the "collapse" is not a collapse. They should agree to the arithmetic,
+~1e-50. They differ by <strong>5.0e-4</strong>, about 46 orders above the floor.</p>
+<p>That residual is small, real, and unexplained. It is the cheap, well-posed
+question this comparison actually produced, and it is worth more than the big
+numbers beside it.</p>
+<h3>What the test needs before it can answer the original question</h3>
+<p>Run the NF route with the canonical colour convention (or the canonical with
+colour off, <code>m_pp=m_pn=m_nn</code> neutralised in whatever sense makes the words
+identical), so that the only difference left is the H_3 reduction. Until then
+the A>=2 rows measure the convention, not the tower.</p>
+<h2>The A=1 residual is STRUCTURAL — not the q pin, and it sits on a documented corpus invariant</h2>
+<p>Forced both routes onto the identical <code>q = q_at(55)</code> (proton,
+<code>1.109978582751380807591669</code>):</p>
+<pre><code>NF trace                    1.1463376906350050736
+canonical (default q)       1.1457596924573008697   rel 5.045e-4
+canonical (forced same q)   1.1457596924573008697   rel 5.045e-4
+canonical default vs forced-q                       rel 1.33e-49
+</code></pre>
+<p><strong>The pin is not the cause</strong> — forcing it moves the canonical value by 1.33e-49,
+i.e. nothing, and the gap is unchanged to every printed digit. At A=1 there are
+no interfaces (so colour cannot apply), <code>n = 3</code> (so <code>H_{3A}</code> IS <code>H_3</code> and there
+is no collapse), and <code>q</code> is identical. Same word, same algebra, same anchor,
+<strong>5.045e-4 apart</strong>.</p>
+<h3>It is the corpus's own bug-detector, currently failing</h3>
+<p><a href="../docs/audits/2026-05-19-trm5-markov-bug.md"><code>2026-05-19-trm5-markov-bug.md</code></a>
+found a bug by running EXACTLY this comparison: <em>"the y_λ values ... did NOT
+satisfy <code>tr_M(b_i) = Σ_λ y_λ·χ_λ(b_i)</code> for the NF basis element
+<code>e_- = σ_0·σ_1·σ_0</code>. Least-squares residual ~0.12 instead of 0."</em> The fix was
+<code>TR_M[5]</code>: <code>z³</code> -> <code>h·z² + z</code>.</p>
+<p>So this identity is a <strong>known, load-bearing consistency invariant</strong> between the
+NF Markov trace and the Frobenius pairing, and it was worth a bug fix once.</p>
+<p><strong><code>TR_M[5]</code> is NOT the current culprit — checked.</strong> That audit's arithmetic is
+convention-C (<code>z = 0.4993</code>, giving 0.5514). Re-derived in convention D:
+<code>h·z² + z = 0.20907·0.375387 + 0.612688 = 0.691173</code>, and <code>tr_m_weights_mp</code>
+returns <code>0.69116648</code>. The weight is internally consistent with its own
+derivation, in the live convention.</p>
+<h3>The decisive next test, named precisely</h3>
+<p>Run that audit's own <strong>per-basis-element</strong> check under convention D: for each of
+the six NF basis elements <code>b_i</code>, compare <code>TR_M[i]</code> against <code>Σ_λ y_λ χ_λ(b_i)</code>.
+Whichever element carries the 5.045e-4 localises it to the <code>TR_M</code> weights, the
+<code>y_λ</code>, or the reduced-block <code>χ</code>. A whole-word residual cannot separate those
+three; a per-element one can.</p>
+<p>Scope, stated: this says the invariant fails at 5.045e-4 on the A=1 atom word.
+It does NOT say which side is wrong, and it is not yet a defect report against
+either.</p>
+<h2>LOCALISED: the invariant HOLDS; the two routes build the same letters in a DIFFERENT ORDER</h2>
+<h3>Step 1 — the per-element check clears all the trace machinery</h3>
+<p><code>tr_M(b_i)</code> vs <code>Σ_λ y_λ χ_λ(b_i)</code> on all six NF basis elements at <code>n = 3</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>b_i</code></th>
+<th><code>TR_M[i]</code></th>
+<th><code>Σ_λ y_λ χ_λ</code></th>
+<th>abs diff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.07e-50</td>
+</tr>
+<tr>
+<td><code>σ₀</code></td>
+<td>0.6126880371464653</td>
+<td>0.6126880371464653</td>
+<td>8.11e-17</td>
+</tr>
+<tr>
+<td><code>σ₁</code></td>
+<td>0.6126880371464653</td>
+<td>0.6126880371464654</td>
+<td>1.11e-16</td>
+</tr>
+<tr>
+<td><code>σ₀σ₁</code></td>
+<td>0.3753866308623884</td>
+<td>0.3753866308623887</td>
+<td>2.89e-16</td>
+</tr>
+<tr>
+<td><code>σ₁σ₀</code></td>
+<td>0.3753866308623884</td>
+<td>0.3753866308623887</td>
+<td>2.89e-16</td>
+</tr>
+<tr>
+<td><code>σ₀σ₁σ₀</code></td>
+<td>0.6911664783584445</td>
+<td>0.6911664783584451</td>
+<td>5.39e-16</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The invariant holds to the float64 floor on every element.</strong> So the 5.045e-4 is
+NOT in <code>TR_M</code>, NOT in <code>y_λ</code>, NOT in <code>χ</code>. (Characters computed in float64 via
+<code>chi_lambda_braid_word</code>; adequate to LOCALISE a signal 12 orders above that
+floor, and not offered as a precision claim.)</p>
+<p>Incidental: <code>y_λ(1,1,1) = 0.0</code> exactly at <code>n = 3</code> — the fully antisymmetric
+channel carries zero Jones-Markov weight. Noted, not chased.</p>
+<h3>Step 2 — by elimination it is the WORD, and it is</h3>
+<p><code>atom_braid_word_3A(1, 0)</code> (canonical) against the proton branch of
+<code>build_atom_nf_mp</code> (NF), as <code>(d-tag, generator)</code>:</p>
+<pre><code>canonical gen sequence:  [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+NF        gen sequence:  [0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0]
+
+canonical multiset: {('-h',1):3, ('-h/2',0):1, ('-h/2',1):1, ('0',0):6}
+NF        multiset: {('-h',1):3, ('-h/2',0):1, ('-h/2',1):1, ('0',0):6}
+
+MULTISETS EQUAL : True
+SEQUENCES EQUAL : False
+</code></pre>
+<p><strong>Same eleven letters, different order.</strong> The canonical word applies all seven
+generator-0 letters and then all four generator-1 letters; the NF word
+interleaves them (three <code>σ₀ σ₁⁻¹</code> pairs, then uu / ud / ud / gluon / gluon).
+<code>H_3</code> is non-commutative, so these are different elements and the Markov trace
+has no reason to agree — which accounts for the 5.045e-4 with <strong>no defect
+anywhere in the trace machinery</strong>.</p>
+<h3>Scope, and a stated limitation</h3>
+<ul>
+<li>This says the two routes trace <strong>different braid words for a single nucleon</strong>.
+It does <strong>not</strong> say which ordering is correct. That is a physics/convention
+judgement about what the nucleon braid IS, not something to assert from a
+numerical disagreement.</li>
+<li><strong>The NF sequence was transcribed BY HAND</strong> from <code>compound_shift_nf.py</code>'s
+proton branch, not extracted programmatically (that function returns the
+reduced vector, not its word). The exact multiset match is strong evidence the
+transcription is faithful — a wrong transcription reproducing all four letter
+classes at the right multiplicities would be a coincidence — but it is a
+transcription, and anyone building on this should re-derive it from the source.</li>
+<li>The A>=2 rows remain uninterpretable for the separate colour-weighting reason
+recorded above. This localisation is A=1 only.</li>
+</ul>
+<h2>🛑 CORRECTION — "same eleven letters, different order" is WRONG. The caveat bit.</h2>
+<p>The entry above says the two routes apply the <strong>same multiset</strong> of letters in a
+different order, and flags that the NF sequence was <strong>transcribed by hand</strong>.
+Retired that caveat by recording the letters from the RUNNING code (wrapping the
+module-level <code>compound_shift_nf.hm_mp</code>, no source change), and the hand
+transcription was <strong>wrong</strong>:</p>
+<pre><code>canonical  11 letters
+NF         12 letters      &#x3C;- not 11
+MULTISETS EQUAL: False     &#x3C;- not True
+</code></pre>
+<p>The exact difference at (Z=1,N=0) is <strong>one letter</strong>:</p>
+<pre><code>canonical multiset: {('-h',1):3, ('-h/2',0):1, ('-h/2',1):1, ('0',0):6}
+NF        multiset: {('-h',1):4, ('-h/2',0):1, ('-h/2',1):1, ('0',0):6}
+</code></pre>
+<p>"Different order" was the <em>shape</em> of an answer I reached by eye, and the multiset
+match that made it convincing was an artifact of my own miscount. Recording it
+because I had explicitly named the transcription as the weak link and was still
+persuaded by the thing it undermined.</p>
+<h2>What is actually there: TWO structural differences, both in closed form</h2>
+<h3>1. A per-proton trailing letter, uncommented</h3>
+<p>At the very end of <code>build_atom_nf_mp</code>, after the per-nucleon and interface loops:</p>
+<pre><code>for _ in range(Z):
+    nf = hm_mp(nf, one, -h, 1, h)
+</code></pre>
+<p>One extra <code>('-h', 1)</code> <strong>per proton</strong>. Every other letter in that function carries
+a comment (<code>σ₀</code>, <code>σ₁⁻¹</code>, <code>uu pair</code>, <code>ud mixed</code>, <code>gluon 1</code>, <code>gluon 2</code>); this loop
+has none.</p>
+<h3>2. The interface schedules differ — and this one connects to a proved result</h3>
+<p>Measured word lengths over 7 configurations, and both closed forms reproduce
+<strong>all seven exactly</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Z,N</th>
+<th>A</th>
+<th>canonical</th>
+<th><code>12A-1</code></th>
+<th>NF</th>
+<th><code>11A + C(A,2) + Z</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,0</td>
+<td>1</td>
+<td>11</td>
+<td>11</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>0,1</td>
+<td>1</td>
+<td>11</td>
+<td>11</td>
+<td>11</td>
+<td>11</td>
+</tr>
+<tr>
+<td>1,1</td>
+<td>2</td>
+<td>23</td>
+<td>23</td>
+<td>24</td>
+<td>24</td>
+</tr>
+<tr>
+<td>2,1</td>
+<td>3</td>
+<td>35</td>
+<td>35</td>
+<td>38</td>
+<td>38</td>
+</tr>
+<tr>
+<td>1,2</td>
+<td>3</td>
+<td>35</td>
+<td>35</td>
+<td>37</td>
+<td>37</td>
+</tr>
+<tr>
+<td>2,2</td>
+<td>4</td>
+<td>47</td>
+<td>47</td>
+<td>52</td>
+<td>52</td>
+</tr>
+<tr>
+<td>3,1</td>
+<td>4</td>
+<td>47</td>
+<td>47</td>
+<td>53</td>
+<td>53</td>
+</tr>
+</tbody>
+</table>
+<pre><code>gap = C(A,2) - A + Z + 1
+</code></pre>
+<p>The <code>C(A,2)</code> is <strong>read from the code, not fitted</strong>: <code>for prev in range(k)</code> runs
+over every previous nucleon, i.e. the complete graph. The canonical <code>12A-1</code> IS a
+fit over four values of A and should be confirmed at the source before being
+leaned on.</p>
+<p><strong>Why that matters beyond bookkeeping.</strong> <code>QOU.Mass.CoordinationSaturation</code>
+(sorry-free) refutes <code>M = C(A,2)</code> as a coordination law — it gives <code>B/A = ε(A-1)/2</code>, unbounded, no plateau, so observed saturation forces bounded degree.
+The NF route's interface schedule is exactly that refuted complete graph, while
+the canonical route's is linear in A. So the two routes differ on precisely the
+axis a proved Lean result already rules on.</p>
+<h3>Scope</h3>
+<ul>
+<li>This does <strong>not</strong> say the NF route is wrong. It says the two routes build
+different braids, in two identified ways, and that one of those ways
+(complete-graph interfaces) is the shape <code>CoordinationSaturation</code> excludes as
+a <em>law</em>. Whether <code>build_atom_nf_mp</code> intends to be a coordination law at all is
+not established here.</li>
+<li>The A=1 residual (5.045e-4) is now fully explained by difference 1 alone: at
+A=1 there are no interfaces, and the words differ by exactly the one trailing
+proton letter.</li>
+</ul>
+<h2>The last fitted quantity is now measured — and BOTH schedules are already excluded in Lean</h2>
+<p><code>12A-1</code> was the one number above obtained by fitting four points. Confirmed at
+the source and extended to A=6. Interface count = total minus <code>11A</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Z,N</th>
+<th>A</th>
+<th>total</th>
+<th>11A</th>
+<th>interfaces</th>
+<th>A-1</th>
+<th>C(A,2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,0</td>
+<td>1</td>
+<td>11</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1,1</td>
+<td>2</td>
+<td>23</td>
+<td>22</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2,1</td>
+<td>3</td>
+<td>35</td>
+<td>33</td>
+<td><strong>2</strong></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2,2</td>
+<td>4</td>
+<td>47</td>
+<td>44</td>
+<td><strong>3</strong></td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>3,1</td>
+<td>4</td>
+<td>47</td>
+<td>44</td>
+<td><strong>3</strong></td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>3,2</td>
+<td>5</td>
+<td>59</td>
+<td>55</td>
+<td><strong>4</strong></td>
+<td>4</td>
+<td>10</td>
+</tr>
+<tr>
+<td>3,3</td>
+<td>6</td>
+<td>71</td>
+<td>66</td>
+<td><strong>5</strong></td>
+<td>5</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Canonical interfaces = A-1 exactly: a LINEAR CHAIN.</strong> Independently corroborated
+by the function's own docstring, which accounts for <code>2A + 1</code> non-braid letters as
+"two per nucleon ... plus one per interface" — one interface at A=2, i.e. a chain.
+So <code>11A + (A-1) = 12A - 1</code>; the fit was right and is now derived.</p>
+<h3>The two routes sit on the two coordination laws the corpus has ALREADY excluded</h3>
+<pre><code>canonical:  11 letters/nucleon + (A-1) interfaces        &#x3C;- LINEAR CHAIN
+NF:         11 letters/nucleon + C(A,2) interfaces + Z   &#x3C;- COMPLETE GRAPH
+</code></pre>
+<p>And AGENTS.md records a proved, sorry-free Lean exclusion for <strong>each</strong>:</p>
+<ul>
+<li><strong>Complete graph</strong> — <code>QOU.Mass.CoordinationSaturation</code>: <code>M = C(A,2)</code> gives
+<code>B/A = eps(A-1)/2</code>, unbounded, no plateau; observed saturation forces bounded
+degree, so <code>z = A-1</code> is refuted <strong>structurally</strong>, not merely at 4He. That is
+the NF route's schedule.</li>
+<li><strong>Linear chain</strong> — <code>QOU.MassTheory.ChainBondOrderDependence.orderIndependent_iff</code>:
+the chain bond sum is arrangement-invariant iff <code>L_pp = L_pn = L_nn</code>, and a
+nucleus has no arrangement (scope-(b), bean <a href="../qou-m07y/"><code>qou-m07y</code></a>). That is the canonical
+route's schedule.</li>
+</ul>
+<p><strong>Neither schedule is a coordination law the corpus can hold.</strong> The two routes are
+not "one right, one wrong" — they are the two shapes the extensive-term arc has
+separately proved cannot carry the binding law.</p>
+<h3>Scope — what this does NOT say</h3>
+<ul>
+<li>Those Lean results exclude these graphs <strong>as coordination laws for the
+extensive binding term</strong>. They do not, by themselves, say a word builder may
+not use such a schedule for some other purpose. Whether either builder claims
+to be a coordination law is <strong>not</strong> established here, and asserting it would be
+the set-level-to-truth-value slide AGENTS.md names as <code>da-arity-conflation</code>.</li>
+<li>It does not identify a defect in either builder, and does not say which word is
+the nucleon.</li>
+</ul>
+<hr>
+<h2>🛑 RESOLVED, and it was never a defect: the per-proton letter is the ELECTRONS</h2>
+<p>I called the trailing <code>for _ in range(Z)</code> loop "the only letter in that function
+with no comment" and put it to the author as an open question. <strong>It is fully
+explained</strong>, and the explanation is in the corpus — just not in the Python file.</p>
+<p><code>tools/hecke-engine/src/gram.rs:673 build_atom_nf</code> is the Rust original of the
+same construction, and there the loop reads:</p>
+<pre><code>// Electrons: pe crossing (EM channel, gen=1)
+for _ in 0..z_count {
+    nf = hm(&#x26;nf, 1.0, -h, 1, h);
+}
+</code></pre>
+<p><strong>One proton-electron crossing per proton</strong> — a neutral atom has <code>Z</code> electrons.
+The Python port dropped the comment; nothing else.</p>
+<h3>The real finding this exposes: the two builders model DIFFERENT OBJECTS</h3>
+<p>Measured: <code>mass_at_3A_proper.py</code> contains <strong>zero</strong> occurrences of
+<code>electron</code> / <code>EM channel</code> / <code>pe</code>. Its own docstring accounts for every letter as
+"two per nucleon ... plus one per interface", with no electron term, and its name
+says <code>3A</code> — three strands per nucleon, nothing else.</p>
+<pre><code>build_atom_nf / build_atom_nf_mp   nucleus + Z electron crossings  -> the ATOM
+atom_braid_word_3A                 3A strands, no electrons        -> the NUCLEUS
+</code></pre>
+<p>So the A=1 residual of 5.045e-4 is <strong>the hydrogen electron</strong>. Not a bug, not a
+convention mismatch — the two routes were never computing the same object, and
+comparing their traces was comparing an atom against a nucleus.</p>
+<p><strong>A naming trap worth recording:</strong> <code>atom_braid_word_3A</code> has "atom" in its name and
+contains no electrons, while <code>build_atom_nf</code> has "atom" in its name and does. That
+function already carries a <code>NAME IS A MISNOMER</code> banner for a different reason (it
+returns Hecke elements, not a braid word); this is a second way the name misleads.</p>
+<h3>What this does and does not change</h3>
+<ul>
+<li><strong>Retires</strong> the "uncommented per-proton letter" as a question for the author.
+The Python port should carry the Rust comment; that is a docs fix, not a
+decision.</li>
+<li><strong>Does NOT</strong> explain the interface-schedule difference (chain <code>A-1</code> vs complete
+graph <code>C(A,2)</code>). That is inter-nucleon, has nothing to do with electrons, and
+remains exactly as recorded above.</li>
+<li><strong>Does NOT</strong> retract the probe: every assertion in
+<code>nucleon_word_route_divergence_probe.py</code> still holds as measured. What changes
+is the INTERPRETATION of the one-letter difference at A=1.</li>
+</ul>
+<h2>🛑 THE RULING'S REAL BLAST RADIUS IS <code>atom_braid_word_3A</code>, AND IT IS 339 CALLERS</h2>
+<p>Found 2026-09-05 from <a href="../qou-i229/"><code>qou-i229</code></a>/<a href="../qou-46ab/"><code>qou-46ab</code></a>, by trying to regenerate an unrelated
+witness and getting a different number.</p>
+<p>This bean scoped consumers of <strong><code>build_atom_nf_mp</code></strong> and measured <strong>7</strong>. But the
+intra-ordering default the ruling changed lives on <strong><code>atom_braid_word_3A</code></strong>:</p>
+<pre><code>339  live Python callers (excluding _deprecated)
+  7  that name `intra_order` explicitly
+332  that SILENTLY take the new `borromean` default
+ 57  committed witnesses referencing it
+</code></pre>
+<p><strong>Every witness among those generated before 2026-09-05 and not regenerated is
+now stale</strong>, and stale invisibly — the producer still runs, still passes its own
+assertions, and returns a different number.</p>
+<h3>The worked example</h3>
+<p><code>atomic-tr-m-mpfr-50dps.witness.json</code> (computed 2026-08-29) records
+<code>tr_M(proton) = 1.14575978231523894</code>. Re-running the producer today gives
+<code>0.62932842249489294</code>. Same pin, same anchor, same 11-letter word length, same
+kernel. Measured directly:</p>
+<pre><code>intra_order=grouped     1.1457598292260762   &#x3C;- reproduces the witness
+intra_order=borromean   0.6293284926174815   &#x3C;- the ruling
+</code></pre>
+<p>A factor of <strong>1.82</strong> on the proton and <strong>2.08</strong> on the neutron. Not the kernel
+(<code>--method hoefsmit-python</code> agrees) and not a native-extension issue (the
+pure-Python fallback gives the same).</p>
+<h3>It has already propagated into published content</h3>
+<p><code>prop:q-hecke-seminormal-character-closure</code> was migrated C → D earlier the same
+day <strong>from that stale witness</strong>, so its five nuclei are now right in convention
+and wrong in ordering. The block is flagged rather than re-substituted: those
+figures moved once already today on a witness that predates a ruling, and moving
+them again before the ordering question is settled for that quantity would
+compound rather than fix.</p>
+<h3>Date-partitioned (2026-09-05)</h3>
+<pre><code>witnesses referencing atom_braid_word_3A (live)   57
+  computed BEFORE the ruling                      56   &#x3C;- candidate stale
+  computed on/after                                1
+  no computedAt                                    0
+</code></pre>
+<p>Oldest run to 2026-05-09, so this is not a recent-drift problem — it is the whole
+history of the function's consumers.</p>
+<p><strong>56 is an UPPER BOUND, not the answer.</strong> A witness referencing the function is
+only stale if the intra-word core actually reaches a value it records: a producer
+may call it for a crossing count, at a size where the core is degenerate, or pass
+<code>intra_order</code> explicitly. Confirming each means re-running its producer and
+diffing — which is the job, and which is why the number to act on is smaller than
+56 and cannot be got at by grep.</p>
+<h3>✅ THE PASS IS DONE (2026-09-05, owner-approved "go")</h3>
+<p>53 producers re-run, one run each, committed witness as the baseline.</p>
+<pre><code>CHANGED (raw)   20      SAME  13      ERROR  16      TIMEOUT  4
+</code></pre>
+<p><strong>But 20 is not 20.</strong> A binary changed/unchanged test conflates a 1.8× ordering
+shift with library last-digit churn, so the raw verdict needed the same
+discrimination guard everything else in this bean has needed. Two passes:</p>
+<pre><code>relative magnitude > 1e-9        20 -> 11   (drops 9 metadata/mpmath churn,
+                                             worst case rel 5e-48)
+AND on a non-negligible value    11 ->  9   (drops 2 whose only changes are
+                                             residuals at 1e-17 and 1e-51,
+                                             i.e. numerical zeros)
+</code></pre>
+<p><strong>9 witnesses were genuinely stale.</strong> The separation is not marginal: 47 orders
+of magnitude between the noise ceiling and the material floor, relative shifts of
+0.61–1.9 on values from 1e0 to 7.6e3. <code>h6-deuteron-free-word-chi-lambda</code> shows it
+cleanly — <code>tr_M_bound</code> 0.5752 → 0.1520 and <code>tr_M_free</code> 1.1317 → 0.2990, a
+consistent <strong>3.8×</strong>, exactly the intra-ordering factor measured on this bean.</p>
+<p>Only the 9 are committed. The 11 non-material regenerations were reverted: each
+would have traded a meaningless digit for a <strong>degraded environment record</strong> (this
+container has no <code>pyhecke_native</code>, so 6 of the set drop it), and that is the wrong
+side of the trade when no number moves.</p>
+<h3>THE PAYOFF: the character-closure block is now correct on all three axes</h3>
+<p><code>atomic-tr-m-mpfr-50dps.witness.json</code> was one of the 9. Its regeneration supplied
+the values that block had been flagged for:</p>
+<pre><code>atom       grouped (superseded)   borromean (the ruling)
+proton     1.14575978232          0.62932842249
+neutron    0.98774375682          0.47513351767
+deuteron   0.57517232973          0.15196834396
+tritium    0.22931014615          0.02914404235
+3He        0.40376713691          0.05859625835
+</code></pre>
+<p>A factor of <strong>1.8 to 7.9, growing with A</strong>. The block now carries convention D,
+the borromean ordering, and the muon pin — all three from the producer.</p>
+<h3>THE RULING BREAKS PRODUCERS, NOT JUST NUMBERS</h3>
+<p>The 16 errors are the finding this pass did not expect. They split three ways:</p>
+<p><strong>(a) Genuinely broken BY the ruling — 6.</strong> These are not stale numbers, they are
+producers whose invariants the alternating word violates:</p>
+<pre><code>classical_floor_derivation_probe      ValueError: non-monotone word: gen 0 after 1
+derived_chi_catalogue_build           duplicate catalogue cell ('borromean', (3,), ...)
+probe_canonical_braid_interface_...   Unrecognised interface d=-0.104458...
+he4_magnus_omega2_sign_sparse_probe   GATE FAIL: sign disagrees with triton
+qbeta_level_k_binding_operator_probe  KeyError: (3, 2, 1)
+qbeta_mixed_chain_closed_form_probe   KeyError: 'tr_M_at_q0'
+</code></pre>
+<p><code>classical_floor_derivation_probe</code> is the clearest: it <strong>asserts the word is
+monotone in the generator index</strong>, which the grouped order satisfied and the
+alternating order cannot. That assertion encodes the superseded convention.</p>
+<p><strong>(b) Container limitations — 6.</strong> 4 need <code>pyhecke_native</code> (absent here, and the
+build I made had an incompatible API); 2 fail importing <code>codata_constants</code>.</p>
+<p><strong>(c) Witness-gate exits — 4.</strong> These producers ran and emitted; the non-zero exit
+is a raw-float64 or environment-record gate, not a computation failure. Their
+content was reverted unread by the harness and is still unknown.</p>
+<h3>THE RESIDUE PASS — and it grew the BROKEN count, not the regenerated one</h3>
+<p>The 4 gate-exit producers and the 4 timeouts, re-run (gates tolerated; 1200 s).</p>
+<p><strong>Gate-exits.</strong> All four had genuine numeric change — verified by multiset
+comparison, not just a length check, because two of them also gained a new
+<code>invocation</code> block and a schema addition is not mathematics.
+<code>per-irrep-pole-atom-crystal</code> shares <strong>zero</strong> numeric values with its
+predecessor. But three of the four now have <strong>FAILING ASSERTIONS</strong>:</p>
+<pre><code>markov_trace_axiomatic_multi_atom      char_fast_cross_check_ok
+per_irrep_pole_atom_crystal            asserted_atoms_match_closed_form_shift
+nastokes_multigen_cluster_additivity   R3_rel_lambda_robust_within_10pct
+</code></pre>
+<p>Those are <strong>not stale numbers</strong>. They are the same class as the six errors —
+assertions that held under the grouped word and do not hold under the
+alternating one. Reverted rather than committed: a witness recording
+<code>passed: false</code> is a failure, and committing it would file a failure as a
+result.</p>
+<p><strong>Timeouts.</strong> <code>atomic_tr_m_helium4</code> completed in 481 s and is a genuine
+regeneration. <code>d_frame_interface_twelve_derivation_probe</code> completed in 450 s
+with <strong>no</strong> change (reverted). Two still exceed 1200 s.</p>
+<h3>RUNNING TOTALS</h3>
+<pre><code>regenerated (correct under the ruling)   11
+BROKEN BY the ruling                      9   &#x3C;- was 6
+unchanged                                14
+container limitations                     6
+still timing out                          2
+</code></pre>
+<p><strong>The broken count is the headline.</strong> Nine producers do not merely print
+different numbers — they assert properties the alternating word does not have.
+<code>classical_floor_derivation_probe</code> asserts the canonical word is <strong>monotone in
+the generator index</strong>; <code>per_irrep_pole_atom_crystal</code> asserts its atoms match a
+closed-form shift; <code>nastokes</code> asserts a 10 % robustness bound. Each encodes the
+superseded convention as a claim about the mathematics.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Re-run and diff — 11 regenerated in total.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Gate-exit producers re-run tolerating the gate.</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Timeouts retried at 1200 s — 1 completed, 1 no-change, 2 still over.</li>
+</ul>
+<h3>🛑 THE "9 BROKEN BY THE RULING" IS ACTUALLY 3. I MISATTRIBUTED SIX.</h3>
+<p>Owner-approved "fix broken producers / work monotonicity". The first thing that
+had to go was my own classification, which was built by <strong>reading error strings</strong>
+instead of testing.</p>
+<p>The discriminator is obvious in hindsight: run each producer with the OLD
+ordering forced (patching <code>atom_braid_word_3A</code>'s default, so the 332 producers
+that never name <code>intra_order</code> are covered) and see whether the failure survives.</p>
+<pre><code>fails under BOTH        -> pre-existing, merely surfaced by the pass
+fails only under borromean -> caused by the ruling
+</code></pre>
+<p>Exit code alone is not enough: three producers exit non-zero on a witness gate
+under <em>both</em> orderings, which masks whether their assertions differ. Those were
+re-tested at ASSERTION level.</p>
+<pre><code>producer                                verdict
+nastokes_multigen_cluster_additivity    RULING   16/16 grouped, 15/16 borromean
+                                                 (R3_rel_lambda_robust_within_10pct)
+qbeta_level_k_binding_operator_probe    RULING   KeyError: (3, 2, 1)
+classical_floor_derivation_probe        RULING, CONDITIONAL — see below
+markov_trace_axiomatic_multi_atom       pre-existing  char_fast_cross_check_ok
+                                                      fails BOTH ways
+per_irrep_pole_atom_crystal             pre-existing  asserted_atoms_match_
+                                                      closed_form_shift, BOTH ways
+derived_chi_catalogue_build             pre-existing  non-idempotent
+probe_canonical_braid_interface_comp.   pre-existing  convention mismatch
+qbeta_mixed_chain_closed_form_probe     pre-existing  KeyError: 'tr_M_at_q0'
+he4_magnus_omega2_sign_sparse_probe     UNDECIDED — grouped run timed out
+</code></pre>
+<p><strong>The two I got most wrong, and how:</strong></p>
+<ul>
+<li><code>classical_floor_derivation_probe</code> does <strong>not</strong> assert monotonicity. It calls
+the dispatcher, which correctly routes the non-monotone word to the general
+kernel — which then fails on <code>ModuleNotFoundError: pyhecke_native</code>, absent from
+this container. So it is ruling-caused only <em>because</em> the ruling changes which
+kernel runs; with the native present it would work, slowly. My headline claim
+that it "asserts the canonical word is monotone" was wrong, and the whole
+"decide this first, the others follow" framing rested on it.</li>
+<li><code>derived_chi_catalogue_build</code>'s duplicate cell is <code>('borromean', (3,), 'borromean-baryon')</code> — a <strong>knot</strong> named borromean, word <code>[-1,+2,-1,+2,-1,+2]</code>,
+nothing to do with <code>intra_order="borromean"</code>. Its committed catalogue is dated
+<strong>2026-06-07</strong>, months before the ruling, and already holds the key. I flagged
+it by matching a string.</li>
+</ul>
+<p><strong>So five of the "broken" producers are pre-existing failures the regeneration
+pass merely surfaced</strong> — they are not in CI, so nobody was running into them.
+That is a finding in its own right and a better one than the count I reported.</p>
+<h3>MONOTONICITY: answered — it is a COST, not a breakage</h3>
+<p><code>chi_monotone_transfer.py</code> carried, as a "KEY FACT (verified, every atom D…⁷Li)",
+that the atom braid word has a monotone non-decreasing generator sequence.
+Measured under both orderings:</p>
+<pre><code>grouped     [0,0,0,0,0,0,0,1,1,1,1,2,3,3,…]   monotone
+borromean   [0,1,0,1,0,1,0,0,1,0,0,2,3,4,…]   NOT monotone
+</code></pre>
+<p><strong>The ruling falsifies it.</strong> Monotonicity <em>is</em> contiguity, so this is a fourth
+instance of the pattern <code>docs/audits/2026-09-06-canonical-extremality-is-grouped- specific.md</code> documents, alongside per-letter factorisation, the six <code>c₁</code> values
+and the <code>f₁/f₀</code> extremality. Docstring corrected to say so.</p>
+<p>It is not breakage. <code>chi_all_lambda_any</code> dispatches on <code>word_is_monotone</code> and
+routes non-monotone words to a general kernel that is <strong>correct but <code>d_λ</code>-bound</strong>
+— A=3 costs 0.36 s, A=4 costs 621 s, A≥5 impractical (<a href="../qou-wdij/"><code>qou-wdij</code></a>). <strong>That is
+exactly why two producers time out at 1200 s.</strong> The ruling's real cost is
+scalability, and the fix that restores <code>O(A)</code> is the three-level-window transfer
+that <code>chi_kernel_conformance_harness</code> was written to be the oracle for.</p>
+<h3>FIXED</h3>
+<ul class="contains-task-list">
+<li>
+<p><code>interface_composition.py</code> accepted only <code>d = -h/2</code> for a pn junction, while
+<code>atom_braid_word_3A</code> defaults to <code>pn_convention="bring_color_weighted"</code> and
+emits <code>-h(1-δ/2)/2 = -0.104458…</code>. Verified to 1e-12 against
+<code>flavor_split_leading</code>. Both spellings now accepted, δ derived rather than
+hardcoded so the two cannot drift.
+<code>probe_canonical_braid_interface_composition</code> now passes <strong>6/6</strong>, "all atoms
+closed-form == from-word: True". Confirmed pre-existing: it failed identically
+under grouped.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" checked disabled> Classification corrected — 3 ruling-caused, 5 pre-existing, 1 undecided.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" checked disabled> Monotonicity settled and the false KEY FACT corrected.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" checked disabled> The pn convention mismatch fixed.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" disabled> <code>he4_magnus_omega2_sign_sparse_probe</code> — needs >300 s under grouped to
+decide which bucket it is in.</p>
+</li>
+</ul>
+<h3>✅ BOTH GENUINE BREAKAGES FIXED — and each was hiding a finding</h3>
+<p><strong><code>qbeta_level_k_binding_operator_probe</code> — <code>KeyError: (3, 2, 1)</code>.</strong> Section [5]
+hardcodes <code>(3,2,1)</code> and <code>(2,2,1,1)</code> and looks them up in <code>small</code>, the shapes
+carrying a sub-unit eigenphase. Under the ruled word <code>small</code> is <strong>empty</strong> — the
+probe's own stdout says so — and the lookup raised.</p>
+<p><strong>The absence is the result.</strong> That section exists to show the 0.13 % sum
+coincidence is a degeneracy-wall artefact; under the ruled word the coincidence
+<em>does not arise at all</em>, which is stronger. The guard reports that and the
+assertion passes on the absence rather than being skipped — skipping drops a
+check. With the crash gone the probe reports what it was hiding:</p>
+<pre><code>grouped     8/8
+borromean   6/8
+  binding_character_is_largest_in_a_tl_kernel_block   fails
+  the_only_small_eigenphases_are_in_blind_blocks      fails
+</code></pre>
+<p><strong><code>nastokes_multigen_cluster_additivity</code> — <code>R3_rel_lambda_robust_within_10pct</code>.</strong>
+One boolean over <code>max(spreads)</code> across three independent measures, so a single
+one moving turned the flag red without saying which:</p>
+<pre><code>measure       grouped   borromean
+(0,1)         1.034x    1.059x     robust under both
+(3,4)         1.099x    1.065x     robust under both
+band-local    1.044x    2.099x     GROUPED-SPECIFIC
+</code></pre>
+<p>Per-measure flags added alongside the aggregate (kept, so nothing silently
+loosens). Witness now reads 17/19 with <code>[band-local]</code> named. Note <code>(3,4)</code> sits
+at <strong>1.099 under grouped</strong> — 0.001 from the threshold — so the old single flag
+was one digit of noise from failing for an unrelated reason.</p>
+<h3>THE GROUPED-SPECIFIC LIST IS NOW SEVEN</h3>
+<pre><code>1. per-generator/per-letter factorisation      (prior)
+2. the six c₁ values                           (prior)
+3. f₁/f₀ extremality                           (prior)
+4. MONOTONICITY of the generator sequence      (this pass)
+5. binding character largest in a TL-kernel block   (this pass)
+6. small eigenphases confined to blind blocks       (this pass)
+7. band-local λ-robustness within 10 %              (this pass)
+</code></pre>
+<p>Each was a property of <strong>contiguity</strong>, and each read as evidence of
+correctness until the ruling separated the two. Three of them were only
+visible because a crash was removed.</p>
+<p>Corroboration from a sibling: <code>docs/audits/2026-09-06-the-classical-floor-is- interface-parity.md</code> measures the ℏ_q⁰ floor <strong>invariant</strong> under both
+<code>intra_order</code> and <code>pn_convention</code> — which independently confirms that
+<code>classical_floor_derivation_probe</code>'s failure cannot be mathematical, exactly
+as the discriminator found.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Both genuine ruling breakages fixed.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <code>he4_magnus_omega2_sign_sparse_probe</code> — still undecided; needs >300 s
+under grouped to place it in a bucket.</li>
+<li class="task-list-item"><input type="checkbox" disabled> The three pre-existing failures with no obvious fix
+(<code>derived_chi_catalogue_build</code> non-idempotency,
+<code>markov_trace_axiomatic_multi_atom</code> and <code>per_irrep_pole_atom_crystal</code>
+failing their own assertions both ways) are unrelated to this bean and
+want beans of their own.</li>
+</ul>
+<h3>METHOD NOTE, EARNED TWICE</h3>
+<p>A blanket <code>git checkout -- computations/</code> run to clean witness churn destroyed
+the qbeta source fix <strong>twice</strong> before it landed. Commit the source change
+BEFORE cleaning generated files; the two live in the same directory and a path
+that matches one matches the other.</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <code>binding_combiner_markov_peel_fallback</code> and <code>triton_magnus_omega2_sign_probe</code>
+need >1200 s, or a smaller case.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Decide whether <code>intra_order</code> should have defaulted at all. A
+behaviour-changing default across 339 callers is invisible by construction;
+an explicit-argument-required signature would have surfaced all 332 at
+import time instead of silently changing their numbers.</li>
+</ul>
+<h2>Last undecided producer classified — the pass is closed</h2>
+<p><code>he4_magnus_omega2_sign_sparse_probe</code> was the one producer left unplaced after
+the regeneration pass. Forced to the OLD <code>grouped</code> ordering it ran <strong>33+
+CPU-minutes without completing</strong> inside a 2700 s budget — the same outcome it
+has under <code>borromean</code>.</p>
+<pre><code>fails/does-not-complete under BOTH orderings  ->  PRE-EXISTING
+</code></pre>
+<p>So it is not a breakage of this ruling. Its cost is structural: it dispatches
+over all 77 partitions of 12, building <code>sigma_csr</code>/<code>germ_csr</code> at dimensions to
+d_λ = 7700, and its weight family (<code>d_q²/[n]_q!</code>, Plancherel) vanishes nowhere,
+so the row cap that bought 99.5x on the Wenzl bridge (<a href="../qou-fq0f/"><code>qou-fq0f</code></a>) cannot be
+applied to it as written. Recorded separately as <strong><a href="../qou-za3q/"><code>qou-za3q</code></a></strong>, which also
+raises whether that weight is the intended one — it is named <code>y_λ</code> in its own
+docstrings while being a different family.</p>
+<p>Final tally for the pass: two genuine breakages (both fixed), and every other
+failure pre-existing — <a href="../qou-pdfx/"><code>qou-pdfx</code></a>, <a href="../qou-g94g/"><code>qou-g94g</code></a>, <a href="../qou-4sqq/"><code>qou-4sqq</code></a>, and now <a href="../qou-za3q/"><code>qou-za3q</code></a>.</p>
+<h2>One producer the sweep missed</h2>
+<p><code>binding_canonical.py</code> was still emitting <strong>grouped</strong> values and nothing caught
+it: deuteron <code>tr_M_atom</code> 0.57517224391777 (grouped) where the ruling gives
+0.15196833920423. Surfaced only when it was re-run as a smoke-test of an
+unrelated change, not by the 56/57-witness sweep — because its witness does not
+reference <code>atom_braid_word_3A</code> by name, which is how that sweep selected its
+targets. Regenerated; tritium, helium-3 and helium-4 moved with it.</p>
+<p>That is a gap in the sweep's selector, not a one-off: any producer that reaches
+the canonical word indirectly was invisible to it. Worth re-running the sweep
+on a selector that keys on the VALUES (a grouped-era tr_M is recognisable) rather
+than on the import name — the same argument
+<code>y_lambda_convention_c_fingerprint_audit.py</code> makes for convention detection.
+Whether <code>atom_braid_word_3A</code> should be changed to interleave. That is a
+685-call-site edit that moves every absolute trace in the corpus by <code>3.8×</code>–<code>14.3×</code>,
+and it needs an owner ruling, not a probe. This measurement is the thing that had
+to come first: it establishes that the fix is <em>bounded</em> (one multiplicative
+factor per atom, in closed form) and that the log-ratio surface is not at risk
+either way.</p>
+<h2>FIXED (2026-09-05, owner ruling: "fix atom_braid_word_3A now")</h2>
+<p><code>atom_braid_word_3A</code> now emits <code>β_Bor</code> by default. The change is in
+<code>pyhecke.atom.nucleon_word_letters</code> — a new WORD-level builder, because
+<code>nucleon_gen_chains</code> returns the letters bucketed by generator and therefore
+<em>structurally cannot</em> express an interleaving; that is why the bug survived a
+comment (<code># B₃ confinement: (σ₀·σ₁⁻¹)³</code>) sitting directly above the code that
+contradicted it. <code>intra_order="grouped"</code> reaches the pre-2026-09-05 word, so
+every published absolute number stays reproducible (verified to <code>6e-23</code>, the
+precision of the literal I compared against).</p>
+<h3>What the change did to the live suite, measured rather than assumed</h3>
+<ul>
+<li><code>the_character_ratio_derivation_path_is_the_bond_model_probe</code> — <strong>numbers
+bit-identical</strong>: <code>0.508229789376739</code>, <code>0.205135640448650</code>,
+<code>0.311386312072596</code>, <code>0.125684152895266</code>. A live confirmation of the
+invariance on production code, not a rebuild of it.</li>
+<li><code>the_canonical_mass_trace_factorises_over_the_chain_probe</code> — 2 of 7 checks
+went red exactly as predicted (the per-generator factorisation and the Jones
+product); the bond constants, <code>L_pp + L_nn</code>, the 31 % figure and the offset
+inversion did not move. Both red checks are properties of the GROUPED word,
+so the probe now asks for it by name. Back to 7/7.</li>
+<li><code>the_canonical_closure_is_a_chain_of_torus_links_probe</code> — same story, 5/5.</li>
+<li>float64 gate: <strong>0 new hits</strong> (26 pre-existing in <code>mass_at_3A_proper.py</code>,
+identical count at HEAD; not touched).</li>
+</ul>
+<h3>A sharper fact the fix surfaced, which is not just bookkeeping</h3>
+<p>The chain form — "every generator in exactly one contiguous run", hence a
+linear connected sum of <code>(2,k)</code> torus links — is <em>also</em> grouped-specific. Under
+<code>β_Bor</code> each nucleon's block is the <strong>Borromean rings</strong>: prime, non-split, not a
+torus link. This arc's own stated criterion for where many-body binding could
+live is "a closure that fails to be composite — non-split, prime, with the kind
+of irreducibly multi-component linking the Borromean rings have". The corrected
+word satisfies that criterion — <strong>at the wrong level</strong>. The nucleons are still
+strung on a chain, blocks still overlap in one strand, and <code>L</code> is unchanged to
+<code>~1e-60</code>. So the Borromean structure is intra-nucleon and buys no many-body
+binding. Recorded in the block, not overstated.</p>
+<h2>FORMALISED (2026-09-05): <code>QOU.Mass.IntraOrderingInvariance</code>, sorry-free</h2>
+<p>Owner: "prove assertions in lean." Twelve theorems, all
+<code>[propext, Classical.choice, Quot.sound]</code> — no <code>sorryAx</code>.</p>
+<p>The load-bearing one is <strong><code>chainRatio_eq_of_intra</code></strong>: given the connected-sum
+input (<code>tr_M(W_atom) = F · ∏ᵢ(z+dᵢ)</code>, <code>tr_M(W_free) = F</code>), two orderings with
+intra factors <code>F₁</code> and <code>F₂</code> give the <em>same</em> ratio — and <strong>no hypothesis relates
+<code>F₁</code> to <code>F₂</code></strong>. That is the point. The measured factors are <code>14×</code> apart, and the
+invariance still holds, because it is cancellation rather than a near-miss. Then
+<code>L_chain_eq_sum_of_intra</code> / <code>L_chain_indep_of_intra</code> carry it to <code>L</code> via
+<code>ChainTraceFactor.neg_log_prod</code>.</p>
+<p>The other half: <code>chainDiff_scales</code> proves <code>F₁(1−P) = (F₁/F₂)·F₂(1−P)</code>, so
+<code>binding_canonical</code>'s difference route scales exactly by the intra ratio, and
+<code>chainDiff_ne</code> proves it genuinely differs when <code>F₁ ≠ F₂</code> and <code>P ≠ 1</code>.</p>
+<p><strong><code>grouped_ne_borromean</code></strong> settles that the two words are different objects
+without appealing to <code>q₀</code> at all: at <code>q = 1</code>, where <code>h = 0</code> and both are
+elementary, the per-generator product is <code>1/4</code> and the Borromean closed form
+(reused from <code>QOU.BraidsAndKnots.BorromeanMarkovTrace</code>) is <code>1</code>. So the <code>82 %</code>
+gap is not a deformation artefact.</p>
+<h3>The definitions are pinned to the engine, which is the part that could have been fake</h3>
+<p>A Lean proof about <code>groupedConfinement</code> is worth nothing unless that definition
+IS <code>tr_M(σ₀³σ₁⁻³)</code>. Probe §7 checks both against the 200-bit engine:</p>
+<pre><code>groupedConfinement    Lean def 0.1800645395355010983036   rel 1.4e-59
+borromeanConfinement  Lean def 0.9985621638367872659512   rel 5.0e-60
+</code></pre>
+<p>So the theorems are about the measured words, not lookalike expressions.</p>
+<h3>Scope, stated tightly</h3>
+<p>Connected-sum multiplicativity is <strong>assumed, not proved</strong> — same as
+<code>ChainTraceFactor</code>, which says so too. This file proves everything that follows
+from it, and nothing about whether the bond model is <em>right</em>: <code>B = α L</code> remains
+the open interpretation of <code>rem:bond-log-ratio-is-a-free-energy</code>.</p>
+<h3>Toolchain note for whoever builds this next</h3>
+<p><code>lake exe cache get</code> <strong>cannot run in this container</strong>: the elan toolchain ships
+without <code>libleancpp</code>/<code>libLean</code>, so linking the <code>cache</code> executable fails with
+<code>/usr/bin/ld: cannot find -lleancpp</code>. Mathlib had to be built from source (3089
+jobs, ~50 min). Nothing is wrong with the repo; budget for it or fix the
+toolchain image.</p>
+<p><code>QOU.lean</code> now imports the new module, which also brings
+<code>QOU.Mass.ChainTraceFactor</code> under the umbrella — nothing had imported it, so it
+was invisible to every import-walking tool (blueprint, doc-gen) despite being
+compiled by the <code>globs</code> target.</p>
+<h2>Overclaim corrected at rebase (2026-09-05) — the retraction was right, and it caught me too</h2>
+<p>The 2026-09-05 ordering work said <code>atom_braid_word_3A</code> "emits <code>β_Bor</code>" and that
+"each nucleon's block <strong>is</strong> the Borromean rings". Both are wrong, in exactly the
+way the retraction section above names, and they are corrected in the code
+docstrings, the probe docstring and the content block.</p>
+<ul>
+<li>The block is <strong>eleven</strong> letters, two of them averaged, hence not a braid and
+not <code>β_Bor</code> under any arrangement. Only its six-letter confinement <strong>core</strong>
+changed order.</li>
+<li>"The block is the Borromean rings" was worse than loose: a block with averaged
+letters has no single closure at all — <code>tr_M</code> of it is a weighted sum of
+branch closures — so there is no link to identify.</li>
+<li>The follow-on claim that the corrected block therefore satisfies this arc's
+"non-split, prime, irreducibly multi-component" criterion is <strong>withdrawn</strong>. It
+fails twice: a weighted sum of closures is not one link, and containing
+<code>β_Bor</code> as a subword is not being prime. What is measured is only that <code>L</code> is
+unchanged to <code>~1e-60</code>.</li>
+</ul>
+<p>The measurements were never affected — probe §2 rebuilds both arrangements and
+reproduces <code>atom_braid_word_3A</code>'s own trace to <code>1e-60</code> under each, and the
+retraction's <code>1.145759692457300869689082</code> is the same number as this bean's
+<code>R_quark grouped</code> proton. It was the <em>prose</em> that outran them, which is the
+identical failure the retraction records one section up. Twice in one day on one
+bean is the signal: <strong>do not name an object from how it was constructed.</strong></p>
+<h2>🛑 THE 5.045e-4 RESIDUAL WAS A COINCIDENCE — this bean's founding number is retracted</h2>
+<p>Found at rebase, because fixing the ordering made
+<code>nf_vs_canonical_word_order_probe</code> go <strong>3/5</strong>. The failure was correct and the
+probe was wrong.</p>
+<p><strong>This bean concluded "the A=1 residual IS the word order". Withdrawn.</strong>
+Decomposed at 200 bits:</p>
+<pre><code>grouped intra, no electron   (pre-fix canonical)  1.1457596924573008697
+interleaved intra + electron (the NF route)       1.1463376906350050736
+  -> rel 5.044672e-04                             the "known residual"
+
+grouped intra + electron                          1.5534762115753358114
+  -> ordering alone, electron held fixed:  6.38x
+interleaved intra, no electron (canonical now)    0.6293284022029219182
+  -> electron alone, ordering held fixed:  0.82
+</code></pre>
+<p><code>build_atom_nf</code> adds <code>Z</code> electron crossings on gen 1; <code>atom_braid_word_3A</code>
+deliberately does not — it is the <strong>nucleus</strong>. So the two routes differed by
+<strong>both</strong> the ordering and the electron, and two large unrelated discrepancies
+landed within <code>5e-4</code> of each other. <code>build_atom_nf_mp(1,0)</code> is now verified to
+be exactly <code>atom_braid_word_3A(1,0)</code> plus one <code>σ₁⁻¹</code>, to <code>1e-40</code> — 25 digits
+agreeing, so this is identification, not a fit.</p>
+<p>The ordering fix removed one term and exposed the other at full size. That is
+why the probe went red, and the red was informative.</p>
+<h3>How it survived a day: a hardcoded transcription</h3>
+<p>Check 4 compared the canonical word against a <strong>hardcoded</strong> <code>nf_seq</code> literal
+transcribed from <code>build_atom_nf</code>'s source — and that transcription omitted the
+electron. So it asserted "same multiset, different order" against a word whose
+trace it does not reproduce. Nobody noticed because the two errors cancelled
+into a plausible-looking <code>5e-4</code>.</p>
+<p><strong>Third instance on this bean of the same error class</strong> — naming an object from
+how it was constructed rather than instrumenting it. The first two are recorded
+above; this one had been passing CI. The rule that keeps failing to stick:
+<em>if a probe prints a word, it must have obtained that word from the producer,
+not from reading the producer.</em> Both checks are now measurements, 5/5.</p>
+<h3>What is NOT retracted</h3>
+<p>The ordering finding itself. <code>(σ₀σ₁⁻¹)³</code> is still <code>β_Bor</code> to <code>7e-61</code>, the
+grouped arrangement is still <code>82 %</code> away, and the two arrangements still give
+production blocks differing by <code>6.38×</code> at <code>A = 1</code>. What changes is the <em>story
+about the residual</em>: it was never evidence for the ordering, because it was
+never a pure ordering effect. The ordering finding rests on the Lean closed
+form, which is untouched by any of this.</p>
+<h2>GATED (2026-09-05): <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/word-provenance-gate.py"><code>scripts/word-provenance-gate.py</code></a></h2>
+<p>Three instances of the same error on one bean in two days, one of them green in
+CI — that is a gate, not another bean note. Owner: "add the gate."</p>
+<p><strong>What it catches.</strong> A hardcoded braid word — a list of 2- or 3-tuple crossing
+letters, including <code>+</code>/<code>*</code> forms — assigned to a name, in a file that also
+references a word producer or a Markov-trace entry point. Escape hatch
+<code># word-literal-ok: &#x3C;reason></code>, which may head a multi-line provenance note.</p>
+<p><strong>The mechanism is the annotation, not the detection.</strong> Writing down <em>why</em> a
+literal is trustworthy is the moment the author looks for the electron. An
+annotation reading "transcribed from <code>&#x3C;producer></code>" is the defect restated, and
+the gate's message says so.</p>
+<h3>Validated against the real defect, not a mock</h3>
+<p>Run against the actual committed <code>nf_vs_canonical_word_order_probe.py</code> at
+<a href="https://github.com/litlfred/qou/commit/08cb80478a9"><code>08cb80478a9</code></a>, it flags <code>nf_seq</code> at line 182. <strong>The gate would have caught the
+thing that shipped green.</strong></p>
+<h3>Precision: 151 -> 20, by narrowing three times</h3>
+<p>The first predicate fired on every isotope table in the corpus (<code>(Z, N)</code> pairs,
+<code>("2H", 1, 1)</code> rows, decay tables). A gate at 151 hits, mostly noise, is one
+nobody can adopt. Narrowed to three routes — word-ish NAME, crossing-string
+VOCABULARY, <code>(c, d, gen)</code> SHAPE in a file naming a trace — with a <code>tabular</code>
+exclusion for literals carrying non-crossing strings. Every surviving hit is a
+genuine word literal.</p>
+<h3>The self-test caught me twice, which is the point of having one</h3>
+<ul>
+<li>The escape hatch silently did not work for a marker heading a multi-line
+comment block — the shape a real provenance note takes. Found because my own
+annotation failed to suppress its hit.</li>
+<li><strong>The first negative control did not discriminate.</strong> Deleting the whole NAME
+route left the self-test green, because the known positive <code>nf_seq</code> was also
+caught by the crossing-string route. A self-test with one known positive
+proves only that <em>something</em> matches. Now each route has its own positive, and
+all five negative controls (disable NAME / TOKEN / SHAPE / detection / the
+tabular exclusion) fail the self-test as they must.</li>
+<li>The self-test count is derived, not written down: a hardcoded <code>4/4</code> was wrong
+within an hour, which is the same stale-literal failure the gate is about.</li>
+</ul>
+<h3>Wiring, and why it is not blocking on the whole tree</h3>
+<p><code>.github/workflows/word-provenance-gate.yml</code> is <strong>diff-scoped and blocking</strong>,
+exactly as <code>probe-float64-gate.yml</code> is and for the same reason. It stops the
+number growing.</p>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/precision-gates.sh"><code>scripts/precision-gates.sh</code></a> carries it <strong>advisory</strong>, red at 20, to keep the
+backlog visible. Those 20 are essentially all legitimate first-principles
+constructions (<code>(σ₀σ₁⁻¹)³</code> and friends) that need a one-line annotation — and
+they are deliberately <strong>not</strong> bulk-annotated here: writing "trustworthy
+because…" for a file I have not read is the same defect the gate catches. Drain
+per file, by whoever owns it. Two are annotated, in the probe I actually worked.</p>
+<h3>What it does not reach</h3>
+<p>Prose. Instances 1 and 2 were sentences in a bean and a docstring, and no static
+check touches those. The gate narrows the class; the rule still stands — <strong>if
+you state what word a producer emits, you must have called it.</strong></p>
+<h2>2026-09-05 — a CONSUMER THAT STOPS, not one that scales: the alternating word</h2>
+<h2>is non-monotone and <code>reduced_block_kernel</code> refuses it</h2>
+<p>Found while sweeping the downstream of the chi-cache regeneration (<a href="../qou-92u9/"><code>qou-92u9</code></a>),
+which this ruling made necessary.  Recorded here because it is a consequence of
+the ordering change, not of that bean.</p>
+<p><code>reduced_block_kernel.chi_all_lambda_reduced_block</code> (line ~147) raises</p>
+<pre><code>ValueError: non-monotone word: gen {g} after {last}
+</code></pre>
+<p>when a word's generator indices are not non-decreasing.  Measured directly on
+<code>atom_braid_word_3A</code> under both orderings:</p>
+<pre><code>atom       grouped monotone   borromean monotone
+proton           True               False
+deuteron         True               False
+tritium          True               False
+helium-3         True               False
+helium-4         True               False
+</code></pre>
+<p><strong>Every atom, both directions.</strong>  So for this route the ordering change is not a
+factor to divide out — the code refuses the input.  <code>he3_pairknot_composite_lp</code>
+is the producer that hits it.</p>
+<p><strong>This is the executable form of a fact this bean already records.</strong> The
+blast-radius section notes that <code>rem:canonical-trace-factorises-over-chain</code>'s
+per-generator form <em>"assumes the grouped ordering — it needs each generator's
+letters contiguous"</em>, and measured the factorisation failing by 2.8x (A=2) to
+13.3x (A=4).  Contiguity of each generator's letters <strong>is</strong> monotonicity of the
+generator sequence.  The bean measured the identity degrading; this is a
+consumer that halts on the same premise.</p>
+<p><strong>Why it is worth adding rather than folding into that note.</strong> The existing
+entry frames the consequence as an accuracy claim about one stated identity,
+with the arc's conclusion "unaffected" because it rests on connected sum.  That
+is right for the identity.  It does not predict that a <em>producer</em> becomes
+unrunnable, which is a different kind of cost and lands on a different owner.</p>
+<p><strong>Not fixed here.</strong>  Whether <code>reduced_block_kernel</code> should be generalised to
+non-monotone words, or whether its callers should be re-routed, is a design
+question for whoever owns that module.  Tracked as an open item on
+<a href="../qou-92u9/"><code>qou-92u9</code></a>'s sweep triage; noted here so the ordering ruling carries its own
+consequence.</p>
+<h3>Item 2 of the grouped-specific list now has its canonical replacement (2026-09-06, <a href="https://github.com/litlfred/qou/pull/6920">PR #6920</a>)</h3>
+<p>Cross-reference for whoever works this ledger next: <strong>"the six c1 values" (item 2) is no longer
+just a hole.</strong> The closed form on the CANONICAL word is derived and verified on 44 isotopes:</p>
+<pre><code>c1(Z,N) = (Z*S_p + N*S_n)/2 * (2^(-A-1) - 2^(-2A)) - 4*(I_pp - I_nn)*2^(-2A)
+</code></pre>
+<p>with S_X the per-nucleon deletion sum on that nucleon's own three strands. The ONLY
+ordering-dependent input is (S_p, S_n): <strong>borromean (6, -4)</strong> -> (3Z - 2N), grouped (42, 32) ->
+(21Z + 16N). Verified A = 1..8, exact Fractions, both halves (<a href="free">*</a> and <a href="atom">*</a>) separately,
+44/44 each under BOTH orderings; A = 8 held out of the pattern search.</p>
+<p><strong>This is direct quantitative support for this bean's "each was a property of contiguity" reading.</strong>
+Per-letter deletion contributions for one proton:</p>
+<pre><code>grouped     +2^3 +2^3 +2^3 +2^3  .  +2^3 +2^3 -2^1 -2^1 -2^1  .   = 48 - 6 = 42
+borromean   +2^1 -2^1 +2^3 -2^1 +2^1 -2^3 +2^1  .  .  +2^1 +2^1   =          6
+</code></pre>
+<p>Contiguous sigma runs leave the same cycle count and add COHERENTLY; alternation interleaves them
+with opposite-sign sigma^-1 deletions and they CANCEL. So contiguity is not merely correlated with
+the seven properties — for this one it is the arithmetic mechanism, and the cancellation is
+computable per letter.</p>
+<p>Note the neutron sum CHANGES SIGN (32 -> -4), so canonical c1 is negative for neutron-rich isotopes
+where the grouped one was positive throughout. Any item on the list involving a p/n asymmetry is
+worth re-checking for a sign flip rather than just a magnitude change.</p>
+<p>Also relevant to this ledger: the interface term -4(I_pp - I_nn)2^(-2A) is UNCHANGED by the
+reordering, and that is verified rather than assumed — interfaces are single letters outside the
+nucleon blocks, so nothing reordered within a nucleon can reach them. A candidate rule for triaging
+the rest of the list: a quantity built only from INTER-nucleon structure should survive the ruling;
+one built from intra-nucleon letter positions should be assumed broken until measured.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-06 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-15 — re-scoped by the γγ rule</h2>
+<p>The owner ruled that the γγ selection rule also covers the nuclear bond letters. Any number in this bean computed on the single-crossing interface letters of <code>atom_braid_word_3A</code> (<code>d_k</code>, <code>μ_e</code>, the chain law <code>∏(z_D + d_k)</code>, the <code>b₃</code> magnitudes −1.2277 / −0.7973 MeV, or a sign map on that word) is now a record of a superseded word, not a current result. Lean results stated for generic bond weights are unaffected. The redo waits on a γγ-selected word per nucleus (<a href="https://github.com/litlfred/qou/pull/7876">PR #7876</a>). Record: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md"><code>docs/audits/2026-11-15-gg-rule-rescopes-old-letter-binding.md</code></a>. The bean stays open.</p>
+<ul>
+<li><strong>2026-11-28 (merge-steward)</strong>: Landed PR <a href="https://github.com/litlfred/qou/issues/10047"><code>#10047</code></a> (<code>claude/drain-znz5-gs-confluence-and-hu1f-20261128</code> @ <a href="https://github.com/litlfred/qou/commit/5f4f5f17a33e"><code>5f4f5f17a33e</code></a>) onto <code>origin/main</code> at <a href="https://github.com/litlfred/qou/commit/a44730a33719537b2c5049da4919b2875b9ac7c2"><code>a44730a33719537b2c5049da4919b2875b9ac7c2</code></a> (<code>MISSING: 0</code>). Marked <code>completed</code>.</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

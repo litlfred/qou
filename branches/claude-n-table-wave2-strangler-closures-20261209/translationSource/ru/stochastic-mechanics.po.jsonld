@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/translationSource/ru/stochastic-mechanics.po.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-wave2-strangler-closures-20261209",
+    "sha": "f1796ef147b92cdae846edb40dd51c9971e2f8fd",
+    "pr": "claude/n-table-wave2-strangler-closures-20261209",
+    "run": "48314275764"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/stochastic-mechanics.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "stochastic-mechanics (ru)",
+      "description": "The ru gettext catalogue of the strings stochastic-mechanics holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/stochastic-mechanics.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    }
+  ]
+}

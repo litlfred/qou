@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-incompleteness-implies-horizon",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:incompleteness-implies-horizon",
+  "kind": "proof",
+  "title": "Proof of Turing completeness with $\\mathbb{N}$-embedding implies non-empty computational horizon",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon"
+  ],
+  "text": "incompleteness-implies-horizon-proof.md",
+  "provenance": "authored"
+}

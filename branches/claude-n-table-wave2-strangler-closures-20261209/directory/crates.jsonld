@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/crates.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-wave2-strangler-closures-20261209",
+    "sha": "f1796ef147b92cdae846edb40dd51c9971e2f8fd",
+    "pr": "claude/n-table-wave2-strangler-closures-20261209",
+    "run": "48314275764"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/crates",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "crates",
+      "path": "crates/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/code"
+      ],
+      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
+      "fileCount": 335,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/crates"
+    }
+  ]
+}

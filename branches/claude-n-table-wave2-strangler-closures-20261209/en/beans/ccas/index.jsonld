@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ccas",
+  "dcterms:title": "Analyze: Kibler q-deformed periodic table (SU_q(2), SO_q(4,2)) — screening as q-deformation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:46:39Z",
+  "dcterms:modified": "2026-07-06T04:48:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../4lss/",
+    "dcterms:identifier": "4lss",
+    "dcterms:title": "Session: Elliott SU(3) + q-deformed nuclear/atomic screening — incorporation analysis"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ccas--analyze-kibler-q-deformed-periodic-table-su-q2-so.md"
+  },
+  "dcterms:description": "Kibler et al.: q captures electron-electron screening; SO_q(4,2)/SU_q(2) reproduce ATOMIC magic numbers. KEY DISTINCTION (critical-distance license): our q₀ is a FIXED derived substrate constant, NOT a per-atom tunable screening knob. Do NOT blur derived-q₀ into their fitted-q. Compare to appendix-transfer-matrices/tm-heavy-atom-examples + magic-numbers-from-q. Deliverable: literature-comparison remark clarifying fixed-q₀ (derivation) vs Kibler tunable-q (phenomenological screening fit).\n\n## Resolution (2026-07-11)\n\nSource located (owner ask \"arxiv link kibler?\"): the q-deformed atomic periodic-table\nwork is Négadi & Kibler, \"A q-deformed Aufbau Prinzip\", J. Phys. A 25 (1992) L157 =\narXiv:quant-ph/0409177 (SO(4) ⊃ SO(3)_q chain, reproduces the Madelung (n+ℓ,n) filling\nfor atoms and monoatomic ions). Added CSL ref `negadi1992` to references.ts and a new\n§\"q-deformed atomic Aufbau\" subsection to q-deformed-nuclear-models-comparison.md with\nthe critical-distance framing the bean demanded: q is a per-scheme deformation parameter\nimposed to organize the ordering, NOT derived — vs QOU q_0 as one fixed substrate\nconstant shared by every atom and nucleus; atomic magic numbers read from the same\nmany-body Hecke trace at q_0 (prop:magic-numbers-from-q), not a separately deformed\natomic symmetry. Characterized conservatively (abstract-level source only): did not\nassert per-atom fitting, only that the deformation is imposed rather than substrate-derived."
+}

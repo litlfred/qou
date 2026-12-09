@@ -1,0 +1,555 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-2202.10298v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:2202.10298v2  [math.QA]  11 Mar 2022\nSTOKES PHENOMENA, POISSON–LIE GROUPS AND\nQUANTUM GROUPS\nVALERIO TOLEDANO LAREDO AND XIAOMENG XU\nAbstract. Let g be a complex semisimple Lie algebra, b± ⊂g a pair of\nopposite Borel subalgebras, and r ∈b−⊗b+ the corresponding solution of the\nclassical Yang–Baxter equations. Let G be the simply–connected Poisson–Lie\ngroup corresponding to (g, r), H ⊂B± ⊂G the subgroups with Lie algebras\nh = b−∩b+ and b±, and G∗= B+ ×H B−the Poisson–Lie group dual of G.\nG–valued Stokes phenomena were used by Boalch [6, 7] to give a canonical,\nanalytic linearisation of the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 7,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "1.1.\nLet g be a complex semisimple Lie algebra and Uℏg its quantised enveloping\nalgebra. The starting point of the present paper is the construction of Uℏg from the\ndynamical Knizhnik–Zamolodchikov (DKZ) equations obtained by the ﬁrst author\n[29].\nLet (·, ·) be an invariant inner product on g, Ω∈g⊗g the corresponding Casimir\nelement, and h ⊂g a Cartan subalgebra. Consider the DKZ on n = 2 points, that\nis the End(Ug⊗2)–valued connection on C ∋z = z1 −z2 given by\nd −\n\u0012\nhΩ\nz + ad µ(1)\n\u0013\ndz\n(1.1)\nwhere µ ∈h, µ(1) = µ ⊗1, and h is a formal deformation parameter. Just as its\nnon–dynamical counterpar",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/thm-sec-000-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 2,
+      "pageEnd": 7,
+      "target": "thm-sec-000-01.md",
+      "narrative": null,
+      "content": "The map S : g∗→G∗is a Poisson map, and generically a local com-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/lem-sec-001-03",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 7,
+      "pageEnd": 11,
+      "target": "lem-sec-001-03.md",
+      "narrative": null,
+      "content": "If ∇is non–resonant, there is a unique holomorphic function g∞: P1 \\",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prop-sec-001-02",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 7,
+      "pageEnd": 11,
+      "target": "prop-sec-001-02.md",
+      "narrative": null,
+      "content": "Let r, r′ be admissible rays such that r̸ = −r′, so that Hr ∩Hr′̸ = ∅,",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Stokes phenomena and Poisson–Lie groups",
+      "pageStart": 7,
+      "pageEnd": 11,
+      "target": "../sections/sec-001-2-stokes-phenomena-and-poissonlie-groups.md",
+      "narrative": null,
+      "content": "2.1. G–valued irregular connections on P1. Let G be an aﬃne algebraic group\ndeﬁned over C, H ⊂G a maximal torus, and h ⊂g the Lie algebras of H and\nG respectively.\nLet Φ ⊂h∗be the set of roots of g relative to h, and hreg =\nh \\ S\nα∈Φ Ker α the set of regular elements in h.\nLet P be the holomorphically trivial, principal G–bundle on P1, and consider\nthe meromorphic connection ∇on P given by\n∇= d −\n\u0012 A\nz2 + B\nz\n\u0013\ndz.\n(2.1)\nwhere A, B ∈g. We assume henceforth that A ∈hreg. By deﬁnition, the Stokes\nrays of ∇are the rays R>0·α(A) ⊂C∗, α ∈Φ, that is the rays through the non–zero\neigenvalues of ad(A)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/thm-sec-001-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 7,
+      "pageEnd": 11,
+      "target": "thm-sec-001-01.md",
+      "narrative": null,
+      "content": "Let r = R>0 · eιθ be an admissible ray. Then, there is a unique holo-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/thm-sec-001-04",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 7,
+      "pageEnd": 11,
+      "target": "thm-sec-001-04.md",
+      "narrative": null,
+      "content": "The map S ◦ν∨: g∗→G∗is a Poisson map, and generically a local",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/lem-sec-002-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 16,
+      "target": "lem-sec-002-01.md",
+      "narrative": null,
+      "content": "(1) If V is separated, so is E.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prop-sec-002-02",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 16,
+      "target": "prop-sec-002-02.md",
+      "narrative": null,
+      "content": "(1) For any µ ∈h, there is a unique holomorphic function H0 : C →A such",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Stokes phenomena and quantum groups",
+      "pageStart": 11,
+      "pageEnd": 16,
+      "target": "../sections/sec-002-3-stokes-phenomena-and-quantum-groups.md",
+      "narrative": null,
+      "content": "This section is an exposition of [29]. We explain in particular how the dynamical\nKZ equations give rise to a twist which kills the KZ associator.\nSections 3.1–\n3.3 contain background material required to do calculus with values in inﬁnite–\ndimensional ﬁltered vector spaces and their endomorphisms. Throughout the paper,\nh, ℏare two formal parameters related by ℏ= 2πιh.\n3.1. Filtered vector spaces. Let V be a vector space over a ﬁeld k endowed with\na decreasing ﬁltration\nV = V0 ⊇V1 ⊇V2 ⊇· · ·\nand ı the map V →lim\n←−V/Vn. Recall that V is said to be separated if ı is injective,\nand complete if ı",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/rem-sec-002-03",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 16,
+      "target": "rem-sec-002-03.md",
+      "narrative": null,
+      "content": "J± takes in fact values in E. However, the form of Υ0 and Υ± shows",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/rem-sec-002-05",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 16,
+      "target": "rem-sec-002-05.md",
+      "narrative": null,
+      "content": "Note that the PDE satisﬁed by J± is independent of the chamber which",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/rem-sec-002-07",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 16,
+      "target": "rem-sec-002-07.md",
+      "narrative": null,
+      "content": "It follows from (4) of Theorem 3.12 that",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/thm-sec-002-04",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 16,
+      "target": "thm-sec-002-04.md",
+      "narrative": null,
+      "content": "(1) J± kills the KZ associator ΦKZ ∈Ug⊗3[[ℏ]]o, that is",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/thm-sec-002-06",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 16,
+      "target": "thm-sec-002-06.md",
+      "narrative": null,
+      "content": "(1) (Ug[[ℏ]], ∆+, R+) is a quantisation of (g, r).",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The R–matrix as a quantum Stokes matrix",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-003-4-the-rmatrix-as-a-quantum-stokes-matrix.md",
+      "narrative": null,
+      "content": "4.1. Quantum Stokes matrices. Recall that H± = {z ∈C| Im(z) ≷0}. Deﬁne\nthe quantum Stokes matrices S± ∈Ug⊗2[[ℏ]]o by\nΥ+ = Υ−· S+\nand\nΥ−· eℏΩ0 = Υ+ · S−\nwhere the ﬁrst identity is understood to hold in H−after Υ+ has been continued\nacross the ray R≥0, and the second in H+ after Υ−has been continued across R≤0.\nProposition. The following holds\n(1) S−= e−ιπhΩ0 · S21\n+ · eιπhΩ0.\n(2) J−1\n+ · e2πιhΩ· J+ = S−1\n+ · e2πιhΩ0 · S−1\n−\n(3) As functions of µ ∈C, the quantum Stokes matrices S± satisfy\ndhS± = h\n2\nX\nα∈Φ+\ndα\nα\nh\nKα\n(1) + Kα\n(2), S±\ni\nProof. (1) Let f be a holomorphic function on H±, and denote",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/lem-sec-004-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 17,
+      "pageEnd": 19,
+      "target": "lem-sec-004-01.md",
+      "narrative": null,
+      "content": "If U = Ug[[ℏ]] with undeformed coproduct, then x = P",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Quantum duality principle and semiclassical limits",
+      "pageStart": 17,
+      "pageEnd": 19,
+      "target": "../sections/sec-004-5-quantum-duality-principle-and-semiclassical-li.md",
+      "narrative": null,
+      "content": "5.1. Quantised universal enveloping algebras. Let k be a ﬁeld of character-\nistic zero, and U a quantised universal enveloping algebra (QUE) over k, that is\na topologically free Hopf algebra over k[[ℏ]] such that U/ℏU is isomorphic to the\nenveloping algebra Ug of a Lie algebra g over k. Then, U induces a Lie bialgebra\nstructure on g, with cobracket δ : g →g ⊗g given by\nδ(x) = ∆(ex) −∆21(ex)\nℏ\n\nℏ=0\nwhere ex ∈U is an arbitrary lift of x.\n18\nV. TOLEDANO LAREDO AND X. XU\n5.2. The algebra U′. Let η : C[[ℏ]] →U and ǫ : U →C[[ℏ]] be the unit and counit,\nrespectively. U splits as Ker(ǫ) ⊕C[[ℏ]] · 1, w",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/thm-sec-004-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "[11, 19]",
+      "pageStart": 17,
+      "pageEnd": 19,
+      "target": "thm-sec-004-02.md",
+      "narrative": null,
+      "content": "U′ is a topologically free k[[ℏ]]–module, and a sub Hopf algebra",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/lem-sec-005-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 19,
+      "pageEnd": 22,
+      "target": "lem-sec-005-01.md",
+      "narrative": null,
+      "content": "If R is a complete local ring with unique maximal ideal m, then G(R)m",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prop-sec-005-02",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 19,
+      "pageEnd": 22,
+      "target": "prop-sec-005-02.md",
+      "narrative": null,
+      "content": "Let ν : g∗→g be the isomorphism given by λ →λ ⊗id(Ω), and set",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Semiclassical limit of the dynamical KZ equation",
+      "pageStart": 19,
+      "pageEnd": 22,
+      "target": "../sections/sec-005-6-semiclassical-limit-of-the-dynamical-kz-equati.md",
+      "narrative": null,
+      "content": "The goal of this section is to prove that the Stokes data of the ODE (2.1) are\nthe semiclassical limits of the Stokes data of the dynamical KZ equations (3.3).\nTechnicalities aside, this stems from the observation that if Υ is a solution of\ndΥ\ndz =\n\u0012\nad µ(1) + hΩ\nz\n\u0013\nΥ\nwith values in U ⊗U′, the semiclassical limit γ of Υ, as a formal function of λ ∈g∗\nwith values in Ug, satisﬁes\ndγ\ndz =\n\u0012\nad µ + ν(λ)\n2πιz\n\u0013\nγ\nwhere ν(λ) = id ⊗λ(Ω) which, after the change of variable z →1/z, and the\nreplacement ad µ →−A, ν(λ) →−2πιB is precisely the equation (2.1).8\n6.1. Formal Taylor series groups. Let G be an",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prop-sec-006-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 22,
+      "pageEnd": 23,
+      "target": "prop-sec-006-01.md",
+      "narrative": null,
+      "content": "The subalgebras U′ and (UJ)′ of U coincide. Their equality therefore",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Formal linearisation via quantisation",
+      "pageStart": 22,
+      "pageEnd": 23,
+      "target": "../sections/sec-006-7-formal-linearisation-via-quantisation.md",
+      "narrative": null,
+      "content": "7.1.\nLet (p, r) be a ﬁnite–dimensional quasitriangular Lie bialgebra over a ﬁeld\nk of characteristic zero. Thus, p is a Lie algebra, r ∈p ⊗p satisﬁes the classical\nYang–Baxter equations (CYBE)\n[r12, r23 + r13] + [r13, r23] = 0\nand is such that Ω= r + r21 is invariant under p. In particular, p is a Lie bialgebra\nwith cobracket δ : p →p ∧p given by δ(x) = [x ⊗1 + 1 ⊗x, r].\nLet p∗be the dual Lie bialgebra to p, and P, P ∗the formal Poisson–Lie groups\nwith Lie algebras p, p∗. The CYBE imply that the maps ℓ, ρ : p∗→p given by\nℓ(λ) = λ ⊗id(r)\nand\nρ(λ) = −id ⊗λ(r)\nare morphisms of Lie algebras. We de",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/thm-sec-006-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 22,
+      "pageEnd": 23,
+      "target": "thm-sec-006-02.md",
+      "narrative": null,
+      "content": "Assume further that Φ = Ψ(ℏΩ12, ℏΩ23) where Ψ is a Lie associator,",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Analytic linearisation via Stokes data",
+      "pageStart": 23,
+      "pageEnd": 25,
+      "target": "../sections/sec-007-8-analytic-linearisation-via-stokes-data.md",
+      "narrative": null,
+      "content": "Let G be a complex reductive group, and B± ⊂G a pair of opposite Borel\nsubgroups intersecting along the maximal torus H. Let g, b±, h be the Lie algebras\nof G, B±, and H respectively, Φ ⊂h∗the corresponding root system, and Φ± ⊂Φ\nthe set of positive and negative roots, so that b± = h L\nα∈Φ± gα. Fix an invariant\ninner product (·, ·) on g, and let r ∈b+ ⊗b−be the corresponding canonical\n24\nV. TOLEDANO LAREDO AND X. XU\nelement (see (2.3)).\nThen, (g, r) is a quasitriangular Lie bialgebra, and G and\nG∗= B−×H B+ are dual Poisson–Lie groups.\nMoreover, the homomorphisms\nL, R : G∗→G deﬁned in 1.12 corr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/thm-sec-007-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 23,
+      "pageEnd": 25,
+      "target": "thm-sec-007-01.md",
+      "narrative": null,
+      "content": "If A ∈−C, the map S ◦ν∨: g∗→G∗is a Poisson map.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prop-sec-008-01",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 25,
+      "pageEnd": 26,
+      "target": "prop-sec-008-01.md",
+      "narrative": null,
+      "content": "(1) As a function of µ ∈hR",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Isomonodromic deformations",
+      "pageStart": 25,
+      "pageEnd": 26,
+      "target": "../sections/sec-008-9-isomonodromic-deformations.md",
+      "narrative": null,
+      "content": "9. Isomonodromic deformations\nLet S± ∈Ug⊗2[[ℏ]]o be the Stokes matrices of the dynamical KZ equations, and\nSscl\n± ∈G[[g∗]]+ their semiclassical limit.\nFor any α ∈Φ, let Qα ∈S2g ⊂C[g∗] be given by Qα = xα · x−α = Q−α.\nProposition.\n(1) As a function of µ ∈hR\nreg, Sscl\n± satisﬁes the following PDE\ndhSscl\n± =\n1\n2πι\nX\nα∈Φ+\ndα\nα {Qα, Sscl\n± }\n(2) Regard B ∈g as a function of µ ∈hR\nreg. Then, the Stokes matrices of (the\nclassical ODE) are locally constant as µ varies in hreg if, and only if B\nsatisﬁes the nonlinear PDE\ndhB = −1\n2πι\nX\nα∈Φ+\ndα\nα Hα\nwhere Hα = {Qα, −} is the Hamiltonian vector ﬁeld corr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2202.10298v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 26,
+      "pageEnd": 27,
+      "target": "../sections/sec-009-references.md",
+      "narrative": null,
+      "content": "[1] A. Alekseev, On Poisson actions of compact Lie groups on symplectic manifolds, J. Diﬀer-\nential Geom. 45 (1997), 241–256.\n[2] A. Alekseev, E. Meinrenken, The non–commutative Weil algebra, Invent. Math. 139 (2000),\n135–172.\n[3] A. Alekseev, E. Meinrenken, Linearization of Poisson Lie group structures, J. Symplectic\nGeom. 14 (2016), 227–267.\n[4] A. Appel, V. Toledano Laredo, Monodromy of the Casimir connection of a symmetrisable\nKac–Moody algebra, arXiv:1512.03041, 104 pages.\n[5] W. Balser, W. B. Jurkat, and D. A. Lutz, Birkhoﬀinvariants and Stokes multipliers for\nmeromorphic linear diﬀerent",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

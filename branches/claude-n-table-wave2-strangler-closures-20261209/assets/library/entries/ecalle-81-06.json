@@ -1,0 +1,633 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "ecalle-81-06",
+  "blocks": [
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 6,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "PUBI\n--'ICATIONS \nl\\l i'-THEI\\L~ \nTIQUES \nLES FONCT IONS RESURGENTES \n( en tr ois part ies ) \nJean ECALLE \n81 - 06 \nTome II : Les fonctions résurgentes \nappliquée s à l'itération. \nUniversité \nde Paris - Sud \nDépartement \nde Mathématique \nBât . 425 \n9t4os \nORSAY \nFrance \nl~UBI~ICATIONS \n~li~ THEl\\iIA TIQ {_JE S \no-oRSAY \nLES FONCTIONS RESURGENTES \n( en trois parties) \nJean ECALLE \n81 - 06 \n~ \nII : Les fonctions résurgentes appliquées à 11 itération. \nUniversité \nde Paris-Sud \nDépartement \nde Mathématique \nBât. 425 \n91405 ORSAY \nFrance \nLES FONCTIONS RESURGENTES \net leurs \napplications \nDeuxièm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction à la deuxième partie.",
+      "pageStart": 6,
+      "pageEnd": 12,
+      "target": "../sections/sec-000-introduction-à-la-deuxième-partie.md",
+      "narrative": null,
+      "content": "Cette Partie \nII applique \nla théorie \nde la résurgence \nà l'étude \ndu \nn'o \n1.1..? (le groupe de tous les germes de transformations \nholomorphes \ngroupe \ntangentes \nà l'identité \net de point \nfixe \ndonné) ainsi \nqu'à \ntoute \nune famille \nde groupes \napparentés. \n1. La triade \nfondamentale \nIl est commode d'envoyer \nle point \nfixe \nà l'infini.· \nLes éléments \nde \n0 \n(G sont alors \nreprésentables \npar des séries \nde la forme : \n(II .1) \navec \n(II. 2) \n<o0 \nLa loi de groupe est évidemment \nla composition \ndes séries \nEn remplaçant \n(II.2) \npar des conditions \nde croissance \nplus générales \net en",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Chapitre 8 : Le groupe G° et les groupes apparentés.",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-001-chapitre-8-le-groupe-g-et-les-groupes-apparentés.md",
+      "narrative": null,
+      "content": "et les groupes \napparentés. \nSection \n8a",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "8a : Introduction. La notion de groupe plein.",
+      "pageStart": 12,
+      "pageEnd": 20,
+      "target": "../sections/sec-002-8a-introduction-la-notion-de-groupe-plein.md",
+      "narrative": null,
+      "content": "La notion \nde groupe plein. \nLa partie \nII de ce travail \nest \nconsacrée \nau groupe b\n0 \n, constitué \npar tous les germes (au point \noO) de transformations \nholomorphes \ntangentes \nà \nl'identité. \nNous examinerons \naussi \ntoute \nune série \nde groupes \napparentés \nà \n\"' \nri: \n. \nID , notamment les groupes \n'1, \nLes fonctions \nrésurgentes, \nconstruites \nà la partie \nI, \nseront \nl'outil \nprincipal \nde cette \nétude. \nNous mettrons \nl'accent \nsur quatre \nproblèmes, \nd'ail-\nleurs \nétroitement \nliés \n: \nl'itération \ncontinue \n(ou fractionnaire), \nla structure \nalgébrique \ndes extensions, \n-\nl'analyse",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "8b : Le prototype des groupes pleins et la triade G°, G', ...",
+      "pageStart": 20,
+      "pageEnd": 27,
+      "target": "../sections/sec-003-8b-le-prototype-des-groupes-pleins-et-la-triade.md",
+      "narrative": null,
+      "content": "des groupes \npleins \net la triade \n(/, \n~}, (;,~ \nLe groupe \n{;\n0 \n, prototype \ndes groupes \npleins. \nr\" \nSoit \nU., le groupe des germes (en un point \ndonné) de transformations \nholomorphes \n(à une variable) \net tangentes \nà l'identité. \nComme point \nfixe \ncommun à toutes \nles transformations, \nil est commode de prendre \nnon pas l'ori-\ngine \nO , mais oO , point \nà l'infini \nde la sphère \nde Riemann. \n(/s'identifie \nalors \nà l'ensemble \ndes séries \ndu type: \n(8bl) \n(8b2) \navec pour loi de groupe \nla· substitution \ndes séries \nL' invers.e \nde l'élément \ngénérique s \nsera noté J \npour éviter \ntou",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "8c : Résultats classique s relatifs au groupe maximal ...",
+      "pageStart": 27,
+      "pageEnd": 36,
+      "target": "../sections/sec-004-8c-résultats-classique-s-relatifs-au-groupe-maxi.md",
+      "narrative": null,
+      "content": "relatifs \nau groupe maximal \nVoici un bref \nrappel \ndes principaux \nénoncés \nconcernant \nle groupe \nPour Plus de détails, \nse reporter \nà Th. Inv. Hol., \nchapitres \n1 et 2. Ces \nrésultats, \ntrès \nsimples, \nn'ont \nd'autre \nbut que de préparer \nà l'étude \ndes \n,(\\ oP \ngroupes \npleins \nnon \"triviaux\", \nc'est-à-dire \ndes sous-groupes \nstricts \nde \nlb \n,(' I \net, \nplus \nencore, \ndes sous groupes \nstricts \nde \n<D \nProposition \n8cl (Automorphismes \net fonctions \ncentrales). \nOI..) La topologie \nnaturelle \nde d;CJIC \nest celle \nde la convergence \nterme à terme \ndes coefficients. \nTout automorphisme \nd",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "8e : Les ultrarayons et l'intervalle de Lie. [G', ...]",
+      "pageStart": 36,
+      "pageEnd": 55,
+      "target": "../sections/sec-005-8e-les-ultrarayons-et-lintervalle-de-lie-g.md",
+      "narrative": null,
+      "content": "Les ultrarayons \net l'intervalle \nde Lie [d;', (; cP] \nCette \nsection \nest consacrée \nà la recherche, \nparmi les groupes \npleins \napparentés \nà f>\n0\n, de ceux qui n'ont \nque des éléments \ncontinûment \nitérables \net que nous qualifierons, \npour faire \nbref, \nde groupes \nde Lie. \nIl se trouve \nque ce sont exactement \nles \nsurgroupes \npleins \nde (;' \nou, si l'on \npréfère, \n[\" •/ \",,,,1 \nl'intervalle \nlb \n\\1,:) \n• Mais, pour commencer, \nil est \ncommode de rechercher \nles groupes \nde Lie non pas dans la catégorie \ndes groupes \npleins, \nmais dans \ncelle \ndes groupes \nradiaux, \ndont voici \nla définit",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "8f : La transformation de Borel et l'intervalle critique [G°, G']",
+      "pageStart": 55,
+      "pageEnd": 63,
+      "target": "../sections/sec-006-8f-la-transformation-de-borel-et-lintervalle-cri.md",
+      "narrative": null,
+      "content": "de Borel \net l'intervalle \ncritique \n(C) \nu, \nLorsqu'un \ngroupe plein \n{, n'appartient \npas à l'intervalle \nde Lie \n[f>' \n1 f>QIO] , c'est-à-dire \nlorsque \n{; \nest \nsoit \nincomparable \n~ 4;' soit \nf\"I \n,('O \n• \ncontenu \ndans \nIl,;) \n, il \nse comporte \nen gros comme le groupe \nIl,:, \nAutrement. \ndit, \nil présente \ndes classes \nde conjugaison \nnon élémentaires, \npossède \nbeaucoup \nd'éléments \nnon itérables, \netc ••• Toutefois, \nces groupes \nont pour éléments \ndes séries \ngénéralement \ndivergentes, \nsi bien que les méthodes \nélémentaires \napplicables \nà \n{;\n0 \nsont ici \nen défaut \n(même lorsqu'on",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "9a : Introduction. Les quatre équations fondamentales.",
+      "pageStart": 63,
+      "pageEnd": 76,
+      "target": "../sections/sec-007-9a-introduction-les-quatre-équations-fondamental.md",
+      "narrative": null,
+      "content": "Les quatre \néquations \nfondamentales. \nSoit {1; un groupe \nplein \napparenté \nà ... b\n0 \net soit \n/A : d; - J \nl'algèbre \npleine \nqui lui \ncorrespond. \nOn sait \nque $ \net Jl sont respectivement \nconstitués \npar des séries \nformelles \ndu type \n(9al) \n(9albis) \navec des coefficients \na-4'-\nvérifiant \nune certaine \ncondition \ntK de croissance \nà l'infini. \nOn sait \naussi \nque le groupe \n(; \nadmet une partition \neti classes \nformelles \nG \nparamétrées \npar les \ntrois \nfonctions \ncentrales \nainsi \ndéfinies \n(9a2) rll) ~ indice \ndu premier \n~N\\ \nnon nul dans \n(9al) • \n(9a3) \n(9a4) \nf cg) \n= \n+ coeffic",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "9c : Itération continue dans le groupes G°.",
+      "pageStart": 76,
+      "pageEnd": 83,
+      "target": "../sections/sec-008-9c-itération-continue-dans-le-groupes-g.md",
+      "narrative": null,
+      "content": "continue \ndans le groupe \nRappelons \nque /P.\n0 \n( 11.:il.) \ndésigne \nla \non trouverait \nde même \net on en déduit \naussitôt, \nentier. \nsous-algèbre \nde 11/ ( l1.Jl) \nformée de toutes \nles fonctions \nrésurgentes \nqui sont de croissance \nau plus \nexponentielle \nle long de chaque droite \ninscrite \nsur (K et que 6\" ( l I J2) \ndésigne \nle groupe associé. \nI',, \n) \nProposition \n9cl \n(Itération \ncontinue \ndans \nlb \np \n~o \nSoit \nd appartenant \nà \nb \net de la forme (9a5). \nAutrement \ndit \nSoit E l'une \ndes quatre \néquations \nfondamentales \net r sa solution \nformelle. \nAlors. \n()(.) ~ a pour transformée",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "9d : Itération continue dans les groupes apparentés à G°.",
+      "pageStart": 83,
+      "pageEnd": 92,
+      "target": "../sections/sec-009-9d-itération-continue-dans-les-groupes-apparenté.md",
+      "narrative": null,
+      "content": "continue \ndans les groupes \napparentés \nà \nNous allons, \ncomme d'habitude, \nconsidérer \nséparément \nles sous-groupes \nde \nles surgroupes \nde d;' et les groupes \nnon comparables \nà \n[ I' ', /\\r,t>] \nIntervalle \nde Lie \nIl:> \nO \nD'après \nla proposition \nSe, \ntout \ngroupe plein \nest \nde Lie. \nAutrement \ndit, \nsi J E {;, et \n,w- G <L \n(; \ncontenant \n.,. \n6' \nE (G et \n, alors ! \nceci \nrègle \nla question \nde l'itération \ncontinue \ndans ces groupes. \nGroupes non comparables \nà \nComme on l'a \nsignalé, \nles groupes \npleins \n(; \ntels \nque (; 4 ___ \nf,_\n1 \net \n{;p «;' sont irréguliers \net d'étude \ndiffic",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "9e : Les équations de résurgence. Formes déployées et formes restreintes.",
+      "pageStart": 92,
+      "pageEnd": 111,
+      "target": "../sections/sec-010-9e-les-équations-de-résurgence-formes-déployées.md",
+      "narrative": null,
+      "content": "de résurgence. \nFormes déployées \net formes restreintes. \nSoit \nappartenant \nau groupe \net de la forme (9a5). \nNous avons \nvu à. la section \n9b que les \nsolutions \ndes quatre \néquations \nfondamentales \n(9a6), \n(9a7), \n(9a8), \n(9a9) avaient \npour transformées \nde Borel des fonctions \nrésurgentes, \n~ \ndéfinies \nholomorphes \nsur la surface \nâ( ::=. 'C. ..:..Jl \navec .JL ::::. \n.. 2.-rr \nt ~ . Nous \nallons \nmaintenant \nmontrer \nque ces mêmes fonctions \nsont liées \nsimplement \nà leurs \ndérivées \nétrangères \nou, si l'on \npréfère, \nqu'elles \nvérifient \ndes équations \nde \nrésurgence. \n(::,,) voir \nà.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Chapitre 10 : Les algèbres de résurgence réduites.",
+      "pageStart": 111,
+      "pageEnd": 111,
+      "target": "../sections/sec-011-chapitre-10-les-algèbres-de-résurgence-réduites.md",
+      "narrative": null,
+      "content": "de résurgence \nréduites. \nSection \n10a",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "10a : L'algèbre réduite ...",
+      "pageStart": 111,
+      "pageEnd": 116,
+      "target": "../sections/sec-012-10a-lalgèbre-réduite.md",
+      "narrative": null,
+      "content": "réduite \n{d (11 fl..} \nLes équations \n(9e'f) montrent \nque, à un facteur \nscalaire \nprès \nqui est \nfonction \nde la suite \n~* \nl'application \nà O d'un opéra-\nteur \n~ -\n/1 \n/l · \nw -\nc..,J\\... . \nw, \ndonne un résultat \nqui ne dépend que de la somme \n· I( w Il ':I \nc..,, +.. . WA. \nOn doit \ndonc \nà ce que a* \net les \ntrois \nfonctions \nrésurgentes \nassociées \n, _appartiennent \nà des sous-\n· algèbres \nassez \npetites. \nC'est \nà ces sous-algèbres \n\"réduites\" \ndes algèbres \nde \nrésurgence \nqu'est \nconsacré \nle présent \nchapitre. \nLes résultats \nobtenus \nseront \nplus \ntard \nappliqués \naux théorèmes \nd'",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "10b : Calculs dans l'algèbre réduite.",
+      "pageStart": 116,
+      "pageEnd": 126,
+      "target": "../sections/sec-013-10b-calculs-dans-lalgèbre-réduite.md",
+      "narrative": null,
+      "content": "dans l'algèbre \nréduite. \nDésignons \npar Qà. \n( \\1 Jl.) le quotient \nde l'algèbre \n/A. \n(11 JL) \npar \nl'idéal \nJJ . Comme les éléments \ncle ~ (11 Jl) opèrent \nsur l'algèbre \nréduite \n~ (l I Jl) \non les appelle \ndérivations \nétrangères \nréduites. \nCherchons \nleur \nforme générale. \nPour tout multiindice \n~ \ntrouver. \nw ' tel \nque t,./ = w \n- -\net \nque la classe \nmodulo J) du quotient \nchoix de w1 . Nous la noterons \ndonc \nsans ordre \net non dégénéré, \non peut \nfcw'J \n::/= 0 \nDe plus, \nil est \nclair \n6[w'J / :[\",'] \nne dépend pas du \n~~ \nComme toute \ndérivation \nétrangère \n(de degré \n1) est une c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "10c : Formules de Taylor et décompositions canoniques.",
+      "pageStart": 126,
+      "pageEnd": 133,
+      "target": "../sections/sec-014-10c-formules-de-taylor-et-décompositions-canoniq.md",
+      "narrative": null,
+      "content": "de Taylor \net décompositions \ncanoniques. \nSoit \nà résoudre \nun système différentiel \nétranger \npur, \nc'est-à-dire \nun système d'équations \nà inconnue \ndans l'algèbre \nde résurgence \n/ô.. \nC 11 Jl.) \net ne faisant \nintervenir \nque les dérivation \nétrangères \n/1~ , mais pas la \ndérivation \nnaturelle. \nOn étudiera \nun tel \nsystème à la section \nt;b. \nLa méthode \ngénérale \nconsiste \nà résoudre \nle système différentiel \nd'abord \ndans l'algèbre \ndes pseudovariables \nréduites. \nOn obtient \nhabituellement \nla \nsolution, \npar identification \nsuccessive \ndes coefficients, \nsous forme d'une \ntJ \nde tout",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "10d : Décomposition canonique de <f*> et <*f>",
+      "pageStart": 133,
+      "pageEnd": 135,
+      "target": "../sections/sec-015-10d-décomposition-canonique-de-f-et-f.md",
+      "narrative": null,
+      "content": "canonique \nde _ < f') !.!:.,. < \n* J > \nRevenons au point \nde départ \nde ce chapitre, \nc'est,-à-dire \naux \nsolutions \ndes quatre \néquations \nfondamentales. \nLes formes restreintes \nde ces \nsolutions \nont été calculées \nà la proposition \n9e2. Moyennant l'introduction \ndes pseudovariables \nréduites, \nelles \nrevêtent \nune forme encore plus \nsimple. \nPar exemple, \nles formes restreintes \nde ~* et ~g \ns'écrivent: \n(lOdl) <t'> \n- r \nL A6J z 'E. \nG, \n-\n<*J; \nAlt:!. \n\"\"-->w \n(10d2) \n- I \nL. \nz-\n~ \navec bien sûr la convention \nA \n- A4, ... Aw \n\"•, ... ,, w\"-\n1 \nA \nToutefois, \nces expressions \nfont \nint",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "10e : Les algèbres réduites ...",
+      "pageStart": 135,
+      "pageEnd": 139,
+      "target": "../sections/sec-016-10e-les-algèbres-réduites.md",
+      "narrative": null,
+      "content": "réduites \n1/J Cr-, \n11) . \nExaminons \nbrièvement \nce qu_i se passe \ndans \nle cas \ngénéral, \nc'est-à-dire \nlorsqu'on \nitère \nune ... ~ de paramètres \nf-, \nIX If quelconques. \nOn a vu à la \nsection \n9f que, \npour \ndes valeurs \ndonnées \nde· ~ et \no( \n, les \nalgèbres \nde \npseudovariables \nà considérer \nétaient \ntoutes \nisomorphes \nentre \nelles. \nIl \nsuffit \ndonc d'étudier \nla structure \nréduite \ndans \nle cas f = ô \n, c'est-à-dire \nsur \nles \nalgèbres \n/A { ~ 1 JL) \nSoit \nune telle \n. Notons \nconnne \nd'habitude \n__ /A lrf\"ll) sa bigèbre \nde dérivations \nétrangères \net \nson algèbre \nde pseudovariable",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Chapitre 11 : Le phénomène de l'enrichissement algébrique et les théorèmes d'indépendance.",
+      "pageStart": 139,
+      "pageEnd": 139,
+      "target": "../sections/sec-017-chapitre-11-le-phénomène-de-lenrichissement-algé.md",
+      "narrative": null,
+      "content": "11 \nLe phénomène de l'enrichissement \nalgébrique \net les théorèmes \nd'indépendance. \nSection \nlla",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "11a : Enrichissement algébrique des extensions.",
+      "pageStart": 139,
+      "pageEnd": 146,
+      "target": "../sections/sec-018-11a-enrichissement-algébrique-des-extensions.md",
+      "narrative": null,
+      "content": "algébrique \ndes extensions. \ngroupe 'fle:in· ('t) \nTout au long de ce chapit.re, \nt désignera \nun \nif' i-\net \nd1 \ninclus \ndans \nlb \nin \ndésignera \nl'algèbre \nassociée \nà \nb = r + /R , que a; agit \ndans. dl et que (; I fi \nb . Rappelons \nque \ns.ont tous deux consti-\ntués par des séries \nformelles \naux coéfficients \nvérifiant \nune condition \nde croissance \nà l'infini. \nGrâce aux quatre \nopérations \n(addition, \nmultiplication, \ndérivation \nnaturelle, \ncomposition) \ndont nous disposons \nsur les séries \nformelles, \nnous \npouvons envisager \nsur ,f; ou /Pr toutes \nsortes \nd'équations, \nqui souvent \nn",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "11b : Théorèmes d'indépendance faible.",
+      "pageStart": 146,
+      "pageEnd": 152,
+      "target": "../sections/sec-019-11b-théorèmes-dindépendance-faible.md",
+      "narrative": null,
+      "content": "faible. \nLes. théorèmes \nen question \nfont \nintervenir \nun nombre fini \nd'éléments \nétrangers \net disent \nque ces éléments \nsont indépendants, \nc'est-à-dire \nqu'il \nn'existe \nentre \neux aucune relation \nautre \nque les relations \nde définition \net \ntoutes \ncelles \nqui en découlent \npar des manipulations \nélémentair.es. \nCommençons \npar deux exemples(-,() \nProposition \nllbl: \n(Indépendance \ndes itérées \nfractionnaires) \nToutes les relations \nvérifiées \npar les itétées \nétrangères \ns'obtiennent \nen combinant \ndes relations \nélémentaires \nde la forme : \n(llbl) \n(llb2) \nI \nProposition \nllb2: \n(Indé",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "11c : Théorèmes d'indépendance forte.",
+      "pageStart": 152,
+      "pageEnd": 158,
+      "target": "../sections/sec-020-11c-théorèmes-dindépendance-forte.md",
+      "narrative": null,
+      "content": "forte. \nContrairement \naux théorèmes \nd'indépendance \nfaible, \nles théorèmes \nd'indépendance \nforte \nfont \nintervenir \ndes passages \nà la limite \n(relativement \nà la topologie \nnaturelle \ndes extensions). \nIls \ndisent \nen gros qu'un \nélément \nétranger \nne peut pas, \nsauf cas triviaux. \nêtre \napproché \nindéfiniment \nau moyen de \ncombinaisons \nd'éléments \nétrangers \ndonnés. \nPour simplifier, \nsupposons \ntoujours \nque les éléments \nétrangers \nen \nquestion \n(itérées, \nconjuguantes, \ngénérateurs \ninfinitésimaux) \nproviennent \nde \nQ appartenant \ntoutes \nà la classe \nformelle \nb \n, c'est-à-dire \nde P",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "12a : Introduction. Fonctions centrales et invariants.",
+      "pageStart": 158,
+      "pageEnd": 159,
+      "target": "../sections/sec-021-12a-introduction-fonctions-centrales-et-invarian.md",
+      "narrative": null,
+      "content": "Fonctions \ncentrales \net invariants \n•. \nCe chapitre \nétudie \nles \nfonctions \ncentrales \nsur les \ngroupes \nde \ncroissance, \nc'est-à-dire \nles applications \nA de \n(;\n0\ndans \n( \ntelles \nque \n(12al) \nA CS) \nEn fait, \non est \nobligé \nde considérer \naussi \ndes fonctions \n\"presque \ncentrales\n11\n, c'est-à-dire \ndes \nA qui vérifient \n(12al) \nlorsque \nt1 ( R..) > r,(g) • \nPour faire \nbref, \non qualifiera \nces fonctions-là \nd'invariants \nsur \nt. \nLes \ninvariants \nsont \nen un sens plus \nfondamentaux \nque les \nfonctions \ncentrales. \nOn \npasse \nd'ailleurs \nfacilement \ndes premiers \naux secondes. \nOn cherch",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "12b : Analyse harmonique sur ...",
+      "pageStart": 159,
+      "pageEnd": 179,
+      "target": "../sections/sec-022-12b-analyse-harmonique-sur.md",
+      "narrative": null,
+      "content": "harmonique \nsur le groupe \nb \n1-\nSoit 8 un élément \nde \n(l:; \nde la forme \n(9a5). \nOn a vu que \nl'équation \n(9a8) \nadmettait \nune solution \nunique g>I \net que celle-ci \nappartenait \nà 1\n1 algèbre \n/A ( 1 r9l) \nde Borel r = Œ, l* se \n• Cela signifie \nen particulier \nque la transformée \n~ \not =- (f, .:_ Jl \nprolonge \nà toute \nla surface \net admet en chaque point \nde ramification \nde la forme \n(12bl) \ng~(P) -\n'f'Q ( P) + 21ti. \navec \n• \nAa. + \ni-41 \n. \në:P \n. (JJ \nQ . f Q el-'r \nQ n./t-1-e:~(M \neM- Q \nJ \nI \nIntroduisons \nune conjuguée \nde \n0 ,,.. li',-. \n'J\\. c: U) \nEcrivons \nh \nsous la forme \nC",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "12d : Analyse harmonique sur les groupes apparentés à G°.",
+      "pageStart": 179,
+      "pageEnd": 181,
+      "target": "../sections/sec-023-12d-analyse-harmonique-sur-les-groupes-apparenté.md",
+      "narrative": null,
+      "content": "harmonique \nsur les groupes \nde l'intervalle \ncritique) \nr/...) Soit l K~ \n~ une suite \nsurlinéaire \nvérifiant \n(8fl3) \net soit \nf((~ \ndéfini \ncomme en (8f7). \nAlors, \nsi S de la forme (9a5) appartient \nau groupe \nà bord \nf (I(._) , les \ninvariants \nscalaires \n,4: \nlS) et \n/( (J) qui lui \nsont \nassociés \nvérifient \n: \n(12dl) \n~~ \net si 3 \nappartient \n(12d2) \n± \n1/iwJ \nt A \neu / K(lwl) l \n· \nau groupe radial \n½ tll:iJ \n¾ KC1w1J \n<. CID \nb((K~)) \n, ils \nvérifient \n~) Plus généralement, \nSl. 8 appartient \nà un groupe régulier(*) \nb \nde \nl'intervalle \ncritique, \ndéfini \npar une condition \nde crois",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "12e : Calcul pratique des invariants fondamentaux.",
+      "pageStart": 181,
+      "pageEnd": 198,
+      "target": "../sections/sec-024-12e-calcul-pratique-des-invariants-fondamentaux.md",
+      "narrative": null,
+      "content": "des invariants \nfondamentaux. \nPartons \ncomme d'habitude \nd'une 8 de la forme (9a5) et posons \n-1 e o \nt: \nQ \n'I\\. \nLes invariants \nscalaires \ncomme limites \ndans les modèles \nadditifs \nou de Poincaré. \nDans le \ndes résidus, \naux \nPlus \nexactement, \n(12el) \n• \navec w = q \nmodèle \npoints \npour \nè \nadditif, \nles invariants \nA~ CS} \napparaissent \ncomme \nQ~ d°Ot \n, de la fonctions \nrésurgente \ng*. \nvoisin \nde Q , on a : \n1..n.i. \n+ \nrégulières \nau point Q • Comme t.u ~ _fL:::. \n2ni.Z,/ \nil \nest \nclair \nque la fonction \nluL ( 1 -ei) !~ \n(t) \nA± \ntend vers \n4J \nlorsque \n~ 7 Q \net, \ns'~idant \nde (9e5",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "13b : Synthèse harmonique sur ....",
+      "pageStart": 198,
+      "pageEnd": 211,
+      "target": "../sections/sec-025-13b-synthèse-harmonique-sur.md",
+      "narrative": null,
+      "content": "harmonique \ndans \nRappelons \nque le groupe \n,-\n({; \nest \nformé de toutes \nles \nséries \n~ (t) = =l-( l + L. A\"' .:f\"') \nd \n\"';:,., \n1 \n_, \n'!~ \n?I. 10.\"'t -.::.> 0 \npour lesquelles \nquand \n$. ➔(X) et que c'est \nle plus \ngrand \ngroupe \nradial \nde l'intervalle \ncritique. \nRaisonnons \nsur des éléments \nde \"'-\nlb \nde la forme-type \n(9a5). \nSi on passe \nau modèle additif, \ng est \nde la forme \n, où \nsont \ndes diracs \net \n} \nune fonction \nentière \nlibre \nde croître \naussi \nvite \nque l'on \n~ \nO* \nveut. \nDe même, 0 \nest \nune fonction \nrésurgente \ndont la croissance \nn'est \na \npriori \nsoumise \nà aucune r",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "13d : Représentants canoniques. Invariants et coinvariants.",
+      "pageStart": 211,
+      "pageEnd": 227,
+      "target": "../sections/sec-026-13d-représentants-canoniques-invariants-et-coinv.md",
+      "narrative": null,
+      "content": "canoniques. \nInvariants \net coinvariants. \nNous avons vu à la section \nprécédente \nque la synthèse \nharmonique \nl' () ' \nétait \ntoujours \npossible \nsur \n\\b \nau.trement \ndit \nqu'il \ny avait \ncorrespondance \nbiunivoque \nentre \nles classes \nde conjugaison \nde \n([;\n0 \n(*) et les couples \nde germes périodiques \ndéfinis \nà une (~~) translation \nprès. \nPour construire \ndes représentants \ncanoniques \ndes diverses \nclasses \nde \nconjugaison \nde «;\n0 \n, il est naturel \nde passer, \ncomme à la section \n13b, par \nles \nitérateurs \net de reprendre \nla formule \n(13b8) qui avait \nalors \nservi \nà \n,-\nrésoudre \nl",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "13e : Représentants canoniques. Le cas unitaire.",
+      "pageStart": 227,
+      "pageEnd": 231,
+      "target": "../sections/sec-027-13e-représentants-canoniques-le-cas-unitaire.md",
+      "narrative": null,
+      "content": "canoniques \n: le cas unitaire. \nIl s'agit \ndu cas le plus \nsimple, \ncelui \noù tous les invariants \nAlv \net tous les coinvariants \n8~ sont nuls, \nsauf pour une valeur \ndonnée \n'X. \nde l'indice. \nEn se rapportant \naux relations \n(13dl6) \n-\n(13dl7) \net compte tenu \ndu caractère \nalterné \ndes moules V• et v· , on voit \nque dans le cas unitaire \n(13el) \nSupposons pour fixer \nles idées \nque \n'X,. E-n+ , \nCI est-à-dire \nque \n-x.:2.nl1L \navec \n'h.. (:; IN:it' \n. Les fonctions \npériodiques \ninvariantes \nvalent \nalors \n: \nn; (1:) \n- A \n-7t.T \n:; \ne.. \nn; l1> =O \nX. \nI \n(13e2) \nTTT (1:) \n+ i e,ci-):A)Le-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "13f : Représentants canoniques. Le cas binaire.",
+      "pageStart": 231,
+      "pageEnd": 247,
+      "target": "../sections/sec-028-13f-représentants-canoniques-le-cas-binaire.md",
+      "narrative": null,
+      "content": "canoniques \n: le cas binaire. \nIl s'agit \ndu cas où tous les \ninvariants \nAw \net tous les coinvariants \nBi., \nsont nuls, \nsauf pour w ::: ±x , ,:.. étant \nfixé \ndans Jt*. Mais il faut \nd'abord \nmontrer \nque cette \ndéfinition \na un sens, \nautrement \ndit \nqu'on a l'équi-\nvalence \n(13fl) \n0 \nô \nSupposons par exemple que \nr.,_, f. ±x. \net calculons \nles \nB\"' \n• \n. grâce \nà la formule \n(13dl6). \nVu l'alternance \ndu moule V , cette \nformule \ns'écrit(*) \n(13f2) \navec comme d'habitude \nMais, d'après \nnotre \nhypothèse \nsur les Aw, \nil suffit \ndans (13f2) \nde sommer \npar rapport \naux multiindices \nW don",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "13g : Représentants canoniques. Le cas uniltéral.",
+      "pageStart": 247,
+      "pageEnd": 272,
+      "target": "../sections/sec-029-13g-représentants-canoniques-le-cas-uniltéral.md",
+      "narrative": null,
+      "content": "canoniques \nle cas unilatéral. \nEléments \nsemi-itérables. \nl'o \nDans cette \nsection, \nnous travaillons \ntoujours \nsur des élements \nde \n(b \nde la forme-type \ng \n(t) = ë + 1 + fr l \"i;_ ,.) \n, mais nous supposons \nen outre \nque \nles \ninvariants \nAt.u \nI A~ I A~ \nassociés \nà \nfréquence \nw \nappartient \nà l'une \ndes deux moitiés \nde \nj sont nuls \nquand la \n.fL , à savoir \nJL+ \n= 2:n<. JN* \nou 1t :::: \n-2.:n \nL IN \n>t • Nous dirons \npour faire \nbref \nque ces \nsont \nsemi-itê-\nrables. \nComme cette \nnotion \nest \névidemment \nstable \npar conjugaison, \non parlera \naussi \nde classes \nsemi-itérables. \nDire",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "13h : Représentants canoniques. Le cas bilatéral.",
+      "pageStart": 272,
+      "pageEnd": 280,
+      "target": "../sections/sec-030-13h-représentants-canoniques-le-cas-bilatéral.md",
+      "narrative": null,
+      "content": "canoniques \nle cas bilatéral. \nIl s'agit \nde la situation \nla plus \ngénérale, \noù l'on \nn'impose \nà nt-\net \nTT- aucune autre \ncondition \nque de converger, \nrespectivement \n\"en bas\" et \nnen haue\n1 • Nous nous bornerons \nà décrire \nl'allure \ngénérale \ndes résultats, \ncar \nleur \njustification \ndétaillée \nnous entraînerait \nbeaucoup \ntrop \nloin. \nAu lieu \ndu diagramme \n(13g ) de la section \nprécédente, \nil \nconvient \nd'envisager \nici \nle diagramme \n( ,t1\"I TT-j \nI \n' \n'-\n(13hl) \n............ \n~ rf \n(rt+ TT-) \n)fi I \n~ \nOn notera \nque, \nsauf pour les \nflêches \nverticales \noù 1î1\" est \nfonction \nde",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/ecalle-81-06/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "13i : Synthèse harmonique sur les grouopes apparentés à G°.",
+      "pageStart": 280,
+      "pageEnd": 287,
+      "target": "../sections/sec-031-13i-synthèse-harmonique-sur-les-grouopes-apparen.md",
+      "narrative": null,
+      "content": "harmonique \nsur les groupes \napparentes \nà \\D \nPuisque \nnous ne savons pas construire \nexplicitement \nde systèmes \ncomplets \net libres \nd'invariants \nsur les \ngroupes \nf, à cheval \nsur le groupe \nmédian lb q:: G et G p G et puisque \nles \ngroupes \nde 1' intervalle \nde Lie \n[(1;\n1\n1 (;,o0j ne possèdent \nque les trois \ninvariants \nélémentaires \n'(t-,c<,J \n, le \nproblème \nde la synthèse \nharmonique \nne se pose que pour les groupes \nde l'inter-\nvalle \ncritique \n~ \\b \n[ \n4'0 \n/ .(Il [ \nSoit b un tel \ngroupe, \ndéfini \npar une condition \n1K de croissance \nsur les \ncoefficients. \nLes éléments \nde {; \no",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

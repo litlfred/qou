@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8jfi",
+  "dcterms:title": "T8a: seed lake-cache after this session's restore",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-08-03T23:54:32Z",
+  "dcterms:modified": "2026-10-04T15:26:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8jfi--t8a-seed-lake-cache-after-this-sessions-restore.md"
+  },
+  "dcterms:description": "Oleans restored from lake-cache/qou-v4-24-0 (6990) and used for lean-direct verification of QIntegerAlexanderTorus. Nothing was rebuilt so no reseed is strictly needed, but confirm the branch is still current for the next agent.\n\n\n\n## Reasons for Scrapping\n\nWork-plan reorganisation 2026-10-04: [B] \"seed lake-cache after this session restore\" (2026-08-03) - session-local; lake-cache family moving to folio-assistant-sci (f-a bean folio-assistant-9io2)\nContent is untouched; only this work item is closed."
+}

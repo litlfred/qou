@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/rendering-auditor.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/n-table-wave2-strangler-closures-20261209",
+    "sha": "f1796ef147b92cdae846edb40dd51c9971e2f8fd",
+    "pr": "claude/n-table-wave2-strangler-closures-20261209",
+    "run": "48314275764"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/rendering-auditor",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "rendering-auditor",
+      "title": "Rendering Auditor",
+      "description": "Multi-pass rendering auditor for content blocks. Validates markdown+TeX syntax, notation consistency, compilation, layout, and visual output across both HTML and PDF pipelines. Used by author agents after edits and as part of QC reports.",
+      "instructionsPath": "skills/local/rendering-auditor.md",
+      "instructionLines": 433,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

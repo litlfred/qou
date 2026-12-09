@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "2xv7",
+  "dcterms:title": "Session: borromean-quark carrier hygiene (lean.ref) + net(p)/net(n) promotion",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-04T18:48:33Z",
+  "dcterms:modified": "2026-07-04T18:48:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/2xv7--session-borromean-quark-carrier-hygiene-leanref-ne.md"
+  },
+  "dcterms:description": ""
+}

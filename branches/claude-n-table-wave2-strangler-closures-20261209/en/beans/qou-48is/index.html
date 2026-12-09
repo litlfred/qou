@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: the canonical cross-species nucleon ordering p...pn...n is an unlicensed choice and tr_M depends on it by O(10%) for A&gt;=3 (qou-48is)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-48is",
+  "dcterms:title": "GAP: the canonical cross-species nucleon ordering p...pn...n is an unlicensed choice and tr_M depends on it by O(10%) for A>=3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T04:34:20Z",
+  "dcterms:modified": "2026-11-29T10:25:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-48is--gap-the-canonical-cross-species-nucleon-ordering-p.md"
+  },
+  "dcterms:description": "## Context (spun out of `qou-prjo` by PR #4850, 2026-08-09)\n\n**The gap.** `atom_braid_word_3A(Z, N)` fixes the cross-species arrangement of\nnucleons to the canonical string `p...pn...n`. Nothing in the corpus derives that\nchoice, and the canonical scalar observable depends on it.\n\n**1. The orbit identity does NOT license it.** `tr_M(beta) = tr_M(rep)`\n(`computations/atom_orbit_reduction.py`,\n`docs/audits/2026-05-30-orbit-trace-identity-proof.md`) ranges over `S_Z x S_N`\nonly — protons among protons, neutrons among neutrons — and its Lemma 1\nestablishes it by showing such a permutation leaves the WORD unchanged. It says\nnothing about the arrangement `pnn` vs `npn`, which is a different word.\n\n**2. The stated reason is a COST property, not a selection rule.** The module\ndocstring justifies the canonical ordering as \"interface-minimal (exactly one pn\ncrossing; every other ordering of the same multiset has >= 1 and generically\nmore)\" and concludes \"the cheapest (canonical) one is always valid\" — but the\nvalidity claim is the orbit identity, which only covers the orbit within which\nthe word never changes. The comparison ACROSS orderings is left unjustified.\n\n**3. And it matters, measured** (PR #4850, certified Frobenius pairing:\ntr_M(1) = 1, Markov M1 to 4e-16, constant M2 ratio to 6e-16; experimental proton\nanchor; live `y_lambda_at_q0_mpmath`):\n\n    T (1p2n)   tr_M(pnn) = tr_M(nnp) = 0.1040710573547   {pn:1, nn:1}\n               tr_M(npn)             = 0.1415755179229   {pn:2}      -> +36.0 %\n    He3 (2p1n) tr_M(ppn) = tr_M(npp) = 0.2065784335107   {pp:1, pn:1}\n               tr_M(pnp)             = 0.1633620457246   {pn:2}      -> -20.9 %\n    D (1p1n)   tr_M(pn)  = tr_M(np)                                  -> 1.5e-41\n\n`tr_M` tracks the **interface multiset exactly** — bit-identical within a class,\nO(10^-1) across classes. D is a null control: its two orderings share one\ninterface multiset, so its exact invariance (40 dps) shows the machinery does not\nmanufacture spurious differences.\n\n**Consequence.** Every canonical mass/binding number for an `A >= 3` isotope\ncontaining both species inherits an undetermined O(10 %) factor from an\narrangement convention.\n\n**What would close this.** Either (a) promote interface-minimality to a derived\nselection rule with an argument from the substrate (why does the physical nucleus\nrealise the minimal-interface arrangement?), or (b) build the observable so it\ndoes not depend on the arrangement — e.g. an average over arrangements, which\nwould itself need deriving, and which is NOT the `S_Z x S_N` symmetrization\n(that one is the identity map, Lean-proved in\n`QOU/MassTheory/NucleonOrderingSymmetry.lean::sum_symmetrize_eq_nsmul`).\n\n**Do NOT** pick an arrangement rule by which one lands nearest AME — that is the\nforbidden fit. Derive it or report the ambiguity.\n\nReproducer: `computations/probes/nastokes_orbit_symmetric_readout_probe.py`\n(Part B) -> `nastokes-orbit-symmetric-readout.witness.json`.\nAudit: `docs/audits/2026-08-09-nastokes-orbit-symmetric-readout.md` s4, s7.\n\n---\n## Update 2026-08-09 — PR #4851 (branch claude/canonical-ordering-dof-2026-08-09)\n\nAudit: `docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md`\nProbe: `computations/probes/canonical_ordering_dof_probe.py` -> `canonical-ordering-dof.witness.json` (22/22, 41 s)\nLean:  `QOU/MassTheory/CanonicalOrderingSaddle.lean` (sorry-free, 6 decls, axioms clean)\n\n### Q1 — LIVE IN PRODUCTION (settled)\n\nmass_table_comprehensive.try_binding_symbolic_log_trace / try_binding_canonical\n-> binding_canonical(use_closed_form=True) -> closed_form_tau_M ->\nclosed_form_ratio, whose interface product iterates a HARDCODED\n`[\"p\"]*Z + [\"n\"]*N` (closed_form_tau_M.py:290; also :233 in\ncanonical_interface_kinds). The appendix alg: block mba-step03-markov-trace.md\ncalls binding_canonical a \"production binding consumer (A >= 3)\".\n\n14968 mixed-species A>=3 rows of mass-table-comprehensive.witness.json carry a\nB_pred_MeV (hence m_symbolic_MeV, m_err_pct_sym) that moves. B_pred =\n-alpha*ln(tau_M) so the shift is exactly additive, dB = -alpha*ln(ratio),\nalpha = 3.744460 MeV. T: 1.152 MeV = 13.58% of B_AME. 6Li 7.20%, 12C 3.39%,\n56Fe 1.79%. 60 rows above 1% of B_AME; largest absolute spread 33.9 MeV.\n\nNOT affected (do not inflate): the L2 100x dashboard (all 7 rows A<=1;\nm_D/m_T/m_3He/m_4He are CODATA targets with NO prediction row emitted -- count\nstays 2/7), the L1 dashboard, canonical_mass.py (Borromean F_Bor has no\ncross-species arrangement -- no nucleon mass moves), mass_table_ppb.py\n(Kashaev volume law, never calls atom_braid_word_3A), and the deuteron\n(exactly ordering-independent, one interface class).\n\n### Q2 — the bean's premise is OVERTURNED by the corpus-grep\n\nThis bean recorded \"interface-minimal is a cost property, not a selection rule\".\nTrue of atom_orbit_reduction.py -- and the wrong place to stop. A selection rule\nDOES exist:\n\n  prop:ground-state-ordering (mass-theory/ground-state-ordering{,-derivation}.md,\n  nuclear-interactions/atomic-nf-witness.md): the ground state MINIMISES\n  Phi_q = sum_i log|V_i|, and for A >= 4 it is INTERLEAVED + tail-packed;\n  sorted is optimal ONLY for A <= 3. Realised in compute by\n  hecke_core_symbolic._ground_state_ordering, ordering_cache.get_ordering,\n  Rust HeckeEngine.ground_state_ordering, hadron_knot_table.\n\nSo there are TWO LIVE CONVENTIONS and production uses the other one. Measured\nunder the production trace, the corpus's ground-state ordering is strictly LESS\nbound at every A >= 4: -0.272 (4He), -0.544 (6Li), -0.816 (9Be), -1.361 (12C),\n-1.905 (16O), -5.171 (40Ca), -6.804 (56Fe) MeV. Opposed in sign.\n\nThe rule is STATED, NOT PROVED: QOU.ParticleInteractions.ground_state_ordering\nis `def ... : Prop` with no discharging instance; the .md derivation is an\neigenvalue heuristic + exhaustive search for A <= 14 only; .ts carries\nvalidation:\"not_checked\". So the DOF is SHARPENED, not closed.\n\n### The exact structure (verified, 3140 orderings, 8e-51)\n\n  P(o) = f_pp^(Z-b_p) f_nn^(N-b_n) f_pn^(b_p+b_n-1)\n  P(o)/P(canonical) = (f_pn/f_pp)^(b_p-1) (f_pn/f_nn)^(b_n-1)\n\nAt the experimental proton anchor f_pn/f_pp = 0.7907 < 1 < 1.3601 = f_pn/f_nn\n-- OPPOSITE sides of 1 -- so the sorted (1,1) corner is a SADDLE. Measured\nneither argmin nor argmax on 4He/6Li/8Be/7Li/12C/16O. CANDIDATE 1 (extremal\nprinciple selects the sorted ordering) is REFUTED, scope-(b), cited invariant =\nthe block factorisation + the straddle.\n\nCANDIDATE 2 (multiset is the datum): premise TRUE (proved in closed form and in\nLean, ifaceProd_eq_of_ifaces_perm) but the multiset is NOT an isotope invariant\n(4He has 4 distinct multisets over 6 arrangements) -- it re-coordinatises the\nfreedom as (b_p, b_n) rather than removing it.\n\nCross-check: two INDEPENDENT full H_{3A} trace pipelines reproduce the\nclosed-form single-interface ratio -- Wenzl bridge / strict_averaged (1.1e-8)\nand #4850's y_lambda x Hoefsmit / bring_color_weighted (3.4e-14). Same-multiset\nnull floor 4.2e-10.\n\n### Scope\n\nscope-(b) for candidate 1 ONLY. scope-(a) for the headline: nothing is\nDETERMINED. A selection rule of another kind (confinement/SDP over arrangements,\nMarkov move, normal form, coordination graph) is NOT excluded -- none was found,\nwhich is not the same as none existing. free_parameters=0, no AME selector,\nnothing wired, no ordering recommended. Bean stays OPEN.\n\n### What would close it\n\n1. Reconcile Phi_q (transfer-matrix, the ground-state rule's objective) with\n   ln tau_M (closed-form Markov trace, production's objective). They disagree in\n   SIGN about interleaving. Until settled, \"the ground state\" is ambiguous.\n2. Prove or refute prop:ground-state-ordering. If right, production has the\n   wrong arrangement for every A >= 4.\n3. Or build the observable to not depend on the arrangement (NOT the S_Z x S_N\n   symmetrization -- #4850 proved that is the identity map).\n4. Either way, declare the convention explicitly instead of leaving it in a list\n   literal at closed_form_tau_M.py:290.\n\n### Small separate items surfaced\n\n- hecke_core_symbolic._ground_state_ordering does not implement rule (iii): at\n  3He it returns `pnp`, but prop:ground-state-ordering (iii) says sorted `ppn`\n  wins for A <= 3. Helper and proposition disagree at A = 3.\n- mass-table-comprehensive.witness.json has NO 3He (2,1) and NO 4He (2,2) rows,\n  though 5He..12He are present.\n\n---\n\n## Update — PR #4854 (2026-08-09): both \"small separate items\" settled. Bean stays OPEN.\n\nDiagnostic only. Production untouched; **no published number changed**.\nProbe `computations/probes/ground_state_ordering_a3_probe.py` ->\n`ground-state-ordering-a3.witness.json`; audit\n`docs/audits/2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md`;\nLean `QOU/MassTheory/TransferFactorCommute.lean`.\n\n### Item 1 — helper vs prop rule (iii) at A=3: classification (a), the HELPER is defective\n\nComputed the proposition's OWN objective `Phi_q = sum_i log|V_i|` via the corpus\nimplementation `_phi1_from_ordering_sym`, over EVERY arrangement, at the experimental\nproton anchor:\n\n    3He (2,1)   Phi_1(ppn) = -2.37519810839658325   <- argmin; = sorted; = rule (iii)\n                Phi_1(npp) = -1.98321927125222633\n                Phi_1(pnp) = -1.71732004705805955   <- the helper; LAST of 3\n    T   (1,2)   Phi_1(pnn) = -2.46308887937445802   <- argmin = sorted = helper (no dispute)\n\nNot only at A=3. The helper performs NO variational search -- it is a fixed\ninterleaving generator, bit-identical to `_alternating_ordering_sym` -- and is the\nPhi_1 argmin in only **5/16** swept cases, the strict WORST of every arrangement at\n(3,3), (5,5) and (7,7). Candidate (c) tested and rejected: it is the extremum of no\nother objective the corpus states (phi_nuc 10/16, -phi_1 5/16, |phi_1| 5/16).\n\n**Caveat, proved in Lean.** On the BARE NUCLEON chain `ppn` and `pnp` are EXACTLY\ndegenerate (both -0.878523297318204006). The transfer factors `T(d) = S + d.1` all\nCOMMUTE, so the chain product -- and the readout -- depends on the crossing\ncoefficients ONLY as a MULTISET. Rule (iii)'s \"sorted BEATS interleaving\" is therefore\na TIE at 3He, strict only after the electron tail is appended, and that separation is\ngenerated entirely by `_crossing_coeff_sym` having NO `(n, e)` case (returns `None`,\nsilently skipped). Both readings put sorted at the optimum; neither supports `pnp`.\nThe same theorem explains why `atom_V_full_sym` is EXACTLY ordering-independent.\n\n**NOT FIXED.** A fix leaves V0/V1 untouched but moves the Hecke NF vector: worst\nrelative delta 0.049 at (2,1), 2.52 at (2,2), 0.80 at (3,3) -- and `build_atom_nf_sym`\n/ `build_atom_nf_mp` feed committed witnesses. Crosses the scope bar; left for the owner.\n\n### Item 2 — 3He/4He absent from the mass table: GENERATOR BUG (false-premise guard)\n\n`mass_table_comprehensive.py:153`:\n\n    if a > 4:  # Avoid duplicates with explicitly added H, He isotopes\n\nThe premise is FALSE: `ISOTOPES = [(\"p\",1,0), (\"n\",0,1), (\"D\",1,1), (\"T\",1,2)]` is\nH-chain only (every Z <= 1) and the filtered grid starts at z = 2, so the intersection\nis empty. Measured: 14974 grid rows -> 14968 kept, **6 dropped**, ZERO of them actual\nduplicates:\n\n    (2,0) 2He diproton (unbound)   (2,1) 3He BOUND   (2,2) 4He BOUND\n    (3,0) 3Li (unbound)            (3,1) 4Li (unbound)   (4,0) 4Be (unbound)\n\nBoth the list and the guard were introduced in the same commit -- not drift. No\ndocumented reason found in content/, computations/, docs/audits/, docs/coordination/.\n\n**Collateral.** The witness's SOLE assertion `all_A_leq_4_masses_computed` (\"All A <= 4\nisotopes have absolute mass predictions\") ranges over the POST-filter rows = {p,n,D,T}.\nIt passes precisely because the filter removed the rows it claims to cover -- true of\nthe emitted rows, false of its own wording.\n\n**NOT REGENERATED** (moves published numbers).\n\n### Three corrections to PR #4851 §2 / §3.4 — do not propagate\n\n1. Rust `HeckeEngine.ground_state_ordering` **does not exist** (no `ground_state`\n   symbol in `tools/hecke-engine/src/`; `hecke_rust_bridge.compute_nucleus` is absent\n   from the live tree -- only `_deprecated/`). The Rust path returns `None` always.\n2. `ordering_cache.get_ordering` falls back to **SORTED** (`[1]*Z + [0]*N`) off-cache,\n   NOT interleaved.\n3. The committed cache matches **neither** the proposition's formula **nor** the Phi_1\n   argmin: (2,2)->`nppn` vs `npnp`; (3,3)->`npnppn` vs `npnpnp`; (6,6)->`npnpnpnpnppn`\n   vs `npnpnpnpnpnp` (final two strands swapped each time). Argmin in 5/12 cases.\n\nSo there are **four** mutually inconsistent artefacts, not two conventions.\n\n### Scope\n\nscope-(a) throughout; **no scope-(b) exclusion is claimed** in this update. The\nclassification of both items is settled; WHICH arrangement production should use is\nNOT determined and no ordering is recommended. `prop:ground-state-ordering` remains\nstated-not-proved. free_parameters = 0; q0 = experimental proton anchor, layer-pure.\n\n### Added to \"what would close it\"\n\n5. Either make `_ground_state_ordering` actually minimise Phi_1 (a suffix-multiset DP,\n   cheap given `chainProd_perm`) or RENAME it `_interleaved_ordering` so it stops\n   claiming a variational status it does not have. The rename is free and honest; the\n   fix moves witnesses and needs owner sign-off.\n6. Decide whether Phi_1 or Phi_nuc is the ordering objective, and close the `(n, e)`\n   hole in `_crossing_coeff_sym` deliberately. At 3He the whole strict/tie question\n   turns on it.\n7. Fix the `a > 4` guard, regenerate the mass table with the 3He/4He rows restored,\n   and restate `all_A_leq_4_masses_computed` so its wording matches its range.\n\n---\n\n## PR #4855 (2026-08-09) — `prop:ground-state-ordering` truth-value SETTLED, per clause\n\nThe corpus's *stated* selection rule turns out not to be a `Φ_q`-minimality\nrule at all, so reconciling the four ordering artefacts to it would relabel\nthe arbitrariness rather than remove it.\n\n**Verdict.**\n\n| clause | verdict |\n|---|---|\n| `A ≥ 4` interleaved + tail-packed minimises `Φ_q` | **FALSE** |\n| `A ≤ 3` sorted beats interleaving | **TRUE at `A = 3`**, false as stated at `A = 2` |\n\n**Evidence.** Exhaustive sweep over every `C(A,Z)` arrangement, `Z ≤ N`,\n`A ≤ 16` (128 sweeps, 55 588 evaluations, 131 s), at the experimental\n(proton) `q₀`, on **both** readouts (`Φ_nuc` bare chain; `Φ₁` with the\n`[\"e\"]*Z` tail). Probe `computations/probes/ground_state_ordering_argmin_sweep.py`,\nwitness `computations/ground-state-ordering-argmin-sweep.witness.json`,\ncross-checked against `_phi1_from_ordering_sym` to 1.7e-55.\n\n- Prescribed arrangement is argmin in **17/62** (`Φ_nuc`) / **10/62** (`Φ₁`)\n  and strict **argmax** in 12/62 / 8/62.\n- Sharpest counterexample `A=5, Z=1`: prescribed `npnnn` is rank **5/5** on\n  both readouts; sorted `pnnnn` is the argmin, by **1.352 nats**.\n- Rule (ii) (tail packing) refuted independently: the argmin **head**-packs\n  — at `Z=1` the minimising proton sits at `A-5` for every `6 ≤ N ≤ 15`.\n- `A=2` is an **exact tie** under `Φ_nuc` (multiset degeneracy from the\n  commuting transfer factors) and a strict *loss* for sorted under `Φ₁`.\n\n**Lean (sorry-free, umbrella-registered, `#print axioms` clean).**\n`QOU.MassTheory.GroundStateOrderingRefutation` — the counterexample holds for\na whole interval of `q` above 1 (numerically `1 < q ≲ 1.22`, anchor well\ninside), via the certificate `RHS − LHS = (t−1)·(deg-20 poly with all\ncoefficients positive)`, `t = √q`. `transferEigen_vieta` records the one\nconjunct of the original proposition that survives: `λ₊λ₋ = −1`.\n\nAudit: `docs/audits/2026-08-09-ground-state-ordering-truth-value.md`.\n\n**Bean stays OPEN.** The precondition is now settled, but the underlying gap\nis not: which ordering production should use is still underived and is the\nowner's call. No production behaviour was changed and no published number\nmoved by #4855.\n\n## 2026-09-04 — NARROWED: real for tr_M, nearly irrelevant for B\n\nThis bean's measurement stands: `tr_M` tracks the interface multiset and moves\n20-36 % across orderings of the same `(Z,N)`. But for the BINDING law that\ndependence almost cancels. Measured on 2548 AME nuclides\n(`qbeta_tower_log_z_and_roast_probe.py`), p5-p95 residual of\n`B = E_0.log(tr_free/tr_atom)`:\n\n    segregated  p..p n..n   (atom_braid_word_3A)        1.22497\n    alternating p n p n ..  (build_atom_nf_exact)       1.23227\n    all-pairs, renormalised to A-1 bonds                1.22624\n\nwithin **0.6 %** of each other. And the first-order asymmetry coefficient in\n`e = q-1` is **exactly `N - Z` for all three** (all-pairs 31.76 vs 32 at\nZ=50,N=82) — so the isospin content of the law is layout-INDEPENDENT at first\norder. The layout choice moves `tr_M`; it does not move `B`.\n\n**Worth recording separately:** the two canonical producers genuinely disagree.\n`atom_braid_word_3A` uses `['p']*Z + ['n']*N` (segregated); `build_atom_nf_exact`\nbuilds an ALTERNATING ordering. That is a live inconsistency for any `tr_M`\nconsumer even though it is nearly invisible to `B`.\n\n\n\n## Reclassified 2026-09-05 — a derivational gap, not an owner decision\n\nTriaged into owner-gated Cluster 7 on the ordering question. But what this bean\nestablishes is a **gap**: the canonical cross-species arrangement `p...pn...n`\nis not derived, the orbit identity provably does not license it (it ranges over\n`S_Z × S_N` and its Lemma 1 works by showing the word is *unchanged*, which\nsays nothing across `pnn` vs `npn`), and the stated justification is a\n**cost** property rather than a selection rule.\n\nNaming a gap honestly is agent work, and per AGENTS.md a visible gap is\ninformation. Nothing here needs the author to pick between options. It is also\nthe same subject as **Cluster 1** (the inter-nucleon topology), where the real\nopen question lives. Off the owner-gated queue; merge the question into Cluster 1.\n\n\n## ✅ ANSWERED AND DISCLOSED — closing (checked 2026-09-05)\n\nThis bean's question is settled, in the only way a non-derivable DOF can be:\ncharacterised, measured, and disclosed. Carrier is\n`computations/probes/canonical_ordering_dof_probe.py` + witness\n`computations/probes/canonical-ordering-dof.witness.json` + audit\n[`2026-08-09-canonical-ordering-dof-production-impact.md`](../docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md),\nwith Lean in `QOU/MassTheory/NucleonOrderingSymmetry.lean`.\n\n**Q1 — is it live in production?** Yes, and traced by *inspecting source*\nrather than by assertion: `mass_table_comprehensive.try_binding_*` →\n`binding_canonical(use_closed_form=True)` → `closed_form_tau_M` →\n`closed_form_ratio`, whose interface product iterates a hardcoded\n`[\"p\"] * Z + [\"n\"] * N`.\n\n**Q2 — the three candidate resolutions, all decided:**\n\n1. *\"An extremal principle selects it.\"* **REFUTED.** The interface product\n   factorises as `(f_pn/f_pp)^(b_p−1) · (f_pn/f_nn)^(b_n−1)` relative to the\n   canonical arrangement, where `b_p`/`b_n` count p-/n-**blocks**. At the\n   substrate anchor `f_pn/f_pp < 1 < f_pn/f_nn` — the two base ratios sit on\n   **opposite sides of 1** — so raising `b_p` lowers the trace while raising\n   `b_n` raises it. The canonical `(b_p, b_n) = (1, 1)` is neither minimum nor\n   maximum, so no extremal principle can select it.\n2. *\"The observable depends only on the interface multiset, so the ordering is\n   redundant labelling.\"* Premise **TRUE and proved in closed form** — and it\n   does **not** resolve the question, because the multiset is not an invariant\n   of the isotope: one `(Z, N)` realises up to `min(Z,N)+1` distinct multisets.\n   The DOF is re-coordinatised from \"which ordering\" to \"which `(b_p, b_n)`\",\n   not removed.\n3. *\"A genuine undeclared DOF.\"* **What survives**, with its size measured.\n\n**The size, on the production readout:** 14 968 exposed rows; worst-case spread\n**1.15 MeV = 13.6 % of `B_AME`**; 60 rows above 1 % of `B_AME`; largest absolute\nspread **33.874 MeV** (²³⁷Og). The L1/L2 dashboards are **not** affected.\n\nThe discipline is clean: `free_parameters = 0`, AME appears only as a\n*denominator* expressing an already-computed spread and never as a selector,\nq₀ is the experimental proton anchor matching production (no layer straddle),\nand **nothing is wired — no ordering is recommended**.\n\n**So this bean's premise stands and is now the corpus's stated position**: the\norbit identity ranges over `S_Z × S_N` and works by leaving the word unchanged,\nso it cannot license `pnn` over `npn`; the \"interface-minimal\" justification is\na cost property, not a selection rule. That is exactly what the audit records.\n\n**Relevance to Cluster 1 (decision D1).** This is direct evidence for the\nproposed default there — *disclose, do not pick*. An ordering that is provably\n**not an extremum** cannot be selected by principle, and selecting one because\nit reproduces AME is the fit the audit explicitly refuses. Closing here; the\nlive question is D1.\n\n## 2026-09-08 — reopened: `status` disagreed with this bean's OWN body (§13a sweep, `qou-7sin`)\n\nThis bean was `completed` while the text above says, in its author's own words,\nthat the bean itself is still open. Nothing about its mathematics was judged\nhere and no finding was revisited — only the `status` field was made to agree\nwith the body.\n\nFound by the `qou-7sin` sweep of the tracker against AGENTS.md **§13a** (owner,\n2026-09-06: *\"Don't close beans with open conjectures!!!\"*), which landed after\nmost of these were closed. 18 of 2627 completed beans carry this\nself-contradiction. It is decidable without judgement — the discriminator is\nthe bean asserting *its own* openness, not merely mentioning something open.\n\nRe-close it when the work its body names is actually done.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Round 63 Update (PR #8257)\n- Formalized in PR https://github.com/litlfred/qou/pull/8257 (head `18cf0bc120a9baf3be0677bec0817855b4de7a7a`, Commit 1 `2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca`, `scriptHash: 1bf530249a70`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-48is/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-48is</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: the canonical cross-species nucleon ordering p...pn...n is an unlicensed choice and tr_M depends on it by O(10%) for A&gt;=3</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-09T04:34:20Z">2026-08-09 04:34 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:25:51Z">2026-11-29 10:25 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-48is--gap-the-canonical-cross-species-nucleon-ordering-p.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-48is--gap-the-canonical-cross-species-nucleon-ordering-p.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-48is</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-09T04:34:20Z">2026-08-09 04:34 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:51Z">2026-11-29 10:25 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Context (spun out of <a href="../qou-prjo/"><code>qou-prjo</code></a> by <a href="https://github.com/litlfred/qou/pull/4850">PR #4850</a>, 2026-08-09)</h2>
+<p><strong>The gap.</strong> <code>atom_braid_word_3A(Z, N)</code> fixes the cross-species arrangement of
+nucleons to the canonical string <code>p...pn...n</code>. Nothing in the corpus derives that
+choice, and the canonical scalar observable depends on it.</p>
+<p><strong>1. The orbit identity does NOT license it.</strong> <code>tr_M(beta) = tr_M(rep)</code>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/computations/atom_orbit_reduction.py"><code>computations/atom_orbit_reduction.py</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-05-30-orbit-trace-identity-proof.md"><code>docs/audits/2026-05-30-orbit-trace-identity-proof.md</code></a>) ranges over <code>S_Z x S_N</code>
+only — protons among protons, neutrons among neutrons — and its Lemma 1
+establishes it by showing such a permutation leaves the WORD unchanged. It says
+nothing about the arrangement <code>pnn</code> vs <code>npn</code>, which is a different word.</p>
+<p><strong>2. The stated reason is a COST property, not a selection rule.</strong> The module
+docstring justifies the canonical ordering as "interface-minimal (exactly one pn
+crossing; every other ordering of the same multiset has >= 1 and generically
+more)" and concludes "the cheapest (canonical) one is always valid" — but the
+validity claim is the orbit identity, which only covers the orbit within which
+the word never changes. The comparison ACROSS orderings is left unjustified.</p>
+<p><strong>3. And it matters, measured</strong> (<a href="https://github.com/litlfred/qou/pull/4850">PR #4850</a>, certified Frobenius pairing:
+tr_M(1) = 1, Markov M1 to 4e-16, constant M2 ratio to 6e-16; experimental proton
+anchor; live <code>y_lambda_at_q0_mpmath</code>):</p>
+<pre><code>T (1p2n)   tr_M(pnn) = tr_M(nnp) = 0.1040710573547   {pn:1, nn:1}
+           tr_M(npn)             = 0.1415755179229   {pn:2}      -> +36.0 %
+He3 (2p1n) tr_M(ppn) = tr_M(npp) = 0.2065784335107   {pp:1, pn:1}
+           tr_M(pnp)             = 0.1633620457246   {pn:2}      -> -20.9 %
+D (1p1n)   tr_M(pn)  = tr_M(np)                                  -> 1.5e-41
+</code></pre>
+<p><code>tr_M</code> tracks the <strong>interface multiset exactly</strong> — bit-identical within a class,
+O(10^-1) across classes. D is a null control: its two orderings share one
+interface multiset, so its exact invariance (40 dps) shows the machinery does not
+manufacture spurious differences.</p>
+<p><strong>Consequence.</strong> Every canonical mass/binding number for an <code>A >= 3</code> isotope
+containing both species inherits an undetermined O(10 %) factor from an
+arrangement convention.</p>
+<p><strong>What would close this.</strong> Either (a) promote interface-minimality to a derived
+selection rule with an argument from the substrate (why does the physical nucleus
+realise the minimal-interface arrangement?), or (b) build the observable so it
+does not depend on the arrangement — e.g. an average over arrangements, which
+would itself need deriving, and which is NOT the <code>S_Z x S_N</code> symmetrization
+(that one is the identity map, Lean-proved in
+<code>QOU/MassTheory/NucleonOrderingSymmetry.lean::sum_symmetrize_eq_nsmul</code>).</p>
+<p><strong>Do NOT</strong> pick an arrangement rule by which one lands nearest AME — that is the
+forbidden fit. Derive it or report the ambiguity.</p>
+<p>Reproducer: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/nastokes_orbit_symmetric_readout_probe.py"><code>computations/probes/nastokes_orbit_symmetric_readout_probe.py</code></a>
+(Part B) -> <code>nastokes-orbit-symmetric-readout.witness.json</code>.
+Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-nastokes-orbit-symmetric-readout.md"><code>docs/audits/2026-08-09-nastokes-orbit-symmetric-readout.md</code></a> s4, s7.</p>
+<hr>
+<h2>Update 2026-08-09 — <a href="https://github.com/litlfred/qou/pull/4851">PR #4851</a> (branch claude/canonical-ordering-dof-2026-08-09)</h2>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md"><code>docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md</code></a>
+Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/canonical_ordering_dof_probe.py"><code>computations/probes/canonical_ordering_dof_probe.py</code></a> -> <code>canonical-ordering-dof.witness.json</code> (22/22, 41 s)
+Lean:  <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/CanonicalOrderingSaddle.lean"><code>QOU/MassTheory/CanonicalOrderingSaddle.lean</code></a> (sorry-free, 6 decls, axioms clean)</p>
+<h3>Q1 — LIVE IN PRODUCTION (settled)</h3>
+<p>mass_table_comprehensive.try_binding_symbolic_log_trace / try_binding_canonical
+-> binding_canonical(use_closed_form=True) -> closed_form_tau_M ->
+closed_form_ratio, whose interface product iterates a HARDCODED
+<code>["p"]*Z + ["n"]*N</code> (closed_form_tau_M.py:290; also :233 in
+canonical_interface_kinds). The appendix alg: block mba-step03-markov-trace.md
+calls binding_canonical a "production binding consumer (A >= 3)".</p>
+<p>14968 mixed-species A>=3 rows of mass-table-comprehensive.witness.json carry a
+B_pred_MeV (hence m_symbolic_MeV, m_err_pct_sym) that moves. B_pred =
+-alpha<em>ln(tau_M) so the shift is exactly additive, dB = -alpha</em>ln(ratio),
+alpha = 3.744460 MeV. T: 1.152 MeV = 13.58% of B_AME. 6Li 7.20%, 12C 3.39%,
+56Fe 1.79%. 60 rows above 1% of B_AME; largest absolute spread 33.9 MeV.</p>
+<p>NOT affected (do not inflate): the L2 100x dashboard (all 7 rows A&#x3C;=1;
+m_D/m_T/m_3He/m_4He are CODATA targets with NO prediction row emitted -- count
+stays 2/7), the L1 dashboard, canonical_mass.py (Borromean F_Bor has no
+cross-species arrangement -- no nucleon mass moves), mass_table_ppb.py
+(Kashaev volume law, never calls atom_braid_word_3A), and the deuteron
+(exactly ordering-independent, one interface class).</p>
+<h3>Q2 — the bean's premise is OVERTURNED by the corpus-grep</h3>
+<p>This bean recorded "interface-minimal is a cost property, not a selection rule".
+True of atom_orbit_reduction.py -- and the wrong place to stop. A selection rule
+DOES exist:</p>
+<p>prop:ground-state-ordering (mass-theory/ground-state-ordering{,-derivation}.md,
+nuclear-interactions/atomic-nf-witness.md): the ground state MINIMISES
+Phi_q = sum_i log|V_i|, and for A >= 4 it is INTERLEAVED + tail-packed;
+sorted is optimal ONLY for A &#x3C;= 3. Realised in compute by
+hecke_core_symbolic._ground_state_ordering, ordering_cache.get_ordering,
+Rust HeckeEngine.ground_state_ordering, hadron_knot_table.</p>
+<p>So there are TWO LIVE CONVENTIONS and production uses the other one. Measured
+under the production trace, the corpus's ground-state ordering is strictly LESS
+bound at every A >= 4: -0.272 (4He), -0.544 (6Li), -0.816 (9Be), -1.361 (12C),
+-1.905 (16O), -5.171 (40Ca), -6.804 (56Fe) MeV. Opposed in sign.</p>
+<p>The rule is STATED, NOT PROVED: QOU.ParticleInteractions.ground_state_ordering
+is <code>def ... : Prop</code> with no discharging instance; the .md derivation is an
+eigenvalue heuristic + exhaustive search for A &#x3C;= 14 only; .ts carries
+validation:"not_checked". So the DOF is SHARPENED, not closed.</p>
+<h3>The exact structure (verified, 3140 orderings, 8e-51)</h3>
+<p>P(o) = f_pp^(Z-b_p) f_nn^(N-b_n) f_pn^(b_p+b_n-1)
+P(o)/P(canonical) = (f_pn/f_pp)^(b_p-1) (f_pn/f_nn)^(b_n-1)</p>
+<p>At the experimental proton anchor f_pn/f_pp = 0.7907 &#x3C; 1 &#x3C; 1.3601 = f_pn/f_nn
+-- OPPOSITE sides of 1 -- so the sorted (1,1) corner is a SADDLE. Measured
+neither argmin nor argmax on 4He/6Li/8Be/7Li/12C/16O. CANDIDATE 1 (extremal
+principle selects the sorted ordering) is REFUTED, scope-(b), cited invariant =
+the block factorisation + the straddle.</p>
+<p>CANDIDATE 2 (multiset is the datum): premise TRUE (proved in closed form and in
+Lean, ifaceProd_eq_of_ifaces_perm) but the multiset is NOT an isotope invariant
+(4He has 4 distinct multisets over 6 arrangements) -- it re-coordinatises the
+freedom as (b_p, b_n) rather than removing it.</p>
+<p>Cross-check: two INDEPENDENT full H_{3A} trace pipelines reproduce the
+closed-form single-interface ratio -- Wenzl bridge / strict_averaged (1.1e-8)
+and <a href="https://github.com/litlfred/qou/issues/4850">#4850</a>'s y_lambda x Hoefsmit / bring_color_weighted (3.4e-14). Same-multiset
+null floor 4.2e-10.</p>
+<h3>Scope</h3>
+<p>scope-(b) for candidate 1 ONLY. scope-(a) for the headline: nothing is
+DETERMINED. A selection rule of another kind (confinement/SDP over arrangements,
+Markov move, normal form, coordination graph) is NOT excluded -- none was found,
+which is not the same as none existing. free_parameters=0, no AME selector,
+nothing wired, no ordering recommended. Bean stays OPEN.</p>
+<h3>What would close it</h3>
+<ol>
+<li>Reconcile Phi_q (transfer-matrix, the ground-state rule's objective) with
+ln tau_M (closed-form Markov trace, production's objective). They disagree in
+SIGN about interleaving. Until settled, "the ground state" is ambiguous.</li>
+<li>Prove or refute prop:ground-state-ordering. If right, production has the
+wrong arrangement for every A >= 4.</li>
+<li>Or build the observable to not depend on the arrangement (NOT the S_Z x S_N
+symmetrization -- <a href="https://github.com/litlfred/qou/issues/4850">#4850</a> proved that is the identity map).</li>
+<li>Either way, declare the convention explicitly instead of leaving it in a list
+literal at closed_form_tau_M.py:290.</li>
+</ol>
+<h3>Small separate items surfaced</h3>
+<ul>
+<li>hecke_core_symbolic._ground_state_ordering does not implement rule (iii): at
+3He it returns <code>pnp</code>, but prop:ground-state-ordering (iii) says sorted <code>ppn</code>
+wins for A &#x3C;= 3. Helper and proposition disagree at A = 3.</li>
+<li>mass-table-comprehensive.witness.json has NO 3He (2,1) and NO 4He (2,2) rows,
+though 5He..12He are present.</li>
+</ul>
+<hr>
+<h2>Update — <a href="https://github.com/litlfred/qou/pull/4854">PR #4854</a> (2026-08-09): both "small separate items" settled. Bean stays OPEN.</h2>
+<p>Diagnostic only. Production untouched; <strong>no published number changed</strong>.
+Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ground_state_ordering_a3_probe.py"><code>computations/probes/ground_state_ordering_a3_probe.py</code></a> ->
+<code>ground-state-ordering-a3.witness.json</code>; audit
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md"><code>docs/audits/2026-08-09-ordering-loose-ends-a3-helper-and-missing-he-rows.md</code></a>;
+Lean <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/TransferFactorCommute.lean"><code>QOU/MassTheory/TransferFactorCommute.lean</code></a>.</p>
+<h3>Item 1 — helper vs prop rule (iii) at A=3: classification (a), the HELPER is defective</h3>
+<p>Computed the proposition's OWN objective <code>Phi_q = sum_i log|V_i|</code> via the corpus
+implementation <code>_phi1_from_ordering_sym</code>, over EVERY arrangement, at the experimental
+proton anchor:</p>
+<pre><code>3He (2,1)   Phi_1(ppn) = -2.37519810839658325   &#x3C;- argmin; = sorted; = rule (iii)
+            Phi_1(npp) = -1.98321927125222633
+            Phi_1(pnp) = -1.71732004705805955   &#x3C;- the helper; LAST of 3
+T   (1,2)   Phi_1(pnn) = -2.46308887937445802   &#x3C;- argmin = sorted = helper (no dispute)
+</code></pre>
+<p>Not only at A=3. The helper performs NO variational search -- it is a fixed
+interleaving generator, bit-identical to <code>_alternating_ordering_sym</code> -- and is the
+Phi_1 argmin in only <strong>5/16</strong> swept cases, the strict WORST of every arrangement at
+(3,3), (5,5) and (7,7). Candidate (c) tested and rejected: it is the extremum of no
+other objective the corpus states (phi_nuc 10/16, -phi_1 5/16, |phi_1| 5/16).</p>
+<p><strong>Caveat, proved in Lean.</strong> On the BARE NUCLEON chain <code>ppn</code> and <code>pnp</code> are EXACTLY
+degenerate (both -0.878523297318204006). The transfer factors <code>T(d) = S + d.1</code> all
+COMMUTE, so the chain product -- and the readout -- depends on the crossing
+coefficients ONLY as a MULTISET. Rule (iii)'s "sorted BEATS interleaving" is therefore
+a TIE at 3He, strict only after the electron tail is appended, and that separation is
+generated entirely by <code>_crossing_coeff_sym</code> having NO <code>(n, e)</code> case (returns <code>None</code>,
+silently skipped). Both readings put sorted at the optimum; neither supports <code>pnp</code>.
+The same theorem explains why <code>atom_V_full_sym</code> is EXACTLY ordering-independent.</p>
+<p><strong>NOT FIXED.</strong> A fix leaves V0/V1 untouched but moves the Hecke NF vector: worst
+relative delta 0.049 at (2,1), 2.52 at (2,2), 0.80 at (3,3) -- and <code>build_atom_nf_sym</code>
+/ <code>build_atom_nf_mp</code> feed committed witnesses. Crosses the scope bar; left for the owner.</p>
+<h3>Item 2 — 3He/4He absent from the mass table: GENERATOR BUG (false-premise guard)</h3>
+<p><code>mass_table_comprehensive.py:153</code>:</p>
+<pre><code>if a > 4:  # Avoid duplicates with explicitly added H, He isotopes
+</code></pre>
+<p>The premise is FALSE: <code>ISOTOPES = [("p",1,0), ("n",0,1), ("D",1,1), ("T",1,2)]</code> is
+H-chain only (every Z &#x3C;= 1) and the filtered grid starts at z = 2, so the intersection
+is empty. Measured: 14974 grid rows -> 14968 kept, <strong>6 dropped</strong>, ZERO of them actual
+duplicates:</p>
+<pre><code>(2,0) 2He diproton (unbound)   (2,1) 3He BOUND   (2,2) 4He BOUND
+(3,0) 3Li (unbound)            (3,1) 4Li (unbound)   (4,0) 4Be (unbound)
+</code></pre>
+<p>Both the list and the guard were introduced in the same commit -- not drift. No
+documented reason found in content/, computations/, docs/audits/, docs/coordination/.</p>
+<p><strong>Collateral.</strong> The witness's SOLE assertion <code>all_A_leq_4_masses_computed</code> ("All A &#x3C;= 4
+isotopes have absolute mass predictions") ranges over the POST-filter rows = {p,n,D,T}.
+It passes precisely because the filter removed the rows it claims to cover -- true of
+the emitted rows, false of its own wording.</p>
+<p><strong>NOT REGENERATED</strong> (moves published numbers).</p>
+<h3>Three corrections to <a href="https://github.com/litlfred/qou/pull/4851">PR #4851</a> §2 / §3.4 — do not propagate</h3>
+<ol>
+<li>Rust <code>HeckeEngine.ground_state_ordering</code> <strong>does not exist</strong> (no <code>ground_state</code>
+symbol in <code>tools/hecke-engine/src/</code>; <code>hecke_rust_bridge.compute_nucleus</code> is absent
+from the live tree -- only <code>_deprecated/</code>). The Rust path returns <code>None</code> always.</li>
+<li><code>ordering_cache.get_ordering</code> falls back to <strong>SORTED</strong> (<code>[1]*Z + [0]*N</code>) off-cache,
+NOT interleaved.</li>
+<li>The committed cache matches <strong>neither</strong> the proposition's formula <strong>nor</strong> the Phi_1
+argmin: (2,2)-><code>nppn</code> vs <code>npnp</code>; (3,3)-><code>npnppn</code> vs <code>npnpnp</code>; (6,6)-><code>npnpnpnpnppn</code>
+vs <code>npnpnpnpnpnp</code> (final two strands swapped each time). Argmin in 5/12 cases.</li>
+</ol>
+<p>So there are <strong>four</strong> mutually inconsistent artefacts, not two conventions.</p>
+<h3>Scope</h3>
+<p>scope-(a) throughout; <strong>no scope-(b) exclusion is claimed</strong> in this update. The
+classification of both items is settled; WHICH arrangement production should use is
+NOT determined and no ordering is recommended. <code>prop:ground-state-ordering</code> remains
+stated-not-proved. free_parameters = 0; q0 = experimental proton anchor, layer-pure.</p>
+<h3>Added to "what would close it"</h3>
+<ol start="5">
+<li>Either make <code>_ground_state_ordering</code> actually minimise Phi_1 (a suffix-multiset DP,
+cheap given <code>chainProd_perm</code>) or RENAME it <code>_interleaved_ordering</code> so it stops
+claiming a variational status it does not have. The rename is free and honest; the
+fix moves witnesses and needs owner sign-off.</li>
+<li>Decide whether Phi_1 or Phi_nuc is the ordering objective, and close the <code>(n, e)</code>
+hole in <code>_crossing_coeff_sym</code> deliberately. At 3He the whole strict/tie question
+turns on it.</li>
+<li>Fix the <code>a > 4</code> guard, regenerate the mass table with the 3He/4He rows restored,
+and restate <code>all_A_leq_4_masses_computed</code> so its wording matches its range.</li>
+</ol>
+<hr>
+<h2><a href="https://github.com/litlfred/qou/pull/4855">PR #4855</a> (2026-08-09) — <code>prop:ground-state-ordering</code> truth-value SETTLED, per clause</h2>
+<p>The corpus's <em>stated</em> selection rule turns out not to be a <code>Φ_q</code>-minimality
+rule at all, so reconciling the four ordering artefacts to it would relabel
+the arbitrariness rather than remove it.</p>
+<p><strong>Verdict.</strong></p>
+<table>
+<thead>
+<tr>
+<th>clause</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A ≥ 4</code> interleaved + tail-packed minimises <code>Φ_q</code></td>
+<td><strong>FALSE</strong></td>
+</tr>
+<tr>
+<td><code>A ≤ 3</code> sorted beats interleaving</td>
+<td><strong>TRUE at <code>A = 3</code></strong>, false as stated at <code>A = 2</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence.</strong> Exhaustive sweep over every <code>C(A,Z)</code> arrangement, <code>Z ≤ N</code>,
+<code>A ≤ 16</code> (128 sweeps, 55 588 evaluations, 131 s), at the experimental
+(proton) <code>q₀</code>, on <strong>both</strong> readouts (<code>Φ_nuc</code> bare chain; <code>Φ₁</code> with the
+<code>["e"]*Z</code> tail). Probe <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/ground_state_ordering_argmin_sweep.py"><code>computations/probes/ground_state_ordering_argmin_sweep.py</code></a>,
+witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/ground-state-ordering-argmin-sweep.witness.json"><code>computations/ground-state-ordering-argmin-sweep.witness.json</code></a>,
+cross-checked against <code>_phi1_from_ordering_sym</code> to 1.7e-55.</p>
+<ul>
+<li>Prescribed arrangement is argmin in <strong>17/62</strong> (<code>Φ_nuc</code>) / <strong>10/62</strong> (<code>Φ₁</code>)
+and strict <strong>argmax</strong> in 12/62 / 8/62.</li>
+<li>Sharpest counterexample <code>A=5, Z=1</code>: prescribed <code>npnnn</code> is rank <strong>5/5</strong> on
+both readouts; sorted <code>pnnnn</code> is the argmin, by <strong>1.352 nats</strong>.</li>
+<li>Rule (ii) (tail packing) refuted independently: the argmin <strong>head</strong>-packs
+— at <code>Z=1</code> the minimising proton sits at <code>A-5</code> for every <code>6 ≤ N ≤ 15</code>.</li>
+<li><code>A=2</code> is an <strong>exact tie</strong> under <code>Φ_nuc</code> (multiset degeneracy from the
+commuting transfer factors) and a strict <em>loss</em> for sorted under <code>Φ₁</code>.</li>
+</ul>
+<p><strong>Lean (sorry-free, umbrella-registered, <code>#print axioms</code> clean).</strong>
+<code>QOU.MassTheory.GroundStateOrderingRefutation</code> — the counterexample holds for
+a whole interval of <code>q</code> above 1 (numerically <code>1 &#x3C; q ≲ 1.22</code>, anchor well
+inside), via the certificate <code>RHS − LHS = (t−1)·(deg-20 poly with all coefficients positive)</code>, <code>t = √q</code>. <code>transferEigen_vieta</code> records the one
+conjunct of the original proposition that survives: <code>λ₊λ₋ = −1</code>.</p>
+<p>Audit: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-09-ground-state-ordering-truth-value.md"><code>docs/audits/2026-08-09-ground-state-ordering-truth-value.md</code></a>.</p>
+<p><strong>Bean stays OPEN.</strong> The precondition is now settled, but the underlying gap
+is not: which ordering production should use is still underived and is the
+owner's call. No production behaviour was changed and no published number
+moved by <a href="https://github.com/litlfred/qou/issues/4855">#4855</a>.</p>
+<h2>2026-09-04 — NARROWED: real for tr_M, nearly irrelevant for B</h2>
+<p>This bean's measurement stands: <code>tr_M</code> tracks the interface multiset and moves
+20-36 % across orderings of the same <code>(Z,N)</code>. But for the BINDING law that
+dependence almost cancels. Measured on 2548 AME nuclides
+(<code>qbeta_tower_log_z_and_roast_probe.py</code>), p5-p95 residual of
+<code>B = E_0.log(tr_free/tr_atom)</code>:</p>
+<pre><code>segregated  p..p n..n   (atom_braid_word_3A)        1.22497
+alternating p n p n ..  (build_atom_nf_exact)       1.23227
+all-pairs, renormalised to A-1 bonds                1.22624
+</code></pre>
+<p>within <strong>0.6 %</strong> of each other. And the first-order asymmetry coefficient in
+<code>e = q-1</code> is <strong>exactly <code>N - Z</code> for all three</strong> (all-pairs 31.76 vs 32 at
+Z=50,N=82) — so the isospin content of the law is layout-INDEPENDENT at first
+order. The layout choice moves <code>tr_M</code>; it does not move <code>B</code>.</p>
+<p><strong>Worth recording separately:</strong> the two canonical producers genuinely disagree.
+<code>atom_braid_word_3A</code> uses <code>['p']*Z + ['n']*N</code> (segregated); <code>build_atom_nf_exact</code>
+builds an ALTERNATING ordering. That is a live inconsistency for any <code>tr_M</code>
+consumer even though it is nearly invisible to <code>B</code>.</p>
+<h2>Reclassified 2026-09-05 — a derivational gap, not an owner decision</h2>
+<p>Triaged into owner-gated Cluster 7 on the ordering question. But what this bean
+establishes is a <strong>gap</strong>: the canonical cross-species arrangement <code>p...pn...n</code>
+is not derived, the orbit identity provably does not license it (it ranges over
+<code>S_Z × S_N</code> and its Lemma 1 works by showing the word is <em>unchanged</em>, which
+says nothing across <code>pnn</code> vs <code>npn</code>), and the stated justification is a
+<strong>cost</strong> property rather than a selection rule.</p>
+<p>Naming a gap honestly is agent work, and per AGENTS.md a visible gap is
+information. Nothing here needs the author to pick between options. It is also
+the same subject as <strong>Cluster 1</strong> (the inter-nucleon topology), where the real
+open question lives. Off the owner-gated queue; merge the question into Cluster 1.</p>
+<h2>✅ ANSWERED AND DISCLOSED — closing (checked 2026-09-05)</h2>
+<p>This bean's question is settled, in the only way a non-derivable DOF can be:
+characterised, measured, and disclosed. Carrier is
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/canonical_ordering_dof_probe.py"><code>computations/probes/canonical_ordering_dof_probe.py</code></a> + witness
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/canonical-ordering-dof.witness.json"><code>computations/probes/canonical-ordering-dof.witness.json</code></a> + audit
+<a href="../docs/audits/2026-08-09-canonical-ordering-dof-production-impact.md"><code>2026-08-09-canonical-ordering-dof-production-impact.md</code></a>,
+with Lean in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/NucleonOrderingSymmetry.lean"><code>QOU/MassTheory/NucleonOrderingSymmetry.lean</code></a>.</p>
+<p><strong>Q1 — is it live in production?</strong> Yes, and traced by <em>inspecting source</em>
+rather than by assertion: <code>mass_table_comprehensive.try_binding_*</code> →
+<code>binding_canonical(use_closed_form=True)</code> → <code>closed_form_tau_M</code> →
+<code>closed_form_ratio</code>, whose interface product iterates a hardcoded
+<code>["p"] * Z + ["n"] * N</code>.</p>
+<p><strong>Q2 — the three candidate resolutions, all decided:</strong></p>
+<ol>
+<li><em>"An extremal principle selects it."</em> <strong>REFUTED.</strong> The interface product
+factorises as <code>(f_pn/f_pp)^(b_p−1) · (f_pn/f_nn)^(b_n−1)</code> relative to the
+canonical arrangement, where <code>b_p</code>/<code>b_n</code> count p-/n-<strong>blocks</strong>. At the
+substrate anchor <code>f_pn/f_pp &#x3C; 1 &#x3C; f_pn/f_nn</code> — the two base ratios sit on
+<strong>opposite sides of 1</strong> — so raising <code>b_p</code> lowers the trace while raising
+<code>b_n</code> raises it. The canonical <code>(b_p, b_n) = (1, 1)</code> is neither minimum nor
+maximum, so no extremal principle can select it.</li>
+<li><em>"The observable depends only on the interface multiset, so the ordering is
+redundant labelling."</em> Premise <strong>TRUE and proved in closed form</strong> — and it
+does <strong>not</strong> resolve the question, because the multiset is not an invariant
+of the isotope: one <code>(Z, N)</code> realises up to <code>min(Z,N)+1</code> distinct multisets.
+The DOF is re-coordinatised from "which ordering" to "which <code>(b_p, b_n)</code>",
+not removed.</li>
+<li><em>"A genuine undeclared DOF."</em> <strong>What survives</strong>, with its size measured.</li>
+</ol>
+<p><strong>The size, on the production readout:</strong> 14 968 exposed rows; worst-case spread
+<strong>1.15 MeV = 13.6 % of <code>B_AME</code></strong>; 60 rows above 1 % of <code>B_AME</code>; largest absolute
+spread <strong>33.874 MeV</strong> (²³⁷Og). The L1/L2 dashboards are <strong>not</strong> affected.</p>
+<p>The discipline is clean: <code>free_parameters = 0</code>, AME appears only as a
+<em>denominator</em> expressing an already-computed spread and never as a selector,
+q₀ is the experimental proton anchor matching production (no layer straddle),
+and <strong>nothing is wired — no ordering is recommended</strong>.</p>
+<p><strong>So this bean's premise stands and is now the corpus's stated position</strong>: the
+orbit identity ranges over <code>S_Z × S_N</code> and works by leaving the word unchanged,
+so it cannot license <code>pnn</code> over <code>npn</code>; the "interface-minimal" justification is
+a cost property, not a selection rule. That is exactly what the audit records.</p>
+<p><strong>Relevance to Cluster 1 (decision D1).</strong> This is direct evidence for the
+proposed default there — <em>disclose, do not pick</em>. An ordering that is provably
+<strong>not an extremum</strong> cannot be selected by principle, and selecting one because
+it reproduces AME is the fit the audit explicitly refuses. Closing here; the
+live question is D1.</p>
+<h2>2026-09-08 — reopened: <code>status</code> disagreed with this bean's OWN body (§13a sweep, <a href="../qou-7sin/"><code>qou-7sin</code></a>)</h2>
+<p>This bean was <code>completed</code> while the text above says, in its author's own words,
+that the bean itself is still open. Nothing about its mathematics was judged
+here and no finding was revisited — only the <code>status</code> field was made to agree
+with the body.</p>
+<p>Found by the <a href="../qou-7sin/"><code>qou-7sin</code></a> sweep of the tracker against AGENTS.md <strong>§13a</strong> (owner,
+2026-09-06: <em>"Don't close beans with open conjectures!!!"</em>), which landed after
+most of these were closed. 18 of 2627 completed beans carry this
+self-contradiction. It is decidable without judgement — the discriminator is
+the bean asserting <em>its own</em> openness, not merely mentioning something open.</p>
+<p>Re-close it when the work its body names is actually done.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>Round 63 Update (<a href="https://github.com/litlfred/qou/pull/8257">PR #8257</a>)</h2>
+<ul>
+<li>Formalized in PR <a href="https://github.com/litlfred/qou/pull/8257">https://github.com/litlfred/qou/pull/8257</a> (head <a href="https://github.com/litlfred/qou/commit/18cf0bc120a9baf3be0677bec0817855b4de7a7a"><code>18cf0bc120a9baf3be0677bec0817855b4de7a7a</code></a>, Commit 1 <a href="https://github.com/litlfred/qou/commit/2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca"><code>2b12359f227b0dc628cdd0df3e8f7f2f6ff6c5ca</code></a>, <code>scriptHash: 1bf530249a70</code>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

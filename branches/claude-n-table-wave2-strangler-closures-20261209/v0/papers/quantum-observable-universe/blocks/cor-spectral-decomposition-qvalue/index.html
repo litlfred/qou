@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cor:spectral-decomposition-qvalue</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:spectral-decomposition-qvalue",
+  "kind": "corollary",
+  "title": "Spectral decomposition of the $\\mathcal{Q}_q$-value over the torus knot basis of $\\Sigma_4$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product",
+    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix"
+  ],
+  "tags": [
+    "shell-binding",
+    "torus-knot",
+    "transfer-matrix",
+    "q-value",
+    "beta-decay",
+    "spectral-decomposition",
+    "jet-bundle",
+    "exceptional-divisor",
+    "representation-theory",
+    "young-symmetrizer",
+    "pauli-exclusion",
+    "self-duality",
+    "hilbert-space-completeness"
+  ],
+  "leanRef": "qou:QOU.Archimedean.spectral_decomposition_qvalue_genus_four",
+  "text": "spectral-decomposition-qvalue.md",
+  "leanSource": "spectral-decomposition-qvalue.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>cor:spectral-decomposition-qvalue</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#cor:spectral-decomposition-qvalue">en/quantum-observable-universe/#cor:spectral-decomposition-qvalue</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Corollary</span> <strong>Spectral decomposition of the <code class="language-math math-inline">\mathcal{Q}_q</code>-value over the torus knot basis of <code class="language-math math-inline">\Sigma_4</code>.</strong> <em>This is a direct consequence of the <a href="../../../../../en/quantum-observable-universe/#prop:cohomological-embedding">cohomological embedding</a> (the torus knot labels on <code class="language-math math-inline">\Sigma_g</code>) applied to the beta decay <a href="../../../../../en/quantum-observable-universe/#prop:beta-decay-transfer-matrix">transfer matrix</a>.</em></p>
+<p><em>Let <code class="language-math math-inline">\Sigma_g</code> be a genus-<code class="language-math math-inline">g</code> surface and <code class="language-math math-inline">\mathcal{E}_g = \{\tau(r,s) : \tfrac{(r-1)(s-1)}{2} \leq g\}</code> the set of torus knot labels embeddable on <code class="language-math math-inline">\Sigma_g</code>. For <code class="language-math math-inline">\beta^-</code> decay <code class="language-math math-inline">\mathcal{N}_{Z,N} \to \mathcal{N}_{Z+1,N-1}</code>, the <code class="language-math math-inline">Q</code>-value admits the spectral decomposition:</em></p>
+<pre><code class="language-math math-display">  Q
+  = 
+  \underbrace{
+    \Bigl|\log_q\frac{P_{\mathrm{dau}}(q)}{P_{\mathrm{par}}(q)}\Bigr|
+    \cdot \hbar_q \cdot \frac{m_e}{3}
+  }_{\displaystyle\mathcal{Q}_{\mathrm{bare}}}
+   \times 
+  \underbrace{
+    \prod_{\tau(r,s) \in \mathcal{E}_g}
+    F\!\bigl(\tau(r,s), N\bigr)
+  }_{\displaystyle\text{knot operator product}},</code></pre>
+<p><em>where:</em></p>
+<p><strong>(i)</strong> <em><code class="language-math math-inline">P(q) = \prod_{j=0}^{A-2} \hat{V}_j(q)</code> is the Skein polynomial from the inductive chain construction (<a href="../../../../../en/quantum-observable-universe/#prop:beta-decay-transfer-matrix">transfer matrix</a>). Each chain <code class="language-math math-inline">\hat{V}_j = z \cdot M_j[0][0] + M_j[1][0]</code> (with Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1) \approx 0.612688037</code> at <code class="language-math math-inline">q_0</code>) is pre-reduced via the <code class="language-math math-inline">2\!\times\!2</code> matrix recurrence. This requires zero Hecke steps. It ensures <code class="language-math math-inline">\mathcal{N}_{Z,N}</code> is in Gröbner--Shirshov normal form at every inductive stage.</em></p>
+<p><em>At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, each transfer-matrix factor <code class="language-math math-inline">\hat{V}_j</code> and hence <code class="language-math math-inline">P(q)</code> has coefficients in <code class="language-math math-inline">\mathbb{Q}(q)</code> with no half-integer powers of <code class="language-math math-inline">q</code>; the numerical evaluations of <code class="language-math math-inline">\mathcal{Q}_{\mathrm{bare}}</code> are tabulated in the <a href="../../../../../en/quantum-observable-universe/#rem:spectral-decomposition-qvalue-interpretation">interpretation</a>.</em></p>
+<p><strong>(ii)</strong> <em><code class="language-math math-inline">\log_q(x) = \ln x / \ln q</code> is the <code class="language-math math-inline">q</code>-natural logarithm. It counts <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a> levels along the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-color-tube-fibers">color tube</a> fiber of <code class="language-math math-inline">\Sigma_g</code>. The constant <code class="language-math math-inline">\hbar_q = (q - 1)/q</code> is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-planck-constant">quantum Planck constant</a>. This is the action per divisor step. The factor <code class="language-math math-inline">m_e/3</code> is the mass per crossing of the electron word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> (<a href="../../../../../en/quantum-observable-universe/#def:electron-knot">electron</a>), which has <code class="language-math math-inline">3</code> letters. (The backup trefoil electron <code class="language-math math-inline">\mathcal{K}_{\tau(2,3)}</code> also has <code class="language-math math-inline">3</code> crossings, so the factor is the same in both readings.) The product <code class="language-math math-inline">\hbar_q \cdot m_e / 3</code> replaces the intermediate notation <code class="language-math math-inline">\mathfrak{E}_{\mathrm{int}} \cdot \mu_0</code>. These cancel algebraically.</em></p>
+<p><strong>(iii)</strong> <em><code class="language-math math-inline">F(\tau(r,s), N)</code> is the knot operator of <code class="language-math math-inline">\tau(r,s)</code> acting on the converting <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>'s shell:</em></p>
+<pre><code class="language-math math-display">  F(\tau(r,s), N)
+  = 
+  \begin{cases}
+    1
+    &#x26; \tau(r,s) \notin \mathcal{E}_g
+     \text{ (null: zero action on \(\Sigma_g\))} \\[4pt]
+    1
+    &#x26; \text{shell unchanged by decay (cancels in ratio)} \\[4pt]
+    \mathrm{tr}_M\!\bigl(
+      \tau(r,s) \cdot T_{\beta\text{-decay}}(q)
+    \bigr)
+    &#x26; \text{active shell, partially filled} \\[4pt]
+    \dfrac{\bigl|\mathrm{tr}_M\!\bigl(
+      e_{(1^3)} \cdot \tau(r,s) \cdot
+      T_{\beta\text{-decay}}(q) \cdot e_{(1^3)}
+    \bigr)\bigr|}{\bigl|\mathrm{tr}_M\!\bigl(T_{\beta\text{-decay}}(q)\bigr)\bigr|}
+    &#x26; \text{active shell, fully filled (Pauli)}
+  \end{cases}</code></pre>
+<p><em>with <code class="language-math math-inline">T_{\beta\text{-decay}}(q) = \sigma_0 \sigma_1^{-1} \in H_3(q)</code> the beta decay operator (<a href="../../../../../en/quantum-observable-universe/#def:beta-decay-skein">beta decay</a>), and <code class="language-math math-inline">e_{(1^3)}</code> the alternating Young symmetrizer of <code class="language-math math-inline">H_3(q)</code> (<a href="../../../../../en/quantum-observable-universe/#rem:y-lambda-sign-pattern">glossary</a>).</em></p>
+<p><em>At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the fourth case is degenerate: the Ocneanu weight of every partition with three rows vanishes, so <code class="language-math math-inline">\mathrm{tr}_M\bigl(e_{(1^3)} \cdot x \cdot e_{(1^3)}\bigr) = 0</code> for every <code class="language-math math-inline">x \in H_3(q)</code>, and the fully filled branch returns <code class="language-math math-inline">F = 0</code> and hence <code class="language-math math-inline">Q = 0</code> on every magic-number shell; no non-vanishing replacement projection has yet been derived. <strong>The corollary is therefore asserted only for decays whose converting shell is not fully filled.</strong> The fully filled (magic-number) case is excluded from its scope, because on that case the formula returns <code class="language-math math-inline">Q = 0</code>, which is not a <code class="language-math math-inline">Q</code>-value.</em></p>
+<p><strong>(iv)</strong> <em>The product over <code class="language-math math-inline">\mathcal{E}_g</code> collapses to a single term. Only the converting neutron's shell knot <code class="language-math math-inline">\tau(k^*)</code> is active. All other shells cancel between parent and daughter. Non-embeddable knots contribute <code class="language-math math-inline">F = 1</code>.</em></p>
+<p><strong>(v)</strong> <em>On the scope fixed in (iii), the knot-operator product is finite. On <code class="language-math math-inline">\Sigma_4</code> the embeddable torus knots are <code class="language-math math-inline">\tau(2,3)</code>, <code class="language-math math-inline">\tau(2,5)</code>, <code class="language-math math-inline">\tau(2,7)</code>, <code class="language-math math-inline">\tau(3,5)</code>, <code class="language-math math-inline">\tau(2,9)</code> and <code class="language-math math-inline">\tau(3,4)</code>, and no torus knot of degree <code class="language-math math-inline">3</code> or more fits, so the product has six factors and no higher-order term appears. The corollary does not claim that these knots span the representation ring of <code class="language-math math-inline">H_n(q)</code>: its rank is the number of partitions of <code class="language-math math-inline">n</code>, which exceeds six for <code class="language-math math-inline">n \geq 5</code>.</em></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Corollary</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>cor:spectral-decomposition-qvalue</dd>
+<dt>kind</dt><dd>corollary</dd>
+<dt>title</dt><dd>Spectral decomposition of the $\mathcal{Q}_q$-value over the torus knot basis of $\Sigma_4$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product</li><li>papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix</li></ul></dd>
+<dt>tags</dt><dd><ul><li>shell-binding</li><li>torus-knot</li><li>transfer-matrix</li><li>q-value</li><li>beta-decay</li><li>spectral-decomposition</li><li>jet-bundle</li><li>exceptional-divisor</li><li>representation-theory</li><li>young-symmetrizer</li><li>pauli-exclusion</li><li>self-duality</li><li>hilbert-space-completeness</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.spectral_decomposition_qvalue_genus_four</dd>
+<dt>text</dt><dd>spectral-decomposition-qvalue.md</dd>
+<dt>leanSource</dt><dd>spectral-decomposition-qvalue.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

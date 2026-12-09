@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "yaq1",
+  "dcterms:title": "Doc-currency: AGENTS.md still cites deleted bun run validate (miga)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-22T14:09:30Z",
+  "dcterms:modified": "2026-06-24T01:28:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/yaq1--doc-currency-agentsmd-still-cites-deleted-bun-run.md"
+  },
+  "dcterms:description": ""
+}
