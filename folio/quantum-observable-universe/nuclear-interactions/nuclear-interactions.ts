@@ -51,6 +51,7 @@ export default chapter({
           title: "Operator selection by linear programming",
           label: "sec:confinement-selection-lp",
           blocks: [
+            "confinement-selection-lp-intro",
             "confinement-lp",
             "confinement-lp-proof",
             "confinement-nucleon-unit",
@@ -67,7 +68,7 @@ export default chapter({
           ],
         }),
         section({
-          title: "Semidefinite selection and dual stability",
+          title: "Semidefinite selection, shell closure, and level sufficiency",
           label: "sec:confinement-selection-confinement-sdp-vs",
           blocks: [
             "confinement-selection-confinement-sdp-vs-intro",
@@ -82,6 +83,13 @@ export default chapter({
             "level-sufficiency",
             "level-sufficiency-proof",
             "level-sufficiency-interprets",
+          ],
+        }),
+        section({
+          title: "Phase stratification, physical cluster chambers, and LP duality",
+          label: "sec:confinement-phase-chamber-duality",
+          blocks: [
+            "confinement-phase-chamber-duality-intro",
             "confinement-phase-stratification",
             "confinement-phase-stratification-proof",
             "confinement-phase-stratification-interpretation",
@@ -96,6 +104,13 @@ export default chapter({
             "lp-dual-stability-proof",
             "lp-dual-stability-confinement-reading",
             "lp-dual-stability-table-data",
+          ],
+        }),
+        section({
+          title: "Algebraic primality and Convention-D bar parity",
+          label: "sec:algebraic-primality-qbeta-parity",
+          blocks: [
+            "algebraic-primality-qbeta-parity-intro",
             "algebraic-primality",
             "algebraic-primality-remark",
             "n-equals-1-vacuous-magic",
@@ -113,7 +128,7 @@ export default chapter({
 
     // ── §3. Nucleon–nucleon isospin, Wigner SU(4), and magic numbers ──
     section({
-      title: "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band",
+      title: "Two-Nucleon Isospin Selection and Cauchy Logarithmic Binding",
       label: "sec:nn-isospin-interface",
       blocks: [
         "nn-isospin-interface-intro",
@@ -128,6 +143,14 @@ export default chapter({
         "cauchy-log-uniqueness-proof",
         "binding-functional-is-the-log",
         "binding-functional-is-the-log-proof",
+      ],
+    }),
+
+    section({
+      title: "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry",
+      label: "sec:isospin-interface-wigner-crystal",
+      blocks: [
+        "isospin-interface-wigner-crystal-intro",
         "nucleon-pair-isospin-channel",
         "isospin-selection-class-inhabited",
         "branching-identity-isospin-weights",
@@ -141,6 +164,14 @@ export default chapter({
         "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
         "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-proof",
         "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark",
+      ],
+    }),
+
+    section({
+      title: "Four-Row Jucys–Murphy Wigner Cusps, Monopole Drift, and Electroweak Running",
+      label: "sec:wigner-cusp-monopole-electroweak",
+      blocks: [
+        "wigner-cusp-monopole-electroweak-intro",
         "jucys-murphy-four-row-wigner-cusp",
         "jucys-murphy-four-row-wigner-cusp-proof",
         "jucys-murphy-four-row-wigner-cusp-benchmark",
@@ -151,6 +182,14 @@ export default chapter({
         "electroweak-unitarity-triangle-and-weinberg-rg",
         "electroweak-unitarity-triangle-and-weinberg-rg-proof",
         "electroweak-unitarity-triangle-comparison",
+      ],
+    }),
+
+    section({
+      title: "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding",
+      label: "sec:kirchhoff-port-few-body-bbn",
+      blocks: [
+        "kirchhoff-port-few-body-bbn-intro",
         "light-nuclei-v3-bond-deficit",
         "light-nuclei-v3-bond-deficit-proof",
         "ckm-web-port-cap-and-mode-sum",
@@ -220,7 +259,7 @@ export default chapter({
     }),
 
     section({
-      title: "Transfer Matrices and Beta-Decay Transitions",
+      title: "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
       label: "sec:transfer-beta-decay",
       blocks: [
         "transfer-beta-decay-intro",
@@ -234,6 +273,13 @@ export default chapter({
         "qbeta-trace-counit-convergence",
         "delta-pre-archimedean",
         "delta-pre-archimedean-proof",
+      ],
+    }),
+
+    section({
+      title: "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability",
+      label: "sec:qbeta-spectral-bridge-silver-null",
+      blocks: [
         "transfer-beta-decay-q-beta-spectral-intro",
         "q-beta-spectral-bridge",
         "q-beta-spectral-bridge-table-data",
@@ -247,6 +293,14 @@ export default chapter({
         "nucleon-nf-observability",
         "beta-decay-energy-scale",
         "negative-debt-confinement",
+      ],
+    }),
+
+    section({
+      title: "Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts",
+      label: "sec:gamow-teller-typeb-radiative-splits",
+      blocks: [
+        "gamow-teller-typeb-radiative-splits-intro",
         "neutron-proton-isospin-two-row-em-bridge",
         "neutron-proton-isospin-two-row-em-bridge-proof",
         "neutron-proton-cottingham-kms-comparison",
@@ -262,6 +316,14 @@ export default chapter({
         "inner-gamma-w-radiative-box-beta-shift",
         "inner-gamma-w-radiative-box-beta-shift-proof",
         "inner-gamma-w-radiative-box-beta-shift-comparison",
+      ],
+    }),
+
+    section({
+      title: "Cabibbo Exchange Moments, Behrens–Bühring Shape Factors, and Axial Meson-Exchange Currents",
+      label: "sec:cabibbo-shape-cottingham-mec",
+      blocks: [
+        "cabibbo-shape-cottingham-mec-intro",
         "cabibbo-flavor-breaking-and-exchange-moment",
         "cabibbo-flavor-breaking-and-exchange-moment-proof",
         "cabibbo-flavor-breaking-and-exchange-moment-comparison",
@@ -321,7 +383,7 @@ export default chapter({
 
     // ── §6. Branching Q-values and beta-stability closure ────────
     section({
-      title: "Branching $Q$-Value Factorisation",
+      title: "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch",
       label: "sec:branching-qvalue",
       blocks: [
         "branching-qvalue-intro",
@@ -336,6 +398,14 @@ export default chapter({
         "parity-regime-selection-proof",
         "parity-regime-dispatch",
         "positron-correction",
+      ],
+    }),
+
+    section({
+      title: "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling",
+      label: "sec:frobenius-positivity-seniority-qalpha",
+      blocks: [
+        "frobenius-positivity-seniority-qalpha-intro",
         "tritium-qvalue-symbolic",
         "tritium-qvalue-symbolic-proof",
         "frobenius-positivity-filter",
@@ -350,6 +420,14 @@ export default chapter({
         "radial-star-self-consistent-qalpha-and-prolate-wkb-proof",
         "prolate-fcc-quadrupole-wkb",
         "radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark",
+      ],
+    }),
+
+    section({
+      title: "Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes",
+      label: "sec:alpha-halo-simplicial-droplet-slopes",
+      blocks: [
+        "alpha-halo-simplicial-droplet-slopes-intro",
         "alpha-cluster-dumbbell-and-halo-geometry",
         "alpha-cluster-dumbbell-and-halo-geometry-proof",
         "alpha-cluster-dumbbell-and-halo-geometry-comparison",
@@ -383,7 +461,7 @@ export default chapter({
     }),
 
     section({
-      title: "Beta-Stability Closure",
+      title: "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas",
       label: "sec:beta-stability-closure",
       blocks: [
         "intro-beta-stability-closure",
@@ -401,6 +479,14 @@ export default chapter({
         "level-3a-two-row-isobaric-parabola",
         "level-3a-two-row-isobaric-parabola-proof",
         "level-3a-two-row-isobaric-parabola-benchmark",
+      ],
+    }),
+
+    section({
+      title: "Extensive Color-Tube Channels, Exact $B^{**}$ Difference Laws, and Isobaric Rearrangement",
+      label: "sec:color-tube-bstarstar-isobaric-rearrangement",
+      blocks: [
+        "color-tube-bstarstar-isobaric-rearrangement-intro",
         "color-tube-extensive-channel-and-spectral-pair-weight",
         "color-tube-extensive-channel-and-spectral-pair-weight-proof",
         "inter-nucleon-color-tube",
