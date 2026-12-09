@@ -110,7 +110,12 @@ def YekutieliFiniteSliceMultiplicativeTrace (T_w : Type*) : Prop :=
     step 7): `fsh-guts/retired-decls/2026-12-04-gg-red-team/mass-theory/atom-knot-mass-derivation.lean`,
     bin commit `e9772f65b`. The three consumers now simply drop the hypothesis —
     it did no work (it was dischargeable by `rfl`), so no statement below became
-    stronger or weaker in logical content. No collapse claim is made in this file. -/
+    stronger or weaker in logical content. No collapse claim is made in this file.
+    Unconditional Stage-`T2` `[CommRing R]` finite length/radical-filtration page
+    stabilization (`d_r = 0` for `r > L_max`, `E_{L_max + 1} ≃+ E_∞`, and `r > (k + 2) N`
+    on Hochschild cochain degree `k`, together with the constructive non-Koszul `E₅`
+    higher-arity Massey obstruction `d₄ ≠ 0` refuting `E₂` collapse; bean `qou-533j`) is
+    proved in `QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization`. -/
 
 /-- The categorical mass invariant is finite-sum.
 

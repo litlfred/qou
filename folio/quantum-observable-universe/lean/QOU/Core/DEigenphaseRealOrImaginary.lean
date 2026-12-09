@@ -122,4 +122,76 @@ theorem cube_lt_of_lt_six_fifths {q : ℝ} (h1 : 1 < q) (h2 : q < 6 / 5) :
     q ^ 3 < q ^ 2 + 1 := by
   nlinarith [sq_nonneg q, mul_pos (by linarith : (0:ℝ) < q) (by linarith : (0:ℝ) < q)]
 
+theorem zD_sub_one (q : ℝ) : zD q - 1 = (q ^ 3 - q ^ 2 - 1) / (q ^ 2 + 1) := by
+  have hd : q ^ 2 + 1 ≠ 0 := by positivity
+  unfold zD
+  apply mul_right_cancel₀ hd
+  rw [sub_mul, div_mul_cancel₀ _ hd, one_mul, div_mul_cancel₀ _ hd]
+  ring
+
+/-- **At the substrate window the D phase is real and strictly negative.** -/
+theorem alphaD_neg {q : ℝ} (h1 : 1 < q) (h2 : q ^ 3 < q ^ 2 + 1) : alphaD q < 0 := by
+  have hz : zD q - 1 < 0 := by
+    rw [zD_sub_one]; exact div_neg_of_neg_of_pos (by linarith) (by positivity)
+  have hh : 0 < q - q⁻¹ := by
+    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
+    linarith
+  unfold alphaD
+  have : (zD q - 1) * (q - q⁻¹) < 0 := mul_neg_of_neg_of_pos hz hh
+  linarith
+
+/-- `α_D` vanishes, for `q > 1`, exactly on `q³ = q² + 1`. -/
+theorem alphaD_eq_zero_iff {q : ℝ} (h1 : 1 < q) : alphaD q = 0 ↔ q ^ 3 = q ^ 2 + 1 := by
+  have hh : q - q⁻¹ ≠ 0 := by
+    have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
+    linarith
+  have hd : q ^ 2 + 1 ≠ 0 := by positivity
+  unfold alphaD
+  rw [zD_sub_one]
+  constructor
+  · intro h
+    have h' : (q ^ 3 - q ^ 2 - 1) / (q ^ 2 + 1) * (q - q⁻¹) = 0 := by linarith
+    rcases mul_eq_zero.mp h' with h3 | h3
+    · rcases div_eq_zero_iff.mp h3 with h4 | h4
+      · linarith
+      · exact absurd h4 hd
+    · exact absurd h3 hh
+  · intro h
+    have : q ^ 3 - q ^ 2 - 1 = 0 := by linarith
+    rw [this]; simp
+
+/-- **The D bar defect.** `α_D(q) + α_D(q⁻¹) = h²/2`, so `α_D` is not bar-odd. -/
+theorem alphaD_bar_sum {q : ℝ} (hq : q ≠ 0) :
+    alphaD q + alphaD q⁻¹ = (q - q⁻¹) ^ 2 / 2 := by
+  have hd1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have hd2 : (q⁻¹) ^ 2 + 1 ≠ 0 := by positivity
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hz1 : zD q * (q ^ 2 + 1) = q ^ 3 := div_mul_cancel₀ (q ^ 3) hd1
+  have hz2 : zD q⁻¹ * ((q⁻¹) ^ 2 + 1) = (q⁻¹) ^ 3 := div_mul_cancel₀ ((q⁻¹) ^ 3) hd2
+  have hz_diff : zD q - zD q⁻¹ = q - q⁻¹ := by
+    apply mul_right_cancel₀ hd1
+    apply mul_right_cancel₀ hd2
+    apply mul_right_cancel₀ hq
+    linear_combination
+      (q * (q⁻¹) ^ 2 + q) * hz1 + (-q ^ 3 - q) * hz2 + (q ^ 2 - q * q⁻¹) * hqi
+  unfold alphaD
+  rw [inv_inv]
+  apply mul_right_cancel₀ (show (2 : ℝ) ≠ 0 by norm_num)
+  have ha1 : ((zD q - 1) * (q - q⁻¹) / 2) * 2 = (zD q - 1) * (q - q⁻¹) :=
+    div_mul_cancel₀ _ (by norm_num)
+  have ha2 : ((zD q⁻¹ - 1) * (q⁻¹ - q) / 2) * 2 = (zD q⁻¹ - 1) * (q⁻¹ - q) :=
+    div_mul_cancel₀ _ (by norm_num)
+  have ha3 : ((q - q⁻¹) ^ 2 / 2) * 2 = (q - q⁻¹) ^ 2 :=
+    div_mul_cancel₀ _ (by norm_num)
+  linear_combination ha1 + ha2 - ha3 + (q - q⁻¹) * hz_diff
+
+/-- **`β_D = α_D − h²/4` is exactly bar-odd.** -/
+theorem betaD_bar_odd {q : ℝ} (hq : q ≠ 0) : betaD q + betaD q⁻¹ = 0 := by
+  have hs := alphaD_bar_sum hq
+  unfold betaD
+  rw [inv_inv]
+  have : (q⁻¹ - q) ^ 2 = (q - q⁻¹) ^ 2 := by ring
+  rw [this]
+  linarith
+
 end QOU.QBeta.DEigenphase
