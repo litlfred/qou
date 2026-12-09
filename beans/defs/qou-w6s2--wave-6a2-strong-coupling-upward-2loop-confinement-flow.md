@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w6s2
-title: "Wave-6A-2 L_SM Sector III Ops #3, #11\u2013#13 \u2014 \u03b1_s(M_Z) via Upward IR\u2192UV 2-Loop Confinement Flow from m_p/[3]_{q\u2080} Across N_f = 3 \u2192 4 \u2192 5 (StrongCouplingBetaCascade.lean + QCDTwoLoopExactIntegralReal.lean + strong_coupling_upward_rg_probe.py)"
-status: todo
+# qou-w6s2
+title: 'Wave-6A-2 L_SM Sector III Ops #3, #11–#13 — α_s(M_Z) via Upward IR→UV 2-Loop Confinement Flow from m_p/[3]_{q₀} Across N_f = 3 → 4 → 5 (StrongCouplingBetaCascade.lean + QCDTwoLoopExactIntegralReal.lean + strong_coupling_upward_rg_probe.py)'
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T10:30:21Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -134,3 +133,5 @@ Queue these six self-contained beans after Wave-5 completes (under the serialize
   * P. Minkowski, [μ → e γ at a rate of one out of 10⁹ muon decays?](https://doi.org/10.1016/0370-2693\(77\)90435-X), *Phys. Lett. B* **67** (1977), 421–428.  
   * P. F. Harrison, D. H. Perkins & W. G. Scott, [Tri-bimaximal mixing and the neutrino oscillation data](https://doi.org/10.1016/S0370-2693\(02\)01336-9), *Phys. Lett. B* **530** (2002), 167 ([arXiv:hep-ph/0202074](https://arxiv.org/abs/hep-ph/0202074)).  
   * G. Altarelli & F. Feruglio, [Tri-bimaximal neutrino mixing, A₄ and the modular symmetry](https://doi.org/10.1016/j.nuclphysb.2006.02.015), *Nucl. Phys. B* **741** (2006), 215–235 ([arXiv:hep-ph/0512103](https://arxiv.org/abs/hep-ph/0512103)).
+
+- 2026-12-09T10:30Z (merge-steward): Completed Wave-6A-2 L_SM Sector III Ops #3, #11-#13 (`QOU.StandardModel.StrongCouplingBetaCascade` Stage-`T2` `0 sorry` + 1-theorem Stage-`T5` `QCDTwoLoopExactIntegralReal.lean` + 85-dps witness: closed-form Lambert-`W_{-1}` upward `α_s(M_Z) = 0.11730-0.11859`, midpoint `0.11795` `-0.045%` / `-0.06σ`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13298 (`431d06b65364d6b7fc6c1727c266ab5afc6b7bb8` -> `62ebfad0637103a725cb83e001ea4c7917d5f106`).
