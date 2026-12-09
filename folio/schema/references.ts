@@ -4137,6 +4137,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "davies-nix1976" },
   { id: "myers-swiatecki1969" },
   { id: "danielewicz2003" },
+  // 2026-12-09: Gallagher-Moszkowski odd-odd residual proton-neutron spin-aligned pairing & Nilsson deformed shell splitting (qou-w7a2).
+  { id: "gallagher-moszkowski1958" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

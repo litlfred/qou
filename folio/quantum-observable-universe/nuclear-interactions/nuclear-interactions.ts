@@ -187,6 +187,9 @@ export default chapter({
         "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof",
         "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
         "framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture",
+        "nilsson-deformed-shell-and-oddodd-pairing",
+        "nilsson-deformed-shell-and-oddodd-pairing-proof",
+        "nilsson-deformed-shell-and-oddodd-pairing-comparison",
       ],
     }),
 

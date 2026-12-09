@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gallagher-moszkowski1958",
+  "type": "article-journal",
+  "title": "Coupling of Angular Momenta in Odd-Odd Nuclei",
+  "author": [
+    {
+      "family": "Gallagher",
+      "given": "C. J.",
+      "suffix": "Jr."
+    },
+    {
+      "family": "Moszkowski",
+      "given": "S. A."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "111",
+  "issue": "5",
+  "page": "1282-1290",
+  "issued": {
+    "date-parts": [
+      [
+        1958,
+        9,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.111.1282",
+  "URL": "https://doi.org/10.1103/PhysRev.111.1282",
+  "note": "Spin-aligned residual proton-neutron T=0, S=1 coupling rule and odd-odd bandhead doublet splitting K = |Omega_p +- Omega_n| in deformed and spherical odd-odd nuclei. Verified against APS/CrossRef record 10.1103/PhysRev.111.1282 (2026-12-09, bean qou-w7a2)."
+}
