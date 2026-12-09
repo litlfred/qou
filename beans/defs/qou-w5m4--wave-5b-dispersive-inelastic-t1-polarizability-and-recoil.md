@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w5m4
-title: "Wave-5B Gap-Closure 4 \u2014 Dispersive Inelastic T\u2081(0, Q\u00b2) Magnetic-Polarizability Subtraction & Breit\u2013Darwin Recoil Closing \u0394m_np < 2.5 keV (< 0.20%) and Q_{\u03b2\u207b}(n) < 0.30% (CottinghamInelasticPolarizability.lean)"
-status: todo
+# qou-w5m4
+title: Wave-5B Gap-Closure 4 — Dispersive Inelastic T₁(0, Q²) Magnetic-Polarizability Subtraction & Breit–Darwin Recoil Closing Δm_np < 2.5 keV (< 0.20%) and Q_{β⁻}(n) < 0.30% (CottinghamInelasticPolarizability.lean)
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T11:22:41Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -88,3 +87,5 @@ Execute strictly under the serialized Lean lock (/tmp/qou-lean-gate.lock, ≤ 3�
 * **Row-2 Lack of 1p Core & Coulson–Bent Hybridization (qou-w5c7):**  
   * H. A. Bent, *An appraisal of valence-bond structures and hybridization in compounds of the first-row elements*, *Chem. Rev.* **61** (1961), 275–311.  
   * W. Kutzelnigg, *Chemical bonding in higher main group elements*, *Angew. Chem. Int. Ed.* **23** (1984), 272–295.
+
+- 2026-12-09T11:22Z (merge-steward): Completed Wave-5B Gap-Closure 4 (`QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin` Stage-`T2` `0 sorry` + 1-theorem Stage-`T5` `CottinghamInelasticPolarizabilityReal.lean` + 85-dps witness: unit-exact `(hbar c)^3` GLR subtraction `-0.029σ` and Foldy-Darwin recoil closing `Δm_np` to `+35.4 eV` / `+0.87 keV` / `-2.10 keV`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13302 (`1ba842e9edb1c841e52009ecc75a7bdb147c5c6c` -> `438997c4c352cf4631c15af1994d28d9ecefca4c`).
