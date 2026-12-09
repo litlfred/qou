@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T11:22:41Z
+updated_at: 2026-12-09T11:30:20Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -101,5 +101,5 @@ Owner-approved Wave-6 Standard Model Full 27-Monomial `L_SM` Closure Rollout (20
 - [x] `qou-w6s2` (completed in `#13298` @ `62ebfad06371`): Sector III Ops `#3, #11–#13` — `α_s(M_Z)` via upward IR→UV 2-loop confinement flow from `m_p/[3]_{q₀}` across `N_f = 3 → 4 → 5` (`QOU/StandardModel/StrongCouplingBetaCascade.lean`);
 - [x] `qou-w6s3` (completed in `#13301` @ `ff4bc8d963aa`): Sector IV Ops `#22–#23` — Higgs mass `m_H` & quartic `λ` via `U_{q₀}(su₂)` spin-1 Plancherel ratio `[3]_{q₀}/6 = 1/2 + h_A²/6` (`124.903 GeV`) & 2-loop Coleman–Weinberg criticality at `M_R(q₀)` (`QOU/StandardModel/HiggsPlancherelAndSpectralTrace.lean`);
 - [ ] `qou-w6s4` (`todo`): Sector V Ops `#25–#26A` — Heavy quark masses `(m_t, m_b, m_c)` via `Λ^{even} K⁵` gauge–Yukawa Pendleton–Ross IR focusing (`y_t = g_U`), `5̄` `y_b = y_τ` lock, & trace-free `B - L` Georgi–Jarlskog Clebsch `3(+1) + 1(-3) = 0` (`QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean`);
-- [ ] `qou-w6s5` (`todo`): Sector V Ops `#25–#26B` — Heavy CKM `(|V_cb|, |V_ub|)`, `δ_CKM`, & Jarlskog `J_CP ≠ 0` from common-scale complex nearest-neighbor skew-Cayley `U_u† U_d ∈ SU(3)` with `θ̄_QCD = 0` (`QOU/StandardModel/ComplexSkewCayleyJarlskog.lean`);
+- [x] `qou-w6s5` (completed in `#13303` @ `ad3e4736f652`): Sector V Ops `#25–#26B` — Heavy CKM `(|V_cb|, |V_ub|)`, `δ_CKM`, & Jarlskog `J_CP ≠ 0` from common-scale complex nearest-neighbor skew-Cayley `U_u† U_d ∈ SU(3)` with `θ̄_QCD = 0` (`QOU/StandardModel/ComplexSkewCayleyJarlskog.lean`);
 - [ ] `qou-w6s6` (`todo`): Sector V Op `#27` — Sub-eV neutrino splittings `(Δm²₃₁, Δm²₂₁)` & `U_PMNS` (`θ₁₂, θ₂₃, θ₁₃, δ_CP`) locking Majorana `M_R` strictly to `qou-w5e5`'s Weinberg `B - L` scale `M_R(q₀)` + `A₄ ⊂ Aut(Σ₄)` TBM frame dressed by `U_e†` (`QOU/StandardModel/BringA4SeesawPMNS.lean`).

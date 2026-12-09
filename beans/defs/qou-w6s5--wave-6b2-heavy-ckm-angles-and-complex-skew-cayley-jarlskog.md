@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w6s5
-title: "Wave-6B-2 L_SM Sector V Ops #25\u2013#26B \u2014 Heavy CKM (|V_cb|, |V_ub|), \u03b4_CKM, & Jarlskog J_CP \u2260 0 from Common-Scale Complex Nearest-Neighbor Skew-Cayley U_u\u2020 U_d \u2208 SU(3) with \u03b8\u0304_QCD = 0 (ComplexSkewCayleyJarlskog.lean + ckm_full_3gen_jarlskog_probe.py)"
-status: todo
+# qou-w6s5
+title: 'Wave-6B-2 L_SM Sector V Ops #25–#26B — Heavy CKM (|V_cb|, |V_ub|), δ_CKM, & Jarlskog J_CP ≠ 0 from Common-Scale Complex Nearest-Neighbor Skew-Cayley U_u† U_d ∈ SU(3) with θ̄_QCD = 0 (ComplexSkewCayleyJarlskog.lean + ckm_full_3gen_jarlskog_probe.py)'
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T11:30:21Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -126,3 +125,5 @@ Queue these six self-contained beans after Wave-5 completes (under the serialize
   * P. Minkowski, [μ → e γ at a rate of one out of 10⁹ muon decays?](https://doi.org/10.1016/0370-2693\(77\)90435-X), *Phys. Lett. B* **67** (1977), 421–428.  
   * P. F. Harrison, D. H. Perkins & W. G. Scott, [Tri-bimaximal mixing and the neutrino oscillation data](https://doi.org/10.1016/S0370-2693\(02\)01336-9), *Phys. Lett. B* **530** (2002), 167 ([arXiv:hep-ph/0202074](https://arxiv.org/abs/hep-ph/0202074)).  
   * G. Altarelli & F. Feruglio, [Tri-bimaximal neutrino mixing, A₄ and the modular symmetry](https://doi.org/10.1016/j.nuclphysb.2006.02.015), *Nucl. Phys. B* **741** (2006), 215–235 ([arXiv:hep-ph/0512103](https://arxiv.org/abs/hep-ph/0512103)).
+
+- 2026-12-09T11:30Z (merge-steward): Completed Wave-6B-2 L_SM Sector V Ops #25-#26B (`QOU.StandardModel.ComplexSkewCayleyJarlskog` Stage-`T2` `0 sorry` + 85-dps witness: full 3-gen CKM `|V_ub| = 0.003719` `-0.15σ`, `|V_cb|` `+0.09σ`, `δ_CKM = 64.18°` `-0.94σ`, `J_CP = 3.108e-5` `+0.18σ` with `|θ̄_tree| < 1e-98`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13303 (`67f8b24749b5fbda9e9d8e5c43a6bc9469937769` -> `ad3e4736f6528454e2a03166c35b5ce56f0127e2`).
