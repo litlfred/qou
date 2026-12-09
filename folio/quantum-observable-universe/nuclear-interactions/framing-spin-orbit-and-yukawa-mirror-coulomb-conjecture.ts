@@ -22,6 +22,8 @@ export default conjecture({
     "yukawa-potential",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): FramingSpinOrbitAndYukawaMirrorCoulombClass" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [strong charge symmetry](#conj:strong-charge-symmetric) | forward-link [packed $\\Lambda_{\\mathrm{FCC}}$ sites](#conj:site-packed-charge)" },
     {
       kind: "status",
       date: "2026-12-08",

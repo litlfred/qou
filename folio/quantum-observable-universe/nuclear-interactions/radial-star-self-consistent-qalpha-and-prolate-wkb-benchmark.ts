@@ -39,6 +39,7 @@ export default remark({
     "actinides",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [the radial-star valence-homogenized one-cell kinetic binding functional](#conj:star-homogenized-one-cell-kinetic-binding)" },
     {
       kind: "status",
       date: "2026-12-08",

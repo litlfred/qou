@@ -1,4 +1,4 @@
-The two interface scalars share the denominator $q + q^{-1}$, and their numerators add up to it: $(z + q^{-1}) + (q - z) = q + q^{-1}$, so $\mu_+ + \mu_- = 1$. The triplet and singlet channels therefore split the free trace between them, and the claim $\mu_- < \mu_+$ says that the singlet receives the smaller share. Comparing the shares comes down to the sign of one rational function of $q$, which we compute in closed form. Binding is a decreasing function of the scalar, so the smaller scalar gives the larger binding.
+The two interface scalars share the denominator $q + q^{-1}$, and their numerators add up to it: $(z + q^{-1}) + (q - z) = q + q^{-1}$, so $\mu_+ + \mu_- = 1$. The triplet and singlet channels therefore split the free trace between them, and the claim $\mu_- < \mu_+$ says that the singlet receives the smaller share. Comparing the shares comes down to the sign of one rational function of $q$, evaluated in closed form. Binding is a decreasing function of the scalar, so the smaller scalar gives the larger binding.
 
 ## The inequality
 

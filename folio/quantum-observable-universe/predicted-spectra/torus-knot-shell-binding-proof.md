@@ -22,7 +22,7 @@ The magic numbers are the cumulative sums of shell occupancies. Each shell close
 
 See [Table 3](#tbl:torus-knot-shell-binding-table3-data).
 
-A closed from-$q$ derivation of the full sequence — reconciling the Table-2 $r\times s$ capacities with the Table-3 occupancies — is open; the induction above does not supply it. The comparison with the observed magic numbers is in [the comparison remark](#rem:torus-knot-shell-binding-comparison).
+A closed from-$q$ derivation of the full sequence — reconciling the Table-2 $r\times s$ capacities with the Table-3 occupancies — is open; the induction above does not supply it. The comparison with the observed magic numbers is in the comparison remark.
 
 **(v) Energy gap at shell boundaries.**
 The Hecke energy $\Delta E$ jumps by a factor $\sim |\lambda_+(T_{2,n_s})/\lambda_-(T_{2,n_s})|$ at each shell boundary. The ratio $\Delta E_{A_{\mathrm{close}}+1}/\Delta E_{A_{\mathrm{close}}}$ defines the shell gap, the algebraic signature of the transition from intra-shell (bare crossings) to inter-shell (torus knot crossings). The gap grows with shell size because the torus knot eigenvalue ratio $|\lambda_+/\lambda_-| = q^{2n_s}$ increases exponentially.

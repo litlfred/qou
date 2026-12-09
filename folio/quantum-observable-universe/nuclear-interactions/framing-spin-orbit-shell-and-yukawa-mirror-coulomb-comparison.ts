@@ -36,6 +36,8 @@ export default remark({
     "comparison-boundary",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): OneDensity" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [the framing spin--orbit and Yukawa mirror-Coulomb conjecture](#conj:framing-spin-orbit-and-yukawa-mirror-coulomb) | forward-link [the folded-Yukawa shell-term conjecture](#conj:folded-yukawa-shell-term)" },
     {
       kind: "status",
       date: "2026-12-08",

@@ -36,6 +36,7 @@ export default remark({
     "benchmarks",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): link label thm:row2-coulson-bent-and-bcs-alpha-preformation" },
     {
       kind: "status",
       date: "2026-12-09",

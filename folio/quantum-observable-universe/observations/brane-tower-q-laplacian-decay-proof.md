@@ -13,5 +13,3 @@ $$
 Squaring, summing over modes and applying Parseval gives $\|T(\rho) - \hbar_q^2\Delta_q\rho\| \leq \hbar_q^4\|\Delta_q^2\rho\|$.
 
 **Step 4: The series.** For $0 \leq x < 1$ the geometric series gives $\sum_{n \geq 1} (-1)^{n+1} x^n = x/(1+x)$. For $x \geq 1$ the terms $x^n$ do not tend to $0$, so $\sum_{n\geq 1} x^n$ diverges. $\square$
-
-The one-mode statements of Steps 2 to 4 are proved in Lean as `resolventMode_lt_one`, `resolventMode_sub_le`, `alternatingTower_hasSum` and `plusTower_not_summable` (`QOU.Observations.BraneTowerResolvent`).

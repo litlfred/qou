@@ -28,6 +28,7 @@ export default conjecture({
     // Nothing compared the two until scripts/check-computation-status.py.,
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): hypothesis class H2GroundStateSelection (no instance)" },
     {
       kind: "status",
       date: "2026-12-07",
