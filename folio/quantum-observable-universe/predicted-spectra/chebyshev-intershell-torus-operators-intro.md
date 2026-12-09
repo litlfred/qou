@@ -1,0 +1,3 @@
+Complementing the multi-strand Gröbner--Shirshov collapse of [the valley normal-form theorem](#thm:optimal-normal-form-valley), two-strand torus braids $T_{2,n}$ expand in $H_2(q)$ with closed-form Chebyshev crossing coefficients $(c_n, d_n)$ that define the inter-shell transfer operator $\Phi_{\mathrm{shell}}^{(\ell)}$ coupling a newly added nucleon to a completed shell core.
+
+Recording both the exact Chebyshev operator definitions and the historical audit of direct $T_{2,2k+1}$ shell-size assignments clarifies why naive two-strand winding numbers fail to reproduce higher spin-orbit magic numbers on their own, whereas the Hopf link $T_{2,2}$ serves as the minimal non-magic pairing operator of lowest cohomological degree.
