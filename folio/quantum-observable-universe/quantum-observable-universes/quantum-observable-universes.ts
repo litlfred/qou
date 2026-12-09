@@ -47,6 +47,7 @@ export default chapter({
           title: "Volume from rigidity",
           label: "sec:emergence-volume-rigidity",
           blocks: [
+            "emergence-volume-rigidity-intro",
             "volume-from-rigidity",
             "volume-from-rigidity-proof",
             "su2-emergence",
@@ -61,6 +62,7 @@ export default chapter({
           title: "Spin labels",
           label: "sec:emergence-spin-labels",
           blocks: [
+            "emergence-spin-labels-intro",
             "spin-labels",
             "spin-labels-proof",
             "spin-labels-su2",
@@ -137,7 +139,7 @@ export default chapter({
 
     // ── Substrate parameter ───────────────────────────────────────────
     section({
-      title: "Aether parameter and deformation",
+      title: "Braiding eigenvalues and the aether parameter",
       label: "sec:aether-parameter",
       renamedFrom: ["sec:substrate-parameter"],
       blocks: [
@@ -156,6 +158,13 @@ export default chapter({
         "fibre-rank-naturality",
         "fibre-polynomial-growth",
         "q-generic-ground-ring",
+      ],
+    }),
+    section({
+      title: "Counting-ring transcription and parameter uniqueness",
+      label: "sec:aether-transcription-uniqueness",
+      blocks: [
+        "aether-transcription-uniqueness-intro",
         "ontological-transcription-counting-ring",
         "ontological-transcription-counting-ring-proof",
         "substrate-parameter-exists",
@@ -163,6 +172,12 @@ export default chapter({
         "substrate-parameter-exists-interpolation",
         "substrate-parameter-unique",
         "substrate-parameter-unique-proof",
+      ],
+    }),
+    section({
+      title: "Quantum gauge group, $q$-steps, and the exceptional divisor",
+      label: "sec:quantum-gauge-group-exceptional-divisor",
+      blocks: [
         "quantum-universe-explication",
         "quantum-gauge-group",
         "transcription-fibre-rank-two",
@@ -187,6 +202,7 @@ export default chapter({
       title: "Existence of a quantum observable universe",
       label: "sec:qou-existence",
       blocks: [
+        "qou-existence-intro",
         "quantum-observable-universe-exists",
         "qou-exists-axiom-1",
         "qou-exists-axiom-1-proof",
@@ -228,7 +244,6 @@ export default chapter({
       label: "sec:algebraic-layer-reeb",
       renamedFrom: ["sec:algebraic-substrate-reeb"],
       blocks: [
-        "algebraic-substrate-intro",
         "substrate-preamble",
         "brings-coordinate-ring",
         "categorical-reeb-brings",
@@ -314,7 +329,7 @@ export default chapter({
 
     // ── Particles ─────────────────────────────────────────────────────
     section({
-      title: "Particle types and observation",
+      title: "Harmonic particle states and categorical points",
       label: "sec:particles",
       blocks: [
         "particles-intro",
@@ -327,6 +342,13 @@ export default chapter({
         "fermion-boson-decomposition",
         "categorical-point",
         "categorical-point-explication",
+      ],
+    }),
+    section({
+      title: "Observation curvature and the observer coend colimit",
+      label: "sec:observation-observer-colimit",
+      blocks: [
+        "observation-observer-colimit-intro",
         "observation",
         "observation-energy",
         "observation-energy-proof",
@@ -600,7 +622,6 @@ export default chapter({
         "projective-line-object-remark",
         "contact-affine-chart-remark",
         "fibre-functor-atlas-affine-charts",
-        "braiding-eigenvalue-extraction-novelty",
         "substrate-parameter-limits-and-lusztig",
         "substrate-parameter-unique-field",
         "quantum-gauge-group-remark",
@@ -630,14 +651,12 @@ export default chapter({
         "canonical-action-obstruction",
         "wavefront-propagation",
         "categorical-q-ext-deriv-remark",
-        "categorical-point-remark",
         "observation-physical-roles",
         "observation-fermion-action",
         "filtered-dynamical-slice-lawvere-jet-remark",
         "observer-relational-place-theophrastus-remark",
         "vector-calculus-bridge",
         "q-laplacian-interpretation",
-        "q-laplacian-consumers",
         "lichnerowicz-wkb-corollary",
         "lichnerowicz-q-correction",
         "q-harmonic-particle",
@@ -694,7 +713,6 @@ export default chapter({
         "reeb-u1-five-roles",
         "levi-generalisation",
         "quantum-gauge-group-category",
-        "hopf-structure-diagrams",
         "simplicity-from-category",
         "frobenius-simplification",
         "j1e-local-states",

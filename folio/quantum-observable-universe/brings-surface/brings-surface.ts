@@ -26,23 +26,12 @@ export default chapter({
   label: "chap:brings-surface",
   sections: [
     section({
-      title: "Bring's surface from three symmetry constraints",
-      label: "sec:archimedean-preamble",
+      title: "Bring's surface from symmetry constraints and algebraic substructure",
+      label: "sec:bring-algebraic-substructure",
+      renamedFrom: ["sec:archimedean-preamble", "sec:physical-regimes"],
       blocks: [
         "archimedean-preamble",
-      ],
-    }),
-    section({
-      title: "Physical regimes and limiting context",
-      label: "sec:physical-regimes",
-      blocks: [
         "physical-regimes-intro",
-      ],
-    }),
-    section({
-      title: "Bring's surface algebraic substructure",
-      label: "sec:bring-algebraic-substructure",
-      blocks: [
         "bring-algebraic-substructure-intro",
         "hyperelliptic-quintic",
         "x5-z5-automorphism",
@@ -71,17 +60,12 @@ export default chapter({
       ],
     }),
     section({
-      title: "Color tube coordinates",
-      label: "sec:color-tube-coords",
+      title: "Color tube coordinates and elliptic fibration",
+      label: "sec:color-fibration-elliptic",
+      renamedFrom: ["sec:color-tube-coords"],
       blocks: [
         "color-tube-coords-intro",
         "color-tube-coordinates",
-      ],
-    }),
-    section({
-      title: "Color fibration and elliptic curves",
-      label: "sec:color-fibration-elliptic",
-      blocks: [
         "color-fibration-elliptic-intro",
         "color-elliptic",
         "color-elliptic-proof",
@@ -107,7 +91,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Spectral resolvents and gauge structures",
+      title: "Quaternionic spectral resolvents and tetraplectic abelianisation",
       label: "sec:spectral-gauge",
       blocks: [
         "spectral-gauge-intro",
@@ -121,6 +105,13 @@ export default chapter({
         "mi-sw-abelianisation-cartan",
         "mi-sw-abelianisation-cartan-proof",
         "mi-sw-abelianisation-proof",
+      ],
+    }),
+    section({
+      title: "Seiberg--Witten residue periods and the Descartes elliptic curve",
+      label: "sec:sw-periods-descartes-elliptic",
+      blocks: [
+        "sw-periods-descartes-elliptic-intro",
         "sw-period-residue-sum",
         "sw-period-residue-sum-proof",
         "sw-period-residue-sum-body-order-remark",
@@ -159,7 +150,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Descartes condition: torus-knot generators and genus completeness",
+      title: "Torus-knot generators and the Hecke photon vertex",
       label: "sec:archimedean-condition-genus-completeness",
       blocks: [
         "archimedean-condition-genus-intro",
@@ -172,6 +163,13 @@ export default chapter({
         "photon-augmentation-jet",
         "photon-lie-closure",
         "photon-response-determines-q",
+      ],
+    }),
+    section({
+      title: "Harmonic types, spectral sunsets, and orbifold quotients on Bring",
+      label: "sec:bring-harmonics-sunset-orbifolds",
+      blocks: [
+        "bring-harmonics-sunset-orbifolds-intro",
         "bring-isospectrality-question",
         "bring-harmonic-types",
         "bring-harmonic-types-proof",
@@ -186,6 +184,13 @@ export default chapter({
         "bring-discrete-sunset-proof",
         "bring-orbifold-signatures",
         "bring-orbifold-signatures-proof",
+      ],
+    }),
+    section({
+      title: "Photon stopping depth, cohomological embedding, and Chebyshev genus",
+      label: "sec:cohomological-embedding-chebyshev-genus",
+      blocks: [
+        "cohomological-embedding-chebyshev-genus-intro",
         "photon-filtration-depth-bounds",
         "photon-stopping-depth",
         "borromean-photon-factorisations",
@@ -248,7 +253,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Orbital Symmetry and Cohomological Embedding",
+      title: "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks",
       label: "sec:orbital-symmetry-embedding",
       blocks: [
         "orbital-symmetry-embedding-intro",
@@ -263,7 +268,13 @@ export default chapter({
         "kirillov-ostrik-ade-bring-icosahedral-reading",
         "hurwitz-dart-walk-and-chevalley-weil-a5",
         "hurwitz-dart-walk-and-chevalley-weil-a5-proof",
-        "hurwitz-dart-walk-and-chevalley-weil-a5-prior-art",
+      ],
+    }),
+    section({
+      title: "Two-photon Hecke normal-form channels and colour content",
+      label: "sec:two-photon-hecke-colour-channels",
+      blocks: [
+        "two-photon-hecke-colour-channels-intro",
         "trivial-knot-photon-interpretation-table5-data",
         "knot-basis-color-content",
         "trivial-knot-photon-interpretation",
@@ -271,14 +282,14 @@ export default chapter({
         "trivial-knot-photon-interpretation-table3-data",
         "trivial-knot-photon-interpretation-table2-data",
         "trivial-knot-photon-interpretation-table1-data",
-        "outro-archimedean-universe",
       ],
     }),
     section({
       title: "Bring fibres, the inter-nucleon channel, and charge conjugation",
-      label: "sec:brings-surface-orphan-reconnect",
+      label: "sec:bring-fibres-charge-conjugation",
+      renamedFrom: ["sec:brings-surface-orphan-reconnect"],
       blocks: [
-        "brings-surface-orphan-reconnect-intro",
+        "bring-fibres-charge-conjugation-intro",
         "bring-fibre-q0-figure",
         "bring-fibre-qhalf-figure",
         "inter-nucleon-channel-color-tube",
@@ -349,7 +360,6 @@ export default chapter({
         "archimedean-calabi-yau",
         "descent-one-dim",
         "archimedean-leptons",
-        "brings-physics-interpretations",
         "archimedean-chirality",
         "light-cone-affine",
         "descartes-braid-structure-generality",
@@ -389,6 +399,7 @@ export default chapter({
         "bring-kepler-small-stellated",
         "bring-systole-torus-skein",
         "poincare-sphere-ohtsuki-slope-prior-art",
+        "hurwitz-dart-walk-and-chevalley-weil-a5-prior-art",
       ],
     }),
   ],

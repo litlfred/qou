@@ -1,1 +1,0 @@
-**Scope.** The squaring relation $4_1 = (\sigma_1\sigma_2^{-1})^2$ relates the figure-eight knot to the braid $(\sigma_1\sigma_2)^2\sigma_2\sigma_1$, an earlier form of the :refterm[meson]{#categorical-meson} word. With the meson word now the Hopf class $\sigma_1^{\pm 2}$, the relation is not a statement about meson decay energies.

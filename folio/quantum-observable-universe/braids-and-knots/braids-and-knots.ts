@@ -19,19 +19,11 @@ export default chapter({
   label: "chap:path-integrals-braiding",
   sections: [
     section({
-      title: "Introduction",
-      label: "sec:path-integrals-intro",
-      blocks: [
-        "braids-and-knots-intro",
-      ],
-    }),
-
-    // Detangler P5 split (2026-05-23): 19-block sec:categorical-braiding
-    // split into braid-action + Hecke-eigenbasis.
-    section({
       title: "Categorical origin of braiding: the braid action",
       label: "sec:categorical-braiding-action",
+      renamedFrom: ["sec:path-integrals-intro"],
       blocks: [
+        "braids-and-knots-intro",
         "categorical-braiding-intro",
         "braid-action-tensor",
         "braid-action-tensor-proof",
@@ -54,15 +46,12 @@ export default chapter({
       blocks: [
         "categorical-braiding-hecke-eigenbasis-intro",
       ],
-      // Over-weight split (P4): 27-block section broken into 3
-      // reading-order sub-arcs (Hecke quotient / Markov trace + normal
-      // form / knot eigenbasis), matching the compound title. Order
-      // preserved; parent keeps the intro.
       subsections: [
         section({
-          title: "The Hecke quotient",
+          title: "Markov trace axioms and the bar involution",
           label: "sec:categorical-braiding-hecke-quotient",
           blocks: [
+            "hecke-quotient-markov-bar-intro",
             "markov-axioms-primitive",
             "jones-markov-trace",
             "jones-markov-trace-proof",
@@ -71,6 +60,13 @@ export default chapter({
             "hecke-satisfies-blitvic-hypothesis",
             "hecke-satisfies-blitvic-hypothesis-proof",
             "bar-involution",
+          ],
+        }),
+        section({
+          title: "Coxeter exchange and folded-walk jet bounds",
+          label: "sec:categorical-braiding-coxeter-folded-walks",
+          blocks: [
+            "coxeter-folded-walks-intro",
             "braid-group-n-strand",
             "coxeter-strong-exchange",
             "coxeter-strong-exchange-proof",
@@ -87,9 +83,10 @@ export default chapter({
           ],
         }),
         section({
-          title: "Markov trace and normal form",
+          title: "Inductive Markov trace and Borromean character fibres",
           label: "sec:categorical-braiding-markov-trace-nf",
           blocks: [
+            "markov-trace-borromean-intro",
             "markov-trace-inductive-limit",
             "trm-hopf-sigma1-sq-closed-form",
             "trm-hopf-sigma1-sq-closed-form-table1-data",
@@ -101,6 +98,13 @@ export default chapter({
             "proton-normaliser-kl-coordinate",
             "borromean-word-minimal",
             "borromean-character-fibre",
+          ],
+        }),
+        section({
+          title: "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
+          label: "sec:categorical-braiding-closure-xxz",
+          blocks: [
+            "hecke-closure-xxz-intro",
             "hecke-normal-form",
             "polygonal-link-type",
             "alexander-theorem",
@@ -117,6 +121,7 @@ export default chapter({
           title: "The knot eigenbasis",
           label: "sec:categorical-braiding-knot-eigenbasis",
           blocks: [
+            "knot-eigenbasis-intro",
             "knot-eigenbasis-complete",
             "knot-eigenbasis-complete-proof",
             "knot-eigenbasis-complete-reading",
@@ -163,36 +168,17 @@ export default chapter({
     }),
 
     section({
-      title: "The trefoil knot",
-      label: "sec:trefoil-knot",
+      title: "Trefoil representations, root-of-unity factorisation, and closed-braid geometry",
+      label: "sec:closed-braid-geometry",
+      renamedFrom: [
+        "sec:trefoil-knot",
+        "sec:knot-fundamental-groups",
+        "sec:quantum-integers-root-of-unity",
+      ],
       blocks: [
         "trefoil-knot-intro",
-      ],
-    }),
-
-    // conj:jsj-decomposition-linearity relocated to
-    // knots-particles-confinement §9 sec:atom-isotope-knots (2026-08-09).
-    section({
-      title: "Knot fundamental groups",
-      label: "sec:knot-fundamental-groups",
-      blocks: [
         "knot-fundamental-groups-intro",
-      ],
-    }),
-
-    section({
-      title: "Quantum integers at a root of unity",
-      label: "sec:quantum-integers-root-of-unity",
-      blocks: [
         "quantum-integer-steinberg-factorisation",
-      ],
-    }),
-
-    // Closed braids in the solid torus (front F7, owner paste P14/P15, 2026-11-30).
-    section({
-      title: "Closed braids in the solid torus",
-      label: "sec:closed-braid-geometry",
-      blocks: [
         "braid-closure-geometry",
         "braid-closure-geometry-proof",
         "braid-closure-sim",
@@ -200,7 +186,7 @@ export default chapter({
     }),
 
     section({
-      title: "Universal enveloping algebras and quantum groups",
+      title: "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix",
       label: "sec:enveloping-algebras",
       blocks: [
         "enveloping-algebras-intro",
@@ -215,6 +201,13 @@ export default chapter({
         "r-matrix-braiding-structure",
         "r-matrix-braiding-structure-proof",
         "r-matrix-braiding",
+      ],
+    }),
+    section({
+      title: "Colour-tower recurrences, Kenyon chains, and Coxeter duality",
+      label: "sec:colour-tower-kenyon-coxeter",
+      blocks: [
+        "colour-tower-kenyon-coxeter-intro",
         "colour-tower-ladder",
         "braid-operation-dispersion-table-data",
         "colour-ladder-massive-kenyon-chain",
@@ -227,11 +220,8 @@ export default chapter({
     }),
 
     // ── Lepton–meson parallel ──────────────────────────────────────────
-    // Keystone: 4₁ (Higgs) amphichiral => CS=0 => real complex volume;
-    // cusp-shape bar-parity splits Vol + i*CS; meridian holonomy is a boost;
-    // braid-word geodesic on the cusp torus collapses onto the disc-12 norm form.
-    Object.freeze({
-      title: "Leptons, mesons, and the Frobenius bridge",
+    section({
+      title: "Leptons, mesons, and the Hoefsmit Frobenius bridge",
       label: "sec:lepton-meson-parallel",
       blocks: [
         "lepton-meson-parallel-intro",
@@ -243,6 +233,13 @@ export default chapter({
         "hoefsmit-toroidal-ladder-locus-proof",
         "three-strand-color-winding-rigidity",
         "three-strand-color-winding-rigidity-proof",
+      ],
+    }),
+    section({
+      title: "Amphichiral cusp parity, meridian boosts, and meson fusion",
+      label: "sec:amphichiral-cusp-meridian-fusion",
+      blocks: [
+        "amphichiral-cusp-meridian-fusion-intro",
         "self-dual-higgs-real-volume",
         "self-dual-higgs-real-volume-proof",
         "self-dual-higgs-real-volume-reading",
@@ -255,6 +252,12 @@ export default chapter({
         "meson-em-sinh-closed-form-proof",
         "meson-qcg-fusion-identity",
         "meson-qcg-fusion-identity-proof",
+      ],
+    }),
+    section({
+      title: "Habiro bar-invariance and figure-eight Reeb rotation",
+      label: "sec:habiro-bar-figure-eight-reeb",
+      blocks: [
         "q-difference-viewpoint-method",
         "alpha-em-habiro-bar-involution",
         "alpha-em-habiro-bar-involution-proof",
@@ -309,7 +312,6 @@ export default chapter({
         "braid-lifting-compatibility",
         "eigenbasis-structural-lemmas",
         "jones-markov-trace-stabilisation",
-        "jones-markov-trace-formalization-note",
         "markov-disambiguation",
         "trace-locality-product-factorisation-check",
         "trace-locality-gs-non-locality",
@@ -321,7 +323,6 @@ export default chapter({
         "bar-involution-properties",
         "bar-involution-c5-algebraic-identities",
         "bar-involution-geometric-kac-sunada",
-        "bar-involution-grading-lean-proofs",
         "h3-hecke-idempotents",
         "braid-link-types",
         "complements-folded-alcove-walks-weyl-chambers",
@@ -378,10 +379,7 @@ export default chapter({
         "meson-qcg-fusion-identity-mass-reading",
         "figure-eight-reeb-rotation-reeb-reading",
         "figure-eight-reeb-theta-value",
-        "figure-eight-reeb-novelty-note",
         "figure-eight-muon-anchor-reading",
-        "pion-half-figure-eight-formalization-note",
-        "pion-half-figure-eight-decay-reading",
         "shaped-tetrahedra-qsc-and-nonabelian-stokes-complements",
       ],
     }),
