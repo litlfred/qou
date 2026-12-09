@@ -1,8 +1,8 @@
 {
   "engine": "/Users/litlfred/space_cats/qou-wt/ws1-precision/computations/chemistry/organic_toolbox_95dps.py",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-09T18:23:15.400432+00:00",
-  "commitSha": "6a352b49b9cadf2a3334be3e67c356773139751a",
+  "computedAt": "2026-12-09T18:27:46.472697+00:00",
+  "commitSha": "ae2f8600eb3894337aa041d1cb93a9f5214638df",
   "assertions": [
     {
       "name": "oc1_tl4_catalan14_and_cleared_jones_wenzl_exact",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 988,
+  "durationMs": 800,
   "computation": "organic-toolbox-95dps",
   "scriptFile": "organic_toolbox_95dps.py",
   "scriptHash": "132237adff19",
-  "scriptCommitSha": "6a352b49b9cadf2a3334be3e67c356773139751a",
+  "scriptCommitSha": "101b176b90437918dbefc85a9a4a04d27b5f9bab",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -449,13 +449,13 @@
       "n_C20H42_folded_leaves": 19,
       "n_C20H42_crt_unpruned_diff": 0,
       "n_C20H42_crt_reconstructed": "407438123168784051332934106",
-      "n_C20H42_elapsed_ns": 59042,
-      "n_C20H42_elapsed_ms": "0.0590420000000",
+      "n_C20H42_elapsed_ns": 59166,
+      "n_C20H42_elapsed_ms": "0.0591660000000",
       "taxol_C47_heavy_atoms": 62,
       "taxol_C47_folded_alkyl_leaves": 6,
       "taxol_C47_crt_unpruned_diff": 0,
       "taxol_C47_tier": "Tier C0",
-      "taxol_C47_elapsed_ms": "0.0805410000000",
+      "taxol_C47_elapsed_ms": "0.0806670000000",
       "r4_jet_cutoff_bound_kJmol": "0.08132898844849526989566947",
       "r4_jet_cutoff_bound_kcalmol": "0.01943809475346445265192865"
     }
