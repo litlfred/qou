@@ -1048,7 +1048,7 @@
 | [lem:topological-mass-transient-localisation](#lem:topological-mass-transient-localisation) | Transient terms are bounded by exceptional-divisor contributions | Ch 10 | [`QOU.LiftingDescent.tm_transient_localisation`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.tm_transient_localisation) |
 | [lem:topological-mass-cat-transient](#lem:topological-mass-cat-transient) | Transient terms localise to blow-up centres (categorical) | Ch 10 | [`QOU.TopologicalMass.cat_transient_localises_blowup_unique`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.cat_transient_localises_blowup/QOU.TopologicalMass.cat_transient_localises_blowup_unique) |
 | [lem:su2-emergence-volume-determinant](#lem:su2-emergence-volume-determinant) | Volume constraint forces $\det(g_V) = 1$ | Ch 3 | [`QOU.StandardModel.su2_emergence_volume_determinant_of_preserves`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.su2_emergence_volume_determinant/QOU.StandardModel.su2_emergence_volume_determinant_of_preserves) |
-| [lem:volume-from-rigidity](#lem:volume-from-rigidity) | Volume form from rigidity and symplectic self-duality | Ch 3 | [`QOU.volume_from_rigidity_conditional`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.VolumeFromRigidity/QOU.volume_from_rigidity_conditional) |
+| [lem:volume-from-rigidity](#lem:volume-from-rigidity) | Volume form from rigidity and symplectic self-duality | Ch 3 | [`QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.FibreRankGrowthDischarge/QOU.BraidsAndKnots.FibreRankGrowth.volume_from_rigidity_of_growth) |
 
 ## Corollaries
 
