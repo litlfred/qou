@@ -28,13 +28,13 @@ empirical derive-or-refute against ⁴He is the compute companion
 Generic base ring `[Field K]` (`q`, `x` are formal fibre parameters; AGENTS.md
 §7c). Sorry-free.
 -/
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 namespace QOU.QBeta
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The order three-term recurrence `a (n+2) = b n · a (n+1) − a n`
 (the q-Lommel / q-Bessel order contiguity (◇), as a relation on any sequence
@@ -104,12 +104,13 @@ open exponent OFFSET (the `−5` in `10A−5`, equivalently the `−3` crossing-
 puzzle) is exactly this `C = q₀⁻⁵`; it folds into the two seed constants
 (`two_seed_unique`) and therefore does NOT gate the recurrence. Hence the b ladder
 is derivable from the (derived) slope even while the offset remains open. -/
-theorem first_kind_geometric_b (r C : K) (hr : r ≠ 0) :
-    IsOrderThreeTermRec (fun _ => r + r⁻¹) (fun A => C * r ^ A) := by
-  have key : (fun A => C * r ^ A) = (fun n => C * r ^ n + 0 * (r⁻¹) ^ n) := by
+theorem first_kind_geometric_b (r : Kˣ) (C : K) :
+    IsOrderThreeTermRec (fun _ => (r : K) + ((r⁻¹ : Kˣ) : K)) (fun A => C * (r : K) ^ A) := by
+  have key : (fun A => C * (r : K) ^ A) =
+      (fun n => C * (r : K) ^ n + 0 * (((r⁻¹ : Kˣ) : K)) ^ n) := by
     funext n; ring
   rw [key]
-  exact two_root_geometric r r⁻¹ C 0 (mul_inv_cancel₀ hr)
+  exact two_root_geometric (r : K) ((r⁻¹ : Kˣ) : K) C 0 r.mul_inv
 
 /-- **Double-root / C-finite linear expansion.** The special case `r = s = 1`,
 corresponding to the recurrence coefficient `b = 2`. The general solution
