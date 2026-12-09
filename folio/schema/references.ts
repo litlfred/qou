@@ -4158,6 +4158,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kelly-laplaza1980" },
   { id: "joyal-street1991" },
   { id: "baez2006" },
+  // 2026-12-09: JWST Little Red Dots spectroscopy (EIGER/FRESCO and UNCOVER surveys) for differential-q throat redshift (qou-lr2s).
+  { id: "matthee2024" },
+  { id: "greene2024" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
