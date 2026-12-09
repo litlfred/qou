@@ -372,8 +372,10 @@ def main() -> int:
     l_bond_fm = (three / two) * lam_pi_fm
     vc_pair_tet = four * e2_mev_fm / (two * l_bond_fm)
 
-    def ikeda_alpha_ring_mev(n_alpha: int) -> mp.mpf:
-        n_hinge = 0 if n_alpha <= 2 else (n_alpha * (n_alpha - 1)) // 2
+    def ikeda_alpha_ring_mev(n_alpha: int, b_k4_singlet: mp.mpf) -> mp.mpf:
+        if n_alpha == 2:
+            return two * b_k4_singlet - vc_pair_tet
+        n_hinge = (n_alpha * (n_alpha - 1)) // 2
         n_coul = (n_alpha * (n_alpha - 1)) // 2
         return (
             mp.mpf(n_alpha) * b_4he_k4_beta
@@ -477,7 +479,9 @@ def main() -> int:
             comp_r, stars_r, sh_zm_dict, b_pair, b_like, w_face, w_tet, w_hinge
         )
 
-    def eval_light_simplicial_mev(z_val: int, n_val: int, use_ikeda_clusters: bool) -> mp.mpf:
+    def eval_light_simplicial_mev(
+        z_val: int, n_val: int, use_ikeda_clusters: bool, b_k4_singlet: mp.mpf
+    ) -> mp.mpf:
         """Cutoff-free Regime I (`A in {2, 3}`) + Regime II (`4 <= A <= 16`) evaluator respecting
         `pauliSingleK4Quartet_unique` (`min(Z, N) == 2` required for unpromoted `0s` `K_4` core)."""
         a_val = z_val + n_val
@@ -488,7 +492,7 @@ def main() -> int:
             return b_3h_open_k3 if z_val == 1 else b_3he_open_k3
 
         if reg == "singleTetrahedronK4" and z_val <= 2 and n_val <= 2:
-            return b_4he_k4_beta
+            return b_k4_singlet
 
         n0, n1, n2, n3 = balanced_four_row_part(a_val)
         if n1 == 1 and min(z_val, n_val) == 2:
@@ -500,7 +504,7 @@ def main() -> int:
             set_compute_dps(WORK_DPS)
             return res
         if use_ikeda_clusters and z_val == n_val and n0 == n3 and n0 >= 2:
-            return ikeda_alpha_ring_mev(n0)
+            return ikeda_alpha_ring_mev(n0, b_k4_singlet)
         if use_ikeda_clusters and z_val == n_val and n0 == 2 and n2 == 1:
             return b_6li_halo
 
@@ -757,26 +761,37 @@ def main() -> int:
         ("arm_3_pure_simplicial_partition_weld_y1", True, False, "y1"),
     ]
 
-    light_cache_ikeda: dict[tuple[int, int], mp.mpf] = {}
-    light_cache_part: dict[tuple[int, int], mp.mpf] = {}
+    light_cache_ikeda_y1: dict[tuple[int, int], mp.mpf] = {}
+    light_cache_ikeda_dn: dict[tuple[int, int], mp.mpf] = {}
+    light_cache_part_y1: dict[tuple[int, int], mp.mpf] = {}
     bulk_res_y1: dict[tuple[int, int], mp.mpf] = {}
     bulk_res_dn: dict[tuple[int, int], mp.mpf] = {}
 
     for zi, ni in sorted(needed_zn):
-        ph = classify_nuclear_phase(zi, ni)
-        if ph != "bulkFccHoneycomb":
-            light_cache_ikeda[(zi, ni)] = eval_light_simplicial_mev(zi, ni, True)
-            light_cache_part[(zi, ni)] = eval_light_simplicial_mev(zi, ni, False)
         bulk_res_y1[(zi, ni)] = eval_bulk_w8a1_res_part(zi, ni, "y1")
         bulk_res_dn[(zi, ni)] = eval_bulk_w8a1_res_part(zi, ni, "dn")
 
+    b_k4_singlet_y1 = bulk_res_y1[(2, 2)]
+    b_k4_singlet_dn = bulk_res_dn[(2, 2)]
+    for zi, ni in sorted(needed_zn):
+        ph = classify_nuclear_phase(zi, ni)
+        if ph != "bulkFccHoneycomb":
+            light_cache_ikeda_y1[(zi, ni)] = eval_light_simplicial_mev(zi, ni, True, b_k4_singlet_y1)
+            light_cache_ikeda_dn[(zi, ni)] = eval_light_simplicial_mev(zi, ni, True, b_k4_singlet_dn)
+            light_cache_part_y1[(zi, ni)] = eval_light_simplicial_mev(zi, ni, False, b_k4_singlet_y1)
+
     arms_out: dict[str, dict] = {}
     bmaps_by_arm: dict[str, dict[tuple[int, int], mp.mpf]] = {}
+    max_qalpha_table_self_consistency_resid = zero
 
     for arm_name, use_splice, use_ikeda, coul_mode in arm_specs:
         bmap: dict[tuple[int, int], mp.mpf] = {}
         res_bulk = bulk_res_y1 if coul_mode == "y1" else bulk_res_dn
-        light_src = light_cache_ikeda if use_ikeda else light_cache_part
+        light_src = (
+            (light_cache_ikeda_y1 if coul_mode == "y1" else light_cache_ikeda_dn)
+            if use_ikeda
+            else light_cache_part_y1
+        )
 
         for zi, ni in sorted(needed_zn):
             ai = zi + ni
@@ -791,12 +806,19 @@ def main() -> int:
         bmaps_by_arm[arm_name] = bmap
 
         def unified_q_alpha(zp: int, np_: int) -> mp.mpf:
-            ph_p = classify_nuclear_phase(zp, np_)
-            ph_d = classify_nuclear_phase(zp - 2, np_ - 2)
-            if (not use_splice) or (ph_p == "bulkFccHoneycomb" and ph_d == "bulkFccHoneycomb"):
-                delta_4 = four * a_vol_tfcg + (res_bulk[(zp, np_)] - res_bulk[(zp - 2, np_ - 2)])
-                return bmap[(2, 2)] - delta_4
             return bmap[(zp - 2, np_ - 2)] + bmap[(2, 2)] - bmap[(zp, np_)]
+
+        for zp_c, np_c, *_ in emitters_1119:
+            ph_p = classify_nuclear_phase(zp_c, np_c)
+            ph_d = classify_nuclear_phase(zp_c - 2, np_c - 2)
+            if (not use_splice) or (ph_p == "bulkFccHoneycomb" and ph_d == "bulkFccHoneycomb"):
+                peel_q = res_bulk[(2, 2)] - (
+                    four * a_vol_tfcg + (res_bulk[(zp_c, np_c)] - res_bulk[(zp_c - 2, np_c - 2)])
+                )
+                max_qalpha_table_self_consistency_resid = max(
+                    max_qalpha_table_self_consistency_resid,
+                    abs(unified_q_alpha(zp_c, np_c) - peel_q),
+                )
 
         def unified_q_beta(za: int, na: int) -> mp.mpf:
             if use_splice and classify_nuclear_phase(za, na) != "bulkFccHoneycomb":
@@ -1121,6 +1143,7 @@ def main() -> int:
             "triton_formula_resid": fmt(triton_formula_resid),
             "be8_formula_resid": fmt(be8_formula_resid),
             "two_step_telescope_resid": fmt(two_step_tele_resid),
+            "max_qalpha_table_self_consistency_resid": fmt(max_qalpha_table_self_consistency_resid),
         },
     )
     wb.add_data("restored_6_light_nuclides", restored_6_rows)
@@ -1141,6 +1164,7 @@ def main() -> int:
             and triton_formula_resid < tol_exact
             and be8_formula_resid < tol_exact
             and two_step_tele_resid < tol_exact
+            and max_qalpha_table_self_consistency_resid < tol_exact
         )
         else 0,
         1,
