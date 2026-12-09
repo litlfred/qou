@@ -30,12 +30,13 @@ Peeling an $S = T = 0$ $\alpha$-cluster $(Z, N) \to (Z - 2, N - 2)$ ($A \to A - 
    Z(Z - 1) - (Z - 2)(Z - 3) = 4 Z - 6,
    $$
    capturing the exact finite-step curvature missed by $-4 Z$ first-order differentiation. We compare the double-Yukawa Davies–Nix form factor $F_{\mathrm{DN}}(\xi)$ against the `OneDensity` single-Yukawa proton-charge convolution $F_{\mathrm{Y1}}(\xi)$ at $r_{0,\pi} = \hbar c / m_{\pi^\pm}$.
-4. **Equilibrium Virial Deformation Sign Theorem (`[CommRing R]`):**
-   For linear Nilsson multipole driving $-\alpha_L \beta_L$ against Bohr–Wheeler liquid-drop restoring stiffness $+\tfrac{1}{2} C_L^{\mathrm{BW}} \beta_L^2$ in energy, equilibrium $\alpha_L = C_L^{\mathrm{BW}} \beta_L^{\mathrm{eq}}$ yields a strictly **positive** binding stabilization
+4. **Equilibrium Virial Deformation Sign & Spherical-Harmonic Coordinate Conversion (`[CommRing R]`):**
+   In Legendre radius coordinates $R(\theta) = R_0\bigl(1 + \sum_L \alpha_L P_L(\cos\theta)\bigr)$, Bohr–Wheeler restoring energy is $V_{\mathrm{LD}}(\alpha_L) = C_L^{\mathrm{BW}} \alpha_L^2$, where $\alpha_L = \sqrt{\frac{2L + 1}{4\pi}}\,\beta_L$ converts to spherical-harmonic deformation $\beta_L$. Balancing linear Nilsson driving against $V_{\mathrm{LD}}$ yields positive virial binding stabilization
    $$
-   \delta B_{\mathrm{def}}^{(L)}(\beta_L^{\mathrm{eq}}) = \bigl(C_L^{\mathrm{BW}} \beta_L^{\mathrm{eq}}\bigr)\beta_L^{\mathrm{eq}} - \tfrac{1}{2} C_L^{\mathrm{BW}} (\beta_L^{\mathrm{eq}})^2 = +\tfrac{1}{2} C_L^{\mathrm{BW}} (\beta_L^{\mathrm{eq}})^2 > 0,
+   \delta B_{\mathrm{def}}^{(L)}(\beta_L^{\mathrm{eq}}) = +\frac{1}{2}\,\frac{2L + 1}{4\pi}\,C_L^{\mathrm{BW}}\,(\beta_L^{\mathrm{eq}})^2 > 0
+   \qquad \Bigl(\frac{5}{8\pi}\text{ for }L = 2,\; \frac{9}{8\pi}\text{ for }L = 4\Bigr),
    $$
-   correcting the minus-sign penalty (`- y20_norm * C_2 * beta_2^2`) in `isobaric_qbeta_wigner_tfs_probe.py` line 844 that artificially destabilized deformed ${}^{222}\mathrm{Rn}$ and ${}^{226}\mathrm{Ra}$ by $\sim 0.44\;\mathrm{MeV}$.
+   correcting the minus-sign penalty (`- (5 / 4π) C_2 beta_2^2`) in `isobaric_qbeta_wigner_tfs_probe.py` line 844 that artificially destabilized deformed ${}^{222}\mathrm{Rn}$ and ${}^{226}\mathrm{Ra}$.
 
 ---
 
@@ -54,9 +55,9 @@ To avoid artificial $C^0$ static mean-field cusps across transitional Rn–Ra–
    $$
    g_{\mathrm{oct}}(n; n_*, \Delta M) := \frac{n}{n_*}\left(\frac{\Delta M - n}{\Delta M - n_*}\right)^{(\Delta M - n_*)/n_*} \in [0, 1],
    $$
-   with $g_{\mathrm{oct}} \equiv 0$ for shells below $M_k = 28$ or at magic boundaries $n \in \{0, \Delta M\}$. With $Y_{30}(0)^2 = \tfrac{7}{4\pi}$ and BCS pair quantum $3 w_{\mathrm{tet}}(q_0)$, the zero-fit cooperative coupling is
+   with $g_{\mathrm{oct}} \equiv 0$ for shells below $M_k = 28$ or at magic boundaries $n \in \{0, \Delta M\}$. With $Y_{30}(0)^2 = \tfrac{7}{4\pi}$, BCS pair quantum $3 w_{\mathrm{tet}}(q_0)$, and surface-to-volume multipole scaling $A^{-1/3}$, the zero-fit cooperative surface octupole coupling is
    $$
-   V_{\mathrm{oct}}(Z, N) := \frac{7}{4\pi}\,\bigl(3\,w_{\mathrm{tet}}(q_0)\bigr)\,g_{\mathrm{oct}}^{(p)}(Z)\,g_{\mathrm{oct}}^{(n)}(N).
+   V_{\mathrm{oct}}(Z, N) := \frac{7}{4\pi}\,\frac{3\,w_{\mathrm{tet}}(q_0)}{A^{1/3}}\,g_{\mathrm{oct}}^{(p)}(Z)\,g_{\mathrm{oct}}^{(n)}(N).
    $$
    At ${}^{208}\mathrm{Pb}$ ($Z = 82, N = 126$) and ${}^{210}\mathrm{Po}$ ($Z = 84, N = 126$), $g_{\mathrm{oct}}^{(n)}(126) = 0 \implies B_{\mathrm{oct}} = 0$ identically; at ${}^{222}\mathrm{Rn}$ ($Z = 86, N = 136 = 126 + 10$) and ${}^{226}\mathrm{Ra}$ ($Z = 88 = 82 + 6, N = 138$), $\Delta_{(2,2)} B_{\mathrm{oct}} > 0$ selectively lowers over-exothermic $Q_\alpha$.
 
@@ -70,7 +71,7 @@ $$
 \qquad
 C_4^{\mathrm{BW}}(Z, A) := \max\!\Bigl(0,\; a_{\mathrm{surf}} A^{2/3} - \frac{5}{27} E_C(Z, A)\Bigr),
 $$
-with Nilsson hexadecapole damping scale $\beta_{4,0}(A) = \sqrt{\frac{4\pi}{9}} A^{-1/3}$, $\theta_4^2 = (\beta_{4,\mathrm{eff}} / \beta_{4,0}(A))^2$, total shell-attenuation exponent $\theta_{\mathrm{tot}}^2 = \theta_2^2 + \theta_4^2$, virial binding stabilization $+\tfrac{1}{2} C_4^{\mathrm{BW}} \beta_{4,\mathrm{eff}}^2$, and $Y_{40}(0)^2 = \tfrac{9}{4\pi}$ midpoint Hellmann–Feynman relaxation in the shared-$A$ isobaric operator.
+with Nilsson hexadecapole damping scale $\beta_{4,0}(A) = \sqrt{\frac{4\pi}{9}} A^{-1/3}$, $\theta_4^2 = (\beta_{4,\mathrm{eff}} / \beta_{4,0}(A))^2$, spherical-harmonic virial binding stabilization $+\tfrac{9}{8\pi} C_4^{\mathrm{BW}} \beta_{4,\mathrm{eff}}^2$ (keeping quadrupole Strutinsky damping on $\theta_2^2$), and $Y_{40}(0)^2 = \tfrac{9}{4\pi}$ midpoint Hellmann–Feynman relaxation in the shared-$A$ isobaric operator.
 
 ---
 
@@ -82,28 +83,30 @@ with Nilsson hexadecapole damping scale $\beta_{4,0}(A) = \sqrt{\frac{4\pi}{9}} 
    (2l + 1)\,\langle j = l \pm \tfrac{1}{2}, \Omega \mid 2 s_z \mid j, \Omega \rangle = \pm 2\Omega,
    $$
    with subshell-averaged magnitudes $\bar{s}_{jj}(l, l + \tfrac{1}{2}) = \frac{l + 1}{2l + 1}$ and $\bar{s}_{jj}(l, l - \tfrac{1}{2}) = \frac{l}{2l + 1}$ satisfying $(l + 1) + l = 2l + 1$.
-2. **Smooth $jj$-to-Nilsson Interpolation:**
-   Interpolating smoothly with quadrupole/hexadecapole deformation $\theta_{\mathrm{mid}}^2$:
+2. **Smooth $jj$-to-Nilsson Interpolation (Sub-Centroid Control vs. Centroid + Triplet Ground-State Lowering):**
+   Interpolating smoothly with quadrupole deformation $\theta_{2,\mathrm{mid}}^2$:
    $$
-   \sigma_{\mathrm{proj}}(s_{jj}; \theta_{\mathrm{mid}}^2) := \frac{|s_{jj}| + \theta_{\mathrm{mid}}^2}{1 + \theta_{\mathrm{mid}}^2} \in \bigl[|s_{jj}|,\, 1\bigr].
+   \sigma_{\mathrm{proj}}(s_{jj}; \theta_{2,\mathrm{mid}}^2) := \frac{|s_{jj}| + \theta_{2,\mathrm{mid}}^2}{1 + \theta_{2,\mathrm{mid}}^2} \in \bigl[|s_{jj}|,\, 1\bigr].
    $$
-   We pre-register both parameter-free GM realizations:
-   - **Orbital-$\Omega$ full spin-triplet projection (`arm_6`):** $\delta_{np}^{\mathrm{GM}} = \sigma_{\mathrm{proj}}(s_z^{(2)}(p); \theta_{\mathrm{mid}}^2)\,\sigma_{\mathrm{proj}}(s_z^{(2)}(n); \theta_{\mathrm{mid}}^2)\,\frac{6 w_{\mathrm{tet}}(q_0)}{A}$.
-   - **Subshell-averaged centroid + Nordheim triplet split (`arm_7`):** $\delta_{np}^{\mathrm{GM}} = \frac{3 w_{\mathrm{tet}}(q_0)}{A}\bigl(1 + \eta_{\mathrm{Nord}}\,\sigma_{\mathrm{proj}}(\bar{s}_{jj,p}; \theta_{\mathrm{mid}}^2)\,\sigma_{\mathrm{proj}}(\bar{s}_{jj,n}; \theta_{\mathrm{mid}}^2)\bigr)$, with $\eta_{\mathrm{Nord}} = 1$ when `aligned_p != aligned_n` (Nordheim spin-parallel $K_> = \Omega_p + \Omega_n$ doublet) and $\eta_{\mathrm{Nord}} = \frac{1 + 2\theta_{\mathrm{mid}}^2}{2(1 + \theta_{\mathrm{mid}}^2)}$ when `aligned_p == aligned_n` (low-$K$ Newby-attenuated doublet).
+   Because $(2S + 1)$-weighted spin averaging over $S = 0$ ($\boldsymbol{\sigma}_p \cdot \boldsymbol{\sigma}_n = -3$) and $S = 1$ ($\boldsymbol{\sigma}_p \cdot \boldsymbol{\sigma}_n = +1$) vanishes ($\tfrac{1(-3) + 3(+1)}{4} = 0$), $\delta_{np}^{(0)}(A) = \frac{6 w_{\mathrm{tet}}(q_0)}{A}$ is the spin-averaged centroid. We retain both signs side-by-side (`selected = "none"`):
+   - **Sub-centroid spin attenuation control (`arm_6`):** $\delta_{np}^{\mathrm{sub}} = \sigma_{\mathrm{proj}}(s_z^{(2)}(p); \theta_{2,\mathrm{mid}}^2)\,\sigma_{\mathrm{proj}}(s_z^{(2)}(n); \theta_{2,\mathrm{mid}}^2)\,\frac{6 w_{\mathrm{tet}}(q_0)}{A}$.
+   - **Centroid + Gallagher–Moszkowski $S = 1$ spin-triplet ground-state lowering (`arm_7`):** $\delta_{np}^{\mathrm{GM}} = \frac{6 w_{\mathrm{tet}}(q_0)}{A}\bigl(1 + \eta_{\mathrm{Nord}}\,\sigma_{\mathrm{proj}}(\bar{s}_{jj,p}; \theta_{2,\mathrm{mid}}^2)\,\sigma_{\mathrm{proj}}(\bar{s}_{jj,n}; \theta_{2,\mathrm{mid}}^2)\bigr)$, adding the $jj$-attenuated / Nilsson-restored spin-triplet attraction above the centroid (with $\eta_{\mathrm{Nord}} = 1$ for Nordheim spin-parallel `aligned_p != aligned_n` and $\eta_{\mathrm{Nord}} = \frac{1 + 2\theta_{2,\mathrm{mid}}^2}{2(1 + \theta_{2,\mathrm{mid}}^2)}$ for `aligned_p == aligned_n`).
 3. **End-to-End 3D Evaluation of the 6 `Table 3.4a` Benchmark Emitters (`3H, 14C, 60Co, 90Sr, 137Cs, 210Bi`):**
-   Evaluate 3D `JM4`-spliced $Q_{\beta^-}$ (`3H -> 3He` Watson–FCC Coulomb split + TFS; `14C -> 14N` `reg12` simplicial; `60Co, 90Sr, 137Cs, 210Bi` shared-$A$ bulk operator) against the legacy `71.66%` (`88.47%` gs) 1D transfer-matrix baseline, and integrate 85-dps Dirac–Coulomb + Behrens–Bühring `1u` shape factor ($C_{1\mathrm{u}}(W) \propto p_e^2 \lambda_2 + q_\nu^2$ on `90Sr` $0^+ \to 2^-$ and `137Cs` $7/2^+ \to 11/2^-$ `94.70%` branch to the `0.661657 MeV` isomer, allowed GT on `3H, 14C, 60Co`, and non-unique first-forbidden `RaE` on `210Bi`) + volume FNS + Sirlin outer + QOU short-distance EW inner radiative corrections at both experimental and 3D-derived endpoints.
+   Evaluate the 3D shared-$A$ operator (`3H -> 3He` exact $K_3$ Watson–FCC Coulomb split + TFS; `14C, 60Co, 90Sr, 137Cs, 210Bi` shared-$A$ Cottingham + Wigner + LN + GM spin-projected operator, alongside `JM4` `reg12` few-body comparison) against the legacy `71.66%` (`88.47%` gs) 1D transfer-matrix baseline, and integrate 85-dps Dirac–Coulomb + Behrens–Bühring `1u` shape factor ($C_{1\mathrm{u}}(W) \propto p_e^2 \lambda_2 + q_\nu^2$ on `90Sr` $0^+ \to 2^-$ and `137Cs` $7/2^+ \to 11/2^-$ `94.70%` branch to the `0.661657 MeV` isomer, allowed GT on `3H, 14C, 60Co`, and non-unique first-forbidden `RaE` on `210Bi`) + volume FNS + Sirlin outer + QOU short-distance EW inner radiative corrections at both experimental and 3D-derived endpoints.
 
 ---
 
-## 2. Pre-Registered Eight-Arm Zero-Fit Ablation Matrix (`selected = "none"`)
+## 2. Pre-Registered Eight-Arm Zero-Fit Ablation Matrix (`selected = "none"`, `v1.1` Coordinate-Normalized)
+
+*Amendment note (`v1.1`):* Restores the exact spherical-harmonic conversion $\alpha_L^2 = \frac{2L + 1}{4\pi}\beta_L^2$ in Bohr–Wheeler stiffness, the surface-to-volume factor $A^{-1/3}$ on the surface $Y_{30}$ octupole matrix element, symmetric Myers–Swiatecki closed-shell protection on the 8-shell FCC-star core (preventing `k_skew = 4` from destabilizing doubly-magic ${}^{208}\mathrm{Pb}$), and side-by-side comparison of sub-centroid (`arm_6`) vs. centroid-plus-triplet (`arm_7`) GM spin projection (`fitted_parameters = 0`, `selected = "none"`).
 
 | Arm ID | Target A ($Q_\alpha$ & $B$ Surface) | Target B (Shared-$A$ $Q_{\beta^-}$ Operator) | Purpose |
 |---|---|---|---|
-| `arm_0_w7a5_shared_a_baseline` | Wave-7 `#13327` `arm_10` (`TFCG`, `-y20_norm` sign trap, `DN` Coulomb) | `#13327` `arm_10` (unattenuated `dnp = 6 w_tet / A`, `Y1` Coulomb) | Exact baseline reproduction |
-| `arm_1_shared_a4_peel_virial_y20_skew4` | Shared-$(A-4)$ discrete peel + virial `+1/2 C_2 beta_2^2` + `skew4_2h` (`TFCG`, `DN`) | Same as `arm_0` | Isolates `Option A1` + virial deformation sign fix |
-| `arm_2_shared_a4_fcc_droplet_skew4_peel` | Shared-$(A-4)$ discrete peel on 8-shell FCC-star droplet core + virial `+1/2 C_2 beta_2^2` + `skew4_2h` (`DN`) | Same as `arm_0` | Isolates FCC-star isospin curvature + `N=126` Strutinsky peel |
-| `arm_3_shared_a4_plus_octupole_y30_parity_doublet` | `arm_2` + $2\times 2$ parity-projected $\Delta l = \Delta j = 3$ octupole $B_{\mathrm{oct}}(Z, N)$ | Same as `arm_0` | Isolates smooth $Y_{30}$ octupole lowering on ${}^{222}\mathrm{Rn}/{}^{226}\mathrm{Ra}$ |
-| `arm_4_shared_a4_octupole_y30_hexadecapole_y40` | `arm_3` + polar-FCC hexadecapole $\beta_4^{\mathrm{FCC}}$ & $L=4$ Bohr–Wheeler stiffness (`DN`) | Same as `arm_0` | Full `A1 + A2(Y30 + Y40)` on double-Yukawa $r_{0,\pi}$ |
-| `arm_5_shared_a4_y1_coulomb_octupole_hexadecapole` | `arm_4` with `OneDensity` single-Yukawa Coulomb peel $F_{\mathrm{Y1}}(\xi)$ | Same as `arm_0` | Tests `OneDensity` single-Yukawa Coulomb boost on ${}^{210}\mathrm{Po}$ vs ${}^{208}\mathrm{Pb}$ |
-| `arm_6_gm_spin_projected_jj_nilsson_qbeta` | `arm_4` ($A-4$ peel + $Y_{30} + Y_{40}$) | Orbital-$\Omega$ Clebsch–Gordan $jj$-to-Nilsson full GM spin projection + $\beta_4^{\mathrm{FCC}}$ slope | Tests `Option B1a + B2` on `ee -> oo` vs `oo -> ee` |
-| `arm_7_gm_centroid_triplet_nordheim_jm4_spliced` | `arm_4` ($A-4$ peel + $Y_{30} + Y_{40}$) | Subshell-averaged centroid + Nordheim triplet GM + $\beta_4^{\mathrm{FCC}}$ + `JM4` few-body splice | Full joint `A1 + A2 + B1b + B2 + B3` (`selected = "none"`) |
+| `arm_0_w7a5_shared_a_baseline` | Wave-7 `#13327` `arm_10` (`TFCG`, `-y20_norm` sign trap, `DN` Coulomb) | `#13327` `arm_10` (centroid `dnp = 6 w_tet / A`, `Y1` Coulomb) | Exact baseline reproduction |
+| `arm_1_shared_a4_peel_virial_y20_tfcg` | Shared-$(A-4)$ discrete peel + virial `+(5/8π) C_2 beta_2^2` (`TFCG`, `skew4_1h`, `DN`) | Same as `arm_0` | Isolates `Option A1` + $Y_{20}$-converted virial sign fix |
+| `arm_2_shared_a4_fcc_droplet_sym_peel` | Shared-$(A-4)$ discrete peel on 8-shell FCC-star droplet core + virial `+(5/8π) C_2 beta_2^2` (`sym_1h`, `DN`) | Same as `arm_0` | Isolates FCC-star isospin curvature + ${}^{208}\mathrm{Pb}$ stability |
+| `arm_3_shared_a4_plus_octupole_y30_parity_doublet` | `arm_2` + $A^{-1/3}$-scaled $2\times 2$ parity-projected $\Delta l = \Delta j = 3$ octupole $B_{\mathrm{oct}}(Z, N)$ | Same as `arm_0` | Isolates smooth $Y_{30}$ octupole lowering on ${}^{222}\mathrm{Rn}/{}^{226}\mathrm{Ra}$ |
+| `arm_4_shared_a4_octupole_y30_hexadecapole_y40` | `arm_3` + polar-FCC hexadecapole $\beta_4^{\mathrm{FCC}}$ & `+(9/8π) C_4 beta_4^2` (`DN`) | `arm_0` + $L=4$ Bohr–Wheeler midpoint relaxation | Full `A1 + A2(Y30 + Y40)` on double-Yukawa $r_{0,\pi}$ |
+| `arm_5_shared_a4_y1_coulomb_octupole_hexadecapole` | `arm_4` with `OneDensity` single-Yukawa Coulomb peel $F_{\mathrm{Y1}}(\xi)$ | Same as `arm_4` | Tests `OneDensity` single-Yukawa Coulomb peel on ${}^{210}\mathrm{Po}$ vs ${}^{208}\mathrm{Pb}$ |
+| `arm_6_gm_subcentroid_spin_attenuation_control` | `arm_4` ($A-4$ peel + $Y_{30} + Y_{40}$) | Sub-centroid orbital-$\Omega$ spin attenuation $\Pi_{\mathrm{GM}} \frac{6 w_{\mathrm{tet}}}{A}$ + $\beta_4^{\mathrm{FCC}}$ | Explicit control testing sub-centroid attenuation |
+| `arm_7_gm_centroid_plus_triplet_spin_projected` | `arm_4` ($A-4$ peel + $Y_{30} + Y_{40}$) | Centroid + Nordheim $S=1$ spin-triplet lowering $\frac{6 w_{\mathrm{tet}}}{A}(1 + \eta_{\mathrm{Nord}}\bar{\Pi}_{\mathrm{GM}})$ + $\beta_4^{\mathrm{FCC}}$ | Full joint `A1 + A2 + B1 + B2 + B3` (`selected = "none"`) |
