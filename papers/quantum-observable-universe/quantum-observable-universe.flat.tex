@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/d8f6fb01fe2b9060c4bc13db6c2f0b8f2dd9d6a8}{\texttt{d8f6fb01f}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/e4c27f22c5fcd6984341efbc998448fc686472c6}{\texttt{e4c27f22c}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/d8f6fb01fe2b9060c4bc13db6c2f0b8f2dd9d6a8}{\texttt{d8f6fb01f}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/e4c27f22c5fcd6984341efbc998448fc686472c6}{\texttt{e4c27f22c}})}
 \end{center}
 
 \vspace{0.8em}
@@ -56697,7 +56697,81 @@ and multiplying both sides by $(r_{pe} + K_{12})K_{12}$ while substituting $r_{p
 so multiplying $h^5 z(z^2 - h z - 1)$ by $q^2(q^2 + 1)^3$ produces $-(q h)^5(q^4 +\allowbreak{} q^2 +\allowbreak{} 1) =\allowbreak{} -(q^2 -\allowbreak{} 1)^5(q^4 +\allowbreak{} q^2 +\allowbreak{} 1)$.
 \end{proof}
 
-\phantomsection\label{rem:muon-n5-connector-and-frechet-comparison}\phantomsection\label{rem:tower-binding-energy}\begin{table}[htbp]
+\phantomsection\label{rem:muon-n5-connector-and-frechet-comparison}\begin{theorem}[{Two-dimensional $(2,1)$ Type-B reflection defect trace, pure-$(2,1)$ $H_3(R,q)$ Borromean Markov factorization, $\mathbb{Z}/3\mathbb{Z}$ color-singlet valence equipartition, and first-order jet pole-order-two and Koide propagation}]
+  \label{thm:type-b-muon-equipartition-discharge}
+  \blockannot[compiled]{thm:type-b-muon-equipartition-discharge}{QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package}{quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.md}
+  \uses{thm:muon-n5-connector-and-frechet, def:quantum-observable-universe, def:aether-parameter, def:hecke-normal-form}
+Let $R$ be a commutative ring with first-order jet ring $R[\varepsilon]/(\varepsilon^2) =\allowbreak{} \{(x, dx) \mid x, dx \in R\}$, let $q \in R^\times$ be an invertible \refterm{aether-parameter}{aether parameter} (\hyperref[def:aether-parameter]{Aether Parameter}) in a \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[def:quantum-observable-universe]{Quantum Observable Universe}), write $h := q - q^{-1} \in R$, and let $z \in R$ satisfy the canonical \refterm{hecke-normal-form}{Hecke normal form} (\hyperref[def:hecke-normal-form]{Hecke normal form in $H_n(q)$}) Ocneanu--Markov weight equation $z(q^2 + 1) = q^3$ \cite{wenzl1988}. Let $\mathrm{Mat}_2(R)$ denote the associative $2 \times 2$ ring over $R$ with trace $\mathrm{tr}\bigl(\begin{smallmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{smallmatrix}\bigr) :=\allowbreak{} a_{11} +\allowbreak{} a_{22}$ and determinant $\det\bigl(\begin{smallmatrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{smallmatrix}\bigr) :=\allowbreak{} a_{11}a_{22} -\allowbreak{} a_{12}a_{21}$, and let $H_3(R, h)$ denote the six-basis three-strand Iwahori--Hecke algebra on $\{1, \sigma_1, \sigma_2, T_{s_1 s_2}, T_{s_2 s_1}, T_{s_1 s_2 s_1}\}$ ($\sigma_i^2 = 1 + h\sigma_i$, $\sigma_1\sigma_2\sigma_1 =\allowbreak{} \sigma_2\sigma_1\sigma_2$, $\sigma_2^{-1} = \sigma_2 - h\cdot 1$) equipped with one-dimensional characters $\chi_{(3)}$ ($\sigma_i \mapsto q$) and $\chi_{(1,1,1)}$ ($\sigma_i \mapsto -q^{-1}$), two-dimensional representation $\rho_{(2,1)} : H_3(R, h) \to\allowbreak{} \mathrm{Mat}_2(R)$ given by $\sigma_1 \mapsto\allowbreak{} \bigl(\begin{smallmatrix}-q^{-1}&1 \\ 0&q\end{smallmatrix}\bigr)$ and $\sigma_2 \mapsto\allowbreak{} \bigl(\begin{smallmatrix}q&0 \\ 1&-q^{-1}\end{smallmatrix}\bigr)$ with character $\chi_{(2,1)}(x) :=\allowbreak{} \mathrm{tr}\bigl(\rho_{(2,1)}(x)\bigr)$ \cite{hoefsmit1974}, three-strand Markov functional $\mathrm{tr}_{M,3}(z, h; x) :=\allowbreak{} c_1 +\allowbreak{} z(c_{s_1} +\allowbreak{} c_{s_2}) +\allowbreak{} z^2(c_{s_1 s_2} +\allowbreak{} c_{s_2 s_1}) +\allowbreak{} z(1 +\allowbreak{} h z)c_{s_1 s_2 s_1}$, and Borromean core word $V^3 := (\sigma_1\sigma_2^{-1})^3$:
+
+\begin{enumerate}
+  \item \emph{Two-dimensional $(2,1)$ Type-B reflection defect trace, annular blob spectral gap, and unit $\mathbb{Z}/3\mathbb{Z}$ equipartition.} Define the $(2,1)$ Type-B boundary reflection operator $T_0 :=\allowbreak{} \mathrm{diag}(q^2, 1) \in \mathrm{Mat}_2(R)$ with inverse $T_0^{-1} :=\allowbreak{} \mathrm{diag}(q^{-2}, 1)$ and reflection defect trace $\Delta_B(q^{-1}) :=\allowbreak{} (1 -\allowbreak{} q^{-2}) +\allowbreak{} (1 -\allowbreak{} 1) \in R$ \cite{martin-saleur1994,ariki1996}. Then $(T_0 - q^2 I_2)(T_0 - I_2) = 0$, $\det T_0 = q^2$, $\mathrm{tr}(I_2 -\allowbreak{} T_0^{-1}) =\allowbreak{} 1 -\allowbreak{} q^{-2}$, $\Delta_B(q^{-1}) = q^{-1} h$, and $(q^2 +\allowbreak{} 1)\,\mathrm{tr}(I_2 -\allowbreak{} T_0^{-1}) =\allowbreak{} q^2 -\allowbreak{} q^{-2}$; moreover, for any $\delta k_R^{(0)}, \delta k_G^{(0)}, \delta k_B^{(0)} \in R$ satisfying $\delta k_G^{(0)} = \delta k_R^{(0)}$, $\delta k_B^{(0)} = \delta k_R^{(0)}$, and $\delta k_R^{(0)} +\allowbreak{} \delta k_G^{(0)} +\allowbreak{} \delta k_B^{(0)} +\allowbreak{} \Delta_B(q^{-1}) =\allowbreak{} 0$, one has $3\,\delta k_R^{(0)} = -(1 - q^{-2})$.
+  \item \emph{Pure-$(2,1)$ Borromean core localization and canonical $\mathrm{SL}_2$ Wedderburn projection in $H_3(R, h)$.} Both one-dimensional characters annihilate $V^3 - 1$, the two-dimensional $(2,1)$ character evaluates to $-h^4(h^2 + 3)$, and at $z(q^2 + 1) = q^3$ the antisymmetric $(1,1,1)$ Wedderburn weight vanishes across every $x \in H_3(R, h)$, isolating $\mathrm{tr}_{M,3}(z, h; V^3 - 1)$ strictly on the $(2,1)$ sector:
+\end{enumerate}
+
+\[
+\begin{aligned}
+\chi_{(3)}(V^3 - 1) &= 0, \qquad \chi_{(1,1,1)}(V^3 - 1) = 0, \qquad \chi_{(2,1)}(V^3 - 1) = -h^4(h^2 + 3), \\
+(q^2 + 1)^2\,\mathrm{tr}_{M,3}(z, h; x) &= (q^4 + 1)\,\chi_{(3)}(x) + q^2\,\chi_{(2,1)}(x) \quad (\forall\,x \in H_3(R, h)), \\
+(q^2 + 1)^2\,\mathrm{tr}_{M,3}(z, h; V^3 - 1) &= q^2\,\chi_{(2,1)}(V^3 - 1).
+\end{aligned}
+\]
+
+\begin{enumerate}
+  \item \emph{Four-strand Type-B Markov factorization and $\mathbb{Z}/3\mathbb{Z}$ color-singlet Borromean equipartition.} The boundary Markov factor $h z = \mathrm{tr}_M(D_1 - 1)$ satisfies $(q^2 +\allowbreak{} 1)(h z) =\allowbreak{} q^4\,\mathrm{tr}(I_2 -\allowbreak{} T_0^{-1})$, and for any $\Lambda_{\mathrm{Bor}}, \delta k_R, \delta k_G, \delta k_B \in R$ satisfying $\delta k_G = \delta k_R$, $\delta k_B = \delta k_R$, and $\delta k_R +\allowbreak{} \delta k_G +\allowbreak{} \delta k_B +\allowbreak{} (h z)\,\mathrm{tr}_{M,3}(z, h; V^3 -\allowbreak{} 1)\,\Lambda_{\mathrm{Bor}} =\allowbreak{} 0$, one has
+\end{enumerate}
+
+\[
+\begin{aligned}
+q^2(q^2 + 1)^3\bigl((h z)\,\mathrm{tr}_{M,3}(z, h; V^3 - 1)\bigr) &= \bigl(q^2\,\mathrm{tr}(I_2 - T_0^{-1})\bigr)\bigl(q^6\,\chi_{(2,1)}(V^3 - 1)\bigr), \\
+3\,\delta k_R &= -\bigl(h^5 z(z^2 - h z - 1)\bigr)\Lambda_{\mathrm{Bor}}, \\
+q^2(q^2 + 1)^3(3\,\delta k_R) &= (q^2 - 1)^5(q^4 + q^2 + 1)\,\Lambda_{\mathrm{Bor}}.
+\end{aligned}
+\]
+
+\begin{enumerate}
+  \item \emph{Homogeneous pole-order-one cancellation, first-order jet Euler pole-order-two promotion, and cleared Koide tangent propagation.} For any $a, b, \xi, d\xi, s_e, s_\mu, ds_\mu, s_\tau, ds_\tau \in R$ satisfying $\bigl((q, 1) -\allowbreak{} 1\bigr)(\xi, d\xi) =\allowbreak{} (q, 1)$ in $R[\varepsilon]/(\varepsilon^2)$ and $P_{\mathrm{Koide}}\bigl((s_e, 0), (s_\mu, ds_\mu), (s_\tau, ds_\tau)\bigr) =\allowbreak{} 0$ where $P_{\mathrm{Koide}}(s_e, s_\mu, s_\tau) :=\allowbreak{} s_\tau^2 -\allowbreak{} 4(s_e +\allowbreak{} s_\mu)s_\tau +\allowbreak{} (s_e^2 -\allowbreak{} 4 s_e s_\mu +\allowbreak{} s_\mu^2)$ \cite{koide1983prd}, one has
+\end{enumerate}
+
+\[
+\begin{aligned}
+(a\,\xi)\,b &= (b\,\xi)\,a, \qquad (q - 1)^2(\xi - q\,d\xi) = q^2, \\
+3(s_e^2 + s_\mu^2 + s_\tau^2) - 2(s_e + s_\mu + s_\tau)^2 &= P_{\mathrm{Koide}}(s_e, s_\mu, s_\tau), \\
+\bigl(2 s_\tau - 4(s_e + s_\mu)\bigr)\,ds_\tau &= \bigl(4(s_e + s_\tau) - 2 s_\mu\bigr)\,ds_\mu.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}[{Proof of the two-dimensional $(2,1)$ Type-B reflection defect trace, pure-$(2,1)$ $H_3(R,q)$ Borromean Markov factorization, $\mathbb{Z}/3\mathbb{Z}$ color-singlet equipartition, and first-order jet pole-order-two and Koide propagation}]
+  \label{prf:type-b-muon-equipartition-discharge}
+  \blockannot[compiled]{prf:type-b-muon-equipartition-discharge}{QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package}{quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge-proof.md}
+  \uses{thm:type-b-muon-equipartition-discharge, thm:muon-n5-connector-and-frechet, def:quantum-observable-universe, def:aether-parameter, def:hecke-normal-form}
+\emph{Item 1.} On $T_0 = \mathrm{diag}(q^2, 1)$ and $T_0^{-1} = \mathrm{diag}(q^{-2}, 1)$ in $\mathrm{Mat}_2(R)$, diagonal multiplication gives $(T_0 -\allowbreak{} q^2 I_2)(T_0 -\allowbreak{} I_2) =\allowbreak{} \mathrm{diag}\bigl((q^2 -\allowbreak{} q^2)(q^2 -\allowbreak{} 1), (1 -\allowbreak{} q^2)(1 -\allowbreak{} 1)\bigr) =\allowbreak{} 0$ and $\det T_0 = q^2 \cdot 1 - 0 = q^2$. Subtracting $T_0^{-1}$ from $I_2 = \mathrm{diag}(1, 1)$ gives $I_2 -\allowbreak{} T_0^{-1} =\allowbreak{} \mathrm{diag}(1 -\allowbreak{} q^{-2}, 1 -\allowbreak{} 1)$, whose trace equals $\Delta_B(q^{-1}) =\allowbreak{} (1 -\allowbreak{} q^{-2}) +\allowbreak{} (1 -\allowbreak{} 1) =\allowbreak{} 1 -\allowbreak{} q^{-2}$. Using $q\cdot q^{-1} = 1$, one has $q^{-1} h =\allowbreak{} q^{-1}(q -\allowbreak{} q^{-1}) =\allowbreak{} 1 -\allowbreak{} q^{-2} =\allowbreak{} \Delta_B(q^{-1})$ and $(q^2 +\allowbreak{} 1)(1 -\allowbreak{} q^{-2}) =\allowbreak{} q^2 -\allowbreak{} q^2 q^{-2} +\allowbreak{} 1 -\allowbreak{} q^{-2} =\allowbreak{} q^2 -\allowbreak{} q^{-2}$. Substituting $\delta k_G^{(0)} = \delta k_R^{(0)}$ and $\delta k_B^{(0)} = \delta k_R^{(0)}$ into $\delta k_R^{(0)} +\allowbreak{} \delta k_G^{(0)} +\allowbreak{} \delta k_B^{(0)} +\allowbreak{} \Delta_B(q^{-1}) =\allowbreak{} 0$ gives $3\,\delta k_R^{(0)} = -(1 - q^{-2})$.
+
+\emph{Item 2.} In the six-basis Coxeter normal form of $H_3(R, h)$, right-multiplying $1$ three times by $V =\allowbreak{} \sigma_1\sigma_2^{-1} =\allowbreak{} \sigma_1(\sigma_2 -\allowbreak{} h\cdot 1)$ using $\sigma_i^2 = 1 + h\sigma_i$ and $\sigma_1\sigma_2\sigma_1 =\allowbreak{} \sigma_2\sigma_1\sigma_2$ yields
+
+\[
+V^3 - 1 = -h^4\cdot 1 - h^3(h^2 + 1)\sigma_1 + h^3\sigma_2 + h^2(h^2 + 1)T_{s_1 s_2} - h^2 T_{s_2 s_1}.
+\]
+
+Evaluating $\chi_{(3)}$ ($\sigma_i \mapsto q$, $q h = q^2 - 1$) gives $-h^4 -\allowbreak{} q h^5 +\allowbreak{} q^2 h^4 =\allowbreak{} h^4(-1 -\allowbreak{} q h +\allowbreak{} q^2) =\allowbreak{} 0$, and evaluating $\chi_{(1,1,1)}$ ($\sigma_i \mapsto -q^{-1}$, $q^{-1} h = 1 - q^{-2}$) gives $-h^4 +\allowbreak{} q^{-1} h^5 +\allowbreak{} q^{-2} h^4 =\allowbreak{} h^4(-1 +\allowbreak{} q^{-1} h +\allowbreak{} q^{-2}) =\allowbreak{} 0$. On $\rho_{(2,1)}$, direct trace evaluation gives $\chi_{(2,1)}(x) =\allowbreak{} 2 c_1 +\allowbreak{} h(c_{s_1} +\allowbreak{} c_{s_2}) -\allowbreak{} (c_{s_1 s_2} +\allowbreak{} c_{s_2 s_1})$, whence $\chi_{(2,1)}(V^3 -\allowbreak{} 1) =\allowbreak{} -2 h^4 -\allowbreak{} h^6 -\allowbreak{} h^4 =\allowbreak{} -h^4(h^2 +\allowbreak{} 3)$. Multiplying $\mathrm{tr}_{M,3}(z, h; x)$ by $(q^2 + 1)^2$ and substituting $(q^2 + 1)z = q^3$, $(q^2 + 1)^2 z^2 = q^6$, and $(q^2 +\allowbreak{} 1)^2 z(1 +\allowbreak{} h z) =\allowbreak{} q^3(q^2 +\allowbreak{} 1 +\allowbreak{} q^2(q h)) =\allowbreak{} q^3(q^4 +\allowbreak{} 1)$ gives
+
+\[
+(q^2 + 1)^2\,\mathrm{tr}_{M,3}(z, h; x) = (q^2 + 1)^2 c_1 + q^3(q^2 + 1)(c_{s_1} + c_{s_2}) + q^6(c_{s_1 s_2} + c_{s_2 s_1}) + q^3(q^4 + 1)c_{s_1 s_2 s_1},
+\]
+which equals $(q^4 +\allowbreak{} 1)\chi_{(3)}(x) +\allowbreak{} q^2\chi_{(2,1)}(x)$ because $q\cdot q^{-1} = 1$. Setting $x = V^3 - 1$ and using $\chi_{(3)}(V^3 - 1) = 0$ leaves $(q^2 +\allowbreak{} 1)^2\,\mathrm{tr}_{M,3}(z, h; V^3 -\allowbreak{} 1) =\allowbreak{} q^2\chi_{(2,1)}(V^3 -\allowbreak{} 1)$ and $\mathrm{tr}_{M,3}(z, h; V^3 -\allowbreak{} 1) =\allowbreak{} h^4(z^2 -\allowbreak{} h z -\allowbreak{} 1)$.
+
+\emph{Item 3.} Since $z(q^2 + 1) = q^3$ and $q h = q^2 - 1$, one has $(q^2 +\allowbreak{} 1)(h z) =\allowbreak{} h q^3 =\allowbreak{} q^2(q^2 -\allowbreak{} 1) =\allowbreak{} q^4(1 -\allowbreak{} q^{-2}) =\allowbreak{} q^4\,\mathrm{tr}(I_2 -\allowbreak{} T_0^{-1})$. Multiplying $\mathrm{tr}_{M,3}(z, h; V^3 -\allowbreak{} 1) =\allowbreak{} h^4(z^2 -\allowbreak{} h z -\allowbreak{} 1)$ by $h z$ gives $(h z)\,\mathrm{tr}_{M,3}(z, h; V^3 -\allowbreak{} 1) =\allowbreak{} h^5 z(z^2 -\allowbreak{} h z -\allowbreak{} 1)$. On the right-hand side of the cleared factorization, $q^2\,\mathrm{tr}(I_2 -\allowbreak{} T_0^{-1}) =\allowbreak{} q^2 -\allowbreak{} 1$ and $q^6\chi_{(2,1)}(V^3 -\allowbreak{} 1) =\allowbreak{} -(q h)^4 \cdot q^2(h^2 +\allowbreak{} 3) =\allowbreak{} -(q^2 -\allowbreak{} 1)^4(q^4 +\allowbreak{} q^2 +\allowbreak{} 1)$, whose product equals $-(q^2 -\allowbreak{} 1)^5(q^4 +\allowbreak{} q^2 +\allowbreak{} 1) =\allowbreak{} q^2(q^2 +\allowbreak{} 1)^3\bigl(h^5 z(z^2 -\allowbreak{} h z -\allowbreak{} 1)\bigr)$ by Item 2 of \hyperref[thm:muon-n5-connector-and-frechet]{the Artin $B_3$ connector and Fréchet Jacobian theorem}. Substituting $\delta k_G = \delta k_R$ and $\delta k_B = \delta k_R$ into $\delta k_R +\allowbreak{} \delta k_G +\allowbreak{} \delta k_B +\allowbreak{} (h z)\,\mathrm{tr}_{M,3}(z, h; V^3 -\allowbreak{} 1)\,\Lambda_{\mathrm{Bor}} =\allowbreak{} 0$ yields $3\,\delta k_R =\allowbreak{} -\bigl(h^5 z(z^2 -\allowbreak{} h z -\allowbreak{} 1)\bigr)\Lambda_{\mathrm{Bor}}$ and $q^2(q^2 +\allowbreak{} 1)^3(3\,\delta k_R) =\allowbreak{} (q^2 -\allowbreak{} 1)^5(q^4 +\allowbreak{} q^2 +\allowbreak{} 1)\,\Lambda_{\mathrm{Bor}}$.
+
+\emph{Item 4.} Associativity and commutativity in $R$ give $(a\,\xi)\,b = (b\,\xi)\,a$. Expanding $\bigl((q, 1) -\allowbreak{} 1\bigr)(\xi, d\xi) =\allowbreak{} (q, 1)$ in $R[\varepsilon]/(\varepsilon^2)$ equates the base components to $(q - 1)\xi = q$ and the tangent components to $(q - 1)\,d\xi + \xi = 1$, whence
+
+\[
+(q - 1)^2(\xi - q\,d\xi) - q^2 = (2 q - 1)\bigl((q - 1)\xi - q\bigr) - q(q - 1)\bigl((q - 1)\,d\xi + \xi - 1\bigr) = 0.
+\]
+
+Finally, polynomial expansion verifies $3(s_e^2 +\allowbreak{} s_\mu^2 +\allowbreak{} s_\tau^2) -\allowbreak{} 2(s_e +\allowbreak{} s_\mu +\allowbreak{} s_\tau)^2 =\allowbreak{} s_\tau^2 -\allowbreak{} 4(s_e +\allowbreak{} s_\mu)s_\tau +\allowbreak{} (s_e^2 -\allowbreak{} 4 s_e s_\mu +\allowbreak{} s_\mu^2) =\allowbreak{} P_{\mathrm{Koide}}(s_e, s_\mu, s_\tau)$, and equating the tangent component of $P_{\mathrm{Koide}}\bigl((s_e, 0), (s_\mu, ds_\mu), (s_\tau, ds_\tau)\bigr) =\allowbreak{} 0$ to zero gives $2 s_\tau\,ds_\tau -\allowbreak{} 4(s_e +\allowbreak{} s_\mu)\,ds_\tau -\allowbreak{} 4 s_\tau\,ds_\mu -\allowbreak{} 4 s_e\,ds_\mu +\allowbreak{} 2 s_\mu\,ds_\mu =\allowbreak{} 0$, rearranging directly to $\bigl(2 s_\tau -\allowbreak{} 4(s_e +\allowbreak{} s_\mu)\bigr)\,ds_\tau =\allowbreak{} \bigl(4(s_e +\allowbreak{} s_\tau) -\allowbreak{} 2 s_\mu\bigr)\,ds_\mu$.
+\end{proof}
+
+\phantomsection\label{rem:type-b-muon-equipartition-discharge-comparison}\phantomsection\label{rem:tower-binding-energy}\begin{table}[htbp]
   \centering
   \caption{Tower-binding-energy formula predictions $B_{\mathrm{pred}}$ vs observed $B_{\mathrm{obs}}$ for representative isotopes from hydrogen through calcium, at $q_0 \approx 1.110$. Zero fitted parameters; mean mass error 0.071\% across $Z = 1$ to $Z = 20$.}
   \label{tbl:tower-binding-energy-table-data}
@@ -71182,7 +71256,82 @@ ${}^{40}\mathrm{Ca}$ & 20 & 20 & $\approx 0$ & $\approx 0$ & $+0.003$ \\
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:sdp-regime-switch-interpretation}\phantomsection\label{rem:alpha-decay-gamow-tunneling}\section{Strangelet Stability and Deconfinement}
+\phantomsection\label{rem:sdp-regime-switch-interpretation}\phantomsection\label{rem:alpha-decay-gamow-tunneling}\begin{theorem}[{Row-$2$ inner-$p$-core Coulson--Bent valence-simplex rehybridization, bar-odd skein-cube factorization, and cleared BCS Kramers pair-condensation laws}]
+  \label{thm:row2-coulson-bent-and-bcs-alpha-preformation}
+  \blockannot[compiled]{thm:row2-coulson-bent-and-bcs-alpha-preformation}{QOU.Chemistry.CoulsonBentRow2Hybridization.coulson_bent_and_bcs_kramers_package}{quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation.md}
+  \uses{def:aether-parameter, def:borromean-baryon}
+Let $R$ be a commutative ring, and write $N_{\mathrm{inner}\text{-}p}(n) =\allowbreak{} \max(n -\allowbreak{} 2, 0)$ for the count of inner $(n - 1)p$ core shells beneath principal shell $n \in \mathbb{N}$, $E_{\mathrm{het}}(N_{\mathrm{light}}, N_{\mathrm{heavy}}) =\allowbreak{} N_{\mathrm{light}} N_{\mathrm{heavy}}$ for the heterotypic domain-pair edge count on the $(N_{\mathrm{light}} +\allowbreak{} N_{\mathrm{heavy}})$-vertex valence simplex $K_N$ with doubled total edge count $2 E(K_N) = N(N - 1)$, and $2 E_{\mathrm{Nil}}(\omega, C, D; N_{\mathrm{osc}}, \ell, \pm)$ for twice the Nilsson spin--orbit centroid energy of the harmonic-oscillator shell $(N_{\mathrm{osc}}, \ell, j =\allowbreak{} \ell \pm\allowbreak{} \tfrac{1}{2})$ \cite{mayer1949}.
+
+\begin{enumerate}
+  \item \textbf{Kutzelnigg inner-$p$-core gate and bar-odd skein-cube factorization.} The inner-$p$-core shell count vanishes at row $2$ ($N_{\mathrm{inner}\text{-}p}(2) = 0$) and satisfies $N_{\mathrm{inner}\text{-}p}(m +\allowbreak{} 3) =\allowbreak{} m +\allowbreak{} 1 \ge\allowbreak{} 1$ for every $m \in \mathbb{N}$, so the Kutzelnigg core-absence gate \cite{kutzelnigg1984} equals $1$ at $n = 2$ and $0$ for all $n \ge 3$. Moreover, for any invertible element $q \in R$ with $q\,q^{-1} = 1$, the bar-odd Hecke skein cube factors as
+\[
+  (q - q^{-1})^3 = (q - 1)^3\,(1 + q^{-1})^3.
+\]
+  \item \textbf{Coulson orbital conservation, directionality, and the $3 : 4$ valence-simplex ratio.} On the four-domain tetrahedral simplex $K_4$ ($2 E(K_4) = 12$) and planar trigonal simplex $K_3$ ($2 E(K_3) = 6$), the heterotypic edge counts satisfy $E_{\mathrm{het}}(4, 0) =\allowbreak{} E_{\mathrm{het}}(0, 2) =\allowbreak{} 0$, $E_{\mathrm{het}}(3, 1) = 3$, $E_{\mathrm{het}}(2, 2) = 4$, and $E_{\mathrm{het}}(2, 1) = 2$, yielding the exact $3 : 4$ lone-pair asymmetry law
+\[
+  4\,E_{\mathrm{het}}(3, 1) = 3\,E_{\mathrm{het}}(2, 2).
+\]
+Under cleared $s$-character conservation \cite{bent1961}, $3 s_{\mathrm{bond}} +\allowbreak{} s_{\mathrm{LP}} =\allowbreak{} 1$ with $4 s_{\mathrm{LP}} = 1 + 4\delta s$ implies $12 s_{\mathrm{bond}} =\allowbreak{} 3 -\allowbreak{} 4\delta s$; $2 s_{\mathrm{bond}} +\allowbreak{} 2 s_{\mathrm{LP}} =\allowbreak{} 1$ with $4 s_{\mathrm{LP}} = 1 + 4\delta s$ implies $4 s_{\mathrm{bond}} = 1 - 4\delta s$; and $s_{\mathrm{CC}} +\allowbreak{} 2 s_{\mathrm{CH}} =\allowbreak{} 1$ with $3 s_{\mathrm{CC}} = 1 + 6\delta s$ implies $6 s_{\mathrm{CH}} = 2 - 6\delta s$. For any pairs $(c_{\mathrm{num},i}, c_{\mathrm{den},i})$ satisfying the cleared Coulson directionality relation $(1 -\allowbreak{} s_i)\,c_{\mathrm{num},i} +\allowbreak{} s_i\,c_{\mathrm{den},i} =\allowbreak{} 0$ ($i = 1, 2$), the symmetric fixed points $4 s_1 = 1$, $3 s_1 = 1$, and $2 s_1 = 1$ force $3 c_{\mathrm{num},1} +\allowbreak{} c_{\mathrm{den},1} =\allowbreak{} 0$, $2 c_{\mathrm{num},1} +\allowbreak{} c_{\mathrm{den},1} =\allowbreak{} 0$, and $c_{\mathrm{num},1} +\allowbreak{} c_{\mathrm{den},1} =\allowbreak{} 0$ respectively, and in general
+\[
+  (1 - s_1)(1 - s_2)\bigl(c_{\mathrm{num},2}\,c_{\mathrm{den},1} - c_{\mathrm{num},1}\,c_{\mathrm{den},2}\bigr)
+  = (s_1 - s_2)\,c_{\mathrm{den},1}\,c_{\mathrm{den},2}.
+\]
+If $R$ is a strict linearly ordered commutative ring with $s_2 < s_1 < 1$ and $0 <\allowbreak{} c_{\mathrm{den},1}, c_{\mathrm{den},2}$, then $c_{\mathrm{num},1}\,c_{\mathrm{den},2} <\allowbreak{} c_{\mathrm{num},2}\,c_{\mathrm{den},1}$.
+  \item \textbf{Cleared BCS Kramers pair-condensation inequalities.} If $R$ is a strict linearly ordered commutative ring and $\delta_m, \Delta, P_m \in R$ satisfy $\Delta \neq 0$ together with the cleared Bardeen--Cooper--Schrieffer pair-condensation relation \cite{bardeen-cooper-schrieffer1957}
+\[
+  4\bigl(\delta_m^2 + \Delta^2\bigr)P_m = \Delta^2,
+\]
+then $(-\delta_m)^2 +\allowbreak{} \Delta^2 =\allowbreak{} \delta_m^2 +\allowbreak{} \Delta^2$, $0 < P_m$, $4 P_m \le 1$, $\delta_m = 0 \implies 4 P_m = 1$, and $\delta_m \neq 0 \implies 4 P_m < 1$.
+  \item \textbf{Harmonic-oscillator cancellation and universal $9 : 11$ splitting ratio on actinide doublets.} Over any commutative ring $R$, the intra-shell centroid splittings of the $N_{\mathrm{osc}} = 5$ proton doublet $(2f_{7/2}, 1h_{9/2})$ and the $N_{\mathrm{osc}} = 6$ neutron doublet $(2g_{9/2}, 1i_{11/2})$,
+\[
+  \Delta E_p^{(2)} = 2 E_{\mathrm{Nil}}(\omega, C, D; 5, 5, -) - 2 E_{\mathrm{Nil}}(\omega, C, D; 5, 3, +),
+  \qquad
+  \Delta E_n^{(2)} = 2 E_{\mathrm{Nil}}(\omega, C, D; 6, 6, -) - 2 E_{\mathrm{Nil}}(\omega, C, D; 6, 4, +),
+\]
+are independent of the oscillator frequency $\omega$ and satisfy
+\[
+  \Delta E_p^{(2)} = 18(C - 2D),
+  \qquad
+  \Delta E_n^{(2)} = 22(C - 2D),
+  \qquad
+  11\,\Delta E_p^{(2)} = 9\,\Delta E_n^{(2)}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof of the row-$2$ Coulson--Bent valence-simplex rehybridization and cleared BCS Kramers pair-condensation laws}]
+  \label{prf:row2-coulson-bent-and-bcs-alpha-preformation}
+  \blockannot[compiled]{prf:row2-coulson-bent-and-bcs-alpha-preformation}{QOU.Chemistry.CoulsonBentRow2Hybridization.coulson_bent_and_bcs_kramers_package}{quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation-proof.md}
+  \uses{thm:row2-coulson-bent-and-bcs-alpha-preformation, def:aether-parameter, def:borromean-baryon}
+For \textbf{(1)}, direct natural-number subtraction gives $2 - 2 = 0$ and $(m + 3) - 2 = m + 1 \neq 0$ for every $m \in \mathbb{N}$, so the conditional gate evaluates to $1$ at $n = 2$ and $0$ at $n = m + 3$. When $q\,q^{-1} = 1$, we have $(q -\allowbreak{} 1)(1 +\allowbreak{} q^{-1}) =\allowbreak{} q +\allowbreak{} q\,q^{-1} -\allowbreak{} 1 -\allowbreak{} q^{-1} =\allowbreak{} q -\allowbreak{} q^{-1}$, and taking third powers in the commutative ring $R$ yields $(q -\allowbreak{} q^{-1})^3 =\allowbreak{} (q -\allowbreak{} 1)^3(1 +\allowbreak{} q^{-1})^3$.
+
+For \textbf{(2)}, evaluating $E_{\mathrm{het}}(a, b) = a b$ and $2 E(K_N) = N(N - 1)$ at $(4, 0), (0, 2), (3, 1), (2, 2), (2, 1)$ and $N \in \{3, 4\}$ gives $0, 0, 3, 4, 2$ and $6, 12$, whence $4 \cdot 3 = 12 = 3 \cdot 4$. The cleared orbital-conservation identities follow by taking linear combinations $4(3 s_{\mathrm{bond}} +\allowbreak{} s_{\mathrm{LP}} -\allowbreak{} 1) -\allowbreak{} (4 s_{\mathrm{LP}} -\allowbreak{} 1 -\allowbreak{} 4\delta s) =\allowbreak{} 0$, $2(2 s_{\mathrm{bond}} +\allowbreak{} 2 s_{\mathrm{LP}} -\allowbreak{} 1) -\allowbreak{} (4 s_{\mathrm{LP}} -\allowbreak{} 1 -\allowbreak{} 4\delta s) =\allowbreak{} 0$, and $3(s_{\mathrm{CC}} +\allowbreak{} 2 s_{\mathrm{CH}} -\allowbreak{} 1) -\allowbreak{} (3 s_{\mathrm{CC}} -\allowbreak{} 1 -\allowbreak{} 6\delta s) =\allowbreak{} 0$. Similarly, combining $k\bigl((1 -\allowbreak{} s_1)c_{\mathrm{num},1} +\allowbreak{} s_1 c_{\mathrm{den},1}\bigr) +\allowbreak{} (c_{\mathrm{num},1} -\allowbreak{} c_{\mathrm{den},1})(k s_1 -\allowbreak{} 1) =\allowbreak{} 0$ for $k \in \{4, 3, 2\}$ gives $(k -\allowbreak{} 1)c_{\mathrm{num},1} +\allowbreak{} c_{\mathrm{den},1} =\allowbreak{} 0$, while
+
+\[
+  (1 - s_1)c_{\mathrm{den},1}\bigl[(1 - s_2)c_{\mathrm{num},2} + s_2 c_{\mathrm{den},2}\bigr]
+  - (1 - s_2)c_{\mathrm{den},2}\bigl[(1 - s_1)c_{\mathrm{num},1} + s_1 c_{\mathrm{den},1}\bigr]
+  = 0
+\]
+expands directly to $(1 -\allowbreak{} s_1)(1 -\allowbreak{} s_2)(c_{\mathrm{num},2}c_{\mathrm{den},1} -\allowbreak{} c_{\mathrm{num},1}c_{\mathrm{den},2}) =\allowbreak{} (s_1 -\allowbreak{} s_2)c_{\mathrm{den},1}c_{\mathrm{den},2}$. In a strict linearly ordered commutative ring with $s_2 < s_1 < 1$ and $0 <\allowbreak{} c_{\mathrm{den},1}, c_{\mathrm{den},2}$, each factor $1 - s_1$, $1 - s_2$, and $s_1 - s_2$ is strictly positive, so the right-hand side is strictly positive; positivity of $(1 - s_1)(1 - s_2)$ then implies $0 <\allowbreak{} c_{\mathrm{num},2}c_{\mathrm{den},1} -\allowbreak{} c_{\mathrm{num},1}c_{\mathrm{den},2}$.
+
+For \textbf{(3)}, $(-\delta_m)^2 = \delta_m^2$ holds in every commutative ring. Since $\Delta \neq 0$ in a strict linearly ordered ring, $0 < \Delta^2$ and $0 \le \delta_m^2$, so $0 < 4(\delta_m^2 + \Delta^2)$. Because $4(\delta_m^2 +\allowbreak{} \Delta^2)P_m =\allowbreak{} \Delta^2 >\allowbreak{} 0$, positivity of the left factor forces $0 < P_m$. Rearranging $-4$ times the defining relation gives
+
+\[
+  4\bigl(\delta_m^2 + \Delta^2\bigr)(1 - 4 P_m) = 4\delta_m^2 \ge 0,
+\]
+and cancelling the strictly positive factor $4(\delta_m^2 + \Delta^2)$ yields $1 - 4 P_m \ge 0$, i.e.\textbackslash\{\} $4 P_m \le 1$. When $\delta_m = 0$, $(4\Delta^2)(1 - 4 P_m) = 0$ with $4\Delta^2 > 0$ forces $4 P_m = 1$; when $\delta_m \neq 0$, $4\delta_m^2 > 0$ forces $1 - 4 P_m > 0$, i.e.\textbackslash\{\} $4 P_m < 1$.
+
+For \textbf{(4)}, recall that $2 E_{\mathrm{Nil}}(\omega, C, D; N_{\mathrm{osc}}, \ell, +) =\allowbreak{} 2 N_{\mathrm{osc}}\omega -\allowbreak{} \bigl(2\ell(\ell +\allowbreak{} 1) -\allowbreak{} N_{\mathrm{osc}}(N_{\mathrm{osc}} +\allowbreak{} 3)\bigr)D -\allowbreak{} 2\ell C$ for $j = \ell + \tfrac{1}{2}$ and $2 E_{\mathrm{Nil}}(\omega, C, D; N_{\mathrm{osc}}, \ell, -) =\allowbreak{} 2 N_{\mathrm{osc}}\omega -\allowbreak{} \bigl(2\ell(\ell +\allowbreak{} 1) -\allowbreak{} N_{\mathrm{osc}}(N_{\mathrm{osc}} +\allowbreak{} 3)\bigr)D +\allowbreak{} 2(\ell +\allowbreak{} 1)C$ for $j = \ell - \tfrac{1}{2}$ ($\ell \ge 1$). Because $(2f_{7/2}, 1h_{9/2})$ share $N_{\mathrm{osc}} = 5$ (with $(\ell, \pm) = (3, +)$ and $(5, -)$) while $(2g_{9/2}, 1i_{11/2})$ share $N_{\mathrm{osc}} = 6$ (with $(\ell, \pm) = (4, +)$ and $(6, -)$), both the harmonic-oscillator energy $2 N_{\mathrm{osc}}\omega$ and the shell centroid offset $N_{\mathrm{osc}}(N_{\mathrm{osc}} +\allowbreak{} 3)D$ cancel identically upon subtraction, leaving
+
+\[
+  \Delta E_p^{(2)} = \bigl[12 C - 20 D\bigr] - \bigl[-6 C + 16 D\bigr] = 18(C - 2D),
+  \qquad
+  \Delta E_n^{(2)} = \bigl[14 C - 30 D\bigr] - \bigl[-8 C + 14 D\bigr] = 22(C - 2D),
+\]
+from which $11\,\Delta E_p^{(2)} =\allowbreak{} 198(C -\allowbreak{} 2D) =\allowbreak{} 9\,\Delta E_n^{(2)}$.
+\end{proof}
+
+\phantomsection\label{rem:row2-coulson-bent-and-bcs-alpha-preformation-comparison}\section{Strangelet Stability and Deconfinement}
 \label{sec:strangelet-stability}
 \sectionannot{sec:strangelet-stability}
 \phantomsection\label{sec:strangelet-intro}
@@ -84255,6 +84404,76 @@ This is the observation of Lohitsiri and Tong \cite{lohitsiri-tong2020-hyperchar
 (iii) In each family of (ii), $6y_Q + 3y_u + 3y_d + 2y_L + y_e = 0$ by substitution. $\square$
 \end{proof}
 
+\begin{proposition}[{Two-loop colour beta cascade, exact inverse-coupling potential, and upward asymptotic-freedom compression}]
+  \label{prop:exact-two-loop-qcd-upward-compression}
+  \blockannot[compiled]{prop:exact-two-loop-qcd-upward-compression}{QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master}{quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md}
+  \uses{def:aether-parameter, def:gauge-action-groupoid}
+Let $R$ be a commutative ring, and for $N_c = 3$ define the cleared one-loop and two-loop $\mathrm{SU}(3)_c$ beta-function polynomials \cite{caswell1974}
+
+\[
+  b_0^{\mathrm{cl}}(N_f) := 33 - 2 N_f,
+  \qquad
+  b_1^{\mathrm{cl}}(N_f) := 153 - 19 N_f,
+\]
+corresponding in real normalization to $12\pi\,\beta_0(N_f) =\allowbreak{} b_0^{\mathrm{cl}}(N_f)$ and $24\pi^2\,\beta_1(N_f) =\allowbreak{} b_1^{\mathrm{cl}}(N_f)$ in the two-loop renormalization-group equation $d\alpha_s / d(\ln\mu^2) =\allowbreak{} -\beta_0\alpha_s^2 -\allowbreak{} \beta_1\alpha_s^3$, together with the balanced three-colour quantum dimension $[3]_q := q^2 + 1 + q^{-2}$ for units $q, q^{-1} \in R$ satisfying $q q^{-1} = 1$.
+
+\begin{enumerate}
+  \item \textbf{Simultaneous one-loop and two-loop asymptotic freedom across active quark thresholds.} At the three Standard Model active-flavour counts $N_f \in \{3, 4, 5\}$, the cleared pair $(b_0^{\mathrm{cl}}(N_f), b_1^{\mathrm{cl}}(N_f))$ evaluates to $(27, 96)$, $(25, 77)$, and $(23, 58)$ respectively, with constant unit-flavour decrements $b_0^{\mathrm{cl}}(N_f) -\allowbreak{} b_0^{\mathrm{cl}}(N_f +\allowbreak{} 1) =\allowbreak{} 2$ and $b_1^{\mathrm{cl}}(N_f) -\allowbreak{} b_1^{\mathrm{cl}}(N_f +\allowbreak{} 1) =\allowbreak{} 19$, and both coefficients are positive for every integer $0 \le N_f \le 8$.
+  \item \textbf{Three-step upward logarithmic cascade and $2/23$ heavy-quark threshold suppression.} For any four logarithmic scale coordinates $L_{\mathrm{IR}}, L_c, L_b, L_Z \in R$, the cleared three-step additive running across $N_f = 3 \to 4 \to 5$ decomposes identically as
+\[
+  27 (L_c - L_{\mathrm{IR}}) + 25 (L_b - L_c) + 23 (L_Z - L_b)
+  \;=\;
+  23 (L_Z - L_{\mathrm{IR}}) + 2 (L_c - L_{\mathrm{IR}}) + 2 (L_b - L_{\mathrm{IR}}),
+\]
+separating the bulk five-flavour span $23 (L_Z - L_{\mathrm{IR}})$ from the intermediate heavy-quark threshold terms suppressed by the ratio $2/23$, while at each modified minimal-subtraction matching point $\mu =\allowbreak{} \overline{m}_Q(\overline{m}_Q)$ the one-loop threshold jump vanishes and the cleared two-loop upward step satisfies $72\pi^2 (\alpha_s^{(N_f)} -\allowbreak{} \alpha_s^{(N_f - 1)}) =\allowbreak{} 11 (\alpha_s^{(N_f - 1)})^3$ \cite{chetyrkin-kniehl-steinhauser1997}.
+  \item \textbf{Exact non-truncated two-loop inverse-coupling potential and upward uncertainty compression.} Over any strictly ordered commutative ring $R$, whenever $u_2 = u_1 + \Delta L$ with $\Delta L > 0$ and $\delta u > 0$, one has $\delta u \cdot u_1 <\allowbreak{} \delta u \cdot u_2$, and if $u_1 > 0$ also $\delta u \cdot u_1^2 <\allowbreak{} \delta u \cdot u_2^2$. Under Archimedean realization over $\mathbb{R}$, for $r := \beta_1(N_f)/\beta_0(N_f) > 0$ and $u := 1/\alpha_s > 0$, the inverse-coupling potential
+\[
+  \Phi_{N_f}(u) := u - r \ln\!\left(1 + \frac{u}{r}\right)
+\]
+has exact derivative $\Phi_{N_f}'(u) = u / (u + r)$, so $\Phi_{N_f}(u_2) -\allowbreak{} \Phi_{N_f}(u_1) =\allowbreak{} 2\beta_0(N_f)\ln(\mu_2/\mu_1)$ integrates the two-loop equation without asymptotic $\ln(t)/t$ truncation and inverts analytically on $u > 0$ through the $-1$ real branch of the Lambert $W$ function as $u =\allowbreak{} -r\bigl(1 +\allowbreak{} W_{-1}(-e^{-1 - C/r})\bigr)$.
+  \item \textbf{Baryon $[3]_q$ colour-junction cell and boundary-reflection cancellation.} For every $m_p \in R$ and $q q^{-1} = 1$,
+\[
+  1 - q^{-2} = q^{-1}(q - q^{-1}),
+  \qquad
+  [3]_q + (1 - q^{-2}) = q^2 + 2,
+  \qquad
+  [3]_q m_p + (1 - q^{-2}) m_p = (q^2 + 2) m_p,
+\]
+so dressing the bare three-colour junction scale $\mu_{\mathrm{cell}}(q) :=\allowbreak{} m_p / [3]_q$ by the boundary gluon-reflection factor $1 + (1 - q^{-2})/[3]_q$ yields $\Lambda_{\overline{\mathrm{MS}}}^{(3)}(q) =\allowbreak{} (q^2 +\allowbreak{} 2)\,m_p / [3]_q^2$.
+\end{enumerate}
+
+\emph{Empirical comparison.} At the calibrated parameter $q_0$ fixed by the electron and proton masses (zero additional fitted constants), $[3]_{q_0} = 3.043706$ gives the bare colour-junction cell $\mu_{\mathrm{cell}}(q_0) =\allowbreak{} 308.266\;\mathrm{MeV}$ and the reflection-dressed three-flavour scale $\Lambda_{\overline{\mathrm{MS}}}^{(3)}(q_0) =\allowbreak{} 327.342\;\mathrm{MeV}$ (comparing with the lattice three-flavour average $332 \pm 17\;\mathrm{MeV}$ at $-0.27\sigma$). Propagating both scales upward across $N_f = 3 \to 4 \to 5$ to the derived electroweak boson scale $M_Z(q_0)$ and tau scale $m_\tau(q_0)$ compresses infrared scale variations by $6.99\times$ in the five-flavour asymptotic-freedom slope ($4.83\times$ across the full three-threshold chord): the reflection-dressed scale gives $\alpha_s(M_Z(q_0)) = 0.11730$ at two loops ($-0.78\sigma$ against the world average $0.1180 \pm 0.0009$) and $0.11859$ at four loops ($+0.66\sigma$, bracketing $0.1180$ with two-to-four-loop midpoint $0.11795$) alongside $\alpha_s^{(4)}(m_\tau(q_0)) =\allowbreak{} 0.3075$ at two loops and $0.3250$ at four loops (world average $0.325 \pm 0.015$), while the undressed bare cell $\mu_{\mathrm{cell}}(q_0)$ gives $\alpha_s(M_Z(q_0)) = 0.11582$ at two loops and $0.11719$ at four loops.
+\end{proposition}
+
+\begin{proof}[{Proof of the two-loop colour beta cascade, exact inverse-coupling potential, and upward asymptotic-freedom compression}]
+  \label{prf:exact-two-loop-qcd-upward-compression}
+  \blockannot[drafted]{prf:exact-two-loop-qcd-upward-compression}{}{quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression-proof.md}
+  \uses{prop:exact-two-loop-qcd-upward-compression}
+For item 1, substituting $N_f = 3, 4, 5$ into $b_0^{\mathrm{cl}}(N_f) = 33 - 2 N_f$ and $b_1^{\mathrm{cl}}(N_f) =\allowbreak{} 153 -\allowbreak{} 19 N_f$ gives $(33 - 6, 153 - 57) = (27, 96)$, $(33 - 8, 153 - 76) = (25, 77)$, and $(33 - 10, 153 - 95) = (23, 58)$. In any commutative ring $R$, $(33 -\allowbreak{} 2 N_f) -\allowbreak{} (33 -\allowbreak{} 2(N_f +\allowbreak{} 1)) =\allowbreak{} 2$ and $(153 -\allowbreak{} 19 N_f) -\allowbreak{} (153 -\allowbreak{} 19(N_f +\allowbreak{} 1)) =\allowbreak{} 19$, and for every integer $0 \le N_f \le 8$ one has $33 - 2 N_f \ge 17 > 0$ and $153 - 19 N_f \ge 1 > 0$.
+
+For item 2, expanding both sides in $R$ yields
+
+\[
+  27(L_c - L_{\mathrm{IR}}) + 25(L_b - L_c) + 23(L_Z - L_b)
+  = -27 L_{\mathrm{IR}} + 2 L_c + 2 L_b + 23 L_Z
+  = 23(L_Z - L_{\mathrm{IR}}) + 2(L_c - L_{\mathrm{IR}}) + 2(L_b - L_{\mathrm{IR}}),
+\]
+and subtracting $72\pi^2 \alpha_s^{(N_f - 1)}$ from both sides of the cleared matching relation $72\pi^2 \alpha_s^{(N_f)} =\allowbreak{} 72\pi^2 \alpha_s^{(N_f - 1)} +\allowbreak{} 11(\alpha_s^{(N_f - 1)})^3$ gives $72\pi^2(\alpha_s^{(N_f)} -\allowbreak{} \alpha_s^{(N_f - 1)}) =\allowbreak{} 11(\alpha_s^{(N_f - 1)})^3$.
+
+For item 3, over a strictly ordered commutative ring $R$ with $\Delta L > 0$ and $\delta u > 0$, positivity of the product $\delta u \cdot \Delta L > 0$ gives $\delta u \cdot u_1 <\allowbreak{} \delta u \cdot (u_1 +\allowbreak{} \Delta L) =\allowbreak{} \delta u \cdot u_2$. When $u_1 > 0$, it follows that $2 u_1 + \Delta L > 0$, so $u_2^2 -\allowbreak{} u_1^2 =\allowbreak{} \Delta L(2 u_1 +\allowbreak{} \Delta L) >\allowbreak{} 0$ and therefore $\delta u \cdot u_1^2 <\allowbreak{} \delta u \cdot u_2^2$. Over $\mathbb{R}$ with $r > 0$ and $u > 0$, the quantity $1 + u/r > 0$ is strictly positive, so differentiating $\Phi_{N_f}(u) = u - r \ln(1 + u/r)$ by the chain rule gives
+
+\[
+  \Phi_{N_f}'(u)
+  = 1 - r \cdot \frac{1}{1 + u/r} \cdot \frac{1}{r}
+  = 1 - \frac{r}{r + u}
+  = \frac{u}{u + r}.
+\]
+
+Substituting $u = 1/\alpha_s$ gives $d\Phi_{N_f}(1/\alpha_s) =\allowbreak{} \frac{1/\alpha_{s}}{1/\alpha_{s} + r}\left(-\frac{d\alpha_{s}}{\alpha_{s}^{2}}\right) =\allowbreak{} -\frac{d\alpha_{s}}{\alpha_{s}^{2}(1 + r\alpha_{s})} =\allowbreak{} \beta_0(N_f)\,d(\ln\mu^2) =\allowbreak{} 2\beta_0(N_f)\,d(\ln\mu)$. Rearranging $u - r\ln(1 + u/r) = C$ as $-(1 +\allowbreak{} u/r)e^{-(1 + u/r)} =\allowbreak{} -e^{-1 - C/r}$ with $-(1 + u/r) < -1$ selects the $-1$ real branch $W_{-1}$, giving $u =\allowbreak{} -r\bigl(1 +\allowbreak{} W_{-1}(-e^{-1 - C/r})\bigr)$.
+
+For item 4, using $q q^{-1} = 1$ in $R$, one has $q^{-1}(q -\allowbreak{} q^{-1}) =\allowbreak{} q q^{-1} -\allowbreak{} q^{-2} =\allowbreak{} 1 -\allowbreak{} q^{-2}$, and adding $[3]_q = q^2 + 1 + q^{-2}$ cancels $q^{-2}$ identically to give $[3]_q + (1 - q^{-2}) = q^2 + 2$, whence $[3]_q m_p +\allowbreak{} (1 -\allowbreak{} q^{-2}) m_p =\allowbreak{} (q^2 +\allowbreak{} 2) m_p$.
+\end{proof}
+
 \section{Archimedean truncation and colour--orbital gates}
 \label{sec:sm-truncation}
 \sectionannot{sec:sm-truncation}
@@ -84993,7 +85212,7 @@ Parameter & Framework status & Anchor \\
 \midrule
 $\alpha_{\mathrm{EM}}$ & partial — conditional fixed-point structure; per-loop measure open & \hyperref[prop:em-coupling-fixed-point]{EM-coupling fixed point}, \hyperref[prop:alpha-em-habiro-bar-involution]{Habiro bar-involution} \\
 $\sin^2\theta_W$ & conjectural & \hyperref[conj:weinberg-angle-categorical]{Weinberg angle, categorical} \\
-$\alpha_s$ & open & strong-sector anchors are conjectural identifications \\
+$\alpha_s$ & conditional — upward two-loop flow from $m_p/[3]_{q_0}$; continuum scheme bridge conditional & \hyperref[prop:exact-two-loop-qcd-upward-compression]{two-loop upward compression} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -85027,7 +85246,7 @@ A second ground bears on the same figure, and it is the stronger of the two beca
 
 The tractable lever is elsewhere. The Milnor triple linking number $\bar\mu_{123}$ supplies the writhe-independent second crossing invariant and separates the two $\mathrm{U}(1)$'s; what it does not yet supply is their relative coupling normalisation, which inherits the open flavour $\mathrm{SU}(3)$ sector.
 
-The strong coupling is open. The torus-knot anchors assigned to the strong sector are themselves conjectural identifications, and no construction extracts a coupling constant from them; there is no candidate formula for $\alpha_s$ at any scale, and no analogue of the fixed-point equation exists for the colour sector — unsurprisingly, since the $\mathrm{SU}(3)$ action itself is open.
+The strong coupling is evaluated conditionally by inverting the renormalization-group flow from the infrared three-colour baryon cell $\mu_{\mathrm{cell}}(q_0) =\allowbreak{} m_p/[3]_{q_0}$ upward across $N_f = 3 \to 4 \to 5$ (\hyperref[prop:exact-two-loop-qcd-upward-compression]{two-loop upward compression}); asymptotic freedom attenuates infrared scale sensitivity by nearly an order of magnitude at $M_Z(q_0)$, while the continuum modified minimal-subtraction bridge from the baryon cell remains a conditional premise.
 
 \begin{theorem}[{Pre-fibre two-stage projective Weinberg threshold matching, Left--Right braided parity coupling-triangle shift, and fixed-$\mathcal{F}t$ neutron-lifetime axial discriminator}]
   \label{thm:two-stage-weinberg-chiral-threshold-rg}
@@ -85126,6 +85345,23 @@ since $-15180 + 73260 - 71940 = -13860$, $690 - 3330 = -2640$, $1035 - 1665 = -6
 
 At $q_0 \approx 1.109978583$, Mohapatra--Senjanovi'c seesaw Left--Right running across pre-existing $(M_R^{(k=14)}(q_0) \approx\allowbreak{} 69360000000\;\text{GeV}\;\mathrm{GeV},\; \Lambda_{\mathrm{EWB}}(q_0) \approx\allowbreak{} 2144000000000000\;\text{GeV}\;\mathrm{GeV})$ gives one-loop $\sin^2\theta_W(M_Z)_{\overline{\mathrm{MS}}} \approx\allowbreak{} 0.231142$ ($-0.0336\%$) and two-loop leading-log $\alpha_s(M_Z) \approx 0.11617$ ($-1.55\%$) against PDG 2024 \cite{pdg2024}; because multiple pre-existing derived $(M_R, M_U)$ scale pairs and Left--Right scalar representations remain open (\texttt{selected = none}), this threshold identification is recorded as a zero-instance conditional hypothesis.
 \end{conjecture}
+
+\phantomsection\label{prose:sm-params-strong-coupling}
+Inverting the renormalization-group direction from the infrared colour-singlet hadron boundary upward across the charm and bottom flavour thresholds turns asymptotic freedom into an uncertainty-attenuating funnel (\hyperref[prop:exact-two-loop-qcd-upward-compression]{two-loop upward compression}). Partitioning the baryon mass $m_p$ across the balanced three-colour quantum dimension $[3]_{q_0} =\allowbreak{} q_0^2 +\allowbreak{} 1 +\allowbreak{} q_0^{-2} =\allowbreak{} 3.043706$ defines two zero-fit infrared candidates recorded side by side without selection: the undressed colour-junction cell $\mu_{\mathrm{cell}}(q_0) =\allowbreak{} m_p / [3]_{q_0} =\allowbreak{} 308.266\;\mathrm{MeV}$ and the boundary-reflection dressed three-flavour scale
+
+\[
+  \Lambda_{\overline{\mathrm{MS}}}^{(3)}(q_0)
+  \;=\;
+  \frac{m_p}{[3]_{q_0}}\!\left(1 + \frac{1 - q_0^{-2}}{[3]_{q_0}}\right)
+  \;=\;
+  \frac{(q_0^2 + 2)\,m_p}{[3]_{q_0}^2}
+  \;=\;
+  327.342\;\mathrm{MeV}.
+\]
+
+Integrating the exact non-truncated two-loop potential $\Phi_{N_f}(u_2) -\allowbreak{} \Phi_{N_f}(u_1) =\allowbreak{} 2\beta_0(N_f)\ln(\mu_2/\mu_1)$ \cite{caswell1974} analytically via the $-1$ branch of the Lambert $W$ function together with modified minimal-subtraction threshold decoupling \cite{chetyrkin-kniehl-steinhauser1997} across $N_f = 3 \to 4 \to 5$ compresses the $+6.19\%$ infrared difference between the two anchors by $6.99\times$ in the five-flavour slope ($4.83\times$ across the full three-threshold chord).
+
+\emph{Empirical comparison.} Against the three-flavour lattice average $332 \pm 17\;\mathrm{MeV}$, the reflection-dressed scale $\Lambda_{\overline{\mathrm{MS}}}^{(3)}(q_0) =\allowbreak{} 327.342\;\mathrm{MeV}$ lies at $-0.27\sigma$ and the bare cell $308.266\;\mathrm{MeV}$ at $-1.40\sigma$. At the derived electroweak boson mass $M_Z(q_0)$, the reflection-dressed anchor yields $\alpha_s(M_Z(q_0)) = 0.11730$ at two loops ($-0.78\sigma$ against the world average $0.1180 \pm 0.0009$) and $0.11859$ at four loops ($+0.66\sigma$, midpoint $0.11795$), with $\alpha_s^{(4)}(m_\tau(q_0)) =\allowbreak{} 0.3075$ at two loops and $0.3250$ at four loops (world average $0.325 \pm 0.015$); the bare cell yields $\alpha_s(M_Z(q_0)) = 0.11582$ at two loops and $0.11719$ at four loops. What remains conditional is the constituent-to-continuum identification equating $\mu_{\mathrm{cell}}(q_0)$ and its $(1 - q_0^{-2})/[3]_{q_0}$ boundary-reflection factor with the continuum three-flavour modified minimal-subtraction scale.
 
 \phantomsection\label{prose:sm-params-higgs}
 \begin{adjustbox}{max width=\linewidth}
@@ -93706,6 +93942,12 @@ George~E. Andrews.
 \newblock Number~2 in Encyclopedia of Mathematics and its Applications.
   Addison-Wesley, 1976.
 
+\bibitem{ariki1996}
+Susumu Ariki.
+\newblock {On the decomposition numbers of the Hecke algebra of $G(m, 1, n)$}.
+\newblock {\em Journal of the Mathematical Society of Japan}, 48(4):789--808,
+  1996.
+
 \bibitem{arndt1999}
 Markus Arndt, Olaf Nairz, Julian Vos-Andreae, Claudia Keller, Gerbrand van~der
   Zouw, and Anton Zeilinger.
@@ -93774,6 +94016,11 @@ Julian~B. Barbour and Bruno Bertotti.
 \newblock {Mach's principle and the structure of dynamical theories}.
 \newblock {\em Proceedings of the Royal Society of London. Series A,
   Mathematical and Physical Sciences}, 382(1783):295--306, 1982.
+
+\bibitem{bardeen-cooper-schrieffer1957}
+J.~Bardeen, L.~N. Cooper, and J.~R. Schrieffer.
+\newblock {Theory of Superconductivity}.
+\newblock {\em Physical Review}, 108(5):1175--1204, 1957.
 
 \bibitem{barrett1993}
 John~W. Barrett and Bruce~W. Westbury.
@@ -93847,6 +94094,12 @@ Daniel Bennequin.
 C.~H. Bennett.
 \newblock {Logical Reversibility of Computation}.
 \newblock {\em IBM Journal of Research and Development}, 17(6):525--532, 1973.
+
+\bibitem{bent1961}
+Henry~A. Bent.
+\newblock {An Appraisal of Valence-bond Structures and Hybridization in
+  Compounds of the First-row elements.}
+\newblock {\em Chemical Reviews}, 61(3):275--311, 1961.
 
 \bibitem{berarducci-mantova2018}
 Alessandro Berarducci and Vincenzo Mantova.
@@ -94182,6 +94435,12 @@ Robert Cardona, Eva Miranda, Daniel Peralta-Salas, and Francisco Presas.
 \newblock {\em Proceedings of the National Academy of Sciences},
   118(19):e2026818118, 2021.
 
+\bibitem{caswell1974}
+William~E. Caswell.
+\newblock {Asymptotic Behavior of Non-Abelian Gauge Theories to Two-Loop
+  Order}.
+\newblock {\em Physical Review Letters}, 33(4):244--246, 1974.
+
 \bibitem{chae2013adss}
 Dongho Chae.
 \newblock {Remarks on the asymptotically discretely self-similar solutions of
@@ -94237,6 +94496,12 @@ David Chester, Xerxes~D. Arsiwalla, and Louis~H. Kauffman.
 \newblock {Preons, braid topology, and representations of fundamental
   particles}.
 \newblock 2025.
+
+\bibitem{chetyrkin-kniehl-steinhauser1997}
+K.~G. Chetyrkin, B.~A. Kniehl, and M.~Steinhauser.
+\newblock {Strong Coupling Constant with Flavor Thresholds at Four Loops in the
+  Modified Minimal-Subtraction Scheme}.
+\newblock {\em Physical Review Letters}, 79(12):2184--2187, 1997.
 
 \bibitem{chirvasitu-walton-wang2019}
 Alexandru Chirvasitu, Chelsea Walton, and Xingting Wang.
@@ -95594,6 +95859,12 @@ Helge Kragh.
 Peter~B. Kronheimer and Tomasz~S. Mrowka.
 \newblock {Witten's conjecture and Property P}.
 \newblock {\em Geometry \& Topology}, 8:295--310, 2004.
+
+\bibitem{kutzelnigg1984}
+Werner Kutzelnigg.
+\newblock {Chemical Bonding in Higher Main Group Elements}.
+\newblock {\em Angewandte Chemie International Edition in English},
+  23(4):272--295, 1984.
 
 \bibitem{lack2004}
 Stephen Lack.
