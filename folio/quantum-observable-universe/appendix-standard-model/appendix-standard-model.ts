@@ -104,6 +104,8 @@ export default chapter({
       label: "sec:sm-open-problems",
       blocks: [
         "sm-results-index",
+        "post-landing-sm-class-discharges",
+        "post-landing-sm-class-discharges-proof",
         "sm-gating-objects",
         "sm-open-problems",
       ],

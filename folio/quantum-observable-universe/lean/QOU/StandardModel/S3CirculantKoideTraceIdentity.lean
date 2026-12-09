@@ -866,6 +866,8 @@ end OrderedHeckeAndTemperleyLiebObstructions
 
 section Rule13aHypothesisCarrier
 
+variable {F : Type*} [Field F]
+
 /-- **Rule-13a Zero-Instance Hypothesis Class:** encapsulates an open finite-$q$ mechanism mapping
 substrate parameter $q \in F$ to a Hermitian circulant square-root mass operator $S_{\mathrm{Herm}}(a, b)$
 over `QuadI F` with singlet–doublet equipartition $2|b|^2 = a^2$ and spectral moments matching its
@@ -887,12 +889,50 @@ class KoideCirculantEquipartitionHypothesis (F : Type*) [Field F] where
     (rootSpectrum q 0) ^ 2 + (rootSpectrum q 1) ^ 2 + (rootSpectrum q 2) ^ 2 =
       3 * ((singletAmp q) ^ 2 + 2 * QuadI.normSq (hoppingAmp q))
 
+/-- **Constructive Discharge of `KoideCirculantEquipartitionHypothesis` (`def`, never `instance`):**
+Over any characteristic-zero field `F`, any `q`-indexed root-mass triple `u : F → Fin 3 → F`
+satisfying the open-strand Koide identity `3(u₀² + u₁² + u₂²) = 2(u₀ + u₁ + u₂)²` (discharged by
+`OpenStrandTraceUniqueness` + `KoideFibreGenerationWeight`) realizes
+`KoideCirculantEquipartitionHypothesis F` with rational Gaussian hopping amplitude
+`⟨a / 2, a / 2⟩ ∈ QuadI F` (`2((a/2)² + (a/2)²) = a²`, needing zero square roots). -/
+def koideCirculantEquipartition_of_koideIdentity [CharZero F]
+    (u : F → Fin 3 → F)
+    (hkoide : ∀ q : F,
+      3 * ((u q 0) ^ 2 + (u q 1) ^ 2 + (u q 2) ^ 2) =
+        2 * (u q 0 + u q 1 + u q 2) ^ 2) :
+    KoideCirculantEquipartitionHypothesis F where
+  singletAmp q := 2 * ((u q 0 + u q 1 + u q 2) / 6)
+  hoppingAmp q := ⟨(u q 0 + u q 1 + u q 2) / 6, (u q 0 + u q 1 + u q 2) / 6⟩
+  rootSpectrum := u
+  equipartition q := by
+    unfold QuadI.normSq
+    ring
+  trace_moment q := by
+    have h6 : (6 : F) ≠ 0 := by norm_num
+    calc
+      u q 0 + u q 1 + u q 2
+        = 6 * ((u q 0 + u q 1 + u q 2) / 6) := (mul_div_cancel₀ _ h6).symm
+      _ = 3 * (2 * ((u q 0 + u q 1 + u q 2) / 6)) := by ring
+  sq_trace_moment q := by
+    unfold QuadI.normSq
+    dsimp only
+    have h3 : (3 : F) ≠ 0 := by norm_num
+    have h6 : (6 : F) ≠ 0 := by norm_num
+    apply mul_left_cancel₀ h3
+    calc
+      3 * ((u q 0) ^ 2 + (u q 1) ^ 2 + (u q 2) ^ 2)
+        = 2 * (u q 0 + u q 1 + u q 2) ^ 2 := hkoide q
+      _ = 2 * (6 * ((u q 0 + u q 1 + u q 2) / 6)) ^ 2 := by rw [mul_div_cancel₀ _ h6]
+      _ = 3 * (3 * ((2 * ((u q 0 + u q 1 + u q 2) / 6)) ^ 2 +
+            2 * (((u q 0 + u q 1 + u q 2) / 6) ^ 2 +
+              ((u q 0 + u q 1 + u q 2) / 6) ^ 2))) := by ring
+
 /-- **Non-Vacuous Consequence of `KoideCirculantEquipartitionHypothesis`:** combining the
 Hermitian circulant trace and square-trace moments with $2|b(q)|^2 = a(q)^2$ forces the third
 root-mass eigenvalue $x(q)$ to satisfy the exact monic Koide quadratic resolvent equation
 $x^2 - 4(u + v)x + (u^2 + v^2 - 4uv) = 0$ and completed-square identity
 $(x - 2(u + v))^2 = 3(u^2 + 4uv + v^2)$ over any `[Field F]`. -/
-theorem koide_hypothesis_implies_tau_resolvent {F : Type*} [Field F]
+theorem koide_hypothesis_implies_tau_resolvent
     [H : KoideCirculantEquipartitionHypothesis F] (q : F) :
     let u := H.rootSpectrum q 0
     let v := H.rootSpectrum q 1
