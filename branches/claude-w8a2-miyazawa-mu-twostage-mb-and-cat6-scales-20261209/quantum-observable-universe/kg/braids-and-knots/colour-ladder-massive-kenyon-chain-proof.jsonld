@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-colour-ladder-massive-kenyon-chain",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:colour-ladder-massive-kenyon-chain",
+  "kind": "proof",
+  "title": "Proof that the colour ladder is a massive Kenyon chain",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
+    "papers/quantum-observable-universe/blocks/rem-colour-tower-ladder"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MTower.MassiveKenyonChain.casoratian",
+  "text": "colour-ladder-massive-kenyon-chain-proof.md",
+  "provenance": "authored"
+}

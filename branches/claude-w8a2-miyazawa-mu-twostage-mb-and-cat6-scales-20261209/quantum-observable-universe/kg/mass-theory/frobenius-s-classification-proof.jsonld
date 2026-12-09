@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-frobenius-s-classification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:frobenius-s-classification",
+  "kind": "proof",
+  "title": "Proof of Frobenius S-eigenvalue classification of the 3-term mass formula",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-s-classification"
+  ],
+  "text": "frobenius-s-classification-proof.md",
+  "provenance": "authored"
+}

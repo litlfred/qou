@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yh08",
+  "dcterms:title": "Sub-canonical dps: 952 sites set precision below OUTPUT_DPS=60 after the 2026-05-31 bump",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T07:58:25Z",
+  "dcterms:modified": "2026-10-04T15:24:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yh08--sub-canonical-dps-952-sites-set-precision-below-ou.md"
+  },
+  "dcterms:description": "`qou_substrate.precision` was bumped on 2026-05-31 (PR #1595) from 50->60 output\nand 65->70 compute. Most call sites never followed.\n\nA scan of the tree finds **952** explicit `mp.dps = N` / `workdps(N)` sites below\nthe canonical `OUTPUT_DPS = 60`:\n\n    dps=50 : 610   (the old output value)\n    dps=40 : 213\n    dps=30 :  92\n    other  :  37\n\nagainst 447 sites at or above canonical, and only 145 files importing\n`COMPUTE_DPS` / `OUTPUT_DPS` at all.\n\n## Not the never-raises-dps defect\n\n`never_raises_dps_audit.py` (blocking, `precision-gates.sh:60`) is green and\ndraining — 10 runnable producers left of a 46-file / 206-construction baseline,\n36 files drained, 0 new, 0 regressed. Those sites never raise dps at all.\n\n**These sites DO raise dps** — to a value that stopped being canonical. No\nexisting ratchet covers \"raises dps, but below canonical\". The three dps\nratchets (`import-time dps`, `never-raises-dps`, `float64-padding`) and\n`module_const_precision_audit.py` all pass while these 952 stand.\n\n## Why this is filed, not fixed\n\nRaising precision changes every value the affected producers emit, so it needs a\nwitness-regeneration plan, and whether a given 50 is deliberate is an owner call.\nBulk-editing 952 sites blind would be the \"widen a baseline to make a red run\ngreen\" move that `precision-gates.sh` explicitly warns against.\n\n## Suggested shape\n\nA ratchet in the same style as the others — count sites below `OUTPUT_DPS`,\nbaseline at today's 952, drain never grow — so the number is visible and cannot\nregress while the decision is pending.\n\nFound while fixing a hardcoded `60` in `tower_term_li2q` (bean qou-2tuv), which\nwas itself the wrong constant: 60 is the *serialization* precision; compute\nwants `COMPUTE_DPS` = 70.\n\n## 2026-09-08: duplicate qou-zo4i scrapped 2026-09-08 (byte-identical body, created 5 s after this one; audit docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 6 / §7.3 C7).\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-fl9i` (work-plan reorganisation 2026-10-04). Evidence: same sub-canonical mp.dps sweep (838 vs 952 sites; yh08 is the zo4i twin that survived C7)\nContent is untouched; only this work item is closed."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3bu9",
+  "dcterms:title": "Foreground: convention-D re-derivation of H3 gram matrix",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T10:16:07Z",
+  "dcterms:modified": "2026-08-29T10:47:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3bu9--foreground-convention-d-re-derivation-of-h3-gram-m.md"
+  },
+  "dcterms:description": "STALE: convention-D re-derivation of H3 gram is ALREADY DONE on main (sorry-free): markovWeightD/_root, gramEntryD/gramMatrixD, gramMatrixD_isSymm, gramMatrixD_mulVec_radical (Gram annihilates q-antisymmetriser => det≡0 under D, rank 5). Both gram-det options closed. Pivoting foreground to convention-D Lean hygiene."
+}

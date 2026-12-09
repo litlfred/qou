@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:helicity-conservation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-helicity-conservation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:helicity-conservation",
+  "kind": "conjecture",
+  "title": "Categorical helicity conservation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-braid-fluid",
+    "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum",
+    "papers/quantum-observable-universe/blocks/prop-closure-unseen-subword",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+  ],
+  "cites": [
+    "references/moffatt-ricca-helicity",
+    "references/komendarczyk2008",
+    "references/moffatt1969",
+    "references/alexander1923",
+    "references/markov1936",
+    "references/birman1974"
+  ],
+  "tags": [
+    "helicity",
+    "topological-invariant",
+    "conservation",
+    "fluid-dynamics",
+    "knot"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.helicity_conservation",
+  "text": "helicity-conservation.md",
+  "leanSource": "helicity-conservation.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-helicity-conservation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:helicity-conservation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-helicity-conservation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:helicity-conservation">en/quantum-observable-universe/#conj:helicity-conservation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture IV.1.27</span> <strong>Categorical helicity conservation.</strong> Let <code class="language-math math-inline">(\mathbf{C}, \varTheta, G, \mathcal{S})</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">QOU</a> governed by <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> fluid velocity <code class="language-math math-inline">v = \nabla_A S</code> and vorticity <code class="language-math math-inline">\omega = \mathrm{curl}_Av = \nabla_A \times v</code>. Define the <strong>categorical helicity</strong> of a vortex configuration <code class="language-math math-inline">\{\varrho_1, \ldots, \varrho_n\}</code> as</p>
+<pre><code class="language-math math-display">  \mathcal{H}_q
+  = 
+  \sum_{i} \oint_{\varrho_i}
+  v \cdot \omega\,ds
+  + 
+  2\sum_{i &#x3C; j}
+  \mathrm{lk}_q(\varrho_i, \varrho_j)
+  \Gamma_i^{(q)}\Gamma_j^{(q)},</code></pre>
+<p>where <code class="language-math math-inline">\mathrm{lk}_q(\varrho_i, \varrho_j)</code> specifies the <code class="language-math math-inline">q</code>-deformed linking number and <code class="language-math math-inline">\Gamma_i^{(q)} = [j_i]_q[j_i + 1]_q</code> indicates the quantised circulation of filament <code class="language-math math-inline">\varrho_i</code> at intensity level <code class="language-math math-inline">j_i</code>.</p>
+<p>Then:</p>
+<ol>
+<li>
+<p><strong>Conservation.</strong> The <a href="../../../../../en/quantum-observable-universe/#rem:madelung-fluid">quantum Euler equation</a> strictly conserves <code class="language-math math-inline">\mathcal{H}_q</code>: <code class="language-math math-inline">d\mathcal{H}_q/dt = 0</code>.</p>
+</li>
+<li>
+<p><strong>Decomposition.</strong> The categorical helicity resolves into three distinct topological invariants:</p>
+<pre><code class="language-math math-display">  \mathcal{H}_q
+  = 
+  \underbrace{\sum_i \mathrm{Wr}_q(\varrho_i)
+    (\Gamma_i^{(q)})^2}_{\text{writhe}}
+  + 
+  \underbrace{\sum_i \mathrm{Tw}_q(\varrho_i)
+    (\Gamma_i^{(q)})^2}_{\text{twist}}
+  + 
+  \underbrace{2\sum_{i&#x3C;j}
+    \mathrm{lk}_q(\varrho_i,\varrho_j)
+    \Gamma_i^{(q)}\Gamma_j^{(q)}}_{\text{linking}},</code></pre>
+<p>where <code class="language-math math-inline">\mathrm{Wr}_q</code> and <code class="language-math math-inline">\mathrm{Tw}_q</code> denote the <code class="language-math math-inline">q</code>-deformed writhe and twist obeying the Călugăreanu--White--Fuller relation <code class="language-math math-inline">\mathrm{Wr}_q + \mathrm{Tw}_q = \mathrm{Lk}_q</code>.</p>
+</li>
+<li>
+<p><strong>Jones polynomial refinement.</strong> Classical helicity does not separate knot types. For a single thin tube of flux <code class="language-math math-inline">\Gamma</code> it equals <code class="language-math math-inline">\Gamma^2(\mathrm{Wr} + \mathrm{Tw}) = \Gamma^2\,\mathrm{Lk}</code>, the flux squared times the framing number <span class="cite" data-keys="moffatt-ricca-helicity">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/moffatt-ricca-helicity/">Moffatt and Ricca</a>]</span>. The value therefore depends on the framing of the tube, not on its knot type: it vanishes exactly for a zero-framed tube, and the unknot and the trefoil both admit zero-framed and non-zero-framed tubes. The Jones polynomial <code class="language-math math-inline">J_L(q) = \mathrm{tr}_M(\rho(\beta_L))</code>, computed via the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Markov trace</a> on the Iwahori--Hecke algebra, acts as a <strong>finer invariant</strong>. In the brane fluid, it evaluates to:</p>
+<pre><code class="language-math math-display">  J_L(q) =  \exp\!\Bigl(
+    \sum_{n=1}^{\infty}
+    \frac{1}{n}
+    \mathrm{tr}\bigl((\check{R})^n\bigr)
+    \cdot (q - q^{-1})^n
+  \Bigr),</code></pre>
+<p>capturing the full topological structure of the vortex tangle missed by <code class="language-math math-inline">\mathcal{H}_q</code>.</p>
+<p><em>Where the closure enters, and what is conserved.</em> <code class="language-math math-inline">J_L</code> is a value of the tangle's braid word
+<code class="language-math math-inline">\beta</code> only after the strands are closed: a cup below and a cap above each strand, the return
+arcs adding no crossing (<a href="../../../../../en/quantum-observable-universe/#prop:closure-unseen-subword">closure</a>). Closure is a trace, so it
+factors through the annular class of <code class="language-math math-inline">\beta</code> in
+<code class="language-math math-inline">\mathrm{HH}_0 = H_n(q)/[H_n(q), H_n(q)]</code>, which keeps every sector character <code class="language-math math-inline">\chi_\lambda</code>; the
+Markov trace then averages the sectors. Three statements follow directly from the stated input.</p>
+<ul>
+<li><em>Isotopy.</em> A smooth ideal flow carries vortex lines with it <span class="cite" data-keys="moffatt1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/moffatt1969/">Moffatt 1969</a>]</span>, so the closed
+vortex link at time <code class="language-math math-inline">t</code> is isotopic to the link at time <code class="language-math math-inline">0</code>. By <a href="../../../../../en/quantum-observable-universe/#prop:alexander-theorem">Alexander's theorem</a> and
+<a href="../../../../../en/quantum-observable-universe/#prop:markov-theorem">Markov's theorem</a> the two braid words are joined by
+conjugations, stabilisations <code class="language-math math-inline">x \mapsto x\,\sigma_n^{\pm 1}</code> and their inverses. Along such a
+path the Markov trace changes only by the recorded stabilisation factors, so the normalised
+value <code class="language-math math-inline">J_L</code> is conserved.</li>
+<li><em>Fixed axis.</em> If the tangle stays a closed braid on the same strands around a fixed axis, the
+path uses conjugations only. Then the whole annular class is conserved, and with it every
+sector character, which is finer than <code class="language-math math-inline">J_L</code>. Under stabilisation the strand number changes and
+only the Markov-normalised value survives.</li>
+<li><em>Reconnection.</em> A reconnection replaces one crossing <code class="language-math math-inline">\sigma</code> by <code class="language-math math-inline">\sigma^{-1}</code> and breaks
+isotopy. By the skein relation <code class="language-math math-inline">\sigma - \sigma^{-1} = q - q^{-1}</code>, every closure invariant
+jumps by exactly <code class="language-math math-inline">q - q^{-1}</code> times its value on the word with that crossing smoothed.</li>
+</ul>
+<p>The two inputs to the isotopy statement are frozen-in vortex lines, which are cited, and
+<a href="../../../../../en/quantum-observable-universe/#prop:markov-theorem">Markov's theorem</a>. The classical counterpart of closing the strands is the asymptotic linking
+number, where long orbit segments are closed by short paths whose contribution vanishes in the
+limit <span class="cite" data-keys="komendarczyk2008">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/komendarczyk2008/">Komendarczyk 2009</a>]</span>.</p>
+</li>
+<li>
+<p><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">Classical limit</a>.</strong> As <code class="language-math math-inline">q \to 1</code>, the representations collapse (<code class="language-math math-inline">[j]_q[j+1]_q \to j(j+1)</code>), linking reduces to Gauss linking (<code class="language-math math-inline">\mathrm{lk}_q \to \mathrm{lk}</code>), and <code class="language-math math-inline">\mathcal{H}_q</code> simplifies to classical Moffatt helicity <code class="language-math math-inline">H = \int v \cdot \omega\,dV</code>.</p>
+</li>
+</ol>
+<p><strong>Archimedean specialisation.</strong> What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q_0</code>. Any generic categorical / <code class="language-math math-inline">q</code>-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:helicity-conservation</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Categorical helicity conservation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-braid-fluid</li><li>papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum</li><li>papers/quantum-observable-universe/blocks/prop-closure-unseen-subword</li><li>papers/quantum-observable-universe/blocks/prop-alexander-theorem</li><li>papers/quantum-observable-universe/blocks/prop-markov-theorem</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/moffatt-ricca-helicity</li><li>references/komendarczyk2008</li><li>references/moffatt1969</li><li>references/alexander1923</li><li>references/markov1936</li><li>references/birman1974</li></ul></dd>
+<dt>tags</dt><dd><ul><li>helicity</li><li>topological-invariant</li><li>conservation</li><li>fluid-dynamics</li><li>knot</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.helicity_conservation</dd>
+<dt>text</dt><dd>helicity-conservation.md</dd>
+<dt>leanSource</dt><dd>helicity-conservation.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

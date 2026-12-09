@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dz1h",
+  "dcterms:title": "1D-B: Bethe strings vs the qou-brng extensive term / b3<0 Ursell wall",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-14T16:44:06Z",
+  "dcterms:modified": "2026-09-14T17:30:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ifto/",
+    "dcterms:identifier": "qou-ifto",
+    "dcterms:title": "Session: 1D mechanics sector — name it, test Bethe strings, open the 2D/3D rungs"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dz1h--1d-b-bethe-strings-vs-the-qou-brng-extensive-term.md"
+  },
+  "dcterms:description": ""
+}

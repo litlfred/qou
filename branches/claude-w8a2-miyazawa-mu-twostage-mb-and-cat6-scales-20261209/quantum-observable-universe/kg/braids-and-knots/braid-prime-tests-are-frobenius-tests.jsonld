@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braid-prime-tests-are-frobenius-tests",
+  "kind": "proposition",
+  "title": "Braid prime tests are Frobenius tests, with explicit pseudoprimes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-stern-brocot-lawvere-cuts"
+  ],
+  "tags": [
+    "primality",
+    "frobenius-test",
+    "two-bridge-link",
+    "stern-brocot",
+    "negative-result"
+  ],
+  "leanRef": "qou:QOU.Arithmetic.BraidPrimeTests.frob_8321",
+  "text": "braid-prime-tests-are-frobenius-tests.md",
+  "provenance": "authored"
+}

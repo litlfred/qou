@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:bring-a4-seesaw-pmns-weinberg-lock</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:bring-a4-seesaw-pmns-weinberg-lock",
+  "kind": "theorem",
+  "title": "Pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free Bring-$A_4$ tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-a4-seesaw-pmns-weinberg-lock"
+  ],
+  "cites": [
+    "references/minkowski1977",
+    "references/harrison2002",
+    "references/altarelli-feruglio2006"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "neutrino",
+    "seesaw",
+    "pmns-mixing",
+    "tribimaximal",
+    "bring-curve"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BringA4SeesawPMNS.bring_a4_seesaw_pmns_package",
+  "text": "bring-a4-seesaw-pmns-weinberg-lock.md",
+  "leanSource": "bring-a4-seesaw-pmns-weinberg-lock.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:bring-a4-seesaw-pmns-weinberg-lock</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:bring-a4-seesaw-pmns-weinberg-lock">en/quantum-observable-universe/#thm:bring-a4-seesaw-pmns-weinberg-lock</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Pre-fibre <code class="language-math math-inline">\Lambda^0 K^5</code> Type-I seesaw splitting, radical-free Bring-<code class="language-math math-inline">A_4</code> tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring in a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>) with <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>, <a href="../../../../../en/quantum-observable-universe/#def:gauge-action-groupoid">categorical gauge action groupoid</a>, and <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">sixteen-state exterior generation module</a> (<a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">the lepton-word gauge ledger</a>):</p>
+<ol>
+<li><em>Zero-strand <code class="language-math math-inline">\Lambda^0 K^5</code> Majorana permission and cleared Type-I seesaw splitting.</em> The even exterior generation module decomposes as <code class="language-math math-inline">\dim(\Lambda^0 K^5 \oplus \Lambda^2 K^5 \oplus \Lambda^4 K^5) = \binom{5}{0} + \binom{5}{2} + \binom{5}{4} = 1 + 10 + 5 = 16</code>, where the zero-strand singlet <code class="language-math math-inline">\nu_R = \Lambda^0 K^5</code> carries zero Standard Model hypercharge and weak isospin (<code class="language-math math-inline">0 + 0 = 0</code>) and <code class="language-math math-inline">(B - L)(\nu_R) = -1</code>, so <code class="language-math math-inline">\nu_R \nu_R</code> is neutralized identically by a <code class="language-math math-inline">B - L = +2</code> breaking condensate (<code class="language-math math-inline">-1 + (-1) + 2 = 0</code>). Whenever <code class="language-math math-inline">M_R, m_{D,1}, m_{D,3}, m_{\nu_1}, m_{\nu_3} \in R</code> satisfy the cleared Type-I seesaw relations <code class="language-math math-inline">M_R\,m_{\nu_1} = m_{D,1}^2</code> and <code class="language-math math-inline">M_R\,m_{\nu_3} = m_{D,3}^2</code> <span class="cite" data-keys="minkowski1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minkowski1977/">Minkowski 1977</a>]</span>,</li>
+</ol>
+<pre><code class="language-math math-display">M_R^2\bigl(m_{\nu_3}^2 - m_{\nu_1}^2\bigr) = m_{D,3}^4 - m_{D,1}^4.</code></pre>
+<ol start="2">
+<li><em>Radical-free <code class="language-math math-inline">6\times</code>-cleared Bring-<code class="language-math math-inline">A_4</code> tribimaximal projectors and magic Majorana diagonalization.</em> Define over <code class="language-math math-inline">R</code> the three <code class="language-math math-inline">6\times</code>-cleared rank-one projectors <span class="cite" data-keys="harrison2002 altarelli-feruglio2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/harrison2002/">Harrison et al. 2002</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/altarelli-feruglio2006/">Altarelli and Feruglio 2006</a>]</span></li>
+</ol>
+<pre><code class="language-math math-display">P_{1,6} := \begin{pmatrix} 4 &#x26; -2 &#x26; -2 \\ -2 &#x26; 1 &#x26; 1 \\ -2 &#x26; 1 &#x26; 1 \end{pmatrix}, \qquad P_{2,6} := \begin{pmatrix} 2 &#x26; 2 &#x26; 2 \\ 2 &#x26; 2 &#x26; 2 \\ 2 &#x26; 2 &#x26; 2 \end{pmatrix}, \qquad P_{3,6} := \begin{pmatrix} 0 &#x26; 0 &#x26; 0 \\ 0 &#x26; 3 &#x26; -3 \\ 0 &#x26; -3 &#x26; 3 \end{pmatrix}.</code></pre>
+<p>Then <code class="language-math math-inline">P_{1,6} + P_{2,6} + P_{3,6} = 6 I_3</code>, <code class="language-math math-inline">P_{3,6}^2 = 6 P_{3,6}</code>, <code class="language-math math-inline">P_{2,6} P_{3,6} = 0</code>, and every <code class="language-math math-inline">A_4</code>-magic <code class="language-math math-inline">\mu\text{--}\tau</code>-symmetric Majorana operator <code class="language-math math-inline">M_\nu(a, b, c) := \bigl(\begin{smallmatrix} a &#x26; b &#x26; b \\ b &#x26; c &#x26; a + b - c \\ b &#x26; a + b - c &#x26; c \end{smallmatrix}\bigr)</code> (<code class="language-math math-inline">a, b, c \in R</code>) decomposes without square roots as</p>
+<pre><code class="language-math math-display">6\,M_\nu(a, b, c) = (a - b)\,P_{1,6} + (a + 2b)\,P_{2,6} + (2c - a - b)\,P_{3,6}.</code></pre>
+<ol start="3">
+<li><em>Charged-lepton skew-Cayley reactor transfer and atmospheric split.</em> In the formal Gaussian extension <code class="language-math math-inline">R[i] := R \times R</code> (<code class="language-math math-inline">i^2 = -1</code>), let <code class="language-math math-inline">z = t_1 + i t_2 \in R[i]</code> with <code class="language-math math-inline">|z|^2 := t_1^2 + t_2^2</code> and <code class="language-math math-inline">D_e(z) := 1 + |z|^2</code> parameterize the cleared <code class="language-math math-inline">1\text{--}2</code> charged-lepton skew-Cayley adjoint <code class="language-math math-inline">N_e(z)^\dagger</code> acting on <code class="language-math math-inline">v_3 = (0, 1, -1)^{\mathsf{T}}</code> via <code class="language-math math-inline">(u_{e3}, u_{\mu 3}, u_{\tau 3}) := (-2 z,\; 1 - |z|^2,\; -(1 + |z|^2))</code>. Then</li>
+</ol>
+<pre><code class="language-math math-display">|u_{e3}|^2 + |u_{\mu 3}|^2 + |u_{\tau 3}|^2 = 2\,D_e(z)^2, \qquad |u_{e3}|^2 = 4|z|^2, \qquad |u_{\tau 3}|^2 - |u_{\mu 3}|^2 = |u_{e3}|^2,</code></pre>
+<p>encoding <code class="language-math math-inline">2|U_{e3}^{\mathrm{PMNS}}|^2 = \sin^2\theta_{12}^e</code> independently of the phase of <code class="language-math math-inline">z</code>.
+4. <em>Trimaximal <code class="language-math math-inline">\mathrm{TM}_2</code> solar preservation and cleared leptonic Jarlskog CP invariant.</em> Acting with <code class="language-math math-inline">N_e(z)^\dagger</code> on <code class="language-math math-inline">v_2 = (1, 1, 1)^{\mathsf{T}}</code> gives <code class="language-math math-inline">(u_{e2}, u_{\mu 2}, u_{\tau 2}) := (1 - |z|^2 - 2z,\; 1 - |z|^2 + 2\bar{z},\; 1 + |z|^2)</code>, which at orthogonal Bring period phase <code class="language-math math-inline">z = i t_2</code> (<code class="language-math math-inline">t_1 = 0</code>) satisfies <code class="language-math math-inline">|u_{e2}(0, t_2)|^2 = D_e(0, t_2)^2</code> (<code class="language-math math-inline">|U_{e2}^{\mathrm{PMNS}}|^2 = 1/3</code>, <code class="language-math math-inline">3(1 - \sin^2\theta_{13})\sin^2\theta_{12} = 1</code>) and for general <code class="language-math math-inline">z \in R[i]</code> satisfies</p>
+<pre><code class="language-math math-display">\operatorname{Im}\bigl(u_{e2}\,u_{\mu 3}\,\overline{u_{e3}}\,\overline{u_{\mu 2}}\bigr) = 2\,t_2\bigl(1 - |z|^2\bigr)\,D_e(z)^2.</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:bring-a4-seesaw-pmns-weinberg-lock</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Pre-fibre $\Lambda^0 K^5$ Type-I seesaw splitting, radical-free Bring-$A_4$ tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-gauge-action-groupoid</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-bring-a4-seesaw-pmns-weinberg-lock</dd>
+<dt>cites</dt><dd><ul><li>references/minkowski1977</li><li>references/harrison2002</li><li>references/altarelli-feruglio2006</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>neutrino</li><li>seesaw</li><li>pmns-mixing</li><li>tribimaximal</li><li>bring-curve</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.BringA4SeesawPMNS.bring_a4_seesaw_pmns_package</dd>
+<dt>text</dt><dd>bring-a4-seesaw-pmns-weinberg-lock.md</dd>
+<dt>leanSource</dt><dd>bring-a4-seesaw-pmns-weinberg-lock.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

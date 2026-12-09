@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-15sx",
+  "dcterms:title": "Wire up SU(4) dynamic occupancy E_gate for 4He M_atom_pred",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T01:39:38Z",
+  "dcterms:modified": "2026-07-20T01:39:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-15sx--wire-up-su4-dynamic-occupancy-e-gate-for-4he-m-ato.md"
+  },
+  "dcterms:description": ""
+}

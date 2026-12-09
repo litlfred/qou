@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zoev",
+  "dcterms:title": "SF8: nonlocality stress test — energy-conserving second-neighbor transfer in the DN model; does the per-amplitude structure (r_n, dissipation-scale crossing) survive? (epic qou-a3n3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T03:11:41Z",
+  "dcterms:modified": "2026-08-15T03:18:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zoev--sf8-nonlocality-stress-test-energy-conserving-seco.md"
+  },
+  "dcterms:description": ""
+}

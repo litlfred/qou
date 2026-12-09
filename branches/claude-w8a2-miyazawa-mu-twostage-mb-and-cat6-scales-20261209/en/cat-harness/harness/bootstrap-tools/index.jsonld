@@ -1,0 +1,44 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/"
+  },
+  "@id": "https://litlfred.github.io/qou/branches/claude-w8a2-miyazawa-mu-twostage-mb-and-cat6-scales-20261209/en/cat-harness/harness/bootstrap-tools/",
+  "url": "https://litlfred.github.io/qou/branches/claude-w8a2-miyazawa-mu-twostage-mb-and-cat6-scales-20261209/en/cat-harness/harness/bootstrap-tools/",
+  "@type": "WebPage",
+  "name": "Bootstrap tools on Quantum Observable Universe",
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "identifier": "bootstrap-tools",
+    "name": "Bootstrap tools",
+    "description": "The Zod source of bootstrap's schemas, the generators that write bootstrap's JSON Schemas, schema page and READMEs, and the checks bootstrap's content must pass — runnable by an agent, with zod, liquidjs, Playwright and bpmn-js as its dependencies.",
+    "version": "0.1.0",
+    "codeRepository": "https://github.com/litlfred/bootstrap-tools",
+    "isBasedOn": [
+      {
+        "@id": "https://litlfred.github.io/bootstrap/"
+      }
+    ],
+    "additionalProperty": {
+      "@type": "PropertyValue",
+      "name": "pinnedCommit",
+      "value": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b"
+    },
+    "subjectOf": {
+      "@id": "https://litlfred.github.io/folio-assistant/bootstrap-tools/bootstrap-tools.jsonld",
+      "@type": "Dataset",
+      "name": "Bootstrap tools knowledge graph",
+      "encodingFormat": "application/ld+json"
+    }
+  },
+  "isPartOf": {
+    "@id": "https://litlfred.github.io/qou/branches/claude-w8a2-miyazawa-mu-twostage-mb-and-cat6-scales-20261209/",
+    "name": "Quantum Observable Universe"
+  },
+  "significantLink": [
+    "https://litlfred.github.io/folio-assistant/bootstrap-tools/bootstrap-tools.jsonld",
+    "https://litlfred.github.io/folio-assistant/#harness-bootstrap-tools",
+    "https://github.com/litlfred/bootstrap-tools/tree/263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
+    "https://github.com/litlfred/bootstrap-tools/blob/263a19fa930f0e9a8d41e8e9020aa9a9806aab8b/README.md",
+    "https://github.com/litlfred/bootstrap-tools/blob/263a19fa930f0e9a8d41e8e9020aa9a9806aab8b/AGENTS.md"
+  ]
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:quantum-observable-universe-exists</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-quantum-observable-universe-exists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-observable-universe-exists",
+  "kind": "proof",
+  "title": "Proof of existence of quantum observable universes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-2",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-4"
+  ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/woronowicz1988",
+    "references/reshetikhin1991",
+    "references/kassel1995",
+    "references/chari1994guide"
+  ],
+  "text": "quantum-observable-universe-exists-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-quantum-observable-universe-exists/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:quantum-observable-universe-exists</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-quantum-observable-universe-exists</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:quantum-observable-universe-exists">en/quantum-observable-universe/#prf:quantum-observable-universe-exists</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of quantum observable universes.</strong> <strong>Proof.</strong> Existence is shown by the finite model of the statement, in which the axioms of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> can be checked by hand: each one reduces to a computation with weights in <code class="language-math math-inline">\mathbb{Z} \times \mathbb{Z}</code>. The quantum-group triple of the second remark is then compared with the axioms; it satisfies them on every finite piece, but not as a whole, and the comparison says where.</p>
+<h3><span class="fa-num">I.2.11</span> A finite witness</h3>
+<p>With <code class="language-math math-inline">q</code> as in the statement, take for <code class="language-math math-inline">\mathbf{C}</code> the category of finite free <code class="language-math math-inline">R</code>-modules graded by the weight lattice <code class="language-math math-inline">\mathbb{Z} \times \mathbb{Z}</code>, the grading given by a complete family of orthogonal weight idempotents with finitely many nonzero, and weight-preserving <code class="language-math math-inline">R</code>-linear maps, with the bilinear form <code class="language-math math-inline">B\bigl((a_1, a_2), (b_1, b_2)\bigr) = a_1 b_1 - a_2 b_2</code>. The braiding multiplies the flip of two homogeneous vectors of weights <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> by <code class="language-math math-inline">q^{B(a,b)}</code>, and the twist acts on weight <code class="language-math math-inline">a</code> by <code class="language-math math-inline">q^{B(a,a)}</code>; this is the standard way to braid a category graded by an abelian group with a bicharacter <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. Each axiom is then a weight computation.</p>
+<ul>
+<li><em>Fundamental object and volume constraint.</em> Let <code class="language-math math-inline">V</code> be the doublet with weights <code class="language-math math-inline">(1,0)</code> and <code class="language-math math-inline">(-1,0)</code>. Its antisymmetric square has weight <code class="language-math math-inline">(0,0)</code>, so it is the unit object, and the braiding acts on it by <code class="language-math math-inline">-q^{-1}</code>. Since <code class="language-math math-inline">q^2 \neq 1</code>, the braiding on <code class="language-math math-inline">V \otimes V</code> does not square to the identity, which is the chirality part of the axiom.</li>
+<li><em>Haar object.</em> Let <code class="language-math math-inline">A = \mathrm{End}(U) \cong M_2(R)</code>, the <code class="language-math math-inline">2 \times 2</code> matrices on a second doublet <code class="language-math math-inline">U</code> placed at weights <code class="language-math math-inline">\pm(1,1)</code>. It is free of rank <code class="language-math math-inline">4</code>, hence rigid, and its Frobenius pairing is non-degenerate. The antipode is the adjugate involution <code class="language-math math-inline">\begin{pmatrix} a &#x26; b \\ c &#x26; d \end{pmatrix} \mapsto \begin{pmatrix} d &#x26; -b \\ -c &#x26; a \end{pmatrix}</code>, which squares to the identity.</li>
+<li><em>Observability.</em> The reduced adjoint object sits in weights <code class="language-math math-inline">\pm(2,2)</code>. A morphism from the unit picks out a vector of weight <code class="language-math math-inline">(0,0)</code>, and there is none, so <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>.</li>
+</ul>
+<p>The placement of <code class="language-math math-inline">U</code> on the null directions <code class="language-math math-inline">\pm(1,1)</code>, where <code class="language-math math-inline">B</code> vanishes, is what lets the matrix algebra carry an involutive antipode compatible with the braiding, while the pairing <code class="language-math math-inline">B\bigl((1,0),(2,2)\bigr) = 2</code> keeps the adjoint object braiding non-trivially with <code class="language-math math-inline">V</code>. The four conditions this witness verifies are the ones the statement names; measurability is the subject of the first remark: if the adjoint object is realised as the adjoint bundle of a principal bundle, its Chern classes are those of the bundle, which vanish when <code class="language-math math-inline">c_1 = c_2 = 0</code> (<a href="../../../../../en/quantum-observable-universe/#lem:qou-exists-axiom-3">axiom 3</a>).</p>
+<h3><span class="fa-num">I.2.12</span> The quantum-group triple of the second remark</h3>
+<p>The second remark names <code class="language-math math-inline">\mathbf{C} = \mathbf{Rep}(U_q(\mathfrak{sl}_2))</code>, <code class="language-math math-inline">A = \mathcal{O}_q(\mathrm{SU}(2))</code> and the forgetful functor <code class="language-math math-inline">\tau</code> <span class="cite" data-keys="chari1994guide kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chari1994guide/">Chari and Pressley 1994</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>. Each axiom has a counterpart here:</p>
+<ul>
+<li><em>Haar integration.</em> By <a href="../../../../../en/quantum-observable-universe/#lem:qou-exists-axiom-1">axiom 1</a>, the Haar state is faithful and gives a self-dual pairing on every finite truncation.</li>
+<li><em>Observability.</em> By <a href="../../../../../en/quantum-observable-universe/#lem:qou-exists-axiom-2">axiom 2</a>, the adjoint representation of <code class="language-math math-inline">\mathfrak{sl}_2</code> is simple and non-trivial, so it has no invariant vectors. The lemma is about that representation; the adjoint coaction of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> on itself does have invariants, the class functions.</li>
+<li><em>Measurability.</em> By <a href="../../../../../en/quantum-observable-universe/#lem:qou-exists-axiom-3">axiom 3</a>, if the realisation of the adjoint object is the adjoint bundle of the given principal bundle, then its Chern classes are those of the bundle, which vanish by the hypothesis <code class="language-math math-inline">c_1 = c_2 = 0</code>.</li>
+<li><em>Volume constraint.</em> By <a href="../../../../../en/quantum-observable-universe/#lem:qou-exists-axiom-4">axiom 4</a>, the <code class="language-math math-inline">q</code>-determinant identifies the antisymmetric square of the standard representation with the unit. Chirality needs <code class="language-math math-inline">q^2 \neq 1</code>, which excludes <code class="language-math math-inline">q = \pm 1</code>.</li>
+</ul>
+<p>The obstruction is rigidity. <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> is the direct sum over all spins of the blocks <code class="language-math math-inline">\mathrm{End}(V_\lambda)^{\vee}</code> <span class="cite" data-keys="woronowicz1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1988/">Woronowicz 1988</a>]</span>, so it has infinite rank and admits no coevaluation. Each finite truncation is rigid and carries a non-degenerate Haar pairing, which is why the definition phrases the Haar condition on truncations; but <code class="language-math math-inline">A</code> itself is an ind-object of <code class="language-math math-inline">\mathbf{C}</code>, not a dualisable object. So the quantum-group triple satisfies the axioms truncation by truncation, as the remark says, and the existence claim rests on the finite witness above.</p>
+<h3><span class="fa-num">I.2.13</span> Non-uniqueness (background, not part of the statement)</h3>
+<p>Any triple equivalent to one of these, with Morita-equivalent category and Hopf-equivalent Haar object, is again a model. That models are unique up to such equivalence is Tannaka–Krein reconstruction <span class="cite" data-keys="woronowicz1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1988/">Woronowicz 1988</a>]</span>, which is background here and not proved. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:quantum-observable-universe-exists</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of existence of quantum observable universes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-2</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-4</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1987</li><li>references/woronowicz1988</li><li>references/reshetikhin1991</li><li>references/kassel1995</li><li>references/chari1994guide</li></ul></dd>
+<dt>text</dt><dd>quantum-observable-universe-exists-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

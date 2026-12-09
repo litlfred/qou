@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:interface-band-between-isospin-weights</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-interface-band-between-isospin-weights",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:interface-band-between-isospin-weights",
+  "kind": "proposition",
+  "title": "The admissible interface band $[z-h,\\,z]$ lies strictly between $\\mu_-$ and $\\mu_+$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-isospin-singlet-binds-more"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-interface-band-between-isospin-weights"
+  ],
+  "tags": [
+    "isospin",
+    "interface",
+    "impossibility",
+    "convention-d",
+    "deuteron",
+    "trace-convention"
+  ],
+  "leanRef": "qou:QOU.QBeta.GramSignature.band_strictly_between",
+  "text": "interface-band-between-isospin-weights.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-interface-band-between-isospin-weights/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:interface-band-between-isospin-weights</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-interface-band-between-isospin-weights</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:interface-band-between-isospin-weights">en/quantum-observable-universe/#prop:interface-band-between-isospin-weights</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The admissible interface band <code class="language-math math-inline">[z-h,\,z]</code> lies strictly between <code class="language-math math-inline">\mu_-</code> and <code class="language-math math-inline">\mu_+</code>.</strong> <em>Let <code class="language-math math-inline">\mu = z + d</code> with <code class="language-math math-inline">d \in [-h,\,0]</code> be an admissible interface scalar, so that
+<code class="language-math math-inline">\mu</code> ranges over the band <code class="language-math math-inline">[z-h,\,z]</code>. At <code class="language-math math-inline">z = q^3/(q^2+1)</code>, whenever the two reduced
+inequalities</em></p>
+<pre><code class="language-math math-display">  q - z \;&#x3C;\; (z-h)\,(q+q^{-1}),
+  \qquad
+  z\,(q+q^{-1}) \;&#x3C;\; z + q^{-1}</code></pre>
+<p><em>hold, every admissible <code class="language-math math-inline">\mu</code> satisfies</em></p>
+<pre><code class="language-math math-display">  \boxed{\;\; \mu_- \;&#x3C;\; \mu \;&#x3C;\; \mu_+ . \;\;}</code></pre>
+<h2>Two separations, both conditional and both checked</h2>
+<p>The upper separation says the triplet weight lies above the band's ceiling,
+<code class="language-math math-inline">z &#x3C; \mu_+</code>. Its reduced form <code class="language-math math-inline">z(q+q^{-1}) &#x3C; z+q^{-1}</code> is, after substituting
+<code class="language-math math-inline">z = q^{3}/(q^{2}+1)</code>, equivalent to <code class="language-math math-inline">z &#x3C; 1/(q^{2}-q+1)</code>, that is
+<code class="language-math math-inline">q^{5} - q^{4} + q^{3} - q^{2} - 1 &#x3C; 0</code>, and therefore holds for <code class="language-math math-inline">q &#x3C; 1.249852</code>.</p>
+<p>The lower separation says the singlet weight lies below the band's floor,
+<code class="language-math math-inline">\mu_- &#x3C; z-h</code>. Its reduced form is <code class="language-math math-inline">q - z &#x3C; (z-h)(q+q^{-1})</code>, which at <code class="language-math math-inline">z = q^3/(q^2+1)</code>
+holds for <code class="language-math math-inline">q &#x3C; 1.465571</code>.</p>
+<p>The aether parameter clears both, with <code class="language-math math-inline">12.6\,\%</code> of margin on the tighter of the
+two. Neither is a knife-edge, and neither can be repaired by a better choice of <code class="language-math math-inline">q</code>:
+moving <code class="language-math math-inline">q</code> upward past <code class="language-math math-inline">1.249852</code> closes the upper separation only by moving <code class="language-math math-inline">\mu_+</code>
+into the band, which is not the same as reaching it from inside.</p>
+<p>Both hypotheses are carried explicitly rather than folded into the statement, because
+they depend on the loop parameter <code class="language-math math-inline">z</code>: the band lies strictly between the two isospin
+weights <em>given</em> the reduced inequalities, which must be verified for the chosen <code class="language-math math-inline">z</code>.</p>
+<h2>Dependence on the loop parameter <code class="language-math math-inline">z</code></h2>
+<p>At <code class="language-math math-inline">z = q^3/(q^2+1)</code> both reduced inequalities hold at <code class="language-math math-inline">q_0</code>: the band <code class="language-math math-inline">[z-h,\,z]</code>
+contains the empirical deuteron point <code class="language-math math-inline">B_{\mathrm{AME}}({}^2\mathrm{H})</code> (attained at
+<code class="language-math math-inline">d = -0.11923\,h</code>), while <code class="language-math math-inline">\mu_-</code> lies strictly below the floor <code class="language-math math-inline">z - h</code> (by contrast,
+at the smaller auxiliary parameter <code class="language-math math-inline">z_{\mathrm{aux}} = 1/(q^{1/2}+q^{-1/2}) \approx 0.499320</code>,
+<code class="language-math math-inline">\mu_- \approx 0.303675</code> sits inside <code class="language-math math-inline">[0.290260,\, 0.499320]</code> while the entire band sits
+<code class="language-math math-inline">30.69\,\%</code> above <code class="language-math math-inline">B_{\mathrm{AME}}({}^2\mathrm{H})</code>).</p>
+<p><strong>Archimedean specialisation.</strong> What follows sits on the archimedean side of the
+algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
+physical observables, real-analytic bounds, transcendental constants, or numerical
+evaluation at the aether parameter <code class="language-math math-inline">q_0</code>. Any generic categorical or
+<code class="language-math math-inline">q</code>-deformation identities it draws on remain valid over an abstract coefficient ring;
+only their archimedean realisation is specialised here. At
+<code class="language-math math-inline">q_0 = 1.10997858275138080759</code> with <code class="language-math math-inline">z = q^3/(q^2+1)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th align="right">value at <code class="language-math math-inline">q_0</code></th>
+<th>position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">\mu_-</code> (<code class="language-math math-inline">T=0</code>)</td>
+<td align="right"><code class="language-math math-inline">0.24729788674803459841</code></td>
+<td>below the floor</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">z-h</code> (floor)</td>
+<td align="right"><code class="language-math math-inline">0.40362773835082593616</code></td>
+<td><code class="language-math math-inline">63.22\,\%</code> above <code class="language-math math-inline">\mu_-</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">z</code> (ceiling)</td>
+<td align="right"><code class="language-math math-inline">0.61268803714646525160</code></td>
+<td>---</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\mu_+</code> (<code class="language-math math-inline">T=1</code>)</td>
+<td align="right"><code class="language-math math-inline">0.75270211325196540159</code></td>
+<td><code class="language-math math-inline">22.85\,\%</code> above <code class="language-math math-inline">z</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two misses are <code class="language-math math-inline">63.22\,\%</code> and <code class="language-math math-inline">22.85\,\%</code> of the quantity each is measured
+against. Neither is a margin a refinement absorbs.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/interface-band-between-isospin-weights.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/interface-band-between-isospin-weights.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:interface-band-between-isospin-weights</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The admissible interface band $[z-h,\,z]$ lies strictly between $\mu_-$ and $\mu_+$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-isospin-singlet-binds-more</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-interface-band-between-isospin-weights</dd>
+<dt>tags</dt><dd><ul><li>isospin</li><li>interface</li><li>impossibility</li><li>convention-d</li><li>deuteron</li><li>trace-convention</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.GramSignature.band_strictly_between</dd>
+<dt>text</dt><dd>interface-band-between-isospin-weights.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

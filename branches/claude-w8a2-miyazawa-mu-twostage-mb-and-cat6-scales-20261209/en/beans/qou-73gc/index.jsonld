@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-73gc",
+  "dcterms:title": "RC drain: divided-power-corpus-bridges-and-recurrences (agreement)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-07T23:50:00Z",
+  "dcterms:modified": "2026-12-07T23:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vwtg/",
+    "dcterms:identifier": "qou-vwtg",
+    "dcterms:title": "Drain appendix-surreals result-completeness (29 agreement items)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-73gc--rc-drain-divided-power-corpus-bridges-and-recurrences.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/appendix-surreals/divided-power-corpus-bridges-and-recurrences.ts — result-completeness finding `agreement` on main dff81ab26. Claimed by thread \"Drain surreals appendix proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement."
+}

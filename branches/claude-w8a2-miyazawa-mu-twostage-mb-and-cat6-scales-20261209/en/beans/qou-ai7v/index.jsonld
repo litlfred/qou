@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ai7v",
+  "dcterms:title": "The q-Gaussian fallback tier zeroes delta_g on the SAME disproved complementary-slackness argument",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-12T22:56:19Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ai7v--the-q-gaussian-fallback-tier-zeroes-delta-g-on-the.md"
+  },
+  "dcterms:description": "## The finding\n\n`hecke_core_legacy._unified_iterative_correction_exact`, q-Gaussian fallback\nblock: for every partition in the window `k_exact < k <= k_max` it computes\n`log_trace_approx` and then sets `delta_g = 0.0`, justified in-comment by the\nSAME complementary-slackness argument the Pass-2 sign gate used —\n\n> \"positive trace => SLACK Frobenius constraint => y_λ* = 0 by complementary\n> slackness ... this is the categorically correct outcome\"\n\nThat argument is **refuted sorry-free** in\n`QOU.MassTheory.UICGateNotFromComplementarySlackness` (PR #7251; see bean\n`qou-21oc` for the four mismatches and the scope-(b) invariant). So the zeroing\nhas no derivation behind it and is now an **asserted modelling choice**.\n\n## Why it was NOT changed in #7253\n\nTwo reasons, both deliberate:\n\n1. **There is no derived replacement rule.** The tier is a Perron-Frobenius\n   ASYMPTOTIC approximation supplying a `log_trace` and no matrix, so nothing in\n   the corpus says what its contribution should be. Inventing one would move a\n   number by selection, which AGENTS.md §\"NO FITTING\" forbids.\n2. **It is unreachable on every default run.** `k_exact` defaults to `k_max`\n   (`K_PARTITION_MAX = 11`), which empties the window: measured 0 partitions at\n   the default against 169 at `k_exact = 4`, 164 at 5, 155 at 6 (finding 6 of\n   `qou-sv7h`, re-confirmed). So the choice is latent on the production path.\n\nMarked asserted-not-derived at the code site, with a banner saying plainly that\nthe fallback tier contributes exactly zero at every `k` in `(k_exact, k_max]`\nand that this zero must NOT be read as a derived prediction that high-k\npartitions are negligible.\n\n## What would close this\n\nA derived rule for the tier's contribution, or a measurement showing the tier is\ngenuinely negligible at some `k_exact < k_max` a caller actually uses. Note the\nsecond is weaker: it would justify the number, not the reasoning.\n\nRelated: `qou-px38` (the jet variant, same disproved argument, also unchanged),\n`qou-sv7h` (the tier's unreachability), `qou-21oc` (the gate drop itself).\n\n\n## Progress 2026-11-17 (lane-e925)\n\nFormalized in Lean 4 (`v4.24.0`, zero `sorry`) under `QOU.MassTheory` (`FallbackTierWindowZeroingAndPerGeneratorGroupedVolume.lean`, `CanonicalBraidLinkingNonUniformityAndMirrorSlopeFlip.lean`, `SymmetryEnergyBarBranchContinuumAndBetaBlindness.lean`) and verified at 50 dps in `computations/probes/fallback_tier_grouped_volume_braid_linking_mirror_slope_symmetry_branch_probe.py` (`computations/probes/fallback-tier-grouped-volume-braid-linking-mirror-slope-symmetry-branch-probe.witness.json`, `allPassed = true`). Opened PR #8321 (`ready: cde173d67efbd687c4f51cce6847a870b6c300f4`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8319, #8321, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

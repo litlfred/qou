@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K) (qou-0h5k)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0h5k",
+  "dcterms:title": "SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:33:07Z",
+  "dcterms:modified": "2026-08-23T16:35:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-j377/",
+      "dcterms:identifier": "qou-j377",
+      "dcterms:title": "SW-6 (=R2b): semisimplicity of H_n(q) at generic q (Tits deformation / ρ_λ separate points)"
+    },
+    {
+      "@id": "../qou-wtny/",
+      "dcterms:identifier": "qou-wtny",
+      "dcterms:title": "SW-3: dimension identity Σ_{λ⊢n} d_λ² = n! (RSK)"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-pymd/",
+      "dcterms:identifier": "qou-pymd",
+      "dcterms:title": "SW-7-4x4: close the diagonal 4×4 (c₁=c₂=c₄=c₆=0) — finishes dim H_3(q)≥6 ⇒ dim=6 ⇒ Wedderburn iso (R2-inst)"
+    },
+    {
+      "@id": "../qou-tpl5/",
+      "dcterms:identifier": "qou-tpl5",
+      "dcterms:title": "SW-8 (=R2-inst): Markov trace + tr_M=Σ_λ w_λ χ_λ ⇒ instantiate HeckeWedderburnData for H_n(q)"
+    },
+    {
+      "@id": "../qou-us0a/",
+      "dcterms:identifier": "qou-us0a",
+      "dcterms:title": "SW-9 (Phase 3): U_q(gl_N) + V^⊗n + Jimbo double centralizer End_{U_q}(V^⊗n)=im H_n(q)"
+    },
+    {
+      "@id": "../qou-zp6b/",
+      "dcterms:identifier": "qou-zp6b",
+      "dcterms:title": "SW-7-cap: finrank H_3(q)=6 (Basis.mk) + Wedderburn iso H_3(q)≅ℝ×ℝ×M₂ (R2-inst n=3)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0h5k--sw-7-r2c-wedderburn-iso-h-nq-%CE%BBn-m-d-%CE%BBk.md"
+  },
+  "dcterms:description": "Assemble ⊕_λ ρ_λ : H_n(q) → ⊕_λ M_{d_λ}(K); injective (SW-5/6) + dim both sides = n! (SW-3) ⇒ AlgEquiv. This is the  field of HeckeWedderburnData.\n\n## Refine (recon): Mathlib Wedderburn-Artin is EXISTENCE only (exists_algEquiv_pi_matrix_of_isAlgClosed) — block set/dims existential. Route to the partition-INDEXED iso: assemble ⊕_λ ρ_λ (SW-4) + injective (SW-5) + dim match Σd_λ²=n! (SW-3) ⇒ AlgEquiv directly, rather than extracting from the existential form. Does NOT need Jacobson density (SW-9).\n\n## ⏩ Spanning half of dim H_3(q)=6 PROVED (2026-08-10) — sorry-free\n\n[`QOU/SchurWeyl/HeckeDim3.lean`](https://github.com/litlfred/qou/blob/claude/schur-weyl-sw5-irreducibility-2026-08-10/content/quantum-observable-universe/lean/QOU/SchurWeyl/HeckeDim3.lean):\n`span_sixWords_eq_top` — the six words `{1,σ₀,σ₁,σ₀σ₁,σ₁σ₀,σ₀σ₁σ₀}` span\nH_3(q) = Hecke K q qi 2, i.e. **dim_K H_3(q) ≤ 6**. Generic [CommRing K].\nProof: `adjoin{σ₀,σ₁}=⊤` (mk surjective + FreeAlgebra.induction) + closure\nspan = adjoin (`Algebra.adjoin_eq_span`) + closure_induction_left with the 12\nexplicit quadratic/braid left-mult reductions. Axiom-clean; wired into QOU.lean;\nlean-direct exit 0. On PR #4942.\n\n**Remaining for full SW-7 (Wedderburn iso / dim=6):** the matching lower bound\n`dim ≥ 6` (the six words linearly INDEPENDENT), via ρ=(triv,sign,seminormalRep21):\neither the 6×6 independence of ρ(sixWords) in ℝ×ℝ×M₂, or ρ surjective (then\ndim≥6 from spanning ⇒ dim=6 ⇒ ρ iso = R2-inst). That is the next increment.\n\n## Independence (dim ≥ 6) — reductions VERIFIED, messy 4×4 tail remains (2026-08-10)\n\nWIP saved (compiles, one Ref'd GAP sorry): scratchpad `HeckeDim3Indep.WIP.lean`.\nRoute: specialize K=ℝ, qi=q⁻¹; apply the three reps to a linear relation\nΣcᵢwᵢ=0 and read off 6 equations (et=triv, es=sign, m00/m01/m10/m11=seminormal\nM₂ entries). **VERIFIED sorry-free reductions:**\n- `hqi := mul_inv_cancel₀ hq` (q·q⁻¹=1); `hqi_ne : q+q⁻¹≠0`; `hK : K≠0` (K=(q⁴+q²+1)/(q²+1)²).\n- `hD : c₃ - c₄q⁻¹ + c₅q - c₆ = 0` — from `m10 = K·(…)`, factor K≠0.\n  (`linear_combination m10 + c₆*K*hqi` — the c₆ term needs the q·q⁻¹=1 correction.)\n- `hC : c₃ + c₄q - c₅q⁻¹ - c₆ = 0` — `linear_combination m01 + c₆*hqi`.\n- `h45 : c₄ = c₅` — from `hC - hD = (c₄-c₅)(q+q⁻¹)=0`, q+q⁻¹≠0.\n- `h36 : c₃ = c₆ - c₄(q-q⁻¹)` — `linear_combination hC - q⁻¹*h45`.\n\n**Remaining (the GAP):** close `c₁=c₂=c₄=c₆=0` (then c₃=c₅=0 via h45,h36) from the\n2 DIAGONAL seminormal entries `m00` (coeff c00=-1/(q³+q)) and `m11` (coeff\nc11=q³/(q²+1)) together with `et`, `es`. After substituting c₅=c₄ and\nc₃=c₆-c₄(q-q⁻¹), this is a 4×4 in (c₁,c₂,c₄,c₆); clear denominators\n(×(q³+q), ×(q²+1)) to a polynomial identity in q and finish with\n`linear_combination`/`nlinarith`. The coefficients are the only thing left to\ncompute. This closure gives dim H_3(q)=6 AND, since the 3 reps then biject,\nthe SW-7 Wedderburn iso H_3(q)≅ℝ×ℝ×M₂ = R2-inst at n=3.\n\n## ✅ dim H_3(q) = 6 — BOTH BOUNDS PROVEN (2026-08-10)\n- dim ≤ 6: HeckeDim3.span_sixWords_eq_top (sorry-free).\n- dim ≥ 6: HeckeDim3Indep.sixWords_indep (sorry-free, qou-pymd closed).\nNext for the SW-7 Wedderburn ISO (R2-inst at n=3): assemble the six words into a\nBasis (finrank=6) and package ρ=(triv,sign,seminormalRep21) as the iso H_3(q)≅ℝ×ℝ×M₂.\nThe hard dimension theorem is done; remaining is finrank/Basis + iso plumbing.\n\n\n## Measured 2026-08-19 — n = 3 only; the general assembly is gated on SW-3 + SW-5\n\nLanded and sorry-free on main: `HeckeDim3Dim` (finrank H_3(q) = 6),\n`HeckeWedderburn3.rho_bijective` -> H_3(q) ~= R x R x M_2(R), `HeckeWedderburnData3`.\nGeneral n has the SPANNING half only: `HeckeCoset.finrank_le_factorial`\n(dim <= (n+1)!, generic CommRing, sorry-free — qou-uoal).\n\nThe missing half is the lower bound, and it has exactly two routes:\n- **rep-theoretic**: rho_lambda jointly injective (SW-5 `qou-jfr8`) + sum d_lambda^2 = n!\n  (SW-3 `qou-wtny`) => dim >= n!. Both open; SW-5 just became reachable via Ram 4.1.\n- **GS normal forms**: `qou-auq3` (sibling, ACTIVELY OWNED — do not duplicate),\n  proving `hecke_is_gs_basis` gives normal forms and the basis directly.\n\nSo SW-7-general is downstream of one of those two landing, not independently\nattackable right now.\n\n\n## TAKEOVER 2026-08-23T13:35Z (owner-authorised, > 4h staleness rule)\n\nLast commit anywhere in the SchurWeyl area: `ace79127c` at 2026-08-22 19:24 UTC\n— **18.2 hours** before takeover, against the owner's 4-hour threshold. No open\nPR and no branch updated today carries SW-7 scope. Continuing from `main`\n(`9f11db11d`); no sibling branch touched.\n\n## Why SW-7 is NOW assemblable — both blockers cleared while I was away\n\n- **SW-3 landed**: `QOU.Mathlib.rskBurnsideHolds n` for EVERY n (e877f7755 /\n  1b5f4751c), not just n <= 12. `Sum d_lambda^2 = n!` is available.\n- **SW-5 landed**: `seminormalRep_range_eq_top` (each block SURJECTIVE) and\n  `seminormalRep_not_matRepEquiv_of_ne` (pairwise inequivalent, UNCONDITIONAL).\n\n## The route — and note it is NOT the classical file's route\n\n`SpechtWedderburnGeneral` (q=1, sorry-free) goes **injectivity + equal finrank**.\nThat does not transfer: on the q-side we have `finrank H_n(q) <= n!`\n(`HeckeCoset.finrank_le_factorial`) but NOT the lower bound — that is the open\nGS-basis item `qou-auq3`. Injective + `dim source <= dim target` proves nothing.\n\n**Go through SURJECTIVITY instead**, which is what the q-side actually has:\n\n1. Product map Phi = (+)_lambda rho_lambda : H_n(q) -> Prod_lambda M_{d_lambda}(R).\n2. Each block surjective (SW-5) + blocks separated by central scalars (SW-5's\n   inequivalence machinery) => **Phi surjective**. THIS IS THE MISSING STEP.\n3. Surjective + `finrank H_n <= n!` + `finrank target = Sum d_lambda^2 = n!`\n   => bijective.\n4. **Corollary worth naming: `finrank H_n(q) = n!`** — the Iwahori-Hecke basis\n   theorem's LOWER bound, obtained without the GS route. If this lands it\n   partially obviates `qou-auq3`'s motivation (not its content).\n\n## Step 2's crux, and why it needs no Jacobson density\n\nMathlib has no density / bicommutant, and none is needed. Let A = range Phi.\n- The central elements give A a family of block-scalar tuples that SEPARATE the\n  partitions. Lagrange interpolation over a finite index set (the same argument\n  as `DiagonalSeparation.single_self_mem_of_separating`, which I proved for the\n  single-block case) puts every **block idempotent** `Pi.single lambda 1` in A.\n- Then for any target x, `x = sum_lambda (Pi.single lambda 1) * a_lambda` where\n  `a_lambda` is any preimage of `x_lambda` in block lambda. Each summand is in A.\nSo A = top, elementarily.\n\nImplementation order: (i) the abstract Pi-algebra lemma (no Hecke content, so it\nchecks on its own terms); (ii) instantiate with the seminormal blocks; (iii) the\nfinrank count; (iv) `HeckeWedderburnData` instance\n(`QSchurWeyl.lean:62`, the n=3 case is `HeckeWedderburnData3`).\n\n\n## Step 2 LANDED — the product map is SURJECTIVE (the step that needed an argument)\n\n`HeckeProductSurjective.lean`, sorry-free, axiom-clean:\n- `heckeProduct` — Phi = (+)_{lam |- n+1} rho_lam, indexed by `Partition (n+1)`.\n- `heckeProduct_jmPowSum` — the central Murphy power sums land on SCALAR TUPLES,\n  block lam seeing `sum_{c in lam} (q^{2c})^m`. This is what feeds\n  `PiBlockSeparation` its separating family.\n- `contentPowSum_separates` — those scalars separate the partitions.\n- `heckeProduct_range_eq_top` / `heckeProduct_surjective`.\n\n**No density theorem anywhere.** Mathlib has no Jacobson density and no\nbicommutant; the textbook proof wants one. `eq_top_of_separating_of_blockSurj`\nreplaces it with finite Lagrange interpolation, and block simplicity is never\nused.\n\n## A generalisation landed in the sibling's file, not a copy\n\n`contentCount_eq_of_matRepEquiv` used `MatRepEquiv` only to obtain the power-sum\nequality. I loosened it to `contentCount_eq_of_contentPowSum_eq` (raw scalar\nhypothesis) and made the original a two-line corollary, then added\n`youngDiagram_eq_of_contentPowSum_eq`. Rather than duplicate ~40 lines of their\nproof body into my file. The distinction that made this necessary:\n`seminormalRep_not_matRepEquiv_of_ne` answers *'are these two blocks\nisomorphic'*; a PRODUCT-map argument instead needs *'do the block scalars\nseparate the index set'*, which is a different statement.\n\n## Remaining for SW-7\n\n1. `finrank (prod_lam Matrix (SYT lam)) = sum_lam d_lam^2 = (n+1)!` — SW-3 is\n   available for every n now (`QOU.Mathlib.rskBurnsideHolds`); the work is\n   plumbing the SYT-indexed matrix finrank to `dLambda` and the sum identity.\n2. Surjective + `finrank_le_factorial` + (1) => BIJECTIVE. Note the direction:\n   surjectivity forces `dim source >= dim target`, and `<=` is already on main,\n   so this gives `finrank H_{n+1}(q) = (n+1)!` as a COROLLARY — the\n   Iwahori-Hecke basis theorem's lower bound, without the GS route (`qou-auq3`).\n3. `HeckeWedderburnData` instance (`QSchurWeyl.lean:62`); the n=3 case is\n   `HeckeWedderburnData3`. Also wants the Markov weights, which\n   `HeckeMarkov3` has only at n=3.\n\n\n## SW-7 CLOSED 2026-08-23 — `heckeWedderburn`, sorry-free and axiom-clean\n\n    H_{n+1}(q)  ~=a[R]  prod_{lam |- n+1} M_{#SYT lam}(R)\n\nfor every n and every real q with q != 0, q^2 != 1. `HeckeWedderburnGeneral.lean`:\n`finiteDimensional_hecke`, `finrank_blocks`, `sum_dLambda_sq`,\n`finrank_blocks_eq_factorial`, `finrank_hecke_eq_factorial`,\n`heckeProduct_bijective`, `heckeWedderburn`. All\n[propext, Classical.choice, Quot.sound] — checked on the TOP theorem, so the RSK\ninput is transitively clean too.\n\n## COROLLARY WORTH ITS OWN NAME: `finrank_hecke_eq_factorial`\n\n`Module.finrank R (Hecke R q q^-1 n) = (n+1)!` — the Iwahori-Hecke basis\ntheorem, BOTH bounds. The upper one is `HeckeCoset.finrank_le_factorial`. The\nlower one is not proved by hand at all: it is FORCED by the surjection onto a\nspace of dimension (n+1)!.\n\n**Consequence for `qou-auq3`** (the Grobner-Shirshov basis, actively owned by a\nsibling): the GS route is no longer on the critical path for\n`dim H_n(q) = n!`. It remains valuable for its own reasons — normal forms, a\nconcrete basis, the rewriting engine — but if it was being pursued *in order to*\nget the dimension, that motivation is discharged. Flagging rather than assuming;\nthe owner should decide what that changes.\n\n## Why the direction of the count mattered\n\nThe q=1 file goes injective + equal finrank. Unavailable here: the corpus has\n`dim H <= (n+1)!` but not the lower bound, and injective with\n`dim source <= dim target` gives nothing. Running through SURJECTIVITY inverts\nthe dependency — a surjection forces `dim target <= dim source`, the corpus\nsupplies the other side, and SW-3 (now unconditional at every n) pins the target\nat (n+1)!. The two inequalities close.\n\n## Remaining, and NOT part of this bean\n\n`HeckeWedderburnData` (`QSchurWeyl.lean:62`) additionally wants the MARKOV\nWEIGHTS `w_lam` and `markov_eq : tr_M = sum_lam w_lam chi_lam`. Only\n`HeckeMarkov3` has those, at n=3. That is SW-8's general form, not SW-7's\nstatement — filed as a distinct item rather than folded in here."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-0h5k/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-0h5k</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>SW-7 (=R2c): Wedderburn iso H_n(q) ≅ ⊕_{λ⊢n} M_{d_λ}(K)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-02T19:33:07Z">2026-08-02 19:33 UTC</time></span>
+      <span>Updated <time datetime="2026-08-23T16:35:07Z">2026-08-23 16:35 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0h5k--sw-7-r2c-wedderburn-iso-h-nq-%CE%BBn-m-d-%CE%BBk.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-0h5k--sw-7-r2c-wedderburn-iso-h-nq-%CE%BBn-m-d-%CE%BBk.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-0h5k</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-02T19:33:07Z">2026-08-02 19:33 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-23T16:35:07Z">2026-08-23 16:35 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies (6)</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-j377/">SW-6 (=R2b): semisimplicity of H_n(q) at generic q (Tits deformation / ρ_λ separate points)</a> <a href="../qou-j377/"><code>qou-j377</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-wtny/">SW-3: dimension identity Σ_{λ⊢n} d_λ² = n! (RSK)</a> <a href="../qou-wtny/"><code>qou-wtny</code></a></li></ul></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-pymd/">SW-7-4x4: close the diagonal 4×4 (c₁=c₂=c₄=c₆=0) — finishes dim H_3(q)≥6 ⇒ dim=6 ⇒ Wedderburn iso (R2-inst)</a> <a href="../qou-pymd/"><code>qou-pymd</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-tpl5/">SW-8 (=R2-inst): Markov trace + tr_M=Σ_λ w_λ χ_λ ⇒ instantiate HeckeWedderburnData for H_n(q)</a> <a href="../qou-tpl5/"><code>qou-tpl5</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-us0a/">SW-9 (Phase 3): U_q(gl_N) + V^⊗n + Jimbo double centralizer End_{U_q}(V^⊗n)=im H_n(q)</a> <a href="../qou-us0a/"><code>qou-us0a</code></a></li><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-zp6b/">SW-7-cap: finrank H_3(q)=6 (Basis.mk) + Wedderburn iso H_3(q)≅ℝ×ℝ×M₂ (R2-inst n=3)</a> <a href="../qou-zp6b/"><code>qou-zp6b</code></a></li></ul></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Assemble ⊕_λ ρ_λ : H_n(q) → ⊕<em>λ M</em>{d_λ}(K); injective (SW-5/6) + dim both sides = n! (SW-3) ⇒ AlgEquiv. This is the  field of HeckeWedderburnData.</p>
+<h2>Refine (recon): Mathlib Wedderburn-Artin is EXISTENCE only (exists_algEquiv_pi_matrix_of_isAlgClosed) — block set/dims existential. Route to the partition-INDEXED iso: assemble ⊕_λ ρ_λ (SW-4) + injective (SW-5) + dim match Σd_λ²=n! (SW-3) ⇒ AlgEquiv directly, rather than extracting from the existential form. Does NOT need Jacobson density (SW-9).</h2>
+<h2>⏩ Spanning half of dim H_3(q)=6 PROVED (2026-08-10) — sorry-free</h2>
+<p><a href="https://github.com/litlfred/qou/blob/claude/schur-weyl-sw5-irreducibility-2026-08-10/content/quantum-observable-universe/lean/QOU/SchurWeyl/HeckeDim3.lean"><code>QOU/SchurWeyl/HeckeDim3.lean</code></a>:
+<code>span_sixWords_eq_top</code> — the six words <code>{1,σ₀,σ₁,σ₀σ₁,σ₁σ₀,σ₀σ₁σ₀}</code> span
+H_3(q) = Hecke K q qi 2, i.e. <strong>dim_K H_3(q) ≤ 6</strong>. Generic [CommRing K].
+Proof: <code>adjoin{σ₀,σ₁}=⊤</code> (mk surjective + FreeAlgebra.induction) + closure
+span = adjoin (<code>Algebra.adjoin_eq_span</code>) + closure_induction_left with the 12
+explicit quadratic/braid left-mult reductions. Axiom-clean; wired into QOU.lean;
+lean-direct exit 0. On <a href="https://github.com/litlfred/qou/pull/4942">PR #4942</a>.</p>
+<p><strong>Remaining for full SW-7 (Wedderburn iso / dim=6):</strong> the matching lower bound
+<code>dim ≥ 6</code> (the six words linearly INDEPENDENT), via ρ=(triv,sign,seminormalRep21):
+either the 6×6 independence of ρ(sixWords) in ℝ×ℝ×M₂, or ρ surjective (then
+dim≥6 from spanning ⇒ dim=6 ⇒ ρ iso = R2-inst). That is the next increment.</p>
+<h2>Independence (dim ≥ 6) — reductions VERIFIED, messy 4×4 tail remains (2026-08-10)</h2>
+<p>WIP saved (compiles, one Ref'd GAP sorry): scratchpad <code>HeckeDim3Indep.WIP.lean</code>.
+Route: specialize K=ℝ, qi=q⁻¹; apply the three reps to a linear relation
+Σcᵢwᵢ=0 and read off 6 equations (et=triv, es=sign, m00/m01/m10/m11=seminormal
+M₂ entries). <strong>VERIFIED sorry-free reductions:</strong></p>
+<ul>
+<li><code>hqi := mul_inv_cancel₀ hq</code> (q·q⁻¹=1); <code>hqi_ne : q+q⁻¹≠0</code>; <code>hK : K≠0</code> (K=(q⁴+q²+1)/(q²+1)²).</li>
+<li><code>hD : c₃ - c₄q⁻¹ + c₅q - c₆ = 0</code> — from <code>m10 = K·(…)</code>, factor K≠0.
+(<code>linear_combination m10 + c₆*K*hqi</code> — the c₆ term needs the q·q⁻¹=1 correction.)</li>
+<li><code>hC : c₃ + c₄q - c₅q⁻¹ - c₆ = 0</code> — <code>linear_combination m01 + c₆*hqi</code>.</li>
+<li><code>h45 : c₄ = c₅</code> — from <code>hC - hD = (c₄-c₅)(q+q⁻¹)=0</code>, q+q⁻¹≠0.</li>
+<li><code>h36 : c₃ = c₆ - c₄(q-q⁻¹)</code> — <code>linear_combination hC - q⁻¹*h45</code>.</li>
+</ul>
+<p><strong>Remaining (the GAP):</strong> close <code>c₁=c₂=c₄=c₆=0</code> (then c₃=c₅=0 via h45,h36) from the
+2 DIAGONAL seminormal entries <code>m00</code> (coeff c00=-1/(q³+q)) and <code>m11</code> (coeff
+c11=q³/(q²+1)) together with <code>et</code>, <code>es</code>. After substituting c₅=c₄ and
+c₃=c₆-c₄(q-q⁻¹), this is a 4×4 in (c₁,c₂,c₄,c₆); clear denominators
+(×(q³+q), ×(q²+1)) to a polynomial identity in q and finish with
+<code>linear_combination</code>/<code>nlinarith</code>. The coefficients are the only thing left to
+compute. This closure gives dim H_3(q)=6 AND, since the 3 reps then biject,
+the SW-7 Wedderburn iso H_3(q)≅ℝ×ℝ×M₂ = R2-inst at n=3.</p>
+<h2>✅ dim H_3(q) = 6 — BOTH BOUNDS PROVEN (2026-08-10)</h2>
+<ul>
+<li>dim ≤ 6: HeckeDim3.span_sixWords_eq_top (sorry-free).</li>
+<li>dim ≥ 6: HeckeDim3Indep.sixWords_indep (sorry-free, <a href="../qou-pymd/">qou-pymd</a> closed).
+Next for the SW-7 Wedderburn ISO (R2-inst at n=3): assemble the six words into a
+Basis (finrank=6) and package ρ=(triv,sign,seminormalRep21) as the iso H_3(q)≅ℝ×ℝ×M₂.
+The hard dimension theorem is done; remaining is finrank/Basis + iso plumbing.</li>
+</ul>
+<h2>Measured 2026-08-19 — n = 3 only; the general assembly is gated on SW-3 + SW-5</h2>
+<p>Landed and sorry-free on main: <code>HeckeDim3Dim</code> (finrank H_3(q) = 6),
+<code>HeckeWedderburn3.rho_bijective</code> -> H_3(q) ~= R x R x M_2(R), <code>HeckeWedderburnData3</code>.
+General n has the SPANNING half only: <code>HeckeCoset.finrank_le_factorial</code>
+(dim &#x3C;= (n+1)!, generic CommRing, sorry-free — <a href="../qou-uoal/">qou-uoal</a>).</p>
+<p>The missing half is the lower bound, and it has exactly two routes:</p>
+<ul>
+<li><strong>rep-theoretic</strong>: rho_lambda jointly injective (SW-5 <a href="../qou-jfr8/"><code>qou-jfr8</code></a>) + sum d_lambda^2 = n!
+(SW-3 <a href="../qou-wtny/"><code>qou-wtny</code></a>) => dim >= n!. Both open; SW-5 just became reachable via Ram 4.1.</li>
+<li><strong>GS normal forms</strong>: <a href="../qou-auq3/"><code>qou-auq3</code></a> (sibling, ACTIVELY OWNED — do not duplicate),
+proving <code>hecke_is_gs_basis</code> gives normal forms and the basis directly.</li>
+</ul>
+<p>So SW-7-general is downstream of one of those two landing, not independently
+attackable right now.</p>
+<h2>TAKEOVER 2026-08-23T13:35Z (owner-authorised, > 4h staleness rule)</h2>
+<p>Last commit anywhere in the SchurWeyl area: <a href="https://github.com/litlfred/qou/commit/ace79127c"><code>ace79127c</code></a> at 2026-08-22 19:24 UTC
+— <strong>18.2 hours</strong> before takeover, against the owner's 4-hour threshold. No open
+PR and no branch updated today carries SW-7 scope. Continuing from <code>main</code>
+(<a href="https://github.com/litlfred/qou/commit/9f11db11d"><code>9f11db11d</code></a>); no sibling branch touched.</p>
+<h2>Why SW-7 is NOW assemblable — both blockers cleared while I was away</h2>
+<ul>
+<li><strong>SW-3 landed</strong>: <code>QOU.Mathlib.rskBurnsideHolds n</code> for EVERY n (e877f7755 /
+1b5f4751c), not just n &#x3C;= 12. <code>Sum d_lambda^2 = n!</code> is available.</li>
+<li><strong>SW-5 landed</strong>: <code>seminormalRep_range_eq_top</code> (each block SURJECTIVE) and
+<code>seminormalRep_not_matRepEquiv_of_ne</code> (pairwise inequivalent, UNCONDITIONAL).</li>
+</ul>
+<h2>The route — and note it is NOT the classical file's route</h2>
+<p><code>SpechtWedderburnGeneral</code> (q=1, sorry-free) goes <strong>injectivity + equal finrank</strong>.
+That does not transfer: on the q-side we have <code>finrank H_n(q) &#x3C;= n!</code>
+(<code>HeckeCoset.finrank_le_factorial</code>) but NOT the lower bound — that is the open
+GS-basis item <a href="../qou-auq3/"><code>qou-auq3</code></a>. Injective + <code>dim source &#x3C;= dim target</code> proves nothing.</p>
+<p><strong>Go through SURJECTIVITY instead</strong>, which is what the q-side actually has:</p>
+<ol>
+<li>Product map Phi = (+)<em>lambda rho_lambda : H_n(q) -> Prod_lambda M</em>{d_lambda}(R).</li>
+<li>Each block surjective (SW-5) + blocks separated by central scalars (SW-5's
+inequivalence machinery) => <strong>Phi surjective</strong>. THIS IS THE MISSING STEP.</li>
+<li>Surjective + <code>finrank H_n &#x3C;= n!</code> + <code>finrank target = Sum d_lambda^2 = n!</code>
+=> bijective.</li>
+<li><strong>Corollary worth naming: <code>finrank H_n(q) = n!</code></strong> — the Iwahori-Hecke basis
+theorem's LOWER bound, obtained without the GS route. If this lands it
+partially obviates <a href="../qou-auq3/"><code>qou-auq3</code></a>'s motivation (not its content).</li>
+</ol>
+<h2>Step 2's crux, and why it needs no Jacobson density</h2>
+<p>Mathlib has no density / bicommutant, and none is needed. Let A = range Phi.</p>
+<ul>
+<li>The central elements give A a family of block-scalar tuples that SEPARATE the
+partitions. Lagrange interpolation over a finite index set (the same argument
+as <code>DiagonalSeparation.single_self_mem_of_separating</code>, which I proved for the
+single-block case) puts every <strong>block idempotent</strong> <code>Pi.single lambda 1</code> in A.</li>
+<li>Then for any target x, <code>x = sum_lambda (Pi.single lambda 1) * a_lambda</code> where
+<code>a_lambda</code> is any preimage of <code>x_lambda</code> in block lambda. Each summand is in A.
+So A = top, elementarily.</li>
+</ul>
+<p>Implementation order: (i) the abstract Pi-algebra lemma (no Hecke content, so it
+checks on its own terms); (ii) instantiate with the seminormal blocks; (iii) the
+finrank count; (iv) <code>HeckeWedderburnData</code> instance
+(<code>QSchurWeyl.lean:62</code>, the n=3 case is <code>HeckeWedderburnData3</code>).</p>
+<h2>Step 2 LANDED — the product map is SURJECTIVE (the step that needed an argument)</h2>
+<p><code>HeckeProductSurjective.lean</code>, sorry-free, axiom-clean:</p>
+<ul>
+<li><code>heckeProduct</code> — Phi = (+)_{lam |- n+1} rho_lam, indexed by <code>Partition (n+1)</code>.</li>
+<li><code>heckeProduct_jmPowSum</code> — the central Murphy power sums land on SCALAR TUPLES,
+block lam seeing <code>sum_{c in lam} (q^{2c})^m</code>. This is what feeds
+<code>PiBlockSeparation</code> its separating family.</li>
+<li><code>contentPowSum_separates</code> — those scalars separate the partitions.</li>
+<li><code>heckeProduct_range_eq_top</code> / <code>heckeProduct_surjective</code>.</li>
+</ul>
+<p><strong>No density theorem anywhere.</strong> Mathlib has no Jacobson density and no
+bicommutant; the textbook proof wants one. <code>eq_top_of_separating_of_blockSurj</code>
+replaces it with finite Lagrange interpolation, and block simplicity is never
+used.</p>
+<h2>A generalisation landed in the sibling's file, not a copy</h2>
+<p><code>contentCount_eq_of_matRepEquiv</code> used <code>MatRepEquiv</code> only to obtain the power-sum
+equality. I loosened it to <code>contentCount_eq_of_contentPowSum_eq</code> (raw scalar
+hypothesis) and made the original a two-line corollary, then added
+<code>youngDiagram_eq_of_contentPowSum_eq</code>. Rather than duplicate ~40 lines of their
+proof body into my file. The distinction that made this necessary:
+<code>seminormalRep_not_matRepEquiv_of_ne</code> answers <em>'are these two blocks
+isomorphic'</em>; a PRODUCT-map argument instead needs <em>'do the block scalars
+separate the index set'</em>, which is a different statement.</p>
+<h2>Remaining for SW-7</h2>
+<ol>
+<li><code>finrank (prod_lam Matrix (SYT lam)) = sum_lam d_lam^2 = (n+1)!</code> — SW-3 is
+available for every n now (<code>QOU.Mathlib.rskBurnsideHolds</code>); the work is
+plumbing the SYT-indexed matrix finrank to <code>dLambda</code> and the sum identity.</li>
+<li>Surjective + <code>finrank_le_factorial</code> + (1) => BIJECTIVE. Note the direction:
+surjectivity forces <code>dim source >= dim target</code>, and <code>&#x3C;=</code> is already on main,
+so this gives <code>finrank H_{n+1}(q) = (n+1)!</code> as a COROLLARY — the
+Iwahori-Hecke basis theorem's lower bound, without the GS route (<a href="../qou-auq3/"><code>qou-auq3</code></a>).</li>
+<li><code>HeckeWedderburnData</code> instance (<code>QSchurWeyl.lean:62</code>); the n=3 case is
+<code>HeckeWedderburnData3</code>. Also wants the Markov weights, which
+<code>HeckeMarkov3</code> has only at n=3.</li>
+</ol>
+<h2>SW-7 CLOSED 2026-08-23 — <code>heckeWedderburn</code>, sorry-free and axiom-clean</h2>
+<pre><code>H_{n+1}(q)  ~=a[R]  prod_{lam |- n+1} M_{#SYT lam}(R)
+</code></pre>
+<p>for every n and every real q with q != 0, q^2 != 1. <code>HeckeWedderburnGeneral.lean</code>:
+<code>finiteDimensional_hecke</code>, <code>finrank_blocks</code>, <code>sum_dLambda_sq</code>,
+<code>finrank_blocks_eq_factorial</code>, <code>finrank_hecke_eq_factorial</code>,
+<code>heckeProduct_bijective</code>, <code>heckeWedderburn</code>. All
+[propext, Classical.choice, Quot.sound] — checked on the TOP theorem, so the RSK
+input is transitively clean too.</p>
+<h2>COROLLARY WORTH ITS OWN NAME: <code>finrank_hecke_eq_factorial</code></h2>
+<p><code>Module.finrank R (Hecke R q q^-1 n) = (n+1)!</code> — the Iwahori-Hecke basis
+theorem, BOTH bounds. The upper one is <code>HeckeCoset.finrank_le_factorial</code>. The
+lower one is not proved by hand at all: it is FORCED by the surjection onto a
+space of dimension (n+1)!.</p>
+<p><strong>Consequence for <a href="../qou-auq3/"><code>qou-auq3</code></a></strong> (the Grobner-Shirshov basis, actively owned by a
+sibling): the GS route is no longer on the critical path for
+<code>dim H_n(q) = n!</code>. It remains valuable for its own reasons — normal forms, a
+concrete basis, the rewriting engine — but if it was being pursued <em>in order to</em>
+get the dimension, that motivation is discharged. Flagging rather than assuming;
+the owner should decide what that changes.</p>
+<h2>Why the direction of the count mattered</h2>
+<p>The q=1 file goes injective + equal finrank. Unavailable here: the corpus has
+<code>dim H &#x3C;= (n+1)!</code> but not the lower bound, and injective with
+<code>dim source &#x3C;= dim target</code> gives nothing. Running through SURJECTIVITY inverts
+the dependency — a surjection forces <code>dim target &#x3C;= dim source</code>, the corpus
+supplies the other side, and SW-3 (now unconditional at every n) pins the target
+at (n+1)!. The two inequalities close.</p>
+<h2>Remaining, and NOT part of this bean</h2>
+<p><code>HeckeWedderburnData</code> (<code>QSchurWeyl.lean:62</code>) additionally wants the MARKOV
+WEIGHTS <code>w_lam</code> and <code>markov_eq : tr_M = sum_lam w_lam chi_lam</code>. Only
+<code>HeckeMarkov3</code> has those, at n=3. That is SW-8's general form, not SW-7's
+statement — filed as a distinct item rather than folded in here.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-cond-mat-0703002v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-cond-mat-0703002v2",
+  "contains": [
+    "library/arxiv-cond-mat-0703002v2/sections/page-001",
+    "library/arxiv-cond-mat-0703002v2/sections/page-002",
+    "library/arxiv-cond-mat-0703002v2/sections/page-003",
+    "library/arxiv-cond-mat-0703002v2/sections/page-004",
+    "library/arxiv-cond-mat-0703002v2/sections/page-005",
+    "library/arxiv-cond-mat-0703002v2/sections/page-006",
+    "library/arxiv-cond-mat-0703002v2/sections/page-007",
+    "library/arxiv-cond-mat-0703002v2/sections/page-008",
+    "library/arxiv-cond-mat-0703002v2/sections/page-009",
+    "library/arxiv-cond-mat-0703002v2/sections/page-010",
+    "library/arxiv-cond-mat-0703002v2/sections/page-011",
+    "library/arxiv-cond-mat-0703002v2/sections/page-012",
+    "library/arxiv-cond-mat-0703002v2/sections/page-013",
+    "library/arxiv-cond-mat-0703002v2/sections/page-014",
+    "library/arxiv-cond-mat-0703002v2/sections/page-015",
+    "library/arxiv-cond-mat-0703002v2/sections/page-016",
+    "library/arxiv-cond-mat-0703002v2/sections/page-017",
+    "library/arxiv-cond-mat-0703002v2/sections/page-018",
+    "library/arxiv-cond-mat-0703002v2/sections/page-019",
+    "library/arxiv-cond-mat-0703002v2/sections/page-020",
+    "library/arxiv-cond-mat-0703002v2/sections/page-021"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Charge insensitive qubit design derived from the Cooper pair box — 21 sections: Page 1; Page 2; Page 3\n\n**Charge insensitive qubit design derived from the Cooper pair box**\n\n*Majer,1 Alexandre Blais,2 M. H. Devoret,1 S. M. Girvin,1 and R. J. Schoelkopf1*\n\n21 pp, 21 sections.\n\n**Outline.** Page 1; Page 2; Page 3; Page 4; Page 5; Page 6; Page 7; Page 8; Page 9; Page 10; Page 11; Page 12; Page 13; Page 14; Page 15; Page 16; Page 17; Page 18",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-cond-mat-0703002v2",
+    "source_file": "0703002v2.pdf",
+    "source_sha256": "d46c9a6a9e5a1c09d2026c1a8f7e289223d71882ac7e5203702dde4846bc2b77",
+    "granularity": "page",
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-qem-cartan-line-projection",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:qem-cartan-line-projection",
+  "kind": "theorem",
+  "title": "Electroweak Cartan projection onto the abelian $Q_{\\mathrm{EM}} = T_3 + Y/2$ line",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qem-cartan-line-projection"
+  ],
+  "cites": [
+    "references/dipper-james1986",
+    "references/weinberg1990",
+    "references/baez-huerta2010"
+  ],
+  "tags": [
+    "electrical-network",
+    "cartan-projection",
+    "electromagnetic-charge",
+    "gell-mann-nishijima",
+    "colour-orthogonality",
+    "anomaly-cancellation"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.qem_cartan_line_projection",
+  "text": "qem-cartan-line-projection.md",
+  "leanSource": "qem-cartan-line-projection.lean",
+  "provenance": "authored"
+}

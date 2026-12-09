@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The paper claims three tr_M paths agree to machine epsilon; two committed witnesses disagree at 1.4e-4 on the deuteron (qou-4e5k)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4e5k",
+  "dcterms:title": "The paper claims three tr_M paths agree to machine epsilon; two committed witnesses disagree at 1.4e-4 on the deuteron",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-19T21:29:48Z",
+  "dcterms:modified": "2026-11-24T16:29:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4e5k--the-paper-claims-three-tr-m-paths-agree-to-machine.md"
+  },
+  "dcterms:description": "Found while regenerating the qou-mass vendor mirror (`qou-wpp2`): the mirrored\nwitness moved 99 lines, which sent me to compare it against its siblings.\n\n## The published claim\n\n`folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md:3`\n\n  \"three independent production paths to the Markov trace tr_M(B_K) at q = q_0\n   **agree to machine epsilon** across the proton, neutron, deuteron, tritium,\n   and 3He.\"\n\n## Measured on origin/main 5b158ef06c, 2026-08-19\n\nTwo committed witnesses, both dated 2026-08-15, both declaring 50 dps, on the\nsame object:\n\n    atom   atomic-tr-m-mpfr-50dps      low-isotope-mass-table      relative\n    p      1.145759692457300869689     1.145759782287835504726     +7.84e-08\n    n      0.987743688115809571634     0.987743756687661111334     +6.94e-08\n    D      0.575172243917771870827     0.575090958682446712092     -1.41e-04\n\nMachine epsilon at 50 dps is ~1e-50. The framework's own L1 target is 1 ppQ\n(1e-15). The deuteron gap is **35 orders of magnitude** above the stated\nagreement and **11 orders** above the L1 target.\n\n## The deuteron gap is exactly the colour weighting\n\nFeeding each witness its OWN p and n into `closed_form_tau_M(1,1,q0,tau_p,tau_n)`\nso the only free variable is the p-n convention:\n\n    atomic-tr-m-mpfr-50dps  D  ==  bring_color_weighted   to  6.0e-25   <== exact\n                               vs strict_averaged             1.41e-04\n                               vs chi_lambda_braid            1.71e-01\n\n    low-isotope-mass-table  D  vs bring_color_weighted        1.41e-04\n                               ==  strict_averaged      to    3.5e-09\n                               vs chi_lambda_braid            1.71e-01\n\nSo `atomic-tr-m-mpfr-50dps` reproduces the canonical colour-weighted closed form\nto 25 digits. The mass-table pair does not — it is 1.41e-4 away, which is the\nper-bond weighted/averaged ratio (`+1.414947e-04`, independently computed) to\nwithin 0.12%.\n\n## The producer declares the weighting it does not appear to apply\n\n`canonical_mass_table_extended.py` (which `low_isotope_mass_table.py` is a thin\nsubprocess wrapper over, so both witnesses come from it) contains **zero**\noccurrences of `pn_convention`. Its own docstring says:\n\n  \"Composites (A >= 2) need the operator-valued `branching` combiner for the\n   **color-weighted p-n interface** ... it linearity-splits sigma - h(1/2-d/4)*1\n   into a sign-0 averaged term plus an identity term\"\n\nDeclared behaviour and emitted number disagree. This is the shape the owner-ruling\naudit flagged as a **convention hybrid** (`borromean_binding_recompute.py:98` --\n\"its own docstring DECLARES convention D ... Binding = tau(D) x bonds(C)\").\n\nNeither witness records a `pn_convention` parameter at all, so nothing downstream\ncan tell which frame it is reading. That is the lesson of `45789ddfa0`\n(`convention_fingerprint`) unlearned one directory over.\n\n## What I did NOT establish -- do not read past this\n\n1. **Which one is right.** I have not shown that `closed_form_tau_M`'s\n   `bring_color_weighted` and the branching combiner's weighting are the same\n   object. The mass-table value is 3.5e-9 from `strict_averaged` -- close, but\n   3.5e-9 is not 1e-50, so it is not simply \"strict_averaged computed another\n   way\" either. It is near neither exactly.\n2. **The free-nucleon gap has a different cause.** p and n have no p-n bond, so\n   their 7.8e-8 / 6.9e-8 disagreement cannot be the colour weighting. Unexplained.\n3. **Whether any cross-method check covers this pair.** If one exists and is\n   green, that is a detector-blindness instance and belongs in the taxonomy.\n\n## Where it belongs\n\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md` row 8 -- *\"each entry\nindependently (R9) / entries disagreeing with each other\"* -- names\n`pyhecke.gram` as its example. This is a second instance of that class, in the\nproduction mass table, and it reaches a published sentence.\n\nRelated: `qou-cds4` (S4, p/n convention) owns the convention question but is\nscoped to `pn_convention` **assignment sites**; this producer has none, so S4's\ngrep does not see it.\n\n## Next step\n\nDecide which frame the canonical mass table should be in (S4 / ruling R3 say\n`bring_color_weighted`), then either fix the producer or correct the content\nblock -- but **not** by relaxing the claim to fit the numbers. Whichever way it\nlands, both witnesses must start recording their `pn_convention`.\n\n## RESOLVED 2026-08-21 — the mechanism is a tolerance straddle, and the third path never ran\n\nChasing `binding_canonical.py` (the file `qou-cds4` says to read first) landed on\nthe root of this bean's finding. Recording the whole chain, including the two\nplaces my own draft was wrong.\n\n### The dispatch function exists TWICE, with tolerances 1000x apart\n\n`_factor_from(c_f, d_f, g)` maps a crossing's numeric `d` to a symbolic factor.\nTwo copies:\n\n    binding_canonical.py:111    tolerance 1e-6\n    atom_nf_symbolic_D.py:67    tolerance 1e-3   (_D_HECKE_TOL)\n\nBoth branch on `abs(d_f + h/2) < tol` to recognise an `averaged` crossing. The\ncolour-weighted crossing is `d = -h(1/2 - delta/4)`, whose distance from `-h/2`\nis `h*delta/4`:\n\n    |d_weighted - d_averaged| = 7.190163e-05\n\n**7.19e-5 sits exactly between the two tolerances.** So the same crossing is\nhandled two different ways by two copies of the same function:\n\n    binding_canonical  1e-6  -> NO match -> falls through to sp.nsimplify(d)\n                                            (keeps the weighting)\n    atom_nf_symbolic_D 1e-3  -> MATCHES  -> rewritten as -h/2\n                                            (SILENTLY DISCARDS the weighting)\n\nReachability confirmed, not inferred: `atom_braid_word_3A(1,1)` — the production\nword builder — yields 23 crossings dispatching as\n`{0: 11, -h/2: 4, -h: 7, FALLTHROUGH: 1}`. Exactly one weighted bond, the arc's\nsignature.\n\nThis is the `else:`-swallows-the-new-ctype shape again — the third instance after\n`spectral_coordinates_all_atoms`' `else: M = np.eye(2)` (#5029) and the\n`per_irrep_pole_atom` cemetery logic. Here it is worse, because the swallow is a\n*tolerance*, so no `else` branch is even visibly involved.\n\n### Measured: the four production paths, deuteron\n\n    path                                        tr_M(D)                    weighting\n    bridge (Rust/MPFR)              0.575172243917771870826535   weighted\n    peel (markov_peel)              agrees with bridge to 6.1e-50   weighted\n    symbolic (atom_nf_symbolic_D)   0.575090871629810316751633   BLIND\n    mass table (canonical_..._ext)  0.575090958682446712091773   BLIND\n\n    |symbolic - bridge|      = 8.14e-05      <- not machine epsilon\n    |symbolic - mass table|  = 8.71e-08      <- the two blind paths do not agree either\n\nThe symbolic value is **bit-identical** to `closed_form_tau_M(..., \"strict_averaged\")`\ncomputed independently, which confirms the 1e-3 tolerance is producing exactly the\ncolour-blind factor.\n\n### Why nothing caught it: the third path never ran, and there is no assertion\n\n`atomic_tr_m_mpfr_50dps.py` runs the symbolic path only under `if also_symbolic:`.\nIn the committed witness, `symbolic_check.abs_diff_vs_bridge` is **absent for all\nfive atoms** — it was never enabled. Only two paths ran, and those two are both\nweighted, so they agree at ~5e-50 and the witness looks clean.\n\nWorse, the check has **no threshold**. It computes\n`diff = abs(tr_sym_mpf - tr_at_q0_mpf)`, prints it, and stores it as\n`abs_diff_vs_bridge`. Nothing compares it to anything; nothing fails. So even had\nit run, the 8.14e-5 would have been recorded as a field and read as a pass.\n\nThe paper's *\"three independent production paths agree to machine epsilon\"* is\ntherefore backed by a witness that ran **two**, and the third — the one that\ndisagrees — is disabled and unasserted.\n\n### Two corrections to my own draft of this bean\n\n1. **I was going to report a float64 defect. There is none.** I claimed the\n   fallthrough `sp.nsimplify(d_f)` was float64-seeded. `d_f` is an `mpf` at 50 dps\n   and `nsimplify` retains ~49 digits. Wrong, and caught only by running it.\n2. **I predicted `atom_nf_symbolic_D`'s NF would lose its `q` dependence** via\n   that fallthrough. It does not — measured, the deuteron NF has 32 terms and\n   every coefficient still carries `q`. It never reaches the fallthrough at all,\n   because its 1e-3 tolerance catches the crossing first. The defect is real but\n   it is the opposite one: not contamination, *erasure*.\n\n### Still open\n\nThe **8.71e-08** between the two colour-blind paths, and the **7.8e-08** between\nthe two witnesses on the free proton and neutron, are a second and separate\ndiscrepancy. Free nucleons carry no p-n bond, so the weighting cannot explain\nthem. Unexplained, and roughly 1e7 above the L1 target on its own.\n\n## FIXED 2026-08-21 — two root causes, both closed; the paper's claim is now true\n\nThe disagreement had **two** independent causes, one behind the other. Both are\nfixed; the symbolic path now agrees with the bridge to machine epsilon, which is\nwhat `recomputed-low-isotope-mass-table.md` claimed all along. The claim needed a\ncorrect implementation, not a weakened wording.\n\n    deuteron |symbolic - bridge|\n      before                 8.145e-05\n      after tolerance fix    7.915e-08     <- cause 1 closed, cause 2 exposed\n      after delta fix        3.440e-25     <- both closed\n    free nucleons after both fixes:  p 5.0e-49,  n 7.9e-49\n\n### Cause 1 — the tolerance straddle (`atom_nf_symbolic_D.py`)\n\n`_D_HECKE_TOL` was `1e-3`; the weighted crossing sits `7.190163e-05` from the\nblind `-h/2`, so the window swallowed it. Its justifying comment claimed the\nlooseness absorbed \"rounding of the q_0 rational\" — measured, **that rounding is\nexactly 0.0**: h from `_Q0_RATIONAL` and h at the 50-dps q_0 agree to the bit,\nand every intra crossing lands at distance 0.0 from its target. The window bought\nnothing and cost the weighting.\n\nFixed at `1e-9` (~7 orders of margin either side), plus an explicit branch that\nmatches the weighted crossing **structurally** against\n`canonical_braid_crossings.d_for_ctype`, and maps it to a symbolic\n`-h(1/2 - δ(q)/4)` so the NF stays a function of q. This follows the rule\n`tr_m_algebraic_q.build_atom_symbolic_q` already states and this file broke: the\ncolour δ *\"is numerically indistinguishable from -h/2, so it must be placed\nstructurally, not matched\"*.\n\n### Cause 2 — two definitions of δ, differing by exactly ℏ³\n\nClosing cause 1 left 7.92e-08. Root:\n\n    tr_m_algebraic_q.flavor_split_leading_sym(q)   = leading * (1 + hbar**3)\n    _li_2_q_util.flavor_split_leading(q)           = leading\n    canonical_braid_crossings._avg_color_delta()   = leading\n\n    relative gap = 9.7270e-04 = hbar^3 exactly\n\nand `flavor_split_leading_sym`'s docstring **claimed it matched\n`_li_2_q_util.flavor_split_leading` \"at any q\"**. Per AGENTS.md the leading term\nis proven and `(1 + ℏ³)` is the *posited* subleading correction, carried\nseparately as `flavor_split_subleading` — so every consumer was silently getting\nthe posited quantity under the proven one's name. Fixed at source: the function\nnow returns the leading term alone.\n\nThis was **not** confined to my call site. `tr_m_algebraic_q.build_atom_symbolic_q`\n— the module's own headline export — sat 7.92e-08 from the bridge for the same\nreason, and now does not.\n\n### Why nothing caught either: three failure modes, all in one witness\n\n`computations/tr-m-algebraic-q.witness.json`, on main since 2026-08-09:\n\n1. **`allPassed: false`, committed and unread.** Its\n   `symbolic_delta_matches_li2q` assertion recorded `computed=1.338e-06`\n   against `tol=1e-12`, `passed=false` — naming cause 2 exactly, twelve days\n   before I rediscovered it by hand. Spun out as **`qou-ad4t`**: 108 of 2681\n   witnesses on main carry `allPassed: false`.\n2. **A tolerance sized to fit the bug.** The sibling assertion\n   `algebraic_q0_matches_transfer` **passed** at `6.88e-08` against `tol=1e-07`,\n   with a `source` string explaining the residual as a *\"~1e-8 float64-eval\n   floor\"*. It was cause 2, not a floor. Post-fix the value is 3.50e-15, so the\n   claimed floor sat ~17 orders above the real one. Tolerance tightened to 1e-9\n   and the rationalising text replaced with what actually happened.\n3. **A cross-check that could not fail.** `atomic_tr_m_mpfr_50dps.py` computed\n   `abs_diff_vs_bridge`, printed it, stored it as a field, and compared it to\n   nothing — and sat behind `if also_symbolic:`, never enabled (the committed\n   witness has no `abs_diff_vs_bridge` for any of the five atoms). Had it run\n   pre-fix it would have recorded 8.14e-05 and still passed. Now carries\n   `tolerance` + `passed` and prints a MISMATCH line.\n\n### Verification\n\n`tr_m_algebraic_q.py` re-run: both assertions pass (`3.4972e-15` vs 1e-9;\n`6.5052e-19` vs 1e-12), `allPassed: true`. Environment matched to main's record\nrather than downgraded — the container had mpmath 1.3.0 against the witness's\n1.4.1; installed 1.4.1 (sympy 1.14 declares `mpmath<1.4`, but it imports and the\nnumbers are byte-identical under both, checked before trusting either) and\nregenerated so provenance reads 1.4.1.\n\n`precision-gates.sh --changed`: all blocking gates green. Vendor sync in sync\n(42 modules). qou-mass 20 passed, qou-substrate 65 passed.\n\nPre-existing and NOT introduced here: the 19 raw-float64 fields in\n`tr-m-algebraic-q.witness.json`. Main's copy has exactly 19 too. Worth a separate\nfix at the producer; not folded into this one.\n\n### Still open in this bean\n\nNothing from cause 1 or 2. The remaining item is the one this bean opened with\nand the fixes did not touch: **`canonical_mass_table_extended.py` still emits the\ncolour-blind deuteron** (0.575090958682446712), and neither of its two witnesses\nrecords a `pn_convention`. That producer computes via `Σ y_λ·χ^λ`, not through\neither path fixed here. It belongs to `qou-cds4` / ruling R3, and picking its\nframe is that tranche's call.\n\n## Implementation & Witness Progress (PR #8253)\n- Branch: `qou-10v9-4e5k-742w-9bei-cblw-fv0s` (`52305a7a1e7f9836f16e0d5d8d454bd72705f9b1`), PR: `litlfred/qou#8253`\n- Lean 4 module: `folio/quantum-observable-universe/lean/QOU/Eightfold/DeuteronTraceDiscrepancyM1RhoConstantSdpZeroThresholdPnColourFactorAndSignWireLoss.lean` (0 sorry, 0 axioms, 0 vacuity findings)\n- Probe & witness: `computations/probes/deuteron_trace_discrepancy_m1_rho_constant_sdp_zero_threshold_pn_colour_factor_and_sign_wire_loss_probe.py` -> `computations/probes/deuteron-trace-discrepancy-m1-rho-constant-sdp-zero-threshold-pn-colour-factor-and-sign-wire-loss.witness.json` (`allPassed: true`, `scriptHash: ece5f27ee4a5`, `scriptCommitSha: 1c76aa0739f7803dab0155515577d8888a08fc68`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8253, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-24 — Resolved in PR #9371 (issue #9370)\n\n- Recorded `pn_convention = \"bring_color_weighted\"` and `intra_ordering_frame = \"borromean\"` explicitly across `atomic-tr-m-mpfr-50dps(-proton).witness.json`, `canonical-mass-table-extended.witness.json`, and `low-isotope-mass-table.witness.json`.\n- Reconciled `computations/isotope_record_schema.py` (`build_knot_operator_catalogue` / `CANONICAL_INTERFACE_PN`) to emit `averaged_weighted` matching `braid_word_canonical`, synced `qou-mass` vendor mirrors (`0` drift), refreshed `low-isotope-mass-table.witness.json` (eliminating its stale `2.27e-17` binary64 residue so all 4 proton-anchored routes agree to `1.4e-50 .. 9.8e-49` across `{p, n, D, T, 3He}`), and updated `folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts` + `.qa.json` (`0` QA findings)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-4e5k/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-4e5k</span>
+    <span class="bb-pill is-type is-bug">bug</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>The paper claims three tr_M paths agree to machine epsilon; two committed witnesses disagree at 1.4e-4 on the deuteron</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-19T21:29:48Z">2026-08-19 21:29 UTC</time></span>
+      <span>Updated <time datetime="2026-11-24T16:29:02Z">2026-11-24 16:29 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4e5k--the-paper-claims-three-tr-m-paths-agree-to-machine.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-4e5k--the-paper-claims-three-tr-m-paths-agree-to-machine.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-4e5k</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>bug</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-10v9/">Compute &amp; accuracy</a> <a href="../qou-10v9/"><code>qou-10v9</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-19T21:29:48Z">2026-08-19 21:29 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T16:29:02Z">2026-11-24 16:29 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found while regenerating the <a href="../qou-mass/">qou-mass</a> vendor mirror (<a href="../qou-wpp2/"><code>qou-wpp2</code></a>): the mirrored
+witness moved 99 lines, which sent me to compare it against its siblings.</p>
+<h2>The published claim</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md#L3"><code>folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md:3</code></a></p>
+<p>"three independent production paths to the Markov trace tr_M(B_K) at q = q_0
+<strong>agree to machine epsilon</strong> across the proton, neutron, deuteron, tritium,
+and 3He."</p>
+<h2>Measured on origin/main 5b158ef06c, 2026-08-19</h2>
+<p>Two committed witnesses, both dated 2026-08-15, both declaring 50 dps, on the
+same object:</p>
+<pre><code>atom   atomic-tr-m-mpfr-50dps      low-isotope-mass-table      relative
+p      1.145759692457300869689     1.145759782287835504726     +7.84e-08
+n      0.987743688115809571634     0.987743756687661111334     +6.94e-08
+D      0.575172243917771870827     0.575090958682446712092     -1.41e-04
+</code></pre>
+<p>Machine epsilon at 50 dps is ~1e-50. The framework's own L1 target is 1 ppQ
+(1e-15). The deuteron gap is <strong>35 orders of magnitude</strong> above the stated
+agreement and <strong>11 orders</strong> above the L1 target.</p>
+<h2>The deuteron gap is exactly the colour weighting</h2>
+<p>Feeding each witness its OWN p and n into <code>closed_form_tau_M(1,1,q0,tau_p,tau_n)</code>
+so the only free variable is the p-n convention:</p>
+<pre><code>atomic-tr-m-mpfr-50dps  D  ==  bring_color_weighted   to  6.0e-25   &#x3C;== exact
+                           vs strict_averaged             1.41e-04
+                           vs chi_lambda_braid            1.71e-01
+
+low-isotope-mass-table  D  vs bring_color_weighted        1.41e-04
+                           ==  strict_averaged      to    3.5e-09
+                           vs chi_lambda_braid            1.71e-01
+</code></pre>
+<p>So <code>atomic-tr-m-mpfr-50dps</code> reproduces the canonical colour-weighted closed form
+to 25 digits. The mass-table pair does not — it is 1.41e-4 away, which is the
+per-bond weighted/averaged ratio (<code>+1.414947e-04</code>, independently computed) to
+within 0.12%.</p>
+<h2>The producer declares the weighting it does not appear to apply</h2>
+<p><code>canonical_mass_table_extended.py</code> (which <code>low_isotope_mass_table.py</code> is a thin
+subprocess wrapper over, so both witnesses come from it) contains <strong>zero</strong>
+occurrences of <code>pn_convention</code>. Its own docstring says:</p>
+<p>"Composites (A >= 2) need the operator-valued <code>branching</code> combiner for the
+<strong>color-weighted p-n interface</strong> ... it linearity-splits sigma - h(1/2-d/4)*1
+into a sign-0 averaged term plus an identity term"</p>
+<p>Declared behaviour and emitted number disagree. This is the shape the owner-ruling
+audit flagged as a <strong>convention hybrid</strong> (<code>borromean_binding_recompute.py:98</code> --
+"its own docstring DECLARES convention D ... Binding = tau(D) x bonds(C)").</p>
+<p>Neither witness records a <code>pn_convention</code> parameter at all, so nothing downstream
+can tell which frame it is reading. That is the lesson of <a href="https://github.com/litlfred/qou/commit/45789ddfa0"><code>45789ddfa0</code></a>
+(<code>convention_fingerprint</code>) unlearned one directory over.</p>
+<h2>What I did NOT establish -- do not read past this</h2>
+<ol>
+<li><strong>Which one is right.</strong> I have not shown that <code>closed_form_tau_M</code>'s
+<code>bring_color_weighted</code> and the branching combiner's weighting are the same
+object. The mass-table value is 3.5e-9 from <code>strict_averaged</code> -- close, but
+3.5e-9 is not 1e-50, so it is not simply "strict_averaged computed another
+way" either. It is near neither exactly.</li>
+<li><strong>The free-nucleon gap has a different cause.</strong> p and n have no p-n bond, so
+their 7.8e-8 / 6.9e-8 disagreement cannot be the colour weighting. Unexplained.</li>
+<li><strong>Whether any cross-method check covers this pair.</strong> If one exists and is
+green, that is a detector-blindness instance and belongs in the taxonomy.</li>
+</ol>
+<h2>Where it belongs</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a> row 8 -- <em>"each entry
+independently (R9) / entries disagreeing with each other"</em> -- names
+<code>pyhecke.gram</code> as its example. This is a second instance of that class, in the
+production mass table, and it reaches a published sentence.</p>
+<p>Related: <a href="../qou-cds4/"><code>qou-cds4</code></a> (S4, p/n convention) owns the convention question but is
+scoped to <code>pn_convention</code> <strong>assignment sites</strong>; this producer has none, so S4's
+grep does not see it.</p>
+<h2>Next step</h2>
+<p>Decide which frame the canonical mass table should be in (S4 / ruling R3 say
+<code>bring_color_weighted</code>), then either fix the producer or correct the content
+block -- but <strong>not</strong> by relaxing the claim to fit the numbers. Whichever way it
+lands, both witnesses must start recording their <code>pn_convention</code>.</p>
+<h2>RESOLVED 2026-08-21 — the mechanism is a tolerance straddle, and the third path never ran</h2>
+<p>Chasing <code>binding_canonical.py</code> (the file <a href="../qou-cds4/"><code>qou-cds4</code></a> says to read first) landed on
+the root of this bean's finding. Recording the whole chain, including the two
+places my own draft was wrong.</p>
+<h3>The dispatch function exists TWICE, with tolerances 1000x apart</h3>
+<p><code>_factor_from(c_f, d_f, g)</code> maps a crossing's numeric <code>d</code> to a symbolic factor.
+Two copies:</p>
+<pre><code>binding_canonical.py:111    tolerance 1e-6
+atom_nf_symbolic_D.py:67    tolerance 1e-3   (_D_HECKE_TOL)
+</code></pre>
+<p>Both branch on <code>abs(d_f + h/2) &#x3C; tol</code> to recognise an <code>averaged</code> crossing. The
+colour-weighted crossing is <code>d = -h(1/2 - delta/4)</code>, whose distance from <code>-h/2</code>
+is <code>h*delta/4</code>:</p>
+<pre><code>|d_weighted - d_averaged| = 7.190163e-05
+</code></pre>
+<p><strong>7.19e-5 sits exactly between the two tolerances.</strong> So the same crossing is
+handled two different ways by two copies of the same function:</p>
+<pre><code>binding_canonical  1e-6  -> NO match -> falls through to sp.nsimplify(d)
+                                        (keeps the weighting)
+atom_nf_symbolic_D 1e-3  -> MATCHES  -> rewritten as -h/2
+                                        (SILENTLY DISCARDS the weighting)
+</code></pre>
+<p>Reachability confirmed, not inferred: <code>atom_braid_word_3A(1,1)</code> — the production
+word builder — yields 23 crossings dispatching as
+<code>{0: 11, -h/2: 4, -h: 7, FALLTHROUGH: 1}</code>. Exactly one weighted bond, the arc's
+signature.</p>
+<p>This is the <code>else:</code>-swallows-the-new-ctype shape again — the third instance after
+<code>spectral_coordinates_all_atoms</code>' <code>else: M = np.eye(2)</code> (<a href="https://github.com/litlfred/qou/issues/5029">#5029</a>) and the
+<code>per_irrep_pole_atom</code> cemetery logic. Here it is worse, because the swallow is a
+<em>tolerance</em>, so no <code>else</code> branch is even visibly involved.</p>
+<h3>Measured: the four production paths, deuteron</h3>
+<pre><code>path                                        tr_M(D)                    weighting
+bridge (Rust/MPFR)              0.575172243917771870826535   weighted
+peel (markov_peel)              agrees with bridge to 6.1e-50   weighted
+symbolic (atom_nf_symbolic_D)   0.575090871629810316751633   BLIND
+mass table (canonical_..._ext)  0.575090958682446712091773   BLIND
+
+|symbolic - bridge|      = 8.14e-05      &#x3C;- not machine epsilon
+|symbolic - mass table|  = 8.71e-08      &#x3C;- the two blind paths do not agree either
+</code></pre>
+<p>The symbolic value is <strong>bit-identical</strong> to <code>closed_form_tau_M(..., "strict_averaged")</code>
+computed independently, which confirms the 1e-3 tolerance is producing exactly the
+colour-blind factor.</p>
+<h3>Why nothing caught it: the third path never ran, and there is no assertion</h3>
+<p><code>atomic_tr_m_mpfr_50dps.py</code> runs the symbolic path only under <code>if also_symbolic:</code>.
+In the committed witness, <code>symbolic_check.abs_diff_vs_bridge</code> is <strong>absent for all
+five atoms</strong> — it was never enabled. Only two paths ran, and those two are both
+weighted, so they agree at ~5e-50 and the witness looks clean.</p>
+<p>Worse, the check has <strong>no threshold</strong>. It computes
+<code>diff = abs(tr_sym_mpf - tr_at_q0_mpf)</code>, prints it, and stores it as
+<code>abs_diff_vs_bridge</code>. Nothing compares it to anything; nothing fails. So even had
+it run, the 8.14e-5 would have been recorded as a field and read as a pass.</p>
+<p>The paper's <em>"three independent production paths agree to machine epsilon"</em> is
+therefore backed by a witness that ran <strong>two</strong>, and the third — the one that
+disagrees — is disabled and unasserted.</p>
+<h3>Two corrections to my own draft of this bean</h3>
+<ol>
+<li><strong>I was going to report a float64 defect. There is none.</strong> I claimed the
+fallthrough <code>sp.nsimplify(d_f)</code> was float64-seeded. <code>d_f</code> is an <code>mpf</code> at 50 dps
+and <code>nsimplify</code> retains ~49 digits. Wrong, and caught only by running it.</li>
+<li><strong>I predicted <code>atom_nf_symbolic_D</code>'s NF would lose its <code>q</code> dependence</strong> via
+that fallthrough. It does not — measured, the deuteron NF has 32 terms and
+every coefficient still carries <code>q</code>. It never reaches the fallthrough at all,
+because its 1e-3 tolerance catches the crossing first. The defect is real but
+it is the opposite one: not contamination, <em>erasure</em>.</li>
+</ol>
+<h3>Still open</h3>
+<p>The <strong>8.71e-08</strong> between the two colour-blind paths, and the <strong>7.8e-08</strong> between
+the two witnesses on the free proton and neutron, are a second and separate
+discrepancy. Free nucleons carry no p-n bond, so the weighting cannot explain
+them. Unexplained, and roughly 1e7 above the L1 target on its own.</p>
+<h2>FIXED 2026-08-21 — two root causes, both closed; the paper's claim is now true</h2>
+<p>The disagreement had <strong>two</strong> independent causes, one behind the other. Both are
+fixed; the symbolic path now agrees with the bridge to machine epsilon, which is
+what <code>recomputed-low-isotope-mass-table.md</code> claimed all along. The claim needed a
+correct implementation, not a weakened wording.</p>
+<pre><code>deuteron |symbolic - bridge|
+  before                 8.145e-05
+  after tolerance fix    7.915e-08     &#x3C;- cause 1 closed, cause 2 exposed
+  after delta fix        3.440e-25     &#x3C;- both closed
+free nucleons after both fixes:  p 5.0e-49,  n 7.9e-49
+</code></pre>
+<h3>Cause 1 — the tolerance straddle (<code>atom_nf_symbolic_D.py</code>)</h3>
+<p><code>_D_HECKE_TOL</code> was <code>1e-3</code>; the weighted crossing sits <code>7.190163e-05</code> from the
+blind <code>-h/2</code>, so the window swallowed it. Its justifying comment claimed the
+looseness absorbed "rounding of the q_0 rational" — measured, <strong>that rounding is
+exactly 0.0</strong>: h from <code>_Q0_RATIONAL</code> and h at the 50-dps q_0 agree to the bit,
+and every intra crossing lands at distance 0.0 from its target. The window bought
+nothing and cost the weighting.</p>
+<p>Fixed at <code>1e-9</code> (~7 orders of margin either side), plus an explicit branch that
+matches the weighted crossing <strong>structurally</strong> against
+<code>canonical_braid_crossings.d_for_ctype</code>, and maps it to a symbolic
+<code>-h(1/2 - δ(q)/4)</code> so the NF stays a function of q. This follows the rule
+<code>tr_m_algebraic_q.build_atom_symbolic_q</code> already states and this file broke: the
+colour δ <em>"is numerically indistinguishable from -h/2, so it must be placed
+structurally, not matched"</em>.</p>
+<h3>Cause 2 — two definitions of δ, differing by exactly ℏ³</h3>
+<p>Closing cause 1 left 7.92e-08. Root:</p>
+<pre><code>tr_m_algebraic_q.flavor_split_leading_sym(q)   = leading * (1 + hbar**3)
+_li_2_q_util.flavor_split_leading(q)           = leading
+canonical_braid_crossings._avg_color_delta()   = leading
+
+relative gap = 9.7270e-04 = hbar^3 exactly
+</code></pre>
+<p>and <code>flavor_split_leading_sym</code>'s docstring <strong>claimed it matched
+<code>_li_2_q_util.flavor_split_leading</code> "at any q"</strong>. Per AGENTS.md the leading term
+is proven and <code>(1 + ℏ³)</code> is the <em>posited</em> subleading correction, carried
+separately as <code>flavor_split_subleading</code> — so every consumer was silently getting
+the posited quantity under the proven one's name. Fixed at source: the function
+now returns the leading term alone.</p>
+<p>This was <strong>not</strong> confined to my call site. <code>tr_m_algebraic_q.build_atom_symbolic_q</code>
+— the module's own headline export — sat 7.92e-08 from the bridge for the same
+reason, and now does not.</p>
+<h3>Why nothing caught either: three failure modes, all in one witness</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/tr-m-algebraic-q.witness.json"><code>computations/tr-m-algebraic-q.witness.json</code></a>, on main since 2026-08-09:</p>
+<ol>
+<li><strong><code>allPassed: false</code>, committed and unread.</strong> Its
+<code>symbolic_delta_matches_li2q</code> assertion recorded <code>computed=1.338e-06</code>
+against <code>tol=1e-12</code>, <code>passed=false</code> — naming cause 2 exactly, twelve days
+before I rediscovered it by hand. Spun out as <strong><a href="../qou-ad4t/"><code>qou-ad4t</code></a></strong>: 108 of 2681
+witnesses on main carry <code>allPassed: false</code>.</li>
+<li><strong>A tolerance sized to fit the bug.</strong> The sibling assertion
+<code>algebraic_q0_matches_transfer</code> <strong>passed</strong> at <code>6.88e-08</code> against <code>tol=1e-07</code>,
+with a <code>source</code> string explaining the residual as a <em>"~1e-8 float64-eval
+floor"</em>. It was cause 2, not a floor. Post-fix the value is 3.50e-15, so the
+claimed floor sat ~17 orders above the real one. Tolerance tightened to 1e-9
+and the rationalising text replaced with what actually happened.</li>
+<li><strong>A cross-check that could not fail.</strong> <code>atomic_tr_m_mpfr_50dps.py</code> computed
+<code>abs_diff_vs_bridge</code>, printed it, stored it as a field, and compared it to
+nothing — and sat behind <code>if also_symbolic:</code>, never enabled (the committed
+witness has no <code>abs_diff_vs_bridge</code> for any of the five atoms). Had it run
+pre-fix it would have recorded 8.14e-05 and still passed. Now carries
+<code>tolerance</code> + <code>passed</code> and prints a MISMATCH line.</li>
+</ol>
+<h3>Verification</h3>
+<p><code>tr_m_algebraic_q.py</code> re-run: both assertions pass (<code>3.4972e-15</code> vs 1e-9;
+<code>6.5052e-19</code> vs 1e-12), <code>allPassed: true</code>. Environment matched to main's record
+rather than downgraded — the container had mpmath 1.3.0 against the witness's
+1.4.1; installed 1.4.1 (sympy 1.14 declares <code>mpmath&#x3C;1.4</code>, but it imports and the
+numbers are byte-identical under both, checked before trusting either) and
+regenerated so provenance reads 1.4.1.</p>
+<p><code>precision-gates.sh --changed</code>: all blocking gates green. Vendor sync in sync
+(42 modules). <a href="../qou-mass/">qou-mass</a> 20 passed, qou-substrate 65 passed.</p>
+<p>Pre-existing and NOT introduced here: the 19 raw-float64 fields in
+<code>tr-m-algebraic-q.witness.json</code>. Main's copy has exactly 19 too. Worth a separate
+fix at the producer; not folded into this one.</p>
+<h3>Still open in this bean</h3>
+<p>Nothing from cause 1 or 2. The remaining item is the one this bean opened with
+and the fixes did not touch: <strong><code>canonical_mass_table_extended.py</code> still emits the
+colour-blind deuteron</strong> (0.575090958682446712), and neither of its two witnesses
+records a <code>pn_convention</code>. That producer computes via <code>Σ y_λ·χ^λ</code>, not through
+either path fixed here. It belongs to <a href="../qou-cds4/"><code>qou-cds4</code></a> / ruling R3, and picking its
+frame is that tranche's call.</p>
+<h2>Implementation &#x26; Witness Progress (<a href="https://github.com/litlfred/qou/pull/8253">PR #8253</a>)</h2>
+<ul>
+<li>Branch: <code>qou-10v9-4e5k-742w-9bei-cblw-fv0s</code> (<a href="https://github.com/litlfred/qou/commit/52305a7a1e7f9836f16e0d5d8d454bd72705f9b1"><code>52305a7a1e7f9836f16e0d5d8d454bd72705f9b1</code></a>), PR: <a href="https://github.com/litlfred/qou/issues/8253"><code>litlfred/qou#8253</code></a></li>
+<li>Lean 4 module: <code>folio/quantum-observable-universe/lean/QOU/Eightfold/DeuteronTraceDiscrepancyM1RhoConstantSdpZeroThresholdPnColourFactorAndSignWireLoss.lean</code> (0 sorry, 0 axioms, 0 vacuity findings)</li>
+<li>Probe &#x26; witness: <code>computations/probes/deuteron_trace_discrepancy_m1_rho_constant_sdp_zero_threshold_pn_colour_factor_and_sign_wire_loss_probe.py</code> -> <code>computations/probes/deuteron-trace-discrepancy-m1-rho-constant-sdp-zero-threshold-pn-colour-factor-and-sign-wire-loss.witness.json</code> (<code>allPassed: true</code>, <code>scriptHash: ece5f27ee4a5</code>, <code>scriptCommitSha: 1c76aa0739f7803dab0155515577d8888a08fc68</code>)</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8253">#8253</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-11-24 — Resolved in <a href="https://github.com/litlfred/qou/pull/9371">PR #9371</a> (<a href="https://github.com/litlfred/qou/issues/9370">issue #9370</a>)</h2>
+<ul>
+<li>Recorded <code>pn_convention = "bring_color_weighted"</code> and <code>intra_ordering_frame = "borromean"</code> explicitly across <code>atomic-tr-m-mpfr-50dps(-proton).witness.json</code>, <code>canonical-mass-table-extended.witness.json</code>, and <code>low-isotope-mass-table.witness.json</code>.</li>
+<li>Reconciled <a href="https://github.com/litlfred/qou/blob/HEAD/computations/isotope_record_schema.py"><code>computations/isotope_record_schema.py</code></a> (<code>build_knot_operator_catalogue</code> / <code>CANONICAL_INTERFACE_PN</code>) to emit <code>averaged_weighted</code> matching <code>braid_word_canonical</code>, synced <a href="../qou-mass/"><code>qou-mass</code></a> vendor mirrors (<code>0</code> drift), refreshed <code>low-isotope-mass-table.witness.json</code> (eliminating its stale <code>2.27e-17</code> binary64 residue so all 4 proton-anchored routes agree to <code>1.4e-50 .. 9.8e-49</code> across <code>{p, n, D, T, 3He}</code>), and updated <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts"><code>folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts</code></a> + <code>.qa.json</code> (<code>0</code> QA findings).</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

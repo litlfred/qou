@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s9au",
+  "dcterms:title": "The rank-N Ocneanu family: z_N = q^(2N-1)(q^2-1)/(q^(2N)-1); D is N=2",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-04T02:45:39Z",
+  "dcterms:modified": "2026-09-04T02:46:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s9au--the-rank-n-ocneanu-family-z-n-q2n-1q2-1q2n-1-d-is.md"
+  },
+  "dcterms:description": "PROVED + MEASURED 2026-09-04, commit be970862cf.\n\n**z_N = (q - 1/q) q^(2N)/(q^(2N)-1)**, exact in q, verified in sympy N=1..8 against\ncomputations/y_lambda_su_n.py (the corpus's own hook-content producer).\n\n  z_1 = q                    gl(1)\n  z_2 = q^3/(q^2+1)          CONVENTION D, on the nose; z_2(q0) matches REG_ZD\n  z_3 = q^5/(q^4+q^2+1)      = 0.44930480909020786056 at q0 -- the flavour value\n  z_N -> q - 1/q             the Hecke coefficient; uncapped limit, never attained\n\nCarriers: QOU/Eightfold/OcneanuRankFamily.lean (16 decls, sorry-free) +\ncomputations/ocneanu_rank_family_closed_form_probe.py (symbolic, no float64).\n\nTWO CONSEQUENCES.\n(1) Rank is recoverable from z: strictly antitone in N for q>1, hence injective\n    (conventionD_forces_rank_two). Convention D is a RANK COMMITMENT, not a\n    normalisation choice. Lean form of ocneanu_N_lockin_probe.py.\n(2) The row cap IS the volume form. Cell (N+1,1) has content -N, so the numerator\n    picks up [0]_q = 0. Last block surviving at rank N is the column (1^N) =\n    Lambda^N of the fundamental = the determinant; first to die is (1^(N+1)).\n    So the N of VolumeFormDegree.rank_eq_of_volumeForm and the N of the trace are\n    ONE number: condition 5 (Lambda^2 V = 1) and convention D are the same\n    commitment stated twice.\n\nNOT proved: that markovParam N IS the SU(N) Markov parameter (hook-content\nprincipal specialisation -- no Mathlib API, verified in the probe and cited); that\na rank-3 trace EXISTS compatible with axioms 1-4 (z_3 is a specification, not a\nconstruction). Which rank the axioms supply is qou-j3w6, still the author's."
+}

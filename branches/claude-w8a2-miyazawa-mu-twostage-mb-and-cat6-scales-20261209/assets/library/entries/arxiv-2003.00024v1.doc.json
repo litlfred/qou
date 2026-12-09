@@ -1,0 +1,1539 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2003.00024v1",
+  "title": "arxiv-2003.00024v1",
+  "variant": "pdf",
+  "pages": 37,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Supplemental Information",
+      "number": "1",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-supplemental-information"
+    },
+    {
+      "level": 2,
+      "title": "Fabrication procedure",
+      "number": "1.1",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-11-fabrication-procedure"
+    },
+    {
+      "level": 3,
+      "title": "Tantalum Etch",
+      "number": "1.1.1",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-111-tantalum-etch"
+    },
+    {
+      "level": 3,
+      "title": "Sapphire Preparation",
+      "number": "1.1.2",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-112-sapphire-preparation"
+    },
+    {
+      "level": 2,
+      "title": "Device Packaging",
+      "number": "1.2",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-12-device-packaging"
+    },
+    {
+      "level": 2,
+      "title": "Measurement Setup",
+      "number": "1.3",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-13-measurement-setup"
+    },
+    {
+      "level": 2,
+      "title": "Other Device Designs and Fabrication Processes",
+      "number": "1.4",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-14-other-device-designs-and-fabrication-processe"
+    },
+    {
+      "level": 3,
+      "title": "2D Transmons on Sapphire",
+      "number": "1.4.1",
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-141-2d-transmons-on-sapphire"
+    },
+    {
+      "level": 3,
+      "title": "2D Transmon on Silicon",
+      "number": "1.4.2",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-142-2d-transmon-on-silicon"
+    },
+    {
+      "level": 3,
+      "title": "3D Transmons",
+      "number": "1.4.3",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-143-3d-transmons"
+    },
+    {
+      "level": 2,
+      "title": "Tantalum Fluxonium",
+      "number": "1.5",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-15-tantalum-fluxonium"
+    },
+    {
+      "level": 2,
+      "title": "Additional Materials Characterization",
+      "number": "1.6",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-16-additional-materials-characterization"
+    },
+    {
+      "level": 3,
+      "title": "X-ray Diffraction",
+      "number": "1.6.1",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-161-x-ray-diffraction"
+    },
+    {
+      "level": 3,
+      "title": "Grain Boundaries",
+      "number": "1.6.2",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-162-grain-boundaries"
+    },
+    {
+      "level": 3,
+      "title": "Tantalum Oxide",
+      "number": "1.6.3",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-163-tantalum-oxide"
+    },
+    {
+      "level": 3,
+      "title": "Sapphire-Tantalum Interface",
+      "number": "1.6.4",
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-164-sapphire-tantalum-interface"
+    },
+    {
+      "level": 3,
+      "title": "XPS, AFM, XRD characterization",
+      "number": "1.6.5",
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-165-xps-afm-xrd-characterization"
+    },
+    {
+      "level": 3,
+      "title": "Electron Microscopy Characterization",
+      "number": "1.6.6",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-166-electron-microscopy-characterization"
+    },
+    {
+      "level": 2,
+      "title": "CPMG",
+      "number": "1.7",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-17-cpmg"
+    },
+    {
+      "level": 2,
+      "title": "Fitting Procedure",
+      "number": "1.8",
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-18-fitting-procedure"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 8,
+      "labelStart": "1",
+      "labelEnd": "8",
+      "words": 2196,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tantalum ﬁlms",
+          "heading": false
+        },
+        {
+          "term": "deposited tantalum",
+          "heading": false
+        },
+        {
+          "term": "transmon qubits",
+          "heading": false
+        },
+        {
+          "term": "oxide thickness",
+          "heading": false
+        },
+        {
+          "term": "materials improvements",
+          "heading": false
+        },
+        {
+          "term": "piranha cleaning",
+          "heading": false
+        },
+        {
+          "term": "qubit lifetimes",
+          "heading": false
+        },
+        {
+          "term": "wet etch",
+          "heading": false
+        }
+      ],
+      "extract": "New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds Alex P. M. Place1∗, Lila V. H. Rodgers1∗, Pranav Mundada1, Basil M. Smitham1, Mattias Fitzpatrick1, Zhaoqi Leng2, Anjali Premkumar1, Jacob Bryon1, Sara Sussman2, Guangming Cheng3, Trisha Madhavan1, Harshvardhan K. Babla1, Berthold J¨ack2, Andr´as Gyenis1, Nan Yao3, Robert J. Cava4, Nathalie P. de Leon1, Andrew",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-supplemental-information",
+      "number": "1",
+      "title": "Supplemental Information",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 2,
+      "summary": null,
+      "keywords": [],
+      "extract": "Supplemental Information",
+      "extractCut": false
+    },
+    {
+      "id": "sec-001-11-fabrication-procedure",
+      "number": "1.1",
+      "title": "Fabrication procedure",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 9,
+      "labelStart": "8",
+      "labelEnd": "9",
+      "words": 421,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "resist",
+          "heading": false
+        },
+        {
+          "term": "tantalum",
+          "heading": false
+        },
+        {
+          "term": "deposited",
+          "heading": false
+        },
+        {
+          "term": "aluminum",
+          "heading": false
+        },
+        {
+          "term": "electron beam",
+          "heading": false
+        },
+        {
+          "term": "sonicating",
+          "heading": false
+        },
+        {
+          "term": "mbar",
+          "heading": false
+        },
+        {
+          "term": "fabrication",
+          "heading": true
+        }
+      ],
+      "extract": "Fabrication procedure The 2D transmon qubits are fabricated on c-plane sapphire substrates (Crystec GmbH) that are 0.53 mm thick and double-side polished (Fig. S1). Prior to deposition, the wafer is dipped in a piranha solution then cleaned with an oxygen plasma (Technics PE-IIA System) immediately before loading into the sputterer. Tantalum is deposited on the sapphire substrate at high temperature (approximately",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-111-tantalum-etch",
+      "number": "1.1.1",
+      "title": "Tantalum Etch",
+      "level": 3,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 148,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "etch",
+          "heading": true
+        },
+        {
+          "term": "tantalum",
+          "heading": true
+        },
+        {
+          "term": "wet etch",
+          "heading": false
+        },
+        {
+          "term": "sidewalls",
+          "heading": false
+        },
+        {
+          "term": "etched",
+          "heading": false
+        }
+      ],
+      "extract": "Tantalum Etch Initially we etched tantalum using a reactive-ion etch (8:3:2 CHF3:SF6:Ar chemistry at 50 mTorr, RF/ICP power of 100 W/100 W). However, scanning electron microscopy (SEM) im- ages showed rough edges as well as small pillars and boulders near the sidewalls, likely due to micromasking (Fig. S2A, B). The anomalous objects in Fig. S2B remained after the device was cleaned in piranha solution and treated in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-112-sapphire-preparation",
+      "number": "1.1.2",
+      "title": "Sapphire Preparation",
+      "level": 3,
+      "pageStart": 9,
+      "pageEnd": 11,
+      "labelStart": "9",
+      "labelEnd": "11",
+      "words": 454,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sapphire",
+          "heading": true
+        },
+        {
+          "term": "sapphire etch",
+          "heading": false
+        },
+        {
+          "term": "sapphire surface",
+          "heading": false
+        },
+        {
+          "term": "piranha cleaned",
+          "heading": false
+        },
+        {
+          "term": "sulfuric acid",
+          "heading": false
+        },
+        {
+          "term": "surface morphology",
+          "heading": false
+        },
+        {
+          "term": "zinc",
+          "heading": false
+        },
+        {
+          "term": "xps",
+          "heading": false
+        }
+      ],
+      "extract": "Sapphire Preparation We use aggressive cleans and etches to remove the contaminants on our samples after dicing, stripping resist, and sonicating in solvents. In particular, AFM reveals an abundance of particu- lates on the surface (Fig. S3A), which are removed by cleaning in piranha solution (Fig. S3B). 9 Additionally, the carbon signal in XPS is attenuated by a factor of 5 after piranha cleaning, il- lustrating a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-12-device-packaging",
+      "number": "1.2",
+      "title": "Device Packaging",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 12,
+      "labelStart": "11",
+      "labelEnd": "12",
+      "words": 238,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "oxygen-free copper",
+          "heading": false
+        },
+        {
+          "term": "pcb",
+          "heading": false
+        },
+        {
+          "term": "device",
+          "heading": true
+        },
+        {
+          "term": "packaging",
+          "heading": true
+        },
+        {
+          "term": "lid",
+          "heading": false
+        },
+        {
+          "term": "mounted",
+          "heading": false
+        },
+        {
+          "term": "enclosure",
+          "heading": false
+        }
+      ],
+      "extract": "Device Packaging The completed devices are ﬁrst mounted to a printed circuit board (PCB). The edge of the tan- talum ground plane is ﬁrmly pressed against the PCB’s copper backside, sandwiched between the PCB and a piece of aluminum-coated oxygen-free copper. The device is then wirebonded (Fig. S5A, B). An aluminum-coated oxygen-free copper lid is sometimes placed above the qubit (Table S1 column ”Enclosure Lid",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-13-measurement-setup",
+      "number": "1.3",
+      "title": "Measurement Setup",
+      "level": 2,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": "12",
+      "labelEnd": "12",
+      "words": 203,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "setup",
+          "heading": true
+        },
+        {
+          "term": "measurement",
+          "heading": true
+        },
+        {
+          "term": "signal",
+          "heading": false
+        },
+        {
+          "term": "ghz",
+          "heading": false
+        },
+        {
+          "term": "transmon",
+          "heading": false
+        },
+        {
+          "term": "measured",
+          "heading": false
+        }
+      ],
+      "extract": "Measurement Setup Each transmon is capacitively coupled to a microwave resonator, allowing the state of the qubit to be measured dispersively (35). The transmon frequencies range from 3.1 - 5.5 GHz while the resonators range in frequency from 6.8 - 7.3 GHz. An overview of the setup used to mea- sure a majority of the devices is given in Fig. S6. An Agilent E8267D vector signal generator, Holzworth HS9004A RF",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-14-other-device-designs-and-fabrication-processe",
+      "number": "1.4",
+      "title": "Other Device Designs and Fabrication Processes",
+      "level": 2,
+      "pageStart": 12,
+      "pageEnd": 13,
+      "labelStart": "12",
+      "labelEnd": "13",
+      "words": 362,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "wet etch",
+          "heading": false
+        },
+        {
+          "term": "sapphire substrate",
+          "heading": false
+        },
+        {
+          "term": "device",
+          "heading": true
+        },
+        {
+          "term": "fabrication",
+          "heading": true
+        },
+        {
+          "term": "subsequent devices",
+          "heading": false
+        },
+        {
+          "term": "reactive ion",
+          "heading": false
+        },
+        {
+          "term": "ion etching",
+          "heading": false
+        },
+        {
+          "term": "tantalum",
+          "heading": false
+        }
+      ],
+      "extract": "Other Device Designs and Fabrication Processes Table S1 summarizes different iterations of the fabrication procedure. Initially we made a tanta- lum transmon using our standard niobium processing techniques (reactive ion etching, no acid cleaning). This material switch alone improved the coherence time by more than a factor of four compared to the control sample (Table S1, Devices 1a and Nb1). We then began to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-141-2d-transmons-on-sapphire",
+      "number": "1.4.1",
+      "title": "2D Transmons on Sapphire",
+      "level": 3,
+      "pageStart": 13,
+      "pageEnd": 14,
+      "labelStart": "13",
+      "labelEnd": "14",
+      "words": 42,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "transmons",
+          "heading": true
+        },
+        {
+          "term": "sapphire",
+          "heading": true
+        },
+        {
+          "term": "devices",
+          "heading": false
+        }
+      ],
+      "extract": "2D Transmons on Sapphire We measured two different geometries of transmons: devices with double-pad capacitors, where neither pad has a direct ground connection (Fig. 1A), and Xmon-style devices (56), where the ground plane serves as one side of the transmon’s capacitor. 13",
+      "extractCut": false
+    },
+    {
+      "id": "sec-008-142-2d-transmon-on-silicon",
+      "number": "1.4.2",
+      "title": "2D Transmon on Silicon",
+      "level": 3,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": "14",
+      "labelEnd": "14",
+      "words": 109,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "silicon",
+          "heading": true
+        },
+        {
+          "term": "transmon",
+          "heading": true
+        },
+        {
+          "term": "e-beam",
+          "heading": false
+        },
+        {
+          "term": "fabrication process",
+          "heading": false
+        }
+      ],
+      "extract": "2D Transmon on Silicon We fabricated a 2D, double-pad, tantalum transmon on silicon (Device Si1) with a similar de- sign to that used for the devices on sapphire. The primary elements that changed during the fabrication process were: (i) a different plasma etch time to avoid overetching into the silicon, (ii) no aluminum layer was deposited on top of the e-beam resist prior to e-beam lithography, and (iii) the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-143-3d-transmons",
+      "number": "1.4.3",
+      "title": "3D Transmons",
+      "level": 3,
+      "pageStart": 14,
+      "pageEnd": 15,
+      "labelStart": "14",
+      "labelEnd": "15",
+      "words": 215,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "transmons",
+          "heading": true
+        },
+        {
+          "term": "aluminum",
+          "heading": false
+        },
+        {
+          "term": "devices",
+          "heading": false
+        },
+        {
+          "term": "cavity",
+          "heading": false
+        },
+        {
+          "term": "mounted",
+          "heading": false
+        },
+        {
+          "term": "chip",
+          "heading": false
+        }
+      ],
+      "extract": "3D Transmons We mounted our 3D transmons in an 8.0 GHz aluminum rectangular cavity with a 250 kHz linewidth (8). Double-pad transmons were fabricated with the same process described above on approximately 2.5 × 7.5 mm sapphire chips. After the aluminum cavity was etched (4 hours in Aluminum Etchant Type A from Transene Company, Inc.) to remove any contaminants and machining cracks, the device was mounted in the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-15-tantalum-fluxonium",
+      "number": "1.5",
+      "title": "Tantalum Fluxonium",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 104,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tantalum",
+          "heading": true
+        },
+        {
+          "term": "ﬂuxonium qubit",
+          "heading": false
+        },
+        {
+          "term": "fluxonium",
+          "heading": true
+        }
+      ],
+      "extract": "Tantalum Fluxonium We fabricated a light ﬂuxonium qubit (57) made using tantalum capacitor pads and aluminum junctions. Our qubit has a Josephson energy of 0.92 GHz, a capacitive energy of 3.6 GHz, and an inductive energy of 0.53 GHz. We found a plasmon T1 of 0.063 ± 0.004 ms and a maximum ﬂuxon T1 of 1.9 ± 0.2 ms, although we saw time ﬂuctuations in the ﬂuxon T1 on the order of a millisecond. The resonant frequency",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-16-additional-materials-characterization",
+      "number": "1.6",
+      "title": "Additional Materials Characterization",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 3,
+      "summary": null,
+      "keywords": [],
+      "extract": "Additional Materials Characterization",
+      "extractCut": false
+    },
+    {
+      "id": "sec-012-161-x-ray-diffraction",
+      "number": "1.6.1",
+      "title": "X-ray Diffraction",
+      "level": 3,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 127,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tantalum ﬁlms",
+          "heading": false
+        },
+        {
+          "term": "stem images",
+          "heading": false
+        },
+        {
+          "term": "diffraction",
+          "heading": true
+        },
+        {
+          "term": "α-tantalum",
+          "heading": false
+        }
+      ],
+      "extract": "X-ray Diffraction We use XRD to study the crystal structure of our ﬁlms over a much larger area than is feasible with STEM images (Fig. S8). An acquired spectrum of a ﬁlm exhibits a strong peak cor- responding to α-tantalum [110] (33), corroborating STEM images that suggest that our ﬁlms grow uniformly along that direction (Fig. 3A). Additionally, we observe peaks corresponding to sapphire [006] (54) and α-tantalum",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-162-grain-boundaries",
+      "number": "1.6.2",
+      "title": "Grain Boundaries",
+      "level": 3,
+      "pageStart": 15,
+      "pageEnd": 16,
+      "labelStart": "15",
+      "labelEnd": "16",
+      "words": 143,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "grain boundaries",
+          "heading": true
+        },
+        {
+          "term": "diffraction pattern",
+          "heading": false
+        },
+        {
+          "term": "grain boundary",
+          "heading": false
+        },
+        {
+          "term": "oxygen",
+          "heading": false
+        },
+        {
+          "term": "s9e",
+          "heading": false
+        }
+      ],
+      "extract": "Grain Boundaries We further interrogate the grain boundaries visible in a plane-view image (Fig. S9A) by using energy dispersive x-ray spectroscopy (EDS) to perform spatially-resolved elemental analysis. We ﬁnd a uniform distribution of tantalum (Fig. S9B) and oxygen (Fig. S9C) over the region, 15 and no oxygen enrichment at the grain boundaries. This suggests that our ﬁlms do not grow oxide between the grains, and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-163-tantalum-oxide",
+      "number": "1.6.3",
+      "title": "Tantalum Oxide",
+      "level": 3,
+      "pageStart": 16,
+      "pageEnd": 17,
+      "labelStart": "16",
+      "labelEnd": "17",
+      "words": 324,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "oxide",
+          "heading": true
+        },
+        {
+          "term": "oxide thickness",
+          "heading": false
+        },
+        {
+          "term": "tantalum",
+          "heading": true
+        },
+        {
+          "term": "metal peak",
+          "heading": false
+        },
+        {
+          "term": "binding energy",
+          "heading": false
+        },
+        {
+          "term": "xps",
+          "heading": false
+        },
+        {
+          "term": "higher binding",
+          "heading": false
+        },
+        {
+          "term": "lower binding",
+          "heading": false
+        }
+      ],
+      "extract": "Tantalum Oxide An atomic-resolution STEM image of a 50 nm region of the tantalum surface reveals an amor- phous oxide that is 2-3 nm thick (Fig. S10A). We further study this oxide using XPS to estimate oxide thickness and composition over a larger area (250 µm spot size) (Fig. S10B, D, E, F). XPS scans of the tantalum ﬁlm show two sharp lower binding energy peaks assigned to tantalum metal 4f7/2 and 4f5/2 orbitals",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-164-sapphire-tantalum-interface",
+      "number": "1.6.4",
+      "title": "Sapphire-Tantalum Interface",
+      "level": 3,
+      "pageStart": 17,
+      "pageEnd": 17,
+      "labelStart": "17",
+      "labelEnd": "17",
+      "words": 59,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "interface",
+          "heading": true
+        },
+        {
+          "term": "sapphire",
+          "heading": false
+        },
+        {
+          "term": "tantalum",
+          "heading": false
+        }
+      ],
+      "extract": "Sapphire-Tantalum Interface For completeness, we include an iDPC STEM image showing the interface between sapphire and tantalum viewed from ⟨1¯100⟩sapphire and ⟨100⟩tantalum zone axes (Fig. S11A). We also propose atomistic models for an ideal sapphire-tantalum interface shown in Figs. S11B and C, as a starting point for future studies on the impact of sapphire surface morphology on heteroepitaxial growth.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-016-165-xps-afm-xrd-characterization",
+      "number": "1.6.5",
+      "title": "XPS, AFM, XRD characterization",
+      "level": 3,
+      "pageStart": 17,
+      "pageEnd": 18,
+      "labelStart": "17",
+      "labelEnd": "18",
+      "words": 158,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "afm",
+          "heading": true
+        },
+        {
+          "term": "xps",
+          "heading": true
+        },
+        {
+          "term": "xrd",
+          "heading": true
+        },
+        {
+          "term": "detector",
+          "heading": false
+        },
+        {
+          "term": "x-ray",
+          "heading": false
+        }
+      ],
+      "extract": "XPS, AFM, XRD characterization All XPS, AFM, and XRD data were acquired using tools in the Imaging and Analysis Center at Princeton University. XPS was performed using a Thermo Fisher K-Alpha and X-Ray Spectrometer tool with a 250 µm spot size. The data shown in Fig. 3D, Fig. S3C and D, and Fig. S10D, E, and F were obtained by collecting photoelectrons at normal incidence between sample and detector. The",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-166-electron-microscopy-characterization",
+      "number": "1.6.6",
+      "title": "Electron Microscopy Characterization",
+      "level": 3,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "18",
+      "labelEnd": "18",
+      "words": 146,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "stem imaging",
+          "heading": false
+        },
+        {
+          "term": "ion beam",
+          "heading": false
+        },
+        {
+          "term": "microscopy",
+          "heading": true
+        },
+        {
+          "term": "sem",
+          "heading": false
+        },
+        {
+          "term": "fei",
+          "heading": false
+        }
+      ],
+      "extract": "Electron Microscopy Characterization SEM and STEM images were also collected at the Imaging and Analysis Center at Princeton University. STEM thin lamellae (thickness: 70-1300 nm) were prepared by focused ion beam cutting via a FEI Helios NanoLab 600 dual beam system (FIB/SEM). All the thin samples for experiments were polished by a 2 keV Ga ion beam to minimize the surface damage caused by the high-energy ion beam.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-17-cpmg",
+      "number": "1.7",
+      "title": "CPMG",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 19,
+      "labelStart": "18",
+      "labelEnd": "19",
+      "words": 127,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cpmg",
+          "heading": true
+        },
+        {
+          "term": "spectral density",
+          "heading": false
+        },
+        {
+          "term": "noise",
+          "heading": false
+        },
+        {
+          "term": "pulse",
+          "heading": false
+        }
+      ],
+      "extract": "CPMG To reduce our devices’ low-frequency noise sensitivity we applied a sequence of π-pulses (38). Each pulse had a Gaussian envelope with σ around 20-50 ns and was truncated at ±2σ. Due to the large number of sequential pulses, we found that reducing gate error through frequent calibration was important. To derive the qubit’s noise spectral density (Fig. S12) from such a pulse sequence, we follow the procedure in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-18-fitting-procedure",
+      "number": "1.8",
+      "title": "Fitting Procedure",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 37,
+      "labelStart": "19",
+      "labelEnd": "37",
+      "words": 2772,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tantalum ﬁlm",
+          "heading": false
+        },
+        {
+          "term": "double pad",
+          "heading": false
+        },
+        {
+          "term": "sputtered tantalum",
+          "heading": false
+        },
+        {
+          "term": "piranha cleaning",
+          "heading": false
+        },
+        {
+          "term": "sapphire substrate",
+          "heading": false
+        },
+        {
+          "term": "tantalum column",
+          "heading": false
+        },
+        {
+          "term": "wet etch",
+          "heading": false
+        },
+        {
+          "term": "sapphire surface",
+          "heading": false
+        }
+      ],
+      "extract": "Fitting Procedure We ﬁt our transmon T1 data to f(∆t) = e−∆t/T1, where T1 is a ﬁt parameter and the func- tion represents the population in the excited state. We ﬁt any T2 data taken with fringes to the ﬁt f(∆t) = 0.5e−∆t/T2R cos(2π∆tδ + φ0) + 0.5 where T2R, δ, and φ0 are ﬁt param- eters. For echo and CPMG experiments, we ﬁt our T2 data with a stretched exponential, f(∆t) = 0.5e−(∆t/T2)n + 0.5, where T2 and n are ﬁt",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "tantalum etch",
+      "heading": true
+    },
+    {
+      "term": "sapphire etch",
+      "heading": true
+    },
+    {
+      "term": "tantalum oxide",
+      "heading": true
+    },
+    {
+      "term": "tantalum transmon",
+      "heading": true
+    },
+    {
+      "term": "deposited tantalum",
+      "heading": true
+    },
+    {
+      "term": "tantalum metal",
+      "heading": false
+    },
+    {
+      "term": "tantalum ﬁlms",
+      "heading": true
+    },
+    {
+      "term": "tantalum ﬁlm",
+      "heading": true
+    },
+    {
+      "term": "transmon devices",
+      "heading": false
+    },
+    {
+      "term": "tantalum surface",
+      "heading": true
+    },
+    {
+      "term": "tantalum capacitor",
+      "heading": true
+    },
+    {
+      "term": "devices fabricated",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "31",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 32,
+      "label": "32",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 33,
+      "label": "33",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 34,
+      "label": "34",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 35,
+      "label": "35",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 36,
+      "label": "36",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 37,
+      "label": "37",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Tantalum-based transmon superconducting qubit. (A) False-colored optical microscope image of a transmon qubit. The transmon consists of a Josephson junction shunted by two large capacitor islands made of tantalum (blue). (B) Corresponding circuit diagram of the transmon qubit coupled to the resonato",
+      "page": 24,
+      "pageLabel": "24",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Lifetime and decoherence measurements. (A) Measurements of Device 18a over time (ﬁt errors are smaller than the markers). (B) Summary of T1 time series measurements of all devices with optimized processing and packaging. The yellow line shows the median, while the box spans the middle two quartiles",
+      "page": 25,
+      "pageLabel": "25",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Microscopy and spectroscopy of tantalum ﬁlms. (A) STEM image of the tantalum ﬁlm, showing single-crystal columns with the growth direction oriented along the [110] axis. (B) Atomic resolution STEM image of an interface between two columns, viewed from",
+      "page": 26,
+      "pageLabel": "26",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "S1",
+      "title": "Summary of devices. Here we include measurements of devices with different designs, fabrication procedures, and packaging. Devices labeled ”Nb” were made with niobium instead of tantalum (Nb1 was heated to 350◦C then cooled for 20 minutes before deposition, Nb2 was deposited at approximately 500◦C)",
+      "page": 27,
+      "pageLabel": "27",
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S1",
+      "title": "Qubit fabrication process. The sapphire substrate (gray) is initially contaminated with carbon (green) which is reduced through substrate cleaning. Tantalum (blue) is then deposited and subsequently patterned with a wet etch. Finally, the Josephson junctions (yellow) are lithographically deﬁned and",
+      "page": 28,
+      "pageLabel": "28",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S2",
+      "title": "Scanning electron microscopy images of tantalum etch development. In all panels tantalum capacitor pads on a sapphire substrate protrude from the right side of the image. (A, B) Examples of surface roughening after a 8:3:2 CHF3:SF6:Ar dry etch with a 5-7 mTorr pressure and RF/ICP power 30 W/30 W (A)",
+      "page": 29,
+      "pageLabel": "29",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S3",
+      "title": "Characterization of sapphire surface. AFM images of sapphire after dicing, stripping resist, and solvent cleaning (A) and after subsequent piranha cleaning and etching (B), showing the removal of particulates from the surface. XPS of sapphire identiﬁes carbon (C) and zinc (D) contaminants on the sap",
+      "page": 30,
+      "pageLabel": "30",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S4",
+      "title": "Sapphire processing pitfalls. (A) Optical microscope image of crystals on sapphire after etching in reﬂuxing sulfuric acid for 30 min. (B) AFM image of sapphire surface showing particulate contaminants after etching and piranha cleaning in borosilicate glassware",
+      "page": 30,
+      "pageLabel": "30",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S5",
+      "title": "Device geometry overview. Double-pad (A) and Xmon geometry (B) transmons mounted to a PCB. In each case, the chip is pressed beneath an opening in a PCB that has copper traces, here visible around the outside of the images. The excitation and measurement pulses ﬁrst enter the curving Purcell ﬁlter,",
+      "page": 31,
+      "pageLabel": "31",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S6",
+      "title": "Schematic of the measurement electronics and device shielding",
+      "page": 32,
+      "pageLabel": "32",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S7",
+      "title": "Tantalum 3D and ﬂuxonium devices. (A) Measurement of T1 over time for Device 3D1. (B) Fluxonium T1 as a function of frequency which can be ﬁt to determine the dielectric loss tangent (C) when combined with the phase matrix element between logical qubit states,",
+      "page": 33,
+      "pageLabel": "33",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S8",
+      "title": "X-ray diffraction spectrum of a sputtered tantalum ﬁlm on sapphire. XRD spectrum of sputtered tantalum on sapphire shows clear peaks corresponding to α-tantalum and sapphire. A few unassigned small peaks are also visible which could be caused by contamination, instrumental artifacts, or impurities i",
+      "page": 34,
+      "pageLabel": "34",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S9",
+      "title": "Grain boundary characterization. (A) Plane-view STEM image showing grain boundaries. (B, C) EDS images of the same region shown in (A), displaying a uniform distribution of tantalum (B) and oxygen (C). (D) Atomic resolution STEM image of the boundaries",
+      "page": 34,
+      "pageLabel": "34",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S10",
+      "title": "Oxide characterization. (A) Atomic resolution STEM image showing an amorphous oxide layer about 2-3 nm thick on the tantalum surface. (B) Angle-resolved XPS measurements of Ta4f region of a fabricated device, offset vertically for clarity. Colors indicate the angle in degrees between sample and dete",
+      "page": 35,
+      "pageLabel": "35",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S11",
+      "title": "Tantalum-sapphire interface characterization. (A) Atomic resolution iDPC STEM image showing the interface between tantalum and sapphire with the image plane perpendicular to the ⟨100⟩direction of tantalum. (B) Atomistic model of the ideal interface for the tantalum",
+      "page": 36,
+      "pageLabel": "36",
+      "confidence": 0.6,
+      "evidence": [
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S12",
+      "title": "CPMG noise spectrum of Device 11c. (A) T2,CPMG as an increasing number of pulses reduce the qubit’s sensitivity to low-frequency noise. (B) Noise power spectral density,",
+      "page": 36,
+      "pageLabel": "36",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "S13",
+      "title": "CPMG traces. Low (A), middle (B), and high (C) T2,CPMG traces from the data in",
+      "page": 37,
+      "pageLabel": "37",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2A",
+      "title": "All three traces were ﬁt to a stretched exponential with the exponent constrained to be larger than one",
+      "page": 37,
+      "pageLabel": "37",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 20,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 21,
+      "note": "3 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "1 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 21 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2003.00024v1"
+  }
+}

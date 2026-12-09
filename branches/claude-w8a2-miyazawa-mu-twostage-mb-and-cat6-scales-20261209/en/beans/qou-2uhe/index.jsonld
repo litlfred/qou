@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2uhe",
+  "dcterms:title": "Restate chirality-from-frobenius-self-pairing to what is proved",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T15:00:00Z",
+  "dcterms:modified": "2026-12-07T15:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2uhe--restate-chirality-from-frobenius-self-pairing-to-w.md"
+  },
+  "dcterms:description": "`prop:chirality-from-frobenius-self-pairing` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nOnly the figure-eight identities 2 - [3]_q = -1 - h^2 and 1 - h^2 = 4 - [3]_q are proved. Item 2 for a general amphichiral knot is unproved; items 1 and 3 are not formalised. Item 1 (a_K = 1 + w(K)h + O(h^2) for chiral K) contradicts the block's own scope remark that the raw pairing returns 1 for chiral knots. If beta* is sigma_i -> sigma_i^{-1} then beta beta* = 1 and a_K = 1 for every braid. The step from chi = -1 - h^2 to a_K = 1 - h^2 is not given.\n\n## Suggested fix\n\nRestate to the figure-eight identities and fix the definition of beta*; then write the proof.\n\n## Done when\n\nThe statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.\n\n## Note (2026-12-07)\n\nNo honest definition makes this provable (see litlfred/qou#13017 body). Handed to thread \"Critically audit and narrow the conjectures\" for a kind change."
+}

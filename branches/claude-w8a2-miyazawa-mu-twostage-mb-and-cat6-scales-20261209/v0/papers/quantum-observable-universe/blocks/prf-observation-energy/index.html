@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:observation-energy</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-observation-energy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:observation-energy",
+  "kind": "proof",
+  "title": "Proof of Observation increases quantum energy and deforms the action",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-observation-energy",
+    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
+    "papers/quantum-observable-universe/blocks/def-categorical-action"
+  ],
+  "text": "observation-energy-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-observation-energy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:observation-energy</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-observation-energy</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:observation-energy">en/quantum-observable-universe/#prf:observation-energy</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Observation increases quantum energy and deforms the action.</strong> The proposition has three parts of different kinds. The first is an exact identity about the function <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>, which the statement takes as the measure of the quantum energy; the second is a first-order expansion of the action, which uses the <code class="language-math math-inline">C^{1,1}</code> hypothesis on how the action depends on <code class="language-math math-inline">q</code>; the third says that the quantum data leave the classical energy free. Throughout, an <a href="../../../../../en/quantum-observable-universe/#def:observation">observation</a> with positive perturbation moves the aether parameter from <code class="language-math math-inline">q</code> to <code class="language-math math-inline">q + \delta q</code> with <code class="language-math math-inline">q > 0</code> and <code class="language-math math-inline">\delta q > 0</code>.</p>
+<p><strong>(1) The quantum energy increases.</strong> Subtracting the two values of <code class="language-math math-inline">\hbar</code>, the constant terms cancel and</p>
+<pre><code class="language-math math-display">  \hbar_{q+\delta q} - \hbar_q = q^{-1} - (q + \delta q)^{-1} = \frac{(q + \delta q) - q}{q(q + \delta q)} = \frac{\delta q}{q(q + \delta q)} .</code></pre>
+<p>The numerator and both factors of the denominator are positive, so the difference is positive. Equivalently, <code class="language-math math-inline">\hbar_q</code> is strictly increasing on <code class="language-math math-inline">q > 0</code>, with derivative <code class="language-math math-inline">q^{-2}</code>. Any positive perturbation of the aether therefore raises <code class="language-math math-inline">\hbar_q</code>, by an amount that shrinks like <code class="language-math math-inline">\delta q / q^2</code> deep in the quantum regime.</p>
+<p><strong>(2) The action deforms to first order.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:categorical-action">categorical action</a> <code class="language-math math-inline">\mathfrak{S}_q = \mathrm{tr}(\Phi)</code> depends on <code class="language-math math-inline">q</code> through the Lagrangian endomorphism <code class="language-math math-inline">\Phi</code>. The displayed expansion is Taylor's theorem at <code class="language-math math-inline">q</code>, and the <code class="language-math math-inline">C^{1,1}</code> hypothesis is what makes the remainder second order. Write the increment as a chord slope, <code class="language-math math-inline">\mathfrak{S}_{q+\delta} - \mathfrak{S}_q = \delta \cdot m(\delta)</code>. Since a <code class="language-math math-inline">C^{1,1}</code> function is the integral of its derivative, <code class="language-math math-inline">m(\delta)</code> is the average of <code class="language-math math-inline">\partial\mathfrak{S}/\partial q</code> over the segment from <code class="language-math math-inline">q</code> to <code class="language-math math-inline">q + \delta</code>, and if that derivative is Lipschitz with constant <code class="language-math math-inline">L</code> there, then <code class="language-math math-inline">m(\delta)</code> differs from <code class="language-math math-inline">\partial\mathfrak{S}_q/\partial q</code> by at most <code class="language-math math-inline">L|\delta|</code>. The remainder <code class="language-math math-inline">\mathfrak{S}_{q+\delta} - \mathfrak{S}_q - \delta\,\partial\mathfrak{S}_q/\partial q</code> equals <code class="language-math math-inline">\delta</code> times this difference of slopes, so it is bounded by <code class="language-math math-inline">L\,\delta^2</code> for <code class="language-math math-inline">|\delta| \leq \delta q</code>, which is the <code class="language-math math-inline">O((\delta q)^2)</code> term.</p>
+<p><strong>(3) The classical energy has no fixed sign.</strong> Part <span class="fa-cite" id="cite-57">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> uses only <code class="language-math math-inline">q</code> and <code class="language-math math-inline">\delta q</code>, and part <span class="fa-cite" id="cite-58">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span> only the function <code class="language-math math-inline">q \mapsto \mathfrak{S}_q</code>. The classical energy is further data that this information does not constrain: with the same <code class="language-math math-inline">q</code>, <code class="language-math math-inline">\delta q</code>, <code class="language-math math-inline">\hbar</code> and <code class="language-math math-inline">\mathfrak{S}</code>, a classical energy that increases with <code class="language-math math-inline">q</code> and one that decreases with <code class="language-math math-inline">q</code> are both compatible. So the quantum data force the quantum energy up but do not determine whether the classical energy rises or falls.</p>
+<p>Part <span class="fa-cite" id="cite-59">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span> uses the <code class="language-math math-inline">C^{1,1}</code> hypothesis only through its consequence, the chord-slope bound <code class="language-math math-inline">|m(\delta) - \partial\mathfrak{S}_q/\partial q| \leq L|\delta|</code> for <code class="language-math math-inline">|\delta| \leq \delta q</code>, and that bound needs differentiability only on the segment <code class="language-math math-inline">[q - \delta q, q + \delta q]</code>, by the mean-value inequality. Part <span class="fa-cite" id="cite-60">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span> uses only <code class="language-math math-inline">q > 0</code> and <code class="language-math math-inline">\delta q > 0</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/observation-energy-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/observation-energy-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:observation-energy</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Observation increases quantum energy and deforms the action</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-observation-energy</li><li>papers/quantum-observable-universe/blocks/def-observation</li><li>papers/quantum-observable-universe/blocks/def-quantum-planck-constant</li><li>papers/quantum-observable-universe/blocks/def-categorical-action</li></ul></dd>
+<dt>text</dt><dd>observation-energy-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

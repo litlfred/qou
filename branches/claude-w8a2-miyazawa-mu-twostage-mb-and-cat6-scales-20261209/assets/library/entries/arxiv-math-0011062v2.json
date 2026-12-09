@@ -1,0 +1,624 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-math-0011062v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/cor-sec-front-matter-11",
+      "types": [
+        "folio-assistant-sci:Corollary",
+        "doco:Section"
+      ],
+      "kind": "corollary",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "cor-sec-front-matter-11.md",
+      "narrative": null,
+      "content": "The Poisson bivector on G∗is given by",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-front-matter-07",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "lem-sec-front-matter-07.md",
+      "narrative": null,
+      "content": "The symplectic leaves of G∗are the connected components of the preimages",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-front-matter-09",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "lem-sec-front-matter-09.md",
+      "narrative": null,
+      "content": "The right inﬁnitesimal dressing action is given, for any X ∈g, by",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-front-matter-12",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "lem-sec-front-matter-12.md",
+      "narrative": null,
+      "content": "Let b be a point of K∗, L ⊂K∗the symplectic leaf containing b and choose",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-front-matter-14",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "See [5]",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "lem-sec-front-matter-14.md",
+      "narrative": null,
+      "content": "There is a unique formal gauge transformation diagonalising ∇and",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:math/0011062v2  [math.DG]  10 Nov 2000\nSTOKES MATRICES AND POISSON LIE GROUPS\nP. P. BOALCH\n1. Introduction\nThe purpose of this paper is to point out and then draw some consequences of the\nfact that the Poisson Lie group G∗dual to G = GLn(C) may be identiﬁed with a certain\nmoduli space of meromorphic connections over the unit disc having an irregular singularity\nat the origin. (G∗will be fully described in Section 2.)\nThe key feature of this point of view is that there is a holomorphic map\nν : g∗−→G∗\nfrom the dual of the Lie algebra to the group G∗, for each choice of diagonal matrix\nA0 w",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-front-matter-04",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "rem-sec-front-matter-04.md",
+      "narrative": null,
+      "content": "It is relevant to recall that Drinfel’d was motivated by Sklyanin’s calculation",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-front-matter-05",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "rem-sec-front-matter-05.md",
+      "narrative": null,
+      "content": "If we deﬁne, for each k, a function τk : G →C taking the determinant of the",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-front-matter-06",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "rem-sec-front-matter-06.md",
+      "narrative": null,
+      "content": "It is worth noting that the standard Poisson structure on g∗may be deﬁned",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-front-matter-08",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "rem-sec-front-matter-08.md",
+      "narrative": null,
+      "content": "1) This lemma will also be an immediate consequence of Theorem 1 (since Λ",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-front-matter-10",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "rem-sec-front-matter-10.md",
+      "narrative": null,
+      "content": "Equivalently, one may readily verify that Z± is given by",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-front-matter-13",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "rem-sec-front-matter-13.md",
+      "narrative": null,
+      "content": "Generically a connection (11) (with A′",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/thm-sec-front-matter-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "thm-sec-front-matter-01.md",
+      "narrative": null,
+      "content": "The monodromy map ν is a Poisson map for each choice of irregular type,",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/thm-sec-front-matter-02",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "thm-sec-front-matter-02.md",
+      "narrative": null,
+      "content": "For each purely imaginary irregular type A0 the monodromy map restricts",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/thm-sec-front-matter-03",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "thm-sec-front-matter-03.md",
+      "narrative": null,
+      "content": "The involution of g∗ﬁxing the skew-symmetric matrices corresponds under",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/thm-sec-front-matter-15",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 10,
+      "target": "thm-sec-front-matter-15.md",
+      "narrative": null,
+      "content": "1) On each sector Secti there is a canonical way to choose an invertible",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-000-02",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 10,
+      "pageEnd": 11,
+      "target": "lem-sec-000-02.md",
+      "narrative": null,
+      "content": "If [(∇, V, g0)] ∈M(A0) has monodromy data (S−, S+, Λ) ∈M(A0) then",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The matrix of functions Σi( bF) can be analytically continued to the ith ‘supersector’",
+      "pageStart": 10,
+      "pageEnd": 11,
+      "target": "../sections/sec-000-2-the-matrix-of-functions-σi-bf-can-be-analytica.md",
+      "narrative": null,
+      "content": "d\nSecti := Sect (di −π/2, di+1 + π/2) and then Σi( bF) is asymptotic to bF at 0 within d\nSecti.\n3) If g ∈G{z} is a germ of a convergent gauge transformation and t ∈T then\nΣi(g ◦bF ◦t−1) = g ◦Σi( bF) ◦t−1.\nThe point is that on Secti there are generally many holomorphic isomorphisms between\n∇0 and ∇which are asymptotic to bF and one is being chosen in a canonical way; it is\nin fact characterised by property 2). The details of the construction of Σi( bF) will not\nbe needed. There are basically two equivalent ways to deﬁne Σi( bF): algorithmic (start\nwith some solution and modify it to obtain the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/thm-sec-000-01",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "See [5, 3]",
+      "pageStart": 10,
+      "pageEnd": 11,
+      "target": "thm-sec-000-01.md",
+      "narrative": null,
+      "content": "The induced map M(A0) →M(A0) is bijective.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-001-01",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "lem-sec-001-01.md",
+      "narrative": null,
+      "content": "If B ∈O then S−S+e2πiΛ ∈C, where (S+, S−, Λ) ∈M(A0) is the mon-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-001-07",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "lem-sec-001-07.md",
+      "narrative": null,
+      "content": "The extended monodromy map bν is equivariant as follows:",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-001-09",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "lem-sec-001-09.md",
+      "narrative": null,
+      "content": "1) For each J ∈g′′ the map bνJ : G →G∗× G; g 7→bν(g, J), is injective.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/lem-sec-001-14",
+      "types": [
+        "folio-assistant-sci:Lemma",
+        "doco:Section"
+      ],
+      "kind": "lemma",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "lem-sec-001-14.md",
+      "narrative": null,
+      "content": "The monodromy map ν intertwines the following involutions",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/prop-sec-001-02",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "prop-sec-001-02.md",
+      "narrative": null,
+      "content": "For each choice of irregular type A0, initial sector and branch of log(z),",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/prop-sec-001-04",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "prop-sec-001-04.md",
+      "narrative": null,
+      "content": "The restricted monodromy map ν : O →L is a symplectic map.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/prop-sec-001-11",
+      "types": [
+        "folio-assistant-sci:Proposition",
+        "doco:Section"
+      ],
+      "kind": "proposition",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "prop-sec-001-11.md",
+      "narrative": null,
+      "content": "If the irregular type A0 is such that the permutation matrix P = 1 then",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The monodromy (in the usual sense) of ∇around a simple positive loop in the punctured disc, is conjugate to",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "../sections/sec-001-1-the-monodromy-in-the-usual-sense-of-around-a-s.md",
+      "narrative": null,
+      "content": "punctured disc, is conjugate to\nS−S+e2πiΛ ∈G.\n2) For any t ∈T, the framed connection (∇, V, t ◦g0) has monodromy data (sS−s−1,\nsS+s−1, Λ) where s := P −1tP ∈T.\nProof. 1) When continued in a positive sense, Φ0 becomes ΦlPS+P −1M0 on Sectl, which\nwill become Φ0PS−S+P −1M0 = Φ0PS−S+e2πiΛP −1 on continuing around, back to Sect0.\n2) Observe that changing g0 to t ◦g0 corresponds to changing bF to t bFt−1 and so, by 3)\nof Theorem 4, the canonical solution Φi changes to tΦit−1, whence the result is clear.\n12\nP. P. BOALCH\nThe Monodromy Map.\nCombining the maps above we thus obtain a map g∗→\nM(A), taking",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-001-03",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "rem-sec-001-03.md",
+      "narrative": null,
+      "content": "In [7] we generalised the well-known Atiyah-Bott construction of symplectic",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-001-05",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "rem-sec-001-05.md",
+      "narrative": null,
+      "content": "In other words this says that the map O →bO; B 7→∇|∂∆is symplectic,",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-001-06",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "rem-sec-001-06.md",
+      "narrative": null,
+      "content": "The method of Lemma 31 below can be used to also show that the restricted",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-001-08",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "rem-sec-001-08.md",
+      "narrative": null,
+      "content": "The involution on the monodromy data is much less attractive when written",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-001-10",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "rem-sec-001-10.md",
+      "narrative": null,
+      "content": "The behaviour of the coadjoint action of the maximal diagonal torus TK of",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/rem-sec-001-15",
+      "types": [
+        "folio-assistant-core:Remark",
+        "doco:Section"
+      ],
+      "kind": "remark",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "rem-sec-001-15.md",
+      "narrative": null,
+      "content": "Although our proof is transcendental in nature, the relationship between the",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/thm-sec-001-12",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "Duistermaat [12]",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "thm-sec-001-12.md",
+      "narrative": null,
+      "content": "There is a real analytic map ψ : p →K such that for each X ∈p:",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/thm-sec-001-13",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "thm-sec-001-13.md",
+      "narrative": null,
+      "content": "here points out that such diﬀeomorphisms arise naturally as monodromy maps",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-math-0011062v2/blocks/thm-sec-001-16",
+      "types": [
+        "folio-assistant-sci:Theorem",
+        "doco:Section"
+      ],
+      "kind": "theorem",
+      "title": "",
+      "pageStart": 11,
+      "pageEnd": 23,
+      "target": "thm-sec-001-16.md",
+      "narrative": null,
+      "content": "of this paper, in [6] we used a computer algebra program (Mathematica) to",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    }
+  ]
+}

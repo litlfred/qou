@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:kutzelnigg-hybridization-and-zero-fit-lvap</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kutzelnigg-hybridization-and-zero-fit-lvap",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kutzelnigg-hybridization-and-zero-fit-lvap",
+  "kind": "proof",
+  "title": "Wedderburn $[2]_q^2$ cancellation, Kutzelnigg $[3]_q$ square completion, and geometric nilpotent $R_N$ telescoping",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kutzelnigg-hybridization-and-zero-fit-lvap",
+    "papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square",
+    "papers/quantum-observable-universe/blocks/prop-symmetric-block-domain-weight"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet.kutzelnigg_sp3_crossover_dichotomy",
+  "text": "kutzelnigg-hybridization-and-zero-fit-lvap-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-kutzelnigg-hybridization-and-zero-fit-lvap/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:kutzelnigg-hybridization-and-zero-fit-lvap</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-kutzelnigg-hybridization-and-zero-fit-lvap</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:kutzelnigg-hybridization-and-zero-fit-lvap">en/quantum-observable-universe/#prf:kutzelnigg-hybridization-and-zero-fit-lvap</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Wedderburn <code class="language-math math-inline">[2]_q^2</code> cancellation, Kutzelnigg <code class="language-math math-inline">[3]_q</code> square completion, and geometric nilpotent <code class="language-math math-inline">R_N</code> telescoping.</strong> For Item 1, expanding <code class="language-math math-inline">q^2 + (q^2 + 1)^2 + q^2 = q^4 + 4 q^2 + 1 = D_{H_3}(q)</code> directly establishes the Plancherel--Wedderburn partition, while <code class="language-math math-inline">q q^{-1} = 1</code> gives <code class="language-math math-inline">q^2(q^2 + 1 + q^{-2} + 3) = q^4 + 4 q^2 + (q q^{-1})^2 = D_{H_3}(q)</code> and <code class="language-math math-inline">q^2(q + q^{-1})^2 = (q^2 + q q^{-1})^2 = W_{\mathrm{std}}(q)</code>. Multiplying <code class="language-math math-inline">([3]_q + 3) E_{\mathrm{cov},0} = 2 E_{\mathrm{Ry}}</code> and <code class="language-math math-inline">[2]_q^2 E_{\mathrm{mol}} = 2 E_{\mathrm{Ry}}</code> by <code class="language-math math-inline">q^2</code> therefore yields <code class="language-math math-inline">D_{H_3}(q) E_{\mathrm{cov},0} = 2 q^2 E_{\mathrm{Ry}} = W_{\mathrm{std}}(q) E_{\mathrm{mol}}</code>. Expanding <code class="language-math math-inline">(4 - m) q + m q^3 = q(4 + m(q^2 - 1))</code> and setting <code class="language-math math-inline">m = 2</code> gives <code class="language-math math-inline">2 q(1 + q^2) = 2 q(q q^{-1} + q^2) = 2 q^2 [2]_q</code>. Writing <code class="language-math math-inline">h_A = q - q^{-1} + (q q^{-1} - 1) = (q - 1)(1 + q^{-1})</code> squares to <code class="language-math math-inline">h_A^2 = (q - 1)^2(1 + q^{-1})^2</code>, and substituting <code class="language-math math-inline">L_{\mathrm{vap}} = 2 h_A^2 E_{\mathrm{OH}}</code>, <code class="language-math math-inline">2 E_{\mathrm{OH}}^2 = (1 + q^2)(E_{\mathrm{cov},0}\eta_{\mathrm{hyb}})^2</code>, and <code class="language-math math-inline">([3]_q + 3) E_{\mathrm{cov},0} = 2 E_{\mathrm{Ry}}</code> gives <code class="language-math math-inline">([3]_q + 3)^2 L_{\mathrm{vap}}^2 = 2 h_A^4([3]_q + 3)^2(2 E_{\mathrm{OH}}^2) = 2 h_A^4(1 + q^2)\bigl(([3]_q + 3) E_{\mathrm{cov},0}\bigr)^2 \eta_{\mathrm{hyb}}^2 = 8 h_A^4(1 + q^2) E_{\mathrm{Ry}}^2 \eta_{\mathrm{hyb}}^2</code>.</p>
+<p>For Item 2, <code class="language-math math-inline">(q + q^{-1})^2 = q^2 + 2(q q^{-1}) + q^{-2} = 1 + [3]_q</code> and <code class="language-math math-inline">[3]_q - 3 = (q - q^{-1})^2 + 2(q q^{-1} - 1) = h_A^2 \ge 0</code>, so <code class="language-math math-inline">[3]_q \ge 3</code> over every strict linearly ordered commutative ring. Both <code class="language-math math-inline">(1 - c) f_s + c</code> and <code class="language-math math-inline">(1 - f_s) c + f_s</code> expand to <code class="language-math math-inline">f_s + c - c f_s</code>, proving their vanishing equivalent, and when <code class="language-math math-inline">4 f_s = 1</code> and <code class="language-math math-inline">(1 - f_s) c + f_s = 0</code>, the combination <code class="language-math math-inline">4\bigl((1 - f_s) c + f_s\bigr) + (c - 1)(4 f_s - 1)</code> simplifies to <code class="language-math math-inline">3 c + 1 = 0</code>. Similarly, <code class="language-math math-inline">4(\kappa + 1)^2 f_s(1 - f_s) - 3(1 - 2 f_s)^2 = 4(\kappa + 1)^2 f_s(1 - f_s) - 3\bigl(1 - 4 f_s(1 - f_s)\bigr) = 4\bigl((\kappa + 1)^2 + 3\bigr) f_s(1 - f_s) - 3</code>. At <code class="language-math math-inline">n = 2</code>, <code class="language-math math-inline">\kappa_p(2, q) = 0 \cdot [3]_q = 0 &#x3C; 1</code>; for <code class="language-math math-inline">n \ge 3</code>, <code class="language-math math-inline">n - 2 \ge 1</code> and <code class="language-math math-inline">[3]_q \ge 3</code> yield <code class="language-math math-inline">\kappa_p(n, q) \ge 3 > 1</code> and strict monotonicity because <code class="language-math math-inline">[3]_q > 0</code>. When <code class="language-math math-inline">\kappa > 0</code>, <code class="language-math math-inline">4\bigl((\kappa + 1)^2 + 3\bigr) > 16 > 0</code>, so <code class="language-math math-inline">4\bigl((\kappa + 1)^2 + 3\bigr) f_s(1 - f_s) = 3</code> forces <code class="language-math math-inline">f_s(1 - f_s) > 0</code> (whence <code class="language-math math-inline">0 &#x3C; f_s &#x3C; 1</code>) and <code class="language-math math-inline">16 f_s(1 - f_s) &#x3C; 3</code>, i.e. <code class="language-math math-inline">(2 - 4 f_s)^2 = 4 - 16 f_s(1 - f_s) > 1</code>; together with <code class="language-math math-inline">2 - 4 f_s = 2(1 - 2 f_s) \ge 0</code>, this forces <code class="language-math math-inline">2 - 4 f_s > 1</code>, so <code class="language-math math-inline">4 f_s &#x3C; 1</code>.</p>
+<p>For Item 3, the three polynomial pentagon identities hold by expansion and cancel pairwise under antisymmetry <code class="language-math math-inline">w(a, b) = -w(b, a)</code> and <code class="language-math math-inline">w(z, z) = 0</code>. By finite product erasure, <code class="language-math math-inline">k^3 D_{K,k} = D_K > 0</code>; setting <code class="language-math math-inline">q^{-1} = 1</code> annihilates every summand <code class="language-math math-inline">1 - 1^{2k} = 0</code>, while for <code class="language-math math-inline">K \ge 1</code> and <code class="language-math math-inline">0 \le q^{-1} &#x3C; 1</code> the <code class="language-math math-inline">k = 1</code> summand <code class="language-math math-inline">D_{K,1}(1 - q^{-2}) > 0</code> and all remaining summands are non-negative. Telescoping <code class="language-math math-inline">(1 + \varepsilon)\sum_{j=0}^N (-\varepsilon)^j = 1 - (-\varepsilon)^{N+1}</code> at <code class="language-math math-inline">\varepsilon = q - 1</code> with <code class="language-math math-inline">\varepsilon^{N+1} = 0</code> gives <code class="language-math math-inline">q\sum_{j=0}^N (1 - q)^j = 1</code>, and multiplying by <code class="language-math math-inline">q^{-1}</code> yields <code class="language-math math-inline">q^{-1} = \sum_{j=0}^N (1 - q)^j</code>. When <code class="language-math math-inline">(q - 1)^2 = 0</code>, <code class="language-math math-inline">q^{-1} = 1 - (q - 1)</code>, <code class="language-math math-inline">[2]_q = q + (2 - q) = 2</code>, and induction on <code class="language-math math-inline">m</code> gives <code class="language-math math-inline">(1 - (q - 1))^m = 1 - m(q - 1)</code>, so <code class="language-math math-inline">1 - q^{-2k} = 2 k(q - 1)</code> and <code class="language-math math-inline">\widetilde{c}_{2, K}(q, q^{-1}) = 2 \sum_{k=1}^K 2 k(q - 1) D_{K,k} = 4(q - 1)\sum_{k=1}^K k D_{K,k}</code>. Finally, <code class="language-math math-inline">2 k = 2 \iff k = 1</code> whereas <code class="language-math math-inline">1 \cdot k = 2 \iff k = 2</code> and <code class="language-math math-inline">(2 + 1) - 1 = 2</code>, and subtracting the cleared Bring--Schwinger cubics at <code class="language-math math-inline">c_2 = 0</code> and <code class="language-math math-inline">c_2 = \mu_1^2 \widetilde{c}_{2, K}(q, q^{-1})</code> yields <code class="language-math math-inline">\mu_1^2 [2]_q \widetilde{\Delta}_{B_3, K}(q^{-1}) = 0</code>, contradicting <code class="language-math math-inline">\mu_1^2 > 0</code>, <code class="language-math math-inline">[2]_q > 0</code>, and <code class="language-math math-inline">\widetilde{\Delta}_{B_3, K}(q^{-1}) > 0</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:kutzelnigg-hybridization-and-zero-fit-lvap</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Wedderburn $[2]_q^2$ cancellation, Kutzelnigg $[3]_q$ square completion, and geometric nilpotent $R_N$ telescoping</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-kutzelnigg-hybridization-and-zero-fit-lvap</li><li>papers/quantum-observable-universe/blocks/prop-shell-capacity-self-square</li><li>papers/quantum-observable-universe/blocks/prop-symmetric-block-domain-weight</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet.kutzelnigg_sp3_crossover_dichotomy</dd>
+<dt>text</dt><dd>kutzelnigg-hybridization-and-zero-fit-lvap-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

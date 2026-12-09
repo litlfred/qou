@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qsb3",
+  "dcterms:title": "QA drain: refresh 174 stale .qa.json sidecars",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-02T16:43:24Z",
+  "dcterms:modified": "2026-07-05T05:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qsb3--qa-drain-refresh-174-stale-qa-json-sidecars.md"
+  },
+  "dcterms:description": "source_hashes drift vs current .md/.ts. Refresh via bun run content/pipeline/qa-sweep.ts <path> --only <crit> after scripts/setup-folio-assistant.sh; cap <=10 per idle pass per AGENTS idle policy; chore(qa-sweep) commits naming producer+criterion+count.\n\n> **Resolved 2026-07-05 (swarm 1).** 199 stale/missing .qa.json sidecars refreshed via qa-sweep. Merged in PR #3338."
+}

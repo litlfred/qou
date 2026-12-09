@@ -1,0 +1,44 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "joannopoulos2008",
+  "blocks": [
+    {
+      "id": "library/joannopoulos2008/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 284,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Photonic Crystals\nC O P Y R I G H T 2 0 0 8 , P R I N C ETO N U N I V E R S ITY P R E S S\nC O P Y R I G H T 2 0 0 8 , P R I N C ETO N U N I V E R S ITY P R E S S\nPhotonic Crystals\nMolding the Flow of Light\nSecond Edition\nJohn D. Joannopoulos\nSteven G. Johnson\nJoshua N. Winn\nRobert D. Meade\nPRINCETON UNIVERSITY PRESS • PRINCETON AND OXFORD\nC O P Y R I G H T 2 0 0 8 , P R I N C ETO N U N I V E R S ITY P R E S S\nCopyright c⃝2008 by Princeton University Press\nPublished by Princeton University Press, 41 William Street, Princeton,\nNew Jersey 08540\nIn the United Kingdom: Princeton University Press, 3",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/joannopoulos2008/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "bibliography.pdf",
+      "pageStart": 284,
+      "pageEnd": 305,
+      "target": "../sections/sec-000-bibliographypdf.md",
+      "narrative": null,
+      "content": "Agrawal, Govind P. 2001. Nonlinear Fiber Optics. 3rd ed. San Diego: Academic Press.\nAnderson, E., Z. Bai, C. Bischof, S. Blackford, J. Demmel, J. Dongarra, J. Du Croz,\nA. Greenbaum, S. Hammarling, A. McKenney, and D. Sorensen. 1999.LAPACK\nUsers’ Guide. 3rd ed. Philadelphia, PA: Society for Industrial and Applied\nMathematics.\nAoki, Kanna, Hideki T. Miyazaki, Hideki Hirayama, Kyoji Inoshita, Toshihiko Baba,\nNorio Shinya, and Yoshinobu Aoyagi. 2002. “Three-dimensional photonic crystals\nfor optical wavelengths assembled by micromanipulation.” Appl. Phys. Lett. 81:\n3122–3124.\nArgyros, A., T. A. Bir",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

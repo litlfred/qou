@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "bwsb",
+  "dcterms:title": "bwS0-closure: root realization (Sigma(2,3,5)) + value-map continuation (DONE)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-07-27T00:30:00Z",
+  "dcterms:modified": "2026-07-27T00:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bwsb--root-realization-plus-value-map-continuation.md"
+  },
+  "dcterms:description": "Parent: bws0. DONE on PR #4365 (sorry-free, lean-direct exit 0):\n- `KeystoneLRAmplitudeReal`: bare LR amplitude A_m(1)^2 = 4/D^2 as a real-trig theorem + colored\n  amplitude at every E8 node — i.e. bwS0 = d_zeta/D at the Sigma(2,3,5) fibre root (the actual gauge\n  datum, not the fiat). This is the Sigma(2,3,5) SLICE of the root-family agreement.\n- `KeystoneWLambdaContinuation` + witness: the value-map side continues from root to q0 by polynomial\n  evaluation (muon block folds to 0 at root, unfolds to the growing 4-class)."
+}

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6fc7",
+  "dcterms:title": "Prove or refute conj:hook-weight-derivation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:45:00Z",
+  "dcterms:modified": "2026-12-07T23:45:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6fc7--prove-or-refute-conjhook-weight-derivation.md"
+  },
+  "dcterms:description": "Tracking bean for the conjecture block folio/quantum-observable-universe/mass-theory/hook-weight-derivation.ts (Hookweight$\\\\beta_4=-\\\\tfrac{1}{2}w_{[2,2]}(4)$frombaryonWedderburn-Artindecomposition,), required by result-completeness case (b) (skill result-completeness, issue #13032). Done when the block is proved (narrative proof + agreeing Lean), restated, or refuted with a recorded counterexample. Created by thread 'Drain mass-theory proofs, blocks a–h' (parent claim qou-j5wc)."
+}

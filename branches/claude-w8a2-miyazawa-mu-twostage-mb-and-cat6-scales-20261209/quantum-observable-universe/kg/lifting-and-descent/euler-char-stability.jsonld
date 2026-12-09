@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-euler-char-stability",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:euler-char-stability",
+  "kind": "proposition",
+  "title": "Stability of the categorical trace and of the base Euler characteristic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/rem-three-euler-characteristics"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-euler-char-stability",
+    "papers/quantum-observable-universe/blocks/prf-euler-char-stability-C"
+  ],
+  "tags": [
+    "euler-characteristic",
+    "brane-tower",
+    "frobenius-trace"
+  ],
+  "leanRef": "qou:QOU.Torsion.trace_id_tower",
+  "text": "euler-char-stability.md",
+  "leanSource": "euler-char-stability.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove the (z+d) bond rule: tr(x*(sigma+d*I)) = (z+d)*tr(x) at a non-last-strand generator (qou-g8i1)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g8i1",
+  "dcterms:title": "Prove the (z+d) bond rule: tr(x*(sigma+d*I)) = (z+d)*tr(x) at a non-last-strand generator",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:42:04Z",
+  "dcterms:modified": "2026-09-12T20:51:08Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g8i1--prove-the-zd-bond-rule-trxsigmadi-zdtrx-at-a-non-l.md"
+  },
+  "dcterms:description": "The one thing left from qou-kgsx, and much smaller than what that bean started with.\n\nMEASURED RULE (16 nuclei numerically A=2..10 to 4.45e-31; 6 nuclei symbolically at n=6,9,12):\n\n    tr(x * (sigma_g + d*I)) = (z + d) * tr(x),    z = q^3/(q^2+1)\n\nverified for d = 0 (p-p bond), d = -h (n-n bond, giving exactly zbar), and d = d_iface (the p-n interface).\n\nWHY IT IS NOT ALREADY A THEOREM: Markov theorem gives tr(x*sigma_n) = z*tr(x) for the LAST-STRAND generator, with x in H_n and sigma_n the new generator. The bond generators here are interior (gen 3k+2 for nucleon k, with strands above them), so the rule has the FORM of the Markov property without being an instance of it. Either it follows from the monotone structure of the atom word (each generator used once, never revisited -- the KEY FACT in chi_monotone_transfer docstring), or it is a genuinely wider multiplicativity.\n\nWHY IT MATTERS: it is the sole remaining input to the whole delta result --\n    tr_M^free/tr_M^atom = PROD 1/(z + d_b)\n    P = 12 q^5 (q^2+1)(z + d_iface)\n    exp(delta) = (zbar + dbar)/(z + d)\nall follow from it in one line each, including nucleus-independence.\n\nROUTE TO TRY FIRST: the monotone/fine-Bratteli argument. Because each generator appears in one contiguous block and is never revisited, the transfer factorises per generator, and the added letter changes only that generator alpha,beta pair. The claim should reduce to a statement about a single fine-Bratteli level. If that works it is Lean-able (formalize-first) and closes the chain.\n\nAudit: docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md section 4f.\n\nMECHANISM FOUND 2026-08-19 -- the rule is the Markov property applied at a GAP, not at the last strand.\n\n1. THE RULE IS NOT ABOUT JUNCTIONS, IT IS ABOUT UNUSED GENERATORS. Inserting (sigma_g + d*I) into the FREE deuteron word at each generator in turn, tr_M scales by (z+d) at g=2 AND NOWHERE ELSE (at g=0,1,3,4 the ratio is unrelated). g=2 is exactly the generator the free word does not use. Larger A confirms it as an EXACT SET MATCH: hits = {2,5} for (1,2), {2,5,8} for (2,2), equal to the unused set in both cases. So:\n\n    W monotone and not using generator g  =>  tr_M(W*(sigma_g + d*I)) = (z+d)*tr_M(W)\n\n2. d ENTERS TRIVIALLY. Inserting d*I changes nothing, so the d term reproduces tr_M(W) and the whole (z+d) family reduces to its d=0 case, tr_M(W*sigma_g) = z*tr_M(W). Only the sigma_g case needs proving.\n\n3. THE MECHANISM IS MULTIPLICATIVITY ACROSS THE GAP. Measured: split any monotone word at any UNUSED generator g, W_< on gens <g and W_> on gens >g:\n\n    tr_M(W) = tr_M(W_<) * tr_M(W_>)\n\nratio 1.0 at every unused generator of (1,2), (2,2), (2,3); worst |ratio-1| = 1.1e-30. In particular THE FREE TRACE FACTORISES EXACTLY OVER NUCLEONS, tr_free = PROD_k tr_M(nucleon_k), since the junctions ARE the free word unused generators.\n\nWHY: because g is unused, W_< lies in <sigma_0..sigma_{g-1}> and W_> in <sigma_{g+1}..>, TWO SUBALGEBRAS THAT COMMUTE (|i-j|>=2). The gap makes them independent towers and inserting sigma_g is exactly the Markov step joining them. The rule IS the Markov property; the gap is what licenses it at an interior generator.\n\nSTATUS: mechanism, NOT a Lean proof. This reduces the bean from \"why does an unexplained multiplicativity hold\" to a named standard fact -- gap-multiplicativity of the Markov/Ocneanu trace plus the Markov property -- with the gap condition identified as the licensing hypothesis. Formalising is now bounded, and only the sigma_g case is needed.\n\nLIT, narrowly: worth ONE look at whether Orellana / Geck-Lambropoulou / Birman / Webster-Williamson state the factorisation across an unused generator in this form, before deriving from scratch.\n\nAudit section 4g.\n\nBLOCKER FOR THE LEAN ROUTE (found 2026-08-19): QOU/Braiding/HnMarkovTrace.lean MarkovTraceTower carries z := 1/(Real.sqrt q + 1/Real.sqrt q) -- CONVENTION C, in a docstring calling it \"the canonical Wenzl Markov parameter\". My (z+d) bond rule is CONVENTION D (z = q^3/(q^2+1), matched to 4.45e-31 over 16 nuclei). Formalising the rule on top of MarkovTraceTower would silently make it a C-frame statement about a D-frame result.\n\nUse QOU/MathlibExt/MarkovNormalisation.lean instead -- it carries D and argues D is DERIVED (Wenzl r=2), not chosen -- or state z abstractly and instantiate. Lean C-surface measurement tracked as qou-um5h.\n\nLEAN LANDED 2026-08-19: content/quantum-observable-universe/lean/QOU/MathlibExt/MarkovBondRule.lean -- lean-direct EXIT 0, no errors, no warnings, SORRY-FREE (all six declarations depend only on propext / Classical.choice / Quot.sound; no sorryAx). Built on MathlibExt/MarkovNormalisation (convention D), NOT on the C-frame MarkovTraceTower.\n\nPROVED UNCONDITIONALLY, generic [Field R], no R anywhere:\n * markovZ_inv       z(1/q) = 1/(q(q^2+1))\n * markovZ_sub_h     z - h = z(1/q)  -- THE NON-OBVIOUS ONE. The n-n bond letter lands EXACTLY on the bar image of the Markov parameter; this is what makes q -> 1/q act as p<->n conjugation on the bond letters, and it is special to convention D.\n * mirrorP_eq        P = 12 q^5 (q^2+1)(z + dIface)  [needs CharZero, carried on that theorem alone -- it clears 2,3,4,12]\n * mirrorP_bar_sub   q^12 P(1/q) - P(q) = (q-1)^5 (q+1)^3 (q^2+1)^2  -- the order-5 vanishing, DERIVED\n * bondFactor_mirror_cancel   for ANY exponents a b : N, the bond factors cancel out of the mirror-crossed ratio leaving (zbar+dbar)/(z+d). Stated about arbitrary ring elements, so it is independent of every other definition in the file. THIS IS THE NUCLEUS-INDEPENDENCE.\n\nCARRIED AS A HYPOTHESIS, NEVER DISCHARGED: class BondRule with the single field tr_mul_sigmaPlus : tr(x * (sigma_g + d I)) = (z+d) tr x for g unused by x. Content-bearing per 3b-cond (a parameter-quantified equation in the shape of the claim, not a marker), NO instance provided -- the honest representation of an open primary. bond_pp_nn derives the p-p and n-n bond values from it CONDITIONALLY.\n\nINDEPENDENT CONFIRMATION AS A SIDE EFFECT: mirrorP_eq being machine-proved means Lean and sympy independently agree that P is the interface Markov weight. That was a single-engine result until now.\n\nSTILL OPEN, unchanged: the trace-level rule itself. Mechanism known (gap-multiplicativity + the last-strand Markov property, section 4g), formalising it needs a Markov trace on H_n as a Lean object.\n\nHALF THE HYPOTHESIS DISCHARGED 2026-08-19: QOU/MathlibExt/MarkovBondLinear.lean, lean-direct EXIT 0, sorry-free, axioms [propext, Quot.sound] only (not even Classical.choice).\n\n    tr_mul_add_smul_one       tr(x*(s + d.1)) = tr(x*s) + d*tr(x)   for ANY linear tr on ANY R-algebra\n    bondRule_iff_sigma_case   (forall d, tr(x*(s + d.1)) = (z+d)*tr x)  <->  tr(x*s) = z*tr x\n    tr_bond_of_sigma_case     the forward direction, the one that will be used\n\nSo the (z+d) SHAPE IS PURE LINEARITY -- no Hecke machinery, no unused-generator hypothesis, no Markov property. The d-family collapses to ONE equation and the entire mathematical content of BondRule now sits in\n\n    tr(x * sigma_g) = z * tr x    for g unused by x\n\nwhich is what remains open. Combined with markovZ_sub_h from MarkovBondRule, the p-p bond (d=0 -> z) and n-n bond (d=-h -> z-h = zbar) both follow from that single equation.\n\nSCOPE HONESTY: this is NOT the H_n Markov trace object. Building H_n(q) as a Lean algebra with its Wedderburn decomposition, the y_lambda weights, gap-multiplicativity and the Markov property is a multi-session build. What landed is the piece that is fully provable with a trace, an algebra and linearity -- and it removes a parameter from the open hypothesis rather than restating it.\n\nMarkovLinear is shown inhabited (zero functional) so the abstraction is demonstrably not empty; that witness is labelled in-file as evidence about well-formedness and nothing else -- the zero functional satisfies the rule trivially for every z.\n\n\nCLOSED 2026-08-23 -- THE RULE IS DERIVED, NOT ASSUMED.\n\ncontent/quantum-observable-universe/lean/QOU/MathlibExt/MarkovUnusedGenerator.lean\nlean-direct EXIT 0, no errors, no warnings, SORRY-FREE (0 occurrences of the\ntoken; #print axioms on all four principal declarations reports\n[propext, Classical.choice, Quot.sound] -- no sorryAx).\n\nWHAT IT PROVES\n\n    tr (wordProd l * sigma_g) = z * tr (wordProd l)\n\nfor any strictly-increasing (monotone) word l with g not in l -- the single\nequation MarkovBondLinear left open. Derived from a new structure MarkovTower,\nwhich axiomatises ONLY the standard Jones/Ocneanu data:\n\n    H : Nat -> Subalgebra, monotone\n    sigma n in H (n+1)\n    far_comm : i+2 <= j -> sigma i * sigma j = sigma j * sigma i\n    tr linear, tr (a*b) = tr (b*a)\n    markov : a in H n -> tr (a * sigma n) = z * tr a     [LAST strand only]\n\nNo field encodes the conclusion; the interior-generator rule is what gets\nderived. z is an abstract ring element, so the file is CONVENTION-NEUTRAL --\nneither C nor D -- and instantiating z := q^3/(q^2+1) specialises it without\nreproving anything. That dissolves the convention blocker recorded above: it\nwas never necessary to pick a frame to state this.\n\nTHE PROOF (the mechanism from section 4g, now an actual argument)\n\nInduction peeling the TOP letter sigma_m, available because the word is\nmonotone. Three cases:\n\n * m < g          every letter is below g, the word lies in H_g, Markov applies\n                  directly. NO INDUCTION NEEDED -- I had expected this to be\n                  the hard case and it is the free one.\n * g + 2 <= m     sigma_m and sigma_g commute, so sigma_g slides down past the\n                  top letter; Markov at m peels sigma_m; IH finishes.\n * m = g + 1      the only case where neither move exists. Cyclicity rotates\n                  sigma_g to the front, sigma_g * W lands in H_(g+1), Markov at\n                  g+1 peels sigma_(g+1), cyclicity rotates back, Markov at g\n                  finishes.\n\nThe m = g+1 case is why the trace property is needed and linearity alone is not.\n\nGAP-MULTIPLICATIVITY IS NOT USED. My section-4g mechanism note said the rule\nfollows from \"gap-multiplicativity plus the Markov property\". The proof does\nnot need the multiplicativity statement at all -- monotonicity plus far-\ncommutation is enough. The measured factorisation tr(W) = tr(W_<)*tr(W_>) is\nstill true and still explains WHY the free trace factorises over nucleons, but\nit is a separate corollary, not a lemma of this theorem. Correcting my own\nframing.\n\nBondRule IS NOW DISCHARGED. bondRuleOfTower constructs a\nMarkovBondRule.BondRule R A q from any MarkovTower whose parameter is\nmarkovZ q, reading Unused g x as \"x is a monotone word omitting g\" -- the\ncondition the numerics were measured under. So MarkovBondRule.bond_pp_nn,\nstated there conditionally, holds outright for any such tower. What is still\nassumed is only that the HECKE tower carries a Markov trace, which is the\ncited standard result (Jones 1987, Wenzl 1988) rather than anything specific\nto this framework.\n\nMarkovTower is shown inhabited by a NON-DEGENERATE model (A = R, tr = id,\nz = 1): unlike a zero-functional witness this one is faithful, so the axioms\ndo not force tr = 0. It is a witness of well-formedness and nothing else --\nit is commutative and says nothing about the Hecke tower.\n\nSCOPE, HONESTLY: this is still not a construction of H_n(q) with its\nWedderburn decomposition. It is the trace-level layer, which is all the bond\nproduct ever needed. The remaining open thing in the chain is one citation,\nnot one derivation.\n\n\n--------\n**2026-09-12: this may already be DONE — check before working it.**\n\nQOU/SchurWeyl/MarkovTraceInstance.lean (CODE-sorry 0) proves wtrace_markov:\nthe Markov stabilisation tr_{n+1}(incl x * sigma_last) = z * tr_n x, at\nCONVENTION D z = q^3/(q^2+1), for general n, under genericity (q != 0,\nq^2 != 1, q^2+1 != 0, q^2 not a root of unity). ocneanuMarkovTrace bundles it\nwith T1/T2 and tr_incl into HeckeCoset.MarkovTraceFamily, and\nMarkovTraceUnique.markovTrace_unique (CODE-sorry 0) proves any two such traces\nagree -- so eq_wtrace_of_markov identifies EVERY convention-D Markov trace with\nthe Ocneanu-weighted seminormal one.\n\nIf this bean's z_d bond rule IS that statement, it is proved and the bean is\nmechanical bookkeeping. If it is a DIFFERENT statement (a different channel, a\nnon-generic q, a root of unity, or the rule at the level of the single-algebra\nOcneanuTrace.MarkovTrace rather than the level-indexed MarkovTraceFamily), say\nwhich -- the difference is the whole content.\n\nNOT closed here: per rule 13a I am not completing a bean I did not verify line\nby line, and the two abstractions are genuinely different objects (see qou-0fmb).\nWhoever picks this up should first read MarkovTraceInstance.lean and decide\nwhether this bean's subject is that theorem or its bridge.\n\n\n## 2026-09-13 — the general-`A` shape this bean is cited for now exists (status unchanged: still `completed`)\n\nRecording an artifact, not reopening. `MarkovBondFactor`'s header cites `qou-g8i1`\nfor the general-`A` gap, and the route-C plan\n(`docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md` §A step 4) costs\nclosing it at **4–8 h, high risk**. It is closed, and not by new mathematics:\n`interiorMarkov_of_braided` (#7265) discharges `InteriorMarkov` on every\n`BraidedTower`, and `QOU/Hecke/PureBondChainProduct.tr_pureBondChain_of_braided`\n(PR #7337) states the resulting product in this bean's own shape —\n`tr ((σ_{g₀}+d₀)·⋯) = ∏_k (z + d_k)`, strictly increasing bonds, sorry-free.\n\nThe closing paragraph above asks whoever picks this up to *\"decide whether this\nbean's subject is that theorem or its bridge\"*. The answer is now sharper: the\n**theorem** is done in the tower vocabulary; the **bridge** is two distinct\nbridges, and neither is this bean's.\n\n1. `MarkovBondFactor`'s `QOU.Hecke.MarkovTrace n q A` is fixed-level,\n   single-algebra, **no filtration**, so it cannot state \"`a` below the bond,\n   `b` above it\". \"The class does not yet carry it\" stays true of that class.\n2. The production Ocneanu trace is a `HeckeCoset.MarkovTraceFamily`, not an\n   `OcneanuTrace.MarkovTrace` with a `BraidedTower` instance — `qou-gr3t`'s\n   remaining item, `qou-0fmb`.\n\nCaveat on quoting: the proved shape is `∏_k (z + d_k)`, coefficient `1`, not\n`∏_k (c_k·z + d_k)`. All three production bond types carry `c = 1`, so this does\nnot bind the corpus."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-g8i1/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-g8i1</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Prove the (z+d) bond rule: tr(x*(sigma+d*I)) = (z+d)*tr(x) at a non-last-strand generator</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-23T13:42:04Z">2026-08-23 13:42 UTC</time></span>
+      <span>Updated <time datetime="2026-09-12T20:51:08Z">2026-09-12 20:51 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g8i1--prove-the-zd-bond-rule-trxsigmadi-zdtrx-at-a-non-l.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-g8i1--prove-the-zd-bond-rule-trxsigmadi-zdtrx-at-a-non-l.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-g8i1</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-23T13:42:04Z">2026-08-23 13:42 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-09-12T20:51:08Z">2026-09-12 20:51 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>The one thing left from <a href="../qou-kgsx/">qou-kgsx</a>, and much smaller than what that bean started with.</p>
+<p>MEASURED RULE (16 nuclei numerically A=2..10 to 4.45e-31; 6 nuclei symbolically at n=6,9,12):</p>
+<pre><code>tr(x * (sigma_g + d*I)) = (z + d) * tr(x),    z = q^3/(q^2+1)
+</code></pre>
+<p>verified for d = 0 (p-p bond), d = -h (n-n bond, giving exactly zbar), and d = d_iface (the p-n interface).</p>
+<p>WHY IT IS NOT ALREADY A THEOREM: Markov theorem gives tr(x<em>sigma_n) = z</em>tr(x) for the LAST-STRAND generator, with x in H_n and sigma_n the new generator. The bond generators here are interior (gen 3k+2 for nucleon k, with strands above them), so the rule has the FORM of the Markov property without being an instance of it. Either it follows from the monotone structure of the atom word (each generator used once, never revisited -- the KEY FACT in chi_monotone_transfer docstring), or it is a genuinely wider multiplicativity.</p>
+<p>WHY IT MATTERS: it is the sole remaining input to the whole delta result --
+tr_M^free/tr_M^atom = PROD 1/(z + d_b)
+P = 12 q^5 (q^2+1)(z + d_iface)
+exp(delta) = (zbar + dbar)/(z + d)
+all follow from it in one line each, including nucleus-independence.</p>
+<p>ROUTE TO TRY FIRST: the monotone/fine-Bratteli argument. Because each generator appears in one contiguous block and is never revisited, the transfer factorises per generator, and the added letter changes only that generator alpha,beta pair. The claim should reduce to a statement about a single fine-Bratteli level. If that works it is Lean-able (formalize-first) and closes the chain.</p>
+<p>Audit: docs/audits/2026-08-19-bar-involution-is-isospin-conjugation.md section 4f.</p>
+<p>MECHANISM FOUND 2026-08-19 -- the rule is the Markov property applied at a GAP, not at the last strand.</p>
+<ol>
+<li>
+<p>THE RULE IS NOT ABOUT JUNCTIONS, IT IS ABOUT UNUSED GENERATORS. Inserting (sigma_g + d*I) into the FREE deuteron word at each generator in turn, tr_M scales by (z+d) at g=2 AND NOWHERE ELSE (at g=0,1,3,4 the ratio is unrelated). g=2 is exactly the generator the free word does not use. Larger A confirms it as an EXACT SET MATCH: hits = {2,5} for (1,2), {2,5,8} for (2,2), equal to the unused set in both cases. So:</p>
+<p>W monotone and not using generator g  =>  tr_M(W*(sigma_g + d*I)) = (z+d)*tr_M(W)</p>
+</li>
+<li>
+<p>d ENTERS TRIVIALLY. Inserting d<em>I changes nothing, so the d term reproduces tr_M(W) and the whole (z+d) family reduces to its d=0 case, tr_M(W</em>sigma_g) = z*tr_M(W). Only the sigma_g case needs proving.</p>
+</li>
+<li>
+<p>THE MECHANISM IS MULTIPLICATIVITY ACROSS THE GAP. Measured: split any monotone word at any UNUSED generator g, W_&#x3C; on gens  on gens >g:</p>
+<p>tr_M(W) = tr_M(W_&#x3C;) * tr_M(W_>)</p>
+</li>
+</ol>
+<p>ratio 1.0 at every unused generator of (1,2), (2,2), (2,3); worst |ratio-1| = 1.1e-30. In particular THE FREE TRACE FACTORISES EXACTLY OVER NUCLEONS, tr_free = PROD_k tr_M(nucleon_k), since the junctions ARE the free word unused generators.</p>
+<p>WHY: because g is unused, W_&#x3C; lies in &#x3C;sigma_0..sigma_{g-1}> and W_> in &#x3C;sigma_{g+1}..>, TWO SUBALGEBRAS THAT COMMUTE (|i-j|>=2). The gap makes them independent towers and inserting sigma_g is exactly the Markov step joining them. The rule IS the Markov property; the gap is what licenses it at an interior generator.</p>
+<p>STATUS: mechanism, NOT a Lean proof. This reduces the bean from "why does an unexplained multiplicativity hold" to a named standard fact -- gap-multiplicativity of the Markov/Ocneanu trace plus the Markov property -- with the gap condition identified as the licensing hypothesis. Formalising is now bounded, and only the sigma_g case is needed.</p>
+<p>LIT, narrowly: worth ONE look at whether Orellana / Geck-Lambropoulou / Birman / Webster-Williamson state the factorisation across an unused generator in this form, before deriving from scratch.</p>
+<p>Audit section 4g.</p>
+<p>BLOCKER FOR THE LEAN ROUTE (found 2026-08-19): QOU/Braiding/HnMarkovTrace.lean MarkovTraceTower carries z := 1/(Real.sqrt q + 1/Real.sqrt q) -- CONVENTION C, in a docstring calling it "the canonical Wenzl Markov parameter". My (z+d) bond rule is CONVENTION D (z = q^3/(q^2+1), matched to 4.45e-31 over 16 nuclei). Formalising the rule on top of MarkovTraceTower would silently make it a C-frame statement about a D-frame result.</p>
+<p>Use QOU/MathlibExt/MarkovNormalisation.lean instead -- it carries D and argues D is DERIVED (Wenzl r=2), not chosen -- or state z abstractly and instantiate. Lean C-surface measurement tracked as <a href="../qou-um5h/">qou-um5h</a>.</p>
+<p>LEAN LANDED 2026-08-19: content/quantum-observable-universe/lean/QOU/MathlibExt/MarkovBondRule.lean -- lean-direct EXIT 0, no errors, no warnings, SORRY-FREE (all six declarations depend only on propext / Classical.choice / Quot.sound; no sorryAx). Built on MathlibExt/MarkovNormalisation (convention D), NOT on the C-frame MarkovTraceTower.</p>
+<p>PROVED UNCONDITIONALLY, generic [Field R], no R anywhere:</p>
+<ul>
+<li>markovZ_inv       z(1/q) = 1/(q(q^2+1))</li>
+<li>markovZ_sub_h     z - h = z(1/q)  -- THE NON-OBVIOUS ONE. The n-n bond letter lands EXACTLY on the bar image of the Markov parameter; this is what makes q -> 1/q act as p&#x3C;->n conjugation on the bond letters, and it is special to convention D.</li>
+<li>mirrorP_eq        P = 12 q^5 (q^2+1)(z + dIface)  [needs CharZero, carried on that theorem alone -- it clears 2,3,4,12]</li>
+<li>mirrorP_bar_sub   q^12 P(1/q) - P(q) = (q-1)^5 (q+1)^3 (q^2+1)^2  -- the order-5 vanishing, DERIVED</li>
+<li>bondFactor_mirror_cancel   for ANY exponents a b : N, the bond factors cancel out of the mirror-crossed ratio leaving (zbar+dbar)/(z+d). Stated about arbitrary ring elements, so it is independent of every other definition in the file. THIS IS THE NUCLEUS-INDEPENDENCE.</li>
+</ul>
+<p>CARRIED AS A HYPOTHESIS, NEVER DISCHARGED: class BondRule with the single field tr_mul_sigmaPlus : tr(x * (sigma_g + d I)) = (z+d) tr x for g unused by x. Content-bearing per 3b-cond (a parameter-quantified equation in the shape of the claim, not a marker), NO instance provided -- the honest representation of an open primary. bond_pp_nn derives the p-p and n-n bond values from it CONDITIONALLY.</p>
+<p>INDEPENDENT CONFIRMATION AS A SIDE EFFECT: mirrorP_eq being machine-proved means Lean and sympy independently agree that P is the interface Markov weight. That was a single-engine result until now.</p>
+<p>STILL OPEN, unchanged: the trace-level rule itself. Mechanism known (gap-multiplicativity + the last-strand Markov property, section 4g), formalising it needs a Markov trace on H_n as a Lean object.</p>
+<p>HALF THE HYPOTHESIS DISCHARGED 2026-08-19: QOU/MathlibExt/MarkovBondLinear.lean, lean-direct EXIT 0, sorry-free, axioms [propext, Quot.sound] only (not even Classical.choice).</p>
+<pre><code>tr_mul_add_smul_one       tr(x*(s + d.1)) = tr(x*s) + d*tr(x)   for ANY linear tr on ANY R-algebra
+bondRule_iff_sigma_case   (forall d, tr(x*(s + d.1)) = (z+d)*tr x)  &#x3C;->  tr(x*s) = z*tr x
+tr_bond_of_sigma_case     the forward direction, the one that will be used
+</code></pre>
+<p>So the (z+d) SHAPE IS PURE LINEARITY -- no Hecke machinery, no unused-generator hypothesis, no Markov property. The d-family collapses to ONE equation and the entire mathematical content of BondRule now sits in</p>
+<pre><code>tr(x * sigma_g) = z * tr x    for g unused by x
+</code></pre>
+<p>which is what remains open. Combined with markovZ_sub_h from MarkovBondRule, the p-p bond (d=0 -> z) and n-n bond (d=-h -> z-h = zbar) both follow from that single equation.</p>
+<p>SCOPE HONESTY: this is NOT the H_n Markov trace object. Building H_n(q) as a Lean algebra with its Wedderburn decomposition, the y_lambda weights, gap-multiplicativity and the Markov property is a multi-session build. What landed is the piece that is fully provable with a trace, an algebra and linearity -- and it removes a parameter from the open hypothesis rather than restating it.</p>
+<p>MarkovLinear is shown inhabited (zero functional) so the abstraction is demonstrably not empty; that witness is labelled in-file as evidence about well-formedness and nothing else -- the zero functional satisfies the rule trivially for every z.</p>
+<p>CLOSED 2026-08-23 -- THE RULE IS DERIVED, NOT ASSUMED.</p>
+<p>content/quantum-observable-universe/lean/QOU/MathlibExt/MarkovUnusedGenerator.lean
+lean-direct EXIT 0, no errors, no warnings, SORRY-FREE (0 occurrences of the
+token; #print axioms on all four principal declarations reports
+[propext, Classical.choice, Quot.sound] -- no sorryAx).</p>
+<p>WHAT IT PROVES</p>
+<pre><code>tr (wordProd l * sigma_g) = z * tr (wordProd l)
+</code></pre>
+<p>for any strictly-increasing (monotone) word l with g not in l -- the single
+equation MarkovBondLinear left open. Derived from a new structure MarkovTower,
+which axiomatises ONLY the standard Jones/Ocneanu data:</p>
+<pre><code>H : Nat -> Subalgebra, monotone
+sigma n in H (n+1)
+far_comm : i+2 &#x3C;= j -> sigma i * sigma j = sigma j * sigma i
+tr linear, tr (a*b) = tr (b*a)
+markov : a in H n -> tr (a * sigma n) = z * tr a     [LAST strand only]
+</code></pre>
+<p>No field encodes the conclusion; the interior-generator rule is what gets
+derived. z is an abstract ring element, so the file is CONVENTION-NEUTRAL --
+neither C nor D -- and instantiating z := q^3/(q^2+1) specialises it without
+reproving anything. That dissolves the convention blocker recorded above: it
+was never necessary to pick a frame to state this.</p>
+<p>THE PROOF (the mechanism from section 4g, now an actual argument)</p>
+<p>Induction peeling the TOP letter sigma_m, available because the word is
+monotone. Three cases:</p>
+<ul>
+<li>m &#x3C; g          every letter is below g, the word lies in H_g, Markov applies
+directly. NO INDUCTION NEEDED -- I had expected this to be
+the hard case and it is the free one.</li>
+<li>g + 2 &#x3C;= m     sigma_m and sigma_g commute, so sigma_g slides down past the
+top letter; Markov at m peels sigma_m; IH finishes.</li>
+<li>m = g + 1      the only case where neither move exists. Cyclicity rotates
+sigma_g to the front, sigma_g * W lands in H_(g+1), Markov at
+g+1 peels sigma_(g+1), cyclicity rotates back, Markov at g
+finishes.</li>
+</ul>
+<p>The m = g+1 case is why the trace property is needed and linearity alone is not.</p>
+<p>GAP-MULTIPLICATIVITY IS NOT USED. My section-4g mechanism note said the rule
+follows from "gap-multiplicativity plus the Markov property". The proof does
+not need the multiplicativity statement at all -- monotonicity plus far-
+commutation is enough. The measured factorisation tr(W) = tr(W_&#x3C;)*tr(W_>) is
+still true and still explains WHY the free trace factorises over nucleons, but
+it is a separate corollary, not a lemma of this theorem. Correcting my own
+framing.</p>
+<p>BondRule IS NOW DISCHARGED. bondRuleOfTower constructs a
+MarkovBondRule.BondRule R A q from any MarkovTower whose parameter is
+markovZ q, reading Unused g x as "x is a monotone word omitting g" -- the
+condition the numerics were measured under. So MarkovBondRule.bond_pp_nn,
+stated there conditionally, holds outright for any such tower. What is still
+assumed is only that the HECKE tower carries a Markov trace, which is the
+cited standard result (Jones 1987, Wenzl 1988) rather than anything specific
+to this framework.</p>
+<p>MarkovTower is shown inhabited by a NON-DEGENERATE model (A = R, tr = id,
+z = 1): unlike a zero-functional witness this one is faithful, so the axioms
+do not force tr = 0. It is a witness of well-formedness and nothing else --
+it is commutative and says nothing about the Hecke tower.</p>
+<p>SCOPE, HONESTLY: this is still not a construction of H_n(q) with its
+Wedderburn decomposition. It is the trace-level layer, which is all the bond
+product ever needed. The remaining open thing in the chain is one citation,
+not one derivation.</p>
+<hr>
+<p><strong>2026-09-12: this may already be DONE — check before working it.</strong></p>
+<p>QOU/SchurWeyl/MarkovTraceInstance.lean (CODE-sorry 0) proves wtrace_markov:
+the Markov stabilisation tr_{n+1}(incl x * sigma_last) = z * tr_n x, at
+CONVENTION D z = q^3/(q^2+1), for general n, under genericity (q != 0,
+q^2 != 1, q^2+1 != 0, q^2 not a root of unity). ocneanuMarkovTrace bundles it
+with T1/T2 and tr_incl into HeckeCoset.MarkovTraceFamily, and
+MarkovTraceUnique.markovTrace_unique (CODE-sorry 0) proves any two such traces
+agree -- so eq_wtrace_of_markov identifies EVERY convention-D Markov trace with
+the Ocneanu-weighted seminormal one.</p>
+<p>If this bean's z_d bond rule IS that statement, it is proved and the bean is
+mechanical bookkeeping. If it is a DIFFERENT statement (a different channel, a
+non-generic q, a root of unity, or the rule at the level of the single-algebra
+OcneanuTrace.MarkovTrace rather than the level-indexed MarkovTraceFamily), say
+which -- the difference is the whole content.</p>
+<p>NOT closed here: per rule 13a I am not completing a bean I did not verify line
+by line, and the two abstractions are genuinely different objects (see <a href="../qou-0fmb/">qou-0fmb</a>).
+Whoever picks this up should first read MarkovTraceInstance.lean and decide
+whether this bean's subject is that theorem or its bridge.</p>
+<h2>2026-09-13 — the general-<code>A</code> shape this bean is cited for now exists (status unchanged: still <code>completed</code>)</h2>
+<p>Recording an artifact, not reopening. <code>MarkovBondFactor</code>'s header cites <a href="./"><code>qou-g8i1</code></a>
+for the general-<code>A</code> gap, and the route-C plan
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md"><code>docs/audits/2026-09-07-route-c-step3-and-kz-level-plans.md</code></a> §A step 4) costs
+closing it at <strong>4–8 h, high risk</strong>. It is closed, and not by new mathematics:
+<code>interiorMarkov_of_braided</code> (<a href="https://github.com/litlfred/qou/issues/7265">#7265</a>) discharges <code>InteriorMarkov</code> on every
+<code>BraidedTower</code>, and <code>QOU/Hecke/PureBondChainProduct.tr_pureBondChain_of_braided</code>
+(<a href="https://github.com/litlfred/qou/pull/7337">PR #7337</a>) states the resulting product in this bean's own shape —
+<code>tr ((σ_{g₀}+d₀)·⋯) = ∏_k (z + d_k)</code>, strictly increasing bonds, sorry-free.</p>
+<p>The closing paragraph above asks whoever picks this up to <em>"decide whether this
+bean's subject is that theorem or its bridge"</em>. The answer is now sharper: the
+<strong>theorem</strong> is done in the tower vocabulary; the <strong>bridge</strong> is two distinct
+bridges, and neither is this bean's.</p>
+<ol>
+<li><code>MarkovBondFactor</code>'s <code>QOU.Hecke.MarkovTrace n q A</code> is fixed-level,
+single-algebra, <strong>no filtration</strong>, so it cannot state "<code>a</code> below the bond,
+<code>b</code> above it". "The class does not yet carry it" stays true of that class.</li>
+<li>The production Ocneanu trace is a <code>HeckeCoset.MarkovTraceFamily</code>, not an
+<code>OcneanuTrace.MarkovTrace</code> with a <code>BraidedTower</code> instance — <a href="../qou-gr3t/"><code>qou-gr3t</code></a>'s
+remaining item, <a href="../qou-0fmb/"><code>qou-0fmb</code></a>.</li>
+</ol>
+<p>Caveat on quoting: the proved shape is <code>∏_k (z + d_k)</code>, coefficient <code>1</code>, not
+<code>∏_k (c_k·z + d_k)</code>. All three production bond types carry <code>c = 1</code>, so this does
+not bind the corpus.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed lake-cache/qou-v4-24-0 orphan branch after full build (preserve for next agent) (qou-52i4)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-52i4",
+  "dcterms:title": "Seed lake-cache/qou-v4-24-0 orphan branch after full build (preserve for next agent)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:55:00Z",
+  "dcterms:modified": "2026-10-04T15:13:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-52i4--seed-lake-cacheqou-v4-24-0-orphan-branch-after-ful.md"
+  },
+  "dcterms:description": "## Claimed 2026-08-08 — branch `claude/sorry-audit-joo5`, PR #4785\n\nThis container holds exactly what 9h6x says the reseed needs: a tree produced by\nreal `lake build` runs, so the `.trace` files exist.\n\n`lake-cache.sh status` here:\n\n```\noleans:  4459  (deps + own)\nown pkg: 888\ntraced:  4459/4459 oleans  (100%)\n```\n\nAgainst the incumbent `lake-cache/qou-v4-24-0`, as recorded in\n`folio-assistant/scripts/lake-cache.sh`'s own comments and bean 9h6x:\n\n| | incumbent | candidate |\n|---|---|---|\n| oleans | 7268 | 4459 |\n| **own `QOU.*` oleans** | **0** | **888** |\n| traces | 775 (~11%) | **4459 (100%)** |\n\nThe candidate is smaller in raw dependency count and better on both dimensions\nthat decide whether a cache does anything: it carries the paper's own modules\n(the incumbent carries none — the exact defect `cmd_seed`'s `own == 0` guard was\nwritten for) and every olean has its trace, so Lake honours rather than evicts\nthem.\n\n**Expected obstacle:** `would_shrink()` refuses a candidate below 90% of the\nincumbent's olean count, and 4459 < 0.9 × 7268. That guard is right in general\nand wrong here — it would block the fix for the defect it was written to catch,\nbecause it counts oleans without asking whether Lake will trust them. Resolving\nthat (a `--force` with the reasoning recorded, or a guard that weights traced\noleans) is the decision this bean now turns on; not forcing it silently.\n\n## Guard verdict + a reordering (2026-08-08)\n\n`lake-cache.sh seed` **succeeded** — `would_shrink()` did not trip, because the\nincumbent branch carries no recorded counts (hand-seeded, so `branch_counts`\nreturns nothing and the guard is skipped). So the 4459-vs-7268 obstacle predicted\nabove is not actually enforced. The script stops short of pushing by design:\n\n> Manual by default: seeding force-pushes an orphan branch, which is\n> destructive and should be a deliberate act.\n\n**Incumbent backed up before anything destructive:**\n`lake-cache/qou-v4-24-0-pre-2026-08-08` → `3068be7b23` (2026-08-07 00:11,\n18 parts). The reseed is now reversible with a single `git push -f` back.\n\n### Why I did NOT push yet — a loss the \"reseed\" framing hides\n\nSeeding from the tree as it stood would have shrunk mathlib **6990 → 3312**\noleans. For `lake build` consumers that costs nothing (untraced oleans are\nevicted anyway, so the incumbent's extra 3678 are dead weight). But the\n**sibling verifier does not use `lake`** — `scripts/lean-verify-siblings.sh`\nruns `lean` directly against a LEAN_PATH into the restored oleans, and `lean`\ndoes not check traces. For *that* consumer the incumbent's untraced mathlib\noleans are perfectly usable, and shrinking the cone would turn working\nverifications into \"cache-cone miss\" neutral-skips (bean 2ti7 documents that\nskip path).\n\nSo the naive reseed trades one consumer's breakage for another's.\n\n### The fix: drain first, seed second\n\nThe wide-glob build (bean qou-rc7b) compiles 785 previously-unbuilt QOU modules,\nand their mathlib dependencies come along with it — with traces, since it is a\nreal `lake build`. Sequencing the drain before the seed produces a cache that is\nbetter on **both** axes (more mathlib *and* more QOU *and* 100% traced) instead\nof trading one for the other.\n\nDrain build started; seed to be re-run from the enriched tree afterwards. Note\nthe seeder deletes its `mktemp -d` on exit, so the parts do not survive the run —\nthe final seed must be the one that pushes.\n\n---\n\n## Seeded and verified 2026-08-09 — NOT yet promoted\n\nSeeded from the fully-drained tree (bean qou-rc7b: `lake build` exit 0,\n1681/1681 modules).\n\n    branch:  lake-cache/qou-v4-24-0-test\n    oleans:  5267  (3590 deps + 1677 own)\n    traces:  5267/5267 (100%)\n    verify:  clean-clone restore replayed all 5267 — own=1677, traces=100% OK\n\n**Not a downgrade.** Candidate tarball is 1.84 GB / 21 parts against\nproduction's 1.53 GB / 18. An earlier note in this session worried the reseed\nwould shrink Mathlib coverage; that was measured pre-drain at 888 own oleans\nand no longer holds.\n\n### Why it had never been promotable\n\n`scripts/reseed-lean-cache.sh` phase 5 parsed the OLD status format\n(`traces: N (P% coverage)`) while `lake-cache.sh status` prints\n`traced: N/M oleans (P%)`. The capture came back empty, `${cov:-0}` made it 0,\nand the gate died with \"verify FAILED: trace coverage 0%\" — on a tree whose\nown output two lines above read 100%. Since `--promote` implies verify,\n**the reseed workflow could not publish at all.**\n\nPhase 2 reads the same line and had already been fixed; its comment even warns\nthe two are coupled. Fixed in folio-assistant (`claude/agent-stalled-pickup-n79db3`,\ncommit 46febe3) by routing both phases plus the two regression-check counts\nthrough three shared readers. Verify now reports `own=1677, traces=100% OK`.\n\n### Remaining\n\nPromotion force-pushes the production branch and was **blocked by the sandbox\npermission classifier** — correctly; it rewrites a branch everyone pulls. The\nrun is one command, gated on verify + the no-shrink check:\n\n    bash scripts/reseed-lean-cache.sh --repo /workspace/qou --package qou --auto-promote --yes\n\nNote the no-shrink guard is inert here: it reads counts from the production\nbranch's commit message, and the incumbent's message\n(`seed lean cache @ v4-24-0: lake-oleans.tgz.part17 ...`) predates count\nrecording, so `prod_counts` returns empty and the check passes by default. The\nmanual size comparison above is what actually establishes no regression.\n\nIncumbent backed up at `lake-cache/qou-v4-24-0-pre-2026-08-08` -> 3068be7b23.\n\n---\n\n## Re-seeded from merged main 2026-08-09 — verified, still not promoted\n\nThe earlier candidate predated PR #4785's merge, so it was re-seeded from\n`main` @ `258d802ed6` after a clean build:\n\n    build:   exit 0, 1728/1728 modules\n    branch:  lake-cache/qou-v4-24-0-test\n    oleans:  5319  (3591 deps + 1728 own)\n    traces:  5319/5319 (100%)\n    verify:  clean-clone restore replayed all 5319 — own=1728, traces=100% OK\n\nThird consecutive growth against the incumbent (888 own pre-drain -> 1677 ->\n1728), so promotion is not a downgrade on any reading.\n\n**Promotion attempted and refused by the sandbox permission classifier**, twice.\nCorrectly — it force-pushes an orphan branch that every consumer pulls. The run\nis one command, and it is gated on verification plus the no-shrink check:\n\n    bash scripts/reseed-lean-cache.sh --repo /workspace/qou --package qou --auto-promote --yes\n\nCaveat on that gate, unchanged from the note above: the no-shrink guard reads\ncounts out of the production branch's commit message, and the incumbent's\nmessage predates count recording, so `prod_counts` returns empty and the check\npasses vacuously. The size comparison recorded here is what actually\nestablishes no regression — not the guard.\n\nVerify itself only started working today: phase 5 had been parsing a status\nformat `lake-cache.sh` no longer prints, so it read 0% on a 100% tree and\n`die`d. Fixed in folio-assistant PR #88 (`46febe3`). Before that, promotion was\nunreachable regardless of permissions.\n\nIncumbent still backed up at `lake-cache/qou-v4-24-0-pre-2026-08-08` ->\n`3068be7b23`.\n\n\n---\n\n### Note from another session (2026-08-15, `qou-xz6t` / branch `claude/mtcx-7c-verify-close-2026-08-15`) — NOT a takeover\n\nNot claiming or resolving this bean; leaving one measured fact that bears directly on it, because the mistake it prevents is easy to make.\n\n**A `lean-direct` corpus build is NOT a cache-seeding candidate.** While surveying the tree with `scripts/lean-direct-cone.sh --all -k` (for `qou-kljb`), this container accumulated ~1,490 QOU oleans. Measured in the same build dir:\n\n```\noleans: 1493\ntraces: 0          # zero, and 0/50 sampled newly-built oleans have a .trace sibling\n```\n\n`scripts/lean_cone_build.py` contains no trace handling at all — by design, since its whole purpose is to bypass Lake. So those oleans are exactly the artifact class this bean's own table calls worthless: untraced oleans that Lake treats as stale and evicts (bean `02kc`), which is the incumbent cache's recorded defect (775/7268 traced, ~11 %).\n\nThe distinction this bean turns on therefore still stands: **only a real `lake build` run produces the traced set** described in the claim above (4459/4459, 100 %). A future agent who sees a container with a mostly-built QOU tree should check `find … -name '*.trace' | wc -l` before treating it as a reseed candidate — a full-looking olean count is not evidence of a seedable cache.\n\nThe `would_shrink()` decision recorded above is untouched and still needs the owner's call.\n\n\n\n## Reasons for Scrapping\n\nWork-plan reorganisation 2026-10-04: [B] seed lake-cache/qou-v4-24-0 (2026-08-15, in-progress, stalled); f-a lake-cache.sh measured that very cache as trace-gutted (775/7268) - re-seed via current lake-cache.sh instead | STALLED in-progr\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-52i4/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-52i4</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-scrapped">scrapped</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Seed lake-cache/qou-v4-24-0 orphan branch after full build (preserve for next agent)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-07-13T15:55:00Z">2026-07-13 15:55 UTC</time></span>
+      <span>Updated <time datetime="2026-10-04T15:13:54Z">2026-10-04 15:13 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-52i4--seed-lake-cacheqou-v4-24-0-orphan-branch-after-ful.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-52i4--seed-lake-cacheqou-v4-24-0-orphan-branch-after-ful.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-52i4</code></td></tr>
+      <tr><th scope="row">Status</th><td>scrapped</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-07-13T15:55:00Z">2026-07-13 15:55 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:13:54Z">2026-10-04 15:13 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>Claimed 2026-08-08 — branch <code>claude/sorry-audit-joo5</code>, <a href="https://github.com/litlfred/qou/pull/4785">PR #4785</a></h2>
+<p>This container holds exactly what 9h6x says the reseed needs: a tree produced by
+real <code>lake build</code> runs, so the <code>.trace</code> files exist.</p>
+<p><code>lake-cache.sh status</code> here:</p>
+<pre><code>oleans:  4459  (deps + own)
+own pkg: 888
+traced:  4459/4459 oleans  (100%)
+</code></pre>
+<p>Against the incumbent <code>lake-cache/qou-v4-24-0</code>, as recorded in
+<code>folio-assistant/scripts/lake-cache.sh</code>'s own comments and bean 9h6x:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>incumbent</th>
+<th>candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>oleans</td>
+<td>7268</td>
+<td>4459</td>
+</tr>
+<tr>
+<td><strong>own <code>QOU.*</code> oleans</strong></td>
+<td><strong>0</strong></td>
+<td><strong>888</strong></td>
+</tr>
+<tr>
+<td>traces</td>
+<td>775 (~11%)</td>
+<td><strong>4459 (100%)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The candidate is smaller in raw dependency count and better on both dimensions
+that decide whether a cache does anything: it carries the paper's own modules
+(the incumbent carries none — the exact defect <code>cmd_seed</code>'s <code>own == 0</code> guard was
+written for) and every olean has its trace, so Lake honours rather than evicts
+them.</p>
+<p><strong>Expected obstacle:</strong> <code>would_shrink()</code> refuses a candidate below 90% of the
+incumbent's olean count, and 4459 &#x3C; 0.9 × 7268. That guard is right in general
+and wrong here — it would block the fix for the defect it was written to catch,
+because it counts oleans without asking whether Lake will trust them. Resolving
+that (a <code>--force</code> with the reasoning recorded, or a guard that weights traced
+oleans) is the decision this bean now turns on; not forcing it silently.</p>
+<h2>Guard verdict + a reordering (2026-08-08)</h2>
+<p><code>lake-cache.sh seed</code> <strong>succeeded</strong> — <code>would_shrink()</code> did not trip, because the
+incumbent branch carries no recorded counts (hand-seeded, so <code>branch_counts</code>
+returns nothing and the guard is skipped). So the 4459-vs-7268 obstacle predicted
+above is not actually enforced. The script stops short of pushing by design:</p>
+<blockquote>
+<p>Manual by default: seeding force-pushes an orphan branch, which is
+destructive and should be a deliberate act.</p>
+</blockquote>
+<p><strong>Incumbent backed up before anything destructive:</strong>
+<code>lake-cache/qou-v4-24-0-pre-2026-08-08</code> → <a href="https://github.com/litlfred/qou/commit/3068be7b23"><code>3068be7b23</code></a> (2026-08-07 00:11,
+18 parts). The reseed is now reversible with a single <code>git push -f</code> back.</p>
+<h3>Why I did NOT push yet — a loss the "reseed" framing hides</h3>
+<p>Seeding from the tree as it stood would have shrunk mathlib <strong>6990 → 3312</strong>
+oleans. For <code>lake build</code> consumers that costs nothing (untraced oleans are
+evicted anyway, so the incumbent's extra 3678 are dead weight). But the
+<strong>sibling verifier does not use <code>lake</code></strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-verify-siblings.sh"><code>scripts/lean-verify-siblings.sh</code></a>
+runs <code>lean</code> directly against a LEAN_PATH into the restored oleans, and <code>lean</code>
+does not check traces. For <em>that</em> consumer the incumbent's untraced mathlib
+oleans are perfectly usable, and shrinking the cone would turn working
+verifications into "cache-cone miss" neutral-skips (bean 2ti7 documents that
+skip path).</p>
+<p>So the naive reseed trades one consumer's breakage for another's.</p>
+<h3>The fix: drain first, seed second</h3>
+<p>The wide-glob build (bean <a href="../qou-rc7b/">qou-rc7b</a>) compiles 785 previously-unbuilt QOU modules,
+and their mathlib dependencies come along with it — with traces, since it is a
+real <code>lake build</code>. Sequencing the drain before the seed produces a cache that is
+better on <strong>both</strong> axes (more mathlib <em>and</em> more QOU <em>and</em> 100% traced) instead
+of trading one for the other.</p>
+<p>Drain build started; seed to be re-run from the enriched tree afterwards. Note
+the seeder deletes its <code>mktemp -d</code> on exit, so the parts do not survive the run —
+the final seed must be the one that pushes.</p>
+<hr>
+<h2>Seeded and verified 2026-08-09 — NOT yet promoted</h2>
+<p>Seeded from the fully-drained tree (bean <a href="../qou-rc7b/">qou-rc7b</a>: <code>lake build</code> exit 0,
+1681/1681 modules).</p>
+<pre><code>branch:  lake-cache/qou-v4-24-0-test
+oleans:  5267  (3590 deps + 1677 own)
+traces:  5267/5267 (100%)
+verify:  clean-clone restore replayed all 5267 — own=1677, traces=100% OK
+</code></pre>
+<p><strong>Not a downgrade.</strong> Candidate tarball is 1.84 GB / 21 parts against
+production's 1.53 GB / 18. An earlier note in this session worried the reseed
+would shrink Mathlib coverage; that was measured pre-drain at 888 own oleans
+and no longer holds.</p>
+<h3>Why it had never been promotable</h3>
+<p><code>scripts/reseed-lean-cache.sh</code> phase 5 parsed the OLD status format
+(<code>traces: N (P% coverage)</code>) while <code>lake-cache.sh status</code> prints
+<code>traced: N/M oleans (P%)</code>. The capture came back empty, <code>${cov:-0}</code> made it 0,
+and the gate died with "verify FAILED: trace coverage 0%" — on a tree whose
+own output two lines above read 100%. Since <code>--promote</code> implies verify,
+<strong>the reseed workflow could not publish at all.</strong></p>
+<p>Phase 2 reads the same line and had already been fixed; its comment even warns
+the two are coupled. Fixed in folio-assistant (<code>claude/agent-stalled-pickup-n79db3</code>,
+commit 46febe3) by routing both phases plus the two regression-check counts
+through three shared readers. Verify now reports <code>own=1677, traces=100% OK</code>.</p>
+<h3>Remaining</h3>
+<p>Promotion force-pushes the production branch and was <strong>blocked by the sandbox
+permission classifier</strong> — correctly; it rewrites a branch everyone pulls. The
+run is one command, gated on verify + the no-shrink check:</p>
+<pre><code>bash scripts/reseed-lean-cache.sh --repo /workspace/qou --package qou --auto-promote --yes
+</code></pre>
+<p>Note the no-shrink guard is inert here: it reads counts from the production
+branch's commit message, and the incumbent's message
+(<code>seed lean cache @ v4-24-0: lake-oleans.tgz.part17 ...</code>) predates count
+recording, so <code>prod_counts</code> returns empty and the check passes by default. The
+manual size comparison above is what actually establishes no regression.</p>
+<p>Incumbent backed up at <code>lake-cache/qou-v4-24-0-pre-2026-08-08</code> -> 3068be7b23.</p>
+<hr>
+<h2>Re-seeded from merged main 2026-08-09 — verified, still not promoted</h2>
+<p>The earlier candidate predated <a href="https://github.com/litlfred/qou/pull/4785">PR #4785</a>'s merge, so it was re-seeded from
+<code>main</code> @ <a href="https://github.com/litlfred/qou/commit/258d802ed6"><code>258d802ed6</code></a> after a clean build:</p>
+<pre><code>build:   exit 0, 1728/1728 modules
+branch:  lake-cache/qou-v4-24-0-test
+oleans:  5319  (3591 deps + 1728 own)
+traces:  5319/5319 (100%)
+verify:  clean-clone restore replayed all 5319 — own=1728, traces=100% OK
+</code></pre>
+<p>Third consecutive growth against the incumbent (888 own pre-drain -> 1677 ->
+1728), so promotion is not a downgrade on any reading.</p>
+<p><strong>Promotion attempted and refused by the sandbox permission classifier</strong>, twice.
+Correctly — it force-pushes an orphan branch that every consumer pulls. The run
+is one command, and it is gated on verification plus the no-shrink check:</p>
+<pre><code>bash scripts/reseed-lean-cache.sh --repo /workspace/qou --package qou --auto-promote --yes
+</code></pre>
+<p>Caveat on that gate, unchanged from the note above: the no-shrink guard reads
+counts out of the production branch's commit message, and the incumbent's
+message predates count recording, so <code>prod_counts</code> returns empty and the check
+passes vacuously. The size comparison recorded here is what actually
+establishes no regression — not the guard.</p>
+<p>Verify itself only started working today: phase 5 had been parsing a status
+format <code>lake-cache.sh</code> no longer prints, so it read 0% on a 100% tree and
+<code>die</code>d. Fixed in folio-assistant <a href="https://github.com/litlfred/qou/pull/88">PR #88</a> (<a href="https://github.com/litlfred/qou/commit/46febe3"><code>46febe3</code></a>). Before that, promotion was
+unreachable regardless of permissions.</p>
+<p>Incumbent still backed up at <code>lake-cache/qou-v4-24-0-pre-2026-08-08</code> ->
+<a href="https://github.com/litlfred/qou/commit/3068be7b23"><code>3068be7b23</code></a>.</p>
+<hr>
+<h3>Note from another session (2026-08-15, <a href="../qou-xz6t/"><code>qou-xz6t</code></a> / branch <code>claude/mtcx-7c-verify-close-2026-08-15</code>) — NOT a takeover</h3>
+<p>Not claiming or resolving this bean; leaving one measured fact that bears directly on it, because the mistake it prevents is easy to make.</p>
+<p><strong>A <code>lean-direct</code> corpus build is NOT a cache-seeding candidate.</strong> While surveying the tree with <code>scripts/lean-direct-cone.sh --all -k</code> (for <a href="../qou-kljb/"><code>qou-kljb</code></a>), this container accumulated ~1,490 QOU oleans. Measured in the same build dir:</p>
+<pre><code>oleans: 1493
+traces: 0          # zero, and 0/50 sampled newly-built oleans have a .trace sibling
+</code></pre>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean_cone_build.py"><code>scripts/lean_cone_build.py</code></a> contains no trace handling at all — by design, since its whole purpose is to bypass Lake. So those oleans are exactly the artifact class this bean's own table calls worthless: untraced oleans that Lake treats as stale and evicts (bean <code>02kc</code>), which is the incumbent cache's recorded defect (775/7268 traced, ~11 %).</p>
+<p>The distinction this bean turns on therefore still stands: <strong>only a real <code>lake build</code> run produces the traced set</strong> described in the claim above (4459/4459, 100 %). A future agent who sees a container with a mostly-built QOU tree should check <code>find … -name '*.trace' | wc -l</code> before treating it as a reseed candidate — a full-looking olean count is not evidence of a seedable cache.</p>
+<p>The <code>would_shrink()</code> decision recorded above is untouched and still needs the owner's call.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Work-plan reorganisation 2026-10-04: [B] seed lake-cache/qou-v4-24-0 (2026-08-15, in-progress, stalled); f-a lake-cache.sh measured that very cache as trace-gutted (775/7268) - re-seed via current lake-cache.sh instead | STALLED in-progr
+Content is untouched; only this work item is closed.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

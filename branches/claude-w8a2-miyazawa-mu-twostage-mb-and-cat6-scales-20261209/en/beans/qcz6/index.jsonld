@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qcz6",
+  "dcterms:title": "ATTACK: q-Collatz reaches_cycle convergence + affine (A≠1) cycle exclusion",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-07-24T16:46:17Z",
+  "dcterms:modified": "2026-11-29T10:24:52Z",
+  "dcterms:isPartOf": {
+    "@id": "../qcz14/",
+    "dcterms:identifier": "qcz14",
+    "dcterms:title": "TIER B: achievable q-Collatz-on-QOU Lean formalization gaps"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz6--attack-reaches-cycle-and-affine-exclusion.md"
+  },
+  "dcterms:description": "The two genuinely-open pieces of conj:q-collatz (within a QOU), post-cleanup.\nBoth are hard (q-analog of open classical Collatz); attack incrementally,\nformalize-first, no fabricated proofs. Anti-fit / anti-laundering applies:\na probe is evidence, only a derivation closes.\n\nCURRENT PROVED BASE (do not redo): balanced_holonomy_excluded (A=1),\nqcollatz_fundamental_odd/even_step (2-cycle), qcollatz_domain_not_forward_invariant,\nqi3_sub_q_qi2. Census (period<=18) + divergence probe (6045 seeds) = negative\nevidence only.\n\nChildren: qcz7 (convergence route), qcz8 (affine-exclusion route),\nqcz9 (chi(A) scoping fix — independent, do first, cheap).\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Round 70 Update (2026-11-18T12:11:25Z)\n- Addressed in PR `litlfred/qou#8466` (HEAD `57eaba11f749480e8b98e9c5a6020b79b2d5a529`, C1 `ac0018f69fff5e2dec418784b19d5c431d4ed5f3`).\n\n\n## 2026-11-21T12:17:51Z — every cycle classified, sorry-free (pnp-collatz drain, https://claude.ai/code/session_01Qmmkt4pcG1jyT27PJvFyQ3)\n\nSuperseded-premise check (owner request 2026-11-21): none used; pure algebra over ℤ[q^{±1}].\n\nBranch `claude/qcollatz-cycle-classification-2026-11-21` (commit `532c188f3`) adds `QOU/AppendixSurreals/collatz_cycle_classification.lean`. `laurent_cycle_classification` proves that every periodic orbit of the Skein–Collatz map on `LaurentPolynomial ℤ` starts at `0`, `-q⁻²` (the odd fixed point), `q⁻¹` or `1+q⁻¹` (the fundamental cycle). There is no positivity hypothesis, no real-q evaluation, and no restriction on the parity word. Proof by end-coefficient invariants:\n- `ord ≤ -2`: an even step lowers the second-lowest coefficient by the lowest one and an odd step fixes it ⇒ no even step ⇒ affine all-odd fixed point.\n- `ord ≥ 0`: evaluation at `q=0` adds 1 per odd step ⇒ no odd step ⇒ 0.\n- `ord = -1`: the same count on the reversed polynomial.\n`lean -DautoImplicit=false` exit 0, no warnings; `#print axioms` = [propext, Classical.choice, Quot.sound].\n\nScope: the formal ring ℤ[q^{±1}] only; says nothing about `reaches_cycle` or about classical Collatz. The PR awaits owner approval (math-repo rule). Mark completed when it merges.\n\n**For this bean:** the affine-exclusion half (child qcz8) is closed by the above. The convergence half (qcz7, `reaches_cycle`) stays open. Note also the vacuity banner on the `QCollatz` class (bean qou-dx7g): `pos` is a free field.\n\n## 2026-11-22T21:58:00Z: applicability review — RESCOPE\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. The affine (A != 1) cycle-exclusion half is done by #8846 (qcz8 completed). Corrected question: reaches_cycle convergence only. #8466 open, unmerged.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

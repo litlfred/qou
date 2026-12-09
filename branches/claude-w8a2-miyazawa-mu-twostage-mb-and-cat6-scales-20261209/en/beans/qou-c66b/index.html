@@ -1,0 +1,1783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:im-q-physical-role: Q_beta IS an Im(q)-sensitive observable already in the framework — the conjecture's stated obstacle is wrong (qou-c66b)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-c66b",
+  "dcterms:title": "conj:im-q-physical-role: Q_beta IS an Im(q)-sensitive observable already in the framework — the conjecture's stated obstacle is wrong",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T10:42:33Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c66b--conjim-q-physical-role-q-beta-is-an-imq-sensitive.md"
+  },
+  "dcterms:description": "Parent: `conj:im-q-physical-role`. Reached from `qou-pdix` route 5 (the elliptic\ngenerator) on the author's instruction to chip away at where the imaginarity\ncomes from.\n\n## The conjecture's stated obstacle\n\n`content/quantum-observable-universe/mass-theory/conj-im-q-physical-role.md`,\n§\"Obstacles to a current proof\":\n\n> *The framework's mass formula explicitly **projects away** Im(q) content via\n> `|·|`, so **no mass observable** can detect Im(q) directly. The candidate roles\n> are all in **non-mass observables**.*\n\nand candidate (iii)'s test is listed as needing *\"a categorical formula for decay\nwidths Γ\"* — i.e. the framework is said not to have an Im-sensitive observable yet.\n\n## Measured: Q_beta already is one\n\n`Q_β/m_e = |q² − 2q − 1| · (q+1) / (2q³)` (AGENTS.md cheat sheet). **The modulus\nsits on ONE factor.** `(q+1)/(2q³)` is not under it, so the modulus projection\nthat makes the mass formula Im-blind does not apply to two of the three factors:\n\n    Im q        Q_b(q)                          Q_b(conj q)                |diff|\n    0           1.5335566273 + 0j               1.5335566273 + 0j          0\n    1e-6        1.5335566273 - 3.418016e-6j     ... + 3.418016e-6j         6.836e-6\n    1e-3        1.53355190423 - 3.418010e-3j    ... + 3.418010e-3j         6.836e-3\n    0.01        1.53308438987 - 3.417423e-2j    ... + 3.417423e-2j         6.835e-2\n    0.139956    1.44367544417 - 0.462524635j    ... + 0.462524635j         0.925\n\nControl, the mass shape `|f(q)|` — fully modulus-projected, invariant, diff\n**exactly 0** at both Im q = 1e-3 and 0.139956.\n\nSo `Q_β(q̄) = conj(Q_β(q))`, and the sensitivity is **linear**:\n`∂Im(Q_β)/∂Im(q) ≈ 3.418`.\n\n## What follows, at the OBSERVABLE level\n\n`Q_β` is experimentally a real Q-value in MeV. Requiring `Im Q_β = 0` therefore\nforces `Im q = 0` — the same conclusion `character_im_zero_iff` reaches from the\nKohno–Drinfeld character, but reached from a **decay** observable and from the\n`Q_β` formula rather than from the holonomy.\n\nTwo consequences, and the second is the useful one:\n\n1. The conjecture's obstacle statement needs correcting. It is not the case that\n   the framework lacks an Im-sensitive observable; candidate (iii)'s test is\n   *partially runnable now*, on `Q_β`, without a categorical Γ.\n2. The answer it gives is a **constraint, not a discovery**: `Im q = 0` at the\n   observable level. That corroborates the framework's default from a third\n   independent direction and pushes all three candidate roles firmly to the\n   **fibre** level — which is where `qou-cds1` already says a D-frame story must\n   live (\"must first close a FIBRE-level construction\").\n\n## 🛑 The caveat, and it is load-bearing\n\n**The complex extension of `Q_β` used here is MINE, not the corpus's.** That\nformula was derived for real `q`, where the `|·|` is a sign fix — `q² − 2q − 1`\nis negative at `q₀` and `Q_β` must be positive. Extending to complex `q` by\nkeeping the modulus on that one factor and nothing else is *a* reading, and the\nIm-sensitivity is entirely an artefact of which factors the projection covers.\n\nSo the honest statement is conditional: **any complex extension of `Q_β` that\npreserves the formula's shape is Im(q)-sensitive, because only one of its three\nfactors is modulus-projected.** Whether that extension is the canonical one is\nitself unfixed, and fixing it is prerequisite to running candidate (iii)'s test\nproperly. What is NOT conditional is the correction to the obstacle statement:\nthe mass formula's Im-blindness comes from `|tr_M|` covering the whole\nexpression, and `Q_β`'s does not have that property under any reading.\n\nScope (a). Derives no `α`, adjudicates no convention, proposes no wiring.\n\n\n---\n\n## 2026-09-04 — MEASURED, and it CORRECTS the claim above\n\nBranch `claude/im-q-physical-role-2026-09-04`. Probe\n`computations/qbeta/qbeta_imq_reality_locus_probe.py` (8/8), Lean\n`QOU/QBeta/ImQRealityLocus.lean` (lean-direct exit 0, 8 decls, no sorryAx),\naudit `docs/audits/2026-09-04-imq-reality-locus-and-what-it-closes.md`.\n\n### 🛑 The claim above is TOO STRONG\n\nThis bean asserted, without proof:\n\n> \"Requiring `Im Q_β = 0` therefore forces `Im q = 0`.\"\n\n**One real equation on two real unknowns has a CURVE of solutions, not a\npoint.** The non-real branch is non-empty under both readings, and the Lean\ncarries two explicit counterexamples to the unqualified form\n(`im_e2_locus_is_nonempty` at `(1/2, 1)`, `im_e1_locus_is_nonempty` at\n`(−1/2, 1/2)`). The correct statement carries a hypothesis:\n\n> On the substrate branch `Re q > 1/2`, `Im Q_β = 0` forces `Im q = 0`.\n\nThe qualifier is not cosmetic — without it the statement is false at `x = 1/2`.\n\n### The caveat above is RESOLVED as an obstacle, not as a question\n\nThis bean flagged, correctly, that the complex extension of `Q_β` is the\nagent's and not the corpus's. It still is. But the corpus's own block gives\n**two** readings one line apart, and the answer is the same under both:\n\n| | modulus covers | `Im Q_β = 0` zero set | non-real branch real for |\n|---|---|---|---|\n| E1 printed closed form (= live code, `qbeta_utils.py:293`) | one quadratic | `y·(2x³+3x²+2xy²−y²) = 0` | `x ∈ (−3/2,0) ∪ (0,1/2)` |\n| E2 the derivation `\\|Δ(net)\\|·E₀` | `Δ(net)` only | `y·(2x−1) = 0` | `x = 1/2` exactly |\n\n`Re q = q₀ ≈ 1.10998 > 1/2` is in **neither**. The third escape, the modulus\nfactor vanishing, gives `q = 1 ± √2` — both real.\n\nE1 is E2 simplified *using* `q` real and `q > 1`, so extending E1 past that\nhypothesis is exactly the shape AGENTS.md warns about under \"defined residual ≠\nderived decomposition\". Running both is therefore the point rather than a\nhedge — and the two loci are **disjoint**, so the extensions disagree about\nwhere imaginarity is admissible everywhere *except* the substrate.\n\n### Slope reproduced across the compaction boundary\n\nThe probe's `Im(Q_β/m_e)` at `Im q = 1e-6` is `−3.4180161e-6`, i.e. slope\n`3.418` — byte-consistent with the `∂Im(Q_β)/∂Im(q) ≈ 3.418` measured in the\ntable above by a different route. E2's slope is `15.326`, different as\nexpected: the extensions are not the same function.\n\n### What it closes\n\n`conj:im-q-physical-role` candidate (ii) states its own test: *\"if only real\nsolutions exist, candidate (ii) is closed.\"* Only real solutions exist on the\nsubstrate branch, forbidden by a proved algebraic identity — **scope-(b)**,\nciting `e1_branch_pos` / `e2_branch_pos`, not a numerical near-miss. And it\ncloses using an observable the framework already carries, so the conjecture's\n\"needs a second independent constraint\" was already satisfied.\n\nCandidate (iii)'s obstacle is **narrower than written**, not absent: the β\nchannel has its categorical decay observable; what is missing is `Γ` for the\nother unstable states.\n\nCandidate (i), chirality, is **untouched** and is now the only one of the three\nwith no closure argument from either direction.\n\nScoped to the ARCHIMEDEAN evaluation only. AGENTS.md's fibre-vs-observable\nbanner leaves `Im(q)` unconstrained on the fibre and nothing here touches that.\nWhat is new is that `lusztig_q_0_imaginary_part_zero`'s archimedean `Im q₀ = 0`\nnow **follows** from a decay observable instead of being asserted.\n\n### Still open (author's call, framed in the PR)\n\nWhether to edit `conj-im-q-physical-role.md` itself — marking candidate (ii)\nclosed and narrowing candidate (iii)'s obstacle — is a verdict on the author's\nconjecture, not a currency fix, so it is proposed rather than applied.\n\n\n---\n\n## 2026-09-04 (later) — CANDIDATE (i) TOO, and the corpus decides it\n\nBranch `claude/imq-chirality-parity-2026-09-04`. Probe\n`computations/qbeta/imq_chirality_is_the_bar_involution_probe.py` (5/5), Lean\n`QOU/QBeta/ImQChiralityIsBarInvolution.lean` (lean-direct exit 0, 4 theorems, no\nsorryAx).\n\n### The identification candidate (i) makes is not the corpus's\n\nCandidate (i): *\"`arg q` is naturally a **chirality coordinate** … the mass\nformula is invariant under `q ↦ q̄` … consistent with mass being\nchirality-invariant.\"* So it identifies **chirality flip = complex conjugation**.\n\nThe corpus identifies it with the **bar involution `q ↦ q⁻¹`**, in three places:\n\n- `archimedean-image-table-table1-data.md` row 4: *\"J_K̄(q) = J_K(q⁻¹) (mirror;\n  matter/antimatter CPT)\"*\n- `hq-bi-filtration.md`: *\"Bar involution `∗ : q ↦ q⁻¹` … where `K*` is the\n  **mirror knot**\"*\n- `knot-indexed-convolution-grid-table2-data.md`, same row\n\nplus `knot-notation-convention.md`, which fixes the physics: the mirror flips\nthe writhe sign, and the weak isospin **is** that sign.\n\n### They coincide EXACTLY on the unit circle — and the substrate is not on it\n\n`q̄ = q⁻¹ ⟺ q·q̄ = 1 ⟺ |q|² = 1`, exactly (`conj_eq_inv_iff_modulus_one`).\nCandidate (i) places itself *\"near the unit circle\"* (Kashaev `q = e^{2πi/N}`)\nand **there it is right**.\n\nMeasured at the substrate: `|q₀| = 1.1099785827513808076 ≠ 1`; the corpus's\nmirror is `q₀⁻¹ = 0.9009182839557414922`, a **real** number needing no `Im q`;\nand the two flips sit `0.20906` apart, **18.83 % of `q₀`** — not a near\ncoincidence that could be waved away.\n\n**So at the substrate the role candidate (i) proposes for `arg q` is already\ncarried, in full, by a real-`q` mechanism the corpus has developed in detail:\nthe bar involution's `P_avg`/`P_skew` split — which is `rem:im-q-vs-p-skew`,\nthe conjecture's OWN exclusions block.**\n\n### Second leg: granting the identification anyway, it still collapses\n\nBoth `Q_β` extensions are (real ≥ 0 modulus) × (real-coefficient rational), so\nSchwarz reflection gives `Q_β(q̄) = conj(Q_β(q))` — verified at residual **0.0**,\n50 dps, 3 points × 2 extensions. Chirality-invariance says `Q_β(q̄) = Q_β(q)`.\nThe two pull in opposite directions, so `Q_β` is real, and\n`im_qbeta_zero_iff_e2` forces `Im q = 0`.\n\n🛑 **The premise is carried, not smuggled.** *\"`Q_β` is chirality-invariant\"* is\nphysics — a Q-value is a parity-even energy — so it is an explicit Lean\nhypothesis (`hchiral`) beside the arithmetic one (`hschwarz`), never assumed\ninside a proof. Leg one needs no premise at all: arithmetic plus three\ncitations.\n\n### Status of the conjecture after both PRs\n\n| candidate | archimedean status |\n|---|---|\n| (i) chirality | **closed** — the identification holds only on `|q| = 1`; the substrate is 18.8 % off it, and the corpus's own flip is real |\n| (ii) phase coordinate dual to CAL-2 | **closed** on its entire Apollonius circle (PR #6639, merged) |\n| (iii) non-Hermitian / open-system | obstacle **narrowed**: the β channel has its categorical decay observable; `Γ` for W/Z/top/resonances is what is missing |\n\nAll three scoped to the **archimedean evaluation**. The **fibre** is untouched\nand is where the Kashaev regime actually lives — candidate (i) may well be right\nthere. And this is not a demotion of chirality: it says the chirality content\nthe conjecture went looking for in `Im q` is already in the corpus at real `q`,\nas `P_skew`, which `rem:im-q-vs-p-skew` says is *\"kept then discarded\"* by the\ncanonical `P_avg` projection.\n\n\n---\n\n## 2026-09-04 (third) — CANDIDATE (iii): the stated obstacle is not the live one\n\nBranch `claude/imq-decay-width-mechanism-2026-09-04`. Probe\n`computations/qbeta/imq_decay_width_mechanism_probe.py` (5/5), Lean\n`QOU/QBeta/ImQDecayWidthMechanism.lean` (lean-direct exit 0, 6 theorems, no\nsorryAx).\n\n### Its premise is correct, and I verified it rather than assuming it\n\nThe Hecke generator satisfies `(σ − q)(σ + q⁻¹) = 0`, spectrum `{q, −q⁻¹}`, and\n`Im(−q⁻¹) = y/(x²+y²)` vanishes **exactly** where `y` does — no extra locus. So\n`Im q ≠ 0` really is precisely the non-Hermitian deformation (iii) describes.\n\n### The stated obstacle — *\"needs a categorical formula for Γ\"* — is wrong\n\n`docs/canonical-derivation-cheat-sheet.md` lines 134 and 490: **`𝔇_β`, the\nneutron β-decay width, IS CAL-2** — one of the three calibration inputs — with\n`Q_β = ℏ/𝔇_β` and the closed form `m_e|q₀²−2q₀−1|(q₀+1)/(2q₀³)` in real `q₀`.\nThe decay sector is not a gap; it is a calibration, and it is real.\n\n### Two mechanisms, and the framework uses the other one\n\n| | width from | needs |\n|---|---|---|\n| **A** framework's | `𝔇 = ℏ/Q`, the **reciprocal** of a real energy | nothing complex |\n| **B** candidate (iii)'s | `E = E₀ − iΓ/2`, the **imaginary part** | complex `q` |\n\nOn a real spectrum **B gives `Γ = 0` identically while A gives a nonzero\nwidth**, and the framework sits in exactly that configuration: `Q_β =\n0.783645827374621213` MeV at `Im q₀ = 0`, so `𝔇_β = 8.39935509011e-22 ≠ 0`.\nThey are not two descriptions of one thing.\n\n### 🛑 Scope (a), and the Lean says so\n\n`imaginary_mechanism_does_produce_a_width` is in the file deliberately:\nmechanism B works fine when `Im E ≠ 0`. **Nothing here excludes `Im q` from\nencoding a resonance width.** The burden is *relocated*: to keep (iii) alive one\nmust exhibit a `Γ` — W, Z, top, or a hadronic resonance — that mechanism A\ndemonstrably **fails** to produce. Sharper than the conjecture's own question,\nand **left open**.\n\nSecond place the burden is owed: `AGENTS.md` §7b item 3 gives the corpus another\nreal-`q` account of exactly those states — unstable intermediaries as **Demazure\nsub-crystals**, *\"without ad-hoc decay machinery\"*. Not verified numerically.\n\n### 🛑 A units question in the corpus's own naming — reported, not resolved\n\n`𝔇_β` is called a **width** (energy) while `Q_β = ℏ/𝔇_β ≈ 0.784 MeV` is also an\nenergy; `ℏ/(energy)` is a **time**. Both cannot hold. Either `𝔇_β` is a lifetime\nand \"width\" is loose, or an `ℏ`-convention is implicit. It does not affect the\nargument, which needs only that the two are reciprocal and `Q_β` real — but it\nis the author's naming, so it is flagged and left alone. **Author's call.**\n\n### All three candidates, after three PRs\n\n| candidate | archimedean status | scope |\n|---|---|---|\n| (i) chirality | **closed** | (b) |\n| (ii) phase dual to CAL-2 | **closed** on its whole Apollonius circle | (b) |\n| (iii) non-Hermitian | **narrowed** — premise right, obstacle misidentified, burden relocated | (a) |\n\nAll three scoped to the **archimedean evaluation**. The **fibre** is untouched\nthroughout and is where the Kashaev regime lives.\n\n\n---\n\n## 2026-09-04 (fourth) — the conjecture block itself, retargeted to the fibre (owner picked A + B)\n\nBranch `claude/imq-conjecture-retarget-fibre-2026-09-04`. The three earlier PRs\ndeliberately left the block untouched because editing it is a verdict on the\nauthor's conjecture; the owner has now chosen both the scope note (A) and the\nfibre retarget (B), so they land as one edit.\n\n**What changed in `conj-im-q-physical-role.md`:**\n\n1. **Opening** — the catalogue no longer says \"open work\". All three candidates\n   are settled at `q_0` and all three stay open on the fibre, so the conjecture\n   is restated as a fibre-level question.\n2. **New section** `Reality of $\\mathfrak{Q}_\\beta$ at the substrate` — the\n   three conclusions with scope and Lean carrier, plus why `Q_β` is the\n   Im-sensitive observable the opening paragraph did not anticipate.\n3. **Each candidate's `Testable`** retargeted to the fibre, keeping the\n   superseded archimedean form visible rather than deleting it.\n4. **Obstacles** — two of the three stated requirements were satisfied by\n   observables *already in the corpus*; what survives is one obstacle and it is\n   at the fibre.\n5. 🛑 **`Default value: Im(q) = 0`** — this said *\"**NOT structurally forced** …\n   a convention pending an Im-sensitive measurement\"*. That is now **false at\n   the archimedean layer**: `im_qbeta_zero_iff_e2` derives it, and the\n   measurement it was waiting for is `Q_β` itself. Split by layer — forced at\n   `q_0`, not forced on the fibre. **This is the correction the block most\n   needed**; left alone it would have kept asserting the opposite of a merged\n   theorem.\n\n**Candidate (ii) states its own closure condition** — *\"if only real solutions\nexist, candidate (ii) is closed\"* — and that is exactly what #6639 proved. Quoted\nin the block.\n\n**QA.** `qa-sweep` clean of anything I introduced. One catch worth recording: my\nfirst heading was `## Archimedean status`, which tripped `voice-status-section`\n— a status label in prose, the §4d violation. Renamed to a noun phrase naming\nthe mathematics. `trap-nonspeakable` and `trap-superlative` fail both before and\nafter and are **pre-existing on main**, not mine; verified by diffing the\nsidecar against `origin/main` rather than by reading the post-edit state alone.\n\n**A measurement slip of my own, caught mid-check:** my first before/after\ncomparison read `status`/`verdict` but not `result`, and reported *zero*\nfailures on both sides against a true 2-and-3. Two scripts of mine disagreed and\nthe wrong one looked cleaner — the same field-name-assumption class as the\ndetector-blindness taxonomy's rows 22/25/26.\n\n\n---\n\n## 2026-09-04 (fifth) — 🛑 RETRACTION: `𝔇_β` is not a decay width, and (iii) returns to OPEN\n\nBranch `claude/frakd-beta-is-not-a-decay-width-2026-09-04`. Probe\n`computations/qbeta/frakd_beta_is_not_a_decay_width_probe.py` (5/5). This is the\nowner-selected follow-up **D** — *exhibit a `Γ` the reciprocal mechanism fails to\nproduce* — and the exhibit turned out to be the neutron's own, which retracts an\ninterpretive claim I landed in **#6687** and repeated in **#6700**.\n\n### What I claimed\n\nThat (iii) was narrowed because *\"the framework's one canonical decay width\n`𝔇_β` IS CAL-2, obtained at real `q₀`, so decay needs no `Im(q)`\"*.\n\n### Why it is wrong\n\nThe corpus asserts both that `𝔇_β` is the neutron β-decay **width** and that\n`𝔔_β = ℏ/𝔇_β ≈ 0.784 MeV` is a **Q-value**\n(`epistemic-status-of-calibrations.md:3`,\n`three-calibration-discipline-discussion.md:7`, cheat sheet `:134`, `:490`).\nA width and a lifetime are reciprocal **by definition**, so:\n\n| reading | consequence |\n|---|---|\n| `𝔇_β := Γ_n` | `ℏ/𝔇_β = τ_n = 878.4 s` — a **time**, not 0.784 MeV |\n| `𝔇_β := ℏ/𝔔_β` | `= 8.3993551e-22 s`, **24.0194 orders** from `τ_n` |\n\nEquivalently `Γ_n = ℏ/τ_n = 7.4933055e-19 eV` sits **24.02 orders** below\n`𝔔_β = 783645.83 eV`.\n\n**`𝔔_β` and `Γ_n` are independent properties of one decay, not reciprocals**: a\nQ-value is fixed by mass differences alone; a width also needs the coupling and\nthe phase-space integral. The framework computes the **energy release**, not the\n**rate**.\n\n### What stands and what does not\n\n- **Stands** — `𝔔_β` as a CAL-2 proxy, reproduced to **0.16819 %** (matching the\n  documented 0.17 %). Untouched.\n- **Stands** — all the Lean of #6687. It is about two width *mechanisms* and is\n  pure mathematics; nothing in it is affected.\n- **Retracted** — the step from *\"`𝔇_β` is CAL-2\"* to *\"the framework has a\n  categorical decay width\"*. **Candidate (iii) returns to OPEN**, with its\n  obstacle sharpened: the missing object is not a decay observable but\n  specifically the **rate**.\n\n### 🛑 And a silent no-op in #6700 that I only found now\n\nOf the seven edits #6700's body claims, **six landed and one did not**: the\nObstacles rewrite. My `str.replace` searched for `$\\lvert\\cdot\\rvert$` where the\nfile has `$|\\cdot|$`, so it matched nothing and I never verified. The PR body\ndescribes a change that is not in the diff. Fixed here, and every replacement in\nthis pass is now verified as it is applied rather than afterwards.\n\nBy luck the un-replaced original text says *\"(iii) needs a categorical formula\nfor decay widths Γ\"* — which the retraction above makes **correct again**.\n\n### Candidate status\n\n| candidate | status | scope |\n|---|---|---|\n| (i) chirality | closed at `q₀` | (b) |\n| (ii) phase dual to CAL-2 | closed at `q₀` | (b) |\n| (iii) non-Hermitian | **OPEN** — obstacle stands, now sharpened to *the rate* | (a) |\n\n\n---\n\n## 2026-09-05 — decay as computational time (owner proposal), and the Demazure range test\n\nBranch `claude/cal-cone-audit-and-frakd-tail-2026-09-05`, PR #6759.\n\n### The owner's proposal survives, with one forced correction\n\nOwner: *\"decay rate in terms of computational time. no?\"* The corpus already\nholds the clock —\n[`2026-07-11-planck-tick-disqualifier.md`](../docs/audits/2026-07-11-planck-tick-disqualifier.md)\nfixes the per-operation tick at the **electron Compton time** 1.288e-21 s and\ndisqualified only the *Planck* value, not the notion.\n\nOn a **fixed** electron tick, `N_ops = τ/t_C` gives the **Z boson 2.05e-4** —\nbelow one operation, which a decay-as-computation cannot be. Making the tick\nparticle-relative forces\n\n`N_ops(K) = τ_K/t_C(K) = (ℏ/Γ_K)/(ℏ/m_K c²) = m_K/Γ_K`\n\nthe resonance narrowness: `≥ 1` by construction, and **dimensionless** — the\nregime the 2026-08-11 ruling leaves open. Target: **25.535 orders**, Z 36.55 →\nneutron 1.25e27.\n\n### The Demazure/length route FAILS at order zero — scope (a)\n\nSet `N_ops = q₀^L` with `q₀` pinned, so `L` is **determined, not fitted**:\n\n| | L required | tower depth needed |\n|---|---|---|\n| Z boson | 34.49 | n ≥ 9 |\n| tau | 262.48 | n ≥ 24 |\n| muon | 387.23 | n ≥ 29 |\n| neutron | 598.00 | n ≥ 36 |\n\nThe corpus assigns a nucleon **`B_3`** (`atomic-braid-recipe-n-canonical`), so\n`ℓ(w₀) = 3`. The neutron needs ~598. **Short by 199.33×**, and no `w` inside\n`S_3` helps — 3 is the ceiling. **A decay rate is not a reduction length of the\nparticle's own braid.**\n\nThe required depths are *tower* depths, consistent in **form** with the\n2026-09-03 full-tower ruling. Consistency in form is **not evidence** and\nnothing here derives them.\n\n### 🛑 A near-integer that is NOT a result\n\nThe neutron gives `L = 598.002698` — 0.0027 from 598. **Not a hit.** The PDG\nbottle σ alone gives `ΔL = ±0.0055`, and the unresolved beam–bottle spread\n`±0.087`. The offset is inside the band; the input precision cannot support an\ninteger there. The other four are nowhere near integers (387.23, 347.39,\n262.48, 34.49) — one coincidence in five samples. Recorded so nobody picks it\nup later.\n\n### Still open\n\nWhether any Demazure incompleteness measure at tower depth `n ~ 9–36`\nreproduces the ordering Z < τ < π < μ < n.\n\n\n---\n\n**2026-09-05 — CORRECTION to my own #6704 claim (PR #6823).**\n\n#6704 closed with *\"the missing object is not 'a decay observable' (the corpus\nhas one) but specifically **the rate**.\"* **Wrong.** `prop:hadron-half-life`\nstates a categorical decay rate\n\n    Gamma_beta = |W(q)|^2 mu_0/(2 pi^3) * [2]_q * |M_q|^2 * f(Q),  f(Q) ~ Q^5\n\nwhose coupling is derived in closed form as the canonical Markov trace of the\nT_{3,5} braid word in H_3(q): `W(q) = q^2(q^12+q^8-1)/(q^2+1)^2`. Verified at\n60 dps — two spellings agree to 1.6e-61, `W(q_0) = 1.1874806131` (corpus quotes\n1.1875), `W(1) = 1/4` exactly. See also bean `qou-egvf`, which had already\nderived this closed form; I re-derived it without finding that bean first.\n\n**What is actually open is the rate's SCALE, not its shape.** The weak-scale\ncrossing count `N_v` in `v = N_v E_x mu_0` is undetermined, so `G_F` enters\nnumerically from experiment — stated already in the `all_six_agree` docstring,\nin `hadron-half-life-verification` Table 1, and in\n`_deprecated/t35-transfer-matrix.py:281`.\n\n**Measured** (`weak_scale_crossing_count_nv_probe.py`, 6/6): since\n`m_e = 3 E_x mu_0`, both `E_x` and `mu_0` cancel and\n\n    N_v = 3 v / m_e = 1445519.509159 +/- 0.372     (q-independent)\n\nRead as a crossing count it must be a positive integer; it sits 0.4908 away,\n1.320 sigma. **The test cannot reach 2 sigma at CODATA-2022 precision** — an\nintegrality test is bounded by (1/2)/sigma = 1.345 sigma, and the measurement\nis 98.2 % of that ceiling. `G_F` at 0.514 ppm is the sole limiting input; a\n3-sigma test needs 0.231 ppm, a 2.23x tightening.\n\n**Candidate (iii) stays OPEN, re-scoped AGAINST the candidate.** Every factor\nof the rate is real for real q, so the framework produces a width with no\nIm(q) anywhere. (iii) now needs a reason a width should require Im(q) when the\nframework's own does not. Scope (a). The 24.019-order arithmetic refuting\n`Gamma = hbar/Q_beta` is untouched.\n\n\n## Provenance fix (push `d07f3aaaff`, 2026-09-05)\n\nAll three probes this arc added were **bare producers** — no `scriptHash`,\n`commitSha` or `computedAt` — because they hand-rolled witness JSON instead of\nusing `WitnessBuilder`. Two also wrote `\"q0_anchor\": \"physical_proton\"` against\nthe corpus vocabulary `\"q0Anchor\": \"proton\"`.\n\nMeasured over 3586 committed witnesses: `q0Anchor` **1625**, `q0_anchor` **3** —\nand **2 of those 3 were mine**, added by this PR (1 before). The 143 audit\nread-sites use `q0Anchor`, so the snake spelling is invisible to the ratchet and\ncounts as missing.\n\nFixed at the producer via `stamp_staleness_metadata` (guarded route; NOT\n`wrap_legacy`, which per `qou-3ral` emits payload keys verbatim). All numbers\nIDENTICAL to the git baseline; `scriptHash` now matches live on all three; no\nsibling witnesses written.\n\n**Did NOT apply `q0_anchor=False`** despite this PR's q-independence headline:\nthe nv probe's checks 1-3 evaluate W(q0), so the anchor is load-bearing. The\nq-independence belongs to the quantity, not the witness.\n\nFound by acting on a self-correction #6820 posted about its own branch.\nAdjacent existing beans (no duplicate opened): `qou-xm91`, `qou-eggf`.\nThird instance on main, not mine: `qou-vtlj`.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: DONE.** The bean's claim (the conjecture's stated obstacle was wrong) is corrected in the block and backed by sorry-free Lean that reproduces. Candidate (iii) remains open inside the conjecture block itself. A further bean is not needed for it.\n\nEvidence: Lean `QOU/QBeta/ImQRealityLocus.lean`, `ImQChiralityIsBarInvolution.lean`, `ImQDecayWidthMechanism.lean`: no `sorry`/`axiom` (grep). Probes re-run: `qbeta_imq_reality_locus_probe.py` exit 0 with witness unchanged. `imq_chirality_is_the_bar_involution_probe.py` exit 0, diff only `content/`→`folio/` paths. The block `folio/.../mass-theory/conj-im-q-physical-role.md` carries the §\"Reality of 𝔔_β at the substrate\" table with (iii) open. `qou-tltf` is already scrapped as its duplicate.\n\nStatus: `todo` → `completed`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-c66b/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-c66b</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>conj:im-q-physical-role: Q_beta IS an Im(q)-sensitive observable already in the framework — the conjecture's stated obstacle is wrong</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-04T10:42:33Z">2026-09-04 10:42 UTC</time></span>
+      <span>Updated <time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c66b--conjim-q-physical-role-q-beta-is-an-imq-sensitive.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-c66b--conjim-q-physical-role-q-beta-is-an-imq-sensitive.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-c66b</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-avtq/">MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)</a> <a href="../qou-avtq/"><code>qou-avtq</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-04T10:42:33Z">2026-09-04 10:42 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-10T08:30:00Z">2026-10-10 08:30 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Parent: <code>conj:im-q-physical-role</code>. Reached from <a href="../qou-pdix/"><code>qou-pdix</code></a> route 5 (the elliptic
+generator) on the author's instruction to chip away at where the imaginarity
+comes from.</p>
+<h2>The conjecture's stated obstacle</h2>
+<p><code>content/quantum-observable-universe/mass-theory/conj-im-q-physical-role.md</code>,
+§"Obstacles to a current proof":</p>
+<blockquote>
+<p><em>The framework's mass formula explicitly <strong>projects away</strong> Im(q) content via
+<code>|·|</code>, so <strong>no mass observable</strong> can detect Im(q) directly. The candidate roles
+are all in <strong>non-mass observables</strong>.</em></p>
+</blockquote>
+<p>and candidate (iii)'s test is listed as needing <em>"a categorical formula for decay
+widths Γ"</em> — i.e. the framework is said not to have an Im-sensitive observable yet.</p>
+<h2>Measured: Q_beta already is one</h2>
+<p><code>Q_β/m_e = |q² − 2q − 1| · (q+1) / (2q³)</code> (AGENTS.md cheat sheet). <strong>The modulus
+sits on ONE factor.</strong> <code>(q+1)/(2q³)</code> is not under it, so the modulus projection
+that makes the mass formula Im-blind does not apply to two of the three factors:</p>
+<pre><code>Im q        Q_b(q)                          Q_b(conj q)                |diff|
+0           1.5335566273 + 0j               1.5335566273 + 0j          0
+1e-6        1.5335566273 - 3.418016e-6j     ... + 3.418016e-6j         6.836e-6
+1e-3        1.53355190423 - 3.418010e-3j    ... + 3.418010e-3j         6.836e-3
+0.01        1.53308438987 - 3.417423e-2j    ... + 3.417423e-2j         6.835e-2
+0.139956    1.44367544417 - 0.462524635j    ... + 0.462524635j         0.925
+</code></pre>
+<p>Control, the mass shape <code>|f(q)|</code> — fully modulus-projected, invariant, diff
+<strong>exactly 0</strong> at both Im q = 1e-3 and 0.139956.</p>
+<p>So <code>Q_β(q̄) = conj(Q_β(q))</code>, and the sensitivity is <strong>linear</strong>:
+<code>∂Im(Q_β)/∂Im(q) ≈ 3.418</code>.</p>
+<h2>What follows, at the OBSERVABLE level</h2>
+<p><code>Q_β</code> is experimentally a real Q-value in MeV. Requiring <code>Im Q_β = 0</code> therefore
+forces <code>Im q = 0</code> — the same conclusion <code>character_im_zero_iff</code> reaches from the
+Kohno–Drinfeld character, but reached from a <strong>decay</strong> observable and from the
+<code>Q_β</code> formula rather than from the holonomy.</p>
+<p>Two consequences, and the second is the useful one:</p>
+<ol>
+<li>The conjecture's obstacle statement needs correcting. It is not the case that
+the framework lacks an Im-sensitive observable; candidate (iii)'s test is
+<em>partially runnable now</em>, on <code>Q_β</code>, without a categorical Γ.</li>
+<li>The answer it gives is a <strong>constraint, not a discovery</strong>: <code>Im q = 0</code> at the
+observable level. That corroborates the framework's default from a third
+independent direction and pushes all three candidate roles firmly to the
+<strong>fibre</strong> level — which is where <a href="../qou-cds1/"><code>qou-cds1</code></a> already says a D-frame story must
+live ("must first close a FIBRE-level construction").</li>
+</ol>
+<h2>🛑 The caveat, and it is load-bearing</h2>
+<p><strong>The complex extension of <code>Q_β</code> used here is MINE, not the corpus's.</strong> That
+formula was derived for real <code>q</code>, where the <code>|·|</code> is a sign fix — <code>q² − 2q − 1</code>
+is negative at <code>q₀</code> and <code>Q_β</code> must be positive. Extending to complex <code>q</code> by
+keeping the modulus on that one factor and nothing else is <em>a</em> reading, and the
+Im-sensitivity is entirely an artefact of which factors the projection covers.</p>
+<p>So the honest statement is conditional: <strong>any complex extension of <code>Q_β</code> that
+preserves the formula's shape is Im(q)-sensitive, because only one of its three
+factors is modulus-projected.</strong> Whether that extension is the canonical one is
+itself unfixed, and fixing it is prerequisite to running candidate (iii)'s test
+properly. What is NOT conditional is the correction to the obstacle statement:
+the mass formula's Im-blindness comes from <code>|tr_M|</code> covering the whole
+expression, and <code>Q_β</code>'s does not have that property under any reading.</p>
+<p>Scope (a). Derives no <code>α</code>, adjudicates no convention, proposes no wiring.</p>
+<hr>
+<h2>2026-09-04 — MEASURED, and it CORRECTS the claim above</h2>
+<p>Branch <code>claude/im-q-physical-role-2026-09-04</code>. Probe
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta_imq_reality_locus_probe.py"><code>computations/qbeta/qbeta_imq_reality_locus_probe.py</code></a> (8/8), Lean
+<code>QOU/QBeta/ImQRealityLocus.lean</code> (lean-direct exit 0, 8 decls, no sorryAx),
+audit <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-imq-reality-locus-and-what-it-closes.md"><code>docs/audits/2026-09-04-imq-reality-locus-and-what-it-closes.md</code></a>.</p>
+<h3>🛑 The claim above is TOO STRONG</h3>
+<p>This bean asserted, without proof:</p>
+<blockquote>
+<p>"Requiring <code>Im Q_β = 0</code> therefore forces <code>Im q = 0</code>."</p>
+</blockquote>
+<p><strong>One real equation on two real unknowns has a CURVE of solutions, not a
+point.</strong> The non-real branch is non-empty under both readings, and the Lean
+carries two explicit counterexamples to the unqualified form
+(<code>im_e2_locus_is_nonempty</code> at <code>(1/2, 1)</code>, <code>im_e1_locus_is_nonempty</code> at
+<code>(−1/2, 1/2)</code>). The correct statement carries a hypothesis:</p>
+<blockquote>
+<p>On the substrate branch <code>Re q > 1/2</code>, <code>Im Q_β = 0</code> forces <code>Im q = 0</code>.</p>
+</blockquote>
+<p>The qualifier is not cosmetic — without it the statement is false at <code>x = 1/2</code>.</p>
+<h3>The caveat above is RESOLVED as an obstacle, not as a question</h3>
+<p>This bean flagged, correctly, that the complex extension of <code>Q_β</code> is the
+agent's and not the corpus's. It still is. But the corpus's own block gives
+<strong>two</strong> readings one line apart, and the answer is the same under both:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>modulus covers</th>
+<th><code>Im Q_β = 0</code> zero set</th>
+<th>non-real branch real for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 printed closed form (= live code, <code>qbeta_utils.py:293</code>)</td>
+<td>one quadratic</td>
+<td><code>y·(2x³+3x²+2xy²−y²) = 0</code></td>
+<td><code>x ∈ (−3/2,0) ∪ (0,1/2)</code></td>
+</tr>
+<tr>
+<td>E2 the derivation <code>|Δ(net)|·E₀</code></td>
+<td><code>Δ(net)</code> only</td>
+<td><code>y·(2x−1) = 0</code></td>
+<td><code>x = 1/2</code> exactly</td>
+</tr>
+</tbody>
+</table>
+<p><code>Re q = q₀ ≈ 1.10998 > 1/2</code> is in <strong>neither</strong>. The third escape, the modulus
+factor vanishing, gives <code>q = 1 ± √2</code> — both real.</p>
+<p>E1 is E2 simplified <em>using</em> <code>q</code> real and <code>q > 1</code>, so extending E1 past that
+hypothesis is exactly the shape AGENTS.md warns about under "defined residual ≠
+derived decomposition". Running both is therefore the point rather than a
+hedge — and the two loci are <strong>disjoint</strong>, so the extensions disagree about
+where imaginarity is admissible everywhere <em>except</em> the substrate.</p>
+<h3>Slope reproduced across the compaction boundary</h3>
+<p>The probe's <code>Im(Q_β/m_e)</code> at <code>Im q = 1e-6</code> is <code>−3.4180161e-6</code>, i.e. slope
+<code>3.418</code> — byte-consistent with the <code>∂Im(Q_β)/∂Im(q) ≈ 3.418</code> measured in the
+table above by a different route. E2's slope is <code>15.326</code>, different as
+expected: the extensions are not the same function.</p>
+<h3>What it closes</h3>
+<p><code>conj:im-q-physical-role</code> candidate (ii) states its own test: <em>"if only real
+solutions exist, candidate (ii) is closed."</em> Only real solutions exist on the
+substrate branch, forbidden by a proved algebraic identity — <strong>scope-(b)</strong>,
+citing <code>e1_branch_pos</code> / <code>e2_branch_pos</code>, not a numerical near-miss. And it
+closes using an observable the framework already carries, so the conjecture's
+"needs a second independent constraint" was already satisfied.</p>
+<p>Candidate (iii)'s obstacle is <strong>narrower than written</strong>, not absent: the β
+channel has its categorical decay observable; what is missing is <code>Γ</code> for the
+other unstable states.</p>
+<p>Candidate (i), chirality, is <strong>untouched</strong> and is now the only one of the three
+with no closure argument from either direction.</p>
+<p>Scoped to the ARCHIMEDEAN evaluation only. AGENTS.md's fibre-vs-observable
+banner leaves <code>Im(q)</code> unconstrained on the fibre and nothing here touches that.
+What is new is that <code>lusztig_q_0_imaginary_part_zero</code>'s archimedean <code>Im q₀ = 0</code>
+now <strong>follows</strong> from a decay observable instead of being asserted.</p>
+<h3>Still open (author's call, framed in the PR)</h3>
+<p>Whether to edit <code>conj-im-q-physical-role.md</code> itself — marking candidate (ii)
+closed and narrowing candidate (iii)'s obstacle — is a verdict on the author's
+conjecture, not a currency fix, so it is proposed rather than applied.</p>
+<hr>
+<h2>2026-09-04 (later) — CANDIDATE (i) TOO, and the corpus decides it</h2>
+<p>Branch <code>claude/imq-chirality-parity-2026-09-04</code>. Probe
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/imq_chirality_is_the_bar_involution_probe.py"><code>computations/qbeta/imq_chirality_is_the_bar_involution_probe.py</code></a> (5/5), Lean
+<code>QOU/QBeta/ImQChiralityIsBarInvolution.lean</code> (lean-direct exit 0, 4 theorems, no
+sorryAx).</p>
+<h3>The identification candidate (i) makes is not the corpus's</h3>
+<p>Candidate (i): <em>"<code>arg q</code> is naturally a <strong>chirality coordinate</strong> … the mass
+formula is invariant under <code>q ↦ q̄</code> … consistent with mass being
+chirality-invariant."</em> So it identifies <strong>chirality flip = complex conjugation</strong>.</p>
+<p>The corpus identifies it with the <strong>bar involution <code>q ↦ q⁻¹</code></strong>, in three places:</p>
+<ul>
+<li><code>archimedean-image-table-table1-data.md</code> row 4: <em>"J_K̄(q) = J_K(q⁻¹) (mirror;
+matter/antimatter CPT)"</em></li>
+<li><code>hq-bi-filtration.md</code>: <em>"Bar involution <code>∗ : q ↦ q⁻¹</code> … where <code>K*</code> is the
+<strong>mirror knot</strong>"</em></li>
+<li><code>knot-indexed-convolution-grid-table2-data.md</code>, same row</li>
+</ul>
+<p>plus <code>knot-notation-convention.md</code>, which fixes the physics: the mirror flips
+the writhe sign, and the weak isospin <strong>is</strong> that sign.</p>
+<h3>They coincide EXACTLY on the unit circle — and the substrate is not on it</h3>
+<p><code>q̄ = q⁻¹ ⟺ q·q̄ = 1 ⟺ |q|² = 1</code>, exactly (<code>conj_eq_inv_iff_modulus_one</code>).
+Candidate (i) places itself <em>"near the unit circle"</em> (Kashaev <code>q = e^{2πi/N}</code>)
+and <strong>there it is right</strong>.</p>
+<p>Measured at the substrate: <code>|q₀| = 1.1099785827513808076 ≠ 1</code>; the corpus's
+mirror is <code>q₀⁻¹ = 0.9009182839557414922</code>, a <strong>real</strong> number needing no <code>Im q</code>;
+and the two flips sit <code>0.20906</code> apart, <strong>18.83 % of <code>q₀</code></strong> — not a near
+coincidence that could be waved away.</p>
+<p><strong>So at the substrate the role candidate (i) proposes for <code>arg q</code> is already
+carried, in full, by a real-<code>q</code> mechanism the corpus has developed in detail:
+the bar involution's <code>P_avg</code>/<code>P_skew</code> split — which is <code>rem:im-q-vs-p-skew</code>,
+the conjecture's OWN exclusions block.</strong></p>
+<h3>Second leg: granting the identification anyway, it still collapses</h3>
+<p>Both <code>Q_β</code> extensions are (real ≥ 0 modulus) × (real-coefficient rational), so
+Schwarz reflection gives <code>Q_β(q̄) = conj(Q_β(q))</code> — verified at residual <strong>0.0</strong>,
+50 dps, 3 points × 2 extensions. Chirality-invariance says <code>Q_β(q̄) = Q_β(q)</code>.
+The two pull in opposite directions, so <code>Q_β</code> is real, and
+<code>im_qbeta_zero_iff_e2</code> forces <code>Im q = 0</code>.</p>
+<p>🛑 <strong>The premise is carried, not smuggled.</strong> <em>"<code>Q_β</code> is chirality-invariant"</em> is
+physics — a Q-value is a parity-even energy — so it is an explicit Lean
+hypothesis (<code>hchiral</code>) beside the arithmetic one (<code>hschwarz</code>), never assumed
+inside a proof. Leg one needs no premise at all: arithmetic plus three
+citations.</p>
+<h3>Status of the conjecture after both PRs</h3>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>archimedean status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(i) chirality</td>
+<td><strong>closed</strong> — the identification holds only on `</td>
+</tr>
+<tr>
+<td>(ii) phase coordinate dual to CAL-2</td>
+<td><strong>closed</strong> on its entire Apollonius circle (<a href="https://github.com/litlfred/qou/pull/6639">PR #6639</a>, merged)</td>
+</tr>
+<tr>
+<td>(iii) non-Hermitian / open-system</td>
+<td>obstacle <strong>narrowed</strong>: the β channel has its categorical decay observable; <code>Γ</code> for W/Z/top/resonances is what is missing</td>
+</tr>
+</tbody>
+</table>
+<p>All three scoped to the <strong>archimedean evaluation</strong>. The <strong>fibre</strong> is untouched
+and is where the Kashaev regime actually lives — candidate (i) may well be right
+there. And this is not a demotion of chirality: it says the chirality content
+the conjecture went looking for in <code>Im q</code> is already in the corpus at real <code>q</code>,
+as <code>P_skew</code>, which <code>rem:im-q-vs-p-skew</code> says is <em>"kept then discarded"</em> by the
+canonical <code>P_avg</code> projection.</p>
+<hr>
+<h2>2026-09-04 (third) — CANDIDATE (iii): the stated obstacle is not the live one</h2>
+<p>Branch <code>claude/imq-decay-width-mechanism-2026-09-04</code>. Probe
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/imq_decay_width_mechanism_probe.py"><code>computations/qbeta/imq_decay_width_mechanism_probe.py</code></a> (5/5), Lean
+<code>QOU/QBeta/ImQDecayWidthMechanism.lean</code> (lean-direct exit 0, 6 theorems, no
+sorryAx).</p>
+<h3>Its premise is correct, and I verified it rather than assuming it</h3>
+<p>The Hecke generator satisfies <code>(σ − q)(σ + q⁻¹) = 0</code>, spectrum <code>{q, −q⁻¹}</code>, and
+<code>Im(−q⁻¹) = y/(x²+y²)</code> vanishes <strong>exactly</strong> where <code>y</code> does — no extra locus. So
+<code>Im q ≠ 0</code> really is precisely the non-Hermitian deformation (iii) describes.</p>
+<h3>The stated obstacle — <em>"needs a categorical formula for Γ"</em> — is wrong</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonical-derivation-cheat-sheet.md"><code>docs/canonical-derivation-cheat-sheet.md</code></a> lines 134 and 490: <strong><code>𝔇_β</code>, the
+neutron β-decay width, IS CAL-2</strong> — one of the three calibration inputs — with
+<code>Q_β = ℏ/𝔇_β</code> and the closed form <code>m_e|q₀²−2q₀−1|(q₀+1)/(2q₀³)</code> in real <code>q₀</code>.
+The decay sector is not a gap; it is a calibration, and it is real.</p>
+<h3>Two mechanisms, and the framework uses the other one</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>width from</th>
+<th>needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> framework's</td>
+<td><code>𝔇 = ℏ/Q</code>, the <strong>reciprocal</strong> of a real energy</td>
+<td>nothing complex</td>
+</tr>
+<tr>
+<td><strong>B</strong> candidate (iii)'s</td>
+<td><code>E = E₀ − iΓ/2</code>, the <strong>imaginary part</strong></td>
+<td>complex <code>q</code></td>
+</tr>
+</tbody>
+</table>
+<p>On a real spectrum <strong>B gives <code>Γ = 0</code> identically while A gives a nonzero
+width</strong>, and the framework sits in exactly that configuration: <code>Q_β = 0.783645827374621213</code> MeV at <code>Im q₀ = 0</code>, so <code>𝔇_β = 8.39935509011e-22 ≠ 0</code>.
+They are not two descriptions of one thing.</p>
+<h3>🛑 Scope (a), and the Lean says so</h3>
+<p><code>imaginary_mechanism_does_produce_a_width</code> is in the file deliberately:
+mechanism B works fine when <code>Im E ≠ 0</code>. <strong>Nothing here excludes <code>Im q</code> from
+encoding a resonance width.</strong> The burden is <em>relocated</em>: to keep (iii) alive one
+must exhibit a <code>Γ</code> — W, Z, top, or a hadronic resonance — that mechanism A
+demonstrably <strong>fails</strong> to produce. Sharper than the conjecture's own question,
+and <strong>left open</strong>.</p>
+<p>Second place the burden is owed: <a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §7b item 3 gives the corpus another
+real-<code>q</code> account of exactly those states — unstable intermediaries as <strong>Demazure
+sub-crystals</strong>, <em>"without ad-hoc decay machinery"</em>. Not verified numerically.</p>
+<h3>🛑 A units question in the corpus's own naming — reported, not resolved</h3>
+<p><code>𝔇_β</code> is called a <strong>width</strong> (energy) while <code>Q_β = ℏ/𝔇_β ≈ 0.784 MeV</code> is also an
+energy; <code>ℏ/(energy)</code> is a <strong>time</strong>. Both cannot hold. Either <code>𝔇_β</code> is a lifetime
+and "width" is loose, or an <code>ℏ</code>-convention is implicit. It does not affect the
+argument, which needs only that the two are reciprocal and <code>Q_β</code> real — but it
+is the author's naming, so it is flagged and left alone. <strong>Author's call.</strong></p>
+<h3>All three candidates, after three PRs</h3>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>archimedean status</th>
+<th>scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(i) chirality</td>
+<td><strong>closed</strong></td>
+<td>(b)</td>
+</tr>
+<tr>
+<td>(ii) phase dual to CAL-2</td>
+<td><strong>closed</strong> on its whole Apollonius circle</td>
+<td>(b)</td>
+</tr>
+<tr>
+<td>(iii) non-Hermitian</td>
+<td><strong>narrowed</strong> — premise right, obstacle misidentified, burden relocated</td>
+<td>(a)</td>
+</tr>
+</tbody>
+</table>
+<p>All three scoped to the <strong>archimedean evaluation</strong>. The <strong>fibre</strong> is untouched
+throughout and is where the Kashaev regime lives.</p>
+<hr>
+<h2>2026-09-04 (fourth) — the conjecture block itself, retargeted to the fibre (owner picked A + B)</h2>
+<p>Branch <code>claude/imq-conjecture-retarget-fibre-2026-09-04</code>. The three earlier PRs
+deliberately left the block untouched because editing it is a verdict on the
+author's conjecture; the owner has now chosen both the scope note (A) and the
+fibre retarget (B), so they land as one edit.</p>
+<p><strong>What changed in <code>conj-im-q-physical-role.md</code>:</strong></p>
+<ol>
+<li><strong>Opening</strong> — the catalogue no longer says "open work". All three candidates
+are settled at <code>q_0</code> and all three stay open on the fibre, so the conjecture
+is restated as a fibre-level question.</li>
+<li><strong>New section</strong> <code>Reality of $\mathfrak{Q}_\beta$ at the substrate</code> — the
+three conclusions with scope and Lean carrier, plus why <code>Q_β</code> is the
+Im-sensitive observable the opening paragraph did not anticipate.</li>
+<li><strong>Each candidate's <code>Testable</code></strong> retargeted to the fibre, keeping the
+superseded archimedean form visible rather than deleting it.</li>
+<li><strong>Obstacles</strong> — two of the three stated requirements were satisfied by
+observables <em>already in the corpus</em>; what survives is one obstacle and it is
+at the fibre.</li>
+<li>🛑 <strong><code>Default value: Im(q) = 0</code></strong> — this said <em>"<strong>NOT structurally forced</strong> …
+a convention pending an Im-sensitive measurement"</em>. That is now <strong>false at
+the archimedean layer</strong>: <code>im_qbeta_zero_iff_e2</code> derives it, and the
+measurement it was waiting for is <code>Q_β</code> itself. Split by layer — forced at
+<code>q_0</code>, not forced on the fibre. <strong>This is the correction the block most
+needed</strong>; left alone it would have kept asserting the opposite of a merged
+theorem.</li>
+</ol>
+<p><strong>Candidate (ii) states its own closure condition</strong> — <em>"if only real solutions
+exist, candidate (ii) is closed"</em> — and that is exactly what <a href="https://github.com/litlfred/qou/issues/6639">#6639</a> proved. Quoted
+in the block.</p>
+<p><strong>QA.</strong> <code>qa-sweep</code> clean of anything I introduced. One catch worth recording: my
+first heading was <code>## Archimedean status</code>, which tripped <code>voice-status-section</code>
+— a status label in prose, the §4d violation. Renamed to a noun phrase naming
+the mathematics. <code>trap-nonspeakable</code> and <code>trap-superlative</code> fail both before and
+after and are <strong>pre-existing on main</strong>, not mine; verified by diffing the
+sidecar against <code>origin/main</code> rather than by reading the post-edit state alone.</p>
+<p><strong>A measurement slip of my own, caught mid-check:</strong> my first before/after
+comparison read <code>status</code>/<code>verdict</code> but not <code>result</code>, and reported <em>zero</em>
+failures on both sides against a true 2-and-3. Two scripts of mine disagreed and
+the wrong one looked cleaner — the same field-name-assumption class as the
+detector-blindness taxonomy's rows 22/25/26.</p>
+<hr>
+<h2>2026-09-04 (fifth) — 🛑 RETRACTION: <code>𝔇_β</code> is not a decay width, and (iii) returns to OPEN</h2>
+<p>Branch <code>claude/frakd-beta-is-not-a-decay-width-2026-09-04</code>. Probe
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/frakd_beta_is_not_a_decay_width_probe.py"><code>computations/qbeta/frakd_beta_is_not_a_decay_width_probe.py</code></a> (5/5). This is the
+owner-selected follow-up <strong>D</strong> — <em>exhibit a <code>Γ</code> the reciprocal mechanism fails to
+produce</em> — and the exhibit turned out to be the neutron's own, which retracts an
+interpretive claim I landed in <strong><a href="https://github.com/litlfred/qou/issues/6687">#6687</a></strong> and repeated in <strong><a href="https://github.com/litlfred/qou/issues/6700">#6700</a></strong>.</p>
+<h3>What I claimed</h3>
+<p>That (iii) was narrowed because <em>"the framework's one canonical decay width
+<code>𝔇_β</code> IS CAL-2, obtained at real <code>q₀</code>, so decay needs no <code>Im(q)</code>"</em>.</p>
+<h3>Why it is wrong</h3>
+<p>The corpus asserts both that <code>𝔇_β</code> is the neutron β-decay <strong>width</strong> and that
+<code>𝔔_β = ℏ/𝔇_β ≈ 0.784 MeV</code> is a <strong>Q-value</strong>
+(<code>epistemic-status-of-calibrations.md:3</code>,
+<code>three-calibration-discipline-discussion.md:7</code>, cheat sheet <code>:134</code>, <code>:490</code>).
+A width and a lifetime are reciprocal <strong>by definition</strong>, so:</p>
+<table>
+<thead>
+<tr>
+<th>reading</th>
+<th>consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>𝔇_β := Γ_n</code></td>
+<td><code>ℏ/𝔇_β = τ_n = 878.4 s</code> — a <strong>time</strong>, not 0.784 MeV</td>
+</tr>
+<tr>
+<td><code>𝔇_β := ℏ/𝔔_β</code></td>
+<td><code>= 8.3993551e-22 s</code>, <strong>24.0194 orders</strong> from <code>τ_n</code></td>
+</tr>
+</tbody>
+</table>
+<p>Equivalently <code>Γ_n = ℏ/τ_n = 7.4933055e-19 eV</code> sits <strong>24.02 orders</strong> below
+<code>𝔔_β = 783645.83 eV</code>.</p>
+<p><strong><code>𝔔_β</code> and <code>Γ_n</code> are independent properties of one decay, not reciprocals</strong>: a
+Q-value is fixed by mass differences alone; a width also needs the coupling and
+the phase-space integral. The framework computes the <strong>energy release</strong>, not the
+<strong>rate</strong>.</p>
+<h3>What stands and what does not</h3>
+<ul>
+<li><strong>Stands</strong> — <code>𝔔_β</code> as a CAL-2 proxy, reproduced to <strong>0.16819 %</strong> (matching the
+documented 0.17 %). Untouched.</li>
+<li><strong>Stands</strong> — all the Lean of <a href="https://github.com/litlfred/qou/issues/6687">#6687</a>. It is about two width <em>mechanisms</em> and is
+pure mathematics; nothing in it is affected.</li>
+<li><strong>Retracted</strong> — the step from <em>"<code>𝔇_β</code> is CAL-2"</em> to <em>"the framework has a
+categorical decay width"</em>. <strong>Candidate (iii) returns to OPEN</strong>, with its
+obstacle sharpened: the missing object is not a decay observable but
+specifically the <strong>rate</strong>.</li>
+</ul>
+<h3>🛑 And a silent no-op in <a href="https://github.com/litlfred/qou/issues/6700">#6700</a> that I only found now</h3>
+<p>Of the seven edits <a href="https://github.com/litlfred/qou/issues/6700">#6700</a>'s body claims, <strong>six landed and one did not</strong>: the
+Obstacles rewrite. My <code>str.replace</code> searched for <code>$\lvert\cdot\rvert$</code> where the
+file has <code>$|\cdot|$</code>, so it matched nothing and I never verified. The PR body
+describes a change that is not in the diff. Fixed here, and every replacement in
+this pass is now verified as it is applied rather than afterwards.</p>
+<p>By luck the un-replaced original text says <em>"(iii) needs a categorical formula
+for decay widths Γ"</em> — which the retraction above makes <strong>correct again</strong>.</p>
+<h3>Candidate status</h3>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>status</th>
+<th>scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(i) chirality</td>
+<td>closed at <code>q₀</code></td>
+<td>(b)</td>
+</tr>
+<tr>
+<td>(ii) phase dual to CAL-2</td>
+<td>closed at <code>q₀</code></td>
+<td>(b)</td>
+</tr>
+<tr>
+<td>(iii) non-Hermitian</td>
+<td><strong>OPEN</strong> — obstacle stands, now sharpened to <em>the rate</em></td>
+<td>(a)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2026-09-05 — decay as computational time (owner proposal), and the Demazure range test</h2>
+<p>Branch <code>claude/cal-cone-audit-and-frakd-tail-2026-09-05</code>, <a href="https://github.com/litlfred/qou/pull/6759">PR #6759</a>.</p>
+<h3>The owner's proposal survives, with one forced correction</h3>
+<p>Owner: <em>"decay rate in terms of computational time. no?"</em> The corpus already
+holds the clock —
+<a href="../docs/audits/2026-07-11-planck-tick-disqualifier.md"><code>2026-07-11-planck-tick-disqualifier.md</code></a>
+fixes the per-operation tick at the <strong>electron Compton time</strong> 1.288e-21 s and
+disqualified only the <em>Planck</em> value, not the notion.</p>
+<p>On a <strong>fixed</strong> electron tick, <code>N_ops = τ/t_C</code> gives the <strong>Z boson 2.05e-4</strong> —
+below one operation, which a decay-as-computation cannot be. Making the tick
+particle-relative forces</p>
+<p><code>N_ops(K) = τ_K/t_C(K) = (ℏ/Γ_K)/(ℏ/m_K c²) = m_K/Γ_K</code></p>
+<p>the resonance narrowness: <code>≥ 1</code> by construction, and <strong>dimensionless</strong> — the
+regime the 2026-08-11 ruling leaves open. Target: <strong>25.535 orders</strong>, Z 36.55 →
+neutron 1.25e27.</p>
+<h3>The Demazure/length route FAILS at order zero — scope (a)</h3>
+<p>Set <code>N_ops = q₀^L</code> with <code>q₀</code> pinned, so <code>L</code> is <strong>determined, not fitted</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>L required</th>
+<th>tower depth needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z boson</td>
+<td>34.49</td>
+<td>n ≥ 9</td>
+</tr>
+<tr>
+<td>tau</td>
+<td>262.48</td>
+<td>n ≥ 24</td>
+</tr>
+<tr>
+<td>muon</td>
+<td>387.23</td>
+<td>n ≥ 29</td>
+</tr>
+<tr>
+<td>neutron</td>
+<td>598.00</td>
+<td>n ≥ 36</td>
+</tr>
+</tbody>
+</table>
+<p>The corpus assigns a nucleon <strong><code>B_3</code></strong> (<code>atomic-braid-recipe-n-canonical</code>), so
+<code>ℓ(w₀) = 3</code>. The neutron needs ~598. <strong>Short by 199.33×</strong>, and no <code>w</code> inside
+<code>S_3</code> helps — 3 is the ceiling. <strong>A decay rate is not a reduction length of the
+particle's own braid.</strong></p>
+<p>The required depths are <em>tower</em> depths, consistent in <strong>form</strong> with the
+2026-09-03 full-tower ruling. Consistency in form is <strong>not evidence</strong> and
+nothing here derives them.</p>
+<h3>🛑 A near-integer that is NOT a result</h3>
+<p>The neutron gives <code>L = 598.002698</code> — 0.0027 from 598. <strong>Not a hit.</strong> The PDG
+bottle σ alone gives <code>ΔL = ±0.0055</code>, and the unresolved beam–bottle spread
+<code>±0.087</code>. The offset is inside the band; the input precision cannot support an
+integer there. The other four are nowhere near integers (387.23, 347.39,
+262.48, 34.49) — one coincidence in five samples. Recorded so nobody picks it
+up later.</p>
+<h3>Still open</h3>
+<p>Whether any Demazure incompleteness measure at tower depth <code>n ~ 9–36</code>
+reproduces the ordering Z &#x3C; τ &#x3C; π &#x3C; μ &#x3C; n.</p>
+<hr>
+<p><strong>2026-09-05 — CORRECTION to my own <a href="https://github.com/litlfred/qou/issues/6704">#6704</a> claim (<a href="https://github.com/litlfred/qou/pull/6823">PR #6823</a>).</strong></p>
+<p><a href="https://github.com/litlfred/qou/issues/6704">#6704</a> closed with <em>"the missing object is not 'a decay observable' (the corpus
+has one) but specifically <strong>the rate</strong>."</em> <strong>Wrong.</strong> <code>prop:hadron-half-life</code>
+states a categorical decay rate</p>
+<pre><code>Gamma_beta = |W(q)|^2 mu_0/(2 pi^3) * [2]_q * |M_q|^2 * f(Q),  f(Q) ~ Q^5
+</code></pre>
+<p>whose coupling is derived in closed form as the canonical Markov trace of the
+T_{3,5} braid word in H_3(q): <code>W(q) = q^2(q^12+q^8-1)/(q^2+1)^2</code>. Verified at
+60 dps — two spellings agree to 1.6e-61, <code>W(q_0) = 1.1874806131</code> (corpus quotes
+1.1875), <code>W(1) = 1/4</code> exactly. See also bean <a href="../qou-egvf/"><code>qou-egvf</code></a>, which had already
+derived this closed form; I re-derived it without finding that bean first.</p>
+<p><strong>What is actually open is the rate's SCALE, not its shape.</strong> The weak-scale
+crossing count <code>N_v</code> in <code>v = N_v E_x mu_0</code> is undetermined, so <code>G_F</code> enters
+numerically from experiment — stated already in the <code>all_six_agree</code> docstring,
+in <code>hadron-half-life-verification</code> Table 1, and in
+<code>_deprecated/t35-transfer-matrix.py:281</code>.</p>
+<p><strong>Measured</strong> (<code>weak_scale_crossing_count_nv_probe.py</code>, 6/6): since
+<code>m_e = 3 E_x mu_0</code>, both <code>E_x</code> and <code>mu_0</code> cancel and</p>
+<pre><code>N_v = 3 v / m_e = 1445519.509159 +/- 0.372     (q-independent)
+</code></pre>
+<p>Read as a crossing count it must be a positive integer; it sits 0.4908 away,
+1.320 sigma. <strong>The test cannot reach 2 sigma at CODATA-2022 precision</strong> — an
+integrality test is bounded by (1/2)/sigma = 1.345 sigma, and the measurement
+is 98.2 % of that ceiling. <code>G_F</code> at 0.514 ppm is the sole limiting input; a
+3-sigma test needs 0.231 ppm, a 2.23x tightening.</p>
+<p><strong>Candidate (iii) stays OPEN, re-scoped AGAINST the candidate.</strong> Every factor
+of the rate is real for real q, so the framework produces a width with no
+Im(q) anywhere. (iii) now needs a reason a width should require Im(q) when the
+framework's own does not. Scope (a). The 24.019-order arithmetic refuting
+<code>Gamma = hbar/Q_beta</code> is untouched.</p>
+<h2>Provenance fix (push <a href="https://github.com/litlfred/qou/commit/d07f3aaaff"><code>d07f3aaaff</code></a>, 2026-09-05)</h2>
+<p>All three probes this arc added were <strong>bare producers</strong> — no <code>scriptHash</code>,
+<code>commitSha</code> or <code>computedAt</code> — because they hand-rolled witness JSON instead of
+using <code>WitnessBuilder</code>. Two also wrote <code>"q0_anchor": "physical_proton"</code> against
+the corpus vocabulary <code>"q0Anchor": "proton"</code>.</p>
+<p>Measured over 3586 committed witnesses: <code>q0Anchor</code> <strong>1625</strong>, <code>q0_anchor</code> <strong>3</strong> —
+and <strong>2 of those 3 were mine</strong>, added by this PR (1 before). The 143 audit
+read-sites use <code>q0Anchor</code>, so the snake spelling is invisible to the ratchet and
+counts as missing.</p>
+<p>Fixed at the producer via <code>stamp_staleness_metadata</code> (guarded route; NOT
+<code>wrap_legacy</code>, which per <a href="../qou-3ral/"><code>qou-3ral</code></a> emits payload keys verbatim). All numbers
+IDENTICAL to the git baseline; <code>scriptHash</code> now matches live on all three; no
+sibling witnesses written.</p>
+<p><strong>Did NOT apply <code>q0_anchor=False</code></strong> despite this PR's q-independence headline:
+the nv probe's checks 1-3 evaluate W(q0), so the anchor is load-bearing. The
+q-independence belongs to the quantity, not the witness.</p>
+<p>Found by acting on a self-correction <a href="https://github.com/litlfred/qou/issues/6820">#6820</a> posted about its own branch.
+Adjacent existing beans (no duplicate opened): <a href="../qou-xm91/"><code>qou-xm91</code></a>, <a href="../qou-eggf/"><code>qou-eggf</code></a>.
+Third instance on main, not mine: <a href="../qou-vtlj/"><code>qou-vtlj</code></a>.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-05 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 — evidence re-check (verification sweep of <a href="../qou-avtq/"><code>qou-avtq</code></a>)</h2>
+<p><strong>Verdict: DONE.</strong> The bean's claim (the conjecture's stated obstacle was wrong) is corrected in the block and backed by sorry-free Lean that reproduces. Candidate (iii) remains open inside the conjecture block itself. A further bean is not needed for it.</p>
+<p>Evidence: Lean <code>QOU/QBeta/ImQRealityLocus.lean</code>, <code>ImQChiralityIsBarInvolution.lean</code>, <code>ImQDecayWidthMechanism.lean</code>: no <code>sorry</code>/<code>axiom</code> (grep). Probes re-run: <code>qbeta_imq_reality_locus_probe.py</code> exit 0 with witness unchanged. <code>imq_chirality_is_the_bar_involution_probe.py</code> exit 0, diff only <code>content/</code>→<code>folio/</code> paths. The block <code>folio/.../mass-theory/conj-im-q-physical-role.md</code> carries the §"Reality of 𝔔_β at the substrate" table with (iii) open. <a href="../qou-tltf/"><code>qou-tltf</code></a> is already scrapped as its duplicate.</p>
+<p>Status: <code>todo</code> → <code>completed</code>.
+Checked against qou <code>main</code> at <a href="https://github.com/litlfred/qou/commit/77695711d2"><code>77695711d2</code></a>. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

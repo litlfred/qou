@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cj2d5",
+  "dcterms:title": "Conjecture carrier: BorelZagierQouVolumes (BorelZagierQouVolumes.lean) — §3b, framework/substrate §3b carrier",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T13:20:00Z",
+  "dcterms:modified": "2026-11-29T10:26:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cv7z/",
+    "dcterms:identifier": "qou-cv7z",
+    "dcterms:title": "Conjectures: periods, Bloch group, irrationality"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cj2d5--conjecture-borelzagierqouvolumes.md"
+  },
+  "dcterms:description": "§3b conjecture-class Lean carrier `instance : BorelZagierQouVolumes := sorry` at folio/quantum-observable-universe/lean/QOU/Archimedean/BorelZagierQouVolumes.lean:45. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.\n\n## Progress Update (2026-11-18 — Round 66, PR #8415)\n\n- Added conditional non-vanishing theorems (`vol41_ne_zero`, `vol52_ne_zero`, `volBorromean_ne_zero`), pairwise rational-ratio exclusions (`vol41_ne_rat_smul_vol52`, `vol52_ne_rat_smul_volBorromean`), and rational linear combination injectivity `rat_comb_inj` in `QOU/Archimedean/BorelZagierQouVolumes.lean` (PR litlfred/qou#8415).\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**APPLIES.** §3b open-conjecture carrier; no retired premise found; never closed (rule 13a).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

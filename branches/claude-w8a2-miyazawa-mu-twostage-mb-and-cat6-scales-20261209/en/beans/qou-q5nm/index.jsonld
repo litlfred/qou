@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q5nm",
+  "dcterms:title": "author-notes/one-voice QA: flag agent-speak in prose (e.g. 'keystone')",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T21:37:19Z",
+  "dcterms:modified": "2026-10-04T15:16:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q5nm--author-notesone-voice-qa-flag-agent-speak-in-prose.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-mn2t` (work-plan reorganisation 2026-10-04). Evidence: [B] same ask (flag agent-speak e.g. keystone); criterion landed in f-a\nContent is untouched; only this work item is closed."
+}

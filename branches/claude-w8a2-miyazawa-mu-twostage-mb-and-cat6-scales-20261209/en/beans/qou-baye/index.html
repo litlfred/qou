@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 dirty witnesses sit at a path NO producer writes — 1550 baseline fields undrainable, and the paper cites two of them (qou-baye)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-baye",
+  "dcterms:title": "21 dirty witnesses sit at a path NO producer writes — 1550 baseline fields undrainable, and the paper cites two of them",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T17:37:47Z",
+  "dcterms:modified": "2026-11-29T10:26:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-baye--21-dirty-witnesses-sit-at-a-path-no-producer-write.md"
+  },
+  "dcterms:description": "## What was measured\n\nThe raw-float64 baseline (`computations/raw-float64-baseline.json`) keys witnesses by **path**. For **21 dirty entries totalling 1,550 fields**, that path is one **no producer writes to**. Every producer here uses the `Path(__file__).parent / \"<stem>.witness.json\"` idiom and lives in a *different* directory — almost all in `computations/probes/`, with `substrate/` and `alpha/` accounting for two more. The orphans are pre-refactor copies left at the `computations/` root when the producer moved into a cluster subdir (the 2026-06-02 subdirectory refactor that `_path_bridge` exists to serve).\n\nConsequence: **no amount of producer work drains them.** Fixing the producer regenerates the sibling; the baseline keeps counting the ghost.\n\nMeasured with `witness_raw_float64_audit.count_raw_floats` on both copies of every duplicated stem, plus a source scan of every `computations/**/*.py` for the stem in a write context.\n\n| orphan (in the baseline) | its fields | live path | live fields |\n|---|---:|---|---:|\n| `computations/pentagon-rt-torus-knot-higgs-probe.witness.json` | 346 | `probes/` | **0** |\n| `computations/pentagon-to-borromean-h4-probe.witness.json` | 216 | `probes/` | **0** |\n| `computations/ew-couplings-substrate-derivation-probe.witness.json` | 178 | `probes/` | 176 |\n| `computations/rt-route-w-specific-correction-probe.witness.json` | 117 | `probes/` | 117 |\n| `computations/geom-leading-alt-q-locality-probe.witness.json` | 115 | `probes/` | 115 |\n| `computations/rt-w-sqrt-quantum-two-probe.witness.json` | 105 | `probes/` | 105 |\n| `computations/pentagon-multipair-borromean-h4-probe.witness.json` | 93 | `probes/` | 93 |\n| `computations/six-fifths-deviation-h4-correction-probe.witness.json` | 45 | `probes/` | 45 |\n| `computations/vol-density-borromean-h4-probe.witness.json` | 44 | `probes/` | 44 |\n| `computations/per-knot-density-borromean-h4-probe.witness.json` | 44 | `probes/` | 44 |\n| `computations/higgs-h6-correction-probe.witness.json` | 42 | `probes/` | 42 |\n| `computations/hecke-core-symbolic-migration.witness.json` | 31 | `substrate/` | **0** |\n| `computations/three-term-wedderburn.witness.json` | 29 | `alpha/` | 29 |\n| `computations/qm-channel-contribution-probe.witness.json` | 26 | `probes/` | 26 |\n| `computations/rt-binomial-trace-evaluation-probe.witness.json` | 25 | `probes/` | 25 |\n| `computations/vol-density-borromean-q-locality-probe.witness.json` | 22 | `probes/` | 22 |\n| `computations/per-knot-density-borromean-q-locality-probe.witness.json` | 22 | `probes/` | **0** |\n| `computations/qbeta/qbeta-phib-2loop-bdictionary.witness.json` | 18 | `probes/` | 1 |\n| `computations/he4-sdp-compositional-probe.witness.json` | 17 | `_deprecated/` | 14 |\n| `computations/t6-tau-h5-embedding-probe.witness.json` | 10 | `probes/` | 10 |\n| `computations/h4-h2-cross-algebra-bridge-probe.witness.json` | 5 | `probes/` | 5 |\n\n**633 of those 1,550 fields are ALREADY FIXED at the live path** (the five rows with a live count of 0 or 1). Those producers were drained; the orphan was simply never removed, so the backlog still charges the corpus for work that is done.\n\n## This is a DIFFERENT defect from what `qou-kcii` records\n\n`qou-kcii` says duplicated stems are **double-counted** — both paths in the baseline, and re-running drains one. That is real and covers **18 stems / 2,374 fields**. It is not this. Here the baseline lists **only the orphan**, so the count is not merely doubled — it is attached to a file that cannot be regenerated at all. Any \"N fields remaining\" figure quoted off this baseline is inflated by both effects.\n\n## The part that is not just bookkeeping: the paper cites two orphans by path\n\n- **`pentagon-to-borromean-h4-probe.witness.json`** — cited by path in two Lean files, `QOU/BraidKnot/QRogersPentagonArchimedean.lean:154,158` (as a `-- Ref: [manuscript]`) and `QOU/BraidsAndKnots/PachnerPentagonBorromean.lean:18`.\n- **`hecke-core-symbolic-migration.witness.json`** — cited by path in the **mass-binding-algorithms appendix**, `mba-step02-gs-reduction.ts:13` (`witness:` field) and `mba-step02-gs-reduction.md:74` (link), and in `predicted-spectra/e-hartree-categorical-derivation.ts:54`.\n\nBoth cited orphans are the **dirty** copy while the live sibling is at **0**. A reader following the appendix's own `witness:` field lands on a float64 record when a clean one exists one directory over. That is a paper-visible defect, not a housekeeping item.\n\n## Options (my recommendation is 2, marked as judgement)\n\n1. **Do nothing.** The backlog keeps overstating by 1,550 fields, the paper keeps citing stale copies. Zero risk, zero cost. This is the default if nobody acts.\n2. **Repoint the citations, then delete the orphans.** Update the three `.ts`/`.md`/`.lean` citation sites to the live path, `git rm` the 21 orphans, drop them from the baseline. Cost: ~5 files touched plus 21 deletions; risk: a consumer I did not find reads one by path (I searched `.py`/`.ts`/`.md`/`.lean`/`.json` — the remaining path-hits are all *audit witnesses*, which regenerate). Reversible via git. Commits to the live path being canonical.\n3. **Keep both, mark the orphans in the baseline as undrainable.** Cheapest honest fix to the *count* only; leaves the paper citing stale records and leaves two copies of every stem to go on diverging.\n\nI would take 2 — the orphans are superseded copies of a file that exists, and the citation half is a real defect regardless of what is decided about the count. But deleting committed witnesses that the paper cites is the owner's call, not mine, so nothing has been deleted.\n\nFound while screening drain targets: `pentagon-rt-torus-knot-higgs-probe` (346) looked like the largest solver-free target left and is in fact undrainable.\n\n\n---\n\n## Re-measured 2026-09-13 against `main` (456 commits later): UNCHANGED, and it corrects `qou-r47m`'s total\n\nSame method, same script, `main` advanced by 456 commits: **21 witnesses, 1,550 fields**, identical. Nothing in the interval touched them, which is what you would expect of files no producer writes.\n\n**One figure of mine to correct.** The body above says *\"633 of those 1,550 fields are ALREADY FIXED at the live path\"*. That counted rows whose live sibling was at **0 or 1**. Counting strictly `live == 0` — which is what \"already fixed\" should mean — it is **615 fields in 4 witnesses**: `pentagon-rt-torus-knot-higgs-probe` 346, `pentagon-to-borromean-h4-probe` 216, `hecke-core-symbolic-migration` 31, `per-knot-density-borromean-q-locality-probe` 22. The fifth row, `qbeta-phib-2loop-bdictionary` (orphan 18, live 1), is nearly-but-not-fully drained upstream. Quote **615**; the difference is one row, not a change in the finding.\n\n## Bearing on `qou-r47m` (completed 2026-09-06)\n\nThat bean measures the backlog at **33,702 fields** and buckets it by producer shape — B \"imports mpmath, does not bind `fmt`\" 14,867 / 44.1 %, A \"no mpmath at all\" 8,600 / 25.5 %, unresolved-producer 8,181 / 24.3 %, C 2,054 / 6.1 %. Its conclusion — no central fix exists — is unaffected by anything here.\n\nBut **1,550 of that 33,702 is attached to files no producer writes**, so it is not drainable by any per-producer work the bucket map describes, and **615 of it is already done** at a sibling path the baseline does not track. That is **4.6 % of the backlog that cannot go down**, and it will sit in the denominator of every future \"N fields remaining\" figure until the orphans are resolved one way or the other.\n\nNote also where these land in the bucket map: an orphan's *producer* is a real producer that imports mpmath, so these fields are counted in bucket B — the bucket the bean calls \"the more tractable half … routing it through `fmt` is mechanical\". For these, routing the producer through `fmt` is not merely mechanical, it is **inert**: it regenerates the sibling and never touches the counted file. That is a concrete instance of the bean's own caveat that B is \"a CANDIDATE class, not a guaranteed-cheap one\", reached from a different direction.\n\nDisposition is still the owner's call; the three options and their costs are unchanged above. Nothing has been deleted.\n\n\n---\n\n**Drain 7 — `q_pochhammer_seed` (239 -> 0), and it is the one that changed an\nanswer rather than digits.** 2026-09-13, PR #7268.\n\nNot a record-boundary cast: float64 all the way down through numpy and Python\n`complex`, with the verdict read back off it. The defect that mattered was not\nthe casting at all — **`discriminant_derivative` was a central finite\ndifference with `h = 1e-7`**, so Newton divided by a derivative good to ~8\ndigits and every iterate inherited it:\n\n    residual_trace[1]   73.80983470605896       ->  73.8098363816047...   2.27e-08\n    residual_trace[8]    1.5295667703648856e-06 ->   1.5295935116521e-06  1.75e-05\n    final_residual       2.997783086261874e-13  ->   2.1204641552487e-13  29.3 %\n\n119 fields moved. Delta is an explicit polynomial whose coefficients are EXACT\nINTEGERS (`[-16,-24,-35,-50,-35,-24,-16]`), so the derivative is analytic and\nthe polynomial carries no error at all.\n\n**It overturned the k=3 reading.** Recorded `converged_at: null` is a\n`max_iter = 16` artefact: under exact arithmetic k=3 reaches 1e-40 at iteration\n**23** (`|Delta_*| = 4.84e-42`) against 11/13/12 for its siblings. A float64 run\ncould not have decided that at ANY step count — at ~1e-8 iterate error the\niteration stalls near 1e-13 and never reaches 1e-40. **This is the sharpest\ninstance yet of the AGENTS.md rule that a float64 input does not merely blur a\nresult, it makes a question unanswerable.**\n\n**New TRAP for this bean: a finite difference is a float64 defect that no cast\naudit can see.** There is no `float(...)` at the derivative, no `mpf(<float>)`,\nnothing for the raw-float64 ratchet or the mixed-arithmetic gate to key on — the\nproducer looks clean at exactly the sites those detectors inspect, and is wrong\nby 1e-8 where it counts. **Grep `computations/` for finite-difference\nderivatives** (`(f(x+h) - f(x-h))`, `h = 1e-`, `/(2*h)`) as a class, separately\nfrom the cast audits. Not yet done.\n\nSecond trap, mine: I added a `converged_at_tight` field inside a loop that\n`break`s at the loose tolerance, so it could never fire. A\nstructurally-always-null field is the conjecture-carrier vacuity defect one\nlayer down. Moved to a separate pass.\n\n\n### The finite-difference class: MEASURED, and it is a ONE-MEMBER class\n\nWritten an hour after the paragraph above told a future agent to grep for this\n'as a class, not yet done'. It is now done, and the honest result is a negative —\nrecorded so nobody spends a pass on it.\n\n**Surface searched:** `grep -rn --include=*.py` over `computations/` and\n`tools/` (excluding `_deprecated`) for `(f(x+h) - f(x-h))`, `/(2*h)`,\n`h = 1e-`. **~25 hits. On inspection, ZERO are the `q_pochhammer_seed`\ndefect**, and they fail to be it in four distinct ways:\n\n1. **`h` is the HECKE PARAMETER, not a step.** `(4 - h*h)/(2*h)` in\n   `qbeta_kc19_kappatilde_barodd_source_test` and\n   `qbeta_bar_odd_qq_coefficient_leg_probe`'s `(X - bar(X))/(2*h)` are algebra.\n   ~8 hits. The grep pattern cannot distinguish a difference quotient from a\n   formula containing `2h`, and in THIS corpus `h = q - 1/q` is everywhere.\n2. **mpmath at 50-70 dps with h <= 1e-12** — legitimate: at 70 dps, `h = 1e-20`\n   leaves ~30 correct digits. Most of the remainder.\n3. **The site documents its own ceiling.**\n   `qbeta_5two_route8_envelope_deformation_cyclotomic_probe`: *\"central\n   differences at h=1e-12, so ~1e-20 agreement is the ceiling\"*.\n   `qbeta_c3_phib_mq_logderivative_constraint`: *\"step h = 1e-20 at 70 dps\"*.\n   `hyperbolic_surface_law_probe` records that its FIRST version divided 50-dps\n   rounding by 2h and was fixed. `alpha_em_4pi_q0_sensitivity` sweeps h and\n   picks the most stable.\n4. **The derivative feeds an ERROR BAR or a printed order of magnitude**, where\n   8 digits is ample. `mass-from-q-symbolic` sets `_h = Q_ERR * 100` and uses\n   `|dP/dq| * Q_ERR` as a propagated uncertainty — the textbook-correct use.\n   `he4_gate_vs_magic_a_identity_probe` (h = 1e-5) prints the slope to two\n   decimals to argue a crossing is vacuous; its conclusion is qualitative.\n\n**What made `q_pochhammer_seed` different was not the finite difference.** It\nwas the finite difference **in float64** feeding a **Newton denominator** whose\n**iteration trace is the recorded result**. Three conditions, and the class is\ndefined by their conjunction, not by any one of them. A detector keyed on the\ndifference quotient alone would have reported 25 and been wrong 25 times.\n\n**So the trap in the paragraph above is over-scoped and this is its correction.**\nThe reusable part survives: *a finite difference is invisible to every cast\naudit* — no `float(...)`, no `mpf(<float>)`, nothing at the sites those\ndetectors inspect. That remains true. What is not true is that the corpus is\nfull of them.\n\n**Not claimed:** that no such site exists outside the grepped pattern. A\ndifference quotient written with two named variables (`(fp - fm) / dd`), or via\n`mp.diff` with a bad step, or over a step held in a config dict, would not\nmatch. `mp.diff` in particular chooses its own step and was not audited here —\n`hyperbolic_surface_law_probe` uses it deliberately and says so. The claim is:\n**the pattern a reader would grep for returns one real defect, already fixed.**\n\n\n### RE-DERIVED INDEPENDENTLY, and this bean's 615 is confirmed (2026-09-13)\n\nWalked into this from the other direction — `pentagon-to-borromean-h4-probe` came\nup as drain target 8 off the baseline's size ranking, and turned out to be **this\nbean's subject, not a drain**. Measured, with the method calibrated against the\naudit's own definition first:\n\n    computations/pentagon-to-borromean-h4-probe.witness.json         216 floats, 2026-07-18\n    computations/probes/pentagon-to-borromean-h4-probe.witness.json    0 floats, 2026-09-06\n\nThe producer lives at `computations/probes/`, so **it writes the clean one**. Its\n14 `float(` sites are display-only — the live witness has zero raw floats. So the\nproducer needs no drain at all; the 216 are July debris at a path nothing writes,\nand **no amount of re-running can drain them.**\n\n**Full orphan set, 4 entries / 615 fields — exactly this bean's figure, reached\nby a different route:**\n\n| baseline fields | stale path | clean twin the producer writes |\n|---:|---|---|\n| 346 | `computations/pentagon-rt-torus-knot-higgs-probe` | `computations/probes/...` (2026-09-07) |\n| 216 | `computations/pentagon-to-borromean-h4-probe` | `computations/probes/...` (2026-09-06) |\n| 31 | `computations/hecke-core-symbolic-migration` | `computations/substrate/...` (2026-08-30) |\n| 22 | `computations/per-knot-density-borromean-q-locality-probe` | `computations/probes/...` |\n\n**CALIBRATE THE COUNT OR YOU WILL REPORT THE WRONG NUMBER — I nearly did.** A\nnaive `isinstance(o, float)` walk gives 168 for\n`pentagon-multipair-borromean-h4-probe` against a baseline entry of 93, which\nreads as a stale baseline. It is not: the audit **excludes integral-valued\nfloats** (its own output says so — *\"NOT a precision finding — exact in\nbinary64\"*). Excluding them, my count matches the baseline **exactly** on every\nstill-dirty entry checked: 93/93, 117/117, 216/216. And `q-pochhammer-seed`\nreads baseline 239, on-disk **0** — confirming today's drain from a second\ndirection.\n\nSo: the baseline is **not** stale relative to disk. The discrepancy was my\nmeasure, and the calibration is the reusable part.\n\n**What this means for the drain queue.** 615 of the 30,985 baseline fields cannot\nbe drained by any producer run. They can only be drained by deleting the orphan —\nwhich is exactly the owner decision this bean is waiting on, and is why a drain\nsession keeps rediscovering them by size ranking. Until it is made, **skip these\nfour when picking a target**; the size ranking will keep offering them.\n\nIn-progress in Round 101 PR litlfred/qou#8450.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-baye/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-baye</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>21 dirty witnesses sit at a path NO producer writes — 1550 baseline fields undrainable, and the paper cites two of them</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-07T17:37:47Z">2026-09-07 17:37 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:22Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-baye--21-dirty-witnesses-sit-at-a-path-no-producer-write.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-baye--21-dirty-witnesses-sit-at-a-path-no-producer-write.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-baye</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-07T17:37:47Z">2026-09-07 17:37 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:22Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>What was measured</h2>
+<p>The raw-float64 baseline (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a>) keys witnesses by <strong>path</strong>. For <strong>21 dirty entries totalling 1,550 fields</strong>, that path is one <strong>no producer writes to</strong>. Every producer here uses the <code>Path(__file__).parent / "&#x3C;stem>.witness.json"</code> idiom and lives in a <em>different</em> directory — almost all in <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a>, with <code>substrate/</code> and <code>alpha/</code> accounting for two more. The orphans are pre-refactor copies left at the <code>computations/</code> root when the producer moved into a cluster subdir (the 2026-06-02 subdirectory refactor that <code>_path_bridge</code> exists to serve).</p>
+<p>Consequence: <strong>no amount of producer work drains them.</strong> Fixing the producer regenerates the sibling; the baseline keeps counting the ghost.</p>
+<p>Measured with <code>witness_raw_float64_audit.count_raw_floats</code> on both copies of every duplicated stem, plus a source scan of every <code>computations/**/*.py</code> for the stem in a write context.</p>
+<table>
+<thead>
+<tr>
+<th>orphan (in the baseline)</th>
+<th align="right">its fields</th>
+<th>live path</th>
+<th align="right">live fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/pentagon-rt-torus-knot-higgs-probe.witness.json"><code>computations/pentagon-rt-torus-knot-higgs-probe.witness.json</code></a></td>
+<td align="right">346</td>
+<td><code>probes/</code></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/pentagon-to-borromean-h4-probe.witness.json"><code>computations/pentagon-to-borromean-h4-probe.witness.json</code></a></td>
+<td align="right">216</td>
+<td><code>probes/</code></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/ew-couplings-substrate-derivation-probe.witness.json"><code>computations/ew-couplings-substrate-derivation-probe.witness.json</code></a></td>
+<td align="right">178</td>
+<td><code>probes/</code></td>
+<td align="right">176</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/rt-route-w-specific-correction-probe.witness.json"><code>computations/rt-route-w-specific-correction-probe.witness.json</code></a></td>
+<td align="right">117</td>
+<td><code>probes/</code></td>
+<td align="right">117</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/geom-leading-alt-q-locality-probe.witness.json"><code>computations/geom-leading-alt-q-locality-probe.witness.json</code></a></td>
+<td align="right">115</td>
+<td><code>probes/</code></td>
+<td align="right">115</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/rt-w-sqrt-quantum-two-probe.witness.json"><code>computations/rt-w-sqrt-quantum-two-probe.witness.json</code></a></td>
+<td align="right">105</td>
+<td><code>probes/</code></td>
+<td align="right">105</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/pentagon-multipair-borromean-h4-probe.witness.json"><code>computations/pentagon-multipair-borromean-h4-probe.witness.json</code></a></td>
+<td align="right">93</td>
+<td><code>probes/</code></td>
+<td align="right">93</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/six-fifths-deviation-h4-correction-probe.witness.json"><code>computations/six-fifths-deviation-h4-correction-probe.witness.json</code></a></td>
+<td align="right">45</td>
+<td><code>probes/</code></td>
+<td align="right">45</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/vol-density-borromean-h4-probe.witness.json"><code>computations/vol-density-borromean-h4-probe.witness.json</code></a></td>
+<td align="right">44</td>
+<td><code>probes/</code></td>
+<td align="right">44</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/per-knot-density-borromean-h4-probe.witness.json"><code>computations/per-knot-density-borromean-h4-probe.witness.json</code></a></td>
+<td align="right">44</td>
+<td><code>probes/</code></td>
+<td align="right">44</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/higgs-h6-correction-probe.witness.json"><code>computations/higgs-h6-correction-probe.witness.json</code></a></td>
+<td align="right">42</td>
+<td><code>probes/</code></td>
+<td align="right">42</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke-core-symbolic-migration.witness.json"><code>computations/hecke-core-symbolic-migration.witness.json</code></a></td>
+<td align="right">31</td>
+<td><code>substrate/</code></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/three-term-wedderburn.witness.json"><code>computations/three-term-wedderburn.witness.json</code></a></td>
+<td align="right">29</td>
+<td><code>alpha/</code></td>
+<td align="right">29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qm-channel-contribution-probe.witness.json"><code>computations/qm-channel-contribution-probe.witness.json</code></a></td>
+<td align="right">26</td>
+<td><code>probes/</code></td>
+<td align="right">26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/rt-binomial-trace-evaluation-probe.witness.json"><code>computations/rt-binomial-trace-evaluation-probe.witness.json</code></a></td>
+<td align="right">25</td>
+<td><code>probes/</code></td>
+<td align="right">25</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/vol-density-borromean-q-locality-probe.witness.json"><code>computations/vol-density-borromean-q-locality-probe.witness.json</code></a></td>
+<td align="right">22</td>
+<td><code>probes/</code></td>
+<td align="right">22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/per-knot-density-borromean-q-locality-probe.witness.json"><code>computations/per-knot-density-borromean-q-locality-probe.witness.json</code></a></td>
+<td align="right">22</td>
+<td><code>probes/</code></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>computations/qbeta/qbeta-phib-2loop-bdictionary.witness.json</code></td>
+<td align="right">18</td>
+<td><code>probes/</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/he4-sdp-compositional-probe.witness.json"><code>computations/he4-sdp-compositional-probe.witness.json</code></a></td>
+<td align="right">17</td>
+<td><code>_deprecated/</code></td>
+<td align="right">14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/t6-tau-h5-embedding-probe.witness.json"><code>computations/t6-tau-h5-embedding-probe.witness.json</code></a></td>
+<td align="right">10</td>
+<td><code>probes/</code></td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/computations/h4-h2-cross-algebra-bridge-probe.witness.json"><code>computations/h4-h2-cross-algebra-bridge-probe.witness.json</code></a></td>
+<td align="right">5</td>
+<td><code>probes/</code></td>
+<td align="right">5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>633 of those 1,550 fields are ALREADY FIXED at the live path</strong> (the five rows with a live count of 0 or 1). Those producers were drained; the orphan was simply never removed, so the backlog still charges the corpus for work that is done.</p>
+<h2>This is a DIFFERENT defect from what <a href="../qou-kcii/"><code>qou-kcii</code></a> records</h2>
+<p><a href="../qou-kcii/"><code>qou-kcii</code></a> says duplicated stems are <strong>double-counted</strong> — both paths in the baseline, and re-running drains one. That is real and covers <strong>18 stems / 2,374 fields</strong>. It is not this. Here the baseline lists <strong>only the orphan</strong>, so the count is not merely doubled — it is attached to a file that cannot be regenerated at all. Any "N fields remaining" figure quoted off this baseline is inflated by both effects.</p>
+<h2>The part that is not just bookkeeping: the paper cites two orphans by path</h2>
+<ul>
+<li><strong><code>pentagon-to-borromean-h4-probe.witness.json</code></strong> — cited by path in two Lean files, <code>QOU/BraidKnot/QRogersPentagonArchimedean.lean:154,158</code> (as a <code>-- Ref: [manuscript]</code>) and <code>QOU/BraidsAndKnots/PachnerPentagonBorromean.lean:18</code>.</li>
+<li><strong><code>hecke-core-symbolic-migration.witness.json</code></strong> — cited by path in the <strong>mass-binding-algorithms appendix</strong>, <code>mba-step02-gs-reduction.ts:13</code> (<code>witness:</code> field) and <code>mba-step02-gs-reduction.md:74</code> (link), and in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation.ts#L54"><code>predicted-spectra/e-hartree-categorical-derivation.ts:54</code></a>.</li>
+</ul>
+<p>Both cited orphans are the <strong>dirty</strong> copy while the live sibling is at <strong>0</strong>. A reader following the appendix's own <code>witness:</code> field lands on a float64 record when a clean one exists one directory over. That is a paper-visible defect, not a housekeeping item.</p>
+<h2>Options (my recommendation is 2, marked as judgement)</h2>
+<ol>
+<li><strong>Do nothing.</strong> The backlog keeps overstating by 1,550 fields, the paper keeps citing stale copies. Zero risk, zero cost. This is the default if nobody acts.</li>
+<li><strong>Repoint the citations, then delete the orphans.</strong> Update the three <code>.ts</code>/<code>.md</code>/<code>.lean</code> citation sites to the live path, <code>git rm</code> the 21 orphans, drop them from the baseline. Cost: ~5 files touched plus 21 deletions; risk: a consumer I did not find reads one by path (I searched <code>.py</code>/<code>.ts</code>/<code>.md</code>/<code>.lean</code>/<code>.json</code> — the remaining path-hits are all <em>audit witnesses</em>, which regenerate). Reversible via git. Commits to the live path being canonical.</li>
+<li><strong>Keep both, mark the orphans in the baseline as undrainable.</strong> Cheapest honest fix to the <em>count</em> only; leaves the paper citing stale records and leaves two copies of every stem to go on diverging.</li>
+</ol>
+<p>I would take 2 — the orphans are superseded copies of a file that exists, and the citation half is a real defect regardless of what is decided about the count. But deleting committed witnesses that the paper cites is the owner's call, not mine, so nothing has been deleted.</p>
+<p>Found while screening drain targets: <code>pentagon-rt-torus-knot-higgs-probe</code> (346) looked like the largest solver-free target left and is in fact undrainable.</p>
+<hr>
+<h2>Re-measured 2026-09-13 against <code>main</code> (456 commits later): UNCHANGED, and it corrects <a href="../qou-r47m/"><code>qou-r47m</code></a>'s total</h2>
+<p>Same method, same script, <code>main</code> advanced by 456 commits: <strong>21 witnesses, 1,550 fields</strong>, identical. Nothing in the interval touched them, which is what you would expect of files no producer writes.</p>
+<p><strong>One figure of mine to correct.</strong> The body above says <em>"633 of those 1,550 fields are ALREADY FIXED at the live path"</em>. That counted rows whose live sibling was at <strong>0 or 1</strong>. Counting strictly <code>live == 0</code> — which is what "already fixed" should mean — it is <strong>615 fields in 4 witnesses</strong>: <code>pentagon-rt-torus-knot-higgs-probe</code> 346, <code>pentagon-to-borromean-h4-probe</code> 216, <code>hecke-core-symbolic-migration</code> 31, <code>per-knot-density-borromean-q-locality-probe</code> 22. The fifth row, <code>qbeta-phib-2loop-bdictionary</code> (orphan 18, live 1), is nearly-but-not-fully drained upstream. Quote <strong>615</strong>; the difference is one row, not a change in the finding.</p>
+<h2>Bearing on <a href="../qou-r47m/"><code>qou-r47m</code></a> (completed 2026-09-06)</h2>
+<p>That bean measures the backlog at <strong>33,702 fields</strong> and buckets it by producer shape — B "imports mpmath, does not bind <code>fmt</code>" 14,867 / 44.1 %, A "no mpmath at all" 8,600 / 25.5 %, unresolved-producer 8,181 / 24.3 %, C 2,054 / 6.1 %. Its conclusion — no central fix exists — is unaffected by anything here.</p>
+<p>But <strong>1,550 of that 33,702 is attached to files no producer writes</strong>, so it is not drainable by any per-producer work the bucket map describes, and <strong>615 of it is already done</strong> at a sibling path the baseline does not track. That is <strong>4.6 % of the backlog that cannot go down</strong>, and it will sit in the denominator of every future "N fields remaining" figure until the orphans are resolved one way or the other.</p>
+<p>Note also where these land in the bucket map: an orphan's <em>producer</em> is a real producer that imports mpmath, so these fields are counted in bucket B — the bucket the bean calls "the more tractable half … routing it through <code>fmt</code> is mechanical". For these, routing the producer through <code>fmt</code> is not merely mechanical, it is <strong>inert</strong>: it regenerates the sibling and never touches the counted file. That is a concrete instance of the bean's own caveat that B is "a CANDIDATE class, not a guaranteed-cheap one", reached from a different direction.</p>
+<p>Disposition is still the owner's call; the three options and their costs are unchanged above. Nothing has been deleted.</p>
+<hr>
+<p><strong>Drain 7 — <code>q_pochhammer_seed</code> (239 -> 0), and it is the one that changed an
+answer rather than digits.</strong> 2026-09-13, <a href="https://github.com/litlfred/qou/pull/7268">PR #7268</a>.</p>
+<p>Not a record-boundary cast: float64 all the way down through numpy and Python
+<code>complex</code>, with the verdict read back off it. The defect that mattered was not
+the casting at all — <strong><code>discriminant_derivative</code> was a central finite
+difference with <code>h = 1e-7</code></strong>, so Newton divided by a derivative good to ~8
+digits and every iterate inherited it:</p>
+<pre><code>residual_trace[1]   73.80983470605896       ->  73.8098363816047...   2.27e-08
+residual_trace[8]    1.5295667703648856e-06 ->   1.5295935116521e-06  1.75e-05
+final_residual       2.997783086261874e-13  ->   2.1204641552487e-13  29.3 %
+</code></pre>
+<p>119 fields moved. Delta is an explicit polynomial whose coefficients are EXACT
+INTEGERS (<code>[-16,-24,-35,-50,-35,-24,-16]</code>), so the derivative is analytic and
+the polynomial carries no error at all.</p>
+<p><strong>It overturned the k=3 reading.</strong> Recorded <code>converged_at: null</code> is a
+<code>max_iter = 16</code> artefact: under exact arithmetic k=3 reaches 1e-40 at iteration
+<strong>23</strong> (<code>|Delta_*| = 4.84e-42</code>) against 11/13/12 for its siblings. A float64 run
+could not have decided that at ANY step count — at ~1e-8 iterate error the
+iteration stalls near 1e-13 and never reaches 1e-40. <strong>This is the sharpest
+instance yet of the AGENTS.md rule that a float64 input does not merely blur a
+result, it makes a question unanswerable.</strong></p>
+<p><strong>New TRAP for this bean: a finite difference is a float64 defect that no cast
+audit can see.</strong> There is no <code>float(...)</code> at the derivative, no <code>mpf(&#x3C;float>)</code>,
+nothing for the raw-float64 ratchet or the mixed-arithmetic gate to key on — the
+producer looks clean at exactly the sites those detectors inspect, and is wrong
+by 1e-8 where it counts. <strong>Grep <code>computations/</code> for finite-difference
+derivatives</strong> (<code>(f(x+h) - f(x-h))</code>, <code>h = 1e-</code>, <code>/(2*h)</code>) as a class, separately
+from the cast audits. Not yet done.</p>
+<p>Second trap, mine: I added a <code>converged_at_tight</code> field inside a loop that
+<code>break</code>s at the loose tolerance, so it could never fire. A
+structurally-always-null field is the conjecture-carrier vacuity defect one
+layer down. Moved to a separate pass.</p>
+<h3>The finite-difference class: MEASURED, and it is a ONE-MEMBER class</h3>
+<p>Written an hour after the paragraph above told a future agent to grep for this
+'as a class, not yet done'. It is now done, and the honest result is a negative —
+recorded so nobody spends a pass on it.</p>
+<p><strong>Surface searched:</strong> <code>grep -rn --include=*.py</code> over <code>computations/</code> and
+<code>tools/</code> (excluding <code>_deprecated</code>) for <code>(f(x+h) - f(x-h))</code>, <code>/(2*h)</code>,
+<code>h = 1e-</code>. <strong>~25 hits. On inspection, ZERO are the <code>q_pochhammer_seed</code>
+defect</strong>, and they fail to be it in four distinct ways:</p>
+<ol>
+<li><strong><code>h</code> is the HECKE PARAMETER, not a step.</strong> <code>(4 - h*h)/(2*h)</code> in
+<code>qbeta_kc19_kappatilde_barodd_source_test</code> and
+<code>qbeta_bar_odd_qq_coefficient_leg_probe</code>'s <code>(X - bar(X))/(2*h)</code> are algebra.
+~8 hits. The grep pattern cannot distinguish a difference quotient from a
+formula containing <code>2h</code>, and in THIS corpus <code>h = q - 1/q</code> is everywhere.</li>
+<li><strong>mpmath at 50-70 dps with h &#x3C;= 1e-12</strong> — legitimate: at 70 dps, <code>h = 1e-20</code>
+leaves ~30 correct digits. Most of the remainder.</li>
+<li><strong>The site documents its own ceiling.</strong>
+<code>qbeta_5two_route8_envelope_deformation_cyclotomic_probe</code>: <em>"central
+differences at h=1e-12, so ~1e-20 agreement is the ceiling"</em>.
+<code>qbeta_c3_phib_mq_logderivative_constraint</code>: <em>"step h = 1e-20 at 70 dps"</em>.
+<code>hyperbolic_surface_law_probe</code> records that its FIRST version divided 50-dps
+rounding by 2h and was fixed. <code>alpha_em_4pi_q0_sensitivity</code> sweeps h and
+picks the most stable.</li>
+<li><strong>The derivative feeds an ERROR BAR or a printed order of magnitude</strong>, where
+8 digits is ample. <code>mass-from-q-symbolic</code> sets <code>_h = Q_ERR * 100</code> and uses
+<code>|dP/dq| * Q_ERR</code> as a propagated uncertainty — the textbook-correct use.
+<code>he4_gate_vs_magic_a_identity_probe</code> (h = 1e-5) prints the slope to two
+decimals to argue a crossing is vacuous; its conclusion is qualitative.</li>
+</ol>
+<p><strong>What made <code>q_pochhammer_seed</code> different was not the finite difference.</strong> It
+was the finite difference <strong>in float64</strong> feeding a <strong>Newton denominator</strong> whose
+<strong>iteration trace is the recorded result</strong>. Three conditions, and the class is
+defined by their conjunction, not by any one of them. A detector keyed on the
+difference quotient alone would have reported 25 and been wrong 25 times.</p>
+<p><strong>So the trap in the paragraph above is over-scoped and this is its correction.</strong>
+The reusable part survives: <em>a finite difference is invisible to every cast
+audit</em> — no <code>float(...)</code>, no <code>mpf(&#x3C;float>)</code>, nothing at the sites those
+detectors inspect. That remains true. What is not true is that the corpus is
+full of them.</p>
+<p><strong>Not claimed:</strong> that no such site exists outside the grepped pattern. A
+difference quotient written with two named variables (<code>(fp - fm) / dd</code>), or via
+<code>mp.diff</code> with a bad step, or over a step held in a config dict, would not
+match. <code>mp.diff</code> in particular chooses its own step and was not audited here —
+<code>hyperbolic_surface_law_probe</code> uses it deliberately and says so. The claim is:
+<strong>the pattern a reader would grep for returns one real defect, already fixed.</strong></p>
+<h3>RE-DERIVED INDEPENDENTLY, and this bean's 615 is confirmed (2026-09-13)</h3>
+<p>Walked into this from the other direction — <code>pentagon-to-borromean-h4-probe</code> came
+up as drain target 8 off the baseline's size ranking, and turned out to be <strong>this
+bean's subject, not a drain</strong>. Measured, with the method calibrated against the
+audit's own definition first:</p>
+<pre><code>computations/pentagon-to-borromean-h4-probe.witness.json         216 floats, 2026-07-18
+computations/probes/pentagon-to-borromean-h4-probe.witness.json    0 floats, 2026-09-06
+</code></pre>
+<p>The producer lives at <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes"><code>computations/probes/</code></a>, so <strong>it writes the clean one</strong>. Its
+14 <code>float(</code> sites are display-only — the live witness has zero raw floats. So the
+producer needs no drain at all; the 216 are July debris at a path nothing writes,
+and <strong>no amount of re-running can drain them.</strong></p>
+<p><strong>Full orphan set, 4 entries / 615 fields — exactly this bean's figure, reached
+by a different route:</strong></p>
+<table>
+<thead>
+<tr>
+<th align="right">baseline fields</th>
+<th>stale path</th>
+<th>clean twin the producer writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">346</td>
+<td><code>computations/pentagon-rt-torus-knot-higgs-probe</code></td>
+<td><code>computations/probes/...</code> (2026-09-07)</td>
+</tr>
+<tr>
+<td align="right">216</td>
+<td><code>computations/pentagon-to-borromean-h4-probe</code></td>
+<td><code>computations/probes/...</code> (2026-09-06)</td>
+</tr>
+<tr>
+<td align="right">31</td>
+<td><code>computations/hecke-core-symbolic-migration</code></td>
+<td><code>computations/substrate/...</code> (2026-08-30)</td>
+</tr>
+<tr>
+<td align="right">22</td>
+<td><code>computations/per-knot-density-borromean-q-locality-probe</code></td>
+<td><code>computations/probes/...</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>CALIBRATE THE COUNT OR YOU WILL REPORT THE WRONG NUMBER — I nearly did.</strong> A
+naive <code>isinstance(o, float)</code> walk gives 168 for
+<code>pentagon-multipair-borromean-h4-probe</code> against a baseline entry of 93, which
+reads as a stale baseline. It is not: the audit <strong>excludes integral-valued
+floats</strong> (its own output says so — <em>"NOT a precision finding — exact in
+binary64"</em>). Excluding them, my count matches the baseline <strong>exactly</strong> on every
+still-dirty entry checked: 93/93, 117/117, 216/216. And <code>q-pochhammer-seed</code>
+reads baseline 239, on-disk <strong>0</strong> — confirming today's drain from a second
+direction.</p>
+<p>So: the baseline is <strong>not</strong> stale relative to disk. The discrepancy was my
+measure, and the calibration is the reusable part.</p>
+<p><strong>What this means for the drain queue.</strong> 615 of the 30,985 baseline fields cannot
+be drained by any producer run. They can only be drained by deleting the orphan —
+which is exactly the owner decision this bean is waiting on, and is why a drain
+session keeps rediscovering them by size ranking. Until it is made, <strong>skip these
+four when picking a target</strong>; the size ranking will keep offering them.</p>
+<p>In-progress in Round 101 PR <a href="https://github.com/litlfred/qou/issues/8450">litlfred/qou#8450</a>.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

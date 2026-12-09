@@ -1,0 +1,1787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlib gaps this lane needs: Clausen/Lobachevsky, Λ″ = −cot, constrained concavity (mlgp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "mlgp",
+  "dcterms:title": "Mathlib gaps this lane needs: Clausen/Lobachevsky, Λ″ = −cot, constrained concavity",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-09T19:45:00Z",
+  "dcterms:modified": "2026-11-28T22:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c8p8/",
+    "dcterms:identifier": "qou-c8p8",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/mlgp--mathlib-gaps-this-lane-needs-clausen-lobachevsky-a.md"
+  },
+  "dcterms:description": "Inventory of what Mathlib does **not** have that the volume lane needs, with what\nQOU already has in its place. Checked against the vendored Mathlib 2026-08-09.\n\n## Gap 1 — Mathlib has no Clausen and no Lobachevsky function at all\n\n`find Mathlib -iname '*Clausen*' -o -iname '*Lobachevsky*'` → **nothing**. QOU\ncarries its own: `QOU/Knot/Clausen.lean` (`clausen`, `hasDerivAt_clausen`,\nduplication, minimum) and `QOU/Archimedean/BlochWignerLobachevsky.lean` (`Cl_2`,\n`Lob`, `tetAngle₁/₂/₃`, `tetAngles_sum_eq_pi`, `BlochWigner_lob`, and\n`Vol(S(z)) = Λ(α)+Λ(β)+Λ(γ) = D(z)` as a theorem).\n\n⚠ Correct the stale note while here: `QOU/Knot/M004AngleStructure.lean` says\n\"Mathlib has no ideal-tetrahedron volume theory\". True of **Mathlib**, false of\n**QOU** — the corpus has one. The genuinely missing piece is narrower (Gap 2).\n\n**This is upstreamable.** `Cl₂` with its FTC derivative, duplication formula and\n`Λ` normalisation is a clean, self-contained Mathlib contribution.\n\n## Gap 2 — `Λ″ = −cot` — ✅ **CLOSED 2026-08-09**\n\n`hasDerivAt_clausen : Cl₂′(θ) = −log(2 sin(θ/2))` on `(0, 2π)` exists, sorry-free,\nby `integral_hasDerivAt_right`. Since `Λ(t) = Cl₂(2t)/2`, that gives\n`Λ′(t) = −log(2 sin t)` by the chain rule, and then\n`Λ″(t) = −cos t / sin t = −cot t` by one more differentiation — Mathlib has\n`Real.hasDerivAt_log` and `Real.hasDerivAt_sin`, so this is short.\n\nWhy it matters: bean `rvnc` proved the *algebraic* half of Rivin concavity\n(`cot_quadratic_pos`, sorry-free — the Hessian quadratic form is positive on the\ntangent space). Without `Λ″ = −cot` that is a fact about a quadratic form\n*asserted* to be the Hessian rather than *proved* to be. This closes it.\n\nDelivered in `QOU/Knot/RivinConcavity.lean`: `hasDerivAt_Lob`\n(`Λ′ = −log(2 sin)`), `hasDerivAt_deriv_Lob` (`Λ″ = −cot`), `deriv_deriv_Lob`.\nAll on `(0, π)`, sorry-free, standard axioms, build exit 0 / 3157 jobs with the\n`.olean` deleted first. It was short, as predicted. **Next: Gap 3.**\n\n## Gap 3 — strict concavity on an affine subspace\n\nMathlib has `StrictConcaveOn` and second-derivative tests on intervals, but the\nstatement needed is concavity of `Σ Λ(θᵢ)` **restricted to the affine slice** cut\nout by the gluing equations. Check what `Mathlib.Analysis.Convex.*` offers for\n\"negative-definite Hessian on the tangent space of an affine constraint ⟹ strictly\nconcave on that slice\" before writing anything; this may be assemblable rather\nthan new.\n\nNote the boundary behaviour found in `rvnc`: strict positivity of the Hessian form\nis **pointwise on the open simplex and not uniform** — the normalised minimum over\n300k samples degenerates as `α → π`. Any Mathlib-shaped lemma wanting a uniform\nmodulus will not apply.\n\n## Gap 4 — `SurrealField ℝ*` / nonstandard transfer (see bean `hypr`)\n\nNot missing from Mathlib so much as un-wired: `Hyperreal` exists with `IsSt`, `st`,\n`Infinitesimal`, and `ℝ*` already instances `Field`/`LinearOrder`/\n`IsStrictOrderedRing`. What Mathlib lacks is the *working* NSA toolkit — there is\nno \"for all infinite hypernaturals\" transfer, and `IsSt (ofSeq f) r` only gives\nconvergence along `hyperfilter ℕ ≤ atTop`, strictly weaker than `atTop`, converse\nfalse. So this cannot replace an ε–δ whose goal is `Tendsto … atTop`. Scope\naccordingly; see `hypr`.\n\n## Gap 5 — oscillatory asymptotics (only if bean `thmb` route C is taken)\n\nFormalising Ohtsuki §3–§5 needs saddle-point/stationary-phase with error control\nand Poisson summation. Mathlib has neither in usable form. This is the expensive\none and should not be started before Gaps 1–3.\n\n## Ordering\n\n~~Gap 2~~ (done) → **Gap 3** (now the critical path) → Gap 1 (upstream) → Gap 4 →\nGap 5.\n\n---\n**2026-08-09 — new Gap 6, and it is PARTLY CLOSED: no volume functor.**\n\nWorking `Vol(5₂)` surfaced something sharper than \"unproved\":\n**`Vol(5₂) = 3·D(y₁)` was not a statable Lean proposition at all.** The only\nobjects named \"volume\" in Lean were decimal literals\n(`MassDerivation.vol_figure_eight := 2.029883212819307250042408`) and the\nplaceholder `HyperbolicVolume : Knot → ℝ := fun k => 0 * (k : ℝ)`\n(`AppendixSurreals/Conjectures.lean`) — which **returns zero**. You cannot prove\nan equation against those, only write a false or vacuous one. That is a\n*definitional* gap, not a proof gap, and it is a different kind of work.\n\nPrecedent confirming this is the real trap: `FigureEightVolumeLiterature.lean`\nrecords that the 4₁ volume conjecture was unstateable while `VOL_4_1` was \"a\ntruncated rational decimal ≈ 1e-30 away from `2·Cl₂(π/3)`, **making the statement\nliterally false**\" (`qou-yf47`).\n\n**Partly closed 2026-08-09**: `QOU/MathlibExt/IdealTriangulation.lean`,\nsorry-free, standard axioms, build exit 0 / 3252 jobs:\n\n* `IdealTetrahedron` — a shape with `0 < Im z` (degenerate/flat shapes excluded);\n  `angle₁/₂/₃`, `angle_sum` (`= π`), the three angle ranges, `law_of_sines`;\n* `IdealTetrahedron.volume := BlochWigner_lob shape`, with **both** forms proved\n  equal — `volume_eq_lob_sum` (angles) and `volume_eq_dilog` (Neumann–Zagier\n  eq. (38)/(39)), the latter being a direct consequence of `KummerRadial.kummer`\n  and *unwritable before it*;\n* `IdealTriangulation n`, `volume := ∑ volumes`, `volume_eq_dilog`, `const`.\n\nConsequence: `fiveTwoTriangulation_volume : fiveTwoTriangulation.volume = VOL_5_2`\nis now a **theorem about a defined object**, where before it was a sentence with\nno subject.\n\n**⚠ STILL OPEN, and this is the honest residue.** The step from an\n`IdealTriangulation` to a **topological 3-manifold** — Thurston hyperbolisation\nplus Mostow rigidity (volume is a topological invariant, independent of the\ntriangulation). That needs hyperbolic 3-manifolds; neither Mathlib nor QOU has\nthem, and this file deliberately does not pretend otherwise. `Vol(S³ ∖ 5₂) = …`\nremains a sentence with no subject.\n\nNote also what is **not** modelled: the combinatorial data (face pairings, edge\nclasses) and the gluing equations they impose. `IdealTriangulation` carries only\nthe shapes, so it cannot currently express \"this triangulation is *of* that\nmanifold\". Adding the gluing equations is the natural next increment, and is\nwhere `qou-m015` (the 5₂ angle-structure polytope) would attach.\n\n**Gap 6, second increment — the GLUING EQUATIONS (2026-08-09).**\n\n`IdealTriangulation.lean` now also carries the combinatorial layer, sorry-free,\nbuild exit 0 / 3252 jobs:\n\n* `IdealTetrahedron.param : Fin 3 → ℂ` — the three edge parameters\n  `z`, `z′ = 1/(1−z)`, `z″ = 1 − 1/z`;\n* `param_prod` — **`z·z′·z″ = −1`**, \"pure algebra, and the source of the `π`\"\n  (reusing the corpus's `tet_shape_prod`);\n* `param_im_pos` — all three lie in the upper half plane, so the two Möbius maps\n  preserve it; `arg_param` — their arguments *are* the three dihedral angles;\n* `GluingData n e` — exponent data `exp k i j`: how many times edge-pair `j` of\n  tetrahedron `i` meets edge class `k`;\n* `SatisfiesEdgeEquations` — `∏ param^exp = 1`, the full gluing equation;\n* `SatisfiesAngleEquations` — the dihedral angles around each edge sum to `2π`.\n\n**The two conditions are deliberately kept apart, because they are NOT\nequivalent.** The product form constrains modulus *and* argument; the angle form\nis the argument half only — and the angle form is exactly the *angle-structure*\ncondition of Casson–Rivin, i.e. what the corpus's m004/L6a4 polytopes encode.\nThat is the seam where `qou-m015` and `qou-rvnc` attach to this layer.\n\n**⚠ What is STILL not modelled, unchanged:** neither condition, alone or\ntogether, certifies that a triangulation **is** a triangulation of a given\nmanifold. That is topology — Thurston hyperbolisation, Mostow rigidity — and\nneeds hyperbolic 3-manifolds, which neither Mathlib nor QOU has. No claim here\nis about `S³ ∖ 5₂`, and the 5₂ triangulation defined in\n`FiveTwoVolumeConstant.lean` is **not** asserted to satisfy any gluing data —\nthat would need the actual SnapPy combinatorics (`qou-m015`).\n\n---\n\n## Gap 4 (added 2026-08-30) — Mathlib has NO method of steepest descent, and that is what blocks upgrading the literature-cited VC instances\n\nOwner asked: upgrade the literature-cited volume-conjecture instances (5₂, 6₁,\n6₂, 6₃ — see bean `qou-ckbv`) from *asserted* to *Lean-derived*. Surveyed\nagainst the vendored Mathlib on this date, that is blocked on a missing\n**analysis** theory, not on knot theory and not on effort.\n\n### Why the corpus's own proof route cannot reach them\n\nThe in-repo discharges (4₁, Borromean, 2-belt Whitehead chain) all use the\npositive-sum squeeze: Riemann sums of `log(2 sin)` against the Clausen\nprimitive, saddle, two envelopes. Its precondition is a **single positive sum**\nat the Kashaev point. The corpus's own transfer scan\n(`2026-07-27-squeeze-architecture-transfer-scan.md`) tabulates:\n\n    | 5₂, 8₁₁, generic knots | no | oscillatory sums (structural) | — |\n\nNo positivity ⇒ no squeeze. That is precisely why Ohtsuki needed the saddle\npoint method for 5₂ and the 6-crossing family.\n\n### The gap\n\nOhtsuki's route is: integral presentation of `(q)_n` → Poisson summation →\n**saddle point method** → and the load-bearing part, an explicit homotopy of the\nreal-3-dimensional integration domain in ℂ³ keeping its boundary inside the\nregion controlled by the potential.\n\nMeasured against Mathlib (`grep -rli` over `Mathlib/`, this date):\n\n| ingredient | Mathlib files |\n|---|---|\n| Poisson summation | **2** — `Analysis/Fourier/PoissonSummation.lean` ✅ |\n| stationary phase | **0** |\n| steepest descent | **0** |\n| Laplace method | **0** |\n| saddle-point analysis | **0** — the 18 `saddle` hits are Haar-measure and `ToAdditive` word-list files, none complex-analytic |\n| Lobachevsky | **0** (Gap 1) |\n| polylogarithm | **0** |\n| quantum dilogarithm / q-Pochhammer | **0** |\n\nCorrection to a plausible reading of Gap 1: Mathlib's three `Clausen` hits are\n`Probability/Distributions/Exponential.lean` and two `Condensed/` files — that is\n**Dustin Clausen**, the mathematician, not the Clausen function. Mathlib has\nnone, exactly as Gap 1 says.\n\nSo the first milestone of \"formalize Ohtsuki\" is *build the method of steepest\ndescent in Mathlib* — in several variables, with hypothesis verification — a\nmajor library contribution with no knot theory in it. This is not a session or\na sprint; it is a programme whose payoff is years out, and it should not be\nscoped as a QOU task.\n\n### What IS reachable — shrink the axiom instead of eliminating it\n\nThe §3b-cond pattern the corpus already uses for `VolumeBridge` applies exactly\nhere: axiomatise **only the open analytic input** and *derive* the conclusion.\nRather than assuming \"VC holds for 5₂\" (a conjecture), assume Ohtsuki's\n**specific quantitative asymptotic estimate** (a named, cited, published lemma)\nand derive VC-for-5₂ from it in Lean. That is formalizable with what exists,\nand it moves the assumed surface from a conjecture to a theorem-someone-proved.\n\nIt does not make 5₂ tier-1. It makes the tier-2 assumption *minimal and\nprecise* instead of blanket — which is the same improvement `VolumeBridge` was\nbuilt to make, applied one level down.\n\nSources for extracting that estimate are already in `library/`: `ki52`,\n`104171-qt-83` (Ohtsuki, 5₂) and `ki6c` (Ohtsuki–Yokota, 6-crossing).\n\n### Upstreamable, and worth flagging as such\n\nGap 1 already notes `Cl₂` is a clean Mathlib contribution. Add: **`Li₂` /\npolylogarithm and the Lobachevsky function are equally self-contained**, and\nQOU has working versions of both. Steepest descent is a much larger piece and a\ndifferent kind of contribution.\n\n### Gap 4 follow-through (2026-08-30) — the shrink is done, and it does NOT need steepest descent\n\nOwner: \"Shrink the axiom and see if we can prove it.\" Done, in\n`QOU/Archimedean/FiveTwoOhtsukiBridge.lean`. The headline: **the volume half\nseparates from the analytic half, and only the analytic half needs the missing\nMathlib.**\n\nOhtsuki's Theorem 1.1 (extracted verbatim from `library/ki52`, §1) is\n\n    ⟨5₂⟩_N = e^{Nζ}·N^{3/2}·ω·(1 + Σᵢ κᵢ(2πi/N)ⁱ + O(N^{-d-1}))\n\nwith `y₀` the positive-imaginary root of `(y−1)³ = y`, `x₀ = 1 − 1/y₀`, and\n\n    ζ = (1/2πi)·( Li₂(x₀y₀) + Li₂(1/x₀y₀) + Li₂(y₀) − Li₂(1/y₀) − Li₂(1/x₀) − π²/6 )\n\nSplitting on that gives four parts, of which **one** is the hard analysis:\n\n| part | content | status |\n|---|---|---|\n| (A) | the asymptotic form above | axiom — the 67-page part, not attempted |\n| (B) | `2π·Re ζ = 3·D(y₀)` | **pure dilogarithm identity — provable** |\n| (C) | (A) ⟹ growth rate `= 2π·Re ζ` | elementary analysis |\n| (D) | `Vol(5₂) = 3·D(y₊)` | **already** axiomatised as `FiveTwoTriangulation` |\n\n**(B) is the finding.** It looks like it needs hyperbolic geometry and does\nnot: `π²/6` is real, so it drops from the imaginary part, and what remains is\nan identity among dilogarithms at the root of a cubic — reachable from the\nBloch–Wigner functional equations already in\n`QOU/Archimedean/BlochWignerLobachevsky.lean`. Neither (B) nor (C) touches the\nmethod of steepest descent. That is needed only to prove (A), which we are not\nattempting, so **Gap 4 does not block the rigor gain** — it blocks only the\nelimination of the last axiom.\n\n### The corpus was already further along than the survey suggested\n\n`BlochWignerLobachevsky.lean` already carries `fiveTwoSaddleCubic`,\n`fiveTwoShapeCubic`, a proved `landen_root`, and a `FiveTwoTriangulation`\nclass with **no instance** stating exactly `Vol(5₂) = 3·D(y₊)`. So part (D) was\ndone before this session; what was missing was the bridge from the *Kashaev\nasymptotic* to that geometry.\n\n**Two cubics, reconciled — not a discrepancy.** Ohtsuki's is `y³−3y²+2y−1`;\nthe corpus's `fiveTwoSaddleCubic` is `y³−2y²+3y−1`. Measured: the corpus root\n`y₊ = conj(1/y₀)` **exactly**, and since `D(1/z) = −D(z)` and `D(z̄) = −D(z)`\nthe two sign flips cancel, giving `D(y₀) = D(y₊)` to 40 digits. The algebraic\nhalf of that reconciliation is proved in the new file\n(`inv_root_of_ohtsuki_cubic`, a `field_simp`/`linear_combination` one-liner).\n\n### Numerically verified before writing anything\n\n* `y₀` and `ζ` reproduce Ohtsuki's printed constants\n  (`0.3376410213…+0.5622795120…i`, `0.4501096100…+0.4813049796…i`);\n* `2π·Re ζ = Vol(5₂)` to **4.6e-41**;\n* `3·D(y₀) = Vol(5₂)` to **5.3e-50**;\n* `Im S = 3·D(y₀)` to machine zero;\n* `D(x₀) = D(y₀)` and `D(x₀y₀) = D(y₀)/2` exactly — both should fall out of the\n  five-term relation rather than be assumed, and step 4 of the proof strategy\n  in the file says so.\n\n### Honest state of the new file\n\nThree `sorry`s, each with a written strategy, and **not type-checked** — same\ncontainer limitation as `qou-9ilw` (no Mathlib oleans; toolchain ships no\n`libLean.a` so `lake exe cache get` cannot be built). The `Li₂` is taken as a\n*parameter with hypotheses* rather than constructed, so the statement does not\ndepend on which polylogarithm the corpus or Mathlib eventually supplies —\nMathlib has none (Gap 1 extension).\n\n- [ ] Prove (B). This is the real target and it is a dilogarithm problem.\n- [ ] Prove (C). Elementary; Mathlib has what it needs.\n- [ ] Leave (A) cited. Proving it is the steepest-descent programme.\n\n### Gap 4, second follow-through (2026-08-30) — the unblock is SMALLER than the gap\n\nOwner: \"add in missing mathlib infra so we can unblock\". Investigated what the\n`5₂` shrink actually needs, and the answer reverses the earlier framing.\n\n**No polylogarithm is required.** `FiveTwoOhtsukiBridge` originally took `Li₂`\nas a parameter with hypotheses, because Mathlib has none (Gap 1 extension). But\n`BlochWigner_lob` is *not* defined via `Li₂` — the sibling module defines it as\n\n    D(z) = Λ(arg z) + Λ(arg (1/(1−z))) + Λ(arg (1 − 1/z))\n\na sum of Lobachevsky values at the three dihedral angles. Verified numerically:\nthis Lobachevsky form agrees with the `Li₂` form to `0.0` at `y₀` and to\n`2.3e-41` at `x₀`. So `D` is already available without any dilogarithm.\n\nReducing (B) through `Im Li₂(z) = D(z) − arg(1−z)·log|z|` and `D(1/z) = −D(z)`\nleaves exactly two obligations:\n\n* **(i) `D(x₀) = D(y₀)` where `x₀ = 1 − 1/y₀`** — measured `1.1e-41`;\n* **(ii) the `arg`–`log` corrections cancel** — measured sum `2.9e-42`.\n\n**(i) is now proved**, in `QOU/Archimedean/BlochWignerSymmetry.lean`, and the\nproof is combinatorial. `z ↦ 1 − 1/z` is the order-3 Möbius rotation of the\nideal tetrahedron; under it the three angle-arguments are *permuted*, because of\nthree field identities\n\n    1 − w = 1/z        1/(1 − w) = z        1 − 1/w = 1/(1 − z)\n\nverified exactly, and provable by `field_simp`/`ring`. So `D(1 − 1/z) = D(z)` is\na reordering of a three-term sum. No analysis, no dilogarithm, no steepest\ndescent — **nothing Mathlib lacks**.\n\n`tetAngle₁ (1 − 1/z) = tetAngle₃ z` is even `rfl`: both sides are literally\n`(1 − 1/z).arg`.\n\n### Revised conclusion for this gap\n\nGap 4 said the steepest-descent absence blocks upgrading the literature-cited\ninstances. That stands **for proving Ohtsuki's expansion**. It does *not* block\nthe volume-carrying half, which is what the shrink isolated. The infra actually\nneeded to unblock was eight elementary lemmas about a Möbius 3-cycle, now\nwritten, not a polylogarithm library and not steepest descent.\n\nWhat is still open in (B) is obligation (ii), the `arg`–`log` cancellation, plus\n`D(x₀y₀) = D(y₀)/2`. Both are elementary in kind; neither needs new Mathlib\ntheory.\n\n**Still genuinely missing from Mathlib, and still upstreamable** (unchanged):\n`Cl₂`, `Λ`, `Li₂`, and steepest descent. The point of this entry is only that\nthe `5₂` bridge does not depend on them.\n\n**Not type-checked** — same container limitation (no Mathlib oleans; the\ntoolchain ships no `libLean.a`, so `lake` cannot build `cache:exe`). One bug was\ncaught by re-reading before commit: the first draft proved a `≠ 0` side\ncondition with `linarith` on a **ℂ**-valued hypothesis, and `linarith` does not\nwork over ℂ. Rewritten to rewrite `1 − 1/z` as `(z−1)/z` first so `field_simp`\nhas both non-vanishing facts in hand.\n\n## Gap 4, third follow-through — the axiom shrank again, and not via Mathlib\n\nRead Ohtsuki's Theorem 1.1 out of `library/ki52` instead of paraphrasing it,\nand a second hypothesis turned into a proof. He does not leave the prefactor\nas an unknown constant:\n\n```\nω = e^{√−1 π/4}·((y₀−1)/(2y₀+1))^{1/2}      so      ω² = √−1·(y₀−1)/(2y₀+1)\n```\n\nA rational function of `y₀` times `i`. So `FiveTwoOhtsukiBridge`'s\n`OhtsukiAsymptotic` now states `ω² = ohtsukiOmegaSq y` in place of a bare\n`omega_ne_zero` field, and non-vanishing is **derived** — from the cubic, not\nfrom `Im y₀ > 0`: none of `0`, `1`, `−1/2` is a root, so `y ≠ 0`, `y ≠ 1` and\n`2y + 1 ≠ 0` are three `norm_num` calls. Also derived, where they were assumed\nor `sorry`'d: `two_I_mul_ohtsukiOmegaSq`, and `volume_conjecture_five_two`\nitself, which is now a rewrite of (C) rather than an axiom.\n\n**The pattern is the point for this bean.** Gap 4 recorded that upgrading the\nliterature-cited VC instances needs the method of steepest descent, which\nMathlib lacks entirely. That is true of proving Ohtsuki's *expansion*. It has\nnow twice been false of the surrounding structure — first `D(x₀) = D(y₀)`,\nwhich is a Möbius reordering (`BlochWignerSymmetry.lean`), and now the whole\nprefactor, which is algebra over a cubic. **Both times the Mathlib gap survey\nwas measuring the wrong thing: what it costs to prove the hard theorem, not\nwhat it costs to state it at the smallest surface and derive the rest.** The\nsurvey stands; its scope was overstated.\n\nTwo guards recorded while doing this, both from the ingest agents:\n\n* `library/ki52`'s extracted section text **drops `π`** (it renders as a glyph\n  the extractor discards), so the definition of `ζ` reads `1/2√−1` there. With\n  the `π` missing every constant is off by a factor of π — I hit exactly this\n  and only caught it because `2π·Im ζ` matched Chern–Simons to 26 digits while\n  `2π·Re ζ` missed the volume at 1e-16. Read constants from the PDF, or check\n  them numerically before trusting a section file.\n* Ohtsuki–Takata and Garoufalidis–Yoon prove `1-loop = torsion` for two-bridge\n  knots **unconditionally**, which covers `8₁₁ = b(27,10)`. That is a statement\n  about `ω`, not `ζ`, and does **not** give the VC. See `qou-b5h9`.\n\nTranscription checked at 120 dps against a root polished to residual 1.9e-121:\n`y₀`, `ζ`, `ω` and `κ₁` all reproduce Ohtsuki's printed digits, and three\nindependent routes to `Vol(5₂)` agree to 121 digits.\n\n## Gap 3 — ✅ **CLOSED 2026-08-30**, end to end, sorry-free\n\nAnd closed for a triangulation, not just a tetrahedron. Six new declarations,\nall `#print axioms`-clean (`propext`, `Classical.choice`, `Quot.sound` only).\n\n**The gap, measured rather than asserted.** This container has a working Lean\nsetup — 7268 Mathlib oleans plus 1926 QOU oleans restored from the\n`lake-cache/qou-v4-24-0` orphan branch, driven by `scripts/lean-direct-cone.sh`\n— and a Mathlib source checkout at the pinned rev `f897ebcf`. So the survey\nbelow is grep over the actual pinned source:\n\n| wanted | in Mathlib at `f897ebcf`? |\n|---|---|\n| `strictConcaveOn_of_deriv2_neg` | **yes**, but 1-D only (interval in ℝ) |\n| any multi-dim convexity-from-second-derivative | **no** — `StrictConvexOn.*fderiv`, `ConvexOn_of_hasFDeriv`: zero hits |\n| `ConvexOn.comp_affineMap` / `ConcaveOn.comp_affineMap` | **yes** |\n| the **strict** `comp_affineMap` | **no** |\n| `Finset`-indexed sum of concave functions | **no** — `ConvexOn.sum`, `concaveOn_sum`: zero hits |\n| Hall / max-flow–min-cut | **yes**, `Finset.all_card_le_biUnion_card_iff_exists_injective` |\n\n**What was actually missing was one sentence.** `QOU.Knot.RivinConcavity` already\nproved concavity along a *line*, and its docstring said \"strict concavity on a\nconvex set is exactly strict concavity along every segment\". True, and asserted\nin prose. `QOU.MathlibExt.strictConcaveOn_of_segments` is that sentence as a\ntheorem, and `StrictConcaveOn.restrict_segment` is its converse — the two\ntogether make it an iff.\n\n**Gap 3's framing overstated the cost, exactly as Gap 4's did.** It was recorded\nas wanting \"negative-definite Hessian on the tangent space of an affine\nconstraint\", which suggests affine subspaces, tangent spaces and restricted\nHessians. None is needed: *every segment between two points of `S` already has\nits direction in the directions of `S`*, so quantifying over pairs in `S` **is**\nquantifying over tangent directions. For `S ⊆ {Σθ = π}` the direction\nautomatically satisfies `u+v+w = 0` — precisely the tangency `cot_quadratic_pos`\nconsumes. The general lemma is nine lines and mentions no geometry.\n\nThat is now twice this bean has costed a gap by the price of the hard theorem\nrather than the price of stating it minimally and deriving the rest. Worth\ntreating as the bean's standing bias, not a coincidence.\n\n**Delivered**\n\n* `QOU/MathlibExt/StrictConcaveOnSegments.lean` — `strictConcaveOn_of_segments`,\n  `strictConcaveOn_of_deriv2_neg_along_segments`, `StrictConcaveOn.comp_affineMap`\n  (strict, injective), `StrictConcaveOn.restrict_segment`.\n* `QOU/MathlibExt/ConcaveOnSum.lean` — `ConcaveOn.sum`, `ConvexOn.sum`,\n  `StrictConcaveOn.sum_of_mem`. The last takes **one** strict summand and lets\n  the rest be concave; that asymmetry is forced, because a per-tetrahedron\n  volume read on the whole polytope is constant in the other tetrahedra and so\n  never strictly concave there.\n* `QOU/Knot/RivinConcavitySimplex.lean` — `strictConcaveOn_tetVol` (one ideal\n  tetrahedron, on the simplex in ℝ³) and `strictConcaveOn_totalVol` (a whole\n  triangulation, on any convex tetrahedron-wise-admissible set). The gluing\n  equations never appear: they are linear, so whatever polytope they cut out is\n  convex, and concavity does not care which convex set it is handed.\n\n**Also fixed while here:** `BlochWignerSymmetry.lean` and\n`FiveTwoOhtsukiBridge.lean` were landed unverified last session and had two real\nerrors — `field_simp` matches non-vanishing hypotheses *syntactically*, so\n`z − 1 ≠ 0` does not discharge a `(1 − z)⁻¹`; and `Complex.abs` does not exist at\nthis rev. 11 of their 12 declarations are now confirmed sorry-free, the\nexception being `volume_conjecture_five_two`, which routes through the still-open\npart (C).\n\n**Not done, and why.** The corpus's `lean-axiom-guard.py` cannot render a verdict\nhere: ~120 registry modules have missing or stale oleans, all pre-existing\n(SchurWeyl, Torsion, Schensted — none touched by this work) because the restored\ncache predates HEAD. Rebuilding them is unrelated to this change.\n\n**Ordering update.** ~~Gap 2~~ → ~~Gap 3~~ → Gap 1 (upstream `Cl₂`/`Λ`; the corpus\nalready has them, so this is a contribution, not a blocker) → Gap 4 → Gap 5.\nAll five new `MathlibExt` lemmas are written to be upstreamable unchanged.\n\n## Gap 5 — first bricks landed, and part (C) is proved (2026-08-30)\n\nNot the whole gap. Steepest descent and stationary phase are still absent from Mathlib\n(`grep -ril \"steepest descent\\|stationary phase\\|Laplace\"` over `f897ebcf`: nothing),\nand nothing here produces an asymptotic expansion. What is done is the part that does\n**not** need them, isolated so the cost of the part that does is visible.\n\n**`QOU/MathlibExt/ExponentialGrowthRate.lean`** — *a sub-exponential factor cannot\nchange an exponential growth rate*. Every volume-conjecture instance re-derives this\nper knot; it is one fact.\n`tendsto_log_norm_div_of_tendsto_one` **discharges part (C)** of the `5₂` bridge, and\n`volume_conjecture_five_two` is now **sorry-free**: nothing stands between Ohtsuki's\nTheorem 1.1 and the volume conjecture for `5₂` but the two identities (B) and (D),\nwhich the bridge takes as explicit hypotheses. Also `tendsto_log_div_of_sandwich`, the\nsqueeze skeleton the `4₁` and Borromean proofs each write out separately.\n\n**`QOU/MathlibExt/HalfPlaneNonCancellation.lean`** — the missing *direction*. Mathlib\ngives `‖Σz‖ ≤ Σ‖z‖` free and nothing the other way, and that asymmetry is where every\nopen instance sits: the upper halves of the squeezes are done, the lower halves are\nnot. Full non-cancellation is false in general and proving it where it matters *is*\nsteepest descent — but terms confined to a half-plane keep a `cos α` share, with a\nconstant independent of the number of terms. Measured on the Whitehead-chain sums the\ninner clasp sum is exactly phase-free at `e^{2πi/N}`; the outer sum spans 347–351°. So\nthis settles the inner sums and isolates the outer one as the real obstruction.\n\nTwo hypotheses became theorems on the way: `kashaev_eventually_ne_zero` (a ratio\ntending to 1 is eventually non-zero), and the class field now writes `N^{3/2}` as a\n*real* power cast into `ℂ` rather than `Complex.cpow` — faithful, since Ohtsuki's\n`N^{3/2}` is a positive real and `cpow` would import a branch choice he does not make.\n\n## Adjacent: two prose assertions turned into theorems\n\nBoth were claims I had made in text, and the discipline says a claim that can be\nproved should not stay prose.\n\n* **`QOU/BraidKnot/TorusKnotTracePolynomial.lean`** — the cheat sheet's `P_m` closed\n  form, recorded there as \"sympy-exact across `m = 1..6`\", is now `traceIdentity`:\n  sorry-free, any field of characteristic zero, no bound on `m`. Route is the shared\n  Chebyshev recursion (`q² + q⁻² = h² + 2`), with `choose_shift_identity` the Pascal\n  fact underneath. **My first derivation of that coefficient identity was wrong** —\n  `h²·S_m` shifts the index, so it contributes `C(m+j−1, 2j−2)`, not `C(m+j, 2j−2)`.\n* **`QOU/MathlibExt/CoshCosSeparation.lean`** — `cosh a/cosh b < 1 < cos a/cos b` for\n  all `0 < a < b < π/2`. This makes the refutation of the cheat sheet's\n  \"the 1 % gap is the cosh-vs-cos discrepancy\" structural instead of arithmetic at one\n  point: the two readings bracket `1` at *every* admissible `η`, so swapping `cosh` for\n  `cos` moves the answer across `1` and away from the SM value, rather than perturbing\n  it by a percent.\n\n## On the mass/binding magnitude gaps — this machinery does not close them\n\nAsked directly, so recorded directly. None of the convexity, growth-rate or\nnon-cancellation work touches the mass/binding magnitudes.\n\n**But my stated reason was wrong, and I checked it only after being asked to scope the\nwork (2026-08-31).** I wrote that the dominant budget (+2.89 % → +3.86 %) *is* the\nper-knot `VolDensity(K, q₀)` wire-up, \"64 of 65 atom-touching scripts\". That is a\n2026-06-02 audit figure, superseded three times over:\n\n* **Absolute mass is EXCISED** — owner ruling 2026-08-11, \"NO ABSOLUTE MASS — excise\n  the notion\". There is no absolute-mass magnitude for a wire-up to move.\n* **The swap makes it worse.** `computations/canonical_mass.py` records `per_block`\n  → **406 MeV (−57 %)** against λ_A's 966 (+2.96 %, itself a fit), because both apply\n  `1/ℏ_q²` to the wrong (Borromean) volume. `per_block` is binding-ratios-only by the\n  2026-06-24 ruling; absolute mass routes through the `canonical_mass` facade.\n* **The budget is the λ_A fit artifact**, refuted 2026-06-24 — not a wire-up signature.\n\nAnd the count is not live: measured 2026-08-31, `vol_density_borromean` appears in\n**8** files, of which two are probes, two are `_li_2_q_util` plus its vendored mirror,\nand the `mass_table_comprehensive.py` hit is a *reporting field*, not a mass\ncomputation. Bean `0voz` (the migration) is completed; milestone `4f2d` closed and\nre-verified in PR #4822.\n\n**How I got it wrong is the reusable part.** `docs/canonical-derivation-cheat-sheet.md`\nis the PRIMARY coordination document and it **contradicts itself**: its §5 backlog row 1\nand manager view still present the +2.89 % budget as a live gap to close, while its\nstep-9a row already says the same figure is a refuted fit artifact and its item 1 of the\nqueue already says \"binding-side only\". I read the stale half. Both halves are now\nbanner-marked — the doc had the correction in it and the correction was not where a\nreader looking for open work would land. The binding scale rides on the VC for **8₁₁**, which stays open (see\n`qou-b5h9`); `5₂` is not in that chain. So: conditionality stated more sharply, numbers\nunmoved.\n\n## Active Lease (`qou-s028` Write-Ahead, 2026-11-28T21:39:30Z)\n- **Holder:** Sibling 1 (`487a37fa`)\n- **Worktree:** `/Users/litlfred/space_cats/qou-wt/ws1-precision`\n- **Branch:** `claude/drain-mlgp-rivin-affine-concavity-20261128`\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10176 (`RivinAffineSliceStrictConcavity.lean`) (`9699ebd4b6b780eff08faa680c535d46036082a3`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/mlgp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">mlgp</span>
+    <span class="bb-pill is-type is-feature">feature</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Mathlib gaps this lane needs: Clausen/Lobachevsky, Λ″ = −cot, constrained concavity</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-09T19:45:00Z">2026-08-09 19:45 UTC</time></span>
+      <span>Updated <time datetime="2026-11-28T22:00:00Z">2026-11-28 22:00 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/mlgp--mathlib-gaps-this-lane-needs-clausen-lobachevsky-a.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/mlgp--mathlib-gaps-this-lane-needs-clausen-lobachevsky-a.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>mlgp</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>feature</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-c8p8/">Mathlib infra: close class field debt</a> <a href="../qou-c8p8/"><code>qou-c8p8</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-09T19:45:00Z">2026-08-09 19:45 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T22:00:00Z">2026-11-28 22:00 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Inventory of what Mathlib does <strong>not</strong> have that the volume lane needs, with what
+QOU already has in its place. Checked against the vendored Mathlib 2026-08-09.</p>
+<h2>Gap 1 — Mathlib has no Clausen and no Lobachevsky function at all</h2>
+<p><code>find Mathlib -iname '*Clausen*' -o -iname '*Lobachevsky*'</code> → <strong>nothing</strong>. QOU
+carries its own: <code>QOU/Knot/Clausen.lean</code> (<code>clausen</code>, <code>hasDerivAt_clausen</code>,
+duplication, minimum) and <code>QOU/Archimedean/BlochWignerLobachevsky.lean</code> (<code>Cl_2</code>,
+<code>Lob</code>, <code>tetAngle₁/₂/₃</code>, <code>tetAngles_sum_eq_pi</code>, <code>BlochWigner_lob</code>, and
+<code>Vol(S(z)) = Λ(α)+Λ(β)+Λ(γ) = D(z)</code> as a theorem).</p>
+<p>⚠ Correct the stale note while here: <code>QOU/Knot/M004AngleStructure.lean</code> says
+"Mathlib has no ideal-tetrahedron volume theory". True of <strong>Mathlib</strong>, false of
+<strong>QOU</strong> — the corpus has one. The genuinely missing piece is narrower (Gap 2).</p>
+<p><strong>This is upstreamable.</strong> <code>Cl₂</code> with its FTC derivative, duplication formula and
+<code>Λ</code> normalisation is a clean, self-contained Mathlib contribution.</p>
+<h2>Gap 2 — <code>Λ″ = −cot</code> — ✅ <strong>CLOSED 2026-08-09</strong></h2>
+<p><code>hasDerivAt_clausen : Cl₂′(θ) = −log(2 sin(θ/2))</code> on <code>(0, 2π)</code> exists, sorry-free,
+by <code>integral_hasDerivAt_right</code>. Since <code>Λ(t) = Cl₂(2t)/2</code>, that gives
+<code>Λ′(t) = −log(2 sin t)</code> by the chain rule, and then
+<code>Λ″(t) = −cos t / sin t = −cot t</code> by one more differentiation — Mathlib has
+<code>Real.hasDerivAt_log</code> and <code>Real.hasDerivAt_sin</code>, so this is short.</p>
+<p>Why it matters: bean <a href="../rvnc/"><code>rvnc</code></a> proved the <em>algebraic</em> half of Rivin concavity
+(<code>cot_quadratic_pos</code>, sorry-free — the Hessian quadratic form is positive on the
+tangent space). Without <code>Λ″ = −cot</code> that is a fact about a quadratic form
+<em>asserted</em> to be the Hessian rather than <em>proved</em> to be. This closes it.</p>
+<p>Delivered in <code>QOU/Knot/RivinConcavity.lean</code>: <code>hasDerivAt_Lob</code>
+(<code>Λ′ = −log(2 sin)</code>), <code>hasDerivAt_deriv_Lob</code> (<code>Λ″ = −cot</code>), <code>deriv_deriv_Lob</code>.
+All on <code>(0, π)</code>, sorry-free, standard axioms, build exit 0 / 3157 jobs with the
+<code>.olean</code> deleted first. It was short, as predicted. <strong>Next: Gap 3.</strong></p>
+<h2>Gap 3 — strict concavity on an affine subspace</h2>
+<p>Mathlib has <code>StrictConcaveOn</code> and second-derivative tests on intervals, but the
+statement needed is concavity of <code>Σ Λ(θᵢ)</code> <strong>restricted to the affine slice</strong> cut
+out by the gluing equations. Check what <code>Mathlib.Analysis.Convex.*</code> offers for
+"negative-definite Hessian on the tangent space of an affine constraint ⟹ strictly
+concave on that slice" before writing anything; this may be assemblable rather
+than new.</p>
+<p>Note the boundary behaviour found in <a href="../rvnc/"><code>rvnc</code></a>: strict positivity of the Hessian form
+is <strong>pointwise on the open simplex and not uniform</strong> — the normalised minimum over
+300k samples degenerates as <code>α → π</code>. Any Mathlib-shaped lemma wanting a uniform
+modulus will not apply.</p>
+<h2>Gap 4 — <code>SurrealField ℝ*</code> / nonstandard transfer (see bean <a href="../hypr/"><code>hypr</code></a>)</h2>
+<p>Not missing from Mathlib so much as un-wired: <code>Hyperreal</code> exists with <code>IsSt</code>, <code>st</code>,
+<code>Infinitesimal</code>, and <code>ℝ*</code> already instances <code>Field</code>/<code>LinearOrder</code>/
+<code>IsStrictOrderedRing</code>. What Mathlib lacks is the <em>working</em> NSA toolkit — there is
+no "for all infinite hypernaturals" transfer, and <code>IsSt (ofSeq f) r</code> only gives
+convergence along <code>hyperfilter ℕ ≤ atTop</code>, strictly weaker than <code>atTop</code>, converse
+false. So this cannot replace an ε–δ whose goal is <code>Tendsto … atTop</code>. Scope
+accordingly; see <a href="../hypr/"><code>hypr</code></a>.</p>
+<h2>Gap 5 — oscillatory asymptotics (only if bean <a href="../thmb/"><code>thmb</code></a> route C is taken)</h2>
+<p>Formalising Ohtsuki §3–§5 needs saddle-point/stationary-phase with error control
+and Poisson summation. Mathlib has neither in usable form. This is the expensive
+one and should not be started before Gaps 1–3.</p>
+<h2>Ordering</h2>
+<p><del>Gap 2</del> (done) → <strong>Gap 3</strong> (now the critical path) → Gap 1 (upstream) → Gap 4 →
+Gap 5.</p>
+<hr>
+<p><strong>2026-08-09 — new Gap 6, and it is PARTLY CLOSED: no volume functor.</strong></p>
+<p>Working <code>Vol(5₂)</code> surfaced something sharper than "unproved":
+<strong><code>Vol(5₂) = 3·D(y₁)</code> was not a statable Lean proposition at all.</strong> The only
+objects named "volume" in Lean were decimal literals
+(<code>MassDerivation.vol_figure_eight := 2.029883212819307250042408</code>) and the
+placeholder <code>HyperbolicVolume : Knot → ℝ := fun k => 0 * (k : ℝ)</code>
+(<code>AppendixSurreals/Conjectures.lean</code>) — which <strong>returns zero</strong>. You cannot prove
+an equation against those, only write a false or vacuous one. That is a
+<em>definitional</em> gap, not a proof gap, and it is a different kind of work.</p>
+<p>Precedent confirming this is the real trap: <code>FigureEightVolumeLiterature.lean</code>
+records that the 4₁ volume conjecture was unstateable while <code>VOL_4_1</code> was "a
+truncated rational decimal ≈ 1e-30 away from <code>2·Cl₂(π/3)</code>, <strong>making the statement
+literally false</strong>" (<a href="../qou-yf47/"><code>qou-yf47</code></a>).</p>
+<p><strong>Partly closed 2026-08-09</strong>: <code>QOU/MathlibExt/IdealTriangulation.lean</code>,
+sorry-free, standard axioms, build exit 0 / 3252 jobs:</p>
+<ul>
+<li><code>IdealTetrahedron</code> — a shape with <code>0 &#x3C; Im z</code> (degenerate/flat shapes excluded);
+<code>angle₁/₂/₃</code>, <code>angle_sum</code> (<code>= π</code>), the three angle ranges, <code>law_of_sines</code>;</li>
+<li><code>IdealTetrahedron.volume := BlochWigner_lob shape</code>, with <strong>both</strong> forms proved
+equal — <code>volume_eq_lob_sum</code> (angles) and <code>volume_eq_dilog</code> (Neumann–Zagier
+eq. (38)/(39)), the latter being a direct consequence of <code>KummerRadial.kummer</code>
+and <em>unwritable before it</em>;</li>
+<li><code>IdealTriangulation n</code>, <code>volume := ∑ volumes</code>, <code>volume_eq_dilog</code>, <code>const</code>.</li>
+</ul>
+<p>Consequence: <code>fiveTwoTriangulation_volume : fiveTwoTriangulation.volume = VOL_5_2</code>
+is now a <strong>theorem about a defined object</strong>, where before it was a sentence with
+no subject.</p>
+<p><strong>⚠ STILL OPEN, and this is the honest residue.</strong> The step from an
+<code>IdealTriangulation</code> to a <strong>topological 3-manifold</strong> — Thurston hyperbolisation
+plus Mostow rigidity (volume is a topological invariant, independent of the
+triangulation). That needs hyperbolic 3-manifolds; neither Mathlib nor QOU has
+them, and this file deliberately does not pretend otherwise. <code>Vol(S³ ∖ 5₂) = …</code>
+remains a sentence with no subject.</p>
+<p>Note also what is <strong>not</strong> modelled: the combinatorial data (face pairings, edge
+classes) and the gluing equations they impose. <code>IdealTriangulation</code> carries only
+the shapes, so it cannot currently express "this triangulation is <em>of</em> that
+manifold". Adding the gluing equations is the natural next increment, and is
+where <code>qou-m015</code> (the 5₂ angle-structure polytope) would attach.</p>
+<p><strong>Gap 6, second increment — the GLUING EQUATIONS (2026-08-09).</strong></p>
+<p><code>IdealTriangulation.lean</code> now also carries the combinatorial layer, sorry-free,
+build exit 0 / 3252 jobs:</p>
+<ul>
+<li><code>IdealTetrahedron.param : Fin 3 → ℂ</code> — the three edge parameters
+<code>z</code>, <code>z′ = 1/(1−z)</code>, <code>z″ = 1 − 1/z</code>;</li>
+<li><code>param_prod</code> — <strong><code>z·z′·z″ = −1</code></strong>, "pure algebra, and the source of the <code>π</code>"
+(reusing the corpus's <code>tet_shape_prod</code>);</li>
+<li><code>param_im_pos</code> — all three lie in the upper half plane, so the two Möbius maps
+preserve it; <code>arg_param</code> — their arguments <em>are</em> the three dihedral angles;</li>
+<li><code>GluingData n e</code> — exponent data <code>exp k i j</code>: how many times edge-pair <code>j</code> of
+tetrahedron <code>i</code> meets edge class <code>k</code>;</li>
+<li><code>SatisfiesEdgeEquations</code> — <code>∏ param^exp = 1</code>, the full gluing equation;</li>
+<li><code>SatisfiesAngleEquations</code> — the dihedral angles around each edge sum to <code>2π</code>.</li>
+</ul>
+<p><strong>The two conditions are deliberately kept apart, because they are NOT
+equivalent.</strong> The product form constrains modulus <em>and</em> argument; the angle form
+is the argument half only — and the angle form is exactly the <em>angle-structure</em>
+condition of Casson–Rivin, i.e. what the corpus's m004/L6a4 polytopes encode.
+That is the seam where <code>qou-m015</code> and <code>qou-rvnc</code> attach to this layer.</p>
+<p><strong>⚠ What is STILL not modelled, unchanged:</strong> neither condition, alone or
+together, certifies that a triangulation <strong>is</strong> a triangulation of a given
+manifold. That is topology — Thurston hyperbolisation, Mostow rigidity — and
+needs hyperbolic 3-manifolds, which neither Mathlib nor QOU has. No claim here
+is about <code>S³ ∖ 5₂</code>, and the 5₂ triangulation defined in
+<code>FiveTwoVolumeConstant.lean</code> is <strong>not</strong> asserted to satisfy any gluing data —
+that would need the actual SnapPy combinatorics (<code>qou-m015</code>).</p>
+<hr>
+<h2>Gap 4 (added 2026-08-30) — Mathlib has NO method of steepest descent, and that is what blocks upgrading the literature-cited VC instances</h2>
+<p>Owner asked: upgrade the literature-cited volume-conjecture instances (5₂, 6₁,
+6₂, 6₃ — see bean <a href="../qou-ckbv/"><code>qou-ckbv</code></a>) from <em>asserted</em> to <em>Lean-derived</em>. Surveyed
+against the vendored Mathlib on this date, that is blocked on a missing
+<strong>analysis</strong> theory, not on knot theory and not on effort.</p>
+<h3>Why the corpus's own proof route cannot reach them</h3>
+<p>The in-repo discharges (4₁, Borromean, 2-belt Whitehead chain) all use the
+positive-sum squeeze: Riemann sums of <code>log(2 sin)</code> against the Clausen
+primitive, saddle, two envelopes. Its precondition is a <strong>single positive sum</strong>
+at the Kashaev point. The corpus's own transfer scan
+(<code>2026-07-27-squeeze-architecture-transfer-scan.md</code>) tabulates:</p>
+<pre><code>| 5₂, 8₁₁, generic knots | no | oscillatory sums (structural) | — |
+</code></pre>
+<p>No positivity ⇒ no squeeze. That is precisely why Ohtsuki needed the saddle
+point method for 5₂ and the 6-crossing family.</p>
+<h3>The gap</h3>
+<p>Ohtsuki's route is: integral presentation of <code>(q)_n</code> → Poisson summation →
+<strong>saddle point method</strong> → and the load-bearing part, an explicit homotopy of the
+real-3-dimensional integration domain in ℂ³ keeping its boundary inside the
+region controlled by the potential.</p>
+<p>Measured against Mathlib (<code>grep -rli</code> over <code>Mathlib/</code>, this date):</p>
+<table>
+<thead>
+<tr>
+<th>ingredient</th>
+<th>Mathlib files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poisson summation</td>
+<td><strong>2</strong> — <code>Analysis/Fourier/PoissonSummation.lean</code> ✅</td>
+</tr>
+<tr>
+<td>stationary phase</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>steepest descent</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Laplace method</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>saddle-point analysis</td>
+<td><strong>0</strong> — the 18 <code>saddle</code> hits are Haar-measure and <code>ToAdditive</code> word-list files, none complex-analytic</td>
+</tr>
+<tr>
+<td>Lobachevsky</td>
+<td><strong>0</strong> (Gap 1)</td>
+</tr>
+<tr>
+<td>polylogarithm</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>quantum dilogarithm / q-Pochhammer</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Correction to a plausible reading of Gap 1: Mathlib's three <code>Clausen</code> hits are
+<code>Probability/Distributions/Exponential.lean</code> and two <code>Condensed/</code> files — that is
+<strong>Dustin Clausen</strong>, the mathematician, not the Clausen function. Mathlib has
+none, exactly as Gap 1 says.</p>
+<p>So the first milestone of "formalize Ohtsuki" is <em>build the method of steepest
+descent in Mathlib</em> — in several variables, with hypothesis verification — a
+major library contribution with no knot theory in it. This is not a session or
+a sprint; it is a programme whose payoff is years out, and it should not be
+scoped as a QOU task.</p>
+<h3>What IS reachable — shrink the axiom instead of eliminating it</h3>
+<p>The §3b-cond pattern the corpus already uses for <code>VolumeBridge</code> applies exactly
+here: axiomatise <strong>only the open analytic input</strong> and <em>derive</em> the conclusion.
+Rather than assuming "VC holds for 5₂" (a conjecture), assume Ohtsuki's
+<strong>specific quantitative asymptotic estimate</strong> (a named, cited, published lemma)
+and derive VC-for-5₂ from it in Lean. That is formalizable with what exists,
+and it moves the assumed surface from a conjecture to a theorem-someone-proved.</p>
+<p>It does not make 5₂ tier-1. It makes the tier-2 assumption <em>minimal and
+precise</em> instead of blanket — which is the same improvement <code>VolumeBridge</code> was
+built to make, applied one level down.</p>
+<p>Sources for extracting that estimate are already in <code>library/</code>: <code>ki52</code>,
+<code>104171-qt-83</code> (Ohtsuki, 5₂) and <code>ki6c</code> (Ohtsuki–Yokota, 6-crossing).</p>
+<h3>Upstreamable, and worth flagging as such</h3>
+<p>Gap 1 already notes <code>Cl₂</code> is a clean Mathlib contribution. Add: <strong><code>Li₂</code> /
+polylogarithm and the Lobachevsky function are equally self-contained</strong>, and
+QOU has working versions of both. Steepest descent is a much larger piece and a
+different kind of contribution.</p>
+<h3>Gap 4 follow-through (2026-08-30) — the shrink is done, and it does NOT need steepest descent</h3>
+<p>Owner: "Shrink the axiom and see if we can prove it." Done, in
+<code>QOU/Archimedean/FiveTwoOhtsukiBridge.lean</code>. The headline: <strong>the volume half
+separates from the analytic half, and only the analytic half needs the missing
+Mathlib.</strong></p>
+<p>Ohtsuki's Theorem 1.1 (extracted verbatim from <a href="https://github.com/litlfred/qou/tree/HEAD/library/ki52"><code>library/ki52</code></a>, §1) is</p>
+<pre><code>⟨5₂⟩_N = e^{Nζ}·N^{3/2}·ω·(1 + Σᵢ κᵢ(2πi/N)ⁱ + O(N^{-d-1}))
+</code></pre>
+<p>with <code>y₀</code> the positive-imaginary root of <code>(y−1)³ = y</code>, <code>x₀ = 1 − 1/y₀</code>, and</p>
+<pre><code>ζ = (1/2πi)·( Li₂(x₀y₀) + Li₂(1/x₀y₀) + Li₂(y₀) − Li₂(1/y₀) − Li₂(1/x₀) − π²/6 )
+</code></pre>
+<p>Splitting on that gives four parts, of which <strong>one</strong> is the hard analysis:</p>
+<table>
+<thead>
+<tr>
+<th>part</th>
+<th>content</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(A)</td>
+<td>the asymptotic form above</td>
+<td>axiom — the 67-page part, not attempted</td>
+</tr>
+<tr>
+<td>(B)</td>
+<td><code>2π·Re ζ = 3·D(y₀)</code></td>
+<td><strong>pure dilogarithm identity — provable</strong></td>
+</tr>
+<tr>
+<td>(C)</td>
+<td>(A) ⟹ growth rate <code>= 2π·Re ζ</code></td>
+<td>elementary analysis</td>
+</tr>
+<tr>
+<td>(D)</td>
+<td><code>Vol(5₂) = 3·D(y₊)</code></td>
+<td><strong>already</strong> axiomatised as <code>FiveTwoTriangulation</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>(B) is the finding.</strong> It looks like it needs hyperbolic geometry and does
+not: <code>π²/6</code> is real, so it drops from the imaginary part, and what remains is
+an identity among dilogarithms at the root of a cubic — reachable from the
+Bloch–Wigner functional equations already in
+<code>QOU/Archimedean/BlochWignerLobachevsky.lean</code>. Neither (B) nor (C) touches the
+method of steepest descent. That is needed only to prove (A), which we are not
+attempting, so <strong>Gap 4 does not block the rigor gain</strong> — it blocks only the
+elimination of the last axiom.</p>
+<h3>The corpus was already further along than the survey suggested</h3>
+<p><code>BlochWignerLobachevsky.lean</code> already carries <code>fiveTwoSaddleCubic</code>,
+<code>fiveTwoShapeCubic</code>, a proved <code>landen_root</code>, and a <code>FiveTwoTriangulation</code>
+class with <strong>no instance</strong> stating exactly <code>Vol(5₂) = 3·D(y₊)</code>. So part (D) was
+done before this session; what was missing was the bridge from the <em>Kashaev
+asymptotic</em> to that geometry.</p>
+<p><strong>Two cubics, reconciled — not a discrepancy.</strong> Ohtsuki's is <code>y³−3y²+2y−1</code>;
+the corpus's <code>fiveTwoSaddleCubic</code> is <code>y³−2y²+3y−1</code>. Measured: the corpus root
+<code>y₊ = conj(1/y₀)</code> <strong>exactly</strong>, and since <code>D(1/z) = −D(z)</code> and <code>D(z̄) = −D(z)</code>
+the two sign flips cancel, giving <code>D(y₀) = D(y₊)</code> to 40 digits. The algebraic
+half of that reconciliation is proved in the new file
+(<code>inv_root_of_ohtsuki_cubic</code>, a <code>field_simp</code>/<code>linear_combination</code> one-liner).</p>
+<h3>Numerically verified before writing anything</h3>
+<ul>
+<li><code>y₀</code> and <code>ζ</code> reproduce Ohtsuki's printed constants
+(<code>0.3376410213…+0.5622795120…i</code>, <code>0.4501096100…+0.4813049796…i</code>);</li>
+<li><code>2π·Re ζ = Vol(5₂)</code> to <strong>4.6e-41</strong>;</li>
+<li><code>3·D(y₀) = Vol(5₂)</code> to <strong>5.3e-50</strong>;</li>
+<li><code>Im S = 3·D(y₀)</code> to machine zero;</li>
+<li><code>D(x₀) = D(y₀)</code> and <code>D(x₀y₀) = D(y₀)/2</code> exactly — both should fall out of the
+five-term relation rather than be assumed, and step 4 of the proof strategy
+in the file says so.</li>
+</ul>
+<h3>Honest state of the new file</h3>
+<p>Three <code>sorry</code>s, each with a written strategy, and <strong>not type-checked</strong> — same
+container limitation as <a href="../qou-9ilw/"><code>qou-9ilw</code></a> (no Mathlib oleans; toolchain ships no
+<code>libLean.a</code> so <code>lake exe cache get</code> cannot be built). The <code>Li₂</code> is taken as a
+<em>parameter with hypotheses</em> rather than constructed, so the statement does not
+depend on which polylogarithm the corpus or Mathlib eventually supplies —
+Mathlib has none (Gap 1 extension).</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Prove (B). This is the real target and it is a dilogarithm problem.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Prove (C). Elementary; Mathlib has what it needs.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Leave (A) cited. Proving it is the steepest-descent programme.</li>
+</ul>
+<h3>Gap 4, second follow-through (2026-08-30) — the unblock is SMALLER than the gap</h3>
+<p>Owner: "add in missing mathlib infra so we can unblock". Investigated what the
+<code>5₂</code> shrink actually needs, and the answer reverses the earlier framing.</p>
+<p><strong>No polylogarithm is required.</strong> <code>FiveTwoOhtsukiBridge</code> originally took <code>Li₂</code>
+as a parameter with hypotheses, because Mathlib has none (Gap 1 extension). But
+<code>BlochWigner_lob</code> is <em>not</em> defined via <code>Li₂</code> — the sibling module defines it as</p>
+<pre><code>D(z) = Λ(arg z) + Λ(arg (1/(1−z))) + Λ(arg (1 − 1/z))
+</code></pre>
+<p>a sum of Lobachevsky values at the three dihedral angles. Verified numerically:
+this Lobachevsky form agrees with the <code>Li₂</code> form to <code>0.0</code> at <code>y₀</code> and to
+<code>2.3e-41</code> at <code>x₀</code>. So <code>D</code> is already available without any dilogarithm.</p>
+<p>Reducing (B) through <code>Im Li₂(z) = D(z) − arg(1−z)·log|z|</code> and <code>D(1/z) = −D(z)</code>
+leaves exactly two obligations:</p>
+<ul>
+<li><strong>(i) <code>D(x₀) = D(y₀)</code> where <code>x₀ = 1 − 1/y₀</code></strong> — measured <code>1.1e-41</code>;</li>
+<li><strong>(ii) the <code>arg</code>–<code>log</code> corrections cancel</strong> — measured sum <code>2.9e-42</code>.</li>
+</ul>
+<p><strong>(i) is now proved</strong>, in <code>QOU/Archimedean/BlochWignerSymmetry.lean</code>, and the
+proof is combinatorial. <code>z ↦ 1 − 1/z</code> is the order-3 Möbius rotation of the
+ideal tetrahedron; under it the three angle-arguments are <em>permuted</em>, because of
+three field identities</p>
+<pre><code>1 − w = 1/z        1/(1 − w) = z        1 − 1/w = 1/(1 − z)
+</code></pre>
+<p>verified exactly, and provable by <code>field_simp</code>/<code>ring</code>. So <code>D(1 − 1/z) = D(z)</code> is
+a reordering of a three-term sum. No analysis, no dilogarithm, no steepest
+descent — <strong>nothing Mathlib lacks</strong>.</p>
+<p><code>tetAngle₁ (1 − 1/z) = tetAngle₃ z</code> is even <code>rfl</code>: both sides are literally
+<code>(1 − 1/z).arg</code>.</p>
+<h3>Revised conclusion for this gap</h3>
+<p>Gap 4 said the steepest-descent absence blocks upgrading the literature-cited
+instances. That stands <strong>for proving Ohtsuki's expansion</strong>. It does <em>not</em> block
+the volume-carrying half, which is what the shrink isolated. The infra actually
+needed to unblock was eight elementary lemmas about a Möbius 3-cycle, now
+written, not a polylogarithm library and not steepest descent.</p>
+<p>What is still open in (B) is obligation (ii), the <code>arg</code>–<code>log</code> cancellation, plus
+<code>D(x₀y₀) = D(y₀)/2</code>. Both are elementary in kind; neither needs new Mathlib
+theory.</p>
+<p><strong>Still genuinely missing from Mathlib, and still upstreamable</strong> (unchanged):
+<code>Cl₂</code>, <code>Λ</code>, <code>Li₂</code>, and steepest descent. The point of this entry is only that
+the <code>5₂</code> bridge does not depend on them.</p>
+<p><strong>Not type-checked</strong> — same container limitation (no Mathlib oleans; the
+toolchain ships no <code>libLean.a</code>, so <code>lake</code> cannot build <code>cache:exe</code>). One bug was
+caught by re-reading before commit: the first draft proved a <code>≠ 0</code> side
+condition with <code>linarith</code> on a <strong>ℂ</strong>-valued hypothesis, and <code>linarith</code> does not
+work over ℂ. Rewritten to rewrite <code>1 − 1/z</code> as <code>(z−1)/z</code> first so <code>field_simp</code>
+has both non-vanishing facts in hand.</p>
+<h2>Gap 4, third follow-through — the axiom shrank again, and not via Mathlib</h2>
+<p>Read Ohtsuki's Theorem 1.1 out of <a href="https://github.com/litlfred/qou/tree/HEAD/library/ki52"><code>library/ki52</code></a> instead of paraphrasing it,
+and a second hypothesis turned into a proof. He does not leave the prefactor
+as an unknown constant:</p>
+<pre><code>ω = e^{√−1 π/4}·((y₀−1)/(2y₀+1))^{1/2}      so      ω² = √−1·(y₀−1)/(2y₀+1)
+</code></pre>
+<p>A rational function of <code>y₀</code> times <code>i</code>. So <code>FiveTwoOhtsukiBridge</code>'s
+<code>OhtsukiAsymptotic</code> now states <code>ω² = ohtsukiOmegaSq y</code> in place of a bare
+<code>omega_ne_zero</code> field, and non-vanishing is <strong>derived</strong> — from the cubic, not
+from <code>Im y₀ > 0</code>: none of <code>0</code>, <code>1</code>, <code>−1/2</code> is a root, so <code>y ≠ 0</code>, <code>y ≠ 1</code> and
+<code>2y + 1 ≠ 0</code> are three <code>norm_num</code> calls. Also derived, where they were assumed
+or <code>sorry</code>'d: <code>two_I_mul_ohtsukiOmegaSq</code>, and <code>volume_conjecture_five_two</code>
+itself, which is now a rewrite of (C) rather than an axiom.</p>
+<p><strong>The pattern is the point for this bean.</strong> Gap 4 recorded that upgrading the
+literature-cited VC instances needs the method of steepest descent, which
+Mathlib lacks entirely. That is true of proving Ohtsuki's <em>expansion</em>. It has
+now twice been false of the surrounding structure — first <code>D(x₀) = D(y₀)</code>,
+which is a Möbius reordering (<code>BlochWignerSymmetry.lean</code>), and now the whole
+prefactor, which is algebra over a cubic. <strong>Both times the Mathlib gap survey
+was measuring the wrong thing: what it costs to prove the hard theorem, not
+what it costs to state it at the smallest surface and derive the rest.</strong> The
+survey stands; its scope was overstated.</p>
+<p>Two guards recorded while doing this, both from the ingest agents:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/tree/HEAD/library/ki52"><code>library/ki52</code></a>'s extracted section text <strong>drops <code>π</code></strong> (it renders as a glyph
+the extractor discards), so the definition of <code>ζ</code> reads <code>1/2√−1</code> there. With
+the <code>π</code> missing every constant is off by a factor of π — I hit exactly this
+and only caught it because <code>2π·Im ζ</code> matched Chern–Simons to 26 digits while
+<code>2π·Re ζ</code> missed the volume at 1e-16. Read constants from the PDF, or check
+them numerically before trusting a section file.</li>
+<li>Ohtsuki–Takata and Garoufalidis–Yoon prove <code>1-loop = torsion</code> for two-bridge
+knots <strong>unconditionally</strong>, which covers <code>8₁₁ = b(27,10)</code>. That is a statement
+about <code>ω</code>, not <code>ζ</code>, and does <strong>not</strong> give the VC. See <a href="../qou-b5h9/"><code>qou-b5h9</code></a>.</li>
+</ul>
+<p>Transcription checked at 120 dps against a root polished to residual 1.9e-121:
+<code>y₀</code>, <code>ζ</code>, <code>ω</code> and <code>κ₁</code> all reproduce Ohtsuki's printed digits, and three
+independent routes to <code>Vol(5₂)</code> agree to 121 digits.</p>
+<h2>Gap 3 — ✅ <strong>CLOSED 2026-08-30</strong>, end to end, sorry-free</h2>
+<p>And closed for a triangulation, not just a tetrahedron. Six new declarations,
+all <code>#print axioms</code>-clean (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only).</p>
+<p><strong>The gap, measured rather than asserted.</strong> This container has a working Lean
+setup — 7268 Mathlib oleans plus 1926 QOU oleans restored from the
+<code>lake-cache/qou-v4-24-0</code> orphan branch, driven by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-direct-cone.sh"><code>scripts/lean-direct-cone.sh</code></a>
+— and a Mathlib source checkout at the pinned rev <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a>. So the survey
+below is grep over the actual pinned source:</p>
+<table>
+<thead>
+<tr>
+<th>wanted</th>
+<th>in Mathlib at <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strictConcaveOn_of_deriv2_neg</code></td>
+<td><strong>yes</strong>, but 1-D only (interval in ℝ)</td>
+</tr>
+<tr>
+<td>any multi-dim convexity-from-second-derivative</td>
+<td><strong>no</strong> — <code>StrictConvexOn.*fderiv</code>, <code>ConvexOn_of_hasFDeriv</code>: zero hits</td>
+</tr>
+<tr>
+<td><code>ConvexOn.comp_affineMap</code> / <code>ConcaveOn.comp_affineMap</code></td>
+<td><strong>yes</strong></td>
+</tr>
+<tr>
+<td>the <strong>strict</strong> <code>comp_affineMap</code></td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><code>Finset</code>-indexed sum of concave functions</td>
+<td><strong>no</strong> — <code>ConvexOn.sum</code>, <code>concaveOn_sum</code>: zero hits</td>
+</tr>
+<tr>
+<td>Hall / max-flow–min-cut</td>
+<td><strong>yes</strong>, <code>Finset.all_card_le_biUnion_card_iff_exists_injective</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What was actually missing was one sentence.</strong> <code>QOU.Knot.RivinConcavity</code> already
+proved concavity along a <em>line</em>, and its docstring said "strict concavity on a
+convex set is exactly strict concavity along every segment". True, and asserted
+in prose. <code>QOU.MathlibExt.strictConcaveOn_of_segments</code> is that sentence as a
+theorem, and <code>StrictConcaveOn.restrict_segment</code> is its converse — the two
+together make it an iff.</p>
+<p><strong>Gap 3's framing overstated the cost, exactly as Gap 4's did.</strong> It was recorded
+as wanting "negative-definite Hessian on the tangent space of an affine
+constraint", which suggests affine subspaces, tangent spaces and restricted
+Hessians. None is needed: <em>every segment between two points of <code>S</code> already has
+its direction in the directions of <code>S</code></em>, so quantifying over pairs in <code>S</code> <strong>is</strong>
+quantifying over tangent directions. For <code>S ⊆ {Σθ = π}</code> the direction
+automatically satisfies <code>u+v+w = 0</code> — precisely the tangency <code>cot_quadratic_pos</code>
+consumes. The general lemma is nine lines and mentions no geometry.</p>
+<p>That is now twice this bean has costed a gap by the price of the hard theorem
+rather than the price of stating it minimally and deriving the rest. Worth
+treating as the bean's standing bias, not a coincidence.</p>
+<p><strong>Delivered</strong></p>
+<ul>
+<li><code>QOU/MathlibExt/StrictConcaveOnSegments.lean</code> — <code>strictConcaveOn_of_segments</code>,
+<code>strictConcaveOn_of_deriv2_neg_along_segments</code>, <code>StrictConcaveOn.comp_affineMap</code>
+(strict, injective), <code>StrictConcaveOn.restrict_segment</code>.</li>
+<li><code>QOU/MathlibExt/ConcaveOnSum.lean</code> — <code>ConcaveOn.sum</code>, <code>ConvexOn.sum</code>,
+<code>StrictConcaveOn.sum_of_mem</code>. The last takes <strong>one</strong> strict summand and lets
+the rest be concave; that asymmetry is forced, because a per-tetrahedron
+volume read on the whole polytope is constant in the other tetrahedra and so
+never strictly concave there.</li>
+<li><code>QOU/Knot/RivinConcavitySimplex.lean</code> — <code>strictConcaveOn_tetVol</code> (one ideal
+tetrahedron, on the simplex in ℝ³) and <code>strictConcaveOn_totalVol</code> (a whole
+triangulation, on any convex tetrahedron-wise-admissible set). The gluing
+equations never appear: they are linear, so whatever polytope they cut out is
+convex, and concavity does not care which convex set it is handed.</li>
+</ul>
+<p><strong>Also fixed while here:</strong> <code>BlochWignerSymmetry.lean</code> and
+<code>FiveTwoOhtsukiBridge.lean</code> were landed unverified last session and had two real
+errors — <code>field_simp</code> matches non-vanishing hypotheses <em>syntactically</em>, so
+<code>z − 1 ≠ 0</code> does not discharge a <code>(1 − z)⁻¹</code>; and <code>Complex.abs</code> does not exist at
+this rev. 11 of their 12 declarations are now confirmed sorry-free, the
+exception being <code>volume_conjecture_five_two</code>, which routes through the still-open
+part (C).</p>
+<p><strong>Not done, and why.</strong> The corpus's <code>lean-axiom-guard.py</code> cannot render a verdict
+here: ~120 registry modules have missing or stale oleans, all pre-existing
+(SchurWeyl, Torsion, Schensted — none touched by this work) because the restored
+cache predates HEAD. Rebuilding them is unrelated to this change.</p>
+<p><strong>Ordering update.</strong> <del>Gap 2</del> → <del>Gap 3</del> → Gap 1 (upstream <code>Cl₂</code>/<code>Λ</code>; the corpus
+already has them, so this is a contribution, not a blocker) → Gap 4 → Gap 5.
+All five new <code>MathlibExt</code> lemmas are written to be upstreamable unchanged.</p>
+<h2>Gap 5 — first bricks landed, and part (C) is proved (2026-08-30)</h2>
+<p>Not the whole gap. Steepest descent and stationary phase are still absent from Mathlib
+(<code>grep -ril "steepest descent\|stationary phase\|Laplace"</code> over <a href="https://github.com/litlfred/qou/commit/f897ebcf"><code>f897ebcf</code></a>: nothing),
+and nothing here produces an asymptotic expansion. What is done is the part that does
+<strong>not</strong> need them, isolated so the cost of the part that does is visible.</p>
+<p><strong><code>QOU/MathlibExt/ExponentialGrowthRate.lean</code></strong> — <em>a sub-exponential factor cannot
+change an exponential growth rate</em>. Every volume-conjecture instance re-derives this
+per knot; it is one fact.
+<code>tendsto_log_norm_div_of_tendsto_one</code> <strong>discharges part (C)</strong> of the <code>5₂</code> bridge, and
+<code>volume_conjecture_five_two</code> is now <strong>sorry-free</strong>: nothing stands between Ohtsuki's
+Theorem 1.1 and the volume conjecture for <code>5₂</code> but the two identities (B) and (D),
+which the bridge takes as explicit hypotheses. Also <code>tendsto_log_div_of_sandwich</code>, the
+squeeze skeleton the <code>4₁</code> and Borromean proofs each write out separately.</p>
+<p><strong><code>QOU/MathlibExt/HalfPlaneNonCancellation.lean</code></strong> — the missing <em>direction</em>. Mathlib
+gives <code>‖Σz‖ ≤ Σ‖z‖</code> free and nothing the other way, and that asymmetry is where every
+open instance sits: the upper halves of the squeezes are done, the lower halves are
+not. Full non-cancellation is false in general and proving it where it matters <em>is</em>
+steepest descent — but terms confined to a half-plane keep a <code>cos α</code> share, with a
+constant independent of the number of terms. Measured on the Whitehead-chain sums the
+inner clasp sum is exactly phase-free at <code>e^{2πi/N}</code>; the outer sum spans 347–351°. So
+this settles the inner sums and isolates the outer one as the real obstruction.</p>
+<p>Two hypotheses became theorems on the way: <code>kashaev_eventually_ne_zero</code> (a ratio
+tending to 1 is eventually non-zero), and the class field now writes <code>N^{3/2}</code> as a
+<em>real</em> power cast into <code>ℂ</code> rather than <code>Complex.cpow</code> — faithful, since Ohtsuki's
+<code>N^{3/2}</code> is a positive real and <code>cpow</code> would import a branch choice he does not make.</p>
+<h2>Adjacent: two prose assertions turned into theorems</h2>
+<p>Both were claims I had made in text, and the discipline says a claim that can be
+proved should not stay prose.</p>
+<ul>
+<li><strong><code>QOU/BraidKnot/TorusKnotTracePolynomial.lean</code></strong> — the cheat sheet's <code>P_m</code> closed
+form, recorded there as "sympy-exact across <code>m = 1..6</code>", is now <code>traceIdentity</code>:
+sorry-free, any field of characteristic zero, no bound on <code>m</code>. Route is the shared
+Chebyshev recursion (<code>q² + q⁻² = h² + 2</code>), with <code>choose_shift_identity</code> the Pascal
+fact underneath. <strong>My first derivation of that coefficient identity was wrong</strong> —
+<code>h²·S_m</code> shifts the index, so it contributes <code>C(m+j−1, 2j−2)</code>, not <code>C(m+j, 2j−2)</code>.</li>
+<li><strong><code>QOU/MathlibExt/CoshCosSeparation.lean</code></strong> — <code>cosh a/cosh b &#x3C; 1 &#x3C; cos a/cos b</code> for
+all <code>0 &#x3C; a &#x3C; b &#x3C; π/2</code>. This makes the refutation of the cheat sheet's
+"the 1 % gap is the cosh-vs-cos discrepancy" structural instead of arithmetic at one
+point: the two readings bracket <code>1</code> at <em>every</em> admissible <code>η</code>, so swapping <code>cosh</code> for
+<code>cos</code> moves the answer across <code>1</code> and away from the SM value, rather than perturbing
+it by a percent.</li>
+</ul>
+<h2>On the mass/binding magnitude gaps — this machinery does not close them</h2>
+<p>Asked directly, so recorded directly. None of the convexity, growth-rate or
+non-cancellation work touches the mass/binding magnitudes.</p>
+<p><strong>But my stated reason was wrong, and I checked it only after being asked to scope the
+work (2026-08-31).</strong> I wrote that the dominant budget (+2.89 % → +3.86 %) <em>is</em> the
+per-knot <code>VolDensity(K, q₀)</code> wire-up, "64 of 65 atom-touching scripts". That is a
+2026-06-02 audit figure, superseded three times over:</p>
+<ul>
+<li><strong>Absolute mass is EXCISED</strong> — owner ruling 2026-08-11, "NO ABSOLUTE MASS — excise
+the notion". There is no absolute-mass magnitude for a wire-up to move.</li>
+<li><strong>The swap makes it worse.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/computations/canonical_mass.py"><code>computations/canonical_mass.py</code></a> records <code>per_block</code>
+→ <strong>406 MeV (−57 %)</strong> against λ_A's 966 (+2.96 %, itself a fit), because both apply
+<code>1/ℏ_q²</code> to the wrong (Borromean) volume. <code>per_block</code> is binding-ratios-only by the
+2026-06-24 ruling; absolute mass routes through the <code>canonical_mass</code> facade.</li>
+<li><strong>The budget is the λ_A fit artifact</strong>, refuted 2026-06-24 — not a wire-up signature.</li>
+</ul>
+<p>And the count is not live: measured 2026-08-31, <code>vol_density_borromean</code> appears in
+<strong>8</strong> files, of which two are probes, two are <code>_li_2_q_util</code> plus its vendored mirror,
+and the <code>mass_table_comprehensive.py</code> hit is a <em>reporting field</em>, not a mass
+computation. Bean <a href="../0voz/"><code>0voz</code></a> (the migration) is completed; milestone <a href="../4f2d/"><code>4f2d</code></a> closed and
+re-verified in <a href="https://github.com/litlfred/qou/pull/4822">PR #4822</a>.</p>
+<p><strong>How I got it wrong is the reusable part.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/docs/canonical-derivation-cheat-sheet.md"><code>docs/canonical-derivation-cheat-sheet.md</code></a>
+is the PRIMARY coordination document and it <strong>contradicts itself</strong>: its §5 backlog row 1
+and manager view still present the +2.89 % budget as a live gap to close, while its
+step-9a row already says the same figure is a refuted fit artifact and its item 1 of the
+queue already says "binding-side only". I read the stale half. Both halves are now
+banner-marked — the doc had the correction in it and the correction was not where a
+reader looking for open work would land. The binding scale rides on the VC for <strong>8₁₁</strong>, which stays open (see
+<a href="../qou-b5h9/"><code>qou-b5h9</code></a>); <code>5₂</code> is not in that chain. So: conditionality stated more sharply, numbers
+unmoved.</p>
+<h2>Active Lease (<a href="../qou-s028/"><code>qou-s028</code></a> Write-Ahead, 2026-11-28T21:39:30Z)</h2>
+<ul>
+<li><strong>Holder:</strong> Sibling 1 (<a href="https://github.com/litlfred/qou/commit/487a37fa"><code>487a37fa</code></a>)</li>
+<li><strong>Worktree:</strong> <code>/Users/litlfred/space_cats/qou-wt/ws1-precision</code></li>
+<li><strong>Branch:</strong> <code>claude/drain-mlgp-rivin-affine-concavity-20261128</code></li>
+</ul>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10176">PR #10176</a> (<code>RivinAffineSliceStrictConcavity.lean</code>) (<a href="https://github.com/litlfred/qou/commit/9699ebd4b6b780eff08faa680c535d46036082a3"><code>9699ebd4b6b780eff08faa680c535d46036082a3</code></a>).</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

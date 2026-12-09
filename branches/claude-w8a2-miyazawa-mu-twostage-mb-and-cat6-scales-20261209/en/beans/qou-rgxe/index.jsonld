@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rgxe",
+  "dcterms:title": "Audit doc: eigenfunction-relation -> weight-kernel link; wire scope note into conj:binding-manybody-eq-jet-filtration",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T14:01:41Z",
+  "dcterms:modified": "2026-07-11T14:14:14Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rgxe--audit-doc-eigenfunction-relation-weight-kernel-lin.md"
+  },
+  "dcterms:description": ""
+}

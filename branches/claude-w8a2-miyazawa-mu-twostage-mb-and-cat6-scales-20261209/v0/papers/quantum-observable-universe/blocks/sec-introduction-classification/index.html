@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec:introduction-classification</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-introduction-classification",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:introduction-classification",
+  "kind": "prose",
+  "title": "Classification",
+  "text": "intro-classification.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/sec-introduction-classification/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>sec:introduction-classification</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/sec-introduction-classification</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:introduction-classification">en/quantum-observable-universe/#sec:introduction-classification</a>.</p>
+<section class="fa-node-text">
+<p><strong>Classification.</strong></p>
+<p>Every structure, state and particle word in the paper falls into one of three classes. A <strong>forced</strong> item follows from the axioms, either proved or with its formal proof pending, and no free choice enters it. A <strong>named choice</strong> is adopted rather than derived; each has one entry in the <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">register of named choices</a>, and every block that uses it links there. An <strong>open</strong> item is one whose mechanism the model does not yet capture; its miss is reported, and no constant is fitted to close it.</p>
+<p><strong>Structures.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>What forces it</th>
+<th>Class</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The category <code class="language-math math-inline">\mathrm{Rep}\,U_q(\mathfrak{sl}_2)</code> and its spin labels</td>
+<td>the axioms of a quantum observable universe</td>
+<td>forced</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:spin-labels">spin labels</a></td>
+</tr>
+<tr>
+<td>Rank two of the transcription functor <code class="language-math math-inline">\tau</code></td>
+<td>unitarity of <code class="language-math math-inline">\tau</code></td>
+<td>forced</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:transcription-fibre-rank-two">rank two from unitarity</a></td>
+</tr>
+<tr>
+<td>Pivotal structure and quantum dimension</td>
+<td>rigidity and the balancing twist</td>
+<td>forced</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:mass-states-classification">classification of states</a>, item 2</td>
+</tr>
+<tr>
+<td>The symmetrising trace <code class="language-math math-inline">\tau_0</code> on <code class="language-math math-inline">H_n(q)</code></td>
+<td>the Markov property and <code class="language-math math-inline">\tau_0(T_i) = 0</code>; the <a href="../../../../../en/quantum-observable-universe/#prop:mass-states-classification">Frobenius axioms</a> alone admit a family</td>
+<td>forced, given positivity of the slot product</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:mass-states-classification">classification of states</a>, item 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>States.</strong> A scalar observable is a state applied to the <a href="../../../../../en/quantum-observable-universe/#def:mass-tower-su-q2-valued">mass with values in the representation ring</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Observable</th>
+<th>State</th>
+<th>Class</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mass and binding</td>
+<td>the Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code></td>
+<td>named choice</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-frobenius-selection">Markov trace selection</a>; <a href="../../../../../en/quantum-observable-universe/#rem:mass-roles-as-states">roles of the states</a></td>
+</tr>
+<tr>
+<td>Colour slot</td>
+<td>the symmetrising trace <code class="language-math math-inline">\tau_0</code>, equal to the <a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">Molien colour measure</a></td>
+<td>forced, given positivity of the slot product</td>
+<td><a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 11</td>
+</tr>
+<tr>
+<td>Koide balance of the lepton masses</td>
+<td>the canonical post-<code class="language-math math-inline">\tau</code> module trace <code class="language-math math-inline">\operatorname{tr}_R</code> on <code class="language-math math-inline">\operatorname{End}_R(\tau(V)^{\otimes 3})</code></td>
+<td>forced (unique cyclic post-<code class="language-math math-inline">\tau</code> trace; <code class="language-math math-inline">\dim\tau(V) = 2</code>)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:koide-fibre-generation-weight">post-transcription Koide trace</a></td>
+</tr>
+<tr>
+<td>Electroweak scale</td>
+<td>one trace on the tensor product, at a chosen scale</td>
+<td>named choice</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prose:accuracy-dashboard">accuracy dashboard</a></td>
+</tr>
+<tr>
+<td>Muon-to-electron ratio through <code class="language-math math-inline">\mathrm{Vol}(4_1)</code></td>
+<td>none: the volume of <code class="language-math math-inline">4_1</code> is a limit of coloured invariants, not a state at real <code class="language-math math-inline">q</code></td>
+<td>open</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prose:accuracy-dashboard">accuracy dashboard</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Particle words.</strong> Each named particle word, with its selection status (proved selection, formal proof pending, or named choice), is listed in <a href="../../../../../en/quantum-observable-universe/#tbl:intro-gg-hadron-highlights">the two-photon hadron table</a>.</p>
+<p><strong>Open mechanisms.</strong> The neutron–proton mass difference, the binding of nuclei beyond pairwise terms (<a href="../../../../../en/quantum-observable-universe/#rem:delta-lambda-value-vs-magnitude">value and magnitude</a>), quark and lepton mixing, and the running of couplings are not captured. Their misses are reported in <a href="../../../../../en/quantum-observable-universe/#tbl:intro-sm-26-parameters">the Standard Model parameter table</a> and the <a href="../../../../../en/quantum-observable-universe/#prose:accuracy-dashboard">accuracy dashboard</a>.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-classification.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-classification.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>sec:introduction-classification</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Classification</dd>
+<dt>text</dt><dd>intro-classification.md</dd>
+<dt>meta</dt><dd><code>{&quot;position&quot;:&quot;opening&quot;}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

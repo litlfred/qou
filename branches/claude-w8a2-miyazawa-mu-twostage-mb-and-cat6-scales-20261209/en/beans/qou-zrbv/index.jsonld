@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zrbv",
+  "dcterms:title": "Infra: Hecke NF numerical evaluation pipeline",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:39:43Z",
+  "dcterms:modified": "2026-11-22T21:54:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zrbv--infra-hecke-nf-numerical-evaluation-pipeline.md"
+  },
+  "dcterms:description": "Blocks: four_term_pair_nucleon (1), chi_v21_hoefsmit_matrix_derivation (1), qbeta_per_block_chi_closed_forms (2). Need Grobner-Shirshov NF reducer + Markov trace eval at q0 in Lean.\n\n- **Round 87 (`https://github.com/litlfred/qou/pull/8401`, head `e8b8112ae090b9f21e8140c9696e25d7da0297c6`)**: Formalized theorem + 80-dps witness (`status: in-progress`).\n\n\n\n## Claim reset 2026-11-22\nIn-progress only through an untouched batch PR / no live branch (applicability review, thread \"Coordinate the L2 1-ppQ derivation plan\"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up."
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-coloured-jones-q-holonomic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:coloured-jones-q-holonomic",
+  "kind": "proposition",
+  "title": "The coloured Jones function of a knot is $q$-holonomic",
+  "cites": [
+    "references/garoufalidis-le-2005"
+  ],
+  "tags": [
+    "coloured-jones",
+    "q-holonomic",
+    "q-difference",
+    "classical",
+    "knot-invariant"
+  ],
+  "text": "coloured-jones-q-holonomic.md",
+  "provenance": "authored"
+}

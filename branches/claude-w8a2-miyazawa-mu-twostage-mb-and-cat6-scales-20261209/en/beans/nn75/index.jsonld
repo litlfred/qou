@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "nn75",
+  "dcterms:title": "A: wire per-lambda Gram redistribution into jet-filtration extensive-binding thread",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T00:02:15Z",
+  "dcterms:modified": "2026-07-04T00:27:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/nn75--a-wire-per-lambda-gram-redistribution-into-jet-fil.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "uwpg",
+  "dcterms:title": "ρ-normalisation: isolate sinh/Coulomb-channel ρ for ³H-³He mirror split (residual 18%, no fit)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-22T18:26:34Z",
+  "dcterms:modified": "2026-06-22T18:31:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/uwpg--%CF%81-normalisation-isolate-sinhcoulomb-channel-%CF%81-fo.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-baxterised-hecke-ybe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:baxterised-hecke-ybe",
+  "kind": "proposition",
+  "title": "The Baxterised Hecke generator satisfies the Yang-Baxter equation with spectral parameter",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "cites": [
+    "references/kohno1987",
+    "references/kirillov-reshetikhin1989"
+  ],
+  "tags": [
+    "yang-baxter",
+    "spectral-parameter",
+    "baxterisation",
+    "hecke-algebra",
+    "transfer-matrix",
+    "r-matrix"
+  ],
+  "leanRef": "qou:QOU.TransferMatrixLie.baxter_ybe",
+  "text": "baxterised-hecke-ybe.md",
+  "provenance": "authored"
+}

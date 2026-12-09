@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kbjc",
+  "dcterms:title": "B5a: q-binomial (Gaussian) coefficients + Pascal/symmetry identities over a field. [track5]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:34:38Z",
+  "dcterms:modified": "2026-11-28T16:08:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1oif/",
+    "dcterms:identifier": "qou-1oif",
+    "dcterms:title": "S_n / Specht / SYT / RSK residuals (programme sp00 completed)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kbjc--b5a-q-binomial-gaussian-coefficients-pascalsymmetr.md"
+  },
+  "dcterms:description": "## Round 64 Progress (`lane-e667`)\n- Formalized `qou-7xt3`, `qou-ck0g`, `qou-em1j`, `qou-kbjc`, `qou-w0zn` in `QOU.Foundations.ThreeCellPosetOrbitSizeBarSymEigenvalueLengthGeneratingQBinomialUpDownWeyl` (`0` warnings, `0` `sorry`, `0 CRITICAL / 0 major / 0 advisory` across all 6 directory-mode static vacuity & borrowed-name audits).\n- Verified with 80-dps `mpmath` probe and 2-commit witness stamp (`COMMIT1 = 13e718201144523610e11912018cdb123e6155b3`, `COMMIT2 = 06940a10b90934e8a8d7233d592147be01aa5979`, `scriptHash = 01e1202f7b26`, `allPassed = true`).\n- Opened PR https://github.com/litlfred/qou/pull/8323 (`ready-to-merge`, `release`, `ready: 06940a10b90934e8a8d7233d592147be01aa5979`).\n- Keeping bean at `status: in-progress` pending merge and verification.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8323, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n## 2026-11-22 — residue proved, on branch claude/hecke-sw-bean-drain-2026-11-22 (wave-2 drain)\n\nMost of this bean was already on main: `HabiroTailStar.gaussBinom` (generic CommRing) with both Pascal rules, vanishing for k>n and [n,n]=1, and `MathlibExt.GaussianBinomial.prod_mul_gaussG` (the product formula). Added on that definition, not a new copy: `GaussBinomSymm.gaussBinom_symm` ([a+b,a] = [a+b,b]), `gaussBinom_symm'`, `gaussBinom_one` ([n,k]_1 = choose). lean-direct exit 0, axioms [propext, Quot.sound]. Commit 1391de67e. Close when merged.\n\n## 2026-11-22 applicability verdict (hecke-schur-weyl-lean drain): APPLIES. No retired premise (photon form, electron, convention C, z=1 base, census, absolute mass, muon pin A) appears; the content is pure Hecke/S_n algebra, independent of today's rulings. Proved in PR #9132 (open); close on merge.\n\n\n\n## 2026-11-23 — WS4 Consolidation Update (PR #9189)\n- Consolidated `#9132` (`QOU/MathlibExt/GaussBinomSymm.lean`: `gaussBinom_symm` over any `Field K`, 3 theorems, 0 `sorryAx`) into Ready PR https://github.com/litlfred/qou/pull/9189 (`b5d39499b04`).\n\n\n## Resolution Verified on origin/main (2026-11-23)\n\nVerified resolved on `origin/main` via PR #9189 (`bdb0f07969a`, consolidating #9132, closing #9131): Gaussian binomial symmetry `gaussBinom_symm` (`[a+b, a]_q = [a+b, b]_q`) and `q = 1` specialization proved sorry-free in `QOU/MathlibExt/GaussBinomSymm.lean`.\n\n## 2026-11-28: closed completed — merged to main\nPR #9132 was consolidated onto main by the owner in PR #9189 (bdb0f07969); issue #9131 closed. On main (paths after the tree reorganisation): folio/quantum-observable-universe/lean/MathlibExt/SymmetricGroupPoincare.lean (sum_pow_length) and folio/quantum-observable-universe/lean/QCalculus/GaussBinomSymm.lean (gaussBinom_symm, gaussBinom_one), found by code search on main."
+}

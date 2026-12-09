@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-w8hn",
+  "dcterms:title": "B2b: define H_n(q) — quadratic (T_s−q)(T_s+1)=0 + braid relations (FreeAlgebra quotient or T_w basis). [track2]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:34:39Z",
+  "dcterms:modified": "2026-07-24T21:05:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w8hn--b2b-define-h-nq-quadratic-t-sqt-s10-braid-relation.md"
+  },
+  "dcterms:description": ""
+}

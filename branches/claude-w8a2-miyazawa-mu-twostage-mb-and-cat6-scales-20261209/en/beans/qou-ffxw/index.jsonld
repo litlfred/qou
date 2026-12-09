@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ffxw",
+  "dcterms:title": "Adjudicate parity-split discrepancy: per-parity s* zeta^2-plane gate-pass vs shared-s unresolved (two #3818 probes)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T15:33:51Z",
+  "dcterms:modified": "2026-07-17T20:25:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ffxw--adjudicate-parity-split-discrepancy-per-parity-s-z.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jss6",
+  "dcterms:title": "Session: Borromean 3-body magnitude — H9 joint-trace lift (near-miss lead)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T19:38:37Z",
+  "dcterms:modified": "2026-07-26T19:38:53Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jss6--session-borromean-3-body-magnitude-h9-joint-trace.md"
+  },
+  "dcterms:description": ""
+}

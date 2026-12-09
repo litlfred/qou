@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:torus-knot-shell-binding-construction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding-construction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:torus-knot-shell-binding-construction",
+  "kind": "remark",
+  "title": "Construction sketch of the withdrawn torus-knot shell-binding proposal",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding",
+    "papers/quantum-observable-universe/blocks/def-inter-shell-operator",
+    "papers/quantum-observable-universe/blocks/def-chebyshev-torus-coefficients"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-inter-shell-operator",
+  "text": "torus-knot-shell-binding-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding-construction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:torus-knot-shell-binding-construction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding-construction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:torus-knot-shell-binding-construction">en/quantum-observable-universe/#rem:torus-knot-shell-binding-construction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Construction sketch of the withdrawn torus-knot shell-binding proposal.</strong> This remark sketches the construction of the <a href="../../../../../en/quantum-observable-universe/#rem:torus-knot-shell-binding">withdrawn shell-binding proposal</a>. Steps (i) and (v) use the rule that a closing shell of size <code class="language-math math-inline">n_s</code> is bound by the torus knot <code class="language-math math-inline">T_{2,n_s}</code>, which has no derivation (the word <code class="language-math math-inline">(\sigma_0\sigma_1)^2\sigma_0</code> closes to <code class="language-math math-inline">T(2,4)</code>, not to <code class="language-math math-inline">T(2,5)</code>), so the sketch establishes no shell-binding result.</p>
+<p>The construction proceeds by induction on nucleon count, with shell closures detected by palindromic word-length histograms.</p>
+<p><strong>(i) Shell closure triggers the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-inter-shell-operator">inter-shell operator</a>.</strong>
+When the word-length histogram of <code class="language-math math-inline">\bar{\mathcal{N}}(p, n)</code> is palindromic at nucleon count <code class="language-math math-inline">A = A_{\mathrm{close}}</code>, the next nucleon crosses the closed shell via <code class="language-math math-inline">\Phi_{\mathrm{shell}}^{(\ell)}</code> with the torus knot <code class="language-math math-inline">T_{2, n_s}</code>, where <code class="language-math math-inline">n_s = A_{\mathrm{close}} - A_{\mathrm{prev}}</code> is the size of the closing shell.</p>
+<p><strong>(ii) Normalization is preserved across shell boundaries.</strong>
+The inter-shell operator <code class="language-math math-inline">\Phi_{\mathrm{shell}}^{(\ell)}</code> produces a Gröbner--Shirshov normal form. As in the intra-shell step, the Chebyshev crossing element <code class="language-math math-inline">(c_{n_s}\sigma + d_{n_s})</code> is linear in <code class="language-math math-inline">\sigma</code>, and the division algorithm produces a unique normal form remainder. The palindromic structure of the previous shell is preserved: the new nucleon's generators act on strands <code class="language-math math-inline">A, A+1, \ldots</code>, which are disjoint from the closed shell's generators <code class="language-math math-inline">0, \ldots, A_{\mathrm{close}} - 1</code>.</p>
+<p><strong>(iii) Shell capacities from the six embeddable torus knots.</strong>
+The embeddable torus knots on the Bring surface assign shell sizes via their <code class="language-math math-inline">r \times s</code> products.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:torus-knot-shell-binding-table2-data">Table 2</a>.</p>
+<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-shell-braid-capacity">shell capacity</a> is the number of nucleon pairs that the torus knot can bind. Each torus knot <code class="language-math math-inline">T_{r,s}</code> mediates a shell of size <code class="language-math math-inline">r \times s</code> nucleon crossings. The actual shell occupancy is the number of nucleon pairs (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> + <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>) that fill the shell before palindromic closure.</p>
+<p>The degree-1 knots (<code class="language-math math-inline">T_{2,n}</code>, single-strand meridional winding) establish the primary shell sequence. The degree-2 knots (<code class="language-math math-inline">T_{2,9}</code>, <code class="language-math math-inline">T_{3,4}</code>) provide sub-shell splittings that refine the primary shells.</p>
+<p><strong>(iv) The cumulative magic number sequence.</strong>
+The magic numbers are the cumulative sums of shell occupancies. Each shell closes when same-type nucleons fill all available crossings:</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:torus-knot-shell-binding-table3-data">Table 3</a>.</p>
+<p>A closed from-<code class="language-math math-inline">q</code> derivation of the full sequence — reconciling the Table-2 <code class="language-math math-inline">r\times s</code> capacities with the Table-3 occupancies — is open; the induction above does not supply it. The comparison with the observed magic numbers is in the comparison remark.</p>
+<p><strong>(v) Energy gap at shell boundaries.</strong>
+The Hecke energy <code class="language-math math-inline">\Delta E</code> jumps by a factor <code class="language-math math-inline">\sim |\lambda_+(T_{2,n_s})/\lambda_-(T_{2,n_s})|</code> at each shell boundary. The ratio <code class="language-math math-inline">\Delta E_{A_{\mathrm{close}}+1}/\Delta E_{A_{\mathrm{close}}}</code> defines the shell gap, the algebraic signature of the transition from intra-shell (bare crossings) to inter-shell (torus knot crossings). The gap grows with shell size because the torus knot eigenvalue ratio <code class="language-math math-inline">|\lambda_+/\lambda_-| = q^{2n_s}</code> increases exponentially.</p>
+<h2>Gröbner--Shirshov preservation across all shells (inductive summary)</h2>
+<p>The full inductive argument for the construction of any nucleus <code class="language-math math-inline">\mathcal{A}(Z, N)</code> proceeds as follows:</p>
+<ol>
+<li><strong>Base.</strong> <code class="language-math math-inline">\bar{\mathcal{N}}(1, 0) = \mathbf{1}</code>, which is in normal form by definition.</li>
+<li><strong>Intra-shell step.</strong> Given <code class="language-math math-inline">\bar{\mathcal{N}}_A</code> in normal form within shell <code class="language-math math-inline">\ell</code>, the next nucleon crosses via the bare transfer matrix <code class="language-math math-inline">(c_j\sigma_j + d_j)</code>. Gröbner--Shirshov division ensures the result is in normal form.</li>
+<li><strong>Shell closure detection.</strong> After each step, the word-length histogram is checked. If it is palindromic, the shell is closed.</li>
+<li><strong>Inter-shell step.</strong> After a shell closure, the next nucleon crosses the closed shell via the Chebyshev crossing element <code class="language-math math-inline">(c_{n_s}\sigma + d_{n_s})</code> of <code class="language-math math-inline">T_{2, n_s}</code>. Because this element is linear in <code class="language-math math-inline">\sigma</code>, it enters the Gröbner--Shirshov division exactly like an intra-shell crossing. The algorithm produces a normal form.</li>
+<li><strong>Repeat</strong> until <code class="language-math math-inline">A = Z + N</code> nucleons are linked.</li>
+</ol>
+<p>At every step, the Gröbner--Shirshov division algorithm produces a unique normal form. The inter-shell step differs only in the magnitude of the crossing coefficients, not in algebraic structure. Normalization preservation follows from the same theorem used for intra-shell steps.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/torus-knot-shell-binding-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/torus-knot-shell-binding-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:torus-knot-shell-binding-construction</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Construction sketch of the withdrawn torus-knot shell-binding proposal</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding</li><li>papers/quantum-observable-universe/blocks/def-inter-shell-operator</li><li>papers/quantum-observable-universe/blocks/def-chebyshev-torus-coefficients</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-inter-shell-operator</dd>
+<dt>text</dt><dd>torus-knot-shell-binding-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

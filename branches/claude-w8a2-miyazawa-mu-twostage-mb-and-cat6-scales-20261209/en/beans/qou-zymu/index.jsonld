@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zymu",
+  "dcterms:title": "Re-run the 507 li_2_q-reachable witness producers after the max_k truncation fix",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T13:03:00Z",
+  "dcterms:modified": "2026-10-04T15:13:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zymu--re-run-the-507-li-2-q-reachable-witness-producers.md"
+  },
+  "dcterms:description": "`li_2_q` had `max_k=2000` while its own convergence needs 7,083 terms at the\nbrane tower's largest argument. It returned silently, so every consumer got a\nvalue correct to ~21 digits while believing it had 70. Fixed in 935c11c33\n(closed-form dispatch at |z| = 1/q, max_k raised, non-convergence now raises).\n\n**Every witness computed before that fix is suspect at digit ~22.** That includes\nthe 563 regenerated in a0ee2ac5e, which used the truncated series.\n\n## Scope — measured, not guessed\n\nAn import-graph scan (transitive closure out from `_li_2_q_util`, flat-namespace\nbare-name resolution):\n\n    modules transitively reaching li_2_q : 641\n      of which are witness producers      : 528\n      already re-run post-fix             :  21\n      NOT yet re-run                      : 507\n\n**528 is an upper bound, not the affected count.** It is *import* reachability:\nanything importing `mass_at_3A_proper` inherits the edge whether or not it ever\ncalls `li_2_q`. The direct-caller set is ~25. The true affected set lies between,\nand the only way to establish it is to re-run and diff — a producer is affected\niff its witness payload actually moves.\n\n## Known affected so far\n\n- `pentagon-reduction-li2q.witness.json` — moved at digit ~22, exactly the\n  predicted truncation error.\n- Of 23 direct consumers re-run, only **2** changed a real value. So the\n  proportion affected is low; the tail matters because it includes proton-mass\n  paths (`derive_m_p_hecke_full_tower_50dps.py`, `m_p_m_e_li2q.py`).\n\n## Method\n\nRe-run, then keep ONLY witnesses whose payload changed substantively — revert\nprovenance/timestamp-only churn rather than commit it. Two hard-won guards:\n\n1. **Timeout must exceed the slowest producer.** A 45s cap gutted five witnesses\n   mid-write; `chi-numpy-dtype-fix-benchmark` alone runs 408s.\n2. **`witness_shape_guard.py` is the safety net** — a gutted witness scores zero\n   raw floats, which the raw-float64 ratchet reads as a perfect drain.\n\n## Not to be silenced\n\nProducers whose output carries raw float64 must be fixed at the producer before\ntheir witnesses land (three were, in dd4ac1494 — and that surfaced both casimir\nproducers computing at a float64 `q` wrong beyond digit 16).\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-23 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up."
+}

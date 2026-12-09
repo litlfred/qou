@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-frobenius-lepton-meson-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:frobenius-lepton-meson-bridge",
+  "kind": "proof",
+  "title": "Proof of Frobenius restriction: $V_{(2,1)} \\!\\downarrow_{H_2} = V_{(2)} \\oplus V_{(1,1)}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-frobenius-lepton-meson-bridge"
+  ],
+  "text": "frobenius-lepton-meson-bridge-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:q-beta-direction-sanity-gate-argument</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate-argument",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-beta-direction-sanity-gate-argument",
+  "kind": "remark",
+  "title": "Argument for q beta direction sanity gate (not a proof)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate",
+  "text": "q-beta-direction-sanity-gate-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate-argument/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:q-beta-direction-sanity-gate-argument</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate-argument</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:q-beta-direction-sanity-gate-argument">en/quantum-observable-universe/#rem:q-beta-direction-sanity-gate-argument</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Argument for q beta direction sanity gate (not a proof).</strong></p>
+<h2>Proof</h2>
+<p>Write <code class="language-math math-inline">q_0</code> for the aether modulus, <code class="language-math math-inline">u = b(q)\,\hbar_q^2</code> for the
+ladder variable of the precision-ladder factorisation</p>
+<pre><code class="language-math math-display">\mathfrak{Q}_\beta(q)
+= Q_A(q)\cdot\cos\bigl(\alpha_{\text{eff}}(q)\bigr)
+  \cdot\prod_{k \ge 2}\bigl(1 + c_k\,u^k\bigr)</code></pre>
+<p>(<a href="../../../../../en/quantum-observable-universe/q-beta-c-2-eq-neg-one-structural.md"><code class="language-math math-inline">c_2</code> structural identity</a>),
+<code class="language-math math-inline">u_0 \approx 8.517\times 10^{-3}</code> for its aether value, and <code class="language-math math-inline">c_k</code>
+for the pinned ladder coefficients. A candidate Habiro element <code class="language-math math-inline">F(q)</code>
+is a proposed closed form for the correction factor
+<code class="language-math math-inline">\mathfrak{Q}_\beta(q)/[Q_A(q)\cos(\alpha_{\text{eff}}(q))]</code>
+(<a href="../../../../../en/quantum-observable-universe/q-beta-c-k-recursion-from-habiro-q-difference.md"><code class="language-math math-inline">c_k</code> recursion</a>),
+and the target magnitude is</p>
+<pre><code class="language-math math-display">F_{\text{target}}(q_0)
+:= \frac{\mathfrak{Q}_\beta^{\text{CODATA}}}
+        {Q_A(q_0)\cdot\cos\bigl(\alpha_{\text{eff}}(q_0)\bigr)}
+\approx 0.998 .</code></pre>
+<p><strong>The gate.</strong> <code class="language-math math-inline">F</code> <em>passes</em> when
+<code class="language-math math-inline">F_{\text{target}}(q_0)/10 \le |F(q_0)| \le 10\,F_{\text{target}}(q_0)</code>
+(same order of magnitude, one decade each way) and is screened out
+otherwise. The additive test
+<code class="language-math math-inline">|F(q_0) - F_{\text{target}}(q_0)|/F_{\text{target}}(q_0) > 10</code> is
+<strong>not</strong> a sufficient condition for failure when <code class="language-math math-inline">F(q_0)</code> may be
+negative: <code class="language-math math-inline">F_{\text{target}}=1</code>, <code class="language-math math-inline">F(q_0)=-19/2</code> passes the window but
+fails the additive test. For <code class="language-math math-inline">F(q_0)\ge0</code> it is sufficient, but it
+never rejects a too-small magnitude
+(<a href="../../../../../en/quantum-observable-universe/#prop:order-of-magnitude-screen">The order-of-magnitude screen <code class="language-math math-inline">\mathrm{Scr}_\lambda(t,x)</code></a>, item 6).</p>
+<p><strong>Step 1 — the target has order of magnitude one.</strong> Every ladder
+factor satisfies <code class="language-math math-inline">|c_k u_0^k| \le |c_2|\,u_0^2 \approx 7.3\times
+10^{-5}</code>, with the sequence <code class="language-math math-inline">|c_k|\,u_0^k</code> decreasing to the flat
+asymptote <code class="language-math math-inline">\approx 2.1\times 10^{-13}</code> measured on the window
+<code class="language-math math-inline">c_2, \ldots, c_{10}</code> (radius-of-convergence gate computation).
+Hence</p>
+<pre><code class="language-math math-display">\Bigl\lvert \ln \prod_{k \ge 2}\bigl(1 + c_k u_0^k\bigr) \Bigr\rvert
+\;\le\; 2\sum_{k \ge 2} |c_k|\,u_0^k
+\;\lesssim\; 2\times 10^{-4}
+\;\ll\; \ln 10 ,</code></pre>
+<p>so the correction product lies within a factor <code class="language-math math-inline">e^{\pm 2\times
+10^{-4}}</code> of unity: it cannot move the base value
+<code class="language-math math-inline">Q_A \cos\alpha_{\text{eff}}</code> by even a fraction of a decade. The
+empirical target evaluates to <code class="language-math math-inline">F_{\text{target}}(q_0) \approx 0.998</code>
+(gate witness), consistent with this bound. Order-of-magnitude
+proximity to the target is therefore an invariant that every faithful
+candidate for the correction factor must satisfy.</p>
+<p><strong>Step 2 — soundness of rejection.</strong> <code class="language-math math-inline">F_{\text{target}}(q_0) > 0</code>,
+and the true kernel — the element whose expansion generates the
+canonical <code class="language-math math-inline">c_k</code> — evaluates at <code class="language-math math-inline">q_0</code> to the correction product of
+Step 1, hence within <code class="language-math math-inline">2\times 10^{-4}</code> (in log) of order unity and,
+up to the sub-percent accuracy of the ladder itself (negligible at a
+decade threshold), to <code class="language-math math-inline">F_{\text{target}}(q_0)</code>. Its window ratio is
+<code class="language-math math-inline">\approx 1 \ll 10</code>: <em>granted that ladder comparison</em>, the true kernel
+passes at any decade threshold, so the screen raises no false refutation. Contrapositively, <em>if</em> the true kernel passes, a candidate whose
+magnitude falls outside the decade window has <code class="language-math math-inline">F(q_0) \ne
+F_{\text{true}}(q_0)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:order-of-magnitude-screen">The order-of-magnitude screen <code class="language-math math-inline">\mathrm{Scr}_\lambda(t,x)</code></a>, item 2).
+That premise rests on the comparison of the ladder with
+<code class="language-math math-inline">\mathfrak{Q}_\beta^{\text{CODATA}}</code> and on the infinite ladder
+bound, whose convergence is not proved, so rejection is conditional,
+not definitive. Passage is only
+necessary — a passing candidate still faces the exact <code class="language-math math-inline">\S 4(c)</code>
+integer shadows and the <code class="language-math math-inline">\S 4(a)</code> pole-location test, which is
+conditional on the <a href="../../../../../en/quantum-observable-universe/q-beta-radius-of-convergence-gate.md">radius-of-convergence conjecture</a>.</p>
+<p><strong>Step 3 — calibration of the <code class="language-math math-inline">10\times</code> threshold.</strong> Two constraints
+bound the admissible threshold window.</p>
+<ol>
+<li><em>Lower bound.</em> The gate must not refute legitimate fibre-level
+candidates whose archimedean evaluations swing between anchor
+pins: recorded cross-anchor swings reach <code class="language-math math-inline">\approx 3.5\,\%</code> at the
+<code class="language-math math-inline">c_3</code> level, while the aether variable itself shifts by only
+<code class="language-math math-inline">2.1\times 10^{-7}</code> (210 ppb) under the proton–muon re-pin,
+moving the target through the ladder by
+<code class="language-math math-inline">\bigl(\sum_k k\,|c_k|\,u_0^k\bigr)\cdot 2.1\times 10^{-7}
+\approx 3\times 10^{-11}</code> in log — utterly negligible. Any
+threshold well above the few-percent near-match band therefore
+tests direction, not anchor choice or near-match precision.</li>
+<li><em>Upper bound.</em> The threshold must still catch the
+geometric-decay direction errors of Step 4, which for <code class="language-math math-inline">m \ge 5</code>
+escape only thresholds <code class="language-math math-inline">\gtrsim 11.6</code>.</li>
+</ol>
+<p>The decade convention <code class="language-math math-inline">10\times</code> sits inside this admissible window.
+Finer discrimination is deliberately delegated to the complementary
+gates, which admit no tolerance at all (<code class="language-math math-inline">\S 4(c)</code>) or a <code class="language-math math-inline">10^{-6}</code>
+fibre-level tolerance (<code class="language-math math-inline">\S 4(a)</code>).</p>
+<p><strong>Step 4 — non-vacuity: the stabilisation direction obstruction.</strong>
+The canonical refuted precedent is the family of trace-level
+candidates whose aether magnitude is a power of the
+positive-stabilisation weight, at the canonical value
+<code class="language-math math-inline">z = q^3/(q^2+1)</code>. This satisfies <code class="language-math math-inline">z &#x3C; 1</code> exactly when
+<code class="language-math math-inline">q^3 - q^2 - 1 &#x3C; 0</code>, that is for <code class="language-math math-inline">1 &#x3C; q &#x3C; \psi \approx 1.4656</code> (the
+real root of <code class="language-math math-inline">x^3 = x^2 + 1</code>); the aether lies in that range, with
+<code class="language-math math-inline">z(q_0) \approx 0.6127</code>. A candidate with <code class="language-math math-inline">|F(q_0)| = z(q_0)^m</code> after
+<code class="language-math math-inline">m</code> stabilisations therefore satisfies</p>
+<pre><code class="language-math math-display">\frac{F_{\text{target}}(q_0)}{|F(q_0)|}
+\;\approx\; 0.998 \cdot 1.632^{\,m},</code></pre>
+<p>which, at the retired <code class="language-math math-inline">z = 1</code> base target <code class="language-math math-inline">\approx 0.998</code>, exceeds
+<code class="language-math math-inline">10</code> first at <code class="language-math math-inline">m = 5</code> (where it is <code class="language-math math-inline">\approx 11.6</code>; at <code class="language-math math-inline">m = 4</code> it is
+<code class="language-math math-inline">\approx 7.1</code>). The first rejected <code class="language-math math-inline">m</code> depends on the target: it is
+<code class="language-math math-inline">m = 4</code> at the <code class="language-math math-inline">z = q^3/(q^2+1)</code> target <code class="language-math math-inline">\approx 1.76</code>. Repeated stabilisation can only
+shrink the magnitude — it can never climb to a target of order unity,
+let alone to the linking-weight scale <code class="language-math math-inline">\approx 2.5</code> of the precedent —
+and, at that target, the gate screens out every member with <code class="language-math math-inline">m \ge 5</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:order-of-magnitude-screen">The order-of-magnitude screen <code class="language-math math-inline">\mathrm{Scr}_\lambda(t,x)</code></a>, item 5). The members with
+<code class="language-math math-inline">m \le 4</code> are not caught by the decade threshold; their exclusion
+rests on the direction argument itself, not on this gate.
+<code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/q-beta-direction-sanity-gate-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/q-beta-direction-sanity-gate-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:q-beta-direction-sanity-gate-argument</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Argument for q beta direction sanity gate (not a proof)</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate</dd>
+<dt>text</dt><dd>q-beta-direction-sanity-gate-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

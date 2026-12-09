@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-volume-index-i",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:volume-index-i",
+  "kind": "prose",
+  "title": "Volume I: Quantum Universes and their Models",
+  "tags": [
+    "notation",
+    "index",
+    "generated",
+    "meqou-volume"
+  ],
+  "text": "volume-index-i.md",
+  "meta": {
+    "indexType": "volume",
+    "volume": "I"
+  },
+  "provenance": "authored"
+}

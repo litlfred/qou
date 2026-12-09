@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/tbl-substrate-consistency-window-table2-data",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "label": "tbl:substrate-consistency-window-table2-data",
+  "kind": "table",
+  "title": "Dimensionless observables evaluated at $q_0$ versus experimental measurements",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-aether-consistency-window"
+  ],
+  "tags": [
+    "extracted-table"
+  ],
+  "text": "substrate-consistency-window-table2-data.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-cond-mat-0407325v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-cond-mat-0407325v1/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:cond-mat/0407325v1  [cond-mat.mes-hall]  13 Jul 2004\nCircuit Quantum Electrodynamics:\nCoherent Coupling of a Single Photon to a Cooper Pair Box\nA. Wallraﬀ, D. Schuster, A. Blais, L. Frunzio, R.-S. Huang,∗J. Majer, S. Kumar, S. M. Girvin, and R. J. Schoelkopf\nDepartments of Applied Physics and Physics, Yale University, New Haven, CT 06520\n(Dated: December 2, 2024, accepted for publication in Nature (London))\nUnder appropriate conditions, superconducting electronic circuits behave quantum mechanically,\nwith properties that can be designed and controlled at will. We have realized an experim",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0407325v1/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "FIG. 1: Integrated circuit for cavity QED. a The superconducting niobium coplanar waveguide resonator is fabricated on an\noxidized 10 × 3 mm2 silicon chip using optical lithography. The width of the center conductor is w = 10 µm separated from\nthe lateral ground planes extending to the edges of the chip by a gap of width d = 5 µm resulting in a wave impedance of the\nstructure of Z = 50 Ωbeing optimally matched to conventional microwave components. The length of the meandering resonator\nis l = 24 mm. It is coupled by a capacitor at each end of the resonator (see b) to an input and output feed l",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0407325v1/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "port of the resonator and C⋆\ng the eﬀective dc-capacitance\nbetween the input port of the resonator and the island\nof the Cooper pair box.\nThe Josephson energy EJ =\nEJ,max cos (πΦb) is proportional to EJ,max = h∆/8e2RJ,\nwhere ∆is the superconducting gap and RJ is the tun-\nnel junction resistance. Using an external coil, EJ can\nbe tuned by applying a ﬂux bias Φb = Φ/Φ0 to the loop\nformed by the two tunnel junctions, the island and the\nreservoir. We denote the ground state of this system as\n|↓⟩and the excited state as |↑⟩, see Fig. 2d. The energy\nlevel separation between these two states is then",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0407325v1/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "FIG. 2: Measurement scheme, resonator and Cooper pair box. a The resonator with eﬀective inductance L and capacitance C\ncoupled through the capacitor Cg to the Cooper pair box with junction capacitance CJ and Josephson energy EJ forms the\ncircuit QED system which is coupled through Cin/out to the input/ouput ports. The value of EJ is controllable by the magnetic\nﬂux Φ. The input microwaves at frequencies ω and ωRF are added to the gate voltage Vg using a bias-tee. After the transmitted\nsignal at ωRF is ampliﬁed using a cryogenic high electron mobility (HEMT) ampliﬁer and mixed with the local o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0407325v1/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "FIG. 3: Strong coupling circuit QED in the dispersive regime. a Calculated level separation νa = ωa/2π = Ea/h between\nground |↓⟩and excited state |↑⟩of qubit for two values of ﬂux bias Φb = 0.8 (orange line) and Φb = 0.35 (green line). The\nresonator frequency νr = ωr/2π is shown by a blue line. Resonance occurs at νa = νr symmetrically around degeneracy ng = 1,\nsee red arrows. The detuning ∆/2π = δ = νa −νr is indicated. b Measured phase shift φ of the transmitted microwave for\nvalues of Φb in a. Green curve is oﬀset by −25 deg for visibility. c Calculated qubit level separation νa versus bias",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0407325v1/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "one quadrant of the plot. The measured phase shift φ is\nplotted versus both ng and Φb in Fig. 3d. We observe\nthe expected periodicity in ﬂux bias Φb with one ﬂux\nquantum Φ0. The set of parameters [ng, Φb] for which\nthe resonance condition is met is marked by a sudden\nsign change in φ. From this set, the Josephson energy\nEJ,max and the charging energy EC of the qubit can be\ndetermined in a ﬁt to the resonance condition. Using the\nmeasured resonance frequency νr = 6.044 GHz, we ex-\ntract the qubit parameters EJ,max = 8.0 (±0.1) GHz and\nEC = 5.2 (±0.1) GHz.\nThis set of data clearly demonstrates t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0407325v1/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "FIG. 4: Vacuum Rabi mode splitting. a Measured transmission T 2 (blue line) versus microwave probe frequency νRF for large\ndetuning (g2/∆κ ≪1) and ﬁt to Lorentzian (dashed red line). The peak transmission amplitude is normalized to unity. The\ninset shows the dispersive dressed states level diagram. b Measured transmission spectrum for the resonant case ∆= 0 at\nng = 1 (blue line) showing the Vacuum Rabi mode splitting compared to numerically calculated transmission spectra (red and\nlight blue lines) for thermal photon numbers of n = 0.06 and 0.5, respectively. The dashed line is the calculated",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0407325v1/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "M. H. Quantum coherence with a single Cooper pair. Phys-\nica Scripta T76, 165 (1998).\n7 Nakamura, Y., Pashkin, Y. A., & Tsai, J. S.\nCoherent\ncontrol of macroscopic quantum states in a single-cooper-\npair box. Nature 398, 786–788 (1999).\n8 Vion, D., Aassime, A., Cottet, A., Joyez, P., Pothier, H.,\nUrbina, C., Esteve, D., & Devoret, M. H. Manipulating\nthe quantum state of an electrical circuit.\nScience 296,\n886 (2002).\n9 Martinis, J. M., Nam, S., Aumentado, J., & Urbina, C.\nRabi oscillations in a large Josephson-junction qubit. Phys.\nRev. Lett. 89, 117901 (2002).\n10 Yu, Y., Han, S., Chu, X., Chu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

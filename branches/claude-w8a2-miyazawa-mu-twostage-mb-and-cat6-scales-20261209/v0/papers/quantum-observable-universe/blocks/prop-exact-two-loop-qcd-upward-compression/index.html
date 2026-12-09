@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:exact-two-loop-qcd-upward-compression</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exact-two-loop-qcd-upward-compression",
+  "kind": "proposition",
+  "title": "Two-loop colour beta cascade, exact inverse-coupling potential, and upward asymptotic-freedom compression",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-exact-two-loop-qcd-upward-compression"
+  ],
+  "cites": [
+    "references/caswell1974",
+    "references/chetyrkin-kniehl-steinhauser1997"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "strong-coupling",
+    "renormalization-group",
+    "asymptotic-freedom"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master",
+  "text": "exact-two-loop-qcd-upward-compression.md",
+  "leanSource": "exact-two-loop-qcd-upward-compression.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:exact-two-loop-qcd-upward-compression</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:exact-two-loop-qcd-upward-compression">en/quantum-observable-universe/#prop:exact-two-loop-qcd-upward-compression</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.9</span> <strong>Two-loop colour beta cascade, exact inverse-coupling potential, and upward asymptotic-freedom compression.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, and for <code class="language-math math-inline">N_c = 3</code> define the cleared one-loop and two-loop <code class="language-math math-inline">\mathrm{SU}(3)_c</code> beta-function polynomials <span class="cite" data-keys="caswell1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/caswell1974/">Caswell 1974</a>]</span></p>
+<pre><code class="language-math math-display">  b_0^{\mathrm{cl}}(N_f) := 33 - 2 N_f,
+  \qquad
+  b_1^{\mathrm{cl}}(N_f) := 153 - 19 N_f,</code></pre>
+<p>corresponding in real normalization to <code class="language-math math-inline">12\pi\,\beta_0(N_f) = b_0^{\mathrm{cl}}(N_f)</code> and <code class="language-math math-inline">24\pi^2\,\beta_1(N_f) = b_1^{\mathrm{cl}}(N_f)</code> in the two-loop renormalization-group equation <code class="language-math math-inline">d\alpha_s / d(\ln\mu^2) = -\beta_0\alpha_s^2 - \beta_1\alpha_s^3</code>, together with the balanced three-colour quantum dimension <code class="language-math math-inline">[3]_q := q^2 + 1 + q^{-2}</code> for units <code class="language-math math-inline">q, q^{-1} \in R</code> satisfying <code class="language-math math-inline">q q^{-1} = 1</code>.</p>
+<ol>
+<li>
+<p><strong>Simultaneous one-loop and two-loop asymptotic freedom across active quark thresholds.</strong> At the three Standard Model active-flavour counts <code class="language-math math-inline">N_f \in \{3, 4, 5\}</code>, the cleared pair <code class="language-math math-inline">(b_0^{\mathrm{cl}}(N_f), b_1^{\mathrm{cl}}(N_f))</code> evaluates to <code class="language-math math-inline">(27, 96)</code>, <code class="language-math math-inline">(25, 77)</code>, and <code class="language-math math-inline">(23, 58)</code> respectively, with constant unit-flavour decrements <code class="language-math math-inline">b_0^{\mathrm{cl}}(N_f) - b_0^{\mathrm{cl}}(N_f + 1) = 2</code> and <code class="language-math math-inline">b_1^{\mathrm{cl}}(N_f) - b_1^{\mathrm{cl}}(N_f + 1) = 19</code>, and both coefficients are positive for every integer <code class="language-math math-inline">0 \le N_f \le 8</code>.</p>
+</li>
+<li>
+<p><strong>Three-step upward logarithmic cascade and <code class="language-math math-inline">2/23</code> heavy-quark threshold suppression.</strong> For any four logarithmic scale coordinates <code class="language-math math-inline">L_{\mathrm{IR}}, L_c, L_b, L_Z \in R</code>, the cleared three-step additive running across <code class="language-math math-inline">N_f = 3 \to 4 \to 5</code> decomposes identically as</p>
+<pre><code class="language-math math-display">  27 (L_c - L_{\mathrm{IR}}) + 25 (L_b - L_c) + 23 (L_Z - L_b)
+  \;=\;
+  23 (L_Z - L_{\mathrm{IR}}) + 2 (L_c - L_{\mathrm{IR}}) + 2 (L_b - L_{\mathrm{IR}}),</code></pre>
+<p>separating the bulk five-flavour span <code class="language-math math-inline">23 (L_Z - L_{\mathrm{IR}})</code> from the intermediate heavy-quark threshold terms suppressed by the ratio <code class="language-math math-inline">2/23</code>, while at each modified minimal-subtraction matching point <code class="language-math math-inline">\mu = \overline{m}_Q(\overline{m}_Q)</code> the one-loop threshold jump vanishes and the cleared two-loop upward step satisfies <code class="language-math math-inline">72\pi^2 (\alpha_s^{(N_f)} - \alpha_s^{(N_f - 1)}) = 11 (\alpha_s^{(N_f - 1)})^3</code> <span class="cite" data-keys="chetyrkin-kniehl-steinhauser1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chetyrkin-kniehl-steinhauser1997/">Chetyrkin et al. 1997</a>]</span>.</p>
+</li>
+<li>
+<p><strong>Exact non-truncated two-loop inverse-coupling potential and upward uncertainty compression.</strong> Over any strictly ordered commutative ring <code class="language-math math-inline">R</code>, whenever <code class="language-math math-inline">u_2 = u_1 + \Delta L</code> with <code class="language-math math-inline">\Delta L > 0</code> and <code class="language-math math-inline">\delta u > 0</code>, one has <code class="language-math math-inline">\delta u \cdot u_1 &#x3C; \delta u \cdot u_2</code>, and if <code class="language-math math-inline">u_1 > 0</code> also <code class="language-math math-inline">\delta u \cdot u_1^2 &#x3C; \delta u \cdot u_2^2</code>. Under Archimedean realization over <code class="language-math math-inline">\mathbb{R}</code>, for <code class="language-math math-inline">r := \beta_1(N_f)/\beta_0(N_f) > 0</code> and <code class="language-math math-inline">u := 1/\alpha_s > 0</code>, the inverse-coupling potential</p>
+<pre><code class="language-math math-display">  \Phi_{N_f}(u) := u - r \ln\!\left(1 + \frac{u}{r}\right)</code></pre>
+<p>has exact derivative <code class="language-math math-inline">\Phi_{N_f}'(u) = u / (u + r)</code>, so <code class="language-math math-inline">\Phi_{N_f}(u_2) - \Phi_{N_f}(u_1) = 2\beta_0(N_f)\ln(\mu_2/\mu_1)</code> integrates the two-loop equation without asymptotic <code class="language-math math-inline">\ln(t)/t</code> truncation and inverts analytically on <code class="language-math math-inline">u > 0</code> through the <code class="language-math math-inline">-1</code> real branch of the Lambert <code class="language-math math-inline">W</code> function as <code class="language-math math-inline">u = -r\bigl(1 + W_{-1}(-e^{-1 - C/r})\bigr)</code>.</p>
+</li>
+<li>
+<p><strong>Baryon <code class="language-math math-inline">[3]_q</code> colour-junction cell and boundary-reflection cancellation.</strong> For every <code class="language-math math-inline">m_p \in R</code> and <code class="language-math math-inline">q q^{-1} = 1</code>,</p>
+<pre><code class="language-math math-display">  1 - q^{-2} = q^{-1}(q - q^{-1}),
+  \qquad
+  [3]_q + (1 - q^{-2}) = q^2 + 2,
+  \qquad
+  [3]_q m_p + (1 - q^{-2}) m_p = (q^2 + 2) m_p,</code></pre>
+<p>so dressing the bare three-colour junction scale <code class="language-math math-inline">\mu_{\mathrm{cell}}(q) := m_p / [3]_q</code> by the boundary gluon-reflection factor <code class="language-math math-inline">1 + (1 - q^{-2})/[3]_q</code> yields <code class="language-math math-inline">\Lambda_{\overline{\mathrm{MS}}}^{(3)}(q) = (q^2 + 2)\,m_p / [3]_q^2</code>.</p>
+</li>
+</ol>
+<p><em>Empirical comparison.</em> At the calibrated parameter <code class="language-math math-inline">q_0</code> fixed by the electron and proton masses (zero additional fitted constants), <code class="language-math math-inline">[3]_{q_0} = 3.043706</code> gives the bare colour-junction cell <code class="language-math math-inline">\mu_{\mathrm{cell}}(q_0) = 308.266\;\mathrm{MeV}</code> and the reflection-dressed three-flavour scale <code class="language-math math-inline">\Lambda_{\overline{\mathrm{MS}}}^{(3)}(q_0) = 327.342\;\mathrm{MeV}</code> (comparing with the lattice three-flavour average <code class="language-math math-inline">332 \pm 17\;\mathrm{MeV}</code> at <code class="language-math math-inline">-0.27\sigma</code>). Propagating both scales upward across <code class="language-math math-inline">N_f = 3 \to 4 \to 5</code> to the derived electroweak boson scale <code class="language-math math-inline">M_Z(q_0)</code> and tau scale <code class="language-math math-inline">m_\tau(q_0)</code> compresses infrared scale variations by <code class="language-math math-inline">6.99\times</code> in the five-flavour asymptotic-freedom slope (<code class="language-math math-inline">4.83\times</code> across the full three-threshold chord): the reflection-dressed scale gives <code class="language-math math-inline">\alpha_s(M_Z(q_0)) = 0.11730</code> at two loops (<code class="language-math math-inline">-0.78\sigma</code> against the world average <code class="language-math math-inline">0.1180 \pm 0.0009</code>) and <code class="language-math math-inline">0.11859</code> at four loops (<code class="language-math math-inline">+0.66\sigma</code>, bracketing <code class="language-math math-inline">0.1180</code> with two-to-four-loop midpoint <code class="language-math math-inline">0.11795</code>) alongside <code class="language-math math-inline">\alpha_s^{(4)}(m_\tau(q_0)) = 0.3075</code> at two loops and <code class="language-math math-inline">0.3250</code> at four loops (world average <code class="language-math math-inline">0.325 \pm 0.015</code>), while the undressed bare cell <code class="language-math math-inline">\mu_{\mathrm{cell}}(q_0)</code> gives <code class="language-math math-inline">\alpha_s(M_Z(q_0)) = 0.11582</code> at two loops and <code class="language-math math-inline">0.11719</code> at four loops.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:exact-two-loop-qcd-upward-compression</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Two-loop colour beta cascade, exact inverse-coupling potential, and upward asymptotic-freedom compression</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-gauge-action-groupoid</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-exact-two-loop-qcd-upward-compression</dd>
+<dt>cites</dt><dd><ul><li>references/caswell1974</li><li>references/chetyrkin-kniehl-steinhauser1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>strong-coupling</li><li>renormalization-group</li><li>asymptotic-freedom</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master</dd>
+<dt>text</dt><dd>exact-two-loop-qcd-upward-compression.md</dd>
+<dt>leanSource</dt><dd>exact-two-loop-qcd-upward-compression.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

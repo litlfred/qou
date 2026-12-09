@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b7j7",
+  "dcterms:title": "RETIRED — DO NOT PROVE: instance:QouPNeqNp was removed as laundering (#4687); supplying it would re-launder the conjecture",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:05Z",
+  "dcterms:modified": "2026-08-19T14:00:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k1mq/",
+    "dcterms:identifier": "qou-k1mq",
+    "dcterms:title": "MILESTONE: Cited-sorry Lean formalization catalog (80 sorries / 69 files)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b7j7--provelean-instanceqoupneqnp-noncomputable-instance.md"
+  },
+  "dcterms:description": "**File:** `QOU/Information/QouPNeqNp.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/Information/QouPNeqNp.lean\n\n### `instance:QouPNeqNp`  —  line 111  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `noncomputable instance : QouPNeqNp chiResidual where faithful `\n- **Cited:** `[manuscript]`\n  - [manuscript] quantum-observable-universe/information-theory/qou-p-neq-np.ts\n- **Tractability:** §3b conjecture-instance: P ≠ NP — open.\n- **Next step:** This sorry IS the open QOU conjecture (§3b instance). No proof attempt — it is the honest open marker. Close only by a genuine derivation, never a fabricated instance.\n\n\n## SCRAPPED 2026-08-19 (audit `qou-2yrn`) — this bean asked for the laundering, not the proof\n\n**Do not action this bean, and do not regenerate it from the catalog.**\n\nThe `sorry` this bean tracked was\n`noncomputable instance : QouPNeqNp chiResidual where faithful := sorry` in\n`QOU/Information/QouPNeqNp.lean`. It **no longer exists**: PR #4687 (bean `qou-ex7j`)\ndeliberately removed it, along with a named `axiom conj_qou_p_neq_np_faithful` that had\nbeen discharging the same field.\n\nThe reason it was removed is the reason this bean must not be actioned. With a global\ninstance in scope, `qou_implies_p_neq_np_at_chi` typechecks with **no visible\nhypothesis** — it reads as an unconditional QOU-scoped P≠NP separation, and its\ndependence on the conjecture is discoverable only by running `#print axioms`. That is\nprecisely the \"Axiomatization is NOT a Proof\" pattern in AGENTS.md. This bean's own\ntitle (\"PROVE(lean): instance:QouPNeqNp\") instructs the next agent to put it back.\n\n### Verified state on main, 2026-08-19\n\n- `class QouPNeqNp (decisionCost) (residual) : Prop` with the single field\n  `faithful : residual ≠ 0 → PNeqNPInQOU decisionCost`.\n- **No instance of it exists anywhere** — checked across `content/`, `computations/`\n  and `docs/`; the only hits are prose and this catalogue lineage.\n- Both consumers carry the hypothesis explicitly: `qou_implies_p_neq_np` takes\n  `[Q : QouPNeqNp decisionCost r]`, `qou_implies_p_neq_np_at_chi` takes\n  `[QouPNeqNp decisionCost chiResidual]`.\n- `QouPNeqNp.lean` has **0 real sorries**.\n\n### Where the live item lives\n\nThe conjecture is still open — what is retired is the *instance-shaped carrier*, not the\nmathematics. `cj2b6` tracks the conjecture and already carries the do-not-fabricate\nwarning. The catalogue row that generated this bean is struck through in\n`docs/coordination/cited-sorry-formalization-catalog.md` with the same warning, so a\nfuture cataloguing pass does not mint this bean again."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9a7h",
+  "dcterms:title": "BIB: Aaronson-Wigderson + Burgisser-Ikenmeyer-Panova named in 6 Lean docstrings with NO references.ts entry (-- Ref: discipline violation)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T15:03:38Z",
+  "dcterms:modified": "2026-08-15T15:16:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9a7h--bib-aaronson-wigderson-burgisser-ikenmeyer-panova.md"
+  },
+  "dcterms:description": ""
+}

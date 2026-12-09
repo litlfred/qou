@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-74ip",
+  "dcterms:title": "Step-2 C-prune: unit-modulus KZ eigenvalues vs the real pin q0 (Lean lemma + audit note)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-06T07:00:10Z",
+  "dcterms:modified": "2026-09-06T07:01:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2akx/",
+    "dcterms:identifier": "qou-2akx",
+    "dcterms:title": "Session: binding-gap groupoid / derived-category research survey (full tower)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-74ip--step-2-c-prune-unit-modulus-kz-eigenvalues-vs-the.md"
+  },
+  "dcterms:description": "2026-09-06: DONE (Lean half). unit_modulus_ne_real_gt_one / exp_I_ne_real_gt_one in HeckeQuadraticClassicalShadow.lean: ‖exp(iθ)‖ = 1 ≠ q for real q > 1. Consequence for the corpus prose (lifted-crossing-locality.md:15 'KZ connection is flat at q0'; vertex-operator-dictionary.md:1,3 'q = e^{2πi/(k+2)}'): a real-level KZ monodromy eigenvalue cannot be the real pin q0 ≈ 1.11; the wording must name a non-unitary (imaginary) level or be reworded. Content-block edit NOT made here (owner's call; noted in the plan doc §2C)."
+}

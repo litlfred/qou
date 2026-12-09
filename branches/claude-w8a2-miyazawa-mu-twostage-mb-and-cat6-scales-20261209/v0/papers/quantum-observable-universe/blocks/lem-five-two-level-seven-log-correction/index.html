@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lem:five-two-level-seven-log-correction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-five-two-level-seven-log-correction",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:five-two-level-seven-log-correction",
+  "kind": "lemma",
+  "title": "The logarithmic correction at the roots of the level-seven cubic sums to $-\\pi^2$",
+  "tags": [
+    "five-two",
+    "level-seven",
+    "cubic",
+    "logarithm",
+    "principal-branch"
+  ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoDeformedSaddle.corr_sum_eq_neg_pi_sq",
+  "text": "five-two-level-seven-log-correction.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/lem-five-two-level-seven-log-correction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>lem:five-two-level-seven-log-correction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-five-two-level-seven-log-correction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:five-two-level-seven-log-correction">en/quantum-observable-universe/#lem:five-two-level-seven-log-correction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Lemma</span> <strong>The logarithmic correction at the roots of the level-seven cubic sums to <code class="language-math math-inline">-\pi^2</code>.</strong> Write <code class="language-math math-inline">h(y) = y^3 + 2y^2 - y - 1</code>, the cubic of the deformed <code class="language-math math-inline">5_2</code> curve at <code class="language-math math-inline">x = -1</code> (the "level-seven" cubic). For real <code class="language-math math-inline">y</code> and the principal logarithm <code class="language-math math-inline">\log</code> on <code class="language-math math-inline">\mathbb{C}</code>, define</p>
+<pre><code class="language-math math-display">\operatorname{corr}(y) = \operatorname{Re}\Bigl[\bigl(\log(-y)\bigr)^2 - \log(-y)\log(1+y) - \tfrac12 \log(y)\log(1-y)\Bigr].</code></pre>
+<p><em>Let <code class="language-math math-inline">y_1, y_2, y_3</code> be real roots of <code class="language-math math-inline">h</code> with <code class="language-math math-inline">0 &#x3C; y_1 &#x3C; 1</code> and <code class="language-math math-inline">y_2, y_3 &#x3C; 0</code>. Then</em></p>
+<pre><code class="language-math math-display">\operatorname{corr}(y_1) + \operatorname{corr}(y_2) + \operatorname{corr}(y_3) = -\pi^2 .</code></pre>
+<p><em>Proof.</em> Every root <code class="language-math math-inline">y</code> of <code class="language-math math-inline">h</code> satisfies <code class="language-math math-inline">y^2 = (1+y)^2(1-y)</code>, since expanding gives <code class="language-math math-inline">(1+y)^2(1-y) = 1 + y - y^2 - y^3</code>. Each <code class="language-math math-inline">y_j</code> here is below <code class="language-math math-inline">1</code> and <code class="language-math math-inline">\ne 0</code>, and <code class="language-math math-inline">h(-1) = 1 \ne 0</code>, so <code class="language-math math-inline">1 + y_j \ne 0</code>. Taking <code class="language-math math-inline">\log|\cdot|</code> yields</p>
+<pre><code class="language-math math-display">\log|y| = \log|1+y| + \tfrac12 \log(1-y). \tag{1}</code></pre>
+<p>Also <code class="language-math math-inline">1 - y_j > 0</code>, so <code class="language-math math-inline">\log(1-y_j)</code> is real.</p>
+<p><em>The positive root <code class="language-math math-inline">y_1</code>.</em> Here <code class="language-math math-inline">-y_1 &#x3C; 0</code>, so <code class="language-math math-inline">\log(-y_1) = \log y_1 + i\pi</code>, and <code class="language-math math-inline">\log y_1</code>, <code class="language-math math-inline">\log(1+y_1)</code>, <code class="language-math math-inline">\log(1-y_1)</code> are real. Therefore <code class="language-math math-inline">\operatorname{Re}\log(-y_1)^2 = (\log y_1)^2 - \pi^2</code>, and the other two terms are real, giving</p>
+<pre><code class="language-math math-display">\operatorname{corr}(y_1) = (\log y_1)^2 - \pi^2 - \log y_1\log(1+y_1) - \tfrac12\log y_1\log(1-y_1) = -\pi^2,</code></pre>
+<p>the remaining terms combining to <code class="language-math math-inline">\log y_1</code> times the difference of the two sides of <span class="fa-cite" id="cite-278">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>, which is zero.</p>
+<p><em>A negative root <code class="language-math math-inline">y_j</code> (<code class="language-math math-inline">j = 2,3</code>).</em> Now <code class="language-math math-inline">-y_j > 0</code>, so <code class="language-math math-inline">\log(-y_j) = \log|y_j|</code> is real, <code class="language-math math-inline">\log y_j = \log|y_j| + i\pi</code>, and <code class="language-math math-inline">\log(1-y_j)</code> is real. Split on the sign of <code class="language-math math-inline">1 + y_j</code> (it is not zero). In <code class="language-math math-inline">\log(-y_j)\log(1+y_j)</code> the first factor is real, so only <code class="language-math math-inline">\operatorname{Re}\log(1+y_j) = \log|1+y_j|</code> survives (the imaginary part <code class="language-math math-inline">\pi</code> that appears when <code class="language-math math-inline">1 + y_j &#x3C; 0</code> drops out); likewise in <code class="language-math math-inline">\log(y_j)\log(1-y_j)</code> only <code class="language-math math-inline">\operatorname{Re}\log y_j = \log|y_j|</code> survives. Thus</p>
+<pre><code class="language-math math-display">\operatorname{corr}(y_j) = \log|y_j|\bigl(\log|y_j| - \log|1+y_j| - \tfrac12\log(1-y_j)\bigr) = 0</code></pre>
+<p>by <span class="fa-cite" id="cite-279">(<a href="../../../../../en/quantum-observable-universe/#ref-1">1</a>)</span>. Adding the three values gives <code class="language-math math-inline">-\pi^2</code>. <code class="language-math math-inline">\square</code></p>
+<p>The only contribution that does not cancel is <code class="language-math math-inline">-\pi^2</code>, coming from <code class="language-math math-inline">\arg(-y_1) = \pi</code> at the positive root. The hypotheses are met: <code class="language-math math-inline">h</code> has a root in <code class="language-math math-inline">(0,1)</code> and two negative roots, which need not be distinct for the lemma.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/five-two-level-seven-log-correction.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/five-two-level-seven-log-correction.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Lemma</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>lem:five-two-level-seven-log-correction</dd>
+<dt>kind</dt><dd>lemma</dd>
+<dt>title</dt><dd>The logarithmic correction at the roots of the level-seven cubic sums to $-\pi^2$</dd>
+<dt>tags</dt><dd><ul><li>five-two</li><li>level-seven</li><li>cubic</li><li>logarithm</li><li>principal-branch</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.FiveTwoDeformedSaddle.corr_sum_eq_neg_pi_sq</dd>
+<dt>text</dt><dd>five-two-level-seven-log-correction.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

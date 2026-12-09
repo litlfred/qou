@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roth's theorem step 1: build the auxiliary polynomial, and thereby audit Gamma_m (qou-qi0t)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qi0t",
+  "dcterms:title": "Roth's theorem step 1: build the auxiliary polynomial, and thereby audit Gamma_m",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:34:44Z",
+  "dcterms:modified": "2026-08-30T03:17:38Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qi0t--roths-theorem-step-1-build-the-auxiliary-polynomia.md"
+  },
+  "dcterms:description": "Roth's Lemma is proved (qou-4lbh) but Gamma_m has never been PRODUCED -- only transported (rename_equiv), descended (rothGammaFull_descend), or hand-built at m=2. Its seven clauses have never been discharged from a Diophantine setup at m >= 3. Mathlib has the engine: NumberTheory/SiegelsLemma.lean (exists_ne_zero_int_vec_norm_le) and NumberField/House.lean. The work is the wiring: encode 'P vanishes to index >= mu at (alpha,...,alpha)' as a linear system over Z in P's coefficients, count equations against unknowns, apply Siegel, and read off the height bound. Treat it as an AUDIT of RothGammaFull, not as construction: if Gamma_m is misstated, index_le_rothBound is a true theorem about the wrong hypothesis -- which is exactly what correction 18 was. Child of qou-br3w.\n\n## The audit ran first, and `Γ_m` survived it\n\nBefore touching Siegel's lemma I built the **producer** — the thing that had never existed — and\nthe seven clauses came out jointly satisfiable. `QOU/Mathlib/RothGammaProducer.lean`:\n\n* `rothDegrees H N` — Mahler's normalisation `r_h·log H_h ≈ const`, written with `Nat.log` and\n  never leaving `ℕ`, because every clause of `Γ_m` is multiplicative.\n* `rothGammaFull_of_heights` — **the first production of `Γ_m` in the arc.** Clauses 1 and 2 come\n  out of the normalisation; 3a, 3b and 4 are conditions on `F` and `b`, which the construction\n  does not choose and so must be supplied.\n* `gamma_three` — `Γ_3` at `t = 1/2`, produced, not hand-built.\n* `roth_three` — Roth's Lemma applied to it. Both sides discharged.\n\n### Two things the construction settles\n\n**The floor/ceiling split is load-bearing.** `d h := Nat.log (H h) N` at `h = 0` and\n`Nat.log (H h) N + 1` elsewhere. That puts `H₀^{d₀} ≤ N < H_k^{d_k}`, which is clause 2 — \"the\nfirst `K^s` is the smallest\" — *on the nose*. A uniform choice puts every `H_h^{d_h}` in\n`(N, N·H_h]` and orders none of them, so the clause simply fails to follow. I did not anticipate\nthis; it fell out of trying to prove clause 2 and failing.\n\n**\"Choose `r₁` sufficiently large\" is `p·d_j ≥ p + 2q`.** Growth needs a rounding margin, taken\nhere as `H_j^{2q} ≤ H_k^p` (the factor `2`), and then the clause holds exactly when the degrees\nclear that finite bound. Roth's asymptotic side condition is a two-term arithmetic inequality.\n\n### The numbers are forced, and they are enormous\n\nClause 3a is `q·(m−1)m(2m+1) ≤ F·p`, so at `m = 3, t = 1/2` it reads `84 ≤ F`, and clause 3b\nthen demands `2^84 ≤ H₁`. With the growth hypothesis the heights are `(2^84, 2^336, 2^1344)`,\n`N = 2^6720`, `d = (80, 21, 6)`. ⚠ `d` decreases while `H^d` increases\n(`2^6720 < 2^7056 < 2^8064`) — clauses 1 and 2 pulling opposite ways and both holding. That is\nthe joint satisfiability that had never been exhibited above `m = 2`.\n\n### What the closed loop does NOT show\n\n`roth_three` gives `Θ ≤ 13/2^{1/4} ≈ 10.9` at `m = 3`. But `Θ_m ≤ m` holds outright\n(`IsRothTheta.le_card`), so **the trivial bound is 3 and Roth's Lemma here is weaker**. It has to\nbe: the strength is asymptotic in `t`, and `t = 1/2` is nowhere near the regime. The witness\nestablishes that the machine runs end to end on data it produced itself — not that the number is\nuseful at these parameters. Only the first was missing, and it is worth not conflating them.\n\n## Remaining\n\nThe audit is clean, so the construction work stands as scoped: encode \"P vanishes to index ≥ μ\nat `(α,…,α)`\" as a linear system over `ℤ`, count equations against unknowns, apply\n`Mathlib.NumberTheory.SiegelsLemma.exists_ne_zero_int_vec_norm_le`, and read off `a`. The\nproducer now says exactly what that construction must deliver: heights with `H_j^{2q} ≤ H_k^p`,\na scale `N`, degrees clearing `p·d_j ≥ p + 2q`, and an `F` meeting clause 3a.\n\n## The system, and the counting\n\n`QOU/Mathlib/RothAuxiliaryPolynomial.lean` — 14 declarations, all axiom-clean.\n\n**Mathlib supplies more of the engine than expected.**\n`NumberTheory.NumberField.House.exists_ne_zero_int_vec_house_le` is Siegel's lemma **over a\nnumber field**, with the `house` bound already proved. So the equations may keep their\n`ℚ(α)` coefficients; the expansion in a `ℚ`-basis that I had scoped as work is not needed.\n\n### Part 1 — the index condition is a linear system\n\n`le_index_iff_coeff_eq_zero` turns `c ≤ index d α P` into \"every translate-coefficient of\nweight below `c` vanishes\"; `coeff_translate_eq_sum` shows each is linear in `P`'s coefficients\nwith matrix `translateMatrix α i n := coeff i (translate α (monomial n 1))`.\n\n⚠ Defining the matrix that way rather than by the closed form\n`∏_h binom(n_h,i_h)·α_h^{n_h−i_h}` is deliberate: the closed form is a multivariate binomial\ntheorem, `RothIndex` records that `coeff_translate` does not exist at this Mathlib pin, and the\n**system does not need it** — only the `house` bound does.\n\n### Part 2 — the counting, done exactly\n\n`sum_centredWeight_sq` computes the second moment **exactly**: cross terms vanish, only the `m`\ndiagonal terms survive. Built from the one-coordinate moments (`0` and `(r+1)(r+2)/(12r)`) and\ntwo product-space lemmas (`sum_piFinset_single`, `sum_piFinset_pair_eq_zero`).\n`card_centredWeight_le` is Chebyshev: at most `m/(4λ²)` of the box lies `λ` below the mean.\n\n⚠⚠ **The cross terms are load-bearing, and I checked this before writing them.** Cauchy–Schwarz\non `(∑_h u_h)² ≤ m·∑_h u_h²` bounds the variance by `m²/4` instead of `m/4`. With Roth's\n`λ = εm` that turns the conclusion from `1/(4ε²m)` into `1/(4ε²)` — a constant, with no `m` left\nto grow. Since the whole argument is \"take `m` large enough that `deg α/(4ε²m) < 1`\", the\ncheaper inequality does not weaken the result, it **destroys** it. Two hours of Finset\nmanipulation bought by five minutes of arithmetic.\n\n⚠ `card_centredWeight_le` needs `0 ≤ lam` and is **false without it** — at negative `lam` the\nfilter is weaker than the square bound it is compared against. `nlinarith` refused the step,\nwhich is the cheapest a statement-stronger-than-the-truth defect has ever been caught in this\narc: no reading, no counterexample construction, just a tactic declining.\n\n### Remaining\n\n1. the `house` bound on `translateMatrix` — this one does need the closed form;\n2. the bridge from `Fin m → ℕ` (the counting) to `σ →₀ ℕ` (the arc's `index`);\n3. equations-vs-unknowns: `deg α` equations per vanishing condition, against `∏(r_h+1)`\n   unknowns, then `exists_ne_zero_int_vec_house_le`.\n\n(2) is plumbing. (1) is a real lemma. (3) is where `m` gets chosen, and the counting above is\nwhat makes the choice possible.\n\n## Part 3 — the system is underdetermined, and `deg α` is not in the count\n\n`card_lt_card_idxBox_of_eps`: at index threshold `m(½ − ε)` the vanishing conditions are strictly\nfewer than the coefficients as soon as **`m > 1/(4ε²)`**. That is Roth's \"take `m` sufficiently\nlarge\" with the bound explicit, and it is what the variance computation bought — the threshold\nscales with `m` while the standard deviation scales with `√m`.\n\n### The degree cancels out of the counting\n\nI expected `deg α` to appear: classically each `K`-linear equation is `deg α` equations over `ℚ`,\nso the count should read `deg α · #conditions < #unknowns`. It does not.\n`exists_ne_zero_int_vec_house_le` takes `p < q` with `p`, `q` the **`K`-counts** and discharges\nthe `ℚ`-counts `p·h`, `q·h` internally (`h = finrank ℚ K`); since `p·h < q·h ⟺ p < q`, the degree\ncancels.\n\n⚠ This is a simplification of the **counting**, not of the theorem. `deg α` re-enters through the\n`house` bound on the matrix entries, which is still missing. Worth stating precisely because\n\"the degree dropped out\" is the kind of observation that reads as a discovery and is usually a\nmisreading — here it is a fact about where Mathlib draws the interface, and it moves work rather\nthan removing it.\n\n### A number I did not assert\n\nThe `ε = ¼, m = 5` witness has a box of `2⁵ = 32` points (`card_idxBox_five_witness`, checked)\nand a filtered set of six. The **six is a hand count and the build has no opinion about it** —\n`decide` stalls on the filter's `Decidable` instance, which goes through `Rat.instDecidableLe`\nand `Fintype.piFinset` and does not reduce. Recorded in the docstring as unverified rather than\nstated flatly. Corrections 17 and 24 in this arc were both docstring numbers nothing checked.\n\n## Remaining, re-ranked\n\n1. **the `house` bound on `translateMatrix`** — needs the multivariate binomial closed form, and\n   is where `deg α` actually enters. Now the only mathematical gap.\n2. the `Fin m → ℕ` ↔ `σ →₀ ℕ` bridge — plumbing.\n3. the application of Siegel, now that `p < q` is available.\n\n## Part 4 — the matrix entries are small, and the engine was measured\n\n`seminorm_translateMatrix_le`: `f (translateMatrix α i n) ≤ (2B)^{|n|}` where `|n|` is the total\ndegree and `B` bounds `f ∘ α`.\n\n**Proved without the closed form.** Peel one variable occurrence at a time from\n`monomial n 1 = X_j · monomial n' 1`; each step multiplies by a single linear factor\n`X_j + C α_j` and costs a factor `2B` — the `2` from its two terms, the `B` from the constant\none. `coeff_X_mul'` does the peeling. The multivariate binomial theorem is never needed, which\nretires the item I had ranked as \"a real lemma\" last turn.\n\n### The engine: measured, not assumed\n\nLast turn I recorded that Mathlib \"supplies the engine\". It does — but not in this build:\n\n| module | transitive cone | unbuilt | verdict |\n|---|---|---|---|\n| `NumberTheory.SiegelsLemma` (over `ℤ`) | 1955 | **3** | built in ~30 s, verified usable |\n| `NumberTheory.NumberField.House` (over `K`) | 3322 | **470** | expensive |\n\n`Int.Matrix.exists_ne_zero_int_vec_norm_le` now type-checks at this pin (needs\n`attribute [local instance] Matrix.seminormedAddCommGroup` and `open Matrix`).\n\n⚠ `.lake` is a build artifact — a fresh container has neither, and reproducing needs\n`lake build Mathlib.NumberTheory.SiegelsLemma`.\n\n⚠ \"Mathlib has it\" and \"this project can use it\" are different claims, and I made the first\nwhile meaning the second. The measurement took one script.\n\n### The fork, stated rather than taken\n\nThe `ℤ` engine is free but needs the `ℚ(α) → ℚ`-basis expansion of the equations — precisely\nwhat `House` exists to do. So: a 470-module Mathlib build, against re-deriving the integral-basis\nbookkeeping. Neither is obviously right.\n\nThe Part 4 bound is written to survive either: it holds for **any** submultiplicative seminorm,\nso it instantiates at `house` the moment that module is built, and at `|·|` on `ℤ` today\n(`abs_translateMatrix_le`). That was the reason for the generality, not a preference for it.\n\n## Remaining\n\n1. **the fork above** — decide, or build `House` in the background and keep both open;\n2. the `Fin m → ℕ` ↔ `σ →₀ ℕ` bridge — plumbing;\n3. the Siegel application itself.\n\nAll four inputs Siegel needs now exist: the system (Part 1), its size (Parts 2–3), and the\nentry bound (Part 4).\n\n## Part 5, the house bound — and a measurement I got wrong by 20×\n\n**Part 5, the bridge.** `Finsupp.equivFunOnFinite` carries `Fin m → ℕ` (the counting) to `σ →₀ ℕ`\n(what `index` speaks), and the two weights differ by exactly the mean:\n`centredWeight r (equivFunOnFinite i) = idxWeight r i − m/2`. Endpoint:\n`fintypeCard_idxWeight_lt` — `Fintype.card` of the equation subtype below `Fintype.card` of the\nunknown subtype, i.e. **`p < q` in the exact form Siegel asks for**.\n\n**The house bound.** `house_translateMatrix_le` (`QOU/Mathlib/RothHouseBound.lean`) instantiates\nPart 4's seminorm bound at `house`. First try, no new proof — which is what the generality was\nfor.\n\n### ⚠⚠ The correction\n\nLast commit I recorded that `House` was **470 of 3322** transitive imports from the built\nclosure, and framed the next step as a **fork**: that build against re-deriving the\nintegral-basis bookkeeping by hand.\n\n**Both numbers were wrong and there was no fork.** `House` took **40 modules and about four\nminutes** (`3390 → 3430` oleans). `SiegelsLemma` was `3`, which the estimate did get right.\n\nCause: the import-cone script matched `^import` with `re.MULTILINE` over whole files, so it\ncollected `import` lines inside docstrings and comments; once the root module `Mathlib` came in\nthat way the cone inflated toward all of Mathlib. The first run read only the first 20 kB per\nfile, which hid most of the damage.\n\n**What makes this worth recording rather than just fixing.** The arc has now hit the same shape\nthree times in three guises:\n\n* a **weaker true theorem** (correction 24) — invisible to build, axioms, and witnesses;\n* a **hypothesis nobody discharges** (correction 25) — indistinguishable from a false one;\n* an **unvalidated measurement** (here) — indistinguishable from a measured one.\n\nAnd the check that would have caught this one was free: the script produced two numbers, `3` and\n`470`. I verified the `3` in thirty seconds and extrapolated the `470`. **Validating a tool on\nthe case whose answer you already know is not the same as validating it** — the cheap case is\nexactly the one a bug is least likely to disturb.\n\nThe wrong figure was published in a commit message and a docstring; the docstring is corrected in\nplace and `RothHouseBound`'s header carries the full account.\n\n## Remaining\n\nOnly the Siegel application itself. All four of its inputs now exist and are checked:\n\n| input | where |\n|---|---|\n| the system | `le_index_iff_coeff_eq_zero`, `coeff_translate_eq_sum` |\n| `p < q` | `fintypeCard_idxWeight_lt` |\n| entry bound (`house`) | `house_translateMatrix_le` |\n| the engine | `exists_ne_zero_int_vec_house_le`, built and verified |\n\n## From a solution to the polynomial — `QOU/Mathlib/RothAuxiliaryConstruction.lean`\n\n`exists_ofBox_of_solution`: a coefficient vector that is non-zero on the box and kills every\nvanishing condition of weight below `μ` **is** an auxiliary polynomial — degree bound, index\nbound, and coefficients read off. Siegel supplies exactly such a vector, so what remains between\nhere and the auxiliary polynomial is the call itself.\n\n### Three things that had to be proved rather than assumed\n\nI expected this to be plumbing. Three pieces were not.\n\n* **`translate` is natural in the coefficient ring** (`map_translate`). The polynomial must be\n  built over `𝓞 K` — Siegel needs algebraic *integer* entries — while `index` is read over `K`.\n  Without naturality those are unrelated statements. With it, `index_map` says the index does not\n  notice the change of ring. This was the caveat I flagged last turn as \"where the defect hides\";\n  it was real, and it cost an induction over `MvPolynomial`.\n* **Outside the box the translate has no coefficients**\n  (`coeff_translate_eq_zero_of_notMem`). The system is indexed by the box, but\n  `le_index_iff_coeff_eq_zero` quantifies over **all** multi-indices of low weight — and there\n  are such indices outside the box (`i h > r h` costs only `> 1` of weight, and the threshold is\n  near `m/2`). They cost nothing only because translation preserves every `degreeOf`\n  (`degreeOf_translate_eq` — proved long ago for another purpose). Had that failed, the system\n  would have been genuinely infinite.\n* **The sum runs over the box, not the support** (`coeff_translate_ofBox`).\n  `coeff_translate_eq_sum` sums over `P.support`, which is what a polynomial gives you; a matrix\n  row needs a *fixed* index set. Extending is free because the extra coefficients vanish, but the\n  two are not the same sum and Siegel only accepts the second.\n\nThe module deliberately does **not** import `RothHouseBound`, so the construction stays usable\nwithout the number-field dependency.\n\n## Remaining\n\nOnly the Siegel call: build the matrix `a i n := translateMatrix α i n` over `𝓞 K` on the two\nsubtypes, discharge `a ≠ 0` (the `(0,0)` entry is `1`) and `0 < p` (the zero multi-index is an\nequation when `ε ≤ ½`), and feed `fintypeCard_idxWeight_lt` and `house_translateMatrix_le`.\n\n## Summary of Changes — the auxiliary polynomial exists\n\n`MvPolynomial.exists_auxiliary_polynomial` (`QOU/Mathlib/RothAuxiliary.lean`):\n\n> Given degrees `r`, algebraic integers `α`, and `ε` with `0 < ε ≤ ½` and `m > 1/(4ε²)`, there is\n> a non-zero `P ∈ 𝓞 K[x₁,…,x_m]` with `degreeOf h P ≤ r h`, index at least `m(½ − ε)` at\n> `(α₁,…,α_m)`, and every coefficient of house at most Siegel's bound.\n\nNo `sorry`; `[propext, Classical.choice, Quot.sound]`. Step 1 of `qou-br3w` is done.\n\n### Three things this turn found by *applying* what was already proved\n\n1. **`ε ≤ ½` is load-bearing and is not implied by the counting hypothesis.** Siegel needs\n   `0 < p`, and the zero multi-index is an equation exactly when `m(½ − ε) ≥ 0`. The counting\n   hypothesis `1 < 4ε²m` does not give it — `ε = 10, m = 1` satisfies it while making the\n   threshold negative and the equation set empty. Free in Roth's regime, but it had to be found.\n   I flagged it as a question at the end of last turn and it turned out to be real.\n\n2. **`exists_ofBox_of_solution` carried an unusable instance binder.** It was declared\n   `[DecidableEq σ]` where `σ` is the *section* variable and does not occur in the statement —\n   so the instance was unresolvable and the lemma **could not be applied at all**. It compiled,\n   `#print axioms` was clean, and it had no witness. Found the moment something tried to use it.\n   ⚠ This is correction 9's shape once more, in its purest form yet: not a false hypothesis, an\n   *unsatisfiable elaboration obligation*. The fix was deleting six characters.\n\n3. **Siegel's height bound is stated with a `private` constant.** `c₁` in Mathlib's `House.lean`\n   is `private def`, so the bound in `exists_ne_zero_int_vec_house_le`'s conclusion cannot be\n   named downstream in the ordinary way. `open private c₁ from …` reaches it, and\n   `auxHeightBound` gives it a name. Without that the height clause would have had to be dropped,\n   or weakened to `∃ C, ∀ n, house ≤ C` — which is **contentless**, since a finite coefficient set\n   always has such a `C`. Worth naming as a Mathlib API limitation rather than working around\n   silently.\n\n### Follow-on for `qou-br3w`\n\nStep 1 of five is complete. Remaining: the index *lower* bound at the rational point (step 2,\npartial — `RothHeightBound` has the one-variable case), the contradiction and parameter\nbookkeeping (step 4), and `¬LiouvilleWith` (step 5). Step 3, Roth's Lemma, was `qou-4lbh`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-qi0t/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-qi0t</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Roth's theorem step 1: build the auxiliary polynomial, and thereby audit Gamma_m</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-29T19:34:44Z">2026-08-29 19:34 UTC</time></span>
+      <span>Updated <time datetime="2026-08-30T03:17:38Z">2026-08-30 03:17 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qi0t--roths-theorem-step-1-build-the-auxiliary-polynomia.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-qi0t--roths-theorem-step-1-build-the-auxiliary-polynomia.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-qi0t</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-29T19:34:44Z">2026-08-29 19:34 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-30T03:17:38Z">2026-08-30 03:17 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Roth's Lemma is proved (<a href="../qou-4lbh/">qou-4lbh</a>) but Gamma_m has never been PRODUCED -- only transported (rename_equiv), descended (rothGammaFull_descend), or hand-built at m=2. Its seven clauses have never been discharged from a Diophantine setup at m >= 3. Mathlib has the engine: NumberTheory/SiegelsLemma.lean (exists_ne_zero_int_vec_norm_le) and NumberField/House.lean. The work is the wiring: encode 'P vanishes to index >= mu at (alpha,...,alpha)' as a linear system over Z in P's coefficients, count equations against unknowns, apply Siegel, and read off the height bound. Treat it as an AUDIT of RothGammaFull, not as construction: if Gamma_m is misstated, index_le_rothBound is a true theorem about the wrong hypothesis -- which is exactly what correction 18 was. Child of <a href="../qou-br3w/">qou-br3w</a>.</p>
+<h2>The audit ran first, and <code>Γ_m</code> survived it</h2>
+<p>Before touching Siegel's lemma I built the <strong>producer</strong> — the thing that had never existed — and
+the seven clauses came out jointly satisfiable. <code>QOU/Mathlib/RothGammaProducer.lean</code>:</p>
+<ul>
+<li><code>rothDegrees H N</code> — Mahler's normalisation <code>r_h·log H_h ≈ const</code>, written with <code>Nat.log</code> and
+never leaving <code>ℕ</code>, because every clause of <code>Γ_m</code> is multiplicative.</li>
+<li><code>rothGammaFull_of_heights</code> — <strong>the first production of <code>Γ_m</code> in the arc.</strong> Clauses 1 and 2 come
+out of the normalisation; 3a, 3b and 4 are conditions on <code>F</code> and <code>b</code>, which the construction
+does not choose and so must be supplied.</li>
+<li><code>gamma_three</code> — <code>Γ_3</code> at <code>t = 1/2</code>, produced, not hand-built.</li>
+<li><code>roth_three</code> — Roth's Lemma applied to it. Both sides discharged.</li>
+</ul>
+<h3>Two things the construction settles</h3>
+<p><strong>The floor/ceiling split is load-bearing.</strong> <code>d h := Nat.log (H h) N</code> at <code>h = 0</code> and
+<code>Nat.log (H h) N + 1</code> elsewhere. That puts <code>H₀^{d₀} ≤ N &#x3C; H_k^{d_k}</code>, which is clause 2 — "the
+first <code>K^s</code> is the smallest" — <em>on the nose</em>. A uniform choice puts every <code>H_h^{d_h}</code> in
+<code>(N, N·H_h]</code> and orders none of them, so the clause simply fails to follow. I did not anticipate
+this; it fell out of trying to prove clause 2 and failing.</p>
+<p><strong>"Choose <code>r₁</code> sufficiently large" is <code>p·d_j ≥ p + 2q</code>.</strong> Growth needs a rounding margin, taken
+here as <code>H_j^{2q} ≤ H_k^p</code> (the factor <code>2</code>), and then the clause holds exactly when the degrees
+clear that finite bound. Roth's asymptotic side condition is a two-term arithmetic inequality.</p>
+<h3>The numbers are forced, and they are enormous</h3>
+<p>Clause 3a is <code>q·(m−1)m(2m+1) ≤ F·p</code>, so at <code>m = 3, t = 1/2</code> it reads <code>84 ≤ F</code>, and clause 3b
+then demands <code>2^84 ≤ H₁</code>. With the growth hypothesis the heights are <code>(2^84, 2^336, 2^1344)</code>,
+<code>N = 2^6720</code>, <code>d = (80, 21, 6)</code>. ⚠ <code>d</code> decreases while <code>H^d</code> increases
+(<code>2^6720 &#x3C; 2^7056 &#x3C; 2^8064</code>) — clauses 1 and 2 pulling opposite ways and both holding. That is
+the joint satisfiability that had never been exhibited above <code>m = 2</code>.</p>
+<h3>What the closed loop does NOT show</h3>
+<p><code>roth_three</code> gives <code>Θ ≤ 13/2^{1/4} ≈ 10.9</code> at <code>m = 3</code>. But <code>Θ_m ≤ m</code> holds outright
+(<code>IsRothTheta.le_card</code>), so <strong>the trivial bound is 3 and Roth's Lemma here is weaker</strong>. It has to
+be: the strength is asymptotic in <code>t</code>, and <code>t = 1/2</code> is nowhere near the regime. The witness
+establishes that the machine runs end to end on data it produced itself — not that the number is
+useful at these parameters. Only the first was missing, and it is worth not conflating them.</p>
+<h2>Remaining</h2>
+<p>The audit is clean, so the construction work stands as scoped: encode "P vanishes to index ≥ μ
+at <code>(α,…,α)</code>" as a linear system over <code>ℤ</code>, count equations against unknowns, apply
+<code>Mathlib.NumberTheory.SiegelsLemma.exists_ne_zero_int_vec_norm_le</code>, and read off <code>a</code>. The
+producer now says exactly what that construction must deliver: heights with <code>H_j^{2q} ≤ H_k^p</code>,
+a scale <code>N</code>, degrees clearing <code>p·d_j ≥ p + 2q</code>, and an <code>F</code> meeting clause 3a.</p>
+<h2>The system, and the counting</h2>
+<p><code>QOU/Mathlib/RothAuxiliaryPolynomial.lean</code> — 14 declarations, all axiom-clean.</p>
+<p><strong>Mathlib supplies more of the engine than expected.</strong>
+<code>NumberTheory.NumberField.House.exists_ne_zero_int_vec_house_le</code> is Siegel's lemma <strong>over a
+number field</strong>, with the <code>house</code> bound already proved. So the equations may keep their
+<code>ℚ(α)</code> coefficients; the expansion in a <code>ℚ</code>-basis that I had scoped as work is not needed.</p>
+<h3>Part 1 — the index condition is a linear system</h3>
+<p><code>le_index_iff_coeff_eq_zero</code> turns <code>c ≤ index d α P</code> into "every translate-coefficient of
+weight below <code>c</code> vanishes"; <code>coeff_translate_eq_sum</code> shows each is linear in <code>P</code>'s coefficients
+with matrix <code>translateMatrix α i n := coeff i (translate α (monomial n 1))</code>.</p>
+<p>⚠ Defining the matrix that way rather than by the closed form
+<code>∏_h binom(n_h,i_h)·α_h^{n_h−i_h}</code> is deliberate: the closed form is a multivariate binomial
+theorem, <code>RothIndex</code> records that <code>coeff_translate</code> does not exist at this Mathlib pin, and the
+<strong>system does not need it</strong> — only the <code>house</code> bound does.</p>
+<h3>Part 2 — the counting, done exactly</h3>
+<p><code>sum_centredWeight_sq</code> computes the second moment <strong>exactly</strong>: cross terms vanish, only the <code>m</code>
+diagonal terms survive. Built from the one-coordinate moments (<code>0</code> and <code>(r+1)(r+2)/(12r)</code>) and
+two product-space lemmas (<code>sum_piFinset_single</code>, <code>sum_piFinset_pair_eq_zero</code>).
+<code>card_centredWeight_le</code> is Chebyshev: at most <code>m/(4λ²)</code> of the box lies <code>λ</code> below the mean.</p>
+<p>⚠⚠ <strong>The cross terms are load-bearing, and I checked this before writing them.</strong> Cauchy–Schwarz
+on <code>(∑_h u_h)² ≤ m·∑_h u_h²</code> bounds the variance by <code>m²/4</code> instead of <code>m/4</code>. With Roth's
+<code>λ = εm</code> that turns the conclusion from <code>1/(4ε²m)</code> into <code>1/(4ε²)</code> — a constant, with no <code>m</code> left
+to grow. Since the whole argument is "take <code>m</code> large enough that <code>deg α/(4ε²m) &#x3C; 1</code>", the
+cheaper inequality does not weaken the result, it <strong>destroys</strong> it. Two hours of Finset
+manipulation bought by five minutes of arithmetic.</p>
+<p>⚠ <code>card_centredWeight_le</code> needs <code>0 ≤ lam</code> and is <strong>false without it</strong> — at negative <code>lam</code> the
+filter is weaker than the square bound it is compared against. <code>nlinarith</code> refused the step,
+which is the cheapest a statement-stronger-than-the-truth defect has ever been caught in this
+arc: no reading, no counterexample construction, just a tactic declining.</p>
+<h3>Remaining</h3>
+<ol>
+<li>the <code>house</code> bound on <code>translateMatrix</code> — this one does need the closed form;</li>
+<li>the bridge from <code>Fin m → ℕ</code> (the counting) to <code>σ →₀ ℕ</code> (the arc's <code>index</code>);</li>
+<li>equations-vs-unknowns: <code>deg α</code> equations per vanishing condition, against <code>∏(r_h+1)</code>
+unknowns, then <code>exists_ne_zero_int_vec_house_le</code>.</li>
+</ol>
+<p>(2) is plumbing. (1) is a real lemma. (3) is where <code>m</code> gets chosen, and the counting above is
+what makes the choice possible.</p>
+<h2>Part 3 — the system is underdetermined, and <code>deg α</code> is not in the count</h2>
+<p><code>card_lt_card_idxBox_of_eps</code>: at index threshold <code>m(½ − ε)</code> the vanishing conditions are strictly
+fewer than the coefficients as soon as <strong><code>m > 1/(4ε²)</code></strong>. That is Roth's "take <code>m</code> sufficiently
+large" with the bound explicit, and it is what the variance computation bought — the threshold
+scales with <code>m</code> while the standard deviation scales with <code>√m</code>.</p>
+<h3>The degree cancels out of the counting</h3>
+<p>I expected <code>deg α</code> to appear: classically each <code>K</code>-linear equation is <code>deg α</code> equations over <code>ℚ</code>,
+so the count should read <code>deg α · #conditions &#x3C; #unknowns</code>. It does not.
+<code>exists_ne_zero_int_vec_house_le</code> takes <code>p &#x3C; q</code> with <code>p</code>, <code>q</code> the <strong><code>K</code>-counts</strong> and discharges
+the <code>ℚ</code>-counts <code>p·h</code>, <code>q·h</code> internally (<code>h = finrank ℚ K</code>); since <code>p·h &#x3C; q·h ⟺ p &#x3C; q</code>, the degree
+cancels.</p>
+<p>⚠ This is a simplification of the <strong>counting</strong>, not of the theorem. <code>deg α</code> re-enters through the
+<code>house</code> bound on the matrix entries, which is still missing. Worth stating precisely because
+"the degree dropped out" is the kind of observation that reads as a discovery and is usually a
+misreading — here it is a fact about where Mathlib draws the interface, and it moves work rather
+than removing it.</p>
+<h3>A number I did not assert</h3>
+<p>The <code>ε = ¼, m = 5</code> witness has a box of <code>2⁵ = 32</code> points (<code>card_idxBox_five_witness</code>, checked)
+and a filtered set of six. The <strong>six is a hand count and the build has no opinion about it</strong> —
+<code>decide</code> stalls on the filter's <code>Decidable</code> instance, which goes through <code>Rat.instDecidableLe</code>
+and <code>Fintype.piFinset</code> and does not reduce. Recorded in the docstring as unverified rather than
+stated flatly. Corrections 17 and 24 in this arc were both docstring numbers nothing checked.</p>
+<h2>Remaining, re-ranked</h2>
+<ol>
+<li><strong>the <code>house</code> bound on <code>translateMatrix</code></strong> — needs the multivariate binomial closed form, and
+is where <code>deg α</code> actually enters. Now the only mathematical gap.</li>
+<li>the <code>Fin m → ℕ</code> ↔ <code>σ →₀ ℕ</code> bridge — plumbing.</li>
+<li>the application of Siegel, now that <code>p &#x3C; q</code> is available.</li>
+</ol>
+<h2>Part 4 — the matrix entries are small, and the engine was measured</h2>
+<p><code>seminorm_translateMatrix_le</code>: <code>f (translateMatrix α i n) ≤ (2B)^{|n|}</code> where <code>|n|</code> is the total
+degree and <code>B</code> bounds <code>f ∘ α</code>.</p>
+<p><strong>Proved without the closed form.</strong> Peel one variable occurrence at a time from
+<code>monomial n 1 = X_j · monomial n' 1</code>; each step multiplies by a single linear factor
+<code>X_j + C α_j</code> and costs a factor <code>2B</code> — the <code>2</code> from its two terms, the <code>B</code> from the constant
+one. <code>coeff_X_mul'</code> does the peeling. The multivariate binomial theorem is never needed, which
+retires the item I had ranked as "a real lemma" last turn.</p>
+<h3>The engine: measured, not assumed</h3>
+<p>Last turn I recorded that Mathlib "supplies the engine". It does — but not in this build:</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>transitive cone</th>
+<th>unbuilt</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NumberTheory.SiegelsLemma</code> (over <code>ℤ</code>)</td>
+<td>1955</td>
+<td><strong>3</strong></td>
+<td>built in ~30 s, verified usable</td>
+</tr>
+<tr>
+<td><code>NumberTheory.NumberField.House</code> (over <code>K</code>)</td>
+<td>3322</td>
+<td><strong>470</strong></td>
+<td>expensive</td>
+</tr>
+</tbody>
+</table>
+<p><code>Int.Matrix.exists_ne_zero_int_vec_norm_le</code> now type-checks at this pin (needs
+<code>attribute [local instance] Matrix.seminormedAddCommGroup</code> and <code>open Matrix</code>).</p>
+<p>⚠ <code>.lake</code> is a build artifact — a fresh container has neither, and reproducing needs
+<code>lake build Mathlib.NumberTheory.SiegelsLemma</code>.</p>
+<p>⚠ "Mathlib has it" and "this project can use it" are different claims, and I made the first
+while meaning the second. The measurement took one script.</p>
+<h3>The fork, stated rather than taken</h3>
+<p>The <code>ℤ</code> engine is free but needs the <code>ℚ(α) → ℚ</code>-basis expansion of the equations — precisely
+what <code>House</code> exists to do. So: a 470-module Mathlib build, against re-deriving the integral-basis
+bookkeeping. Neither is obviously right.</p>
+<p>The Part 4 bound is written to survive either: it holds for <strong>any</strong> submultiplicative seminorm,
+so it instantiates at <code>house</code> the moment that module is built, and at <code>|·|</code> on <code>ℤ</code> today
+(<code>abs_translateMatrix_le</code>). That was the reason for the generality, not a preference for it.</p>
+<h2>Remaining</h2>
+<ol>
+<li><strong>the fork above</strong> — decide, or build <code>House</code> in the background and keep both open;</li>
+<li>the <code>Fin m → ℕ</code> ↔ <code>σ →₀ ℕ</code> bridge — plumbing;</li>
+<li>the Siegel application itself.</li>
+</ol>
+<p>All four inputs Siegel needs now exist: the system (Part 1), its size (Parts 2–3), and the
+entry bound (Part 4).</p>
+<h2>Part 5, the house bound — and a measurement I got wrong by 20×</h2>
+<p><strong>Part 5, the bridge.</strong> <code>Finsupp.equivFunOnFinite</code> carries <code>Fin m → ℕ</code> (the counting) to <code>σ →₀ ℕ</code>
+(what <code>index</code> speaks), and the two weights differ by exactly the mean:
+<code>centredWeight r (equivFunOnFinite i) = idxWeight r i − m/2</code>. Endpoint:
+<code>fintypeCard_idxWeight_lt</code> — <code>Fintype.card</code> of the equation subtype below <code>Fintype.card</code> of the
+unknown subtype, i.e. <strong><code>p &#x3C; q</code> in the exact form Siegel asks for</strong>.</p>
+<p><strong>The house bound.</strong> <code>house_translateMatrix_le</code> (<code>QOU/Mathlib/RothHouseBound.lean</code>) instantiates
+Part 4's seminorm bound at <code>house</code>. First try, no new proof — which is what the generality was
+for.</p>
+<h3>⚠⚠ The correction</h3>
+<p>Last commit I recorded that <code>House</code> was <strong>470 of 3322</strong> transitive imports from the built
+closure, and framed the next step as a <strong>fork</strong>: that build against re-deriving the
+integral-basis bookkeeping by hand.</p>
+<p><strong>Both numbers were wrong and there was no fork.</strong> <code>House</code> took <strong>40 modules and about four
+minutes</strong> (<code>3390 → 3430</code> oleans). <code>SiegelsLemma</code> was <code>3</code>, which the estimate did get right.</p>
+<p>Cause: the import-cone script matched <code>^import</code> with <code>re.MULTILINE</code> over whole files, so it
+collected <code>import</code> lines inside docstrings and comments; once the root module <code>Mathlib</code> came in
+that way the cone inflated toward all of Mathlib. The first run read only the first 20 kB per
+file, which hid most of the damage.</p>
+<p><strong>What makes this worth recording rather than just fixing.</strong> The arc has now hit the same shape
+three times in three guises:</p>
+<ul>
+<li>a <strong>weaker true theorem</strong> (correction 24) — invisible to build, axioms, and witnesses;</li>
+<li>a <strong>hypothesis nobody discharges</strong> (correction 25) — indistinguishable from a false one;</li>
+<li>an <strong>unvalidated measurement</strong> (here) — indistinguishable from a measured one.</li>
+</ul>
+<p>And the check that would have caught this one was free: the script produced two numbers, <code>3</code> and
+<code>470</code>. I verified the <code>3</code> in thirty seconds and extrapolated the <code>470</code>. <strong>Validating a tool on
+the case whose answer you already know is not the same as validating it</strong> — the cheap case is
+exactly the one a bug is least likely to disturb.</p>
+<p>The wrong figure was published in a commit message and a docstring; the docstring is corrected in
+place and <code>RothHouseBound</code>'s header carries the full account.</p>
+<h2>Remaining</h2>
+<p>Only the Siegel application itself. All four of its inputs now exist and are checked:</p>
+<table>
+<thead>
+<tr>
+<th>input</th>
+<th>where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the system</td>
+<td><code>le_index_iff_coeff_eq_zero</code>, <code>coeff_translate_eq_sum</code></td>
+</tr>
+<tr>
+<td><code>p &#x3C; q</code></td>
+<td><code>fintypeCard_idxWeight_lt</code></td>
+</tr>
+<tr>
+<td>entry bound (<code>house</code>)</td>
+<td><code>house_translateMatrix_le</code></td>
+</tr>
+<tr>
+<td>the engine</td>
+<td><code>exists_ne_zero_int_vec_house_le</code>, built and verified</td>
+</tr>
+</tbody>
+</table>
+<h2>From a solution to the polynomial — <code>QOU/Mathlib/RothAuxiliaryConstruction.lean</code></h2>
+<p><code>exists_ofBox_of_solution</code>: a coefficient vector that is non-zero on the box and kills every
+vanishing condition of weight below <code>μ</code> <strong>is</strong> an auxiliary polynomial — degree bound, index
+bound, and coefficients read off. Siegel supplies exactly such a vector, so what remains between
+here and the auxiliary polynomial is the call itself.</p>
+<h3>Three things that had to be proved rather than assumed</h3>
+<p>I expected this to be plumbing. Three pieces were not.</p>
+<ul>
+<li><strong><code>translate</code> is natural in the coefficient ring</strong> (<code>map_translate</code>). The polynomial must be
+built over <code>𝓞 K</code> — Siegel needs algebraic <em>integer</em> entries — while <code>index</code> is read over <code>K</code>.
+Without naturality those are unrelated statements. With it, <code>index_map</code> says the index does not
+notice the change of ring. This was the caveat I flagged last turn as "where the defect hides";
+it was real, and it cost an induction over <code>MvPolynomial</code>.</li>
+<li><strong>Outside the box the translate has no coefficients</strong>
+(<code>coeff_translate_eq_zero_of_notMem</code>). The system is indexed by the box, but
+<code>le_index_iff_coeff_eq_zero</code> quantifies over <strong>all</strong> multi-indices of low weight — and there
+are such indices outside the box (<code>i h > r h</code> costs only <code>> 1</code> of weight, and the threshold is
+near <code>m/2</code>). They cost nothing only because translation preserves every <code>degreeOf</code>
+(<code>degreeOf_translate_eq</code> — proved long ago for another purpose). Had that failed, the system
+would have been genuinely infinite.</li>
+<li><strong>The sum runs over the box, not the support</strong> (<code>coeff_translate_ofBox</code>).
+<code>coeff_translate_eq_sum</code> sums over <code>P.support</code>, which is what a polynomial gives you; a matrix
+row needs a <em>fixed</em> index set. Extending is free because the extra coefficients vanish, but the
+two are not the same sum and Siegel only accepts the second.</li>
+</ul>
+<p>The module deliberately does <strong>not</strong> import <code>RothHouseBound</code>, so the construction stays usable
+without the number-field dependency.</p>
+<h2>Remaining</h2>
+<p>Only the Siegel call: build the matrix <code>a i n := translateMatrix α i n</code> over <code>𝓞 K</code> on the two
+subtypes, discharge <code>a ≠ 0</code> (the <code>(0,0)</code> entry is <code>1</code>) and <code>0 &#x3C; p</code> (the zero multi-index is an
+equation when <code>ε ≤ ½</code>), and feed <code>fintypeCard_idxWeight_lt</code> and <code>house_translateMatrix_le</code>.</p>
+<h2>Summary of Changes — the auxiliary polynomial exists</h2>
+<p><code>MvPolynomial.exists_auxiliary_polynomial</code> (<code>QOU/Mathlib/RothAuxiliary.lean</code>):</p>
+<blockquote>
+<p>Given degrees <code>r</code>, algebraic integers <code>α</code>, and <code>ε</code> with <code>0 &#x3C; ε ≤ ½</code> and <code>m > 1/(4ε²)</code>, there is
+a non-zero <code>P ∈ 𝓞 K[x₁,…,x_m]</code> with <code>degreeOf h P ≤ r h</code>, index at least <code>m(½ − ε)</code> at
+<code>(α₁,…,α_m)</code>, and every coefficient of house at most Siegel's bound.</p>
+</blockquote>
+<p>No <code>sorry</code>; <code>[propext, Classical.choice, Quot.sound]</code>. Step 1 of <a href="../qou-br3w/"><code>qou-br3w</code></a> is done.</p>
+<h3>Three things this turn found by <em>applying</em> what was already proved</h3>
+<ol>
+<li>
+<p><strong><code>ε ≤ ½</code> is load-bearing and is not implied by the counting hypothesis.</strong> Siegel needs
+<code>0 &#x3C; p</code>, and the zero multi-index is an equation exactly when <code>m(½ − ε) ≥ 0</code>. The counting
+hypothesis <code>1 &#x3C; 4ε²m</code> does not give it — <code>ε = 10, m = 1</code> satisfies it while making the
+threshold negative and the equation set empty. Free in Roth's regime, but it had to be found.
+I flagged it as a question at the end of last turn and it turned out to be real.</p>
+</li>
+<li>
+<p><strong><code>exists_ofBox_of_solution</code> carried an unusable instance binder.</strong> It was declared
+<code>[DecidableEq σ]</code> where <code>σ</code> is the <em>section</em> variable and does not occur in the statement —
+so the instance was unresolvable and the lemma <strong>could not be applied at all</strong>. It compiled,
+<code>#print axioms</code> was clean, and it had no witness. Found the moment something tried to use it.
+⚠ This is correction 9's shape once more, in its purest form yet: not a false hypothesis, an
+<em>unsatisfiable elaboration obligation</em>. The fix was deleting six characters.</p>
+</li>
+<li>
+<p><strong>Siegel's height bound is stated with a <code>private</code> constant.</strong> <code>c₁</code> in Mathlib's <code>House.lean</code>
+is <code>private def</code>, so the bound in <code>exists_ne_zero_int_vec_house_le</code>'s conclusion cannot be
+named downstream in the ordinary way. <code>open private c₁ from …</code> reaches it, and
+<code>auxHeightBound</code> gives it a name. Without that the height clause would have had to be dropped,
+or weakened to <code>∃ C, ∀ n, house ≤ C</code> — which is <strong>contentless</strong>, since a finite coefficient set
+always has such a <code>C</code>. Worth naming as a Mathlib API limitation rather than working around
+silently.</p>
+</li>
+</ol>
+<h3>Follow-on for <a href="../qou-br3w/"><code>qou-br3w</code></a></h3>
+<p>Step 1 of five is complete. Remaining: the index <em>lower</em> bound at the rational point (step 2,
+partial — <code>RothHeightBound</code> has the one-variable case), the contradiction and parameter
+bookkeeping (step 4), and <code>¬LiouvilleWith</code> (step 5). Step 3, Roth's Lemma, was <a href="../qou-4lbh/"><code>qou-4lbh</code></a>.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

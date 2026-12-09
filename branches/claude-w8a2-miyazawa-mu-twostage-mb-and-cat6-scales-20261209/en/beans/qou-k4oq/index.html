@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE (qou-k4oq)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k4oq",
+  "dcterms:title": "Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T07:53:31Z",
+  "dcterms:modified": "2026-12-03T14:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k4oq--build-the-hecke-algebra-foundation-in-lean-from-sc.md"
+  },
+  "dcterms:description": "LAYER 1 DONE 2026-09-05, sorry-free, lean-direct exit 0 (4.0 s), zero warnings.\nAXIOMS: [propext, Quot.sound] only -- NOT EVEN Classical.choice, a cleaner footprint\nthan the rest of this arc (the q=1 files all pull Classical.choice).\n\nBUILT FROM SCRATCH BECAUSE MATHLIB HAS NOTHING. Measured: zero files matching\nHeckeAlgebra, IwahoriHecke, QuantumGroup, BraidGroup, RMatrix, YangBaxter,\nTemperleyLieb. Only GroupTheory.Coxeter. Nothing to import, nothing to build on.\n\nLAYER 1 (this file, QOU/IwahoriHecke/HeckePresentation.lean): H_{n+1}(q) as a\nRingQuot of FreeAlgebra R (Fin n), generic CommRing R with q : R-units (no R-reals,\nper 7c). sigma_sq, sigma_braid, sigma_far, sigma_eigen ((sigma-q)(sigma+q^-1)=0),\nsigmaUnit (explicit inverse sigma - h), skein (sigma - sigma^-1 = q - q^-1),\nhParam_one + sigma_sq_of_hParam_eq_zero (q=1 degenerates to sigma^2=1), and the\nUNIVERSAL PROPERTY lift / lift_sigma / algHom_ext.\n\nThe universal property is not decoration: without it the presentation is INERT. It is\nwhat lets a representation, a trace, or any map OUT of H_{n+1}(q) be defined by naming\ngenerator images and checking three relations. Everything in layers 2-4 goes through it.\n\n🛑 NONTRIVIALITY IS NOT PROVED, and this is a SOUNDNESS caveat not a wishlist item.\nNothing in layer 1 shows H_{n+1}(q) != 0. A presentation whose relations collapsed\nwould satisfy every theorem above VACUOUSLY -- the same failure mode as a LinearMap.trace\nwithout Module.Free (see qou-mex9). Establishing dim = (n+1)! needs the T_w BASIS\nTHEOREM (Bourbaki/Matsumoto: a reduced word gives a well-defined T_w independent of the\nreduction), which is the deep result of the subject. Until that lands, do NOT read\nlayer 1 as statements about a nonzero algebra.\n\nREMAINING LAYERS:\n  2. T_w basis + length function (Matsumoto). THE hard one; unlocks nontriviality.\n  3. Markov trace on H_n(q).\n  4. Wedderburn / Hoefsmit partition-indexed decomposition -- what qou-mpq5 scoped as\n     multi-week, and what quantum Schur-Weyl's BRAIDING half needs.\n\n\n## CORRECTION 2026-09-05 — the corpus already had layer 1; I searched Mathlib, not the corpus\n\nThis bean was opened as *\"build the Hecke algebra foundation in Lean from scratch\"* on the\nfinding that **Mathlib** has no Hecke algebra (true: zero files matching `HeckeAlgebra`,\n`IwahoriHecke`, `BraidGroup`, `RMatrix`, `YangBaxter`, `TemperleyLieb`). I did not run the\nsix-path corpus-grep checklist. **This repository already had all four proposed layers**:\n\n| proposed layer | already on `main` |\n|---|---|\n| 1 presentation + universal property + nontriviality | `QOU/MathlibExt/IwahoriHeckeAlgebra.lean` — 312 lines, **0 sorries**, general Coxeter matrix, `lift`/`hom_ext`/`exists_unique_lift`, and `nontrivial_of_symm` via the index and sign representations |\n| skein calculus in the §7a normalisation | `QOU/MathlibExt/SkeinFromHecke.lean` — 454 lines, `IsHeckeGenerator`, explicit inverse, unit, skein relation, eigenvalue factorisation, a non-scalar witness |\n| 2 `T_w` basis | `QOU/IwahoriHecke/Tw.lean` (stub — see below) |\n| 3 Markov trace | `QOU/IwahoriHecke/MarkovTrace.lean`, `QOU/MathlibExt/MarkovTrace.lean` |\n| 4 Hoefsmit / Wedderburn | `QOU/IwahoriHecke/Hoefsmit.lean`, `QOU/MathlibExt/WenzlSchurElement.lean` |\n\nSo my `HeckePresentation.lean` was redundant and strictly less general. **Removed from the\nbranch.**\n\nI also told the author *\"nontriviality is not proved; getting `dim = |W|` needs Matsumoto\"*.\nThe second clause is right, the first is **wrong**: `Nontrivial (HeckeAlgebra)` follows from\nthe two one-dimensional representations in five lines and was already proved. Matsumoto is\nneeded for the **rank**, not for non-collapse.\n\n## What was actually missing, and is now landed\n\n**(a) The two `MathlibExt` Hecke files were not connected.** One constructs the algebra in\nthe Iwahori normalisation `(T_i − Q)(T_i + 1) = 0`; the other develops the skein calculus\nfor the symmetric §7a normalisation `σ² = (q − qi)σ + 1`. The constructed generators are\n**not** `IsHeckeGenerator`s — eigenvalues `Q`, `−1` rather than `q`, `−qi` — so the skein\ncalculus was floating free of the only algebra the corpus builds. Neither file mentions the\nother. `QOU/IwahoriHecke/BalancedGenerators.lean` supplies `σ_i := qi·T_i` over `H(M, q²)`\nand proves `isHeckeGenerator_sigma`, transferring the whole API; plus braid relation,\n`T_i = q σ_i`, `hom_ext_sigma`, `liftBalanced`, and the `q = 1` degeneration.\n\n**(b) `Tw.lean` claimed a conjecture discharge that was empty.** Detail in the file's own\nretraction block and in commit `7adc2c65082`. Summary: a second class named\n`HeckeAnyonicSubstrate` asserting only `Tw_gen 1 = 1`, inhabited by\n`fun w => if w = 1 then 1 else 0`, with `hecke_anyonic_substrate_structural` presented as\ndischarging `conj:hecke-anyonic-substrate` — **while the canonical carrier\n`QOU/BraidKnot/HeckeAnyonicSubstrate.lean` states in its own docstring that the conjecture\nis open and deliberately carries no instance.** Same name, opposite verdicts, one tree.\nRemoved.\n\n**(c) The Matsumoto deferral is now split into its two halves.**\n`QOU/IwahoriHecke/BraidWordInvariance.lean` proves the **algebra** half —\nbraid-equivalent words have equal Hecke products — and states the **group** half\n(Matsumoto proper: reduced expressions are braid-related) as a named hypothesis of\n`exists_Tw_of_braidEquiv`, which derives a well-defined `T_w` from it. The group half is in\nneither Mathlib (`GroupTheory/Coxeter/` has `IsReduced`, length, descents, inversion\nsequences — no exchange property, no Matsumoto) nor this corpus.\n\n## Still open\n\n- Matsumoto's theorem for Coxeter groups (the group half). Mathlib's `rightInvSeq` /\n  `leftInvSeq` are the machinery the strong exchange property is normally derived from, so\n  the route exists; nobody has walked it.\n- The `T_w` **basis** theorem (free of rank `|W|`) — needs the regular representation on\n  `W →₀ R`, whose braid-relation check is the deep part.\n- The Markov trace is `noncomputable opaque` in `IwahoriHecke/MarkovTrace.lean`; not\n  constructed.\n- `QOU/IwahoriHecke/Quotient.lean` imposes the quadratic relation only (bean `qou-phir`).\n\n\n## 2026-09-05 — cyclicity + the Markov peel (PR #6845), and both moves are now proved\n\nBranch `claude/hecke-cyclicity-markov-2026-09-05`. Two files, both lean-direct\nexit 0 with `-DautoImplicit=false -s 65536`, `#print axioms` = [propext,\nClassical.choice, Quot.sound] on every headline result — no `sorryAx`.\n\n**`QOU/IwahoriHecke/QTraceCyclic.lean` — Markov move I.** `QuantumTrace` had\ncyclicity only against a generator. The image of `heckeActionN` now provably\nlies in `Subalgebra.centralizer R {siteWeight w}` for every `x`\n(`heckeActionN_mem_weightCentralizer`), obtained by corestricting the action\nalong `liftBalanced` and composing back with `Subalgebra.val` — subalgebra\nclosure in place of an induction over the algebra. Hence `qTrace_mul_comm`\n(`tr_w(xy) = tr_w(yx)`, arbitrary x, y, every w) and `qTrace_conj`.\n\n**`QOU/IwahoriHecke/MarkovPeel.lean` — Markov move II.** The tower\n`tower : H_{m+1}(q) →ₐ H_{m+2}(q)` (input: `coxA_castSucc`) and its matrix\ncounterpart `extendSiteHom` (= `idTensorHom` reindexed along `Fin.snocEquiv`),\nsquared up by `heckeActionN_tower`. Then `trace_peel` /`qTrace_peel`:\n`tr_w(ι(x)·σ_last) = z·tr_w(x)`.\n\n**The result worth carrying forward.** `peel_forces_physical_weight`: if the\npeel holds at all then `w 1 = q²·w 0`; with `w 0 = 1` that is `w = (1, q²)` and\n`z = q³` (`peel_weight_eq`). So `K = diag(1, q²)` — the weight\n`WeightedPermutationCharacter` and the rest of the corpus use — is **not a\nconvention adopted to make the arithmetic work**; it is the unique weight up to\nscale admitting a Markov peel at all, and `q³` is `w 1 · q`, forced by the same\ntwo equations rather than fitted. The mechanism: the weighted partial trace of\n`Ř` over the new site is diagonal (the swap entry would need `u = t` and\n`t = v` at once), with entries `w0·q + w1(q − qi)` and `w1·q`; equating them is\n`w0·q = w1·qi`.\n\n**Still NOT done, and named in the files rather than scaffolded:**\n\n* normalisation `tr(1) = 1` — `qTrace_one` is `(∑ₖ w k)^{m+1}` = `(1+q²)^{m+1}`\n  at the physical weight, so the normalised functional and its `z` carry that\n  factor;\n* the link invariant — `QOU.IwahoriHecke.MarkovTrace.markovTrace` is still\n  `noncomputable opaque`, constructed nowhere;\n* Matsumoto (the group half) — bean `qou-06h7`, updated today with the measured\n  Mathlib status (its own TODO list says it is unproved);\n* surjectivity onto the commutant — bean `qou-us0a`, updated today;\n  `centralizer_centralizer` is still absent from Mathlib v4.24.0.\n\n\n## 2026-09-05 (same PR #6845) — normalisation, and convention D's z is DERIVED\n\n`QOU/IwahoriHecke/MarkovNormalized.lean`. The third Markov axiom, and the\nfinding that makes this arc touch the compute layer.\n\n`R` is a bare `CommRing`, so the inverse of the total weight is carried as a\nscalar with a witnessing equation, the idiom `q * qi = 1` already uses:\n`(∑ₖ w k) * wi = 1`, `markovTr x := wi^(m+1) * qTrace w x`. Three axioms:\n`markovTr_one`, `markovTr_mul_comm`, `markovTr_peel` (scalar `z · wi`).\n\n**The peel already forced `w = (1, q²)` and `z = q³`. The total weight is then\n`1 + q²`, so the normalised peel scalar is `q³/(q² + 1)` — convention D's\nMarkov parameter verbatim** (`pyhecke/gram.py::z_mp`, *\"z = q³/(q² + 1) —\nconvention D\"*), and not convention C's `√q/(q+1)`. Division-free as\n`markovParam_eq_conventionD`; `markovParam_unique` shows the equation\n`ẑ·(q²+1) = q³` pins `ẑ` once `1+q²` is invertible, so it is a determination\nrather than a choice of representative. `markovTr_physical` collects all four.\n\nNothing chose it. The weight was forced by the peel existing at all, the\nunnormalised scalar by the same two equations, the normalisation is division\nby `tr_w(1)`.\n\n**Two limits, in the file rather than glossed.** (1) It is a match of\nalgebraic FORM in the §7a balanced parameter — which IS the parameter\n`gram.py`'s `z` is written in, since §7a fixes `(σ − q)(σ + q⁻¹) = 0` — but\nproving the compute layer's *numerical* `z` at the substrate pin is this same\nobject needs the two trace conventions identified, and that is not attempted.\n(2) Still not a link invariant: that needs `B_n → H_n(q)`, Markov's theorem\nand closure-invariance. `MarkovTrace.markovTrace` stays `noncomputable opaque`.\n\n**Relevance to the 2026-08-15 owner ruling (R1, convention D canonical).**\nThat ruling settles which convention is canonical and notes the `c_k` ladder\nmust be *re-derived* under D. This is an independent derivation of D's `z`\nfrom the R-matrix — it does not re-derive the ladder, but it says the\nconvention the ladder must be re-derived in is not arbitrary.\n\n\n## 2026-09-05 — the braid group (PR #6860), and both Markov moves on braids\n\nBranch `claude/braid-group-hecke-rep-2026-09-05`, immediately after #6845.\n\n**Mathlib has no braid group.** Measured on the pinned v4.24.0:\n`Mathlib/GroupTheory/` has `PresentedGroup.lean` and **no `Braid*` file at all**.\nSo it is built here from the presentation, as the Hecke algebra was.\n\n`QOU/IwahoriHecke/BraidGroup.lean` — `artinRels M` written with the SAME\n`altProd` as `T_braid` / `Balanced.sigma_braid`, so the group relation and the\nalgebra relation are one alternating word in two monoids and `map_altProd`\nmoves between them. `ArtinGroup M := PresentedGroup (artinRels M)`;\n`BraidGroupN m := ArtinGroup (coxA m)`. `heckeRep : Art(M) →* H(M,q²)ˣ` from\nthe universal property, once the braid relation is checked in the UNIT group\n(`sigmaUnit_braid`). `braidTrace` + `braidTrace_conj` = **Markov move I**.\n\nThis closes a gap the corpus's own docstrings had been pointing at:\n`isUnit_sigma` says invertibility is *\"what makes H(M,q²) a quotient of the\nbraid group algebra rather than merely of the free algebra\"* — there was no\nbraid group for that sentence to be about.\n\n`QOU/IwahoriHecke/BraidTower.lean` — `braidGen_braid` (the relation read back\nout of the quotient), `braidTower : B_{m+1} →* B_{m+2}` (single input:\n`coxA_castSucc`), `heckeRep_braidTower` closing the square against the algebra\ntower, and `braidTrace_peel` = **Markov move II**. All three layers now have a\ntower map and all three squares commute; each is two homs agreeing on\ngenerators, never an induction.\n\n**STILL NOT A LINK INVARIANT, and the two gaps are NAMED rather than written\nas hypotheses** — a hypothesis would hide how much either is doing:\n\n1. **The writhe normalisation.** II⁺ and II⁻ carry *different* scalars (`σ` and\n   `σ⁻¹` do not peel to the same thing), so the raw functional is an invariant\n   of a **framed** closure. Fixing it needs a well-defined writhe (exponent\n   sum) on `ArtinGroup`. This is the cheaper of the two and is the natural next\n   piece of work.\n2. **Markov's theorem** — closure-equivalence is generated by exactly these two\n   moves. Low-dimensional topology, absent from Mathlib, not proved here.\n\n`MarkovTrace.markovTrace` therefore still stays `noncomputable opaque`.\n\n\n## 2026-09-05 — the framing correction is CLOSED; only Markov's theorem is left (PR #6860)\n\nSame branch, two more files. This closes the FIRST of the two gaps the previous\nentry named, so the honest gap list is now one item long.\n\n`QOU/IwahoriHecke/NegativePeel.lean` — move II comes in two flavours and they do\nNOT share a scalar. No new sum manipulation: the skein relation gives\n`σ⁻¹ = σ − (q − qi)` on the nose, so the negative peel is the positive one minus\n`(q−qi)` times the peel of `1`. The one new ingredient is that last piece,\n`trace_extendSite`: `tr_w(X ⊗ 1) = (∑ₖ w k)·tr_w(X)` — an inert site multiplies\nthe trace by the total weight, which is `qTrace_one` one factor at a time.\nHence `z⁻ = z − (q−qi)(∑ w)`, and at the forced weight\n`q³ − (q−qi)(1+q²) = q³ − (q³ − qi) = qi`. **So `z⁻ = q⁻¹` against `z⁺ = q³`,\nand their product is `q²`, NOT 1** (`peel_scalars_physical`) — which is exactly\nwhy a writhe-only correction cannot work.\n\n`QOU/IwahoriHecke/JonesNormalisation.lean` — Mathlib has no braid group hence no\nwrithe. `writhe : Art(M) →* Multiplicative ℤ` sends every generator to 1 and is\nwell defined on the presented group **precisely because `M` is symmetric**: an\nArtin relation equates alternating words of lengths `M i j` and `M j i`, which a\nconstant assignment turns into the same power. Same hypothesis `heckeRep` and\n`liftBalanced` already take. `braidWritheZ_braidTower`: an inert strand does not\nchange it.\n\nThen `J(β) := A^n · B^{writhe β} · tr(β)`. The two moves give two equations —\n`A·B·z⁺ = 1` and `A·B⁻¹·z⁻ = 1` — whose product and quotient give\n`A² = q⁻²(1+q²)²` and `B² = q⁻⁴`. So `A = (1+q²)q⁻¹`, `B = q⁻²`, written\ndivision-free as UNITS over `q·qi = 1` and `(1+q²)·wi = 1`, so `R` stays a bare\n`CommRing`. `jonesFn_peel` / `jonesFn_peel_neg` verify both moves;\n`jonesFn_conj` is move I, untouched (writhe and strand count are both\nconjugation-invariant).\n\n**`framing_constants_unique` states what the equations pin AND NO MORE**: for any\n`a,b,c` with `a·b·z⁺ = 1`, `a·c·z⁻ = 1`, `b·c = 1`, they force\n`a²·(q³·qi·wi²) = 1` and `b²·q³ = qi`. That is a determination of the SQUARES —\nthe sign is genuinely free, which is why the standard Jones normalisation carries\na `(−1)`-type factor, and the file does **not** claim uniqueness of `A` and `B`.\n\n**ONE gap left, and it is the topological one.** `jonesFn` is invariant under\nboth Markov moves and under conjugation. It is still not a link invariant because\n**Markov's theorem** — closure-equivalence of braids is generated by exactly\nthese moves — is low-dimensional topology, absent from Mathlib, and not proved\nhere. It is NOT hypothesised anywhere: with it `jonesFn` descends to links;\nwithout it `jonesFn` is a function on braids constant on the orbits of both\nmoves. `MarkovTrace.markovTrace` accordingly stays `noncomputable opaque`.\n\n\n\n## Reorganisation 2026-10-04\n\nNow the epic for P3.HECKE under Lean / Mathlib foundations.\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n\n## Round 57 Progress (lane-e667)\n- **PR:** https://github.com/litlfred/qou/pull/8254 (`e9795825b5e02ba1c5315e9cbd5d10db4bc08957`)\n- **Module:** `QOU.Foundations.OcneanuTowerConventionDRibbonClebschGordan` (`folio/quantum-observable-universe/lean/QOU/Foundations/OcneanuTowerConventionDRibbonClebschGordan.lean`), wired into `QOU.lean`.\n- **Theorem:** `partial_trace_peel_forces_weight_and_convention_d` — proves that `2 × 2` R-matrix partial-trace diagonal balance `w0 · q + w1 · (q - q⁻¹) = w1 · q` forces `w0 · q = w1 · q⁻¹` and `w1 = q² · w0`, pinning `w = (1, q²)`, `z = q³`, and the cleared Convention D normalization identity `zNorm · (1 + q²) = q³`, verified in `ocneanu-tower-convention-d-ribbon-clebsch-gordan.witness.json`.\n- **Status:** Kept at `in-progress` pending Merge Manager merge and full dependency verification.\n\n### Progress Update (Round 68 — PR litlfred/qou#8356)\n- **PR:** https://github.com/litlfred/qou/pull/8356 (`2c058b5e380e076d0aec9233aad57fa6af43d018`)\n- **Lean 4 Module:** `QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling` (`LEAN_EXIT=0`, `0` warnings, `0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 major, 0 advisory` across all directory-mode static vacuity & borrowed-name audits)\n- **Numerical Probe & Witness:** `computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py` & `computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json` (`COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb`, `scriptHash = 326bd13833f0`, `allPassed = True`, `dps = 80`)\n\n- Round 75 (`lane-e667`): Formalized `qou-sh62`, `qou-ss88`, `qou-t1kv`, `qou-csgy`, `qou-fq1i` in `QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace` with 80-dps `mpmath` 2-commit witness stamp (`c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6` -> `6d8ea219d4427f09f7950c85f1a067b42a3dd728`, `scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e`) in PR `litlfred/qou#8402` (`status: in-progress`).\n\n- Round 76 (`lane-e667`): Formalized `qou-gmfz`, `qou-img9`, `qou-phir`, `qou-siin`, `qou-l25z` in `QOU.Foundations.TriangularBarInvolutionLengthTwoQuadraticDefectRightMultiplicationDichotomyRootParameterRescalingWritheHomomorphism` with 80-dps `mpmath` 2-commit witness stamp (`1d514d8cc14cab86cdbfe50f0bca4313a91a6db7` -> `8fbc40e0a853ba6aa21eab5cf4d1947155a2d115`, `scriptHash=b5b4b562fbd04cd73aa5a68e31eebc858e55abd805cb24915d3a249d657d689c`) in PR `litlfred/qou#8409` (`status: in-progress`).\n\n\n## 2026-12-03 — tracker drain (thread \"Drain the bean tracker\", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)\n\nEpic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-k4oq/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-k4oq</span>
+    <span class="bb-pill is-type is-epic">epic</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-05T07:53:31Z">2026-09-05 07:53 UTC</time></span>
+      <span>Updated <time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k4oq--build-the-hecke-algebra-foundation-in-lean-from-sc.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-k4oq--build-the-hecke-algebra-foundation-in-lean-from-sc.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-k4oq</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>epic</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-05T07:53:31Z">2026-09-05 07:53 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T14:30:00Z">2026-12-03 14:30 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+<section class="fa-workplan-panel bb-hero" aria-label="Child work items">
+  <h2 class="fa-workplan-panel-title">Contains — 8 work items</h2>
+  <div class="bb-progress-wrap"><div class="bb-progress-head"><span>1 of 8 closed · 0 in progress · 7 open</span><strong>13%</strong></div><div class="fa-workplan-bar-track"><span class="fa-workplan-bar-fill" style="width:13%"></span></div></div>
+  <ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-7028/">Prove H4 idempotency e^2=e for the central idempotent</a> <a href="../qou-7028/"><code>qou-7028</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-csgy/">HeckeAlgebra names five declarations across two quadratic conventions</a> <a href="../qou-csgy/"><code>qou-csgy</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-gmfz/">Kazhdan-Lusztig classical limit: the KL-basis identification and monoidality are still unstated</a> <a href="../qou-gmfz/"><code>qou-gmfz</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-img9/">Six Iwahori-Hecke presentations coexist in the Lean tree</a> <a href="../qou-img9/"><code>qou-img9</code></a></li></ul><details class="bb-more"><summary class="fa-workplan-action bb-more-btn"><span class="bb-more-closed">Show all 8 (+4 more)</span><span class="bb-more-open">Show less</span></summary><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-oyty/">Two Hecke normalisations coexist and give different Ext^1: Z vs Z[i]</a> <a href="../qou-oyty/"><code>qou-oyty</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-phir/">B2: Iwahori–Hecke algebra H_n(q) as field-algebra (via Mathlib Coxeter T_w basis / quadratic+braid rels) + cell/Specht modules</a> <a href="../qou-phir/"><code>qou-phir</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-todo">todo</span><a href="../qou-siin/">Pull through Solleveld: affine-Hecke HH is nonzero in higher degrees, and nothing cites it</a> <a href="../qou-siin/"><code>qou-siin</code></a></li><li class="bb-rel-row"><span class="fa-workplan-tree-type is-task">story</span><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-fq1i/">qou-301d: SandwichReduces on the symmetric-group algebra tower — a growing filtration with a NON-multiplicative trace</a> <a href="../qou-fq1i/"><code>qou-fq1i</code></a></li></ul></details>
+</section>
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>LAYER 1 DONE 2026-09-05, sorry-free, lean-direct exit 0 (4.0 s), zero warnings.
+AXIOMS: [propext, Quot.sound] only -- NOT EVEN Classical.choice, a cleaner footprint
+than the rest of this arc (the q=1 files all pull Classical.choice).</p>
+<p>BUILT FROM SCRATCH BECAUSE MATHLIB HAS NOTHING. Measured: zero files matching
+HeckeAlgebra, IwahoriHecke, QuantumGroup, BraidGroup, RMatrix, YangBaxter,
+TemperleyLieb. Only GroupTheory.Coxeter. Nothing to import, nothing to build on.</p>
+<p>LAYER 1 (this file, QOU/IwahoriHecke/HeckePresentation.lean): H_{n+1}(q) as a
+RingQuot of FreeAlgebra R (Fin n), generic CommRing R with q : R-units (no R-reals,
+per 7c). sigma_sq, sigma_braid, sigma_far, sigma_eigen ((sigma-q)(sigma+q^-1)=0),
+sigmaUnit (explicit inverse sigma - h), skein (sigma - sigma^-1 = q - q^-1),
+hParam_one + sigma_sq_of_hParam_eq_zero (q=1 degenerates to sigma^2=1), and the
+UNIVERSAL PROPERTY lift / lift_sigma / algHom_ext.</p>
+<p>The universal property is not decoration: without it the presentation is INERT. It is
+what lets a representation, a trace, or any map OUT of H_{n+1}(q) be defined by naming
+generator images and checking three relations. Everything in layers 2-4 goes through it.</p>
+<p>🛑 NONTRIVIALITY IS NOT PROVED, and this is a SOUNDNESS caveat not a wishlist item.
+Nothing in layer 1 shows H_{n+1}(q) != 0. A presentation whose relations collapsed
+would satisfy every theorem above VACUOUSLY -- the same failure mode as a LinearMap.trace
+without Module.Free (see <a href="../qou-mex9/">qou-mex9</a>). Establishing dim = (n+1)! needs the T_w BASIS
+THEOREM (Bourbaki/Matsumoto: a reduced word gives a well-defined T_w independent of the
+reduction), which is the deep result of the subject. Until that lands, do NOT read
+layer 1 as statements about a nonzero algebra.</p>
+<p>REMAINING LAYERS:
+2. T_w basis + length function (Matsumoto). THE hard one; unlocks nontriviality.
+3. Markov trace on H_n(q).
+4. Wedderburn / Hoefsmit partition-indexed decomposition -- what <a href="../qou-mpq5/">qou-mpq5</a> scoped as
+multi-week, and what quantum Schur-Weyl's BRAIDING half needs.</p>
+<h2>CORRECTION 2026-09-05 — the corpus already had layer 1; I searched Mathlib, not the corpus</h2>
+<p>This bean was opened as <em>"build the Hecke algebra foundation in Lean from scratch"</em> on the
+finding that <strong>Mathlib</strong> has no Hecke algebra (true: zero files matching <code>HeckeAlgebra</code>,
+<code>IwahoriHecke</code>, <code>BraidGroup</code>, <code>RMatrix</code>, <code>YangBaxter</code>, <code>TemperleyLieb</code>). I did not run the
+six-path corpus-grep checklist. <strong>This repository already had all four proposed layers</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>proposed layer</th>
+<th>already on <code>main</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 presentation + universal property + nontriviality</td>
+<td><code>QOU/MathlibExt/IwahoriHeckeAlgebra.lean</code> — 312 lines, <strong>0 sorries</strong>, general Coxeter matrix, <code>lift</code>/<code>hom_ext</code>/<code>exists_unique_lift</code>, and <code>nontrivial_of_symm</code> via the index and sign representations</td>
+</tr>
+<tr>
+<td>skein calculus in the §7a normalisation</td>
+<td><code>QOU/MathlibExt/SkeinFromHecke.lean</code> — 454 lines, <code>IsHeckeGenerator</code>, explicit inverse, unit, skein relation, eigenvalue factorisation, a non-scalar witness</td>
+</tr>
+<tr>
+<td>2 <code>T_w</code> basis</td>
+<td><code>QOU/IwahoriHecke/Tw.lean</code> (stub — see below)</td>
+</tr>
+<tr>
+<td>3 Markov trace</td>
+<td><code>QOU/IwahoriHecke/MarkovTrace.lean</code>, <code>QOU/MathlibExt/MarkovTrace.lean</code></td>
+</tr>
+<tr>
+<td>4 Hoefsmit / Wedderburn</td>
+<td><code>QOU/IwahoriHecke/Hoefsmit.lean</code>, <code>QOU/MathlibExt/WenzlSchurElement.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p>So my <code>HeckePresentation.lean</code> was redundant and strictly less general. <strong>Removed from the
+branch.</strong></p>
+<p>I also told the author <em>"nontriviality is not proved; getting <code>dim = |W|</code> needs Matsumoto"</em>.
+The second clause is right, the first is <strong>wrong</strong>: <code>Nontrivial (HeckeAlgebra)</code> follows from
+the two one-dimensional representations in five lines and was already proved. Matsumoto is
+needed for the <strong>rank</strong>, not for non-collapse.</p>
+<h2>What was actually missing, and is now landed</h2>
+<p><strong>(a) The two <code>MathlibExt</code> Hecke files were not connected.</strong> One constructs the algebra in
+the Iwahori normalisation <code>(T_i − Q)(T_i + 1) = 0</code>; the other develops the skein calculus
+for the symmetric §7a normalisation <code>σ² = (q − qi)σ + 1</code>. The constructed generators are
+<strong>not</strong> <code>IsHeckeGenerator</code>s — eigenvalues <code>Q</code>, <code>−1</code> rather than <code>q</code>, <code>−qi</code> — so the skein
+calculus was floating free of the only algebra the corpus builds. Neither file mentions the
+other. <code>QOU/IwahoriHecke/BalancedGenerators.lean</code> supplies <code>σ_i := qi·T_i</code> over <code>H(M, q²)</code>
+and proves <code>isHeckeGenerator_sigma</code>, transferring the whole API; plus braid relation,
+<code>T_i = q σ_i</code>, <code>hom_ext_sigma</code>, <code>liftBalanced</code>, and the <code>q = 1</code> degeneration.</p>
+<p><strong>(b) <code>Tw.lean</code> claimed a conjecture discharge that was empty.</strong> Detail in the file's own
+retraction block and in commit <a href="https://github.com/litlfred/qou/commit/7adc2c65082"><code>7adc2c65082</code></a>. Summary: a second class named
+<code>HeckeAnyonicSubstrate</code> asserting only <code>Tw_gen 1 = 1</code>, inhabited by
+<code>fun w => if w = 1 then 1 else 0</code>, with <code>hecke_anyonic_substrate_structural</code> presented as
+discharging <code>conj:hecke-anyonic-substrate</code> — <strong>while the canonical carrier
+<code>QOU/BraidKnot/HeckeAnyonicSubstrate.lean</code> states in its own docstring that the conjecture
+is open and deliberately carries no instance.</strong> Same name, opposite verdicts, one tree.
+Removed.</p>
+<p><strong>(c) The Matsumoto deferral is now split into its two halves.</strong>
+<code>QOU/IwahoriHecke/BraidWordInvariance.lean</code> proves the <strong>algebra</strong> half —
+braid-equivalent words have equal Hecke products — and states the <strong>group</strong> half
+(Matsumoto proper: reduced expressions are braid-related) as a named hypothesis of
+<code>exists_Tw_of_braidEquiv</code>, which derives a well-defined <code>T_w</code> from it. The group half is in
+neither Mathlib (<code>GroupTheory/Coxeter/</code> has <code>IsReduced</code>, length, descents, inversion
+sequences — no exchange property, no Matsumoto) nor this corpus.</p>
+<h2>Still open</h2>
+<ul>
+<li>Matsumoto's theorem for Coxeter groups (the group half). Mathlib's <code>rightInvSeq</code> /
+<code>leftInvSeq</code> are the machinery the strong exchange property is normally derived from, so
+the route exists; nobody has walked it.</li>
+<li>The <code>T_w</code> <strong>basis</strong> theorem (free of rank <code>|W|</code>) — needs the regular representation on
+<code>W →₀ R</code>, whose braid-relation check is the deep part.</li>
+<li>The Markov trace is <code>noncomputable opaque</code> in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean"><code>IwahoriHecke/MarkovTrace.lean</code></a>; not
+constructed.</li>
+<li><code>QOU/IwahoriHecke/Quotient.lean</code> imposes the quadratic relation only (bean <a href="../qou-phir/"><code>qou-phir</code></a>).</li>
+</ul>
+<h2>2026-09-05 — cyclicity + the Markov peel (<a href="https://github.com/litlfred/qou/pull/6845">PR #6845</a>), and both moves are now proved</h2>
+<p>Branch <code>claude/hecke-cyclicity-markov-2026-09-05</code>. Two files, both lean-direct
+exit 0 with <code>-DautoImplicit=false -s 65536</code>, <code>#print axioms</code> = [propext,
+Classical.choice, Quot.sound] on every headline result — no <code>sorryAx</code>.</p>
+<p><strong><code>QOU/IwahoriHecke/QTraceCyclic.lean</code> — Markov move I.</strong> <code>QuantumTrace</code> had
+cyclicity only against a generator. The image of <code>heckeActionN</code> now provably
+lies in <code>Subalgebra.centralizer R {siteWeight w}</code> for every <code>x</code>
+(<code>heckeActionN_mem_weightCentralizer</code>), obtained by corestricting the action
+along <code>liftBalanced</code> and composing back with <code>Subalgebra.val</code> — subalgebra
+closure in place of an induction over the algebra. Hence <code>qTrace_mul_comm</code>
+(<code>tr_w(xy) = tr_w(yx)</code>, arbitrary x, y, every w) and <code>qTrace_conj</code>.</p>
+<p><strong><code>QOU/IwahoriHecke/MarkovPeel.lean</code> — Markov move II.</strong> The tower
+<code>tower : H_{m+1}(q) →ₐ H_{m+2}(q)</code> (input: <code>coxA_castSucc</code>) and its matrix
+counterpart <code>extendSiteHom</code> (= <code>idTensorHom</code> reindexed along <code>Fin.snocEquiv</code>),
+squared up by <code>heckeActionN_tower</code>. Then <code>trace_peel</code> /<code>qTrace_peel</code>:
+<code>tr_w(ι(x)·σ_last) = z·tr_w(x)</code>.</p>
+<p><strong>The result worth carrying forward.</strong> <code>peel_forces_physical_weight</code>: if the
+peel holds at all then <code>w 1 = q²·w 0</code>; with <code>w 0 = 1</code> that is <code>w = (1, q²)</code> and
+<code>z = q³</code> (<code>peel_weight_eq</code>). So <code>K = diag(1, q²)</code> — the weight
+<code>WeightedPermutationCharacter</code> and the rest of the corpus use — is <strong>not a
+convention adopted to make the arithmetic work</strong>; it is the unique weight up to
+scale admitting a Markov peel at all, and <code>q³</code> is <code>w 1 · q</code>, forced by the same
+two equations rather than fitted. The mechanism: the weighted partial trace of
+<code>Ř</code> over the new site is diagonal (the swap entry would need <code>u = t</code> and
+<code>t = v</code> at once), with entries <code>w0·q + w1(q − qi)</code> and <code>w1·q</code>; equating them is
+<code>w0·q = w1·qi</code>.</p>
+<p><strong>Still NOT done, and named in the files rather than scaffolded:</strong></p>
+<ul>
+<li>normalisation <code>tr(1) = 1</code> — <code>qTrace_one</code> is <code>(∑ₖ w k)^{m+1}</code> = <code>(1+q²)^{m+1}</code>
+at the physical weight, so the normalised functional and its <code>z</code> carry that
+factor;</li>
+<li>the link invariant — <code>QOU.IwahoriHecke.MarkovTrace.markovTrace</code> is still
+<code>noncomputable opaque</code>, constructed nowhere;</li>
+<li>Matsumoto (the group half) — bean <a href="../qou-06h7/"><code>qou-06h7</code></a>, updated today with the measured
+Mathlib status (its own TODO list says it is unproved);</li>
+<li>surjectivity onto the commutant — bean <a href="../qou-us0a/"><code>qou-us0a</code></a>, updated today;
+<code>centralizer_centralizer</code> is still absent from Mathlib v4.24.0.</li>
+</ul>
+<h2>2026-09-05 (same <a href="https://github.com/litlfred/qou/pull/6845">PR #6845</a>) — normalisation, and convention D's z is DERIVED</h2>
+<p><code>QOU/IwahoriHecke/MarkovNormalized.lean</code>. The third Markov axiom, and the
+finding that makes this arc touch the compute layer.</p>
+<p><code>R</code> is a bare <code>CommRing</code>, so the inverse of the total weight is carried as a
+scalar with a witnessing equation, the idiom <code>q * qi = 1</code> already uses:
+<code>(∑ₖ w k) * wi = 1</code>, <code>markovTr x := wi^(m+1) * qTrace w x</code>. Three axioms:
+<code>markovTr_one</code>, <code>markovTr_mul_comm</code>, <code>markovTr_peel</code> (scalar <code>z · wi</code>).</p>
+<p><strong>The peel already forced <code>w = (1, q²)</code> and <code>z = q³</code>. The total weight is then
+<code>1 + q²</code>, so the normalised peel scalar is <code>q³/(q² + 1)</code> — convention D's
+Markov parameter verbatim</strong> (<code>pyhecke/gram.py::z_mp</code>, <em>"z = q³/(q² + 1) —
+convention D"</em>), and not convention C's <code>√q/(q+1)</code>. Division-free as
+<code>markovParam_eq_conventionD</code>; <code>markovParam_unique</code> shows the equation
+<code>ẑ·(q²+1) = q³</code> pins <code>ẑ</code> once <code>1+q²</code> is invertible, so it is a determination
+rather than a choice of representative. <code>markovTr_physical</code> collects all four.</p>
+<p>Nothing chose it. The weight was forced by the peel existing at all, the
+unnormalised scalar by the same two equations, the normalisation is division
+by <code>tr_w(1)</code>.</p>
+<p><strong>Two limits, in the file rather than glossed.</strong> (1) It is a match of
+algebraic FORM in the §7a balanced parameter — which IS the parameter
+<code>gram.py</code>'s <code>z</code> is written in, since §7a fixes <code>(σ − q)(σ + q⁻¹) = 0</code> — but
+proving the compute layer's <em>numerical</em> <code>z</code> at the substrate pin is this same
+object needs the two trace conventions identified, and that is not attempted.
+(2) Still not a link invariant: that needs <code>B_n → H_n(q)</code>, Markov's theorem
+and closure-invariance. <code>MarkovTrace.markovTrace</code> stays <code>noncomputable opaque</code>.</p>
+<p><strong>Relevance to the 2026-08-15 owner ruling (R1, convention D canonical).</strong>
+That ruling settles which convention is canonical and notes the <code>c_k</code> ladder
+must be <em>re-derived</em> under D. This is an independent derivation of D's <code>z</code>
+from the R-matrix — it does not re-derive the ladder, but it says the
+convention the ladder must be re-derived in is not arbitrary.</p>
+<h2>2026-09-05 — the braid group (<a href="https://github.com/litlfred/qou/pull/6860">PR #6860</a>), and both Markov moves on braids</h2>
+<p>Branch <code>claude/braid-group-hecke-rep-2026-09-05</code>, immediately after <a href="https://github.com/litlfred/qou/issues/6845">#6845</a>.</p>
+<p><strong>Mathlib has no braid group.</strong> Measured on the pinned v4.24.0:
+<code>Mathlib/GroupTheory/</code> has <code>PresentedGroup.lean</code> and <strong>no <code>Braid*</code> file at all</strong>.
+So it is built here from the presentation, as the Hecke algebra was.</p>
+<p><code>QOU/IwahoriHecke/BraidGroup.lean</code> — <code>artinRels M</code> written with the SAME
+<code>altProd</code> as <code>T_braid</code> / <code>Balanced.sigma_braid</code>, so the group relation and the
+algebra relation are one alternating word in two monoids and <code>map_altProd</code>
+moves between them. <code>ArtinGroup M := PresentedGroup (artinRels M)</code>;
+<code>BraidGroupN m := ArtinGroup (coxA m)</code>. <code>heckeRep : Art(M) →* H(M,q²)ˣ</code> from
+the universal property, once the braid relation is checked in the UNIT group
+(<code>sigmaUnit_braid</code>). <code>braidTrace</code> + <code>braidTrace_conj</code> = <strong>Markov move I</strong>.</p>
+<p>This closes a gap the corpus's own docstrings had been pointing at:
+<code>isUnit_sigma</code> says invertibility is <em>"what makes H(M,q²) a quotient of the
+braid group algebra rather than merely of the free algebra"</em> — there was no
+braid group for that sentence to be about.</p>
+<p><code>QOU/IwahoriHecke/BraidTower.lean</code> — <code>braidGen_braid</code> (the relation read back
+out of the quotient), <code>braidTower : B_{m+1} →* B_{m+2}</code> (single input:
+<code>coxA_castSucc</code>), <code>heckeRep_braidTower</code> closing the square against the algebra
+tower, and <code>braidTrace_peel</code> = <strong>Markov move II</strong>. All three layers now have a
+tower map and all three squares commute; each is two homs agreeing on
+generators, never an induction.</p>
+<p><strong>STILL NOT A LINK INVARIANT, and the two gaps are NAMED rather than written
+as hypotheses</strong> — a hypothesis would hide how much either is doing:</p>
+<ol>
+<li><strong>The writhe normalisation.</strong> II⁺ and II⁻ carry <em>different</em> scalars (<code>σ</code> and
+<code>σ⁻¹</code> do not peel to the same thing), so the raw functional is an invariant
+of a <strong>framed</strong> closure. Fixing it needs a well-defined writhe (exponent
+sum) on <code>ArtinGroup</code>. This is the cheaper of the two and is the natural next
+piece of work.</li>
+<li><strong>Markov's theorem</strong> — closure-equivalence is generated by exactly these two
+moves. Low-dimensional topology, absent from Mathlib, not proved here.</li>
+</ol>
+<p><code>MarkovTrace.markovTrace</code> therefore still stays <code>noncomputable opaque</code>.</p>
+<h2>2026-09-05 — the framing correction is CLOSED; only Markov's theorem is left (<a href="https://github.com/litlfred/qou/pull/6860">PR #6860</a>)</h2>
+<p>Same branch, two more files. This closes the FIRST of the two gaps the previous
+entry named, so the honest gap list is now one item long.</p>
+<p><code>QOU/IwahoriHecke/NegativePeel.lean</code> — move II comes in two flavours and they do
+NOT share a scalar. No new sum manipulation: the skein relation gives
+<code>σ⁻¹ = σ − (q − qi)</code> on the nose, so the negative peel is the positive one minus
+<code>(q−qi)</code> times the peel of <code>1</code>. The one new ingredient is that last piece,
+<code>trace_extendSite</code>: <code>tr_w(X ⊗ 1) = (∑ₖ w k)·tr_w(X)</code> — an inert site multiplies
+the trace by the total weight, which is <code>qTrace_one</code> one factor at a time.
+Hence <code>z⁻ = z − (q−qi)(∑ w)</code>, and at the forced weight
+<code>q³ − (q−qi)(1+q²) = q³ − (q³ − qi) = qi</code>. <strong>So <code>z⁻ = q⁻¹</code> against <code>z⁺ = q³</code>,
+and their product is <code>q²</code>, NOT 1</strong> (<code>peel_scalars_physical</code>) — which is exactly
+why a writhe-only correction cannot work.</p>
+<p><code>QOU/IwahoriHecke/JonesNormalisation.lean</code> — Mathlib has no braid group hence no
+writhe. <code>writhe : Art(M) →* Multiplicative ℤ</code> sends every generator to 1 and is
+well defined on the presented group <strong>precisely because <code>M</code> is symmetric</strong>: an
+Artin relation equates alternating words of lengths <code>M i j</code> and <code>M j i</code>, which a
+constant assignment turns into the same power. Same hypothesis <code>heckeRep</code> and
+<code>liftBalanced</code> already take. <code>braidWritheZ_braidTower</code>: an inert strand does not
+change it.</p>
+<p>Then <code>J(β) := A^n · B^{writhe β} · tr(β)</code>. The two moves give two equations —
+<code>A·B·z⁺ = 1</code> and <code>A·B⁻¹·z⁻ = 1</code> — whose product and quotient give
+<code>A² = q⁻²(1+q²)²</code> and <code>B² = q⁻⁴</code>. So <code>A = (1+q²)q⁻¹</code>, <code>B = q⁻²</code>, written
+division-free as UNITS over <code>q·qi = 1</code> and <code>(1+q²)·wi = 1</code>, so <code>R</code> stays a bare
+<code>CommRing</code>. <code>jonesFn_peel</code> / <code>jonesFn_peel_neg</code> verify both moves;
+<code>jonesFn_conj</code> is move I, untouched (writhe and strand count are both
+conjugation-invariant).</p>
+<p><strong><code>framing_constants_unique</code> states what the equations pin AND NO MORE</strong>: for any
+<code>a,b,c</code> with <code>a·b·z⁺ = 1</code>, <code>a·c·z⁻ = 1</code>, <code>b·c = 1</code>, they force
+<code>a²·(q³·qi·wi²) = 1</code> and <code>b²·q³ = qi</code>. That is a determination of the SQUARES —
+the sign is genuinely free, which is why the standard Jones normalisation carries
+a <code>(−1)</code>-type factor, and the file does <strong>not</strong> claim uniqueness of <code>A</code> and <code>B</code>.</p>
+<p><strong>ONE gap left, and it is the topological one.</strong> <code>jonesFn</code> is invariant under
+both Markov moves and under conjugation. It is still not a link invariant because
+<strong>Markov's theorem</strong> — closure-equivalence of braids is generated by exactly
+these moves — is low-dimensional topology, absent from Mathlib, and not proved
+here. It is NOT hypothesised anywhere: with it <code>jonesFn</code> descends to links;
+without it <code>jonesFn</code> is a function on braids constant on the orbits of both
+moves. <code>MarkovTrace.markovTrace</code> accordingly stays <code>noncomputable opaque</code>.</p>
+<h2>Reorganisation 2026-10-04</h2>
+<p>Now the epic for P3.HECKE under Lean / Mathlib foundations.</p>
+<h2>Claim reset 2026-11-15</h2>
+<p>Was in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.</p>
+<h2>Round 57 Progress (lane-e667)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8254">https://github.com/litlfred/qou/pull/8254</a> (<a href="https://github.com/litlfred/qou/commit/e9795825b5e02ba1c5315e9cbd5d10db4bc08957"><code>e9795825b5e02ba1c5315e9cbd5d10db4bc08957</code></a>)</li>
+<li><strong>Module:</strong> <code>QOU.Foundations.OcneanuTowerConventionDRibbonClebschGordan</code> (<code>folio/quantum-observable-universe/lean/QOU/Foundations/OcneanuTowerConventionDRibbonClebschGordan.lean</code>), wired into <code>QOU.lean</code>.</li>
+<li><strong>Theorem:</strong> <code>partial_trace_peel_forces_weight_and_convention_d</code> — proves that <code>2 × 2</code> R-matrix partial-trace diagonal balance <code>w0 · q + w1 · (q - q⁻¹) = w1 · q</code> forces <code>w0 · q = w1 · q⁻¹</code> and <code>w1 = q² · w0</code>, pinning <code>w = (1, q²)</code>, <code>z = q³</code>, and the cleared Convention D normalization identity <code>zNorm · (1 + q²) = q³</code>, verified in <code>ocneanu-tower-convention-d-ribbon-clebsch-gordan.witness.json</code>.</li>
+<li><strong>Status:</strong> Kept at <code>in-progress</code> pending Merge Manager merge and full dependency verification.</li>
+</ul>
+<h3>Progress Update (Round 68 — PR <a href="https://github.com/litlfred/qou/issues/8356">litlfred/qou#8356</a>)</h3>
+<ul>
+<li>
+<p><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8356">https://github.com/litlfred/qou/pull/8356</a> (<a href="https://github.com/litlfred/qou/commit/2c058b5e380e076d0aec9233aad57fa6af43d018"><code>2c058b5e380e076d0aec9233aad57fa6af43d018</code></a>)</p>
+</li>
+<li>
+<p><strong>Lean 4 Module:</strong> <code>QOU.Foundations.BringCurveHochschildStaleWeightCyclicityThreeCellComparabilityQuadraticRescaling</code> (<code>LEAN_EXIT=0</code>, <code>0</code> warnings, <code>0</code> <code>sorry</code>, <code>0</code> <code>axiom</code>, <code>0 CRITICAL, 0 major, 0 advisory</code> across all directory-mode static vacuity &#x26; borrowed-name audits)</p>
+</li>
+<li>
+<p><strong>Numerical Probe &#x26; Witness:</strong> <code>computations/probes/bring_curve_hochschild_stale_weight_cyclicity_three_cell_comparability_quadratic_rescaling_probe.py</code> &#x26; <code>computations/probes/bring-curve-hochschild-stale-weight-cyclicity-three-cell-comparability-quadratic-rescaling.witness.json</code> (<code>COMMIT1 = 8ee314938e6a9bac9ee46faedf9aebdee8b895fb</code>, <code>scriptHash = 326bd13833f0</code>, <code>allPassed = True</code>, <code>dps = 80</code>)</p>
+</li>
+<li>
+<p>Round 75 (<code>lane-e667</code>): Formalized <a href="../qou-sh62/"><code>qou-sh62</code></a>, <a href="../qou-ss88/"><code>qou-ss88</code></a>, <a href="../qou-t1kv/"><code>qou-t1kv</code></a>, <a href="../qou-csgy/"><code>qou-csgy</code></a>, <a href="../qou-fq1i/"><code>qou-fq1i</code></a> in <code>QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6"><code>c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6</code></a> -> <a href="https://github.com/litlfred/qou/commit/6d8ea219d4427f09f7950c85f1a067b42a3dd728"><code>6d8ea219d4427f09f7950c85f1a067b42a3dd728</code></a>, <code>scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e</code>) in PR <a href="https://github.com/litlfred/qou/issues/8402"><code>litlfred/qou#8402</code></a> (<code>status: in-progress</code>).</p>
+</li>
+<li>
+<p>Round 76 (<code>lane-e667</code>): Formalized <a href="../qou-gmfz/"><code>qou-gmfz</code></a>, <a href="../qou-img9/"><code>qou-img9</code></a>, <a href="../qou-phir/"><code>qou-phir</code></a>, <a href="../qou-siin/"><code>qou-siin</code></a>, <a href="../qou-l25z/"><code>qou-l25z</code></a> in <code>QOU.Foundations.TriangularBarInvolutionLengthTwoQuadraticDefectRightMultiplicationDichotomyRootParameterRescalingWritheHomomorphism</code> with 80-dps <code>mpmath</code> 2-commit witness stamp (<a href="https://github.com/litlfred/qou/commit/1d514d8cc14cab86cdbfe50f0bca4313a91a6db7"><code>1d514d8cc14cab86cdbfe50f0bca4313a91a6db7</code></a> -> <a href="https://github.com/litlfred/qou/commit/8fbc40e0a853ba6aa21eab5cf4d1947155a2d115"><code>8fbc40e0a853ba6aa21eab5cf4d1947155a2d115</code></a>, <code>scriptHash=b5b4b562fbd04cd73aa5a68e31eebc858e55abd805cb24915d3a249d657d689c</code>) in PR <a href="https://github.com/litlfred/qou/issues/8409"><code>litlfred/qou#8409</code></a> (<code>status: in-progress</code>).</p>
+</li>
+</ul>
+<h2>2026-12-03 — tracker drain (thread "Drain the bean tracker", session <a href="https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx">https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx</a>)</h2>
+<p>Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (<a href="../qou-n4r9/">qou-n4r9</a>'s only one, <a href="../qou-kb8t/">qou-kb8t</a>, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

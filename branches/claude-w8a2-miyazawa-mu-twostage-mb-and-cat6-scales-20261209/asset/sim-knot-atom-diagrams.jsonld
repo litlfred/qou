@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-knot-atom-diagrams.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/w8a2-miyazawa-mu-twostage-mb-and-cat6-scales-20261209",
+    "sha": "2ce924155930b5592b0bd3c07c37f82ce7376464",
+    "pr": "claude/w8a2-miyazawa-mu-twostage-mb-and-cat6-scales-20261209",
+    "run": "48413083724"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-knot-atom-diagrams",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-knot-atom-diagrams",
+      "path": "simulators/knot_atom_diagrams.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

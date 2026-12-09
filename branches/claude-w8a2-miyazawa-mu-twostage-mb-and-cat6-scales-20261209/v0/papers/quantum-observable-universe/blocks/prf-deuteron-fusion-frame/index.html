@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:deuteron-fusion-frame</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-deuteron-fusion-frame",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:deuteron-fusion-frame",
+  "kind": "proof",
+  "title": "Proof of the fusion frame of the deuteron law",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-deuteron-fusion-frame"
+  ],
+  "text": "deuteron-fusion-frame-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-deuteron-fusion-frame/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:deuteron-fusion-frame</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-deuteron-fusion-frame</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:deuteron-fusion-frame">en/quantum-observable-universe/#prf:deuteron-fusion-frame</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the fusion frame of the deuteron law.</strong> The identities hold for every nonzero <code class="language-math math-inline">v</code> with <code class="language-math math-inline">v^2 \neq -1</code> in any field, so in particular at <code class="language-math math-inline">v = \sqrt{q_0}</code>. The idea is that all three facts are consequences of a single computation: <code class="language-math math-inline">[2]_v^2 = v^2 + 2 + v^{-2}</code>. The constant term <code class="language-math math-inline">2</code> is what produces both the fusion rule and the integer <code class="language-math math-inline">5</code>. Criticality follows because <code class="language-math math-inline">g</code> is defined from <code class="language-math math-inline">z = 1/[2]_v</code> in exactly the way that turns <code class="language-math math-inline">g^2</code> into <code class="language-math math-inline">1/(1 + [2]_v^2)</code>.</p>
+<p><strong>Item 1: fusion.</strong> Expanding the square,</p>
+<pre><code class="language-math math-display">[2]_v^2 = (v + v^{-1})^2 = v^2 + 2 + v^{-2} = (v^2 + 1 + v^{-2}) + 1 = [3]_v + 1 .</code></pre>
+<p>This is the quantum-dimension shadow of <code class="language-math math-inline">\tfrac12 \otimes \tfrac12 = 1 \oplus 0</code>. The spin-<code class="language-math math-inline">\tfrac12</code> module has quantum dimension <code class="language-math math-inline">[2]_v</code>, the spin-<code class="language-math math-inline">1</code> module has quantum dimension <code class="language-math math-inline">[3]_v</code>, the trivial module has quantum dimension <code class="language-math math-inline">1</code>, and quantum dimension is multiplicative on tensor products and additive on direct sums.</p>
+<p><strong>Item 2: the classical <code class="language-math math-inline">5</code>.</strong> Adding <code class="language-math math-inline">1</code> to item 1 gives <code class="language-math math-inline">1 + [2]_v^2 = v^2 + 3 + v^{-2}</code>. Also <code class="language-math math-inline">(v - v^{-1})^2 = v^2 - 2 + v^{-2}</code>, so</p>
+<pre><code class="language-math math-display">5 + (v - v^{-1})^2 = v^2 + 3 + v^{-2} = 1 + [2]_v^2 .</code></pre>
+<p>At <code class="language-math math-inline">v = 1</code> the square vanishes and the total quantum dimension <code class="language-math math-inline">1 + [2]_1^2 = 1 + 4</code> is exactly <code class="language-math math-inline">5</code>. For general <code class="language-math math-inline">v</code> the integer <code class="language-math math-inline">5</code> is the bar-invariant constant part, and all the dependence on <code class="language-math math-inline">v</code> sits in <code class="language-math math-inline">x := (v - v^{-1})^2</code>, which is of second order at <code class="language-math math-inline">v = 1</code>. Writing <code class="language-math math-inline">1 + [2]_v^2 = 2 + [3]_v</code> by item 1 identifies the same quantity as the sum of the dimensions of the direct channel <code class="language-math math-inline">V_0</code> and the fused channel <code class="language-math math-inline">V_0 \oplus V_1</code>.</p>
+<p><strong>Item 3: criticality.</strong> Put <code class="language-math math-inline">t = [2]_v</code>, which is nonzero whenever <code class="language-math math-inline">v^2 \neq -1</code>, and <code class="language-math math-inline">z = 1/t</code>. The defining relation <code class="language-math math-inline">g^2(1 + z^2) = z^2</code> becomes <code class="language-math math-inline">g^2(t^2 + 1)/t^2 = 1/t^2</code> after the denominators are written out. Multiplying by <code class="language-math math-inline">t^2</code> gives</p>
+<pre><code class="language-math math-display">g^2\,(1 + [2]_v^2) = 1 .</code></pre>
+<p>So <code class="language-math math-inline">1/g^2</code> is the total quantum dimension of item 2, and by item 2 <code class="language-math math-inline">g^2(5 + x) = 1</code>.</p>
+<p>The determinant form is the same identity. For <code class="language-math math-inline">M = \begin{pmatrix} 1 &#x26; t \\ t &#x26; -1 \end{pmatrix}</code>,</p>
+<pre><code class="language-math math-display">\det(1 + gM) = \det\begin{pmatrix} 1 + g &#x26; gt \\ gt &#x26; 1 - g \end{pmatrix} = (1+g)(1-g) - g^2t^2 = 1 - g^2(1 + t^2),</code></pre>
+<p>so <code class="language-math math-inline">\det(1 + gM) = 0</code> exactly when <code class="language-math math-inline">g^2(1 + [2]_v^2) = 1</code>. The matrix <code class="language-math math-inline">M</code> has trace <code class="language-math math-inline">0</code> and determinant <code class="language-math math-inline">-(1+t^2)</code>, so its eigenvalues are <code class="language-math math-inline">\pm\sqrt{1 + t^2}</code>, and for <code class="language-math math-inline">g \neq 0</code> the criticality condition says that <code class="language-math math-inline">-1/g</code> is one of them. For real <code class="language-math math-inline">v</code> and <code class="language-math math-inline">g > 0</code> this makes <code class="language-math math-inline">1/g = \sqrt{1 + [2]_v^2}</code> the spectral radius of <code class="language-math math-inline">M</code>.</p>
+<p><strong>The two deformations.</strong> Two natural deformations of the classical count <code class="language-math math-inline">5g</code> are available. The first keeps the integer weight and gives <code class="language-math math-inline">5g</code>. The second deforms the weight as well and gives <code class="language-math math-inline">(1 + [2]_v^2)\,g</code>. Item 3 says <code class="language-math math-inline">g^2 (1 + [2]_v^2) = 1</code>, so for <code class="language-math math-inline">g \neq 0</code> dividing by <code class="language-math math-inline">g</code> gives <code class="language-math math-inline">(1 + [2]_v^2)\,g = 1/g</code>: the fully deformed candidate is the reciprocal rate. Squaring and using <code class="language-math math-inline">g^2(5+x) = 1</code> gives <code class="language-math math-inline">(5g)^2(5 + x) = 25</code>, the radical-free form of <code class="language-math math-inline">5g = 5/\sqrt{5 + x}</code>. The ratio of the two candidates is</p>
+<pre><code class="language-math math-display">\frac{1/g}{5g} = \frac{1}{5g^2} = \frac{5 + x}{5} = 1 + \frac{(v - v^{-1})^2}{5}.</code></pre>
+<p>The two candidates therefore agree at <code class="language-math math-inline">v = 1</code> and separate only at the order of <code class="language-math math-inline">x</code>, which is the exact splitting factor stated in the proposition. ∎</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/deuteron-fusion-frame-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/deuteron-fusion-frame-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:deuteron-fusion-frame</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the fusion frame of the deuteron law</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-deuteron-fusion-frame</dd>
+<dt>text</dt><dd>deuteron-fusion-frame-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

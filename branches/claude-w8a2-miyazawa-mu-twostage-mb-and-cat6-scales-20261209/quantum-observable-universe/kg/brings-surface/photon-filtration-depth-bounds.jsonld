@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-filtration-depth-bounds",
+  "kind": "proposition",
+  "title": "Bounds on the photon stopping depth $L(n)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon"
+  ],
+  "cites": [
+    "references/iwahori1964",
+    "references/kassel2008"
+  ],
+  "tags": [
+    "photon",
+    "hecke-algebra",
+    "filtration",
+    "sliding-photon",
+    "gamma-gamma"
+  ],
+  "leanRef": "qou:QOU.PhotonStoppingDepth.depth_lower_bound",
+  "text": "photon-filtration-depth-bounds.md",
+  "provenance": "authored"
+}

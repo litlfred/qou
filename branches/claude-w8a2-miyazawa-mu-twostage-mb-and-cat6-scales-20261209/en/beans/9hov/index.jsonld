@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "9hov",
+  "dcterms:title": "Replace false 'unstateable' header+closing notes with honest faithful-(B) framing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T11:52:01Z",
+  "dcterms:modified": "2026-06-24T12:24:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/9hov--replace-false-unstateable-headerclosing-notes-with.md"
+  },
+  "dcterms:description": ""
+}

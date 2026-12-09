@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "d59p",
+  "dcterms:title": "definition-clarity-audit.ts scanner + skill doc + run + report",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-26T03:38:08Z",
+  "dcterms:modified": "2026-06-26T11:17:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/d59p--definition-clarity-auditts-scanner-skill-doc-run-r.md"
+  },
+  "dcterms:description": ""
+}

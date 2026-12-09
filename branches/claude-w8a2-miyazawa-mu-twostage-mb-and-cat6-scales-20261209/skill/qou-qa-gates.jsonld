@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-qa-gates.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/w8a2-miyazawa-mu-twostage-mb-and-cat6-scales-20261209",
+    "sha": "2ce924155930b5592b0bd3c07c37f82ce7376464",
+    "pr": "claude/w8a2-miyazawa-mu-twostage-mb-and-cat6-scales-20261209",
+    "run": "48413083724"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-qa-gates",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-qa-gates",
+      "title": "QOU QA gates",
+      "description": "\"QA in qou is agent-owned and CI is a backup: the preflight scripts (check-sidecars, precision-gates, lint ratchet), the no-float64 rules for probes, the render-QA gate, recognising CI billing failures, and the LP/SDP dual witness fields.\"",
+      "instructionsPath": "skills/local/qou-qa-gates.md",
+      "instructionLines": 399,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

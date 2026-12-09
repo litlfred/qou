@@ -1,0 +1,2770 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1302.3288v1",
+  "title": "arxiv-1302.3288v1",
+  "variant": "pdf",
+  "pages": 101,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 2,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Introduction to the NV centre",
+      "number": "1.1",
+      "page": 4,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-11-introduction-to-the-nv-centre"
+    },
+    {
+      "level": 2,
+      "title": "Overview of the NV in the quantum technologies context",
+      "number": "1.2",
+      "page": 11,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-12-overview-of-the-nv-in-the-quantum-technologie"
+    },
+    {
+      "level": 2,
+      "title": "Scope of this review",
+      "number": "1.3",
+      "page": 15,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-13-scope-of-this-review"
+    },
+    {
+      "level": 1,
+      "title": "Defect structure and charge states",
+      "number": "2",
+      "page": 16,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-2-defect-structure-and-charge-states"
+    },
+    {
+      "level": 1,
+      "title": "Electronic structure",
+      "number": "3",
+      "page": 21,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-3-electronic-structure"
+    },
+    {
+      "level": 2,
+      "title": "The fine structure of the NV- 3A2 level",
+      "number": "3.1",
+      "page": 22,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-31-the-fine-structure-of-the-nv--3a2-level"
+    },
+    {
+      "level": 2,
+      "title": "The low temperature fine structure of the NV- 3E level",
+      "number": "3.2",
+      "page": 27,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-32-the-low-temperature-fine-structure-of-the-nv"
+    },
+    {
+      "level": 2,
+      "title": "The room temperature fine structure of the NV- 3E level",
+      "number": "3.3",
+      "page": 30,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-33-the-room-temperature-fine-structure-of-the-nv"
+    },
+    {
+      "level": 2,
+      "title": "The fine structure of the NV0 4A2 level",
+      "number": "3.4",
+      "page": 33,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-34-the-fine-structure-of-the-nv0-4a2-level"
+    },
+    {
+      "level": 2,
+      "title": "The NV- 1E and 1A1 levels",
+      "number": "3.5",
+      "page": 34,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-35-the-nv--1e-and-1a1-levels"
+    },
+    {
+      "level": 2,
+      "title": "Ab initio calculations of the NV- electronic structure",
+      "number": "3.6",
+      "page": 39,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-36-ab-initio-calculations-of-the-nv--electronic"
+    },
+    {
+      "level": 1,
+      "title": "Vibronic structure",
+      "number": "4",
+      "page": 42,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-4-vibronic-structure"
+    },
+    {
+      "level": 2,
+      "title": "The Huang-Rhys model of the NV- optical vibronic band",
+      "number": "4.1",
+      "page": 42,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-41-the-huang-rhys-model-of-the-nv--optical-vibro"
+    },
+    {
+      "level": 2,
+      "title": "The linear symmetric mode model of the NV- optical vibronic band",
+      "number": "4.2",
+      "page": 45,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-42-the-linear-symmetric-mode-model-of-the-nv--op"
+    },
+    {
+      "level": 2,
+      "title": "The asymmetry of the NV- optical absorption and emission bandshapes",
+      "number": "4.3",
+      "page": 52,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-43-the-asymmetry-of-the-nv--optical-absorption-a"
+    },
+    {
+      "level": 2,
+      "title": "The Jahn-Teller effect and the temperature dependence of the NV- optical ZPL",
+      "number": "4.4",
+      "page": 55,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-44-the-jahn-teller-effect-and-the-temperature-de"
+    },
+    {
+      "level": 2,
+      "title": "The NV- infrared vibronic band",
+      "number": "4.5",
+      "page": 60,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-45-the-nv--infrared-vibronic-band"
+    },
+    {
+      "level": 2,
+      "title": "The NV0 optical vibronic band",
+      "number": "4.6",
+      "page": 63,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-46-the-nv0-optical-vibronic-band"
+    },
+    {
+      "level": 2,
+      "title": "The temperature dependence of the fine structure of the NV- 3A2 level",
+      "number": "4.7",
+      "page": 64,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-47-the-temperature-dependence-of-the-fine-struct"
+    },
+    {
+      "level": 1,
+      "title": "Optical and spin dynamics",
+      "number": "5",
+      "page": 65,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-5-optical-and-spin-dynamics"
+    },
+    {
+      "level": 2,
+      "title": "The extrinsic optical dynamics of NV-",
+      "number": "5.1",
+      "page": 65,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-51-the-extrinsic-optical-dynamics-of-nv"
+    },
+    {
+      "level": 2,
+      "title": "The intrinsic optical dynamics of NV-",
+      "number": "5.2",
+      "page": 68,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-52-the-intrinsic-optical-dynamics-of-nv"
+    },
+    {
+      "level": 2,
+      "title": "The spin dynamics of NV-",
+      "number": "5.3",
+      "page": 75,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-53-the-spin-dynamics-of-nv"
+    },
+    {
+      "level": 1,
+      "title": "Conclusion",
+      "number": "6",
+      "page": 80,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-6-conclusion"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 276,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "colour centre",
+          "heading": false
+        },
+        {
+          "term": "nitrogen-vacancy",
+          "heading": false
+        },
+        {
+          "term": "stuttgart",
+          "heading": false
+        },
+        {
+          "term": "ulm",
+          "heading": false
+        },
+        {
+          "term": "diamond",
+          "heading": false
+        },
+        {
+          "term": "australia",
+          "heading": false
+        },
+        {
+          "term": "school",
+          "heading": false
+        },
+        {
+          "term": "germany",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1302.3288v1 [cond-mat.mtrl-sci] 14 Feb 2013 The nitrogen-vacancy colour centre in diamond Marcus W. Doherty,a,b Neil B. Manson,b Paul Delaney,c Fedor Jelezko,d J¨org Wrachtrupe and Lloyd C.L. Hollenberga∗ a School of Physics, University of Melbourne, VIC 3010, Australia b Laser Physics Centre, Research School of Physics and Engineering, Australian National University, ACT 0200, Australia c School of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 949,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "centre electronic",
+          "heading": false
+        },
+        {
+          "term": "centre properties",
+          "heading": false
+        },
+        {
+          "term": "ongoing issues",
+          "heading": false
+        },
+        {
+          "term": "electronic spin",
+          "heading": false
+        },
+        {
+          "term": "spin qubit",
+          "heading": false
+        },
+        {
+          "term": "optical transition",
+          "heading": false
+        },
+        {
+          "term": "demonstrations",
+          "heading": false
+        },
+        {
+          "term": "electronic state",
+          "heading": false
+        }
+      ],
+      "extract": "Introduction The detection of single negatively charged nitrogen-vacancy (NV−) colour centres in 1997 [1] marks a critical point in the evolution of diamond based quantum technologies. Although observations of ensembles of NV−centres were routinely performed prior to 1997, the detection of single centres soon enabled demonstrations of photostable single photon generation [2, 3, 4], which highlighted the NV−centre",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-11-introduction-to-the-nv-centre",
+      "number": "1.1",
+      "title": "Introduction to the NV centre",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 11,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2317,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "optical zpl",
+          "heading": false
+        },
+        {
+          "term": "zpl ﬁne",
+          "heading": false
+        },
+        {
+          "term": "optical spin-polarisation",
+          "heading": false
+        },
+        {
+          "term": "optical excitation",
+          "heading": false
+        },
+        {
+          "term": "temperature ﬁne",
+          "heading": false
+        },
+        {
+          "term": "centre",
+          "heading": true
+        },
+        {
+          "term": "observed optical",
+          "heading": false
+        },
+        {
+          "term": "optical illumination",
+          "heading": false
+        }
+      ],
+      "extract": "Introduction to the NV centre The NV centre is a point defect in diamond with C3v symmetry consisting of a substitutional nitrogen - lattice vacancy pair orientated along the [111] crystalline direction [71] (refer to ﬁgure 1). The centre may be found as an ‘in grown’ product of the chemical vapour deposition (CVD) diamond synthesis process [72] or as a product of radiation damage and annealing [73] or ion",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-12-overview-of-the-nv-in-the-quantum-technologie",
+      "number": "1.2",
+      "title": "Overview of the NV in the quantum technologies context",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 15,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1450,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "optical spin-polarisation",
+          "heading": false
+        },
+        {
+          "term": "optical pulse",
+          "heading": false
+        },
+        {
+          "term": "oﬀ-resonance optical",
+          "heading": false
+        },
+        {
+          "term": "optical zpl",
+          "heading": false
+        },
+        {
+          "term": "individual centres",
+          "heading": false
+        },
+        {
+          "term": "strain ﬁelds",
+          "heading": false
+        },
+        {
+          "term": "room temperature",
+          "heading": false
+        },
+        {
+          "term": "nuclear spin",
+          "heading": false
+        }
+      ],
+      "extract": "Overview of the NV in the quantum technologies context The applications of the NV−centre each utilise one or a combination of the following ﬁve key properties of the centre: 1. A bright photostable optical transition that is suitable for the detection of individual centres and single photon generation 2. An optical ZPL ﬁne structure that is dependent on electric, magnetic and strain ﬁelds at low temperature, but is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-13-scope-of-this-review",
+      "number": "1.3",
+      "title": "Scope of this review",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 16,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 339,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "review",
+          "heading": true
+        },
+        {
+          "term": "scope",
+          "heading": true
+        },
+        {
+          "term": "electronic structures",
+          "heading": false
+        },
+        {
+          "term": "section discusses",
+          "heading": false
+        },
+        {
+          "term": "centre",
+          "heading": false
+        },
+        {
+          "term": "optical",
+          "heading": false
+        },
+        {
+          "term": "vibronic",
+          "heading": false
+        },
+        {
+          "term": "initio",
+          "heading": false
+        }
+      ],
+      "extract": "Scope of this review This review is the ﬁrst time that the key empirical and ab initio results have been extracted from the extensive NV literature and assembled into one consistent picture of the current understanding of the centre. Given this objective, the scope of this review has been restricted to the intrinsic proper- ties of the NV centre and rather than the centre’s various applications. There 15 are a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-2-defect-structure-and-charge-states",
+      "number": "2",
+      "title": "Defect structure and charge states",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 21,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1877,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "optical band",
+          "heading": false
+        },
+        {
+          "term": "optical zpl",
+          "heading": false
+        },
+        {
+          "term": "luminescence band",
+          "heading": false
+        },
+        {
+          "term": "charge states",
+          "heading": true
+        },
+        {
+          "term": "diamond band",
+          "heading": false
+        },
+        {
+          "term": "van wyk",
+          "heading": false
+        },
+        {
+          "term": "valence band",
+          "heading": false
+        },
+        {
+          "term": "optical excitation",
+          "heading": false
+        }
+      ],
+      "extract": "Defect structure and charge states In 1965, du Preez observed the formation of the NV−optical band in type Ib diamond following radiation damage and annealing [73]. Remarkably, he speculated that the band was most likely generated by a substitutional nitrogen-vacancy pair, since type Ib diamond contains a signiﬁcant concentra- tion of single substitutional nitrogen (Ns) defects and the process of radiation damage",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-3-electronic-structure",
+      "number": "3",
+      "title": "Electronic structure",
+      "level": 1,
+      "pageStart": 21,
+      "pageEnd": 22,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 412,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "electronic structure",
+          "heading": true
+        },
+        {
+          "term": "epr signal",
+          "heading": false
+        },
+        {
+          "term": "spin multiplicities",
+          "heading": false
+        },
+        {
+          "term": "ground state",
+          "heading": false
+        },
+        {
+          "term": "excited states",
+          "heading": false
+        },
+        {
+          "term": "optical",
+          "heading": false
+        },
+        {
+          "term": "doublet",
+          "heading": false
+        },
+        {
+          "term": "charge state",
+          "heading": false
+        }
+      ],
+      "extract": "Electronic structure The electronic structures of NV−and NV0 have been under constant debate since their ﬁrst reports in the 1970s [71, 76] and several aspects are still un- der contention. The currently accepted electronic structures are depicted in ﬁgure 13. As discussed in the previous section, the orbital symmetries of the electronic states involved in the optical transitions of NV−and NV0 were established very",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-31-the-fine-structure-of-the-nv--3a2-level",
+      "number": "3.1",
+      "title": "The fine structure of the NV- 3A2 level",
+      "level": 2,
+      "pageStart": 22,
+      "pageEnd": 27,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1615,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "magnetic hyperﬁne",
+          "heading": false
+        },
+        {
+          "term": "state hyperﬁne",
+          "heading": false
+        },
+        {
+          "term": "hyperﬁne parameters",
+          "heading": false
+        },
+        {
+          "term": "hyperﬁne structure",
+          "heading": false
+        },
+        {
+          "term": "fgs dgs",
+          "heading": false
+        },
+        {
+          "term": "electronic spin-orbit",
+          "heading": false
+        },
+        {
+          "term": "electronic g-factor",
+          "heading": false
+        },
+        {
+          "term": "unpaired spin",
+          "heading": false
+        }
+      ],
+      "extract": "The ∼2.88 GHz ﬁne structure splitting of the NV−3A2 ground state was measured in the ﬁrst EPR study [44, 45]. However, it was not possible to energetically order the ms = 0, ±1 spin sub-levels until Raman-Heterodyne electron nuclear double resonance (ENDOR) and double nuclear magnetic resonance (double NMR) measurements were performed [91, 94]. There was initially some debate over whether the ﬁne structure splitting",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-32-the-low-temperature-fine-structure-of-the-nv",
+      "number": "3.2",
+      "title": "The low temperature fine structure of the NV- 3E level",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 30,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1383,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "temperature ﬁne",
+          "heading": false
+        },
+        {
+          "term": "ﬁne structure",
+          "heading": false
+        },
+        {
+          "term": "spin-orbit interaction",
+          "heading": false
+        },
+        {
+          "term": "optical zpl",
+          "heading": false
+        },
+        {
+          "term": "electric dipole",
+          "heading": false
+        },
+        {
+          "term": "spin-orbit symmetries",
+          "heading": false
+        },
+        {
+          "term": "optical excitation",
+          "heading": false
+        },
+        {
+          "term": "room temperature",
+          "heading": false
+        }
+      ],
+      "extract": "The low temperature ﬁne structure of the NV−3E level The low temperature ﬁne structure of the NV−3E excited state (refer to ﬁgure 17) was only recently observed directly [84, 85]. The direct obser- vations were made using photoexcitation spectroscopy of spectrally stable single centres that exhibited narrow optical linewidths. Direct observation of the ﬁne structure proved elusive in earlier spectroscopic attempts",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-33-the-room-temperature-fine-structure-of-the-nv",
+      "number": "3.3",
+      "title": "The room temperature fine structure of the NV- 3E level",
+      "level": 2,
+      "pageStart": 30,
+      "pageEnd": 33,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1318,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "room temperature",
+          "heading": true
+        },
+        {
+          "term": "temperature ﬁne",
+          "heading": false
+        },
+        {
+          "term": "ﬁne structure",
+          "heading": false
+        },
+        {
+          "term": "observed room",
+          "heading": false
+        },
+        {
+          "term": "magnetic hyperﬁne",
+          "heading": false
+        },
+        {
+          "term": "hyperﬁne parameters",
+          "heading": false
+        },
+        {
+          "term": "hyperﬁne interaction",
+          "heading": false
+        },
+        {
+          "term": "phonon transitions",
+          "heading": false
+        }
+      ],
+      "extract": "The room temperature ﬁne structure of the NV− 3E level The ﬁrst observation of the room temperature 3E ﬁne structure was made by Epstein et al [160] in their ODMR study of single centres and ensembles. 30 Using precise magnetic ﬁeld alignment, Epstein et al detected a LAC at an axial magnetic ﬁeld of ∼500 G, which they assigned to 3E. This assignment was later conﬁrmed by direct ODMR detection of the room",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-34-the-fine-structure-of-the-nv0-4a2-level",
+      "number": "3.4",
+      "title": "The fine structure of the NV0 4A2 level",
+      "level": 2,
+      "pageStart": 33,
+      "pageEnd": 34,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 318,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "room temperature",
+          "heading": false
+        },
+        {
+          "term": "hyperﬁne",
+          "heading": false
+        },
+        {
+          "term": "a1e",
+          "heading": false
+        },
+        {
+          "term": "excited state",
+          "heading": false
+        },
+        {
+          "term": "ﬁne",
+          "heading": false
+        },
+        {
+          "term": "mhz",
+          "heading": false
+        }
+      ],
+      "extract": "The ﬁne structure of the NV0 4A2 level At this stage, it will be instructive to compare the ﬁne and hyperﬁne param- eters of NV0 with those of NV−, since they are expected to have common 33 Table 5: Experimental measurements and ab initio calculations of the NV0 4A2 ﬁne and hyperﬁne structure parameters tabulated by reference and nitro- gen isotope. Note that the 15N nucleus does not have a quadrupole moment.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-35-the-nv--1e-and-1a1-levels",
+      "number": "3.5",
+      "title": "The NV- 1E and 1A1 levels",
+      "level": 2,
+      "pageStart": 34,
+      "pageEnd": 39,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1881,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "infrared vibronic",
+          "heading": false
+        },
+        {
+          "term": "infrared zpls",
+          "heading": false
+        },
+        {
+          "term": "infrared zpl",
+          "heading": false
+        },
+        {
+          "term": "centre optical",
+          "heading": false
+        },
+        {
+          "term": "infrared band",
+          "heading": false
+        },
+        {
+          "term": "intermediate singlet",
+          "heading": false
+        },
+        {
+          "term": "optical dynamics",
+          "heading": false
+        },
+        {
+          "term": "ﬂuorescence autocorrelation",
+          "heading": false
+        }
+      ],
+      "extract": "Returning to NV−, the existence and energy ordering of the intermediate singlet states (1A1 and 1E) that are predicted by Loubser’s and van Wyk’s simple molecular model [44, 45] has been a constant source of contention throughout the study of NV−. The early contention was fueled by the in- terpretation of very diﬀerent storage phenomena in the centre’s optical dy- namics as evidence of a metastable state. In their",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-36-ab-initio-calculations-of-the-nv--electronic",
+      "number": "3.6",
+      "title": "Ab initio calculations of the NV- electronic structure",
+      "level": 2,
+      "pageStart": 39,
+      "pageEnd": 42,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1278,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "electronic structure",
+          "heading": true
+        },
+        {
+          "term": "initio calculations",
+          "heading": true
+        },
+        {
+          "term": "von barth",
+          "heading": false
+        },
+        {
+          "term": "supercell",
+          "heading": false
+        },
+        {
+          "term": "dft",
+          "heading": false
+        },
+        {
+          "term": "centre electronic",
+          "heading": false
+        },
+        {
+          "term": "barth procedure",
+          "heading": false
+        },
+        {
+          "term": "slater determinants",
+          "heading": false
+        }
+      ],
+      "extract": "ture The vast majority of calculations have been performed using density func- tional theory (DFT) or a variant. The key idea of DFT is to avoid the computational complexity of directly solving for the many-body electronic wavefunction and instead solve for the simpler ground state electronic charge density ρ(⃗r). This idea is supported by the fact that many quantities can be expressed as functionals of ρ(⃗r). For",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-4-vibronic-structure",
+      "number": "4",
+      "title": "Vibronic structure",
+      "level": 1,
+      "pageStart": 42,
+      "pageEnd": 42,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 3,
+      "summary": null,
+      "keywords": [],
+      "extract": "Vibronic structure 4.1",
+      "extractCut": false
+    },
+    {
+      "id": "sec-013-41-the-huang-rhys-model-of-the-nv--optical-vibro",
+      "number": "4.1",
+      "title": "The Huang-Rhys model of the NV- optical vibronic band",
+      "level": 2,
+      "pageStart": 42,
+      "pageEnd": 45,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1088,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "vibronic",
+          "heading": true
+        },
+        {
+          "term": "huang-rhys model",
+          "heading": true
+        },
+        {
+          "term": "ground vibronic",
+          "heading": false
+        },
+        {
+          "term": "vibronic levels",
+          "heading": false
+        },
+        {
+          "term": "optical",
+          "heading": true
+        },
+        {
+          "term": "vibrational states",
+          "heading": false
+        },
+        {
+          "term": "optical zpl",
+          "heading": false
+        },
+        {
+          "term": "electronic transition",
+          "heading": false
+        }
+      ],
+      "extract": "bronic band The vibronic structure of the NV centre is generated by the interactions of its electronic and vibrational degrees of freedom. The observable aspects of vibronic structure are most evident in the coupled electronic and vibra- tional changes that occur in the process of an electronic transition, such as the optical transition of the NV−centre. The simplest approximate descrip- tion of these changes for a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-42-the-linear-symmetric-mode-model-of-the-nv--op",
+      "number": "4.2",
+      "title": "The linear symmetric mode model of the NV- optical vibronic band",
+      "level": 2,
+      "pageStart": 45,
+      "pageEnd": 52,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2180,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "optical band",
+          "heading": true
+        },
+        {
+          "term": "vibronic band",
+          "heading": true
+        },
+        {
+          "term": "mode model",
+          "heading": true
+        },
+        {
+          "term": "symmetric mode",
+          "heading": true
+        },
+        {
+          "term": "phonon modes",
+          "heading": false
+        },
+        {
+          "term": "optical zpl",
+          "heading": false
+        },
+        {
+          "term": "vibrational modes",
+          "heading": false
+        },
+        {
+          "term": "optical absorption",
+          "heading": false
+        }
+      ],
+      "extract": "tical vibronic band To go beyond the overly simple Huang-Rhys model and attempt to quanti- tatively describe the vibronic bands of NV−, one must consider the quasi- continuum of crystal vibrational modes [143]. Generalising the expressions (8) of the Huang-Rhys model to the many mode case, the harmonic nuclear potentials of the 3A2 ground and 3E excited electronic states of NV−are [140] E3A2(⃗Q) = 1 2 X i ω2 i Q2 i",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-43-the-asymmetry-of-the-nv--optical-absorption-a",
+      "number": "4.3",
+      "title": "The asymmetry of the NV- optical absorption and emission bandshapes",
+      "level": 2,
+      "pageStart": 52,
+      "pageEnd": 55,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 987,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "absorption",
+          "heading": true
+        },
+        {
+          "term": "vibronic splitting",
+          "heading": false
+        },
+        {
+          "term": "absorption band",
+          "heading": false
+        },
+        {
+          "term": "vibronic levels",
+          "heading": false
+        },
+        {
+          "term": "luminescence bands",
+          "heading": false
+        },
+        {
+          "term": "bandshapes",
+          "heading": true
+        },
+        {
+          "term": "one-phonon peak",
+          "heading": false
+        },
+        {
+          "term": "barrier energies",
+          "heading": false
+        }
+      ],
+      "extract": "emission bandshapes Although Davies’ symmetric mode model provided good descriptions of the NV−optical absorption bandshape and the temperature dependence of the ZPL intensity and energy, it could not describe the asymmetry of the ab- sorption and luminescence bandshapes observed later by Davies and Hamer [71]. The slight asymmetry observed by Davies and Hamer consisted of a small (< 10 meV) splitting of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-44-the-jahn-teller-effect-and-the-temperature-de",
+      "number": "4.4",
+      "title": "The Jahn-Teller effect and the temperature dependence of the NV- optical ZPL",
+      "level": 2,
+      "pageStart": 55,
+      "pageEnd": 60,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2423,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "optical zpl",
+          "heading": true
+        },
+        {
+          "term": "jahn-teller",
+          "heading": true
+        },
+        {
+          "term": "zpl branches",
+          "heading": false
+        },
+        {
+          "term": "jahn-teller eﬀect",
+          "heading": false
+        },
+        {
+          "term": "zpl branch",
+          "heading": false
+        },
+        {
+          "term": "homogeneous zpl",
+          "heading": false
+        },
+        {
+          "term": "time-independent jahn-teller",
+          "heading": false
+        },
+        {
+          "term": "energy zpl",
+          "heading": false
+        }
+      ],
+      "extract": "The Jahn-Teller eﬀect and the temperature depen- dence of the NV−optical ZPL Although Davies and Hamer rejected the ﬁrst possibility of a Jahn-Teller ex- planation, their investigation of it deserves some discussion. They conducted ensemble measurements of the polarisation of the luminescence band at low temperature (17 K) using broadband optical illumination from a high pres- sure mercury vapour lamp. In addition,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-45-the-nv--infrared-vibronic-band",
+      "number": "4.5",
+      "title": "The NV- infrared vibronic band",
+      "level": 2,
+      "pageStart": 60,
+      "pageEnd": 63,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1031,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "infrared band",
+          "heading": true
+        },
+        {
+          "term": "vibronic",
+          "heading": true
+        },
+        {
+          "term": "vibronic lac",
+          "heading": false
+        },
+        {
+          "term": "vibronic levels",
+          "heading": false
+        },
+        {
+          "term": "ground vibronic",
+          "heading": false
+        },
+        {
+          "term": "optical band",
+          "heading": false
+        },
+        {
+          "term": "emission band",
+          "heading": false
+        },
+        {
+          "term": "lower vibronic",
+          "heading": false
+        }
+      ],
+      "extract": "The infrared vibronic band of NV−diﬀers to the optical band in several ways. Since the infrared band occurs between the intermediate singlet states (1A1 and 1E), it has so far only been observed in ﬂuorescence via the ex- 60 3A2 0 1E 1A1 3E 0 1E 1A1 Jahn-Teller Coupling Figure 26: The Jahn-Teller model of the NV−optical transition proposed by Gali et al [69]. The vibronic levels are denoted by the electronic state",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-46-the-nv0-optical-vibronic-band",
+      "number": "4.6",
+      "title": "The NV0 optical vibronic band",
+      "level": 2,
+      "pageStart": 63,
+      "pageEnd": 64,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 200,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "optical band",
+          "heading": true
+        },
+        {
+          "term": "vibronic",
+          "heading": true
+        },
+        {
+          "term": "optical transition",
+          "heading": false
+        },
+        {
+          "term": "jahn-teller",
+          "heading": false
+        },
+        {
+          "term": "infrared",
+          "heading": false
+        }
+      ],
+      "extract": "The NV0 optical vibronic band The optical band of NV0 has aspects that are similar to both the optical and infrared bands of NV−. Since the NV0 2E(a2 1e)−2A1(a1e2) optical transition involves a similar change in MO conﬁguration to the NV−optical transition, interactions with symmetric modes contribute signiﬁcantly to the NV0 optical band. The low temperature total Huang-Rhys factor of the NV0 optical band is S ∼3.3",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-47-the-temperature-dependence-of-the-fine-struct",
+      "number": "4.7",
+      "title": "The temperature dependence of the fine structure of the NV- 3A2 level",
+      "level": 2,
+      "pageStart": 64,
+      "pageEnd": 65,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 357,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "temperature dependence",
+          "heading": true
+        },
+        {
+          "term": "vibronic interactions",
+          "heading": false
+        },
+        {
+          "term": "vibronic eﬀects",
+          "heading": false
+        },
+        {
+          "term": "optical zpl",
+          "heading": false
+        },
+        {
+          "term": "dgs",
+          "heading": false
+        },
+        {
+          "term": "spin sub-levels",
+          "heading": false
+        },
+        {
+          "term": "ﬁne structure",
+          "heading": false
+        },
+        {
+          "term": "strain",
+          "heading": false
+        }
+      ],
+      "extract": "The temperature dependence of the ﬁne structure of the NV−3A2 level Apart from their presence in the optical and infrared bands of NV−and NV0, potential vibronic eﬀects have also been observed in the temperature dependence of the NV−ground state ﬁne structure. In reference to the NV−ground state spin-Hamiltonian and potential for interactions with strain ﬁelds, Acosta et al [29, 177] observed that the ﬁne structure",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-5-optical-and-spin-dynamics",
+      "number": "5",
+      "title": "Optical and spin dynamics",
+      "level": 1,
+      "pageStart": 65,
+      "pageEnd": 65,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 156,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "optical dynamics",
+          "heading": true
+        },
+        {
+          "term": "optical spin-polarisation",
+          "heading": false
+        },
+        {
+          "term": "extrinsic",
+          "heading": false
+        },
+        {
+          "term": "photoconversion",
+          "heading": false
+        },
+        {
+          "term": "spin",
+          "heading": true
+        }
+      ],
+      "extract": "ing the properties of optical spin-polarisation and long lived spin coherence. 5 Optical and spin dynamics Manson et al [47, 52] were the ﬁrst to distinguish the fast and slow compo- nents of the NV−optical dynamics through dual optical pulse measurements. The fast dynamics were attributed to intrinsic radiative and non-radiative transitions between the electronic states of NV−and the slow dynamics were attributed",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-51-the-extrinsic-optical-dynamics-of-nv",
+      "number": "5.1",
+      "title": "The extrinsic optical dynamics of NV-",
+      "level": 2,
+      "pageStart": 65,
+      "pageEnd": 68,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1049,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "extrinsic dynamics",
+          "heading": true
+        },
+        {
+          "term": "donors acceptors",
+          "heading": false
+        },
+        {
+          "term": "non-radiative transitions",
+          "heading": false
+        },
+        {
+          "term": "radiative transitions",
+          "heading": false
+        },
+        {
+          "term": "optical",
+          "heading": true
+        },
+        {
+          "term": "non-radiative decay",
+          "heading": false
+        },
+        {
+          "term": "electron donors",
+          "heading": false
+        },
+        {
+          "term": "optical excitation",
+          "heading": false
+        }
+      ],
+      "extract": "It is currently understood that the extrinsic dynamics involve both radiative and non-radiative transitions. The radiative transitions between the charge states are believed to occur between their optically excited levels via interme- diate valence/conduction band derived levels [107]. The radiative transitions between the charge states therefore correspond to photoconversion processes that are quadratic in the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-52-the-intrinsic-optical-dynamics-of-nv",
+      "number": "5.2",
+      "title": "The intrinsic optical dynamics of NV-",
+      "level": 2,
+      "pageStart": 68,
+      "pageEnd": 75,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2844,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "optical dynamics",
+          "heading": true
+        },
+        {
+          "term": "spin sub-levels",
+          "heading": false
+        },
+        {
+          "term": "non-radiative transitions",
+          "heading": false
+        },
+        {
+          "term": "non-radiative decay",
+          "heading": false
+        },
+        {
+          "term": "optical spin-polarisation",
+          "heading": false
+        },
+        {
+          "term": "intrinsic dynamics",
+          "heading": true
+        },
+        {
+          "term": "temperature ﬁne",
+          "heading": false
+        },
+        {
+          "term": "room temperature",
+          "heading": false
+        }
+      ],
+      "extract": "Turning now to the intrinsic dynamics of NV−, the intrinsic dynamics are most eﬃciently discussed using a six level model, such as the one depicted in ﬁgure 29. The six level model is an accurate representation of the NV− electronic structure at room temperature, however more complicated models are required when magnetic ﬁelds are applied such that the spin sub-levels interact or when operating at low temperatures",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-53-the-spin-dynamics-of-nv",
+      "number": "5.3",
+      "title": "The spin dynamics of NV-",
+      "level": 2,
+      "pageStart": 75,
+      "pageEnd": 80,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 1810,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "spin dynamics",
+          "heading": true
+        },
+        {
+          "term": "spin dephasing",
+          "heading": false
+        },
+        {
+          "term": "phonon relaxation",
+          "heading": false
+        },
+        {
+          "term": "dephasing rate",
+          "heading": false
+        },
+        {
+          "term": "room temperature",
+          "heading": false
+        },
+        {
+          "term": "spin sub-levels",
+          "heading": false
+        },
+        {
+          "term": "phonon transitions",
+          "heading": false
+        },
+        {
+          "term": "dominant dephasing",
+          "heading": false
+        }
+      ],
+      "extract": "The spin dynamics of NV−include the transitions that occur between the spin sub-levels of a given triplet state that act to relax any population diﬀer- ence between them, as well as the ﬂuctuating interactions that act to dephase the spin states. These two distinct processes are characterised (as for any spin system) by the spin relaxation rate 1/T1 and the spin homogeneous dephasing rate 1/T2. A further",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-6-conclusion",
+      "number": "6",
+      "title": "Conclusion",
+      "level": 1,
+      "pageStart": 80,
+      "pageEnd": 101,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 6032,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "wrachtrup",
+          "heading": false
+        },
+        {
+          "term": "c3v irreducible",
+          "heading": false
+        },
+        {
+          "term": "jelezko",
+          "heading": false
+        },
+        {
+          "term": "c3v group",
+          "heading": false
+        },
+        {
+          "term": "gurudev dutt",
+          "heading": false
+        },
+        {
+          "term": "c3v point",
+          "heading": false
+        },
+        {
+          "term": "nano lett",
+          "heading": false
+        },
+        {
+          "term": "van oort",
+          "heading": false
+        }
+      ],
+      "extract": "Conclusion This review has, for the ﬁrst time, assembled the body of facts that form our current understanding of the NV centre. Any future study of the centre should seek to resolve the remaining issues concerning the centre, which can be summarised as the following: 1. The microscopic origins of the equilibrium charge state, the photocon- version process and spectral diﬀusion 2. The temperature variations of the",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [
+      "table 14"
+    ],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "centre optical",
+      "heading": true
+    },
+    {
+      "term": "temperature optical",
+      "heading": true
+    },
+    {
+      "term": "optical zpl",
+      "heading": true
+    },
+    {
+      "term": "centre electronic",
+      "heading": true
+    },
+    {
+      "term": "optical spin",
+      "heading": true
+    },
+    {
+      "term": "optical band",
+      "heading": true
+    },
+    {
+      "term": "state optical",
+      "heading": true
+    },
+    {
+      "term": "optical transitions",
+      "heading": true
+    },
+    {
+      "term": "observed optical",
+      "heading": false
+    },
+    {
+      "term": "optical phonon",
+      "heading": false
+    },
+    {
+      "term": "optical spin-polarisation",
+      "heading": false
+    },
+    {
+      "term": "optical excitation",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 19,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 20,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 21,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 22,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 25,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 26,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 27,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 28,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 29,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 30,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 31,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 32,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 33,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 34,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 35,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 36,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 37,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 38,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 39,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 40,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 41,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 42,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 43,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 44,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 45,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 46,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 47,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 48,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 49,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 50,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 51,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 52,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 53,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 54,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 55,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 56,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 57,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 58,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 59,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 60,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 61,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 62,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 63,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 64,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 65,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 66,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 67,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 68,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 69,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 70,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 71,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 72,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 73,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 74,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 75,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 76,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 77,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 78,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 79,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 80,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 81,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 82,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 83,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 84,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 85,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 86,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 87,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 88,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 89,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 90,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 91,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 92,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 93,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 94,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 95,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 96,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 97,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 98,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 99,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 100,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 101,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "(a) Schematic of the nitrogen-vacancy centre and diamond lattice depicting the vacancy (transparent), the nearest neighbour carbon atoms to the vacancy (green), the substitutional nitrogen atom (brown), and the next-to-nearest carbon neighbours to the vacancy (black). (b) Normalised",
+      "page": 5,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Schematics of (a) known aspects of the NV−electronic structure",
+      "page": 6,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "(a) Room temperature ODMR spectra [80] of a single NV−centre exhibiting the zero ﬁeld splittings of the ms = 0 and ms = ±1 spin sub-levels",
+      "page": 7,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "(a) The strain dependence of the 3E ﬁne structure observed at low temperature (4 K) [84]",
+      "page": 8,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "(a) Temperature dependence of the ﬂuorescence polarisation visibility (IX −IY )/(IX +IY ) for diﬀerent single NV−centres (assorted coloured",
+      "page": 9,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "title": "(a) Schematic of the NV−electronic structure including the 3A2 and 3E (room temperature) ﬁne structure [46]",
+      "page": 10,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "title": "(a) Example room temperature confocal image [118] of single NV− centres. (b) Example photon autocorrelation function [118] obtained from a single NV−centre at room temperature. The antibunching dip below 0.5 at τ = 0 is indicative of a single photon source and conﬁrms the presence of a single NV−cen",
+      "page": 11,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "title": "(a) Schematic of the proximal nuclear spins (arrows) to the NV centre: the native nitrogen nuclear spin (14N or 15N) and the randomly distributed 13C nuclear spins that are naturally 1.1% abundant in diamond. (b) Example ODMR spectra [9] demonstrating the hyperﬁne structure due to interactions with",
+      "page": 13,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "9",
+      "title": "Schematic of the prepare-manipulate/interact-readout mode of operation of the NV−spin qubit (light blue circle with arrow)",
+      "page": 14,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "10",
+      "title": "(a) Schematic of one of the NV−ﬁeld sensing architecture employing an NV−centre in a nanodiamond attached to an AFM cantilever to scan a sample. As for the centre’s qubit implementations, the ﬁeld sensing implementations use optical preparation and readout and static and microwave ﬁelds for control",
+      "page": 15,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "11",
+      "title": "Comparison of the absorption (solid line) and luminescence (dotted line) bands of NV−[71]. Note that the absorption band has been reﬂected in energy about the ZPL at 1.945 eV in order to directly compare with the luminescence band. The ZPL present at 1.819 eV is due to another defect and not the NV",
+      "page": 18,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "12",
+      "title": "The simple molecular model used by Loubser and van Wyk to interpret their EPR measurements of NV−. Loubser and van Wyk [44, 45] explained the existence of an 3A spin triplet state by the depicted occupation (arrows indicating electron spin-up/down) of the defect levels (a′",
+      "page": 19,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "13",
+      "title": "Schematics of the known aspects of the (a) NV−and (b) NV0 electronic structures [46, 86]. The energies of the observed ZPL transitions between the electronic levels are as indicated. The electron occupations of the NV MOs associated with each electronic structure level are denoted in brackets",
+      "page": 22,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "14",
+      "title": "Fine and hyperﬁne structures of the 14NV−ground state [136]. The ﬁne structure levels are denoted by their spin-orbit symmetry and ms = 0, ±1 spin projections and the hyperﬁne structure levels are denoted by their",
+      "page": 23,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "15",
+      "title": "Fine and hyperﬁne structures of the 15NV−ground state [124]. The ﬁne structure levels are denoted by their spin-orbit symmetry and ms = 0, ±1 spin projections and the hyperﬁne structure levels are denoted by their",
+      "page": 24,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "Experimental measurements and ab initio calculations of the hyperﬁne parameters of the NV−ground state tabulated by reference and nitrogen isotope. Uncertainty ranges are included if they were provided by the source references. Note that the 15N nucleus does not have a quadrupole moment",
+      "page": 25,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "title": "Experimental measurements of the electronic g-factor and electric dipole components of the NV−ground state tabulated by reference",
+      "page": 26,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "16",
+      "title": "Schematic of the NV centre depicting the nearest neighbour nitrogen (brown) and carbon (gray) atoms to the vacancy (transparent) as well as the adopted coordinate system (xyz). The coordinate system is deﬁned such that the z axis is coaxial with the trigonal symmetry axis of the centre, the origin r",
+      "page": 27,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "17",
+      "title": "(a) Low temperature zero ﬁeld ﬁne structure of the NV−3E excited state [46]",
+      "page": 28,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "title": "Experimental measurements of the parameters of the low temperature NV−3E ﬁne structure tabulated by reference. Uncertainty ranges were not provided by the source references",
+      "page": 29,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "4",
+      "title": "Experimental measurements and ab initio calculations of the room temperature NV−3E ﬁne and hyperﬁne structure parameters tabulated by reference and nitrogen isotope. Measurement uncertainty ranges are indicated if provided by source reference. Note that the 15N nucleus does not have a quadrupole mom",
+      "page": 33,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "5",
+      "title": "Experimental measurements and ab initio calculations of the NV0 4A2 ﬁne and hyperﬁne structure parameters tabulated by reference and nitro-",
+      "page": 34,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "18",
+      "title": "The NV−infrared luminescence band at two diﬀerent temperatures, including its ZPL at 1.190 eV (1043 nm) and vibronic band extending towards lower energy, as measured using a high density NV−ensemble [77]",
+      "page": 36,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "6",
+      "title": "The stress response parameters of the optical and infrared ZPLs of NV−[165]. The A1 and A2 parameters correspond to shifts of the ZPLs due to two diﬀerent symmetric (A1) distortions of the lattice under stress. The B and C parameters correspond to splittings of the ZPLs due to two diﬀerent non-symme",
+      "page": 38,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "7",
+      "title": "Summary of ab initio calculations of the NV−electronic structure. The Method column details the calculation method (DFT: Density Functional Theory, TD-DFT: Time Dependent DFT, CI: Conﬁguration Interaction, CASSCF: Complete Active Space Self Consistent Field, DFT-MBPT: Combined DFT and Many Body Pert",
+      "page": 40,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "19",
+      "title": "Conﬁguration coordinate diagram depicting the vibronic transitions of the Huang-Rhys model in the Frank-Condon picture. EHR",
+      "page": 44,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "8",
+      "title": "Summary of ab initio calculations of the NV−geometry tabulated by reference and electronic state. The unrelaxed geometry of the NV centre as calculated using the empirical diamond bond length 1.54 ˚A is provided in the ﬁrst line for comparison. All distances are provided in units of ˚A and the angle",
+      "page": 46,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "9",
+      "title": "Experimental measurements and ab initio calculations of the NV− optical ZPL, Stokes and anti-Stokes shifted energies tabulated by reference",
+      "page": 46,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "20",
+      "title": "Schematic of the geometry of the NV centre depicting the nuclei that exists within the xz-plane of the coordinate system deﬁned in ﬁgure 16, and the carbon nuclei C′",
+      "page": 47,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "21",
+      "title": "The symmetric mode model of the NV−optical (a) absorption band and (b) normalised ZPL intensity change with temperature [171]. The dashed (−−) curve in (a) indicates the absorption baseline. Note the iden-",
+      "page": 49,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "22",
+      "title": "The normalized intensities In(∆E) of the n = 1, 2 . . . 8 phonon sidebands (solid curves) and total absorption vibronic band I(∆E) = P n In(∆E) (dashed curve) of NV−as calculated using the function g(ω)",
+      "page": 50,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "23",
+      "title": "Schematic of the nuclear potentials (solid curves) of the nitrogen tunneling model of NV−corresponding to the ground 3A2 and optically ex-",
+      "page": 54,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "24",
+      "title": "Polarised luminescence spectra of NV−as taken by Davies and Hamer [71] at 17 K using a high density ensemble and an applied stress of 1.4 GPa along the [001] direction. The left panel shows that the ZPL has been split into upper (line a) and lower (line b) branches, which are expected to be purely π",
+      "page": 56,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "25",
+      "title": "(a) The Jahn-Teller model of ﬂuorescence depolarisation and homogeneous ZPL broadening of the NV−optical transition provided by Fu et al [88]. The three electronic levels denote 3A2 and the two strain split low",
+      "page": 59,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "26",
+      "title": "The Jahn-Teller model of the NV−optical transition proposed by Gali et al [69]. The vibronic levels are denoted by the electronic state (left) and vibrational occupation (right) of the A1 and E modes that Gali et al calculated to have vibrational energies 77.0 meV and 63.3 meV associated with 3A2 an",
+      "page": 61,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "27",
+      "title": "(a) The vibronic structure related to the infrared band of NV− [165]. The ground (0) vibronic level of 1A1 and the ground and ﬁrst excited",
+      "page": 63,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "28",
+      "title": "The current understanding of the extrinsic and intrinsic aspects of the optical dynamics of NV−. Solid arrows denote radiative transitions, dashed (−−) arrows denote non-radiative transitions within a charge state",
+      "page": 66,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "29",
+      "title": "The six level model of the intrinsic dynamics of NV−. Electronic levels are labelled by their level index (1-6) on the left hand side and spin sub-level on the right hand side (triplet states only). The solid arrows denote transitions that conserve spin quantum numbers, dashed (−−) arrows denote",
+      "page": 69,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "10",
+      "title": "Experimental measurements of the NV−excited state lifetimes tabulated by reference. The lifetimes are deﬁned in terms of the transition rates kij of the six level model depicted in ﬁgure 29 by Ti = 1/ P",
+      "page": 70,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "30",
+      "title": "Low temperature optical excitation spectra of the NV−3E ﬁne structure obtained from a single centre using continuous microwave driving of the ground state magnetic resonance [10]. The ﬁne structure levels corresponding to the spectral lines are denoted by their spin-orbit symmetry and spin-projectio",
+      "page": 73,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "11",
+      "title": "Experimental measurements of the NV−ground state spin relaxation and dephasing times tabulated by reference. The magnetic ﬁeld data is provided in units of Gauss or Tesla if known or operating frequency of EPR apparatus if utilised",
+      "page": 76,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "31",
+      "title": "The observed axial magnetic ﬁeld dependence of the NV−ground state (a) relaxation time T1 [183] and (b) homogeneous dephasing rate 1/T2 [121] at room temperature",
+      "page": 78,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "12",
+      "title": "Character table of the C3v point group [190]. The irreducible representations that the coordinate components (x, y, z), quadratic coordinate components (x2, xy, xz, y2, yz, z2) and coordinate rotations (Rx, Ry, Rz) transform as are as identiﬁed",
+      "page": 84,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "32",
+      "title": "The operations of the C3v group elements on the structure of the NV centre. The nearest neighbour nitrogen (brown) and carbon (grey) atoms to the vacancy (transparent) are as denoted. The operations of the group elements result in permutations of the carbon atom labels. The directions of rotation (r",
+      "page": 85,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "13",
+      "title": "The C3v point group direct product multiplication table [191]",
+      "page": 85,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "15",
+      "title": "The non-zero Clebsch-Gordan coeﬃcients corresponding to the cartesian matrix representations of the C3v irreducible representations [49]",
+      "page": 87,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "16",
+      "title": "The non-zero Clebsch-Gordan coeﬃcients corresponding to the spherical matrix representations of the C3v irreducible representations. The indices j, k denote the element of the matrix deﬁning the Clebsch-Gordan coeﬃcient in the basis {ξ+, ξ−}",
+      "page": 87,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "17",
+      "title": "The selection rules for cartesian tensor operators as derived using the Clebsch-Gordan coeﬃcients of table 15. The elements of the four tables below correspond to the Clebsch-Gordan coeﬃcients of the matrix elements ⟨ψr",
+      "page": 88,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "referenced"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "18",
+      "title": "The selection rules for spherical tensor operators as derived using the Clebsch-Gordan coeﬃcients of table 16. The elements of the four tables below correspond to the Clebsch-Gordan coeﬃcients of the matrix elements ⟨ψr",
+      "page": 88,
+      "pageLabel": null,
+      "confidence": 0.5,
+      "evidence": []
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 25,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 26,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "17 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p80); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 26 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1302.3288v1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-descended-counted-once",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:descended-counted-once",
+  "kind": "proposition",
+  "title": "The descended mass contribution is counted once, at level 0",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-descent-involution",
+    "papers/quantum-observable-universe/blocks/lem-descent",
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
+  ],
+  "cites": [
+    "references/leitner2026"
+  ],
+  "tags": [
+    "descent",
+    "jet-tower",
+    "level-counting"
+  ],
+  "leanRef": "qou:QOU.Descent.Telescope.trace_telescope",
+  "text": "descended-counted-once.md",
+  "provenance": "authored"
+}

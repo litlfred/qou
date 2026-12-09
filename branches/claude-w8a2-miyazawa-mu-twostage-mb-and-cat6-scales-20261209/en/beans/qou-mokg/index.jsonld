@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mokg",
+  "dcterms:title": "BringHyperbolicDecomposition is a renaming sold as a decomposition — identical field to BringZeroModeBlochClass, and its docstring promises three things the field does not encode",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T02:22:51Z",
+  "dcterms:modified": "2026-11-29T10:26:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mokg--bringhyperbolicdecomposition-is-a-renaming-sold-as.md"
+  },
+  "dcterms:description": "MEASURED 2026-09-04 during the qou-08zf Lean gap assessment.\n\n`predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.lean:150` proves\n`BringZeroModeBlochClass` from `BringHyperbolicDecomposition` by\n\n    bring_zero_mode_realised := hD.bw_sum_realised\n\nThe two classes carry the IDENTICAL field, so the \"conditional theorem\" is a\npure projection -- §3b-cond rule 5's degenerate shape.\n\nNOT LAUNDERED, and the distinction matters: it is a `theorem`, not an\n`instance`, so nothing auto-fires and no downstream conditional is silently\ndischarged. This is a naming/exposition defect, not a soundness one.\n\nTwo things to fix:\n\n1. The docstring promises a knot MULTI-SET, MULTIPLICITIES and a NORMALISATION\n   that the single field does not encode -- the `proof-claims-unencoded`\n   criterion (severity major) in the vacuity audit.\n2. It describes the field as `exists z, z = 2/(3*pi)` -- the CLOSED pre-Phase-2\n   loophole form, not the live one. So the docstring documents a state the\n   corpus moved past.\n\nEither encode what the docstring promises, or say plainly that the class is a\nnamed alias for the one field it carries and let the theorem read as the\nprojection it is.\n\n## Progress Update (PR #8240)\n- **Status**: `in-progress` (awaiting Merge Manager merge of `litlfred/qou#8240` at `cb076a625e5995208490115a8926f02d958314a7`).\n- **Lean Formalization**: `QOU.QBeta.AnglePolytopeFeasibilityAndClausenUnitCircleBrick.bring_hyperbolic_five_fold_tetrahedron_sum_decomposition` (C_5-orbit five-tetrahedron Bring volume decomposition V_Bring = 5 * D_tet and orbit mean V_Bring / 5 = D_tet under zero-sum cyclic perturbations.)\n- **80-dps Witness**: `computations/probes/angle-polytope-feasibility-and-clausen-unit-circle-brick.witness.json` (`scriptHash: 2cbc25827af3`, `scriptCommitSha: ec2c1b177f9eff729f315a26ddbb5ea7edbf540d`).\n\n## 2026-11-22 — wave-2 review of the claiming PR (thread \"Work dilogarithm and Bloch beans\")\n\nThe claim on this bean comes from PR #8240 (`QOU/QBeta/AnglePolytopeFeasibilityAndClausenUnitCircleBrick.lean`, opened 2026-11-16/17, still open, `mergeable_state: dirty`). I read every theorem in that file. Each one is an identity in scalar variables over `ℚ` or `ℝ` (`ring` / `linarith` / `field_simp`), and where the bean's claim appears it appears as a hypothesis (for example `#8224` proves `A_ω = 3` from the hypothesis `a_omega_phi = 3`). No theorem touches the bean's actual objects (no `LiTwo`, `blochD`, `Φ_b`, state integral, measure or limit). **So PR #8240 does not discharge this bean.** The W4 triage (PR #8531, `docs/coordination/2026-11-20-batch-pr-triage.md` on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.\n\nStatus left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**APPLIES.** pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

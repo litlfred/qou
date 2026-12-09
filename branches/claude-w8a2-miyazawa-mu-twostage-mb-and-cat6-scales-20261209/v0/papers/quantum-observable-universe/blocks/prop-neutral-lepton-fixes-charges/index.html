@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:neutral-lepton-fixes-charges</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:neutral-lepton-fixes-charges",
+  "kind": "proposition",
+  "title": "One neutral lepton fixes every first-generation charge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+  ],
+  "cites": [
+    "references/baez-huerta2010"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "charge-quantisation"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.NeutralLeptonFixesCharges.neutral_lepton_iff",
+  "text": "neutral-lepton-fixes-charges.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:neutral-lepton-fixes-charges</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:neutral-lepton-fixes-charges">en/quantum-observable-universe/#prop:neutral-lepton-fixes-charges</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>One neutral lepton fixes every first-generation charge.</strong> <strong>Proposition.</strong> <em>Let <code class="language-math math-inline">5 = C \oplus V</code> with <code class="language-math math-inline">C</code> a colour triple (indices <code class="language-math math-inline">0,1,2</code>) and <code class="language-math math-inline">V</code> an
+isospin doublet (indices <code class="language-math math-inline">3,4</code>), and let <code class="language-math math-inline">Q(\alpha) = T_3 + \alpha\,Y_0</code> with
+<code class="language-math math-inline">Y_0 = \mathrm{diag}(-2,-2,-2,3,3)</code> the generator of the traceless commutant of
+<code class="language-math math-inline">\mathfrak{sl}_3 \oplus \mathfrak{sl}_2</code>. On the matter content <code class="language-math math-inline">\bar 5 \oplus \Lambda^2 5</code>:</em></p>
+<ol>
+<li><em>the doublet of <code class="language-math math-inline">\bar 5</code> has a member of charge <code class="language-math math-inline">0</code> if and only if <code class="language-math math-inline">\alpha = \pm\tfrac16</code>;</em></li>
+<li><em>this holds if and only if <code class="language-math math-inline">\mathrm{Tr}_{\bar 5 \oplus 10}(T_3^2) / \mathrm{Tr}_{\bar 5 \oplus 10}(Q^2) = \tfrac38</code>;</em></li>
+<li><em>at <code class="language-math math-inline">\alpha = \tfrac16</code> the charges are <code class="language-math math-inline">(\tfrac13,\tfrac13,\tfrac13,-1,0)</code> on <code class="language-math math-inline">\bar 5</code>, and on
+<code class="language-math math-inline">\Lambda^2 5</code> they are <code class="language-math math-inline">-\tfrac23</code> on colour–colour wedges, <code class="language-math math-inline">+\tfrac23</code> and <code class="language-math math-inline">-\tfrac13</code> on
+colour–isospin wedges, and <code class="language-math math-inline">+1</code> on the isospin wedge;</em></li>
+<li><em><code class="language-math math-inline">Q(-\alpha)</code> is <code class="language-math math-inline">-Q(\alpha)</code> with the two isospin indices exchanged, so the root
+<code class="language-math math-inline">\alpha = -\tfrac16</code> is the charge conjugate of the same table.</em></li>
+</ol>
+<p><em>At either root every colour-singlet charge is an integer and every coloured charge of <code class="language-math math-inline">5</code> is
+<code class="language-math math-inline">\mp\tfrac13</code>.</em></p>
+<p><strong>Proof.</strong> The weights of <code class="language-math math-inline">Q(\alpha)</code> on <code class="language-math math-inline">5</code> are
+<code class="language-math math-inline">(-2\alpha,-2\alpha,-2\alpha,\tfrac12+3\alpha,-\tfrac12+3\alpha)</code>. The doublet of <code class="language-math math-inline">\bar 5</code> carries
+their negatives at indices <code class="language-math math-inline">3</code> and <code class="language-math math-inline">4</code>, which vanish exactly at <code class="language-math math-inline">\alpha = -\tfrac16</code> and
+<code class="language-math math-inline">\alpha = \tfrac16</code>. The trace ratio equals <code class="language-math math-inline">1/(1+60\alpha^2)</code>, which is <code class="language-math math-inline">\tfrac38</code> exactly when
+<code class="language-math math-inline">\alpha^2 = \tfrac1{36}</code>. The table in item 3 is the substitution <code class="language-math math-inline">\alpha = \tfrac16</code>, with the
+charge of the wedge <code class="language-math math-inline">e_i \wedge e_j</code> equal to the sum of the charges of <code class="language-math math-inline">e_i</code> and <code class="language-math math-inline">e_j</code>. Item 4
+is a comparison of the five weights. <code class="language-math math-inline">\square</code></p>
+<p>The table in item 3 is the charge assignment of <code class="language-math math-inline">d^c</code> (three colours), <code class="language-math math-inline">e</code> and <code class="language-math math-inline">\nu</code> on
+<code class="language-math math-inline">\bar 5</code>, and of <code class="language-math math-inline">u^c</code>, <code class="language-math math-inline">u</code>, <code class="language-math math-inline">d</code> and <code class="language-math math-inline">e^c</code> on <code class="language-math math-inline">\Lambda^2 5</code>. The quark charges <code class="language-math math-inline">+\tfrac23</code> and
+<code class="language-math math-inline">-\tfrac13</code> are therefore consequences of one neutral lepton. They are no longer inputs.</p>
+<p><strong>Scope.</strong> The proposition has two inputs. The first is the matter content
+<code class="language-math math-inline">\bar 5 \oplus \Lambda^2 5</code>, which is the Georgi–Glashow assignment as presented by
+Baez and Huerta <span class="cite" data-keys="baez-huerta2010">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez-huerta2010/">Baez and Huerta 2010</a>]</span>. The framework does not derive it
+(<a href="../../../../../en/quantum-observable-universe/#rem:su5-hypercharge-n3-gate">the rung-five remark</a>). The second is that one lepton has
+charge <code class="language-math math-inline">0</code>. This datum is a vanishing, not a measured value. The summands <code class="language-math math-inline">C</code> and <code class="language-math math-inline">V</code> are
+built objects in this corpus: <code class="language-math math-inline">C</code> is the octonionic colour triple and <code class="language-math math-inline">V</code> is the fibre of
+<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">the quantum observable universe</a>. Neither needs the flavour
+fundamental or the rung-five fibre, because the triple in <code class="language-math math-inline">5</code> is colour.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/neutral-lepton-fixes-charges.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/neutral-lepton-fixes-charges.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:neutral-lepton-fixes-charges</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>One neutral lepton fixes every first-generation charge</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</dd>
+<dt>cites</dt><dd>references/baez-huerta2010</dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>hypercharge</li><li>charge-quantisation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.NeutralLeptonFixesCharges.neutral_lepton_iff</dd>
+<dt>text</dt><dd>neutral-lepton-fixes-charges.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

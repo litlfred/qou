@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:meson-mass-splitting</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meson-mass-splitting",
+  "kind": "remark",
+  "title": "Meson mass splitting from q-deformed dynamics",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-a2-from-three-strands",
+    "papers/quantum-observable-universe/blocks/rem-q-deformation-weight-lattice",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+  "cites": [
+    "references/gellmann1962",
+    "references/okubo1962",
+    "references/kleinkreisler1996"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GellMannOkuboIdentity.gmo_cannot_discriminate",
+  "text": "meson-mass-splitting.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-meson-mass-splitting/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:meson-mass-splitting</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-meson-mass-splitting</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:meson-mass-splitting">en/quantum-observable-universe/#rem:meson-mass-splitting</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.5.6</span> <strong>Meson mass splitting from q-deformed dynamics.</strong> <em>The <code class="language-math math-inline">q</code>-deformation lifts the mass degeneracy of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> octet.
+The eight states share the same hexagonal weight pattern but their
+masses split through the quantum dimension and crossing-energy
+formulas of the Hecke algebra.</em></p>
+<p>The meson octet decomposition (<code class="language-math math-inline">\mathbf{3} \otimes \bar{\mathbf{3}} =
+\mathbf{8} \oplus \mathbf{1}</code>) determines <em>which</em> states exist.
+The mass splitting of these states is a separate, <code class="language-math math-inline">q</code>-dependent
+phenomenon governed by the Markov trace and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-crossing-energy">crossing energy</a>.</p>
+<p><strong><code class="language-math math-inline">q</code>-independent structure.</strong>
+The weight lattice and the state assignments (which meson sits at
+which <code class="language-math math-inline">(I_3, Y)</code>) are <code class="language-math math-inline">q</code>-independent
+(<a href="../../../../../en/quantum-observable-universe/#rem:q-deformation-weight-lattice">Remark</a>).
+The hexagonal pattern itself --- <code class="language-math math-inline">\pi^\pm</code> at <code class="language-math math-inline">(\pm 1, 0)</code>,
+<code class="language-math math-inline">K^\pm</code> at <code class="language-math math-inline">(\pm 1/2, \pm 1)</code>, <code class="language-math math-inline">\pi^0</code> and <code class="language-math math-inline">\eta</code> at the origin
+--- is determined entirely by the Cartan matrix <code class="language-math math-inline">A_2</code>, which the
+Hecke relation encodes independently of <code class="language-math math-inline">q</code>.</p>
+<p><strong><code class="language-math math-inline">q</code>-dependent dynamics.</strong>
+Within the hexagonal pattern, the physical masses are governed by
+three <code class="language-math math-inline">q</code>-dependent ingredients:</p>
+<ol>
+<li><strong>Quantum dimensions:</strong> <code class="language-math math-inline">\dim_q(V_\lambda) = \prod_{\alpha > 0}
+[\langle \lambda + \rho, \alpha^\vee \rangle]_q /
+[\langle \rho, \alpha^\vee \rangle]_q</code>.
+At <code class="language-math math-inline">q = 1</code> these reduce to the classical dimensions (all integer);
+at <code class="language-math math-inline">q \neq 1</code> they split.</li>
+<li><strong>Crossing energy:</strong>
+<code class="language-math math-inline">\mathfrak{E}_\times(q) = \tfrac{1}{2}(q - q^{-1})</code>, the
+energy cost per crossing in the Hecke algebra.  This governs
+the mass contribution from each braid crossing in the meson's
+knot representative.</li>
+<li><strong>Markov trace weights:</strong>
+<code class="language-math math-inline">\tau_q(\beta)</code> assigns a <code class="language-math math-inline">q</code>-dependent amplitude to each braid
+<code class="language-math math-inline">\beta</code>, producing the mass endomorphism via the Frobenius
+integral.</li>
+</ol>
+<p><strong>The Gell-Mann--Okubo mass formula.</strong>
+In standard <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> flavour physics, the meson masses obey the
+Gell-Mann--Okubo relation</p>
+<pre><code class="language-math math-display">  4 m_K^2 = 3 m_\eta^2 + m_\pi^2.</code></pre>
+<p><strong>Gell-Mann--Okubo cannot test this.</strong> The relation is not something the
+framework should <em>derive</em>, and its <code class="language-math math-inline">\approx 6\%</code> experimental deviation
+is not comparable with the <code class="language-math math-inline">\approx 3.3\%</code> figure from the
+<code class="language-math math-inline">q</code>-deformation of the adjoint quantum dimension.</p>
+<p>First-order <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> breaking means the mass operator is a
+singlet plus an octet piece transforming like <code class="language-math math-inline">\lambda_8</code>, so that</p>
+<pre><code class="language-math math-display">  m^2(I, Y) \;=\; a \;+\; b\,Y \;+\; c\left(I(I+1) - \tfrac{Y^2}{4}\right)</code></pre>
+<p>for <em>some</em> constants <code class="language-math math-inline">a, b, c</code>.  Evaluated on the pseudoscalar octet
+--- <code class="language-math math-inline">\pi</code> at <code class="language-math math-inline">(I,Y) = (1,0)</code>, <code class="language-math math-inline">K</code> at <code class="language-math math-inline">(\tfrac12, \pm 1)</code>, <code class="language-math math-inline">\eta</code> at
+<code class="language-math math-inline">(0,0)</code> --- the Gell-Mann--Okubo combination collapses identically:</p>
+<pre><code class="language-math math-display">  4m_K^2 - 3m_\eta^2 - m_\pi^2 \;=\; 0
+  \qquad\text{for \emph{all} } a, b, c .</code></pre>
+<p>This is proved over any commutative ring, together with the sharper
+consequence that two arbitrarily different breaking
+patterns give the <em>same</em> value of the combination, namely zero.  In
+particular <code class="language-math math-inline">b</code> --- the entire hypercharge dependence, which is the whole
+content of a breaking mechanism --- cancels
+.</p>
+<p>Two consequences.  First, if the QOU crossing-energy splitting is
+first-order octet then it reproduces Gell-Mann--Okubo automatically and
+exactly, and doing so is <strong>not evidence</strong> for the framework: every
+first-order octet model reproduces it equally well
+<span class="cite" data-keys="gellmann1962 okubo1962">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gellmann1962/">Gell-Mann 1962</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/okubo1962/">Okubo 1962</a>]</span>.  Second, the only testable content is the
+<code class="language-math math-inline">\approx 6.4\%</code> <em>deviation</em>, which measures the failure of first-order
+breaking through second-order operators and <code class="language-math math-inline">\eta</code>--<code class="language-math math-inline">\eta'</code> singlet mixing.</p>
+<p><strong>Second-order quantum Casimir curvature versus singlet mixing.</strong>
+An unconstrained second-order polynomial in <code class="language-math math-inline">(I(I+1), Y)</code> surjects onto
+every scalar residual over <code class="language-math math-inline">\mathbb{Q}</code>, so a second-order fit carries
+no separating power unless the operator is fixed in advance.  Replacing
+the classical isospin Casimir by the parameter-free rational quantum
+Casimir <code class="language-math math-inline">d_q(I, Y) = [I]_q[I+1]_q - [Y/2]_q^2</code> <span class="cite" data-keys="kleinkreisler1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kleinkreisler1996/">Klein-Kreisler and Ruiz-Altaba</a>]</span>
+(which evaluates over any field without square roots to <code class="language-math math-inline">d_q(1,0) =
+q + q^{-1}</code>, <code class="language-math math-inline">d_q(0,0) = 0</code>, and <code class="language-math math-inline">d_q(\tfrac{1}{2}, \pm 1) =
+(q + q^{-1})/(q + 2 + q^{-1})</code>) yields an <code class="language-math math-inline">(a, b, c)</code>-independent ratio
+for <code class="language-math math-inline">M(I, Y) = a + b\,Y + c\,d_q(I, Y)</code> (<code class="language-math math-inline">c \neq 0</code>):</p>
+<pre><code class="language-math math-display">  \frac{4 M_K - 3 M_\eta - M_\pi}{M_\pi - M_\eta}
+  \;=\;
+  -\left(\frac{q - 1}{q + 1}\right)^{\!2}
+  \;=\;
+  -\frac{(q - q^{-1})^2}{([2]_q + 2)^2}.</code></pre>
+<p>At <code class="language-math math-inline">q_0</code>, this bar-even ratio equals <code class="language-math math-inline">-2.7168 \times 10^{-3}</code>.  Because
+<code class="language-math math-inline">m_\pi^2 - m_\eta^2 &#x3C; 0</code> on the pseudoscalar octet whereas <code class="language-math math-inline">m_\Sigma -
+m_\Lambda > 0</code> on the baryon octet, the same negative factor predicts the
+observed sign on <em>both</em> octets simultaneously (<code class="language-math math-inline">4m_K^2 - 3m_\eta^2 -
+m_\pi^2 > 0</code> and <code class="language-math math-inline">2(m_N + m_\Xi) - 3m_\Lambda - m_\Sigma &#x3C; 0</code>).  In
+magnitude, however, single-<code class="language-math math-inline">q_0</code> isospin curvature accounts for only
+<code class="language-math math-inline">1.21\%</code> of the observed <code class="language-math math-inline">6.43\%</code> isospin-averaged meson deviation
+(normalized ratio <code class="language-math math-inline">-0.2247</code>) and <code class="language-math math-inline">0.82\%</code> of the <code class="language-math math-inline">-0.57\%</code> baryon
+deviation (normalized ratio <code class="language-math math-inline">-0.3330</code>), confirming that <code class="language-math math-inline">\eta</code>--<code class="language-math math-inline">\eta'</code>
+singlet mixing and higher-order <code class="language-math math-inline">\mathrm{SU}(3)_{\mathrm{f}}</code> breaking dominate
+the empirical residual.</p>
+<p>The <code class="language-math math-inline">\approx 3.3\%</code> figure is not a competing prediction.  It is the
+<code class="language-math math-inline">q</code>-deformation of <code class="language-math math-inline">\dim_q</code> of the adjoint, a <em>dimension</em> rather
+than a mass splitting, and not a quantity that can appear on either side
+of the relation.  Comparing the two numbers was a category error, and the
+comparison is withdrawn.</p>
+<p><strong>Ordered 3-strand gluon clasp for neutral flavours.</strong>
+Two-strand torus closures <code class="language-math math-inline">T(2, n)</code> have vanishing hyperbolic volume and
+cannot distinguish an ordered constituent pair <code class="language-math math-inline">(n_1, n_2)</code> from its
+swap <code class="language-math math-inline">(n_2, n_1)</code> under symmetric content maps.  Mapping the ordered
+antiquark--quark generation pair <code class="language-math math-inline">(n_1, n_2) \in \{2, 4, 6\}^2</code> to the
+parameter-free 3-strand gluon-clasp braid
+<code class="language-math math-inline">\beta_{\mathrm{clasp}}(n_1, n_2) = \sigma_1^{n_1}\sigma_2^{-n_2}\sigma_1\sigma_2^{-1} \in B_3</code>
+gives <code class="language-math math-inline">\mathrm{SL}_2(\mathbb{Z})</code> monodromy determinant <code class="language-math math-inline">1</code> and trace
+<code class="language-math math-inline">2 n_1 n_2 + n_1 + n_2 + 3 \in \{15, 25, 35, 43, 61, 87\} > 2</code>
+(strictly pseudo-Anosov across all nine generation pairs, while the
+real-aether <code class="language-math math-inline">S^{(2,1)}</code> trace at <code class="language-math math-inline">q_0</code> stays inside <code class="language-math math-inline">(-1.582, -1.182)</code>
+near its <code class="language-math math-inline">q = 1</code> value <code class="language-math math-inline">-1</code>).  Although the <code class="language-math math-inline">2 \times 2</code> <code class="language-math math-inline">S^{(2,1)}</code>
+trace is symmetric under <code class="language-math math-inline">n_1 \leftrightarrow n_2</code>, both the rank-<code class="language-math math-inline">2</code>
+(<code class="language-math math-inline">z_2</code>) and rank-<code class="language-math math-inline">3</code> (<code class="language-math math-inline">z_3</code>) full <code class="language-math math-inline">H_3(q)</code> Markov traces separate
+<code class="language-math math-inline">\bar D^0 \mapsto (4, 2)</code> from <code class="language-math math-inline">K^0 \mapsto (2, 4)</code> by exact closed-form
+multiples of <code class="language-math math-inline">q^2 - q^{-2}</code> (<code class="language-math math-inline">+0.2125</code> at <code class="language-math math-inline">z_2</code> and <code class="language-math math-inline">+0.1442</code> at <code class="language-math math-inline">z_3</code>
+for <code class="language-math math-inline">q = q_0</code>).</p>
+<p><strong>Conditional on <code class="language-math math-inline">N = 3</code> and on <code class="language-math math-inline">Y</code>.</strong>
+Mass splittings between isospin multiplets (for example <code class="language-math math-inline">\pi</code> against
+<code class="language-math math-inline">K</code>) depend on the hypercharge <code class="language-math math-inline">Y</code>, which is open
+(<a href="../../../../../en/quantum-observable-universe/#sec:q-deformed-eightfold">the <code class="language-math math-inline">q</code>-deformed lattice and flavour-charges section</a>).
+Within an isospin multiplet (for example <code class="language-math math-inline">K^+</code> against <code class="language-math math-inline">K^0</code>), the
+model supplies one splitting term, from the writhe difference, which is
+derived. The model reads this term as electromagnetic. In QCD the
+<code class="language-math math-inline">K^0</code>–<code class="language-math math-inline">K^+</code> splitting is mostly strong, from <code class="language-math math-inline">m_d > m_u</code>, with a smaller
+electromagnetic part <span class="cite" data-keys="flag2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/flag2024/">Flavour Lattice Averaging Group (FLAG) 2024</a>]</span>; the model has no quark-mass
+difference term yet, so the writhe term alone is not the whole splitting.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/meson-mass-splitting.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/meson-mass-splitting.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:meson-mass-splitting</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Meson mass splitting from q-deformed dynamics</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-a2-from-three-strands</li><li>papers/quantum-observable-universe/blocks/rem-q-deformation-weight-lattice</li><li>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</dd>
+<dt>cites</dt><dd><ul><li>references/gellmann1962</li><li>references/okubo1962</li><li>references/kleinkreisler1996</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.GellMannOkuboIdentity.gmo_cannot_discriminate</dd>
+<dt>text</dt><dd>meson-mass-splitting.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

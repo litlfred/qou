@@ -1,0 +1,1461 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2305.16769v3",
+  "title": "arxiv-2305.16769v3",
+  "variant": "pdf",
+  "pages": 43,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Notation",
+      "number": "1.1",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-11-notation"
+    },
+    {
+      "level": 2,
+      "title": "Results",
+      "number": "1.2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-12-results"
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgements",
+      "number": null,
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-acknowledgements"
+    },
+    {
+      "level": 1,
+      "title": "The asymmetric simple exclusion process (ASEP)",
+      "number": "2",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-2-the-asymmetric-simple-exclusion-process-asep"
+    },
+    {
+      "level": 2,
+      "title": "Symmetry of ASEP",
+      "number": "2.1",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-21-symmetry-of-asep"
+    },
+    {
+      "level": 2,
+      "title": "Distributional Results",
+      "number": "2.2",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-22-distributional-results"
+    },
+    {
+      "level": 2,
+      "title": "Combinatorial Identities coming from ASEP",
+      "number": "2.3",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-23-combinatorial-identities-coming-from-asep"
+    },
+    {
+      "level": 1,
+      "title": "The asymmetric simple exclusion process with second class particles",
+      "number": "3",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-3-the-asymmetric-simple-exclusion-process-with-s"
+    },
+    {
+      "level": 2,
+      "title": "Constructing a Basic Coupling of Two ASEPs",
+      "number": "3.1",
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-31-constructing-a-basic-coupling-of-two-aseps"
+    },
+    {
+      "level": 2,
+      "title": "Distributional results for the basic coupling",
+      "number": "3.2",
+      "page": 21,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-32-distributional-results-for-the-basic-coupling"
+    },
+    {
+      "level": 2,
+      "title": "Stationary Distribution for the Label Process",
+      "number": "3.3",
+      "page": 22,
+      "pageLabel": "22",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-33-stationary-distribution-for-the-label-process"
+    },
+    {
+      "level": 2,
+      "title": "Second Class Particles Positions Distribution under c",
+      "number": "3.4",
+      "page": 25,
+      "pageLabel": "25",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-34-second-class-particles-positions-distribution"
+    },
+    {
+      "level": 2,
+      "title": "Second Class Particles Positions Distribution under n",
+      "number": "3.5",
+      "page": 28,
+      "pageLabel": "28",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-35-second-class-particles-positions-distribution"
+    },
+    {
+      "level": 1,
+      "title": "Combinatorial identities and their meaning",
+      "number": "4",
+      "page": 35,
+      "pageLabel": "35",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-4-combinatorial-identities-and-their-meaning"
+    },
+    {
+      "level": 1,
+      "title": "Future directions and open questions",
+      "number": "5",
+      "page": 39,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-5-future-directions-and-open-questions"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 40,
+      "pageLabel": "40",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-references"
+    },
+    {
+      "level": 1,
+      "title": "Appendix A. Simple q-Pochhammer manipulations",
+      "number": null,
+      "page": 41,
+      "pageLabel": "41",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-appendix-a-simple-q-pochhammer-manipulations"
+    },
+    {
+      "level": 1,
+      "title": "Appendix B. Combinatorial Arguments",
+      "number": null,
+      "page": 42,
+      "pageLabel": "42",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 120,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "asep",
+          "heading": false
+        },
+        {
+          "term": "class particles",
+          "heading": false
+        },
+        {
+          "term": "blocking",
+          "heading": false
+        },
+        {
+          "term": "fixedd",
+          "heading": false
+        }
+      ],
+      "extract": "SECOND CLASS P AR TICLE BEHA VIOUR IN BLOCKING ASEP DANIEL ADAMS, M ´ARTON BAL´AZS, AND JESSICA JAY Abstract.We consider any fixedd∈Z >0 number of second class particles in the asymmetric simple exclusion process (ASEP), constructed via a basic coupling of two ASEPs. We give the joint distribution of the positions of the second class particles and also the probability of there being a second class particle at a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 764,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "species asep",
+          "heading": false
+        },
+        {
+          "term": "blocking measures",
+          "heading": false
+        },
+        {
+          "term": "ergodic blocking",
+          "heading": false
+        },
+        {
+          "term": "bal azs",
+          "heading": false
+        },
+        {
+          "term": "stationary measures",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "class particle",
+          "heading": false
+        },
+        {
+          "term": "particle systems",
+          "heading": false
+        }
+      ],
+      "extract": "The Asymmetric Simple Exclusion Process (ASEP) is a classic nearest-neighbour interacting particle system onZ, introduced in 1970 by Spitzer [28]. In 1976, Liggett [26] showed that ASEP has reversible stationary measures known as blocking measures. Blocking measures concentrate on a countable set of states where informally speaking an ASEP state can be split into blocks, an infinite block of empty sites to the left,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-11-notation",
+      "number": "1.1",
+      "title": "Notation",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 73,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "theq-binomial coefficient",
+          "heading": false
+        },
+        {
+          "term": "somea",
+          "heading": false
+        },
+        {
+          "term": "symbol",
+          "heading": false
+        }
+      ],
+      "extract": "Throughout the paper we will use theq-Pochhammer symbol as well as theq-Binomial coefficient. For somea∈Randn∈Z >0, theq-Pochhammer symbol is given by (a;q) n·· = n−1Q i=0 (1−aq i). Also we set, (a;q) 0·· = 1 and (a;q)∞·· = ∞Q i=0 (1−aq i). Theq-Binomial coefficient is then, \u0014n m \u0015 q ·· = (q;q)n (q;q)m(q;q)n−m = m−1Y i=0 (1−q n−i) (1−q i+1). Sometimes we will use the shorthand notation (x) + to mean max{x,0}.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-002-12-results",
+      "number": "1.2",
+      "title": "Results",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 5,
+      "labelStart": "2",
+      "labelEnd": "5",
+      "words": 1538,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "stationary andξ",
+          "heading": false
+        },
+        {
+          "term": "asep withdsecond",
+          "heading": false
+        },
+        {
+          "term": "reversible stationary",
+          "heading": false
+        },
+        {
+          "term": "stationary distribution",
+          "heading": false
+        },
+        {
+          "term": "ergodic measureν",
+          "heading": false
+        },
+        {
+          "term": "blocking measures",
+          "heading": false
+        },
+        {
+          "term": "thedsecond class",
+          "heading": false
+        },
+        {
+          "term": "class particles",
+          "heading": false
+        }
+      ],
+      "extract": "1.2.1.Distributional results for single species ASEP. There is a one-parameter (c∈R) family of stationary reversible measures for ASEP, called blocking measures. These measures are product measures where the occupation at each site is distributed as an independent Bernoulli with parameter dependent on the asymmetry parameterq∈(0,1) and the sitei. In particular, the probability a siteiis occupied is given by qc−i",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-acknowledgements",
+      "number": null,
+      "title": "Acknowledgements",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 112,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "heilbronn",
+          "heading": false
+        },
+        {
+          "term": "gnedin",
+          "heading": false
+        },
+        {
+          "term": "alexey",
+          "heading": false
+        }
+      ],
+      "extract": "The authors would like to thank Dan Fretwell for helpful discussions regarding viewing particle states as integer partitions and the combinatorial identities we have found. Also many thanks to Alexey Bufetov for discussions about the multi-species ASEP. Thank you to Edward Crane for highlighting the link between our results (Corollaries 3.9 and 3.13) and the results of Gnedin and Olshanski [22]. We would also like",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-2-the-asymmetric-simple-exclusion-process-asep",
+      "number": "2",
+      "title": "The asymmetric simple exclusion process (ASEP)",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 7,
+      "labelStart": "5",
+      "labelEnd": "7",
+      "words": 553,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "asep",
+          "heading": true
+        },
+        {
+          "term": "nearest neighbour",
+          "heading": false
+        },
+        {
+          "term": "ifk",
+          "heading": false
+        },
+        {
+          "term": "process",
+          "heading": true
+        },
+        {
+          "term": "whenm",
+          "heading": false
+        },
+        {
+          "term": "notation ton",
+          "heading": false
+        },
+        {
+          "term": "blocking",
+          "heading": false
+        },
+        {
+          "term": "anym",
+          "heading": false
+        }
+      ],
+      "extract": "The Asymmetric Simple Exclusion Process (ASEP) is a well known nearest neighbour particles system, introduced by Spitzer [28]. In this paper we will consider ASEP on some state space Ω⊂{0,1} Z. To define Ω we consider the following functionsN ← p m+ 1 2 ,N → h m+ 1 2 :{0,1} Z→Z≥0∪{∞}for anym∈Z defined by, N ← p m+ 1 2 (η)·· = mX i=ℓ ηi andN → h m+ 1 2 (η)·· = rX i=m+1 (1−η i), that is the number of ‘particles’ to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-21-symmetry-of-asep",
+      "number": "2.1",
+      "title": "Symmetry of ASEP",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 463,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "asep",
+          "heading": true
+        },
+        {
+          "term": "anym",
+          "heading": false
+        },
+        {
+          "term": "µ2m",
+          "heading": false
+        },
+        {
+          "term": "left drift",
+          "heading": false
+        },
+        {
+          "term": "andc",
+          "heading": false
+        },
+        {
+          "term": "inη",
+          "heading": false
+        },
+        {
+          "term": "considering particles",
+          "heading": false
+        }
+      ],
+      "extract": "The following lemma gives a precise symmetry between the particles and holes in ASEP. Lemma 2.1.Letη be an ASEP with right drift and blocking measure (for anyc∈R), µc(η) = ∞Y i=−∞ q−(i−c)ηi 1 +q−(i−c). Consider the process given byˆη·· = 1−η . This process is an ASEP with left drift on the state space ˆΩ·· ={z ∈{0,1} Z : ∞X i=1 zi, 0X i=−∞ (1−z i)<∞} and has stationary measure (for anyc∈R), ˆµc(ˆη) = ∞Y i=−∞",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-22-distributional-results",
+      "number": "2.2",
+      "title": "Distributional Results",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 16,
+      "labelStart": "8",
+      "labelEnd": "16",
+      "words": 3242,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "blocking asep",
+          "heading": false
+        },
+        {
+          "term": "bal azs",
+          "heading": false
+        },
+        {
+          "term": "arton bal",
+          "heading": false
+        },
+        {
+          "term": "jessica jay",
+          "heading": false
+        },
+        {
+          "term": "blocking measure",
+          "heading": false
+        },
+        {
+          "term": "daniel adams",
+          "heading": false
+        },
+        {
+          "term": "anyn",
+          "heading": false
+        },
+        {
+          "term": "conserved quantity",
+          "heading": false
+        }
+      ],
+      "extract": "The blocking measures for ASEP are a one parameter family with parameterc∈R. We will now see that this parameter is closely linked to shifting states. Firstly if we shift the entire system this corresponds to an integer shift in the parameterc. Lemma 2.4.For anyc∈Randη ∈Ω µc(τη ) =µ c+1(η). Proof.Writing the blocking measure compactly we have, µc(τη ) = ∞Y i=−∞ q(c−i)(τη)i 1 +qc−i = ∞Y i=−∞ q(c−i)ηi+1 1 +qc−i = ∞Y",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-23-combinatorial-identities-coming-from-asep",
+      "number": "2.3",
+      "title": "Combinatorial Identities coming from ASEP",
+      "level": 2,
+      "pageStart": 16,
+      "pageEnd": 18,
+      "labelStart": "16",
+      "labelEnd": "18",
+      "words": 644,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "combinatorial identities",
+          "heading": true
+        },
+        {
+          "term": "anym zandc",
+          "heading": false
+        },
+        {
+          "term": "durfee rectangles",
+          "heading": false
+        },
+        {
+          "term": "bal azs",
+          "heading": false
+        },
+        {
+          "term": "zandc rit",
+          "heading": false
+        },
+        {
+          "term": "rectangles identity",
+          "heading": false
+        },
+        {
+          "term": "asep",
+          "heading": true
+        },
+        {
+          "term": "probabilistic questions",
+          "heading": false
+        }
+      ],
+      "extract": "Certain probabilistic questions for blocking family interacting particle systems, such as stationarity and equivalences between systems, lead to proofs of identities of combinatorial significance. For example, in 2018 Bal´ azs and Bowen [7] gave a probabilistic proof of the Jacobi triple product identity using the Exclusion - Zero-range correspondence. Also, in 2022 Bal´ azs, Fretwell and Jay [8] found new",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-3-the-asymmetric-simple-exclusion-process-with-s",
+      "number": "3",
+      "title": "The asymmetric simple exclusion process with second class particles",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "18",
+      "labelEnd": "18",
+      "words": 184,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "class particles",
+          "heading": true
+        },
+        {
+          "term": "simple exclusion",
+          "heading": true
+        },
+        {
+          "term": "particle tries",
+          "heading": false
+        },
+        {
+          "term": "space occupied",
+          "heading": false
+        },
+        {
+          "term": "basic coupling",
+          "heading": false
+        },
+        {
+          "term": "asymmetric",
+          "heading": true
+        }
+      ],
+      "extract": "Now we consider the asymmetric simple exclusion process with 2 species of particles, first and second class particles. Both species of particles evolve according to ASEP dynamics obeying the exclusion rule within their own class, with first class particles viewing second class as ‘holes’. That is if, •a second class particle tries to jump into a space occupied by a first class particle the jump is blocked and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-31-constructing-a-basic-coupling-of-two-aseps",
+      "number": "3.1",
+      "title": "Constructing a Basic Coupling of Two ASEPs",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 21,
+      "labelStart": "18",
+      "labelEnd": "21",
+      "words": 1436,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "asep onz",
+          "heading": false
+        },
+        {
+          "term": "blocking asep",
+          "heading": false
+        },
+        {
+          "term": "basic coupling",
+          "heading": true
+        },
+        {
+          "term": "exclusion process",
+          "heading": false
+        },
+        {
+          "term": "particle jumps",
+          "heading": false
+        },
+        {
+          "term": "class particles",
+          "heading": false
+        },
+        {
+          "term": "exactlydparticles",
+          "heading": false
+        },
+        {
+          "term": "particle behaviour",
+          "heading": false
+        }
+      ],
+      "extract": "To construct a basic coupling we start with an ASEP onZ,{ξ (t)}, and also a process on the particle labels. For some givend>0, this label process is defined by an ASEP on the half infinite lineZ ≥0 with exactlydparticles moving with a left drift,{γ (t)}. The dynamics of{γ (t)}is restricted by the state of {ξ(t)}, such that a particle jump over the edge (i,i+1) inγ (t) can only occur if the particlesiandi+1 in ξ(t)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-32-distributional-results-for-the-basic-coupling",
+      "number": "3.2",
+      "title": "Distributional results for the basic coupling",
+      "level": 2,
+      "pageStart": 21,
+      "pageEnd": 22,
+      "labelStart": "21",
+      "labelEnd": "22",
+      "words": 265,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "δxj",
+          "heading": false
+        },
+        {
+          "term": "reach stationarity",
+          "heading": false
+        },
+        {
+          "term": "thatξ",
+          "heading": false
+        },
+        {
+          "term": "distributional",
+          "heading": true
+        }
+      ],
+      "extract": "Let us now look at some distributional results for the process with second class particles given we know the distribution of the ASEP with only first class particles. Lemma 3.2.With the relationη =ξ − dP j=1 δXj , when we reach stationarity for the coupling, we have that, ξ∼ν n ⇐⇒η ∼ν n+d. Proof.This is clear by definition ofν n and since, N(ξ ) = ∞X i=1 (1−ξ i)− 0X i=−∞ ξi = ∞X i=1 (1−{η + dX j=1 δXj}i)− 0X i=−∞ {η",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-33-stationary-distribution-for-the-label-process",
+      "number": "3.3",
+      "title": "Stationary Distribution for the Label Process",
+      "level": 2,
+      "pageStart": 22,
+      "pageEnd": 25,
+      "labelStart": "22",
+      "labelEnd": "25",
+      "words": 1350,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "label process",
+          "heading": true
+        },
+        {
+          "term": "reversible stationary",
+          "heading": false
+        },
+        {
+          "term": "infinite asep",
+          "heading": false
+        },
+        {
+          "term": "sitem",
+          "heading": false
+        },
+        {
+          "term": "class particle",
+          "heading": false
+        },
+        {
+          "term": "distribution",
+          "heading": true
+        },
+        {
+          "term": "ifx",
+          "heading": false
+        },
+        {
+          "term": "whenx",
+          "heading": false
+        }
+      ],
+      "extract": "Let us now look at stationarity for the label process for the second class particles,x(t). By construction, x(t) gives the positions of the particles in a half infinite ASEP with exactlydparticles,γ (t), at time t. The evolution of this half infinite ASEP depends on the state of the ASEP onZ,ξ (t), as previously described. The stationary distribution for the label process{x (t)}t∈R≥0 is as given below, where we use",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-34-second-class-particles-positions-distribution",
+      "number": "3.4",
+      "title": "Second Class Particles Positions Distribution under c",
+      "level": 2,
+      "pageStart": 25,
+      "pageEnd": 28,
+      "labelStart": "25",
+      "labelEnd": "28",
+      "words": 1263,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "class particles",
+          "heading": true
+        },
+        {
+          "term": "ˆmj",
+          "heading": false
+        },
+        {
+          "term": "stationary andξ",
+          "heading": false
+        },
+        {
+          "term": "blocking measureµ",
+          "heading": false
+        },
+        {
+          "term": "blocking measure",
+          "heading": false
+        },
+        {
+          "term": "stationary distribution",
+          "heading": false
+        },
+        {
+          "term": "positions",
+          "heading": true
+        },
+        {
+          "term": "arton bal",
+          "heading": false
+        }
+      ],
+      "extract": "Now we look to describe the distribution of the positions of the second class particles within the system. We will consider two questions: (1) For a given site what is the probability (under the blocking measureµ c) that there is a second class particle there? (2) For a givenddistinct sites what is the probability (under the blocking measureµ c) that thed second class particles lie on these exact sites? The first",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-35-second-class-particles-positions-distribution",
+      "number": "3.5",
+      "title": "Second Class Particles Positions Distribution under n",
+      "level": 2,
+      "pageStart": 28,
+      "pageEnd": 35,
+      "labelStart": "28",
+      "labelEnd": "35",
+      "words": 3165,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "class particles",
+          "heading": true
+        },
+        {
+          "term": "mallows measure",
+          "heading": false
+        },
+        {
+          "term": "blocking asep",
+          "heading": false
+        },
+        {
+          "term": "ergodic measureν",
+          "heading": false
+        },
+        {
+          "term": "infinite mallows",
+          "heading": false
+        },
+        {
+          "term": "stationary andξ",
+          "heading": false
+        },
+        {
+          "term": "permutations ofz",
+          "heading": false
+        },
+        {
+          "term": "pνn",
+          "heading": false
+        }
+      ],
+      "extract": "We will now consider the same questions under the ergodic measure. To recall the questions we consider are as follows. (1) For a given site what is the probability (under the ergodic measureν n) that there is a second class particle there? (2) For a givenddistinct sites what is the probability (under the ergodic measureν n) that thed second class particles lie on these exact sites? Just as in Section 3.4, the first",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-4-combinatorial-identities-and-their-meaning",
+      "number": "4",
+      "title": "Combinatorial identities and their meaning",
+      "level": 1,
+      "pageStart": 35,
+      "pageEnd": 39,
+      "labelStart": "35",
+      "labelEnd": "39",
+      "words": 1780,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "durfee rectangle",
+          "heading": false
+        },
+        {
+          "term": "crank ofλ",
+          "heading": false
+        },
+        {
+          "term": "durfee square",
+          "heading": false
+        },
+        {
+          "term": "unique durfee",
+          "heading": false
+        },
+        {
+          "term": "ofλ isc",
+          "heading": false
+        },
+        {
+          "term": "partition underneath",
+          "heading": false
+        },
+        {
+          "term": "integer partitions",
+          "heading": false
+        },
+        {
+          "term": "blocking asep",
+          "heading": false
+        }
+      ],
+      "extract": "In Section 2.3 we gave probabilistic proofs to three classical combinatorial identities. Here we discuss their combinatorial meaning. First, by considering the particle-hole symmetry of ASEP (Corollary 2.3) we proved the Durfee Rect- angles Identity. Theorem 1.10. Durfee Rectangles Identity(for example see equation (4) in Gessel [20]) Forq∈(0,1)and any fixedn∈Z, 1 (q;q)∞ = ∞X k=max{−n,0} qk(n+k) (q;q)n+k(q;q)k . Let",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-5-future-directions-and-open-questions",
+      "number": "5",
+      "title": "Future directions and open questions",
+      "level": 1,
+      "pageStart": 39,
+      "pageEnd": 40,
+      "labelStart": "39",
+      "labelEnd": "40",
+      "words": 243,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bal azs",
+          "heading": false
+        },
+        {
+          "term": "multilane exclusion",
+          "heading": false
+        },
+        {
+          "term": "blocking",
+          "heading": false
+        },
+        {
+          "term": "jay",
+          "heading": false
+        },
+        {
+          "term": "combinatorial identities",
+          "heading": false
+        },
+        {
+          "term": "fretwell",
+          "heading": false
+        },
+        {
+          "term": "particle systems",
+          "heading": false
+        }
+      ],
+      "extract": "As we saw in Section 2.3, natural questions for the particle system can lead to probabilistic proofs of well-known combinatorial identities. The authors are exploring further directions. In the paper of Bal´ azs, Fretwell and Jay [8], it is shown that states of blocking particle systems with 0-1-. . . -k(fork≥2) particles per site correspond to generalised Frobenius partitions (these are a generalisation of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 40,
+      "pageEnd": 41,
+      "labelStart": "40",
+      "labelEnd": "41",
+      "words": 559,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "asymmetric exclusion",
+          "heading": false
+        },
+        {
+          "term": "bal azs",
+          "heading": false
+        },
+        {
+          "term": "exclusion process",
+          "heading": false
+        },
+        {
+          "term": "simple exclusion",
+          "heading": false
+        },
+        {
+          "term": "interacting particle",
+          "heading": false
+        },
+        {
+          "term": "jacobi triple",
+          "heading": false
+        },
+        {
+          "term": "probab",
+          "heading": false
+        },
+        {
+          "term": "sepp",
+          "heading": false
+        }
+      ],
+      "extract": "[1] G. Amir, C. Bahadoran, O. Busani, and E. Saada. Invariant measures for multilane exclusion process.Ann. Inst. H. Poincar´ e Probab. Statist., 61(3):2184–2234, 2025. [2] G.E. Andrews. A simple proof of Jacobi’s triple product identity.Proc. Amer. Math. Soc., 16:333–334, 1965. [3] G.E. Andrews.q-Series: Their Development and Application in Analysis, Number Theory, Combinatorics, Physics, and Computer Algebra.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-appendix-a-simple-q-pochhammer-manipulations",
+      "number": null,
+      "title": "Appendix A. Simple q-Pochhammer manipulations",
+      "level": 1,
+      "pageStart": 41,
+      "pageEnd": 43,
+      "labelStart": "41",
+      "labelEnd": "43",
+      "words": 894,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "away fromω",
+          "heading": false
+        },
+        {
+          "term": "jumps away",
+          "heading": false
+        },
+        {
+          "term": "jessica jay",
+          "heading": false
+        },
+        {
+          "term": "left jumps",
+          "heading": false
+        },
+        {
+          "term": "arton bal",
+          "heading": false
+        },
+        {
+          "term": "bal azs",
+          "heading": false
+        },
+        {
+          "term": "ˆmj",
+          "heading": false
+        },
+        {
+          "term": "daniel adams",
+          "heading": false
+        }
+      ],
+      "extract": "Lemma A.1.For anym∈Zandc∈R, q m(m+1) 2 −mc(−q1+m−c;q)∞(−qc−m;q)∞ (−q1−c;q)∞(−qc;q)∞ = 1. Proof.Clearly this holds form= 0, so let’s consider the cases whenm>0 andm<0 separately. Firstly whenm>0 we have that, q m(m+1) 2 −mc(−q1+m−c;q)∞(−qc−m;q)∞ (−q1−c;q)∞(−qc;q)∞ =q m(m+1) 2 −mc· −1Q i=−m (1 +qi+c) mQ i=1 (1 +qi−c) =q m(m+1) 2 −mc· mQ i=1 qc−i(1 +qi−c) mQ i=1 (1 +qi−c) = 1. Similarly whenm<0. We supposem=−lfor",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "blocking asep",
+      "heading": false
+    },
+    {
+      "term": "blocking particle",
+      "heading": false
+    },
+    {
+      "term": "bal azs",
+      "heading": false
+    },
+    {
+      "term": "asep onz",
+      "heading": false
+    },
+    {
+      "term": "asep state",
+      "heading": false
+    },
+    {
+      "term": "infinite asep",
+      "heading": false
+    },
+    {
+      "term": "asep withdsecond",
+      "heading": false
+    },
+    {
+      "term": "species asep",
+      "heading": false
+    },
+    {
+      "term": "arton bal",
+      "heading": false
+    },
+    {
+      "term": "asep dynamics",
+      "heading": false
+    },
+    {
+      "term": "priority asep",
+      "heading": false
+    },
+    {
+      "term": "asep depends",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "31",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 32,
+      "label": "32",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 33,
+      "label": "33",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 34,
+      "label": "34",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 35,
+      "label": "35",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 36,
+      "label": "36",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 37,
+      "label": "37",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 38,
+      "label": "38",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 39,
+      "label": "39",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 40,
+      "label": "40",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 41,
+      "label": "41",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 42,
+      "label": "42",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 43,
+      "label": "43",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "An example of the pair (ξ(t), x(t)) when d = 5. The red arrows correspond to a possible second class particle label jump",
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "An example of constructing η(t) from the pair (ξ(t), x(t)) (when d = 5)",
+      "page": 20,
+      "pageLabel": "20",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "An example of the Durfee square for an integer partition, λ, of 30",
+      "page": 36,
+      "pageLabel": "36",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "An example of the Durfee rectangle for an integer partition, λ, of 30 when n = 2 and n = −3",
+      "page": 36,
+      "pageLabel": "36",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 19,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 19,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p40); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 19 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2305.16769v3"
+  }
+}

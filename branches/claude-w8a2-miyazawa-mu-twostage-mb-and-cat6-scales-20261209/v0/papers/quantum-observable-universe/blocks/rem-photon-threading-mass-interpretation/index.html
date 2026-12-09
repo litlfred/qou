@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:photon-threading-mass-interpretation</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-photon-threading-mass-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-threading-mass-interpretation",
+  "kind": "remark",
+  "title": "The three computations agree, the physical threading picture, and gauge invariance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-threading-mass",
+    "papers/quantum-observable-universe/blocks/ex-mass-identity-su2",
+    "papers/quantum-observable-universe/blocks/prop-mass-energy",
+    "papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy",
+    "papers/quantum-observable-universe/blocks/ex-photon-wavefront"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-photon-threading-mass",
+  "cites": [
+    "references/yekutieli2015",
+    "references/reshetikhin1991"
+  ],
+  "text": "photon-threading-mass-interpretation.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-photon-threading-mass-interpretation/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:photon-threading-mass-interpretation</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-photon-threading-mass-interpretation</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:photon-threading-mass-interpretation">en/quantum-observable-universe/#rem:photon-threading-mass-interpretation</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The three computations agree, the physical threading picture, and gauge invariance.</strong> <strong>Three computations of the same quantity.</strong></p>
+<p>One computes the mass <code class="language-math math-inline">\mathfrak{m}_{\mathfrak{H}}</code> using three independent methods. All three yield identical results:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Domain</th>
+<th>Computes <code class="language-math math-inline">\mathfrak{m}_{\mathfrak{H}}</code> as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yekutieli MI</td>
+<td>Analytic</td>
+<td><code class="language-math math-inline">\lVert\mathrm{MI}\int_\Sigma(\nabla_A q, L \wedge F^+)\rVert</code></td>
+</tr>
+<tr>
+<td>Ribbon trace</td>
+<td>Algebraic</td>
+<td><code class="language-math math-inline">\lVert\mathrm{tr}_{\mathrm{ribbon}}(\rho(\beta_{\mathfrak{H}}))\rVert \cdot (q-1)^2</code></td>
+</tr>
+<tr>
+<td>Gröbner--Shirshov reduction</td>
+<td>Computational</td>
+<td><code class="language-math math-inline">(q-1)^2 \sum \lvert c_w\rvert \cdot \lvert q - q^{-1}\rvert</code></td>
+</tr>
+</tbody>
+</table>
+<p>The first represents the definition (<a href="../../../../../en/quantum-observable-universe/#ex:mass-identity-su2">mass over <code class="language-math math-inline">\mathbb{C}</code></a>). The second derives from the ribbon category structure (<a href="../../../../../en/quantum-observable-universe/#prop:mass-energy">mass--energy equivalence</a>). The third forms the content of this proposition.</p>
+<p><strong>Physical picture.</strong></p>
+<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-photon">photon</a> <code class="language-math math-inline">\gamma</code> (<code class="language-math math-inline">\mathbf{1}_{B_4}</code> 4-strand identity) is knot-trivial under Markov closure. It approaches the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hadron">hadron</a> <code class="language-math math-inline">\mathfrak{H}</code>. To "measure" the hadron—to determine its mass—the photon must braid completely through <code class="language-math math-inline">\mathfrak{H}</code>, moving from one side of the braid word to the other.</p>
+<ol>
+<li><strong>Start.</strong> The photon strand sits above the hadron braid: <code class="language-math math-inline">\gamma \otimes \beta_{\mathfrak{H}} \in B_{n+1}</code>.</li>
+<li><strong>Thread.</strong> One applies braid relations to move <code class="language-math math-inline">\gamma</code> downward through <code class="language-math math-inline">\beta_{\mathfrak{H}}</code>. The Yang--Baxter moves (<code class="language-math math-inline">\sigma_i\sigma_{i+1}\sigma_i = \sigma_{i+1}\sigma_i\sigma_{i+1}</code>) and far-commutativity (<code class="language-math math-inline">\sigma_i\sigma_j = \sigma_j\sigma_i</code>) are <strong>free</strong>. They rearrange crossings without altering the Skein weight (<a href="../../../../../en/quantum-observable-universe/#thm:groebner-shirshov-energy">Gröbner--Shirshov energy</a>). Only the <strong>Hecke steps</strong> (<code class="language-math math-inline">\sigma_i^2 \to (q - q^{-1})\sigma_i + 1</code>) cost energy. Each Hecke step resolves a double crossing into a weighted single crossing plus a resolved identity.</li>
+<li><strong>End.</strong> The photon strand sits below <code class="language-math math-inline">\beta_{\mathfrak{H}}</code>. The total Hecke cost equals the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-crossing-energy">crossing energy</a> <code class="language-math math-inline">E_{\mathfrak{H}} = \sum |c_w| \cdot |q - q^{-1}|</code> in Skein units. Mass--energy equivalence yields the mass: <code class="language-math math-inline">\mathfrak{m}_{\mathfrak{H}} = E_{\mathfrak{H}} \cdot (q-1)^2</code>.</li>
+</ol>
+<p><strong>Measurement mechanism.</strong></p>
+<p>The photon has no crossings of its own; it is topologically trivial (<code class="language-math math-inline">K = \varnothing</code>). It couples to the gauge field (<code class="language-math math-inline">F_A^+</code>) because it propagates as exceptional-divisor flux (<a href="../../../../../en/quantum-observable-universe/#ex:photon-wavefront">photon wavefront</a>). Threading it through <code class="language-math math-inline">\mathfrak{H}</code> forces it to traverse every crossing of <code class="language-math math-inline">\beta_{\mathfrak{H}}</code>. Each traversed crossing forces a Hecke reduction.</p>
+<p>The <strong>surface</strong> <code class="language-math math-inline">\Sigma</code> in the Yekutieli integral <code class="language-math math-inline">\mathrm{MI}\int_\Sigma</code> spans the disc swept by the photon through the hadron. The vortex boundary <code class="language-math math-inline">\partial\Sigma = \varrho</code> bounds it. The interior of <code class="language-math math-inline">\Sigma</code> tracks the trajectory of <code class="language-math math-inline">\gamma</code> through <code class="language-math math-inline">\beta_{\mathfrak{H}}</code>. The multiplicative integral accumulates the connection along this trajectory, providing the analytic counterpart to the algebraic Gröbner--Shirshov reduction.</p>
+<p><strong>Path independence.</strong></p>
+<p>The Gröbner--Shirshov basis is confluent via the Bergman diamond lemma. The total Hecke cost remains invariant under different reduction orderings. This algebraic path independence expresses the <strong>gauge invariance</strong> of the mass. The Yekutieli integral is independent of the choice of surface <code class="language-math math-inline">\Sigma</code> (for fixed <code class="language-math math-inline">\partial\Sigma = \varrho</code>). The Gröbner--Shirshov reduction is independent of the reduction path.</p>
+<p><strong>Connection to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-information-speed-of-light">speed of light</a>.</strong></p>
+<p>The conversion factor <code class="language-math math-inline">(q-1)^2</code> between crossing energy and mass is <code class="language-math math-inline">1/c_q^2</code>:</p>
+<pre><code class="language-math math-display">  \mathfrak{m}_{\mathfrak{H}} =  \frac{E_{\mathfrak{H}}}{c_q^2}
+  =  (q-1)^2 \cdot E_{\mathfrak{H}}.</code></pre>
+<p>Each Hecke step costs <code class="language-math math-inline">|q - q^{-1}|</code> in Skein units (spatial information). The factor <code class="language-math math-inline">(q-1)^2 = (q\hbar_q)^2</code> converts this to mass units (temporal information). It equals the square of the ratio of temporal to spatial coupling in the <code class="language-math math-inline">q</code>-connection. The photon traverses the hadron at speed <code class="language-math math-inline">c_q = 1/(q-1)</code>. The total traversal cost divided by <code class="language-math math-inline">c_q^2</code> is the mass.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/photon-threading-mass-interpretation.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/photon-threading-mass-interpretation.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:photon-threading-mass-interpretation</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The three computations agree, the physical threading picture, and gauge invariance</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-photon-threading-mass</li><li>papers/quantum-observable-universe/blocks/ex-mass-identity-su2</li><li>papers/quantum-observable-universe/blocks/prop-mass-energy</li><li>papers/quantum-observable-universe/blocks/thm-groebner-shirshov-energy</li><li>papers/quantum-observable-universe/blocks/ex-photon-wavefront</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-photon-threading-mass</dd>
+<dt>cites</dt><dd><ul><li>references/yekutieli2015</li><li>references/reshetikhin1991</li></ul></dd>
+<dt>text</dt><dd>photon-threading-mass-interpretation.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

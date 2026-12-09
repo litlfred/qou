@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ophe",
+  "dcterms:title": "Remark interpreting [kucharski-reineke-stosic-sulkowski2017] at prop:stokes-dt-bps-bridge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:34:16Z",
+  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aqfj/",
+    "dcterms:identifier": "qou-aqfj",
+    "dcterms:title": "Remark-interpreting queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ophe--remark-interpreting-kucharski-reineke-stosic-sulko.md"
+  },
+  "dcterms:description": "Record that the 4₁ open-BPS count of 5 and the #nodes = det(K) rule are corpus extrapolations from a single worked trefoil, not results of this source — so the '5 ∉ {3,4}' exclusion licensing A_ω = 3 rests on an unsourced step. Name what would need checking: a direct 4₁ reduced-HOMFLY-homology generator count.\n\n**From the source**\n- p. 4 (statement of the correspondence, around eq. (12)) — The size of the quiver matrix C — hence the number of quiver vertices — equals the number of generators of the uncolored reduced HOMFLY-PT homology; diagonal entries C_{i,i} = t_i are homological degrees, l_i = q_i − t_i, and a_i are a-degrees.\n  Use here: Supports the node-count ↔ generator-count rule the bridge block asserts.\n- p. 5, 'Example – trefoil knot' — The correspondence is worked explicitly for the trefoil only (the quiver of fig. 1); no figure-eight node count is computed anywhere.\n  Use here: Establishes that det(4₁)=5 is the corpus's extrapolation, not this document's result.\n\nSource: `library/arxiv-1707.02991v1/1707.02991v1.pdf` (`kucharski-reineke-stosic-sulkowski2017`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-21T13:00:00Z expo-remarks drain\n\nVerified on main 2ae54ab40: already addressed on main (cite present at the site). Close as completed. Superseded-premise check: none found."
+}

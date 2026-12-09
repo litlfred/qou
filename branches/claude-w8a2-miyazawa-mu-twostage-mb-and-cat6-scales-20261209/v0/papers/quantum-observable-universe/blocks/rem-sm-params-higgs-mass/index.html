@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:sm-params-higgs-mass</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-sm-params-higgs-mass",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-params-higgs-mass",
+  "kind": "remark",
+  "title": "Proton-pinned spin-one Plancherel Higgs mass ratio and two-loop Coleman--Weinberg criticality ledger",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic",
+    "papers/quantum-observable-universe/blocks/prose-sm-params-higgs",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic",
+  "cites": [
+    "references/coleman-weinberg1973",
+    "references/chamseddine-connes-marcolli2007",
+    "references/degrassi2012"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "parameters",
+    "higgs",
+    "plancherel",
+    "renormalization-group"
+  ],
+  "text": "sm-params-higgs-mass.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-sm-params-higgs-mass/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:sm-params-higgs-mass</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-sm-params-higgs-mass</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:sm-params-higgs-mass">en/quantum-observable-universe/#rem:sm-params-higgs-mass</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Proton-pinned spin-one Plancherel Higgs mass ratio and two-loop Coleman--Weinberg criticality ledger.</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#thm:higgs-plancherel-and-spectral-quartic">the spin-one Plancherel Higgs ratio and spectral quartic theorem</a> at the proton-calibrated substrate deformation parameter <code class="language-math math-inline">q_0 = 1.1099785828\ldots</code> (<code class="language-math math-inline">h_A(q_0) = q_0 - q_0^{-1} = 0.2090602988\ldots</code>, <code class="language-math math-inline">[3]_{q_0} = 3 + h_A(q_0)^2 = 3.0437062085\ldots</code>) and the derived electroweak vacuum scale <code class="language-math math-inline">v_{\mathrm{weak}}(q_0) = 246.21964356\;\mathrm{GeV}</code> sharpens the conditional status recorded in <a href="../../../../../en/quantum-observable-universe/#prose:sm-params-higgs">the Higgs sector ledger</a> without introducing fitted prefactors or selected exponents:</p>
+<ol>
+<li>
+<p><strong>Arm A — Spin-one Plancherel scalar-to-vacuum ratio and radiative pole dressing.</strong> At <code class="language-math math-inline">q = 1</code>, the classical Bogomol'nyi self-dual limit fixes the tree-level scalar-to-vacuum ratio to <code class="language-math math-inline">1/2</code> (<code class="language-math math-inline">\lambda_{q=1} = 1/8 = 0.125</code>). Under spin-one quantum-dimension dressing, the conditional identification <code class="language-math math-inline">6 m_H^{(0)} = [3]_{q_0} v_{\mathrm{weak}}</code> shifts the ratio to <code class="language-math math-inline">[3]_{q_0}/6 = 1/2 + h_A(q_0)^2/6 = 0.5072843681\ldots</code> and the quartic self-coupling to <code class="language-math math-inline">\lambda_{\mathrm{Pl}}(q_0) = [3]_{q_0}^2/72 = 1/8 + h_A(q_0)^2/12 + h_A(q_0)^4/72 = 0.1286687152\ldots</code>, yielding the closed-form model value</p>
+<pre><code class="language-math math-display">m_H^{\mathrm{Pl}}(q_0) = \frac{[3]_{q_0}}{6}\,v_{\mathrm{weak}}(q_0) = 124.90338\;\mathrm{GeV}.</code></pre>
+<p>At the empirical comparison boundary against the Particle Data Group measurement <code class="language-math math-inline">m_H^{\mathrm{exp}} = 125.20 \pm 0.11\;\mathrm{GeV}</code> (<code class="language-math math-inline">\lambda_{\mathrm{exp}} = 0.129280</code>), the bare spin-one Plancherel formula lies within <code class="language-math math-inline">-0.237\%</code> (<code class="language-math math-inline">-2.70\sigma</code>) with zero free parameters. Applying the one-loop <code class="language-math math-inline">\overline{\mathrm{MS}}</code>-to-pole radiative threshold shift <code class="language-math math-inline">\lambda^{(1)}(\mu_0)</code> of Degrassi, Di Vita, Elias-Miró, Espinosa, Giudice, Isidori, and Strumia <span class="cite" data-keys="degrassi2012">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/degrassi2012/">Degrassi et al. 2012</a>]</span> at <code class="language-math math-inline">\mu_0 = M_t</code> (<code class="language-math math-inline">\lambda^{(1)}(M_t) = -0.00143</code>, <code class="language-math math-inline">\delta m_H^{(1\text{-loop})} = +0.688\;\mathrm{GeV}</code>) maps <code class="language-math math-inline">\lambda_{\mathrm{Pl}}(q_0)</code> to <code class="language-math math-inline">m_H^{\mathrm{pole,(1\text{-loop})}} = 125.591\;\mathrm{GeV}</code> (<code class="language-math math-inline">+0.313\%</code>), so the tree and one-loop pole evaluations strictly bracket experiment with midpoint <code class="language-math math-inline">125.247\;\mathrm{GeV}</code> (<code class="language-math math-inline">+0.038\%</code>, <code class="language-math math-inline">+0.43\sigma</code>). At the running top-quark matching point <code class="language-math math-inline">\mu_0 = \overline{m}_t(M_t) = 162.95\;\mathrm{GeV}</code>, the one-loop threshold shift nearly vanishes and the two-loop threshold dressing gives <code class="language-math math-inline">125.392\;\mathrm{GeV}</code> (<code class="language-math math-inline">+0.153\%</code>), while the single-sheet three-strand Hecke Plancherel mean <code class="language-math math-inline">([3]_{q_0} + 3)/12 = 1/2 + h_A(q_0)^2/12</code> (<code class="language-math math-inline">\lambda_{H_3}(q_0) = 0.126828</code>) lifts under two-loop matching at <code class="language-math math-inline">\mu_0 = M_t</code> to <code class="language-math math-inline">125.126\;\mathrm{GeV}</code> (<code class="language-math math-inline">-0.059\%</code>, <code class="language-math math-inline">-0.68\sigma</code>).</p>
+</li>
+<li>
+<p><strong>Arm B — Two-loop Coleman--Weinberg downward renormalization-group flow from near-critical boundary curvature.</strong> In the spectral-action framework of Chamseddine, Connes, and Marcolli <span class="cite" data-keys="chamseddine-connes-marcolli2007">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chamseddine-connes-marcolli2007/">Chamseddine et al. 2007</a>]</span> over <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">the even-strand generation module</a>, setting the classical Higgs quartic potential to zero at the chiral bar-symmetry breaking scale <code class="language-math math-inline">M_R(q_0)</code> leaves the pure quantum-group skein curvature minimum <code class="language-math math-inline">\lambda(M_R(q_0)) = ([3]_{q_0} - 3)/24 = h_A(q_0)^2/24 = 0.0018210920\ldots</code> in the radiative mechanism of Coleman and Weinberg <span class="cite" data-keys="coleman-weinberg1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/coleman-weinberg1973/">Coleman and Weinberg 1973</a>]</span>. Integrating the full two-loop Standard Model renormalization-group equations <span class="cite" data-keys="degrassi2012">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/degrassi2012/">Degrassi et al. 2012</a>]</span> downward from <code class="language-math math-inline">\lambda(M_R(q_0)) = h_A(q_0)^2/24</code> across all pre-existing derived intermediate thresholds without exponent selection places the six-hop Sweedler seesaw threshold <code class="language-math math-inline">M_R^{(k=12)}(q_0) = M_Z(q_0)(q_0^2 - 1)^{-12} = 3.735 \times 10^9\;\mathrm{GeV}</code> at <code class="language-math math-inline">\lambda_{\overline{\mathrm{MS}}}(M_t) = 0.12610</code> and <code class="language-math math-inline">m_H^{\mathrm{pole}} = 124.769\;\mathrm{GeV}</code> (<code class="language-math math-inline">-0.344\%</code>), and the seven-hop Left--Right chiral threshold <code class="language-math math-inline">M_R^{(k=14)}(q_0) = M_Z(q_0)(q_0^2 - 1)^{-14} = 6.936 \times 10^{10}\;\mathrm{GeV}</code> at <code class="language-math math-inline">\lambda_{\overline{\mathrm{MS}}}(M_t) = 0.12962</code> and <code class="language-math math-inline">m_H^{\mathrm{pole}} = 126.485\;\mathrm{GeV}</code> (<code class="language-math math-inline">+1.026\%</code>), rising gently across <code class="language-math math-inline">k = 15\ldots 20</code> (<code class="language-math math-inline">3.0 \times 10^{11}</code> to <code class="language-math math-inline">4.4 \times 10^{14}\;\mathrm{GeV}</code>) to <code class="language-math math-inline">127.13</code>--<code class="language-math math-inline">129.00\;\mathrm{GeV}</code>. Because both the tree-level spin-one Plancherel identification <code class="language-math math-inline">6 m_H^{(0)} = [3]_q v_{\mathrm{weak}}</code> and the ultraviolet boundary condition <code class="language-math math-inline">24 \lambda(M_R) = h_A^2</code> remain isolated as explicit conditional premises rather than theorems of the monoidal category alone, <code class="language-math math-inline">(m_H, \lambda)</code> are recorded as <em>conditional</em> zero-fit predictions.</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-params-higgs-mass.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-params-higgs-mass.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:sm-params-higgs-mass</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Proton-pinned spin-one Plancherel Higgs mass ratio and two-loop Coleman--Weinberg criticality ledger</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic</li><li>papers/quantum-observable-universe/blocks/prose-sm-params-higgs</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic</dd>
+<dt>cites</dt><dd><ul><li>references/coleman-weinberg1973</li><li>references/chamseddine-connes-marcolli2007</li><li>references/degrassi2012</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>parameters</li><li>higgs</li><li>plancherel</li><li>renormalization-group</li></ul></dd>
+<dt>text</dt><dd>sm-params-higgs-mass.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

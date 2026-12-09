@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mogm",
+  "dcterms:title": "CONVERGENCE: main's imV41 leading form IS my Route-1 S_K shape. FigureEightComplexVolume.lean now proves Im V41(u) = cuspModulus*(Re^2 u - Im^2 u) with the SAME cuspModulus = sqrt3/4, and imV41_le_cuspModulus_reSq (spin only subtracts) sorry-free. My S_K = A_omega*cuspModulus*(ln^2 q0 - theta^2) is that form with Re u = ln q0, Im u = theta, plus the A_omega=3 Stokes factor. So the shape I was testing empirically is a PROVED leading form. Re-scope the Route-1 witness: promote the shape from hypothesis to proved, and keep only the theta_3 normalisation + the A-dependence as open.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-07T15:04:34Z",
+  "dcterms:modified": "2026-10-10T08:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mogm--convergence-mains-imv41-leading-form-is-my-route-1.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: SUPERSEDED.** Do not \"promote the shape to proved\". The Lean proves an identity of a defined quadratic model, and the identification Re u = ln q0 is undischarged (qou-8vt2). Superseded by qou-8vt2.\n\nEvidence: `FigureEightComplexVolume.lean` is sorry-free, but `V₄₁` is *defined* as `Vol + a₂u²` (line 98). `imV₄₁` is algebra on that definition, not a theorem about the deformed volume, and the O(u⁴) tail is a cited residual (docstring lines 60–64). The S_K shape also needs `hRe: Re u = ln q0`, which qou-8vt2 shows is undischarged with a phantom citation.\n\nStatus: `todo` → `scrapped`.\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims."
+}

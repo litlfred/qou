@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nine-strand-conditional-discharge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nine-strand-conditional-discharge",
+  "kind": "proof",
+  "title": "Proof of neutral pair modular cancellation, torus-cut boundary partial trace, Gaussian regulator commensurability, and fifteen-strand mirror-doublet reduction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nine-strand-conditional-discharge"
+  ],
+  "tags": [
+    "beta-decay",
+    "nine-strand",
+    "pair-production",
+    "kms-state",
+    "stinespring-channel",
+    "kirchhoff"
+  ],
+  "text": "nine-strand-conditional-discharge-proof.md",
+  "provenance": "authored"
+}

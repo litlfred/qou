@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:shell-filling-rule",
+  "kind": "proposition",
+  "title": "Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity"
+  ],
+  "tags": [
+    "aufbau",
+    "shell-filling",
+    "LP-dual",
+    "electron-configuration"
+  ],
+  "leanRef": "qou:QOU.Molecular.shell_filling_rule_fill_to_level",
+  "text": "shell-filling-rule.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:alpha-cluster-dumbbell-and-halo-geometry",
+  "kind": "proposition",
+  "title": "Pre-fibre $\\Lambda_{\\mathrm{FCC}}$ few-body $\\alpha$-cluster simplicial census, touching-tetrahedra $2\\alpha$ dumb-bell barrier cube law, Wildermuth--Lane--Thomas resonance threshold factorization, and ${}^6\\mathrm{Li} / {}^{12}\\mathrm{C} / {}^{16}\\mathrm{O}$ hinge scaling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization",
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola",
+    "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-alpha-cluster-dumbbell-and-halo-geometry"
+  ],
+  "cites": [
+    "references/ikeda-takigawa-horiuchi1968",
+    "references/saito1969",
+    "references/teichmann-wigner1952",
+    "references/lane-thomas1958",
+    "references/gamow1928"
+  ],
+  "tags": [
+    "alpha-clustering",
+    "ikeda-diagram",
+    "halo-nuclei",
+    "beryllium-8",
+    "lithium-6",
+    "carbon-12",
+    "r-matrix",
+    "fcc-lattice"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry.alpha_cluster_dumbbell_and_halo_geometry_package",
+  "text": "alpha-cluster-dumbbell-and-halo-geometry.md",
+  "leanSource": "alpha-cluster-dumbbell-and-halo-geometry.lean",
+  "provenance": "authored"
+}

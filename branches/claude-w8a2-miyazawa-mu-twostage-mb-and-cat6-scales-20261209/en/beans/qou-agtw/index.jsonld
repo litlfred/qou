@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-agtw",
+  "dcterms:title": "Antigravity: re-run the three two-row Markov tower witnesses (about 7 h) so they carry q0Anchor",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-21T07:45:00Z",
+  "dcterms:modified": "2026-11-24T13:03:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-c20n/",
+    "dcterms:identifier": "qou-c20n",
+    "dcterms:title": "Session: coordinator 2026-11-20 — consolidate stalled work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-agtw--antigravity-rerun-the-three-markov-tower-witnesses.md"
+  },
+  "dcterms:description": "Owner ruling 2026-11-21: work that fails here on time or resource limits goes\nto a bean for Antigravity. Found while draining the q0-anchor refill ratchet\n(PR #8751).\n\nThese three witnesses have no top-level `q0Anchor`, so they stay on the\nratchet. All three are proton-pinned (`Q0_STR` = the 50-digit proton pin):\n\n| witness | producer | last recorded cost |\n|---|---|---|\n| `computations/probes/markov-trace-two-row-tower-rust.witness.json` | `tools/hecke-engine/src/bin/tower_trace.rs` (`hecke-tower-trace`) | Z=9: 799 s, Z=10: 3511 s, Z=10 (A=21): 9438 s at main dps; check dps about the same again |\n| `computations/probes/markov-trace-two-row-tower-colwise.witness.json` | `tools/hecke-engine/src/bin/two_row_tower_trace.rs` | per-isotope JSONs, assembled outside the repo |\n| `computations/probes/markov-trace-two-row-tower.witness.json` | `computations/probes/markov_trace_two_row_tower_probe.py` chains, collected by `markov_trace_two_row_tower_collect.py` | chain JSONs are not committed |\n\nAlready done in #8751: both Rust binaries now write `q0Anchor` / `q0Value`\n(they wrote only snake_case `q0_anchor`); the Python probe and collector\nalready carry it. `cargo check --features mpfr` passes.\n\n## To do\n1. `cargo build --release --features mpfr --bin hecke-tower-trace` and\n   re-run with the arguments recorded in the witness (`--compare` against the\n   Python reference). Same for `two_row_tower_trace`, then reassemble colwise.\n2. Re-run the Python chains and collect into\n   `markov-trace-two-row-tower.witness.json`.\n3. Confirm every `tr_markov_d` is unchanged against the committed values\n   (they are pin-identical; only the stamp should move), then commit.\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): markov-trace-two-row-tower{-rust,-colwise,}.witness.json all carry q0Anchor='proton' (#9104, 15b3481ab06 & 7d9d4799d08) and q0_anchor_ratchet.py --strict exits 0 (NEW: 0)."
+}

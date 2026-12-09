@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "hnd7",
+  "dcterms:title": "Handoff: agent-3702 QA drain — takeover status (f-bor + residual fails)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T22:24:33Z",
+  "dcterms:modified": "2026-07-12T22:58:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/hnd7--handoff-agent-3702-qa-drain-takeover-status.md"
+  },
+  "dcterms:description": "Takeover of the stalled agent-3702 QA-drain session. Branch:\n`claude/agent-3702-stalled-assessment-wwrei2`. Both fall-through items\nresolved this session.\n\n## Done (this takeover)\n\n1. **`f-bor-borromean-observable`** (braids-and-knots) — the block that\n   fell through the sub-agent assignment. Processed:\n   - Confirmed the Lean compiles sorry-free (`lean`-direct exit 0).\n   - Applied the owner's §7c ruling (categorical ring R, not ℝ, unless a\n     post-archimedean evaluation): `qFact_three` → `{R} [Field R]`;\n     `trM_borromean_abs` / `F_Bor` → generic ordered field\n     `{R} [Field R] [LinearOrder R] [IsStrictOrderedRing R]` (the `|·|`\n     is a symbolic closed form, not a q₀ evaluation — that stays\n     downstream). Verified exit 0.\n   - The lone `wall-base-ring-minimal: warn` is a **standing advisory\n     false-positive**: the field/order is genuinely essential\n     (`trM_borromean_abs` divides by the non-monomial `h²+4` and takes\n     `|·|`, so it cannot live in `ℤ[q,q⁻¹]`). No base-ring choice clears\n     it; the sweep already scores it `needs-agent: 0`, `0 findings`.\n   - Commit `243531d8`.\n\n2. **Residual-fail sweep** (brings-surface 148 blocks + UGB 33 blocks) —\n   re-ran qa-sweep live rather than trusting the truncated session's\n   self-report. Result:\n   - brings-surface: **0** critical/major/minor findings.\n   - UGB: exactly **1** minor — `cite-named-theorem` on\n     `ugb-example-pbw.md` (PBW named without a citation). Fixed by citing\n     Bergman's diamond lemma (`bergman1978`, already in the bib — the\n     canonical Gröbner–Shirshov→PBW route). run-validate exit 0.\n     Commit `ba6f06f5`.\n   - The ~4500 `needs-agent` items across the two scopes are the standing\n     agent-review backlog (da-*, expo, milnor), not fails — out of scope\n     for this drain.\n\n## Notes\n\n- The two full sweeps refreshed ~181 sidecars with pure `reviewed_at` /\n  `reviewed_sha` drift (identical verdicts + script versions); discarded\n  as churn — only the real fix (ugb-example-pbw) was kept.\n- Prior related drain bean `z4no` (clarity-defterm-bold, 2026-06-26)\n  remains completed and unrelated."
+}

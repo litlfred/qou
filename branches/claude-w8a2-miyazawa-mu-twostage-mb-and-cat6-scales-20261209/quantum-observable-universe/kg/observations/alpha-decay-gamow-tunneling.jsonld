@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-alpha-decay-gamow-tunneling",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:alpha-decay-gamow-tunneling",
+  "kind": "remark",
+  "title": "Zero-parameter Gamow--Gurney--Condon $\\alpha$-decay tunneling and the $N=126$ shell-closure hindrance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "cites": [
+    "references/gamow1928",
+    "references/mayer1949",
+    "references/ame2020"
+  ],
+  "tags": [
+    "alpha-decay",
+    "gamow-tunneling",
+    "geiger-nuttall",
+    "magic-shells",
+    "n-126",
+    "zero-parameter"
+  ],
+  "leanRef": "qou:QOU.Observations.alpha_decay_gamow_tunneling",
+  "text": "alpha-decay-gamow-tunneling.md",
+  "leanSource": "alpha-decay-gamow-tunneling.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ac2t",
+  "dcterms:title": "TF-CG half-twist skein framing proof (s = q^(2-k/2)/[2]_q, 3.79% mean / 2.26% weighted binding) + K2 sphere-density (r_0 = λ̄_π, a_kin = 8.0224 MeV) Pauli-ladder scale unification across 2,542 nuclides and 1,009 Q_{β⁻} transitions (qou-8d6i)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-08T23:08:55Z",
+  "dcterms:modified": "2026-12-09T05:50:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ac2t--tf-cg-half-twist-skein-framing-proof-and-k2-sphere-density.md"
+  },
+  "dcterms:description": "Owner-approved Next-Wave Accuracy package under `qou-10v9` (`qou-8d6i`): formalize the `TF-CG` half-twist skein framing proof ($s = q^{2 - k/2}/[2]_q$, `3.79%` mean / `2.26%` weighted binding) and `K2` sphere-density ($r_0 = \\bar{\\lambda}_\\pi$, $a_{\\mathrm{kin}} = 8.0224\\,\\mathrm{MeV}$) Pauli-ladder scale unification across all `2,542` nuclides and `1,009` $Q_{\\beta^-}$ transitions (`0` fitted parameters).\n\n- 2026-12-09T05:50Z (merge-steward): Completed Wave-2 Accuracy 2 (Stage-T2 QOU/Nuclear/HalfTwistDihedralFramingAndPionSphereLadder.lean + Stage-T5 HalfTwistDihedralFramingReal.lean: TF-CG half-twist dihedral framing s_k = q^(2-k/2)/[2]_q + K2 pion-sphere Pauli-ladder unification across 2,542 nuclides & 1,009 Q_{beta-}; ACCURACY.md scorecard updated; 12/12 strangler ratchets clean) and landed on origin/main via PR #13278 (cc299e2f8bf8c3bdb3cb79607863080e89018177 -> 0d70ca3aa651d3c648b0412b58e7b1037a534d4d)."
+}

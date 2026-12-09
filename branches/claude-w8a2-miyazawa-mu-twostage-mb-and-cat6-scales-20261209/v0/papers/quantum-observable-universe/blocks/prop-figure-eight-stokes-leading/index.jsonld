@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-figure-eight-stokes-leading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-stokes-leading",
+  "kind": "proposition",
+  "title": "The leading $4_1$ Stokes matrices are unimodular with Stokes constants $\\pm 3$, and $\\det W_{-1}(0) = 2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
+    "references/dimofte-gaiotto-gukov2014"
+  ],
+  "tags": [
+    "figure-eight",
+    "stokes-matrix",
+    "unimodular",
+    "q-series",
+    "resurgence"
+  ],
+  "leanRef": "qou:QCalculus.FigureEightStokesQSeries.figureEight_stokes_leading",
+  "text": "figure-eight-stokes-leading.md",
+  "provenance": "authored"
+}

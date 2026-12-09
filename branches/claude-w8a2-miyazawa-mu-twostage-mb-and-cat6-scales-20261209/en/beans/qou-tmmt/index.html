@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: adjudicate the 9 projection-shaped §3b-cond item-5 candidates (qou-tmmt)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tmmt",
+  "dcterms:title": "GAP: adjudicate the 9 projection-shaped §3b-cond item-5 candidates",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T14:12:30Z",
+  "dcterms:modified": "2026-11-29T10:26:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5p7n/",
+    "dcterms:identifier": "qou-5p7n",
+    "dcterms:title": "EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tmmt--gap-adjudicate-the-9-projection-shaped-3b-cond-ite.md"
+  },
+  "dcterms:description": "Found by `bun run scripts/conditional-on-class-hypothesis-audit.ts --projections`\n(added 2026-09-04, PR #6662). NOT yet adjudicated — this bean is the work.\n\n## What the filter does\n\nFlags a block whose proof body is a **bare projection** of a bound hypothesis:\n`:= h.field …` or `by exact h.field …`, where `h` is a binder of that very\ndeclaration. That is the shape of the one confirmed item-5 violation\n(`prop:explicit-central-idempotent`, found and fixed the same day).\n\nIt splits `PROJECTION` from `composition`: applying a class field to arguments\nthat DISCHARGE ITS HYPOTHESES is composition, which is what §3b-cond item 5\nasks for. A bare `h.field`, or one applied only to the theorem's own binders,\ndischarges nothing — the field already IS the conclusion at that instantiation.\n\n## Current output — 9 PROJECTION, 2 composition, of 78 bound blocks\n\n    PROJECTION  cor:knot-factor-borromean-composite         decouple.decouples\n    PROJECTION  cor:lr-tensor-character-bridge              h.bridge ν β\n    PROJECTION  prop:archimedean-functor-uniqueness         hD.uniqueness τ_arch h_cont h_anti h_pent\n    PROJECTION  prop:atom-knot-mass-derivation              h.atom_knot_mass_derivation cert T_w\n    PROJECTION  prop:gb-residue-spectral-sum                s.spectral_decomposition\n    PROJECTION  prop:hecke-branching-trace-decomposition    h.decomposition lam I beta1 beta2\n    PROJECTION  prop:markov-trace-recursive-reducer         ctx.claim_reducer_correct β\n    PROJECTION  prop:rho-k-h3a-refinement                   inst.identity data Δ partitions\n    PROJECTION  prop:sigma-shell-from-beta-chain-derivation inst.identity data\n    composition prop:b1-soft-sharpness-theorem              ctx.depth_bound_of_nonvanishing ctx.lewin_nonvanishing\n    composition prop:b1-torus-knot-rows-theorem             ctx.b1_from_tate_rationality ctx.h_bloch_suslin ctx.h_garoufalidis_le\n\n**All 11 are in `binds_other_carrier`** — blocks that mint their own context\nclass rather than taking the conjecture's published one. That is the predicted\nhigher-yield bucket: a locally-minted class is freer to carry its author's own\nconclusion. **Zero** candidates in `binds_cone_class` now that\n`prop:explicit-central-idempotent` is fixed.\n\nField names on three of them are self-describing: `claim_reducer_correct`,\n`inst.identity`, and `h.atom_knot_mass_derivation` (field name == theorem name).\n\n## Limits — read before quoting the 9\n\n- **Sufficient, NOT necessary.** A class can carry the conclusion in a\n  rearranged form reachable by `ring`/`simp` and this filter will not see it.\n  `prop:proton-mass-substrate-identity` is exactly that and does not appear.\n  So 9 is a **LOWER bound** on item-5 violations — the opposite direction from\n  every other count in that script, whose header records four narrowings that\n  each INFLATED what they claimed.\n- **Not verdicts.** `hD.uniqueness τ_arch h_cont h_anti h_pent` applies a field\n  to four arguments; whether those discharge hypotheses or are just the\n  theorem's own binders decides projection-vs-composition, and the filter\n  answers that syntactically. Read each declaration.\n\n## Two bugs found in the filter itself, both fixed, one worth remembering\n\n1. **`\\w` is ASCII-ONLY.** Binder names here are routinely `β`, `ν`, `Δ`,\n   `τ_arch`. The first cut's binder set missed every Greek one and mis-filed\n   THREE blocks as `composition` that are projections. Note the direction:\n   this bug caused **under**-flagging, so fixing it raised the count 6 → 9.\n2. The declaration-boundary scan did not stop at a module docstring `/-!`, so\n   `prop:atom-knot-mass-derivation`'s proof body swallowed the following\n   docstring and its argument list was garbage.\n\nBoth are the same family as everything else in that file's header: the pattern\ndecided what could be seen, and the first answer was about the pattern.\n\n## Next step\n\nOpen each of the 9 declarations and its bound class; decide whether a field\ncarries the block's conclusion. Fix as `prop:explicit-central-idempotent` was\nfixed — re-encode the class as genuine sub-hypotheses so the theorem composes\nthem. That is per-block mathematics, not a sweep.\n\n\n---\n\n## ADJUDICATED 2026-09-04: 2 of 9 read, both CONFIRMED item-5 violations\n\n### 1. `cor:knot-factor-borromean-composite` — CONFIRMED\n\n`folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.lean`\n\n    structure BrunnianDecoupling (k : ℕ) (component_factor : ℝ)\n        (composite_factor : ℝ) : Prop where\n      decouples : composite_factor = component_factor ^ k\n\n    theorem knot_factor_borromean (k : ℕ) (h : ℝ) (composite : ℝ)\n        (decouple : BrunnianDecoupling k (1 - h ^ 2) composite) :\n        composite = (1 - h ^ 2) ^ k :=\n      decouple.decouples\n\nThe structure has **exactly one field, and it is the theorem's conclusion**.\nTextbook item 5.\n\nNote the file's own comment defending it: *\"it genuinely consumes the\n`BrunnianDecoupling` hypothesis.\"* True, and beside the point — consuming a\nhypothesis that IS the conclusion is precisely what item 5 forbids. The same\ncomment records removing a neighbouring vacuity (`∃ a, a = e`), so the author\nwas auditing for vacuity and this shape passed that filter. **Item 5 is not\nvisible to a vacuity check.**\n\n### 2. `prop:gb-residue-spectral-sum` — CONFIRMED\n\n    theorem gb_residue_spectral_sum (R) [CommRing R] [LinearOrder R]\n        [s : GBResidueSpectralSum R] :\n        s.mass = |s.descended| + ∑ ℓ : Fin s.levelBound, s.residue ℓ :=\n      s.spectral_decomposition\n\nField projected directly. And the class's **own docstring already says the\nquiet part**: the graded trace is *\"supplied freely by the instance … **That\nis not encoded here** — no field relates this to `tr_M`, to the filtration, or\nto `descended`\"*. So the class is documented as asserting nothing structural,\nand the theorem projects one of its fields.\n\n### Bonus finding — a same-FQN duplicate, latent not live\n\n`GBResidueSpectralSum` is declared **twice**, both in `namespace QOU.BraidKnot`:\n\n- `folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean` (block sibling)\n- `folio/quantum-observable-universe/lean/QOU/BraidKnot/GBResidueSpectralSum.lean` (library)\n\ni.e. two declarations of `QOU.BraidKnot.GBResidueSpectralSum`. This is the\nsibling/library divergence hazard from `qou-e7xv` / PR #6540 §\"A cost of this\nsweep\", and `lean.ref` resolves **sibling-first by file**, so the sibling wins.\n\n**Compared: the field NAMES and types agree for all seven data fields.** The\none multi-line field, `spectral_decomposition`, was truncated by the comparison\nand is **NOT** compared — do not read this as \"the two are identical\". Latent,\nnot currently diverged as far as checked.\n\n## Still to adjudicate: 7\n\n    cor:lr-tensor-character-bridge              h.bridge ν β\n    prop:archimedean-functor-uniqueness         hD.uniqueness τ_arch h_cont h_anti h_pent\n    prop:atom-knot-mass-derivation              h.atom_knot_mass_derivation cert T_w\n    prop:hecke-branching-trace-decomposition    h.decomposition lam I beta1 beta2\n    prop:markov-trace-recursive-reducer         ctx.claim_reducer_correct β\n    prop:rho-k-h3a-refinement                   inst.identity data Δ partitions\n    prop:sigma-shell-from-beta-chain-derivation inst.identity data\n\nHit rate so far is 2/2, but two is not a rate — read each.\n\n\n---\n\n## ALL 9 ADJUDICATED 2026-09-04 — 8 CONFIRMED item-5 violations, 1 legitimate\n\n| block | class.field | verdict |\n|---|---|---|\n| `cor:knot-factor-borromean-composite` | `BrunnianDecoupling.decouples` | **VIOLATION** |\n| `cor:lr-tensor-character-bridge` | `LRTensorCharacterBridge.bridge` | **VIOLATION** |\n| `prop:atom-knot-mass-derivation` | `AtomKnotMassDerivationConjecture.atom_knot_mass_derivation` | **VIOLATION** |\n| `prop:gb-residue-spectral-sum` | `GBResidueSpectralSum.spectral_decomposition` | **VIOLATION** |\n| `prop:hecke-branching-trace-decomposition` | `HeckeBranchingTraceDecomposition.decomposition` | **VIOLATION** |\n| `prop:markov-trace-recursive-reducer` | `MarkovTraceRecursiveReducerContext.claim_reducer_correct` | **VIOLATION** |\n| `prop:rho-k-h3a-refinement` | `RhoKH3ARefinement.identity` | **VIOLATION** |\n| `prop:sigma-shell-from-beta-chain-derivation` | `SigmaShellFromBetaChainDerivation.identity` | **VIOLATION** |\n| `prop:archimedean-functor-uniqueness` | `BlochSuslinUniqueness.uniqueness` | legitimate |\n\nIn every violation the field's type is the block's conclusion, universally\nquantified over the theorem's own parameters, and the proof instantiates it.\n**Two classes say so in their own docstrings** — `LRTensorCharacterBridge.bridge`\nis annotated *\"claim of `cor:lr-tensor-character-bridge`\"* and\n`HeckeBranchingTraceDecomposition.decomposition` *\"claim of\n`prop:hecke-branching-trace-decomposition`\"*. The authors named the field after\nthe claim it assumes.\n\n### The one that is legitimate, and why — this is the discriminator\n\n`BlochSuslinUniqueness` carries `d_pentagon`, `d_continuous`, `d_antisymmetric`\n(genuine properties of `D`) and\n\n    uniqueness : ∀ φ, Continuous φ → (∀ x ≠ 0,1, φ x⁻¹ = -φ x) →\n                 PentagonCoherent φ → ∃ c, ∀ x, φ x = c * D x\n\n— the Bloch–Suslin rigidity theorem, a substantial general claim. The block's\ntheorem applies it as `hD.uniqueness τ_arch h_cont h_anti h_pent`, **discharging\nthree non-trivial hypotheses** about `τ_arch` that are the theorem's own\nassumptions. That is composition.\n\n**So the discriminator is not \"is the field universally quantified\" — every\nviolation above is too.** It is: *does the theorem DISCHARGE hypotheses of the\nfield, or merely INSTANTIATE its parameters?*\n\n### Limitation of the shape filter, measured\n\n`--projections` classified `prop:archimedean-functor-uniqueness` as\n`PROJECTION`, because its arguments `τ_arch h_cont h_anti h_pent` are all\nbinders of the theorem. The heuristic cannot tell a binder that is a\n**hypothesis being discharged** from one that is a **parameter being\ninstantiated**. So the PROJECTION/composition split is a presentation aid, not\na verdict — as the mode's own header says. 1 false positive in 9.\n\n## Next step per block\n\nEach confirmed one needs the same treatment as `prop:explicit-central-idempotent`\n(fixed earlier on this branch): re-encode the class as the genuine\nsub-hypotheses of its argument, so the theorem composes them. That is per-block\nmathematics — eight separate derivations, not a sweep, and several are\nsubstantial (the LR bridge and the branching decomposition are real theorems).\n\n**Do not \"fix\" any of them by deleting the theorem or weakening the statement.**\n\n\n---\n\n## Cross-check against the sibling finding `qou-7yj0` (already merged to main)\n\n`qou-7yj0` (branch `claude/q407-self-assuming-projections-2026-08-21`, landed)\nmeasures a **different** defect: a carrier whose constraining fields relate only\nits OWN data fields is **trivially inhabited**, so \"conditional on `[C]`\" is\ndecorative. Their test: replicate the class, build an instance from nothing,\n`lean`-direct.\n\n**The two defects are independent, and the block sets are DISJOINT.**\n\n- theirs: is the class *inhabitable for free* → the theorem is unconditional\n- mine: is the class field *the theorem's conclusion* → the theorem is a\n  projection\n\nTheir named population (`BorromeanQuark` ×10, `TrefoilElectronMassConj`,\n`HypMinimizerUnique`, `CrystalGraphRealization`, `QIntegerMassFormula`,\n`CanonicalMarkovWeightsH3`, `CoGroundStateSelection`, `IsOcneanuWeightSystem`,\n`CarlemanDeterminacyStieltjes`, `QouObstructionReductionContext`) shares **zero**\nclasses with my eight. Not a duplicate finding, and not a re-derivation.\n\n### Applying their test to mine — 2 of 8 are BOTH\n\nEvidence: `docs/audits/2026-09-04-item5-carriers-inhabitability.lean`,\n`lean`-direct **exit 0**.\n\n| class | trivially inhabited? |\n|---|---|\n| `GBResidueSpectralSum` | **YES** — `descended := 0`, `levelBound := 0`, `mass := 0`, decomposition by `simp` |\n| `MarkovTraceRecursiveReducerContext` | **YES** — `Braid := Unit`, everything trivial |\n| `BrunnianDecoupling` | **NO** (negative control) |\n\nSo `prop:gb-residue-spectral-sum` and `prop:markov-trace-recursive-reducer`\ncarry **both** defects at once: the class costs nothing to satisfy AND its field\nis the conclusion. Those theorems prove their conclusions from nothing at all.\nThat is strictly worse than either defect alone and neither audit alone reports\nit.\n\n### The control is what makes this a measurement\n\n`BrunnianDecoupling` takes its subject as **parameters** — which is exactly the\nparametrised form `qou-7yj0`'s bean recommends as the FIX — and\n`¬ BrunnianDecoupling 2 (3:ℝ) 5` is **proved** in the evidence file. So the\nmethod discriminates rather than accepting everything, and `BrunnianDecoupling`\nis a live counterexample to any assumption that the two defects travel\ntogether: it is item-5-violating and correctly parametrised at once.\n\n**Consequence for whoever fixes either:** applying `qou-7yj0`'s parametrisation\nfix does NOT close item 5, and re-encoding for item 5 does NOT make a carrier\nrefutable. Both passes are needed, and each should check the other's criterion\non the blocks it touches.\n\n\n---\n\n## PRIOR ART — credit, and what actually survives as new (2026-09-04, second pass)\n\nI nearly presented the \"discharge vs instantiate\" discriminator as mine. **It is\nnot.** `qou-z9ws` (2026-08-30, completed) states it as *\"derives vs projects\"*\nfive days earlier, over a **112-entry** population under the existing corpus\ncriterion **`proof-no-self-assuming-projection`**, with the ledger's own rule:\n*a projection is the legitimate Mathlib accessor idiom ONLY when something\nbuilds the bundle.*\n\nAnd `f744886b3c` on main names the pattern I then repeated:\n\n> Each route flagged on SHAPE and each had to narrow to USE — over-reporting\n> first, in the same direction, by roughly the same factor. Whoever builds the\n> next detector in this family should start from the narrowed rule and expect\n> the first version to over-report.\n\n`--projections` is the **fourth** such route. It flagged on shape, over-reported,\nand narrowed to use (discharge-vs-instantiate) — 1 false positive in 9. That is\nthe predicted behaviour, not an independent discovery, and the convergence note\ncalled it in advance.\n\n## What IS new, measured\n\n**7 of my 8 confirmed blocks are ABSENT from the existing vacuity ledger**\n(`docs/audits/lean-vacuity-review-ledger.json`, 406 KB). Only\n`GBResidueSpectralSum` appears.\n\nWhere each class is declared:\n\n| class | library | sibling | in ledger |\n|---|---|---|---|\n| `BrunnianDecoupling` | 0 | 1 | no |\n| `LRTensorCharacterBridge` | 0 | 1 | no |\n| `AtomKnotMassDerivationConjecture` | 0 | 1 | no |\n| `HeckeBranchingTraceDecomposition` | 0 | 1 | no |\n| `RhoKH3ARefinement` | 0 | 1 | no |\n| `SigmaShellFromBetaChainDerivation` | 0 | 1 | no |\n| `GBResidueSpectralSum` | **1** | 1 | **YES** |\n| `MarkovTraceRecursiveReducerContext` | **1** | 0 | no |\n\n**Six of the seven absences are explained by the sibling surface**: the class is\ndeclared only in a content-block sibling, which sits outside the Lake globs and\nis invisible to library-scoped tooling — the same blind spot `qou-e7xv` / #6540\ndocumented for *compilation*, now shown to apply to the *vacuity* detectors too.\nThe one class with a library twin is the one the ledger has, which is what that\nexplanation predicts.\n\n**`MarkovTraceRecursiveReducerContext` breaks it.** Library-only, and still\nabsent. The sibling-blindness account covers 6 of 7, not 7 of 7, and I have not\ndetermined why this one escaped. Do not state the rule without that exception.\n\n## So the honest framing\n\n- the discriminator: **prior art**, `qou-z9ws`, credited;\n- the shape→use narrowing: **predicted** by `f744886b3c`, and I reproduced it;\n- **new**: the `conditional_on_class` bucket is a reachable population the\n  existing detector does not cover, and 6 of the 7 misses are the sibling\n  surface.\n\nThe right follow-up is therefore **not** another detector. It is extending the\nexisting `proof-no-self-assuming-projection` sweep to content-block siblings —\none change, covering a whole surface — and separately diagnosing the\n`MarkovTraceRecursiveReducerContext` miss, which that change would not fix.\n\n\n## 2026-10-10 — pointer\n\nTracked under related carrier M10 of epic `qou-d8c7` \"Mass endomorphism\" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.\n\n## 2026-11-15 — PR #6681 ported onto main (owner decision), branch `claude/q-rh-item5-port-2026-11-15`\n\nOwner chose \"port #6681\" in the project thread \"Settle open-problem leftovers\". #6681 was 4421 commits behind and predates the `content/ → folio/` move, so its block diffs were re-applied 3-way at the new paths.\n\n**Ported (seven of the eight item-5 blocks):** `knot-factor-borromean-composite`, `lr-tensor-character-bridge`, `atom-knot-mass-derivation`, `markov-trace-recursive-reducer`, `rho-k-h3a-refinement`, `hecke-branching-trace-decomposition`, `gb-residue-spectral-sum` (restores the non-vacuous `spectral_sum_finite`; main still had the `Or.inr` form). Plus `docs/audits/2026-09-04-item5-detector-gate-instrumented.md`, `scripts/qa-stale-agent-verdicts.py`, beans `qou-rj0m`, `qou-vstf`, `qou-rdg8`.\n\n**Not ported, main already moved on:**\n- `sigma-shell-from-beta-chain-derivation`: main demoted it to a conjecture with no instance and proved `sigma_shell_staircase_vanishes_conventionD`. Merging #6681's re-encoding into that is tied to the open owner question on whether σ_shell is 0 under convention D. Left as main has it.\n- Library files from the `qou-tsnp` / `qou-u3wb` side work (`MetallicLPIdentities`, `MetallicPiecewise`, `IwahoriHecke/Tw`, `AlphaShiftTorusKnot`, `shell-closure-nf-term-count`): main fixed the same carriers independently (`tsnp` scrapped as duplicate of `qou-hprp`). Main's versions kept.\n- `.qa.json` sidecars and the vacuity witness: to be regenerated, not hand-merged.\n\n## 2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; issue #8813, PR #8819)\n- Verified: PR #6681 (all 8 item-5 adjudications) is merged (closed 2026-11-15T12:56Z). Spot check on main 2ae54ab40: `gb-residue-spectral-sum.lean` `spectral_sum_finite` is the non-vacuous form (`∃ N, ∀ l ≥ N, residueAtLevel l = 0`, proved from `levelBound`), no `Or.inr` in a proof. Remaining per the 2026-11-15 entry: `sigma-shell-from-beta-chain-derivation`, tied to the σ_shell-under-convention-D question (convention D is current, so that question is on the live basis). Recommend completing this bean once that block is decided (judgement).\n- Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40): one mention: `TrefoilElectronMassConj` (line 232, quoting qou-7yj0's population). Superseded as the primary electron by the 2026-11-21 ruling; treat as the backup route only.\n\n\n## 2026-11-21: DisjointProductLaw proved (PR #8958)\nmarkovTrace_disjointProduct proves DisjointProductLaw from the restricted IsMarkovTrace axioms via HeckeRel.reduce (Ocneanu's reduction). Sorry-free. The clusters share one strand; the split case needs shift invariance (not formalised). Still open in this bean: the item-5 projection QOU.BraidKnot.markovTraceRecursiveReducer (library) remains the block's lean.ref.\n\n\n2026-11-21 (N2 thread): item-5 projection fixed in PR #8958 commit 3393c8cfa85. The library item QOU.BraidKnot.markovTraceRecursiveReducer (class field projection, no importers) is deleted, and the block's lean.ref now names markovTrace_disjointProduct (sorry-free). Not formalised: the real reducer's termination (the _terminates lemma is met by a constant tracer), its O(l n!) bound, and the correctness of its output. Those stay open here.\n\n\n2026-11-21 (N2 thread): uniqueness merged (#8971, markovTrace_unique). Computable evaluator trWord in PR #8972: Hecke-basis expansion plus Markov peeling, structurally recursive (Lean checks termination), kernel-checked examples. Remaining: prove trWord satisfies IsMarkovTrace (existence, Ocneanu); then uniqueness identifies it with the trace.\n\n2026-11-21: trWord_nil and trWord_stable proved on #8972 (70b7d38dee1). Six axioms remain: strip, cyclic, embed_disjoint, hecke, braid, far_comm. Next easiest: hecke (quadratic on last letter) and far_comm.\n\n2026-11-21: trWord_hecke and trWord_far_comm proved on #8972 (383bb60e87c), sorry-free. Proved for trWord: normalised, stable, hecke, far_comm; embed_disjoint is about the shift map only. Open: strip, cyclic, braid. Method: trComb_mulGens linearity reduces each relation to one basis permutation.\n\n2026-11-21: trWord_braid (a31dfc95927) and trWord_strip (789b9226494) proved on #8972. Every IsMarkovTrace field now holds for trWord except cyclic. Cyclic checked by #eval on 40 rotated test words in H_4 at (z,h)=(5,3): all equal. A proof needs a left action of generators on the basis (swap values a, a+1) commuting with the right action, plus tr(T_s T_w) = tr(T_w T_s) by induction on n via the trBasis recursion; this is the Ocneanu existence argument (Kassel-Turaev Thm 4.5). Open.\n\n\n\n2026-11-21: CYCLICITY PROVED (commit f6c33e00f04, PR #8972). trWord satisfies all IsMarkovTrace axioms (trWord_isMarkovTrace); exists_isMarkovTrace (Ocneanu existence, any CommRing, any z h); isMarkovTrace_eq_trWord. Sorry-free. Remaining for this bean: shift invariance (split form of the product law), complexity bound, link to markov_trace_recursive.py output.\n\n\n\n2026-11-22: #8972 merged (rebase). Shift invariance (markovTrace_shift) and split product law (markovTrace_disjointProduct_split) proved for every Markov trace; PR #8989. Remaining: complexity bound; link to markov_trace_recursive.py output.\n\n2026-11-22: #8989 (shift invariance + split product law) rebase-merged as 850349a4590.\n\n\n2026-11-22 (Lean backlog thread, session_01Qmmkt8ZNqpSFQQHuWejKfe, branch claude/project-thread-tcbklh commit 9981046df): vacuous markovTraceRecursiveReducer_terminates (constant tracer) and FueledTracer removed. trWord_expansion_length_le: a word of length l expands to at most 2^l Hecke-basis terms (sorry-free). Kernel-checked examples tie trWord to markov_trace_recursive.py's witness: short words over any CommRing; sigma1^7 sigma2^4 and sigma1^6 sigma2^4 sigma1^-1 exactly in Q at q = 2, 3, 1/2. Not formalised: the Python reducer's O(l n!) memoised bound (different algorithm). With this, the remaining item of this bean is the sigma-shell block (convention-D question).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-tmmt/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-tmmt</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: adjudicate the 9 projection-shaped §3b-cond item-5 candidates</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-04T14:12:30Z">2026-09-04 14:12 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:22Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tmmt--gap-adjudicate-the-9-projection-shaped-3b-cond-ite.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tmmt--gap-adjudicate-the-9-projection-shaped-3b-cond-ite.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-tmmt</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-5p7n/">EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence</a> <a href="../qou-5p7n/"><code>qou-5p7n</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-04T14:12:30Z">2026-09-04 14:12 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:22Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found by <code>bun run scripts/conditional-on-class-hypothesis-audit.ts --projections</code>
+(added 2026-09-04, <a href="https://github.com/litlfred/qou/pull/6662">PR #6662</a>). NOT yet adjudicated — this bean is the work.</p>
+<h2>What the filter does</h2>
+<p>Flags a block whose proof body is a <strong>bare projection</strong> of a bound hypothesis:
+<code>:= h.field …</code> or <code>by exact h.field …</code>, where <code>h</code> is a binder of that very
+declaration. That is the shape of the one confirmed item-5 violation
+(<code>prop:explicit-central-idempotent</code>, found and fixed the same day).</p>
+<p>It splits <code>PROJECTION</code> from <code>composition</code>: applying a class field to arguments
+that DISCHARGE ITS HYPOTHESES is composition, which is what §3b-cond item 5
+asks for. A bare <code>h.field</code>, or one applied only to the theorem's own binders,
+discharges nothing — the field already IS the conclusion at that instantiation.</p>
+<h2>Current output — 9 PROJECTION, 2 composition, of 78 bound blocks</h2>
+<pre><code>PROJECTION  cor:knot-factor-borromean-composite         decouple.decouples
+PROJECTION  cor:lr-tensor-character-bridge              h.bridge ν β
+PROJECTION  prop:archimedean-functor-uniqueness         hD.uniqueness τ_arch h_cont h_anti h_pent
+PROJECTION  prop:atom-knot-mass-derivation              h.atom_knot_mass_derivation cert T_w
+PROJECTION  prop:gb-residue-spectral-sum                s.spectral_decomposition
+PROJECTION  prop:hecke-branching-trace-decomposition    h.decomposition lam I beta1 beta2
+PROJECTION  prop:markov-trace-recursive-reducer         ctx.claim_reducer_correct β
+PROJECTION  prop:rho-k-h3a-refinement                   inst.identity data Δ partitions
+PROJECTION  prop:sigma-shell-from-beta-chain-derivation inst.identity data
+composition prop:b1-soft-sharpness-theorem              ctx.depth_bound_of_nonvanishing ctx.lewin_nonvanishing
+composition prop:b1-torus-knot-rows-theorem             ctx.b1_from_tate_rationality ctx.h_bloch_suslin ctx.h_garoufalidis_le
+</code></pre>
+<p><strong>All 11 are in <code>binds_other_carrier</code></strong> — blocks that mint their own context
+class rather than taking the conjecture's published one. That is the predicted
+higher-yield bucket: a locally-minted class is freer to carry its author's own
+conclusion. <strong>Zero</strong> candidates in <code>binds_cone_class</code> now that
+<code>prop:explicit-central-idempotent</code> is fixed.</p>
+<p>Field names on three of them are self-describing: <code>claim_reducer_correct</code>,
+<code>inst.identity</code>, and <code>h.atom_knot_mass_derivation</code> (field name == theorem name).</p>
+<h2>Limits — read before quoting the 9</h2>
+<ul>
+<li><strong>Sufficient, NOT necessary.</strong> A class can carry the conclusion in a
+rearranged form reachable by <code>ring</code>/<code>simp</code> and this filter will not see it.
+<code>prop:proton-mass-substrate-identity</code> is exactly that and does not appear.
+So 9 is a <strong>LOWER bound</strong> on item-5 violations — the opposite direction from
+every other count in that script, whose header records four narrowings that
+each INFLATED what they claimed.</li>
+<li><strong>Not verdicts.</strong> <code>hD.uniqueness τ_arch h_cont h_anti h_pent</code> applies a field
+to four arguments; whether those discharge hypotheses or are just the
+theorem's own binders decides projection-vs-composition, and the filter
+answers that syntactically. Read each declaration.</li>
+</ul>
+<h2>Two bugs found in the filter itself, both fixed, one worth remembering</h2>
+<ol>
+<li><strong><code>\w</code> is ASCII-ONLY.</strong> Binder names here are routinely <code>β</code>, <code>ν</code>, <code>Δ</code>,
+<code>τ_arch</code>. The first cut's binder set missed every Greek one and mis-filed
+THREE blocks as <code>composition</code> that are projections. Note the direction:
+this bug caused <strong>under</strong>-flagging, so fixing it raised the count 6 → 9.</li>
+<li>The declaration-boundary scan did not stop at a module docstring <code>/-!</code>, so
+<code>prop:atom-knot-mass-derivation</code>'s proof body swallowed the following
+docstring and its argument list was garbage.</li>
+</ol>
+<p>Both are the same family as everything else in that file's header: the pattern
+decided what could be seen, and the first answer was about the pattern.</p>
+<h2>Next step</h2>
+<p>Open each of the 9 declarations and its bound class; decide whether a field
+carries the block's conclusion. Fix as <code>prop:explicit-central-idempotent</code> was
+fixed — re-encode the class as genuine sub-hypotheses so the theorem composes
+them. That is per-block mathematics, not a sweep.</p>
+<hr>
+<h2>ADJUDICATED 2026-09-04: 2 of 9 read, both CONFIRMED item-5 violations</h2>
+<h3>1. <code>cor:knot-factor-borromean-composite</code> — CONFIRMED</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.lean"><code>folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.lean</code></a></p>
+<pre><code>structure BrunnianDecoupling (k : ℕ) (component_factor : ℝ)
+    (composite_factor : ℝ) : Prop where
+  decouples : composite_factor = component_factor ^ k
+
+theorem knot_factor_borromean (k : ℕ) (h : ℝ) (composite : ℝ)
+    (decouple : BrunnianDecoupling k (1 - h ^ 2) composite) :
+    composite = (1 - h ^ 2) ^ k :=
+  decouple.decouples
+</code></pre>
+<p>The structure has <strong>exactly one field, and it is the theorem's conclusion</strong>.
+Textbook item 5.</p>
+<p>Note the file's own comment defending it: <em>"it genuinely consumes the
+<code>BrunnianDecoupling</code> hypothesis."</em> True, and beside the point — consuming a
+hypothesis that IS the conclusion is precisely what item 5 forbids. The same
+comment records removing a neighbouring vacuity (<code>∃ a, a = e</code>), so the author
+was auditing for vacuity and this shape passed that filter. <strong>Item 5 is not
+visible to a vacuity check.</strong></p>
+<h3>2. <code>prop:gb-residue-spectral-sum</code> — CONFIRMED</h3>
+<pre><code>theorem gb_residue_spectral_sum (R) [CommRing R] [LinearOrder R]
+    [s : GBResidueSpectralSum R] :
+    s.mass = |s.descended| + ∑ ℓ : Fin s.levelBound, s.residue ℓ :=
+  s.spectral_decomposition
+</code></pre>
+<p>Field projected directly. And the class's <strong>own docstring already says the
+quiet part</strong>: the graded trace is <em>"supplied freely by the instance … <strong>That
+is not encoded here</strong> — no field relates this to <code>tr_M</code>, to the filtration, or
+to <code>descended</code>"</em>. So the class is documented as asserting nothing structural,
+and the theorem projects one of its fields.</p>
+<h3>Bonus finding — a same-FQN duplicate, latent not live</h3>
+<p><code>GBResidueSpectralSum</code> is declared <strong>twice</strong>, both in <code>namespace QOU.BraidKnot</code>:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean"><code>folio/quantum-observable-universe/mass-theory/gb-residue-spectral-sum.lean</code></a> (block sibling)</li>
+<li><code>folio/quantum-observable-universe/lean/QOU/BraidKnot/GBResidueSpectralSum.lean</code> (library)</li>
+</ul>
+<p>i.e. two declarations of <code>QOU.BraidKnot.GBResidueSpectralSum</code>. This is the
+sibling/library divergence hazard from <a href="../qou-e7xv/"><code>qou-e7xv</code></a> / <a href="https://github.com/litlfred/qou/pull/6540">PR #6540</a> §"A cost of this
+sweep", and <code>lean.ref</code> resolves <strong>sibling-first by file</strong>, so the sibling wins.</p>
+<p><strong>Compared: the field NAMES and types agree for all seven data fields.</strong> The
+one multi-line field, <code>spectral_decomposition</code>, was truncated by the comparison
+and is <strong>NOT</strong> compared — do not read this as "the two are identical". Latent,
+not currently diverged as far as checked.</p>
+<h2>Still to adjudicate: 7</h2>
+<pre><code>cor:lr-tensor-character-bridge              h.bridge ν β
+prop:archimedean-functor-uniqueness         hD.uniqueness τ_arch h_cont h_anti h_pent
+prop:atom-knot-mass-derivation              h.atom_knot_mass_derivation cert T_w
+prop:hecke-branching-trace-decomposition    h.decomposition lam I beta1 beta2
+prop:markov-trace-recursive-reducer         ctx.claim_reducer_correct β
+prop:rho-k-h3a-refinement                   inst.identity data Δ partitions
+prop:sigma-shell-from-beta-chain-derivation inst.identity data
+</code></pre>
+<p>Hit rate so far is 2/2, but two is not a rate — read each.</p>
+<hr>
+<h2>ALL 9 ADJUDICATED 2026-09-04 — 8 CONFIRMED item-5 violations, 1 legitimate</h2>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>class.field</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cor:knot-factor-borromean-composite</code></td>
+<td><code>BrunnianDecoupling.decouples</code></td>
+<td><strong>VIOLATION</strong></td>
+</tr>
+<tr>
+<td><code>cor:lr-tensor-character-bridge</code></td>
+<td><code>LRTensorCharacterBridge.bridge</code></td>
+<td><strong>VIOLATION</strong></td>
+</tr>
+<tr>
+<td><code>prop:atom-knot-mass-derivation</code></td>
+<td><code>AtomKnotMassDerivationConjecture.atom_knot_mass_derivation</code></td>
+<td><strong>VIOLATION</strong></td>
+</tr>
+<tr>
+<td><code>prop:gb-residue-spectral-sum</code></td>
+<td><code>GBResidueSpectralSum.spectral_decomposition</code></td>
+<td><strong>VIOLATION</strong></td>
+</tr>
+<tr>
+<td><code>prop:hecke-branching-trace-decomposition</code></td>
+<td><code>HeckeBranchingTraceDecomposition.decomposition</code></td>
+<td><strong>VIOLATION</strong></td>
+</tr>
+<tr>
+<td><code>prop:markov-trace-recursive-reducer</code></td>
+<td><code>MarkovTraceRecursiveReducerContext.claim_reducer_correct</code></td>
+<td><strong>VIOLATION</strong></td>
+</tr>
+<tr>
+<td><code>prop:rho-k-h3a-refinement</code></td>
+<td><code>RhoKH3ARefinement.identity</code></td>
+<td><strong>VIOLATION</strong></td>
+</tr>
+<tr>
+<td><code>prop:sigma-shell-from-beta-chain-derivation</code></td>
+<td><code>SigmaShellFromBetaChainDerivation.identity</code></td>
+<td><strong>VIOLATION</strong></td>
+</tr>
+<tr>
+<td><code>prop:archimedean-functor-uniqueness</code></td>
+<td><code>BlochSuslinUniqueness.uniqueness</code></td>
+<td>legitimate</td>
+</tr>
+</tbody>
+</table>
+<p>In every violation the field's type is the block's conclusion, universally
+quantified over the theorem's own parameters, and the proof instantiates it.
+<strong>Two classes say so in their own docstrings</strong> — <code>LRTensorCharacterBridge.bridge</code>
+is annotated <em>"claim of <code>cor:lr-tensor-character-bridge</code>"</em> and
+<code>HeckeBranchingTraceDecomposition.decomposition</code> <em>"claim of
+<code>prop:hecke-branching-trace-decomposition</code>"</em>. The authors named the field after
+the claim it assumes.</p>
+<h3>The one that is legitimate, and why — this is the discriminator</h3>
+<p><code>BlochSuslinUniqueness</code> carries <code>d_pentagon</code>, <code>d_continuous</code>, <code>d_antisymmetric</code>
+(genuine properties of <code>D</code>) and</p>
+<pre><code>uniqueness : ∀ φ, Continuous φ → (∀ x ≠ 0,1, φ x⁻¹ = -φ x) →
+             PentagonCoherent φ → ∃ c, ∀ x, φ x = c * D x
+</code></pre>
+<p>— the Bloch–Suslin rigidity theorem, a substantial general claim. The block's
+theorem applies it as <code>hD.uniqueness τ_arch h_cont h_anti h_pent</code>, <strong>discharging
+three non-trivial hypotheses</strong> about <code>τ_arch</code> that are the theorem's own
+assumptions. That is composition.</p>
+<p><strong>So the discriminator is not "is the field universally quantified" — every
+violation above is too.</strong> It is: <em>does the theorem DISCHARGE hypotheses of the
+field, or merely INSTANTIATE its parameters?</em></p>
+<h3>Limitation of the shape filter, measured</h3>
+<p><code>--projections</code> classified <code>prop:archimedean-functor-uniqueness</code> as
+<code>PROJECTION</code>, because its arguments <code>τ_arch h_cont h_anti h_pent</code> are all
+binders of the theorem. The heuristic cannot tell a binder that is a
+<strong>hypothesis being discharged</strong> from one that is a <strong>parameter being
+instantiated</strong>. So the PROJECTION/composition split is a presentation aid, not
+a verdict — as the mode's own header says. 1 false positive in 9.</p>
+<h2>Next step per block</h2>
+<p>Each confirmed one needs the same treatment as <code>prop:explicit-central-idempotent</code>
+(fixed earlier on this branch): re-encode the class as the genuine
+sub-hypotheses of its argument, so the theorem composes them. That is per-block
+mathematics — eight separate derivations, not a sweep, and several are
+substantial (the LR bridge and the branching decomposition are real theorems).</p>
+<p><strong>Do not "fix" any of them by deleting the theorem or weakening the statement.</strong></p>
+<hr>
+<h2>Cross-check against the sibling finding <a href="../qou-7yj0/"><code>qou-7yj0</code></a> (already merged to main)</h2>
+<p><a href="../qou-7yj0/"><code>qou-7yj0</code></a> (branch <code>claude/q407-self-assuming-projections-2026-08-21</code>, landed)
+measures a <strong>different</strong> defect: a carrier whose constraining fields relate only
+its OWN data fields is <strong>trivially inhabited</strong>, so "conditional on <code>[C]</code>" is
+decorative. Their test: replicate the class, build an instance from nothing,
+<code>lean</code>-direct.</p>
+<p><strong>The two defects are independent, and the block sets are DISJOINT.</strong></p>
+<ul>
+<li>theirs: is the class <em>inhabitable for free</em> → the theorem is unconditional</li>
+<li>mine: is the class field <em>the theorem's conclusion</em> → the theorem is a
+projection</li>
+</ul>
+<p>Their named population (<code>BorromeanQuark</code> ×10, <code>TrefoilElectronMassConj</code>,
+<code>HypMinimizerUnique</code>, <code>CrystalGraphRealization</code>, <code>QIntegerMassFormula</code>,
+<code>CanonicalMarkovWeightsH3</code>, <code>CoGroundStateSelection</code>, <code>IsOcneanuWeightSystem</code>,
+<code>CarlemanDeterminacyStieltjes</code>, <code>QouObstructionReductionContext</code>) shares <strong>zero</strong>
+classes with my eight. Not a duplicate finding, and not a re-derivation.</p>
+<h3>Applying their test to mine — 2 of 8 are BOTH</h3>
+<p>Evidence: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-item5-carriers-inhabitability.lean"><code>docs/audits/2026-09-04-item5-carriers-inhabitability.lean</code></a>,
+<code>lean</code>-direct <strong>exit 0</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>trivially inhabited?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GBResidueSpectralSum</code></td>
+<td><strong>YES</strong> — <code>descended := 0</code>, <code>levelBound := 0</code>, <code>mass := 0</code>, decomposition by <code>simp</code></td>
+</tr>
+<tr>
+<td><code>MarkovTraceRecursiveReducerContext</code></td>
+<td><strong>YES</strong> — <code>Braid := Unit</code>, everything trivial</td>
+</tr>
+<tr>
+<td><code>BrunnianDecoupling</code></td>
+<td><strong>NO</strong> (negative control)</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>prop:gb-residue-spectral-sum</code> and <code>prop:markov-trace-recursive-reducer</code>
+carry <strong>both</strong> defects at once: the class costs nothing to satisfy AND its field
+is the conclusion. Those theorems prove their conclusions from nothing at all.
+That is strictly worse than either defect alone and neither audit alone reports
+it.</p>
+<h3>The control is what makes this a measurement</h3>
+<p><code>BrunnianDecoupling</code> takes its subject as <strong>parameters</strong> — which is exactly the
+parametrised form <a href="../qou-7yj0/"><code>qou-7yj0</code></a>'s bean recommends as the FIX — and
+<code>¬ BrunnianDecoupling 2 (3:ℝ) 5</code> is <strong>proved</strong> in the evidence file. So the
+method discriminates rather than accepting everything, and <code>BrunnianDecoupling</code>
+is a live counterexample to any assumption that the two defects travel
+together: it is item-5-violating and correctly parametrised at once.</p>
+<p><strong>Consequence for whoever fixes either:</strong> applying <a href="../qou-7yj0/"><code>qou-7yj0</code></a>'s parametrisation
+fix does NOT close item 5, and re-encoding for item 5 does NOT make a carrier
+refutable. Both passes are needed, and each should check the other's criterion
+on the blocks it touches.</p>
+<hr>
+<h2>PRIOR ART — credit, and what actually survives as new (2026-09-04, second pass)</h2>
+<p>I nearly presented the "discharge vs instantiate" discriminator as mine. <strong>It is
+not.</strong> <a href="../qou-z9ws/"><code>qou-z9ws</code></a> (2026-08-30, completed) states it as <em>"derives vs projects"</em>
+five days earlier, over a <strong>112-entry</strong> population under the existing corpus
+criterion <strong><code>proof-no-self-assuming-projection</code></strong>, with the ledger's own rule:
+<em>a projection is the legitimate Mathlib accessor idiom ONLY when something
+builds the bundle.</em></p>
+<p>And <a href="https://github.com/litlfred/qou/commit/f744886b3c"><code>f744886b3c</code></a> on main names the pattern I then repeated:</p>
+<blockquote>
+<p>Each route flagged on SHAPE and each had to narrow to USE — over-reporting
+first, in the same direction, by roughly the same factor. Whoever builds the
+next detector in this family should start from the narrowed rule and expect
+the first version to over-report.</p>
+</blockquote>
+<p><code>--projections</code> is the <strong>fourth</strong> such route. It flagged on shape, over-reported,
+and narrowed to use (discharge-vs-instantiate) — 1 false positive in 9. That is
+the predicted behaviour, not an independent discovery, and the convergence note
+called it in advance.</p>
+<h2>What IS new, measured</h2>
+<p><strong>7 of my 8 confirmed blocks are ABSENT from the existing vacuity ledger</strong>
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/lean-vacuity-review-ledger.json"><code>docs/audits/lean-vacuity-review-ledger.json</code></a>, 406 KB). Only
+<code>GBResidueSpectralSum</code> appears.</p>
+<p>Where each class is declared:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>library</th>
+<th>sibling</th>
+<th>in ledger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BrunnianDecoupling</code></td>
+<td>0</td>
+<td>1</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>LRTensorCharacterBridge</code></td>
+<td>0</td>
+<td>1</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>AtomKnotMassDerivationConjecture</code></td>
+<td>0</td>
+<td>1</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>HeckeBranchingTraceDecomposition</code></td>
+<td>0</td>
+<td>1</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>RhoKH3ARefinement</code></td>
+<td>0</td>
+<td>1</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>SigmaShellFromBetaChainDerivation</code></td>
+<td>0</td>
+<td>1</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>GBResidueSpectralSum</code></td>
+<td><strong>1</strong></td>
+<td>1</td>
+<td><strong>YES</strong></td>
+</tr>
+<tr>
+<td><code>MarkovTraceRecursiveReducerContext</code></td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Six of the seven absences are explained by the sibling surface</strong>: the class is
+declared only in a content-block sibling, which sits outside the Lake globs and
+is invisible to library-scoped tooling — the same blind spot <a href="../qou-e7xv/"><code>qou-e7xv</code></a> / <a href="https://github.com/litlfred/qou/issues/6540">#6540</a>
+documented for <em>compilation</em>, now shown to apply to the <em>vacuity</em> detectors too.
+The one class with a library twin is the one the ledger has, which is what that
+explanation predicts.</p>
+<p><strong><code>MarkovTraceRecursiveReducerContext</code> breaks it.</strong> Library-only, and still
+absent. The sibling-blindness account covers 6 of 7, not 7 of 7, and I have not
+determined why this one escaped. Do not state the rule without that exception.</p>
+<h2>So the honest framing</h2>
+<ul>
+<li>the discriminator: <strong>prior art</strong>, <a href="../qou-z9ws/"><code>qou-z9ws</code></a>, credited;</li>
+<li>the shape→use narrowing: <strong>predicted</strong> by <a href="https://github.com/litlfred/qou/commit/f744886b3c"><code>f744886b3c</code></a>, and I reproduced it;</li>
+<li><strong>new</strong>: the <code>conditional_on_class</code> bucket is a reachable population the
+existing detector does not cover, and 6 of the 7 misses are the sibling
+surface.</li>
+</ul>
+<p>The right follow-up is therefore <strong>not</strong> another detector. It is extending the
+existing <code>proof-no-self-assuming-projection</code> sweep to content-block siblings —
+one change, covering a whole surface — and separately diagnosing the
+<code>MarkovTraceRecursiveReducerContext</code> miss, which that change would not fix.</p>
+<h2>2026-10-10 — pointer</h2>
+<p>Tracked under related carrier M10 of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-11-15 — <a href="https://github.com/litlfred/qou/pull/6681">PR #6681</a> ported onto main (owner decision), branch <code>claude/q-rh-item5-port-2026-11-15</code></h2>
+<p>Owner chose "port <a href="https://github.com/litlfred/qou/issues/6681">#6681</a>" in the project thread "Settle open-problem leftovers". <a href="https://github.com/litlfred/qou/issues/6681">#6681</a> was 4421 commits behind and predates the <code>content/ → folio/</code> move, so its block diffs were re-applied 3-way at the new paths.</p>
+<p><strong>Ported (seven of the eight item-5 blocks):</strong> <code>knot-factor-borromean-composite</code>, <code>lr-tensor-character-bridge</code>, <code>atom-knot-mass-derivation</code>, <code>markov-trace-recursive-reducer</code>, <code>rho-k-h3a-refinement</code>, <code>hecke-branching-trace-decomposition</code>, <code>gb-residue-spectral-sum</code> (restores the non-vacuous <code>spectral_sum_finite</code>; main still had the <code>Or.inr</code> form). Plus <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-04-item5-detector-gate-instrumented.md"><code>docs/audits/2026-09-04-item5-detector-gate-instrumented.md</code></a>, <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/qa-stale-agent-verdicts.py"><code>scripts/qa-stale-agent-verdicts.py</code></a>, beans <a href="../qou-rj0m/"><code>qou-rj0m</code></a>, <a href="../qou-vstf/"><code>qou-vstf</code></a>, <a href="../qou-rdg8/"><code>qou-rdg8</code></a>.</p>
+<p><strong>Not ported, main already moved on:</strong></p>
+<ul>
+<li><code>sigma-shell-from-beta-chain-derivation</code>: main demoted it to a conjecture with no instance and proved <code>sigma_shell_staircase_vanishes_conventionD</code>. Merging <a href="https://github.com/litlfred/qou/issues/6681">#6681</a>'s re-encoding into that is tied to the open owner question on whether σ_shell is 0 under convention D. Left as main has it.</li>
+<li>Library files from the <a href="../qou-tsnp/"><code>qou-tsnp</code></a> / <code>qou-u3wb</code> side work (<code>MetallicLPIdentities</code>, <code>MetallicPiecewise</code>, <code>IwahoriHecke/Tw</code>, <code>AlphaShiftTorusKnot</code>, <code>shell-closure-nf-term-count</code>): main fixed the same carriers independently (<code>tsnp</code> scrapped as duplicate of <a href="../qou-hprp/"><code>qou-hprp</code></a>). Main's versions kept.</li>
+<li><code>.qa.json</code> sidecars and the vacuity witness: to be regenerated, not hand-merged.</li>
+</ul>
+<h2>2026-11-21 honesty-audits (bean-drain wave 1, session_01Qmmkt97DGEiUfDvuBj8sVr; <a href="https://github.com/litlfred/qou/issues/8813">issue #8813</a>, <a href="https://github.com/litlfred/qou/pull/8819">PR #8819</a>)</h2>
+<ul>
+<li>Verified: <a href="https://github.com/litlfred/qou/pull/6681">PR #6681</a> (all 8 item-5 adjudications) is merged (closed 2026-11-15T12:56Z). Spot check on main 2ae54ab40: <code>gb-residue-spectral-sum.lean</code> <code>spectral_sum_finite</code> is the non-vacuous form (<code>∃ N, ∀ l ≥ N, residueAtLevel l = 0</code>, proved from <code>levelBound</code>), no <code>Or.inr</code> in a proof. Remaining per the 2026-11-15 entry: <code>sigma-shell-from-beta-chain-derivation</code>, tied to the σ_shell-under-convention-D question (convention D is current, so that question is on the live basis). Recommend completing this bean once that block is decided (judgement).</li>
+<li>Superseded-premise check (owner 2026-11-21, against docs/coordination/owner-rulings.md on main 2ae54ab40): one mention: <code>TrefoilElectronMassConj</code> (line 232, quoting <a href="../qou-7yj0/">qou-7yj0</a>'s population). Superseded as the primary electron by the 2026-11-21 ruling; treat as the backup route only.</li>
+</ul>
+<h2>2026-11-21: DisjointProductLaw proved (<a href="https://github.com/litlfred/qou/pull/8958">PR #8958</a>)</h2>
+<p>markovTrace_disjointProduct proves DisjointProductLaw from the restricted IsMarkovTrace axioms via HeckeRel.reduce (Ocneanu's reduction). Sorry-free. The clusters share one strand; the split case needs shift invariance (not formalised). Still open in this bean: the item-5 projection QOU.BraidKnot.markovTraceRecursiveReducer (library) remains the block's lean.ref.</p>
+<p>2026-11-21 (N2 thread): item-5 projection fixed in <a href="https://github.com/litlfred/qou/pull/8958">PR #8958</a> commit 3393c8cfa85. The library item QOU.BraidKnot.markovTraceRecursiveReducer (class field projection, no importers) is deleted, and the block's lean.ref now names markovTrace_disjointProduct (sorry-free). Not formalised: the real reducer's termination (the _terminates lemma is met by a constant tracer), its O(l n!) bound, and the correctness of its output. Those stay open here.</p>
+<p>2026-11-21 (N2 thread): uniqueness merged (<a href="https://github.com/litlfred/qou/issues/8971">#8971</a>, markovTrace_unique). Computable evaluator trWord in <a href="https://github.com/litlfred/qou/pull/8972">PR #8972</a>: Hecke-basis expansion plus Markov peeling, structurally recursive (Lean checks termination), kernel-checked examples. Remaining: prove trWord satisfies IsMarkovTrace (existence, Ocneanu); then uniqueness identifies it with the trace.</p>
+<p>2026-11-21: trWord_nil and trWord_stable proved on <a href="https://github.com/litlfred/qou/issues/8972">#8972</a> (70b7d38dee1). Six axioms remain: strip, cyclic, embed_disjoint, hecke, braid, far_comm. Next easiest: hecke (quadratic on last letter) and far_comm.</p>
+<p>2026-11-21: trWord_hecke and trWord_far_comm proved on <a href="https://github.com/litlfred/qou/issues/8972">#8972</a> (383bb60e87c), sorry-free. Proved for trWord: normalised, stable, hecke, far_comm; embed_disjoint is about the shift map only. Open: strip, cyclic, braid. Method: trComb_mulGens linearity reduces each relation to one basis permutation.</p>
+<p>2026-11-21: trWord_braid (a31dfc95927) and trWord_strip (789b9226494) proved on <a href="https://github.com/litlfred/qou/issues/8972">#8972</a>. Every IsMarkovTrace field now holds for trWord except cyclic. Cyclic checked by #eval on 40 rotated test words in H_4 at (z,h)=(5,3): all equal. A proof needs a left action of generators on the basis (swap values a, a+1) commuting with the right action, plus tr(T_s T_w) = tr(T_w T_s) by induction on n via the trBasis recursion; this is the Ocneanu existence argument (Kassel-Turaev Thm 4.5). Open.</p>
+<p>2026-11-21: CYCLICITY PROVED (commit f6c33e00f04, <a href="https://github.com/litlfred/qou/pull/8972">PR #8972</a>). trWord satisfies all IsMarkovTrace axioms (trWord_isMarkovTrace); exists_isMarkovTrace (Ocneanu existence, any CommRing, any z h); isMarkovTrace_eq_trWord. Sorry-free. Remaining for this bean: shift invariance (split form of the product law), complexity bound, link to markov_trace_recursive.py output.</p>
+<p>2026-11-22: <a href="https://github.com/litlfred/qou/issues/8972">#8972</a> merged (rebase). Shift invariance (markovTrace_shift) and split product law (markovTrace_disjointProduct_split) proved for every Markov trace; <a href="https://github.com/litlfred/qou/pull/8989">PR #8989</a>. Remaining: complexity bound; link to markov_trace_recursive.py output.</p>
+<p>2026-11-22: <a href="https://github.com/litlfred/qou/issues/8989">#8989</a> (shift invariance + split product law) rebase-merged as 850349a4590.</p>
+<p>2026-11-22 (Lean backlog thread, session_01Qmmkt8ZNqpSFQQHuWejKfe, branch claude/project-thread-tcbklh commit 9981046df): vacuous markovTraceRecursiveReducer_terminates (constant tracer) and FueledTracer removed. trWord_expansion_length_le: a word of length l expands to at most 2^l Hecke-basis terms (sorry-free). Kernel-checked examples tie trWord to markov_trace_recursive.py's witness: short words over any CommRing; sigma1^7 sigma2^4 and sigma1^6 sigma2^4 sigma1^-1 exactly in Q at q = 2, 3, 1/2. Not formalised: the Python reducer's O(l n!) memoised bound (different algorithm). With this, the remaining item of this bean is the sigma-shell block (convention-D question).</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

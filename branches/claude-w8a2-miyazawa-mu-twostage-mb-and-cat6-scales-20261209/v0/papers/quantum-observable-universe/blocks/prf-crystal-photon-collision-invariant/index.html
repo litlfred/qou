@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:crystal-photon-collision-invariant</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-crystal-photon-collision-invariant",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:crystal-photon-collision-invariant",
+  "kind": "proof",
+  "title": "Proof of the hidden collision invariant of a photon on a three-site crystal",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crystal-photon-collision-invariant",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-observation"
+  ],
+  "leanRef": "qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant",
+  "text": "crystal-photon-collision-invariant-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-crystal-photon-collision-invariant/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:crystal-photon-collision-invariant</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-crystal-photon-collision-invariant</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:crystal-photon-collision-invariant">en/quantum-observable-universe/#prf:crystal-photon-collision-invariant</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the hidden collision invariant of a photon on a three-site crystal.</strong> <strong>Proof.</strong> Everything rests on one vector. The vector <code class="language-math math-inline">v = (1, q, q^2)</code> is an
+eigenvector of each generator <code class="language-math math-inline">\sigma_i</code>, with eigenvalue <code class="language-math math-inline">q</code>, on both sides:
+as a column vector and as a row vector. A photon is a combination of words in
+the generators, so it too has <code class="language-math math-inline">v</code> as a two-sided eigenvector. Conjugating a
+state by the photon then cannot change how the state pairs with <code class="language-math math-inline">v v^{\mathsf T}</code>,
+which is the invariant. The remaining parts compare this invariant with the
+trace and with translation.</p>
+<p><em>The eigenvector.</em> For <code class="language-math math-inline">\sigma_0</code>:
+<code class="language-math math-inline">\sigma_0 v = e_1 + q(e_0 + h e_1) + q^2 \cdot q\, e_2 = q e_0 + (1 + qh) e_1 + q^3 e_2</code>,
+and <code class="language-math math-inline">1 + qh = q^2</code>, so <code class="language-math math-inline">\sigma_0 v = q v</code>. On the row side, the columns of
+<code class="language-math math-inline">\sigma_0</code> are <code class="language-math math-inline">e_1</code>, <code class="language-math math-inline">e_0 + h e_1</code>, <code class="language-math math-inline">q e_2</code>, and pairing <code class="language-math math-inline">v</code> with them gives
+<code class="language-math math-inline">(q,\ 1 + qh,\ q^3) = q\,v^{\mathsf T}</code>. The computation for <code class="language-math math-inline">\sigma_1</code> is the same
+with the indices shifted. Hence <code class="language-math math-inline">\sigma_1^{-1}v = q^{-1}v</code>, and
+<code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code> acts on <code class="language-math math-inline">v</code> from either side by <code class="language-math math-inline">q \cdot q^{-1} = 1</code>.</p>
+<p>(1) Adding the four terms of <code class="language-math math-inline">\gamma</code> gives
+<code class="language-math math-inline">\gamma v = (1 + q\varphi_0 + q\varphi_1 + \varphi_{01})v = c(\gamma)v</code>, and in the
+same way <code class="language-math math-inline">v^{\mathsf T}\gamma = c(\gamma)v^{\mathsf T}</code>.</p>
+<p>(2) Let <code class="language-math math-inline">\gamma</code> be invertible. From <code class="language-math math-inline">\gamma v = c v</code> it follows that
+<code class="language-math math-inline">v = c\,\gamma^{-1}v</code>. Then
+<code class="language-math math-inline">\gamma^{-1}N\gamma = (\gamma^{-1}v)(v^{\mathsf T}\gamma) = (\gamma^{-1}v)\,c\,v^{\mathsf T} = v v^{\mathsf T} = N</code>,
+and so <code class="language-math math-inline">\mathcal{I}(\gamma\psi\gamma^{-1}) = \operatorname{tr}(N\gamma\psi\gamma^{-1})
+= \operatorname{tr}(\gamma^{-1}N\gamma\,\psi) = \mathcal{I}(\psi)</code> for every <code class="language-math math-inline">\psi</code>
+and every coupling.</p>
+<p>(3) On <code class="language-math math-inline">\psi = \operatorname{diag}(n_0, n_1, n_2)</code>,
+<code class="language-math math-inline">\mathcal{I}(\psi) = \sum_j v_j^2 n_j = n_0 + q^2 n_1 + q^4 n_2</code>, while
+<code class="language-math math-inline">\operatorname{tr}\psi = n_0 + n_1 + n_2</code>. The difference is
+<code class="language-math math-inline">(q^2 - 1)n_1 + (q^4 - 1)n_2 = (q^2 - 1)\bigl(n_1 + (1 + q^2)n_2\bigr)</code>, and
+<code class="language-math math-inline">q^2 - 1 = qh</code>, which gives the stated formula. Two states with the same trace
+and different <code class="language-math math-inline">\mathcal{I}</code> exist whenever <code class="language-math math-inline">h \neq 0</code>, so <code class="language-math math-inline">\mathcal{I}</code> is not a
+function of the trace.</p>
+<p>(4) If <code class="language-math math-inline">c(\gamma) = 0</code>, then <code class="language-math math-inline">\gamma v = 0</code> with <code class="language-math math-inline">v \neq 0</code> (its first entry is
+<code class="language-math math-inline">1</code>), so <code class="language-math math-inline">\gamma</code> is not injective and has no inverse. If every coupling lies in
+<code class="language-math math-inline">hR</code>, then <code class="language-math math-inline">\gamma = 1 + hX</code> for some <code class="language-math math-inline">X</code> in the algebra generated by the
+<code class="language-math math-inline">\sigma_i^{\pm 1}</code>; when <code class="language-math math-inline">h^k = 0</code>, <code class="language-math math-inline">(hX)^k = h^kX^k = 0</code> because <code class="language-math math-inline">h</code> is a scalar,
+and <code class="language-math math-inline">\sum_{j&#x3C;k}(-hX)^j</code> is an inverse of <code class="language-math math-inline">\gamma</code>.</p>
+<p>(5) <code class="language-math math-inline">Tv = \sigma_0\sigma_1 v = q^2 v</code>. The relation <code class="language-math math-inline">(T - q^2)(T^2 + T + 1) = 0</code> is
+a direct matrix computation in the given basis. The band is the part of <code class="language-math math-inline">R^3</code>
+on which <code class="language-math math-inline">T^2 + T + 1 = 0</code>, so a band momentum is a root of
+<code class="language-math math-inline">t^2 + t + 1</code>, and <code class="language-math math-inline">q^2</code> is such a root exactly when <code class="language-math math-inline">q^4 + q^2 + 1 = 0</code>. Since
+<code class="language-math math-inline">N^2 = v(v^{\mathsf T}v)v^{\mathsf T} = (1 + q^2 + q^4)N</code>, this is exactly when
+<code class="language-math math-inline">N^2 = 0</code>.</p>
+<p>The last remark of the statement follows from the same matrices: <code class="language-math math-inline">T</code> and
+<code class="language-math math-inline">\sigma_0\sigma_1^{-1}</code> do not commute in this representation, so the photon
+does not preserve the band momentum, while <span class="fa-cite" id="cite-345">(<a href="../../../../../en/quantum-observable-universe/#ref-2">2</a>)</span> shows that it preserves the pairing
+with <code class="language-math math-inline">v</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/crystal-photon-collision-invariant-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/crystal-photon-collision-invariant-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:crystal-photon-collision-invariant</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the hidden collision invariant of a photon on a three-site crystal</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-crystal-photon-collision-invariant</li><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/def-observation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant</dd>
+<dt>text</dt><dd>crystal-photon-collision-invariant-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

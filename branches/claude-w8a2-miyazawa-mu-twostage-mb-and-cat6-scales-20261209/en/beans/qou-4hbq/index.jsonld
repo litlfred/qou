@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4hbq",
+  "dcterms:title": "FINDING (corpus-grep): cwdx(#6 counting LB) + l525(#5 restrict-model) ALREADY substantially formalized -- SkeinHorizonLowerBound (query model treeSearch + no_horizon_cost algebrization flip), SkeinInfoLowerBound (entropy floor info=3^c), SkeinNPEncoding (NPSkeinReduction + decisionBudget + accepts<->observed), PhysicalIntractability (bandwidth model). Plus PNeqNpWallUnification unified them. DO NOT duplicate. cwdx/l525 are corpus-covered.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T21:40:38Z",
+  "dcterms:modified": "2026-11-29T10:25:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4hbq--finding-corpus-grep-cwdx6-counting-lb-l5255-restri.md"
+  },
+  "dcterms:description": "## Round 73 Progress (PR #8503)\n- De-vacuified and proved genuine Lean 4.24.0 theorems in PR `litlfred/qou#8503` (C1 `7012166c0cf66b2883aa7183a77bd000b539ef13`, C2 `d9fae15d67f0d833c14c2b32b05fb5476e3d714f`, 80-dps mpmath witness verified, 0 static audit findings).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
