@@ -4,7 +4,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "06b6397bbda5",
+          "md": "4673d21157b8",
           "ts": "0c7ce69419aa",
           "lean": "c38781c53af8",
           "lean_statement": "bc6a368c2900"
@@ -15,11 +15,11 @@
           "id": "agent:sibling4-w8a7",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T23:03:26.311Z",
-        "reviewed_sha": "5c3eb549d7f82da481c423f650c33de09a10d482",
+        "reviewed_at": "2026-12-09T23:13:45.568Z",
+        "reviewed_sha": "af3113fbf90327212538ee739a9b0f1396d059ed",
         "evidence": "Verified exact 1-to-1 correspondence between Items 1-2 of prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27 and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package (0 sorry, 0 axioms)."
       }
     ]
   },
-  "updated_at": "2026-12-09T23:03:26.311Z"
+  "updated_at": "2026-12-09T23:13:45.568Z"
 }
