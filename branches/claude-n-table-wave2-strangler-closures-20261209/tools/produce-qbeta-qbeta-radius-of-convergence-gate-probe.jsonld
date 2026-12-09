@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/n-table-wave2-strangler-closures-20261209",
-    "sha": "f1796ef147b92cdae846edb40dd51c9971e2f8fd",
+    "sha": "b5927db4a0e8c36b0688a0022365204cbe74c3c6",
     "pr": "claude/n-table-wave2-strangler-closures-20261209",
-    "run": "48314275764"
+    "run": "48322968530"
   },
   "@graph": [
     {

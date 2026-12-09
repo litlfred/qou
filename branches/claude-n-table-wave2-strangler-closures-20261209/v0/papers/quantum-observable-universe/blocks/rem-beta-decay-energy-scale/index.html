@@ -25,7 +25,8 @@
   "title": "Energy scale of the Hecke normal form: from dimensionless debt to MeV",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-nucleon-nf-observability",
-    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix"
+    "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-nucleon-nf-observability",
   "tags": [
@@ -88,18 +89,18 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   = 
   \mathfrak{m}_{\mathfrak{n}} - \mathfrak{m}_{\mathfrak{p}} - \mathfrak{m}_{e}
    \approx  0.7823 \text{MeV}.</code></pre>
-<p>The framework provides <code class="language-math math-inline">\mathfrak{E}_0</code> in two forms. The first is a single-Planck-tick (<code class="language-math math-inline">N=0</code>) value. The second is a tower-summed geometric form. These differ by the brane-tower correction <code class="language-math math-inline">1/(1-\hbar_q^2) \approx 1.0099</code>. Both derive from CAL-1 (<code class="language-math math-inline">m_e</code>) and CAL-2 (<code class="language-math math-inline">q_0</code>) alone.</p>
-<h2>Derivation (typed crossings)</h2>
+<p>The framework records two candidate backup forms of <code class="language-math math-inline">\mathfrak{E}_0</code> built from CAL-1 (<code class="language-math math-inline">m_e</code>) and CAL-2 (<code class="language-math math-inline">q_0</code>) with no fourth empirical input: an order-zero (<code class="language-math math-inline">N = 0</code>) form and a tower-summed form differing by the factor <code class="language-math math-inline">1/(1 - \hbar_q^2) = q_0^2/(2q_0 - 1) \approx 1.0099</code>. Under Convention U-1 (<a href="../../../../../en/quantum-observable-universe/#rem:energy-scale-planck">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>), the primary unit is the electron Hopf-link rewrite-share unit <code class="language-math math-inline">m_e / f(q_0)</code> with <code class="language-math math-inline">f(q) = q^2(q^2 - 1)/(q^4 + 1) = q(q - 1)\,u(q)</code>, and <code class="language-math math-inline">\mathfrak{E}_0^{(N=0)}</code> is its <code class="language-math math-inline">u \to 1</code> backup; neither form is derived from CAL-1/2/3 alone without choosing the electron weight <code class="language-math math-inline">e_E(q)</code>.</p>
+<h2>Candidate backup forms (typed crossings)</h2>
 <p>From the witness: <code class="language-math math-inline">\Delta(\mathrm{net}) = -0.188291</code>.</p>
-<p><strong>Derived energy scale — single-tick (Planck-tick) form, <code class="language-math math-inline">\mathfrak{E}_0^{(N=0)}</code>.</strong>
-The leading-order energy scale derives from the categorical three-calibration inputs:</p>
+<p><strong>Candidate backup energy scale — order-zero (<code class="language-math math-inline">N = 0</code>) form, <code class="language-math math-inline">\mathfrak{E}_0^{(N=0)}</code>.</strong>
+The order-zero backup to the Convention U-1 class unit <code class="language-math math-inline">m_e / f(q_0)</code> combines <code class="language-math math-inline">m_e</code> (CAL-1) and <code class="language-math math-inline">q_0</code> (CAL-2) with no fourth calibration:</p>
 <pre><code class="language-math math-display">  \mathfrak{E}_0^{(N=0)}
   :=
   \frac{m_e}{q_0(q_0 - 1)}
   \approx  4.186 \text{MeV}.</code></pre>
-<p>This is the electron rest energy per Planck time.</p>
-<p><strong>Derived energy scale — tower-summed form, <code class="language-math math-inline">\mathfrak{E}_0^{\text{full}}</code>.</strong>
-The full brane-tower geometric series is:</p>
+<p>Read heuristically as <code class="language-math math-inline">m_e c_q^2 / t_P</code>, this is the <code class="language-math math-inline">q</code>-Planck reading audited in <a href="../../../../../en/quantum-observable-universe/#rem:energy-scale-planck">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>.</p>
+<p><strong>Candidate backup energy scale — tower-summed form, <code class="language-math math-inline">\mathfrak{E}_0^{\text{full}}</code>.</strong>
+Multiplying by the ruled full-tower factor <code class="language-math math-inline">1/(1 - \hbar_q^2)</code> (whose geometric-series derivation remains open) gives:</p>
 <pre><code class="language-math math-display">  \mathfrak{E}_0^{\text{full}}
   :=
   \frac{\mathfrak{E}_0^{(N=0)}}{1 - \hbar_q^2}
@@ -129,7 +130,7 @@ Extract the same scale from CODATA <span class="cite" data-keys="codata2022">[<a
 <dt>label</dt><dd>rem:beta-decay-energy-scale</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Energy scale of the Hecke normal form: from dimensionless debt to MeV</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-nucleon-nf-observability</li><li>papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-nucleon-nf-observability</li><li>papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/rem-energy-scale-planck</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-nucleon-nf-observability</dd>
 <dt>tags</dt><dd><ul><li>beta-decay</li><li>energy-scale</li><li>normalization</li><li>decay-energy</li><li>leptonic-debt</li><li>color-tube</li><li>hecke-algebra</li><li>computational-witness</li></ul></dd>
 <dt>text</dt><dd>beta-decay-energy-scale.md</dd>
