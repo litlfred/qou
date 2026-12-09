@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w4n1
-title: "Wave-4 Phase 1B \u2014 Unified Zero-Fit Nuclear Functional B\u2605\u2605(Z, N) & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (RT-01, 0 Bulk Double-Count)"
-status: todo
+# qou-w4n1
+title: Wave-4 Phase 1B — Unified Zero-Fit Nuclear Functional B★★(Z, N) & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (RT-01, 0 Bulk Double-Count)
+status: completed
 type: task
 priority: high
-parent: qou-10v9
 created_at: 2026-12-09T04:57:20Z
-updated_at: 2026-12-09T04:57:20Z
+updated_at: 2026-12-09T08:40:49Z
+parent: qou-10v9
 ---
 
 Owner-approved Wave-4 Phase 1B specification (v2.0 Post-Red-Team Scrub; enforces `RT-01`, 0 bulk double-count, and `REQ-GLOBAL-01..06`).
@@ -180,3 +179,5 @@ Execute strictly after Slot 01 drains `#13276`–`#13280` and the 7 saved Wave-2
   • R. L. Hall & H. R. Post, *Many-particle systems: IV. Short-range interactions*, *Proc. Phys. Soc.* **90** (1967), 381–396.  
   • T. E. O. Ericson & W. Weise, *Pions and Nuclei*, Clarendon Press, Oxford (1988), §3.4–3.6.  
   • R. Machleidt, K. Holinde & Ch. Elster, *The Bonn meson-exchange model for the nucleon-nucleon interaction*, *Phys. Rep.* **149** (1987), 1–89 (Appendix A, dipole-regularized coordinate-space Y\_0, Y\_2).
+
+- 2026-12-09T08:40Z (merge-steward): Completed Wave-4 Phase 1B (`QOU.Nuclear.UnifiedHamiltonianDifferenceLaws` Stage-`T2` `0 sorry` + 85-dps `51.47 ms` joint witness: `B★★_K2` `1.280%` med / `1.160%` wtd / `1.866%` mean binding across `2,542` nuclides, `212Po Q_alpha` `-0.88%`; `B★★_K1,uncap` `0.749%` med / `1.333%` mean binding, `0.0099%` med rest mass; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13290 (`3c09c60051846f78e5299903c52521e3d6806578` -> `4190c0d01b23704abc588ea39d0f38eedd0f678f`).
