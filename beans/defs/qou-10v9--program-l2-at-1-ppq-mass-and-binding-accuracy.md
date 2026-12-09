@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T07:33:49Z
+updated_at: 2026-12-09T07:48:41Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -83,7 +83,7 @@ Owner-approved Wave-3 Accuracy checklist (2026-12-09, `parent: qou-10v9`):
 Owner-approved Wave-4 Zero-Fit Algebraic & Scorecard Closures (2026-12-09, v2.0 Post-Red-Team Scrub `RT-01..RT-10`, `parent: qou-10v9`):
 - [x] `qou-w4e2` (completed in `#13284` @ `2e56dc73a0e5`): Wave-4 Phase 1A — Full 3×3 Skew-Cayley Electroweak Unitarity, Correlated `(V_ud^★, g_A^★, Δ_R^V)` `(Ft, τ_n)` Evaluation, & Two-Coupling Projective GQW Weinberg Running (`RT-02, RT-03`);
 - [ ] `qou-w4n1`: Wave-4 Phase 1B — Unified Zero-Fit Nuclear Functional `B★★(Z, N)` & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (`RT-01`, 0 Bulk Double-Count);
-- [ ] `qou-w4s4`: Wave-4 Phase 1C — Closing Spacetime `[OPEN]` Interfaces: `TL_3`/`H_3` `(2,1)` `AW(3)` `q`-Heun Accessory Map, Unimodular `T_d` Cometric `O(h)` Viscosity Cancellation, & `2 ↔ 3` Pachner Regge Cocycle (`RT-06, RT-07`);
+- [x] `qou-w4s4` (completed in `#13285` @ `728e98e3b834`): Wave-4 Phase 1C — Closing Spacetime `[OPEN]` Interfaces: `TL_3`/`H_3` `(2,1)` `AW(3)` `q`-Heun Accessory Map, Unimodular `T_d` Cometric `O(h)` Viscosity Cancellation, & `2 ↔ 3` Pachner Regge Cocycle (`RT-06, RT-07`);
 - [ ] `qou-w4m3`: Wave-4 Phase 2A — First-Principles `Δm_np` Closure: Corrected Relativistic Elastic Born Cottingham `(I_0, I_2)` + `SU(6)` Diquark `Q_iso` + `#13260` Type-B Strong Split (`RT-04, RT-05`);
 - [ ] `qou-w4d5`: Wave-4 Phase 2B — Unsaturated Pre-α (`A = 2, 3`) Dipole-Regularized Coupled `³S₁–³D₁` Deuteron System (`G = diag(8,1)` Self-Adjoint) & Hall–Post `K_3` Triton Identity (`RT-08, RT-09, RT-10`).
 
