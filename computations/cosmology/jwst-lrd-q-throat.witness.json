@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T17:03:05.213429+00:00",
-  "commitSha": "721988848f8baa7d0f7da13bdc8fa907c09e4853",
+  "computedAt": "2026-12-09T17:16:52.042961+00:00",
+  "commitSha": "b71b28f3680af23a5fb1f3921da5124c48ed67cc",
   "assertions": [
     {
       "name": "skein_discriminant_d_sq_minus_h_sq_eq_4_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "jwst-lrd-q-throat",
   "scriptFile": "jwst_lrd_q_throat_95dps.py",
   "scriptHash": "9e122b4c12f8",
-  "scriptCommitSha": "721988848f8baa7d0f7da13bdc8fa907c09e4853",
+  "scriptCommitSha": "bc7c245066380c6db1d7976b6e05b19c1c567fa1",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 95,
