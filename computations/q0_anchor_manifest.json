@@ -1578,6 +1578,7 @@
     "spectral_coordinates_all_atoms",
     "spectral_decomposition_qvalue_d",
     "spectral_selector_validate",
+    "spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe",
     "staircase_ew_disjoint_spectrum",
     "staircase_ew_predictions",
     "staircase_ew_residual_conjecture",
