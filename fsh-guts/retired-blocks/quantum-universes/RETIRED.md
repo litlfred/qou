@@ -1,0 +1,13 @@
+# Retired to the Recycle Bin: retired-blocks/quantum-universes
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-09 | `folio/quantum-observable-universe/quantum-universes/categorical-connection-remark.jsonld` | cb3ff1b4a08 | qou-ylm8 (2026-12-07 one-voice rule): retire 1-sentence graphical pun stub snake-identity-remark and broken-layout 2-sentence shim categorical-connection-remark (0 incoming links) | none recorded | kept |
+| 2026-12-09 | `folio/quantum-observable-universe/quantum-universes/categorical-connection-remark.md` | cb3ff1b4a08 | qou-ylm8 (2026-12-07 one-voice rule): retire 1-sentence graphical pun stub snake-identity-remark and broken-layout 2-sentence shim categorical-connection-remark (0 incoming links) | none recorded | kept |
+| 2026-12-09 | `folio/quantum-observable-universe/quantum-universes/categorical-connection-remark.qa.json` | cb3ff1b4a08 | qou-ylm8 (2026-12-07 one-voice rule): retire 1-sentence graphical pun stub snake-identity-remark and broken-layout 2-sentence shim categorical-connection-remark (0 incoming links) | none recorded | kept |
+| 2026-12-09 | `folio/quantum-observable-universe/quantum-universes/categorical-connection-remark.ts` | cb3ff1b4a08 | qou-ylm8 (2026-12-07 one-voice rule): retire 1-sentence graphical pun stub snake-identity-remark and broken-layout 2-sentence shim categorical-connection-remark (0 incoming links) | none recorded | kept |
+| 2026-12-09 | `folio/quantum-observable-universe/quantum-universes/snake-identity-remark.jsonld` | cb3ff1b4a08 | qou-ylm8 (2026-12-07 one-voice rule): retire 1-sentence graphical pun stub snake-identity-remark and broken-layout 2-sentence shim categorical-connection-remark (0 incoming links) | none recorded | kept |
+| 2026-12-09 | `folio/quantum-observable-universe/quantum-universes/snake-identity-remark.md` | cb3ff1b4a08 | qou-ylm8 (2026-12-07 one-voice rule): retire 1-sentence graphical pun stub snake-identity-remark and broken-layout 2-sentence shim categorical-connection-remark (0 incoming links) | none recorded | kept |
+| 2026-12-09 | `folio/quantum-observable-universe/quantum-universes/snake-identity-remark.ts` | cb3ff1b4a08 | qou-ylm8 (2026-12-07 one-voice rule): retire 1-sentence graphical pun stub snake-identity-remark and broken-layout 2-sentence shim categorical-connection-remark (0 incoming links) | none recorded | kept |
