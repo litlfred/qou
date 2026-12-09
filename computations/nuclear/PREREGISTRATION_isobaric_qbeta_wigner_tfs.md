@@ -1,0 +1,61 @@
+# Pre-Registration: Pre-Archimedean Shared-`A` Isobaric Perturbation Operator, Unit-Exact Cottingham `Q_n(q₀)`, Wigner `SU(4)` `|N - Z|(|N - Z| + 4)` Symmetry Kink, Lipkin–Nogami Deformed Gap Smoothing, & Zero-Fit Hartree–Thomas–Fermi–Scott Atomic Rearrangement `ΔB_e(Z)` (2026-12-09)
+
+Bean `qou-w7a5` (`w7a5-qbeta-sub8`). Written and committed **in its own commit prior to running** `computations/nuclear/isobaric_qbeta_wigner_tfs_probe.py` against `AME2020`.
+
+## 1. Strict Calibration, Precision & Anti-Fit Protocol (`NO FITTING, EXCEPT CAL-1/2/3`)
+
+- **Working / output precision:** `mpmath` at `WORK_DPS = 95` (`QOU_COMPUTE_DPS=95`, `QOU_OUTPUT_DPS=85`), zero `float64` imports, casts, or literals (`parse_float=str` on all JSON loads).
+- **Allowed physical inputs (CAL-1/2/3 only, zero nuclear fits):**
+  1. **CAL-1:** Electron mass $m_e$ (`codata("electron mass energy equivalent in MeV")`).
+  2. **Proton-pinned substrate modulus:** $q_0 = \texttt{q\_at}(95)$ from $m_p / m_e$ (`q0Anchor = "proton"`), fixing the Form-B Bring–Schwinger fine-structure root $\alpha_{\mathrm{EM}}(q_0) = \texttt{solve\_form\_b\_alpha}(q_0)$ (`137.035999127\dots^{-1}`) and categorical Hartree energy
+     $$E_h(q_0) = m_e c^2\,\alpha_{\mathrm{EM}}(q_0)^2.$$
+  3. **CAL-3:** Charged-pion mass $m_{\pi^\pm} = 139.57039\;\mathrm{MeV}$, fixing reduced pion Compton length $\bar{\lambda}_\pi = \hbar c / m_{\pi^\pm}$, virial Fermi-droplet symmetry scale $2 a_{\mathrm{kin}}^{\mathrm{FCC}} = \frac{1}{3}\bigl(\frac{3\pi^2}{4}\bigr)^{2/3} \frac{m_{\pi^\pm}^2}{m_p(q_0)}$, droplet surface-to-volume ratio $\kappa_{SS}(q_0) = \frac{9}{4} q_0^{-1}$, tetrahedral contact weight $w_{\mathrm{tet}}(q_0)$, and framing Thomas–Dirac spin–orbit scale $E_{\mathrm{TD}}(q_0) = \frac{(q_0 - q_0^{-1})^2 m_{\pi^\pm}^2}{2 m_p(q_0)}$.
+- **Zero post-hoc selection (`selected = "none"`):** Every candidate arm below contains **zero** fitted parameters and is reported side-by-side without post-hoc arm selection across all `1,009` composite `AME2020` $\beta^-$ transitions, all `2,542` `AME2020` nuclear bindings, and all `1,051` `AME2020` $\alpha$-emitters (plus the canonical 6-emitter trans-lead/actinide Fröman+BCS WKB cohort).
+
+## 2. Pre-Registered Zero-Fit Mathematical & Physical Mechanisms
+
+### M1. Pre-Archimedean Shared-`A` Isobaric Difference Cancellation (`[CommRing R]`)
+Decomposing nuclear binding at $A = Z + N$ into any purely $A$-dependent bulk volume, surface, and smooth Strutinsky envelope $B_{\mathrm{core}}(A)$ plus isobaric state functional $B_{\mathrm{iso}}(A, Z, N)$,
+$$B(Z, N) = B_{\mathrm{core}}(A) + B_{\mathrm{iso}}(A, Z, N),$$
+every $\beta^-$ step $(Z, N) \to (Z + 1, N - 1)$ ($N \ge 1$) satisfies $(Z + 1) + (N - 1) = Z + N = A$ and cancels $B_{\mathrm{core}}(A)$ identically over `[CommRing R]` before Archimedean evaluation:
+$$\Delta_{\beta^-} B(Z, N) := B(Z + 1, N - 1) - B(Z, N) = B_{\mathrm{iso}}(A, Z + 1, N - 1) - B_{\mathrm{iso}}(A, Z, N).$$
+
+### M2. Unit-Exact Inelastic Cottingham + Reeb Foldy–Darwin Free-Neutron Endpoint $Q_n(q_0)$
+Replaces the legacy `master-atlas` `q_beta_base_MeV` offset ($0.765090\;\mathrm{MeV}$, $-17.24\;\mathrm{keV}$ bias) used in `#13312` with the unit-exact four-strand Type-B $(3, 1)$ strong + Walker–Loud once-subtracted $\mathrm{SU}(6)$ Reeb-dipole Cottingham + Reeb $1 / (96 q_0^2)$ Foldy–Darwin recoil endpoint (`#13305`, `qou-w5m4`):
+$$\Delta m_{np}^{\mathrm{A1}}(q_0) = \Bigl[(q_0^2 - 1)^4 m_p(q_0) + \frac{\alpha_{\mathrm{EM}}(q_0)}{2\pi} m_p(q_0)\bigl(-I_E^{\mathrm{WL}}(\kappa_{\mathrm{Reeb}}) + (\mu_n^2 - \mu_p^2)_{\mathrm{Reeb}} I_M^{\mathrm{WL}}(\kappa_{\mathrm{Reeb}})\bigr)\Bigr]\!\left(1 - \frac{1}{96 q_0^2}\right),$$
+$$Q_n(q_0) = \Delta m_{np}^{\mathrm{A1}}(q_0) - m_e \approx 0.782369\;\mathrm{MeV} \quad (+0.0045\%\text{ vs }0.782334\;\mathrm{MeV}).$$
+Leaves all `2,542` nuclear bindings and `1,051` derived $Q_\alpha$ values identically unchanged (`0` shift).
+
+### M3. Zero-Fit Categorical Hartree–Thomas–Fermi–Scott Atomic Electron-Shell Rearrangement $\Delta B_e(Z)$
+Tabulated `AME2020` $Q_{\beta^-}^{\mathrm{AME}}(Z, N) = [M_{\mathrm{atom}}(Z, N) - M_{\mathrm{atom}}(Z + 1, N - 1)] c^2$ measures neutral atomic mass differences, which exceed bare nuclear $Q_{\beta^-}^{\mathrm{nuclear}}(Z, N)$ by the positive neutral-atom electron binding energy gain:
+$$Q_{\beta^-}^{\mathrm{atomic}}(Z, N) = Q_{\beta^-}^{\mathrm{nuclear}}(Z, N) + \Delta B_e(Z), \qquad \Delta B_e(Z) := B_e(Z + 1) - B_e(Z) > 0.$$
+Using the Roberts closed-form Thomas–Fermi constant $c_{\mathrm{TF}}^{\mathrm{Rob}} = \frac{1225}{144(12\pi)^{2/3}}$ and Scott's exact inner K-shell quantum correction $-\frac{1}{2} Z^2 E_h$ (Scott 1952) at categorical Hartree scale $E_h(q_0) = m_e c^2\,\alpha_{\mathrm{EM}}(q_0)^2$:
+$$B_e^{\mathrm{TFS}}(Z) = E_h(q_0)\!\left(c_{\mathrm{TF}}^{\mathrm{Rob}} Z^{7/3} - \frac{1}{2} Z^2\right), \qquad \Delta B_e^{\mathrm{TFS}}(Z) = B_e^{\mathrm{TFS}}(Z + 1) - B_e^{\mathrm{TFS}}(Z) > 0 \quad (\forall Z \ge 1).$$
+
+### M4. Shared-`A` Hellmann–Feynman Deformation-Averaged Nilsson Isobaric Difference & Complete Magic-Core Coverage
+Across all doubly-magic floor cores $c_A = Z_{\mathrm{floor}} + N_{\mathrm{floor}} \ge 4$ of `CLOSURES = (0, 2, 8, 20, 28, 50, 82, 126, 184, 258)`, let $\beta_2(i) = \beta_2^{\mathrm{eff}}(Z, N)$ and $\beta_2(f) = \beta_2^{\mathrm{eff}}(Z + 1, N - 1)$ be the level-crossing-saturated Nilsson deformations, with shared-`A` midpoint and step
+$$\bar{\beta}_2 := \frac{\beta_2(i) + \beta_2(f)}{2}, \qquad \Delta\beta_2 := \beta_2(f) - \beta_2(i), \qquad \bar{\theta}_{\mathrm{eff}}^2 := \left(\frac{\bar{\beta}_2}{\beta_0(A)}\right)^2.$$
+By variational stationarity $\partial E_{\mathrm{def}} / \partial\beta_2 |_{\beta_2^*} = 0$ (Hellmann–Feynman theorem), expanding around $\bar{\beta}_2$ eliminates spurious first-order $\bar{S}_0 (e^{-\theta_f^2} - e^{-\theta_i^2})$ subtraction jitter and cancels the shared-`A` surface stiffness $\frac{2}{5} a_{\mathrm{surf}} A^{2/3}$ inside $C_2^{\mathrm{BW}}(Z, A)$, leaving the fixed-shape Nilsson shell step plus quadratic shape relaxation:
+$$\Delta_{\beta^-}^{\mathrm{HF}} B_{\mathrm{sh}}(Z, N) = \bigl(S_0(Z + 1, N - 1) - S_0(Z, N)\bigr)\,e^{-\bar{\theta}_{\mathrm{eff}}^2} + \frac{\eta_{\mathrm{BW}}}{8}\bigl(C_2^{\mathrm{BW}}(Z + 1, A) - C_2^{\mathrm{BW}}(Z, A)\bigr)(\Delta\beta_2)^2$$
+(with $\eta_{\mathrm{BW}} = 1$ unnormalized or $\eta_{\mathrm{BW}} = \frac{5}{2\pi}$ for spherical-harmonic $Y_{20}$ stiffness $\frac{5}{4\pi} C_2^{\mathrm{BW}} \beta_2^2$).
+
+### M5. Wigner `SU(4)` Supermultiplet Symmetry Kink `|N - Z|(|N - Z| + 4)` vs `(N - Z)²` & Lipkin–Nogami Deformed Gap Smoothing
+1. **Wigner `SU(4)` Casimir ablation (`I = N - Z ↦ I - 2`):**
+   - Pure parabola control: $C_{\mathrm{par}}(I) = I^2$ (step $4(|I| - 1)$ for $I \ge 2$; `0` at $I = 1$).
+   - Virial kinetic parabola + Wigner `SU(4)` Majorana interaction: $\frac{1}{2}\bigl(I^2 + |I|(|I| + 4)\bigr) = |I|(|I| + 2)$ (step $4|I| = 4(|I| - 1) + 4$ for $I \ge 2$).
+   - Full Wigner `SU(4)` supermultiplet Casimir $4 T(T + 2)$: $C_{\mathrm{SU}(4)}(I) = |I|(|I| + 4) = I^2 + 4|I|$ (step $4(|I| + 1) = 4(|I| - 1) + 8$ for $I \ge 2$; `0` at $I = 1$; invariant under $\Delta Z = -2, \Delta N = -2$ $\alpha$-decay!).
+2. **Lipkin–Nogami deformed gap smoothing (`k = 12` FCC coordination $\implies \Omega = 6$ Kramers pairs):**
+   Particle-number projection ($\lambda_2 = G/4$, Lipkin 1960; Nogami 1964) lifts the spherical $\Omega = 6$ pairing gap from mean-field BCS $\frac{\Omega}{2} G = 3\frac{w_{\mathrm{tet}}(q_0)}{\sqrt{A}}$ to the exact Racah seniority three-point gap $\frac{\Omega + 1}{2} G = \frac{7}{2}\frac{w_{\mathrm{tet}}(q_0)}{\sqrt{A}}$, while Nilsson level spreading $\bar{\theta}_{\mathrm{eff}}^2 \in [0, 1)$ smoothly quenches the $+2\lambda_2 (1 - \bar{\theta}_{\mathrm{eff}}^2)$ degeneracy boost:
+   $$\Delta_{\mathrm{LN}}(A, \bar{\theta}_{\mathrm{eff}}) = \frac{7 - \bar{\theta}_{\mathrm{eff}}^2}{2}\,\frac{w_{\mathrm{tet}}(q_0)}{\sqrt{A}}, \qquad \delta_{np}(A) = \frac{6\,w_{\mathrm{tet}}(q_0)}{A}.$$
+
+## 3. Pre-Registered Zero-Fit Candidate Arms (`selected = "none"`)
+
+1. `arm_0_w7a2_skew4_baseline`: Exact `#13312` (`qou-w7a2` `arm_3`) baseline (`q_n_T3`, direct state subtraction, 6-core `polar_by_core`, bare BCS `3 w_tet / sqrt(A)` + GM `6 w_tet / A`, `|I|(|I|+2)`, `k_skew = 4`, `ΔB_e = 0`).
+2. `arm_1_cottingham_qn_plus_tfs_atomic`: `#13312` `arm_3` + unit-exact Cottingham–Foldy–Darwin $Q_n(q_0)$ + Hartree–Thomas–Fermi–Scott $\Delta B_e^{\mathrm{TFS}}(Z)$ (`0` change to `2,542` bindings and `1,051` bare $Q_\alpha$).
+3. `arm_2_shared_a_hf_nilsson_ln_virial_su4_skew4`: + Pre-Archimedean shared-`A` Hellmann–Feynman midpoint-deformation Nilsson operator (complete magic-core `polar_by_core`, `k_skew = 4`) + Lipkin–Nogami deformed gap smoothing $\Delta_{\mathrm{LN}}(A, \bar{\theta}_{\mathrm{eff}})$ + virial kinetic $I^2$ / Wigner `SU(4)` $|I|(|I|+4)$ split.
+4. `arm_3_shared_a_hf_nilsson_ln_parabola_no_wigner`: Same as `arm_2` with pure $(N - Z)^2$ parabola (`0` Wigner linear term — negative control isolating the Wigner kink).
+5. `arm_4_shared_a_hf_nilsson_ln_full_wigner_su4`: Same as `arm_2` with full Wigner `SU(4)` $|N - Z|(|N - Z| + 4)$ Casimir (`4 T(T + 2)`).
+6. `arm_5_shared_a_hf_nilsson_ln_virial_su4_sym_shell`: Same as `arm_2` evaluated on the symmetric Strutinsky intra-shell parabola (`k_skew = 0`, comparing symmetric vs trans-lead-skewed shell derivatives under shared-`A` Hellmann–Feynman perturbation).
+7. `arm_6_shared_a_hf_nilsson_ln_virial_su4_y20_bw`: Same as `arm_2` evaluated on the `Y_{20}` Bohr–Wheeler macroscopic stiffness surface (`(5 / (4\pi)) C_2^{\mathrm{BW}} (\beta_2^{\mathrm{eff}})^2`), testing simultaneous `< 0.90%` `2,542`-nuclide binding accuracy, closed trans-lead $Q_\alpha$, and sub-`10%` composite `1,009`-transition $Q_{\beta^-}$.
+
+For every arm, report: `1,009`-transition median `|ΔQ|/Q` (`%`), mean `|ΔQ|/Q` (`%`), median `|ΔQ|` (`keV`), mean `|ΔQ|` (`keV`), exothermic count `/ 1,009`, `odd-A` / `ee -> oo` / `oo -> ee` sub-cohort median `%`, `2,542`-nuclide binding median `%`, `1,051`-emitter $Q_\alpha$ invariance/accuracy, ${}^{208}\mathrm{Pb}$ $\alpha$-stability, and 6-emitter derived-$Q_\alpha$ Fröman+BCS WKB `|dex|`.
