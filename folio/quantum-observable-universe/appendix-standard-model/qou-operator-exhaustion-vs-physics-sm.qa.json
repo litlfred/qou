@@ -4,27 +4,10 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "5458110866de",
-          "ts": "00cd3c4d31e0",
-          "lean": "21f79c617c39",
-          "lean_statement": "d5025a966bf7"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sibling4-w8a4",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-09T21:45:14.181Z",
-        "reviewed_sha": "0d5ffa200783f14e49793d013abe40b6abcc2621",
-        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:qou-operator-exhaustion-vs-physics-sm (and prf:qou-operator-exhaustion-vs-physics-sm) and the four conjuncts of QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package (and sibling thm_qou_operator_exhaustion_vs_physics_sm) over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix/ModuleCat, 0 [Field], 0 R/C)."
-      },
-      {
-        "field_hash": {
-          "md": "5458110866de",
+          "md": "528669c0594b",
           "ts": "19170876cdd9",
-          "lean": "21f79c617c39",
-          "lean_statement": "d5025a966bf7"
+          "lean": "11af09b93213",
+          "lean_statement": "25f04d56c38c"
         },
         "result": "pass",
         "reviewer": {
@@ -32,28 +15,11 @@
           "id": "agent:sibling4-w8a4",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T21:53:22.622Z",
-        "reviewed_sha": "0d5ffa200783f14e49793d013abe40b6abcc2621",
-        "evidence": "Verified exact 1-to-1 correspondence between Items 1-4 of thm:qou-operator-exhaustion-vs-physics-sm (and prf:qou-operator-exhaustion-vs-physics-sm) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms)."
-      },
-      {
-        "field_hash": {
-          "md": "fd16368ad53d",
-          "ts": "19170876cdd9",
-          "lean": "21f79c617c39",
-          "lean_statement": "d5025a966bf7"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sibling4-w8a4",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-09T21:57:25.259Z",
-        "reviewed_sha": "0d5ffa200783f14e49793d013abe40b6abcc2621",
-        "evidence": "Verified exact 1-to-1 correspondence between Items 1-4 of thm:qou-operator-exhaustion-vs-physics-sm (and prf:qou-operator-exhaustion-vs-physics-sm) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms)."
+        "reviewed_at": "2026-12-09T22:19:15.807Z",
+        "reviewed_sha": "0246b2acfcef29dac86eeb45e130881153efa137",
+        "evidence": "Verified exact 1-to-1 correspondence between Items 1-4 of thm:qou-operator-exhaustion-vs-physics-sm (flat d<=4 comparison, 8 active beyond-SM QOU operators in Rows 28-35, two algebraic exclusions, and exclusive Row 36 infrared completeness dichotomy with consistency witnesses) and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package (0 sorry, 0 axioms)."
       }
     ]
   },
-  "updated_at": "2026-12-09T21:57:25.259Z"
+  "updated_at": "2026-12-09T22:19:15.807Z"
 }
