@@ -3446,5 +3446,6 @@ import QOU.Transcendental.Nuclear.DEigenphaseLeCoshLogTwoMul
 import QOU.Transcendental.Nuclear.DEigenphaseCosBarOddCircle
 import QOU.Transcendental.Nuclear.DEigenphaseLadderFactorLeOne
 import QOU.Observations.BirthdayAxiomAuditAlgebraic
+import QOU.Observations.GabrielsHornDifferentialRedshift
 import QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization
 import QOU.Core.CategoricalBraKet
