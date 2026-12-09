@@ -4106,6 +4106,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chetyrkin-kniehl-steinhauser1997" },
   // 2026-12-09: Otsuka monopole tensor shell evolution & spin-saturation sum rule (qou-w5n3).
   { id: "otsuka2005" },
+  // 2026-12-09: Higgs quartic 2-loop RGE criticality, Coleman-Weinberg effective potential & spectral action (qou-w6s3).
+  { id: "coleman-weinberg1973" },
+  { id: "chamseddine-connes-marcolli2007" },
+  { id: "degrassi2012" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
