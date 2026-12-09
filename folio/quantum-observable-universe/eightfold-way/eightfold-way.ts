@@ -166,6 +166,9 @@ export default chapter({
       blocks: [
         "dictionary-flavor-layer",
         "torus-knot-flavour-labels-prior-art",
+        "cottingham-inelastic-breit-darwin",
+        "cottingham-inelastic-breit-darwin-proof",
+        "cottingham-inelastic-breit-darwin-comparison",
       ],
     }),
 

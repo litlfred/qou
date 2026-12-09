@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gasser-leutwyler-rusetsky2021-plb",
+  "type": "article-journal",
+  "title": "On the mass difference between proton and neutron",
+  "author": [
+    {
+      "family": "Gasser",
+      "given": "J."
+    },
+    {
+      "family": "Leutwyler",
+      "given": "H."
+    },
+    {
+      "family": "Rusetsky",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "814",
+  "page": "136087",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2021.136087",
+  "URL": "https://doi.org/10.1016/j.physletb.2021.136087"
+}
