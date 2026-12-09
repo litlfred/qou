@@ -382,6 +382,9 @@ export default chapter({
         "color-tube-extensive-channel-and-spectral-pair-weight-proof",
         "inter-nucleon-color-tube",
         "color-tube-extensive-channel-and-spectral-pair-weight-comparison",
+        "bstarstar-exact-difference-laws",
+        "bstarstar-exact-difference-laws-proof",
+        "unified-bstarstar-comparison",
       ],
     }),
 
