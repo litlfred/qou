@@ -12,7 +12,7 @@
   ],
   "label": "rem:fujita-miyazawa-3n-bbn-qvalues-comparison",
   "kind": "remark",
-  "title": "Zero-fit Fujita--Miyazawa $\\Delta(1232)$ two-pion-exchange closure along the Tjon line and Ikeda $\\alpha$-clusters, primordial `12`-reaction fusion $Q$-values, and the $d + d$ mirror-branch charge-symmetry-breaking convention audit",
+  "title": "Zero-fit Fujita--Miyazawa $\\Delta(1232)$ two-pion-exchange closure along the Tjon line and Ikeda $\\alpha$-clusters, primordial $12$-reaction fusion $Q$-values, and the $d + d$ mirror-branch charge-symmetry-breaking convention audit",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fujita-miyazawa-3n-bbn-qvalues",
     "papers/quantum-observable-universe/blocks/prop-deuteron-and-hall-post-three-body",

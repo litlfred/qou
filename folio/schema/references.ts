@@ -4141,6 +4141,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gallagher-moszkowski1958" },
   { id: "lux-pahlings2010" },
   { id: "lux-szoke2003" },
+  // 2026-12-09: Dirac bra-ket notation & categorical quantum mechanics / string-diagram prior-art pedigree.
+  { id: "dirac1939" },
+  { id: "lawvere1964" },
+  { id: "penrose1971" },
+  { id: "kelly-laplaza1980" },
+  { id: "joyal-street1991" },
+  { id: "baez2006" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
