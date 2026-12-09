@@ -54,6 +54,8 @@ export default chapter({
         "glossary-pivotal-category",
         "glossary-compact-closed-category",
         "glossary-r-linear-category",
+        "glossary-categorical-bra-ket",
+        "categorical-bra-ket-complements",
         "glossary-no-quasi-zeros",
         "glossary-cemetery-group",
       ],

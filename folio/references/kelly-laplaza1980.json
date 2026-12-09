@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kelly-laplaza1980",
+  "type": "article-journal",
+  "title": "Coherence for compact closed categories",
+  "author": [
+    {
+      "family": "Kelly",
+      "given": "G. M."
+    },
+    {
+      "family": "Laplaza",
+      "given": "M. L."
+    }
+  ],
+  "container-title": "Journal of Pure and Applied Algebra",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "volume": "19",
+  "page": "193-213",
+  "DOI": "10.1016/0022-4049(80)90101-2",
+  "URL": "https://doi.org/10.1016/0022-4049(80)90101-2"
+}

@@ -80,6 +80,7 @@ export default chapter({
         "intro-structure-to-numbers",
         "intro-model-and-measurement",
         "intro-observation-as-cut",
+        "intro-physics-notation-translation",
         "intro-sm-26-parameters",
         "intro-gg-hadron-highlights",
         "intro-eightfold-status",
