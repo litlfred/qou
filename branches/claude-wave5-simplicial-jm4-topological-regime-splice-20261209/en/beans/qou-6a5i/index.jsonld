@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6a5i",
+  "dcterms:title": "DEFECT (verified): archimedean_mass_commutes in appendix-surreals-archimedean/standard-part-functor.lean:32 is a tautology - (m-B_sym)=(m-B_qCLT) from hypothesis B_sym=B_qCLT via subst;rfl. The entire q-CLT convergence claim sits in the DISCARDED hypothesis while the docstring asserts it. Same shape as the surreal-squeeze tautology (qou-0exp)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T02:01:30Z",
+  "dcterms:modified": "2026-08-10T02:11:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6a5i--defect-verified-archimedean-mass-commutes-in-appen.md"
+  },
+  "dcterms:description": ""
+}

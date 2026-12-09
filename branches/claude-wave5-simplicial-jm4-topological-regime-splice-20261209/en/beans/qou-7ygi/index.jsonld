@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7ygi",
+  "dcterms:title": "DeltaLambdaDTRealization: does a genuine GRADED substrate structure force single-degree (top-cohomology) concentration of Δ_λ into H^top(\\U0001D4D1_λ)?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T14:06:09Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7ygi--deltalambdadtrealization-does-a-genuine-graded-sub.md"
+  },
+  "dcterms:description": "## Verdict (2026-08-02, PR #4581) — OPEN, sharply characterized\n\n**NO algebraic graded substrate structure forces the top-cohomology concentration**\n— proved sorry-free via a UNIFIED cancellation mechanism (`DeltaLambdaGradedConcentration.lean`).\n\nχ(l) = E(l)−O(l), total = E(l)+O(l); |χ| ≤ total, strict iff two-parity support,\nequality iff single-parity. Since |Δ_λ| = dim = total, any graded realization of Δ_λ\nis forced cancellation-free (`deltaLambda_realization_is_cancellation_free`). The honest\njet-order/coinvariant TOWER H_λ is a genuine two-parity multiplicity space (fake degree\nf_λ(q)), cancels to f_λ(-1) < dim, never equals Δ_λ. KLR-semisimple/Demazure give the\nsame spread.\n\nThe concentration = removal of multiplicity-grading cancellation = single-parity =\nSpringer H^{2n(λ)}(𝓑_λ)=V_λ, a GEOMETRIC categorification input the 13 drivers do not\nsupply. Unifies count(#4559)/SDP(#4570)/valuation(#4574) under one mechanism.\n\nDeltaLambdaDTRealization stays OPEN. The EXACT missing input, now named: a driver-internal\nconstruction of a space with symmetric obstruction theory whose cohomology is concentrated\nin the single degree 2n(λ) with fibre V_λ (Springer top-cohomology realized, not imported).\nVALUE Δ_λ = (-1)^{n(λ)}·dim unaffected (two substrate scalars). Audit:\ndocs/audits/2026-08-02-deltalambda-graded-concentration-frontier.md\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-02 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8296, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

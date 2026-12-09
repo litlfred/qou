@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-ladder-relation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-ladder-relation",
+  "kind": "proposition",
+  "title": "The muon and tau words are rungs of one ladder in $H_3(q)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-muon",
+    "papers/quantum-observable-universe/blocks/def-tau-lepton",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "cites": [
+    "references/kassel2008",
+    "references/bokutchen2015pbw"
+  ],
+  "tags": [
+    "lepton",
+    "muon",
+    "tau",
+    "hecke-algebra",
+    "groebner-shirshov",
+    "s-polynomial"
+  ],
+  "leanRef": "qou:QOU.ParticleSPolyRelations.lepton_ladder",
+  "text": "lepton-ladder-relation.md",
+  "provenance": "authored"
+}

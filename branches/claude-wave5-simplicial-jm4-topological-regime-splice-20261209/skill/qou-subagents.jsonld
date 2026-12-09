@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-subagents.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "sha": "420ea6184e88d7e23186ec2b0c7c334eac099454",
+    "pr": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "run": "48257162915"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-subagents",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-subagents",
+      "title": "QOU subagents with persistent memory",
+      "description": "\"The five subagents under .claude/agents/ with project memory, what each remembers, and how a session hands them context.\"",
+      "instructionsPath": "skills/local/qou-subagents.md",
+      "instructionLines": 137,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

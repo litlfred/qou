@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFECT in AGENTS.md: markovWeights_eq_jones_of_threeRow_eq_zero is cited for its own HYPOTHESIS (qou-6moa)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6moa",
+  "dcterms:title": "DEFECT in AGENTS.md: markovWeights_eq_jones_of_threeRow_eq_zero is cited for its own HYPOTHESIS",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-26T14:15:29Z",
+  "dcterms:modified": "2026-11-24T09:50:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6moa--defect-in-agentsmd-markovweights-eq-jones-of-three.md"
+  },
+  "dcterms:description": "## The mis-citation\n\nAGENTS.md (§\"q₀ anchor convention\", R1 block) states that `y_(1³) = 0` holds *by\nconstruction* under convention D, **citing\n`markovWeights_eq_jones_of_threeRow_eq_zero`**. That declaration runs the other\nway. Literal signature,\n`folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean:119`,\ncontext `variable {R : Type*} [CommRing R] [IsDomain R]`:\n\n```lean\ntheorem markovWeights_eq_jones_of_threeRow_eq_zero (q qi z y₃ y₂₁ y₁₃ : R)\n    (hqi : q * qi = 1)\n    (hnorm : y₃ + 2 * y₂₁ + y₁₃ = 1)\n    (hsigma : q * y₃ + (q - qi) * y₂₁ + (-qi) * y₁₃ = z)\n    (hsigmasigma : q ^ 2 * y₃ + (-1) * y₂₁ + qi ^ 2 * y₁₃ = z ^ 2)\n    (hTL : y₁₃ = 0)          -- ← HYPOTHESIS\n    (hfaith : y₂₁ ≠ 0) :     -- ← and faithfulness on the 2-row block is another\n    (q + qi) ^ 2 * y₂₁ = 1 ∧ y₃ = 1 - 2 * y₂₁ ∧ z * (q + qi) = q ^ 2\n```\n\nSo `y₁₃ = 0` is the **hypothesis** and **convention D is the conclusion** — the\nimplication the document wants is the exact reverse. And `hfaith` is\nload-bearing, not decorative: the same file's `markovWeights_degenerate_root`\nproves that dropping it makes the conclusion **false** (the `y = (1,0,0)` trivial\ncharacter at `z = q`), not merely unprovable. A declaration that *assumes* a form\nof faithfulness cannot be evidence about faithfulness.\n\n## The correct citations, both sorry-free on `main`\n\n- `QOU.QBeta.TemperleyLiebTower.conventionD_kills_antisymmetriser`\n  (`TemperleyLiebTower.lean:368`) — `z·(q²+1) = q³` plus the three moment\n  equations gives `y₁₃ = 0`. This is the forward direction.\n- `QOU.BraidsAndKnots.FibreDimensionForcesTL.threeRow_eq_zero_of_jones_ocneanu`\n- and for general `n` on the actual weight,\n  `QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows`\n  (`OcneanuWeight.lean:142`), unconditional over any field with `q²+1 ≠ 0` —\n  which is what PR #7458 uses.\n\n## Why this is not fixed in #7458\n\nIt is a citation swap inside a STRICT document, and the standing rule is to ask\nthe owner before changing things unless the change increases precision or is\ncorpus-derived. It *is* corpus-derived (the Lean signature decides it and a\nreviewer can check it by opening one file), so it qualifies — but a STRICT\ndocument is where a wrong edit costs the most, so it was raised in the PR body\nwith the signature quoted rather than swept. **Blast radius**: the report that\nfound it counted ~35 corpus sites citing this declaration; whether any of them\nrepeat the reversal is NOT measured and is the first thing to do here.\n\nFound by the corpus-grep for PR #7458 (bean `qou-r7kp`), 2026-09-26.\n\n\n## MEASURED 2026-09-26 — it is a CLASS, 14 reversed across 9 files\n\nPopulation: **81 line hits / 56 files** excluding `__pycache__`. (My first figure\nof 82/57 counted the stale `computations/__pycache__/wedderburn_jones_markov.cpython-311.pyc`.\nBoth are right about different populations — say which.) The bean's own original\n\"~35\" was low by ~60 %.\n\n**Tally: REVERSED 14 · HFAITH-DROPPED 2 · UNCLEAR 2 · CORRECT 49 · NEUTRAL 14.**\n\n**The corpus is overwhelmingly RIGHT about this** — 49 correct against 14\nreversed, and four sites explicitly warn against exactly this reversal\n(`docs/audits/2026-08-16-two-row-cap-proved-and-deltalambda-magnitude.md:73`,\n`MassTheory/TwoRowCapDerived.lean:256`, `FibreDimensionForcesTL.lean:165`,\n`qbeta_cap_is_jointly_determined_probe.py:9`). **Nothing reader-facing\n(`content/**/*.md`) is affected, and no validator's verdict changes.**\n\n### FIXED (this bean's PR #7459)\n\n| site | status |\n|---|---|\n| `AGENTS.md` §q₀-anchor PSD-reading block | fixed + 🛑 note |\n| `QOU/Mass/AltCharShiftMultiset.lean:381` | fixed + 🛑 note; `lean`-direct RC=0 |\n\nThose two plus `.beans/qou-99qc:2523` were **the same sentence in three places**,\nbacked by one probe.\n\n### STILL REVERSED — 12 hits / 7 files, NOT swept (needs owner scope)\n\nSpelling A, *\"that vanishing IS convention D\"*:\n- `computations/qbeta/qbeta_ecat_block_cost_vector_probe.py:46,259` → witness\n- `computations/qbeta/qbeta-ecat-block-cost-vector.witness.json:19` (`checks[].source`)\n- `computations/qbeta/qbeta_reading3_does_not_constrain_the_budget_probe.py:35,224` → witness\n  — **this probe is the SOURCE of the AGENTS.md paragraph**\n- `computations/qbeta/qbeta-reading3-does-not-constrain-the-budget.witness.json:12`\n\nSpelling B, asserted as an **iff** and used in the ⟸ direction (wrong in *both*\nhalves — ⟸ is a different lemma, ⟹ is false without `hfaith`):\n- `computations/deltalambda/wlambda_qbeta_d_ladder_attack_options.py:31,110` → witness\n- `computations/deltalambda/qbeta-d-ladder-attack-options.witness.json:24` (`checks[].detail`)\n- `docs/audits/2026-08-29-convention-d-qbeta-front-adversarial-audit.md:31-32`\n  — **also carries two stale line numbers**: cites `MarkovTraceTLUniqueness.lean:97`\n  and `:147`; the declarations are at **119** and **169**.\n\nSpelling C, D ⟹ TL as an explicit inference chain:\n- `docs/audits/2026-08-21-cds1-d-frame-ladder-state-synthesis.md:45` — reasons\n  *from* `z_D·[2]_q = q²` *to* the TL weight vector. The cleanest instance of the\n  error, and it is a **state synthesis** (written to be read as the current\n  position, not a dated snapshot).\n\nBeans (append, never rewrite — `scripts/bean-append-merge.py` at merge time):\n`.beans/qou-99qc:2523`, `.beans/qou-cds1:4972`. **Correction notes appended\n2026-09-26.**\n\n### 🛑 The claim SURVIVES a citation-keyed sweep\n\nThree further files assert *\"that vanishing IS convention D\"* with **no lemma\nnamed at all** — invisible to any grep on the identifier:\n`qbeta_knot_operator_ilp_ohara_cost_probe.py:270`,\n`qbeta_ecat_lp_radical_pairing_probe.py:30,207` (the last → witness). Found with\n`grep -rn \"vanishing IS convention D\\|vanishing \\*is\\* convention D\\|two-row truncation that defines convention D\"`.\n**Grep the phrase, not the identifier** — detector-blindness class, worth a row in\n`docs/audits/2026-08-15-detector-blindness-taxonomy.md`.\n\n### The `qou-3nva` audit-doc precedent does NOT cleanly apply\n\n`qou-3nva:2771` leaves dated audit docs as *\"historical records of that\nanalysis\"*. That protects a **superseded number** — *\"we measured 4.66e6 that\nday\"* is a true statement about a past measurement. *\"Lemma X proves P\"* is not:\nthe signature has not changed, so it was wrong on the day it was written and\nstays wrong. Recommendation (agent judgement): fix both audit docs in the 🛑-note\nstyle, preserving the original sentence.\n\n### The replacement lemmas differ in TYPECLASS — do not swap the wrong one in\n\n| lemma | typeclass | scope |\n|---|---|---|\n| `QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows` (`:142`) | `[Field R]`, one hypothesis `q²+1 ≠ 0` | general `n`, the actual Ocneanu weight |\n| `QOU.BraidsAndKnots.FibreDimensionForcesTL.threeRow_eq_zero_of_jones_ocneanu` (`:179`) | `[CommRing R] [IsDomain R]`, division-free | `n = 3`, **same variable frame** as the defective lemma |\n| `QOU.QBeta.TemperleyLiebTower.conventionD_kills_antisymmetriser` (`:368`) | **`[Field R] [LinearOrder R] [IsStrictOrderedRing R]`** (`section PinningOrdered`) | `n = 3`, **archimedean only** |\n\nThe third is the wrong citation at any §7c generic-`R` site. Verified by reading\nthe `section`/`variable` structure, not taken from a report.\n\n**`threeRow_eq_zero_of_jones_ocneanu`'s own docstring already states the\ndistinction this bean is about**, verbatim: *\"The converse direction of\n`markovWeights_eq_jones_of_threeRow_eq_zero`: there, `y_(1³) = 0` implies\n`z·[2] = q²`; here, `z·[2] = q²` implies `y_(1³) = 0`.\"* The sentence existed one\nfile over the whole time.\n\n### Machine consumers: none\n\nThree witness `source`/`detail` fields carry it; the witness validators key on\nstructure (`scriptHash`, `q0Anchor`, LP-dual fields), never on prose. The registry\nvalidator prints `forcing_note[:120]` only inside an R6 error message, and within\nthat window the **correct** direction is what surfaces. `trace-convention-audit.ts`\nkeys on decimal literals and cannot see a lemma name.\n\n### HFAITH-DROPPED, 2 mild fields, both in `trace-convention-registry.json`\n\n`:199` and `:362` say `markovWeights_…` forces D *\"uniquely\"* without the word\n\"faithful\" — and \"uniquely\" is exactly what `hfaith` buys. The **file** covers\nitself: `:173`, 26 lines above, spells out both roots (`z = q` degenerate and\n`z = z_D`) and is **the corpus's single best citation of this lemma**. Left as-is.\n\n## Resolution (2026-11-16, PR [`litlfred/qou#8151`](https://github.com/litlfred/qou/pull/8151), commit `11d9d9a0016ff7aacd751e96586ecbf5f1217753`)\n\n- Added `threeRow_eq_zero_of_conventionD` directly in `QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean` proving the converse direction `D ⟹ TL` (`z * (q + qi) = q ^ 2 ⟹ y₁₃ = 0` when `[2]_q ≠ 0` and `[3]_q = [2]_q² − 1 ≠ 0`, sorry-free via `linear_combination`) side-by-side with `markovWeights_eq_jones_of_threeRow_eq_zero` (`TL + faithful ⟹ D`).\n- Updated `docs/coordination/trace-convention-registry.json` (`:199` and `:362`) to explicitly state `FibreDimensionForcesTL.twoDimFibre_pins_h3_weights` and the faithfulness requirement (`hfaith : y_(2,1) != 0` on `TL_3`).\n\nLast live reversed citation witness regenerated on origin/claude/backlog-drain-batch3-20261123 (a1ff1d0f8fc).\n\nClosed post-merge: landed on origin/main in PR #9259 (807970855e4)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-6moa/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-6moa</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>DEFECT in AGENTS.md: markovWeights_eq_jones_of_threeRow_eq_zero is cited for its own HYPOTHESIS</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-26T14:15:29Z">2026-09-26 14:15 UTC</time></span>
+      <span>Updated <time datetime="2026-11-24T09:50:35Z">2026-11-24 09:50 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6moa--defect-in-agentsmd-markovweights-eq-jones-of-three.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6moa--defect-in-agentsmd-markovweights-eq-jones-of-three.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-6moa</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-rtxm/">Lean / Mathlib foundations</a> <a href="../qou-rtxm/"><code>qou-rtxm</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-26T14:15:29Z">2026-09-26 14:15 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:50:35Z">2026-11-24 09:50 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The mis-citation</h2>
+<p>AGENTS.md (§"q₀ anchor convention", R1 block) states that <code>y_(1³) = 0</code> holds <em>by
+construction</em> under convention D, <strong>citing
+<code>markovWeights_eq_jones_of_threeRow_eq_zero</code></strong>. That declaration runs the other
+way. Literal signature,
+<code>folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean:119</code>,
+context <code>variable {R : Type*} [CommRing R] [IsDomain R]</code>:</p>
+<pre><code class="language-lean">theorem markovWeights_eq_jones_of_threeRow_eq_zero (q qi z y₃ y₂₁ y₁₃ : R)
+    (hqi : q * qi = 1)
+    (hnorm : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (hsigma : q * y₃ + (q - qi) * y₂₁ + (-qi) * y₁₃ = z)
+    (hsigmasigma : q ^ 2 * y₃ + (-1) * y₂₁ + qi ^ 2 * y₁₃ = z ^ 2)
+    (hTL : y₁₃ = 0)          -- ← HYPOTHESIS
+    (hfaith : y₂₁ ≠ 0) :     -- ← and faithfulness on the 2-row block is another
+    (q + qi) ^ 2 * y₂₁ = 1 ∧ y₃ = 1 - 2 * y₂₁ ∧ z * (q + qi) = q ^ 2
+</code></pre>
+<p>So <code>y₁₃ = 0</code> is the <strong>hypothesis</strong> and <strong>convention D is the conclusion</strong> — the
+implication the document wants is the exact reverse. And <code>hfaith</code> is
+load-bearing, not decorative: the same file's <code>markovWeights_degenerate_root</code>
+proves that dropping it makes the conclusion <strong>false</strong> (the <code>y = (1,0,0)</code> trivial
+character at <code>z = q</code>), not merely unprovable. A declaration that <em>assumes</em> a form
+of faithfulness cannot be evidence about faithfulness.</p>
+<h2>The correct citations, both sorry-free on <code>main</code></h2>
+<ul>
+<li><code>QOU.QBeta.TemperleyLiebTower.conventionD_kills_antisymmetriser</code>
+(<code>TemperleyLiebTower.lean:368</code>) — <code>z·(q²+1) = q³</code> plus the three moment
+equations gives <code>y₁₃ = 0</code>. This is the forward direction.</li>
+<li><code>QOU.BraidsAndKnots.FibreDimensionForcesTL.threeRow_eq_zero_of_jones_ocneanu</code></li>
+<li>and for general <code>n</code> on the actual weight,
+<code>QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows</code>
+(<code>OcneanuWeight.lean:142</code>), unconditional over any field with <code>q²+1 ≠ 0</code> —
+which is what <a href="https://github.com/litlfred/qou/pull/7458">PR #7458</a> uses.</li>
+</ul>
+<h2>Why this is not fixed in <a href="https://github.com/litlfred/qou/issues/7458">#7458</a></h2>
+<p>It is a citation swap inside a STRICT document, and the standing rule is to ask
+the owner before changing things unless the change increases precision or is
+corpus-derived. It <em>is</em> corpus-derived (the Lean signature decides it and a
+reviewer can check it by opening one file), so it qualifies — but a STRICT
+document is where a wrong edit costs the most, so it was raised in the PR body
+with the signature quoted rather than swept. <strong>Blast radius</strong>: the report that
+found it counted ~35 corpus sites citing this declaration; whether any of them
+repeat the reversal is NOT measured and is the first thing to do here.</p>
+<p>Found by the corpus-grep for <a href="https://github.com/litlfred/qou/pull/7458">PR #7458</a> (bean <a href="../qou-r7kp/"><code>qou-r7kp</code></a>), 2026-09-26.</p>
+<h2>MEASURED 2026-09-26 — it is a CLASS, 14 reversed across 9 files</h2>
+<p>Population: <strong>81 line hits / 56 files</strong> excluding <code>__pycache__</code>. (My first figure
+of 82/57 counted the stale <code>computations/__pycache__/wedderburn_jones_markov.cpython-311.pyc</code>.
+Both are right about different populations — say which.) The bean's own original
+"~35" was low by ~60 %.</p>
+<p><strong>Tally: REVERSED 14 · HFAITH-DROPPED 2 · UNCLEAR 2 · CORRECT 49 · NEUTRAL 14.</strong></p>
+<p><strong>The corpus is overwhelmingly RIGHT about this</strong> — 49 correct against 14
+reversed, and four sites explicitly warn against exactly this reversal
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-16-two-row-cap-proved-and-deltalambda-magnitude.md#L73"><code>docs/audits/2026-08-16-two-row-cap-proved-and-deltalambda-magnitude.md:73</code></a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/TwoRowCapDerived.lean#L256"><code>MassTheory/TwoRowCapDerived.lean:256</code></a>, <code>FibreDimensionForcesTL.lean:165</code>,
+<code>qbeta_cap_is_jointly_determined_probe.py:9</code>). <strong>Nothing reader-facing
+(<code>content/**/*.md</code>) is affected, and no validator's verdict changes.</strong></p>
+<h3>FIXED (this bean's <a href="https://github.com/litlfred/qou/pull/7459">PR #7459</a>)</h3>
+<table>
+<thead>
+<tr>
+<th>site</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/AGENTS.md"><code>AGENTS.md</code></a> §q₀-anchor PSD-reading block</td>
+<td>fixed + 🛑 note</td>
+</tr>
+<tr>
+<td><code>QOU/Mass/AltCharShiftMultiset.lean:381</code></td>
+<td>fixed + 🛑 note; <code>lean</code>-direct RC=0</td>
+</tr>
+</tbody>
+</table>
+<p>Those two plus <code>.beans/qou-99qc:2523</code> were <strong>the same sentence in three places</strong>,
+backed by one probe.</p>
+<h3>STILL REVERSED — 12 hits / 7 files, NOT swept (needs owner scope)</h3>
+<p>Spelling A, <em>"that vanishing IS convention D"</em>:</p>
+<ul>
+<li><code>computations/qbeta/qbeta_ecat_block_cost_vector_probe.py:46,259</code> → witness</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-ecat-block-cost-vector.witness.json#L19"><code>computations/qbeta/qbeta-ecat-block-cost-vector.witness.json:19</code></a> (<code>checks[].source</code>)</li>
+<li><code>computations/qbeta/qbeta_reading3_does_not_constrain_the_budget_probe.py:35,224</code> → witness
+— <strong>this probe is the SOURCE of the AGENTS.md paragraph</strong></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/qbeta/qbeta-reading3-does-not-constrain-the-budget.witness.json#L12"><code>computations/qbeta/qbeta-reading3-does-not-constrain-the-budget.witness.json:12</code></a></li>
+</ul>
+<p>Spelling B, asserted as an <strong>iff</strong> and used in the ⟸ direction (wrong in <em>both</em>
+halves — ⟸ is a different lemma, ⟹ is false without <code>hfaith</code>):</p>
+<ul>
+<li><code>computations/deltalambda/wlambda_qbeta_d_ladder_attack_options.py:31,110</code> → witness</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/qbeta-d-ladder-attack-options.witness.json#L24"><code>computations/deltalambda/qbeta-d-ladder-attack-options.witness.json:24</code></a> (<code>checks[].detail</code>)</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-29-convention-d-qbeta-front-adversarial-audit.md#L31"><code>docs/audits/2026-08-29-convention-d-qbeta-front-adversarial-audit.md:31-32</code></a>
+— <strong>also carries two stale line numbers</strong>: cites <code>MarkovTraceTLUniqueness.lean:97</code>
+and <code>:147</code>; the declarations are at <strong>119</strong> and <strong>169</strong>.</li>
+</ul>
+<p>Spelling C, D ⟹ TL as an explicit inference chain:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-21-cds1-d-frame-ladder-state-synthesis.md#L45"><code>docs/audits/2026-08-21-cds1-d-frame-ladder-state-synthesis.md:45</code></a> — reasons
+<em>from</em> <code>z_D·[2]_q = q²</code> <em>to</em> the TL weight vector. The cleanest instance of the
+error, and it is a <strong>state synthesis</strong> (written to be read as the current
+position, not a dated snapshot).</li>
+</ul>
+<p>Beans (append, never rewrite — <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-append-merge.py"><code>scripts/bean-append-merge.py</code></a> at merge time):
+<code>.beans/qou-99qc:2523</code>, <code>.beans/qou-cds1:4972</code>. <strong>Correction notes appended
+2026-09-26.</strong></p>
+<h3>🛑 The claim SURVIVES a citation-keyed sweep</h3>
+<p>Three further files assert <em>"that vanishing IS convention D"</em> with <strong>no lemma
+named at all</strong> — invisible to any grep on the identifier:
+<code>qbeta_knot_operator_ilp_ohara_cost_probe.py:270</code>,
+<code>qbeta_ecat_lp_radical_pairing_probe.py:30,207</code> (the last → witness). Found with
+<code>grep -rn "vanishing IS convention D\|vanishing \*is\* convention D\|two-row truncation that defines convention D"</code>.
+<strong>Grep the phrase, not the identifier</strong> — detector-blindness class, worth a row in
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>.</p>
+<h3>The <a href="../qou-3nva/"><code>qou-3nva</code></a> audit-doc precedent does NOT cleanly apply</h3>
+<p><code>qou-3nva:2771</code> leaves dated audit docs as <em>"historical records of that
+analysis"</em>. That protects a <strong>superseded number</strong> — <em>"we measured 4.66e6 that
+day"</em> is a true statement about a past measurement. <em>"Lemma X proves P"</em> is not:
+the signature has not changed, so it was wrong on the day it was written and
+stays wrong. Recommendation (agent judgement): fix both audit docs in the 🛑-note
+style, preserving the original sentence.</p>
+<h3>The replacement lemmas differ in TYPECLASS — do not swap the wrong one in</h3>
+<table>
+<thead>
+<tr>
+<th>lemma</th>
+<th>typeclass</th>
+<th>scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows</code> (<code>:142</code>)</td>
+<td><code>[Field R]</code>, one hypothesis <code>q²+1 ≠ 0</code></td>
+<td>general <code>n</code>, the actual Ocneanu weight</td>
+</tr>
+<tr>
+<td><code>QOU.BraidsAndKnots.FibreDimensionForcesTL.threeRow_eq_zero_of_jones_ocneanu</code> (<code>:179</code>)</td>
+<td><code>[CommRing R] [IsDomain R]</code>, division-free</td>
+<td><code>n = 3</code>, <strong>same variable frame</strong> as the defective lemma</td>
+</tr>
+<tr>
+<td><code>QOU.QBeta.TemperleyLiebTower.conventionD_kills_antisymmetriser</code> (<code>:368</code>)</td>
+<td><strong><code>[Field R] [LinearOrder R] [IsStrictOrderedRing R]</code></strong> (<code>section PinningOrdered</code>)</td>
+<td><code>n = 3</code>, <strong>archimedean only</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The third is the wrong citation at any §7c generic-<code>R</code> site. Verified by reading
+the <code>section</code>/<code>variable</code> structure, not taken from a report.</p>
+<p><strong><code>threeRow_eq_zero_of_jones_ocneanu</code>'s own docstring already states the
+distinction this bean is about</strong>, verbatim: <em>"The converse direction of
+<code>markovWeights_eq_jones_of_threeRow_eq_zero</code>: there, <code>y_(1³) = 0</code> implies
+<code>z·[2] = q²</code>; here, <code>z·[2] = q²</code> implies <code>y_(1³) = 0</code>."</em> The sentence existed one
+file over the whole time.</p>
+<h3>Machine consumers: none</h3>
+<p>Three witness <code>source</code>/<code>detail</code> fields carry it; the witness validators key on
+structure (<code>scriptHash</code>, <code>q0Anchor</code>, LP-dual fields), never on prose. The registry
+validator prints <code>forcing_note[:120]</code> only inside an R6 error message, and within
+that window the <strong>correct</strong> direction is what surfaces. <code>trace-convention-audit.ts</code>
+keys on decimal literals and cannot see a lemma name.</p>
+<h3>HFAITH-DROPPED, 2 mild fields, both in <code>trace-convention-registry.json</code></h3>
+<p><code>:199</code> and <code>:362</code> say <code>markovWeights_…</code> forces D <em>"uniquely"</em> without the word
+"faithful" — and "uniquely" is exactly what <code>hfaith</code> buys. The <strong>file</strong> covers
+itself: <code>:173</code>, 26 lines above, spells out both roots (<code>z = q</code> degenerate and
+<code>z = z_D</code>) and is <strong>the corpus's single best citation of this lemma</strong>. Left as-is.</p>
+<h2>Resolution (2026-11-16, PR <a href="https://github.com/litlfred/qou/pull/8151"><code>litlfred/qou#8151</code></a>, commit <a href="https://github.com/litlfred/qou/commit/11d9d9a0016ff7aacd751e96586ecbf5f1217753"><code>11d9d9a0016ff7aacd751e96586ecbf5f1217753</code></a>)</h2>
+<ul>
+<li>Added <code>threeRow_eq_zero_of_conventionD</code> directly in <code>QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean</code> proving the converse direction <code>D ⟹ TL</code> (<code>z * (q + qi) = q ^ 2 ⟹ y₁₃ = 0</code> when <code>[2]_q ≠ 0</code> and <code>[3]_q = [2]_q² − 1 ≠ 0</code>, sorry-free via <code>linear_combination</code>) side-by-side with <code>markovWeights_eq_jones_of_threeRow_eq_zero</code> (<code>TL + faithful ⟹ D</code>).</li>
+<li>Updated <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/trace-convention-registry.json"><code>docs/coordination/trace-convention-registry.json</code></a> (<code>:199</code> and <code>:362</code>) to explicitly state <code>FibreDimensionForcesTL.twoDimFibre_pins_h3_weights</code> and the faithfulness requirement (<code>hfaith : y_(2,1) != 0</code> on <code>TL_3</code>).</li>
+</ul>
+<p>Last live reversed citation witness regenerated on origin/claude/backlog-drain-batch3-20261123 (a1ff1d0f8fc).</p>
+<p>Closed post-merge: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9259">PR #9259</a> (807970855e4).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

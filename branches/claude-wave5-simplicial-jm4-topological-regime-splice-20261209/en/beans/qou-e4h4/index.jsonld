@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e4h4",
+  "dcterms:title": "Masbaum twist-knot cyclotomic formula (agt-v3): AUTHORITATIVE C_{5_2,n} — WIRED",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T22:17:25Z",
+  "dcterms:modified": "2026-07-18T23:53:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e4h4--masbaum-twist-knot-cyclotomic-formula-agt-v3-autho.md"
+  },
+  "dcterms:description": ""
+}

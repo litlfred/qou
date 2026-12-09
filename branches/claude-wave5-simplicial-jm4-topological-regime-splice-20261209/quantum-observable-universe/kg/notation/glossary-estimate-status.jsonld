@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-estimate-status",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-estimate-status",
+  "kind": "remark",
+  "title": "Status of a model estimate",
+  "tags": [
+    "glossary",
+    "observations",
+    "terminology",
+    "estimate-status"
+  ],
+  "defines": [
+    "estimate-status-calibration",
+    "estimate-status-derived",
+    "estimate-status-conditional",
+    "estimate-status-selected",
+    "estimate-status-unclassified",
+    "estimate-status-by-construction",
+    "estimate-status-within-1-sigma",
+    "estimate-status-within-3-sigma",
+    "estimate-status-discrepant",
+    "estimate-status-not-compared",
+    "estimate-status-open"
+  ],
+  "text": "glossary-estimate-status.md",
+  "provenance": "authored"
+}

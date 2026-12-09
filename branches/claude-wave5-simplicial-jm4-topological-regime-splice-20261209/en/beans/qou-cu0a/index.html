@@ -1,0 +1,1507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>65 lean.refs resolve to QOU.lean (the import aggregator) — checkers audit an import list and pass vacuously (qou-cu0a)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cu0a",
+  "dcterms:title": "65 lean.refs resolve to QOU.lean (the import aggregator) — checkers audit an import list and pass vacuously",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T20:32:39Z",
+  "dcterms:modified": "2026-08-21T17:00:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cu0a--65-leanrefs-resolve-to-qoulean-the-import-aggregat.md"
+  },
+  "dcterms:description": "Found while adjudicating `def:yekutieli-triple` (session `qou-xz6t`, branch `claude/mtcx-7c-verify-close-2026-08-15`).\n\n## The failure mode — silent, not loud\n\nA `lean.ref` naming a declaration that does not exist does **not** resolve to nothing. `parseLeanRef` splits at the last dot, so `qou:QOU.YekutieliTripleMapping` has module `QOU` — and the resolver's final *safe fallback* returns the direct module-path file, `lean/QOU.lean`. That is the **954-line root import aggregator**: a file of `import` lines that declares nothing.\n\nEvery checker consuming such a block's `.lean` therefore audits a bare import list — and **passes**. `wall-side-correct` sees no archimedean markers: pass. `q-usage-*` sees no `q`: pass/na. `proof-no-bare-sorries` sees no `sorry`: pass. The block looks formalised and green while nothing of the kind was checked.\n\nThis is worse than an unresolved ref, which at least yields an honest `n/a`.\n\n## Measured across the corpus (2026-08-15)\n\nScanned every `.ts` block under `content/quantum-observable-universe/` carrying a `qou:` ref, resolving through the canonical `qa-utils.resolveCanonicalLean` with a shared Lake-tree cache:\n\n| | count |\n|---|---|\n| blocks with a `qou:` lean.ref | 1220 |\n| **resolve to `QOU.lean` (aggregator)** | **65** |\n| unresolved (no file at all) | 319 |\n\nExamples: `braids-and-knots/so3-generators.ts` (`qou:QOU.So3Generators`), `brings-surface/hyperelliptic-quintic.ts` (`qou:QOU.HyperellipticQuintic`), `fluid-dynamics/observable-mtc.ts` (`qou:QOU.ObservableMTC`), `information-theory/q-heat-kernel-peter-weyl.ts` (`qou:QOU.qHeatKernelPeterWeyl`).\n\nThe common shape is a **single-segment decl name** (`QOU.Foo`): module `QOU` → `QOU.lean`.\n\n## This is a deliberate trade-off, not an implementation bug\n\n`resolveCanonicalLean` already *has* aggregator rejection — candidate (a) is gated on `fileDeclaresName`, and candidates (b)/(c) try basename and fully-qualified-decl lookups. But the function ends with:\n\n```\n// (safe fallback) preserve legacy behaviour: a ref that resolved to the\n//   direct module-path before the (a)-gate still resolves to it, so no\n//   previously-resolving ref regresses to `undefined`.\nif (directExists) return direct;\n```\n\nSo the gate fires and the fallback hands the aggregator back anyway. That choice was made to avoid regressing refs to `undefined`; the cost, now measured, is 65 vacuous passes. **The question this bean poses is whether an honest `n/a` beats a false green** — I did not change the resolver, since that is a folio-assistant-side policy call with corpus-wide blast radius.\n\n## Options\n\n1. **Per-block (safe, incremental).** Repoint each of the 65 at a real module, as done for `yekutieli-triple.ts` in this branch. Note the module segment must be the **file**, not the Lean namespace — see that block's comment for the trap.\n2. **Resolver-side (one change, corpus-wide).** Drop or narrow the safe fallback so an aggregator-only match returns `undefined`. Turns 65 false greens into honest `n/a`s; needs a folio-assistant PR + a re-sweep, since cached sidecar verdicts would flip.\n3. **Checker-side.** Have the QA layer treat \"resolved file declares nothing / is import-only\" as `n/a` regardless of how resolution got there.\n\n## Relation to existing beans\n\nDistinct from `qou-qe41` (29 sibling stubs with no candidate-2 resolution) and `qou-ref10` (ten refs with no formalisation): both are about refs that **fail** to resolve. This bean is about refs that **succeed** into the wrong file and therefore never surface. The 319-unresolved figure above suggests those two beans undercount their own class as well.\n\n\n## SCALE CORRECTION + FIX LANDED (2026-08-15)\n\n**The 65 figure in the title undercounts by ~5×.** It counted only refs resolving to the *root* `QOU.lean`. Refs also fell back to **other** import-only aggregators — e.g. `QOU/BraidKnot.lean`, whose entire non-`import` content is a module-index docstring and which declares **nothing** — and those were invisible to my original scan because they are neither \"the root aggregator\" nor \"unresolved\".\n\nMeasured on the same 1220 blocks, before → after the resolver fix:\n\n| | before | after |\n|---|---|---|\n| resolve to the `QOU.lean` root aggregator | 65 | **0** |\n| unresolved (honest `n/a`) | 319 | **558** |\n\nThe `+239` are the non-root aggregator cases. So **~304 of 1220 blocks — a quarter of the corpus — were being audited against a list of `import` lines and passing.**\n\n### Fix (option 2 of the three recorded above), landed upstream\n\n`folio-assistant` commit `ef80839`, branch `claude/gracious-dijkstra-0ijp2l`: `resolveCanonicalLean`'s safe fallback is **narrowed, not removed** — it still returns the direct module-path file, unless that file declares nothing at all. New helper `fileDeclaresAnything()` gates it.\n\nVerified: five spot-checked decl-bearing refs still resolve (`TauQuantumIntegerForm`, `QChebyshevFunction`, `CosimplicialCrossedGroupoid.YekutieliTriple`, `QJucysMurphy`, `Torsion.YekutieliTriple`); an aggregator ref now returns `undefined`. Regression test added; folio-assistant suite **643 pass / 0 fail**.\n\n### What qou must do before adopting\n\nThis **flips ~304 cached sidecar verdicts from `pass` to `n/a`**. That is the intended correction — those passes were never real — but it is not a silent upgrade:\n\n1. Re-sweep after picking up the folio-assistant change, so sidecars reflect `n/a` rather than stale greens.\n2. Expect QA coverage numbers to *drop*. That drop is the removal of false coverage, not a regression.\n3. The 63 blocks whose refs name declarations existing **nowhere** (per the triage above) are now honestly `n/a`. They remain genuinely unformalised — repointing them is not possible; they need formalisation or removal of the `lean.ref`.\n\n\n## Dispositioned (2026-08-15) — 65 → 6 fixed, 2 ambiguous, 57 backlog\n\nEvery `qou:QOU.<Name>` ref that fails to resolve (i.e. the set that used to land on the root aggregator) is now triaged. Matching was normalised (case/underscore-insensitive) against a decl index built from the whole Lean tree, and **every proposed fix was verified through the canonical resolver before being written** — an earlier naive pass produced false positives by matching generic last segments like `.exists`, and was discarded.\n\n### FIXED — 6 refs were casing/style mismatches, not missing formalisation\n\nEach named a real declaration under a different spelling. The corrected ref uses the **file** as the module segment and the **exact** decl name as the last segment; all six verified to resolve to the intended file:\n\n| block | was | now | resolves to |\n|---|---|---|---|\n| `braids-and-knots/so3-generators.ts` | `QOU.So3Generators` | `QOU.PathIntegrals.SO3Generators` | `QOU/PathIntegrals.lean` |\n| `braids-and-knots/su2-basis.ts` | `QOU.Su2Basis` | `QOU.PathIntegrals.SU2Basis` | `QOU/PathIntegrals.lean` |\n| `glossary/glossary-observed-value.ts` | `QOU.ObservedValue` | `QOU.BringsSurface.observedValue` | `QOU/BringsSurface.lean` |\n| `lifting-and-descent/qu-to-qou.ts` | `QOU.QuToQou` | `QOU.Torsion.YekutieliTriple.qu_to_qou` | `QOU/Torsion/YekutieliTriple.lean` |\n| `lifting-and-descent/yekutieli-lifting.ts` | `QOU.YekutieliLifting` | `QOU.BringsSurface.yekutieli_lifting` | `QOU/BringsSurface.lean` |\n| `lifting-and-descent/brane-boundary.ts` | `QOU.braneBoundary` | `QOU.Torsion.Descent.BraneBoundary` | `QOU/Torsion/Descent.lean` |\n\n### AMBIGUOUS — 2, deliberately NOT auto-fixed\n\n- `brings-surface/hyperelliptic-quintic.ts` → `qou:QOU.HyperellipticQuintic` names a **directory** (`QOU/HyperellipticQuintic/` holds `minimal_z5_classification`, `zeta5_residue_monodromy`, `ScratchZeta5`, `CheckAbs`); no single decl is obviously the target. Needs an author's call.\n- `mass-endomorphism/mass-identity.ts` → `qou:QOU.categoricalMass` matches **two distinct declarations**: `QOU/PhotonThreading.lean:81` (generic `{M : Type*} (sp : SubstrateParameter M)`) and `QOU/BraidKnot/MassFormulaCategorical.lean:71` (`(rho) (m_e : ℝ) (T_w) : ℝ`). **That collision is itself a finding** — two `categoricalMass` decls on opposite sides of the §7c wall.\n\n### BACKLOG — 57 name a declaration that exists nowhere\n\nThese are genuinely **unformalised**, not mis-referenced: no decl matches even under normalised matching. Examples: `QOU.QuantumFlatness`, `QOU.ReebGaugeGroup`, `QOU.DescentData`, `QOU.S3Group`, `QOU.ObservableMTC`, `QOU.qHeatKernelPeterWeyl`, `QOU.ColorSectorCoords`, `QOU.LocalizedHadron`.\n\n**Deliberately left in place.** After the upstream resolver fix they report an honest `n/a` rather than a false green, and the ref still records the *intended* formalisation target, which is useful to whoever writes it. Removing 57 refs would delete that intent and is a content-owner decision, not a tooling one — and §7c discipline is explicit that this class of sweep is not a mass-fix. Note that omitting `lean:` entirely is well-precedented (2345 of 3567 blocks carry no `lean:` field), so removal is available if the owner prefers it.\n\n\n### `QOU.categoricalMass` — adjudicated, and it is NOT a name clash\n\nBoth declarations are real, and they are **different formulas in different namespaces**, so Lean sees no conflict (fully-qualified names differ):\n\n| decl | formula | valued in |\n|---|---|---|\n| `QOU.PhotonThreading.categoricalMass` | `m_H = (q−1)²·E_H` via photon-threading crossing energy | `ℝ` |\n| `QOU.BraidKnot.MassFormulaCategorical.categoricalMass` | `M(T_w) = ρ·m_e·|tr_M(T_w)|` (cat units) | `ℝ` |\n\nSo there is nothing to de-duplicate. The only defect is that the *ref* `qou:QOU.categoricalMass` is under-qualified and matches both by short name.\n\n**Still not auto-fixing, and the reason is substantive rather than caution.** The block `def:mass-identity` (\"Mass (categorical trace)\") defines mass through the **Frobenius–Hopf categorical trace** in a rigid monoidal category — `tr : End_C(A) → R`, with inertial mass `m(ϱ) = ‖tr((∫_A ⊗ id) ∘ Δ …)‖`, valued in the **ground ring `R`**. Both Lean candidates are **`ℝ`-valued** and neither is that construction:\n\n- `PhotonThreading` is a crossing-energy formula, not a categorical trace at all — a poor match.\n- `MassFormulaCategorical` is the nearer of the two (it *is* \"mass = scalar × |trace|\"), but its trace is the **Markov trace of a Hecke element**, not the categorical trace of a Frobenius–Hopf object, and it lands on `ℝ` where the block's definition is over `R`.\n\nSo the honest reading is that this block's stated construction is **not formalised yet**, and `MassFormulaCategorical` is at best an archimedean realisation of a downstream special case. Repointing the ref at it would assert an equivalence the corpus does not currently prove — the §7c/`R`-vs-`ℝ` gap is exactly the kind of thing this session found being papered over elsewhere.\n\n**Recommended disposition (author's call):** treat as backlog alongside the other 57 — i.e. leave the ref honest-`n/a` — unless the author intends `def:mass-identity` to be the categorical-trace statement that `MassFormulaCategorical` specialises, in which case the right fix is a new Lean declaration stating it over `R`, with the Hecke formula derived from it.\n\n\n## ⚠ CORRECTION 2026-08-16 — I over-stated the blast radius by ~75×\n\nEverything above that quotes \"65 blocks resolve to the aggregator\", \"~304 of 1220 — a quarter of the corpus\", or \"319 → 558 unresolved\" is **measured wrong**. The real numbers are far smaller.\n\n**The error.** My scans called `qa-utils.resolveCanonicalLean(ref)` directly. That function resolves **candidates 2 and 3 only** — the library-tree module path and the basename/decl fallbacks. It does **not** look for a co-located sibling `<block>.lean`. But the QA pipeline does not call it directly: `walkBlocks` checks the **sibling first** (candidate 1, AGENTS.md §0a) and only calls the resolver when there is no sibling. So every block that owns a sibling `.lean` was counted as \"unresolved / aggregator\" by my scan while the pipeline was happily auditing its sibling all along.\n\n**Measured correctly** (sibling check first, then the resolver — i.e. what `walkBlocks` actually does):\n\n| | count |\n|---|---|\n| blocks carrying a `qou:` ref | 1220 |\n| resolved by **sibling** (candidate 1) | **880** — never touched by the resolver change |\n| resolved via the library tree (candidates 2/3) | 336 |\n| **truly unresolved after the fix** | **4** |\n| sidecar verdicts that would flip `pass` → `n/a` | **12** |\n\nThe four:\n\n- `braids-and-knots/figure-eight-reeb-theta-value.ts` → `qou:QOU.BraidsAndKnots.figure_eight_classical_reeb`\n- `observations/crossing-energy-pair-cancellation.ts` → `qou:QOU.Braiding.pair_cancellation`\n- `mass-endomorphism/channel-rotation-askey-lit.ts` → `qou:QOU.MassEndomorphism.rotation_step`\n- `mass-endomorphism/complex-volume-character-variety-path.ts` → `qou:QOU.MassEndomorphism.AWDeformationPath`\n\n**What stands, and what does not.**\n\n- *Stands:* the defect is real. A ref naming a nonexistent decl did fall back to an import-only aggregator, and those blocks did pass vacuously. The fix is right and the regression test is right.\n- *Does not stand:* the scale. It is **4 blocks and 12 verdicts**, not 304 blocks. QA coverage will move by a rounding error, not visibly. The \"expect coverage to drop / this needs a corpus re-sweep before adoption\" warning was written against the wrong number and is **withdrawn** — a normal sweep suffices.\n- *Also does not stand:* \"63 blocks name declarations that exist nowhere\" as a statement about *vacuous passing*. Those 57–63 refs are still genuinely unformalised (`qou-2u26` is unaffected — it is about refs naming absent declarations, which is true regardless of how they resolved), but most of them have sibling `.lean` files, so they were being audited against a real file, not an import list.\n\n**Lesson worth keeping:** when measuring a pipeline's behaviour, drive the pipeline's own entry point (`walkBlocks`), not the helper it happens to call. Calling the helper in isolation silently dropped candidate 1 and inflated every number by the 880 blocks that own a sibling.\n\n## Summary of Changes — closed 2026-08-21 (owner instruction)\n\nClosed on explicit owner instruction; AGENTS.md §4a reserves closure for a human\nand this records that it was one.\n\n**The cause is fixed upstream.** folio-assistant PR **#121** (merged 2026-08-16)\nnarrowed `resolveCanonicalLean`'s final fallback so it no longer returns an\nimport-only aggregator. A ref naming a declaration that exists nowhere now\nresolves to `undefined` — an honest `n/a` — instead of to the 954-line `QOU.lean`\nroot, where every checker audited a list of `import` lines and **passed\nvacuously**. A false green is indistinguishable from a real one; `undefined` is\nnot.\n\n**The measured impact, corrected.** An earlier revision of this bean and of\n#121 claimed ~304 affected blocks. **That was my own error and is retracted.**\nThose scans called `resolveCanonicalLean` directly, which checks candidates 2–3\nand never looks for a co-located sibling `.lean`; the pipeline resolves siblings\n*first*, so 880 sibling-owning blocks were miscounted as affected.\n\nMeasured the way `walkBlocks` actually resolves:\n\n| | count |\n|---|---:|\n| blocks carrying a `qou:` ref | 1220 |\n| resolved by sibling (candidate 1) — untouched | 880 |\n| resolved via library tree (candidates 2/3) | 336 |\n| **truly unresolved after the fix** | **4** |\n| sidecar verdicts flipping `pass` → `n/a` | **12** |\n\nThe four: `figure-eight-reeb-theta-value`, `crossing-energy-pair-cancellation`,\n`channel-rotation-askey-lit`, `complex-volume-character-variety-path`.\n\n**What this bean surfaced that outlived it.** Because the fallback is gone,\ndangling refs are now *visible*. `thm:su2-emergence` was one — it named\n`qou:QOU.RankOneGaugeData`, which exists nowhere, and had been passing vacuously\nfor exactly this reason. Repointed in PR #5222. The rest of that population is\n`qou-2u26`'s 57-block backlog, which is where the remaining work lives."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-cu0a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-cu0a</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>65 lean.refs resolve to QOU.lean (the import aggregator) — checkers audit an import list and pass vacuously</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-15T20:32:39Z">2026-08-15 20:32 UTC</time></span>
+      <span>Updated <time datetime="2026-08-21T17:00:43Z">2026-08-21 17:00 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cu0a--65-leanrefs-resolve-to-qoulean-the-import-aggregat.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-cu0a--65-leanrefs-resolve-to-qoulean-the-import-aggregat.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-cu0a</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-15T20:32:39Z">2026-08-15 20:32 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-21T17:00:43Z">2026-08-21 17:00 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found while adjudicating <code>def:yekutieli-triple</code> (session <a href="../qou-xz6t/"><code>qou-xz6t</code></a>, branch <code>claude/mtcx-7c-verify-close-2026-08-15</code>).</p>
+<h2>The failure mode — silent, not loud</h2>
+<p>A <code>lean.ref</code> naming a declaration that does not exist does <strong>not</strong> resolve to nothing. <code>parseLeanRef</code> splits at the last dot, so <code>qou:QOU.YekutieliTripleMapping</code> has module <code>QOU</code> — and the resolver's final <em>safe fallback</em> returns the direct module-path file, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>lean/QOU.lean</code></a>. That is the <strong>954-line root import aggregator</strong>: a file of <code>import</code> lines that declares nothing.</p>
+<p>Every checker consuming such a block's <code>.lean</code> therefore audits a bare import list — and <strong>passes</strong>. <code>wall-side-correct</code> sees no archimedean markers: pass. <code>q-usage-*</code> sees no <code>q</code>: pass/na. <code>proof-no-bare-sorries</code> sees no <code>sorry</code>: pass. The block looks formalised and green while nothing of the kind was checked.</p>
+<p>This is worse than an unresolved ref, which at least yields an honest <code>n/a</code>.</p>
+<h2>Measured across the corpus (2026-08-15)</h2>
+<p>Scanned every <code>.ts</code> block under <code>content/quantum-observable-universe/</code> carrying a <code>qou:</code> ref, resolving through the canonical <code>qa-utils.resolveCanonicalLean</code> with a shared Lake-tree cache:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blocks with a <code>qou:</code> lean.ref</td>
+<td>1220</td>
+</tr>
+<tr>
+<td><strong>resolve to <code>QOU.lean</code> (aggregator)</strong></td>
+<td><strong>65</strong></td>
+</tr>
+<tr>
+<td>unresolved (no file at all)</td>
+<td>319</td>
+</tr>
+</tbody>
+</table>
+<p>Examples: <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/so3-generators.ts"><code>braids-and-knots/so3-generators.ts</code></a> (<code>qou:QOU.So3Generators</code>), <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/hyperelliptic-quintic.ts"><code>brings-surface/hyperelliptic-quintic.ts</code></a> (<code>qou:QOU.HyperellipticQuintic</code>), <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/fluid-dynamics/observable-mtc.ts"><code>fluid-dynamics/observable-mtc.ts</code></a> (<code>qou:QOU.ObservableMTC</code>), <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.ts"><code>information-theory/q-heat-kernel-peter-weyl.ts</code></a> (<code>qou:QOU.qHeatKernelPeterWeyl</code>).</p>
+<p>The common shape is a <strong>single-segment decl name</strong> (<code>QOU.Foo</code>): module <code>QOU</code> → <code>QOU.lean</code>.</p>
+<h2>This is a deliberate trade-off, not an implementation bug</h2>
+<p><code>resolveCanonicalLean</code> already <em>has</em> aggregator rejection — candidate (a) is gated on <code>fileDeclaresName</code>, and candidates (b)/(c) try basename and fully-qualified-decl lookups. But the function ends with:</p>
+<pre><code>// (safe fallback) preserve legacy behaviour: a ref that resolved to the
+//   direct module-path before the (a)-gate still resolves to it, so no
+//   previously-resolving ref regresses to `undefined`.
+if (directExists) return direct;
+</code></pre>
+<p>So the gate fires and the fallback hands the aggregator back anyway. That choice was made to avoid regressing refs to <code>undefined</code>; the cost, now measured, is 65 vacuous passes. <strong>The question this bean poses is whether an honest <code>n/a</code> beats a false green</strong> — I did not change the resolver, since that is a folio-assistant-side policy call with corpus-wide blast radius.</p>
+<h2>Options</h2>
+<ol>
+<li><strong>Per-block (safe, incremental).</strong> Repoint each of the 65 at a real module, as done for <code>yekutieli-triple.ts</code> in this branch. Note the module segment must be the <strong>file</strong>, not the Lean namespace — see that block's comment for the trap.</li>
+<li><strong>Resolver-side (one change, corpus-wide).</strong> Drop or narrow the safe fallback so an aggregator-only match returns <code>undefined</code>. Turns 65 false greens into honest <code>n/a</code>s; needs a folio-assistant PR + a re-sweep, since cached sidecar verdicts would flip.</li>
+<li><strong>Checker-side.</strong> Have the QA layer treat "resolved file declares nothing / is import-only" as <code>n/a</code> regardless of how resolution got there.</li>
+</ol>
+<h2>Relation to existing beans</h2>
+<p>Distinct from <a href="../qou-qe41/"><code>qou-qe41</code></a> (29 sibling stubs with no candidate-2 resolution) and <a href="../qou-ref10/"><code>qou-ref10</code></a> (ten refs with no formalisation): both are about refs that <strong>fail</strong> to resolve. This bean is about refs that <strong>succeed</strong> into the wrong file and therefore never surface. The 319-unresolved figure above suggests those two beans undercount their own class as well.</p>
+<h2>SCALE CORRECTION + FIX LANDED (2026-08-15)</h2>
+<p><strong>The 65 figure in the title undercounts by ~5×.</strong> It counted only refs resolving to the <em>root</em> <code>QOU.lean</code>. Refs also fell back to <strong>other</strong> import-only aggregators — e.g. <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/BraidKnot.lean"><code>QOU/BraidKnot.lean</code></a>, whose entire non-<code>import</code> content is a module-index docstring and which declares <strong>nothing</strong> — and those were invisible to my original scan because they are neither "the root aggregator" nor "unresolved".</p>
+<p>Measured on the same 1220 blocks, before → after the resolver fix:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resolve to the <code>QOU.lean</code> root aggregator</td>
+<td>65</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>unresolved (honest <code>n/a</code>)</td>
+<td>319</td>
+<td><strong>558</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>+239</code> are the non-root aggregator cases. So <strong>~304 of 1220 blocks — a quarter of the corpus — were being audited against a list of <code>import</code> lines and passing.</strong></p>
+<h3>Fix (option 2 of the three recorded above), landed upstream</h3>
+<p><code>folio-assistant</code> commit <a href="https://github.com/litlfred/qou/commit/ef80839"><code>ef80839</code></a>, branch <code>claude/gracious-dijkstra-0ijp2l</code>: <code>resolveCanonicalLean</code>'s safe fallback is <strong>narrowed, not removed</strong> — it still returns the direct module-path file, unless that file declares nothing at all. New helper <code>fileDeclaresAnything()</code> gates it.</p>
+<p>Verified: five spot-checked decl-bearing refs still resolve (<code>TauQuantumIntegerForm</code>, <code>QChebyshevFunction</code>, <code>CosimplicialCrossedGroupoid.YekutieliTriple</code>, <code>QJucysMurphy</code>, <code>Torsion.YekutieliTriple</code>); an aggregator ref now returns <code>undefined</code>. Regression test added; folio-assistant suite <strong>643 pass / 0 fail</strong>.</p>
+<h3>What qou must do before adopting</h3>
+<p>This <strong>flips ~304 cached sidecar verdicts from <code>pass</code> to <code>n/a</code></strong>. That is the intended correction — those passes were never real — but it is not a silent upgrade:</p>
+<ol>
+<li>Re-sweep after picking up the folio-assistant change, so sidecars reflect <code>n/a</code> rather than stale greens.</li>
+<li>Expect QA coverage numbers to <em>drop</em>. That drop is the removal of false coverage, not a regression.</li>
+<li>The 63 blocks whose refs name declarations existing <strong>nowhere</strong> (per the triage above) are now honestly <code>n/a</code>. They remain genuinely unformalised — repointing them is not possible; they need formalisation or removal of the <code>lean.ref</code>.</li>
+</ol>
+<h2>Dispositioned (2026-08-15) — 65 → 6 fixed, 2 ambiguous, 57 backlog</h2>
+<p>Every <code>qou:QOU.&#x3C;Name></code> ref that fails to resolve (i.e. the set that used to land on the root aggregator) is now triaged. Matching was normalised (case/underscore-insensitive) against a decl index built from the whole Lean tree, and <strong>every proposed fix was verified through the canonical resolver before being written</strong> — an earlier naive pass produced false positives by matching generic last segments like <code>.exists</code>, and was discarded.</p>
+<h3>FIXED — 6 refs were casing/style mismatches, not missing formalisation</h3>
+<p>Each named a real declaration under a different spelling. The corrected ref uses the <strong>file</strong> as the module segment and the <strong>exact</strong> decl name as the last segment; all six verified to resolve to the intended file:</p>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>was</th>
+<th>now</th>
+<th>resolves to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/so3-generators.ts"><code>braids-and-knots/so3-generators.ts</code></a></td>
+<td><code>QOU.So3Generators</code></td>
+<td><code>QOU.PathIntegrals.SO3Generators</code></td>
+<td><code>QOU/PathIntegrals.lean</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/su2-basis.ts"><code>braids-and-knots/su2-basis.ts</code></a></td>
+<td><code>QOU.Su2Basis</code></td>
+<td><code>QOU.PathIntegrals.SU2Basis</code></td>
+<td><code>QOU/PathIntegrals.lean</code></td>
+</tr>
+<tr>
+<td><code>glossary/glossary-observed-value.ts</code></td>
+<td><code>QOU.ObservedValue</code></td>
+<td><code>QOU.BringsSurface.observedValue</code></td>
+<td><code>QOU/BringsSurface.lean</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/qu-to-qou.ts"><code>lifting-and-descent/qu-to-qou.ts</code></a></td>
+<td><code>QOU.QuToQou</code></td>
+<td><code>QOU.Torsion.YekutieliTriple.qu_to_qou</code></td>
+<td><code>QOU/Torsion/YekutieliTriple.lean</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting.ts"><code>lifting-and-descent/yekutieli-lifting.ts</code></a></td>
+<td><code>QOU.YekutieliLifting</code></td>
+<td><code>QOU.BringsSurface.yekutieli_lifting</code></td>
+<td><code>QOU/BringsSurface.lean</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lifting-and-descent/brane-boundary.ts"><code>lifting-and-descent/brane-boundary.ts</code></a></td>
+<td><code>QOU.braneBoundary</code></td>
+<td><code>QOU.Torsion.Descent.BraneBoundary</code></td>
+<td><code>QOU/Torsion/Descent.lean</code></td>
+</tr>
+</tbody>
+</table>
+<h3>AMBIGUOUS — 2, deliberately NOT auto-fixed</h3>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/brings-surface/hyperelliptic-quintic.ts"><code>brings-surface/hyperelliptic-quintic.ts</code></a> → <code>qou:QOU.HyperellipticQuintic</code> names a <strong>directory</strong> (<code>QOU/HyperellipticQuintic/</code> holds <code>minimal_z5_classification</code>, <code>zeta5_residue_monodromy</code>, <code>ScratchZeta5</code>, <code>CheckAbs</code>); no single decl is obviously the target. Needs an author's call.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/mass-identity.ts"><code>mass-endomorphism/mass-identity.ts</code></a> → <code>qou:QOU.categoricalMass</code> matches <strong>two distinct declarations</strong>: <code>QOU/PhotonThreading.lean:81</code> (generic <code>{M : Type*} (sp : SubstrateParameter M)</code>) and <code>QOU/BraidKnot/MassFormulaCategorical.lean:71</code> (<code>(rho) (m_e : ℝ) (T_w) : ℝ</code>). <strong>That collision is itself a finding</strong> — two <code>categoricalMass</code> decls on opposite sides of the §7c wall.</li>
+</ul>
+<h3>BACKLOG — 57 name a declaration that exists nowhere</h3>
+<p>These are genuinely <strong>unformalised</strong>, not mis-referenced: no decl matches even under normalised matching. Examples: <code>QOU.QuantumFlatness</code>, <code>QOU.ReebGaugeGroup</code>, <code>QOU.DescentData</code>, <code>QOU.S3Group</code>, <code>QOU.ObservableMTC</code>, <code>QOU.qHeatKernelPeterWeyl</code>, <code>QOU.ColorSectorCoords</code>, <code>QOU.LocalizedHadron</code>.</p>
+<p><strong>Deliberately left in place.</strong> After the upstream resolver fix they report an honest <code>n/a</code> rather than a false green, and the ref still records the <em>intended</em> formalisation target, which is useful to whoever writes it. Removing 57 refs would delete that intent and is a content-owner decision, not a tooling one — and §7c discipline is explicit that this class of sweep is not a mass-fix. Note that omitting <code>lean:</code> entirely is well-precedented (2345 of 3567 blocks carry no <code>lean:</code> field), so removal is available if the owner prefers it.</p>
+<h3><code>QOU.categoricalMass</code> — adjudicated, and it is NOT a name clash</h3>
+<p>Both declarations are real, and they are <strong>different formulas in different namespaces</strong>, so Lean sees no conflict (fully-qualified names differ):</p>
+<table>
+<thead>
+<tr>
+<th>decl</th>
+<th>formula</th>
+<th>valued in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QOU.PhotonThreading.categoricalMass</code></td>
+<td><code>m_H = (q−1)²·E_H</code> via photon-threading crossing energy</td>
+<td><code>ℝ</code></td>
+</tr>
+<tr>
+<td><code>QOU.BraidKnot.MassFormulaCategorical.categoricalMass</code></td>
+<td>`M(T_w) = ρ·m_e·</td>
+<td>tr_M(T_w)</td>
+</tr>
+</tbody>
+</table>
+<p>So there is nothing to de-duplicate. The only defect is that the <em>ref</em> <code>qou:QOU.categoricalMass</code> is under-qualified and matches both by short name.</p>
+<p><strong>Still not auto-fixing, and the reason is substantive rather than caution.</strong> The block <code>def:mass-identity</code> ("Mass (categorical trace)") defines mass through the <strong>Frobenius–Hopf categorical trace</strong> in a rigid monoidal category — <code>tr : End_C(A) → R</code>, with inertial mass <code>m(ϱ) = ‖tr((∫_A ⊗ id) ∘ Δ …)‖</code>, valued in the <strong>ground ring <code>R</code></strong>. Both Lean candidates are <strong><code>ℝ</code>-valued</strong> and neither is that construction:</p>
+<ul>
+<li><code>PhotonThreading</code> is a crossing-energy formula, not a categorical trace at all — a poor match.</li>
+<li><code>MassFormulaCategorical</code> is the nearer of the two (it <em>is</em> "mass = scalar × |trace|"), but its trace is the <strong>Markov trace of a Hecke element</strong>, not the categorical trace of a Frobenius–Hopf object, and it lands on <code>ℝ</code> where the block's definition is over <code>R</code>.</li>
+</ul>
+<p>So the honest reading is that this block's stated construction is <strong>not formalised yet</strong>, and <code>MassFormulaCategorical</code> is at best an archimedean realisation of a downstream special case. Repointing the ref at it would assert an equivalence the corpus does not currently prove — the §7c/<code>R</code>-vs-<code>ℝ</code> gap is exactly the kind of thing this session found being papered over elsewhere.</p>
+<p><strong>Recommended disposition (author's call):</strong> treat as backlog alongside the other 57 — i.e. leave the ref honest-<code>n/a</code> — unless the author intends <code>def:mass-identity</code> to be the categorical-trace statement that <code>MassFormulaCategorical</code> specialises, in which case the right fix is a new Lean declaration stating it over <code>R</code>, with the Hecke formula derived from it.</p>
+<h2>⚠ CORRECTION 2026-08-16 — I over-stated the blast radius by ~75×</h2>
+<p>Everything above that quotes "65 blocks resolve to the aggregator", "~304 of 1220 — a quarter of the corpus", or "319 → 558 unresolved" is <strong>measured wrong</strong>. The real numbers are far smaller.</p>
+<p><strong>The error.</strong> My scans called <code>qa-utils.resolveCanonicalLean(ref)</code> directly. That function resolves <strong>candidates 2 and 3 only</strong> — the library-tree module path and the basename/decl fallbacks. It does <strong>not</strong> look for a co-located sibling <code>&#x3C;block>.lean</code>. But the QA pipeline does not call it directly: <code>walkBlocks</code> checks the <strong>sibling first</strong> (candidate 1, AGENTS.md §0a) and only calls the resolver when there is no sibling. So every block that owns a sibling <code>.lean</code> was counted as "unresolved / aggregator" by my scan while the pipeline was happily auditing its sibling all along.</p>
+<p><strong>Measured correctly</strong> (sibling check first, then the resolver — i.e. what <code>walkBlocks</code> actually does):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blocks carrying a <code>qou:</code> ref</td>
+<td>1220</td>
+</tr>
+<tr>
+<td>resolved by <strong>sibling</strong> (candidate 1)</td>
+<td><strong>880</strong> — never touched by the resolver change</td>
+</tr>
+<tr>
+<td>resolved via the library tree (candidates 2/3)</td>
+<td>336</td>
+</tr>
+<tr>
+<td><strong>truly unresolved after the fix</strong></td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>sidecar verdicts that would flip <code>pass</code> → <code>n/a</code></td>
+<td><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The four:</p>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/braids-and-knots/figure-eight-reeb-theta-value.ts"><code>braids-and-knots/figure-eight-reeb-theta-value.ts</code></a> → <code>qou:QOU.BraidsAndKnots.figure_eight_classical_reeb</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/observations/crossing-energy-pair-cancellation.ts"><code>observations/crossing-energy-pair-cancellation.ts</code></a> → <code>qou:QOU.Braiding.pair_cancellation</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/channel-rotation-askey-lit.ts"><code>mass-endomorphism/channel-rotation-askey-lit.ts</code></a> → <code>qou:QOU.MassEndomorphism.rotation_step</code></li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-endomorphism/complex-volume-character-variety-path.ts"><code>mass-endomorphism/complex-volume-character-variety-path.ts</code></a> → <code>qou:QOU.MassEndomorphism.AWDeformationPath</code></li>
+</ul>
+<p><strong>What stands, and what does not.</strong></p>
+<ul>
+<li><em>Stands:</em> the defect is real. A ref naming a nonexistent decl did fall back to an import-only aggregator, and those blocks did pass vacuously. The fix is right and the regression test is right.</li>
+<li><em>Does not stand:</em> the scale. It is <strong>4 blocks and 12 verdicts</strong>, not 304 blocks. QA coverage will move by a rounding error, not visibly. The "expect coverage to drop / this needs a corpus re-sweep before adoption" warning was written against the wrong number and is <strong>withdrawn</strong> — a normal sweep suffices.</li>
+<li><em>Also does not stand:</em> "63 blocks name declarations that exist nowhere" as a statement about <em>vacuous passing</em>. Those 57–63 refs are still genuinely unformalised (<a href="../qou-2u26/"><code>qou-2u26</code></a> is unaffected — it is about refs naming absent declarations, which is true regardless of how they resolved), but most of them have sibling <code>.lean</code> files, so they were being audited against a real file, not an import list.</li>
+</ul>
+<p><strong>Lesson worth keeping:</strong> when measuring a pipeline's behaviour, drive the pipeline's own entry point (<code>walkBlocks</code>), not the helper it happens to call. Calling the helper in isolation silently dropped candidate 1 and inflated every number by the 880 blocks that own a sibling.</p>
+<h2>Summary of Changes — closed 2026-08-21 (owner instruction)</h2>
+<p>Closed on explicit owner instruction; AGENTS.md §4a reserves closure for a human
+and this records that it was one.</p>
+<p><strong>The cause is fixed upstream.</strong> folio-assistant PR <strong><a href="https://github.com/litlfred/qou/issues/121">#121</a></strong> (merged 2026-08-16)
+narrowed <code>resolveCanonicalLean</code>'s final fallback so it no longer returns an
+import-only aggregator. A ref naming a declaration that exists nowhere now
+resolves to <code>undefined</code> — an honest <code>n/a</code> — instead of to the 954-line <code>QOU.lean</code>
+root, where every checker audited a list of <code>import</code> lines and <strong>passed
+vacuously</strong>. A false green is indistinguishable from a real one; <code>undefined</code> is
+not.</p>
+<p><strong>The measured impact, corrected.</strong> An earlier revision of this bean and of
+<a href="https://github.com/litlfred/qou/issues/121">#121</a> claimed ~304 affected blocks. <strong>That was my own error and is retracted.</strong>
+Those scans called <code>resolveCanonicalLean</code> directly, which checks candidates 2–3
+and never looks for a co-located sibling <code>.lean</code>; the pipeline resolves siblings
+<em>first</em>, so 880 sibling-owning blocks were miscounted as affected.</p>
+<p>Measured the way <code>walkBlocks</code> actually resolves:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th align="right">count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blocks carrying a <code>qou:</code> ref</td>
+<td align="right">1220</td>
+</tr>
+<tr>
+<td>resolved by sibling (candidate 1) — untouched</td>
+<td align="right">880</td>
+</tr>
+<tr>
+<td>resolved via library tree (candidates 2/3)</td>
+<td align="right">336</td>
+</tr>
+<tr>
+<td><strong>truly unresolved after the fix</strong></td>
+<td align="right"><strong>4</strong></td>
+</tr>
+<tr>
+<td>sidecar verdicts flipping <code>pass</code> → <code>n/a</code></td>
+<td align="right"><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The four: <code>figure-eight-reeb-theta-value</code>, <code>crossing-energy-pair-cancellation</code>,
+<code>channel-rotation-askey-lit</code>, <code>complex-volume-character-variety-path</code>.</p>
+<p><strong>What this bean surfaced that outlived it.</strong> Because the fallback is gone,
+dangling refs are now <em>visible</em>. <code>thm:su2-emergence</code> was one — it named
+<code>qou:QOU.RankOneGaugeData</code>, which exists nowhere, and had been passing vacuously
+for exactly this reason. Repointed in <a href="https://github.com/litlfred/qou/pull/5222">PR #5222</a>. The rest of that population is
+<a href="../qou-2u26/"><code>qou-2u26</code></a>'s 57-block backlog, which is where the remaining work lives.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

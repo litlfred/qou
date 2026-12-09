@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the uploaded Ptolemy papers: verify the novelty assessment, and price the Ptolemy route past the Gröbner ceiling (ptlm)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ptlm",
+  "dcterms:title": "Read the uploaded Ptolemy papers: verify the novelty assessment, and price the Ptolemy route past the Gröbner ceiling",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-08-10T01:35:00Z",
+  "dcterms:modified": "2026-08-10T16:22:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../m015/",
+    "dcterms:identifier": "m015",
+    "dcterms:title": "m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ptlm--read-the-uploaded-ptolemy-papers-verify-the-novelt.md"
+  },
+  "dcterms:description": "Two primary sources were uploaded to the repo at\n[`765457e`](https://github.com/litlfred/qou/commit/765457e64bf8b1e862decd2e91171c8a7df1e605):\n\n- `library/arxiv-1207.6711v1/1207.6711v1.pdf` — Garoufalidis–Goerner–Zickert, *Gluing equations for\n  PGL(n,ℂ)-representations of 3-manifolds*\n- `library/arxiv-1507.03238v3/1507.03238v3.pdf` — *Triangulation independent Ptolemy varieties*\n\n⚠ **They are on `main`, not on the Route 75 branch** — fetch before reading.\n\n## Why this matters — two open questions Route 75 left on a search snippet\n\n**1. The novelty assessment rests on a search result, not on the papers.** Route 75's\ndocstring and bean `m015` both state flatly that none of the mathematics is new, citing\nthese two papers plus Thurston, Neumann–Zagier, Neumann–Reid and `snap`. That assessment\nis almost certainly right, but it was made from a search summary. **Read the sources and\neither confirm it or correct it.** Getting this wrong in the conservative direction costs\nnothing; getting it wrong in the other direction would be a false novelty claim in the\ncorpus.\n\nSpecifically, confirm the sentence Route 75's gate G7 leans on — that Gröbner\ncomputations are *\"usually impractical for the gluing equations even when the cusp\nequations are added\"* — is actually in 1207.6711 and says what G7 claims it says.\n\n**2. The Ptolemy variety may be the way past the measured ceiling.** The same snippet\nsays Gröbner bases **are** feasible for *Ptolemy* varieties \"even for many simplices\",\nwhile being impractical for gluing equations — and that a **monomial map** recovers the\nshapes from Ptolemy coordinates. If that holds, it directly attacks what Route 75\nmeasured:\n\n| Route 75's ceiling | what Ptolemy might give |\n|---|---|\n| Gröbner derivation dies at 4 tetrahedra (gate G7) | Gröbner reportedly fine \"for many simplices\" |\n| identification (LLL) fails for 11a1/11a2/12a1 (17–20 tets) | exact solutions with **no LLL at all**, hence no height/precision gate and no identification step |\n\nThat would make the whole pipeline float-free end to end, at every size — not just up to\n3 tetrahedra. It would also retire gate G2's LLL-artifact trap by removing LLL.\n\n## What to produce\n\n1. A verdict on the novelty assessment: confirmed, or corrected in `m015` + the probe\n   docstring.\n2. A priced plan for the Ptolemy route, with the monomial map written down explicitly,\n   and a decision on whether SnapPy's bundled `ptolemy` module can run **without** Sage\n   or Magma in this environment — that is the practical blocker, since `find_field`\n   already needs Sage (which is why Route 75 re-implements identification by hand).\n3. If it runs: extend Route 75, or open a Route 76.\n\n## Related\n\n- `m015` — the gluing-data lane; Route 75's measured ceiling is recorded there.\n- `glnl` — Lean-proving the equations; unaffected by which method produced the shapes.\n\n---\n**2026-08-10 — both papers read. Novelty assessment CONFIRMED against the primary\nsources; Ptolemy route priced and BLOCKED in this container.**\n\n### 1. The quote is real, and G7's citation is correct\n\nVerbatim from **1207.6711 §1.3** (Garoufalidis–Goerner–Zickert):\n\n> *\"For the Ptolemy varieties exact computations are possible for n = 2 even when there\n> are many simplices, and there are often several components of representations besides\n> the geometric one. We should point out that while Gröbner basis computations are\n> feasible for the Ptolemy varieties even for many simplices, **they are usually\n> impractical for the gluing equations even when the cusp equations are added.** However,\n> the monomial map µ can be used to obtain shapes from Ptolemy coordinates. All our tools\n> will be available in the upcoming release of SnapPy.\"*\n\nSo Route 75's gate G7 cites this correctly and **the novelty assessment stands as\nwritten**: G7 rediscovers a documented fact. No correction needed to the probe docstring,\nbean `m015`, or the PR. Extra detail worth carrying: *\"often several components besides\nthe geometric one\"* — which is precisely why Route 75 needs its Bloch–Wigner volume\ncross-check to pin the geometric root.\n\n### ⚠ A near-miss worth recording as a method lesson\n\nMy first pass grepped both PDFs for `[Gg]r[oö]bner` and got **zero hits in both**, and I\nwas one step from recording \"the citation is misattributed\". The extractor renders the\numlaut as `Gr¨ obner` — diacritic split off, with a space inserted — so the pattern could\nnot match.\n\n> **A zero-hit grep over PDF-extracted text is not evidence of absence.** Ligatures,\n> diacritics and hyphenation routinely break naive patterns. Search for a\n> diacritic-free substring (`impractical`, `bner`) before concluding a source does not\n> say something.\n\nSame family as the standing rule that negative claims cannot come from a grid. It would\nhave produced a confident, wrong correction to a citation that was right.\n\n### 2. The Ptolemy route: real, and NOT runnable here\n\nBoth papers use **Magma** for the primary decomposition — 1207.6711 §14 computes the\ndecomposition of the gluing+Ptolemy ideal with it, and 1507.03238's Algorithm (Step 3)\nis \"compute the primary decomposition of the reduced Ptolemy variety `P(T,E)red`\".\n\nTested directly. `snappy.Manifold(\"4_1\").ptolemy_variety(2, obstruction_class=0)` builds\nfine, then **both** solution paths fail:\n\n- `retrieve_solutions()` → `RuntimeError: Problem connecting to server … <urlopen error\n  Tunnel connection failed: 403 Forbidden>` for\n  `https://ptolemy.unhyperbolic.org/data/pgl2/LinkExteriors/02_tetrahedra/4_1__sl2_c0.magma_out.gz`\n  — the precomputed database is **network-blocked by the agent proxy**.\n- `compute_solutions()` → `ValueError: Sorry, could not find the Magma executable`.\n\nSo the answer to this bean's practical question is **no**: the Ptolemy route cannot clear\nRoute 75's ceilings in this environment. It is blocked on infrastructure, not on\nmathematics.\n\n**To unblock, one of:**\n1. allowlist `ptolemy.unhyperbolic.org` in the environment's network policy — cheapest by\n   far, since the database is precomputed and covers the census;\n2. install Magma (licensed) or run SnapPy inside Sage, which would also give\n   `tetrahedra_field_gens().find_field()` and retire Route 75's hand-rolled LLL\n   identification along with gate G2's artifact trap;\n3. implement primary decomposition over ℚ locally — a much larger job, and not obviously\n   worth it given (1).\n\n**Recommendation: (1).** It is a one-line policy change and would let the Ptolemy route be\nevaluated properly. Until then Route 75's gated-LLL pipeline remains the only working\npath, and its measured ceiling (identification, not verification) stands.\n\n---\n**2026-08-10 (later) — UNBLOCKED. The route runs locally with Singular. Magma was never\nrequired, and cannot be obtained anyway.**\n\nThe previous entry recommended allowlisting `ptolemy.unhyperbolic.org`. Retested: still\n403, and the proxy's own `recentRelayFailures` records it as\n`connect_rejected … policy denial` for `ptolemy.unhyperbolic.org:443`. **That\nrecommendation is now superseded — the network is not needed either.**\n\n### Magma cannot be cloned, and is not the point\n\nMagma is **proprietary, commercially licensed** software from the University of Sydney's\nComputational Algebra Group. It is not open source, is not on GitHub, and there is no\nlegitimate way to obtain it by cloning. So \"clone Magma\" has no answer.\n\nBut it is also **not necessary**. The step both papers use Magma for is *primary\ndecomposition of a polynomial ideal*, and that is exactly what **Singular**'s `minAssGTZ`\ndoes — Singular being the engine **Sage itself calls** for `primary_decomposition()`.\nIt is free, packaged, and installs in one command:\n\n    apt-get install singular          # 4.3.2, already in the archive\n\n### The route works, verified against results the corpus already proved\n\n`computations/probes/qbeta_route76_ptolemy_singular_probe.py`, 4 gates, all passing.\nSnapPy yields the Ptolemy equations **offline** (`equations_with_non_zero_condition`);\nSingular decomposes them.\n\n| knot | Singular result | matches |\n|---|---|---|\n| 4₁ | `c² − c + 1` | the shape field `x²−x+1`, `FigureEightTriangulation.w_sq_sub` |\n| 5₂ | `c³ − c² + 1` | **`fiveTwoShapeCubic`** — the corpus's own Landen image of the saddle cubic `y³−2y²+3y−1`, related by `landen_root` |\n\nThat 5₂ agreement is the strongest calibration available: the Ptolemy route lands on the\n*shape* cubic the corpus already derived by a completely different path (Landen\nsubstitution from the saddle cubic), with `landen_root` already proved in Lean.\n\n**Fully symbolic end to end.** No LLL, no height cap, no precision-stability gate — so\nRoute 75 gate G2's lattice-artifact risk **does not arise here at all**. This is the\nfloat-free derivation Route 75's G7 could only reach up to 3 tetrahedra.\n\n### ⚠ The obstruction class is not optional\n\nFor **both** 4₁ and 5₂ the class-**0** Ptolemy variety is **empty** — Singular returns\nthe unit ideal, `dim = −1` — and the geometric representation lives on class **1**. A\nprobe defaulting to `obstruction_class=0` would conclude these manifolds have no\nboundary-unipotent representations at all, and it would look like the *method* failing\nrather than a mis-set flag. Pinned as gate G2.\n\n(Noticed by hand first: with `c_0011_0 = 1`, class 0's two relations give `c²+c−1 = 0`\nand `c²−c−1 = 0`, forcing `c = 0` and then `−1 = 0`. The Singular `dim = −1` confirmed it.)\n\n### ⚠ NOT YET MEASURED: whether it beats Route 75's ceiling\n\nGGZ claim Gröbner is feasible for Ptolemy varieties \"even for many simplices\". **This is\nnot yet confirmed here.** A scaling run over 6₁, 7₂, 10_100 and 11a1 produced **no output\nafter ~15 minutes** — 6₁ alone had not finished. That is *not* evidence of a ceiling\n(the run may simply be slow, and `minAssGTZ` has known bad cases), and it must not be\nrecorded as one.\n\n**Next:** re-run the scaling test with per-manifold timeouts and record what completes,\nincluding the negative results. Also try `primdecGTZ` vs `minAssGTZ`, and a `degrevlex`\nring, before drawing any conclusion about reach. Until then the only verified claim is\nthat the route **runs**, on 4₁ and 5₂, without Magma or network.\n\n---\n**2026-08-10 (later still) — reach MEASURED. It does not beat Route 75, and that\ncorrects the expectation this bean itself set.**\n\nThe previous entry left reach unmeasured and said so. The scaling run has now finished.\n\n### Two independent routes, same fields (gate G5)\n\n| knot | Ptolemy minpoly (Singular) | Route 75 shape minpoly (LLL) | disc | same field? |\n|---|---|---|---|---|\n| 4₁ | `x² − x + 1` | `x² − x + 1` | −3 | yes |\n| 5₂ | `x³ − x² + 1` | `x³ − 2x² + 3x − 1` | −23 | yes |\n| 6₁ | `x⁴ − x³ + x² + 1` | `x⁴ − 3x³ + 6x² − 5x + 2` | 257 | yes |\n| 7₂ | `x⁵ − x⁴ − x³ + x − 1` | `x⁵ − 2x⁴ + x³ + 3x² − 5x + 3` | 4409 | yes |\n\n`nfisisom` says isomorphic in all four cases, discriminants match. The routes **share no\nstep** and return **different minimal polynomials**, so this is a real cross-check, not a\ntautology — symbolic ideal decomposition and LLL-from-numerics independently land on the\nsame number fields.\n\n### ⚠ The reach result, which is the opposite of what I implied (gate G6)\n\n| manifold | tets | Ptolemy + Singular | Route 75 LLL + PARI |\n|---|---|---|---|\n| 4₁, 5₂, 6₁, 7₂ | 2–4 | exact | exact |\n| 10₁₀₀ | 14 | **TIMEOUT > 600s** | **exact, 7.2s** |\n| 11a1 | 17 | **TIMEOUT > 600s** | identification fails |\n\n**Route 76 is strictly more rigorous and strictly less far-reaching.** It is fully\nsymbolic — no LLL, no height cap, no precision gate, so Route 75's gate-G2 artifact risk\ncannot arise — but on this set it reaches *fewer* manifolds, and in particular fails on\nthe one (10₁₀₀, degree 14) that Route 75 handles in seconds.\n\n**I set the wrong expectation.** Earlier entries in this bean, and the Route 75/PR text,\nread as though the Ptolemy route would \"clear both of Route 75's measured ceilings at\nonce\". It does not. Garoufalidis–Goerner–Zickert's \"feasible even for many simplices\" is\na comparison **against the gluing equations**, which are worse still — not an absolute\nclaim, and not a promise about 14 tetrahedra.\n\n**Caveat, stated so this is not over-read the other way.** This measures *this\nconfiguration*: 600s budget, `minAssGTZ` rather than `primdecGTZ`, `dp` ordering, default\noptions, single core. It is **not** a claim that the Ptolemy route cannot reach these\nmanifolds. Trying `primdecGTZ`, other orderings, and a longer budget is the obvious next\nstep and is not done.\n\n### Standing conclusion\n\nUse **both**, for different purposes:\n\n- **Route 76** where rigour matters most and the manifold is small — it is float-free end\n  to end and needs no artifact gate.\n- **Route 75** for reach — it verifies to 14 tetrahedra and degree 14.\n\nAnd G5 makes them mutually checking, which is worth more than either alone.\n\n\n---\n\n## Reach measured (2026-08-10, PR #4925) — the ceiling was one step on one class\n\n**Route 76 DOES reach 14 tetrahedra.** 10_100's geometric obstruction class solves in\n**67.0s** with `modStd` + `finduni`, and its degree-14 eliminant factor generates the\n**same field** as Route 75's independently derived shape field (disc `75015471937637449`,\n`nfisisom` isomorphic). Gate G5 had that two-route agreement at 2–4 tets; it now holds\nat 14, where LLL had been the only route shown to work.\n\nSo the earlier entry in this bean — \"Ptolemy+Singular times out at 14 tetrahedra\",\n\"strictly less far-reaching\" — is **superseded**. Two attribution errors produced it:\n\n1. the 600s wall is the primary **decomposition**, not the Gröbner basis (GB alone lands\n   dim 0 in 87.6s);\n2. the wall is **class-specific** — `minAssGTZ` finished class 0 in 312s, *inside* the\n   original 600s budget. The earlier run timed out on a **class** and recorded a\n   **manifold**.\n\nRoute 76 is slower on 10_100 (67.0s vs Route 75's 7.2s) but not less far-reaching.\n\nThree traps pinned so they do not recur:\n\n- **`I = sat(I,J)[1]` silently mangles the ideal** — reports dim 3 for a dim-0 ideal,\n  reading as \"the saturated formulation is worse\" rather than as a scripting bug.\n- **`dp` in Singular already IS degree-reverse-lex** — this bean's recorded next step\n  \"try a degrevlex ring\" was the configuration that timed out. `lp` is the alternative.\n- **Saturating in Singular is a pessimisation here**, 1014s vs 102s. Measured negative.\n\nSelection step is real: `finduni` returns the minimal polynomial on the *whole* variety,\nso the geometric degree-14 factor arrives with a companion and must be picked out. Every\n10_100 eliminant split into exactly two factors with exactly one of degree 14 — unambiguous\nfor this manifold, not guaranteed in general.\n\n**Still open:** 11a1 (17 tets), where Route 75's identification fails.\n\n\n### Reach question CLOSED (2026-08-10, PR #4925)\n\n**10₁₀₀ (14 tets): reached, 67.0s**, geometric class, `modStd`+`finduni`; degree-14\neliminant factor generates Route 75's field (disc `75015471937637449`). Selection of that\nfactor is independent of Route 75 — 14 is the only degree common to all 15 eliminants.\n\n**11a1 (17 tets): not reached** — three timeouts on an idle machine (2700s geometric,\n1800s class 0, 3600s GB-alone). Scope-(a).\n\n**The bottleneck MIGRATES**, which is the substantive finding:\n\n| | Gröbner basis | decomposition | wall |\n|---|---|---|---|\n| 10₁₀₀ (14 tets) | 87.6s | 312s minAss | **decomposition** |\n| 11a1 (17 tets) | **TIMEOUT > 3600s** | never reached | **Gröbner basis** |\n\nSo 11a1 is not \"10₁₀₀ but harder\" — they fail at different steps. The eliminant\nstrategies that won at 14 tets attack the decomposition and therefore **cannot** help at\n17. Any route past 11a1 must make the GB cheaper (ordering, ideal presentation,\nalgorithm), not the decomposition. A longer `finduni` budget is the wrong direction.\n\nConfound found and removed mid-run: a background `lake build` (SessionStart hook) was\ncompeting during both original 11a1 timeouts. Re-measured clean — negative holds.\n---\n**2026-08-10 — `finduni` is the right tool, and the 600s \"ceiling\" was mostly my choice\nof algorithm.**\n\nFull primary decomposition is overkill when all you want is the **field**. The Ptolemy\nideals here are **zero-dimensional** (`dim(std(I)) = 0` in every case checked), and for a\nzero-dimensional ideal Singular's `finduni` returns the univariate generator per variable\ndirectly. Measured:\n\n| manifold | vars | `minAssGTZ` | `finduni` |\n|---|---|---|---|\n| 6₁ | 5 | ran | **2.0s**, quartic |\n| 7₂ | 5 | ran | **0.0s**, quintic |\n| 8₂ | 7 | (not attempted) | **0.0s**, **degree 8** |\n\n`finduni` needs `option(redSB)` — it errors with *\"The ideal G has to be reduced\"*\notherwise, which is easy to misread as the ideal being unsuitable rather than the basis\nbeing unreduced.\n\nSo the earlier \"Ptolemy times out at 600s\" figure was substantially **a property of\n`minAssGTZ`**, not of the Ptolemy route. That tempers the previous entry's reach table in\nthe *other* direction from the one before it.\n\n**⚠ 10₁₀₀ and 11a1 remain UNMEASURED under `finduni`.** Two attempts were lost to the\nsame avoidable mistake: a `nohup`-ed job whose parent shell exited, reporting the\nwrapper's exit 0 while python had been killed — the trap already recorded in this lane\nfor `lake` wrappers, repeated here. Re-running under harness-tracked background. Until it\nreturns, **no claim either way** about whether the Ptolemy route reaches 14 tetrahedra.\n\n---\n**2026-08-10 — correcting the previous entry: the job was NOT killed. It is still running.**\n\nThe entry above says two `finduni` attempts \"were lost … reporting the wrapper's exit 0\nwhile python had been killed\". **Half of that is right and the conclusion is wrong.**\n\nChecked with `ps`: the process is alive and has been the whole time —\n\n    2406  python3 finduni_reach.py\n    2410  Singular -q --no-warn …    21:12 CPU\n\nIt had already written 6₁, 7₂ and 8₂ to its log and was working on **10₁₀₀**, which had\nconsumed **over twenty minutes of CPU** in `finduni` alone.\n\n- **Right:** the harness's \"completed (exit code 0)\" was the *wrapper's* exit status, not\n  python's — `nohup … &` plus `echo` returns immediately while the child runs detached.\n  That part of the standing lesson holds and is worth keeping.\n- **Wrong:** inferring from that that the work had been *lost*. It had not. An empty\n  output file plus a wrapper's exit code is **not** evidence the job died, any more than\n  it is evidence the job succeeded. It is evidence of nothing, and I read it as a\n  diagnosis twice.\n\nThe correct move on an empty log from a detached job is to **look for the process**\nbefore concluding anything about it. `ps` answers in one call what I guessed at twice.\n\n**Consequence for the reach question.** 10₁₀₀ under `finduni` is genuinely expensive —\n20+ minutes of CPU without returning, against 0.0s for 8₂ at degree 8. So the earlier\nsuggestion that `finduni` simply dissolves the ceiling is **not** supported: it moves it\n(degree 8 is now instant where `minAssGTZ` struggled), but 14 tetrahedra remains hard by\nthis route. Awaiting the timeout to record the number honestly rather than guessing a\nthird time.\n\n---\n**2026-08-10 — 10₁₀₀ MEASURED under `finduni`: still a timeout. The ceiling is real.**\n\n    10_100: 15 Ptolemy variables -> finduni TIMEOUT after 1500s\n\nMeasured, not inferred. So switching `minAssGTZ` → `finduni` **moves** the ceiling\nwithout **rescuing** 14 tetrahedra:\n\n| manifold | `minAssGTZ` | `finduni` | Route 75 |\n|---|---|---|---|\n| 6₁, 7₂ | ran | 2.0s / 0.0s | exact |\n| 8₂ (degree 8) | not attempted | **0.0s** | exact |\n| 10₁₀₀ (14 tets) | timeout 600s | **timeout 1500s** | **exact, 7.2s** |\n| 11a1 (17 tets) | timeout 600s | stopped, not measured | identification fails |\n\n**G6's conclusion stands and is now properly evidenced:** the Ptolemy route is strictly\nmore rigorous and strictly less far-reaching than Route 75. Recorded in the probe.\n\n11a1 was stopped rather than measured — Route 75 fails on it too, so neither route reaches\nit and the number would not change any decision. Said here rather than left implied.\n\n**Standing recommendation, unchanged:** use both. Route 76 where rigour matters and the\nmanifold is small; Route 75 for reach; G5's field agreement makes them mutually checking.\n\n---\n**2026-08-15 — all three deliverables are met. Setting completed.**\n\nChecked this bean's own \"What to produce\" list rather than assuming, since the entries\nbelow were written across several sessions:\n\n| deliverable | status |\n|---|---|\n| 1. verdict on the novelty assessment | **CONFIRMED** against both primary sources; G7's quote is real and cited correctly, so no correction to `m015` or the probe docstring |\n| 2. priced plan + can it run without Sage/Magma | **yes** — Magma is proprietary and unnecessary; the step both papers use it for is primary decomposition, which is Singular's `minAssGTZ`. `apt-get install singular`, no network, no Sage |\n| 3. if it runs: extend Route 75 or open a Route 76 | **Route 76 opened** — `computations/probes/qbeta_route76_ptolemy_singular_probe.py`, 6 gates, with the monomial map recorded in the docstring |\n\nThe reach question is measured rather than argued: `finduni` **moves** the ceiling (degree\n8 goes from struggling to instant) without **rescuing** 14 tetrahedra — `10₁₀₀` times out\nat 600 s under `minAssGTZ` and again at 1500 s under `finduni`, against 7.2 s exact for\nRoute 75. So G6's conclusion stands with evidence behind it: **the Ptolemy route is\nstrictly more rigorous and strictly less far-reaching.**\n\nStanding recommendation, unchanged: use both. Route 76 where rigour matters and the\nmanifold is small; Route 75 for reach; G5's field agreement (`nfisisom` on four cases,\ndifferent minimal polynomials, matching discriminants) makes them mutually checking.\n\n### The two lessons this bean produced, kept because both nearly cost a false record\n\n- **A PDF grep proves nothing about a PDF.** Searching both papers for `[Gg]r[oö]bner`\n  returned **zero hits** — the extractor renders it `Gr¨ obner`. I nearly recorded a\n  misattributed citation on that. Search a diacritic-free substring (`bner`,\n  `impractical`) before concluding a source lacks a phrase.\n- **An empty log from a detached job is evidence of nothing.** Not that it died, not that\n  it succeeded. `ps` answers in one call what I guessed at twice — and the job was alive\n  with 21 minutes of CPU while I was writing that it had been killed.\n\n### Control run: modStd is the lever, and that is now measured (2026-08-29)\n\nThe reach correction landed on main, but it rested on two runs differing in more than one\nvariable. The control closes that: **same container, same manifold, same geometric class,\nsame ideal form, differing ONLY in modStd** —\n\n| configuration | result |\n|---|---|\n| `modStd` + `finduni` | **42.0s**, dim 0, 15 eliminants |\n| plain `finduni` | **TIMEOUT at 1800s** |\n\nSo the `finduni` timeout the sibling probe recorded **reproduces**. That measurement was\nright; only the conclusion drawn from it was wrong. `modStd` is the whole lever, and this\nis now established by a controlled comparison rather than asserted.\n\nBoth rows are in `qbeta-route76-strategy-matrix.witness.json`. The 67.0s figure is kept\nbeside the 42.0s one — same configuration under load — as the conservative bound."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/ptlm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <a href="../m015/"><code>m015</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">ptlm</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Read the uploaded Ptolemy papers: verify the novelty assessment, and price the Ptolemy route past the Gröbner ceiling</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-10T01:35:00Z">2026-08-10 01:35 UTC</time></span>
+      <span>Updated <time datetime="2026-08-10T16:22:07Z">2026-08-10 16:22 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ptlm--read-the-uploaded-ptolemy-papers-verify-the-novelt.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/ptlm--read-the-uploaded-ptolemy-papers-verify-the-novelt.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>ptlm</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../m015/">m015 (5₂) angle-structure polytope — the missing anchor for Casson–Rivin</a> <a href="../m015/"><code>m015</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-10T01:35:00Z">2026-08-10 01:35 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-08-10T16:22:07Z">2026-08-10 16:22 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Two primary sources were uploaded to the repo at
+<a href="https://github.com/litlfred/qou/commit/765457e64bf8b1e862decd2e91171c8a7df1e605"><code>765457e</code></a>:</p>
+<ul>
+<li><code>library/arxiv-1207.6711v1/1207.6711v1.pdf</code> — Garoufalidis–Goerner–Zickert, <em>Gluing equations for
+PGL(n,ℂ)-representations of 3-manifolds</em></li>
+<li><code>library/arxiv-1507.03238v3/1507.03238v3.pdf</code> — <em>Triangulation independent Ptolemy varieties</em></li>
+</ul>
+<p>⚠ <strong>They are on <code>main</code>, not on the Route 75 branch</strong> — fetch before reading.</p>
+<h2>Why this matters — two open questions Route 75 left on a search snippet</h2>
+<p><strong>1. The novelty assessment rests on a search result, not on the papers.</strong> Route 75's
+docstring and bean <a href="../m015/"><code>m015</code></a> both state flatly that none of the mathematics is new, citing
+these two papers plus Thurston, Neumann–Zagier, Neumann–Reid and <code>snap</code>. That assessment
+is almost certainly right, but it was made from a search summary. <strong>Read the sources and
+either confirm it or correct it.</strong> Getting this wrong in the conservative direction costs
+nothing; getting it wrong in the other direction would be a false novelty claim in the
+corpus.</p>
+<p>Specifically, confirm the sentence Route 75's gate G7 leans on — that Gröbner
+computations are <em>"usually impractical for the gluing equations even when the cusp
+equations are added"</em> — is actually in 1207.6711 and says what G7 claims it says.</p>
+<p><strong>2. The Ptolemy variety may be the way past the measured ceiling.</strong> The same snippet
+says Gröbner bases <strong>are</strong> feasible for <em>Ptolemy</em> varieties "even for many simplices",
+while being impractical for gluing equations — and that a <strong>monomial map</strong> recovers the
+shapes from Ptolemy coordinates. If that holds, it directly attacks what Route 75
+measured:</p>
+<table>
+<thead>
+<tr>
+<th>Route 75's ceiling</th>
+<th>what Ptolemy might give</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gröbner derivation dies at 4 tetrahedra (gate G7)</td>
+<td>Gröbner reportedly fine "for many simplices"</td>
+</tr>
+<tr>
+<td>identification (LLL) fails for 11a1/11a2/12a1 (17–20 tets)</td>
+<td>exact solutions with <strong>no LLL at all</strong>, hence no height/precision gate and no identification step</td>
+</tr>
+</tbody>
+</table>
+<p>That would make the whole pipeline float-free end to end, at every size — not just up to
+3 tetrahedra. It would also retire gate G2's LLL-artifact trap by removing LLL.</p>
+<h2>What to produce</h2>
+<ol>
+<li>A verdict on the novelty assessment: confirmed, or corrected in <a href="../m015/"><code>m015</code></a> + the probe
+docstring.</li>
+<li>A priced plan for the Ptolemy route, with the monomial map written down explicitly,
+and a decision on whether SnapPy's bundled <code>ptolemy</code> module can run <strong>without</strong> Sage
+or Magma in this environment — that is the practical blocker, since <code>find_field</code>
+already needs Sage (which is why Route 75 re-implements identification by hand).</li>
+<li>If it runs: extend Route 75, or open a Route 76.</li>
+</ol>
+<h2>Related</h2>
+<ul>
+<li><a href="../m015/"><code>m015</code></a> — the gluing-data lane; Route 75's measured ceiling is recorded there.</li>
+<li><a href="../glnl/"><code>glnl</code></a> — Lean-proving the equations; unaffected by which method produced the shapes.</li>
+</ul>
+<hr>
+<p><strong>2026-08-10 — both papers read. Novelty assessment CONFIRMED against the primary
+sources; Ptolemy route priced and BLOCKED in this container.</strong></p>
+<h3>1. The quote is real, and G7's citation is correct</h3>
+<p>Verbatim from <strong>1207.6711 §1.3</strong> (Garoufalidis–Goerner–Zickert):</p>
+<blockquote>
+<p><em>"For the Ptolemy varieties exact computations are possible for n = 2 even when there
+are many simplices, and there are often several components of representations besides
+the geometric one. We should point out that while Gröbner basis computations are
+feasible for the Ptolemy varieties even for many simplices, <strong>they are usually
+impractical for the gluing equations even when the cusp equations are added.</strong> However,
+the monomial map µ can be used to obtain shapes from Ptolemy coordinates. All our tools
+will be available in the upcoming release of SnapPy."</em></p>
+</blockquote>
+<p>So Route 75's gate G7 cites this correctly and <strong>the novelty assessment stands as
+written</strong>: G7 rediscovers a documented fact. No correction needed to the probe docstring,
+bean <a href="../m015/"><code>m015</code></a>, or the PR. Extra detail worth carrying: <em>"often several components besides
+the geometric one"</em> — which is precisely why Route 75 needs its Bloch–Wigner volume
+cross-check to pin the geometric root.</p>
+<h3>⚠ A near-miss worth recording as a method lesson</h3>
+<p>My first pass grepped both PDFs for <code>[Gg]r[oö]bner</code> and got <strong>zero hits in both</strong>, and I
+was one step from recording "the citation is misattributed". The extractor renders the
+umlaut as <code>Gr¨ obner</code> — diacritic split off, with a space inserted — so the pattern could
+not match.</p>
+<blockquote>
+<p><strong>A zero-hit grep over PDF-extracted text is not evidence of absence.</strong> Ligatures,
+diacritics and hyphenation routinely break naive patterns. Search for a
+diacritic-free substring (<code>impractical</code>, <code>bner</code>) before concluding a source does not
+say something.</p>
+</blockquote>
+<p>Same family as the standing rule that negative claims cannot come from a grid. It would
+have produced a confident, wrong correction to a citation that was right.</p>
+<h3>2. The Ptolemy route: real, and NOT runnable here</h3>
+<p>Both papers use <strong>Magma</strong> for the primary decomposition — 1207.6711 §14 computes the
+decomposition of the gluing+Ptolemy ideal with it, and 1507.03238's Algorithm (Step 3)
+is "compute the primary decomposition of the reduced Ptolemy variety <code>P(T,E)red</code>".</p>
+<p>Tested directly. <code>snappy.Manifold("4_1").ptolemy_variety(2, obstruction_class=0)</code> builds
+fine, then <strong>both</strong> solution paths fail:</p>
+<ul>
+<li><code>retrieve_solutions()</code> → <code>RuntimeError: Problem connecting to server … &#x3C;urlopen error Tunnel connection failed: 403 Forbidden></code> for
+<code>https://ptolemy.unhyperbolic.org/data/pgl2/LinkExteriors/02_tetrahedra/4_1__sl2_c0.magma_out.gz</code>
+— the precomputed database is <strong>network-blocked by the agent proxy</strong>.</li>
+<li><code>compute_solutions()</code> → <code>ValueError: Sorry, could not find the Magma executable</code>.</li>
+</ul>
+<p>So the answer to this bean's practical question is <strong>no</strong>: the Ptolemy route cannot clear
+Route 75's ceilings in this environment. It is blocked on infrastructure, not on
+mathematics.</p>
+<p><strong>To unblock, one of:</strong></p>
+<ol>
+<li>allowlist <code>ptolemy.unhyperbolic.org</code> in the environment's network policy — cheapest by
+far, since the database is precomputed and covers the census;</li>
+<li>install Magma (licensed) or run SnapPy inside Sage, which would also give
+<code>tetrahedra_field_gens().find_field()</code> and retire Route 75's hand-rolled LLL
+identification along with gate G2's artifact trap;</li>
+<li>implement primary decomposition over ℚ locally — a much larger job, and not obviously
+worth it given (1).</li>
+</ol>
+<p><strong>Recommendation: (1).</strong> It is a one-line policy change and would let the Ptolemy route be
+evaluated properly. Until then Route 75's gated-LLL pipeline remains the only working
+path, and its measured ceiling (identification, not verification) stands.</p>
+<hr>
+<p><strong>2026-08-10 (later) — UNBLOCKED. The route runs locally with Singular. Magma was never
+required, and cannot be obtained anyway.</strong></p>
+<p>The previous entry recommended allowlisting <code>ptolemy.unhyperbolic.org</code>. Retested: still
+403, and the proxy's own <code>recentRelayFailures</code> records it as
+<code>connect_rejected … policy denial</code> for <code>ptolemy.unhyperbolic.org:443</code>. <strong>That
+recommendation is now superseded — the network is not needed either.</strong></p>
+<h3>Magma cannot be cloned, and is not the point</h3>
+<p>Magma is <strong>proprietary, commercially licensed</strong> software from the University of Sydney's
+Computational Algebra Group. It is not open source, is not on GitHub, and there is no
+legitimate way to obtain it by cloning. So "clone Magma" has no answer.</p>
+<p>But it is also <strong>not necessary</strong>. The step both papers use Magma for is <em>primary
+decomposition of a polynomial ideal</em>, and that is exactly what <strong>Singular</strong>'s <code>minAssGTZ</code>
+does — Singular being the engine <strong>Sage itself calls</strong> for <code>primary_decomposition()</code>.
+It is free, packaged, and installs in one command:</p>
+<pre><code>apt-get install singular          # 4.3.2, already in the archive
+</code></pre>
+<h3>The route works, verified against results the corpus already proved</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_route76_ptolemy_singular_probe.py"><code>computations/probes/qbeta_route76_ptolemy_singular_probe.py</code></a>, 4 gates, all passing.
+SnapPy yields the Ptolemy equations <strong>offline</strong> (<code>equations_with_non_zero_condition</code>);
+Singular decomposes them.</p>
+<table>
+<thead>
+<tr>
+<th>knot</th>
+<th>Singular result</th>
+<th>matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4₁</td>
+<td><code>c² − c + 1</code></td>
+<td>the shape field <code>x²−x+1</code>, <code>FigureEightTriangulation.w_sq_sub</code></td>
+</tr>
+<tr>
+<td>5₂</td>
+<td><code>c³ − c² + 1</code></td>
+<td><strong><code>fiveTwoShapeCubic</code></strong> — the corpus's own Landen image of the saddle cubic <code>y³−2y²+3y−1</code>, related by <code>landen_root</code></td>
+</tr>
+</tbody>
+</table>
+<p>That 5₂ agreement is the strongest calibration available: the Ptolemy route lands on the
+<em>shape</em> cubic the corpus already derived by a completely different path (Landen
+substitution from the saddle cubic), with <code>landen_root</code> already proved in Lean.</p>
+<p><strong>Fully symbolic end to end.</strong> No LLL, no height cap, no precision-stability gate — so
+Route 75 gate G2's lattice-artifact risk <strong>does not arise here at all</strong>. This is the
+float-free derivation Route 75's G7 could only reach up to 3 tetrahedra.</p>
+<h3>⚠ The obstruction class is not optional</h3>
+<p>For <strong>both</strong> 4₁ and 5₂ the class-<strong>0</strong> Ptolemy variety is <strong>empty</strong> — Singular returns
+the unit ideal, <code>dim = −1</code> — and the geometric representation lives on class <strong>1</strong>. A
+probe defaulting to <code>obstruction_class=0</code> would conclude these manifolds have no
+boundary-unipotent representations at all, and it would look like the <em>method</em> failing
+rather than a mis-set flag. Pinned as gate G2.</p>
+<p>(Noticed by hand first: with <code>c_0011_0 = 1</code>, class 0's two relations give <code>c²+c−1 = 0</code>
+and <code>c²−c−1 = 0</code>, forcing <code>c = 0</code> and then <code>−1 = 0</code>. The Singular <code>dim = −1</code> confirmed it.)</p>
+<h3>⚠ NOT YET MEASURED: whether it beats Route 75's ceiling</h3>
+<p>GGZ claim Gröbner is feasible for Ptolemy varieties "even for many simplices". <strong>This is
+not yet confirmed here.</strong> A scaling run over 6₁, 7₂, 10_100 and 11a1 produced <strong>no output
+after ~15 minutes</strong> — 6₁ alone had not finished. That is <em>not</em> evidence of a ceiling
+(the run may simply be slow, and <code>minAssGTZ</code> has known bad cases), and it must not be
+recorded as one.</p>
+<p><strong>Next:</strong> re-run the scaling test with per-manifold timeouts and record what completes,
+including the negative results. Also try <code>primdecGTZ</code> vs <code>minAssGTZ</code>, and a <code>degrevlex</code>
+ring, before drawing any conclusion about reach. Until then the only verified claim is
+that the route <strong>runs</strong>, on 4₁ and 5₂, without Magma or network.</p>
+<hr>
+<p><strong>2026-08-10 (later still) — reach MEASURED. It does not beat Route 75, and that
+corrects the expectation this bean itself set.</strong></p>
+<p>The previous entry left reach unmeasured and said so. The scaling run has now finished.</p>
+<h3>Two independent routes, same fields (gate G5)</h3>
+<table>
+<thead>
+<tr>
+<th>knot</th>
+<th>Ptolemy minpoly (Singular)</th>
+<th>Route 75 shape minpoly (LLL)</th>
+<th>disc</th>
+<th>same field?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4₁</td>
+<td><code>x² − x + 1</code></td>
+<td><code>x² − x + 1</code></td>
+<td>−3</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>5₂</td>
+<td><code>x³ − x² + 1</code></td>
+<td><code>x³ − 2x² + 3x − 1</code></td>
+<td>−23</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>6₁</td>
+<td><code>x⁴ − x³ + x² + 1</code></td>
+<td><code>x⁴ − 3x³ + 6x² − 5x + 2</code></td>
+<td>257</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>7₂</td>
+<td><code>x⁵ − x⁴ − x³ + x − 1</code></td>
+<td><code>x⁵ − 2x⁴ + x³ + 3x² − 5x + 3</code></td>
+<td>4409</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p><code>nfisisom</code> says isomorphic in all four cases, discriminants match. The routes <strong>share no
+step</strong> and return <strong>different minimal polynomials</strong>, so this is a real cross-check, not a
+tautology — symbolic ideal decomposition and LLL-from-numerics independently land on the
+same number fields.</p>
+<h3>⚠ The reach result, which is the opposite of what I implied (gate G6)</h3>
+<table>
+<thead>
+<tr>
+<th>manifold</th>
+<th>tets</th>
+<th>Ptolemy + Singular</th>
+<th>Route 75 LLL + PARI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4₁, 5₂, 6₁, 7₂</td>
+<td>2–4</td>
+<td>exact</td>
+<td>exact</td>
+</tr>
+<tr>
+<td>10₁₀₀</td>
+<td>14</td>
+<td><strong>TIMEOUT > 600s</strong></td>
+<td><strong>exact, 7.2s</strong></td>
+</tr>
+<tr>
+<td>11a1</td>
+<td>17</td>
+<td><strong>TIMEOUT > 600s</strong></td>
+<td>identification fails</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Route 76 is strictly more rigorous and strictly less far-reaching.</strong> It is fully
+symbolic — no LLL, no height cap, no precision gate, so Route 75's gate-G2 artifact risk
+cannot arise — but on this set it reaches <em>fewer</em> manifolds, and in particular fails on
+the one (10₁₀₀, degree 14) that Route 75 handles in seconds.</p>
+<p><strong>I set the wrong expectation.</strong> Earlier entries in this bean, and the Route 75/PR text,
+read as though the Ptolemy route would "clear both of Route 75's measured ceilings at
+once". It does not. Garoufalidis–Goerner–Zickert's "feasible even for many simplices" is
+a comparison <strong>against the gluing equations</strong>, which are worse still — not an absolute
+claim, and not a promise about 14 tetrahedra.</p>
+<p><strong>Caveat, stated so this is not over-read the other way.</strong> This measures <em>this
+configuration</em>: 600s budget, <code>minAssGTZ</code> rather than <code>primdecGTZ</code>, <code>dp</code> ordering, default
+options, single core. It is <strong>not</strong> a claim that the Ptolemy route cannot reach these
+manifolds. Trying <code>primdecGTZ</code>, other orderings, and a longer budget is the obvious next
+step and is not done.</p>
+<h3>Standing conclusion</h3>
+<p>Use <strong>both</strong>, for different purposes:</p>
+<ul>
+<li><strong>Route 76</strong> where rigour matters most and the manifold is small — it is float-free end
+to end and needs no artifact gate.</li>
+<li><strong>Route 75</strong> for reach — it verifies to 14 tetrahedra and degree 14.</li>
+</ul>
+<p>And G5 makes them mutually checking, which is worth more than either alone.</p>
+<hr>
+<h2>Reach measured (2026-08-10, <a href="https://github.com/litlfred/qou/pull/4925">PR #4925</a>) — the ceiling was one step on one class</h2>
+<p><strong>Route 76 DOES reach 14 tetrahedra.</strong> 10_100's geometric obstruction class solves in
+<strong>67.0s</strong> with <code>modStd</code> + <code>finduni</code>, and its degree-14 eliminant factor generates the
+<strong>same field</strong> as Route 75's independently derived shape field (disc <code>75015471937637449</code>,
+<code>nfisisom</code> isomorphic). Gate G5 had that two-route agreement at 2–4 tets; it now holds
+at 14, where LLL had been the only route shown to work.</p>
+<p>So the earlier entry in this bean — "Ptolemy+Singular times out at 14 tetrahedra",
+"strictly less far-reaching" — is <strong>superseded</strong>. Two attribution errors produced it:</p>
+<ol>
+<li>the 600s wall is the primary <strong>decomposition</strong>, not the Gröbner basis (GB alone lands
+dim 0 in 87.6s);</li>
+<li>the wall is <strong>class-specific</strong> — <code>minAssGTZ</code> finished class 0 in 312s, <em>inside</em> the
+original 600s budget. The earlier run timed out on a <strong>class</strong> and recorded a
+<strong>manifold</strong>.</li>
+</ol>
+<p>Route 76 is slower on 10_100 (67.0s vs Route 75's 7.2s) but not less far-reaching.</p>
+<p>Three traps pinned so they do not recur:</p>
+<ul>
+<li><strong><code>I = sat(I,J)[1]</code> silently mangles the ideal</strong> — reports dim 3 for a dim-0 ideal,
+reading as "the saturated formulation is worse" rather than as a scripting bug.</li>
+<li><strong><code>dp</code> in Singular already IS degree-reverse-lex</strong> — this bean's recorded next step
+"try a degrevlex ring" was the configuration that timed out. <code>lp</code> is the alternative.</li>
+<li><strong>Saturating in Singular is a pessimisation here</strong>, 1014s vs 102s. Measured negative.</li>
+</ul>
+<p>Selection step is real: <code>finduni</code> returns the minimal polynomial on the <em>whole</em> variety,
+so the geometric degree-14 factor arrives with a companion and must be picked out. Every
+10_100 eliminant split into exactly two factors with exactly one of degree 14 — unambiguous
+for this manifold, not guaranteed in general.</p>
+<p><strong>Still open:</strong> 11a1 (17 tets), where Route 75's identification fails.</p>
+<h3>Reach question CLOSED (2026-08-10, <a href="https://github.com/litlfred/qou/pull/4925">PR #4925</a>)</h3>
+<p><strong>10₁₀₀ (14 tets): reached, 67.0s</strong>, geometric class, <code>modStd</code>+<code>finduni</code>; degree-14
+eliminant factor generates Route 75's field (disc <code>75015471937637449</code>). Selection of that
+factor is independent of Route 75 — 14 is the only degree common to all 15 eliminants.</p>
+<p><strong>11a1 (17 tets): not reached</strong> — three timeouts on an idle machine (2700s geometric,
+1800s class 0, 3600s GB-alone). Scope-(a).</p>
+<p><strong>The bottleneck MIGRATES</strong>, which is the substantive finding:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Gröbner basis</th>
+<th>decomposition</th>
+<th>wall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10₁₀₀ (14 tets)</td>
+<td>87.6s</td>
+<td>312s minAss</td>
+<td><strong>decomposition</strong></td>
+</tr>
+<tr>
+<td>11a1 (17 tets)</td>
+<td><strong>TIMEOUT > 3600s</strong></td>
+<td>never reached</td>
+<td><strong>Gröbner basis</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So 11a1 is not "10₁₀₀ but harder" — they fail at different steps. The eliminant
+strategies that won at 14 tets attack the decomposition and therefore <strong>cannot</strong> help at
+17. Any route past 11a1 must make the GB cheaper (ordering, ideal presentation,
+algorithm), not the decomposition. A longer <code>finduni</code> budget is the wrong direction.</p>
+<h2>Confound found and removed mid-run: a background <code>lake build</code> (SessionStart hook) was
+competing during both original 11a1 timeouts. Re-measured clean — negative holds.</h2>
+<p><strong>2026-08-10 — <code>finduni</code> is the right tool, and the 600s "ceiling" was mostly my choice
+of algorithm.</strong></p>
+<p>Full primary decomposition is overkill when all you want is the <strong>field</strong>. The Ptolemy
+ideals here are <strong>zero-dimensional</strong> (<code>dim(std(I)) = 0</code> in every case checked), and for a
+zero-dimensional ideal Singular's <code>finduni</code> returns the univariate generator per variable
+directly. Measured:</p>
+<table>
+<thead>
+<tr>
+<th>manifold</th>
+<th>vars</th>
+<th><code>minAssGTZ</code></th>
+<th><code>finduni</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6₁</td>
+<td>5</td>
+<td>ran</td>
+<td><strong>2.0s</strong>, quartic</td>
+</tr>
+<tr>
+<td>7₂</td>
+<td>5</td>
+<td>ran</td>
+<td><strong>0.0s</strong>, quintic</td>
+</tr>
+<tr>
+<td>8₂</td>
+<td>7</td>
+<td>(not attempted)</td>
+<td><strong>0.0s</strong>, <strong>degree 8</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>finduni</code> needs <code>option(redSB)</code> — it errors with <em>"The ideal G has to be reduced"</em>
+otherwise, which is easy to misread as the ideal being unsuitable rather than the basis
+being unreduced.</p>
+<p>So the earlier "Ptolemy times out at 600s" figure was substantially <strong>a property of
+<code>minAssGTZ</code></strong>, not of the Ptolemy route. That tempers the previous entry's reach table in
+the <em>other</em> direction from the one before it.</p>
+<p><strong>⚠ 10₁₀₀ and 11a1 remain UNMEASURED under <code>finduni</code>.</strong> Two attempts were lost to the
+same avoidable mistake: a <code>nohup</code>-ed job whose parent shell exited, reporting the
+wrapper's exit 0 while python had been killed — the trap already recorded in this lane
+for <code>lake</code> wrappers, repeated here. Re-running under harness-tracked background. Until it
+returns, <strong>no claim either way</strong> about whether the Ptolemy route reaches 14 tetrahedra.</p>
+<hr>
+<p><strong>2026-08-10 — correcting the previous entry: the job was NOT killed. It is still running.</strong></p>
+<p>The entry above says two <code>finduni</code> attempts "were lost … reporting the wrapper's exit 0
+while python had been killed". <strong>Half of that is right and the conclusion is wrong.</strong></p>
+<p>Checked with <code>ps</code>: the process is alive and has been the whole time —</p>
+<pre><code>2406  python3 finduni_reach.py
+2410  Singular -q --no-warn …    21:12 CPU
+</code></pre>
+<p>It had already written 6₁, 7₂ and 8₂ to its log and was working on <strong>10₁₀₀</strong>, which had
+consumed <strong>over twenty minutes of CPU</strong> in <code>finduni</code> alone.</p>
+<ul>
+<li><strong>Right:</strong> the harness's "completed (exit code 0)" was the <em>wrapper's</em> exit status, not
+python's — <code>nohup … &#x26;</code> plus <code>echo</code> returns immediately while the child runs detached.
+That part of the standing lesson holds and is worth keeping.</li>
+<li><strong>Wrong:</strong> inferring from that that the work had been <em>lost</em>. It had not. An empty
+output file plus a wrapper's exit code is <strong>not</strong> evidence the job died, any more than
+it is evidence the job succeeded. It is evidence of nothing, and I read it as a
+diagnosis twice.</li>
+</ul>
+<p>The correct move on an empty log from a detached job is to <strong>look for the process</strong>
+before concluding anything about it. <code>ps</code> answers in one call what I guessed at twice.</p>
+<p><strong>Consequence for the reach question.</strong> 10₁₀₀ under <code>finduni</code> is genuinely expensive —
+20+ minutes of CPU without returning, against 0.0s for 8₂ at degree 8. So the earlier
+suggestion that <code>finduni</code> simply dissolves the ceiling is <strong>not</strong> supported: it moves it
+(degree 8 is now instant where <code>minAssGTZ</code> struggled), but 14 tetrahedra remains hard by
+this route. Awaiting the timeout to record the number honestly rather than guessing a
+third time.</p>
+<hr>
+<p><strong>2026-08-10 — 10₁₀₀ MEASURED under <code>finduni</code>: still a timeout. The ceiling is real.</strong></p>
+<pre><code>10_100: 15 Ptolemy variables -> finduni TIMEOUT after 1500s
+</code></pre>
+<p>Measured, not inferred. So switching <code>minAssGTZ</code> → <code>finduni</code> <strong>moves</strong> the ceiling
+without <strong>rescuing</strong> 14 tetrahedra:</p>
+<table>
+<thead>
+<tr>
+<th>manifold</th>
+<th><code>minAssGTZ</code></th>
+<th><code>finduni</code></th>
+<th>Route 75</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6₁, 7₂</td>
+<td>ran</td>
+<td>2.0s / 0.0s</td>
+<td>exact</td>
+</tr>
+<tr>
+<td>8₂ (degree 8)</td>
+<td>not attempted</td>
+<td><strong>0.0s</strong></td>
+<td>exact</td>
+</tr>
+<tr>
+<td>10₁₀₀ (14 tets)</td>
+<td>timeout 600s</td>
+<td><strong>timeout 1500s</strong></td>
+<td><strong>exact, 7.2s</strong></td>
+</tr>
+<tr>
+<td>11a1 (17 tets)</td>
+<td>timeout 600s</td>
+<td>stopped, not measured</td>
+<td>identification fails</td>
+</tr>
+</tbody>
+</table>
+<p><strong>G6's conclusion stands and is now properly evidenced:</strong> the Ptolemy route is strictly
+more rigorous and strictly less far-reaching than Route 75. Recorded in the probe.</p>
+<p>11a1 was stopped rather than measured — Route 75 fails on it too, so neither route reaches
+it and the number would not change any decision. Said here rather than left implied.</p>
+<p><strong>Standing recommendation, unchanged:</strong> use both. Route 76 where rigour matters and the
+manifold is small; Route 75 for reach; G5's field agreement makes them mutually checking.</p>
+<hr>
+<p><strong>2026-08-15 — all three deliverables are met. Setting completed.</strong></p>
+<p>Checked this bean's own "What to produce" list rather than assuming, since the entries
+below were written across several sessions:</p>
+<table>
+<thead>
+<tr>
+<th>deliverable</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. verdict on the novelty assessment</td>
+<td><strong>CONFIRMED</strong> against both primary sources; G7's quote is real and cited correctly, so no correction to <a href="../m015/"><code>m015</code></a> or the probe docstring</td>
+</tr>
+<tr>
+<td>2. priced plan + can it run without Sage/Magma</td>
+<td><strong>yes</strong> — Magma is proprietary and unnecessary; the step both papers use it for is primary decomposition, which is Singular's <code>minAssGTZ</code>. <code>apt-get install singular</code>, no network, no Sage</td>
+</tr>
+<tr>
+<td>3. if it runs: extend Route 75 or open a Route 76</td>
+<td><strong>Route 76 opened</strong> — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/qbeta_route76_ptolemy_singular_probe.py"><code>computations/probes/qbeta_route76_ptolemy_singular_probe.py</code></a>, 6 gates, with the monomial map recorded in the docstring</td>
+</tr>
+</tbody>
+</table>
+<p>The reach question is measured rather than argued: <code>finduni</code> <strong>moves</strong> the ceiling (degree
+8 goes from struggling to instant) without <strong>rescuing</strong> 14 tetrahedra — <code>10₁₀₀</code> times out
+at 600 s under <code>minAssGTZ</code> and again at 1500 s under <code>finduni</code>, against 7.2 s exact for
+Route 75. So G6's conclusion stands with evidence behind it: <strong>the Ptolemy route is
+strictly more rigorous and strictly less far-reaching.</strong></p>
+<p>Standing recommendation, unchanged: use both. Route 76 where rigour matters and the
+manifold is small; Route 75 for reach; G5's field agreement (<code>nfisisom</code> on four cases,
+different minimal polynomials, matching discriminants) makes them mutually checking.</p>
+<h3>The two lessons this bean produced, kept because both nearly cost a false record</h3>
+<ul>
+<li><strong>A PDF grep proves nothing about a PDF.</strong> Searching both papers for <code>[Gg]r[oö]bner</code>
+returned <strong>zero hits</strong> — the extractor renders it <code>Gr¨ obner</code>. I nearly recorded a
+misattributed citation on that. Search a diacritic-free substring (<code>bner</code>,
+<code>impractical</code>) before concluding a source lacks a phrase.</li>
+<li><strong>An empty log from a detached job is evidence of nothing.</strong> Not that it died, not that
+it succeeded. <code>ps</code> answers in one call what I guessed at twice — and the job was alive
+with 21 minutes of CPU while I was writing that it had been killed.</li>
+</ul>
+<h3>Control run: modStd is the lever, and that is now measured (2026-08-29)</h3>
+<p>The reach correction landed on main, but it rested on two runs differing in more than one
+variable. The control closes that: <strong>same container, same manifold, same geometric class,
+same ideal form, differing ONLY in modStd</strong> —</p>
+<table>
+<thead>
+<tr>
+<th>configuration</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modStd</code> + <code>finduni</code></td>
+<td><strong>42.0s</strong>, dim 0, 15 eliminants</td>
+</tr>
+<tr>
+<td>plain <code>finduni</code></td>
+<td><strong>TIMEOUT at 1800s</strong></td>
+</tr>
+</tbody>
+</table>
+<p>So the <code>finduni</code> timeout the sibling probe recorded <strong>reproduces</strong>. That measurement was
+right; only the conclusion drawn from it was wrong. <code>modStd</code> is the whole lever, and this
+is now established by a controlled comparison rather than asserted.</p>
+<p>Both rows are in <code>qbeta-route76-strategy-matrix.witness.json</code>. The 67.0s figure is kept
+beside the 42.0s one — same configuration under load — as the conservative bound.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

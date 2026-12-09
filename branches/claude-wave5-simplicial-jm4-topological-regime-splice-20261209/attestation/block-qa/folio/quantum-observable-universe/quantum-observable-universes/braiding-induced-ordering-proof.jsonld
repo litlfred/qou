@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "sha": "420ea6184e88d7e23186ec2b0c7c334eac099454",
+    "pr": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "run": "48257162915"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof (folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/precision-goals.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "sha": "420ea6184e88d7e23186ec2b0c7c334eac099454",
+    "pr": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "run": "48257162915"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/precision-goals",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "precision-goals",
+      "title": "Precision goals",
+      "description": "\"QOU's two-leg precision goal (compute precision ≤ 1 ppQ, per-observable accuracy σ_pred ≤ σ_exp/100), the q₀ anchor convention (CODATA 2022 muon pin) and their history. Read before any precision-affecting work.\"",
+      "instructionsPath": "skills/local/precision-goals.md",
+      "instructionLines": 1384,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

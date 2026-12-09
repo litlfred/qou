@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/session-intent.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "sha": "420ea6184e88d7e23186ec2b0c7c334eac099454",
+    "pr": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "run": "48257162915"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/session-intent",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "session-intent",
+      "title": "/session-intent — durable session intent + results",
+      "description": "Session-start intent declaration + session-end results recording, against the goal-scoped master ledger and queue file. Enforces the durable-handoff discipline so any agent can pick up another's thread.",
+      "instructionsPath": "skills/local/session-intent.md",
+      "instructionLines": 210,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

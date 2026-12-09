@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j98x",
+  "dcterms:title": "WORDING: rem:lepton-discrepancies ends on a garbled sentence with no referent or predicate ('This is likely where the discrepancy tracks specifically with the tau channel')",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-10T08:14:29Z",
+  "dcterms:modified": "2026-10-10T10:18:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j98x--wording-remlepton-discrepancies-ends-on-a-garbled.md"
+  },
+  "dcterms:description": "Split out of `qou-6766` on 2026-10-10 (seven findings in one title). Residual\nitem (4) of four. **One sentence; it is the block's last.**\n\n## The sentence\n\n`folio/quantum-observable-universe/observations/lepton-discrepancies.md`\n(kind `remark`, `label: rem:lepton-discrepancies`,\n`interprets: def:categorical-reeb`), final sentence of a five-sentence block:\n\n> \"This is likely where the discrepancy tracks specifically with the tau\n> channel.\"\n\nIt has no referent for \"This\", no predicate that asserts anything, and it\nrestates the preceding sentence's content (\"the tau satisfies only the first\")\nwithout adding a claim. Read charitably it is a truncation of something like\n*\"the structural asymmetry predicts the discrepancy tracks the tau channel\nspecifically\"* — but that is a guess at intent, which is why this waits for the\nauthor rather than being repaired.\n\n## What is NOT wrong with it\n\nWorth stating, because the obvious objection does not apply. The preceding\nsentence —\n\n> \"Anomalous magnetic-moment tensions and lepton flavour universality violations\n> observed at $B$-factories may reflect this structural asymmetry rather than new\n> heavy-particle loops.\"\n\n— is an **empirical interpretation inside a `remark`**, which AGENTS.md §3a\npermits explicitly: a remark makes no logical claim, and interpretation is what\nremark blocks are for. It is correctly hedged (\"may reflect\"). So this bean is\n**not** a no-empirical-predictions finding; the only defect is the garbled\ncloser.\n\n## Options\n\n1. **Delete the sentence.** The block ends on the `B`-factory interpretation,\n   which already carries the point. Cost: one line. Risk: none — nothing cites a\n   sentence.\n2. **Replace it** with what it appears to mean, e.g. *\"If so, the tension should\n   track the tau channel specifically and not the electron or muon channels,\n   which satisfy both criteria.\"* Cost: one line. This version states a\n   falsifiable consequence of the structural reading, which is more useful than\n   either the current text or (1) — but it is the author's claim to make, not\n   the agent's.\n3. **Nothing.**\n\n**Recommendation (agent judgement):** (2), because it converts a dead sentence\ninto the one thing a reader would want from this remark — what would distinguish\nthe structural reading from the heavy-loop reading. (1) if the author would\nrather not commit to the consequence.\n\n**Default if unanswered: (3).** The block keeps a sentence that says nothing;\nno number, label, or downstream reader is affected.\n\n**Blast radius:** `rem:lepton-discrepancies` only. Its two outbound links\n(`rem:archimedean-leptons`, `rem:symmetry-preserving-leptons`) are untouched by\nany of the three options.\n\n\n## ENACTED 2026-10-10 — owner picked it; option 2 (the replacement), as recommended\n\n`rem:lepton-discrepancies` now closes:\n\n> If so, the tension should track the tau channel specifically and not the\n> electron or muon channels, which satisfy both criteria.\n\nThe dead sentence is gone and the remark ends on a falsifiable consequence of\nthe structural reading, which is what distinguishes it from the heavy-loop\nreading.\n\n**The sentence before it was left exactly as it was**, deliberately: the\n`B`-factory hedge is interpretation in a `remark`, which AGENTS.md §3a makes\nthat block kind's job, and it is correctly hedged (\"may reflect\"). This was never\na no-empirical-predictions finding.\n\n`qa-sweep` on the block after the edit: **0 critical, 0 major, 0 minor**."
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:gb-depth-period-correspondence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-gb-depth-period-correspondence",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:gb-depth-period-correspondence",
+  "kind": "conjecture",
+  "title": "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal",
+    "papers/quantum-observable-universe/blocks/def-q-resolvent",
+    "papers/quantum-observable-universe/blocks/lem-surreal-squeeze",
+    "papers/quantum-observable-universe/blocks/rem-figure-8-archimedean-illustration",
+    "papers/quantum-observable-universe/blocks/rem-algebraic-core-survives"
+  ],
+  "cites": [
+    "references/kontsevich1995",
+    "references/deligne-goncharov2005",
+    "references/zagier1986",
+    "references/bloch2000",
+    "references/suslin1991",
+    "references/neumann-zagier1985"
+  ],
+  "tags": [
+    "tier:keystone",
+    "graded-mikusinski",
+    "goncharov-periods",
+    "archimedean-wall",
+    "iterated-integral-depth",
+    "surreal-envelope",
+    "wall-crossing-criterion",
+    "open-problem",
+    "keystone"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence",
+  "text": "gb-depth-period-correspondence.md",
+  "leanSource": "gb-depth-period-correspondence.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-gb-depth-period-correspondence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:gb-depth-period-correspondence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-gb-depth-period-correspondence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:gb-depth-period-correspondence">en/quantum-observable-universe/#conj:gb-depth-period-correspondence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>GS-depth <code class="language-math math-inline">\leftrightarrow</code> Goncharov period-depth correspondence.</strong> <em>Let <code class="language-math math-inline">\mathcal{H}_q</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> convolution Hopf algebra
+(<a href="../../../../../en/quantum-observable-universe/#def:frobenius-hopf-aether">Frobenius–Hopf aether</a>) and let
+<code class="language-math math-inline">G(\mathcal{H}_q)</code> be its sub-Hopf-algebra of grouplikes. Filter
+<code class="language-math math-inline">G(\mathcal{H}_q)</code> by <strong>iterated-integral depth</strong>:</em></p>
+<pre><code class="language-math math-display">  G^{(0)} \;\subseteq\; G^{(1)} \;\subseteq\; G^{(2)} \;\subseteq\; \cdots,
+  \qquad
+  G^{(n)} \;:=\; \langle\, \exp_q,\, \log_q,\, \mathrm{Li}_2^q,\, \ldots,\, \mathrm{Li}_n^q \,\rangle.</code></pre>
+<p><em>Let <code class="language-math math-inline">\tau_{\mathrm{arch}}</code> be the archimedean realization functor
+(<a href="../../../../../en/quantum-observable-universe/#def:archimedean-realization-functor">archimedean realization</a>) and
+let <code class="language-math math-inline">\mathcal{P}_\bullet \subset \mathbb{R}</code> be Goncharov's period
+filtration on the algebra of (real) periods. Then:</em></p>
+<pre><code class="language-math math-display">  \boxed{\;\tau_{\mathrm{arch}}\!\left( G^{(n)}(\mathcal{H}_q) \right)
+         \;\subseteq\; \mathcal{P}_n,\;}</code></pre>
+<p><em>and the inclusion is sharp at every depth — for each <code class="language-math math-inline">n \geq 1</code>
+there exists a grouplike <code class="language-math math-inline">g \in G^{(n)} \setminus G^{(n-1)}</code> whose
+<code class="language-math math-inline">\tau_{\mathrm{arch}}</code>-image generates a non-trivial class in
+<code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code>.</em></p>
+<p>The depth filtration on periods used here is the one induced from the
+depth filtration <code class="language-math math-inline">D</code> of the motivic fundamental group of
+<code class="language-math math-inline">\mathbb{P}^1 \setminus \{0, \infty, \mu_N\}</code>, where <code class="language-math math-inline">D^1</code> is the kernel
+of <code class="language-math math-inline">\pi_1(X) \to \pi_1(\mathbb{G}_m)</code> and <code class="language-math math-inline">D^n</code> is its lower central series
+<span class="cite" data-keys="deligne-goncharov2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/deligne-goncharov2005/">Deligne and Goncharov</a>]</span> (§6.1). The grading by <code class="language-math math-inline">D</code>-degree exists only
+in the <code class="language-math math-inline">\omega</code>-realisation (§6.2 of the same reference).</p>
+<h3>Stratification dictionary</h3>
+<table>
+<thead>
+<tr>
+<th>Depth <code class="language-math math-inline">n</code></th>
+<th>Grouplike at depth <code class="language-math math-inline">n</code></th>
+<th>Goncharov class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code class="language-math math-inline">\exp_q</code>, scalars</td>
+<td>algebraic numbers</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code class="language-math math-inline">\log_q</code></td>
+<td><code class="language-math math-inline">\log\alpha</code>, <code class="language-math math-inline">\alpha \in \overline{\mathbb{Q}}</code> (Baker class)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code class="language-math math-inline">\mathrm{Li}_2^q</code></td>
+<td>hyperbolic 3-mfld volumes (Bloch–Wigner regulator)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">n</code></td>
+<td><code class="language-math math-inline">\mathrm{Li}_n^q</code></td>
+<td>weight-<code class="language-math math-inline">n</code> multiple polylogs (Goncharov motivic)</td>
+</tr>
+</tbody>
+</table>
+<h3>Structural content of the statement</h3>
+<p>The classical Mikusiński operational calculus on <code class="language-math math-inline">C[0,\infty)</code> takes
+<code class="language-math math-inline">f * g \mapsto \tilde f \cdot \tilde g</code> under Laplace, turning ODEs
+into algebra. The categorical analog already in this paper —
+<a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-unique">Uniqueness of the categorical Laplace transform</a> (conjectured),
+<a href="../../../../../en/quantum-observable-universe/#def:q-resolvent"><code>q-resolvent</code></a> — does exactly this for <code class="language-math math-inline">\mathcal{H}_q</code>.
+What it does <em>not</em> yet pin down is <strong>which algebraic relations on
+<code class="language-math math-inline">\mathcal{H}_q</code> survive <code class="language-math math-inline">\tau_{\mathrm{arch}}</code> and which do not</strong>. The
+present conjecture supplies the structural answer:</p>
+<ul>
+<li>A relation <code class="language-math math-inline">R(g_1,\dots,g_m) = 0</code> among grouplikes survives
+<code class="language-math math-inline">\tau_{\mathrm{arch}}</code> iff <em>all <code class="language-math math-inline">g_i</code> live in the same depth <code class="language-math math-inline">G^{(n)}</code>
+and the relation is an algebraic identity in the cellular structure of
+<code class="language-math math-inline">H_n(q)</code></em> (provable over <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>).</li>
+<li>A relation that crosses depth or invokes a transcendental
+identity among periods (e.g. the Bloch–Wigner 5-term relation,
+hyperbolic gluing equations) is an <strong>archimedean accident</strong> — it
+holds only in <code class="language-math math-inline">\mathbb{R}</code>, not over <code class="language-math math-inline">\mathcal{H}_q</code> generically.</li>
+</ul>
+<h3>Surreal envelope</h3>
+<p>Lift the standard-part map <code class="language-math math-inline">\mathrm{std} \colon \mathbf{No} \to \mathbb{R}</code>
+to the level of grouplikes. The depth filtration extends:</p>
+<pre><code class="language-math math-display">  G^{(n)}(\mathcal{H}_q^{\,\mathbf{No}})
+  \;\xrightarrow{\;\mathrm{std}\;}\;
+  \mathcal{P}_n.</code></pre>
+<p>Surreal infinitesimals <code class="language-math math-inline">1/\omega^k</code> sit at depth <code class="language-math math-inline">k</code> as <em>literal</em>
+infinitesimal scaling factors — there is no recourse to distributions
+or limits. The "delta at depth <code class="language-math math-inline">n</code>" of graded Mikusiński is the
+surreal element <code class="language-math math-inline">1/\omega^n</code>, and <code class="language-math math-inline">\mathrm{std}</code> collapses each layer
+to its archimedean image.</p>
+<h3>Existing depth-2 evidence</h3>
+<p>The paper already records a depth-2 instance in
+<a href="../../../../../en/quantum-observable-universe/#rem:figure-8-archimedean-illustration">Figure-8 knot <code class="language-math math-inline">4_1</code> as illustration of the algebraic / archimedean dichotomy</a>:
+the figure-8 knot, embedded in Bring's surface, has hyperbolic
+volume <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3) = 2\,\mathrm{Im}\,\mathrm{Li}_2(e^{i\pi/3})</code>.
+One <code class="language-math math-inline">\mathrm{Li}_2</code> factor <code class="language-math math-inline">\Rightarrow</code> iterated-integral depth <code class="language-math math-inline">2</code>,
+matching the Bloch-regulator class of the archimedean image.</p>
+<h3>Discharge targets</h3>
+<p><strong>Open.</strong> The conjecture is structural (no concrete computation
+suffices to discharge it), but admits a clean reduction to known
+period theory:</p>
+<ol>
+<li><strong>Inclusion <code class="language-math math-inline">\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n</code>:</strong>
+reduces to showing <code class="language-math math-inline">\tau_{\mathrm{arch}}</code> commutes with iterated
+integration; for the categorical Laplace transform this is the
+<a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-monoidal">monoidality conjecture</a>
+(with the <a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-unique">uniqueness conjecture</a>).</li>
+<li><strong>Sharpness (<code class="language-math math-inline">\mathcal{P}_n / \mathcal{P}_{n-1}</code> non-trivial in
+image):</strong> depth-2 case is the Bloch–Wigner regulator
+<span class="cite" data-keys="bloch2000 suslin1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bloch2000/">Bloch 2000</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/suslin1991/">Suslin 1991</a>]</span> realised by hyperbolic 3-manifolds.
+Higher depths reduce to Goncharov's motivic-Galois action on
+multiple polylogs <span class="cite" data-keys="kontsevich1995 deligne-goncharov2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kontsevich1995/">Kontsevich 1995</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/deligne-goncharov2005/">Deligne and Goncharov</a>]</span>.</li>
+</ol>
+<p><strong>Two related open questions:</strong></p>
+<ul>
+<li><em>Cellular vs iterated-integral depth.</em> Defining cellular depth on
+<code class="language-math math-inline">Z(H_n(q))</code> directly by the partition maximum hook length
+<code class="language-math math-inline">\max_{\square \in \lambda} h(\square)</code> gives a filtration on central
+idempotents that is separate both from the word-level curvature-rank
+filtration of
+<a href="../../../../../en/quantum-observable-universe/#conj:curvature-rank-gb-stratification">curvature-rank stratification of the GB spectral sequence</a>
+(which mentions no partition, leaving the word-to-partition bridge
+unestablished) and from the iterated-integral depth <code class="language-math math-inline">G^{(n)}</code> used
+here. Their precise relationship — e.g. whether amphichiral
+self-conjugate cells correspond to <em>even</em> iterated-integral depths —
+remains open.</li>
+<li><em>Graded Titchmarsh.</em> At which iterated-integral depth does the
+<code class="language-math math-inline">*_q</code>-product on <code class="language-math math-inline">\mathcal{H}_q</code> first acquire zero divisors?
+This bounds where the graded field-of-fractions tower
+<code class="language-math math-inline">\mathcal{M}_q^{(0)} \hookrightarrow \mathcal{M}_q^{(1)} \hookrightarrow \cdots</code>
+is well-defined, and feeds the operational-calculus mechanism
+per the Mikusiński (1959) construction.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/gb-depth-period-correspondence.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/gb-depth-period-correspondence.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:gb-depth-period-correspondence</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>GS-depth $\leftrightarrow$ Goncharov period-depth correspondence</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists</li><li>papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique</li><li>papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal</li><li>papers/quantum-observable-universe/blocks/def-q-resolvent</li><li>papers/quantum-observable-universe/blocks/lem-surreal-squeeze</li><li>papers/quantum-observable-universe/blocks/rem-figure-8-archimedean-illustration</li><li>papers/quantum-observable-universe/blocks/rem-algebraic-core-survives</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/kontsevich1995</li><li>references/deligne-goncharov2005</li><li>references/zagier1986</li><li>references/bloch2000</li><li>references/suslin1991</li><li>references/neumann-zagier1985</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tier:keystone</li><li>graded-mikusinski</li><li>goncharov-periods</li><li>archimedean-wall</li><li>iterated-integral-depth</li><li>surreal-envelope</li><li>wall-crossing-criterion</li><li>open-problem</li><li>keystone</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence</dd>
+<dt>text</dt><dd>gb-depth-period-correspondence.md</dd>
+<dt>leanSource</dt><dd>gb-depth-period-correspondence.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-94jv",
+  "dcterms:title": "Non-abelian SU_q(2) loop rerouting on K_3 / K_4 (beta_1 = 1, 3 skein cycles) vs classical Kirchhoff concavity (D(4) <= 3 D(2)) against AME2020 super-pairwise binding",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-01T21:05:12Z",
+  "dcterms:modified": "2026-12-01T22:32:52Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ijm3/",
+    "dcterms:identifier": "qou-ijm3",
+    "dcterms:title": "Quantum Electrical Networks, SU_q(2) Electrodynamics, Network Rerouting & Collisions"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-94jv--non-abelian-su-q2-loop-rerouting-on-k-3-k-4-beta-1.md"
+  },
+  "dcterms:description": "Tracks: **F7 (`PR #10804`)**\nParent Epic: `qou-ijm3` (under Milestone `qou-0uga`).\nRelated Beans: `qou-v2om`, `qou-8kr1`.\n\n## Scope\n1. **Classical Kirchhoff / Schur-complement concavity ceiling:** Formalize why scalar abelian resistor networks on $K_A$ satisfy $D(4) \\le 3 D(2)$ (pairwise/tree-averaged ceiling) and therefore underbind ${}^4\\mathrm{He}$ relative to `AME2020` (`B_AME / B_allpairs = 1.647`).\n2. **Non-abelian $SU_q(2)$ / Hecke skein loop rerouting on $K_3$ ($\\beta_1 = 1$) and $K_4$ ($\\beta_1 = 3$):** Quantify and formalize non-abelian holonomy / Casimir interference across the $\\beta_1 = 1$ ($A=3$) and $\\beta_1 = 3$ ($A=4$ tetrahedral) independent cycles (`PR #10804`) without fitted parameters.\n\n\n- **2026-12-01T22:28Z (`merge-steward`):** Completed and landed on `origin/main` via **`PR #10804`** (`749e4fd25a50` -> **`18df0a5863fc68a115f8e8324888c0c24a0f55d9`**, `merge` — Child D: 90-dps 2-step `whole_nucleus_weight_state_probe` ($A \\le 4$ $K_3/K_4$ $\\beta_1=1,3$ quantum loop routing) + symmetry-energy routes audit + `owner-rulings.md` rescue)."
+}

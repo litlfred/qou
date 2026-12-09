@@ -1,0 +1,876 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-0906.3494v2",
+  "title": "arxiv-0906.3494v2",
+  "variant": "pdf",
+  "pages": 19,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Statement of results",
+      "number": "2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-2-statement-of-results"
+    },
+    {
+      "level": 1,
+      "title": "Proof of Theorem ?? and Theorem ??",
+      "number": "3",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-3-proof-of-theorem-and-theorem"
+    },
+    {
+      "level": 2,
+      "title": "Third order helicity",
+      "number": "3.1",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-31-third-order-helicity"
+    },
+    {
+      "level": 2,
+      "title": "Lower bound for the L2-energy",
+      "number": "3.2",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-32-lower-bound-for-the-l2-energy"
+    },
+    {
+      "level": 1,
+      "title": "Integral formula for Milnor mu123-invariant.",
+      "number": "4",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-4-integral-formula-for-milnor-mu123-invariant"
+    },
+    {
+      "level": 2,
+      "title": "Background on Conf3(R3).",
+      "number": "4.1",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-41-background-on-conf3r3"
+    },
+    {
+      "level": 2,
+      "title": "Whitehead products in the configuration space Conf3(R3)",
+      "number": "4.2",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-42-whitehead-products-in-the-configuration-space"
+    },
+    {
+      "level": 2,
+      "title": "Link maps.",
+      "number": "4.3",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-43-link-maps"
+    },
+    {
+      "level": 2,
+      "title": "Proof of Key Lemma.",
+      "number": "4.4",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-44-proof-of-key-lemma"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-references"
+    },
+    {
+      "level": 1,
+      "title": "Appendix: Proof of Theorem ??",
+      "number": null,
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-appendix-proof-of-theorem"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 114,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "milnor µ123-invariant",
+          "heading": false
+        },
+        {
+          "term": "order helicity",
+          "heading": false
+        },
+        {
+          "term": "l2-energy",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:0906.3494v2 [math.DS] 26 Oct 2010 THE THIRD ORDER HELICITY OF MAGNETIC FIELDS VIA LINK MAPS II. R. KOMENDARCZYK∗ Abstract. In this sequel we extend the derivation of the third order helicity to magnetic ﬁelds supported on unlinked domains in 3-space. The formula is expressed in terms of generators of the deRham cohomology of the conﬁguration space of three points in R3, which is a more practical domain from",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": "2",
+      "words": 699,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "woltjer helicity",
+          "heading": false
+        },
+        {
+          "term": "helicity invariants",
+          "heading": false
+        },
+        {
+          "term": "borromean links",
+          "heading": false
+        },
+        {
+          "term": "borromean conﬁgurations",
+          "heading": false
+        },
+        {
+          "term": "domains iti",
+          "heading": false
+        },
+        {
+          "term": "order helicity",
+          "heading": false
+        },
+        {
+          "term": "magnetic relaxation",
+          "heading": false
+        },
+        {
+          "term": "component borromean",
+          "heading": false
+        }
+      ],
+      "extract": "In the recent work [21] the author derived a new formula for the third order helicity H123(B; T ) of a volume preserving vector ﬁeld B supported on invariant unlinked domains ∪iTi in the 3-sphere S3. Here by unlinked we understand disjoint compact handlebodies with smooth boundary such that every pair of 1-cycles in H1(Ti) and H1(Tj), i̸ = j has a linking number zero, Figures 1 and 2 show examples of such domains.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-statement-of-results",
+      "number": "2",
+      "title": "Statement of results",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 8,
+      "labelStart": "2",
+      "labelEnd": "8",
+      "words": 2538,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "woltjer helicity",
+          "heading": false
+        },
+        {
+          "term": "triple linking",
+          "heading": false
+        },
+        {
+          "term": "milnor linking",
+          "heading": false
+        },
+        {
+          "term": "unlinked handlebodies",
+          "heading": false
+        },
+        {
+          "term": "borromean link",
+          "heading": false
+        },
+        {
+          "term": "asymptotic linking",
+          "heading": false
+        },
+        {
+          "term": "order helicity",
+          "heading": false
+        },
+        {
+          "term": "solid handlebodies",
+          "heading": false
+        }
+      ],
+      "extract": "Denote a parametrized n-component link in R3 (or S3) by L = {L1, L2, . . . , Ln}, (where Li : S1 7→R3(or S3) such that Li(S1) ∩Lj(S1) = Ø, i̸ = j). Recall that link homotopy is a deformation of a link which allows each component to pass through itself but not through a diﬀerent component. The Milnor linking numbers also known as ¯µ-invariants are invariants of n-component links up to link homotopy, we refer the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-3-proof-of-theorem-and-theorem",
+      "number": "3",
+      "title": "Proof of Theorem ?? and Theorem ??",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-003-31-third-order-helicity",
+      "number": "3.1",
+      "title": "Third order helicity",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 10,
+      "labelStart": "8",
+      "labelEnd": "10",
+      "words": 874,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ιbt",
+          "heading": false
+        },
+        {
+          "term": "ιbν",
+          "heading": false
+        },
+        {
+          "term": "ιbiνi",
+          "heading": false
+        },
+        {
+          "term": "sdiﬀ",
+          "heading": false
+        },
+        {
+          "term": "piecewise smooth",
+          "heading": false
+        },
+        {
+          "term": "short paths",
+          "heading": false
+        },
+        {
+          "term": "time average",
+          "heading": false
+        },
+        {
+          "term": "helicity",
+          "heading": true
+        }
+      ],
+      "extract": "Theorem 3.1 (L1-Ergodic Theorem, [6]). Given a triple of volume preserving ﬂows B := (Bi, Ti) and a real valued L1-function F, consider ¯F : T 7→R, T = Q3 i=1 Ti which is called a time average of F, and is deﬁned as follows ¯F(x, y, z) = lim T→∞ 1 T 3 Z T 0 Z T 0 Z T 0 F(Φ1(x, s), Φ2(y, t), Φ3(z, u)) ds dt du, where Φi( · , · ) denotes the ﬂow of Bi. Then, (a) ¯F(x, y, z) exists almost everywhere, (b) ∥¯F∥L1(T )",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-32-lower-bound-for-the-l2-energy",
+      "number": "3.2",
+      "title": "Lower bound for the L2-energy",
+      "level": 2,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 226,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ωrt",
+          "heading": false
+        },
+        {
+          "term": "ιbν",
+          "heading": false
+        },
+        {
+          "term": "neumann laplacian",
+          "heading": false
+        },
+        {
+          "term": "n-component",
+          "heading": false
+        }
+      ],
+      "extract": "Proof of Theorem 2.8. From the Cauchy inequality (where ∗is the Hodge star operator) and derivation in [21, p. 22], we estimate |H123(B; T )| = |⟨∗ω1,2,3, ιBν⟩2| ≤∥ω1,2,3∥2∥ιBν∥2 ≤∥ω1,2,3∥2 E2(B) 3 2, The norm ∥ω1,2,3∥2 can be bounded using geometry of R3 (rather than the round metric of S3 as in [21]) as follows. Let d−1 := δ∆−1 N , where ∆N is the Neumann Laplacian on diﬀerential 1-forms on T ⊂(R3)3, then the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-4-integral-formula-for-milnor-mu123-invariant",
+      "number": "4",
+      "title": "Integral formula for Milnor mu123-invariant.",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-006-41-background-on-conf3r3",
+      "number": "4.1",
+      "title": "Background on Conf3(R3).",
+      "level": 2,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "11",
+      "words": 359,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "conf",
+          "heading": true
+        },
+        {
+          "term": "cohomology ring",
+          "heading": false
+        },
+        {
+          "term": "ﬁbration",
+          "heading": false
+        },
+        {
+          "term": "homotopy",
+          "heading": false
+        },
+        {
+          "term": "maps",
+          "heading": false
+        },
+        {
+          "term": "deﬁned",
+          "heading": false
+        }
+      ],
+      "extract": "and deﬁne q1 = 0, q2 = 4 e, q3 = 8 e, Qi = {q1, . . . , qi}, Q0 = Ø . The following spherical cycles on Conf3(R3) are of fundamental importance Ai,j : S2 −→Conf3(R3), 1 ≤j < i ≤3, A2,1 : ξ −→(q1, ξ, q3), A3,2 : ξ −→(q1, q2, q2 + ξ), A3,1 : ξ −→(q1, q2, ξ). (4.1) We denote their respective homotopy classes in π2(Conf(R3)) by αi,j. Consider projections Πi :Conf3(R3) −→Conf2(R3), Πi(x1, x2, x3) = (. . . , bxi, . . .),",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-42-whitehead-products-in-the-configuration-space",
+      "number": "4.2",
+      "title": "Whitehead products in the configuration space Conf3(R3)",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 14,
+      "labelStart": "11",
+      "labelEnd": "14",
+      "words": 969,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "whitehead products",
+          "heading": true
+        },
+        {
+          "term": "conf",
+          "heading": true
+        },
+        {
+          "term": "dηi",
+          "heading": false
+        },
+        {
+          "term": "stokes theorem",
+          "heading": false
+        },
+        {
+          "term": "komendarczyk",
+          "heading": false
+        },
+        {
+          "term": "link maps",
+          "heading": false
+        },
+        {
+          "term": "additivity",
+          "heading": false
+        },
+        {
+          "term": "potentials",
+          "heading": false
+        }
+      ],
+      "extract": "section is to understand π3(Conf3(R3)) in the context of so called link maps. Thanks to the decomposition in (4.4) among relevant generators of this group are the Whitehead products of αi,j’s [42]. We aim to obtain suitable integrals for these Whitehead products. Let Dp denote a p dimensional disk in Rp+1, given two continuous maps fk : (Dpk, ∂Dpk) −→(X, x0), k = 1, 2, into a pointed topological space (X, x0), the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-43-link-maps",
+      "number": "4.3",
+      "title": "Link maps.",
+      "level": 2,
+      "pageStart": 14,
+      "pageEnd": 15,
+      "labelStart": "14",
+      "labelEnd": "15",
+      "words": 714,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "link maps",
+          "heading": true
+        },
+        {
+          "term": "n-component link",
+          "heading": false
+        },
+        {
+          "term": "link homotopy",
+          "heading": false
+        },
+        {
+          "term": "component link",
+          "heading": false
+        },
+        {
+          "term": "homotopy classes",
+          "heading": false
+        },
+        {
+          "term": "confn",
+          "heading": false
+        },
+        {
+          "term": "µ-invariants",
+          "heading": false
+        },
+        {
+          "term": "borromean",
+          "heading": false
+        }
+      ],
+      "extract": "(where Li : S1 7→R3, such that Li(S1) ∩Lk(S1) = Ø, i̸ = k), L deﬁnes a link map, cf. [22, 23]: L : nG i=1 S1 −→R3, L S1 i = Li. We denote by LM(n) the set of link homotopy classes of n-component link maps. In [22, 23] the author deﬁnes the κ-invariant κ : LM(n) −→[(S1)n, Confn(R3)], κ(L) = [FL : (S1)n −→Confn(R3)], FL = L1 × . . . × Ln . (4.14) κ(L) is well deﬁned because a link homotopy of L in R3 yields a homotopy",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-44-proof-of-key-lemma",
+      "number": "4.4",
+      "title": "Proof of Key Lemma.",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 16,
+      "labelStart": "15",
+      "labelEnd": "16",
+      "words": 79,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lωi",
+          "heading": false
+        },
+        {
+          "term": "dηi",
+          "heading": false
+        },
+        {
+          "term": "komendarczyk",
+          "heading": false
+        }
+      ],
+      "extract": "is homotopic to a map which is constant when restricted to the 2-skeleton of the 3-torus (S1)3. Therefore, we may integrate directly over the torus (similar argument is presented in (4.10)), obtaining by Proposition 4.1: ¯µ123(L1, L2, L3) = ±I(FL) = Z (S1)3 F ∗ Lω1,2 ∧η2,3 + F ∗ Lω2,3 ∧η3,1 + F ∗ Lω3,1 ∧η1,2 −F ∗ Lφ1,2,3 , (4.19) where ηi,j satisfy dηi,j = F ∗ Lωi,j. This proves Key Lemma. ✷ 16 R. KOMENDARCZYK",
+      "extractCut": false
+    },
+    {
+      "id": "sec-010-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 17,
+      "labelStart": "16",
+      "labelEnd": "17",
+      "words": 853,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "milnor µ-invariants",
+          "heading": false
+        },
+        {
+          "term": "magnetic ﬁelds",
+          "heading": false
+        },
+        {
+          "term": "link homotopy",
+          "heading": false
+        },
+        {
+          "term": "link invariants",
+          "heading": false
+        },
+        {
+          "term": "lecture notes",
+          "heading": false
+        },
+        {
+          "term": "triple linking",
+          "heading": false
+        },
+        {
+          "term": "hopf invariants",
+          "heading": false
+        },
+        {
+          "term": "massey products",
+          "heading": false
+        }
+      ],
+      "extract": "[1] P. Akhmetiev. On a new integral formula for an invariant of 3-component oriented links. J. Geom. Phys., 53(2):180–196, 2005. [2] V. Arnold. The asymptotic Hopf invariant and its applications. Selecta Math. Soviet., 5(4):327–345, 1986. Selected translations. [3] V. Arnold and B. Khesin. Topological methods in hydrodynamics, volume 125 of Applied Mathematical Sciences. Springer-Verlag, New York, 1998. [4] S.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-appendix-proof-of-theorem",
+      "number": null,
+      "title": "Appendix: Proof of Theorem ??",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 19,
+      "labelStart": "17",
+      "labelEnd": "19",
+      "words": 859,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "conf",
+          "heading": false
+        },
+        {
+          "term": "whitehead product",
+          "heading": false
+        },
+        {
+          "term": "hopf map",
+          "heading": false
+        },
+        {
+          "term": "tulane",
+          "heading": false
+        },
+        {
+          "term": "skeleton",
+          "heading": false
+        },
+        {
+          "term": "naturality",
+          "heading": false
+        },
+        {
+          "term": "homotopy",
+          "heading": false
+        },
+        {
+          "term": "justify",
+          "heading": false
+        }
+      ],
+      "extract": "Proof. The proof of (i) is immediate from the Gauss formula for the linking number in (4.16). To prove (ii) consider the inclusion j : R3 −→R3 ∪{∞} ∼= S3, deﬁned by the inverse of stereographic projection and observe that j leads to the inclusion on conﬁguration spaces bj : Conf3(R3) −→Conf3(S3) . As a ﬁrst step, we calculate the induced homomorphism cf. [13, Theorem 2.2, p.34] π2(bj) : π2(Conf3(R3))",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [
+      "figure 1"
+    ],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "woltjer helicity",
+      "heading": false
+    },
+    {
+      "term": "borromean link",
+      "heading": false
+    },
+    {
+      "term": "link homotopy",
+      "heading": false
+    },
+    {
+      "term": "space conf",
+      "heading": true
+    },
+    {
+      "term": "helicity invariants",
+      "heading": false
+    },
+    {
+      "term": "order helicity",
+      "heading": true
+    },
+    {
+      "term": "magnetic ﬁelds",
+      "heading": false
+    },
+    {
+      "term": "link maps",
+      "heading": true
+    },
+    {
+      "term": "milnor µ-invariants",
+      "heading": false
+    },
+    {
+      "term": "magnetic fields",
+      "heading": false
+    },
+    {
+      "term": "component borromean",
+      "heading": false
+    },
+    {
+      "term": "n-component link",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Example of unlinked handlebodies T1 ∪T2 ∪T3",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 12,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 13,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p16); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 13 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-0906.3494v2"
+  }
+}

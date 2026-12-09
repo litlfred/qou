@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-brings-surface.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "sha": "420ea6184e88d7e23186ec2b0c7c334eac099454",
+    "pr": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "run": "48257162915"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-brings-surface",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-brings-surface",
+      "path": "simulators/brings_surface.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

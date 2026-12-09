@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kirchhoff-tellegen-ckm-light-binding",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kirchhoff-tellegen-ckm-light-binding",
+  "kind": "proof",
+  "title": "Proof of the Kirchhoff--Tellegen port-determinant light-binding proposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+    "papers/quantum-observable-universe/blocks/conj-kirchhoff-tellegen-port-reduction-hypothesis"
+  ],
+  "leanRef": "qou:QOU.Nuclear.KirchhoffTellegenLightBinding.kirchhoff_tellegen_conditional_light_signs",
+  "text": "kirchhoff-tellegen-ckm-light-binding-proof.md",
+  "leanSource": "kirchhoff-tellegen-ckm-light-binding-proof.lean",
+  "provenance": "authored"
+}

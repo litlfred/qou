@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yvel",
+  "dcterms:title": "Monodromy equivariance: conj-edge case — decide or refute (length-rule obstruction)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T21:08:20Z",
+  "dcterms:modified": "2026-07-26T21:30:59Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yvel--monodromy-equivariance-conj-edge-case-decide-or-re.md"
+  },
+  "dcterms:description": ""
+}

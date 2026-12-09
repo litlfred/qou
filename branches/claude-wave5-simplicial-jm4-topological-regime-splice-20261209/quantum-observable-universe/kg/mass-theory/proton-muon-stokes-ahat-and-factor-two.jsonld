@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-proton-muon-stokes-ahat-and-factor-two",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:proton-muon-stokes-ahat-and-factor-two",
+  "kind": "proposition",
+  "title": "Formal $\\widehat{A}$-genus carrier factorization, $H_3(q)$ Plancherel partition, and site-versus-bond factor-$2$ handshaking",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-proton-muon-stokes-ahat-and-factor-two"
+  ],
+  "cites": [
+    "references/andersen-kashaev2014",
+    "references/dimofte-garoufalidis-2013",
+    "references/pandey-wong-2023",
+    "references/arxiv-2208.14188v2",
+    "references/ame2020",
+    "references/codata2022"
+  ],
+  "tags": [
+    "cal-2",
+    "muon",
+    "proton",
+    "stokes",
+    "ahat-genus",
+    "plancherel",
+    "nuclear-binding"
+  ],
+  "leanRef": "qou:QOU.MassTheory.proton_muon_stokes_ahat_and_factor_two",
+  "text": "proton-muon-stokes-ahat-and-factor-two.md",
+  "leanSource": "proton-muon-stokes-ahat-and-factor-two.lean",
+  "provenance": "authored"
+}

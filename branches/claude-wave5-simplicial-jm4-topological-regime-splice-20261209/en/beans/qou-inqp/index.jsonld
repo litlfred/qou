@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-inqp",
+  "dcterms:title": "B1.4': cyclotomic level correspondence by exact cross-multiplication (module map arm 2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T19:11:34Z",
+  "dcterms:modified": "2026-07-25T20:21:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-inqp--b14-cyclotomic-level-correspondence-by-exact-cross.md"
+  },
+  "dcterms:description": ""
+}

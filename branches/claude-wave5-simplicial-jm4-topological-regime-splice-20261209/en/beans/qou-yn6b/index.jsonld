@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yn6b",
+  "dcterms:title": "DP-6 Formal Borel transform as divided-power change of basis over R",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T14:24:42Z",
+  "dcterms:modified": "2026-12-02T06:10:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yn6b--dp-6-formal-borel-transform-as-divided-power-chang.md"
+  },
+  "dcterms:description": "Borel Σ aₙzⁿ ↦ Σ aₙ ζ^[n] is the coefficient map to divided powers and needs no field. Split the formal half to R, keep the Laplace integral over ℝ: Transcendental/MathlibExt/BorelResummation, BorelLaplace, HeckeTemperleyLieb/QBorelResummation, MathlibExt/BorelSingularity, MathlibExt/AlienDerivation, BraidsAndKnots/HabiroJetGsFiltrationBridge. Coordinate with qou-gfsr (constructive 5).\n\n\n- **2026-12-01 (`17:07 EST` Owner Milestone Consolidation):** Re-parented from retired milestone `qou-b86f` onto unified milestone **`qou-ifwe`**.\n\n\n- **2026-12-02T06:08Z (`merge-steward`):** Completed (`DP-6` Formal Borel Divided-Power Basis) and landed on `origin/main` via **`PR #10838`** (`5ea01347243e` -> **`6238c8c1e3656ebf20381dd3856ace8ef35f0e62`**)."
+}

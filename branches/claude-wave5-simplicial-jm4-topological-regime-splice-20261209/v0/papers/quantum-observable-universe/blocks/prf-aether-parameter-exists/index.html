@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:aether-parameter-exists</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-aether-parameter-exists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:aether-parameter-exists",
+  "kind": "proof",
+  "title": "Proof of existence of the aether parameter",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-aether-parameter-exists",
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "text": "substrate-parameter-exists-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-aether-parameter-exists/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:aether-parameter-exists</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-aether-parameter-exists</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:aether-parameter-exists">en/quantum-observable-universe/#prf:aether-parameter-exists</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence of the aether parameter.</strong> <strong>Proof.</strong> The parameter <code class="language-math math-inline">q</code> is read off from the braiding <code class="language-math math-inline">c_{V,V}</code> of the fundamental object: it is one of the two eigenvalues by which the braiding acts on the tensor square. The quadratic relation and its normalisation are what make that reading well defined, and the rest follows from them.</p>
+<p><em>Step 1: where the quadratic relation comes from.</em> This step explains the hypothesis of the theorem; it is not part of what the theorem proves. The volume constraint splits <code class="language-math math-inline">V \otimes V = S^2 V \oplus \Lambda^2 V</code>, with <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code>, and the braiding preserves this splitting because it is natural. On the simple summand <code class="language-math math-inline">\Lambda^2 V</code> every endomorphism is a scalar, so <code class="language-math math-inline">c_{V,V}</code> acts there by some <code class="language-math math-inline">\lambda_- \in \mathrm{End}(\mathbf{1})</code>. When <code class="language-math math-inline">S^2 V</code> is simple as well, so <code class="language-math math-inline">c_{V,V}</code> acts on it by a scalar <code class="language-math math-inline">\lambda_+</code>, and <code class="language-math math-inline">c_{V,V}</code> satisfies the quadratic relation <code class="language-math math-inline">(T - \lambda_+)(T - \lambda_-) = 0</code>.</p>
+<p><em>Step 2: normalisation and the definition of <code class="language-math math-inline">q</code>.</em> Multiplying <code class="language-math math-inline">c_{V,V}</code> by an invertible scalar preserves the braid relation, which is homogeneous in <code class="language-math math-inline">c_{V,V}</code>, and rescales <code class="language-math math-inline">\lambda_+</code> and <code class="language-math math-inline">\lambda_-</code> together. The hypothesis <code class="language-math math-inline">\lambda_+\lambda_- = -1</code> fixes that scale; it is the standard Hecke normalisation <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>, a convention rather than the value of a determinant. With it, <code class="language-math math-inline">q := \lambda_+</code> forces <code class="language-math math-inline">\lambda_- = -q^{-1}</code>, and the quadratic relation becomes the Hecke relation <code class="language-math math-inline">(T - q)(T + q^{-1}) = 0</code> of <a href="../../../../../en/quantum-observable-universe/#prop:braiding-eigenvalue-extraction">braiding eigenvalue extraction</a>. So once the quadratic relation is given, <code class="language-math math-inline">q \in \mathrm{End}(\mathbf{1})</code> is fixed by it, with no choice beyond the normalisation.</p>
+<p><em>Step 3: not a root of unity.</em> The axiom <code class="language-math math-inline">c_{V,V}^2 \neq \mathrm{id}</code> excludes <code class="language-math math-inline">q = \pm 1</code>, since at <code class="language-math math-inline">q = \pm 1</code> both eigenvalues square to <code class="language-math math-inline">1</code>. That alone does not exclude other roots of unity, which is why the theorem adds positivity for this clause. If <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code> embeds in an ordered field and <code class="language-math math-inline">q</code> is positive there, then <code class="language-math math-inline">q^m = 1</code> for some <code class="language-math math-inline">m \geq 1</code> forces <code class="language-math math-inline">q = 1</code>, which is already excluded, so <code class="language-math math-inline">q</code> is not a root of unity.</p>
+<p><em>Step 4: the archimedean clause.</em> Replacing the braiding <code class="language-math math-inline">c</code> by its inverse <code class="language-math math-inline">c^{-1}</code>, which is also a braiding, inverts both eigenvalues; after Hecke normalisation of <code class="language-math math-inline">c^{-1}</code> the new parameter is <code class="language-math math-inline">q^{-1}</code>. A positive element <code class="language-math math-inline">q \neq 1</code> of an ordered field satisfies exactly one of <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">q^{-1} > 1</code>, so one of the two braidings gives <code class="language-math math-inline">q > 1</code>. The inequality is therefore a choice of braiding and not a consequence of the braided structure. The further identification of this <code class="language-math math-inline">q</code> with the interpolation parameter of <code class="language-math math-inline">d_q</code> is discussed in <a href="../../../../../en/quantum-observable-universe/#rem:aether-parameter-interpolation">a remark</a> and is not part of the theorem.</p>
+<p>Steps 2 to 4 are the content of the theorem and of its formal counterpart, which works with the braiding as a unit of an algebra over <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code> and with the archimedean realisation as an injective ring map into an ordered field; Step 1 is the reason the quadratic relation is a reasonable hypothesis, and it stays a hypothesis. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:aether-parameter-exists</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of existence of the aether parameter</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-aether-parameter-exists</li><li>papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>text</dt><dd>substrate-parameter-exists-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sgav",
+  "dcterms:title": "GAP: derive a β-vertex energy for the n–p cell (0.420 MeV under placement B)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-22T09:18:20Z",
+  "dcterms:modified": "2026-11-22T10:47:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-wxhi/",
+    "dcterms:identifier": "qou-wxhi",
+    "dcterms:title": "EPIC: Q_beta c_k ladder under convention D (anchor qou-cds1)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sgav--gap-derive-a-%CE%B2-vertex-energy-for-the-np-cell-0420.md"
+  },
+  "dcterms:description": "Open: no derived β-decay vertex energy exists for the n–p cell. Recorded 2026-11-22 from PR #8955\n(branch `claude/crossing-weights-from-trace-2026-11-21`), audit\n`docs/audits/2026-11-21-qbeta-energy-map-spectator.md` §27–§29.\n\n**What is derived (Lean, sorry-free).** Under premise G (nucleon Gibbs weight = trace of\nK^{⊗3}β_Bor on its weight space), n − p = 2E₀ ln q with E₀ = m_e/(q(q−1)); at the proton q₀ that\nis 0.873537 MeV. Vertex budget (`BetaVertexBudget.lean`):\n- placement C (active lepton): the lepton cancels the cell, so the vertex must supply all of\n  Q_β = 0.78233 MeV;\n- placement B (E(e⁻) = m_e by CAL-1, E(ν̄) ≥ 0): Q_β < m_e(2/q − 1) < m_e without a vertex term, so\n  the vertex must add 0.41979 MeV at q₀.\n\n**What was tried (both scope-(a) negatives, i.e. \"alone, as-is\").**\n- §28 `YoungChannelVertex.lean`: Hecke-channel split of the quark–lepton strand pair,\n  ΔE = E₀ ln((q²+q⁻²)/2) = 0.0905 MeV.\n- §29 `H4VertexEnergy.lean` + `h4_young_channel_vertex.py`: Young-channel split of all four\n  strands in H₄, ΔE₄ = 0.1987 MeV.\nBoth are O(h²) against an O(h) cell, and in both the sign flips with tensor order, so the sign is\na convention. Closing the gap inside these families needs a free factor (≈2.1 for B), which would\nbe a fit.\n\n**Not excluded / next honest step.** A vertex weight that is not a function of the Young channel\nalone, for example one built from β_Bor on the quark strands (premise G) together with the lepton\nstrand, or an O(h) vertex term. Any candidate must be preregistered\n(`computations/probes/qbeta_energy_map/PREREGISTRATION.md`) and must fix its sign by derivation,\nnot by tensor-order choice.\n\n\n2026-11-22: consistent with the owner working assumption m_p = m_n at q = 1 (bean qou-az9l) in E₀ units: the cell 2 ln q and both vertex splits vanish at q = 1. Any candidate vertex term must also vanish at q = 1 unless it is an α_EM term (audit §30).\n\n\n\n2026-11-22: the 0.41979 (placement B) / 0.78233 (placement C) MeV budgets hold under the pure-number reading of def:mass-energy (the current default). Under the conversion reading they become 0.00508 / 0.00946 MeV. Owner call tracked in qou-91w7. Complex-view issues from the same session: qou-t1n8, qou-gg4e, qou-bf19, qou-zslg."
+}

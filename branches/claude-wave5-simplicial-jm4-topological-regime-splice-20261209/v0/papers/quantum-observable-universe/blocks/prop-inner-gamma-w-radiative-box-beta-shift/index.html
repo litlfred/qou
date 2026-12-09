@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:inner-gamma-w-radiative-box-beta-shift</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-inner-gamma-w-radiative-box-beta-shift",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:inner-gamma-w-radiative-box-beta-shift",
+  "kind": "proposition",
+  "title": "Pre-fibre radiative-dressed beta-decay factorization, Kinoshita--Lee--Nauenberg outer double-logarithm cancellation, $\\mathrm{SU}(6)$ constituent Born axial dressing positivity, and opposite-sign atomic electron-binding boundary shifts",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-inner-gamma-w-radiative-box-beta-shift"
+  ],
+  "cites": [
+    "references/sirlin1967",
+    "references/sirlin1978",
+    "references/marciano-sirlin2006",
+    "references/wilkinson1982",
+    "references/cirigliano-et-al2022"
+  ],
+  "tags": [
+    "beta-decay",
+    "radiative-corrections",
+    "electroweak",
+    "neutron-lifetime",
+    "superallowed-fermi",
+    "atomic-binding"
+  ],
+  "leanRef": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.inner_radiative_box_and_atomic_beta_shift_package",
+  "text": "inner-gamma-w-radiative-box-beta-shift.md",
+  "leanSource": "inner-gamma-w-radiative-box-beta-shift.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-inner-gamma-w-radiative-box-beta-shift/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:inner-gamma-w-radiative-box-beta-shift</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-inner-gamma-w-radiative-box-beta-shift</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:inner-gamma-w-radiative-box-beta-shift">en/quantum-observable-universe/#prop:inner-gamma-w-radiative-box-beta-shift</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Pre-fibre radiative-dressed beta-decay factorization, Kinoshita--Lee--Nauenberg outer double-logarithm cancellation, <code class="language-math math-inline">\mathrm{SU}(6)</code> constituent Born axial dressing positivity, and opposite-sign atomic electron-binding boundary shifts.</strong> Let <code class="language-math math-inline">R</code> be a strictly ordered commutative ring, let <code class="language-math math-inline">q, q^{-1} \in R</code> satisfy <code class="language-math math-inline">q\cdot q^{-1} = 1</code> with skein step <code class="language-math math-inline">h := q - q^{-1}</code> and balanced quantum integers <code class="language-math math-inline">[2]_q := q + q^{-1}</code> and <code class="language-math math-inline">[3]_q := q^2 + 1 + q^{-2}</code> in a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>), let <code class="language-math math-inline">y_V, y_W \in R</code> satisfy <code class="language-math math-inline">2y_V + 3y_W = 0</code> and <code class="language-math math-inline">\bigl(2(y_V + 3y_W)\bigr)^2 = 1</code>, let <code class="language-math math-inline">K, f_C, V^2, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda, \mathcal{F}t_{\mathrm{rad}}, \mathcal{F}t_{\mathrm{tree}} \in R</code> satisfy <code class="language-math math-inline">\mathcal{F}t_{\mathrm{rad}} > 0</code>, <code class="language-math math-inline">1 + \delta_{\mathrm{out}} > 0</code>, <code class="language-math math-inline">\Delta_R^V > 0</code>, <code class="language-math math-inline">g_A^{(0)} > 0</code>, <code class="language-math math-inline">\delta_{\mathrm{RC}}^\lambda > 0</code>, and <code class="language-math math-inline">\mathcal{F}t_{\mathrm{rad}}(1 + \Delta_R^V) = \mathcal{F}t_{\mathrm{tree}}</code>, and let <code class="language-math math-inline">M_{\mathrm{nuc}}^{\mathrm{par}}, M_{\mathrm{nuc}}^{\mathrm{dau}}, m_e \in R</code>, <code class="language-math math-inline">B_e \colon \mathbb{N} \to R</code>, and <code class="language-math math-inline">Z \in \mathbb{N}</code> satisfy <code class="language-math math-inline">B_e(Z) &#x3C; B_e(Z + 1)</code> and <code class="language-math math-inline">\bigl(M_{\mathrm{atom}}^{\mathrm{par}}(Z + 1) - M_{\mathrm{atom}}^{\mathrm{dau}}(Z)\bigr) - 2m_e > 0</code> where <code class="language-math math-inline">M_{\mathrm{atom}}(M_{\mathrm{nuc}}, Z) := M_{\mathrm{nuc}} + Z m_e - B_e(Z)</code>:</p>
+<ol>
+<li><em>Cleared radiative-dressed rate factorization, universal inner-box cancellation, and strict comparative-half-life and lifetime ordering.</em> Defining the effective inner axial radiative factor <code class="language-math math-inline">1 + \Delta_R^A := (1 + \Delta_R^V)(1 + \delta_{\mathrm{RC}}^\lambda)^2</code>, the free-neutron radiative decay-rate kernel <code class="language-math math-inline">\mathcal{K}_n(g_V, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda) := (1 + \delta_{\mathrm{out}})(1 + \Delta_R^V)\bigl(g_V^2 + 3(g_A^{(0)})^2(1 + \delta_{\mathrm{RC}}^\lambda)^2\bigr)</code>, the free-neutron decay width <code class="language-math math-inline">\Gamma_n := K f_C V^2 \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda)</code>, and the superallowed <code class="language-math math-inline">0^+ \to 0^+</code> Fermi rate factor <code class="language-math math-inline">\Gamma_{0^+ \to 0^+} := 2 K V^2 (1 + \Delta_R^V)</code> <span class="cite" data-keys="sirlin1978 wilkinson1982 marciano-sirlin2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sirlin1978/">Sirlin 1978</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wilkinson1982/">Wilkinson 1982</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/marciano-sirlin2006/">Marciano, Sirlin 2006</a>]</span>, one has</li>
+</ol>
+<pre><code class="language-math math-display">(1 + \Delta_R^A) - (1 + \Delta_R^V) = (1 + \Delta_R^V)\,\delta_{\mathrm{RC}}^\lambda(2 + \delta_{\mathrm{RC}}^\lambda), \qquad 2\Gamma_n = f_C(1 + \delta_{\mathrm{out}})\Bigl(1 + 3\bigl(g_A^{(0)}(1 + \delta_{\mathrm{RC}}^\lambda)\bigr)^2\Bigr)\Gamma_{0^+ \to 0^+},</code></pre>
+<p>absorbing both the Cabibbo weight <code class="language-math math-inline">V^2</code> and the universal inner <code class="language-math math-inline">\gamma W</code> factor <code class="language-math math-inline">(1 + \Delta_R^V)</code> identically into <code class="language-math math-inline">\Gamma_{0^+ \to 0^+}</code> while retaining <code class="language-math math-inline">(1 + \delta_{\mathrm{RC}}^\lambda)^2</code> <span class="cite" data-keys="cirigliano-et-al2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cirigliano-et-al2022/">Cirigliano et al. 2022</a>]</span>, together with the strict inequalities</p>
+<pre><code class="language-math math-display">\mathcal{F}t_{\mathrm{rad}} &#x3C; \mathcal{F}t_{\mathrm{tree}}, \qquad \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, 0, 0) &#x3C; \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda).</code></pre>
+<ol start="2">
+<li><em>Convention-free <code class="language-math math-inline">\gamma W</code> leading-logarithm invariant and Kinoshita--Lee--Nauenberg outer double-logarithm cancellation.</em> Writing <code class="language-math math-inline">\bar Q := y_V + y_W</code> for the mean quark-doublet charge and <code class="language-math math-inline">Q_\ell := 2(y_V + 3y_W)</code> for the charged-lepton doublet sum, the determinant condition <code class="language-math math-inline">2y_V + 3y_W = 0</code> and neutral-lepton normalization <code class="language-math math-inline">Q_\ell^2 = 1</code> force</li>
+</ol>
+<pre><code class="language-math math-display">-6\bar Q\,Q_\ell = 1, \qquad 3 - 6\bar Q\,Q_\ell = 4,</code></pre>
+<p>independent of electric-charge sign convention <span class="cite" data-keys="sirlin1978 marciano-sirlin2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sirlin1978/">Sirlin 1978</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/marciano-sirlin2006/">Marciano, Sirlin 2006</a>]</span>. In the cleared relativistic outer electromagnetic integrand <span class="cite" data-keys="sirlin1967">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sirlin1967/">Sirlin 1967</a>]</span></p>
+<pre><code class="language-math math-display">\mathcal{G}_{12}(l_M, \pi_2, L, l_u, l_{1-u}, u_1, u_2) := (36 l_M - 9 - 8\pi_2) + 8(L + l_u - 1)(2u_1 - 9 + 6L + 6l_{1-u}) + 2(L + l_u)(24 + u_2 - 24L - 24l_u),</code></pre>
+<p>the <code class="language-math math-inline">+48 L^2</code> soft-Bremsstrahlung and <code class="language-math math-inline">-48 L^2</code> virtual vertex-Spence double logarithms in <code class="language-math math-inline">L = \ln(2E_m)</code> cancel identically over <code class="language-math math-inline">R</code> to the affine form</p>
+<pre><code class="language-math math-display">\mathcal{G}_{12} = L(16u_1 + 2u_2 - 72 + 48l_{1-u} - 48l_u) + (36 l_M - 9 - 8\pi_2) + 8(l_u - 1)(2u_1 - 9 + 6l_{1-u}) + 2l_u(24 + u_2 - 24l_u),</code></pre>
+<p>and integrating against the normalized relativistic phase-space density <code class="language-math math-inline">w(u) = 30u^2(1 - u)^2</code> over <code class="language-math math-inline">\mathbb{Q}</code> evaluates the normalization, <code class="language-math math-inline">\ln(2E_m)</code> slope, rational offset, and <code class="language-math math-inline">\pi^2</code> coefficient to <code class="language-math math-inline">(1, -3, \tfrac{81}{10}, -\tfrac{4}{3})</code>, reproducing <code class="language-math math-inline">\bar g_{\mathrm{rel}}(M, E_m) = 3\ln(M/(2E_m)) + \tfrac{81}{10} - \tfrac{4}{3}\pi^2</code> <span class="cite" data-keys="sirlin1967">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/sirlin1967/">Sirlin 1967</a>]</span>.
+3. <em><code class="language-math math-inline">\mathrm{SU}(6)</code> constituent Sachs magnetic moments and unconditional positivity of the elastic Born axial-minus-vector shift.</em> For cleared quark electric charges <code class="language-math math-inline">(e_{3,u}, e_{3,d}) := (2, -1) \in R^2</code>, the thrice-cleared constituent nucleon magnetic moments <code class="language-math math-inline">3\mu_p^{(0)} := 4e_{3,u} - e_{3,d}</code> and <code class="language-math math-inline">3\mu_n^{(0)} := 4e_{3,d} - e_{3,u}</code> satisfy <code class="language-math math-inline">3\mu_p^{(0)} + 3\mu_n^{(0)} = 3\cdot 1</code> and <code class="language-math math-inline">3\mu_p^{(0)} - 3\mu_n^{(0)} = 3\cdot 5</code>. For the reflection-depleted <code class="language-math math-inline">\operatorname{Sym}^3</code> axial charge <code class="language-math math-inline">g_A^{(0)}(q) = \tfrac{5}{3}[3]_q/[2]_q^2</code>, the cleared elastic Born axial-minus-vector numerator <code class="language-math math-inline">N_{\mathrm{Born}}^{\operatorname{Sym}^3}(q) := 162[2]_q^4 - 75[3]_q^2</code> factors over <code class="language-math math-inline">R</code> with strictly positive coefficients and is unconditionally positive:</p>
+<pre><code class="language-math math-display">162[2]_q^4 - 75[3]_q^2 = 3\bigl(29h^4 + 282h^2 + 639\bigr) > 0.</code></pre>
+<ol start="4">
+<li><em>Opposite-sign atomic electron-binding shifts and discrete Thomas--Fermi <code class="language-math math-inline">Z^7</code> convexity.</em> Relative to the bare-nuclear beta release <code class="language-math math-inline">Q_\beta^{\mathrm{bare}} := M_{\mathrm{nuc}}^{\mathrm{par}} - M_{\mathrm{nuc}}^{\mathrm{dau}} - m_e</code> and single-step atomic binding increment <code class="language-math math-inline">\Delta B_e(Z) := B_e(Z + 1) - B_e(Z)</code>, the neutral-atom <code class="language-math math-inline">\beta^-</code> release <code class="language-math math-inline">Q_{\beta^-}^{\mathrm{atom}}(Z) := M_{\mathrm{atom}}(M_{\mathrm{nuc}}^{\mathrm{par}}, Z) - M_{\mathrm{atom}}(M_{\mathrm{nuc}}^{\mathrm{dau}}, Z + 1)</code> and the neutral-atom <code class="language-math math-inline">\beta^+</code> positron release <code class="language-math math-inline">Q_{\beta^+}^{\mathrm{EC}}(Z) := \bigl(M_{\mathrm{atom}}(M_{\mathrm{nuc}}^{\mathrm{par}}, Z + 1) - M_{\mathrm{atom}}(M_{\mathrm{nuc}}^{\mathrm{dau}}, Z)\bigr) - 2m_e</code> obey opposite-sign shifts and strict fifth-power Sargent reduction:</li>
+</ol>
+<pre><code class="language-math math-display">Q_{\beta^-}^{\mathrm{atom}}(Z) = Q_\beta^{\mathrm{bare}} + \Delta B_e(Z), \qquad Q_{\beta^+}^{\mathrm{EC}}(Z) = Q_\beta^{\mathrm{bare}} - \Delta B_e(Z), \qquad \bigl(Q_{\beta^+}^{\mathrm{EC}}(Z)\bigr)^5 &#x3C; \bigl(Q_\beta^{\mathrm{bare}}\bigr)^5,</code></pre>
+<p>while the seventh-power Thomas--Fermi charge scale satisfies <code class="language-math math-inline">Z^7 &#x3C; (Z + 1)^7</code> and <code class="language-math math-inline">(Z + 2)^7 - 2(Z + 1)^7 + Z^7 > 0</code> in <code class="language-math math-inline">R</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:inner-gamma-w-radiative-box-beta-shift</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Pre-fibre radiative-dressed beta-decay factorization, Kinoshita--Lee--Nauenberg outer double-logarithm cancellation, $\mathrm{SU}(6)$ constituent Born axial dressing positivity, and opposite-sign atomic electron-binding boundary shifts</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection</li><li>papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-inner-gamma-w-radiative-box-beta-shift</dd>
+<dt>cites</dt><dd><ul><li>references/sirlin1967</li><li>references/sirlin1978</li><li>references/marciano-sirlin2006</li><li>references/wilkinson1982</li><li>references/cirigliano-et-al2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>beta-decay</li><li>radiative-corrections</li><li>electroweak</li><li>neutron-lifetime</li><li>superallowed-fermi</li><li>atomic-binding</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.inner_radiative_box_and_atomic_beta_shift_package</dd>
+<dt>text</dt><dd>inner-gamma-w-radiative-box-beta-shift.md</dd>
+<dt>leanSource</dt><dd>inner-gamma-w-radiative-box-beta-shift.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

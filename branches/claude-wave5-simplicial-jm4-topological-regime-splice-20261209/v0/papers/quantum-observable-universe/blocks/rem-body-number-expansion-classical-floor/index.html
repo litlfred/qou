@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:body-number-expansion-classical-floor</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-body-number-expansion-classical-floor",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:body-number-expansion-classical-floor",
+  "kind": "remark",
+  "title": "The body-number expansion has a classical floor: no power counting in $q - 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/rem-brane-tower-q-laplacian-decay-interpretation"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion",
+  "tags": [
+    "cluster-expansion",
+    "cumulant",
+    "mayer",
+    "ursell",
+    "power-counting",
+    "effective-field-theory",
+    "classical-limit",
+    "scope-b"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BondFactorClassicalFloor.b3corpus_classical",
+  "text": "body-number-expansion-classical-floor.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-body-number-expansion-classical-floor/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:body-number-expansion-classical-floor</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-body-number-expansion-classical-floor</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:body-number-expansion-classical-floor">en/quantum-observable-universe/#rem:body-number-expansion-classical-floor</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The body-number expansion has a classical floor: no power counting in <code class="language-math math-inline">q - 1</code>.</strong> The <a href="../../../../../en/quantum-observable-universe/#prop:subset-cumulant-recursion">subset-cumulant recursion</a> reads the genuine <code class="language-math math-inline">k</code>-body content of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> off the Markov trace as the order-<code class="language-math math-inline">k</code> Möbius cumulant of <code class="language-math math-inline">L(S) = \log(\mathrm{tr}_{\mathrm{free}}/\mathrm{tr}_S)</code>. A natural question is whether these cumulants are <em>ordered</em> in the deformation parameter <code class="language-math math-inline">\varepsilon = q - 1</code>: whether the <code class="language-math math-inline">k</code>-body term is smaller than the <code class="language-math math-inline">(k-1)</code>-body term by a power of <code class="language-math math-inline">\varepsilon</code>, so that the body-number expansion would carry a power counting of the kind an effective field theory organises its operators by. This remark records that it does not, and why.</p>
+<p><strong>The bond factors at the classical point.</strong> With the bonds placed by the canonical interface composition, the ratio <code class="language-math math-inline">\mathrm{tr}_S/\mathrm{tr}_{\mathrm{free}}</code> is a product of interface factors, one per bond, each of the form <code class="language-math math-inline">z + d</code>: the Markov parameter <code class="language-math math-inline">z = q^{3}/(q^{2} + 1)</code> of the <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-frobenius-selection">trace selection</a>, plus a correction <code class="language-math math-inline">d</code> depending on the kind of the interface (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a>–proton, proton–<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>, neutron–neutron). Expanded at <code class="language-math math-inline">q = 1 + \varepsilon</code> the three bond factors are</p>
+<pre><code class="language-math math-display">  \tfrac12 + \varepsilon + \tfrac14 \varepsilon^{2}, \qquad
+  \tfrac12 + 0\cdot\varepsilon + \tfrac34 \varepsilon^{2}, \qquad
+  \tfrac12 - \varepsilon + \tfrac54 \varepsilon^{2}</code></pre>
+<p>to second order, and the point is the common constant term: <code class="language-math math-inline">z(1) = 1/2</code>, and every <code class="language-math math-inline">d</code> vanishes at <code class="language-math math-inline">\varepsilon = 0</code>. At the classical point every bond factor is <code class="language-math math-inline">1/2</code>, whatever its kind.</p>
+<p><strong>The cumulant does not vanish.</strong> Write <code class="language-math math-inline">f_e</code> for a bond factor and <code class="language-math math-inline">g_e = f_e - 1</code> for its Mayer variable; the connected three-body cumulant of the multiplicative assembly is minus the third Ursell function, <code class="language-math math-inline">b_3 = -\varphi^{T}_{3}(g_{12}, g_{13}, g_{23})</code> with <code class="language-math math-inline">\varphi^{T}_{3} = g_{12}g_{13}g_{23} + g_{12}g_{13} + g_{12}g_{23} + g_{13}g_{23}</code>, the sum over the connected spanning graphs on three vertices. At the classical point <code class="language-math math-inline">g_e = -1/2</code> for every bond, so</p>
+<pre><code class="language-math math-display">  b_3\bigl(\tfrac12, \tfrac12, \tfrac12\bigr) \;=\; -\Bigl(-\tfrac18 + \tfrac34\Bigr) \;=\; -\tfrac58 \;\neq\; 0 ,</code></pre>
+<p>and the same computation for four bodies gives <code class="language-math math-inline">b_4 = 79/64</code>. The three-body term therefore has <code class="language-math math-inline">\varepsilon</code>-valuation zero: it is not suppressed relative to the two-body term by any power of <code class="language-math math-inline">\varepsilon</code>, and the body-number expansion at fixed <code class="language-math math-inline">q</code> is a lattice-gas cluster expansion with weights of order one. Its convergence is a question about the size of the Mayer variables, not about a small parameter. (For the mixed triple of one bond of each kind the <code class="language-math math-inline">\varepsilon</code>-series of <code class="language-math math-inline">b_3</code> begins <code class="language-math math-inline">-5/8 + 0\cdot\varepsilon + \tfrac{35}{16}\varepsilon^{2}</code>; the vanishing of the linear term is a property of that triple, not a general one.)</p>
+<p><strong>What the corpus already knew, in another guise.</strong> The classical floor of the trace difference <code class="language-math math-inline">\Delta = \mathrm{tr}_{\mathrm{free}} - \mathrm{tr}_{\mathrm{atom}}</code>, the coefficient <code class="language-math math-inline">c_0 = 2^{-A} - 2^{1 - 2A}</code> of <code class="language-math math-inline">\varepsilon^{0}</code>, is nonzero for every <code class="language-math math-inline">A \geq 2</code>; it is the same fact seen through the difference rather than through the cumulants.</p>
+<p><strong>What is ordered.</strong> The expansion of the framework that <em>is</em> geometric is the jet tower: the transfer operator is a series in <code class="language-math math-inline">\hbar_q^{2n}</code> over jet levels <code class="language-math math-inline">n</code> with remainder ratio <code class="language-math math-inline">q^{-2}</code>, so that the local single-jet contribution leads and corrections form a geometric series. The framework's small parameter counts jet level, not body number. An effective-field-theory reading of the corpus is therefore a statement about the jet tower — the truncation order of the ladder, the descended level-zero holonomy — and not about the many-body assembly, whose expansion parameter is the bond weight itself.</p>
+<p><strong>Scope.</strong> This excludes an ordering <em>in <code class="language-math math-inline">\varepsilon</code></em>, on the strength of the identity <code class="language-math math-inline">z(1) = 1/2</code>; it is a structural exclusion of that ordering and nothing more. It does not exclude an ordering of the body-number expansion in some other quantity, and it does not bear on the sign question for <code class="language-math math-inline">b_3</code>, which is a question about the bond factors at the physical point.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/body-number-expansion-classical-floor.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/body-number-expansion-classical-floor.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:body-number-expansion-classical-floor</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The body-number expansion has a classical floor: no power counting in $q - 1$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion</li><li>papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection</li></ul></dd>
+<dt>foreshadows</dt><dd>papers/quantum-observable-universe/blocks/rem-brane-tower-q-laplacian-decay-interpretation</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-subset-cumulant-recursion</dd>
+<dt>tags</dt><dd><ul><li>cluster-expansion</li><li>cumulant</li><li>mayer</li><li>ursell</li><li>power-counting</li><li>effective-field-theory</li><li>classical-limit</li><li>scope-b</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.BondFactorClassicalFloor.b3corpus_classical</dd>
+<dt>text</dt><dd>body-number-expansion-classical-floor.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

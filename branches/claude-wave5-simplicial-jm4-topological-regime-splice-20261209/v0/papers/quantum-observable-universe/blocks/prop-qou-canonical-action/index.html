@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:qou-canonical-action</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:qou-canonical-action",
+  "kind": "proposition",
+  "title": "Canonical action of a quantum observable universe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
+    "papers/quantum-observable-universe/blocks/sec-categorical-action-notation",
+    "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes",
+    "papers/quantum-observable-universe/blocks/prop-dirac-power-expansion"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qou-canonical-action"
+  ],
+  "tags": [
+    "action",
+    "canonical",
+    "dirac",
+    "lagrangian",
+    "decomposition"
+  ],
+  "leanRef": "qou:QOU.CanonicalAction.qou_canonical_action",
+  "text": "qou-canonical-action.md",
+  "leanSource": "qou-canonical-action.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-qou-canonical-action/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:qou-canonical-action</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-qou-canonical-action</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:qou-canonical-action">en/quantum-observable-universe/#prop:qou-canonical-action</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.86</span> <strong>Canonical action of a quantum observable universe.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> equipped with connection <code class="language-math math-inline">\nabla</code>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q</code>, <code class="language-math math-inline">q</code>-Hodge star <code class="language-math math-inline">\star_q</code>, and state <code class="language-math math-inline">\psi \colon \mathbf{1} \to A</code>. Then <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> determines a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a>:</p>
+<pre><code class="language-math math-display">  \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q),</code></pre>
+<p>where <code class="language-math math-inline">\mathcal{L}_q = \mathcal{L}_q(\nabla, \psi)</code> is the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-lagrangian">categorical Lagrangian</a>, together with a gravity summand built from the Frobenius form:</p>
+<pre><code class="language-math math-display">  \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q) + \mathrm{tr}\bigl(q \cdot R_{\int}\bigr).</code></pre>
+<p>The gravity summand is added, not produced: <code class="language-math math-inline">\mathcal{D}_\nabla</code> is built from <code class="language-math math-inline">\nabla</code>, <code class="language-math math-inline">\xi</code> and <code class="language-math math-inline">q</code>, so no power of it depends on <code class="language-math math-inline">\int_A</code>, and <code class="language-math math-inline">R_{\int}</code> cannot arise from <code class="language-math math-inline">\mathrm{tr}(\mathcal{D}_\nabla^{k})</code> for any <code class="language-math math-inline">k</code>. By the <a href="../../../../../en/quantum-observable-universe/#prop:dirac-power-expansion">powers of the Dirac operator</a>, with <code class="language-math math-inline">X = \nabla</code> and <code class="language-math math-inline">Y = \iota_\xi\nabla</code>, the categorical trace gives three scalars in <code class="language-math math-inline">R = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code>:</p>
+<pre><code class="language-math math-display">  \mathfrak{S}_q = 
+  \underbrace{q\,\mathrm{tr}\bigl(R_{\int}\bigr)}_{\text{curvature of } \int_A} + 
+  \underbrace{q^{-2}\,\mathrm{tr}(X^2) + 2q^{-1}\hbar_q\,\mathrm{tr}(XY) + \hbar_q^{2}\,\mathrm{tr}(Y^2)}_{\mathrm{tr}(\mathcal{D}_\nabla^{2}),\ \text{linear in the curvature of } \nabla} + 
+  \underbrace{\int_A S(\psi)\cdot\mathcal{D}_\nabla\psi}_{\text{coupling of the state } \psi}.</code></pre>
+<p>Here <code class="language-math math-inline">R_{\int} \in \mathrm{End}_{\mathbf{C}}(A)</code> is the curvature of the Frobenius form <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code>, <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>, and the third term pairs the state <code class="language-math math-inline">\psi \colon \mathbf{1} \to A</code> with <code class="language-math math-inline">\mathcal{D}_\nabla\psi</code> under <code class="language-math math-inline">\int_A</code>. Read physically, the first is the gravity term, and its gravity reading is named choice N28 (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">named choices</a>); the third is the matter term. The second is of Chern--Weil type: <code class="language-math math-inline">\mathrm{tr}(X^2)</code> is a trace of curvature once the representative respects composition, and it is linear in it. A Yang--Mills term quadratic in the curvature, <code class="language-math math-inline">F_\nabla \wedge_q \star_q F_\nabla</code>, does not occur in <code class="language-math math-inline">\mathrm{tr}(\mathcal{D}_\nabla^{2})</code>; the first such term is <code class="language-math math-inline">q^{-4}\,\mathrm{tr}(X^4)</code> in <code class="language-math math-inline">\mathrm{tr}(\mathcal{D}_\nabla^{4})</code> (<a href="../../../../../en/quantum-observable-universe/#prop:dirac-power-expansion">powers of the Dirac operator</a>, item 3).</p>
+<p>Everything here lives in the rigid braided monoidal category <code class="language-math math-inline">\mathbf{C}</code>. The algebra <code class="language-math math-inline">A</code> is an object of <code class="language-math math-inline">\mathbf{C}</code>, and the three terms are scalars in its ground ring <code class="language-math math-inline">R = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code>, where the aether parameter <code class="language-math math-inline">q</code> also lies. The Frobenius form <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code> and the state <code class="language-math math-inline">\psi \colon \mathbf{1} \to A</code> are morphisms. The antipode <code class="language-math math-inline">S</code>, the Reeb derivation <code class="language-math math-inline">\xi</code>, and <code class="language-math math-inline">\mathcal{D}_\nabla</code>, <code class="language-math math-inline">\mathcal{L}_q</code> and <code class="language-math math-inline">R_{\int}</code> are endomorphisms of <code class="language-math math-inline">A</code>; <code class="language-math math-inline">R_{\int}</code> is the Frobenius–Ricci endomorphism, the curvature of <code class="language-math math-inline">\int_A</code>. The connection <code class="language-math math-inline">\nabla \colon A \to A \otimes \Omega^1(A)</code> enters through its representative in <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A)</code>. The categorical trace is a map <code class="language-math math-inline">\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(A) \to R</code>, so <code class="language-math math-inline">\mathfrak{S}_q \in R</code>.</p>
+<p>The categorical trace <code class="language-math math-inline">\mathrm{tr}(f) = \widetilde{\mathrm{ev}}_A \circ (f \otimes \mathrm{id}_{A^{\vee}}) \circ \mathrm{coev}_A</code> is built from the duality of <code class="language-math math-inline">A</code> alone and does not involve <code class="language-math math-inline">\int_A</code>; the Frobenius form enters <code class="language-math math-inline">\mathfrak{S}_q</code> only through <code class="language-math math-inline">R_{\int}</code> and through the adjoint section <code class="language-math math-inline">\psi^*</code> in the state coupling. The action <code class="language-math math-inline">\mathfrak{S}_q</code> is the analogue of Hamilton's classical <code class="language-math math-inline">S = \int L\,\mathrm{d}t</code>, with the categorical trace replacing integration over spacetime and <code class="language-math math-inline">\mathcal{L}_q</code> replacing the Lagrangian density. Whether <code class="language-math math-inline">\mathfrak{S}_q</code> is unique up to a scalar is the <a href="../../../../../en/quantum-observable-universe/#conj:qou-canonical-action-unique">uniqueness conjecture</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/qou-canonical-action.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/qou-canonical-action.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:qou-canonical-action</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Canonical action of a quantum observable universe</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-action</li><li>papers/quantum-observable-universe/blocks/def-categorical-lagrangian</li><li>papers/quantum-observable-universe/blocks/sec-categorical-action-notation</li><li>papers/quantum-observable-universe/blocks/rem-yekutieli-stokes</li><li>papers/quantum-observable-universe/blocks/prop-dirac-power-expansion</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-qou-canonical-action</dd>
+<dt>tags</dt><dd><ul><li>action</li><li>canonical</li><li>dirac</li><li>lagrangian</li><li>decomposition</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.CanonicalAction.qou_canonical_action</dd>
+<dt>text</dt><dd>qou-canonical-action.md</dd>
+<dt>leanSource</dt><dd>qou-canonical-action.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

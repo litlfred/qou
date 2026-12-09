@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/groebner-basis.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "sha": "420ea6184e88d7e23186ec2b0c7c334eac099454",
+    "pr": "claude/wave5-simplicial-jm4-topological-regime-splice-20261209",
+    "run": "48257162915"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/groebner-basis",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "groebner-basis",
+      "title": "Gröbner Basis Skill",
+      "description": "Compute Gröbner bases for non-commutative algebras (Hecke, braid group, TL category) using Singular letterplace or Python hecke_division.py. Reduce nuclear braid words, compute Markov traces, extract Q-values.",
+      "instructionsPath": "skills/local/groebner-basis.md",
+      "instructionLines": 116,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

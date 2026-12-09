@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-atp3",
+  "dcterms:title": "el8w tranche 3 DONE: Laplace term-wise engine (BorelLaplace.lean); remaining gap: sum<->integral interchange + Watson uniqueness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T23:38:29Z",
+  "dcterms:modified": "2026-08-03T15:16:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-atp3--el8w-tranche-3-done-laplace-term-wise-engine-borel.md"
+  },
+  "dcterms:description": "Completed: title declares DONE (bean-hygiene-drain 2026-08-03)"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "sp04",
+  "dcterms:title": "B: specht_finrank_eq_numSYT (Specht.lean:313,328) — dim S^mu = #SYT",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T16:30:00Z",
+  "dcterms:modified": "2026-09-26T11:03:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../sp00/",
+    "dcterms:identifier": "sp00",
+    "dcterms:title": "EPIC: Specht/S_n Lean formalization program (workplan, phase-ordered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/sp04--b-specht-finrank-eq-numsyt-specht-lean-313-328-dim.md"
+  },
+  "dcterms:description": "The standard-basis theorem = triangular independence (sp03) + straightening spanning (sp02). Closes once both land.\n\nParent: sp00.\n\n## MEASURED COMPLETE 2026-09-06 (audit under `qou-1knw` follow-up)\n\nRe-measured with `#print axioms` against freshly-rebuilt oleans. This bean was\n`todo`; the declaration it tracks is proved.\n\n`SpechtStandardBasis.specht_finrank_eq_numSYT` —\n`[propext, Classical.choice, Quot.sound]`. Signature:\n`∀ {k} [Field k] [CharZero k] (μ), finrank k (SpechtSubmodule μ) = numSYT μ`.\nThe bean said \"Closes once both land\" (sp02 + sp03); both landed, and it closed.\n`SpechtStandardBasis.lean:50` has said \\*\\*sorry-free\\*\\* in its own status table\nfor some time."
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:weak-kms-passivity-and-neutron-lifetime</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-weak-kms-passivity-and-neutron-lifetime",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weak-kms-passivity-and-neutron-lifetime",
+  "kind": "proof",
+  "title": "Proof of reflection-depleted axial coupling, unitary Cayley Cabibbo weight, KMS ground-state passivity, and conditional neutron lifetime",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-kms-passivity-and-neutron-lifetime"
+  ],
+  "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_proof_steps",
+  "text": "weak-kms-passivity-and-neutron-lifetime-proof.md",
+  "leanSource": "weak-kms-passivity-and-neutron-lifetime-proof.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-weak-kms-passivity-and-neutron-lifetime/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:weak-kms-passivity-and-neutron-lifetime</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-weak-kms-passivity-and-neutron-lifetime</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:weak-kms-passivity-and-neutron-lifetime">en/quantum-observable-universe/#prf:weak-kms-passivity-and-neutron-lifetime</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of reflection-depleted axial coupling, unitary Cayley Cabibbo weight, KMS ground-state passivity, and conditional neutron lifetime.</strong> The four parts hold in order.</p>
+<ol>
+<li>
+<p><strong>Division-free reflection-depleted axial identity.</strong>
+Expanding <code class="language-math math-inline">(q + q^{-1})^2 - 1 = q^2 + 2(q q^{-1}) + q^{-2} - 1</code> and substituting <code class="language-math math-inline">q q^{-1} = 1</code> gives <code class="language-math math-inline">q^2 + 1 + q^{-2} = [3]_q</code>, while <code class="language-math math-inline">4([2]_q^2 - 1) - 3[2]_q^2 = [2]_q^2 - 4 = (q - q^{-1})^2 = h_A^2</code>. Multiplying the exact integer spin--flavour relation <code class="language-math math-inline">3\langle p_\uparrow \mid \sum_i \sigma_z^{(i)}\tau_3^{(i)} \mid p_\uparrow \rangle = 5\langle p_\uparrow \mid p_\uparrow \rangle</code> by <code class="language-math math-inline">[2]_q^2 - 1 = [3]_q</code> and dividing in <code class="language-math math-inline">F</code> by <code class="language-math math-inline">3\langle p_\uparrow \mid p_\uparrow \rangle [2]_q^2 \neq 0</code> yields <code class="language-math math-inline">g_A^{(0)}(q) = \tfrac{5}{3}([3]_q/[2]_q^2) = g_A^{(0)}(q^{-1})</code>.</p>
+</li>
+<li>
+<p><strong>Cleared-denominator Cayley Cabibbo unitarity.</strong>
+Because <code class="language-math math-inline">[2]_q^2 = h_A^2 + 4</code>, the denominator satisfies <code class="language-math math-inline">[2]_q^2 + 4h_A^2 = 5h_A^2 + 4</code>. Adding the numerators <code class="language-math math-inline">[2]_q^2</code> and <code class="language-math math-inline">4h_A^2</code> over the common nonzero denominator <code class="language-math math-inline">[2]_q^2 + 4h_A^2</code> gives <code class="language-math math-inline">V_{ud}(q)^2 + V_{u,s}(q)^2 = 1</code>, and factoring <code class="language-math math-inline">[2]_q^2</code> out of <code class="language-math math-inline">[2]_q^2 + 4h_A^2 = [2]_q^2(1 + 4(h_A/[2]_q)^2)</code> yields <code class="language-math math-inline">V_{ud}(q)^2(1 + 4P_q^{\mathrm{coll}}) = 1</code>. Over a strict ordered field, <code class="language-math math-inline">q > 0</code> implies <code class="language-math math-inline">q^{-1} > 0</code>, <code class="language-math math-inline">[2]_q > 0</code>, and <code class="language-math math-inline">5h_A^2 + 4 \ge 4 > 0</code>, so <code class="language-math math-inline">0 &#x3C; V_{ud}(q)^2 \le 1</code>.</p>
+</li>
+<li>
+<p><strong>Ground-state KMS passivity and exact baryon stability.</strong>
+For <code class="language-math math-inline">p^{(0)} = (1, 0, \dots, 0)</code>, <code class="language-math math-inline">\sum_j W_{ij} p_j^{(0)} = W_{i0}</code> and <code class="language-math math-inline">\sum_i p_i^{(0)} E_i = E_0</code>. Using the column-sum identity <code class="language-math math-inline">\sum_i W_{i0} = 1</code> rewrites the energy difference as <code class="language-math math-inline">\sum_i W_{i0} E_i - (\sum_i W_{i0}) E_0 = \sum_i W_{i0}(E_i - E_0)</code>. Since <code class="language-math math-inline">W_{i0} \ge 0</code> and <code class="language-math math-inline">E_i \ge E_0</code> for every <code class="language-math math-inline">i</code>, each summand is non-negative, establishing passivity. Simultaneously, <code class="language-math math-inline">E_0 \le E_i</code> excludes <code class="language-math math-inline">E_i &#x3C; E_0</code> for all <code class="language-math math-inline">i</code>, so <code class="language-math math-inline">\{i : E_i &#x3C; E_0\} = \varnothing</code> and the empty sum gives <code class="language-math math-inline">\Gamma_p = 0</code>.</p>
+</li>
+<li>
+<p><strong>Conditional Fermi inverse-lifetime bridge.</strong>
+Positivity of <code class="language-math math-inline">p, q, \alpha_v, m_e, m_p, \hbar, f</code>, together with <code class="language-math math-inline">V_{ud}(q)^2 > 0</code> from Item 2 and <code class="language-math math-inline">1 + 3g_A^{(0)}(q)^2 \ge 1 > 0</code>, makes both <code class="language-math math-inline">4p^3 \hbar m_p^4 > 0</code> and <code class="language-math math-inline">\alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f > 0</code>. The rate equation <code class="language-math math-inline">\Gamma_n (4p^3 \hbar m_p^4) = \alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f</code> therefore forces <code class="language-math math-inline">\Gamma_n > 0</code>, and multiplying by <code class="language-math math-inline">\tau_n</code> with <code class="language-math math-inline">\tau_n \Gamma_n = 1</code> forces <code class="language-math math-inline">\tau_n > 0</code> and eliminates <code class="language-math math-inline">\Gamma_n</code>. <code class="language-math math-inline">\square</code></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:weak-kms-passivity-and-neutron-lifetime</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of reflection-depleted axial coupling, unitary Cayley Cabibbo weight, KMS ground-state passivity, and conditional neutron lifetime</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-weak-kms-passivity-and-neutron-lifetime</dd>
+<dt>leanRef</dt><dd>qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_proof_steps</dd>
+<dt>text</dt><dd>weak-kms-passivity-and-neutron-lifetime-proof.md</dd>
+<dt>leanSource</dt><dd>weak-kms-passivity-and-neutron-lifetime-proof.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "km42",
+  "dcterms:title": "Dashboard m_can brane tower: level-0 E0·Δtr + convergent higher orders (fix divergent impl)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-28T21:14:46Z",
+  "dcterms:modified": "2026-11-27T14:18:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/km42--dashboard-m-can-brane-tower-level-0-e0%CE%B4tr-converg.md"
+  },
+  "dcterms:description": "## SCOPE (2026-06-29) — GATED, do not naively \"fix\"\n\nThe \"divergent impl\" is the **owner-gated T2/T3 brane-tower trace-invariance pathology**, not a\nclean dashboard bug. T1 (level-0 `E0·Δtr`, `|tr_M|`) is the convergent canonical part; the\nhigher-order brane-tower terms (T2/T3) **diverge at q₀** because archimedean `Φ_q` is not\nMarkov-invariant (~10⁵× amplification; T−³He ≈ −737 MeV). All brane-tower compute is in\n`computations/_deprecated/`.\n\nMaking the higher orders \"convergent\" = the **open trace-invariant reformulation / `α_M`\nsubstrate derivation** — the binding-closure frontier (`z2bn`/`w5tg`/`thb7`), under the standing\n\"do not wire pathological Φ_q T2/T3\" directive (`adhb` / PR #2846) and the Subgoal-2 decline\n(2026-05-08; narrow s5-so3 reversal only). **Needs explicit owner sign-off.**\n\nOnly non-gated slice = a *display-only* robustness fix (show T1, label higher orders as\n\"divergent/gated\"); optional, not the underlying fix. Full scoping:\n`docs/audits/2026-06-29-km42-mcan-tower-scoping.md`. Keep parked unless owner re-scopes."
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:ideal-tetrahedron-law-of-sines</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ideal-tetrahedron-law-of-sines",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ideal-tetrahedron-law-of-sines",
+  "kind": "proof",
+  "title": "Proof of the law of sines for an ideal tetrahedron",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"
+  ],
+  "text": "ideal-tetrahedron-law-of-sines-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-ideal-tetrahedron-law-of-sines/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:ideal-tetrahedron-law-of-sines</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-ideal-tetrahedron-law-of-sines</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:ideal-tetrahedron-law-of-sines">en/quantum-observable-universe/#prf:ideal-tetrahedron-law-of-sines</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the law of sines for an ideal tetrahedron.</strong> The idea is that the sine of the argument of a non-zero complex number <code class="language-math math-inline">x</code> is its imaginary part divided by its modulus, <code class="language-math math-inline">\sin(\arg x) = \mathrm{Im}\,x / \lVert x\rVert</code>. The two edge parameters <code class="language-math math-inline">1/(1-z)</code> and <code class="language-math math-inline">1 - 1/z</code> have the same imaginary part up to a power of <code class="language-math math-inline">\lVert z\rVert</code>, and their moduli differ by a factor of <code class="language-math math-inline">\lVert z\rVert</code>. When the two sines are divided, everything cancels except <code class="language-math math-inline">\lVert z\rVert</code>. No limit or derivative enters; the argument is a computation with the imaginary parts and moduli of two explicit complex numbers.</p>
+<p>Let <code class="language-math math-inline">\mathrm{Im}\,z > 0</code>. Then <code class="language-math math-inline">z \ne 0</code> and <code class="language-math math-inline">z \ne 1</code>, since both <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> are real, so <code class="language-math math-inline">1 - z \neq 0</code> and both edge parameters are defined and non-zero.</p>
+<p><strong>The sine of <code class="language-math math-inline">\theta_2</code>.</strong> Multiplying numerator and denominator by <code class="language-math math-inline">\overline{1-z} = 1 - \bar z</code>,</p>
+<pre><code class="language-math math-display">\frac{1}{1-z} = \frac{1 - \bar z}{\lVert 1 - z\rVert^2},
+\qquad
+\mathrm{Im}\,\frac{1}{1-z} = \frac{\mathrm{Im}\,z}{\lVert 1 - z\rVert^2},
+\qquad
+\Bigl\lVert \frac{1}{1-z}\Bigr\rVert = \frac{1}{\lVert 1 - z\rVert}.</code></pre>
+<p>Hence</p>
+<pre><code class="language-math math-display">\sin\theta_2 = \frac{\mathrm{Im}\,z / \lVert 1-z\rVert^2}{1/\lVert 1-z\rVert} = \frac{\mathrm{Im}\,z}{\lVert 1 - z\rVert}.</code></pre>
+<p><strong>The sine of <code class="language-math math-inline">\theta_3</code>.</strong> Write <code class="language-math math-inline">1 - 1/z = (z-1)/z = (z - 1)\bar z / \lVert z\rVert^2</code>. The numerator is <code class="language-math math-inline">(z-1)\bar z = \lVert z\rVert^2 - \bar z</code>, whose imaginary part is <code class="language-math math-inline">\mathrm{Im}\,z</code>, and the modulus is <code class="language-math math-inline">\lVert z - 1\rVert/\lVert z\rVert</code>. Hence</p>
+<pre><code class="language-math math-display">\sin\theta_3 = \frac{\mathrm{Im}\,z / \lVert z\rVert^2}{\lVert 1 - z\rVert / \lVert z\rVert} = \frac{\mathrm{Im}\,z}{\lVert z\rVert\,\lVert 1 - z\rVert}.</code></pre>
+<p><strong>The ratio.</strong> Both sines have the same numerator <code class="language-math math-inline">\mathrm{Im}\,z</code>, and their denominators differ by exactly the factor <code class="language-math math-inline">\lVert z\rVert</code>. Both are strictly positive, because <code class="language-math math-inline">\mathrm{Im}\,z > 0</code> and the moduli are positive. This positivity is what makes the division legitimate, and it is where the upper half plane is used. Dividing,</p>
+<pre><code class="language-math math-display">\frac{\sin\theta_2}{\sin\theta_3} = \frac{\mathrm{Im}\,z}{\lVert 1-z\rVert}\cdot\frac{\lVert z\rVert\,\lVert 1-z\rVert}{\mathrm{Im}\,z} = \lVert z\rVert .</code></pre>
+<p><strong>The logarithmic form.</strong> Since <code class="language-math math-inline">\sin\theta_2 = \lVert z\rVert \sin\theta_3</code> with all three factors positive, multiplying by <code class="language-math math-inline">2</code> and taking logarithms gives</p>
+<pre><code class="language-math math-display">\log(2\sin\theta_3) - \log(2\sin\theta_2) = -\log\lVert z\rVert ,</code></pre>
+<p>which is the form in which the identity meets the derivative <code class="language-math math-inline">\Lambda'(\theta) = -\log\lvert 2\sin\theta\rvert</code> of the Lobachevsky function.</p>
+<p>The geometric reading is the Euclidean law of sines. The link of an ideal vertex is a Euclidean triangle with angles <code class="language-math math-inline">\theta_1, \theta_2, \theta_3</code>, and it is similar to the triangle with vertices <code class="language-math math-inline">0</code>, <code class="language-math math-inline">1</code>, <code class="language-math math-inline">z</code>. That triangle has side <code class="language-math math-inline">\lVert z\rVert</code> opposite the angle at <code class="language-math math-inline">1</code> and side <code class="language-math math-inline">1</code> opposite the angle at <code class="language-math math-inline">z</code>; these angles are <code class="language-math math-inline">\theta_2</code> and <code class="language-math math-inline">\theta_3</code>. The computation above confirms this directly from the edge parameters, without appealing to the picture. The angle sum <code class="language-math math-inline">\theta_1 + \theta_2 + \theta_3 = \pi</code> is not needed for the identity itself. ∎</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/ideal-tetrahedron-law-of-sines-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/ideal-tetrahedron-law-of-sines-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:ideal-tetrahedron-law-of-sines</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the law of sines for an ideal tetrahedron</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines</dd>
+<dt>text</dt><dd>ideal-tetrahedron-law-of-sines-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

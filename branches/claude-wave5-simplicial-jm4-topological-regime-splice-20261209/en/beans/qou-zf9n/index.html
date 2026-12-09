@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convention-D migration for the H_3 Gram Lean file and its spectrahedral-phase-collapse consumer (qou-zf9n)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zf9n",
+  "dcterms:title": "Convention-D migration for the H_3 Gram Lean file and its spectrahedral-phase-collapse consumer",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T19:27:04Z",
+  "dcterms:modified": "2026-11-29T10:25:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zf9n--convention-d-migration-for-the-h-3-gram-lean-file.md"
+  },
+  "dcterms:description": "Found while dispositioning `qou-bm4i` block 5/12 (`prop:gram-matrix-h3-symbolic`).\nBranch: claude/rag-document-ingestion-options-orasrw.\n\n## What already landed (do not redo)\n\n`GramMatrixH3Symbolic.lean` now carries BOTH frames, `lean`-direct exit 0, all\neight new declarations sorry-free (`[propext, Classical.choice, Quot.sound]`):\n\n- `markovWeightD`, `markovWeightD_root` — `(q²+1)·z_D − q³ = 0`, the vanishing\n  determinant factor, stated in Lean so a later relabel cannot silence it.\n- `gramEntryD` / `gramMatrixD` — the 36 canonical entries, rational in `q`.\n- `gramEntryD_zero_one` — `G[0,1] = z`, a machine-checkable convention anchor.\n- `gramMatrixD_isSymm`, `gramMatrixD_top_left` — the two C results that transfer.\n- `gramRadicalD`, `gramRadicalD_ne_zero`, `gramMatrixD_mulVec_radical`,\n  `gramMatrixD_det_eq_zero`, `gramMatrixD_not_posDef`.\n\nThe C declarations are untouched and now scoped in their docstrings. The\nregression guard compares D against D and passes at 2.27e-16; the C−D gap is\nretained in the witness as `data`. Derivation + six cross-checks:\n`computations/probes/gram_h3_convention_frame_probe.py`.\n\n## What is LEFT, and why it was not done here\n\n### 1. Make `gramMatrix` mean D (the rename)\n\n`lean.ref` on the block still points at `qou:...GramMatrixH3Symbolic.gramMatrix`,\nwhich is the C matrix. The canonical end state is `gramMatrix` = D with the C\none renamed `gramMatrixC`, but that renames ~15 declarations and breaks the one\ndownstream importer, so it belongs with item 2 rather than half-done here.\n\n### 2. `prop:spectrahedral-phase-collapse` — the claim does not survive D\n\n`QOU/Archimedean/spectrahedral_phase_collapse.lean` is the only Lean importer.\nIt proves `(gramMatrix u).det = 0` at the supergolden threshold `u³ + u − 1 = 0`\nvia `detFactor3`, and the block reads that as a *phase transition*: \"the Gram\nmatrix develops a kernel and drops rank at `u = 1/ψ` ... collapses the formal\nsolution space onto a strictly lower-dimensional face of the Hecke spectrahedron.\"\n\nUnder D the determinant is **identically zero for every `q`**\n(`gramMatrixD_det_eq_zero`). So the theorem stays true and becomes **empty**: a\nvanishing that holds everywhere singles out no threshold, and there is no\ncollapse *at* `1/ψ` because there is nowhere it fails to collapse. The physics\nreading is what breaks, not the Lean.\n\nThis is a scope-(b) structural exclusion and the invariant is the determinant\nfactorisation, but it is a **claim in a second content block** — deciding what\nthat block should say instead is authoring, not migration, so it is not done\nunilaterally. The honest options look like: retire the block; or re-derive\nwhether some *other* D-frame object (the Gram on the radical quotient, which\n`gram-matrix-dual.witness.json` already carries as `gram_quotient_inverse`)\nhas a supergolden rank drop, which would be a real result rather than a\nrelabel.\n\n### 3. Is the supergolden root a C artefact?\n\nWorth settling while in here. `u³ + u − 1` is a factor of the **C**\ndeterminant. Over `ℚ(q,z)` the determinant factors as\n`−(z−q)⁵(qz+1)⁵((q²+1)z − q³)(q³z + qz + 1)/q⁸`, so every C-frame \"special\nvalue of `u`\" is a root of one of those factors *after* substituting\n`z = √q/(q+1)`. Whether `1/ψ` is intrinsic or an artefact of that substitution\nis answerable directly from the generic form.\n\n## Two cautions for whoever takes this\n\n- **The C results are not wrong and must not be deleted.** They are correct\n  theorems about a non-canonical frame; per AGENTS.md a Lean-proved piece is a\n  permanent contribution. Scope them, do not remove them.\n- **Do not \"tidy\" the entries.** Splicing the D entries in, a regex that looked\n  purely cosmetic stripped numerator parentheses — `(q^7 + q^3) / d` became\n  `q^7 + q^3 / d`, a different expression. Six `mulVec` rows went red and Lean\n  caught it. Any transformation of these 36 lines needs a re-verify, not an eye.\n\n\n---\n\n## Addendum 2026-08-23 — a third block on the same thread, and a gate blind spot\n\nFound while fixing `prop:markov-trace-axiomatic-closed-form` (bm4i block 6/12,\nnow corrected: `1.63315 -> 1.88432`, `rho_p 1124.3 -> 974.44`, denominator\n`q^{10}(q+1)^3 -> q^7(q^2+1)^2`).\n\n### `prop:markov-trace-antipode-polynomial-symmetry` is unchecked, not checked\n\nIts witness `computations/probes/poly-q-proof.witness.json` carries a q-sweep\nof `tr_M_numeric` values, every one of them ~1.63 — the **convention-C** value\nfor the same word. The block is `status: \"verified\"`.\n\nThat status cannot be caught by `scripts/check-computation-status.py`, because\nthe witness has **no assertions at all** and therefore no top-level\n`allPassed` to disagree with. This is the gate's blind spot and it is the same\nunearned-`verified` class as `qou-vfy1`: a witness that asserts nothing can\nnever fail, so \"verified\" against it costs nothing to claim.\n\nTwo of its recorded fields want a look, stated as pointers rather than\nverdicts — they are about a *different* object (PR #546's Plancherel form),\nand the claim-shape discipline says not to carry a conclusion across:\n\n- `max_relative_diff_across_q: 7.8879` — a **relative** difference of 7.9,\n  i.e. 789 %, sitting in a witness backing a \"verified\" block with nothing\n  asserting on it.\n- `anti_self_reciprocal_proved: true` — worth checking against the fact that\n  the H_3 longest-element trace is anti-self-reciprocal in **neither**\n  convention (measured in the block-6 work). Different object, so this is not\n  a contradiction; it is a reason to look.\n- `claimed_denominator: \"12 * q^10\"` — where the `q^{10}` in the block-6\n  mislabel plausibly came from. Worth checking whether the two are the same\n  provenance.\n\n### Filing matters as much as finding\n\nThe block-6 convention mislabel had already been diagnosed **completely and\ncorrectly** by `agent:h00` on 2026-08-22 — same numbers, same reasoning, and\nnotes proposing exactly the fix that was applied. It sat unfixed because it was\nfiled under the criterion **`trap-superlative`**, a language-trap check.\nNobody triaging prose traps acts on a convention defect, and nobody grepping\nfor convention problems looks in a prose criterion. A correct finding in the\nwrong drawer is close to no finding.\n\n\n---\n\n## Addendum 2026-08-23 (2) — an untraced Δ_λ drift, and a mirror pair that does not cancel\n\nFrom bm4i block 11/12, `prop:mirror-baseline-cancellation`. Two loose ends\ndeliberately not chased there, both worth someone's attention.\n\n### 1. The upstream Δ_λ residual moved, and nothing recorded it\n\n`delta_lambda_z_coefficient_and_slope.py` carried a docstring table that is\nstale in **every row** against its own current output:\n\n    atom   stale dev    current dev\n    D        −0.01         +0.63\n    T        −0.07         −1.02\n    ³He      −1.40         −1.98\n    ⁴He      +0.27         −1.70\n    ⁶Li     −18.88        −22.69\n    ⁷Li     −26.21        −30.79\n    ⁷Be     −27.98        −32.56\n\nThe witness payload itself has NOT drifted — a re-run reproduces the committed\n2026-08-21 numbers byte for byte. So the change happened upstream, in whatever\nproduces `delta-lambda-canonical-residual.witness.json`, at some point between\nthe docstring being written and that witness being regenerated. **Nobody\nrecorded what changed or why.** The docstring is now corrected to print both\ncolumns, but the cause is untraced.\n\nThis matters beyond bookkeeping: the stale table is where the \"law holds for\nA≤4 (|dev| < 0.5)\" claim came from, and with the current numbers no light\nnucleus is within 0.5. A conclusion outlived the numbers it was drawn from.\n\n### 2. The A=3 mirror pair does not cancel; A=7 does, exactly\n\nUnder that same drift the two mirror pairs behaved differently:\n\n| pair | shift, proton-rich | shift, mirror | penalty before → after |\n|---|---|---|---|\n| ⁷Be / ⁷Li | −4.58 | −4.58 | −1.77 → **−1.77** (invariant) |\n| ³He / T   | −0.58 | −0.95 | −1.33 → **−0.95** (moved) |\n\nA=7 is exactly the baseline cancellation this block's proposition predicts:\n`f(Z,N) − f(N,Z)` kills the A-only term `β(A)`, so a perturbation to the\nbaseline cannot move the mirror difference. Seeing that hold to the digit under\nan unrelated drift is a nice independent check of the proposition.\n\nA=3 not behaving that way is the interesting part. Either the drift was not\nbaseline-only at A=3 (i.e. it touched the Z-odd channel there), or T and ³He\nwere not regenerated together. **Not investigated** — stated as an observation,\nnot a result, and specifically not as evidence for or against the proposition.\n\nConsequence already recorded in the producer: the proton-excess penalty spread\nwas quoted as −1.33 vs −1.77 (~33%); it is now −0.95 vs −1.77 (~86%), and the\nmagnitude is not stable under input drift. That strengthens the existing\n\"magnitude is NOT a single derivable number\" verdict rather than weakening it.\n\n\n## CORRECTED: two different Gram matrices, and I conflated them (2026-08-23)\n\nAn earlier note here claimed main's `35b4923012` (qou-cds2) \"generalises\" the\nn=3 result proved on this branch, reading its corank 1 / 2 at n=3 / n=4 as\nrank = #{partitions with at most two rows}. **The arithmetic in that commit is\nright; my reading of it as the same object was not.** A sibling on #5592\nflagged it and the check confirms them.\n\nThere are two Gram matrices here and they agree only at n=3:\n\n| object | dim | corank at n=3,4,5 |\n|---|---|---|\n| **full NF-basis** Gram (`gramMatrixD`, this branch's Lean) | n! | 1, 10, 78 |\n| **partition-indexed** Gram (`pyhecke_n_generic.gram_inverse_n`) | #partitions | 1, 2, 4 |\n\nThe tell I missed was in main's own output: it reports `n=3 dim 3`, and my Lean\nis `Fin 6`. Different dimension, therefore different matrix — matched on the\ntopic (\"Gram corank at n=3 is 1\") without checking the object. That is the\n`da-arity-conflation` shape AGENTS.md warns about, arriving as a dimension\nrather than a binder.\n\n**The unifying fact, which both measurements do support.** The degenerate\ndirections are exactly the Wedderburn blocks with >= 3 rows — the blocks where\n`y_lambda = 0` under D (qou-8iru). The partition-indexed Gram sees each such\nblock once; the full NF Gram sees it with multiplicity (dim V_lambda)^2:\n\n    n=3:  1 = 1^2                    n=4:  10 = 3^2 + 1^2\n    n=5: 78 = 6^2 + 5^2 + 4^2 + 1^2\n\nand Sum_{lambda >= 3 rows} (dim V_lambda)^2 = n! - Catalan(n), verified for\nn = 3,4,5. So the radical of the full Gram is ker(H_n -> TL_n), matching #5592.\n\nAt n=3 the branch's Lean radical (-q^3, q^2, q^2, -q, -q, 1) is the three-strand\nq-antisymmetriser, i.e. the single partition (1^3) — the one partition of 3 with\n>= 3 rows, dim 1, so corank 1^2 = 1 in both objects at once. That coincidence is\nwhat made the conflation look like confirmation.\n\nThree producers do still describe one phenomenon, correctly scoped: Lean exact\nover R (det = 0 with an explicit radical, full NF basis, n=3), sympy (exactly\none degenerate direction, indefinite signature, same basis), and numpy general-n\n(corank = block count, partition-indexed). The third is a different matrix, not\na generalisation of the first two.\n\n\n## Progress 2026-08-24 — item 1 of 4 done (PR #5618)\n\n**DONE: `prop:spectrahedral-phase-collapse` scoped to convention C.** The\nthreshold reading does not survive D; the theorem does, and stays. Probe\n`computations/probes/spectrahedral_phase_collapse_frame_probe.py` (7/7, exact\nover Q(u)/Q(q), parses the Gram out of the committed .lean so it cannot drift).\n\nTwo findings beyond the scoping:\n\n- **The block was understating itself.** On u > 0, det G_C has TWO positive real\n  zeros: u = 1/psi (multiplicity 5) and u = 1, i.e. q = 1, the classical limit\n  (multiplicity 1). Only the first was in the corpus. The remaining real root\n  u = -psi from (u^3+u^2+1)^5 is negative, and both sextic factors are\n  real-rootless, so those two are all there are.\n- **No collision with `gramMatrix_det_ne_zero`**, which assumes 1 < u: both\n  zeros are at or below 1, and the substrate u_0 = 1.0536 is above both.\n\nREMAINING on this bean:\n  2. Convention-D migration of the H_3 Gram Lean file itself (the C\n     declarations are scoped but still the default the file leads with).\n  3. Untraced Delta_lambda residual drift.\n  4. The A=3 mirror pair fails to cancel while A=7 cancels exactly.\n\nMy judgement on order: item 2 is now the natural next — #5592 has the general-n\nTL picture and #5502 landed the n=3 anchor, so the migration has both ends\npinned. Items 3 and 4 are independent of the convention work.\n\n\n## Item 2 — the migration target already exists, and the corpus mislabels it\n\n**FOUND: `QOU.Machinery.H3.gramMatrix (z h : R)`** — the convention-AGNOSTIC\nH_3 Gram over a generic CommRing, with `gramMatrix_eq` tying it to the actual\n`tr_M` pairing and a sorry-free closed-form determinant\n\n    det G = -(z^2 - hz - 1)^5 * ((h^2+4)z^2 - (h^3+4h)z - 1)\n\n`gramMatrix_det_ne_zero` already excludes `z = q^3/(q^2+1)` by name. So #5502's\n`det G(q,z)` over Q(q,z) was a RE-DERIVATION. My corpus-grep missed it because\nthree different declarations are called `gramMatrix` and I only looked at one.\nRecorded rather than glossed.\n\n**This re-frames the migration.** The right end state is not \"rename C to *C and\npromote D\": it is to make `GramMatrixH3Symbolic`'s two hand-written 6x6 tables\nSPECIALISATIONS of the general `(z,h)` form, so there is one determinant and one\nplace where a convention is chosen. That is a bridge lemma\n(`gramMatrixD q = QOU.Machinery.H3.gramMatrix (q^3/(q^2+1)) (q - q^-1)`), not a\nmass rename — cheaper AND safer than what this bean originally proposed.\n\n**DONE: corrected a wrong identification in that file's docstring** (PR #5618).\nIt attributed the two quadratic zeros to the `(2,1)` block. Measured exactly\nover Q(q):\n\n    z = q^3/(q^2+1)     corank 1   sign (1^3)    radical = q-antisymmetriser\n    z = -1/(q(q^2+1))   corank 1   trivial (3)   radical = q-symmetriser\n    z = q, z = -1/q     corank 5   (quintic factor)\n\n`(2,1)` has dim 2, so it would cost corank 4, not 1. The theorem is TRUE and\nuntouched — the proof never used the attribution. But the misreading severs the\nlink to `y_lambda = 0` for >= 3-row partitions (qou-8iru): `(1^3)` has >= 3 rows\nand `(2,1)` does not, so it makes one phenomenon look like two.\n\nThe z_D radical from the general form is byte-identical to `gramRadicalD` from\nthe 6x6 table — two routes, same vector.\n\nREMAINING: the bridge lemma above (item 2 proper); item 3 Delta_lambda drift;\nitem 4 the A=3 mirror pair.\n\n\n## Item 2 DONE (PR #5618) — bridged, not renamed\n\nThree sorry-free theorems now tie both hand-written 6x6 tables to\n`QOU.Machinery.H3.gramMatrix (z h)`:\n\n    gramMatrixD_eq_general : gramMatrixD q = H3.gramMatrix (q^3/(q^2+1)) (q - q^-1)\n    gramMatrix_eq_general  : gramMatrix  u = H3.gramMatrix (u/(u^2+1)) (u^2 - (u^2)^-1)\n    gramMatrixD_det_eq_zero_via_general\n\n**The bean asked for the wrong thing and this is the correction.** It proposed\nrenaming the C declarations and promoting D. Three 6x6 objects existed and\nnothing checked they agreed; a rename would have left that gap open. Bridging\ncloses it -- a future edit to either table that breaks agreement now fails to\ncompile.\n\nlean-direct exit 0 on the whole file (3m16s, FASTER than the 4m43s baseline);\n#print axioms clean on all three; 0 sorry terms. Both bridges verified exactly\nin sympy (36/36, both frames) before any Lean was written.\n\n**Reusable tactic finding.** `simp only` with a hand-picked Matrix.cons set\nleaves the RHS an unreduced vecCons tower for any index above 1, and TIMES OUT\nat 6.4M heartbeats rather than failing cleanly -- so the symptom looks like \"too\nhard\" when it is actually \"wrong lemma set\". Plain `simp` with the three defs\ncloses all 36 goals and is an order of magnitude faster.\n\nTwo process notes:\n  - I dropped `Matrix.head_cons` on an \"unused simp argument\" linter hint. The\n    hint was right for the entry it fired on and wrong for the other 35. A\n    per-goal linter verdict is not a per-theorem one.\n  - Iterating on the 750-line file cost 9 min/round; extracting the two tables\n    into a scratch file cut it to 17-36 s. Do that FIRST, not fourth.\n\nREMAINING on this bean: item 3 (Delta_lambda residual drift), item 4 (the A=3\nmirror pair that fails to cancel while A=7 cancels exactly). Neither touches the\nconvention work, so this bean's convention thread is now closed.\n\n\n## Where the missing 83.5% can live — a structural bound (not an ansatz)\n\nWith `rho_w_crystal_vertex_trace` fixed (the 8.9e-7 residual was a hardcoded\nmuon q; now 1.4e-49 — bean qou-2joi), the shortfall is a clean measurement and\ncan be characterised.\n\n**The closure sum is supported on the Temperley-Lieb quotient.** `y_lambda`\nvanishes on every partition with >= 3 rows, so those blocks enter\n`sum_lambda y_lambda * Delta_lambda * sgn * f^lambda` multiplied by EXACTLY\nzero. At n=6, 7 of 11 partitions contribute nothing; only (6), (5,1), (4,2),\n(3,3) survive.\n\nThat is a scope-(b) structural exclusion with an exact named invariant: **no\nper-block weight on a >= 3-row partition can change this sum.** It bounds where\na seventh ansatz could act without proposing one — and it explains the shape of\nthe six refutations rather than adding to them.\n\nScope stated precisely: this excludes contributions THROUGH THIS FORMULA. A\nseparate additive super-pairwise term is untouched, so this is evidence FOR the\nAGENTS.md expectation, not against it.\n\n**And the surviving sum is cancellation-dominated.** The four terms:\n\n    (6)     +0.179891    25.1% of total\n    (5,1)   -1.269689   177.0%      <- larger than the total by itself\n    (4,2)   +0.693688    96.7%\n    (3,3)   -0.321336    44.8%\n    ----------------------------\n    total   -0.717445\n\nsum|term| = 2.4646 against |total| = 0.7174 — a **3.435x cancellation**. So\n16.48% capture is NOT \"we collected a sixth of the terms\"; it is large\nalternating terms nearly cancelling and leaving a residue ~6x too small. Any\nreweighting of the four survivors fights that cancellation.\n\n**Same phenomenon as the Gram radical, seen from the weights.**\n`gramMatrixD_det_eq_zero` (PR #5618, sorry-free) has the q-antisymmetriser —\nthe (1^3) block, the unique >= 3-row partition of 3 — spanning its radical. The\ngeneral-n form `sum_(>=3 rows) dim^2 = n! - Catalan(n)` is verified exactly for\nn = 3,4,5,6 and matches PR #5592's TL_n rank. Four faces of one fact:\nGram radical / y_lambda = 0 / TL quotient / closure support.\n\nProbe: `computations/probes/delta_lambda_closure_tl_support_probe.py`, 5/5.\n\n\n## CORRECTION + root cause: all of it is N = 2\n\nI framed the TL support as a discovered structural constraint on Delta_lambda.\nIt is exact, but I had the CAUSE wrong, and the cause weakens the claim.\n\n`y_lambda_su_n(n, q, N)` vanishes exactly when `len(lambda) > N` — the ordinary\nvanishing of the Schur function `s_lambda(x_1..x_N)` in N variables. Measured at\nN = 2,3,4,6 on partitions of 6: surviving partitions go 4 -> 7 -> 9 -> 11, and\nthe longest surviving column is always exactly N. The producer calls it with\n**N = 2**.\n\nSo \"supported on the Temperley-Lieb quotient\" is not a fact about Delta_lambda.\n**TL_n IS the SU(2) quotient**, and the support restriction is what choosing\nN = 2 means. The exclusion holds, but it is contingent on that modelling choice,\nnot intrinsic — a materially weaker statement than the one I made.\n\n**And the Gram singularity is the same fact.** Verified symbolically:\n\n    z_D = q^3/(q^2+1) = q^N/[N]_q  at N = 2      ([2]_q = (q^2+1)/q)\n\nConvention D's Markov weight IS the SU(2) parameter. So these six, which I had\nbeen treating as related-but-distinct, are one statement:\n\n  1. z_D is a root of the H_3 Gram determinant                  (PR #5618)\n  2. the radical there is the q-antisymmetriser = the (1^3) block\n  3. y_lambda = 0 for len(lambda) > 2                           (qou-8iru)\n  4. corank = sum_(>=3 rows) dim^2 = n! - Catalan(n)\n  5. TL_n is the quotient                                       (PR #5592)\n  6. the Delta_lambda closure is supported on <= 2 rows\n\nAll six = **N = 2**.\n\n**This does NOT license tuning N.** Choosing N to close the 83.5% gap would be a\nseventh fitted ansatz and is exactly what the standing rule forbids. What it\nsettles is that the SUPPORT question is answered and is not where the closure\nlives — which is a negative result, and the useful kind.\n\nAlso measured: the cancellation is NOT a forced identity. The ratio moves\n1.7x -> 26x over q in [1.02, 2], so no q-independent relation forces the\nnear-cancellation at q_0; the 3.435x is a property of the anchor, not the\nalgebra. Scope (a).\n\nProbe updated: `delta_lambda_closure_tl_support_probe.py`, 7/7.\n\n\n## Item 4 RESOLVED — the mirror penalty is two different quantities\n\nBoth hypotheses in the earlier note are now settled.\n\n**\"T and 3He were not regenerated together\" — REFUTED.**\n`delta-lambda-canonical-residual.witness.json` is a single run: one computedAt,\none commitSha, one scriptHash. Every row was regenerated together.\n\n**\"The drift was not baseline-only at A=3\" — RIGHT, with an exact mechanism.**\nSince `Delta_lambda = B_AME / B_pred`,\n\n    penalty = log_q[B_AME(pr)/B_AME(mir)] - log_q[B_pred(pr)/B_pred(mir)]\n                     `-- experiment --'            `-- the model --'\n\nThe `10A-5` baseline cancels IDENTICALLY, so that half of\n`prop:mirror-baseline-cancellation` holds for both pairs by algebra, not luck.\nThe decomposition reproduces both recorded penalties.\n\n    pair         experiment    model      penalty   dominated by\n    3He / T       -0.904361  +0.047047   -0.951407  EXPERIMENT (95%)\n    7Be / 7Li     -0.410183  +1.358988   -1.769170  THE MODEL  (77%)\n\n**So the \"proton-excess penalty\" is not one quantity across A.** At A=3 it\nessentially measures the experimental mirror asymmetry — the A=3 mirror energy\ncomes out -0.76375 MeV, the textbook Coulomb-dominated value — with the model\ncontributing 5%. At A=7 it is dominated by the model's own 15.2% asymmetry in\nB_pred.\n\nThat explains the drift asymmetry with no appeal to regeneration order: B_AME\nis fixed, so a B_pred change moves only the model half. Multiplicatively\nuniform across a pair -> cancels (A=7, invariant); non-uniform -> does not\n(A=3, moved).\n\n**The model's mirror asymmetry is sign-backwards at BOTH pairs** — B_pred has\nthe proton-rich member MORE bound, experiment has it LESS. That is expected,\nnot a defect: `B_pred = E_0*(tr_M(W_free) - tr_M(W_atom))` carries no EM term\nat all, so its asymmetry is purely topological. What is new is the SIZE —\nnegligible at A=3, dominant and wrong-signed at A=7.\n\nScope (a). Does not bear on the A=3 mirror-split mechanism of\n`docs/audits/2026-07-13-mirror-split-one-third-mechanism-probe.md`, which\ntargets the EM-active channel and records the derived Coulomb/strong ratio\n`tanh(ln q_0) ~ 0.10396`. That audit asks what should supply the missing piece;\nthis measures what the penalty is made of.\n\nSTRENGTHENS the existing \"magnitude is NOT a single derivable number\" verdict\nand sharpens it: the two penalties are not the same physical quantity, so no\nsingle derivation should be expected to produce both.\n\nProbe: `computations/probes/mirror_penalty_decomposition_probe.py`, 5/5.\n\nNoted in passing, not chased: `delta_lambda_canonical_residual.py` does\n`float(r[\"B_MeV\"])` and imports `math` — a float64 path in a producer, which\nthe precision discipline forbids. It bounds the precision of everything above.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 — pointer\n\nTracked under carrier M6 (qou-2cof) of epic `qou-d8c7` \"Mass endomorphism\" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.\n\n\n## 2026-10-10 re-audit verdict: **LIVE** (bean `qou-am5t`)\n\nA content block of kind `theorem` whose statement opens 'Theorem (convention\nC).' with its own section saying the reading does not survive D. Honestly\nscoped, and the live question -- may a `theorem` block stand on an excised\nconvention? -- is an owner call. One of the 23 paper-side residuals today's\nscan flagged.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n\n---\n\n## 2026-10-10 — ITEM 3 SETTLED: the supergolden root IS a convention-C artefact, by exact division\n\nRe-audit of the C→D migration tracker (session epic `qou-am5t`). This bean's\nitem 3 said the question was *\"answerable directly from the generic form\"*. It\nis, and the answer is unambiguous. Probe:\n[`computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py`](../../computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py)\n— **6/6 checks, exit 0**, witness\n`computations/probes/gram-h3-supergolden-is-convention-c-artefact.witness.json`.\n\n### The answer\n\nTaking the generic factorisation this bean records,\n`det = −(z−q)⁵(qz+1)⁵((q²+1)z − q³)(q³z + qz + 1)/q⁸`, and substituting each\nconvention's `z`:\n\n| factor | under C (`q = u²`, `z_C = u/(u²+1)`) | under D (`z_D = q³/(q²+1)`) |\n|---|---|---|\n| `(z − q)` | **`−u(u³ + u − 1)/(u²+1)`** | `−q/(q²+1)` — **no positive root** |\n| `(qz + 1)` | `(u³ + u² + 1)/(u²+1)` — no positive root | `(q²−q+1)(q²+q+1)/(q²+1)` — none |\n| `((q²+1)z − q³)` | `−u(u−1)(u⁶+u⁵+2u⁴+u³+u²+u+1)/(u²+1)` | **`0` identically** |\n| `(q³z + qz + 1)` | `(u+1)(u⁶−u⁵+u⁴−u³+2u²−u+1)/(u²+1)` | `q⁴+1` — none |\n\n**The supergolden cubic is the numerator of `(z − q)` under convention C,\nexactly.** Dividing `numer(z_C − q) = −u(u³+u−1)` by `u³+u−1` gives quotient\n`−u` and remainder **0** in `ℚ[u]`. That is the whole verdict, and it is an\nexact polynomial identity — not a numerical zero.\n\n**Under D the same factor is nowhere zero.** `z_D − q = −q/(q²+1)`, whose\nnumerator `−q` has no positive root; at `q = (1/ψ)²` it is `−0.3826…`.\n\n**The two frames' det-vanishings have DISJOINT mechanisms**, which is the part\nthat settles the physics reading:\n\n- **C** vanishes through `(z−q)⁵` at `u = 1/ψ ≈ 0.6823278038280193…`.\n- **D** vanishes through `((q²+1)z − q³) ≡ 0` — the Markov-parameter relation\n  itself, i.e. `markovWeightD_root`, the declaration this bean records as\n  added \"so a later relabel cannot silence it\". Under C *that same factor*\n  vanishes on `u > 0` only at `u = 1`, i.e. `q = 1`, the classical point —\n  **not** the supergolden value.\n\nSo neither threshold is the other's image. `1/ψ` is the root that writing `z`\nin convention C creates in the factor `(z − q)`; it has no D-frame counterpart.\n\n### Why the verdict does NOT rest on the obvious numerical check\n\nEvaluating `z_C − q` at a float64 root of `u³+u−1` returns `5.55e-17`. That is\nthe floor of float64, and reporting it as agreement would be precisely the\npractice AGENTS.md forbids — *\"never report a float64 agreement as exact,\nidentical, or to N digits\"*. The probe records it only to say why it is not\nthe evidence. The evidence is check 1's exact division.\n\n### Scope: (a), NOT (b) — and this is the part that matters for item 2\n\nThis is **not** a structural exclusion of a supergolden feature anywhere in\nthe framework. It is the narrower claim that *this* threshold, in *this*\ndeterminant, is an artefact of *this* substitution.\n\n**But it does change the standing of item 2's second option.** This bean\noffers, as an honest disposition of `prop:spectrahedral-phase-collapse`,\nre-deriving \"whether some other D-frame object (the Gram on the radical\nquotient, which `gram-matrix-dual.witness.json` already carries as\n`gram_quotient_inverse`) has a supergolden rank drop, which would be a real\nresult rather than a relabel.\" That search is still permitted — nothing here\nforbids it — but an agent taking it should know it is **looking for a new\nresult, not recovering an old one**: the supergolden value is not a\nframe-independent feature of the Gram determinant, so there is no prior reason\nto expect it to reappear. Expecting it would be selection against a target the\nmeasurement has just removed.\n\n### What this does NOT settle, and is not mine to settle\n\n- **Item 1 (the `gramMatrix` → `gramMatrixC` / `gramMatrixD` rename)** —\n  untouched. ~15 declarations and one downstream importer; it belongs with\n  item 2 as this bean says.\n- **Item 2 (what the content block should say instead)** — untouched. That is\n  authoring in a second content block and is an owner call. The measurement\n  above is an input to it, not a decision.\n- The **convention-C theorems are correct theorems about a non-canonical\n  frame** and are not touched. Per AGENTS.md a Lean-proved piece is a\n  permanent contribution; this probe scopes a *reading*, not a proof.\n- The probe **consumes** the generic factorisation from this bean and\n  `gram_h3_convention_frame_probe.py`; it does not re-derive the determinant.\n\n### Status\n\nStaying `todo`: items 1 and 2 are open and both need the owner. Item 3 is\nclosed with a probe and a witness.\n\nReproduce:\n\n```sh\npython3 computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py\n```\n\n## Round 76 Progress (2026-11-17T12:02:46Z)\n- Advanced in PR `litlfred/qou#8337` (branch `feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1`, head `df1ab810bdd422f72dc74878dc341f5f55564271`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-zf9n/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-zf9n</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Convention-D migration for the H_3 Gram Lean file and its spectrahedral-phase-collapse consumer</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-23T19:27:04Z">2026-08-23 19:27 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:25:58Z">2026-11-29 10:25 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zf9n--convention-d-migration-for-the-h-3-gram-lean-file.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-zf9n--convention-d-migration-for-the-h-3-gram-lean-file.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-zf9n</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-23T19:27:04Z">2026-08-23 19:27 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:58Z">2026-11-29 10:25 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Found while dispositioning <a href="../qou-bm4i/"><code>qou-bm4i</code></a> block 5/12 (<code>prop:gram-matrix-h3-symbolic</code>).
+Branch: claude/rag-document-ingestion-options-orasrw.</p>
+<h2>What already landed (do not redo)</h2>
+<p><code>GramMatrixH3Symbolic.lean</code> now carries BOTH frames, <code>lean</code>-direct exit 0, all
+eight new declarations sorry-free (<code>[propext, Classical.choice, Quot.sound]</code>):</p>
+<ul>
+<li><code>markovWeightD</code>, <code>markovWeightD_root</code> — <code>(q²+1)·z_D − q³ = 0</code>, the vanishing
+determinant factor, stated in Lean so a later relabel cannot silence it.</li>
+<li><code>gramEntryD</code> / <code>gramMatrixD</code> — the 36 canonical entries, rational in <code>q</code>.</li>
+<li><code>gramEntryD_zero_one</code> — <code>G[0,1] = z</code>, a machine-checkable convention anchor.</li>
+<li><code>gramMatrixD_isSymm</code>, <code>gramMatrixD_top_left</code> — the two C results that transfer.</li>
+<li><code>gramRadicalD</code>, <code>gramRadicalD_ne_zero</code>, <code>gramMatrixD_mulVec_radical</code>,
+<code>gramMatrixD_det_eq_zero</code>, <code>gramMatrixD_not_posDef</code>.</li>
+</ul>
+<p>The C declarations are untouched and now scoped in their docstrings. The
+regression guard compares D against D and passes at 2.27e-16; the C−D gap is
+retained in the witness as <code>data</code>. Derivation + six cross-checks:
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gram_h3_convention_frame_probe.py"><code>computations/probes/gram_h3_convention_frame_probe.py</code></a>.</p>
+<h2>What is LEFT, and why it was not done here</h2>
+<h3>1. Make <code>gramMatrix</code> mean D (the rename)</h3>
+<p><code>lean.ref</code> on the block still points at <code>qou:...GramMatrixH3Symbolic.gramMatrix</code>,
+which is the C matrix. The canonical end state is <code>gramMatrix</code> = D with the C
+one renamed <code>gramMatrixC</code>, but that renames ~15 declarations and breaks the one
+downstream importer, so it belongs with item 2 rather than half-done here.</p>
+<h3>2. <code>prop:spectrahedral-phase-collapse</code> — the claim does not survive D</h3>
+<p><code>QOU/Archimedean/spectrahedral_phase_collapse.lean</code> is the only Lean importer.
+It proves <code>(gramMatrix u).det = 0</code> at the supergolden threshold <code>u³ + u − 1 = 0</code>
+via <code>detFactor3</code>, and the block reads that as a <em>phase transition</em>: "the Gram
+matrix develops a kernel and drops rank at <code>u = 1/ψ</code> ... collapses the formal
+solution space onto a strictly lower-dimensional face of the Hecke spectrahedron."</p>
+<p>Under D the determinant is <strong>identically zero for every <code>q</code></strong>
+(<code>gramMatrixD_det_eq_zero</code>). So the theorem stays true and becomes <strong>empty</strong>: a
+vanishing that holds everywhere singles out no threshold, and there is no
+collapse <em>at</em> <code>1/ψ</code> because there is nowhere it fails to collapse. The physics
+reading is what breaks, not the Lean.</p>
+<p>This is a scope-(b) structural exclusion and the invariant is the determinant
+factorisation, but it is a <strong>claim in a second content block</strong> — deciding what
+that block should say instead is authoring, not migration, so it is not done
+unilaterally. The honest options look like: retire the block; or re-derive
+whether some <em>other</em> D-frame object (the Gram on the radical quotient, which
+<code>gram-matrix-dual.witness.json</code> already carries as <code>gram_quotient_inverse</code>)
+has a supergolden rank drop, which would be a real result rather than a
+relabel.</p>
+<h3>3. Is the supergolden root a C artefact?</h3>
+<p>Worth settling while in here. <code>u³ + u − 1</code> is a factor of the <strong>C</strong>
+determinant. Over <code>ℚ(q,z)</code> the determinant factors as
+<code>−(z−q)⁵(qz+1)⁵((q²+1)z − q³)(q³z + qz + 1)/q⁸</code>, so every C-frame "special
+value of <code>u</code>" is a root of one of those factors <em>after</em> substituting
+<code>z = √q/(q+1)</code>. Whether <code>1/ψ</code> is intrinsic or an artefact of that substitution
+is answerable directly from the generic form.</p>
+<h2>Two cautions for whoever takes this</h2>
+<ul>
+<li><strong>The C results are not wrong and must not be deleted.</strong> They are correct
+theorems about a non-canonical frame; per AGENTS.md a Lean-proved piece is a
+permanent contribution. Scope them, do not remove them.</li>
+<li><strong>Do not "tidy" the entries.</strong> Splicing the D entries in, a regex that looked
+purely cosmetic stripped numerator parentheses — <code>(q^7 + q^3) / d</code> became
+<code>q^7 + q^3 / d</code>, a different expression. Six <code>mulVec</code> rows went red and Lean
+caught it. Any transformation of these 36 lines needs a re-verify, not an eye.</li>
+</ul>
+<hr>
+<h2>Addendum 2026-08-23 — a third block on the same thread, and a gate blind spot</h2>
+<p>Found while fixing <code>prop:markov-trace-axiomatic-closed-form</code> (bm4i block 6/12,
+now corrected: <code>1.63315 -> 1.88432</code>, <code>rho_p 1124.3 -> 974.44</code>, denominator
+<code>q^{10}(q+1)^3 -> q^7(q^2+1)^2</code>).</p>
+<h3><code>prop:markov-trace-antipode-polynomial-symmetry</code> is unchecked, not checked</h3>
+<p>Its witness <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/poly-q-proof.witness.json"><code>computations/probes/poly-q-proof.witness.json</code></a> carries a q-sweep
+of <code>tr_M_numeric</code> values, every one of them ~1.63 — the <strong>convention-C</strong> value
+for the same word. The block is <code>status: "verified"</code>.</p>
+<p>That status cannot be caught by <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/check-computation-status.py"><code>scripts/check-computation-status.py</code></a>, because
+the witness has <strong>no assertions at all</strong> and therefore no top-level
+<code>allPassed</code> to disagree with. This is the gate's blind spot and it is the same
+unearned-<code>verified</code> class as <a href="../qou-vfy1/"><code>qou-vfy1</code></a>: a witness that asserts nothing can
+never fail, so "verified" against it costs nothing to claim.</p>
+<p>Two of its recorded fields want a look, stated as pointers rather than
+verdicts — they are about a <em>different</em> object (<a href="https://github.com/litlfred/qou/pull/546">PR #546</a>'s Plancherel form),
+and the claim-shape discipline says not to carry a conclusion across:</p>
+<ul>
+<li><code>max_relative_diff_across_q: 7.8879</code> — a <strong>relative</strong> difference of 7.9,
+i.e. 789 %, sitting in a witness backing a "verified" block with nothing
+asserting on it.</li>
+<li><code>anti_self_reciprocal_proved: true</code> — worth checking against the fact that
+the H_3 longest-element trace is anti-self-reciprocal in <strong>neither</strong>
+convention (measured in the block-6 work). Different object, so this is not
+a contradiction; it is a reason to look.</li>
+<li><code>claimed_denominator: "12 * q^10"</code> — where the <code>q^{10}</code> in the block-6
+mislabel plausibly came from. Worth checking whether the two are the same
+provenance.</li>
+</ul>
+<h3>Filing matters as much as finding</h3>
+<p>The block-6 convention mislabel had already been diagnosed <strong>completely and
+correctly</strong> by <code>agent:h00</code> on 2026-08-22 — same numbers, same reasoning, and
+notes proposing exactly the fix that was applied. It sat unfixed because it was
+filed under the criterion <strong><code>trap-superlative</code></strong>, a language-trap check.
+Nobody triaging prose traps acts on a convention defect, and nobody grepping
+for convention problems looks in a prose criterion. A correct finding in the
+wrong drawer is close to no finding.</p>
+<hr>
+<h2>Addendum 2026-08-23 (2) — an untraced Δ_λ drift, and a mirror pair that does not cancel</h2>
+<p>From bm4i block 11/12, <code>prop:mirror-baseline-cancellation</code>. Two loose ends
+deliberately not chased there, both worth someone's attention.</p>
+<h3>1. The upstream Δ_λ residual moved, and nothing recorded it</h3>
+<p><code>delta_lambda_z_coefficient_and_slope.py</code> carried a docstring table that is
+stale in <strong>every row</strong> against its own current output:</p>
+<pre><code>atom   stale dev    current dev
+D        −0.01         +0.63
+T        −0.07         −1.02
+³He      −1.40         −1.98
+⁴He      +0.27         −1.70
+⁶Li     −18.88        −22.69
+⁷Li     −26.21        −30.79
+⁷Be     −27.98        −32.56
+</code></pre>
+<p>The witness payload itself has NOT drifted — a re-run reproduces the committed
+2026-08-21 numbers byte for byte. So the change happened upstream, in whatever
+produces <code>delta-lambda-canonical-residual.witness.json</code>, at some point between
+the docstring being written and that witness being regenerated. <strong>Nobody
+recorded what changed or why.</strong> The docstring is now corrected to print both
+columns, but the cause is untraced.</p>
+<p>This matters beyond bookkeeping: the stale table is where the "law holds for
+A≤4 (|dev| &#x3C; 0.5)" claim came from, and with the current numbers no light
+nucleus is within 0.5. A conclusion outlived the numbers it was drawn from.</p>
+<h3>2. The A=3 mirror pair does not cancel; A=7 does, exactly</h3>
+<p>Under that same drift the two mirror pairs behaved differently:</p>
+<table>
+<thead>
+<tr>
+<th>pair</th>
+<th>shift, proton-rich</th>
+<th>shift, mirror</th>
+<th>penalty before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⁷Be / ⁷Li</td>
+<td>−4.58</td>
+<td>−4.58</td>
+<td>−1.77 → <strong>−1.77</strong> (invariant)</td>
+</tr>
+<tr>
+<td>³He / T</td>
+<td>−0.58</td>
+<td>−0.95</td>
+<td>−1.33 → <strong>−0.95</strong> (moved)</td>
+</tr>
+</tbody>
+</table>
+<p>A=7 is exactly the baseline cancellation this block's proposition predicts:
+<code>f(Z,N) − f(N,Z)</code> kills the A-only term <code>β(A)</code>, so a perturbation to the
+baseline cannot move the mirror difference. Seeing that hold to the digit under
+an unrelated drift is a nice independent check of the proposition.</p>
+<p>A=3 not behaving that way is the interesting part. Either the drift was not
+baseline-only at A=3 (i.e. it touched the Z-odd channel there), or T and ³He
+were not regenerated together. <strong>Not investigated</strong> — stated as an observation,
+not a result, and specifically not as evidence for or against the proposition.</p>
+<p>Consequence already recorded in the producer: the proton-excess penalty spread
+was quoted as −1.33 vs −1.77 (~33%); it is now −0.95 vs −1.77 (~86%), and the
+magnitude is not stable under input drift. That strengthens the existing
+"magnitude is NOT a single derivable number" verdict rather than weakening it.</p>
+<h2>CORRECTED: two different Gram matrices, and I conflated them (2026-08-23)</h2>
+<p>An earlier note here claimed main's <a href="https://github.com/litlfred/qou/commit/35b4923012"><code>35b4923012</code></a> (<a href="../qou-cds2/">qou-cds2</a>) "generalises" the
+n=3 result proved on this branch, reading its corank 1 / 2 at n=3 / n=4 as
+rank = #{partitions with at most two rows}. <strong>The arithmetic in that commit is
+right; my reading of it as the same object was not.</strong> A sibling on <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>
+flagged it and the check confirms them.</p>
+<p>There are two Gram matrices here and they agree only at n=3:</p>
+<table>
+<thead>
+<tr>
+<th>object</th>
+<th>dim</th>
+<th>corank at n=3,4,5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>full NF-basis</strong> Gram (<code>gramMatrixD</code>, this branch's Lean)</td>
+<td>n!</td>
+<td>1, 10, 78</td>
+</tr>
+<tr>
+<td><strong>partition-indexed</strong> Gram (<code>pyhecke_n_generic.gram_inverse_n</code>)</td>
+<td>#partitions</td>
+<td>1, 2, 4</td>
+</tr>
+</tbody>
+</table>
+<p>The tell I missed was in main's own output: it reports <code>n=3 dim 3</code>, and my Lean
+is <code>Fin 6</code>. Different dimension, therefore different matrix — matched on the
+topic ("Gram corank at n=3 is 1") without checking the object. That is the
+<code>da-arity-conflation</code> shape AGENTS.md warns about, arriving as a dimension
+rather than a binder.</p>
+<p><strong>The unifying fact, which both measurements do support.</strong> The degenerate
+directions are exactly the Wedderburn blocks with >= 3 rows — the blocks where
+<code>y_lambda = 0</code> under D (<a href="../qou-8iru/">qou-8iru</a>). The partition-indexed Gram sees each such
+block once; the full NF Gram sees it with multiplicity (dim V_lambda)^2:</p>
+<pre><code>n=3:  1 = 1^2                    n=4:  10 = 3^2 + 1^2
+n=5: 78 = 6^2 + 5^2 + 4^2 + 1^2
+</code></pre>
+<p>and Sum_{lambda >= 3 rows} (dim V_lambda)^2 = n! - Catalan(n), verified for
+n = 3,4,5. So the radical of the full Gram is ker(H_n -> TL_n), matching <a href="https://github.com/litlfred/qou/issues/5592">#5592</a>.</p>
+<p>At n=3 the branch's Lean radical (-q^3, q^2, q^2, -q, -q, 1) is the three-strand
+q-antisymmetriser, i.e. the single partition (1^3) — the one partition of 3 with</p>
+<blockquote>
+<p>= 3 rows, dim 1, so corank 1^2 = 1 in both objects at once. That coincidence is
+what made the conflation look like confirmation.</p>
+</blockquote>
+<p>Three producers do still describe one phenomenon, correctly scoped: Lean exact
+over R (det = 0 with an explicit radical, full NF basis, n=3), sympy (exactly
+one degenerate direction, indefinite signature, same basis), and numpy general-n
+(corank = block count, partition-indexed). The third is a different matrix, not
+a generalisation of the first two.</p>
+<h2>Progress 2026-08-24 — item 1 of 4 done (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>)</h2>
+<p><strong>DONE: <code>prop:spectrahedral-phase-collapse</code> scoped to convention C.</strong> The
+threshold reading does not survive D; the theorem does, and stays. Probe
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/spectrahedral_phase_collapse_frame_probe.py"><code>computations/probes/spectrahedral_phase_collapse_frame_probe.py</code></a> (7/7, exact
+over Q(u)/Q(q), parses the Gram out of the committed .lean so it cannot drift).</p>
+<p>Two findings beyond the scoping:</p>
+<ul>
+<li><strong>The block was understating itself.</strong> On u > 0, det G_C has TWO positive real
+zeros: u = 1/psi (multiplicity 5) and u = 1, i.e. q = 1, the classical limit
+(multiplicity 1). Only the first was in the corpus. The remaining real root
+u = -psi from (u^3+u^2+1)^5 is negative, and both sextic factors are
+real-rootless, so those two are all there are.</li>
+<li><strong>No collision with <code>gramMatrix_det_ne_zero</code></strong>, which assumes 1 &#x3C; u: both
+zeros are at or below 1, and the substrate u_0 = 1.0536 is above both.</li>
+</ul>
+<p>REMAINING on this bean:
+2. Convention-D migration of the H_3 Gram Lean file itself (the C
+declarations are scoped but still the default the file leads with).
+3. Untraced Delta_lambda residual drift.
+4. The A=3 mirror pair fails to cancel while A=7 cancels exactly.</p>
+<p>My judgement on order: item 2 is now the natural next — <a href="https://github.com/litlfred/qou/issues/5592">#5592</a> has the general-n
+TL picture and <a href="https://github.com/litlfred/qou/issues/5502">#5502</a> landed the n=3 anchor, so the migration has both ends
+pinned. Items 3 and 4 are independent of the convention work.</p>
+<h2>Item 2 — the migration target already exists, and the corpus mislabels it</h2>
+<p><strong>FOUND: <code>QOU.Machinery.H3.gramMatrix (z h : R)</code></strong> — the convention-AGNOSTIC
+H_3 Gram over a generic CommRing, with <code>gramMatrix_eq</code> tying it to the actual
+<code>tr_M</code> pairing and a sorry-free closed-form determinant</p>
+<pre><code>det G = -(z^2 - hz - 1)^5 * ((h^2+4)z^2 - (h^3+4h)z - 1)
+</code></pre>
+<p><code>gramMatrix_det_ne_zero</code> already excludes <code>z = q^3/(q^2+1)</code> by name. So <a href="https://github.com/litlfred/qou/issues/5502">#5502</a>'s
+<code>det G(q,z)</code> over Q(q,z) was a RE-DERIVATION. My corpus-grep missed it because
+three different declarations are called <code>gramMatrix</code> and I only looked at one.
+Recorded rather than glossed.</p>
+<p><strong>This re-frames the migration.</strong> The right end state is not "rename C to *C and
+promote D": it is to make <code>GramMatrixH3Symbolic</code>'s two hand-written 6x6 tables
+SPECIALISATIONS of the general <code>(z,h)</code> form, so there is one determinant and one
+place where a convention is chosen. That is a bridge lemma
+(<code>gramMatrixD q = QOU.Machinery.H3.gramMatrix (q^3/(q^2+1)) (q - q^-1)</code>), not a
+mass rename — cheaper AND safer than what this bean originally proposed.</p>
+<p><strong>DONE: corrected a wrong identification in that file's docstring</strong> (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>).
+It attributed the two quadratic zeros to the <code>(2,1)</code> block. Measured exactly
+over Q(q):</p>
+<pre><code>z = q^3/(q^2+1)     corank 1   sign (1^3)    radical = q-antisymmetriser
+z = -1/(q(q^2+1))   corank 1   trivial (3)   radical = q-symmetriser
+z = q, z = -1/q     corank 5   (quintic factor)
+</code></pre>
+<p><code>(2,1)</code> has dim 2, so it would cost corank 4, not 1. The theorem is TRUE and
+untouched — the proof never used the attribution. But the misreading severs the
+link to <code>y_lambda = 0</code> for >= 3-row partitions (<a href="../qou-8iru/">qou-8iru</a>): <code>(1^3)</code> has >= 3 rows
+and <code>(2,1)</code> does not, so it makes one phenomenon look like two.</p>
+<p>The z_D radical from the general form is byte-identical to <code>gramRadicalD</code> from
+the 6x6 table — two routes, same vector.</p>
+<p>REMAINING: the bridge lemma above (item 2 proper); item 3 Delta_lambda drift;
+item 4 the A=3 mirror pair.</p>
+<h2>Item 2 DONE (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>) — bridged, not renamed</h2>
+<p>Three sorry-free theorems now tie both hand-written 6x6 tables to
+<code>QOU.Machinery.H3.gramMatrix (z h)</code>:</p>
+<pre><code>gramMatrixD_eq_general : gramMatrixD q = H3.gramMatrix (q^3/(q^2+1)) (q - q^-1)
+gramMatrix_eq_general  : gramMatrix  u = H3.gramMatrix (u/(u^2+1)) (u^2 - (u^2)^-1)
+gramMatrixD_det_eq_zero_via_general
+</code></pre>
+<p><strong>The bean asked for the wrong thing and this is the correction.</strong> It proposed
+renaming the C declarations and promoting D. Three 6x6 objects existed and
+nothing checked they agreed; a rename would have left that gap open. Bridging
+closes it -- a future edit to either table that breaks agreement now fails to
+compile.</p>
+<p>lean-direct exit 0 on the whole file (3m16s, FASTER than the 4m43s baseline);
+#print axioms clean on all three; 0 sorry terms. Both bridges verified exactly
+in sympy (36/36, both frames) before any Lean was written.</p>
+<p><strong>Reusable tactic finding.</strong> <code>simp only</code> with a hand-picked Matrix.cons set
+leaves the RHS an unreduced vecCons tower for any index above 1, and TIMES OUT
+at 6.4M heartbeats rather than failing cleanly -- so the symptom looks like "too
+hard" when it is actually "wrong lemma set". Plain <code>simp</code> with the three defs
+closes all 36 goals and is an order of magnitude faster.</p>
+<p>Two process notes:</p>
+<ul>
+<li>I dropped <code>Matrix.head_cons</code> on an "unused simp argument" linter hint. The
+hint was right for the entry it fired on and wrong for the other 35. A
+per-goal linter verdict is not a per-theorem one.</li>
+<li>Iterating on the 750-line file cost 9 min/round; extracting the two tables
+into a scratch file cut it to 17-36 s. Do that FIRST, not fourth.</li>
+</ul>
+<p>REMAINING on this bean: item 3 (Delta_lambda residual drift), item 4 (the A=3
+mirror pair that fails to cancel while A=7 cancels exactly). Neither touches the
+convention work, so this bean's convention thread is now closed.</p>
+<h2>Where the missing 83.5% can live — a structural bound (not an ansatz)</h2>
+<p>With <code>rho_w_crystal_vertex_trace</code> fixed (the 8.9e-7 residual was a hardcoded
+muon q; now 1.4e-49 — bean <a href="../qou-2joi/">qou-2joi</a>), the shortfall is a clean measurement and
+can be characterised.</p>
+<p><strong>The closure sum is supported on the Temperley-Lieb quotient.</strong> <code>y_lambda</code>
+vanishes on every partition with >= 3 rows, so those blocks enter
+<code>sum_lambda y_lambda * Delta_lambda * sgn * f^lambda</code> multiplied by EXACTLY
+zero. At n=6, 7 of 11 partitions contribute nothing; only (6), (5,1), (4,2),
+(3,3) survive.</p>
+<p>That is a scope-(b) structural exclusion with an exact named invariant: <strong>no
+per-block weight on a >= 3-row partition can change this sum.</strong> It bounds where
+a seventh ansatz could act without proposing one — and it explains the shape of
+the six refutations rather than adding to them.</p>
+<p>Scope stated precisely: this excludes contributions THROUGH THIS FORMULA. A
+separate additive super-pairwise term is untouched, so this is evidence FOR the
+AGENTS.md expectation, not against it.</p>
+<p><strong>And the surviving sum is cancellation-dominated.</strong> The four terms:</p>
+<pre><code>(6)     +0.179891    25.1% of total
+(5,1)   -1.269689   177.0%      &#x3C;- larger than the total by itself
+(4,2)   +0.693688    96.7%
+(3,3)   -0.321336    44.8%
+----------------------------
+total   -0.717445
+</code></pre>
+<p>sum|term| = 2.4646 against |total| = 0.7174 — a <strong>3.435x cancellation</strong>. So
+16.48% capture is NOT "we collected a sixth of the terms"; it is large
+alternating terms nearly cancelling and leaving a residue ~6x too small. Any
+reweighting of the four survivors fights that cancellation.</p>
+<p><strong>Same phenomenon as the Gram radical, seen from the weights.</strong>
+<code>gramMatrixD_det_eq_zero</code> (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>, sorry-free) has the q-antisymmetriser —
+the (1^3) block, the unique >= 3-row partition of 3 — spanning its radical. The
+general-n form <code>sum_(>=3 rows) dim^2 = n! - Catalan(n)</code> is verified exactly for
+n = 3,4,5,6 and matches <a href="https://github.com/litlfred/qou/pull/5592">PR #5592</a>'s TL_n rank. Four faces of one fact:
+Gram radical / y_lambda = 0 / TL quotient / closure support.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/delta_lambda_closure_tl_support_probe.py"><code>computations/probes/delta_lambda_closure_tl_support_probe.py</code></a>, 5/5.</p>
+<h2>CORRECTION + root cause: all of it is N = 2</h2>
+<p>I framed the TL support as a discovered structural constraint on Delta_lambda.
+It is exact, but I had the CAUSE wrong, and the cause weakens the claim.</p>
+<p><code>y_lambda_su_n(n, q, N)</code> vanishes exactly when <code>len(lambda) > N</code> — the ordinary
+vanishing of the Schur function <code>s_lambda(x_1..x_N)</code> in N variables. Measured at
+N = 2,3,4,6 on partitions of 6: surviving partitions go 4 -> 7 -> 9 -> 11, and
+the longest surviving column is always exactly N. The producer calls it with
+<strong>N = 2</strong>.</p>
+<p>So "supported on the Temperley-Lieb quotient" is not a fact about Delta_lambda.
+<strong>TL_n IS the SU(2) quotient</strong>, and the support restriction is what choosing
+N = 2 means. The exclusion holds, but it is contingent on that modelling choice,
+not intrinsic — a materially weaker statement than the one I made.</p>
+<p><strong>And the Gram singularity is the same fact.</strong> Verified symbolically:</p>
+<pre><code>z_D = q^3/(q^2+1) = q^N/[N]_q  at N = 2      ([2]_q = (q^2+1)/q)
+</code></pre>
+<p>Convention D's Markov weight IS the SU(2) parameter. So these six, which I had
+been treating as related-but-distinct, are one statement:</p>
+<ol>
+<li>z_D is a root of the H_3 Gram determinant                  (<a href="https://github.com/litlfred/qou/pull/5618">PR #5618</a>)</li>
+<li>the radical there is the q-antisymmetriser = the (1^3) block</li>
+<li>y_lambda = 0 for len(lambda) > 2                           (<a href="../qou-8iru/">qou-8iru</a>)</li>
+<li>corank = sum_(>=3 rows) dim^2 = n! - Catalan(n)</li>
+<li>TL_n is the quotient                                       (<a href="https://github.com/litlfred/qou/pull/5592">PR #5592</a>)</li>
+<li>the Delta_lambda closure is supported on &#x3C;= 2 rows</li>
+</ol>
+<p>All six = <strong>N = 2</strong>.</p>
+<p><strong>This does NOT license tuning N.</strong> Choosing N to close the 83.5% gap would be a
+seventh fitted ansatz and is exactly what the standing rule forbids. What it
+settles is that the SUPPORT question is answered and is not where the closure
+lives — which is a negative result, and the useful kind.</p>
+<p>Also measured: the cancellation is NOT a forced identity. The ratio moves
+1.7x -> 26x over q in [1.02, 2], so no q-independent relation forces the
+near-cancellation at q_0; the 3.435x is a property of the anchor, not the
+algebra. Scope (a).</p>
+<p>Probe updated: <code>delta_lambda_closure_tl_support_probe.py</code>, 7/7.</p>
+<h2>Item 4 RESOLVED — the mirror penalty is two different quantities</h2>
+<p>Both hypotheses in the earlier note are now settled.</p>
+<p><strong>"T and 3He were not regenerated together" — REFUTED.</strong>
+<code>delta-lambda-canonical-residual.witness.json</code> is a single run: one computedAt,
+one commitSha, one scriptHash. Every row was regenerated together.</p>
+<p><strong>"The drift was not baseline-only at A=3" — RIGHT, with an exact mechanism.</strong>
+Since <code>Delta_lambda = B_AME / B_pred</code>,</p>
+<pre><code>penalty = log_q[B_AME(pr)/B_AME(mir)] - log_q[B_pred(pr)/B_pred(mir)]
+                 `-- experiment --'            `-- the model --'
+</code></pre>
+<p>The <code>10A-5</code> baseline cancels IDENTICALLY, so that half of
+<code>prop:mirror-baseline-cancellation</code> holds for both pairs by algebra, not luck.
+The decomposition reproduces both recorded penalties.</p>
+<pre><code>pair         experiment    model      penalty   dominated by
+3He / T       -0.904361  +0.047047   -0.951407  EXPERIMENT (95%)
+7Be / 7Li     -0.410183  +1.358988   -1.769170  THE MODEL  (77%)
+</code></pre>
+<p><strong>So the "proton-excess penalty" is not one quantity across A.</strong> At A=3 it
+essentially measures the experimental mirror asymmetry — the A=3 mirror energy
+comes out -0.76375 MeV, the textbook Coulomb-dominated value — with the model
+contributing 5%. At A=7 it is dominated by the model's own 15.2% asymmetry in
+B_pred.</p>
+<p>That explains the drift asymmetry with no appeal to regeneration order: B_AME
+is fixed, so a B_pred change moves only the model half. Multiplicatively
+uniform across a pair -> cancels (A=7, invariant); non-uniform -> does not
+(A=3, moved).</p>
+<p><strong>The model's mirror asymmetry is sign-backwards at BOTH pairs</strong> — B_pred has
+the proton-rich member MORE bound, experiment has it LESS. That is expected,
+not a defect: <code>B_pred = E_0*(tr_M(W_free) - tr_M(W_atom))</code> carries no EM term
+at all, so its asymmetry is purely topological. What is new is the SIZE —
+negligible at A=3, dominant and wrong-signed at A=7.</p>
+<p>Scope (a). Does not bear on the A=3 mirror-split mechanism of
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-07-13-mirror-split-one-third-mechanism-probe.md"><code>docs/audits/2026-07-13-mirror-split-one-third-mechanism-probe.md</code></a>, which
+targets the EM-active channel and records the derived Coulomb/strong ratio
+<code>tanh(ln q_0) ~ 0.10396</code>. That audit asks what should supply the missing piece;
+this measures what the penalty is made of.</p>
+<p>STRENGTHENS the existing "magnitude is NOT a single derivable number" verdict
+and sharpens it: the two penalties are not the same physical quantity, so no
+single derivation should be expected to produce both.</p>
+<p>Probe: <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/mirror_penalty_decomposition_probe.py"><code>computations/probes/mirror_penalty_decomposition_probe.py</code></a>, 5/5.</p>
+<p>Noted in passing, not chased: <code>delta_lambda_canonical_residual.py</code> does
+<code>float(r["B_MeV"])</code> and imports <code>math</code> — a float64 path in a producer, which
+the precision discipline forbids. It bounds the precision of everything above.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-08-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 — pointer</h2>
+<p>Tracked under carrier M6 (<a href="../qou-2cof/">qou-2cof</a>) of epic <a href="../qou-d8c7/"><code>qou-d8c7</code></a> "Mass endomorphism" (issue <a href="https://github.com/litlfred/qou/issues/7547">litlfred/qou#7547</a>). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.</p>
+<h2>2026-10-10 re-audit verdict: <strong>LIVE</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>A content block of kind <code>theorem</code> whose statement opens 'Theorem (convention
+C).' with its own section saying the reading does not survive D. Honestly
+scoped, and the live question -- may a <code>theorem</code> block stand on an excised
+convention? -- is an owner call. One of the 23 paper-side residuals today's
+scan flagged.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<hr>
+<h2>2026-10-10 — ITEM 3 SETTLED: the supergolden root IS a convention-C artefact, by exact division</h2>
+<p>Re-audit of the C→D migration tracker (session epic <a href="../qou-am5t/"><code>qou-am5t</code></a>). This bean's
+item 3 said the question was <em>"answerable directly from the generic form"</em>. It
+is, and the answer is unambiguous. Probe:
+<a href="../../computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py"><code>computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py</code></a>
+— <strong>6/6 checks, exit 0</strong>, witness
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/gram-h3-supergolden-is-convention-c-artefact.witness.json"><code>computations/probes/gram-h3-supergolden-is-convention-c-artefact.witness.json</code></a>.</p>
+<h3>The answer</h3>
+<p>Taking the generic factorisation this bean records,
+<code>det = −(z−q)⁵(qz+1)⁵((q²+1)z − q³)(q³z + qz + 1)/q⁸</code>, and substituting each
+convention's <code>z</code>:</p>
+<table>
+<thead>
+<tr>
+<th>factor</th>
+<th>under C (<code>q = u²</code>, <code>z_C = u/(u²+1)</code>)</th>
+<th>under D (<code>z_D = q³/(q²+1)</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(z − q)</code></td>
+<td><strong><code>−u(u³ + u − 1)/(u²+1)</code></strong></td>
+<td><code>−q/(q²+1)</code> — <strong>no positive root</strong></td>
+</tr>
+<tr>
+<td><code>(qz + 1)</code></td>
+<td><code>(u³ + u² + 1)/(u²+1)</code> — no positive root</td>
+<td><code>(q²−q+1)(q²+q+1)/(q²+1)</code> — none</td>
+</tr>
+<tr>
+<td><code>((q²+1)z − q³)</code></td>
+<td><code>−u(u−1)(u⁶+u⁵+2u⁴+u³+u²+u+1)/(u²+1)</code></td>
+<td><strong><code>0</code> identically</strong></td>
+</tr>
+<tr>
+<td><code>(q³z + qz + 1)</code></td>
+<td><code>(u+1)(u⁶−u⁵+u⁴−u³+2u²−u+1)/(u²+1)</code></td>
+<td><code>q⁴+1</code> — none</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The supergolden cubic is the numerator of <code>(z − q)</code> under convention C,
+exactly.</strong> Dividing <code>numer(z_C − q) = −u(u³+u−1)</code> by <code>u³+u−1</code> gives quotient
+<code>−u</code> and remainder <strong>0</strong> in <code>ℚ[u]</code>. That is the whole verdict, and it is an
+exact polynomial identity — not a numerical zero.</p>
+<p><strong>Under D the same factor is nowhere zero.</strong> <code>z_D − q = −q/(q²+1)</code>, whose
+numerator <code>−q</code> has no positive root; at <code>q = (1/ψ)²</code> it is <code>−0.3826…</code>.</p>
+<p><strong>The two frames' det-vanishings have DISJOINT mechanisms</strong>, which is the part
+that settles the physics reading:</p>
+<ul>
+<li><strong>C</strong> vanishes through <code>(z−q)⁵</code> at <code>u = 1/ψ ≈ 0.6823278038280193…</code>.</li>
+<li><strong>D</strong> vanishes through <code>((q²+1)z − q³) ≡ 0</code> — the Markov-parameter relation
+itself, i.e. <code>markovWeightD_root</code>, the declaration this bean records as
+added "so a later relabel cannot silence it". Under C <em>that same factor</em>
+vanishes on <code>u > 0</code> only at <code>u = 1</code>, i.e. <code>q = 1</code>, the classical point —
+<strong>not</strong> the supergolden value.</li>
+</ul>
+<p>So neither threshold is the other's image. <code>1/ψ</code> is the root that writing <code>z</code>
+in convention C creates in the factor <code>(z − q)</code>; it has no D-frame counterpart.</p>
+<h3>Why the verdict does NOT rest on the obvious numerical check</h3>
+<p>Evaluating <code>z_C − q</code> at a float64 root of <code>u³+u−1</code> returns <code>5.55e-17</code>. That is
+the floor of float64, and reporting it as agreement would be precisely the
+practice AGENTS.md forbids — <em>"never report a float64 agreement as exact,
+identical, or to N digits"</em>. The probe records it only to say why it is not
+the evidence. The evidence is check 1's exact division.</p>
+<h3>Scope: (a), NOT (b) — and this is the part that matters for item 2</h3>
+<p>This is <strong>not</strong> a structural exclusion of a supergolden feature anywhere in
+the framework. It is the narrower claim that <em>this</em> threshold, in <em>this</em>
+determinant, is an artefact of <em>this</em> substitution.</p>
+<p><strong>But it does change the standing of item 2's second option.</strong> This bean
+offers, as an honest disposition of <code>prop:spectrahedral-phase-collapse</code>,
+re-deriving "whether some other D-frame object (the Gram on the radical
+quotient, which <code>gram-matrix-dual.witness.json</code> already carries as
+<code>gram_quotient_inverse</code>) has a supergolden rank drop, which would be a real
+result rather than a relabel." That search is still permitted — nothing here
+forbids it — but an agent taking it should know it is <strong>looking for a new
+result, not recovering an old one</strong>: the supergolden value is not a
+frame-independent feature of the Gram determinant, so there is no prior reason
+to expect it to reappear. Expecting it would be selection against a target the
+measurement has just removed.</p>
+<h3>What this does NOT settle, and is not mine to settle</h3>
+<ul>
+<li><strong>Item 1 (the <code>gramMatrix</code> → <code>gramMatrixC</code> / <code>gramMatrixD</code> rename)</strong> —
+untouched. ~15 declarations and one downstream importer; it belongs with
+item 2 as this bean says.</li>
+<li><strong>Item 2 (what the content block should say instead)</strong> — untouched. That is
+authoring in a second content block and is an owner call. The measurement
+above is an input to it, not a decision.</li>
+<li>The <strong>convention-C theorems are correct theorems about a non-canonical
+frame</strong> and are not touched. Per AGENTS.md a Lean-proved piece is a
+permanent contribution; this probe scopes a <em>reading</em>, not a proof.</li>
+<li>The probe <strong>consumes</strong> the generic factorisation from this bean and
+<code>gram_h3_convention_frame_probe.py</code>; it does not re-derive the determinant.</li>
+</ul>
+<h3>Status</h3>
+<p>Staying <code>todo</code>: items 1 and 2 are open and both need the owner. Item 3 is
+closed with a probe and a witness.</p>
+<p>Reproduce:</p>
+<pre><code class="language-sh">python3 computations/probes/gram_h3_supergolden_is_convention_c_artefact_probe.py
+</code></pre>
+<h2>Round 76 Progress (2026-11-17T12:02:46Z)</h2>
+<ul>
+<li>Advanced in PR <a href="https://github.com/litlfred/qou/issues/8337"><code>litlfred/qou#8337</code></a> (branch <code>feat/round76-torusmass-pinchoct-gramsig-motivic-spectrahedral-43c1</code>, head <a href="https://github.com/litlfred/qou/commit/df1ab810bdd422f72dc74878dc341f5f55564271"><code>df1ab810bdd422f72dc74878dc341f5f55564271</code></a>).</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "5ldf",
+  "dcterms:title": "T2: q-analog module — consolidate q-int/q-factorial/Gaussian binomial",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T17:06:54Z",
+  "dcterms:modified": "2026-06-25T21:56:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/5ldf--t2-q-analog-module-consolidate-q-intq-factorialgau.md"
+  },
+  "dcterms:description": "Audit MathlibExt/QPartitionCombinatorics + QSelfSquareCapacity for [n]_q, [n]_q!, gaussianBinom; fill gaps as a reusable QOU.QAnalog over CommRing. Feeds T1 jet/AlphaK.\n\nDone 2026-06-25: qBracket+qFactorial pre-existed; added qBinom (Gaussian binomial) + 4 proved lemmas to QPartitionCombinatorics. Full-file lean-direct exit 0."
+}

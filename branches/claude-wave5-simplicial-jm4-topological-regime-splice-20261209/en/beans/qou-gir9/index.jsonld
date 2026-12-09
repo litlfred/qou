@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gir9",
+  "dcterms:title": "B-bridge (DONE): HeckeGenericSemisimple — isSemisimpleRing_of_qGeneric composes B1+B3d; reduces WenzlCriterion discharge to the single Gram identity det(Gram)=[n]_q! for H_n(q). [track5→track2 interface]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T20:54:56Z",
+  "dcterms:modified": "2026-08-03T15:16:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gir9--b-bridge-done-heckegenericsemisimple-issemisimpler.md"
+  },
+  "dcterms:description": "Completed: title declares DONE (bean-hygiene-drain 2026-08-03)"
+}

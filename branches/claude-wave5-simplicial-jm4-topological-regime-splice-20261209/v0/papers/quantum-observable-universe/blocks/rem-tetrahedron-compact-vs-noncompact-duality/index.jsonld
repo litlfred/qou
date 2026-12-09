@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-tetrahedron-compact-vs-noncompact-duality",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tetrahedron-compact-vs-noncompact-duality",
+  "kind": "remark",
+  "title": "Two operator lifts of the quantum tetrahedron ($\\boxtimes_q$ versus $\\mathcal{W}_q(\\Delta)$) and the bulk--peripheral Lagrangian dictionary",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-edge-q-weyl-bridge",
+    "papers/quantum-observable-universe/blocks/def-categorical-lagrangian",
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian",
+    "papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-tetrahedron-edge-q-weyl-bridge",
+  "cites": [
+    "references/terwilliger2001",
+    "references/kashaev1998",
+    "references/chekhov-fock1999",
+    "references/dimofte-gaiotto-gukov2013",
+    "references/neumann-zagier1985"
+  ],
+  "tags": [
+    "tetrahedron",
+    "q-weyl-algebra",
+    "leonard-duality",
+    "peripheral-lagrangian",
+    "hamilton-jacobi",
+    "ahat-polynomial"
+  ],
+  "text": "tetrahedron-compact-vs-noncompact-duality.md",
+  "provenance": "authored"
+}

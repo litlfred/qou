@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rgmv",
+  "dcterms:title": "B3: truncated offset product tends to π²/6 − Li₂(1/x)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T15:10:00Z",
+  "dcterms:modified": "2026-12-07T15:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-adgd/",
+    "dcterms:identifier": "qou-adgd",
+    "dcterms:title": "GAP: ArchimedeanLimit on [-1,0), x=1 and x>1 (LiTwo is a tsum, so the class needs Re Li2 there)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rgmv--b3-truncated-offset-product-above-one.md"
+  },
+  "dcterms:description": "Prove `(1 − q)·Σ_{j<J} −log(1 − q^(j+θ)) → π²/6 − Li₂(1/x)` when `q^J → 1/x` under the Faddeev scaling. This is the lower half of the product split at the resonance index. Follow `archimedeanLimit_band` (`ArchimedeanLimitBand.lean`), with the truncation handled like `archimedeanLimit_Ioo`.\n\nContext: PR https://github.com/litlfred/qou/pull/12892, `docs/audits/2026-12-07-archimedean-limit-above-one.md` (proof route and progress table). Owner card 2026-12-07 14:16Z asked to state the off-resonance conjecture and try to prove it. Session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV."
+}
