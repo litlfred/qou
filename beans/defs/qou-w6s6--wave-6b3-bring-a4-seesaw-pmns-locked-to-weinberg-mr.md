@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w6s6
-title: "Wave-6B-3 L_SM Sector V Op #27 \u2014 Sub-eV Neutrino Splittings (\u0394m\u00b2\u2083\u2081, \u0394m\u00b2\u2082\u2081) & U_PMNS (\u03b8\u2081\u2082, \u03b8\u2082\u2083, \u03b8\u2081\u2083, \u03b4_CP) Locking Majorana M_R Strictly to qou-w5e5 Weinberg B-L Scale M_R(q\u2080) + A\u2084 \u2282 Aut(\u03a3\u2084) TBM Frame Dressed by U_e\u2020 (BringA4SeesawPMNS.lean + seesaw_pmns_weinberg_lock_probe.py)"
-status: todo
+# qou-w6s6
+title: 'Wave-6B-3 L_SM Sector V Op #27 — Sub-eV Neutrino Splittings (Δm²₃₁, Δm²₂₁) & U_PMNS (θ₁₂, θ₂₃, θ₁₃, δ_CP) Locking Majorana M_R Strictly to qou-w5e5 Weinberg B-L Scale M_R(q₀) + A₄ ⊂ Aut(Σ₄) TBM Frame Dressed by U_e† (BringA4SeesawPMNS.lean + seesaw_pmns_weinberg_lock_probe.py)'
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T11:55:08Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -134,3 +133,5 @@ Queue these six self-contained beans after Wave-5 completes (under the serialize
   * P. Minkowski, [μ → e γ at a rate of one out of 10⁹ muon decays?](https://doi.org/10.1016/0370-2693\(77\)90435-X), *Phys. Lett. B* **67** (1977), 421–428.  
   * P. F. Harrison, D. H. Perkins & W. G. Scott, [Tri-bimaximal mixing and the neutrino oscillation data](https://doi.org/10.1016/S0370-2693\(02\)01336-9), *Phys. Lett. B* **530** (2002), 167 ([arXiv:hep-ph/0202074](https://arxiv.org/abs/hep-ph/0202074)).  
   * G. Altarelli & F. Feruglio, [Tri-bimaximal neutrino mixing, A₄ and the modular symmetry](https://doi.org/10.1016/j.nuclphysb.2006.02.015), *Nucl. Phys. B* **741** (2006), 215–235 ([arXiv:hep-ph/0512103](https://arxiv.org/abs/hep-ph/0512103)).
+
+- 2026-12-09T11:55Z (merge-steward): Completed Wave-6B-3 L_SM Sector V Op #27 (`QOU.StandardModel.BringA4SeesawPMNS` Stage-`T2` `0 sorry` + 85-dps witness: Weinberg-locked Type-I seesaw `sqrt(Δm_{31}^2)` `+0.803%`, `A_4 ⊂ Aut(Σ_4)` TBM frame dressed by `U_e†` giving `θ_{13}^{PMNS} = 8.48°-8.50°` `-0.22σ` to `-0.36σ`, plus `folio/values/registry.ts` closure verified; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13305 (`313c4fe1d5b80fb708dbd352e3984fe621838b8d` -> `092a8a177b3f1fdffbedb3364b3978e83e86b169`).
