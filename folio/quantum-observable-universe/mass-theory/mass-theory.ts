@@ -491,6 +491,8 @@ export default chapter({
         "feynman-markov-identification-proof",
         "feynman-categorical-trace",
         "feynman-categorical-trace-proof",
+        "feynman-history-vs-spectral-collapse",
+        "feynman-history-vs-spectral-collapse-proof",
         "feynman-qou-dictionary",
         "feynman-classical-limit",
         "feynman-qou-dictionary-table-data",
