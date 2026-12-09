@@ -343,6 +343,7 @@
     "commutative_chirality_vanishes_probe",
     "complex_fibre_cross_ratio",
     "component_count_decides_q_adic_order_probe",
+    "composite_beta_halflives_and_benchmark_qbeta_probe",
     "composite_beta_sign_decomposition_probe",
     "composite_beta_writhe_coulomb_accuracy_probe",
     "compound_shift_nf",
