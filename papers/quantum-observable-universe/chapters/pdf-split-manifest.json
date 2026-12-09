@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 1569,
+  "total_pages": 1568,
   "outputs": [
     {
       "slug": "introduction",
@@ -250,7 +250,7 @@
       "title": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "pages": [
         1407,
-        1479
+        1478
       ],
       "path": "appendix-surreals.pdf"
     },
@@ -258,8 +258,8 @@
       "slug": "appendix-formalisation-notes",
       "title": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
       "pages": [
-        1480,
-        1487
+        1479,
+        1486
       ],
       "path": "appendix-formalisation-notes.pdf"
     },
@@ -267,8 +267,8 @@
       "slug": "notation",
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
-        1488,
-        1508
+        1487,
+        1507
       ],
       "path": "notation.pdf"
     },
@@ -276,8 +276,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        1509,
-        1513
+        1508,
+        1512
       ],
       "path": "glossary.pdf"
     },
@@ -285,8 +285,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, and per-volume notation indices",
       "pages": [
-        1514,
-        1530
+        1513,
+        1529
       ],
       "path": "index-of-definitions.pdf"
     },
@@ -294,8 +294,8 @@
       "slug": "appendix-classical-results",
       "title": "Classical Results Used by Reference",
       "pages": [
-        1531,
-        1569
+        1530,
+        1568
       ],
       "path": "appendix-classical-results.pdf"
     },
