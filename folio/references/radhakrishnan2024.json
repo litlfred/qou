@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "radhakrishnan2024",
+  "type": "article",
+  "title": "Non-anomalous non-invertible symmetries in 1+1D from gapped boundaries of SymTFTs",
+  "author": [
+    {
+      "family": "Putrov",
+      "given": "Pavel"
+    },
+    {
+      "family": "Radhakrishnan",
+      "given": "Rajath"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        5
+      ]
+    ]
+  },
+  "DOI": "10.48550/arXiv.2405.04619",
+  "URL": "https://arxiv.org/abs/2405.04619"
+}

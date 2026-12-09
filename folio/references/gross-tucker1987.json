@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gross-tucker1987",
+  "type": "book",
+  "title": "Topological Graph Theory",
+  "author": [
+    {
+      "family": "Gross",
+      "given": "Jonathan L."
+    },
+    {
+      "family": "Tucker",
+      "given": "Thomas W."
+    }
+  ],
+  "publisher": "Wiley-Interscience",
+  "publisher-place": "New York",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "ISBN": "978-0-471-04926-5"
+}
