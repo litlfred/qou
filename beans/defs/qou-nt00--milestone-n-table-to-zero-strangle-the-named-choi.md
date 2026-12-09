@@ -1,6 +1,5 @@
 ---
 # qou-nt00
-$schema: bean/1.0.0
 title: 'Milestone: N-table to zero — strangle the named-choice register'
 status: todo
 type: milestone
@@ -9,7 +8,7 @@ tags:
     - named-choices
     - strangler
 created_at: 2026-12-04T16:00:00Z
-updated_at: 2026-12-07T15:55:00Z
+updated_at: 2026-12-09T08:17:51Z
 ---
 
 Owner, 2026-12-04 15:52Z (msg cmsg_01CLiYvjTLE97k3bqmy2GDQM9hnUueyp8VBtbJWs9miYp7), verbatim: "make that a milestone-- Ntable to strangle". Goal: the register of named choices (folio/quantum-observable-universe/introduction/intro-named-choices.md) drains to zero: every choice is derived, merged, or moved to a cited premise. Ratchet: scripts/named-choices-ratchet.py --check (baseline scripts/named-choices-baseline.json, strict gate `named-choices` in scripts/lean-qa.py); the active count only goes down. Changing or retiring a choice needs the owner's card.
@@ -24,3 +23,5 @@ Claimed 2026-12-07 13:50Z by thread 'Drain the N-table to zero' (session_01Qmmkt
 The thread that claimed this milestone ('Drain the N-table to zero') has finished its pass with PRs #12869 and #12910 open (24 → 20 once both merge; main still shows 29 rows against a stated 24, which #12869 fixes). The remaining 20 choices have no live owner; a dedicated thread is requested. Gravity N28 (qou-nt07) is worked by 'Derive the Standard Model scope' (qou-5fdx).
 
 Released 2026-12-07 16:20Z by thread "Drain the N-table to zero": PRs #12869 and #12910 merged; register at 20 (N3, N40, N32, N11 off). Left open: N15 layer call (−0.54 % electroweak), N2 exchange restatement, N24 sign, N44 few-cell end, N26 minimality.
+
+- 2026-12-09T08:17Z (merge-steward): Landed Domain 1 N-Table Post-Landing Mega-Closure (counted named choices `19 -> 15` [`-4`], active IDs `23 -> 17` [`-6`]: `N2<=N1, N8, N15, N30->N34, N33->N13, N42->N12+N34, N48, N49->N47` retired; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13288 (`d1042911073955ddbc33ea21a8fc04e22c7d3377` -> `0ad6682ac1f3b172cf5533c1b91f0bebd33cf679`).
