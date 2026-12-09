@@ -1806,7 +1806,8 @@
     "thomas_profile_probe",
     "nilsson_oddodd_qbeta_and_translead_qalpha_probe",
     "triton_axial_mec_and_zerofit_h2o_lvap_probe",
-    "isobaric_qbeta_wigner_tfs_probe"
+    "isobaric_qbeta_wigner_tfs_probe",
+    "organic_toolbox_95dps"
   ],
   "ambiguous": [
     "cal4_disguise_hunt",
