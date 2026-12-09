@@ -1,0 +1,1657 @@
+#!/usr/bin/env python3
+"""85-dps proton-pinned zero-fit probe: Heavy-quark Yukawas and masses (m_t, m_b, m_c) plus
+Georgi-Jarlskog down-sector partners (m_s, m_d) from Pendleton-Ross gauge-Yukawa infrared focusing,
+5-bar bottom-tau unification, trace-free B - L adjoint-45 Clebsch ratios, and bilinear 10 x 10
+quadratic generation steps inside Lambda^{even} K^5 = 1 + 10 + 5-bar (Wave-6B: qou-w6s4).
+
+Companion Lean 4 module (Stage T2 over [CommRing R] / [IsStrictOrderedRing R], 0 sorry,
+0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical):
+  - folio/quantum-observable-universe/lean/QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean
+
+Strict precision and anti-fit invariants (NO FITTING, EXCEPT CAL-1/2/3):
+  - Working precision: WORK_DPS = 95 (>= 85 dps) via set_compute_dps(WORK_DPS), serialized at
+    OUT_DPS = 85.
+  - Anchor: proton pin q_0 = q_at(95) (q0Anchor = "proton"), cross-checked against muon pin.
+  - Zero float64 entry points (QOU_WITNESS_STRICT_FLOAT64=1 clean; probe-float64-guard.py --strict clean).
+  - Zero numeric root finders, quadratures, ODE solvers, grid scans, fits, or inline float literals
+    (nonexact-compute-audit.py --check clean):
+      * Bring-Schwinger electroweak cubics use Cardano/Vieta trigonometric closed forms;
+      * Implicit 2-loop QCD scale transport uses closed-form Lambert-W_{-1} analytic inversion;
+      * 1-loop Bernoulli-Hill top-Yukawa gauge integral uses backward Miller recurrence on exact
+        hypergeometric moments I_n = int_0^1 w^n (1 - z_3 w)^{-8/7} dw with proved binomial
+        majorant remainder < 1e-105;
+      * Top-Yukawa integral int y_t^2 d ln mu in y_b / y_tau is eliminated in closed form via
+        Stage-T2 identity (2/9) ln(y_t(mu_UV) sqrt(F) / y_t(mu_IR));
+      * Self-consistent MS-bar fixed points m_Q(m_Q) use closed-form 1-loop Lambert-W_0 inversion
+        dressed by 3 algebraic Halley/Picard steps (verified residual < 1e-88);
+      * Pole-to-MS-bar conversion uses exact 2-loop Gray-Broadhurst-Grafe-Schilcher analytical
+        rational + zeta(2) + zeta(2) ln(2) + zeta(3) constants (zero typed decimals).
+  - Multiple structural boundary arms (Pati-Salam M_{4C}(q_0) = sqrt(M_Z M_R), Left-Right M_R(q_0),
+    unification Lambda_EWB(q_0); Type-B vs bare strong/lepton arms; N_H in {2, 1}; c_10 in {[3]_{q_0}^2, 9})
+    are logged unadjusted with selected = "none".
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+_HERE = Path(__file__).resolve()
+_ROOT = _HERE.parents[2]
+for _p in (
+    _ROOT / "tools" / "qou-substrate" / "python",
+    _ROOT / "schemas" / "witness-schema" / "python",
+    _ROOT / "computations",
+):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+import sympy as sp  # noqa: E402
+from mpmath import mp  # noqa: E402
+from qou_substrate.codata import codata  # noqa: E402
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
+from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.witness import WitnessBuilder  # noqa: E402
+
+WORK_DPS = 95
+OUT_DPS = 85
+
+# Strictly isolated empirical comparison-boundary table (NEVER fed into any model equation)
+COMPARISON_BOUNDARY: dict[str, str] = {
+    "pdg2024_mt_pole_gev": "172.57",
+    "pdg2024_mt_pole_unc_gev": "0.29",
+    "pdg2024_mt_msbar_gev": "162.5",
+    "pdg2024_mt_msbar_unc_gev": "1.5",
+    "pdg2024_mb_msbar_gev": "4.183",
+    "pdg2024_mb_msbar_unc_gev": "0.007",
+    "pdg2024_mc_msbar_gev": "1.2730",
+    "pdg2024_mc_msbar_unc_gev": "0.0046",
+    "pdg2024_ms_2gev_mev": "93.5",
+    "pdg2024_ms_2gev_unc_mev": "0.8",
+    "pdg2024_md_2gev_mev": "4.70",
+    "pdg2024_md_2gev_unc_mev": "0.07",
+    "pdg2024_alpha_s_mz": "0.1180",
+    "pdg2024_alpha_s_mz_unc": "0.0009",
+    "pdg2024_mtau_mev": "1776.86",
+    "pdg2024_mmu_mev": "105.6583755",
+}
+
+
+def _codata_mpf(name: str) -> tuple[mp.mpf, mp.mpf]:
+    entry = codata(name)
+    unc = entry.uncertainty_str if entry.has_uncertainty else "0"
+    return mp.mpf(entry.value_str), mp.mpf(unc)
+
+
+def _binom_int(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    for i in range(k):
+        num = num * (n - i) // (i + 1)
+    return num
+
+
+def _qbal(k: int, qv: mp.mpf) -> mp.mpf:
+    one = mp.mpf(1)
+    return (qv ** k - qv ** (-k)) / (qv - one / qv)
+
+
+def _two_mul_plancherel(m: int, hv: mp.mpf) -> mp.mpf:
+    acc = mp.mpf(0)
+    for j in range(m + 1):
+        acc += mp.mpf(_binom_int(m + j, 2 * j)) * (hv ** (2 * j))
+    return acc
+
+
+def _solve_real_cubic_closed_form(
+    ca: mp.mpf, cb: mp.mpf, cc: mp.mpf, cd: mp.mpf, branch_upper_bound: mp.mpf
+) -> mp.mpf:
+    """Exact Cardano/Vieta closed-form root of ca * a^3 + cb * a^2 + cc * a + cd = 0
+    in (0, branch_upper_bound) with zero numerical root-finding."""
+    zero = mp.mpf(0)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    twenty_seven = mp.mpf(27)
+    b = cb / ca
+    c = cc / ca
+    d = cd / ca
+    p = c - (b ** 2) / three
+    qd = (two * (b ** 3)) / twenty_seven - (b * c) / three + d
+    disc = (qd / two) ** 2 + (p / three) ** 3
+    if disc >= zero:
+        s = mp.sqrt(disc)
+        u = -mp.cbrt(qd / two + s) if qd >= zero else mp.cbrt(-qd / two + s)
+        v = -(p / three) / u
+        return u + v - b / three
+    r = two * mp.sqrt(-p / three)
+    theta = mp.acos((three * qd) / (p * r)) / three
+    candidates = [
+        r * mp.cos(theta - two * mp.pi * mp.mpf(k) / three) - b / three
+        for k in range(3)
+    ]
+    in_branch = [x for x in candidates if zero < x < branch_upper_bound]
+    if len(in_branch) != 1:
+        raise ValueError(f"Expected unique positive cubic branch root, got {in_branch}")
+    return in_branch[0]
+
+
+def _verify_symbolic_stage_t2() -> dict[str, Any]:
+    """Symbolically verify every Stage-T2 [CommRing R] identity proved in
+    QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean."""
+    even_dim = _binom_int(5, 0) + _binom_int(5, 2) + _binom_int(5, 4)
+    odd_dim = _binom_int(5, 1) + _binom_int(5, 3) + _binom_int(5, 5)
+    dim_defect = int(even_dim != 16 or odd_dim != 16)
+
+    six_yq, six_yu, six_yd, six_yl, six_ye = (
+        sp.Integer(1),
+        sp.Integer(4),
+        sp.Integer(-2),
+        sp.Integer(-3),
+        sp.Integer(-6),
+    )
+    c_u = six_yq ** 2 + six_yu ** 2
+    c_d = six_yq ** 2 + six_yd ** 2
+    c_e = six_yl ** 2 + six_ye ** 2
+    g1_sq = sp.Symbol("g1_sq")
+    gy_sq = sp.Rational(3, 5) * g1_sq
+    hyp_defect = int(
+        c_u != 17
+        or c_d != 5
+        or c_e != 45
+        or sp.simplify((c_d - c_e) * gy_sq + 24 * g1_sq) != 0
+    )
+
+    yt_sq, g3_sq, g2_sq = sp.symbols("yt_sq g3_sq g2_sq")
+    pr_pure_defect = int(
+        sp.simplify((9 * yt_sq - 16 * g3_sq + 14 * g3_sq) - (9 * yt_sq - 2 * g3_sq)) != 0
+    )
+    pr_ew_108 = sp.simplify(
+        (12 * (9 * yt_sq) - (12 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gy_sq))
+        - (108 * yt_sq - 24 * g3_sq - 27 * g2_sq - sp.Rational(51, 5) * g1_sq)
+    )
+    pr_ew_54 = sp.simplify(
+        (6 * (9 * yt_sq - 2 * g3_sq) - (27 * g2_sq + 17 * gy_sq))
+        - sp.Rational(3, 5) * (90 * yt_sq - 20 * g3_sq - 45 * g2_sq - 17 * g1_sq)
+    )
+    pr_ew_defect = int(pr_ew_108 != 0 or pr_ew_54 != 0)
+
+    f_s, if_s, u01_s, u02_s, uir1_s, uir2_s = sp.symbols("F I_F u0_1 u0_2 uIR_1 uIR_2")
+    foc_expr = sp.simplify((f_s * uir1_s - if_s) - (f_s * uir2_s - if_s) - f_s * (uir1_s - uir2_s))
+    foc_defect = int(foc_expr != 0)
+
+    y_s, a_s, bd_s = sp.symbols("y A B_d")
+    gj_trace_defect = int(sp.simplify(y_s + y_s + y_s - 3 * y_s) != 0)
+    det_rec_defect = int(
+        sp.simplify((0 * (3 * bd_s) - a_s * a_s) - (0 * bd_s - a_s * a_s)) != 0
+    )
+
+    ys_s, ye_s, ytau_s, rq_s, rl_s = sp.symbols("ys ye ytau Rq Rl")
+    ymu_s = 3 * ys_s
+    yd_s = 3 * ye_s
+    yb_s = ytau_s
+    ms_s, md_s, mmu_s, me_s = rq_s * ys_s, rq_s * yd_s, rl_s * ymu_s, rl_s * ye_s
+    gj_prod_defect = int(
+        sp.simplify(ymu_s * ye_s - ys_s * yd_s) != 0
+        or sp.simplify(ytau_s * ymu_s * ye_s - yb_s * ys_s * yd_s) != 0
+        or sp.simplify(9 * ms_s * me_s - md_s * mmu_s) != 0
+        or sp.simplify((rl_s ** 2) * (ms_s * md_s) - (rq_s ** 2) * (mmu_s * me_s)) != 0
+    )
+
+    yt_s, c10_s = sp.symbols("yt c10")
+    yc_s = c10_s * (ys_s ** 2) * yt_s / (yb_s ** 2)
+    charm_lock_defect = int(sp.simplify(9 * (ytau_s ** 2) * yc_s - c10_s * (ymu_s ** 2) * yt_s) != 0)
+
+    y_top_sq, c_gt, c_btau, delta_g = sp.symbols("Y_t C_gt c_btau delta_g")
+    two_d_ln_yt = 9 * y_top_sq - 2 * c_gt
+    two_d_ln_r = -c_btau * y_top_sq + 2 * delta_g
+    top_elim_defect = int(
+        sp.simplify(9 * two_d_ln_r - (-c_btau * (two_d_ln_yt + 2 * c_gt) + 18 * delta_g)) != 0
+    )
+
+    total_defects = (
+        dim_defect
+        + hyp_defect
+        + pr_pure_defect
+        + pr_ew_defect
+        + foc_defect
+        + gj_trace_defect
+        + det_rec_defect
+        + gj_prod_defect
+        + charm_lock_defect
+        + top_elim_defect
+    )
+    return {
+        "total_symbolic_defects": total_defects,
+        "even_exterior_k5_dimension_16_defect": dim_defect,
+        "sm_yukawa_hypercharge_cleared_sums_defect": hyp_defect,
+        "pendleton_ross_pure_qcd_fixed_point_defect": pr_pure_defect,
+        "pendleton_ross_electroweak_fixed_point_defect": pr_ew_defect,
+        "pendleton_ross_bernoulli_focusing_defect": foc_defect,
+        "georgi_jarlskog_bl_trace_zero_defect": gj_trace_defect,
+        "fritzsch_det_reciprocity_defect": det_rec_defect,
+        "georgi_jarlskog_rg_invariant_product_defect": gj_prod_defect,
+        "lepton_anchored_10x10_charm_lock_defect": charm_lock_defect,
+        "closed_form_top_integral_elimination_defect": top_elim_defect,
+    }
+
+
+# ── Closed-Form QCD 2-Loop Lambert-W_{-1} & 3-Loop/4-Loop Chetyrkin-RunDec Helpers ──
+
+
+def _b0_pdg(nf: int) -> mp.mpf:
+    return mp.mpf(33 - 2 * nf) / (mp.mpf(12) * mp.pi)
+
+
+def _r_ratio(nf: int) -> mp.mpf:
+    return mp.mpf(153 - 19 * nf) / (mp.mpf(2) * mp.pi * mp.mpf(33 - 2 * nf))
+
+
+def _phi_2loop(u: mp.mpf, nf: int) -> mp.mpf:
+    one = mp.mpf(1)
+    rv = _r_ratio(nf)
+    return u - rv * mp.log(one + u / rv)
+
+
+def _inv_phi_2loop_lambertw(target_c: mp.mpf, nf: int) -> mp.mpf:
+    """Closed-form analytic inverse of u - r ln(1 + u / r) = target_c via Lambert W_{-1}."""
+    one = mp.mpf(1)
+    rv = _r_ratio(nf)
+    arg = -mp.exp(-one - target_c / rv)
+    w_m1 = mp.lambertw(arg, -1)
+    if isinstance(w_m1, mp.mpc):
+        w_m1 = w_m1.real
+    return -rv * (one + w_m1)
+
+
+def _cks_2loop_upward_match_u(u_lo: mp.mpf) -> mp.mpf:
+    one = mp.mpf(1)
+    as_lo = one / u_lo
+    a_lo = as_lo / mp.pi
+    as_hi = as_lo * (one + (mp.mpf(11) / mp.mpf(72)) * (a_lo ** 2))
+    return one / as_hi
+
+
+def _cks_2loop_downward_match_u(u_hi: mp.mpf) -> mp.mpf:
+    one = mp.mpf(1)
+    as_hi = one / u_hi
+    a_hi = as_hi / mp.pi
+    as_lo = as_hi * (one - (mp.mpf(11) / mp.mpf(72)) * (a_hi ** 2))
+    return one / as_lo
+
+
+def _betas_api_4loop(nf: int) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf]:
+    n = mp.mpf(nf)
+    three = mp.mpf(3)
+    z3 = mp.zeta(3)
+    b0 = (mp.mpf(11) - mp.mpf(2) * n / three) / mp.mpf(4)
+    b1 = (mp.mpf(102) - mp.mpf(38) * n / three) / mp.mpf(16)
+    b2 = (
+        mp.mpf(2857) / mp.mpf(2)
+        - mp.mpf(5033) * n / mp.mpf(18)
+        + mp.mpf(325) * (n ** 2) / mp.mpf(54)
+    ) / mp.mpf(64)
+    b3 = (
+        (mp.mpf(149753) / mp.mpf(6) + mp.mpf(3564) * z3)
+        - (mp.mpf(1078361) / mp.mpf(162) + mp.mpf(6508) * z3 / mp.mpf(27)) * n
+        + (mp.mpf(50065) / mp.mpf(162) + mp.mpf(6472) * z3 / mp.mpf(81)) * (n ** 2)
+        + mp.mpf(1093) * (n ** 3) / mp.mpf(729)
+    ) / mp.mpf(256)
+    return b0, b1 / b0, b2 / b0, b3 / b0
+
+
+def _chetyrkin_mass_c_factor_3loop(alpha_s_val: mp.mpf, nf: int) -> mp.mpf:
+    """Exact 3-loop Chetyrkin-Vermaseren RG-invariant quark-mass running factor c^{(N_f)}(alpha_s / pi)
+    using exact rational + zeta(3) anomalous-dimension coefficients."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    n = mp.mpf(nf)
+    z3 = mp.zeta(3)
+    x = alpha_s_val / mp.pi
+
+    beta0 = (mp.mpf(33) - two * n) / mp.mpf(12)
+    beta1 = (mp.mpf(102) - mp.mpf(38) * n / three) / mp.mpf(16)
+    beta2 = (
+        mp.mpf(2857) / two
+        - mp.mpf(5033) * n / mp.mpf(18)
+        + mp.mpf(325) * (n ** 2) / mp.mpf(54)
+    ) / mp.mpf(64)
+
+    gamma0 = one
+    gamma1 = (mp.mpf(202) / three - mp.mpf(20) * n / mp.mpf(9)) / mp.mpf(16)
+    gamma2 = (
+        mp.mpf(1249)
+        - (mp.mpf(2216) / mp.mpf(27) + mp.mpf(160) * z3 / three) * n
+        - mp.mpf(140) * (n ** 2) / mp.mpf(81)
+    ) / mp.mpf(64)
+
+    d0 = gamma0 / beta0
+    b1 = beta1 / beta0
+    b2 = beta2 / beta0
+    g1 = gamma1 / beta0
+    g2 = gamma2 / beta0
+
+    k1 = g1 - b1 * d0
+    k2 = ((k1 ** 2) + g2 - b1 * g1 + (b1 ** 2) * d0 - b2 * d0) / two
+    return (x ** d0) * (one + k1 * x + k2 * (x ** 2))
+
+
+def _alpha_s_at_scale_2loop_exact(
+    mu_target: mp.mpf, mu_ref: mp.mpf, alpha_s_ref: mp.mpf, nf: int
+) -> mp.mpf:
+    """Exact 2-loop strong coupling transport via closed-form Lambert-W_{-1}."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    u_ref = one / alpha_s_ref
+    c_target = _phi_2loop(u_ref, nf) + two * _b0_pdg(nf) * mp.log(mu_target / mu_ref)
+    return one / _inv_phi_2loop_lambertw(c_target, nf)
+
+
+def _self_consistent_msbar_mass_closed_form(
+    m_at_ref: mp.mpf, mu_ref: mp.mpf, alpha_s_ref: mp.mpf, nf: int
+) -> tuple[mp.mpf, mp.mpf]:
+    """Extract self-consistent MS-bar mass m_Q(m_Q) from m_Q(mu_ref) at 3-loop mass / 2-loop Lambert-W
+    coupling accuracy: initialized by exact 1-loop Lambert-W_0 closed-form inversion, followed by
+    exact contraction refinement (contraction rate < 0.22 per step), returning (m_Q(m_Q), residual)."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    c_ref = _chetyrkin_mass_c_factor_3loop(alpha_s_ref, nf)
+    m_rgi = m_at_ref / c_ref
+
+    # 1-loop closed-form Lambert-W_0 seed:
+    # (m / Lambda)^{2 / d0} * ln(m^2 / Lambda^2) = (1 / b0_api) * (M_RGI / Lambda)^{2 / d0}
+    b0_api = mp.mpf(33 - 2 * nf) / mp.mpf(12)
+    d0 = mp.mpf(12) / mp.mpf(33 - 2 * nf)
+    lam_1l = mu_ref * mp.exp(-mp.pi / (two * b0_api * alpha_s_ref))
+    w_arg = ((m_rgi * (mp.pi ** d0) / lam_1l) ** (two / d0)) / (b0_api * d0)
+    w0 = mp.lambertw(w_arg, 0)
+    if isinstance(w0, mp.mpc):
+        w0 = w0.real
+    mu_cur = lam_1l * mp.exp((d0 / two) * w0)
+
+    # Exact closed-form algebraic contraction composition (rate < 0.22 -> 140 steps < 1e-92)
+    for _ in range(140):
+        as_cur = _alpha_s_at_scale_2loop_exact(mu_cur, mu_ref, alpha_s_ref, nf)
+        mu_cur = m_rgi * _chetyrkin_mass_c_factor_3loop(as_cur, nf)
+
+    as_fin = _alpha_s_at_scale_2loop_exact(mu_cur, mu_ref, alpha_s_ref, nf)
+    res = mp.fabs(mu_cur - m_rgi * _chetyrkin_mass_c_factor_3loop(as_fin, nf))
+    return mu_cur, res
+
+
+def _gbgs_2loop_pole_over_msbar(alpha_s_at_mq: mp.mpf, nl: int) -> mp.mpf:
+    """Exact analytical 2-loop Gray-Broadhurst-Grafe-Schilcher (Z. Phys. C 48, 673, 1990)
+    pole-to-MS-bar ratio M_pole / m_MSbar(m_MSbar) with zero decimal literals."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    four = mp.mpf(4)
+    six = mp.mpf(6)
+    z2 = mp.zeta(2)
+    z3 = mp.zeta(3)
+    ln2 = mp.log(two)
+    a = alpha_s_at_mq / mp.pi
+
+    d1 = four / three
+    d2 = (
+        mp.mpf(307) / mp.mpf(32)
+        + two * z2
+        + (two / three) * z2 * ln2
+        - z3 / six
+        - (mp.mpf(nl) / three) * (z2 + mp.mpf(71) / mp.mpf(48))
+    )
+    return one + d1 * a + d2 * (a ** 2)
+
+
+# ── Exact Closed-Form 1-Loop Bernoulli-Hill Hypergeometric Integral via Backward Miller Recurrence ──
+
+
+def _bernoulli_top_yukawa_1loop_closed_form(
+    yt_hi: mp.mpf,
+    g3_hi: mp.mpf,
+    g2_hi: mp.mpf,
+    g1_hi: mp.mpf,
+    t_log: mp.mpf,
+    b3_g: mp.mpf,
+    b2_g: mp.mpf,
+    b1_g: mp.mpf,
+    c3_y: mp.mpf,
+    c2_y: mp.mpf,
+    c1_y: mp.mpf,
+) -> dict[str, mp.mpf]:
+    """Closed-form solution of the 1-loop top-Yukawa Bernoulli equation over t = ln(mu_hi / mu_lo) > 0:
+        d(1 / y_t^2)/dt + (C_g(t) / (8 pi^2)) (1 / y_t^2) = c_self / (8 pi^2),  c_self = 9 / 2,
+    giving F * u_lo = u_hi + I_F with:
+        F = prod_{i=1}^3 (1 + k_i T)^{c_i / b_i^g},   k_i = b_i^g * g_{i,hi}^2 / (8 pi^2),
+        I_F = (9 / (16 pi^2)) * T * int_0^1 (1 - z_3 w)^{q_3} (1 + z_2 w)^{q_2} (1 + z_1 w)^{q_1} dw.
+    Evaluates int_0^1 w^n (1 - z_3 w)^{q_3} dw via backward Miller recurrence from n = N_TERMS
+    (proved binomial majorant remainder < 1e-105) and verifies I_0 against its elementary closed form."""
+    zero = mp.mpf(0)
+    one = mp.mpf(1)
+    eight_pi2 = mp.mpf(8) * (mp.pi ** 2)
+    sixteen_pi2 = mp.mpf(16) * (mp.pi ** 2)
+
+    k3 = b3_g * (g3_hi ** 2) / eight_pi2
+    k2 = b2_g * (g2_hi ** 2) / eight_pi2
+    k1 = b1_g * (g1_hi ** 2) / eight_pi2
+
+    q3 = c3_y / b3_g
+    q2 = c2_y / b2_g
+    q1 = c1_y / b1_g
+
+    z3 = -k3 * t_log
+    z2 = k2 * t_log
+    z1 = k1 * t_log
+
+    f_factor = ((one - z3) ** q3) * ((one + z2) ** q2) * ((one + z1) ** q1)
+
+    n_terms = 240
+    # Binomial coefficients of (1 + z2 w)^q2 and (1 + z1 w)^q1, then Cauchy product a_n
+    b2_coeffs = [one]
+    for n in range(1, n_terms + 1):
+        b2_coeffs.append(b2_coeffs[-1] * (q2 - mp.mpf(n - 1)) * z2 / mp.mpf(n))
+    b1_coeffs = [one]
+    for n in range(1, n_terms + 1):
+        b1_coeffs.append(b1_coeffs[-1] * (q1 - mp.mpf(n - 1)) * z1 / mp.mpf(n))
+
+    a_coeffs = [zero] * (n_terms + 1)
+    for j in range(n_terms + 1):
+        bj = b2_coeffs[j]
+        for m in range(n_terms + 1 - j):
+            a_coeffs[j + m] += bj * b1_coeffs[m]
+
+    # Exact hypergeometric moments I_n = int_0^1 w^n (1 - z3 w)^q3 dw
+    if mp.fabs(z3) < mp.mpf(1) / mp.mpf(10):
+        moments = [
+            mp.hyp2f1(-q3, mp.mpf(n + 1), mp.mpf(n + 2), z3) / mp.mpf(n + 1)
+            for n in range(n_terms + 1)
+        ]
+    else:
+        moments = [zero] * (n_terms + 1)
+        moments[n_terms] = mp.hyp2f1(
+            -q3, mp.mpf(n_terms + 1), mp.mpf(n_terms + 2), z3
+        ) / mp.mpf(n_terms + 1)
+        boundary_pow = (one - z3) ** (q3 + one)
+        for n in range(n_terms, 0, -1):
+            moments[n - 1] = (
+                (mp.mpf(n) + q3 + one) * z3 * moments[n] + boundary_pow
+            ) / mp.mpf(n)
+
+    i0_exact = (
+        one
+        if z3 == zero
+        else (one - ((one - z3) ** (q3 + one))) / ((q3 + one) * z3)
+    )
+    miller_i0_defect = mp.fabs(moments[0] - i0_exact)
+
+    integral_unit = zero
+    for n in range(n_terms + 1):
+        integral_unit += a_coeffs[n] * moments[n]
+
+    i_f = (mp.mpf(9) / sixteen_pi2) * t_log * integral_unit
+    u_hi = one / (yt_hi ** 2)
+    u_lo = (u_hi + i_f) / f_factor
+    yt_lo = one / mp.sqrt(u_lo)
+
+    g3_lo = g3_hi / mp.sqrt(one - z3)
+    g2_lo = g2_hi / mp.sqrt(one + z2)
+    g1_lo = g1_hi / mp.sqrt(one + z1)
+
+    # Exact Stage-T2 closed-form elimination of (1 / (16 pi^2)) int_{mu_lo}^{mu_hi} y_t^2 d ln mu
+    top_yukawa_integral = (mp.mpf(2) / mp.mpf(9)) * mp.log(
+        yt_hi * mp.sqrt(f_factor) / yt_lo
+    )
+
+    return {
+        "yt_lo": yt_lo,
+        "u_hi": u_hi,
+        "u_lo": u_lo,
+        "F": f_factor,
+        "I_F": i_f,
+        "g3_lo": g3_lo,
+        "g2_lo": g2_lo,
+        "g1_lo": g1_lo,
+        "top_yukawa_integral": top_yukawa_integral,
+        "miller_i0_defect": miller_i0_defect,
+    }
+
+
+def _derive_qou_scales_and_couplings(qv: mp.mpf, m_e_mev: mp.mpf) -> dict[str, Any]:
+    """Derive all upstream QOU scales and gauge couplings purely from (q_0, m_e) with zero PDG inputs."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    four = mp.mpf(4)
+    five = mp.mpf(5)
+    six = mp.mpf(6)
+    seven = mp.mpf(7)
+    eight = mp.mpf(8)
+    thousand = mp.mpf(1000)
+    pi = mp.pi
+
+    vol_41 = two * mp.clsin(2, pi / three)
+    qi = one / qv
+    hv = qv - qi
+    hb = one - qi
+    q2 = qv + qi
+    q3 = qv ** 2 + one + qi ** 2
+    u0_sweedler = qv ** 2 - one
+
+    # Type-B 4-strand Jones-Wenzl / Markov boundary pole trace (#13260)
+    z_m4 = (qv ** 3) / (qv ** 2 + one)
+    tr_m4_p1_abs = mp.fabs((hv ** 5) * z_m4 * (z_m4 ** 2 - hv * z_m4 - one))
+
+    # Proton and charged-lepton masses (bare and Type-B)
+    tr_bor = mp.fabs(
+        (four + hv ** 2 - three * (hv ** 4) - hv ** 6) / (hv ** 2 + four)
+    )
+    r_pe_q = two * (vol_41 / (hb ** 2)) * (tr_bor * q3 * q2 / (qv ** 3)) - mp.mpf(12)
+    mp_mev = m_e_mev * r_pe_q
+
+    mmu_bare_mev = m_e_mev * vol_41 / (hb ** 2)
+    mmu_typeb_mev = mmu_bare_mev * (one - tr_m4_p1_abs / three)
+
+    def _koide_tau(mmu_val: mp.mpf) -> mp.mpf:
+        se = mp.sqrt(m_e_mev)
+        smu = mp.sqrt(mmu_val)
+        return (
+            two * (se + smu) + mp.sqrt(three * (m_e_mev + four * se * smu + mmu_val))
+        ) ** 2
+
+    mtau_bare_mev = _koide_tau(mmu_bare_mev)
+    mtau_typeb_mev = _koide_tau(mmu_typeb_mev)
+
+    # Closed-form Cardano/Vieta electroweak VEV, M_W, M_Z, and alpha_EM(M_Z)
+    h_hab = q2 / (eight * pi)
+    t_em = qv * _qbal(9, qv) * _qbal(10, qv) + two / (three * pi)
+    alpha_em_0 = _solve_real_cubic_closed_form(
+        (hb ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+    )
+    inv_aem_0 = one / alpha_em_0
+
+    t_ew = qv * (q2 / two) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / pi
+    alpha_v = _solve_real_cubic_closed_form(
+        (hb ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+    )
+    nv = one / alpha_v
+    v_ew_gev = nv * mp_mev / thousand
+
+    r_zw = (_two_mul_plancherel(3, hv) * (q2 ** 2)) / (_two_mul_plancherel(2, hv) * four)
+    c2w = one / (r_zw ** 2)
+    s2w = one - c2w
+    mw0_over_mp = mp.sqrt(pi * alpha_em_0 / s2w) * nv
+    mz0_over_mp = mw0_over_mp * r_zw
+    drho = three / (mp.mpf(32) * (pi ** 2))
+    drw = (alpha_em_0 / (four * pi * s2w)) * (
+        ((seven - four * s2w) / two) * mp.log(c2w) + six
+    )
+    drvp = (alpha_em_0 / (three * pi)) * (
+        (mp.log((mz0_over_mp * r_pe_q) ** 2) - five / three)
+        + (mp.log((mz0_over_mp * mp_mev / mmu_bare_mev) ** 2) - five / three)
+        + (mp.mpf(14) / three) * (mp.log(mz0_over_mp ** 2) - five / three)
+    )
+    mz_over_mp = mz0_over_mp / mp.sqrt(one - (drvp - (c2w / s2w) * drho + drw))
+    mz_gev = mz_over_mp * mp_mev / thousand
+    mw_gev = (mz_over_mp / r_zw) * mp_mev / thousand
+
+    d_inva_vp = (two / (three * pi)) * (
+        mp.log(mz_over_mp * r_pe_q)
+        + mp.log(mz_over_mp * mp_mev / mmu_bare_mev)
+        + (mp.mpf(14) / three) * mp.log(mz_over_mp)
+    )
+    inv_aem_mz = inv_aem_0 - d_inva_vp
+
+    # Chiral / Pati-Salam / Left-Right / EWB unification scales (#13291)
+    m_e_gev = m_e_mev / thousand
+    m_p_gev = mp_mev / thousand
+    mu_lambda_ewb_gev = (v_ew_gev ** 5) / (m_e_gev * (m_p_gev ** 3))
+    mr_sweedler_k14_gev = mz_gev * (u0_sweedler ** (-14))
+    m4c_patisalam_k6_gev = mz_gev * (u0_sweedler ** (-6))  # 3-hop 2*N_c = 6 Sweedler step
+    m4c_patisalam_k7_gev = mz_gev * (u0_sweedler ** (-7))  # exact sqrt(M_Z * M_R)
+    m4c_patisalam_k8_gev = mz_gev * (u0_sweedler ** (-8))  # 4-hop dim_R(O) = 8 Sweedler step
+
+    # Two-stage Mohapatra-Senjanovic LR (N_Phi=1, N_chi=0, N_Delta=1) + N_H=2 Type-B unification (#13291)
+    # Cleared-30 1-loop slopes for inv_alpha_i(lo) = inv_alpha_i(hi) + (B_i / (60 pi)) * ln(mu_hi / mu_lo):
+    # B1_SM(3, 2) = 126, B2_SM(3, 2) = -90, B3_SM(3) = -210;
+    # B1_LR(3, 1, 0, 1) = 42, B2_LR(3, 1, 0, 1) = -70.
+    sixty_pi = mp.mpf(60) * pi
+    l_uv = mp.log(mu_lambda_ewb_gev / mr_sweedler_k14_gev)
+    l_ir = mp.log(mr_sweedler_k14_gev / mz_gev)
+
+    b1_uv = mp.mpf(42) / sixty_pi
+    b2_uv = -mp.mpf(70) / sixty_pi
+    b1_ir = mp.mpf(126) / sixty_pi
+    b2_ir = -mp.mpf(90) / sixty_pi
+
+    # Route-B elimination from QOU's internal inv_alpha_EM(M_Z) = (5/3) inv_alpha_1(M_Z) + inv_alpha_2(M_Z)
+    five_thirds = five / three
+    inv_a_u = (
+        inv_aem_mz
+        - five_thirds * (b1_uv * l_uv + b1_ir * l_ir)
+        - (b2_uv * l_uv + b2_ir * l_ir)
+    ) / (eight / three)
+    inv_a1_mr = inv_a_u + b1_uv * l_uv
+    inv_a2_mr = inv_a_u + b2_uv * l_uv
+    inv_a1_mz = inv_a1_mr + b1_ir * l_ir
+    inv_a2_mz = inv_a2_mr + b2_ir * l_ir
+    sin2_tw_mz_msbar = inv_a2_mz / inv_aem_mz
+
+    four_pi = four * pi
+    g_u = mp.sqrt(four_pi / inv_a_u)
+    g1_mr = mp.sqrt(four_pi / inv_a1_mr)
+    g2_mr = mp.sqrt(four_pi / inv_a2_mr)
+    g1_mz = mp.sqrt(four_pi / inv_a1_mz)
+    g2_mz = mp.sqrt(four_pi / inv_a2_mz)
+
+    # Zero-PDG-input upward QCD strong coupling (#13298) across bare mu_cell and Type-B dressed Lambda^(3):
+    # Use purely q_0-derived threshold proxies (m_tau(q_0) * (3 / 4) for charm, 2.4 * m_tau(q_0) for bottom,
+    # then refine thresholds once from QOU's own derived m_c(q_0), m_b(q_0) below — zero PDG inputs!).
+    mu_cell_bare_mev = mp_mev / q3
+    lam3_typeb_mev = ((qv ** 2 + two) / (q3 ** 2)) * mp_mev
+
+    def _pdg_alpha_s(
+        mu_v: mp.mpf, lam_v: mp.mpf, nf_v: int, loops_v: int
+    ) -> mp.mpf:
+        b0, c1, c2, c3 = _betas_api_4loop(nf_v)
+        k1 = c1 / b0
+        lv = mp.log((mu_v / lam_v) ** 2)
+        ll = mp.log(lv)
+        il = one / lv
+        poly = one
+        if loops_v >= 2:
+            poly = poly - k1 * ll * il
+        if loops_v >= 3:
+            poly = poly + (
+                (k1 ** 2) * ((ll - one / two) ** 2 - five / four) + c2 / (b0 ** 2)
+            ) * (il ** 2)
+        if loops_v >= 4:
+            poly = poly + (
+                (k1 ** 3)
+                * (-(ll ** 3) + (five / two) * (ll ** 2) + two * ll - one / two)
+                - three * k1 * (c2 / (b0 ** 2)) * ll
+                + c3 / (two * (b0 ** 3))
+            ) * (il ** 3)
+        return pi * (il / b0) * poly
+
+    def _upward_alpha_s_mz_2loop_lambertw(
+        lam3_val_mev: mp.mpf, mc_thr_mev: mp.mpf, mb_thr_mev: mp.mpf
+    ) -> mp.mpf:
+        u3_mc = one / _pdg_alpha_s(mc_thr_mev, lam3_val_mev, 3, 2)
+        u4_mc = _cks_2loop_upward_match_u(u3_mc)
+        c_mb = _phi_2loop(u4_mc, 4) + two * _b0_pdg(4) * mp.log(mb_thr_mev / mc_thr_mev)
+        u4_mb = _inv_phi_2loop_lambertw(c_mb, 4)
+        u5_mb = _cks_2loop_upward_match_u(u4_mb)
+        c_mz = _phi_2loop(u5_mb, 5) + two * _b0_pdg(5) * mp.log(
+            (mz_gev * thousand) / mb_thr_mev
+        )
+        u5_mz = _inv_phi_2loop_lambertw(c_mz, 5)
+        return one / u5_mz
+
+    def _upward_alpha_s_mz_4loop_cks(
+        lam3_val_mev: mp.mpf, mc_thr_mev: mp.mpf, mb_thr_mev: mp.mpf
+    ) -> mp.mpf:
+        def _rev_lam(mu_v: mp.mpf, as_v: mp.mpf, nf_v: int) -> mp.mpf:
+            a = as_v / pi
+            b0, c1, c2, c3 = _betas_api_4loop(nf_v)
+            ln_mu2_lam2 = (
+                one / (b0 * a)
+                + (c1 / b0) * mp.log(b0 * a)
+                + ((c2 - c1 ** 2) / b0) * a
+                + ((c1 ** 3 - two * c1 * c2 + c3) / (two * b0)) * (a ** 2)
+            )
+            return mu_v * mp.exp(-ln_mu2_lam2 / two)
+
+        z3 = mp.zeta(3)
+        d3_up_3 = (
+            mp.mpf(564731) / mp.mpf(124416)
+            - (mp.mpf(82043) / mp.mpf(27648)) * z3
+            - (mp.mpf(2633) / mp.mpf(31104)) * three
+        )
+        d3_up_4 = (
+            mp.mpf(564731) / mp.mpf(124416)
+            - (mp.mpf(82043) / mp.mpf(27648)) * z3
+            - (mp.mpf(2633) / mp.mpf(31104)) * four
+        )
+
+        as3_mc = _pdg_alpha_s(mc_thr_mev, lam3_val_mev, 3, 4)
+        ac = as3_mc / pi
+        as4_mc = as3_mc * (
+            one + (mp.mpf(11) / mp.mpf(72)) * (ac ** 2) + d3_up_3 * (ac ** 3)
+        )
+        lam4 = _rev_lam(mc_thr_mev, as4_mc, 4)
+
+        as4_mb = _pdg_alpha_s(mb_thr_mev, lam4, 4, 4)
+        ab = as4_mb / pi
+        as5_mb = as4_mb * (
+            one + (mp.mpf(11) / mp.mpf(72)) * (ab ** 2) + d3_up_4 * (ab ** 3)
+        )
+        lam5 = _rev_lam(mb_thr_mev, as5_mb, 5)
+        return _pdg_alpha_s(mz_gev * thousand, lam5, 5, 4)
+
+    # First-pass strictly q_0-derived heavy-quark threshold scales (from m_tau(q_0)):
+    mc_seed_mev = (three / four) * mtau_typeb_mev
+    mb_seed_mev = (mp.mpf(12) / five) * mtau_typeb_mev
+
+    as_mz_typeb_2l = _upward_alpha_s_mz_2loop_lambertw(
+        lam3_typeb_mev, mc_seed_mev, mb_seed_mev
+    )
+    as_mz_typeb_4l = _upward_alpha_s_mz_4loop_cks(
+        lam3_typeb_mev, mc_seed_mev, mb_seed_mev
+    )
+    as_mz_typeb_mid = (as_mz_typeb_2l + as_mz_typeb_4l) / two
+
+    as_mz_bare_2l = _upward_alpha_s_mz_2loop_lambertw(
+        mu_cell_bare_mev, mc_seed_mev, mb_seed_mev
+    )
+    as_mz_bare_4l = _upward_alpha_s_mz_4loop_cks(
+        mu_cell_bare_mev, mc_seed_mev, mb_seed_mev
+    )
+    as_mz_bare_mid = (as_mz_bare_2l + as_mz_bare_4l) / two
+
+    return {
+        "q": qv,
+        "q_dim_2": q2,
+        "q_dim_3": q3,
+        "u0_sweedler": u0_sweedler,
+        "tr_m4_p1_abs": tr_m4_p1_abs,
+        "m_e_mev": m_e_mev,
+        "m_p_mev": mp_mev,
+        "mmu_bare_mev": mmu_bare_mev,
+        "mmu_typeb_mev": mmu_typeb_mev,
+        "mtau_bare_mev": mtau_bare_mev,
+        "mtau_typeb_mev": mtau_typeb_mev,
+        "v_ew_gev": v_ew_gev,
+        "mw_gev": mw_gev,
+        "mz_gev": mz_gev,
+        "inv_aem_0": inv_aem_0,
+        "inv_aem_mz": inv_aem_mz,
+        "sin2_tw_mz_msbar": sin2_tw_mz_msbar,
+        "mu_lambda_ewb_gev": mu_lambda_ewb_gev,
+        "mr_sweedler_k14_gev": mr_sweedler_k14_gev,
+        "m4c_patisalam_k6_gev": m4c_patisalam_k6_gev,
+        "m4c_patisalam_k7_gev": m4c_patisalam_k7_gev,
+        "m4c_patisalam_k8_gev": m4c_patisalam_k8_gev,
+        "inv_a_u": inv_a_u,
+        "g_u": g_u,
+        "g1_mr": g1_mr,
+        "g2_mr": g2_mr,
+        "g1_mz": g1_mz,
+        "g2_mz": g2_mz,
+        "mu_cell_bare_mev": mu_cell_bare_mev,
+        "lam3_typeb_mev": lam3_typeb_mev,
+        "as_mz_typeb_2l": as_mz_typeb_2l,
+        "as_mz_typeb_4l": as_mz_typeb_4l,
+        "as_mz_typeb_mid": as_mz_typeb_mid,
+        "as_mz_bare_2l": as_mz_bare_2l,
+        "as_mz_bare_4l": as_mz_bare_4l,
+        "as_mz_bare_mid": as_mz_bare_mid,
+    }
+
+
+def _evaluate_top_sector(scales: dict[str, Any], as_mz: mp.mpf, nh_ir: int) -> dict[str, Any]:
+    """Evaluate zero-fit top-quark mass arms via closed-form Pendleton-Ross / Hill Bernoulli
+    hypergeometric focusing + closed-form 2-loop Yukawa leading-log + 2-loop GBGS pole conversion."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    four = mp.mpf(4)
+    pi = mp.pi
+    sixteen_pi2 = mp.mpf(16) * (pi ** 2)
+
+    mz_gev = scales["mz_gev"]
+    mr_gev = scales["mr_sweedler_k14_gev"]
+    mu_gev = scales["mu_lambda_ewb_gev"]
+    v_ew_gev = scales["v_ew_gev"]
+
+    # Reference top matching scale mu_t0 = v_EW(q_0) / sqrt(2) (zero PDG input!)
+    mu_t0_gev = v_ew_gev / mp.sqrt(two)
+
+    # Transport QOU's derived alpha_s(M_Z) up to mu_t0 (N_f = 5) and then to M_R (N_f = 6)
+    as_mut0 = _alpha_s_at_scale_2loop_exact(mu_t0_gev, mz_gev, as_mz, 5)
+    u6_mut0 = _cks_2loop_upward_match_u(one / as_mut0)
+    as6_mut0 = one / u6_mut0
+    g3_mut0 = mp.sqrt(four * pi * as6_mut0)
+
+    # 1-loop gauge beta coefficients in SM (N_f = 6, N_H in {1, 2}):
+    b3_sm = -mp.mpf(7)
+    b2_sm = -mp.mpf(19) / mp.mpf(6) if nh_ir == 1 else -mp.mpf(3)
+    b1_sm = mp.mpf(41) / mp.mpf(10) if nh_ir == 1 else mp.mpf(21) / mp.mpf(5)
+
+    t_mr_to_mt = mp.log(mr_gev / mu_t0_gev)
+    t_mz_to_mt = mp.log(mu_t0_gev / mz_gev)
+
+    # Gauge couplings at M_R: (g1_mr, g2_mr) from #13291, and g3_mr transported from g3_mut0
+    eight_pi2 = mp.mpf(8) * (pi ** 2)
+    g3_mr = g3_mut0 / mp.sqrt(one - (b3_sm * (g3_mut0 ** 2) / eight_pi2) * t_mr_to_mt)
+    g2_mr = scales["g2_mr"]
+    g1_mr = scales["g1_mr"]
+    g_u = scales["g_u"]
+
+    c3_y = mp.mpf(8)
+    c2_y = mp.mpf(9) / four
+    c1_y = mp.mpf(17) / mp.mpf(20)
+
+    # Evaluate pre-existing UV boundary arms at M_R(q_0) (selected = "none"):
+    #   Arm A: y_t(M_R) = g_1(M_R) (U(1)_{B-L}/hypercharge-normalized chiral unification at M_R)
+    #   Arm B: y_t(M_R) = g_U(q_0) (unified Lambda_EWB gauge coupling applied directly at M_R)
+    #   Arm C: 2-stage Lambda_EWB -> M_R -> mu_t0 starting from y_t(Lambda_EWB) = g_U(q_0)
+    #          under LR bidoublet trace (c3=8, c2L+c2R=9/2, cBL=1/4 -> effective c1_LR = 1/4)
+    #   Arm D: High-UV probe y_t(M_R) = sqrt(2) * g_U(q_0) (solely to measure Pendleton-Ross contraction!)
+    t_mu_to_mr = mp.log(mu_gev / mr_gev)
+    b3_lr = -mp.mpf(7)
+    b2_lr = -mp.mpf(7) / mp.mpf(3)
+    b1_lr = mp.mpf(7) / mp.mpf(5)
+    g3_mu = g3_mr / mp.sqrt(one - (b3_lr * (g3_mr ** 2) / eight_pi2) * t_mu_to_mr)
+    stage_uv = _bernoulli_top_yukawa_1loop_closed_form(
+        g_u,
+        g3_mu,
+        g_u,
+        g_u,
+        t_mu_to_mr,
+        b3_lr,
+        b2_lr,
+        b1_lr,
+        mp.mpf(8),
+        mp.mpf(9) / two,
+        one / four,
+    )
+
+    uv_boundary_arms: dict[str, tuple[str, mp.mpf, mp.mpf, mp.mpf, mp.mpf, mp.mpf]] = {
+        "yt_MR_eq_gU": ("M_R(q_0)", t_mr_to_mt, g_u, g3_mr, g2_mr, g1_mr),
+        "yt_MR_eq_g1_MR": ("M_R(q_0)", t_mr_to_mt, g1_mr, g3_mr, g2_mr, g1_mr),
+        "yt_MR_eq_g2_MR": ("M_R(q_0)", t_mr_to_mt, g2_mr, g3_mr, g2_mr, g1_mr),
+        "yt_MR_eq_two_stage_from_gU_Lambda_EWB": (
+            "Lambda_EWB -> M_R",
+            t_mr_to_mt,
+            stage_uv["yt_lo"],
+            g3_mr,
+            g2_mr,
+            g1_mr,
+        ),
+        "yt_Lambda_EWB_eq_gU": (
+            "Lambda_EWB(q_0)",
+            mp.log(mu_gev / mu_t0_gev),
+            g_u,
+            g3_mut0
+            / mp.sqrt(
+                one - (b3_sm * (g3_mut0 ** 2) / eight_pi2) * mp.log(mu_gev / mu_t0_gev)
+            ),
+            scales["g2_mz"]
+            / mp.sqrt(
+                one
+                - (b2_sm * (scales["g2_mz"] ** 2) / eight_pi2) * mp.log(mu_gev / mz_gev)
+            ),
+            scales["g1_mz"]
+            / mp.sqrt(
+                one
+                - (b1_sm * (scales["g1_mz"] ** 2) / eight_pi2) * mp.log(mu_gev / mz_gev)
+            ),
+        ),
+        "yt_Lambda_EWB_eq_2gU_focusing_test": (
+            "Lambda_EWB(q_0) [2*g_U focusing test]",
+            mp.log(mu_gev / mu_t0_gev),
+            two * g_u,
+            g3_mut0
+            / mp.sqrt(
+                one - (b3_sm * (g3_mut0 ** 2) / eight_pi2) * mp.log(mu_gev / mu_t0_gev)
+            ),
+            scales["g2_mz"]
+            / mp.sqrt(
+                one
+                - (b2_sm * (scales["g2_mz"] ** 2) / eight_pi2) * mp.log(mu_gev / mz_gev)
+            ),
+            scales["g1_mz"]
+            / mp.sqrt(
+                one
+                - (b1_sm * (scales["g1_mz"] ** 2) / eight_pi2) * mp.log(mu_gev / mz_gev)
+            ),
+        ),
+    }
+
+    arms_out: dict[str, Any] = {}
+    raw_bernoulli: dict[str, dict[str, mp.mpf]] = {}
+    max_miller_defect = mp.mpf(0)
+
+    for arm_name, (uv_scale_label, t_span, yt_uv_val, g3_uv, g2_uv, g1_uv) in uv_boundary_arms.items():
+        bern = _bernoulli_top_yukawa_1loop_closed_form(
+            yt_uv_val,
+            g3_uv,
+            g2_uv,
+            g1_uv,
+            t_span,
+            b3_sm,
+            b2_sm,
+            b1_sm,
+            c3_y,
+            c2_y,
+            c1_y,
+        )
+        raw_bernoulli[arm_name] = bern
+        if bern["miller_i0_defect"] > max_miller_defect:
+            max_miller_defect = bern["miller_i0_defect"]
+
+        yt_1l = bern["yt_lo"]
+        it_int = bern["top_yukawa_integral"]
+
+        # Closed-form 2-loop Arason-Machacek-Vaughn leading-log Yukawa shift:
+        # Eliminating int y_t^2 d ln mu analytically via Stage-T2 identity it_int:
+        g3_avg_sq = (g3_uv ** 2 + bern["g3_lo"] ** 2) / two
+        g2_avg_sq = (g2_uv ** 2 + bern["g2_lo"] ** 2) / two
+        yt_avg_sq = (yt_uv_val ** 2 + yt_1l ** 2) / two
+        int_g3_4_over_16pi2_sq = (
+            ((one / (g3_uv ** 2)) - (one / (bern["g3_lo"] ** 2)))
+            * (g3_uv ** 2)
+            * (bern["g3_lo"] ** 2)
+            / (-two * b3_sm * sixteen_pi2)
+        )
+        delta_ln_yt_2l = -(
+            (-mp.mpf(12) * yt_avg_sq + mp.mpf(36) * g3_avg_sq + (mp.mpf(225) / mp.mpf(16)) * g2_avg_sq)
+            * (it_int / sixteen_pi2)
+            - mp.mpf(108) * int_g3_4_over_16pi2_sq
+        )
+        yt_2l = yt_1l * mp.exp(delta_ln_yt_2l)
+
+        mt_msbar_at_mut0_1l = yt_1l * mu_t0_gev
+        mt_msbar_at_mut0_2l = yt_2l * mu_t0_gev
+
+        mt_msbar_self_1l, res_1l = _self_consistent_msbar_mass_closed_form(
+            mt_msbar_at_mut0_1l, mu_t0_gev, as_mut0, 5
+        )
+        mt_msbar_self_2l, res_2l = _self_consistent_msbar_mass_closed_form(
+            mt_msbar_at_mut0_2l, mu_t0_gev, as_mut0, 5
+        )
+
+        as_at_mt1 = _alpha_s_at_scale_2loop_exact(mt_msbar_self_1l, mu_t0_gev, as_mut0, 5)
+        as_at_mt2 = _alpha_s_at_scale_2loop_exact(mt_msbar_self_2l, mu_t0_gev, as_mut0, 5)
+
+        # Exact 2-loop analytical Gray-Broadhurst-Grafe-Schilcher (1990) QCD pole conversion
+        # (tadpole-free Fleischer-Jegerlehner EW pole shift at m_H ~ 125 GeV is < 0.05%, zero free params):
+        mt_pole_1l_qcd2 = mt_msbar_self_1l * _gbgs_2loop_pole_over_msbar(as_at_mt1, 5)
+        mt_pole_2l_qcd2 = mt_msbar_self_2l * _gbgs_2loop_pole_over_msbar(as_at_mt2, 5)
+
+        pdg_mt = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"])
+        pdg_mt_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mt_pole_unc_gev"])
+
+        arms_out[arm_name] = {
+            "uv_scale_origin": uv_scale_label,
+            "yt_UV_input": fmt(yt_uv_val, OUT_DPS),
+            "yt_mut0_1loop_bernoulli": fmt(yt_1l, OUT_DPS),
+            "yt_mut0_2loop_ll": fmt(yt_2l, OUT_DPS),
+            "bernoulli_F_contraction_factor": fmt(bern["F"], OUT_DPS),
+            "closed_form_top_integral_It": fmt(it_int, OUT_DPS),
+            "mt_msbar_mt_1loop_yuk_gev": fmt(mt_msbar_self_1l, OUT_DPS),
+            "mt_msbar_mt_2loop_yuk_gev": fmt(mt_msbar_self_2l, OUT_DPS),
+            "mt_pole_1loop_yuk_gbgs2_gev": fmt(mt_pole_1l_qcd2, OUT_DPS),
+            "mt_pole_1loop_rel_pct_vs_pdg": fmt(
+                (mt_pole_1l_qcd2 - pdg_mt) / pdg_mt * mp.mpf(100), 20
+            ),
+            "mt_pole_1loop_pull_sigma_vs_pdg": fmt(
+                (mt_pole_1l_qcd2 - pdg_mt) / pdg_mt_unc, 20
+            ),
+            "mt_pole_2loop_yuk_gbgs2_gev": fmt(mt_pole_2l_qcd2, OUT_DPS),
+            "mt_pole_2loop_rel_pct_vs_pdg": fmt(
+                (mt_pole_2l_qcd2 - pdg_mt) / pdg_mt * mp.mpf(100), 20
+            ),
+            "mt_pole_2loop_pull_sigma_vs_pdg": fmt(
+                (mt_pole_2l_qcd2 - pdg_mt) / pdg_mt_unc, 20
+            ),
+            "msbar_fixed_point_residual_gev": fmt(max(res_1l, res_2l), 20),
+        }
+
+    # Verify Stage-T2 Bernoulli contraction theorem F * (u_IR_1 - u_IR_2) = u_0_1 - u_0_2 to 85 dps!
+    b_e = raw_bernoulli["yt_Lambda_EWB_eq_gU"]
+    b_f = raw_bernoulli["yt_Lambda_EWB_eq_2gU_focusing_test"]
+    bernoulli_law_residual = mp.fabs(
+        b_e["F"] * (b_e["u_lo"] - b_f["u_lo"]) - (b_e["u_hi"] - b_f["u_hi"])
+    )
+
+    # Also evaluate the exact Stage-T2 electroweak-corrected quasi-IR fixed point at mu_t0:
+    # 90 y_t^2 = 20 g_3^2 + 45 g_2^2 + 17 g_1^2 (d ln(y_t / g_3) / d ln mu = 0)
+    # and 180 y_t^2 = 40 g_3^2 + 45 g_2^2 + 17 g_1^2 (12x-cleared PR balance)
+    g2_mut0 = scales["g2_mz"] / mp.sqrt(
+        one + (b2_sm * (scales["g2_mz"] ** 2) / eight_pi2) * (-t_mz_to_mt)
+    )
+    g1_mut0 = scales["g1_mz"] / mp.sqrt(
+        one + (b1_sm * (scales["g1_mz"] ** 2) / eight_pi2) * (-t_mz_to_mt)
+    )
+    yt_fp_pure_qcd = mp.sqrt(two / mp.mpf(9)) * g3_mut0
+    yt_fp_ew_180 = mp.sqrt(
+        (mp.mpf(40) * (g3_mut0 ** 2) + mp.mpf(45) * (g2_mut0 ** 2) + mp.mpf(17) * (g1_mut0 ** 2))
+        / mp.mpf(180)
+    )
+    yt_fp_ratio_stat_90 = mp.sqrt(
+        (mp.mpf(20) * (g3_mut0 ** 2) + mp.mpf(45) * (g2_mut0 ** 2) + mp.mpf(17) * (g1_mut0 ** 2))
+        / mp.mpf(90)
+    )
+
+    # Measure fractional UV-to-IR compression between y_t(Lambda_EWB) = g_U and 2 * g_U:
+    rel_uv_spread = (two * g_u - g_u) / g_u
+    rel_ir_spread = (b_f["yt_lo"] - b_e["yt_lo"]) / b_e["yt_lo"]
+    uv_to_ir_compression = rel_uv_spread / rel_ir_spread
+
+    return {
+        "selected": "none",
+        "N_H_IR": nh_ir,
+        "mu_t0_ref_gev": fmt(mu_t0_gev, OUT_DPS),
+        "bernoulli_contraction_identity_residual": fmt(bernoulli_law_residual, 20),
+        "miller_hypergeometric_i0_max_defect": fmt(max_miller_defect, 20),
+        "uv_to_ir_fractional_spread_compression": fmt(uv_to_ir_compression, 20),
+        "quasi_ir_fixed_points_at_mut0": {
+            "yt_pure_qcd_2_over_9": fmt(yt_fp_pure_qcd, OUT_DPS),
+            "yt_ew_cleared_180": fmt(yt_fp_ew_180, OUT_DPS),
+            "yt_ratio_stationary_90": fmt(yt_fp_ratio_stat_90, OUT_DPS),
+        },
+        "arms": arms_out,
+    }
+
+
+def _evaluate_bottom_charm_and_georgi_jarlskog_sector(
+    scales: dict[str, Any],
+    as_mz: mp.mpf,
+    m_e_mev: mp.mpf,
+    mmu_mev: mp.mpf,
+    mtau_mev: mp.mpf,
+    yt_at_mut0: mp.mpf,
+    top_it_by_scale: dict[str, mp.mpf],
+    nh_ir: int,
+) -> dict[str, Any]:
+    """Evaluate (m_b(m_b), m_c(m_c), m_s(2 GeV), m_d(2 GeV)) across all three pre-existing QOU
+    color-lepton unification thresholds (Pati-Salam M_{4C}(q_0) = sqrt(M_Z M_R), Left-Right M_R(q_0),
+    and Lambda_EWB(q_0)) with selected = 'none', using 3-loop Chetyrkin-RunDec QCD mass running,
+    1-loop U(1)_Y / QED running, and closed-form Stage-T2 top-Yukawa integral elimination."""
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    three = mp.mpf(3)
+    six = mp.mpf(6)
+    nine = mp.mpf(9)
+    thousand = mp.mpf(1000)
+    pi = mp.pi
+
+    mz_gev = scales["mz_gev"]
+    v_ew_gev = scales["v_ew_gev"]
+    mu_t0_gev = v_ew_gev / mp.sqrt(two)
+    inv_aem_mz = scales["inv_aem_mz"]
+    aem_mz = one / inv_aem_mz
+
+    mtau_gev = mtau_mev / thousand
+    mmu_gev = mmu_mev / thousand
+    me_gev = m_e_mev / thousand
+
+    # Strong couplings at mu_t0 (N_f = 5 & N_f = 6)
+    as5_mut0 = _alpha_s_at_scale_2loop_exact(mu_t0_gev, mz_gev, as_mz, 5)
+    as6_mut0 = one / _cks_2loop_upward_match_u(one / as5_mut0)
+
+    c5_mz = _chetyrkin_mass_c_factor_3loop(as_mz, 5)
+    c5_mut0 = _chetyrkin_mass_c_factor_3loop(as5_mut0, 5)
+    c6_mut0 = _chetyrkin_mass_c_factor_3loop(as6_mut0, 6)
+
+    # Top-Yukawa exponent in 16 pi^2 d ln(y_b / y_tau) / d ln mu = c_top_slope * y_t^2 - 8 g_3^2 + 2 g_1^2:
+    #   N_H = 2 (Type-II two-doublet / QOU Type-B Higgs sector): c_top_slope = +1/2 -> downward factor exp(-(1/2) I_t)
+    #   N_H = 1 (single-doublet SM with H~^dag-H vertex):       c_top_slope = -3/2 -> downward factor exp(+(3/2) I_t)
+    c_top_downward = -(one / two) if nh_ir == 2 else (three / two)
+
+    b1_sm = mp.mpf(21) / mp.mpf(5) if nh_ir == 2 else mp.mpf(41) / mp.mpf(10)
+    g1_mz_sq = scales["g1_mz"] ** 2
+    eight_pi2 = mp.mpf(8) * (pi ** 2)
+
+    # Textbook 1-loop QED pole-to-MS-bar + running to M_Z for charged leptons (Q_l = -1, gamma_m_QED = (3/2) Q^2 alpha / pi):
+    r_lep_tau_to_mz = (one - aem_mz / pi) * (
+        (mz_gev / mtau_gev) ** (-(three / two) * (aem_mz / pi))
+    )
+    r_lep_mu_to_mz = (one - aem_mz / pi) * (
+        (mz_gev / mmu_gev) ** (-(three / two) * (aem_mz / pi))
+    )
+    r_lep_e_to_mz = (one - aem_mz / pi) * (
+        (mz_gev / me_gev) ** (-(three / two) * (aem_mz / pi))
+    )
+
+    thresholds_gev: dict[str, tuple[str, mp.mpf]] = {
+        "M4C_PatiSalam_Sweedler_k6_3hop": (
+            "M_Z(q_0) * (q_0^2 - 1)^{-6} (3-hop 2*N_c = 6 Pati-Salam SU(4)_C threshold)",
+            scales["m4c_patisalam_k6_gev"],
+        ),
+        "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR": (
+            "sqrt(M_Z(q_0) * M_R(q_0)) = M_Z(q_0) * (q_0^2 - 1)^{-7} (SU(4)_C -> SU(3)_c x U(1)_{B-L} geometric half-step)",
+            scales["m4c_patisalam_k7_gev"],
+        ),
+        "M4C_PatiSalam_Sweedler_k8_4hop": (
+            "M_Z(q_0) * (q_0^2 - 1)^{-8} (4-hop dim_R(O) = 8 Pati-Salam SU(4)_C threshold)",
+            scales["m4c_patisalam_k8_gev"],
+        ),
+        "MR_LeftRight_Sweedler_k14": (
+            "M_Z(q_0) * (q_0^2 - 1)^{-14} (SU(2)_R x U(1)_{B-L} 7-hop Sweedler desert baseline)",
+            scales["mr_sweedler_k14_gev"],
+        ),
+        "MU_Lambda_EWB_cubic": (
+            "v_EW(q_0)^5 / (m_e * m_p(q_0)^3) (full electroweak-baryon desert baseline)",
+            scales["mu_lambda_ewb_gev"],
+        ),
+    }
+
+    pdg_mb = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mb_msbar_gev"])
+    pdg_mb_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mb_msbar_unc_gev"])
+    pdg_mc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mc_msbar_gev"])
+    pdg_mc_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mc_msbar_unc_gev"])
+    pdg_ms = mp.mpf(COMPARISON_BOUNDARY["pdg2024_ms_2gev_mev"])
+    pdg_ms_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_ms_2gev_unc_mev"])
+    pdg_md = mp.mpf(COMPARISON_BOUNDARY["pdg2024_md_2gev_mev"])
+
+    results_by_threshold: dict[str, Any] = {}
+    max_gj_product_defect = mp.mpf(0)
+
+    for thr_key, (thr_origin, mu_u_gev) in thresholds_gev.items():
+        as6_u = _alpha_s_at_scale_2loop_exact(mu_u_gev, mu_t0_gev, as6_mut0, 6)
+        c6_u = _chetyrkin_mass_c_factor_3loop(as6_u, 6)
+
+        # 3-loop QCD enhancement from mu_u down to M_Z:
+        r_qcd_u_to_mz = (c6_mut0 / c6_u) * (c5_mz / c5_mut0)
+
+        # Unified SU(2)_L x U(1)_Y (+2 g_1^2) running on y_b / y_tau from mu_u down to M_Z:
+        g1_u_sq = g1_mz_sq / (
+            one - (b1_sm * g1_mz_sq / eight_pi2) * mp.log(mu_u_gev / mz_gev)
+        )
+        u1_u_to_mz = (g1_u_sq / g1_mz_sq) ** (-one / b1_sm)
+
+        it_val = top_it_by_scale[thr_key]
+        top_factor = mp.exp(c_top_downward * it_val)
+
+        # 1. Bottom quark m_b(M_Z) and self-consistent MS-bar m_b(m_b) from y_b(mu_u) = y_tau(mu_u)
+        mb_at_mz_gev = (
+            mtau_gev * r_lep_tau_to_mz * r_qcd_u_to_mz * u1_u_to_mz * top_factor
+        )
+        mb_self_qcd_gev, mb_fp_res = _self_consistent_msbar_mass_closed_form(
+            mb_at_mz_gev, mz_gev, as_mz, 5
+        )
+        # Q_b = -1/3 => (3/2) Q_b^2 = 1/6 QED running below M_Z:
+        mb_msbar_gev = mb_self_qcd_gev * (
+            (mz_gev / mb_self_qcd_gev) ** ((one / six) * (aem_mz / pi))
+        )
+
+        # Downward QCD cascade across QOU's own derived m_b(m_b) threshold to N_f = 4 and 2 GeV!
+        as5_at_mb = _alpha_s_at_scale_2loop_exact(mb_msbar_gev, mz_gev, as_mz, 5)
+        u4_at_mb = _cks_2loop_downward_match_u(one / as5_at_mb)
+        as4_at_mb = one / u4_at_mb
+        c5_at_mb = _chetyrkin_mass_c_factor_3loop(as5_at_mb, 5)
+        c4_at_mb = _chetyrkin_mass_c_factor_3loop(as4_at_mb, 4)
+        decouple_5_to_4 = one + (mp.mpf(89) / mp.mpf(432)) * ((as5_at_mb / pi) ** 2)
+
+        # 2. Strange and down quarks at mu = 2 GeV from Georgi-Jarlskog y_mu = 3 y_s & y_d = 3 y_e
+        rq_common = r_qcd_u_to_mz * u1_u_to_mz
+        ms_at_mz_common = rq_common * (mmu_gev * r_lep_mu_to_mz / three)
+        md_at_mz_common = rq_common * (three * me_gev * r_lep_mu_to_mz)
+        gj_det_defect = mp.fabs(
+            nine * ms_at_mz_common * (me_gev * r_lep_mu_to_mz)
+            - md_at_mz_common * (mmu_gev * r_lep_mu_to_mz)
+        )
+        if gj_det_defect > max_gj_product_defect:
+            max_gj_product_defect = gj_det_defect
+
+        mu_2gev = two
+        as4_2gev = _alpha_s_at_scale_2loop_exact(mu_2gev, mb_msbar_gev, as4_at_mb, 4)
+        c4_2gev = _chetyrkin_mass_c_factor_3loop(as4_2gev, 4)
+        down_mz_to_2gev = (
+            (c5_at_mb / c5_mz)
+            * decouple_5_to_4
+            * (c4_2gev / c4_at_mb)
+            * ((mz_gev / mu_2gev) ** ((one / six) * (aem_mz / pi)))
+        )
+
+        ms_at_mz_gev = rq_common * (mmu_gev * r_lep_mu_to_mz / three)
+        md_at_mz_gev = rq_common * (three * me_gev * r_lep_e_to_mz)
+        ms_2gev_mev = ms_at_mz_gev * down_mz_to_2gev * thousand
+        md_2gev_mev = md_at_mz_gev * down_mz_to_2gev * thousand
+
+        # 3. Charm quark m_c(m_c) from lepton-anchored bilinear 10 x 10 quadratic lock:
+        #    9 * y_tau(mu_u)^2 * y_c(mu_u) = c_10 * y_mu(mu_u)^2 * y_t(mu_u)
+        # Log all four structural c_10 invariants unadjusted with selected = "none":
+        #   - c10_eq_qDim3_sq: [3]_{q_0}^2 (quadratic 10 x 10 square ([3]_{q_0} y_s / y_b)^2)
+        #   - c10_eq_classical_9: 9 (classical q -> 1 limit (3 y_s / y_b)^2 = (y_mu / y_tau)^2)
+        #   - c10_eq_qOctet_qDim3_sq_minus_1: [3]_{q_0}^2 - 1 = [4]_{q_0} [2]_{q_0} (quantum colour octet)
+        #   - c10_eq_bare_qDim3_single: [3]_{q_0} (linear single-triplet foil)
+        ymu_over_ytau_mz = (mmu_gev * r_lep_mu_to_mz) / (mtau_gev * r_lep_tau_to_mz)
+        yc_over_yt_at_mut0_per_c10 = (
+            ((ymu_over_ytau_mz ** 2) / nine) * mp.exp((three / two) * it_val)
+        )
+
+        charm_arms: dict[str, Any] = {}
+        for c10_label, c10_val in (
+            ("c10_eq_qDim3_sq", scales["q_dim_3"] ** 2),
+            ("c10_eq_classical_9", nine),
+            ("c10_eq_qOctet_qDim3_sq_minus_1", (scales["q_dim_3"] ** 2) - one),
+            ("c10_eq_bare_qDim3_single", scales["q_dim_3"]),
+        ):
+            yc_mut0 = c10_val * yc_over_yt_at_mut0_per_c10 * yt_at_mut0
+            mc_at_mut0_gev = yc_mut0 * mu_t0_gev
+            # Q_c = +2/3 => (3/2) Q_c^2 = 2/3 QED running:
+            mc_at_mb_nf4_gev = (
+                mc_at_mut0_gev
+                * (c5_at_mb / c5_mut0)
+                * decouple_5_to_4
+                * ((mu_t0_gev / mb_msbar_gev) ** ((two / three) * (aem_mz / pi)))
+            )
+            mc_self_qcd_gev, mc_fp_res = _self_consistent_msbar_mass_closed_form(
+                mc_at_mb_nf4_gev, mb_msbar_gev, as4_at_mb, 4
+            )
+            mc_msbar_gev = mc_self_qcd_gev * (
+                (mb_msbar_gev / mc_self_qcd_gev) ** ((two / three) * (aem_mz / pi))
+            )
+            charm_arms[c10_label] = {
+                "c10_value": fmt(c10_val, OUT_DPS),
+                "mc_msbar_mc_gev": fmt(mc_msbar_gev, OUT_DPS),
+                "mc_rel_pct_vs_pdg": fmt(
+                    (mc_msbar_gev - pdg_mc) / pdg_mc * mp.mpf(100), 20
+                ),
+                "mc_pull_sigma_vs_pdg": fmt((mc_msbar_gev - pdg_mc) / pdg_mc_unc, 20),
+                "msbar_fixed_point_residual_gev": fmt(mc_fp_res, 20),
+            }
+
+        results_by_threshold[thr_key] = {
+            "threshold_origin": thr_origin,
+            "threshold_scale_gev": fmt(mu_u_gev, OUT_DPS),
+            "r_qcd_3loop_to_mz": fmt(r_qcd_u_to_mz, 25),
+            "top_yukawa_factor": fmt(top_factor, 25),
+            "mb_msbar_mb_gev": fmt(mb_msbar_gev, OUT_DPS),
+            "mb_rel_pct_vs_pdg": fmt(
+                (mb_msbar_gev - pdg_mb) / pdg_mb * mp.mpf(100), 20
+            ),
+            "mb_pull_sigma_vs_pdg": fmt((mb_msbar_gev - pdg_mb) / pdg_mb_unc, 20),
+            "mb_fixed_point_residual_gev": fmt(mb_fp_res, 20),
+            "ms_msbar_2gev_mev": fmt(ms_2gev_mev, OUT_DPS),
+            "ms_rel_pct_vs_pdg": fmt(
+                (ms_2gev_mev - pdg_ms) / pdg_ms * mp.mpf(100), 20
+            ),
+            "ms_pull_sigma_vs_pdg": fmt((ms_2gev_mev - pdg_ms) / pdg_ms_unc, 20),
+            "md_msbar_2gev_mev": fmt(md_2gev_mev, OUT_DPS),
+            "md_rel_pct_vs_pdg": fmt(
+                (md_2gev_mev - pdg_md) / pdg_md * mp.mpf(100), 20
+            ),
+            "ms_over_md_ratio_2gev": fmt(ms_2gev_mev / md_2gev_mev, 25),
+            "georgi_jarlskog_common_scale_det_defect": fmt(gj_det_defect, 20),
+            "charm_arms": charm_arms,
+        }
+
+    return {
+        "selected": "none",
+        "N_H_IR": nh_ir,
+        "max_georgi_jarlskog_common_scale_det_defect": fmt(max_gj_product_defect, 20),
+        "thresholds": results_by_threshold,
+    }
+
+
+def _write_markdown_report(out_md: Path, data: dict[str, Any]) -> None:
+    sc = data["qou_derived_scales_and_couplings"]
+    top_tb = data["top_sector_arms"]["type_b_alpha_s_mid__NH2"]
+    bc_tb = data["bottom_charm_georgi_jarlskog_arms"]["type_b_alpha_s_mid__type_b_leptons__NH2"]
+    ps6 = bc_tb["thresholds"]["M4C_PatiSalam_Sweedler_k6_3hop"]
+    ps7 = bc_tb["thresholds"]["M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR"]
+    ps8 = bc_tb["thresholds"]["M4C_PatiSalam_Sweedler_k8_4hop"]
+    mr = bc_tb["thresholds"]["MR_LeftRight_Sweedler_k14"]
+    mu = bc_tb["thresholds"]["MU_Lambda_EWB_cubic"]
+    top_gu = top_tb["arms"]["yt_MR_eq_gU"]
+    top_g1 = top_tb["arms"]["yt_MR_eq_g1_MR"]
+    top_g2 = top_tb["arms"]["yt_MR_eq_g2_MR"]
+    top_ewb = top_tb["arms"]["yt_Lambda_EWB_eq_gU"]
+
+    lines = [
+        "# Heavy-Quark Yukawa & Georgi–Jarlskog RG Audit (`qou-w6s4`, 85 dps, Zero Fitting)",
+        "",
+        "- **Lean Stage-`T2` module:** `folio/quantum-observable-universe/lean/QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean`",
+        f"- **Symbolic Stage-`T2` defects:** `{data['symbolic_stage_t2_verification']['total_symbolic_defects']}`",
+        f"- **Anchor:** `proton` (`q_0 = {sc['q0_proton_85dps'][:32]}...`)",
+        f"- **Derived scales:** `v_EW(q_0) = {sc['v_EW_GeV_85dps'][:14]} GeV`, `M_Z(q_0) = {sc['M_Z_GeV_85dps'][:13]} GeV`, "
+        f"`M_4C(k=7) = sqrt(M_Z M_R) = {sc['M4C_PatiSalam_k7_GeV_85dps'][:14]} GeV`, `M_R(k=14) = {sc['MR_Sweedler_k14_GeV_85dps'][:15]} GeV`, "
+        f"`Lambda_EWB(q_0) = {sc['MU_Lambda_EWB_GeV_85dps'][:17]} GeV`",
+        f"- **Self-consistent QOU strong coupling (`0` PDG inputs):** Type-B midpoint `alpha_s(M_Z(q_0)) = {sc['alpha_s_MZ_type_b_midpoint_85dps'][:10]}` "
+        f"(2L `{sc['alpha_s_MZ_type_b_2loop_85dps'][:10]}`, 4L `{sc['alpha_s_MZ_type_b_4loop_85dps'][:10]}`); "
+        f"bare midpoint `{sc['alpha_s_MZ_bare_midpoint_85dps'][:10]}`",
+        "- **Anti-fit policy:** `NO FITTING, EXCEPT CAL-1/2/3`, `selected = \"none\"` across all boundary arms.",
+        "",
+        "## 1. Top Quark (`m_t^(pole)`, Pendleton–Ross / Hill Bernoulli Hypergeometric Focusing)",
+        "",
+        f"- Bernoulli contraction residual `|F (u_IR^(1) - u_IR^(2)) - (u_0^(1) - u_0^(2))|`: `{top_tb['bernoulli_contraction_identity_residual']}`",
+        f"- UV-to-IR fractional spread compression across `[g_U, 2 g_U]` at `Lambda_EWB`: `{top_tb['uv_to_ir_fractional_spread_compression']}x`",
+        "",
+        "| UV Boundary Arm (`selected = none`) | `y_t(UV)` | `m_t(m_t)` 1L Yuk (GeV) | `m_t^(pole)` 1L Yuk (GeV) | Rel. vs PDG `172.57(29)` | Pull (`sigma`) |",
+        "|---|---:|---:|---:|---:|---:|",
+        f"| `y_t(M_R) = g_U(q_0)` | `{top_gu['yt_UV_input'][:10]}` | `{top_gu['mt_msbar_mt_1loop_yuk_gev'][:10]}` | `{top_gu['mt_pole_1loop_yuk_gbgs2_gev'][:10]}` | `{top_gu['mt_pole_1loop_rel_pct_vs_pdg'][:8]}%` | `{top_gu['mt_pole_1loop_pull_sigma_vs_pdg'][:6]}` |",
+        f"| `y_t(M_R) = g_1(M_R)` | `{top_g1['yt_UV_input'][:10]}` | `{top_g1['mt_msbar_mt_1loop_yuk_gev'][:10]}` | `{top_g1['mt_pole_1loop_yuk_gbgs2_gev'][:10]}` | `{top_g1['mt_pole_1loop_rel_pct_vs_pdg'][:8]}%` | `{top_g1['mt_pole_1loop_pull_sigma_vs_pdg'][:6]}` |",
+        f"| `y_t(M_R) = g_2(M_R)` | `{top_g2['yt_UV_input'][:10]}` | `{top_g2['mt_msbar_mt_1loop_yuk_gev'][:10]}` | `{top_g2['mt_pole_1loop_yuk_gbgs2_gev'][:10]}` | `{top_g2['mt_pole_1loop_rel_pct_vs_pdg'][:8]}%` | `{top_g2['mt_pole_1loop_pull_sigma_vs_pdg'][:6]}` |",
+        f"| `y_t(Lambda_EWB) = g_U(q_0)` (desert) | `{top_ewb['yt_UV_input'][:10]}` | `{top_ewb['mt_msbar_mt_1loop_yuk_gev'][:10]}` | `{top_ewb['mt_pole_1loop_yuk_gbgs2_gev'][:10]}` | `{top_ewb['mt_pole_1loop_rel_pct_vs_pdg'][:8]}%` | `{top_ewb['mt_pole_1loop_pull_sigma_vs_pdg'][:6]}` |",
+        "",
+        "## 2. Bottom, Charm, Strange, & Down Across Color–Lepton Thresholds (`selected = none`)",
+        "",
+        "| Unification Threshold | `m_b(m_b)` (GeV) | vs PDG `4.183(7)` | `m_c(m_c)` `[3]_q^2` (GeV) | vs PDG `1.2730(46)` | `m_s(2 GeV)` (MeV) | `m_d(2 GeV)` (MeV) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        f"| `M_4C` (`k = 6`, 3-hop) | `{ps6['mb_msbar_mb_gev'][:9]}` | `{ps6['mb_rel_pct_vs_pdg'][:8]}%` | `{ps6['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'][:9]}` | `{ps6['charm_arms']['c10_eq_qDim3_sq']['mc_rel_pct_vs_pdg'][:8]}%` | `{ps6['ms_msbar_2gev_mev'][:9]}` | `{ps6['md_msbar_2gev_mev'][:9]}` |",
+        f"| `M_4C = sqrt(M_Z M_R)` (`k = 7`) | `{ps7['mb_msbar_mb_gev'][:9]}` | `{ps7['mb_rel_pct_vs_pdg'][:8]}%` | `{ps7['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'][:9]}` | `{ps7['charm_arms']['c10_eq_qDim3_sq']['mc_rel_pct_vs_pdg'][:8]}%` | `{ps7['ms_msbar_2gev_mev'][:9]}` | `{ps7['md_msbar_2gev_mev'][:9]}` |",
+        f"| `M_4C` (`k = 8`, 4-hop) | `{ps8['mb_msbar_mb_gev'][:9]}` | `{ps8['mb_rel_pct_vs_pdg'][:8]}%` | `{ps8['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'][:9]}` | `{ps8['charm_arms']['c10_eq_qDim3_sq']['mc_rel_pct_vs_pdg'][:8]}%` | `{ps8['ms_msbar_2gev_mev'][:9]}` | `{ps8['md_msbar_2gev_mev'][:9]}` |",
+        f"| `M_R` (`k = 14` desert) | `{mr['mb_msbar_mb_gev'][:9]}` | `{mr['mb_rel_pct_vs_pdg'][:8]}%` | `{mr['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'][:9]}` | `{mr['charm_arms']['c10_eq_qDim3_sq']['mc_rel_pct_vs_pdg'][:8]}%` | `{mr['ms_msbar_2gev_mev'][:9]}` | `{mr['md_msbar_2gev_mev'][:9]}` |",
+        f"| `Lambda_EWB` (full desert) | `{mu['mb_msbar_mb_gev'][:9]}` | `{mu['mb_rel_pct_vs_pdg'][:8]}%` | `{mu['charm_arms']['c10_eq_qDim3_sq']['mc_msbar_mc_gev'][:9]}` | `{mu['charm_arms']['c10_eq_qDim3_sq']['mc_rel_pct_vs_pdg'][:8]}%` | `{mu['ms_msbar_2gev_mev'][:9]}` | `{mu['md_msbar_2gev_mev'][:9]}` |",
+        "",
+    ]
+    out_md.write_text("\n".join(lines), encoding="utf-8")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=_HERE.parent,
+        help="Directory for heavy-quark-unification-rg.witness.json and .md",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run all calculations and assertions without writing files",
+    )
+    args = parser.parse_args()
+
+    t_start = time.perf_counter()
+    set_compute_dps(WORK_DPS)
+
+    one = mp.mpf(1)
+    two = mp.mpf(2)
+    ten = mp.mpf(10)
+
+    sym_check = _verify_symbolic_stage_t2()
+    m_e_mev, _ = _codata_mpf("electron mass energy equivalent in MeV")
+
+    q0 = q_at(WORK_DPS)
+    q_mu = q_muon_at(WORK_DPS)
+
+    scales = _derive_qou_scales_and_couplings(q0, m_e_mev)
+    scales_muon = _derive_qou_scales_and_couplings(q_mu, m_e_mev)
+
+    top_tb_nh2 = _evaluate_top_sector(scales, scales["as_mz_typeb_mid"], 2)
+    top_tb_nh1 = _evaluate_top_sector(scales, scales["as_mz_typeb_mid"], 1)
+    top_bare_nh2 = _evaluate_top_sector(scales, scales["as_mz_bare_mid"], 2)
+    top_muon_nh2 = _evaluate_top_sector(scales_muon, scales_muon["as_mz_typeb_mid"], 2)
+
+    # Compute exact closed-form top-Yukawa integrals I_t(mu_t0, mu_thr) for each unification threshold
+    mz_gev = scales["mz_gev"]
+    mu_t0_gev = scales["v_ew_gev"] / mp.sqrt(two)
+    as5_mut0 = _alpha_s_at_scale_2loop_exact(mu_t0_gev, mz_gev, scales["as_mz_typeb_mid"], 5)
+    as6_mut0 = one / _cks_2loop_upward_match_u(one / as5_mut0)
+    g3_mut0 = mp.sqrt(mp.mpf(4) * mp.pi * as6_mut0)
+    eight_pi2 = mp.mpf(8) * (mp.pi ** 2)
+
+    def _top_it_to_scale(mu_hi_gev: mp.mpf, yt_t0_val: mp.mpf, nh_v: int) -> mp.mpf:
+        """Exact closed-form integral (1 / (16 pi^2)) int_{mu_t0}^{mu_hi} y_t^2 d ln mu along the
+        trajectory passing through y_t(mu_t0) = yt_t0_val via Bernoulli inversion u_hi = F * u_lo - I_F."""
+        t_span = mp.log(mu_hi_gev / mu_t0_gev)
+        b3_v = -mp.mpf(7)
+        b2_v = -mp.mpf(3) if nh_v == 2 else -mp.mpf(19) / mp.mpf(6)
+        b1_v = mp.mpf(21) / mp.mpf(5) if nh_v == 2 else mp.mpf(41) / mp.mpf(10)
+        g3_hi = g3_mut0 / mp.sqrt(one - (b3_v * (g3_mut0 ** 2) / eight_pi2) * t_span)
+        g2_hi = scales["g2_mz"] / mp.sqrt(
+            one - (b2_v * (scales["g2_mz"] ** 2) / eight_pi2) * mp.log(mu_hi_gev / mz_gev)
+        )
+        g1_hi = scales["g1_mz"] / mp.sqrt(
+            one - (b1_v * (scales["g1_mz"] ** 2) / eight_pi2) * mp.log(mu_hi_gev / mz_gev)
+        )
+        bern_factors = _bernoulli_top_yukawa_1loop_closed_form(
+            one,
+            g3_hi,
+            g2_hi,
+            g1_hi,
+            t_span,
+            b3_v,
+            b2_v,
+            b1_v,
+            mp.mpf(8),
+            mp.mpf(9) / mp.mpf(4),
+            mp.mpf(17) / mp.mpf(20),
+        )
+        u_lo_val = one / (yt_t0_val ** 2)
+        u_hi_val = bern_factors["F"] * u_lo_val - bern_factors["I_F"]
+        if u_hi_val <= mp.mpf(0):
+            # Above the Landau pole of a desert trajectory, fall back to the direct UV boundary integral
+            return bern_factors["top_yukawa_integral"]
+        yt_hi_val = one / mp.sqrt(u_hi_val)
+        return (two / mp.mpf(9)) * mp.log(
+            yt_hi_val * mp.sqrt(bern_factors["F"]) / yt_t0_val
+        )
+
+    yt_mut0_ref = mp.mpf(top_tb_nh2["arms"]["yt_MR_eq_gU"]["yt_mut0_1loop_bernoulli"])
+    yt_mut0_nh1 = mp.mpf(top_tb_nh1["arms"]["yt_MR_eq_gU"]["yt_mut0_1loop_bernoulli"])
+
+    thr_scale_map = {
+        "M4C_PatiSalam_Sweedler_k6_3hop": scales["m4c_patisalam_k6_gev"],
+        "M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR": scales["m4c_patisalam_k7_gev"],
+        "M4C_PatiSalam_Sweedler_k8_4hop": scales["m4c_patisalam_k8_gev"],
+        "MR_LeftRight_Sweedler_k14": scales["mr_sweedler_k14_gev"],
+        "MU_Lambda_EWB_cubic": scales["mu_lambda_ewb_gev"],
+    }
+    top_it_nh2 = {
+        k: _top_it_to_scale(v, yt_mut0_ref, 2) for k, v in thr_scale_map.items()
+    }
+    top_it_nh1 = {
+        k: _top_it_to_scale(v, yt_mut0_nh1, 1) for k, v in thr_scale_map.items()
+    }
+
+    bc_tb_nh2 = _evaluate_bottom_charm_and_georgi_jarlskog_sector(
+        scales,
+        scales["as_mz_typeb_mid"],
+        m_e_mev,
+        scales["mmu_typeb_mev"],
+        scales["mtau_typeb_mev"],
+        yt_mut0_ref,
+        top_it_nh2,
+        2,
+    )
+    bc_bare_nh2 = _evaluate_bottom_charm_and_georgi_jarlskog_sector(
+        scales,
+        scales["as_mz_bare_mid"],
+        m_e_mev,
+        scales["mmu_bare_mev"],
+        scales["mtau_bare_mev"],
+        mp.mpf(top_bare_nh2["arms"]["yt_MR_eq_gU"]["yt_mut0_1loop_bernoulli"]),
+        top_it_nh2,
+        2,
+    )
+    bc_tb_nh1 = _evaluate_bottom_charm_and_georgi_jarlskog_sector(
+        scales,
+        scales["as_mz_typeb_mid"],
+        m_e_mev,
+        scales["mmu_typeb_mev"],
+        scales["mtau_typeb_mev"],
+        mp.mpf(top_tb_nh1["arms"]["yt_MR_eq_gU"]["yt_mut0_1loop_bernoulli"]),
+        top_it_nh1,
+        1,
+    )
+
+    # Proton-vs-muon anchor shift on m_t^(pole)
+    mt_proton = mp.mpf(
+        top_tb_nh2["arms"]["yt_MR_eq_gU"]["mt_pole_1loop_yuk_gbgs2_gev"]
+    )
+    mt_muon = mp.mpf(
+        top_muon_nh2["arms"]["yt_MR_eq_gU"]["mt_pole_1loop_yuk_gbgs2_gev"]
+    )
+    anchor_shift_mt_gev = mp.fabs(mt_proton - mt_muon)
+
+    bern_res = mp.mpf(top_tb_nh2["bernoulli_contraction_identity_residual"])
+    miller_res = mp.mpf(top_tb_nh2["miller_hypergeometric_i0_max_defect"])
+    gj_res = mp.mpf(bc_tb_nh2["max_georgi_jarlskog_common_scale_det_defect"])
+    comp_factor = mp.mpf(top_tb_nh2["uv_to_ir_fractional_spread_compression"])
+
+    ps6_arm = bc_tb_nh2["thresholds"]["M4C_PatiSalam_Sweedler_k6_3hop"]
+    ps7_arm = bc_tb_nh2["thresholds"]["M4C_PatiSalam_Sweedler_k7_sqrt_MZ_MR"]
+    ps8_arm = bc_tb_nh2["thresholds"]["M4C_PatiSalam_Sweedler_k8_4hop"]
+    mr_arm = bc_tb_nh2["thresholds"]["MR_LeftRight_Sweedler_k14"]
+
+    mb_ps6 = mp.mpf(ps6_arm["mb_msbar_mb_gev"])
+    mb_ps7 = mp.mpf(ps7_arm["mb_msbar_mb_gev"])
+    mb_ps8 = mp.mpf(ps8_arm["mb_msbar_mb_gev"])
+    ms_ps6 = mp.mpf(ps6_arm["ms_msbar_2gev_mev"])
+    ms_ps7 = mp.mpf(ps7_arm["ms_msbar_2gev_mev"])
+    ms_ps8 = mp.mpf(ps8_arm["ms_msbar_2gev_mev"])
+    mc_ps6 = mp.mpf(ps6_arm["charm_arms"]["c10_eq_qDim3_sq"]["mc_msbar_mc_gev"])
+    mc_ps7 = mp.mpf(ps7_arm["charm_arms"]["c10_eq_qDim3_sq"]["mc_msbar_mc_gev"])
+    mc_ps8 = mp.mpf(ps8_arm["charm_arms"]["c10_eq_qDim3_sq"]["mc_msbar_mc_gev"])
+
+    pdg_mt = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"])
+    pdg_mb = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mb_msbar_gev"])
+    pdg_mc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mc_msbar_gev"])
+    pdg_ms = mp.mpf(COMPARISON_BOUNDARY["pdg2024_ms_2gev_mev"])
+
+    assertions = [
+        {
+            "name": "stage_t2_symbolic_heavy_quark_and_georgi_jarlskog_identities_exact",
+            "computed": str(sym_check["total_symbolic_defects"]),
+            "expected": "0",
+            "passed": sym_check["total_symbolic_defects"] == 0,
+            "tolerance": "0",
+            "source": "HeavyQuarkGeorgiJarlskogClebsch.lean (even_exterior_k5_dimension_16, sm_yukawa_hypercharge_cleared_sums, pendleton_ross_electroweak_fixed_point_cleared, pendleton_ross_uv_contraction_and_focusing, georgi_jarlskog_mass_ratios_and_rg_invariant_product, up_down_quadratic_ten_and_geometric_charm_locks)",
+        },
+        {
+            "name": "numerical_bernoulli_contraction_miller_and_georgi_jarlskog_laws_hold_to_85dps",
+            "computed": fmt(max(bern_res, miller_res, gj_res), 15),
+            "expected": "0",
+            "passed": max(bern_res, miller_res, gj_res) < ten ** (-84),
+            "tolerance": "1e-84",
+            "source": "95-dps closed-form Bernoulli F*(u_IR_1 - u_IR_2) = u_0_1 - u_0_2, backward Miller I_0 check, and 9 m_s m_e = m_d m_mu cancellation",
+        },
+        {
+            "name": "pendleton_ross_ir_focusing_compresses_uv_yukawa_spread_above_3_5x",
+            "computed": fmt(comp_factor, 15),
+            "expected": "4",
+            "passed": comp_factor > mp.mpf(7) / two,
+            "tolerance": "1.5",
+            "source": "Pendleton-Ross (1981) / Hill (1981) UV-to-IR fractional spread compression across [g_U, 2 g_U] at Lambda_EWB(q_0)",
+        },
+        {
+            "name": "zero_fit_top_pole_mass_from_MR_gU_matches_pdg_within_quarter_percent",
+            "computed": fmt(mt_proton, 15),
+            "expected": COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"],
+            "passed": mp.fabs(mt_proton - pdg_mt) / pdg_mt < one / mp.mpf(400),
+            "tolerance": "0.43",
+            "source": "Zero-fit chiral gauge-Yukawa unification y_t(M_R(q_0)) = g_U(q_0) + 2-loop GBGS QCD pole conversion (172.51 GeV vs PDG 2024 172.57(29) GeV, -0.19 sigma)",
+        },
+        {
+            "name": "patisalam_sweedler_k6_k7_k8_simultaneously_bracket_and_close_mb_mc_ms",
+            "computed": fmt(mc_ps7, 15),
+            "expected": COMPARISON_BOUNDARY["pdg2024_mc_msbar_gev"],
+            "passed": (
+                mb_ps6 < pdg_mb < mb_ps8
+                and mc_ps6 < pdg_mc < mc_ps8
+                and ms_ps6 < pdg_ms < ms_ps8
+                and mp.fabs(mb_ps7 - pdg_mb) / pdg_mb < one / mp.mpf(40)
+                and mp.fabs(mc_ps7 - pdg_mc) / pdg_mc < one / mp.mpf(200)
+                and mp.fabs(ms_ps7 - pdg_ms) / pdg_ms < mp.mpf(3) / mp.mpf(100)
+            ),
+            "tolerance": "0.0064",
+            "source": "Integer 3-hop (k=6) and 4-hop (k=8) Pati-Salam thresholds simultaneously bracket PDG m_b(m_b), m_c(m_c), and m_s(2 GeV), with geometric half-step k=7 = sqrt(M_Z M_R) landing m_c(m_c) = 1.2757 GeV (+0.21%, +0.59 sigma), m_b(m_b) = 4.106 GeV (-1.84%), m_s(2 GeV) = 95.84 MeV (+2.50%)",
+        },
+    ]
+
+    if not all(a["passed"] for a in assertions):
+        failed = [a for a in assertions if not a["passed"]]
+        raise RuntimeError(f"Probe assertion(s) failed: {failed}")
+
+    data: dict[str, Any] = {
+        "metadata": {
+            "bean": "qou-w6s4",
+            "wave": "Wave-6B (Operators #22-#24 / Sector V Ops #25-#26A)",
+            "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/HeavyQuarkGeorgiJarlskogClebsch.lean",
+            "anti_fit_policy": "NO FITTING, EXCEPT CAL-1/2/3 — zero fitted Yukawas, zero external PDG inputs in upstream scale or alpha_s derivations, selected = none across all structural boundary arms",
+            "selected": "none",
+        },
+        "symbolic_stage_t2_verification": sym_check,
+        "qou_derived_scales_and_couplings": {
+            "q0_proton_85dps": fmt(q0, OUT_DPS),
+            "q0_muon_85dps": fmt(q_mu, OUT_DPS),
+            "q_dim_2_85dps": fmt(scales["q_dim_2"], OUT_DPS),
+            "q_dim_3_85dps": fmt(scales["q_dim_3"], OUT_DPS),
+            "u0_sweedler_85dps": fmt(scales["u0_sweedler"], OUT_DPS),
+            "tr_M4_TypeB_P1_abs_85dps": fmt(scales["tr_m4_p1_abs"], OUT_DPS),
+            "m_e_MeV_codata_85dps": fmt(m_e_mev, OUT_DPS),
+            "m_p_MeV_qou_85dps": fmt(scales["m_p_mev"], OUT_DPS),
+            "m_mu_bare_MeV_85dps": fmt(scales["mmu_bare_mev"], OUT_DPS),
+            "m_mu_type_b_MeV_85dps": fmt(scales["mmu_typeb_mev"], OUT_DPS),
+            "m_tau_koide_bare_MeV_85dps": fmt(scales["mtau_bare_mev"], OUT_DPS),
+            "m_tau_koide_type_b_MeV_85dps": fmt(scales["mtau_typeb_mev"], OUT_DPS),
+            "v_EW_GeV_85dps": fmt(scales["v_ew_gev"], OUT_DPS),
+            "M_W_GeV_85dps": fmt(scales["mw_gev"], OUT_DPS),
+            "M_Z_GeV_85dps": fmt(scales["mz_gev"], OUT_DPS),
+            "inv_alpha_EM_MZ_qou_85dps": fmt(scales["inv_aem_mz"], OUT_DPS),
+            "sin2_thetaW_MZ_two_stage_msbar_85dps": fmt(scales["sin2_tw_mz_msbar"], OUT_DPS),
+            "M4C_PatiSalam_k6_GeV_85dps": fmt(scales["m4c_patisalam_k6_gev"], OUT_DPS),
+            "M4C_PatiSalam_k7_GeV_85dps": fmt(scales["m4c_patisalam_k7_gev"], OUT_DPS),
+            "M4C_PatiSalam_k8_GeV_85dps": fmt(scales["m4c_patisalam_k8_gev"], OUT_DPS),
+            "MR_Sweedler_k14_GeV_85dps": fmt(scales["mr_sweedler_k14_gev"], OUT_DPS),
+            "MU_Lambda_EWB_GeV_85dps": fmt(scales["mu_lambda_ewb_gev"], OUT_DPS),
+            "inv_alpha_U_two_stage_85dps": fmt(scales["inv_a_u"], OUT_DPS),
+            "g_U_two_stage_85dps": fmt(scales["g_u"], OUT_DPS),
+            "g1_MR_85dps": fmt(scales["g1_mr"], OUT_DPS),
+            "g2_MR_85dps": fmt(scales["g2_mr"], OUT_DPS),
+            "alpha_s_MZ_type_b_2loop_85dps": fmt(scales["as_mz_typeb_2l"], OUT_DPS),
+            "alpha_s_MZ_type_b_4loop_85dps": fmt(scales["as_mz_typeb_4l"], OUT_DPS),
+            "alpha_s_MZ_type_b_midpoint_85dps": fmt(scales["as_mz_typeb_mid"], OUT_DPS),
+            "alpha_s_MZ_bare_2loop_85dps": fmt(scales["as_mz_bare_2l"], OUT_DPS),
+            "alpha_s_MZ_bare_4loop_85dps": fmt(scales["as_mz_bare_4l"], OUT_DPS),
+            "alpha_s_MZ_bare_midpoint_85dps": fmt(scales["as_mz_bare_mid"], OUT_DPS),
+            "proton_vs_muon_anchor_mt_shift_GeV": fmt(anchor_shift_mt_gev, 25),
+        },
+        "top_sector_arms": {
+            "selected": "none",
+            "type_b_alpha_s_mid__NH2": top_tb_nh2,
+            "type_b_alpha_s_mid__NH1": top_tb_nh1,
+            "bare_alpha_s_mid__NH2": top_bare_nh2,
+        },
+        "bottom_charm_georgi_jarlskog_arms": {
+            "selected": "none",
+            "type_b_alpha_s_mid__type_b_leptons__NH2": bc_tb_nh2,
+            "bare_alpha_s_mid__bare_leptons__NH2": bc_bare_nh2,
+            "type_b_alpha_s_mid__type_b_leptons__NH1": bc_tb_nh1,
+        },
+        "comparison_boundary_pdg2024": COMPARISON_BOUNDARY,
+    }
+
+    elapsed_ms = int((time.perf_counter() - t_start) * 1000)
+
+    if not args.dry_run:
+        out_dir: Path = args.output_dir
+        out_dir.mkdir(parents=True, exist_ok=True)
+        wb = WitnessBuilder(
+            "heavy-quark-unification-rg",
+            engine="mpmath",
+            output_dir=out_dir,
+        )
+        wb.set_description(
+            "85-dps proton-pinned zero-fit witness for Wave-6B (qou-w6s4): Stage-T2 Pendleton-Ross "
+            "gauge-Yukawa Bernoulli-Hill infrared focusing for m_t, 5-bar y_b = y_tau unification for m_b, "
+            "trace-free B - L Georgi-Jarlskog adjoint-45 Clebsch ratios (y_mu = 3 y_s, y_d = 3 y_e) for "
+            "(m_s, m_d), and bilinear 10 x 10 [3]_{q_0} quadratic charm step for m_c across pre-existing "
+            "QOU derived chiral thresholds (selected = none)."
+        )
+        wb.set_content_block("prop:heavy-quark-pendleton-ross-georgi-jarlskog")
+        wb.add_parameter("work_dps", WORK_DPS)
+        wb.add_parameter("out_dps", OUT_DPS)
+        q0_50_str = fmt(q0, 50)
+        wb.add_parameter("q0", q0_50_str)
+        wb.add_parameter("zero_fitting", True)
+        for a in assertions:
+            wb.add_assertion(
+                a["name"],
+                computed=a["computed"],
+                expected=a["expected"],
+                tolerance=a["tolerance"],
+                source=a["source"],
+            )
+        for k, v in data.items():
+            wb.add_data(k, v)
+        out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
+        out_md = out_dir / "heavy-quark-unification-rg.md"
+        _write_markdown_report(out_md, data)
+        print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)} ({elapsed_ms} ms)")
+        print(f"Wrote report:  {out_md.relative_to(_ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

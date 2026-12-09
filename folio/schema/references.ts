@@ -4120,6 +4120,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "wolfenstein1983" },
   { id: "fritzsch-xing1995" },
   { id: "fritzsch-xing2000" },
+  // 2026-12-09: Pendleton-Ross / Hill gauge-Yukawa IR fixed-point focusing & Georgi-Jarlskog / Fritzsch B-L Clebsch ratios (qou-w6s4).
+  { id: "pendleton-ross1981" },
+  { id: "georgi-jarlskog1979" },
+  { id: "hill1981" },
+  { id: "fritzsch1979" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
