@@ -126,9 +126,9 @@ theorem colourSextic_eq_trinomial_chain {R : Type*} [Field R] [CharZero R] (z u 
 
 For a real `w` with `|w| ≤ 2`, the two solutions of `z + 1/z = w` are
 `(w ± i·s)/2` with `s² = 4 − w²`, and each has modulus exactly `1`. The
-unit-circle pair of the colour sextic is therefore *forced* — it is not a
-numerical coincidence — because the trinomial's real root gives
-`w = (5/4)u − 1/2` with `|w| < 2`.
+unit-circle pair of the colour sextic is therefore *forced* algebraically by
+`colourSextic_eq_trinomial_chain` — because the unique real root `u` of
+`5u³ − 5u + 2 = 0` gives `w = (5/4)u − 1/2` with `|w| < 2`.
 
 The imaginary part is carried as a root `s` of `s² = 4 − w²` rather than as
 `Real.sqrt (4 − w²)` (transcendental boundary, owner ruling 2026-11-27): the

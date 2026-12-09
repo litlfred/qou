@@ -150,8 +150,8 @@ theorem prod_adds {q s t : ℝ} {a b : ℕ → K}
 /-! ### MI-2 — the analytic convolution (Cauchy-product) law
 
     The q-Gevrey order under the CAUCHY product of power series
-    `(a ⋆ b)_n = ∑_{k≤n} a_k · b_{n-k}` is governed by the Newton polygon
-    (dominant-balance of the Gaussian exponents), NOT by the elementary
+    `(a ⋆ b)_n = ∑_{k≤n} a_k · b_{n-k}` is governed by the Legendre–Fenchel
+    quadratic envelope `E(s, t) = sup_{θ∈[0,1]}(sθ² + t(1−θ)²)`, NOT by the elementary
     log-additivity used for the pointwise product above.
 
     **CORRECTED LAW (MI-2).**  MI-1's stub asserted the additive law
@@ -171,10 +171,10 @@ theorem prod_adds {q s t : ℝ} {a b : ℕ → K}
       `θ* = t/(s+t)`, giving `E(s,t) = s·t/(s+t)` (the HARMONIC combination, not
       `s+t`).  This is the genuine convergent-q-Gevrey regime of RSZ.
 
-    Numerically verified (mpmath, base `q = 2`, `n = 400`, positive/no-cancel
-    coefficients): `(-1,-1)↦-0.5=st/(s+t)`; `(-2,-1)↦-0.667=st/(s+t)`;
-    `(2,1)↦+2.0=max`; `(1,3)↦+3.0=max`; `(-3,1)↦+1.0=max` (note `s+t=-2<0` yet
-    `max`, since `t>0`); `(-0.5,-2)↦-0.4=st/(s+t)`.  So the split is
+    Exact evaluation at the closed-form critical point `θ* = t/(s+t)`:
+    `(-1,-1) ↦ -1/2 = st/(s+t)`; `(-2,-1) ↦ -2/3 = st/(s+t)`;
+    `(2,1) ↦ +2 = max`; `(1,3) ↦ +3 = max`; `(-3,1) ↦ +1 = max` (note `s+t = -2 < 0` yet
+    `max`, since `t > 0`); `(-1/2,-2) ↦ -2/5 = st/(s+t)`.  So the split is
     **both ≤ 0 → `st/(s+t)`, otherwise → `max s t`**, NOT the sign of `s+t`, and
     never the additive `s+t`.
 

@@ -1189,7 +1189,7 @@ On the triangular bipyramid `Σ(Δ_amphi²) = Δ₊³ ∪_{Δ_amphi²} Δ₋³` 
 1. Both `v₁`-rooted 3-kite products equal the shared equatorial holonomy `H_eq = holonomy [b₁₂, b₂₃, b₃₁]`;
 2. Their oriented closed 6-face bipyramid boundary cancels (`K₊ * K₋⁻¹ = 1`);
 3. Each axial 2-edge lens holonomy `L₁₂ = K_{+,12} * K_{-,12}⁻¹` vanishes when `g_{+i} = g_{-i}`
-   and measures the chiral/anti-chiral spoke mismatch across `Δ_amphi²`! -/
+   and isolates the chiral/anti-chiral spoke mismatch `b₁₂ (g_{+,2}⁻¹ g_{+,1}) (g_{-,1}⁻¹ g_{-,2}) b₁₂⁻¹` across `Δ_amphi²`! -/
 theorem bipyramid_yekutieli_holonomy_split {G : Type*} [Group G]
     (g_pos_1 g_pos_2 g_pos_3 g_neg_1 g_neg_2 g_neg_3 b₁₂ b₂₃ b₃₁ : G) :
     let K_pos_12 := g_pos_1⁻¹ * holonomy [g_pos_1, b₁₂, g_pos_2⁻¹] * g_pos_1

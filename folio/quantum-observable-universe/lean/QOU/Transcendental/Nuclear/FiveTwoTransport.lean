@@ -78,8 +78,9 @@ open Real Complex Set QOU.MathlibExt
 about an empty hypothesis set: a constant-plus-square `S` satisfies both
 hypotheses and the conclusion reads `π² = 0 + π²`.
 
-The check with real content is Route 30, which measures `S′ = 2φ` on the actual
-arc — per root to `4.6e-41` and summed to `9.2e-41`. -/
+The concrete deformed-saddle evaluation `S′(φ) = 2φ` on `(0, π) ∖ {φ₀}` (where
+`φ₀ = arccos ((3 − (5 + 4√2)√(8√2 − 11)) / 4)`) and its endpoint difference
+`S(π) − S(0) = π²` are proved in `FiveTwoEnvelopeInstance.envelopeS_total_concrete_final`. -/
 theorem envelopeS_total_nonvacuous {c : ℝ} :
     ∀ S : ℝ → ℝ, (∀ φ, S φ = φ ^ 2) →
       ContinuousOn S (Icc 0 π) ∧

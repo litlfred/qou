@@ -43,9 +43,9 @@ theorem log_kashaev_nonneg (N : ℕ) (hN : 1 ≤ N) : 0 ≤ Real.log (kashaev N)
 
     HISTORY. Until 2026-07-26 this instance was a cited `sorry` (the
     established-in-the-literature encoding), with two obstructions: (a) the
-    saddle asymptotic was unformalized, and (b) `VOL_4_1` was a truncated
-    rational decimal ≈ 1e-30 away from `2·Cl₂(π/3)`, making the statement
-    literally false. (b) was repaired by bean qou-yf47 (exact
+    saddle asymptotic was unformalized, and (b) `VOL_4_1` had been typed as a
+    30-digit rational literal rather than the exact closed form `2·Cl₂(π/3)` at
+    `θ* = 5π/3`, making the limit equality literally false. (b) was repaired by bean qou-yf47 (exact
     `VOL_4_1 = 2·Cl₂(π/3)`); (a) was closed by bricks E1–E5d (milestone
     qou-cpfn): E5a log-bridge, E4/E5c Riemann-sum-vs-Clausen deviation with
     k-uniform master error `E(N) → 0`, the E2/E3 Cl₂ extremum at `5π/3`, and

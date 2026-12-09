@@ -680,7 +680,8 @@ y₊ = conj (1/y₀)
 `inv_root_of_ohtsuki_cubic` is the algebraic half of that reconciliation and was
 already here; the conjugation half is `BlochWigner_lob_conj` in
 `BlochWignerSymmetry.lean`. Composed, `D(y₊) = D(y₀)` — so the corpus's own
-geometric axiom discharges `hvol` with no numerical input. -/
+geometric axiom discharges `hvol` purely from the exact reciprocal-conjugate
+identity `y₊ = conj(1 / y₀)` between the two integer cubics. -/
 
 /-- `conj (1/y₀)` is a root of the corpus's `5₂` **saddle** cubic. The
 conjugation is free because that cubic has real (indeed integer) coefficients;
@@ -719,7 +720,7 @@ Compare what it replaces. "VC holds for `5₂`" is a conjecture. This is a
 published quantitative estimate with a named author and a page number — still
 assumed, but assumed at the smallest surface that does the job. -/
 
-/-- **(A), the shrunk axiom** — the `d = 0` truncation of Ohtsuki's Theorem 1.1.
+/-- **(A), the shrunk axiom** — the leading (`d = 0`) asymptotic relation of Ohtsuki's Theorem 1.1.
 
 Deliberately carries no instance (AGENTS.md §3b-tax): the honest representation
 of an input this corpus has not proved. -/
