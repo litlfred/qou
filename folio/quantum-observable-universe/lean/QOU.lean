@@ -46,7 +46,6 @@ import QOU.EightfoldWay.SubgroupExtensionObstruction
 import QOU.EightfoldWay.Sym2AdjointSpinTwo
 -- This project formalizes the mathematical content of the QOU manuscript.
 -- Each chapter has a corresponding Lean file.
---
 -- Status tracking:
 --   - Unproved goals are marked with placeholder tactics
 --   - `proof-objects.json` in the repo root tracks formalization status
@@ -2372,19 +2371,16 @@ import QOU.Observations.centered_hecke_variance_positive
 -- compiled: `globs = ["QOU", "QOU.+"]` (bean qou-rc7b) covers the whole tree,
 -- and qou-kljb closed on exactly that finding. So this buys visibility, not
 -- coverage; do not cite it as the latter.
---
 -- `TwistUnconditional` is the one that matters. It discharges a previously
 -- HYPOTHESISED hook-sum exponent in the balanced-quantum-twist result using
 -- `HookSumComplete.hookSum_eq` -- a real theorem consuming a real dependency,
 -- invisible to every import-walking tool until now. Importing it also reaches
 -- `QOU.Common.BalancedQuantumTwist`, which nothing else imported either.
---
 -- `HookSumGeneral` (the arm half, predecessor of `HookSumComplete`) and
 -- `HookSumIdentity` (`decide`-checked small shapes) are kept rather than
 -- deleted: the `decide` cases are a cheap INDEPENDENT check of an identity now
 -- proved twice in general -- once over `List ℕ` and once over `YoungDiagram`
 -- (`QOU.BraidKnot.HookSum`), with `HookSumRegisterBridge` proving the two equal.
---
 -- All four verified to compile standalone before wiring (`lean` direct, EXIT=0).
 import HeckeTemperleyLieb.TwistUnconditional
 import HeckeTemperleyLieb.HookSumGeneral
@@ -3418,3 +3414,32 @@ import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
 import QOU.Nuclear.DropletIsobaricAndSlopeLaws
 import QOU.Nuclear.NilssonDeformedShellAndOddOddPairing
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
+
+
+
+
+
+
+
+
+
+
+
+
+import QOU.Nuclear.PhibSaddleA1CommRing
+import QOU.BraidsAndKnots.ForcedLinkNormalisationAlgebraic
+import QOU.Transcendental.HeckeTemperleyLieb.ForcedLinkBondCounting
+import QOU.BraidsAndKnots.YoungChannelVertexAlgebraic
+import QOU.Transcendental.HeckeTemperleyLieb.YoungChannelLogRatioPos
+import QOU.Transcendental.HeckeTemperleyLieb.YoungChannelLogRatioLtCell
+import QOU.Transcendental.HeckeTemperleyLieb.YoungChannelLogRatioLe
+import QOU.Transcendental.HeckeTemperleyLieb.YoungChannelVertexLtCell
+import QOU.Nuclear.DEigenphaseConventionDAlgebraic
+import QOU.Transcendental.Nuclear.DEigenphaseRealFactorLeOne
+import QOU.Transcendental.Nuclear.DEigenphaseImaginaryCosh
+import QOU.Transcendental.Nuclear.DEigenphaseRealOfDiscNonpos
+import QOU.Transcendental.Nuclear.DEigenphaseLeCoshLogTwoMul
+import QOU.Transcendental.Nuclear.DEigenphaseCosBarOddCircle
+import QOU.Transcendental.Nuclear.DEigenphaseLadderFactorLeOne
+import QOU.Observations.BirthdayAxiomAuditAlgebraic
+import QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization
