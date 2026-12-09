@@ -8,7 +8,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-09T08:06:35Z
+updated_at: 2026-12-09T08:31:00Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -78,7 +78,7 @@ Owner-approved Wave-3 Accuracy checklist (2026-12-09, `parent: qou-10v9`):
 - [x] `qou-ac7c` (completed in `#13282` @ `7b98abec736f`): Wave-3 Accuracy 3 — Cabibbo $|V_{us}|$ (`-9.24%` / `-24.4σ`) $SU(3)_F$ Ademollo–Gatto flavor-breaking Cayley dressing & $\mu_p/\mu_n$ (`-2.26%`) vs. $g_A^{(0)}$ (`-0.67%`) two-body pion-exchange magnetic-current split (`ACCURACY.md` Priority #5 & Table 3.4a notes `[16]–[17]`, respecting `both_close_iff`);
 - [x] `qou-ac8h` (completed in `#13287` @ `5572df16ef19`): Wave-3 Accuracy 4 — Composite nuclear $\beta$-decay half-lives $t_{1/2}$ (${}^3\mathrm{H}$ `-3.0%`, ${}^{137}\mathrm{Cs}$ `+9.5%`) with inner radiative box $\Delta_R^V$ & finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 `[Unclassified]` Table 3.4a $Q_{\beta^-}$ rows (`71.7%` median; `ACCURACY.md` §1c & Table 3.4a);
 - [ ] `qou-ac9f`: Wave-3 Accuracy 5 — Few-body light cluster binding ($A=2..12$: ${}^2\mathrm{H}, {}^3\mathrm{H}, {}^6\mathrm{Li}$ halo, ${}^{12}\mathrm{C}$ $3\alpha$) & touching-dumb-bell $2\alpha$ ${}^8\mathrm{Be} \to 2\alpha$ Gamow resonance width $\Gamma({}^8\mathrm{Be})$ (`-87.0%`; `ACCURACY.md` Priority #7, Table 3.2a & Table 3.7b);
-- [ ] `qou-ac0w`: Wave-3 Accuracy 6 — De-select scan-chosen kaon-to-pion ratio $m_{K^\pm}/m_{\pi^\pm}$ (`[Selected] -> [Conditional]/[Derived]`) & zero-fit 1-loop electroweak RG running $\sin^2\theta_W(0) = 3/8 \to \sin^2\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c).
+- [x] `qou-ac0w` (completed in `#13289` @ `24566a8940d9`): Wave-3 Accuracy 6 — De-select scan-chosen kaon-to-pion ratio $m_{K^\pm}/m_{\pi^\pm}$ (`[Selected] -> [Conditional]/[Derived]`) & zero-fit 1-loop electroweak RG running $\sin^2\theta_W(0) = 3/8 \to \sin^2\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c).
 
 Owner-approved Wave-4 Zero-Fit Algebraic & Scorecard Closures (2026-12-09, v2.0 Post-Red-Team Scrub `RT-01..RT-10`, `parent: qou-10v9`):
 - [x] `qou-w4e2` (completed in `#13284` @ `2e56dc73a0e5`): Wave-4 Phase 1A — Full 3×3 Skew-Cayley Electroweak Unitarity, Correlated `(V_ud^★, g_A^★, Δ_R^V)` `(Ft, τ_n)` Evaluation, & Two-Coupling Projective GQW Weinberg Running (`RT-02, RT-03`);
