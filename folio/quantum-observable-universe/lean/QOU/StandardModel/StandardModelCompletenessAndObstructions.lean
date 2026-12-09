@@ -994,4 +994,541 @@ theorem qou_operator_exhaustion_vs_physics_sm_package
      hfull.2.1,
      hfull.2.2⟩
 
+/-! ## 7. `G_QOU` Local Multi-Index Classification (`(S_3 × S_2) × W(A_3) × ℤ_2^{bar}`) (`w8a7`) -/
+
+/-- Structured Künneth–Levi–Hecke–Simplicial multi-index over
+`G_QOU^{local} = (S_3 × S_2) × W(A_3) × ℤ_2^{bar}` classifying every symmetry-admissible
+operator term in `𝒪_QOU` (`Rows 1–35` active operators + `Row 36` `Z[ker G_SM]`). -/
+inductive QouOperatorMultiIndex : Type
+  | ym (k : ℕ) (theta : Bool)
+  | fermionKin (p r : ℕ)
+  | gaugeCurrent (k p r : ℕ)
+  | higgsSym (deg : ℕ)
+  | yukawaSinglet (pR rR : ℕ)
+  | higgsHook21 (isMix : Bool)
+  | cumulantContact (arity tag : ℕ)
+  | jetDifferential (deg : ℕ) (barEven : Bool)
+  | kerGsmNeutral
+  deriving DecidableEq, Repr
+
+/-- Dedicated multi-index tag `Z[ker G_SM]` for Row 36 (`ker ρ_{G_SM}` & non-Markov centre). -/
+def kerGsmIndex : QouOperatorMultiIndex := .kerGsmNeutral
+
+/-- Canonical `G_QOU^{local}` multi-index assigned to each of the `35` active QOU operator classes:
+- `Rows 1–4`: `YM[1], YM[2], YM[3], YM[3,θ]`
+- `Rows 5–10`: `ψ[p,r]` on `Λ^p W ⊗ Λ^r V ⊂ Λ^{even} K^5` (`(p + r) % 2 = 0`)
+- `Rows 11–20`: `J[k; p,r]` non-trivial Levi factor-bidegree gauge incidences
+- `Rows 21–23`: `H[(3); 0], H[(3); 2], H[(3); 4]` symmetric `(3)`-idempotent doublet sector
+- `Rows 24–27`: `Y[p_R, r_R]` right-handed `SU(2)_L`-singlet (`r_R ∈ {0, 2}`) Yukawa/seesaw couplings
+- `Rows 28–29`: `H[(2,1); 0], H[(2,1); mix]` mixed-symmetry `(2,1)`-hook Hecke idempotent sector
+- `Rows 30–32`: `K[2; (0,0)], K[2; (3,2)], K[3; A_3]` Sweedler & tetrahedral Möbius cumulant contacts
+- `Rows 33–35`: `D[2,+; A_3], D[1,+; h_q], D[1,-; ħ_q]` bar-graded local-`q(x)` & Reeb jet operators -/
+def operatorMultiIndex : QouOperatorClass → QouOperatorMultiIndex
+  | .ymU1Kinetic => .ym 1 false
+  | .ymSu2Kinetic => .ym 2 false
+  | .ymSu3Kinetic => .ym 3 false
+  | .qcdThetaPontryagin => .ym 3 true
+  | .kinQL => .fermionKin 1 1
+  | .kinUR => .fermionKin 2 0
+  | .kinDR => .fermionKin 2 2
+  | .kinLL => .fermionKin 3 1
+  | .kinER => .fermionKin 0 2
+  | .kinNuR => .fermionKin 0 0
+  | .gaugeSu3QL => .gaugeCurrent 3 1 1
+  | .gaugeSu3UR => .gaugeCurrent 3 2 0
+  | .gaugeSu3DR => .gaugeCurrent 3 2 2
+  | .gaugeSu2QL => .gaugeCurrent 2 1 1
+  | .gaugeSu2LL => .gaugeCurrent 2 3 1
+  | .gaugeU1QL => .gaugeCurrent 1 1 1
+  | .gaugeU1UR => .gaugeCurrent 1 2 0
+  | .gaugeU1DR => .gaugeCurrent 1 2 2
+  | .gaugeU1LL => .gaugeCurrent 1 3 1
+  | .gaugeU1ER => .gaugeCurrent 1 0 2
+  | .higgsCovariantKinetic => .higgsSym 0
+  | .higgsQuadraticMass => .higgsSym 2
+  | .higgsQuarticPotential => .higgsSym 4
+  | .yukawaChargedLepton => .yukawaSinglet 0 2
+  | .yukawaUpQuark => .yukawaSinglet 2 0
+  | .yukawaDownQuark => .yukawaSinglet 2 2
+  | .yukawaAndMajoranaSeesawNuR => .yukawaSinglet 0 0
+  | .typeBSecondHiggsKineticAndMass => .higgsHook21 false
+  | .typeBReflectionPortalAndEquipartition => .higgsHook21 true
+  | .dim5WeinbergLeptonicSingletJet => .cumulantContact 2 0
+  | .dim6PatiSalamChiralThresholdFourFermion => .cumulantContact 2 32
+  | .brunnianThreeBodyMilnorAndMiyazawaContact => .cumulantContact 3 3
+  | .simplicialReggeDeficitAndBraidEntropyGravity => .jetDifferential 2 true
+  | .localQDifferentialHeckeSkeinAndRibbonDispersion => .jetDifferential 1 true
+  | .reebKmsNonZeroQDifferentialDissipation => .jetDifferential 1 false
+
+/-- Every `QouOperatorClass` constructor appears in `allActiveQouOperatorClasses`. -/
+theorem mem_allActiveQouOperatorClasses (op : QouOperatorClass) :
+    op ∈ allActiveQouOperatorClasses := by
+  cases op <;> decide
+
+/-- Finite universal-quantifier decidability over `QouOperatorClass` via `allActiveQouOperatorClasses`. -/
+instance decidableForallQouOperatorClass (P : QouOperatorClass → Prop) [DecidablePred P] :
+    Decidable (∀ op : QouOperatorClass, P op) :=
+  if h : ∀ op ∈ allActiveQouOperatorClasses, P op then
+    isTrue (fun op => h op (mem_allActiveQouOperatorClasses op))
+  else
+    isFalse (fun hall => h (fun op _ => hall op))
+
+/-- Explicit partial left-inverse of `operatorMultiIndex` across all `35` active QOU operators. -/
+def multiIndexToOperatorClass : QouOperatorMultiIndex → Option QouOperatorClass
+  | .ym 1 false => some .ymU1Kinetic
+  | .ym 2 false => some .ymSu2Kinetic
+  | .ym 3 false => some .ymSu3Kinetic
+  | .ym 3 true => some .qcdThetaPontryagin
+  | .fermionKin 1 1 => some .kinQL
+  | .fermionKin 2 0 => some .kinUR
+  | .fermionKin 2 2 => some .kinDR
+  | .fermionKin 3 1 => some .kinLL
+  | .fermionKin 0 2 => some .kinER
+  | .fermionKin 0 0 => some .kinNuR
+  | .gaugeCurrent 3 1 1 => some .gaugeSu3QL
+  | .gaugeCurrent 3 2 0 => some .gaugeSu3UR
+  | .gaugeCurrent 3 2 2 => some .gaugeSu3DR
+  | .gaugeCurrent 2 1 1 => some .gaugeSu2QL
+  | .gaugeCurrent 2 3 1 => some .gaugeSu2LL
+  | .gaugeCurrent 1 1 1 => some .gaugeU1QL
+  | .gaugeCurrent 1 2 0 => some .gaugeU1UR
+  | .gaugeCurrent 1 2 2 => some .gaugeU1DR
+  | .gaugeCurrent 1 3 1 => some .gaugeU1LL
+  | .gaugeCurrent 1 0 2 => some .gaugeU1ER
+  | .higgsSym 0 => some .higgsCovariantKinetic
+  | .higgsSym 2 => some .higgsQuadraticMass
+  | .higgsSym 4 => some .higgsQuarticPotential
+  | .yukawaSinglet 0 2 => some .yukawaChargedLepton
+  | .yukawaSinglet 2 0 => some .yukawaUpQuark
+  | .yukawaSinglet 2 2 => some .yukawaDownQuark
+  | .yukawaSinglet 0 0 => some .yukawaAndMajoranaSeesawNuR
+  | .higgsHook21 false => some .typeBSecondHiggsKineticAndMass
+  | .higgsHook21 true => some .typeBReflectionPortalAndEquipartition
+  | .cumulantContact 2 0 => some .dim5WeinbergLeptonicSingletJet
+  | .cumulantContact 2 32 => some .dim6PatiSalamChiralThresholdFourFermion
+  | .cumulantContact 3 3 => some .brunnianThreeBodyMilnorAndMiyazawaContact
+  | .jetDifferential 2 true => some .simplicialReggeDeficitAndBraidEntropyGravity
+  | .jetDifferential 1 true => some .localQDifferentialHeckeSkeinAndRibbonDispersion
+  | .jetDifferential 1 false => some .reebKmsNonZeroQDifferentialDissipation
+  | _ => none
+
+/-- `multiIndexToOperatorClass` is a strict left-inverse of `operatorMultiIndex`. -/
+theorem multiIndexToOperatorClass_leftInverse (op : QouOperatorClass) :
+    multiIndexToOperatorClass (operatorMultiIndex op) = some op := by
+  cases op <;> rfl
+
+/-- `operatorMultiIndex` is strictly injective across all `35` active QOU operator classes. -/
+theorem operatorMultiIndex_injective : Function.Injective operatorMultiIndex := by
+  intro a b hab
+  have h := congrArg multiIndexToOperatorClass hab
+  rw [multiIndexToOperatorClass_leftInverse, multiIndexToOperatorClass_leftInverse] at h
+  exact Option.some.inj h
+
+/-- All `12` Künneth exterior bidegrees `(p, r) ∈ {0,1,2,3} × {0,1,2}` on `K^5 = W ⊕ V`
+(`dim W = 3`, `dim V = 2`). -/
+def allKunnethBidegrees : List (ℕ × ℕ) :=
+  ([0, 1, 2, 3] : List ℕ).flatMap fun p =>
+    ([0, 1, 2] : List ℕ).map fun r => (p, r)
+
+/-- Even-degree Künneth bidegrees `(p + r) % 2 = 0` spanning `Λ^{even}(W ⊕ V)`. -/
+def evenKunnethBidegrees : List (ℕ × ℕ) :=
+  allKunnethBidegrees.filter fun ⟨p, r⟩ => (p + r) % 2 == 0
+
+/-- Whether gauge factor `k ∈ {3, 2, 1}` (`SU(3)_c`, `SU(2)_L`, `U(1)_Y`) acts non-trivially on
+the even Künneth summand `Λ^p W ⊗ Λ^r V` (`p ∈ {1,2}` for `SU(3)_c`, `r = 1` for `SU(2)_L`, and
+`2p ≠ 3r` for `U(1)_Y`). -/
+def isNonTrivialLeviGaugeIncidence (k p r : ℕ) : Bool :=
+  ((p + r) % 2 == 0) &&
+  match k with
+  | 3 => (p == 1) || (p == 2)
+  | 2 => r == 1
+  | 1 => 2 * p != 3 * r
+  | _ => false
+
+/-- All `(k, p, r)` Levi factor-bidegree gauge-current incidences across `k ∈ {3, 2, 1}` and
+`(p, r) ∈ {0..3} × {0..2}`. -/
+def allLeviGaugeIncidences : List (ℕ × ℕ × ℕ) :=
+  ([3, 2, 1] : List ℕ).flatMap fun k =>
+    allKunnethBidegrees.filterMap fun ⟨p, r⟩ =>
+      if isNonTrivialLeviGaugeIncidence k p r then some (k, p, r) else none
+
+/-- Levi gauge incidences for a single factor `k ∈ {3, 2, 1}` across `allKunnethBidegrees`. -/
+def leviGaugeIncidencesForFactor (k : ℕ) : List (ℕ × ℕ) :=
+  allKunnethBidegrees.filter fun ⟨p, r⟩ => isNonTrivialLeviGaugeIncidence k p r
+
+/-- Even-degree Künneth bidegrees `(p_R, r_R)` that are `SU(2)_L` singlets (`r_R ∈ {0, 2}`). -/
+def rightHandedSingletKunnethBidegrees : List (ℕ × ℕ) :=
+  evenKunnethBidegrees.filter fun ⟨_, r⟩ => (r == 0) || (r == 2)
+
+/-- Decidable `G_QOU^{local}` Künneth & Levi multi-index census (`w8a7`):
+1. Exactly `6` bidegrees `(p, r) ∈ {0..3} × {0..2}` have `(p + r) % 2 = 0` (`Rows 5–10`, `ψ[p,r]`);
+2. Per-factor Levi incidences count `3` (`SU(3)_c`), `2` (`SU(2)_L`), and `5` (`U(1)_Y`), summing to
+   `3 + 2 + 5 = 10` (`Rows 11–20`, `J[k;p,r]`);
+3. Exactly `4` even-sum bidegrees have `r_R ∈ {0, 2}` (`Rows 24–27`, `Y[p_R,r_R]`);
+4. The flat single-doublet `d ≤ 4` sector counts sum to `4 + 6 + 10 + 3 + 4 = 27`;
+5. `operatorMultiIndex` is injective across all `35` active classes and disjoint from `kerGsmIndex`. -/
+theorem kunneth_even_and_levi_incidence_counts :
+    evenKunnethBidegrees.length = 6 ∧
+    (evenKunnethBidegrees.all fun ⟨p, r⟩ => (p + r) % 2 == 0) = true ∧
+    (leviGaugeIncidencesForFactor 3).length = 3 ∧
+    (leviGaugeIncidencesForFactor 2).length = 2 ∧
+    (leviGaugeIncidencesForFactor 1).length = 5 ∧
+    allLeviGaugeIncidences.length = 10 ∧
+    rightHandedSingletKunnethBidegrees.length = 4 ∧
+    (4 + evenKunnethBidegrees.length + allLeviGaugeIncidences.length + 3 +
+      rightHandedSingletKunnethBidegrees.length = 27) ∧
+    (allActiveQouOperatorClasses.map operatorMultiIndex).Nodup ∧
+    (∀ op : QouOperatorClass, operatorMultiIndex op ≠ kerGsmIndex) := by
+  decide
+
+/-- Alias preserving `gqou_kunneth_levi_multiindex_exhaustion`. -/
+theorem gqou_kunneth_levi_multiindex_exhaustion :
+    evenKunnethBidegrees.length = 6 ∧
+    (evenKunnethBidegrees.all fun ⟨p, r⟩ => (p + r) % 2 == 0) = true ∧
+    allLeviGaugeIncidences.length = 10 ∧
+    rightHandedSingletKunnethBidegrees.length = 4 ∧
+    (allActiveQouOperatorClasses.map operatorMultiIndex).Nodup ∧
+    (∀ op : QouOperatorClass, operatorMultiIndex op ≠ kerGsmIndex) := by
+  decide
+
+/-! ## 8. `2 × 2` Transfer-Matrix & Kron-Network Rank-4 Basis Completeness (`w8a7`) -/
+
+/-- A `2 × 2` strand-step / 2-port operator over `R` encoded without `Matrix` imports as
+`((m11, m12), (m21, m22)) = (m11, m12, m21, m22)`. -/
+abbrev StepMat2 (R : Type*) := R × R × R × R
+
+/-- Multiplication of `2 × 2` step operators over `[CommRing R]`. -/
+def stepMat2Mul {R : Type*} [CommRing R] (A B : StepMat2 R) : StepMat2 R :=
+  let (a11, a12, a21, a22) := A
+  let (b11, b12, b21, b22) := B
+  (a11 * b11 + a12 * b21, a11 * b12 + a12 * b22,
+   a21 * b11 + a22 * b21, a21 * b12 + a22 * b22)
+
+/-- Alias `mul2x2` for `2 × 2` step multiplication over `[CommRing R]`. -/
+abbrev mul2x2 {R : Type*} [CommRing R] (A B : StepMat2 R) : StepMat2 R := stepMat2Mul A B
+
+/-- Subtraction of `2 × 2` step operators over `[CommRing R]`. -/
+def stepMat2Sub {R : Type*} [CommRing R] (A B : StepMat2 R) : StepMat2 R :=
+  let (a11, a12, a21, a22) := A
+  let (b11, b12, b21, b22) := B
+  (a11 - b11, a12 - b12, a21 - b21, a22 - b22)
+
+/-- Commutator `[A, B] = A B - B A` of two `2 × 2` step operators over `[CommRing R]`. -/
+def stepMat2Comm {R : Type*} [CommRing R] (A B : StepMat2 R) : StepMat2 R :=
+  stepMat2Sub (stepMat2Mul A B) (stepMat2Mul B A)
+
+/-- Coordinate 1 of the rank-4 `2 × 2` step basis: unfolded propagation weight `d = m22`. -/
+def unfoldedBackbone {R : Type*} (M : StepMat2 R) : R := M.2.2.2
+
+/-- Coordinate 2 of the rank-4 `2 × 2` step basis: `2×`-cleared reversible Kirchhoff strand-hop
+conductance `m12 + m21` (`= 2c` on `T(c, d)`). -/
+def kirchhoffSymHop2 {R : Type*} [CommRing R] (M : StepMat2 R) : R := M.2.1 + M.2.2.1
+
+/-- Coordinate 3 of the rank-4 `2 × 2` step basis: Hecke skein-twist impedance / fold-resistance
+excess `m11 - m22` (`= c h_q` on `T(c, d)`). -/
+def skeinTwistImpedance {R : Type*} [CommRing R] (M : StepMat2 R) : R := M.1 - M.2.2.2
+
+/-- Coordinate 4 of the rank-4 `2 × 2` step basis: `2×`-cleared non-reciprocal Tellegen gyrator
+skew component `m12 - m21` (`0` on a single symmetric crossing, non-zero on non-proportional
+symmetric step products and chiral Kron star–mesh elimination). -/
+def tellegenGyratorSkew2 {R : Type*} [CommRing R] (M : StepMat2 R) : R := M.2.1 - M.2.2.1
+
+/-- QOU's canonical `2 × 2` crossing transfer matrix `T(c, d) = ((c h_q + d, c), (c, d))`. -/
+def canonicalSkeinTransfer {R : Type*} [CommRing R] (hq c d : R) : StepMat2 R :=
+  (c * hq + d, c, c, d)
+
+/-- Cleared 1-vertex Schur/Kron elimination `D_int * A_0 - b_L * b_R` of an internal UV threshold
+or closed-loop vertex with pivot `D_int` and boundary couplings `(b_L, b_R)`. -/
+def clearedKron1Vertex {R : Type*} [CommRing R] (Dint A0 bL bR : R) : R :=
+  Dint * A0 - bL * bR
+
+/-- Cleared 3-to-2 Kron Schur-elimination step `p • M - u ⊗ v` eliminating an internal 3rd port
+with pivot weight `p`, outgoing couplings `(u1, u2)`, and incoming couplings `(v1, v2)`. -/
+def clearedKronElim3To2 {R : Type*} [CommRing R]
+    (p : R) (M : StepMat2 R) (u1 u2 v1 v2 : R) : StepMat2 R :=
+  let (m11, m12, m21, m22) := M
+  (p * m11 - u1 * v1, p * m12 - u1 * v2,
+   p * m21 - u2 * v1, p * m22 - u2 * v2)
+
+/-- **Rank-4 `2 × 2` Transfer-Matrix, Commutator Gyrator & Kron-Elimination Completeness (`w8a7`).**
+1. Every `M = (m11, m12, m21, m22) : StepMat2 R` decomposes uniquely (`2×`-cleared over any
+   `[CommRing R]`) into `(unfoldedBackbone, kirchhoffSymHop2, skeinTwistImpedance, tellegenGyratorSkew2)`;
+2. Canonical single-crossing transfer matrix `T(c, d)` has `(d, 2c, c h_q, 0)` and satisfies
+   `T(1, 0) * T(1, -h_q) = I_2` (`prop:transfer-matrix-identities`);
+3. The product `mul2x2 (a1, c1, c1, d1) (a2, c2, c2, d2)` of two symmetric `2 × 2` steps has
+   `tellegenGyratorSkew2 = (a1 - d1) * c2 - c1 * (a2 - d2)` (and commutator `[T(h_q, c_1, d_1), T(0, c_2, d_2)]`
+   is the pure gyrator `(0, c_1 c_2 h_q, -c_1 c_2 h_q, 0)`), generating the 4th Tellegen channel on
+   non-proportional multi-strand steps (`H[(2,1)]`, `K[3; A_3]`);
+4. Cleared 1-vertex Schur/Kron elimination `D_int * A_0 - b_L * b_R` induces `-b_L * b_R` contact
+   shift (`K[2;*]`) when `b_L, b_R ≠ 0`, vanishes identically (`- 0 * 0 = 0`) on 0-port gauge-silent
+   loops (`Z[ker G_SM]`), and induces 2-port skew `u_2 v_1 - u_1 v_2` under chiral 3-to-2 elimination. -/
+theorem transferMatrix_rank4_kron_completeness {R : Type*} [CommRing R]
+    (M N : StepMat2 R) (hq c d a1 c1 d1 a2 c2 d2 Dint A0 bL bR p u1 u2 v1 v2 : R) :
+    ((2 * M.1, 2 * M.2.1, 2 * M.2.2.1, 2 * M.2.2.2) =
+      (2 * unfoldedBackbone M + 2 * skeinTwistImpedance M,
+       kirchhoffSymHop2 M + tellegenGyratorSkew2 M,
+       kirchhoffSymHop2 M - tellegenGyratorSkew2 M,
+       2 * unfoldedBackbone M)) ∧
+    ((unfoldedBackbone M = unfoldedBackbone N ∧
+      kirchhoffSymHop2 M = kirchhoffSymHop2 N ∧
+      skeinTwistImpedance M = skeinTwistImpedance N ∧
+      tellegenGyratorSkew2 M = tellegenGyratorSkew2 N) →
+      (2 * M.1, 2 * M.2.1, 2 * M.2.2.1, 2 * M.2.2.2) =
+      (2 * N.1, 2 * N.2.1, 2 * N.2.2.1, 2 * N.2.2.2)) ∧
+    (unfoldedBackbone (canonicalSkeinTransfer hq c d) = d ∧
+      kirchhoffSymHop2 (canonicalSkeinTransfer hq c d) = 2 * c ∧
+      skeinTwistImpedance (canonicalSkeinTransfer hq c d) = c * hq ∧
+      tellegenGyratorSkew2 (canonicalSkeinTransfer hq c d) = 0 ∧
+      stepMat2Mul (canonicalSkeinTransfer hq 1 0) (canonicalSkeinTransfer hq 1 (-hq)) = (1, 0, 0, 1)) ∧
+    (tellegenGyratorSkew2 (mul2x2 (a1, c1, c1, d1) (a2, c2, c2, d2)) =
+        (a1 - d1) * c2 - c1 * (a2 - d2) ∧
+      stepMat2Comm (canonicalSkeinTransfer hq c1 d1) (canonicalSkeinTransfer 0 c2 d2) =
+        (0, c1 * c2 * hq, -(c1 * c2 * hq), 0) ∧
+      tellegenGyratorSkew2
+        (stepMat2Comm (canonicalSkeinTransfer hq c1 d1) (canonicalSkeinTransfer 0 c2 d2)) =
+        2 * c1 * c2 * hq) ∧
+    (clearedKron1Vertex Dint A0 bL bR - Dint * A0 = -(bL * bR) ∧
+      clearedKron1Vertex Dint A0 0 0 = Dint * A0 ∧
+      tellegenGyratorSkew2 (clearedKronElim3To2 p (canonicalSkeinTransfer hq c d) u1 u2 v1 v2) =
+        u2 * v1 - u1 * v2) := by
+  rcases M with ⟨m11, m12, m21, m22⟩
+  rcases N with ⟨n11, n12, n21, n22⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold unfoldedBackbone kirchhoffSymHop2 skeinTwistImpedance tellegenGyratorSkew2
+    ext <;> simp <;> ring
+  · rintro ⟨h1, h2, h3, h4⟩
+    unfold unfoldedBackbone at h1
+    unfold kirchhoffSymHop2 at h2
+    unfold skeinTwistImpedance at h3
+    unfold tellegenGyratorSkew2 at h4
+    simp at h1 h2 h3 h4
+    refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_))
+    · calc 2 * m11 = 2 * m22 + 2 * (m11 - m22) := by ring
+        _ = 2 * n22 + 2 * (n11 - n22) := by rw [h3, h1]
+        _ = 2 * n11 := by ring
+    · calc 2 * m12 = (m12 + m21) + (m12 - m21) := by ring
+        _ = (n12 + n21) + (n12 - n21) := by rw [h2, h4]
+        _ = 2 * n12 := by ring
+    · calc 2 * m21 = (m12 + m21) - (m12 - m21) := by ring
+        _ = (n12 + n21) - (n12 - n21) := by rw [h2, h4]
+        _ = 2 * n21 := by ring
+    · rw [h1]
+  · refine ⟨rfl, ?_, ?_, ?_, ?_⟩
+    · unfold kirchhoffSymHop2 canonicalSkeinTransfer; simp; ring
+    · unfold skeinTwistImpedance canonicalSkeinTransfer; simp
+    · unfold tellegenGyratorSkew2 canonicalSkeinTransfer; simp
+    · unfold stepMat2Mul canonicalSkeinTransfer
+      refine Prod.ext (by ring) (Prod.ext (by ring) (Prod.ext (by ring) (by ring)))
+  · refine ⟨?_, ?_, ?_⟩
+    · unfold tellegenGyratorSkew2 mul2x2 stepMat2Mul; simp; ring
+    · unfold stepMat2Comm stepMat2Sub stepMat2Mul canonicalSkeinTransfer
+      refine Prod.ext (by ring) (Prod.ext (by ring) (Prod.ext (by ring) (by ring)))
+    · unfold tellegenGyratorSkew2 stepMat2Comm stepMat2Sub stepMat2Mul canonicalSkeinTransfer
+      simp; ring
+  · refine ⟨?_, ?_, ?_⟩
+    · unfold clearedKron1Vertex; ring
+    · unfold clearedKron1Vertex; ring
+    · unfold tellegenGyratorSkew2 clearedKronElim3To2 canonicalSkeinTransfer
+      dsimp only
+      ring
+
+/-- Over any strictly ordered ring (`2 > 0`), equality of the 4 transfer-matrix coordinates forces
+exact equality `M = N` (`0` fifth transfer-matrix channel in `R^4`). -/
+theorem transferMatrix_rank4_coords_injective
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (M N : StepMat2 R)
+    (h1 : unfoldedBackbone M = unfoldedBackbone N)
+    (h2 : kirchhoffSymHop2 M = kirchhoffSymHop2 N)
+    (h3 : skeinTwistImpedance M = skeinTwistImpedance N)
+    (h4 : tellegenGyratorSkew2 M = tellegenGyratorSkew2 N) :
+    M = N := by
+  have h2eq :=
+    (transferMatrix_rank4_kron_completeness M N 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0).2.1
+      ⟨h1, h2, h3, h4⟩
+  rcases M with ⟨m11, m12, m21, m22⟩
+  rcases N with ⟨n11, n12, n21, n22⟩
+  have hm11 : 2 * m11 = 2 * n11 := congrArg Prod.fst h2eq
+  have hm12 : 2 * m12 = 2 * n12 := congrArg (fun x => x.2.1) h2eq
+  have hm21 : 2 * m21 = 2 * n21 := congrArg (fun x => x.2.2.1) h2eq
+  have hm22 : 2 * m22 = 2 * n22 := congrArg (fun x => x.2.2.2) h2eq
+  refine Prod.ext (by linarith) (Prod.ext (by linarith) (Prod.ext (by linarith) (by linarith)))
+
+/-! ## 9. Reeb Chiral Defect ↔ Madelung Quantum Pressure ↔ Skein Impedance ↔ Cell Entropy (`w8a7`) -/
+
+/-- Forward chiral Reeb defect `ħ_q = 1 - q⁻¹` (`Row 35`, `D[1,-; ħ_q]`). -/
+def hbarQ {R : Type*} [CommRing R] (qInv : R) : R := 1 - qInv
+
+/-- Bar-conjugate backward Reeb defect `ħ̄_q = 1 - q` under `q ↔ q⁻¹`. -/
+def hbarQBar {R : Type*} [CommRing R] (q : R) : R := 1 - q
+
+/-- Discrete Madelung bulk quantum-pressure factor `Q_bulk(q) = 2 - (q + q⁻¹)`
+(`prop:discrete-quantum-pressure` (f)). -/
+def qPressureBulk {R : Type*} [CommRing R] (q qInv : R) : R := 2 - (q + qInv)
+
+/-- Hecke skein-twist impedance amplitude `h_q = q - q⁻¹` (`Row 34`, `D[1,+; h_q]`). -/
+def hSkein {R : Type*} [CommRing R] (q qInv : R) : R := q - qInv
+
+/-- Simplicial cell braid-entropy density `S_cell(q) = (q - 1)^2 q⁻³` (`Row 33`, `D[2,+; A_3]`). -/
+def sCell {R : Type*} [CommRing R] (q qInv : R) : R := (q - 1) ^ 2 * qInv ^ 3
+
+/-- **Exact Reeb ↔ Quantum-Pressure ↔ Skein-Impedance ↔ Cell-Entropy Unification (`w8a7`).**
+Over any `[CommRing R]` with `q * qInv = 1`:
+1. `ħ_q * ħ̄_q = Q_bulk(q)` (Madelung bulk quantum pressure is forward × backward Reeb defect);
+2. `Q_bulk(q) = -q * ħ_q^2` (`prop:discrete-quantum-pressure` categorical Madelung square);
+3. First Euler logarithmic derivative of `-Q_bulk(q) = q + q⁻¹ - 2` equals `h_q = q - q⁻¹ = (q + 1) ħ_q`
+   (`-∇Q_bulk = h_q ∇ln q`), and second Euler logarithmic derivative equals `q + q⁻¹ = d_q`;
+4. `-Q_bulk(q) * q⁻² = S_cell(q)` (normalizing `-Q_bulk` by `det G_q = q^2` gives gravitational
+   cell braid entropy identically);
+5. Cleared `T_d` unimodular linear Reeb-drift cancellation `2 * (-2 : ℤ) + 4 = 0`. -/
+theorem reeb_quantum_pressure_skein_entropy_unification
+    {R : Type*} [CommRing R] (q qInv : R) (hinv : q * qInv = 1) :
+    hbarQ qInv * hbarQBar q = qPressureBulk q qInv ∧
+    qPressureBulk q qInv = -q * (hbarQ qInv) ^ 2 ∧
+    (q * (1 : R) + qInv * (-1 : R) = hSkein q qInv ∧
+      q * (1 : R) - qInv * (-1 : R) = q + qInv ∧
+      hSkein q qInv = (q + 1) * hbarQ qInv) ∧
+    -qPressureBulk q qInv * qInv ^ 2 = sCell q qInv ∧
+    (2 * (-2 : ℤ) + 4 = 0) := by
+  unfold hbarQ hbarQBar qPressureBulk hSkein sCell
+  refine ⟨?_, ?_, ⟨by ring, by ring, ?_⟩, ?_, by decide⟩
+  · calc (1 - qInv) * (1 - q) = 1 - (q + qInv) + q * qInv := by ring
+      _ = 2 - (q + qInv) := by rw [hinv]; ring
+  · calc 2 - (q + qInv) = -q + 2 * (q * qInv) - (q * qInv) * qInv := by rw [hinv]; ring
+      _ = -q * (1 - qInv) ^ 2 := by ring
+  · calc q - qInv = q + 1 - q * qInv - qInv := by rw [hinv]; ring
+      _ = (q + 1) * (1 - qInv) := by ring
+  · calc -(2 - (q + qInv)) * qInv ^ 2
+        = ((q * qInv) * q - 2 * (q * qInv) + qInv) * qInv ^ 2 := by rw [hinv]; ring
+      _ = (q - 1) ^ 2 * qInv ^ 3 := by ring
+
+/-- Strict sign hierarchy for `(Q_bulk, ħ_q, ħ̄_q, h_q, S_cell)` at `1 < q`:
+`Q_bulk(q) < 0`, `0 < ħ_q`, `ħ̄_q < 0`, `0 < h_q`, and `0 < S_cell(q)`. -/
+theorem reeb_quantum_pressure_strict_signs
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q qInv : R) (hq1 : 1 < q) (hinv : q * qInv = 1) :
+    qPressureBulk q qInv < 0 ∧
+    0 < hbarQ qInv ∧
+    hbarQBar q < 0 ∧
+    0 < hSkein q qInv ∧
+    0 < sCell q qInv := by
+  have hunif := reeb_quantum_pressure_skein_entropy_unification q qInv hinv
+  have h35 := row35_reeb_kms_dissipation_bounds q qInv hq1 hinv
+  have h34 := qou_minus_physics_sm27_local_q_skein_dispersion q qInv hq1 hinv
+  have hq0 : 0 < q := lt_trans zero_lt_one hq1
+  have hqInv_pos : 0 < qInv := by
+    by_contra hle
+    push_neg at hle
+    have hmul : q * qInv ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq0) hle
+    rw [hinv] at hmul
+    exact not_lt_of_ge hmul zero_lt_one
+  have hhbar_pos : 0 < hbarQ qInv := h35.1
+  have hhbar_sq_pos : 0 < (hbarQ qInv) ^ 2 := sq_pos_of_pos hhbar_pos
+  have hQ_neg : qPressureBulk q qInv < 0 := by
+    rw [hunif.2.1]
+    have hpos : 0 < q * (hbarQ qInv) ^ 2 := mul_pos hq0 hhbar_sq_pos
+    linarith
+  have hhbarBar_neg : hbarQBar q < 0 := by
+    unfold hbarQBar; linarith
+  have hsCell_pos : 0 < sCell q qInv := by
+    unfold sCell
+    have hqm1 : 0 < q - 1 := sub_pos.mpr hq1
+    exact mul_pos (sq_pos_of_pos hqm1) (pow_pos hqInv_pos 3)
+  exact ⟨hQ_neg, hhbar_pos, hhbarBar_neg, h34.1, hsCell_pos⟩
+
+/-- Canonical signed crossing word `[1, -1, 1, -1]` of the amphicheiral figure-eight knot `4_1`
+(`σ_1 σ_2⁻¹ σ_1 σ_2⁻¹`). -/
+def figureEightSignedCrossings : List ℤ := [1, -1, 1, -1]
+
+/-- **Compensated-Writhe Zero-Charge / Positive-Crossing Lemma (`Row 36` / Term E, `Z[ker G_SM]`).**
+On `figureEightSignedCrossings = [1, -1, 1, -1]`, net writhe `eps.sum = 0` (`2 Q_EM = 0`) vanishes
+identically while total unsigned crossing count `(eps.map Int.natAbs).sum = 4 > 0` is strictly
+positive, witnessing compensated-writhe internal knot energy at zero net gauge writhe. -/
+theorem compensated_writhe_figure_eight_zero_charge_pos_crossings :
+    figureEightSignedCrossings.sum = 0 ∧
+    (figureEightSignedCrossings.map Int.natAbs).sum = 4 ∧
+    0 < (figureEightSignedCrossings.map Int.natAbs).sum := by
+  decide
+
+/-- **Master `w8a7` Package (`thm:gqou-multiindex-transfer-and-quantum-pressure-unification`).**
+Bundles:
+1. `G_QOU^{local}` Künneth–Levi multi-index counts (`6` Weyl bidegrees, `3 + 2 + 5 = 10` Levi gauge
+   incidences, `4` right-handed `SU(2)_L` singlets, `4 + 6 + 10 + 3 + 4 = 27`, and injectivity of
+   `operatorMultiIndex` across all `35` active classes disjoint from `kerGsmIndex`);
+2. Rank-4 `2 × 2` transfer-matrix completeness, canonical `T(c, d)` coordinates, symmetric-product
+   Tellegen gyrator generation `(a_1 - d_1) c_2 - c_1 (a_2 - d_2)`, cleared 1-vertex Schur/Kron
+   elimination (`-b_L b_R` contact vs `0` shift on 0-port `Z[ker G_SM]` loops), and compensated-writhe
+   figure-eight zero-writhe / positive-crossing separation (`w = 0`, `c = 4 > 0`);
+3. Exact unification of Madelung quantum pressure `Q_bulk(q) = 2 - (q + q⁻¹)`, chiral Reeb defect
+   `ħ_q = 1 - q⁻¹` (`ħ_q ħ̄_q = Q_bulk = -q ħ_q^2`), Hecke skein-twist impedance `h_q = q - q⁻¹`
+   (Euler log-derivative of `-Q_bulk`), gravitational cell braid entropy `S_cell(q) = -Q_bulk q⁻²`,
+   cleared `T_d` linear Reeb-drift cancellation `2 * (-2) + 4 = 0`, and strict sign hierarchy at `1 < q`. -/
+theorem gqou_multiindex_transfer_and_quantum_pressure_package
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (M N : StepMat2 R) (q qInv c d a1 c1 d1 a2 c2 d2 Dint A0 bL bR p u1 u2 v1 v2 : R)
+    (hq1 : 1 < q) (hinv : q * qInv = 1) :
+    (evenKunnethBidegrees.length = 6 ∧
+      (leviGaugeIncidencesForFactor 3).length = 3 ∧
+      (leviGaugeIncidencesForFactor 2).length = 2 ∧
+      (leviGaugeIncidencesForFactor 1).length = 5 ∧
+      allLeviGaugeIncidences.length = 10 ∧
+      rightHandedSingletKunnethBidegrees.length = 4 ∧
+      (4 + evenKunnethBidegrees.length + allLeviGaugeIncidences.length + 3 +
+        rightHandedSingletKunnethBidegrees.length = 27) ∧
+      Function.Injective operatorMultiIndex ∧
+      (∀ op : QouOperatorClass, operatorMultiIndex op ≠ kerGsmIndex)) ∧
+    (((2 * M.1, 2 * M.2.1, 2 * M.2.2.1, 2 * M.2.2.2) =
+        (2 * unfoldedBackbone M + 2 * skeinTwistImpedance M,
+         kirchhoffSymHop2 M + tellegenGyratorSkew2 M,
+         kirchhoffSymHop2 M - tellegenGyratorSkew2 M,
+         2 * unfoldedBackbone M)) ∧
+      ((unfoldedBackbone M = unfoldedBackbone N ∧
+        kirchhoffSymHop2 M = kirchhoffSymHop2 N ∧
+        skeinTwistImpedance M = skeinTwistImpedance N ∧
+        tellegenGyratorSkew2 M = tellegenGyratorSkew2 N) → M = N) ∧
+      (unfoldedBackbone (canonicalSkeinTransfer (hSkein q qInv) c d) = d ∧
+        kirchhoffSymHop2 (canonicalSkeinTransfer (hSkein q qInv) c d) = 2 * c ∧
+        skeinTwistImpedance (canonicalSkeinTransfer (hSkein q qInv) c d) = c * hSkein q qInv ∧
+        tellegenGyratorSkew2 (canonicalSkeinTransfer (hSkein q qInv) c d) = 0 ∧
+        stepMat2Mul (canonicalSkeinTransfer (hSkein q qInv) 1 0)
+          (canonicalSkeinTransfer (hSkein q qInv) 1 (-hSkein q qInv)) = (1, 0, 0, 1)) ∧
+      tellegenGyratorSkew2 (mul2x2 (a1, c1, c1, d1) (a2, c2, c2, d2)) =
+        (a1 - d1) * c2 - c1 * (a2 - d2) ∧
+      clearedKron1Vertex Dint A0 bL bR - Dint * A0 = -(bL * bR) ∧
+      clearedKron1Vertex Dint A0 0 0 = Dint * A0 ∧
+      tellegenGyratorSkew2
+        (clearedKronElim3To2 p (canonicalSkeinTransfer (hSkein q qInv) c d) u1 u2 v1 v2) =
+        u2 * v1 - u1 * v2 ∧
+      (figureEightSignedCrossings.sum = 0 ∧
+        (figureEightSignedCrossings.map Int.natAbs).sum = 4)) ∧
+    ((hbarQ qInv * hbarQBar q = qPressureBulk q qInv ∧
+      qPressureBulk q qInv = -q * (hbarQ qInv) ^ 2 ∧
+      (q * (1 : R) + qInv * (-1 : R) = hSkein q qInv ∧
+        q * (1 : R) - qInv * (-1 : R) = q + qInv ∧
+        hSkein q qInv = (q + 1) * hbarQ qInv) ∧
+      -qPressureBulk q qInv * qInv ^ 2 = sCell q qInv ∧
+      (2 * (-2 : ℤ) + 4 = 0)) ∧
+     (qPressureBulk q qInv < 0 ∧
+      0 < hbarQ qInv ∧
+      hbarQBar q < 0 ∧
+      0 < hSkein q qInv ∧
+      0 < sCell q qInv)) := by
+  have hk := kunneth_even_and_levi_incidence_counts
+  have htm :=
+    transferMatrix_rank4_kron_completeness M N (hSkein q qInv) c d a1 c1 d1 a2 c2 d2
+      Dint A0 bL bR p u1 u2 v1 v2
+  have hcw := compensated_writhe_figure_eight_zero_charge_pos_crossings
+  refine
+    ⟨⟨hk.1, hk.2.2.1, hk.2.2.2.1, hk.2.2.2.2.1, hk.2.2.2.2.2.1, hk.2.2.2.2.2.2.1,
+      hk.2.2.2.2.2.2.2.1, operatorMultiIndex_injective, hk.2.2.2.2.2.2.2.2.2⟩,
+     ⟨htm.1,
+      fun h => transferMatrix_rank4_coords_injective M N h.1 h.2.1 h.2.2.1 h.2.2.2,
+      htm.2.2.1,
+      htm.2.2.2.1.1,
+      htm.2.2.2.2.1,
+      htm.2.2.2.2.2.1,
+      htm.2.2.2.2.2.2,
+      ⟨hcw.1, hcw.2.1⟩⟩,
+     ⟨reeb_quantum_pressure_skein_entropy_unification q qInv hinv,
+      reeb_quantum_pressure_strict_signs q qInv hq1 hinv⟩⟩
+
 end QOU.StandardModel.StandardModelCompletenessAndObstructions
