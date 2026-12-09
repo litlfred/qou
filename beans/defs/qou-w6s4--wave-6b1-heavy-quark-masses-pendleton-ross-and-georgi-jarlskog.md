@@ -1,13 +1,12 @@
 ---
-$schema: bean/1.0.0
-id: qou-w6s4
-title: "Wave-6B-1 L_SM Sector V Ops #25\u2013#26A \u2014 Heavy Quark Masses (m_t, m_b, m_c) via \u039b^{even} K\u2075 Gauge\u2013Yukawa Pendleton\u2013Ross IR Focusing (y_t = g_U), 5\u0304 y_b = y_\u03c4 Lock, & Trace-Free B-L Georgi\u2013Jarlskog Clebsch 3(+1)+1(-3)=0 (HeavyQuarkGeorgiJarlskogClebsch.lean + heavy_quark_unification_rg_probe.py)"
-status: todo
+# qou-w6s4
+title: 'Wave-6B-1 L_SM Sector V Ops #25–#26A — Heavy Quark Masses (m_t, m_b, m_c) via Λ^{even} K⁵ Gauge–Yukawa Pendleton–Ross IR Focusing (y_t = g_U), 5̄ y_b = y_τ Lock, & Trace-Free B-L Georgi–Jarlskog Clebsch 3(+1)+1(-3)=0 (HeavyQuarkGeorgiJarlskogClebsch.lean + heavy_quark_unification_rg_probe.py)'
+status: completed
 type: task
 priority: high
-parent: qou-spz0
 created_at: 2026-12-09T06:34:14Z
-updated_at: 2026-12-09T06:34:14Z
+updated_at: 2026-12-09T12:26:46Z
+parent: qou-spz0
 ---
 
 Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).
@@ -129,3 +128,5 @@ Queue these six self-contained beans after Wave-5 completes (under the serialize
   * P. Minkowski, [μ → e γ at a rate of one out of 10⁹ muon decays?](https://doi.org/10.1016/0370-2693\(77\)90435-X), *Phys. Lett. B* **67** (1977), 421–428.  
   * P. F. Harrison, D. H. Perkins & W. G. Scott, [Tri-bimaximal mixing and the neutrino oscillation data](https://doi.org/10.1016/S0370-2693\(02\)01336-9), *Phys. Lett. B* **530** (2002), 167 ([arXiv:hep-ph/0202074](https://arxiv.org/abs/hep-ph/0202074)).  
   * G. Altarelli & F. Feruglio, [Tri-bimaximal neutrino mixing, A₄ and the modular symmetry](https://doi.org/10.1016/j.nuclphysb.2006.02.015), *Nucl. Phys. B* **741** (2006), 215–235 ([arXiv:hep-ph/0512103](https://arxiv.org/abs/hep-ph/0512103)).
+
+- 2026-12-09T12:26Z (merge-steward): Completed Wave-6B-1 L_SM Sector V Ops #25-#26A (`6/6` Wave-6 27-Operator `L_SM` Closure PRs complete! `QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch` Stage-`T2` `0 sorry` + 85-dps witness: Pendleton-Ross top pole mass `m_t^{pole}(q_0) = 172.5135 GeV` `-0.0327%` / `-0.194σ`, charm `m_c = 1.2757 GeV` `+0.213%` / `+0.59σ`, bottom `m_b = 4.0966 GeV` `-2.07%`, strange `m_s = 95.84 MeV` `+2.50%`; `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13306 (`5e30d1a6991bc6882c9684e0ee6cb7fae02c3d22` -> `471e3815215a84a521019bbafa8383185b32ac1f`).
