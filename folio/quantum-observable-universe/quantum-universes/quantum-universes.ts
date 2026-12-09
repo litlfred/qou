@@ -128,7 +128,6 @@ export default chapter({
       title: "Notes et remarques: Notes and Remarks",
       label: "sec:qu-complements",
       blocks: [
-        "snake-identity-remark",
         "monoidal-justification",
         "frobenius-hopf-two-coproducts",
         "quantum-universe-axiom-motivation",
@@ -140,7 +139,6 @@ export default chapter({
         "dagger-notation",
         "tannaka-krein-overview",
         "axiom-independence",
-        "categorical-connection-remark",
         "categorical-hodge-star-remark",
         "poisson-hkr-connection",
       ],
