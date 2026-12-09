@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T22:18:57.050509+00:00",
-  "commitSha": "0246b2acfcef29dac86eeb45e130881153efa137",
+  "computedAt": "2026-12-09T22:57:30.768274+00:00",
+  "commitSha": "1754dc683ff6ca0016ca371ebea0dbe8044dd241",
   "assertions": [
     {
       "name": "even_exterior_k5_weyl_count_16",
@@ -107,14 +107,38 @@
       "passed": true,
       "tolerance": "1.000000000e-85",
       "source": "(M_Z / M_{4C}^{(k=7)})^2 = M_Z / M_R^{(k=14)} = (q_0^2 - 1)^{14} at q_0"
+    },
+    {
+      "name": "gqou_kunneth_levi_multiindex_bijection_35_plus_1",
+      "computed": "6:10:4:35",
+      "expected": "6:10:4:35",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.kunneth_even_and_levi_incidence_counts & operatorMultiIndex_injective"
+    },
+    {
+      "name": "transfer_matrix_rank4_kron_and_commutator_gyrator_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StandardModelCompletenessAndObstructions.transferMatrix_rank4_kron_completeness"
+    },
+    {
+      "name": "reeb_quantum_pressure_skein_entropy_unification_85dps",
+      "computed": "-0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "expected": "-0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "passed": true,
+      "tolerance": "1.000000000e-85",
+      "source": "StandardModelCompletenessAndObstructions.reeb_quantum_pressure_skein_entropy_unification"
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 14,
   "computation": "sm-completeness-and-obstructions",
   "scriptFile": "sm_completeness_and_obstructions_probe.py",
-  "scriptHash": "0048eda3399c",
-  "scriptCommitSha": "d13e545816502e1cb3b5d0c50b45730e23aaac16",
+  "scriptHash": "107c653d51f8",
+  "scriptCommitSha": "c5cd930c3a02fedb62ff2f049550383f55730f63",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -174,6 +198,43 @@
       },
       "set_comparison_qou_vs_physics_sm": {
         "count_O_QOU_active_enumerated": 35,
+        "o_qou_active_ordered_35": [
+          "ymU1Kinetic",
+          "ymSu2Kinetic",
+          "ymSu3Kinetic",
+          "qcdThetaPontryagin",
+          "kinQL",
+          "kinUR",
+          "kinDR",
+          "kinLL",
+          "kinER",
+          "kinNuR",
+          "gaugeSu3QL",
+          "gaugeSu3UR",
+          "gaugeSu3DR",
+          "gaugeSu2QL",
+          "gaugeSu2LL",
+          "gaugeU1QL",
+          "gaugeU1UR",
+          "gaugeU1DR",
+          "gaugeU1LL",
+          "gaugeU1ER",
+          "higgsCovariantKinetic",
+          "higgsQuadraticMass",
+          "higgsQuarticPotential",
+          "yukawaChargedLepton",
+          "yukawaUpQuark",
+          "yukawaDownQuark",
+          "yukawaAndMajoranaSeesawNuR",
+          "typeBSecondHiggsKineticAndMass",
+          "typeBReflectionPortalAndEquipartition",
+          "dim5WeinbergLeptonicSingletJet",
+          "dim6PatiSalamChiralThresholdFourFermion",
+          "brunnianThreeBodyMilnorAndMiyazawaContact",
+          "simplicialReggeDeficitAndBraidEntropyGravity",
+          "localQDifferentialHeckeSkeinAndRibbonDispersion",
+          "reebKmsNonZeroQDifferentialDissipation"
+        ],
         "count_O_QOU_flat_1H_d_le_4": 27,
         "count_O_SM_27_massive_nu": 27,
         "count_O_SM_25_minimal": 25,
@@ -316,7 +377,10 @@
       "selected": "none",
       "row_28_typeB_second_higgs_doublet": {
         "operator_id": 28,
+        "multi_index": "H[(2,1); 0]",
         "class_name": "typeBSecondHiggsKineticAndMass",
+        "math_classification": "H_3(q) (2,1)-hook idempotent kinetic & Sweedler threshold",
+        "physics_classification": "Chiral-torsion internal-energy mode (second scalar doublet at M_{H_2})",
         "lagrangian_form": "(D_mu H_2)^dagger (D^mu H_2) - M_{H_2}^2 H_2^dagger H_2",
         "lean_theorem": "qou_minus_physics_sm27_type_b_second_doublet",
         "M_H2_Sweedler_k2_from_MZ_GeV_85dps": "1690.981360658183613036479303517529509511375482707805458075956332884599681559866038951",
@@ -339,7 +403,10 @@
       },
       "row_29_typeB_reflection_portal_equipartition": {
         "operator_id": 29,
+        "multi_index": "H[(2,1); mix]",
         "class_name": "typeBReflectionPortalAndEquipartition",
+        "math_classification": "(3) <-> (2,1) intertwiner & Z/3Z trace equipartition",
+        "physics_classification": "Chiral-torsion internal-energy coupling (cross-doublet equipartition portal)",
         "lagrangian_form": "Cross-doublet quartic & Type-B (2,1) Borromean Z/3Z valence equipartition portal",
         "lean_theorem": "row29_type_b_reflection_portal_and_euler_double_pole",
         "tr_M4_P1_signed_q0_85dps": "-0.0001841706283881201174412530412678717212013655136612724840090479469860826604370484618459",
@@ -352,7 +419,10 @@
       },
       "row_30_dim5_weinberg_leptonic_singlet": {
         "operator_id": 30,
+        "multi_index": "K[2; (0,0)]",
         "class_name": "dim5WeinbergLeptonicSingletJet",
+        "math_classification": "Arity-2 Sweedler (0,0)-singlet Schur complement",
+        "physics_classification": "Neutral-port Kron-Schur reduction (Weinberg d=5 Majorana neutrino operator)",
         "lagrangian_form": "(kappa_W / 2 M_R) (L_L H)^2",
         "lean_theorem": "row30_dim5_weinberg_seesaw_splitting",
         "M_R_Sweedler_k14_GeV_85dps": "69359320597.65778506659352323634429676598967883692005571340919924342564468377544899297",
@@ -364,7 +434,10 @@
       },
       "row_31_dim6_patisalam_chiral_four_fermion": {
         "operator_id": 31,
+        "multi_index": "K[2; (3,2)]",
         "class_name": "dim6PatiSalamChiralThresholdFourFermion",
+        "math_classification": "Arity-2 (3,2)-Levi Schur complement (Delta(3B) = 0)",
+        "physics_classification": "Colour-weak Kron-Schur bridge (Pati-Salam / SU(2)_R d=6 contact current)",
         "lagrangian_form": "(g_{4C}^2 / M_{4C}^2) (Qbar_L gamma^mu L_L)(Lbar_L gamma_mu Q_L)",
         "lean_theorem": "row31_dim6_patisalam_sweedler_mean_and_triality",
         "M_4C_Sweedler_k6_GeV_85dps": "583168.6338910137645937812368326612042378030084605747202950220944683295252498449355785",
@@ -378,7 +451,10 @@
       },
       "row_32_brunnian_three_body_and_miyazawa_contact": {
         "operator_id": 32,
+        "multi_index": "K[3; A_3]",
         "class_name": "brunnianThreeBodyMilnorAndMiyazawaContact",
+        "math_classification": "Arity-3 Mobius/Milnor mu_bar_123 K_4 cumulant & G-even 2pi projector",
+        "physics_classification": "q-tetrahedral star-mesh coupling (3-nucleon Borromean force & Miyazawa 2pi magnetic exchange)",
         "lagrangian_form": "Irreducible 3-body Brunnian K_4 cumulant & 2-pion G-parity Miyazawa isovector MEC",
         "lean_theorem": "row32_brunnian_cumulant_and_miyazawa_isovector",
         "two_pion_G_parity": 1,
@@ -396,7 +472,10 @@
       },
       "row_33_simplicial_regge_and_braid_entropy_gravity": {
         "operator_id": 33,
+        "multi_index": "D[2,+; A_3]",
         "class_name": "simplicialReggeDeficitAndBraidEntropyGravity",
+        "math_classification": "Bar-even simplicial 2-hinge deficit weighted by -Q_bulk / q^2 = S_cell",
+        "physics_classification": "Tetrahedral quantum-pressure packing deficit (emergent Regge gravity, G_Planck = 1)",
         "lagrangian_form": "S_Regge[q(x)] simplicial deficit & cell braid-entropy gravitational action",
         "lean_theorem": "row33_cell_entropy_pos_and_hausdorff_gt_one",
         "G_Planck_cell_units": 1,
@@ -405,7 +484,10 @@
       },
       "row_34_local_q_differential_hecke_and_ribbon_dispersion": {
         "operator_id": 34,
+        "multi_index": "D[1,+; h_q]",
         "class_name": "localQDifferentialHeckeSkeinAndRibbonDispersion",
+        "math_classification": "Bar-even Euler skein-fold & framing logarithmic derivative kappa_q = d_q / h_q",
+        "physics_classification": "Quantum-pressure gradient (non-conformal differential cusp redshift, -grad Q_bulk = h_q grad ln q)",
         "lagrangian_form": "Local-q(x) differential Hecke skein & Jones-Wenzl ribbon-twist dispersion",
         "lean_theorem": "row34_euler_deriv_skein_and_ribbon_elasticity",
         "kappa_Hecke_dq_over_hq_85dps": "9.618740996217626161688931365553114091605648333346071256070618607467491481741261674199",
@@ -418,7 +500,10 @@
       },
       "row_35_reeb_kms_nonzero_q_differential_dissipation": {
         "operator_id": 35,
+        "multi_index": "D[1,-; hbar_q]",
         "class_name": "reebKmsNonZeroQDifferentialDissipation",
+        "math_classification": "Bar-odd Reeb chiral factor hbar_q = 1 - q^-1 (hbar_q * hbar_bar_q = Q_bulk)",
+        "physics_classification": "Chiral quantum-pressure (weak-decay irreversibility & arrow-of-time defect)",
         "lagrangian_form": "Reeb-flow KMS d_q^2 != 0 action-defect dissipation Delta_KMS",
         "lean_theorem": "row35_reeb_kms_dissipation_bounds",
         "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
@@ -428,19 +513,138 @@
       },
       "row_36_open_ker_gsm_dark_braid_and_centre_ir_sector": {
         "operator_id": 36,
+        "multi_index": "Z[ker G_SM]",
         "class_name": "PhysicsSmCompletenessAgainstQouQuestion",
+        "math_classification": "Gauge-quotient kernel ker rho_{G_SM} <= H_n(q) (w = 0, 6Y = 0, colour singlet) & non-Markov centre",
+        "physics_classification": "Compensated-writhe internal knot energy (zero-net-writhe w = 2Q = 0 gauge-silent dark-braid rest energy)",
         "lagrangian_form": "G_SM-neutral topological knot operators in ker rho_{G_SM} & non-Markov centre modes",
         "lean_carrier": "QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
         "dim_SU3": 1,
         "dim_SU2": 1,
         "cleared_6Y": 0,
         "Q_EM": 0,
+        "figure_eight_signed_crossings": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "figure_eight_net_writhe_2Q": 0,
+        "figure_eight_unsigned_crossings": 4,
         "couples_only_to_rows": [
           33,
           34
         ],
         "flat_ir_operator_count_formula": "27 + kerGsmNeutralKnotCount + nonMarkovCentreCount",
         "full_active_plus_ir_operator_count_formula": "35 + kerGsmNeutralKnotCount + nonMarkovCentreCount"
+      }
+    },
+    "gqou_multiindex_transfer_and_quantum_pressure_unification": {
+      "selected": "none",
+      "gqou_local_symmetry": "(S_3 x S_2) x W(A_3) x Z_2^{bar}",
+      "even_kunneth_bidegrees": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "even_kunneth_count": 6,
+      "levi_gauge_incidence_counts": {
+        "SU3_k3": 3,
+        "SU2_k2": 2,
+        "U1_k1": 5,
+        "total": 10
+      },
+      "right_handed_su2_singlet_bidegrees": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "right_handed_su2_singlet_count": 4,
+      "flat_d4_sector_sum_4_6_10_3_4": 27,
+      "active_multi_index_map": {
+        "ymU1Kinetic": "YM[1]",
+        "ymSu2Kinetic": "YM[2]",
+        "ymSu3Kinetic": "YM[3]",
+        "qcdThetaPontryagin": "YM[3,theta]",
+        "kinQL": "psi[1,1]",
+        "kinUR": "psi[2,0]",
+        "kinDR": "psi[2,2]",
+        "kinLL": "psi[3,1]",
+        "kinER": "psi[0,2]",
+        "kinNuR": "psi[0,0]",
+        "gaugeSu3QL": "J[3;1,1]",
+        "gaugeSu3UR": "J[3;2,0]",
+        "gaugeSu3DR": "J[3;2,2]",
+        "gaugeSu2QL": "J[2;1,1]",
+        "gaugeSu2LL": "J[2;3,1]",
+        "gaugeU1QL": "J[1;1,1]",
+        "gaugeU1UR": "J[1;2,0]",
+        "gaugeU1DR": "J[1;2,2]",
+        "gaugeU1LL": "J[1;3,1]",
+        "gaugeU1ER": "J[1;0,2]",
+        "higgsCovariantKinetic": "H[(3);0]",
+        "higgsQuadraticMass": "H[(3);2]",
+        "higgsQuarticPotential": "H[(3);4]",
+        "yukawaChargedLepton": "Y[0,2]",
+        "yukawaUpQuark": "Y[2,0]",
+        "yukawaDownQuark": "Y[2,2]",
+        "yukawaAndMajoranaSeesawNuR": "Y[0,0]",
+        "typeBSecondHiggsKineticAndMass": "H[(2,1);0]",
+        "typeBReflectionPortalAndEquipartition": "H[(2,1);mix]",
+        "dim5WeinbergLeptonicSingletJet": "K[2;(0,0)]",
+        "dim6PatiSalamChiralThresholdFourFermion": "K[2;(3,2)]",
+        "brunnianThreeBodyMilnorAndMiyazawaContact": "K[3;A_3]",
+        "simplicialReggeDeficitAndBraidEntropyGravity": "D[2,+;A_3]",
+        "localQDifferentialHeckeSkeinAndRibbonDispersion": "D[1,+;h_q]",
+        "reebKmsNonZeroQDifferentialDissipation": "D[1,-;hbar_q]"
+      },
+      "distinct_active_multi_index_count": 35,
+      "row36_ker_gsm_disjoint": true,
+      "transfer_matrix_and_kron_symbolic_defects": 0,
+      "td_linear_reeb_drift_sum": 0,
+      "quantum_pressure_unification_85dps": {
+        "hbar_q0_forward_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+        "hbar_bar_q0_backward_85dps": "-0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+        "Q_bulk_q0_85dps": "-0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+        "Q_bulk_from_hbar_times_hbar_bar_85dps": "-0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+        "Q_bulk_from_neg_q0_hbar_sq_85dps": "-0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+        "h_skein_q0_euler_d1_neg_Q_bulk_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "S_cell_from_neg_Q_bulk_over_q0_sq_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+        "max_unification_identity_residual": "8.7781431650478718634e-97"
       }
     },
     "formal_open_question_ir_completeness_branches": {
