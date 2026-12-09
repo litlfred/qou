@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/a7aef8ad3653ea7803241fd23ec9b586e8699f4e}{\texttt{a7aef8ad3}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/7558df31cd8c98a95b1537e493e7e8907d9adacf}{\texttt{7558df31c}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/a7aef8ad3653ea7803241fd23ec9b586e8699f4e}{\texttt{a7aef8ad3}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/7558df31cd8c98a95b1537e493e7e8907d9adacf}{\texttt{7558df31c}})}
 \end{center}
 
 \vspace{0.8em}
@@ -60272,7 +60272,113 @@ h\,\chi_{(2,1)}(P_{\mathrm{scalar}} V^3) + (-h)\,\chi_{(2,1)}(P_{\mathrm{axial}}
 \emph{Item 4.} Because $q_{1/2}\cdot q_{1/2}^{-1} = 1$ and $q_{1/2}^2 = q$, one has $q_{1/2}^{15}(q_{1/2}^{-1})^3 =\allowbreak{} (q_{1/2}^2)^6(q_{1/2}\,q_{1/2}^{-1})^3 =\allowbreak{} q^6$. Adding $[2]_q^3\,\Delta\mathfrak{m}_{\mathrm{strong}} =\allowbreak{} N_{\mathrm{Bor}}(h)\,\mathfrak{m}_p$ and $[2]_q^3\,\Delta\mathfrak{m}_{\mathrm{quad}} =\allowbreak{} (q_{1/2}^{-1} -\allowbreak{} 1)N_{\mathrm{Bor}}(h)\,\mathfrak{m}_p$ along $\Delta\mathfrak{m}_{np} =\allowbreak{} \Delta\mathfrak{m}_{\mathrm{strong}} +\allowbreak{} \Delta\mathfrak{m}_{\mathrm{quad}}$ cancels $\pm N_{\mathrm{Bor}}(h)\,\mathfrak{m}_p$ to give $[2]_q^3\,\Delta\mathfrak{m}_{np} =\allowbreak{} q_{1/2}^{-1}\,N_{\mathrm{Bor}}(h)\,\mathfrak{m}_p$. Squaring both sides and multiplying by $q = q_{1/2}^2$ uses $q(q_{1/2}^{-1})^2 =\allowbreak{} (q_{1/2}\,q_{1/2}^{-1})^2 =\allowbreak{} 1$ to yield $q\,[2]_q^6\,\Delta\mathfrak{m}_{np}^2 =\allowbreak{} \bigl(N_{\mathrm{Bor}}(h)\,\mathfrak{m}_p\bigr)^2$.
 \end{proof}
 
-\phantomsection\label{rem:borromean-diquark-quadrupole-split-comparison}\begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
+\phantomsection\label{rem:borromean-diquark-quadrupole-split-comparison}\begin{proposition}[{Pre-fibre radiative-dressed beta-decay factorization, Kinoshita--Lee--Nauenberg outer double-logarithm cancellation, $\mathrm{SU}(6)$ constituent Born axial dressing positivity, and opposite-sign atomic electron-binding boundary shifts}]
+  \label{prop:inner-gamma-w-radiative-box-beta-shift}
+  \blockannot[compiled]{prop:inner-gamma-w-radiative-box-beta-shift}{QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.inner_radiative_box_and_atomic_beta_shift_package}{quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.md}
+  \uses{def:quantum-observable-universe, def:aether-parameter, prop:fcc-gamow-teller-selection, prop:borromean-diquark-quadrupole-split}
+Let $R$ be a strictly ordered commutative ring, let $q, q^{-1} \in R$ satisfy $q\cdot q^{-1} = 1$ with skein step $h := q - q^{-1}$ and balanced quantum integers $[2]_q := q + q^{-1}$ and $[3]_q := q^2 + 1 + q^{-2}$ in a \refterm{quantum-observable-universe}{quantum observable universe} (\hyperref[def:quantum-observable-universe]{Quantum Observable Universe}), let $y_V, y_W \in R$ satisfy $2y_V + 3y_W = 0$ and $\bigl(2(y_V + 3y_W)\bigr)^2 = 1$, let $K, f_C, V^2, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda, \mathcal{F}t_{\mathrm{rad}}, \mathcal{F}t_{\mathrm{tree}} \in R$ satisfy $\mathcal{F}t_{\mathrm{rad}} > 0$, $1 + \delta_{\mathrm{out}} > 0$, $\Delta_R^V > 0$, $g_A^{(0)} > 0$, $\delta_{\mathrm{RC}}^\lambda > 0$, and $\mathcal{F}t_{\mathrm{rad}}(1 +\allowbreak{} \Delta_R^V) =\allowbreak{} \mathcal{F}t_{\mathrm{tree}}$, and let $M_{\mathrm{nuc}}^{\mathrm{par}}, M_{\mathrm{nuc}}^{\mathrm{dau}}, m_e \in R$, $B_e \colon \mathbb{N} \to R$, and $Z \in \mathbb{N}$ satisfy $B_e(Z) < B_e(Z + 1)$ and $\bigl(M_{\mathrm{atom}}^{\mathrm{par}}(Z +\allowbreak{} 1) -\allowbreak{} M_{\mathrm{atom}}^{\mathrm{dau}}(Z)\bigr) -\allowbreak{} 2m_e >\allowbreak{} 0$ where $M_{\mathrm{atom}}(M_{\mathrm{nuc}}, Z) :=\allowbreak{} M_{\mathrm{nuc}} +\allowbreak{} Z m_e -\allowbreak{} B_e(Z)$:
+
+\begin{enumerate}
+  \item \emph{Cleared radiative-dressed rate factorization, universal inner-box cancellation, and strict comparative-half-life and lifetime ordering.} Defining the effective inner axial radiative factor $1 +\allowbreak{} \Delta_R^A :=\allowbreak{} (1 +\allowbreak{} \Delta_R^V)(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)^2$, the free-neutron radiative decay-rate kernel $\mathcal{K}_n(g_V, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda) :=\allowbreak{} (1 +\allowbreak{} \delta_{\mathrm{out}})(1 +\allowbreak{} \Delta_R^V)\bigl(g_V^2 +\allowbreak{} 3(g_A^{(0)})^2(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)^2\bigr)$, the free-neutron decay width $\Gamma_n :=\allowbreak{} K f_C V^2 \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda)$, and the superallowed $0^+ \to 0^+$ Fermi rate factor $\Gamma_{0^+ \to 0^+} :=\allowbreak{} 2 K V^2 (1 +\allowbreak{} \Delta_R^V)$ \cite{sirlin1978,wilkinson1982,marciano-sirlin2006}, one has
+\end{enumerate}
+
+\[
+(1 + \Delta_R^A) - (1 + \Delta_R^V) = (1 + \Delta_R^V)\,\delta_{\mathrm{RC}}^\lambda(2 + \delta_{\mathrm{RC}}^\lambda), \qquad 2\Gamma_n = f_C(1 + \delta_{\mathrm{out}})\Bigl(1 + 3\bigl(g_A^{(0)}(1 + \delta_{\mathrm{RC}}^\lambda)\bigr)^2\Bigr)\Gamma_{0^+ \to 0^+},
+\]
+absorbing both the Cabibbo weight $V^2$ and the universal inner $\gamma W$ factor $(1 + \Delta_R^V)$ identically into $\Gamma_{0^+ \to 0^+}$ while retaining $(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)^2$ \cite{cirigliano-et-al2022}, together with the strict inequalities
+
+\[
+\mathcal{F}t_{\mathrm{rad}} < \mathcal{F}t_{\mathrm{tree}}, \qquad \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, 0, 0) < \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda).
+\]
+
+\begin{enumerate}
+  \item \emph{Convention-free $\gamma W$ leading-logarithm invariant and Kinoshita--Lee--Nauenberg outer double-logarithm cancellation.} Writing $\bar Q := y_V + y_W$ for the mean quark-doublet charge and $Q_\ell := 2(y_V + 3y_W)$ for the charged-lepton doublet sum, the determinant condition $2y_V + 3y_W = 0$ and neutral-lepton normalization $Q_\ell^2 = 1$ force
+\end{enumerate}
+
+\[
+-6\bar Q\,Q_\ell = 1, \qquad 3 - 6\bar Q\,Q_\ell = 4,
+\]
+independent of electric-charge sign convention \cite{sirlin1978,marciano-sirlin2006}. In the cleared relativistic outer electromagnetic integrand \cite{sirlin1967}
+
+\[
+\mathcal{G}_{12}(l_M, \pi_2, L, l_u, l_{1-u}, u_1, u_2) := (36 l_M - 9 - 8\pi_2) + 8(L + l_u - 1)(2u_1 - 9 + 6L + 6l_{1-u}) + 2(L + l_u)(24 + u_2 - 24L - 24l_u),
+\]
+the $+48 L^2$ soft-Bremsstrahlung and $-48 L^2$ virtual vertex-Spence double logarithms in $L = \ln(2E_m)$ cancel identically over $R$ to the affine form
+
+\[
+\mathcal{G}_{12} = L(16u_1 + 2u_2 - 72 + 48l_{1-u} - 48l_u) + (36 l_M - 9 - 8\pi_2) + 8(l_u - 1)(2u_1 - 9 + 6l_{1-u}) + 2l_u(24 + u_2 - 24l_u),
+\]
+and integrating against the normalized relativistic phase-space density $w(u) = 30u^2(1 - u)^2$ over $\mathbb{Q}$ evaluates the normalization, $\ln(2E_m)$ slope, rational offset, and $\pi^2$ coefficient to $(1, -3, \tfrac{81}{10}, -\tfrac{4}{3})$, reproducing $\bar g_{\mathrm{rel}}(M, E_m) =\allowbreak{} 3\ln(M/(2E_m)) +\allowbreak{} \tfrac{81}{10} -\allowbreak{} \tfrac{4}{3}\pi^2$ \cite{sirlin1967}.
+3. \emph{$\mathrm{SU}(6)$ constituent Sachs magnetic moments and unconditional positivity of the elastic Born axial-minus-vector shift.} For cleared quark electric charges $(e_{3,u}, e_{3,d}) :=\allowbreak{} (2, -1) \in R^2$, the thrice-cleared constituent nucleon magnetic moments $3\mu_p^{(0)} := 4e_{3,u} - e_{3,d}$ and $3\mu_n^{(0)} := 4e_{3,d} - e_{3,u}$ satisfy $3\mu_p^{(0)} +\allowbreak{} 3\mu_n^{(0)} =\allowbreak{} 3\cdot 1$ and $3\mu_p^{(0)} -\allowbreak{} 3\mu_n^{(0)} =\allowbreak{} 3\cdot 5$. For the reflection-depleted $\operatorname{Sym}^3$ axial charge $g_A^{(0)}(q) =\allowbreak{} \tfrac{5}{3}[3]_q/[2]_q^2$, the cleared elastic Born axial-minus-vector numerator $N_{\mathrm{Born}}^{\operatorname{Sym}^3}(q) :=\allowbreak{} 162[2]_q^4 -\allowbreak{} 75[3]_q^2$ factors over $R$ with strictly positive coefficients and is unconditionally positive:
+
+\[
+162[2]_q^4 - 75[3]_q^2 = 3\bigl(29h^4 + 282h^2 + 639\bigr) > 0.
+\]
+
+\begin{enumerate}
+  \item \emph{Opposite-sign atomic electron-binding shifts and discrete Thomas--Fermi $Z^7$ convexity.} Relative to the bare-nuclear beta release $Q_\beta^{\mathrm{bare}} :=\allowbreak{} M_{\mathrm{nuc}}^{\mathrm{par}} -\allowbreak{} M_{\mathrm{nuc}}^{\mathrm{dau}} -\allowbreak{} m_e$ and single-step atomic binding increment $\Delta B_e(Z) :=\allowbreak{} B_e(Z +\allowbreak{} 1) -\allowbreak{} B_e(Z)$, the neutral-atom $\beta^-$ release $Q_{\beta^-}^{\mathrm{atom}}(Z) :=\allowbreak{} M_{\mathrm{atom}}(M_{\mathrm{nuc}}^{\mathrm{par}}, Z) -\allowbreak{} M_{\mathrm{atom}}(M_{\mathrm{nuc}}^{\mathrm{dau}}, Z +\allowbreak{} 1)$ and the neutral-atom $\beta^+$ positron release $Q_{\beta^+}^{\mathrm{EC}}(Z) :=\allowbreak{} \bigl(M_{\mathrm{atom}}(M_{\mathrm{nuc}}^{\mathrm{par}}, Z +\allowbreak{} 1) -\allowbreak{} M_{\mathrm{atom}}(M_{\mathrm{nuc}}^{\mathrm{dau}}, Z)\bigr) -\allowbreak{} 2m_e$ obey opposite-sign shifts and strict fifth-power Sargent reduction:
+\end{enumerate}
+
+\[
+Q_{\beta^-}^{\mathrm{atom}}(Z) = Q_\beta^{\mathrm{bare}} + \Delta B_e(Z), \qquad Q_{\beta^+}^{\mathrm{EC}}(Z) = Q_\beta^{\mathrm{bare}} - \Delta B_e(Z), \qquad \bigl(Q_{\beta^+}^{\mathrm{EC}}(Z)\bigr)^5 < \bigl(Q_\beta^{\mathrm{bare}}\bigr)^5,
+\]
+while the seventh-power Thomas--Fermi charge scale satisfies $Z^7 < (Z + 1)^7$ and $(Z + 2)^7 - 2(Z + 1)^7 + Z^7 > 0$ in $R$.
+\end{proposition}
+
+\begin{proof}[{Proof of pre-fibre radiative-dressed beta-decay factorization, Kinoshita--Lee--Nauenberg outer double-logarithm cancellation, $\mathrm{SU}(6)$ constituent Born axial dressing positivity, and opposite-sign atomic electron-binding boundary shifts}]
+  \label{prf:inner-gamma-w-radiative-box-beta-shift}
+  \blockannot[compiled]{prf:inner-gamma-w-radiative-box-beta-shift}{QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.inner_radiative_box_and_atomic_beta_shift_package}{quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift-proof.md}
+  \uses{prop:inner-gamma-w-radiative-box-beta-shift, def:quantum-observable-universe, def:aether-parameter, prop:fcc-gamow-teller-selection, prop:borromean-diquark-quadrupole-split}
+The four items isolate the ring-theoretic mechanisms that govern radiative and atomic beta-decay shifts prior to archimedean evaluation: universal short-distance factors cancel algebraically in the neutron-to-superallowed rate ratio while strictly shifting individual comparative half-lives and lifetimes (Item 1); determinant anomaly neutrality and soft-virtual double-logarithm cancellation fix the leading logarithmic slopes over $\mathbb{Z}$ and $\mathbb{Q}$ (Item 2); rewriting $[2]_q^2 = h^2 + 4$ and $[3]_q = h^2 + 3$ turns the elastic $\mathrm{SU}(6)$ Born axial-minus-vector shift into a polynomial in $h^2$ with strictly positive coefficients (Item 3); and opposing charge transitions $Z \to Z \pm 1$ flip the sign of the neutral-atom electron-binding increment $\Delta B_e(Z)$ while preserving strict seventh-power convexity in $Z$ (Item 4).
+
+\emph{Item 1.} Expanding $(1 +\allowbreak{} \Delta_R^A) -\allowbreak{} (1 +\allowbreak{} \Delta_R^V) =\allowbreak{} (1 +\allowbreak{} \Delta_R^V)\bigl((1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)^2 -\allowbreak{} 1\bigr)$ and factoring $(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)^2 -\allowbreak{} 1 =\allowbreak{} \delta_{\mathrm{RC}}^\lambda(2 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)$ yields the channel difference identity over $R$. Multiplying $\Gamma_n =\allowbreak{} K f_C V^2 (1 +\allowbreak{} \delta_{\mathrm{out}})(1 +\allowbreak{} \Delta_R^V)\bigl(1 +\allowbreak{} 3(g_A^{(0)})^2(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)^2\bigr)$ by $2$ and regrouping $2 K V^2 (1 +\allowbreak{} \Delta_R^V) =\allowbreak{} \Gamma_{0^+ \to 0^+}$ gives $2\Gamma_n =\allowbreak{} f_C(1 +\allowbreak{} \delta_{\mathrm{out}})\bigl(1 +\allowbreak{} 3(g_A^{(0)}(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda))^2\bigr)\Gamma_{0^+ \to 0^+}$. Next, $\mathcal{F}t_{\mathrm{tree}} -\allowbreak{} \mathcal{F}t_{\mathrm{rad}} =\allowbreak{} \mathcal{F}t_{\mathrm{rad}}(1 +\allowbreak{} \Delta_R^V) -\allowbreak{} \mathcal{F}t_{\mathrm{rad}} =\allowbreak{} \mathcal{F}t_{\mathrm{rad}}\,\Delta_R^V >\allowbreak{} 0$ because $\mathcal{F}t_{\mathrm{rad}} > 0$ and $\Delta_R^V > 0$, whence $\mathcal{F}t_{\mathrm{rad}} <\allowbreak{} \mathcal{F}t_{\mathrm{tree}}$. Similarly, $(g_A^{(0)})^2 > 0$ implies $1 + 3(g_A^{(0)})^2 > 0$, so
+
+\[
+\mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, 0) - \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, 0, 0) = (1 + \delta_{\mathrm{out}})\,\Delta_R^V\bigl(1 + 3(g_A^{(0)})^2\bigr) > 0,
+\]
+and since $1 + \Delta_R^V > 0$ and $2 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda >\allowbreak{} 0$,
+
+\[
+\mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda) - \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, 0) = 3(1 + \delta_{\mathrm{out}})(1 + \Delta_R^V)(g_A^{(0)})^2\,\delta_{\mathrm{RC}}^\lambda(2 + \delta_{\mathrm{RC}}^\lambda) > 0.
+\]
+
+Transitivity of $<$ yields $\mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, 0, 0) <\allowbreak{} \mathcal{K}_n(1, g_A^{(0)}, \delta_{\mathrm{out}}, \Delta_R^V, \delta_{\mathrm{RC}}^\lambda)$.
+
+\emph{Item 2.} From $2y_V + 3y_W = 0$ one obtains $Q_\ell +\allowbreak{} 6\bar Q =\allowbreak{} 2(y_V +\allowbreak{} 3y_W) +\allowbreak{} 6(y_V +\allowbreak{} y_W) =\allowbreak{} 8y_V +\allowbreak{} 12y_W =\allowbreak{} 4(2y_V +\allowbreak{} 3y_W) =\allowbreak{} 0$, so $Q_\ell = -6\bar Q$. Multiplying by $Q_\ell$ gives $-6\bar Q\,Q_\ell = Q_\ell^2 = 1$, and adding $3$ gives $3 - 6\bar Q\,Q_\ell = 4$. In the polynomial $\mathcal{G}_{12}$, expanding the real-emission product $8(L +\allowbreak{} l_u -\allowbreak{} 1)(2u_1 -\allowbreak{} 9 +\allowbreak{} 6L +\allowbreak{} 6l_{1-u})$ produces $+48L^2$, while expanding the virtual-dressing product $2(L + l_u)(24 + u_2 - 24L - 24l_u)$ produces $-48L^2$; their sum $+48L^2 - 48L^2 = 0$ vanishes identically in $R$, and collecting the linear and constant terms in $L$ yields the stated affine decomposition. Over $\mathbb{Q}$, substituting the elementary beta integrals $\int_0^1 u^d\,du = \tfrac{1}{d+1}$, $\int_0^1 u^d\ln u\,du =\allowbreak{} -\tfrac{1}{(d+1)^2}$, $\int_0^1 u^d\ln^2 u\,du =\allowbreak{} \tfrac{2}{(d+1)^3}$, $\int_0^1 u^d\ln(1 -\allowbreak{} u)\,du =\allowbreak{} -\tfrac{H_{d+1}}{d+1}$, and $\int_0^1 u^d\ln u\ln(1 -\allowbreak{} u)\,du =\allowbreak{} \tfrac{H_{d+1}}{(d+1)^2} +\allowbreak{} \tfrac{H_{d+1}^{(2)}}{d+1} -\allowbreak{} \tfrac{\pi^2}{6(d+1)}$ for $d \in \{0, 1, 2, 3, 4\}$ on $w(u) = 30u^2 - 60u^3 + 30u^4$, $w(u)\tfrac{1-u}{3u} =\allowbreak{} 10u -\allowbreak{} 30u^2 +\allowbreak{} 30u^3 -\allowbreak{} 10u^4$, and $w(u)\tfrac{(1-u)^2}{6u^2} =\allowbreak{} 5 -\allowbreak{} 20u +\allowbreak{} 30u^2 -\allowbreak{} 20u^3 +\allowbreak{} 5u^4$ gives normalization $30(\tfrac{1}{3}) -\allowbreak{} 60(\tfrac{1}{4}) +\allowbreak{} 30(\tfrac{1}{5}) =\allowbreak{} 1$, $\ln(2E_m)$ coefficient $-3$, rational constant $\tfrac{81}{10}$, and $\pi^2$ coefficient $-\tfrac{4}{3}$.
+
+\emph{Item 3.} Evaluating $3\mu_p^{(0)} = 4(2) - (-1) = 9$ and $3\mu_n^{(0)} = 4(-1) - 2 = -6$ yields $3\mu_p^{(0)} +\allowbreak{} 3\mu_n^{(0)} =\allowbreak{} 3 =\allowbreak{} 3\cdot 1$ and $3\mu_p^{(0)} -\allowbreak{} 3\mu_n^{(0)} =\allowbreak{} 15 =\allowbreak{} 3\cdot 5$. Because $q\cdot q^{-1} = 1$, one has $[2]_q^2 =\allowbreak{} (q +\allowbreak{} q^{-1})^2 =\allowbreak{} (q -\allowbreak{} q^{-1})^2 +\allowbreak{} 4q q^{-1} =\allowbreak{} h^2 +\allowbreak{} 4$ and $[3]_q =\allowbreak{} q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2} =\allowbreak{} [2]_q^2 -\allowbreak{} 1 =\allowbreak{} h^2 +\allowbreak{} 3$. Substituting these into $162[2]_q^4 - 75[3]_q^2$ expands over $R$ to
+
+\[
+162(h^2 + 4)^2 - 75(h^2 + 3)^2 = (162h^4 + 1296h^2 + 2592) - (75h^4 + 450h^2 + 675) = 3(29h^4 + 282h^2 + 639).
+\]
+
+In any strictly ordered commutative ring $R$, squares are nonnegative ($h^2 \ge 0$ and $h^4 = (h^2)^2 \ge 0$), while $639 > 0$, forcing $3(29h^4 + 282h^2 + 639) > 0$.
+
+\emph{Item 4.} Expanding the neutral-atom mass definitions in $R$ cancels $Z m_e$ in both directions:
+
+\[
+\bigl(M_{\mathrm{nuc}}^{\mathrm{par}} + Z m_e - B_e(Z)\bigr) - \bigl(M_{\mathrm{nuc}}^{\mathrm{dau}} + (Z + 1)m_e - B_e(Z + 1)\bigr) = (M_{\mathrm{nuc}}^{\mathrm{par}} - M_{\mathrm{nuc}}^{\mathrm{dau}} - m_e) + \bigl(B_e(Z + 1) - B_e(Z)\bigr),
+\]
+and
+
+\[
+\bigl(M_{\mathrm{nuc}}^{\mathrm{par}} + (Z + 1)m_e - B_e(Z + 1)\bigr) - \bigl(M_{\mathrm{nuc}}^{\mathrm{dau}} + Z m_e - B_e(Z)\bigr) - 2m_e = (M_{\mathrm{nuc}}^{\mathrm{par}} - M_{\mathrm{nuc}}^{\mathrm{dau}} - m_e) - \bigl(B_e(Z + 1) - B_e(Z)\bigr).
+\]
+
+Since $B_e(Z) < B_e(Z + 1)$ implies $\Delta B_e(Z) > 0$, one has $0 <\allowbreak{} Q_{\beta^+}^{\mathrm{EC}}(Z) <\allowbreak{} Q_\beta^{\mathrm{bare}}$, and strict monotonicity of $x \mapsto x^5$ on $x \ge 0$ in $R$ gives $\bigl(Q_{\beta^+}^{\mathrm{EC}}(Z)\bigr)^5 <\allowbreak{} \bigl(Q_\beta^{\mathrm{bare}}\bigr)^5$. Finally, expanding the binomial differences in $R$ yields
+
+\[
+(Z + 1)^7 - Z^7 = 7Z^6 + 21Z^5 + 35Z^4 + 35Z^3 + 21Z^2 + 7Z + 1 > 0
+\]
+and
+
+\[
+(Z + 2)^7 - 2(Z + 1)^7 + Z^7 = 42Z^5 + 210Z^4 + 490Z^3 + 630Z^2 + 434Z + 126 > 0
+\]
+because $Z \ge 0$ in $R$ and every polynomial coefficient is strictly positive.
+\end{proof}
+
+\phantomsection\label{rem:inner-gamma-w-radiative-box-beta-shift-comparison}\begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
   \label{sim:beta-decay-braid}
   \blockannot{sim:beta-decay-braid}{}{quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.md}
   \uses{def:categorical-neutron, def:transfer-matrix-operator}
@@ -61169,7 +61275,71 @@ For an open-shell heavy nuclide of mass number $A > 208$ built by placing $A_{\m
 thinning the polar barrier along the cluster tips and coupling multiplicatively to the Mayer--Jensen and discrete mid-shell Racah seniority-$0$ preformation factors of \hyperref[prop:seniority-alpha-preformation-and-qalpha-split]{the seniority preformation and $Q_\alpha$ decomposition proposition}.
 \end{conjecture}
 
-\phantomsection\label{rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark}\section{Pair Production and Anyon Collapse}
+\phantomsection\label{rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark}\begin{proposition}[{Pre-fibre $\Lambda_{\mathrm{FCC}}$ few-body $\alpha$-cluster simplicial census, touching-tetrahedra $2\alpha$ dumb-bell barrier cube law, Wildermuth--Lane--Thomas resonance threshold factorization, and ${}^6\mathrm{Li} / {}^{12}\mathrm{C} / {}^{16}\mathrm{O}$ hinge scaling}]
+  \label{prop:alpha-cluster-dumbbell-and-halo-geometry}
+  \blockannot[compiled]{prop:alpha-cluster-dumbbell-and-halo-geometry}{QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry.alpha_cluster_dumbbell_and_halo_geometry_package}{quantum-observable-universe/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md}
+  \uses{prop:branching-qvalue-factorization, prop:level-3a-two-row-isobaric-parabola, prop:seniority-alpha-preformation-and-qalpha-split}
+Let $R$ be a commutative ring. On the face-centered cubic sublattice $\Lambda_{\mathrm{FCC}} =\allowbreak{} \{(x, y, z) \in \mathbb{Z}^3 : x +\allowbreak{} y +\allowbreak{} z \equiv\allowbreak{} 0 \pmod 2\}$ equipped with the nearest-neighbour bond metric $\lVert u - v \rVert_2^2 = 2$ and proper $3$-edge-colouring bond cap $n_{\mathrm{Tait}}(A) =\allowbreak{} \min\bigl(\binom{A}{2},\, 3\lfloor A / 2\rfloor\bigr)$, write $(V, E, F, T, O)$ for the counts of distinct sites, nearest-neighbour edges, equilateral triangles ($K_3$), regular $\alpha$-tetrahedra ($K_4$), and regular six-vertex octahedral cages ($K_{2,2,2}$) induced by a finite site configuration, and let $\mathcal{T}_\alpha :=\allowbreak{} [(0,0,0), (0,1,1), (1,0,1), (1,1,0)] \subset \Lambda_{\mathrm{FCC}}$ denote the fundamental $K_4$ $\alpha$-tetrahedron [@ikeda-takigawa-horiuchi1968]:
+
+\begin{enumerate}
+  \item ($\Lambda_{\mathrm{FCC}}$ few-body simplicial census and octahedral void dichotomy across $A = 2\dots 16$.) \emph{Coordinate reduction modulo $2$ maps $\mathcal{T}_\alpha$ bijectively onto the four even-parity $(\mathbb{Z}/2\mathbb{Z})^2$ Wigner $\mathrm{SU}(4)$ spin--isospin cosets; the dimer $[(0,0,0),(0,1,1)]$, triangle $[(0,0,0),(0,1,1),(1,0,1)]$, and tetrahedron $\mathcal{T}_\alpha$ satisfy $(V, E, F, T, O) = (2, 1, 0, 0, 0)$, $(3, 3, 1, 0, 0)$, and $(4, 6, 4, 1, 0)$, and for any $r_{K_4} \in R$ the cleared $\partial\Delta^3$ $2$-complex Yekutieli Stokes cheek combination obeys $4 r_{K_4} +\allowbreak{} 2(r_{K_4} -\allowbreak{} 6) =\allowbreak{} 6(r_{K_4} -\allowbreak{} 2)$. At $A = 6$ (${}^6\mathrm{Li}$), the vertex-tethered $\alpha + d$ halo $\mathcal{T}_\alpha \cup \{(-1,-1,0), (-1,0,-1)\}$ ($K_4 \vee_{v_0} K_3$) has $(V, E, F, T, O) = (6, 9, 5, 1, 0)$, saturating $E = 9 = n_{\mathrm{Tait}}(6)$ with $T = 1 = \lfloor 6 / 4 \rfloor$ and $O = 0$, whereas the compact regular octahedron has $(6, 12, 8, 0, 1)$ ($O = 1$, $E = 12 > n_{\mathrm{Tait}}(6)$) and the edge-glued radial bitetrahedron has $(6, 11, 8, 2, 0)$ ($T = 2 > \lfloor 6 / 4 \rfloor$). Across $4n$ cluster configurations [@ikeda-takigawa-horiuchi1968], the touching $2\alpha$ dumb-bell $\mathcal{T}_\alpha \cup (\mathcal{T}_\alpha +\allowbreak{} (3,1,0))$ (${}^8\mathrm{Be}$) has $(8, 12, 8, 2, 0)$ with $E =\allowbreak{} 12 =\allowbreak{} n_{\mathrm{Tait}}(8) =\allowbreak{} 2\,n_{\mathrm{Tait}}(4)$ ($0$ excess Tait bonds), the Sierpiński corner-hinged $3\alpha$ triangle $\bigcup_{s \in \{(0,2,2),(2,0,2),(2,2,0)\}}(\mathcal{T}_\alpha +\allowbreak{} s)$ and antiparallel double-hinged $C_3$ $3\alpha$ ring $\bigcup_{s \in \{(-1,0,1),(1,-1,0),(0,1,-1)\}}(\mathcal{T}_\alpha +\allowbreak{} s)$ (${}^{12}\mathrm{C}$) have $(12, 21, 12, 3, 0)$ and $(12, 24, 16, 3, 0)$, and the Sierpiński $4\alpha$ tetrahedral ring $\mathcal{T}_\alpha \cup \bigcup_{s \in \{(0,2,2),(2,0,2),(2,2,0)\}}(\mathcal{T}_\alpha +\allowbreak{} s)$ (${}^{16}\mathrm{O}$) has $(16, 30, 16, 4, 0)$ — each with $O = 0$ octahedral cages, in contrast to the greedy radial bulk clusters at $A = 8, 12, 16$ which have $(8, 18, 14, 2, 1)$, $(12, 32, 27, 4, 2)$, and $(16, 48, 44, 7, 4)$ ($O = 1, 2, 4$).}
+  \item (Touching-tetrahedra $2\alpha$ dumb-bell barrier cube law and radical-free rational enclosure.) \emph{For any $R_\alpha, R_{\alpha\alpha}, R_8, V_{\mathrm{dumb}}, V_{\mathrm{sph}}, c_{\mathrm{EM}} \in R$ satisfying the touching dumb-bell contact relation $R_{\alpha\alpha} = 2 R_\alpha$, the equal-volume single-sphere collapse relation $R_8^3 = 2 R_\alpha^3$, and the cleared Coulomb peak relations $R_{\alpha\alpha} V_{\mathrm{dumb}} =\allowbreak{} c_{\mathrm{EM}}$ and $R_8 V_{\mathrm{sph}} =\allowbreak{} c_{\mathrm{EM}}$, one has}
+\[
+  R_{\alpha\alpha}^3 = 4 R_8^3
+  \qquad\text{and}\qquad
+  R_8^3\bigl(V_{\mathrm{sph}}^3 - 4 V_{\mathrm{dumb}}^3\bigr) = 0.
+\]
+\emph{If $R$ carries a strict linear order making it a strict ordered commutative ring and $R_\alpha, R_8, V_{\mathrm{dumb}}, V_{\mathrm{sph}} >\allowbreak{} 0$, then}
+\[
+  1587\,R_8 < 1000\,R_{\alpha\alpha} < 1588\,R_8
+  \qquad\text{and}\qquad
+  1587\,V_{\mathrm{dumb}} < 1000\,V_{\mathrm{sph}} < 1588\,V_{\mathrm{dumb}}.
+\]
+  \item (Wildermuth $2n_r + L = 4$ zero-point cluster quantum and Lane--Thomas R-matrix threshold factorization.) \emph{Under Pauli exclusion between two $(0s)^4$ $\alpha$-clusters [@saito1969; @ikeda-takigawa-horiuchi1968], promoting four nucleons to the $0p$ shell fixes $N_{\mathrm{Wild}} = 2n_r + L = 4$ oscillator quanta and three-dimensional mean-square radius weight $w_{\mathrm{Wild}} :=\allowbreak{} 2 N_{\mathrm{Wild}} +\allowbreak{} 3 =\allowbreak{} 11$. For any $\mu, r_{\mathrm{ch}}, \hbar_{\mathrm{sq}}, \gamma_W^2, \hbar\omega, \Delta_S, \Gamma_{\mathrm{obs}}, P_0, \Gamma_{\mathrm{asym}}, k, e_{2G} \in R$ satisfying the cleared Teichmann--Wigner single-cluster reduced-width sum rule $2\mu r_{\mathrm{ch}}^2 \gamma_W^2 =\allowbreak{} 3\hbar_{\mathrm{sq}}$ [@teichmann-wigner1952], the cleared Wildermuth oscillator relation $2\mu r_{\mathrm{ch}}^2 \hbar\omega =\allowbreak{} w_{\mathrm{Wild}}\hbar_{\mathrm{sq}}$, the cleared Lane--Thomas R-matrix resonance width $(1 +\allowbreak{} \Delta_S)\Gamma_{\mathrm{obs}} =\allowbreak{} 2 P_0 \gamma_W^2$ [@lane-thomas1958], and the cleared classical asymptotic-velocity Gamow assault width $2\mu r_{\mathrm{ch}}\Gamma_{\mathrm{asym}} =\allowbreak{} \hbar_{\mathrm{sq}} k e_{2G}$ [@gamow1928], one has}
+\[
+  11\bigl(2\mu r_{\mathrm{ch}}^2 \gamma_W^2\bigr) = 3\bigl(2\mu r_{\mathrm{ch}}^2 \hbar\omega\bigr)
+  \qquad\text{and}\qquad
+  (2\mu r_{\mathrm{ch}})\Bigl((k r_{\mathrm{ch}})\bigl((1 + \Delta_S)\Gamma_{\mathrm{obs}}\bigr)e_{2G} - 6 P_0 \Gamma_{\mathrm{asym}}\Bigr) = 0.
+\]
+  \item (Cluster port conservation, ${}^6\mathrm{Li}$ halo $p + {}^6\mathrm{Li}$ fusion sign criterion, and Ikeda $N_\alpha$-hinge threshold laws.) \emph{Over any strict ordered commutative ring $R$, attaching $d_{\mathrm{hinge}} \ge 1$ inter-cluster bonds of weight $b > 0$ to a degree-$3$ corner vertex of $K_4$ produces a strictly positive cleared global-cap deficit $(3 +\allowbreak{} d_{\mathrm{hinge}})(3b) -\allowbreak{} 3(3b) =\allowbreak{} 3 d_{\mathrm{hinge}} b >\allowbreak{} 0$. Defining $S_d(B_2, B_4, B_6) :=\allowbreak{} B_6 -\allowbreak{} B_4 -\allowbreak{} B_2$ and $Q_{p+{}^6\mathrm{Li}}(B_3, B_4, B_6) :=\allowbreak{} B_3 +\allowbreak{} B_4 -\allowbreak{} B_6$, one has identically $Q_{p+{}^6\mathrm{Li}}(B_3, B_4, B_6) =\allowbreak{} (B_3 -\allowbreak{} B_2) -\allowbreak{} S_d(B_2, B_4, B_6)$, so ${}^6\mathrm{Li}$ is simultaneously bound against $\alpha + d$ breakup ($S_d > 0$) and exothermic in $p +\allowbreak{} {}^6\mathrm{Li} \to\allowbreak{} {}^3\mathrm{He} +\allowbreak{} {}^4\mathrm{He}$ ($Q_{p+{}^6\mathrm{Li}} > 0$) if and only if $0 < S_d < B_3 - B_2$ (whereas $S_d > B_3 - B_2$ forces $Q_{p+{}^6\mathrm{Li}} < 0$). Finally, for the Ikeda $N_\alpha$-cluster clique-hinge functional $B_{\mathrm{cl}}(N_\alpha) :=\allowbreak{} N_\alpha B_\alpha +\allowbreak{} h(N_\alpha)(2 b_{\mathrm{pair}}) -\allowbreak{} \binom{N_\alpha}{2} V_{\mathrm{coul}}$ in $R$ with $h(2) = 0$ (from $n_{\mathrm{Tait}}(8) =\allowbreak{} 2\,n_{\mathrm{Tait}}(4)$) and $h(N_\alpha) = \binom{N_\alpha}{2}$ for $N_\alpha \ge 3$,}
+\[
+  B_{\mathrm{cl}}(2) - 2 B_\alpha = -V_{\mathrm{coul}}, \qquad
+  B_{\mathrm{cl}}(3) - 3 B_\alpha = 3(2 b_{\mathrm{pair}} - V_{\mathrm{coul}}), \qquad
+  B_{\mathrm{cl}}(4) - 4 B_\alpha = 6(2 b_{\mathrm{pair}} - V_{\mathrm{coul}}) = 2\bigl(B_{\mathrm{cl}}(3) - 3 B_\alpha\bigr),
+\]
+\emph{and the $\alpha$-separation excess $B_{\mathrm{cl}}(4) -\allowbreak{} B_{\mathrm{cl}}(3) -\allowbreak{} B_\alpha$ equals $B_{\mathrm{cl}}(3) - 3 B_\alpha$.}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Decidable $\Lambda_{\mathrm{FCC}}$ clique and octahedral void enumeration, cubic monotonicity enclosures, cleared Lane--Thomas threshold elimination, and Ikeda clique-hinge identities}]
+  \label{prf:alpha-cluster-dumbbell-and-halo-geometry}
+  \blockannot[compiled]{prf:alpha-cluster-dumbbell-and-halo-geometry}{QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry.alpha_cluster_dumbbell_and_halo_geometry_package}{quantum-observable-universe/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry-proof.md}
+  \uses{prop:alpha-cluster-dumbbell-and-halo-geometry, prop:branching-qvalue-factorization}
+For Item 1, each coordinate triple $p = (x, y, z)$ in the explicit site lists satisfies $x + y + z \equiv 0 \pmod 2$ and pairwise distinctness by finite integer inspection; reducing $\mathcal{T}_\alpha =\allowbreak{} [(0,0,0), (0,1,1), (1,0,1), (1,1,0)]$ modulo $2$ yields the four distinct even-sum cosets $[(0,0,0), (0,1,1), (1,0,1), (1,1,0)]$. Counting unordered pairs at squared Euclidean distance $2$ gives $E$, unordered triples of pairwise nearest neighbours give $F$, unordered $4$-cliques give $T$, and indexing every regular six-vertex $\Lambda_{\mathrm{FCC}}$ octahedron $\{c \pm e_1, c \pm e_2, c \pm e_3\}$ ($c_x + c_y + c_z$ odd) uniquely by its minimal $x$-pole $u = (c_x - 1, c_y, c_z)$ gives $O$:
+
+\begin{itemize}
+  \item On $K_2$, $K_3$, and $\mathcal{T}_\alpha = K_4$, enumeration yields $(2, 1, 0, 0, 0)$, $(3, 3, 1, 0, 0)$, and $(4, 6, 4, 1, 0)$, while $4 r_{K_4} +\allowbreak{} 2(r_{K_4} -\allowbreak{} 6) =\allowbreak{} 6 r_{K_4} -\allowbreak{} 12 =\allowbreak{} 6(r_{K_4} -\allowbreak{} 2)$ holds in any commutative ring $R$.
+  \item On ${}^6\mathrm{Li}$, the halo site set $\mathcal{T}_\alpha \cup \{(-1,-1,0), (-1,0,-1)\}$ joins the deuteron edge $(-1,-1,0)\text{--}(-1,0,-1)$ ($\lVert (-1,-1,0) -\allowbreak{} (-1,0,-1)\rVert_2^2 =\allowbreak{} 2$) exclusively to the single apex $(0,0,0) \in \mathcal{T}_\alpha$, adding $3$ edges and $1$ triangle with zero additional $4$-cliques or antipodal pairs at squared distance $4$, so $(V, E, F, T, O) = (6, 9, 5, 1, 0)$ with $E =\allowbreak{} 9 =\allowbreak{} \min(15, 9) =\allowbreak{} n_{\mathrm{Tait}}(6)$; by contrast, the six poles around $(1,0,0)$ yield $(6, 12, 8, 0, 1)$ and $\mathcal{T}_\alpha \cup \{(-1,0,1), (-1,1,0)\}$ forms a second $K_4$ across the shared edge $(0,0,0)\text{--}(0,1,1)$, giving $(6, 11, 8, 2, 0)$.
+  \item Translating $\mathcal{T}_\alpha$ by $(3,1,0)$ separates every inter-cluster pair to squared distance $\ge 4$, giving $(8, 12, 8, 2, 0)$ with $E =\allowbreak{} 12 =\allowbreak{} n_{\mathrm{Tait}}(8) =\allowbreak{} 2\,n_{\mathrm{Tait}}(4)$. Translating $\mathcal{T}_\alpha$ by $\{(0,2,2), (2,0,2), (2,2,0)\}$ creates one corner-to-corner nearest-neighbour edge per pair of tetrahedra ($E = 18 + 3 = 21$, $F = 12$, $T = 3$, $O = 0$); translating by $\{(-1,0,1), (1,-1,0), (0,1,-1)\}$ creates two antiparallel nearest-neighbour bonds per pair ($E = 18 + 6 = 24$, $F = 16$, $T = 3$, $O = 0$); adding $\mathcal{T}_\alpha$ to the three $(0,2,2)$-type translates creates $\binom{4}{2} = 6$ inter-tetrahedral corner edges around a hollow central cavity ($E = 24 + 6 = 30$, $F = 16$, $T = 4$, $O = 0$), whereas the $8$-, $12$-, and $16$-site radial shell prefixes enclose $O = 1, 2, 4$ filled octahedra.
+\end{itemize}
+
+For Item 2, substituting $R_{\alpha\alpha} = 2 R_\alpha$ and $2 R_\alpha^3 = R_8^3$ gives $R_{\alpha\alpha}^3 =\allowbreak{} 8 R_\alpha^3 =\allowbreak{} 4(2 R_\alpha^3) =\allowbreak{} 4 R_8^3$. Cubing $R_8 V_{\mathrm{sph}} =\allowbreak{} c_{\mathrm{EM}} =\allowbreak{} R_{\alpha\alpha} V_{\mathrm{dumb}}$ yields $R_8^3 V_{\mathrm{sph}}^3 =\allowbreak{} R_{\alpha\alpha}^3 V_{\mathrm{dumb}}^3 =\allowbreak{} 4 R_8^3 V_{\mathrm{dumb}}^3$, whence $R_8^3(V_{\mathrm{sph}}^3 -\allowbreak{} 4 V_{\mathrm{dumb}}^3) =\allowbreak{} 0$. Over a strict ordered commutative ring with $R_\alpha, R_8, V_{\mathrm{dumb}}, V_{\mathrm{sph}} >\allowbreak{} 0$, one has $R_8^3 > 0$, so $V_{\mathrm{sph}}^3 =\allowbreak{} 4 V_{\mathrm{dumb}}^3$ because a strict ordered ring has no zero divisors. Since $1587^3 =\allowbreak{} 3{,}996{,}969{,}003 <\allowbreak{} 4 \cdot 1000^3 =\allowbreak{} 4{,}000{,}000{,}000 <\allowbreak{} 4{,}004{,}529{,}472 =\allowbreak{} 1588^3$, multiplying by $R_8^3 > 0$ (respectively $V_{\mathrm{dumb}}^3 > 0$) gives $(1587 R_8)^3 <\allowbreak{} (1000 R_{\alpha\alpha})^3 <\allowbreak{} (1588 R_8)^3$ and $(1587 V_{\mathrm{dumb}})^3 <\allowbreak{} (1000 V_{\mathrm{sph}})^3 <\allowbreak{} (1588 V_{\mathrm{dumb}})^3$. For any $a, b \ge 0$ in a strict ordered ring, $a \ge b$ implies $a - b \ge 0$ and $a^2 + ab + b^2 \ge 0$, hence $a^3 -\allowbreak{} b^3 =\allowbreak{} (a -\allowbreak{} b)(a^2 +\allowbreak{} ab +\allowbreak{} b^2) \ge\allowbreak{} 0$; contrapositively, $a^3 < b^3$ implies $a < b$, yielding both rational enclosures without radicals or division.
+
+For Item 3, $w_{\mathrm{Wild}} = 2(4) + 3 = 11$, so $11(2\mu r_{\mathrm{ch}}^2 \gamma_W^2) =\allowbreak{} 11(3\hbar_{\mathrm{sq}}) =\allowbreak{} 3(11\hbar_{\mathrm{sq}}) =\allowbreak{} 3(2\mu r_{\mathrm{ch}}^2 \hbar\omega)$ in $R$. Expanding the Lane--Thomas versus asymptotic-velocity product in $R$ gives
+
+\[
+\begin{aligned}
+(2\mu r_{\mathrm{ch}})\Bigl((k r_{\mathrm{ch}})\bigl((1 + \Delta_S)\Gamma_{\mathrm{obs}}\bigr)e_{2G} - 6 P_0 \Gamma_{\mathrm{asym}}\Bigr)
+&= (k r_{\mathrm{ch}})(2 P_0 \gamma_W^2)(2\mu r_{\mathrm{ch}})e_{2G} - 6 P_0 (2\mu r_{\mathrm{ch}}\Gamma_{\mathrm{asym}}) \\
+&= 2 P_0 k e_{2G}(2\mu r_{\mathrm{ch}}^2 \gamma_W^2) - 6 P_0(\hbar_{\mathrm{sq}} k e_{2G}) \\
+&= 2 P_0 k e_{2G}(3\hbar_{\mathrm{sq}}) - 6 P_0 \hbar_{\mathrm{sq}} k e_{2G} = 0.
+\end{aligned}
+\]
+
+For Item 4, $(3 +\allowbreak{} d_{\mathrm{hinge}})(3b) -\allowbreak{} 3(3b) =\allowbreak{} 3 d_{\mathrm{hinge}} b$ in $R$, which is strictly positive whenever $d_{\mathrm{hinge}} \ge 1$ and $b > 0$. Expanding $(B_3 -\allowbreak{} B_2) -\allowbreak{} (B_6 -\allowbreak{} B_4 -\allowbreak{} B_2) =\allowbreak{} B_3 +\allowbreak{} B_4 -\allowbreak{} B_6$ proves $Q_{p+{}^6\mathrm{Li}}(B_3, B_4, B_6) =\allowbreak{} (B_3 -\allowbreak{} B_2) -\allowbreak{} S_d(B_2, B_4, B_6)$, from which $0 <\allowbreak{} Q_{p+{}^6\mathrm{Li}} \iff S_d <\allowbreak{} B_3 -\allowbreak{} B_2$ and $S_d >\allowbreak{} B_3 -\allowbreak{} B_2 \implies Q_{p+{}^6\mathrm{Li}} <\allowbreak{} 0$ follow immediately by linear order arithmetic. Finally, evaluating $h(2) = 0$, $h(3) = 3$, $h(4) = 6$ and $\binom{2}{2} = 1$, $\binom{3}{2} = 3$, $\binom{4}{2} = 6$ in $B_{\mathrm{cl}}(N_\alpha)$ gives $B_{\mathrm{cl}}(2) -\allowbreak{} 2 B_\alpha =\allowbreak{} -V_{\mathrm{coul}}$, $B_{\mathrm{cl}}(3) -\allowbreak{} 3 B_\alpha =\allowbreak{} 3(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}})$, $B_{\mathrm{cl}}(4) -\allowbreak{} 4 B_\alpha =\allowbreak{} 6(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}}) =\allowbreak{} 2(B_{\mathrm{cl}}(3) -\allowbreak{} 3 B_\alpha)$, and $B_{\mathrm{cl}}(4) -\allowbreak{} B_{\mathrm{cl}}(3) -\allowbreak{} B_\alpha =\allowbreak{} \bigl(4 B_\alpha +\allowbreak{} 6(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}})\bigr) -\allowbreak{} \bigl(3 B_\alpha +\allowbreak{} 3(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}})\bigr) -\allowbreak{} B_\alpha =\allowbreak{} 3(2 b_{\mathrm{pair}} -\allowbreak{} V_{\mathrm{coul}}) =\allowbreak{} B_{\mathrm{cl}}(3) -\allowbreak{} 3 B_\alpha$.
+\end{proof}
+
+\phantomsection\label{rem:alpha-cluster-dumbbell-and-halo-geometry-comparison}\section{Pair Production and Anyon Collapse}
 \label{sec:pair-production-anyon}
 \sectionannot{sec:pair-production-anyon}
 \phantomsection\label{prose:intro-pair-production-anyon}
@@ -68925,6 +69095,20 @@ t_{1/2}\,\bigl(\alpha_v^4\,m_e^5\,[2]_q^2\,B_{\mathrm{eff}}\,f_C\bigr) = 4 p^3\,
 where $f_C > 0$ is the relativistic Dirac--Coulomb phase-space integral and $B_{\mathrm{eff}} > 0$ is the discrete $\Lambda_{\mathrm{FCC}}$ sector-resolved reduced matrix element ($B_{\mathrm{eff}} = 2$ on \texttt{superallowed00} and $B_{\mathrm{eff}} =\allowbreak{} 1 +\allowbreak{} 3 g_A^{(0)}(q)^2$ on the $K_3$ mirror doublet).
 
 Under this conjecture both $t_{1/2}$ and $\Gamma_\beta$ are strictly positive, and on superallowed $0^+ \to 0^+$ transitions ($B_{\mathrm{eff}} = 2$) the comparative half-life $\mathcal{F}t := t_{1/2} f_C$ satisfies $\mathcal{F}t\,\bigl(2\alpha_v^4 m_e^5 [2]_q^2\bigr) =\allowbreak{} 4 p^3 \hbar \ln 2\,m_p^4([2]_q^2 +\allowbreak{} 4 h_A^2)$.
+\end{conjecture}
+
+\begin{conjecture}[{Bring--Schwinger Plancherel inner $\gamma W$ radiative box, $\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay}]
+  \label{conj:inner-gamma-w-radiative-box-beta-shift}
+  \blockannot[spec]{conj:inner-gamma-w-radiative-box-beta-shift}{QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass}{quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md}
+  \uses{prop:inner-gamma-w-radiative-box-beta-shift, conj:electroweak-vev-fixed-point, conj:weak-axial-cabibbo-cayley, conj:neutron-lifetime-weak-bridge, conj:neutron-outer-radiative-dressing, conj:fcc-gamow-teller-halflife-selection}
+\textbf{Conjecture.} Under \hyperref[conj:electroweak-vev-fixed-point]{the electroweak fixed-point conjecture}, \hyperref[conj:weak-axial-cabibbo-cayley]{the axial and Cayley Cabibbo conjecture}, \hyperref[conj:neutron-lifetime-weak-bridge]{the neutron-lifetime weak bridge}, \hyperref[conj:neutron-outer-radiative-dressing]{the outer radiative-dressing conjecture}, and \hyperref[conj:fcc-gamow-teller-halflife-selection]{the $\Lambda_{\mathrm{FCC}}$ beta-selection conjecture}, the universal inner electroweak radiative factor $(1 + \Delta_R^V)$, the effective axial radiative ratio $\lambda =\allowbreak{} g_A(1 +\allowbreak{} \delta_{\mathrm{RC}}^\lambda)$, and the neutral-atom beta endpoint boundary shifts of \hyperref[prop:inner-gamma-w-radiative-box-beta-shift]{the radiative-dressed beta-decay and atomic-shift proposition} are governed at zero free parameters by:
+
+\begin{enumerate}
+  \item \emph{Inner $\gamma W$ radiative box from derived Plancherel electroweak and two-pion thresholds:} $\Delta_R^V(q) =\allowbreak{} (\alpha(q)/(2\pi))\bigl[3\ln(M_Z(q)/m_p(q)) +\allowbreak{} \ln(M_Z(q)/m_A(q)) +\allowbreak{} 2C_{\mathrm{Born}}^V(q)\bigr]$ with $M_Z(q)/M_W(q) =\allowbreak{} \bigl(2P_3(h)[2]_q^2\bigr)/\bigl(4\cdot 2P_2(h)\bigr)$, $m_A(q) = m_p(q) + 2m_{\pi^\pm}$, and constituent $\mathrm{SU}(6)$ vector Born constant $C_{\mathrm{Born}}^V(q) =\allowbreak{} \tfrac{3}{4}g_A^{(0)}(q)$ \cite{sirlin1978,marciano-sirlin2006}.
+  \item \emph{Elastic $\mathrm{SU}(6)$ Born axial dressing and opposite-sign Thomas--Fermi atomic shifts:} $\delta_{\mathrm{RC}}^\lambda(q) =\allowbreak{} (\alpha(q)/(2\pi))\bigl(\tfrac{9}{2g_A(q)} -\allowbreak{} \tfrac{3}{4}g_A(q)\bigr)$ \cite{cirigliano-et-al2022}, while neutral-atom beta endpoints shift relative to bare-nuclear releases by $+\Delta B_e(Z)$ on $\beta^-$ and $-\Delta B_e(Z)$ on $\beta^+$ under the variational Thomas--Fermi binding scale $B_e(Z) =\allowbreak{} \tfrac{1225}{144(12\pi)^{2/3}}\alpha(q)^2 m_e Z^{7/3}$.
+\end{enumerate}
+
+At $q_0 \approx 1.109979$, clause 1 yields $\Delta_R^V(q_0) \approx 0.0231377$ ($-1.24\sigma$ against $0.02361 \pm 0.00038$ \cite{marciano-sirlin2006}) and dresses the superallowed $0^+ \to 0^+$ comparative half-life from $3113.46\;\mathrm{s}$ ($+1.34\%$) to $3043.05\;\mathrm{s}$ ($-0.951\%$ against $3072.27 \pm 0.72\;\mathrm{s}$ \cite{hardy-towner2020}; implied $\lvert V_{ud}\rvert \approx\allowbreak{} 0.974393$, $+0.0681\%$), while clauses 1 and 2 together shift free-neutron $\tau_n$ from $916.04\;\mathrm{s}$ ($+4.29\%$) to $890.80\;\mathrm{s}$ ($+1.41\%$) on the $\operatorname{Sym}^3$ axial coupling and from $898.90\;\mathrm{s}$ ($+2.33\%$) to $878.58\;\mathrm{s}$ ($+0.0200\%$) and $874.20\;\mathrm{s}$ ($-0.478\%$) on the shared-$G$ axial coupling \cite{sirlin1967}. Because identifying the dispersive hadronic $\gamma W$ structure function and chiral pion-loop counterterms with the two-pion threshold and constituent Born terms remains an open field-theoretic bridge, this bundle is maintained as a conditional hypothesis with no global instance.
 \end{conjecture}
 
 \section{Mass predictions vs Feynman amplitudes}
@@ -93021,6 +93205,11 @@ D.~B.~A. Epstein.
 \newblock {Curves on 2-manifolds and isotopies}.
 \newblock {\em Acta Mathematica}, 115:83--107, 1966.
 
+\bibitem{cirigliano-et-al2022}
+Cirigliano et~al.
+\newblock {Pion-induced radiative corrections to neutron beta decay}.
+\newblock {\em Physical Review Letters}, 129:121801, 2022.
+
 \bibitem{etingof-gelaki-nikshych-ostrik2015-tensor-categories}
 Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, and Victor Ostrik.
 \newblock {\em {Tensor categories}}.
@@ -94208,6 +94397,12 @@ Yuri~I. Manin.
 \newblock Centre de Recherches Math{\'{e}}matiques, Universit{\'{e}} de
   Montr{\'{e}}al, 1988.
 
+\bibitem{marciano-sirlin2006}
+Sirlin Marciano.
+\newblock {Improved calculation of electroweak radiative corrections and the
+  value of $V_{ud}$}.
+\newblock {\em Physical Review Letters}, 96:032002, 2006.
+
 \bibitem{arxiv-2302.08363v2}
 Marcos Mariño, Ramon Miravitllas, and Tom{\'{a}}s Reis.
 \newblock {On the structure of trans-series in quantum field theory}.
@@ -94808,6 +95003,18 @@ Barry Simon.
   operator}.
 \newblock {\em Advances in Mathematics}, 137(1):82--203, 1998.
 
+\bibitem{sirlin1967}
+Alberto Sirlin.
+\newblock {General properties of the electromagnetic corrections to the beta
+  decay of a physical nucleon}.
+\newblock {\em Physical Review}, 164(5):1767--1775, 1967.
+
+\bibitem{sirlin1978}
+Alberto Sirlin.
+\newblock {Current algebra formulation of radiative corrections in gauge
+  theories and the universality of the weak interactions}.
+\newblock {\em Reviews of Modern Physics}, 50(3):573--591, 1978.
+
 \bibitem{sokal1980}
 Alan~D. Sokal.
 \newblock {An improvement of Watson's theorem on Borel summability}.
@@ -95140,6 +95347,11 @@ Eugene~P. Wigner.
 \newblock {On the consequences of the symmetry of the nuclear Hamiltonian on
   the spectroscopy of nuclei}.
 \newblock {\em Physical Review}, 51(2):106--119, 1937.
+
+\bibitem{wilkinson1982}
+D.~H. Wilkinson.
+\newblock {Analysis of neutron β-decay}.
+\newblock {\em Nuclear Physics A}, 377(2-3):474--504, 1982.
 
 \bibitem{witherspoon2019}
 Sarah~J. Witherspoon.
