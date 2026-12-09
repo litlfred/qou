@@ -1317,7 +1317,7 @@ end QOU.Nuclear.DropletIsobaricAndSlopeLaws
 <hr>
 <h1><strong>QOU Wave-5 Gap-Closure Analysis &#x26; Engineering Specification: Resolving the Seven Post-Wave-4 Error Mechanisms</strong></h1>
 <p><strong>Document Role:</strong> Comprehensive Root-Cause Physics Audit, Adversarial Sign Analysis &#x26; Wave-5 Agent Execution Specification</p>
-<p><strong>Baseline Audited:</strong> origin/main post-<a href="https://github.com/litlfred/qou/issues/13276">#13276</a>..<a href="https://github.com/litlfred/qou/issues/13282">#13282</a> + active Wave-4 rollout (qou-w4n1, <a href="../qou-w4e2/">qou-w4e2</a>, <a href="../qou-w4s4/">qou-w4s4</a>, qou-w4m3, qou-w4d5, <a href="../qou-ac8h/">qou-ac8h</a>, qou-ac0w)</p>
+<p><strong>Baseline Audited:</strong> origin/main post-<a href="https://github.com/litlfred/qou/issues/13276">#13276</a>..<a href="https://github.com/litlfred/qou/issues/13282">#13282</a> + active Wave-4 rollout (<a href="../qou-w4n1/">qou-w4n1</a>, <a href="../qou-w4e2/">qou-w4e2</a>, <a href="../qou-w4s4/">qou-w4s4</a>, <a href="../qou-w4m3/">qou-w4m3</a>, <a href="../qou-w4d5/">qou-w4d5</a>, <a href="../qou-ac8h/">qou-ac8h</a>, <a href="../qou-ac0w/">qou-ac0w</a>)</p>
 <p><strong>Non-Negotiable Architecture Ratchets:</strong></p>
 <ul>
 <li><strong>Stage T0..T2 Ring Purity:</strong> Every algebraic theorem outside QOU/Transcendental/ compiles strictly over [CommRing R] (or [LinearOrderedCommRing R] for certified bracket inequalities) — 0 Real, 0 Real.sqrt, 0 [Field], 0 Matrix, 0 sorry.</li>
@@ -1343,49 +1343,49 @@ Crucially, an adversarial sign audit of Mechanism 1 reveals a major physics sign
 <td align="left"><strong>1. Heavy-A Binding-Slope Tilt &#x26; 810× Difference Amplification</strong></td>
 <td align="left">A = 17..56: −3.58% (⁵⁶Fe −17.14 MeV); ²⁰⁸Pb: −5.27 MeV; ²³⁸U: <strong>+50.46 MeV (+2.80%)</strong> → +7.4 MeV/α tilt driving 159.4% med derived Q_α &#x26; 26.7% med Q_{β⁻}</td>
 <td align="left"><strong>Sign Trap Caught:</strong> Variational prolate ΔB_def > 0 adds +11 MeV to ²³⁸U! The +55.7 MeV Pb→U overbinding swing comes from <strong>(a)</strong> screening the photon propagator e^{−μr}/r instead of folding charge density over unscreened 1/r Maxwell Coulomb, <strong>(b)</strong> missing 1/(1 + κ_SS A^{−1/3}) surface-symmetry neutron-skin stiffening, and <strong>(c)</strong> A^{2/3} tube surface tension.</td>
-<td align="left"><strong>qou-w5n1:</strong> Restore exact <strong>Davies–Nix Yukawa-folded-density 1/r Maxwell Coulomb</strong> + <strong>FCC face-ratio droplet surface-symmetry</strong> + <strong>Nilsson–Strutinsky prolate ΔB_def(β₂)</strong> (on top of qou-w4n1 pairing/spin–orbit).</td>
+<td align="left"><strong>qou-w5n1:</strong> Restore exact <strong>Davies–Nix Yukawa-folded-density 1/r Maxwell Coulomb</strong> + <strong>FCC face-ratio droplet surface-symmetry</strong> + <strong>Nilsson–Strutinsky prolate ΔB_def(β₂)</strong> (on top of <a href="../qou-w4n1/">qou-w4n1</a> pairing/spin–orbit).</td>
 <td align="left">Global binding &#x3C; 1.45% med / &#x3C; 1.75% mean; |B(²³⁸U) − B_exp| &#x3C; 8 MeV; derived Q_α med &#x3C; 18% (|δΔB| &#x3C; 0.8 MeV); Q_{β⁻} med &#x3C; 14%.</td>
 </tr>
 <tr>
 <td align="left"><strong>2. Few-Body (A = 2..16) Spherical-FCC Regime Mismatch</strong></td>
 <td align="left">11.19% abs mean (−10.25% signed) across A = 2..16 in <a href="https://github.com/litlfred/qou/issues/13281">#13281</a>'s un-spliced bulk table (²H unbound −2.20 MeV, ¹²C −9.61%, ¹⁶O −5.66%)</td>
 <td align="left">A &#x3C; 4 has 0 enclosed K₄ cavities (b₂ = 0), and 4 ≤ A ≤ 16 has 0 interior O_h octahedral cavities ([k⁴] JM trace ≤ 0 up to its exact A = 16 zero-crossing). Forcing bulk spherical-FCC onto A ≤ 16 pollutes the global 2,542-nuclide mean by +0.22%.</td>
-<td align="left"><strong>qou-w5n2:</strong> Splice qou-w4d5 (A = 2, 3 tensor/Hall–Post) and <a href="https://github.com/litlfred/qou/issues/13276">#13276</a> (4 ≤ A ≤ 16 Ikeda α-polyhedra) into mass_table_comprehensive.py via the <strong>proved topological invariant (N_α, JM_[k⁴]_sign)</strong> (0 hand-picked A cutoffs).</td>
+<td align="left"><strong><a href="../qou-w5n2/">qou-w5n2</a>:</strong> Splice <a href="../qou-w4d5/">qou-w4d5</a> (A = 2, 3 tensor/Hall–Post) and <a href="https://github.com/litlfred/qou/issues/13276">#13276</a> (4 ≤ A ≤ 16 Ikeda α-polyhedra) into mass_table_comprehensive.py via the <strong>proved topological invariant (N_α, JM_[k⁴]_sign)</strong> (0 hand-picked A cutoffs).</td>
 <td align="left">Cuts A = 2..16 mean error from 11.19% to <strong>&#x3C; 2.0%</strong>, pulling global 2,542-nuclide mean down by −0.20 to −0.25 pct pts.</td>
 </tr>
 <tr>
 <td align="left"><strong>3. Mid-Shell (A = 17..56, Iron-Peak) Monopole Tensor &#x26; T = 0 Condensate</strong></td>
 <td align="left">3.81% mean across A = 17..56; ⁵⁶Fe at −3.48% (−17.14 MeV), ~half remaining after <a href="https://github.com/litlfred/qou/issues/13280">#13280</a> 1f_{7/2} spin–orbit</td>
 <td align="left">Spin-unsaturated j_> = l + 1/2 subshells (1d_{5/2}, 1f_{7/2} at Z = 26, N = 30) gain attractive <strong>Otsuka proton–neutron monopole tensor</strong> binding V_T^{pn}(j_>, j_&#x3C;) (which cancels identically at spin-saturated ⁴⁰Ca!) plus N ≈ Z T = 0 deuteron-pair condensation.</td>
-<td align="left"><strong>qou-w5n3:</strong> Derive zero-fit Otsuka monopole tensor weights directly from qou-w4d5's OPE tensor strength V₀(q₀) with exact Stage-T2 (2j_> + 1)V_> + (2j_&#x3C; + 1)V_&#x3C; = 0 spin-saturation cancellation.</td>
+<td align="left"><strong><a href="../qou-w5n3/">qou-w5n3</a>:</strong> Derive zero-fit Otsuka monopole tensor weights directly from <a href="../qou-w4d5/">qou-w4d5</a>'s OPE tensor strength V₀(q₀) with exact Stage-T2 (2j_> + 1)V_> + (2j_&#x3C; + 1)V_&#x3C; = 0 spin-saturation cancellation.</td>
 <td align="left">Cuts A = 17..56 mean error from 3.81% to <strong>&#x3C; 1.8%</strong> and ⁵⁶Fe residual inside <strong>±0.8% (&#x3C; 4 MeV)</strong>.</td>
 </tr>
 <tr>
 <td align="left"><strong>4. Sub-keV Δm_np (+8.06 keV, +0.62%) &#x26; Q_{β⁻}(n) (+1.03%) Cancellation</strong></td>
 <td align="left">1.30140 MeV vs. 1.29333205 MeV (+8.06 keV; looks 21,220σ due to 0.38 eV experimental precision)</td>
-<td align="left">After qou-w4m3 lands the exact elastic Born Cottingham integral (≈ −0.76 MeV), the last 5–8 keV sits in the <strong>inelastic T₁(0, Q²) magnetic-polarizability subtraction</strong> (β_M^p − β_M^n) and Δ(1232) spin-flip pole.</td>
-<td align="left"><strong>qou-w5m4:</strong> Close the dispersive T₁(0, Q²) subtraction using QOU's already-derived (m_Δ(q₀) − m_p, m_π(q₀), g_A(q₀)) Δ(1232) pole residue (0 empirical polarizability inputs) and propagate to Q_{β⁻}(n).</td>
+<td align="left">After <a href="../qou-w4m3/">qou-w4m3</a> lands the exact elastic Born Cottingham integral (≈ −0.76 MeV), the last 5–8 keV sits in the <strong>inelastic T₁(0, Q²) magnetic-polarizability subtraction</strong> (β_M^p − β_M^n) and Δ(1232) spin-flip pole.</td>
+<td align="left"><strong><a href="../qou-w5m4/">qou-w5m4</a>:</strong> Close the dispersive T₁(0, Q²) subtraction using QOU's already-derived (m_Δ(q₀) − m_p, m_π(q₀), g_A(q₀)) Δ(1232) pole residue (0 empirical polarizability inputs) and propagate to Q_{β⁻}(n).</td>
 <td align="left">|δ(Δm_np)| &#x3C; 2.5 keV (&#x3C; 0.20%) and Q_{β⁻}(n) &#x3C; 0.30%.</td>
 </tr>
 <tr>
 <td align="left"><strong>5. Electroweak Multi-Threshold RG &#x26; Neutron-Lifetime Puzzle Audit</strong></td>
-<td align="left">Tree sin² θ_W = 3/8 vs. 0.23122 (qou-ac0w running); |V_us| −0.92% (<a href="https://github.com/litlfred/qou/issues/13282">#13282</a>); τ_n +0.02%..+1.41%, ℱt −0.95% → ~0.03% (<a href="../qou-w4e2/">qou-w4e2</a>)</td>
+<td align="left">Tree sin² θ_W = 3/8 vs. 0.23122 (<a href="../qou-ac0w/">qou-ac0w</a> running); |V_us| −0.92% (<a href="https://github.com/litlfred/qou/issues/13282">#13282</a>); τ_n +0.02%..+1.41%, ℱt −0.95% → ~0.03% (<a href="../qou-w4e2/">qou-w4e2</a>)</td>
 <td align="left">Minimal 1-loop single-Higgs SM desert running misses sin² θ_W(M_Z) by the classic non-SUSY threshold offset unless <a href="https://github.com/litlfred/qou/issues/13260">#13260</a>'s <strong>2-channel Type-B Higgs doublet (N_H = 2) + U_q(sl₂) intermediate scale</strong> is matched properly.</td>
-<td align="left"><strong>qou-w5e5:</strong> Formalize exact 2-step rational threshold RG matching (N_H = 2 Type-B Higgs + 2-loop leading log check) and publish the locked τ_n(q₀) <strong>bottle vs. beam</strong> experimental discriminator.</td>
+<td align="left"><strong><a href="../qou-w5e5/">qou-w5e5</a>:</strong> Formalize exact 2-step rational threshold RG matching (N_H = 2 Type-B Higgs + 2-loop leading log check) and publish the locked τ_n(q₀) <strong>bottle vs. beam</strong> experimental discriminator.</td>
 <td align="left">Exact parameter-free sin² θ_W(M_Z) audit (MS-bar &#x26; on-shell); &#x3C; 0.25% across (ℱt, τ_n, |V_ud|, |V_us|).</td>
 </tr>
 <tr>
 <td align="left"><strong>6. Unconditional Discharge of TypeBMuonCountertermClass (m_μ +211 ppb)</strong></td>
 <td align="left">Default m_μ: +211.21 ppb (+9.70σ) vs. <a href="https://github.com/litlfred/qou/issues/13270">#13270</a> conditional Type-B: <strong>−1.025 ppb (−0.047σ, 206× better!)</strong></td>
 <td align="left"><a href="https://github.com/litlfred/qou/issues/13270">#13270</a> proved δk = −(1/3)(1 − q₀^{−2}) cuts m_μ error to −1.025 ppb, but left 1/3 factor gated behind TypeBMuonCountertermClass awaiting the 3-strand baryon junction pole-order-2 derivation (i5p0 / <a href="https://github.com/litlfred/qou/issues/13221">#13221</a>).</td>
-<td align="left"><strong>qou-w5l6:</strong> Prove N_c = 3 color-singlet Levi-anchor equipartition ∑_{c=1}³ δk_c = −tr_{(2,1)}(1 − T₀^{−1}) = −(1 − q₀^{−2}) in Stage-T2 [CommRing R], discharging TypeBMuonCountertermClass unconditionally!</td>
+<td align="left"><strong><a href="../qou-w5l6/">qou-w5l6</a>:</strong> Prove N_c = 3 color-singlet Levi-anchor equipartition ∑_{c=1}³ δk_c = −tr_{(2,1)}(1 − T₀^{−1}) = −(1 − q₀^{−2}) in Stage-T2 [CommRing R], discharging TypeBMuonCountertermClass unconditionally!</td>
 <td align="left">Promotes <strong>−1.025 ppb (−0.047σ)</strong> to the primary [Derived] scored m_μ row!</td>
 </tr>
 <tr>
 <td align="left"><strong>7. Row-2 VSEPR Bent's-Rule 2s–2p Mixing &#x26; BCS Superfluid α-Preformation</strong></td>
 <td align="left">NH₃ +0.21°, H₂O +0.24°, C₂H₄ +0.63° (<a href="https://github.com/litlfred/qou/issues/13279">#13279</a>); actinide T_{1/2}^α scatter 0.125 dex (1.33×, <a href="https://github.com/litlfred/qou/issues/13275">#13275</a>)</td>
 <td align="left">Row-2 (n = 2) lacks an inner p-core, so r_{2p} ≈ r_{2s} drives strong <strong>Coulson–Bent 2s–2p lone-pair rehybridization</strong> omitted by static q³ steric weights; sharp-shell S_α seniority omits <strong>BCS pair smoothing</strong> across actinide subshells.</td>
-<td align="left"><strong>qou-w5c7:</strong> Couple QOU's n = 2 quantum-defect ΔE_{2p-2s}(q₀) into second-order Jahn–Teller/Bent hybridization, and smooth S_α with B★★'s derived Kramers gap δ_pair(A; q₀) via BCS u_j² v_j².</td>
+<td align="left"><strong><a href="../qou-w5c7/">qou-w5c7</a>:</strong> Couple QOU's n = 2 quantum-defect ΔE_{2p-2s}(q₀) into second-order Jahn–Teller/Bent hybridization, and smooth S_α with B★★'s derived Kramers gap δ_pair(A; q₀) via BCS u_j² v_j².</td>
 <td align="left">Row-2 VSEPR angles within <strong>±0.08° (&#x3C; 2σ)</strong>; 24-order-of-magnitude T_{1/2}^α scatter <strong>&#x3C; 0.08 dex (&#x3C; 20%)</strong>.</td>
 </tr>
 </tbody>
@@ -1405,49 +1405,49 @@ Crucially, an adversarial sign audit of Mechanism 1 reveals a major physics sign
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>qou-w5l6</strong> <em>(Wave 5A — Fast High-σ Win, ~35m)</em></td>
+<td align="left"><strong><a href="../qou-w5l6/">qou-w5l6</a></strong> <em>(Wave 5A — Fast High-σ Win, ~35m)</em></td>
 <td align="left"><a href="https://github.com/litlfred/qou/issues/13270">#13270</a> merged</td>
 <td align="left">QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean (color_singlet_equipartition_forces_third_shift)</td>
 <td align="left">computations/standard_model/muon_type_b_discharge_verify.py (assert abs(ppm_err) &#x3C; 0.002)</td>
 <td align="left">Promotes m_μ from +211.21 ppb (+9.70σ) to <strong>−1.025 ppb (−0.047σ) [Derived]</strong>!</td>
 </tr>
 <tr>
-<td align="left"><strong>qou-w5n2</strong> <em>(Wave 5A — Fast Global Table Win, ~40m)</em></td>
-<td align="left"><a href="https://github.com/litlfred/qou/issues/13276">#13276</a> + qou-w4d5 + qou-w4n1 merged</td>
+<td align="left"><strong><a href="../qou-w5n2/">qou-w5n2</a></strong> <em>(Wave 5A — Fast Global Table Win, ~40m)</em></td>
+<td align="left"><a href="https://github.com/litlfred/qou/issues/13276">#13276</a> + <a href="../qou-w4d5/">qou-w4d5</a> + <a href="../qou-w4n1/">qou-w4n1</a> merged</td>
 <td align="left">QOU/Nuclear/SimplicialRegimeBoundary.lean (rect4Row_unique_positive_transition proving A = 16 boundary)</td>
 <td align="left">Splice topological (b₂, JM_[k⁴]) phase selector into mass_table_comprehensive.py (0 magic A cutoffs)</td>
 <td align="left">Cuts A = 2..16 mean error from 11.19% to <strong>&#x3C; 2.0%</strong>; drops global 2,542-nuclide mean by −0.22%.</td>
 </tr>
 <tr>
 <td align="left"><strong>qou-w5n1</strong> <em>(Wave 5A — Heavy-A Slope &#x26; Q_α Win, ~1.0h)</em></td>
-<td align="left"><a href="https://github.com/litlfred/qou/issues/13280">#13280</a> + <a href="https://github.com/litlfred/qou/issues/13281">#13281</a> + qou-w4n1 merged</td>
+<td align="left"><a href="https://github.com/litlfred/qou/issues/13280">#13280</a> + <a href="https://github.com/litlfred/qou/issues/13281">#13281</a> + <a href="../qou-w4n1/">qou-w4n1</a> merged</td>
 <td align="left">QOU/Nuclear/DropletIsobaricAndSlopeLaws.lean (droplet_effective_symmetry_stiffens_with_A, davies_nix_coulomb_preserves_bulk_order_xi)</td>
 <td align="left">computations/nuclear/davies_nix_droplet_qalpha_slope_probe.py (test ⁵⁶Fe, ²⁰⁸Pb, ²³⁸U slope + 1,051 Q_α + 36 mirror pairs)</td>
 <td align="left">Wipes out +50.46 MeV ²³⁸U overbinding; cuts derived Q_α med from 159.4% to <strong>&#x3C; 18%</strong> (|δΔB| &#x3C; 0.8 MeV).</td>
 </tr>
 <tr>
-<td align="left"><strong>qou-w5n3</strong> <em>(Wave 5B — Iron-Peak Tensor, ~50m)</em></td>
-<td align="left">qou-w4d5 + qou-w5n1</td>
+<td align="left"><strong><a href="../qou-w5n3/">qou-w5n3</a></strong> <em>(Wave 5B — Iron-Peak Tensor, ~50m)</em></td>
+<td align="left"><a href="../qou-w4d5/">qou-w4d5</a> + qou-w5n1</td>
 <td align="left">QOU/Nuclear/OtsukaMonopoleTensor.lean (otsukaSpinPol_spin_saturated_zero, otsuka_interaction_vanishes_on_LS_closed_partner)</td>
 <td align="left">computations/nuclear/otsuka_monopole_tensor_pf_probe.py (assert ¹⁶O, ⁴⁰Ca delta == 0, check A = 17..56)</td>
 <td align="left">Cuts A = 17..56 mean error from 3.81% to <strong>&#x3C; 1.8%</strong> and ⁵⁶Fe to <strong>&#x3C; 0.8%</strong>.</td>
 </tr>
 <tr>
-<td align="left"><strong>qou-w5m4</strong> <em>(Wave 5B — Sub-keV Δm_np, ~50m)</em></td>
-<td align="left">qou-w4m3 merged</td>
+<td align="left"><strong><a href="../qou-w5m4/">qou-w5m4</a></strong> <em>(Wave 5B — Sub-keV Δm_np, ~50m)</em></td>
+<td align="left"><a href="../qou-w4m3/">qou-w4m3</a> merged</td>
 <td align="left">QOU/Transcendental/CottinghamInelasticPolarizability.lean</td>
 <td align="left">computations/eightfold_way/cottingham_inelastic_polarizability_probe.py</td>
 <td align="left">Cuts Δm_np from +8.06 keV (+0.62%) to <strong>&#x3C; 2.5 keV (&#x3C; 0.20%)</strong> and Q_{β⁻}(n) to <strong>&#x3C; 0.30%</strong>.</td>
 </tr>
 <tr>
-<td align="left"><strong>qou-w5e5</strong> <em>(Wave 5C — 2-Stage Weinberg RG, ~45m)</em></td>
-<td align="left"><a href="https://github.com/litlfred/qou/issues/13282">#13282</a> + <a href="../qou-w4e2/">qou-w4e2</a> + qou-ac0w merged</td>
+<td align="left"><strong><a href="../qou-w5e5/">qou-w5e5</a></strong> <em>(Wave 5C — 2-Stage Weinberg RG, ~45m)</em></td>
+<td align="left"><a href="https://github.com/litlfred/qou/issues/13282">#13282</a> + <a href="../qou-w4e2/">qou-w4e2</a> + <a href="../qou-ac0w/">qou-ac0w</a> merged</td>
 <td align="left">QOU/StandardModel/TwoStageWeinbergThresholdRG.lean (gqw_two_stage_threshold_identity)</td>
 <td align="left">computations/standard_model/weinberg_two_stage_chiral_threshold_probe.py</td>
 <td align="left">Resolves minimal-SM desert offset via QOU's derived N_H = 2 / bar-chiral threshold M_R(q₀).</td>
 </tr>
 <tr>
-<td align="left"><strong>qou-w5c7</strong> <em>(Wave 5C — Row-2 Bent's Rule &#x26; BCS S_α, ~50m)</em></td>
+<td align="left"><strong><a href="../qou-w5c7/">qou-w5c7</a></strong> <em>(Wave 5C — Row-2 Bent's Rule &#x26; BCS S_α, ~50m)</em></td>
 <td align="left"><a href="https://github.com/litlfred/qou/issues/13275">#13275</a> + <a href="https://github.com/litlfred/qou/issues/13279">#13279</a> + qou-w5n1</td>
 <td align="left">QOU/Chemistry/CoulsonBentRow2Hybridization.lean</td>
 <td align="left">computations/chemistry/row2_coulson_bent_probe.py + computations/nuclear/bcs_alpha_preformation_probe.py</td>
@@ -1464,18 +1464,18 @@ Crucially, an adversarial sign audit of Mechanism 1 reveals a major physics sign
 <li>P. Danielewicz, <em>Surface symmetry energy</em>, <em>Nucl. Phys. A</em> <strong>727</strong> (2003), 233–268 (arXiv:nucl-th/0301050).</li>
 </ul>
 </li>
-<li><strong>Otsuka Monopole Tensor Shell Evolution (qou-w5n3):</strong>
+<li><strong>Otsuka Monopole Tensor Shell Evolution (<a href="../qou-w5n3/">qou-w5n3</a>):</strong>
 <ul>
 <li>T. Otsuka, T. Suzuki, R. Fujimoto, H. Grawe &#x26; Y. Akaishi, <em>Evolution of nuclear shells due to the tensor force</em>, <em>Phys. Rev. Lett.</em> <strong>95</strong> (2005), 232502 (arXiv:nucl-th/0504066).</li>
 </ul>
 </li>
-<li><strong>Inelastic Cottingham Polarizability Subtraction (qou-w5m4):</strong>
+<li><strong>Inelastic Cottingham Polarizability Subtraction (<a href="../qou-w5m4/">qou-w5m4</a>):</strong>
 <ul>
 <li>A. Walker-Loud, C. E. Carlson &#x26; G. A. Miller, <em>Phys. Rev. Lett.</em> <strong>108</strong> (2012), 232301 (arXiv:1203.0254).</li>
 <li>J. Gasser, M. Hoferichter &#x26; A. Rusetsky, <em>Cottingham formula and nucleon polarizabilities</em>, <em>Eur. Phys. J. C</em> <strong>80</strong> (2020), 353 (arXiv:2003.13612).</li>
 </ul>
 </li>
-<li><strong>Row-2 Lack of 1p Core &#x26; Coulson–Bent Hybridization (qou-w5c7):</strong>
+<li><strong>Row-2 Lack of 1p Core &#x26; Coulson–Bent Hybridization (<a href="../qou-w5c7/">qou-w5c7</a>):</strong>
 <ul>
 <li>H. A. Bent, <em>An appraisal of valence-bond structures and hybridization in compounds of the first-row elements</em>, <em>Chem. Rev.</em> <strong>61</strong> (1961), 275–311.</li>
 <li>W. Kutzelnigg, <em>Chemical bonding in higher main group elements</em>, <em>Angew. Chem. Int. Ed.</em> <strong>23</strong> (1984), 272–295.</li>

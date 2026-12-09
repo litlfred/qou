@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:type-b-muon-equipartition-discharge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-type-b-muon-equipartition-discharge",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:type-b-muon-equipartition-discharge",
+  "kind": "theorem",
+  "title": "Two-dimensional $(2,1)$ Type-B reflection defect trace, pure-$(2,1)$ $H_3(R,q)$ Borromean Markov factorization, $\\mathbb{Z}/3\\mathbb{Z}$ color-singlet valence equipartition, and first-order jet pole-order-two and Koide propagation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-muon-n5-connector-and-frechet",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-type-b-muon-equipartition-discharge"
+  ],
+  "cites": [
+    "references/martin-saleur1994",
+    "references/ariki1996",
+    "references/hoefsmit1974",
+    "references/wenzl1988",
+    "references/koide1983prd"
+  ],
+  "tags": [
+    "type-b-hecke",
+    "blob-algebra",
+    "borromean",
+    "muon-mass",
+    "color-singlet",
+    "koide-relation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package",
+  "text": "type-b-muon-equipartition-discharge.md",
+  "leanSource": "type-b-muon-equipartition-discharge.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-type-b-muon-equipartition-discharge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:type-b-muon-equipartition-discharge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-type-b-muon-equipartition-discharge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:type-b-muon-equipartition-discharge">en/quantum-observable-universe/#thm:type-b-muon-equipartition-discharge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Two-dimensional <code class="language-math math-inline">(2,1)</code> Type-B reflection defect trace, pure-<code class="language-math math-inline">(2,1)</code> <code class="language-math math-inline">H_3(R,q)</code> Borromean Markov factorization, <code class="language-math math-inline">\mathbb{Z}/3\mathbb{Z}</code> color-singlet valence equipartition, and first-order jet pole-order-two and Koide propagation.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with first-order jet ring <code class="language-math math-inline">R[\varepsilon]/(\varepsilon^2) = \{(x, dx) \mid x, dx \in R\}</code>, let <code class="language-math math-inline">q \in R^\times</code> be an invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">Aether Parameter</a>) in a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>), write <code class="language-math math-inline">h := q - q^{-1} \in R</code>, and let <code class="language-math math-inline">z \in R</code> satisfy the canonical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a> (<a href="../../../../../en/quantum-observable-universe/#def:hecke-normal-form">Hecke normal form in <code class="language-math math-inline">H_n(q)</code></a>) Ocneanu--Markov weight equation <code class="language-math math-inline">z(q^2 + 1) = q^3</code> <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>. Let <code class="language-math math-inline">\mathrm{Mat}_2(R)</code> denote the associative <code class="language-math math-inline">2 \times 2</code> ring over <code class="language-math math-inline">R</code> with trace <code class="language-math math-inline">\mathrm{tr}\bigl(\begin{smallmatrix}a_{11} &#x26; a_{12} \\ a_{21} &#x26; a_{22}\end{smallmatrix}\bigr) := a_{11} + a_{22}</code> and determinant <code class="language-math math-inline">\det\bigl(\begin{smallmatrix}a_{11} &#x26; a_{12} \\ a_{21} &#x26; a_{22}\end{smallmatrix}\bigr) := a_{11}a_{22} - a_{12}a_{21}</code>, and let <code class="language-math math-inline">H_3(R, h)</code> denote the six-basis three-strand Iwahori--Hecke algebra on <code class="language-math math-inline">\{1, \sigma_1, \sigma_2, T_{s_1 s_2}, T_{s_2 s_1}, T_{s_1 s_2 s_1}\}</code> (<code class="language-math math-inline">\sigma_i^2 = 1 + h\sigma_i</code>, <code class="language-math math-inline">\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2</code>, <code class="language-math math-inline">\sigma_2^{-1} = \sigma_2 - h\cdot 1</code>) equipped with one-dimensional characters <code class="language-math math-inline">\chi_{(3)}</code> (<code class="language-math math-inline">\sigma_i \mapsto q</code>) and <code class="language-math math-inline">\chi_{(1,1,1)}</code> (<code class="language-math math-inline">\sigma_i \mapsto -q^{-1}</code>), two-dimensional representation <code class="language-math math-inline">\rho_{(2,1)} : H_3(R, h) \to \mathrm{Mat}_2(R)</code> given by <code class="language-math math-inline">\sigma_1 \mapsto \bigl(\begin{smallmatrix}-q^{-1} &#x26; 1 \\ 0 &#x26; q\end{smallmatrix}\bigr)</code> and <code class="language-math math-inline">\sigma_2 \mapsto \bigl(\begin{smallmatrix}q &#x26; 0 \\ 1 &#x26; -q^{-1}\end{smallmatrix}\bigr)</code> with character <code class="language-math math-inline">\chi_{(2,1)}(x) := \mathrm{tr}\bigl(\rho_{(2,1)}(x)\bigr)</code> <span class="cite" data-keys="hoefsmit1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>]</span>, three-strand Markov functional <code class="language-math math-inline">\mathrm{tr}_{M,3}(z, h; x) := c_1 + z(c_{s_1} + c_{s_2}) + z^2(c_{s_1 s_2} + c_{s_2 s_1}) + z(1 + h z)c_{s_1 s_2 s_1}</code>, and Borromean core word <code class="language-math math-inline">V^3 := (\sigma_1\sigma_2^{-1})^3</code>:</p>
+<ol>
+<li><em>Two-dimensional <code class="language-math math-inline">(2,1)</code> Type-B reflection defect trace, annular blob spectral gap, and unit <code class="language-math math-inline">\mathbb{Z}/3\mathbb{Z}</code> equipartition.</em> Define the <code class="language-math math-inline">(2,1)</code> Type-B boundary reflection operator <code class="language-math math-inline">T_0 := \mathrm{diag}(q^2, 1) \in \mathrm{Mat}_2(R)</code> with inverse <code class="language-math math-inline">T_0^{-1} := \mathrm{diag}(q^{-2}, 1)</code> and reflection defect trace <code class="language-math math-inline">\Delta_B(q^{-1}) := (1 - q^{-2}) + (1 - 1) \in R</code> <span class="cite" data-keys="martin-saleur1994 ariki1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/martin-saleur1994/">Martin and Saleur 1994</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ariki1996/">Ariki 1996</a>]</span>. Then <code class="language-math math-inline">(T_0 - q^2 I_2)(T_0 - I_2) = 0</code>, <code class="language-math math-inline">\det T_0 = q^2</code>, <code class="language-math math-inline">\mathrm{tr}(I_2 - T_0^{-1}) = 1 - q^{-2}</code>, <code class="language-math math-inline">\Delta_B(q^{-1}) = q^{-1} h</code>, and <code class="language-math math-inline">(q^2 + 1)\,\mathrm{tr}(I_2 - T_0^{-1}) = q^2 - q^{-2}</code>; moreover, for any <code class="language-math math-inline">\delta k_R^{(0)}, \delta k_G^{(0)}, \delta k_B^{(0)} \in R</code> satisfying <code class="language-math math-inline">\delta k_G^{(0)} = \delta k_R^{(0)}</code>, <code class="language-math math-inline">\delta k_B^{(0)} = \delta k_R^{(0)}</code>, and <code class="language-math math-inline">\delta k_R^{(0)} + \delta k_G^{(0)} + \delta k_B^{(0)} + \Delta_B(q^{-1}) = 0</code>, one has <code class="language-math math-inline">3\,\delta k_R^{(0)} = -(1 - q^{-2})</code>.</li>
+<li><em>Pure-<code class="language-math math-inline">(2,1)</code> Borromean core localization and canonical <code class="language-math math-inline">\mathrm{SL}_2</code> Wedderburn projection in <code class="language-math math-inline">H_3(R, h)</code>.</em> Both one-dimensional characters annihilate <code class="language-math math-inline">V^3 - 1</code>, the two-dimensional <code class="language-math math-inline">(2,1)</code> character evaluates to <code class="language-math math-inline">-h^4(h^2 + 3)</code>, and at <code class="language-math math-inline">z(q^2 + 1) = q^3</code> the antisymmetric <code class="language-math math-inline">(1,1,1)</code> Wedderburn weight vanishes across every <code class="language-math math-inline">x \in H_3(R, h)</code>, isolating <code class="language-math math-inline">\mathrm{tr}_{M,3}(z, h; V^3 - 1)</code> strictly on the <code class="language-math math-inline">(2,1)</code> sector:</li>
+</ol>
+<pre><code class="language-math math-display">\begin{aligned}
+\chi_{(3)}(V^3 - 1) &#x26;= 0, \qquad \chi_{(1,1,1)}(V^3 - 1) = 0, \qquad \chi_{(2,1)}(V^3 - 1) = -h^4(h^2 + 3), \\
+(q^2 + 1)^2\,\mathrm{tr}_{M,3}(z, h; x) &#x26;= (q^4 + 1)\,\chi_{(3)}(x) + q^2\,\chi_{(2,1)}(x) \quad (\forall\,x \in H_3(R, h)), \\
+(q^2 + 1)^2\,\mathrm{tr}_{M,3}(z, h; V^3 - 1) &#x26;= q^2\,\chi_{(2,1)}(V^3 - 1).
+\end{aligned}</code></pre>
+<ol start="3">
+<li><em>Four-strand Type-B Markov factorization and <code class="language-math math-inline">\mathbb{Z}/3\mathbb{Z}</code> color-singlet Borromean equipartition.</em> The boundary Markov factor <code class="language-math math-inline">h z = \mathrm{tr}_M(D_1 - 1)</code> satisfies <code class="language-math math-inline">(q^2 + 1)(h z) = q^4\,\mathrm{tr}(I_2 - T_0^{-1})</code>, and for any <code class="language-math math-inline">\Lambda_{\mathrm{Bor}}, \delta k_R, \delta k_G, \delta k_B \in R</code> satisfying <code class="language-math math-inline">\delta k_G = \delta k_R</code>, <code class="language-math math-inline">\delta k_B = \delta k_R</code>, and <code class="language-math math-inline">\delta k_R + \delta k_G + \delta k_B + (h z)\,\mathrm{tr}_{M,3}(z, h; V^3 - 1)\,\Lambda_{\mathrm{Bor}} = 0</code>, one has</li>
+</ol>
+<pre><code class="language-math math-display">\begin{aligned}
+q^2(q^2 + 1)^3\bigl((h z)\,\mathrm{tr}_{M,3}(z, h; V^3 - 1)\bigr) &#x26;= \bigl(q^2\,\mathrm{tr}(I_2 - T_0^{-1})\bigr)\bigl(q^6\,\chi_{(2,1)}(V^3 - 1)\bigr), \\
+3\,\delta k_R &#x26;= -\bigl(h^5 z(z^2 - h z - 1)\bigr)\Lambda_{\mathrm{Bor}}, \\
+q^2(q^2 + 1)^3(3\,\delta k_R) &#x26;= (q^2 - 1)^5(q^4 + q^2 + 1)\,\Lambda_{\mathrm{Bor}}.
+\end{aligned}</code></pre>
+<ol start="4">
+<li><em>Homogeneous pole-order-one cancellation, first-order jet Euler pole-order-two promotion, and cleared Koide tangent propagation.</em> For any <code class="language-math math-inline">a, b, \xi, d\xi, s_e, s_\mu, ds_\mu, s_\tau, ds_\tau \in R</code> satisfying <code class="language-math math-inline">\bigl((q, 1) - 1\bigr)(\xi, d\xi) = (q, 1)</code> in <code class="language-math math-inline">R[\varepsilon]/(\varepsilon^2)</code> and <code class="language-math math-inline">P_{\mathrm{Koide}}\bigl((s_e, 0), (s_\mu, ds_\mu), (s_\tau, ds_\tau)\bigr) = 0</code> where <code class="language-math math-inline">P_{\mathrm{Koide}}(s_e, s_\mu, s_\tau) := s_\tau^2 - 4(s_e + s_\mu)s_\tau + (s_e^2 - 4 s_e s_\mu + s_\mu^2)</code> <span class="cite" data-keys="koide1983prd">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/koide1983prd/">Koide 1983</a>]</span>, one has</li>
+</ol>
+<pre><code class="language-math math-display">\begin{aligned}
+(a\,\xi)\,b &#x26;= (b\,\xi)\,a, \qquad (q - 1)^2(\xi - q\,d\xi) = q^2, \\
+3(s_e^2 + s_\mu^2 + s_\tau^2) - 2(s_e + s_\mu + s_\tau)^2 &#x26;= P_{\mathrm{Koide}}(s_e, s_\mu, s_\tau), \\
+\bigl(2 s_\tau - 4(s_e + s_\mu)\bigr)\,ds_\tau &#x26;= \bigl(4(s_e + s_\tau) - 2 s_\mu\bigr)\,ds_\mu.
+\end{aligned}</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:type-b-muon-equipartition-discharge</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Two-dimensional $(2,1)$ Type-B reflection defect trace, pure-$(2,1)$ $H_3(R,q)$ Borromean Markov factorization, $\mathbb{Z}/3\mathbb{Z}$ color-singlet valence equipartition, and first-order jet pole-order-two and Koide propagation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-muon-n5-connector-and-frechet</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-type-b-muon-equipartition-discharge</dd>
+<dt>cites</dt><dd><ul><li>references/martin-saleur1994</li><li>references/ariki1996</li><li>references/hoefsmit1974</li><li>references/wenzl1988</li><li>references/koide1983prd</li></ul></dd>
+<dt>tags</dt><dd><ul><li>type-b-hecke</li><li>blob-algebra</li><li>borromean</li><li>muon-mass</li><li>color-singlet</li><li>koide-relation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.TypeBMuonEquipartitionDischarge.type_b_muon_equipartition_discharge_package</dd>
+<dt>text</dt><dd>type-b-muon-equipartition-discharge.md</dd>
+<dt>leanSource</dt><dd>type-b-muon-equipartition-discharge.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

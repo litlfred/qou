@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:complex-skew-cayley-full-ckm-jarlskog",
+  "kind": "theorem",
+  "title": "Two-sector nearest-neighbor complex skew-Cayley $\\mathrm{SU}(3)$ CKM product, $|V_{ub}|$ phase interference, and strict maximization of Jarlskog CP violation at $\\varphi_1 = \\pi / 2$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-strand-slot-separates-gen1",
+    "papers/quantum-observable-universe/blocks/prose-sm-params-ckm"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-complex-skew-cayley-full-ckm-jarlskog"
+  ],
+  "cites": [
+    "references/cabibbo1963",
+    "references/kobayashi-maskawa1973",
+    "references/wolfenstein1983",
+    "references/fritzsch-xing1995",
+    "references/fritzsch-xing2000"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "ckm",
+    "cp-violation",
+    "jarlskog-invariant",
+    "su3",
+    "cayley-transform"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.complex_skew_cayley_jarlskog_package",
+  "text": "complex-skew-cayley-full-ckm-jarlskog.md",
+  "leanSource": "complex-skew-cayley-full-ckm-jarlskog.lean",
+  "provenance": "authored"
+}

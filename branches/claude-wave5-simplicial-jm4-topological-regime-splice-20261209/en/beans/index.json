@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2252,
+      "count": 2238,
       "unit": "open beans"
     }
   },
@@ -10868,7 +10868,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:54Z",
-      "updatedAt": "2026-12-09T08:06:35Z",
+      "updatedAt": "2026-12-09T11:43:23Z",
       "preview": "Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.\n\n- L1 (compute precision, cross-method agreement <= 1 ppQ) is met.\n- L2 (per-observable accuracy sigma_th <= sigma_exp/100) is 1 of 6 scoreable, 0 of 6 unconditional (2026-09-07 dashboard).\n- Four un-derived objects: the Q_beta functional under convention D, the extensive binding t",
       "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
       "page": "qou-10v9/"
@@ -22483,7 +22483,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T15:09:56Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T11:43:23Z",
       "preview": "qou-side platform work, witness integrity, bean hygiene, and the migration onto current folio-assistant.\n\n\n\n## 2026-11-29T10:05Z — takeover (cloud session, thread \"Drain the stability epic\")\nThe qou-s028 relay manager stalled (last snapshot 02:26Z). This session picks up the Stability milestone: triage of the 240 open non-epic beans (close those whose work landed on main, with evidence; fix mechan",
       "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
       "page": "qou-5vkl/"
@@ -33612,19 +33612,19 @@
       "page": "qou-abzr/"
     },
     {
-      "id": "qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit",
-      "title": "Wave-3 Accuracy 6 \\u2014 De-select scan-chosen kaon-to-pion ratio m_{K\\u00b1}/m_{\\u03c0\\u00b1} ([Selected] -> [Conditional]/[Derived]) & zero-fit 1-loop electroweak RG running sin^2 \\u03b8_W(0) = 3/8 -> sin^2 \\u03b8_W(M_Z) = 0.23122 with M_W, M_Z predictions",
-      "status": "todo",
+      "id": "qou-ac0w",
+      "title": "Wave-3 Accuracy 6 — De-select scan-chosen kaon-to-pion ratio m_{K±}/m_{π±} ([Selected] -> [Conditional]/[Derived]) & zero-fit 1-loop electroweak RG running sin^2 θ_W(0) = 3/8 -> sin^2 θ_W(M_Z) = 0.23122 with M_W, M_Z predictions",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T00:40:04Z",
-      "updatedAt": "2026-12-09T00:40:04Z",
-      "preview": "Owner-approved Wave-3 Accuracy 6 under `qou-10v9`: de-select the scan-chosen kaon-to-pion ratio $m_{K^\\pm}/m_{\\pi^\\pm}$ (`[Selected] -> [Conditional]/[Derived]`) and derive zero-fit 1-loop electroweak RG running $\\sin^2\\theta_W(0) = 3/8 \\to \\sin^2\\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c), strictly zero-fit.",
+      "updatedAt": "2026-12-09T08:31:00Z",
+      "preview": "Owner-approved Wave-3 Accuracy 6 under `qou-10v9`: de-select the scan-chosen kaon-to-pion ratio $m_{K^\\pm}/m_{\\pi^\\pm}$ (`[Selected] -> [Conditional]/[Derived]`) and derive zero-fit 1-loop electroweak RG running $\\sin^2\\theta_W(0) = 3/8 \\to \\sin^2\\theta_W(M_Z) = 0.23122$ with $M_W, M_Z$ predictions (`ACCURACY.md` Table 3.1a & Table 3.7c), strictly zero-fit.\n\n- 2026-12-09T08:31Z (merge-steward): Co",
       "file": "beans/defs/qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit.md",
-      "page": "qou-ac0w--wave-3-accuracy-6-deselect-kaon-to-pion-ratio-and-zero-fit/"
+      "page": "qou-ac0w/"
     },
     {
       "id": "qou-ac1r",
@@ -84665,7 +84665,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-08T19:02:38Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T11:43:23Z",
       "preview": "Parent milestone tracking the eight owner-approved work packages (2026-12-08):\n1. `qou-hs4q`: Hardouin-Singer (2008) & Hendriks-Singer (1999) algebraic q-difference rational/coboundary hypertranscendence & `qou-tnz0` strangulation;\n2. `qou-fr1t`: Finite-ring `R` `[CommRing R] [Fintype R]` `GL_d(R)` permutation cellular-automaton specialization & `q=1` 't Hooft collapse;\n3. `qou-sz2a`: Explicit `Sp",
       "file": "beans/defs/qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula.md",
       "page": "qou-spz0--spec-z--adelic-sewing--q-difference-galois-strangula/"
@@ -94256,19 +94256,19 @@
       "page": "qou-w49j/"
     },
     {
-      "id": "qou-w4d5--wave-4-phase-2b-unsaturated-pre-alpha-a2-3-dipole-regulari",
-      "title": "Wave-4 Phase 2B \\u2014 Unsaturated Pre-\\u03b1 (A = 2, 3) Dipole-Regularized Coupled \\u00b3S\\u2081\\u2013\\u00b3D\\u2081 Deuteron System (G = diag(8,1) Self-Adjoint) & Hall\\u2013Post K_3 Triton Identity (RT-08, RT-09, RT-10)",
-      "status": "todo",
+      "id": "qou-w4d5",
+      "title": "Wave-4 Phase 2B — Unsaturated Pre-α (A = 2, 3) Dipole-Regularized Coupled ³S₁–³D₁ Deuteron System (G = diag(8,1) Self-Adjoint) & Hall–Post K_3 Triton Identity (RT-08, RT-09, RT-10)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T04:57:20Z",
-      "updatedAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T10:13:55Z",
       "preview": "Owner-approved Wave-4 Phase 2B specification (v2.0 Post-Red-Team Scrub; enforces `RT-08`, `RT-09`, `RT-10`, and `REQ-GLOBAL-01..06`).\n\n# **6\\. Strategy 5 (qou-w4d5): Unsaturated Pre-α (A \\= 2, 3\\) Coupled ³S\\_1–³D\\_1 System & Hall–Post K\\_3 Identity**\n\n## **6.1 Resolving the Short-Range Core Trap (RT-08), Self-Adjoint Grid (RT-09), and A \\= 3 Hall–Post Law (RT-10)**\n\n1. **Zero-Fit Dipole-Regulariz",
       "file": "beans/defs/qou-w4d5--wave-4-phase-2b-unsaturated-pre-alpha-a2-3-dipole-regulari.md",
-      "page": "qou-w4d5--wave-4-phase-2b-unsaturated-pre-alpha-a2-3-dipole-regulari/"
+      "page": "qou-w4d5/"
     },
     {
       "id": "qou-w4e2",
@@ -94331,34 +94331,34 @@
       "page": "qou-w4la/"
     },
     {
-      "id": "qou-w4m3--wave-4-phase-2a-first-principles-delta-m-np-closure-correc",
-      "title": "Wave-4 Phase 2A \\u2014 First-Principles \\u0394m_np Closure: Corrected Relativistic Elastic Born Cottingham (I_0, I_2) + SU(6) Diquark Q_iso + #13260 Type-B Strong Split (RT-04, RT-05)",
-      "status": "todo",
+      "id": "qou-w4m3",
+      "title": "Wave-4 Phase 2A — First-Principles Δm_np Closure: Corrected Relativistic Elastic Born Cottingham (I_0, I_2) + SU(6) Diquark Q_iso + #13260 Type-B Strong Split (RT-04, RT-05)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T04:57:20Z",
-      "updatedAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T09:51:12Z",
       "preview": "Owner-approved Wave-4 Phase 2A specification (v2.0 Post-Red-Team Scrub; enforces `RT-04`, `RT-05`, and `REQ-GLOBAL-01..06`).\n\n# **4\\. Strategy 3 (qou-w4m3): First-Principles Δm\\_np Closure (Corrected Cottingham \\+ Type-B Strong Split)**\n\n## **4.1 Exact Corrected Relativistic Elastic Born Cottingham Integral (RT-05 Fix)**\n\nTo combine `#13260`'s Stage-T2 H\\_4(q\\_0) Type-B strong split (Δm\\_np^strong",
       "file": "beans/defs/qou-w4m3--wave-4-phase-2a-first-principles-delta-m-np-closure-correc.md",
-      "page": "qou-w4m3--wave-4-phase-2a-first-principles-delta-m-np-closure-correc/"
+      "page": "qou-w4m3/"
     },
     {
-      "id": "qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star",
-      "title": "Wave-4 Phase 1B \\u2014 Unified Zero-Fit Nuclear Functional B\\u2605\\u2605(Z, N) & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (RT-01, 0 Bulk Double-Count)",
-      "status": "todo",
+      "id": "qou-w4n1",
+      "title": "Wave-4 Phase 1B — Unified Zero-Fit Nuclear Functional B★★(Z, N) & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (RT-01, 0 Bulk Double-Count)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T04:57:20Z",
-      "updatedAt": "2026-12-09T04:57:20Z",
+      "updatedAt": "2026-12-09T08:40:49Z",
       "preview": "Owner-approved Wave-4 Phase 1B specification (v2.0 Post-Red-Team Scrub; enforces `RT-01`, 0 bulk double-count, and `REQ-GLOBAL-01..06`).\n\n# **2\\. Strategy 1 (qou-w4n1): Unified Zero-Fit Nuclear Functional B★★(Z, N)**\n\n## **2.1 Functional Specification & Anti-Double-Counting Architecture**\n\n### **Requirement REQ-S1-01 (Single Canonical Bulk Base & Five Orthogonal Terms)**\n\nDefine the unified zero-f",
       "file": "beans/defs/qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star.md",
-      "page": "qou-w4n1--wave-4-phase-1b-unified-zero-fit-nuclear-functional-b-star/"
+      "page": "qou-w4n1/"
     },
     {
       "id": "qou-w4s4",
@@ -94391,34 +94391,34 @@
       "page": "qou-w5av/"
     },
     {
-      "id": "qou-w5c7--wave-5c-row2-coulson-bent-vsepr-and-bcs-alpha-preformation",
-      "title": "Wave-5C Gap-Closure 7 \\u2014 Row-2 Lack-of-1p-Core Coulson\\u2013Bent 2s\\u20132p VSEPR Rehybridization (NH\\u2083, H\\u2082O \\u00b10.05\\u00b0 in 1 : 4/3 Ratio) & BCS Kramers u_m\\u00b2 v_m\\u00b2 \\u03b1-Preformation (0.125 -> < 0.08 dex, CoulsonBentRow2Hybridization.lean)",
-      "status": "todo",
+      "id": "qou-w5c7",
+      "title": "Wave-5C Gap-Closure 7 — Row-2 Lack-of-1p-Core Coulson–Bent 2s–2p VSEPR Rehybridization (NH₃, H₂O ±0.05° in 1 : 4/3 Ratio) & BCS Kramers u_m² v_m² α-Preformation (0.125 -> < 0.08 dex, CoulsonBentRow2Hybridization.lean)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T10:22:17Z",
       "preview": "Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **8\\. Deep Analysis & Closure of Mechanism 7 (qou-w5c7): Row-2 Coulson–Bent 2s–2p VSEPR Rehybridization & BCS α-Preformation**\n\n# **8.1 Why Row-2 Hydrides (NH₃ \\+0.21°, H₂O \\+0.24°, C₂H₄ \\+0.63°) Overpredict Slightly While Row 3–5 Are Exact**\n\nIn \\#13279 (qou-ac4d),",
       "file": "beans/defs/qou-w5c7--wave-5c-row2-coulson-bent-vsepr-and-bcs-alpha-preformation.md",
-      "page": "qou-w5c7--wave-5c-row2-coulson-bent-vsepr-and-bcs-alpha-preformation/"
+      "page": "qou-w5c7/"
     },
     {
-      "id": "qou-w5e5--wave-5c-two-stage-projective-gqw-electroweak-threshold-rg",
-      "title": "Wave-5C Gap-Closure 5 \\u2014 Two-Stage Projective GQW Electroweak Threshold RG (N_H = 2 Type-B Higgs & Bar-Chiral M_R(q\\u2080)) + Bottle-vs-Beam \\u03c4_n(q\\u2080) Discriminator (TwoStageWeinbergThresholdRG.lean)",
-      "status": "todo",
+      "id": "qou-w5e5",
+      "title": "Wave-5C Gap-Closure 5 — Two-Stage Projective GQW Electroweak Threshold RG (N_H = 2 Type-B Higgs & Bar-Chiral M_R(q₀)) + Bottle-vs-Beam τ_n(q₀) Discriminator (TwoStageWeinbergThresholdRG.lean)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T08:51:21Z",
       "preview": "Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# 6. Deep Analysis & Closure of Mechanism 5 (qou-w5e5): Two-Threshold Electroweak RG & Neutron-Lifetime Discriminator\n\n## 6.1 Exact Two-Threshold Rational RG Matching for sin² θ_W(M_Z)\n\nWhen Slot 14 (qou-ac0w) runs minimal N_H = 1 Standard Model 1-loop RG down from si",
       "file": "beans/defs/qou-w5e5--wave-5c-two-stage-projective-gqw-electroweak-threshold-rg.md",
-      "page": "qou-w5e5--wave-5c-two-stage-projective-gqw-electroweak-threshold-rg/"
+      "page": "qou-w5e5/"
     },
     {
       "id": "qou-w5fw",
@@ -94451,34 +94451,34 @@
       "page": "qou-w5go/"
     },
     {
-      "id": "qou-w5l6--wave-5a-unconditional-stage-t2-color-singlet-muon-discharge",
-      "title": "Wave-5A Gap-Closure 6 \\u2014 Unconditional Stage-T2 [CommRing R] N_c = 3 Z/3Z Color-Singlet Equipartition Discharge of TypeBMuonCountertermClass (+211.21 ppb -> -1.025 ppb [Derived], TypeBMuonEquipartitionDischarge.lean)",
-      "status": "in-progress",
+      "id": "qou-w5l6",
+      "title": "Wave-5A Gap-Closure 6 — Unconditional Stage-T2 [CommRing R] N_c = 3 Z/3Z Color-Singlet Equipartition Discharge of TypeBMuonCountertermClass (+211.21 ppb -> -1.025 ppb [Derived], TypeBMuonEquipartitionDischarge.lean)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T10:43:35Z",
       "preview": "Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **7\\. Deep Analysis & Closure of Mechanism 6 (qou-w5l6): Unconditional Discharge of TypeBMuonCountertermClass (+211 ppb → −1.025 ppb)**\n\n# **7.1 Algebraic Mechanism of the 1/3 Valence-Equipartition Shift δk \\= −(1/3)(1 − q₀^{−2})**\n\nIn Table 3.1a, the bare lepton ex",
       "file": "beans/defs/qou-w5l6--wave-5a-unconditional-stage-t2-color-singlet-muon-discharge.md",
-      "page": "qou-w5l6--wave-5a-unconditional-stage-t2-color-singlet-muon-discharge/"
+      "page": "qou-w5l6/"
     },
     {
-      "id": "qou-w5m4--wave-5b-dispersive-inelastic-t1-polarizability-and-recoil",
-      "title": "Wave-5B Gap-Closure 4 \\u2014 Dispersive Inelastic T\\u2081(0, Q\\u00b2) Magnetic-Polarizability Subtraction & Breit\\u2013Darwin Recoil Closing \\u0394m_np < 2.5 keV (< 0.20%) and Q_{\\u03b2\\u207b}(n) < 0.30% (CottinghamInelasticPolarizability.lean)",
-      "status": "todo",
+      "id": "qou-w5m4",
+      "title": "Wave-5B Gap-Closure 4 — Dispersive Inelastic T₁(0, Q²) Magnetic-Polarizability Subtraction & Breit–Darwin Recoil Closing Δm_np < 2.5 keV (< 0.20%) and Q_{β⁻}(n) < 0.30% (CottinghamInelasticPolarizability.lean)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T11:22:41Z",
       "preview": "Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# 5. Deep Analysis & Closure of Mechanism 4 (qou-w5m4): Sub-keV Dispersive T₁(0, Q²) Closure of Δm_np & Q_{β⁻}(n)\n\n## 5.1 Two Convergent Zero-Fit Closures of `Δm_np` (`+1.29333205 MeV`) and `Q_{β⁻}(n)` (`0.78233 MeV`)\n\nTwo distinct Wave-1..4 pathways now bracket `Δm_n",
       "file": "beans/defs/qou-w5m4--wave-5b-dispersive-inelastic-t1-polarizability-and-recoil.md",
-      "page": "qou-w5m4--wave-5b-dispersive-inelastic-t1-polarizability-and-recoil/"
+      "page": "qou-w5m4/"
     },
     {
       "id": "qou-w5n1--wave-5a-davies-nix-yukawa-folded-maxwell-coulomb-and-droplet",
@@ -94496,34 +94496,34 @@
       "page": "qou-w5n1--wave-5a-davies-nix-yukawa-folded-maxwell-coulomb-and-droplet/"
     },
     {
-      "id": "qou-w5n2--wave-5a-topological-simplicial-and-jm-k4-a16-regime-splice",
-      "title": "Wave-5A Gap-Closure 2 \\u2014 Proved Topological Simplicial + 4-Row Jucys\\u2013Murphy [k\\u2074] 2k(k-4) Zero-Crossing (A = 16) Regime Splice for A = 2..16 (SimplicialRegimeBoundary.lean, 11.19% -> < 2.0%)",
-      "status": "todo",
+      "id": "qou-w5n2",
+      "title": "Wave-5A Gap-Closure 2 — Proved Topological Simplicial + 4-Row Jucys–Murphy [k⁴] 2k(k-4) Zero-Crossing (A = 16) Regime Splice for A = 2..16 (SimplicialRegimeBoundary.lean, 11.19% -> < 2.0%)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T11:43:23Z",
       "preview": "Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **3\\. Deep Analysis & Closure of Mechanism 2 (qou-w5n2): Topological Simplicial Regime Splice for A \\= 2..16**\n\n# **3.1 Eliminating Arbitrary A-Cutoffs via Proved Simplicial & Jucys–Murphy Invariants**\n\nIn \\#13281, running the bulk homogenized spherical-FCC function",
       "file": "beans/defs/qou-w5n2--wave-5a-topological-simplicial-and-jm-k4-a16-regime-splice.md",
-      "page": "qou-w5n2--wave-5a-topological-simplicial-and-jm-k4-a16-regime-splice/"
+      "page": "qou-w5n2/"
     },
     {
-      "id": "qou-w5n3--wave-5b-zero-fit-otsuka-monopole-tensor-and-t0-condensate",
-      "title": "Wave-5B Gap-Closure 3 \\u2014 Zero-Fit Otsuka Monopole Tensor (1f_{7/2} Iron-Peak) Spin-Saturation Law & T = 0 N \\u2248 Z Deuteron Condensate (OtsukaMonopoleTensor.lean, A = 17..56 3.81% -> < 1.8%, 56Fe < 0.8%)",
-      "status": "todo",
+      "id": "qou-w5n3",
+      "title": "Wave-5B Gap-Closure 3 — Zero-Fit Otsuka Monopole Tensor (1f_{7/2} Iron-Peak) Spin-Saturation Law & T = 0 N ≈ Z Deuteron Condensate (OtsukaMonopoleTensor.lean, A = 17..56 3.81% -> < 1.8%, 56Fe < 0.8%)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T10:51:43Z",
       "preview": "Owner-approved Wave-5 Gap-Closure Engineering Specification (`/tmp/qou6.md`; linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **4\\. Deep Analysis & Closure of Mechanism 3 (qou-w5n3): Iron-Peak (A \\= 17..56) Otsuka Monopole Tensor & T \\= 0 Pairing**\n\n# **4.1 Why ⁵⁶Fe (Z \\= 26, N \\= 30\\) Still Underbinds by \\~9–11 MeV After Spin–Orbit**\n\nAfter \\#13280's one-body framing Thomas–Dirac spin–orb",
       "file": "beans/defs/qou-w5n3--wave-5b-zero-fit-otsuka-monopole-tensor-and-t0-condensate.md",
-      "page": "qou-w5n3--wave-5b-zero-fit-otsuka-monopole-tensor-and-t0-condensate/"
+      "page": "qou-w5n3/"
     },
     {
       "id": "qou-w5oq",
@@ -94601,49 +94601,49 @@
       "page": "qou-w6am/"
     },
     {
-      "id": "qou-w6s1--wave-6a1-strong-cp-nearest-neighbor-skew-cayley-su3",
-      "title": "Wave-6A-1 L_SM Sector I Op #4 \\u2014 Strong CP (\\u03b8\\u0304_tree = 0 Eliminating \\u03b8 = \\u03c0) Coexisting with J_CP \\u2260 0 via Complex Nearest-Neighbor (z\\u2081\\u2083 = 0) Skew-Cayley SU(3) over GaussPair R (StrongCPNearestNeighborSU3.lean + strong_cp_su3_audit.py)",
-      "status": "todo",
+      "id": "qou-w6s1",
+      "title": "Wave-6A-1 L_SM Sector I Op #4 — Strong CP (θ̄_tree = 0 Eliminating θ = π) Coexisting with J_CP ≠ 0 via Complex Nearest-Neighbor (z₁₃ = 0) Skew-Cayley SU(3) over GaussPair R (StrongCPNearestNeighborSU3.lean + strong_cp_su3_audit.py)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T09:27:49Z",
       "preview": "Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **2\\. Sector 1 (qou-w6s1, Op \\#4): Solving Strong CP (θ̄\\_QCD \\= 0\\) Alongside Non-Zero CKM CP Violation (J\\_CP ≠ 0\\)**\n\n# **2.1 Red-Team Audit of the Strong-CP / CKM-CP Paradox**\n\nIn the Standard Model Lagrangian, ",
       "file": "beans/defs/qou-w6s1--wave-6a1-strong-cp-nearest-neighbor-skew-cayley-su3.md",
-      "page": "qou-w6s1--wave-6a1-strong-cp-nearest-neighbor-skew-cayley-su3/"
+      "page": "qou-w6s1/"
     },
     {
-      "id": "qou-w6s2--wave-6a2-strong-coupling-upward-2loop-confinement-flow",
-      "title": "Wave-6A-2 L_SM Sector III Ops #3, #11\\u2013#13 \\u2014 \\u03b1_s(M_Z) via Upward IR\\u2192UV 2-Loop Confinement Flow from m_p/[3]_{q\\u2080} Across N_f = 3 \\u2192 4 \\u2192 5 (StrongCouplingBetaCascade.lean + QCDTwoLoopExactIntegralReal.lean + strong_coupling_upward_rg_probe.py)",
-      "status": "todo",
+      "id": "qou-w6s2",
+      "title": "Wave-6A-2 L_SM Sector III Ops #3, #11–#13 — α_s(M_Z) via Upward IR→UV 2-Loop Confinement Flow from m_p/[3]_{q₀} Across N_f = 3 → 4 → 5 (StrongCouplingBetaCascade.lean + QCDTwoLoopExactIntegralReal.lean + strong_coupling_upward_rg_probe.py)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T10:30:21Z",
       "preview": "Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **3\\. Sector 2 (qou-w6s2, Ops \\#3, \\#11–\\#13): Deriving α\\_s(M\\_Z) via Exact Upward 2-Loop Confinement Flow**\n\n# **3.1 Inverting the RG Direction: Why IR→UV Flow Eliminates GUT-Threshold Sensitivity**\n\nRunning α₃ *d",
       "file": "beans/defs/qou-w6s2--wave-6a2-strong-coupling-upward-2loop-confinement-flow.md",
-      "page": "qou-w6s2--wave-6a2-strong-coupling-upward-2loop-confinement-flow/"
+      "page": "qou-w6s2/"
     },
     {
-      "id": "qou-w6s3--wave-6a3-higgs-mass-plancherel-ratio-and-cw-criticality",
-      "title": "Wave-6A-3 L_SM Sector IV Ops #22\\u2013#23 \\u2014 Higgs Mass m_H & Quartic \\u03bb via U_{q\\u2080}(su\\u2082) Spin-1 Plancherel Ratio [3]_{q\\u2080}/6 = 1/2 + h_A\\u00b2/6 (124.903 GeV) & 2-Loop Coleman\\u2013Weinberg Criticality at M_R(q\\u2080) (HiggsPlancherelAndSpectralTrace.lean + higgs_quartic_plancherel_rg_probe.py)",
-      "status": "todo",
+      "id": "qou-w6s3",
+      "title": "Wave-6A-3 L_SM Sector IV Ops #22–#23 — Higgs Mass m_H & Quartic λ via U_{q₀}(su₂) Spin-1 Plancherel Ratio [3]_{q₀}/6 = 1/2 + h_A²/6 (124.903 GeV) & 2-Loop Coleman–Weinberg Criticality at M_R(q₀) (HiggsPlancherelAndSpectralTrace.lean + higgs_quartic_plancherel_rg_probe.py)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T11:00:29Z",
       "preview": "Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **4\\. Sector 3 (qou-w6s3, Ops \\#22–\\#23): Closing the Higgs Mass m\\_H & Quartic λ Prefactor**\n\n# **4.1 Reconciling the U\\_(q₀)(su₂) Plancherel Ratio (\\[3\\]\\_(q₀)/6) with Spectral-Action Criticality at M\\_R(q₀)**\n\nWi",
       "file": "beans/defs/qou-w6s3--wave-6a3-higgs-mass-plancherel-ratio-and-cw-criticality.md",
-      "page": "qou-w6s3--wave-6a3-higgs-mass-plancherel-ratio-and-cw-criticality/"
+      "page": "qou-w6s3/"
     },
     {
       "id": "qou-w6s4--wave-6b1-heavy-quark-masses-pendleton-ross-and-georgi-jarlskog",
@@ -94661,19 +94661,19 @@
       "page": "qou-w6s4--wave-6b1-heavy-quark-masses-pendleton-ross-and-georgi-jarlskog/"
     },
     {
-      "id": "qou-w6s5--wave-6b2-heavy-ckm-angles-and-complex-skew-cayley-jarlskog",
-      "title": "Wave-6B-2 L_SM Sector V Ops #25\\u2013#26B \\u2014 Heavy CKM (|V_cb|, |V_ub|), \\u03b4_CKM, & Jarlskog J_CP \\u2260 0 from Common-Scale Complex Nearest-Neighbor Skew-Cayley U_u\\u2020 U_d \\u2208 SU(3) with \\u03b8\\u0304_QCD = 0 (ComplexSkewCayleyJarlskog.lean + ckm_full_3gen_jarlskog_probe.py)",
-      "status": "todo",
+      "id": "qou-w6s5",
+      "title": "Wave-6B-2 L_SM Sector V Ops #25–#26B — Heavy CKM (|V_cb|, |V_ub|), δ_CKM, & Jarlskog J_CP ≠ 0 from Common-Scale Complex Nearest-Neighbor Skew-Cayley U_u† U_d ∈ SU(3) with θ̄_QCD = 0 (ComplexSkewCayleyJarlskog.lean + ckm_full_3gen_jarlskog_probe.py)",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-spz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T06:34:14Z",
-      "updatedAt": "2026-12-09T06:34:14Z",
+      "updatedAt": "2026-12-09T11:30:21Z",
       "preview": "Owner-approved Wave-6 Standard Model 27-Operator Closure Specification (`/tmp/qou7.md`; sequenced right after Wave-5 `qou-w5*`, linked under `qou-spz0`, `qou-5vkl`, and `qou-10v9`).\n\n# **6\\. Sector 5 (qou-w6s5, Ops \\#25–\\#26B): Heavy CKM Angles (\\|V\\_cb\\|, \\|V\\_ub\\|), CP Phase δ\\_CKM & Jarlskog J\\_CP**\n\n# **6.1 Deriving Full 3 × 3 CKM & CP Violation from Complex Nearest-Neighbor Skew-Cayley (z₁₃ \\",
       "file": "beans/defs/qou-w6s5--wave-6b2-heavy-ckm-angles-and-complex-skew-cayley-jarlskog.md",
-      "page": "qou-w6s5--wave-6b2-heavy-ckm-angles-and-complex-skew-cayley-jarlskog/"
+      "page": "qou-w6s5/"
     },
     {
       "id": "qou-w6s6--wave-6b3-bring-a4-seesaw-pmns-locked-to-weinberg-mr",
@@ -110073,13 +110073,13 @@
         "status": "in-progress",
         "epics": 27,
         "total": 931,
-        "closed": 344,
-        "open": 587,
+        "closed": 348,
+        "open": 583,
         "inProgress": 27,
-        "todo": 560,
+        "todo": 556,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3694951664876477,
+        "share": 0.37379162191192267,
         "page": "qou-10v9/"
       },
       {
@@ -110307,9 +110307,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 433,
-    "openTotal": 2252,
-    "coveredOpen": 1806,
+    "orphanOpen": 423,
+    "openTotal": 2238,
+    "coveredOpen": 1802,
     "duplicateIds": 0
   }
 }
