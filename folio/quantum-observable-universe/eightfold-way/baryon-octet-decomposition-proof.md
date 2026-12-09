@@ -29,9 +29,7 @@ multiplicity $m = 2$ in $V_{(2,1)}$. A content with exactly one repeated
 letter, such as $uud$, occurs $3$ times in $V^{\otimes 3}$, once in $V_{(3)}$
 and not in $V_{(1^3)}$, so $3 = 1 + 2m$ gives $m = 1$; a content $xxx$ occurs
 once in $V^{\otimes 3}$ and once in $V_{(3)}$, so $m = 0$. The resulting eight weights are the table
-rows, and the list $(2I_3, Y)$ has exactly one repeated entry, $(0,0)$. The
-Lean check below starts from this list of eight weights; the subtraction count
-that produces it is the argument just given.
+rows, and the list $(2I_3, Y)$ has exactly one repeated entry, $(0,0)$.
 
 *Non-injectivity.* Since $\Lambda$ and $\Sigma^0$ have the same weight, any map
 $f$ defined on weights, with values in any set, satisfies
@@ -39,10 +37,6 @@ $f(w_\Lambda) = f(w_{\Sigma^0})$. The ten decuplet weights are pairwise
 distinct, so on the decuplet some function of the weight (the weight itself)
 separates all states. Isospin is not a function of the weight on the octet,
 because $\Lambda$ and $\Sigma^0$ share a weight and have $I = 0$ and $I = 1$.
-These statements are checked in Lean in
-`QOU/EightfoldWay/OctetWeightDegeneracy.lean` (`octet_weights_not_nodup`,
-`octet_degeneracy_only_at_origin`, `weight_function_cannot_separate_lambda_sigma0`,
-`decuplet_weights_nodup`, `isospin_not_a_function_of_weight`).
 
 *Diquark projectors.* On $S^{(2,1)}$, $\sigma_1$ satisfies
 $(\sigma_1 - q)(\sigma_1 + q^{-1}) = 0$ and is not scalar, so both eigenvalues
@@ -69,10 +63,6 @@ $$
   \operatorname{tr}(P_\Lambda V^3) - \operatorname{tr}(P_{\Sigma^0}V^3)
   = \frac{(q - q^{-1})^3 (q^2 + q^{-2})\,[3]_q}{[2]_q} .
 $$
-These identities are checked in Lean on an explicit model of $S^{(2,1)}$
-(`QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean`:
-`projDiquark_complete_orthogonal_idempotents`, `jm2_jm3_comm_and_diquark_split`,
-`trace_projDiquark_V_and_V3_split`).
 Because $S^{(2,1)}$ is the unique two-dimensional irreducible module of
 $H_3(q)$ at generic $q$, these traces do not depend on the basis. The
 difference vanishes at $q = 1$ to third order in $q - q^{-1}$, so the

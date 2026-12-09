@@ -8,4 +8,4 @@ $$
   R^{|\,\mathrm{Par}(n)\,|}.
 $$
 
-*Its codomain is the [$q$-dimension layer](#def:q-dimension-layer).*
+*Its codomain is the $q$-dimension layer.*

@@ -52,4 +52,4 @@ converse map loses information.
 the coloured Markov traces $\mathrm{tr}_M^{(N)}(\rho(\beta_K))$; the lemma is the
 first of these and says nothing about their limit.
 
-The Lean declaration `QOU.Braiding.JonesMobiusDiagonal.markov_eq_mobius_contact` checks the rearrangement over any additive group: it takes the contact hypothesis $C = \mathrm{tr}_M(\rho(\beta_K))$ and the finite-part decomposition $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ as the two fields of the class `JonesMobiusDiagonal`, which has no instance, and derives $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$. The identification of the Markov trace with $J_K(q)$ is the [Jones–Markov theorem](#thm:jones-markov-trace), and the strictness paragraph is not formalised. $\blacksquare$
+Over any additive group, combining the conditional contact hypothesis $C = \mathrm{tr}_M(\rho(\beta_K))$ with the finite-part decomposition $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ yields $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$, while the identification of the Markov trace with $J_K(q)$ is the [Jones–Markov theorem](#thm:jones-markov-trace). $\blacksquare$

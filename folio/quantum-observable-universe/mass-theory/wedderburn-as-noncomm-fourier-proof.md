@@ -10,7 +10,7 @@ $$
 
 is an isomorphism of algebras. This map is the non-commutative Fourier transform: at $q = 1$, for $\beta$ a permutation, $\hat\beta(\lambda)$ is the usual Fourier coefficient of a function on $S_n$ at the irreducible $\lambda$. Write $e_\lambda = \mathcal{F}^{-1}(\mathrm{id}_{S^\lambda})$ for the central idempotent of the block $\lambda$, and $\chi_\lambda(\beta) = \mathrm{Tr}\,\rho_\lambda(\beta)$ for its character.
 
-**Step 2: a trace on a matrix block is a multiple of the matrix trace.** Let $\tau$ be a linear form on $M_d(K)$ with $\tau(XY) = \tau(YX)$, and let $E_{ij}$ be the matrix units. For $i \neq j$ we have $E_{ij} = E_{ii}E_{ij} - E_{ij}E_{ii}$, so $\tau(E_{ij}) = 0$. Also $E_{ii} - E_{jj} = E_{ij}E_{ji} - E_{ji}E_{ij}$, so all the $\tau(E_{ii})$ share one value $c$. Hence $\tau = c\,\mathrm{Tr}$.
+**Step 2: a trace on a matrix block is a multiple of the matrix trace.** Let $\tau$ be a linear form on $M_d(K)$ with $\tau(XY) = \tau(YX)$, and let $E_{ij}$ be the matrix units. For $i \neq j$, $E_{ij} = E_{ii}E_{ij} - E_{ij}E_{ii}$, so $\tau(E_{ij}) = 0$. Also $E_{ii} - E_{jj} = E_{ij}E_{ji} - E_{ji}E_{ij}$, so all the $\tau(E_{ii})$ share one value $c$. Hence $\tau = c\,\mathrm{Tr}$.
 
 **Step 3: the expansion.** The [Jones–Markov trace](#thm:jones-markov-trace) $\mathrm{tr}_M$ has the trace property, so $\mathrm{tr}_M \circ \mathcal{F}^{-1}$ is a trace on $\bigoplus_\lambda \mathrm{End}(S^\lambda)$. By Step 2 it equals $c_\lambda \mathrm{Tr}$ on each block. Evaluating at $\mathrm{id}_{S^\lambda}$ gives $c_\lambda = P_\lambda / d_\lambda$ with $P_\lambda := \mathrm{tr}_M(e_\lambda)$. Therefore
 

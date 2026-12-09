@@ -4,8 +4,8 @@
 $$
   T_w = T_w \cdot 1 = \sum_{\lambda \vdash n} T_w\, e_\lambda ,
 $$
-a finite sum whose term $T_w e_\lambda$ is a multiple of $e_\lambda$ and so lies in $J^m(q)$. Therefore $T_w \in J^m(q)$; the same argument applies to any element, so $J^m(q) = H_n(q)$. This is `mem_blockFiltration_top`. When the energy values increase, so do the levels (`blockFiltration_mono`).
+a finite sum whose term $T_w e_\lambda$ is a multiple of $e_\lambda$ and so lies in $J^m(q)$. Therefore $T_w \in J^m(q)$; the same argument applies to any element, so $J^m(q) = H_n(q)$. When the energy values increase, so do the levels.
 
-*A least level, at most $m$.* The set $\{\ell : T_w \in J^\ell(q)\}$ contains $m$, so it is a nonempty set of natural numbers and has a least element $\ell(K, q)$. Since $m$ belongs to the set, $\ell(K, q) \leq m$ (`ConfinementLevel.exists_level_le`).
+*A least level, at most $m$.* The set $\{\ell : T_w \in J^\ell(q)\}$ contains $m$, so it is a nonempty set of natural numbers and has a least element $\ell(K, q)$. Since $m$ belongs to the set, $\ell(K, q) \leq m$.
 
-*Uniqueness.* Two least elements of the same set are each at most the other, so they are equal (`ConfinementLevel.unique`). The three steps together are `confinement_level_exists`. $\square$
+*Uniqueness.* Two least elements of the same set are each at most the other, so they are equal. $\square$

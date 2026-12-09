@@ -22,8 +22,8 @@ volume $0$, so for torus-knot constituents only the linking term remains,
 $\mathfrak{m}(H) = Q(q)\,\mathfrak{m}(\mathcal{L}_{\mathrm{Hopf}})$.
 
 *Why (L) is restricted to the terminal resolution.* Hypothesis (L) cannot
-be a global skein relation for $\mathfrak{m}$. The
-[skein mass relation](#rem:skein-mass-relation) shows that a
+be a global skein relation for $\mathfrak{m}$. Comparing the
+skein mass relation shows that a
 volume-proportional mass obeys no relation
 $a\,\mathfrak{m}(L_+) + b\,\mathfrak{m}(L_-) = c\,\mathfrak{m}(L_0)$:
 one crossing of $4_1$ changes to the unknot and smooths to the Hopf link,

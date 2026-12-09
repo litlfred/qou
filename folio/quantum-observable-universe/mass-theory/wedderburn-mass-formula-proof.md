@@ -122,7 +122,7 @@ algebraic binding scale $m_e \cdot \mathrm{Vol}_q(\mathcal{B}_3)$,
 with $\mathrm{Vol}(\mathcal{B}_3) = 8G$ the Borromean volume
 ([binding scale](#conj:binding-scale-catalan)). The determinant
 weight $\beta_2 = -2[3]_q$ is a choice, fixed by the
-[degree-2 weight](#def:degree-two-baryon-weight) and motivated by a count: the three color
+degree-$2$ baryon weight and motivated by a count: the three color
 channels give the pair count $\binom{3}{2} = 3$, $q$-deformed to
 $[3]_q$, with the sign fixed by the determinant sign accumulation and
 the factor $2$ by the $\mathfrak{p}\mathfrak{n}$ crossing-doubling

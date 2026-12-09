@@ -4,9 +4,8 @@ equal. Any relation of the form "$f(K_1) = f(K_2)$" for a function $f$ is an
 equivalence relation, because equality is one; here $f$ sends an atom-knot of
 fixed $Z$ to its block $w_{q^Z}$. On atom-knots of any proton count the same
 argument applies to $f(K) = (Z, w_{q^Z})$, which records the proton count as
-well; restricted to fixed $Z$ it gives back agreement of the blocks. The three
-properties are checked against that observation; both forms are checked in Lean
-as `QOU.BraidsAndKnots.IsotopeKnot.equivalence`.
+well; restricted to fixed $Z$ it gives back agreement of the blocks. All three
+equivalence properties follow directly from that observation.
 
 *Reflexivity.* $f(K) = f(K)$, so $K \sim K$. The definition of isotopes allows
 $N_1 = N_2$, so a knot is an isotope of itself.

@@ -8,10 +8,10 @@ algebra.
 *The Hecke class of a hadron.* The generators $\sigma_i$ of $H_n(R, q)$ are units,
 with $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$, and satisfy the braid and
 far-commutation relations, so $\sigma_i \mapsto \sigma_i$ defines a homomorphism
-from the braid group to the units of $H_n(R, q)$ (formal check: `heckeRep`). The
+from the braid group to the units of $H_n(R, q)$. The
 Hecke class $T_\beta$ of a hadron is the image of its linking braid $\beta$.
 Isotopic linking braids are equal in the braid group and so have the same Hecke
-class (formal check: `heckeClass_eq_of_braid_eq`).
+class.
 
 *Equal normal forms give equal classes.* Write $\mathrm{nf}(x)$ for the
 :refterm[Hecke normal form]{#hecke-normal-form} of $x \in H_n(R, q)$; it is a
@@ -19,8 +19,7 @@ word that evaluates to $x$. If $\mathrm{nf}(T_\beta) = \mathrm{nf}(T_{\beta'})$,
 sides gives $T_\beta = T_{\beta'}$.
 
 *The invariants.* A linear functional on $H_n(R, q)$, in particular a Markov
-trace on the Hecke tower, applied to equal elements gives equal values (formal
-check: `hadron_unique_hecke`, which bundles the isotopy step and this one). Only
+trace on the Hecke tower, applied to equal elements gives equal values. Only
 the Hecke class enters: the constituents and localisation points of the two
 hadrons play no part in the argument and are not compared.
 

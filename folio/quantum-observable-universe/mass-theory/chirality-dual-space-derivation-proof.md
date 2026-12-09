@@ -16,7 +16,7 @@ The identity $\sigma - \sigma^{-1} = h$ explains why the deviation does not depe
 
 **Step 3: the closed forms.** A single positive crossing gives $1 + h$. A positive and a negative crossing give $(1+h)(1-h) = 1 - h^2$, and by Step 2 the order does not matter. Then $k$ positive and $k$ negative crossings give $(1+h)^k(1-h)^k = (1-h^2)^k$. These are the values in the isotope table: $1+h$ for one positive $\mathrm{pn}$ crossing, $1-h^2$ for an amphichiral pair, and $(1-h^2)^2$ for two pairs. They follow once the $\mathrm{pn}$ crossing patterns in that table are given. The patterns themselves are inputs here.
 
-**Step 4: the two limits.** At $q = 1$ we have $h = 0$, every factor is $1$, and $a = 1$: in the classical limit there is no chirality. Expanding the product to first order,
+**Step 4: the two limits.** At $q = 1$, $h = 0$, every factor is $1$, and $a = 1$: in the classical limit there is no chirality. Expanding the product to first order,
 $$
 a(\beta) = 1 + \Bigl(\sum_{c\ \mathrm{pn}} \mathrm{sign}(c)\Bigr) h + O(h^2),
 $$

@@ -9,8 +9,7 @@ one-dimensional character.
 *The Hecke image.* The generators $\sigma_i$ of $H_n(q)$ are units, with
 $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$, and they satisfy the braid and
 far-commutation relations, so $\sigma_i \mapsto \sigma_i$ defines a group
-homomorphism $B_n \to H_n(q)^\times$, $\beta \mapsto T_\beta$ (formal check:
-`heckeRep`).
+homomorphism $B_n \to H_n(q)^\times$, $\beta \mapsto T_\beta$.
 
 *The trace term.* A Markov trace on the Hecke tower is a linear functional on
 each $H_n(q)$, so $T_{\beta_1} = T_{\beta_2}$ gives
@@ -20,15 +19,13 @@ $\mathrm{tr}(T_{\beta_1}) = \mathrm{tr}(T_{\beta_2})$.
 relation, because $q^2 = (q - q^{-1})\,q + 1$, and trivially respects the braid
 and commutation relations; it therefore extends to an algebra character
 $\chi : H_n(q) \to R$. On a braid image it gives $\chi(T_\beta) = q^{e(\beta)}$,
-since both sides are homomorphisms on $B_n$ that agree on the generators
-(formal check: `heckeChar_heckeRep`). Applying $\chi$ to
+since both sides are homomorphisms on $B_n$ that agree on the generators. Applying $\chi$ to
 $T_{\beta_1} = T_{\beta_2}$ gives $q^{e(\beta_1) - e(\beta_2)} = 1$, and as $q$
 is not a root of unity, $e(\beta_1) = e(\beta_2)$.
 
 *Conclusion.* Both the trace and the normalising factor agree, for every choice
 of the normalisation constants, so
-$\mathrm{tr}_M(\hat\beta_1) = \mathrm{tr}_M(\hat\beta_2)$ (formal check:
-`atom_knot_unique_markov`).
+$\mathrm{tr}_M(\hat\beta_1) = \mathrm{tr}_M(\hat\beta_2)$.
 
 **Scope.**
 Concluding that the closures themselves are isotopic would treat the Hecke

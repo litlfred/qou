@@ -2,4 +2,4 @@
 
 At $q \ne 1$ the undeformed operator $\sum_i \sigma_z^{(i)}\tau_3^{(i)}$ is not of rank one under the $q$-adjoint action, and its element on the proton depends on the spin projection. The conjecture therefore asserts the existence of a corrected operator and that the two channels read the same element of it.
 
-Exact equality is stronger than large-$N_c$ QCD supports; the weaker hypothesis is [the large-$N_c$ band conjecture](#conj:shared-g-within-large-nc-band).
+Exact equality is stronger than large-$N_c$ QCD supports; the weaker hypothesis bounds the deviation within the large-$N_c$ band.

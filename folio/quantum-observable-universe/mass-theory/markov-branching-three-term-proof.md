@@ -12,6 +12,6 @@ $$
 $$
 where the middle step uses $qr = 1$ twice. This is the sum of the first two numerators. The common denominator cancels and $q + r = [2]_q$, so $[m+2]_q + [m]_q = [2]_q[m+1]_q$. The computation uses only the ring axioms and $qr = 1$. It uses no positivity and no representation theory, and it holds for every integer $m$.
 
-**Where $[2]_q \neq 0$ is used.** The polynomial identity holds for every $q$, but the weights divide by $[2]_q^{\,n}$. If $q + r = 0$ then $q^2 = -qr = -1$. No ordered field contains such a $q$, and for real $q > 0$ we have $[2]_q = q + q^{-1} \ge 2$. Over $\mathbb{C}$ with $q = \pm i$ the weights are undefined and the coherence statement has no content. So the proposition is a statement about the tower at real positive $q$, and the hypothesis $[2]_q \neq 0$ is the only one it needs.
+**Where $[2]_q \neq 0$ is used.** The polynomial identity holds for every $q$, but the weights divide by $[2]_q^{\,n}$. If $q + r = 0$ then $q^2 = -qr = -1$. No ordered field contains such a $q$, and for real $q > 0$, $[2]_q = q + q^{-1} \ge 2$. Over $\mathbb{C}$ with $q = \pm i$ the weights are undefined and the coherence statement has no content. So the proposition is a statement about the tower at real positive $q$, and the hypothesis $[2]_q \neq 0$ is the only one it needs.
 
 Coherence at every level and for every shape is therefore the single identity of the second step, applied with $m = n - 2k$. ∎
