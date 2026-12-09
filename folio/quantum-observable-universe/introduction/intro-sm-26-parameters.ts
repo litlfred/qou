@@ -69,6 +69,7 @@ export default table({
     "prop:qou-flat-d4-operator-exhaustion",
     "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
     "thm:qou-operator-exhaustion-vs-physics-sm",
+    "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "conj:physics-sm-completeness-against-qou",
     "conj:physics-sm-infrared-completeness-branch",
     "conj:physics-sm-infrared-incompleteness-branch",

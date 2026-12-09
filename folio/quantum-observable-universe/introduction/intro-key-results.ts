@@ -16,6 +16,7 @@ export default introduction({
     "thm:jones-markov-trace",
     "prose:intro-sm-completeness-synopsis",
     "thm:qou-operator-exhaustion-vs-physics-sm",
+    "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "conj:physics-sm-completeness-against-qou",
   ],
   // Accuracy figures in the .md are Liquid references into this file, which the
