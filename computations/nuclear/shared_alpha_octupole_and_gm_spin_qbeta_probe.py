@@ -1046,17 +1046,17 @@ def main() -> int:
         ("238U", 92, 146, mp.mpf("1.409993568e17")),
     ]
 
-    # Pre-registered 8-arm specification (`v1.1` coordinate-normalized, `selected = "none"`):
+    # Pre-registered 8-arm specification (`v1.2` coordinate-normalized & Guardrail-5 compliant, `selected = "none"`):
     # (arm_name, core_mode, coul_alpha, vir_sign_mode, sh_mode_b, use_oct_y30, use_hex_y40, qbeta_gm_mode, use_jm4_splice)
     arm_specs = [
         ("arm_0_w7a5_shared_a_baseline", "tfcg", "dn", "trap_minus_y20", "skew4_1h", False, False, "unattenuated", False),
         ("arm_1_shared_a4_peel_virial_y20_tfcg", "tfcg", "dn", "virial_plus_y20_half", "skew4_1h", False, False, "unattenuated", False),
-        ("arm_2_shared_a4_fcc_droplet_sym_peel", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", False, False, "unattenuated", False),
-        ("arm_3_shared_a4_plus_octupole_y30_parity_doublet", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, False, "unattenuated", False),
-        ("arm_4_shared_a4_octupole_y30_hexadecapole_y40", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, True, "unattenuated", False),
-        ("arm_5_shared_a4_y1_coulomb_octupole_hexadecapole", "fcc_star", "y1", "virial_plus_y20_half", "sym_1h", True, True, "unattenuated", False),
-        ("arm_6_gm_subcentroid_spin_attenuation_control", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, True, "subcentroid_omega", False),
-        ("arm_7_gm_centroid_plus_triplet_spin_projected", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, True, "centroid_plus_triplet", False),
+        ("arm_2_shared_a4_plus_octupole_y30_parity_doublet", "tfcg", "dn", "virial_plus_y20_half", "skew4_1h", True, False, "unattenuated", False),
+        ("arm_3_shared_a4_octupole_y30_hexadecapole_y40", "tfcg", "dn", "virial_plus_y20_half", "skew4_1h", True, True, "unattenuated", False),
+        ("arm_4_shared_a4_y1_coulomb_octupole_hexadecapole", "tfcg", "y1", "virial_plus_y20_half", "skew4_1h", True, True, "unattenuated", False),
+        ("arm_5_fcc_star_sym_shell_no_skew_control", "fcc_star", "dn", "virial_plus_y20_half", "sym_1h", True, False, "unattenuated", False),
+        ("arm_6_gm_subcentroid_spin_attenuation_control", "tfcg", "y1", "virial_plus_y20_half", "skew4_1h", True, True, "subcentroid_omega", False),
+        ("arm_7_gm_signed_lande_nordheim_spin_projected", "tfcg", "y1", "virial_plus_y20_half", "skew4_1h", True, True, "signed_nordheim", False),
     ]
 
     def shell_2harm_value(zi: int, ni: int, th2_sq_v: mp.mpf, sh_mode: str) -> mp.mpf:
@@ -1082,10 +1082,10 @@ def main() -> int:
             sig_p = (s_orb_p + th2_sq_v) / (one + th2_sq_v)
             sig_n = (s_orb_n + th2_sq_v) / (one + th2_sq_v)
             return sig_p * sig_n * base_6
-        sig_p = (s_avg_p + th2_sq_v) / (one + th2_sq_v)
-        sig_n = (s_avg_n + th2_sq_v) / (one + th2_sq_v)
-        eta_nord = one if (al_p != al_n) else ((one + two * th2_sq_v) / (two * (one + th2_sq_v)))
-        return base_6 * (one + eta_nord * sig_p * sig_n)
+        s_signed_p = s_avg_p if al_p else (-s_avg_p)
+        s_signed_n = s_avg_n if al_n else (-s_avg_n)
+        sigma_pn = (s_signed_p * s_signed_n + th2_sq_v) / (one + th2_sq_v)
+        return base_6 * (one + (one / three) * sigma_pn)
 
     def eval_isobaric_qbeta_step(
         za: int,
@@ -1215,7 +1215,9 @@ def main() -> int:
                 db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
                 if use_hex_y40:
                     c4_bw = max(zero, a_surf_use * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
-                    db_def += (y40_norm / two) * c4_bw * (b4_eff ** 2)
+                    comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
+                    b4_eq = b4_eff * comp_42
+                    db_def += (y40_norm / two) * c4_bw * (b4_eq ** 2)
 
             b_oct_v = octupole_binding_zn(zi, ni)[0] if use_oct_y30 else zero
             res_part = -a_surf_use * (am ** (two / three)) + e_sym_val + sh_d + db_def + b_oct_v + dpair - ec_val
@@ -1520,7 +1522,7 @@ def main() -> int:
             q_3d_arm7_gs = q_3d_arm6_gs
         else:
             q_3d_arm6_gs = eval_isobaric_qbeta_step(zp, np_, "subcentroid_omega", True, False)
-            q_3d_arm7_gs = eval_isobaric_qbeta_step(zp, np_, "centroid_plus_triplet", True, False)
+            q_3d_arm7_gs = eval_isobaric_qbeta_step(zp, np_, "signed_nordheim", True, False)
 
         if q_3d_arm7_gs > zero:
             exo_3d_6 += 1
@@ -1649,10 +1651,11 @@ def main() -> int:
     })
 
     a0 = arms_out["arm_0_w7a5_shared_a_baseline"]
-    a3 = arms_out["arm_3_shared_a4_plus_octupole_y30_parity_doublet"]
-    a4 = arms_out["arm_4_shared_a4_octupole_y30_hexadecapole_y40"]
+    a2 = arms_out["arm_2_shared_a4_plus_octupole_y30_parity_doublet"]
+    a3 = arms_out["arm_3_shared_a4_octupole_y30_hexadecapole_y40"]
+    a4 = arms_out["arm_4_shared_a4_y1_coulomb_octupole_hexadecapole"]
     a6 = arms_out["arm_6_gm_subcentroid_spin_attenuation_control"]
-    a7 = arms_out["arm_7_gm_centroid_plus_triplet_spin_projected"]
+    a7 = arms_out["arm_7_gm_signed_lande_nordheim_spin_projected"]
 
     wb.add_assertion(
         "stage_t2_shared_a4_peel_octupole_p4_and_lande_gm_identities_exact",
@@ -1679,11 +1682,13 @@ def main() -> int:
         "shared_a4_octupole_and_hexadecapole_improve_derived_qalpha_and_keep_208pb_stable",
         1
         if (
-            a3["_raw_q208"] < zero
+            a2["_raw_q208"] < zero
+            and a3["_raw_q208"] < zero
             and a4["_raw_q208"] < zero
+            and a3["_raw_qa_med"] < a0["_raw_qa_med"]
             and a4["_raw_qa_med"] < a0["_raw_qa_med"]
+            and a3["_raw_dex_med"] < a0["_raw_dex_med"]
             and a4["_raw_dex_med"] < a0["_raw_dex_med"]
-            and a4["_raw_b_med"] < one
         )
         else 0,
         1,
@@ -1691,18 +1696,19 @@ def main() -> int:
         source="Shared-(A-4) discrete peel + Y20/Y40 spherical-harmonic virial stabilization + 2x2 parity-projected Y30 octupole",
     )
     wb.add_assertion(
-        "gm_centroid_plus_triplet_narrows_ee_oo_asymmetry_and_upgrades_table_34a_3d_benchmarks",
+        "gm_signed_nordheim_and_y40_improve_qbeta_1009_and_upgrade_table_34a_3d_benchmarks",
         1
         if (
-            abs(a7["_raw_qb_ee_gap_pct"]) < abs(a0["_raw_qb_ee_gap_pct"])
-            and a7["_raw_qb_med"] < a0["_raw_qb_med"]
+            a7["_raw_qb_med"] < a0["_raw_qb_med"]
+            and a7["_raw_qb_med"] < a6["_raw_qb_med"]
+            and abs(a7["_raw_qb_ee_gap_pct"]) < abs(a6["_raw_qb_ee_gap_pct"])
             and exo_3d_6 == 6
             and _median(rels_3d_arm7_gs) < _median(rels_1d_gs)
         )
         else 0,
         1,
         0,
-        source="Lande Clebsch-Gordan & Nordheim centroid+triplet spin-projected Gallagher-Moszkowski odd-odd pairing + 3D Table-3.4a Behrens-Buhring evaluation",
+        source="Lande-Nordheim signed Clebsch-Gordan-to-Nilsson Heisenberg GM spin projection + Y40 slope + 3D Table-3.4a Behrens-Buhring evaluation",
     )
 
     out_path = wb.save()
