@@ -3401,3 +3401,4 @@ import QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.StandardModel.PostLandingSmClassDischarges
 import QOU.Nuclear.DeuteronAndHallPostThreeBody
+import QOU.Chemistry.CoulsonBentRow2Hybridization

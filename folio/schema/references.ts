@@ -4098,6 +4098,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hall-post1967" },
   { id: "machleidt-holinde-elster1987" },
   { id: "ericson-weise1988" },
+  // 2026-12-09: Row-2 Coulson-Bent VSEPR hybridization, Kutzelnigg 1p-core gate, & BCS pair condensation (qou-w5c7).
+  { id: "bent1961" },
+  { id: "bardeen-cooper-schrieffer1957" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
