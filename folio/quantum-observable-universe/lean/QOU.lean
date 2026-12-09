@@ -3257,6 +3257,7 @@ import QOU.Nuclear.ClosedLinkMirrorShare
 import QOU.Nuclear.OctahedralCellTerm
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedralShelling
+import QOU.Nuclear.ColorTubeExtensiveChannelAndSpectralPairWeight
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut

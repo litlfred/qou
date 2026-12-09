@@ -368,6 +368,10 @@ export default chapter({
         "level-3a-two-row-isobaric-parabola",
         "level-3a-two-row-isobaric-parabola-proof",
         "level-3a-two-row-isobaric-parabola-benchmark",
+        "color-tube-extensive-channel-and-spectral-pair-weight",
+        "color-tube-extensive-channel-and-spectral-pair-weight-proof",
+        "inter-nucleon-color-tube",
+        "color-tube-extensive-channel-and-spectral-pair-weight-comparison",
       ],
     }),
 

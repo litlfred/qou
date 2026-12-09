@@ -331,6 +331,7 @@
     "collider_particle_probe",
     "collision_gradient_lagrangian_probe",
     "color_tube_derived_W_explicit",
+    "color_tube_extensive_channel_binding_mass_probe",
     "color_tube_qdim_ah_mix",
     "coloring_hq0_g2_derivation_probe",
     "colour_mu_bar_monodromy_probe",
