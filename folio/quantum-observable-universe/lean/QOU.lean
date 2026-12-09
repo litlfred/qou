@@ -3406,3 +3406,4 @@ import QOU.Nuclear.DeuteronAndHallPostThreeBody
 import QOU.Chemistry.CoulsonBentRow2Hybridization
 import QOU.StandardModel.StrongCouplingBetaCascade
 import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal
+import QOU.StandardModel.HiggsPlancherelAndSpectralTrace

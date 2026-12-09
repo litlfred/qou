@@ -100,6 +100,9 @@ export default chapter({
         "strong-cp-nearest-neighbor-su3-coupling",
         "nearest-neighbor-complex-cayley-su3-comparison",
         "sm-params-neutrino",
+        "higgs-plancherel-and-spectral-quartic",
+        "higgs-plancherel-and-spectral-quartic-proof",
+        "sm-params-higgs-mass",
       ],
     }),
     section({

@@ -724,6 +724,7 @@
     "higgs_algebraic_invariants_audit_probe",
     "higgs_categorical_mass_formula_attempt",
     "higgs_h6_correction_probe",
+    "higgs_quartic_plancherel_rg_probe",
     "hoefsmit_seminormal_form_probe",
     "hoefsmit_sparse_prototype_probe",
     "hoefsmit_toroidal_ladder_probe",
