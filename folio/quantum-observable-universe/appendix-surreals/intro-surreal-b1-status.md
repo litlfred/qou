@@ -1,0 +1,1 @@
+Collecting the provenance tiers across depths one through four distinguishes theorem-level regulator rank identities from conditional motivic inputs and numerical polylogarithm checks. Under passage to $q = 1 + \varepsilon$ in a surreal or Hahn-series field, differential and integral operations survive up to explicit infinitesimal remainder terms.

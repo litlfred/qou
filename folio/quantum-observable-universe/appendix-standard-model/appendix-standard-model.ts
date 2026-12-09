@@ -1,15 +1,16 @@
 import { chapter, section } from "../../schema/builders";
 
 /**
- * Annex C: Standard Model Parameter and Categorical Gauge Ledger.
+ * Annex C: Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger.
  *
- * Assembles the route from categorical gauge action groupoids to the Standard
- * Model gauge sector and the 26-parameter epistemic status ledger, cross-linked
- * with Annex A Master Reference Tables A.1–A.2.
+ * Consolidates the categorical gauge action groupoid, Hecke gauge-truncation
+ * conjectures, Fermat-cubic hypercharge anomaly cancellation, Bring-curve
+ * five-strand charge/chirality propositions, and the complete 26-parameter
+ * Standard Model ledger and three gating objects.
  */
 export default chapter({
   tabLabel: "C",
-  title: "Standard Model Parameter and Categorical Gauge Ledger",
+  title: "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
   label: "app:standard-model",
   sections: [
     section({
@@ -28,6 +29,7 @@ export default chapter({
       title: "Hecke realization and hypercharge invariant",
       label: "sec:sm-hecke-realization",
       blocks: [
+        "intro-sm-hecke-realization",
         "gauge-hecke-realization",
         "sm-gauge-truncation",
         "sm-hypercharge-invariant",
@@ -38,7 +40,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Archimedean truncation and colour--orbital gates",
+      title: "Archimedean truncation, Fermi sign channel, and five-strand Bring count",
       label: "sec:sm-truncation",
       blocks: [
         "sm-truncation-intro",
@@ -56,6 +58,13 @@ export default chapter({
         "strand-charges-are-holomorphic-differentials",
         "bring-twist-flips-hypercharge",
         "hypercharge-sign-is-bring-orientation",
+      ],
+    }),
+    section({
+      title: "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing",
+      label: "sec:sm-bring-hypercharge-orientation",
+      blocks: [
+        "intro-sm-bring-hypercharge-orientation",
         "braid-chirality-blind-to-hypercharge-sign",
         "hypercharge-glue-witt-class",
         "weyl-fermion-count-mod-sixteen",
@@ -70,6 +79,13 @@ export default chapter({
         "heavy-quark-pendleton-ross-georgi-jarlskog",
         "heavy-quark-pendleton-ross-georgi-jarlskog-proof",
         "heavy-quark-pendleton-ross-georgi-jarlskog-comparison",
+      ],
+    }),
+    section({
+      title: "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates",
+      label: "sec:sm-seesaw-pmns-orbital-gates",
+      blocks: [
+        "intro-sm-seesaw-pmns-orbital-gates",
         "chirality-sign-is-hypercharge-sign",
         "linking-does-not-fix-charge",
         "lepton-word-gauge-ledger",
@@ -84,7 +100,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "The 26 parameters of the Standard Model",
+      title: "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing",
       label: "sec:sm-parameters",
       blocks: [
         "sm-params-intro",
@@ -95,6 +111,12 @@ export default chapter({
         "complex-skew-cayley-full-ckm-jarlskog-proof",
         "common-scale-skew-cayley-ckm-texture",
         "complex-skew-cayley-full-ckm-jarlskog-comparison",
+      ],
+    }),
+    section({
+      title: "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running",
+      label: "sec:sm-parameters-electroweak-rg",
+      blocks: [
         "sm-params-gauge-couplings",
         "two-stage-weinberg-chiral-threshold-rg",
         "two-stage-weinberg-chiral-threshold-rg-proof",
@@ -105,6 +127,12 @@ export default chapter({
         "weinberg-rg-and-strange-meson-channel",
         "weinberg-rg-and-strange-meson-channel-proof",
         "weinberg-rg-and-strange-meson-channel-comparison",
+      ],
+    }),
+    section({
+      title: "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock",
+      label: "sec:sm-parameters-strong-cp-neutrino-higgs",
+      blocks: [
         "sm-params-theta-qcd",
         "nearest-neighbor-complex-cayley-su3",
         "nearest-neighbor-complex-cayley-su3-proof",
