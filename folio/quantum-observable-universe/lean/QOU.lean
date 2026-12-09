@@ -24,6 +24,7 @@ import BraidKnotOctonion.A5VoltageMapChi
 import QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import QOU.BringsSurface.HurwitzBoundAndTriangleGroups
+import QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5
 import BraidKnotOctonion.GenusFourFromGermStabilisers
 import QOU.EightfoldWay.AmbientInvolutionDoesNotDecideType
 import QOU.EightfoldWay.CommutativeImageDegeneration
