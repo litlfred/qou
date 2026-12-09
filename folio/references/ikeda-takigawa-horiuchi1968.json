@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ikeda-takigawa-horiuchi1968",
+  "type": "article-journal",
+  "title": "The Systematic Structure-Change into the Molecule-like Structures in the Self-Conjugate $4n$ Nuclei",
+  "author": [
+    {
+      "family": "Ikeda",
+      "given": "Kiyomi"
+    },
+    {
+      "family": "Takigawa",
+      "given": "Noboru"
+    },
+    {
+      "family": "Horiuchi",
+      "given": "Hisashi"
+    }
+  ],
+  "container-title": "Progress of Theoretical Physics Supplement",
+  "volume": "E68",
+  "page": "464-475",
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "DOI": "10.1143/PTPS.E68.464",
+  "URL": "https://doi.org/10.1143/PTPS.E68.464"
+}
