@@ -1,0 +1,3 @@
+Conjugation and framed Markov stabilization act nontrivially on individual braid words, yet leave the grouped two-slot Ursell cumulants and ribbon-framed color ratios invariant at every representation level $k$. Interpreting those slot ratios through series-parallel network conductances identifies the resummed tower term with the log-determinant of a tridiagonal transfer Laplacian.
+
+For three-strand baryon closures, symbolic colored Jones recurrences combine with the Jacobi triple product to define a conjugation-invariant functional in the color-fidelity chart. Packaging the all-color sequence as a formal class in the Grothendieck ring $K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2))$ classifies admissible mass functionals as positive linear states on $K_0$.
