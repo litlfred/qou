@@ -6,7 +6,7 @@ and pre-registration `computations/cosmology/PREREGISTRATION_jwst_lrd_q_throat.m
 
 STRICT ANTI-FIT & EPISTEMIC POSTURE (`NO FITTING, EXCEPT CAL-1/2/3`, `selected = "none"`):
 - Zero fitted parameters and zero fitted per-galaxy `Delta q`.
-- Evaluates at `mp.mp.dps = 100` (`>= 95` output dps, `0 float64`) anchored at `q_0 = q_at(105)`
+- Evaluates at `set_compute_dps(100)` (`>= 95` output dps, `0 float64`) anchored at `q_0 = q_at(105)`
   (`q0Anchor = "proton"`, with `q_muon_at(105)` recorded alongside for cross-anchor transparency).
 - Reports Bring-Schwinger `alpha_EM(q)` logarithmic elasticities `LRD-OI-02` across all three
   zero-parameter arms (`Form A`, `Form B`, `Form C`) with `selected = "none"` (`qou-aemx`).
@@ -37,8 +37,6 @@ set_compute_dps(100)
 
 import mpmath as mp  # noqa: E402
 from mpmath import exp, fabs, log, mpf, polylog, sqrt, zeta  # noqa: E402
-
-mp.mp.dps = 100
 
 from q_parameter import q_at, q_muon_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
@@ -358,7 +356,7 @@ def main() -> int:
     wb = WitnessBuilder("jwst-lrd-q-throat", engine="mpmath")
     wb.set_content_block("thm:gabriels-horn-differential-redshift")
     wb.set_description(
-        "95-dps (mp.mp.dps = 100, zero float64, zero fitted parameters, selected = none) "
+        "95-dps (100 compute dps via set_compute_dps(100), zero float64, zero fitted parameters, selected = none) "
         "differential-q redshift and Gabriel's-horn throat probe for JWST Little Red Dots "
         "(qou-lr2s, LRD-1..LRD-5, LRD-OI-02): evaluates exact Bring-Schwinger alpha_EM(q) "
         "logarithmic elasticities across Form A, Form B, and conditional Bloch-B_3 Form C, "
