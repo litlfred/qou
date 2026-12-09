@@ -101,8 +101,6 @@ export default chapter({
     }),
 
     // ── §4. Skein generation and particle correspondence ─────────
-    // Includes blocks merged from the former auto-split "Skein Generation and
-    // Particle Correspondence : generation" (the knot-particle dictionary).
     section({
       title: "Skein Generation and Particle Correspondence",
       label: "sec:skein-particle-generation",
@@ -115,38 +113,53 @@ export default chapter({
         "knot-particle-generation",
         "linking-operations",
         "knot-particle-generation-table-data",
-        "skein-particle-generation-knot-particle-generation-intro",
-        "knot-particle-correspondence",
-        "knot-particle-dictionary",
-        "knot-particle-dictionary-table1-data",
-        "knot-particle-dictionary-table2-data",
-        "knot-particle-dictionary-table3-data",
-        "knot-particle-dictionary-table4-data",
-        "antiparticle",
-        "lepton",
-        "muon",
-        "tau-lepton",
-        "quark",
-        "strange-quark",
-        "gluon",
-        "pion",
-        "kaon",
-        "w-boson",
-        "z-boson",
-        "higgs-boson",
-        "deuteron",
-        "triton",
-        "helion",
-        "alpha-particle",
-        "graviton",
-        "lepton-ladder-relation",
-        "electron-higgs-conjugation",
-        "muon-braid-closure-figure",
-        "figure-eight-braid-closure-figure",
-        "tau-candidates-braid-closure-figure",
-        "tau-excluded-braid-closure-figure",
-        "interaction-sector-taxonomy",
-        "fusion-process",
+      ],
+      subsections: [
+        section({
+          title: "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+          label: "sec:knot-particle-dictionary-correspondence",
+          blocks: [
+            "skein-particle-generation-knot-particle-generation-intro",
+            "knot-particle-correspondence",
+            "knot-particle-dictionary",
+            "knot-particle-dictionary-table1-data",
+            "knot-particle-dictionary-table2-data",
+            "knot-particle-dictionary-table3-data",
+            "knot-particle-dictionary-table4-data",
+            "antiparticle",
+            "lepton",
+            "muon",
+            "tau-lepton",
+            "quark",
+            "strange-quark",
+            "gluon",
+            "pion",
+            "kaon",
+          ],
+        }),
+        section({
+          title: "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+          label: "sec:electroweak-nuclear-carriers-lepton-ladder",
+          blocks: [
+            "electroweak-nuclear-carriers-lepton-ladder-intro",
+            "w-boson",
+            "z-boson",
+            "higgs-boson",
+            "deuteron",
+            "triton",
+            "helion",
+            "alpha-particle",
+            "graviton",
+            "lepton-ladder-relation",
+            "electron-higgs-conjugation",
+            "muon-braid-closure-figure",
+            "figure-eight-braid-closure-figure",
+            "tau-candidates-braid-closure-figure",
+            "tau-excluded-braid-closure-figure",
+            "interaction-sector-taxonomy",
+            "fusion-process",
+          ],
+        }),
       ],
     }),
 
@@ -219,9 +232,10 @@ export default chapter({
     // definition. See the note above the nucleon group for why explanatory
     // comments must stay OUTSIDE the block list.
     section({
-      title: "Electroweak and Higgs sector as an even-twist torus-link triplet",
+      title: "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content",
       label: "sec:electroweak-higgs-torus-link-triplet",
       blocks: [
+        "electroweak-higgs-torus-link-triplet-intro",
         "spin-involution",
         "spin-involution-isospin",
         "electroweak-triplet-bring-embedding",
@@ -234,6 +248,14 @@ export default chapter({
         "hoefsmit-ew-cell-content-context",
         "hoefsmit-ew-cell-content-table1-data",
         "hoefsmit-ew-cell-content-table2-data",
+      ],
+    }),
+
+    section({
+      title: "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents",
+      label: "sec:ew-charge-involution-vacuum-idempotent",
+      blocks: [
+        "ew-charge-involution-vacuum-idempotent-intro",
         "electroweak-triplet-charge-spin-from-involution",
         "electroweak-triplet-charge-spin-from-involution-proof",
         "electroweak-triplet-charge-spin-from-involution-slot",
@@ -253,7 +275,7 @@ export default chapter({
 
     // ── §9. Confined particles and shells ─────────────────────────
     section({
-      title: "Confined particles and shells",
+      title: "Confined Particles, Collision Gaps, and Dirichlet Separation",
       label: "sec:confined-particles-shells",
       blocks: [
         "intro-confined-particles-shells",
@@ -270,6 +292,14 @@ export default chapter({
         "collision-augmented-dirichlet-numerics",
         "collision-fusion-bond-gaps",
         "collision-fusion-bond-gaps-proof",
+      ],
+    }),
+
+    section({
+      title: "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals",
+      label: "sec:confinement-category-shell-dressing-qnormal",
+      blocks: [
+        "confinement-category-shell-dressing-qnormal-intro",
         "confinement-category",
         "confinement-category-invertibility",
         "confinement-category-markov-functor",
@@ -351,19 +381,7 @@ export default chapter({
       title: "Categorical neutron and meson",
       label: "sec:categorical-hadrons",
       blocks: [
-        // Moved here from §2 on 2026-08-24, the day it landed, on the
-        // detangler's measurement rather than on topic. It was placed in §2
-        // because it `interprets: def:derived-atom` and explains that
-        // definition's step 4 — a good reason, but the only one pointing
-        // there. Against it: NO §2 block references it, both its referrers
-        // are in this section, and both blocks it `uses` are in this section,
-        // so in §2 it emitted two forward refs (`-> rem:ilp-solution-count-
-        // unwrap`, `-> rem:categorical-proton-properties`) and here it emits
-        // none — chapter total 10 -> 8. Checked against all nine detangler
-        // criteria before and after: nothing new appears, and section-band,
-        // topic-coherence and no-dependency-cycle pass either way. The
-        // `interprets` edge now points backward, which is what a dependency
-        // should do. Revert if the editorial call outweighs the measurement.
+        "categorical-hadrons-intro",
         "gluon-stabiliser-ledger",
         "categorical-neutron",
         "categorical-neutron-properties",
@@ -371,16 +389,6 @@ export default chapter({
         "meson-scale-independence",
         "meson-scale-independence-calibration",
         "meson-scale-independence-proof",
-        // Placement chosen by the detangler's forward-ref metric rather than
-        // by topic (bean `qou-bzy0`). The obvious home for the antiquark
-        // ledger was §2 — it `interprets: def:derived-atom` and closes a gap
-        // in that section's step 2 — but measured, §2 costs two new forward
-        // refs (`-> def:categorical-meson` and
-        // `-> rem:pion-mass-hyperbolic-threshold`) while here it costs none:
-        // 10 chapter-wide either way, the same 10 that were already there.
-        // Six placements tie at zero and all six are in this section; this is
-        // the only one that does not split the `meson-scale-independence`
-        // statement / calibration / proof triple.
         "pion-mass-hyperbolic-threshold",
         "gamma-gamma-endpoint-selection",
         "gamma-gamma-endpoint-selection-proof",
