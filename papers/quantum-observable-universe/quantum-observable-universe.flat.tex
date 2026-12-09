@@ -337,7 +337,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/e6947c1675d60b7ce41af92a2613e771eadf321c}{\texttt{e6947c167}})}
+\date{2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/690e213467017300730bdbf5bb4a613e83736163}{\texttt{690e21346}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -356,7 +356,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/e6947c1675d60b7ce41af92a2613e771eadf321c}{\texttt{e6947c167}})}
+{\large 2026-12-09 (commit \href{https://github.com/litlfred/qou/commit/690e213467017300730bdbf5bb4a613e83736163}{\texttt{690e21346}})}
 \end{center}
 
 \vspace{0.8em}
@@ -56527,7 +56527,80 @@ This step divides by $2$, $3$ and $7$, which is why they must be invertible. The
 \textbf{Assembly.} Squaring the Seifert ratio gives $\tfrac{225}{49}$, and multiplying by the Hecke factor gives the closed form stated above. The character identity holds over any field and the Seifert ratio over any field of characteristic other than $2$, $3$ and $7$. So the closed form is an identity in $q$, and nothing in it depends on a particular value of the aether parameter. ∎
 \end{proof}
 
-\phantomsection\label{rem:gen3-meson-phi-hecke-seifert-identification}\phantomsection\label{rem:tower-binding-energy}\begin{table}[htbp]
+\phantomsection\label{rem:gen3-meson-phi-hecke-seifert-identification}\begin{theorem}[{Artin $B_3$ conjugation of the muon--electron transition connector to the figure-eight and Borromean words, and division-free first-order jet Fréchet Jacobian of the proton-calibrated muon carrier}]
+  \label{thm:muon-n5-connector-and-frechet}
+  \blockannot[compiled]{thm:muon-n5-connector-and-frechet}{QOU.MassTheory.MuonN5ConnectorAndFrechet.muon_n5_connector_and_frechet_package}{quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet.md}
+  \uses{def:quantum-observable-universe, def:aether-parameter, def:hecke-normal-form}
+Let $G$ be a group equipped with elements $\sigma_0, \sigma_1 \in G$ satisfying the three-strand Artin braid relation $\sigma_0\sigma_1\sigma_0 =\allowbreak{} \sigma_1\sigma_0\sigma_1$ (realized universally in the three-strand Artin braid group $B_3$ and internally in $\mathrm{Aut}\bigl((X \otimes X) \otimes X\bigr)$ for every object $X$ of every braided monoidal category $(\mathcal{C}, \otimes, \beta)$ in a \refterm{quantum-observable-universe}{quantum observable universe}, \hyperref[def:quantum-observable-universe]{Quantum Observable Universe}). Define the three-strand lepton words $\beta_e := \sigma_0\sigma_1\sigma_0$, $\beta_\mu :=\allowbreak{} \sigma_0^4\sigma_1^{-1}$, and $\beta_\tau :=\allowbreak{} \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$, the elementary hyperbolic step $V := \sigma_0\sigma_1^{-1}$ \cite{manin-marcolli2002}, the figure-eight braid word $W_{4_1} :=\allowbreak{} V^2 =\allowbreak{} (\sigma_0\sigma_1^{-1})^2$ \cite{kashaev1997,murakami-murakami2001}, the Borromean core word $W_{\mathrm{Bor}} :=\allowbreak{} V^3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$, and the relative transition connectors $\gamma_{\mu e} :=\allowbreak{} \beta_\mu\beta_e^{-1}$ and $\gamma_{\tau\mu} :=\allowbreak{} \beta_\tau\beta_\mu^{-1}$. Let $R$ be a commutative ring with first-order jet ring $R[\varepsilon]/(\varepsilon^2) =\allowbreak{} \{(x, dx) \mid x, dx \in R\}$ ($(a, da)(b, db) =\allowbreak{} (a b, a\,db +\allowbreak{} da\,b)$), let $q \in R^\times$ be an invertible \refterm{aether-parameter}{aether parameter} (\hyperref[def:aether-parameter]{Aether Parameter}) such that $q - 1 \in R^\times$, and write $h := q - q^{-1} \in R$:
+
+\begin{enumerate}
+  \item \emph{Ring-free Artin $B_3$ conjugation from $\beta_\mu\beta_e^{-1}$ to $V$, $W_{4_1}$, and $W_{\mathrm{Bor}}$.} In $G$, the relative muon--electron connector reduces to $\gamma_{\mu e} =\allowbreak{} \sigma_0^3\sigma_1^{-1}(\sigma_0^2)^{-1}$, and conjugation by $(\sigma_0^2)^{-1}$ transports $\gamma_{\mu e}$ and its powers directly to $V$, $W_{4_1}$, and $W_{\mathrm{Bor}}$ while shifting $\gamma_{\tau\mu}$ to $V$:
+\end{enumerate}
+
+\[
+\begin{aligned}
+(\sigma_0^2)^{-1}(\beta_\mu\beta_e^{-1})\sigma_0^2 &= V, \qquad (\sigma_0^2)^{-1}(\beta_\mu\beta_e^{-1})^2\sigma_0^2 = W_{4_1}, \\
+(\sigma_0^2)^{-1}(\beta_\mu\beta_e^{-1})^3\sigma_0^2 &= W_{\mathrm{Bor}}, \qquad \sigma_0^{-1}(\beta_\tau\beta_\mu^{-1})\sigma_0^3 = V.
+\end{aligned}
+\]
+
+\begin{enumerate}
+  \item \emph{Division-free first-order jet Fréchet Jacobian and four-strand Markov boundary trace.} For any elements $dq, M_\mu, dM_\mu, V_{4_1}, C_p, C_p', K_{12}, dK_{12}, r_{pe}, z \in R$ satisfying the first-order jet carrier equation $\bigl((q, dq) -\allowbreak{} 1\bigr)^2(M_\mu, dM_\mu) =\allowbreak{} (q, dq)^2(V_{4_1}, 0)$, the first-order jet calibration equation $(M_\mu, dM_\mu)(C_p, C_p'\,dq) -\allowbreak{} (K_{12}, dK_{12}) =\allowbreak{} (r_{pe}, 0)$, and the four-strand canonical \refterm{hecke-normal-form}{Hecke normal form} (\hyperref[def:hecke-normal-form]{Hecke normal form in $H_n(q)$}) weight relation $z(q^2 + 1) = q^3$ \cite{rozansky1995,rozansky1997}, one has $M_\mu C_p = r_{pe} + K_{12}$, $h^2 + 4 = (q + q^{-1})^2$, and
+\end{enumerate}
+
+\[
+\begin{aligned}
+q(q - 1)\,dM_\mu &= -2 M_\mu\,dq, \\
+\bigl(2 C_p - q(q - 1)C_p'\bigr)\,dM_\mu &= 2\,dK_{12}, \\
+(r_{pe} + K_{12})\bigl(2 C_p - q(q - 1)C_p'\bigr)(K_{12}\,dM_\mu) &= (2 K_{12} C_p)(M_\mu\,dK_{12}), \\
+q^2(q^2 + 1)^3\bigl(h^5 z(z^2 - h z - 1)\bigr) &= -(q^2 - 1)^5(q^4 + q^2 + 1).
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}[{Proof of the Artin $B_3$ muon--electron connector conjugation and the division-free first-order jet Fréchet Jacobian}]
+  \label{prf:muon-n5-connector-and-frechet}
+  \blockannot[compiled]{prf:muon-n5-connector-and-frechet}{QOU.MassTheory.MuonN5ConnectorAndFrechet.muon_n5_connector_and_frechet_package}{quantum-observable-universe/mass-theory/muon-n5-connector-and-frechet-proof.md}
+  \uses{thm:muon-n5-connector-and-frechet, def:quantum-observable-universe, def:aether-parameter, def:hecke-normal-form}
+\emph{Item 1.} Taking inverses on both sides of $\sigma_0\sigma_1\sigma_0 =\allowbreak{} \sigma_1\sigma_0\sigma_1$ in $G$ gives $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} =\allowbreak{} \sigma_1^{-1}\sigma_0^{-1}\sigma_1^{-1}$. Since $\beta_e^{-1} =\allowbreak{} (\sigma_0\sigma_1\sigma_0)^{-1} =\allowbreak{} \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, substituting into $\gamma_{\mu e} =\allowbreak{} \beta_\mu\beta_e^{-1}$ yields
+
+\[
+\gamma_{\mu e} = \sigma_0^4\sigma_1^{-1}(\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}) = \sigma_0^4(\sigma_1^{-1}\sigma_0^{-1}\sigma_1^{-1})\sigma_0^{-1} = \sigma_0^4(\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1})\sigma_0^{-1} = \sigma_0^3\sigma_1^{-1}(\sigma_0^2)^{-1}.
+\]
+
+Conjugating by $(\sigma_0^2)^{-1}$ cancels two factors of $\sigma_0$ on the left and $(\sigma_0^2)^{-1}\sigma_0^2 = 1$ on the right:
+
+\[
+(\sigma_0^2)^{-1}\gamma_{\mu e}\sigma_0^2 = (\sigma_0^2)^{-1}\sigma_0^3\sigma_1^{-1}(\sigma_0^2)^{-1}\sigma_0^2 = \sigma_0\sigma_1^{-1} = V.
+\]
+
+By induction on $n \in \mathbb{N}$, $(\sigma_0^2)^{-1}\gamma_{\mu e}^{n+1}\sigma_0^2 =\allowbreak{} \bigl((\sigma_0^2)^{-1}\gamma_{\mu e}^n\sigma_0^2\bigr)\bigl((\sigma_0^2)^{-1}\gamma_{\mu e}\sigma_0^2\bigr) =\allowbreak{} V^n\cdot V =\allowbreak{} V^{n+1}$, giving $(\sigma_0^2)^{-1}\gamma_{\mu e}^2\sigma_0^2 =\allowbreak{} V^2 =\allowbreak{} W_{4_1}$ at $n = 2$ and $(\sigma_0^2)^{-1}\gamma_{\mu e}^3\sigma_0^2 =\allowbreak{} V^3 =\allowbreak{} W_{\mathrm{Bor}}$ at $n = 3$. Finally, associativity factors $\beta_\mu =\allowbreak{} \sigma_0^3(\sigma_0\sigma_1^{-1}) =\allowbreak{} \sigma_0^3 V$ and $\beta_\tau =\allowbreak{} \sigma_0(\sigma_0\sigma_1^{-1})(\sigma_0\sigma_1^{-1}) =\allowbreak{} \sigma_0 V^2$, so $\gamma_{\tau\mu} =\allowbreak{} \beta_\tau\beta_\mu^{-1} =\allowbreak{} (\sigma_0 V^2)(V^{-1}(\sigma_0^3)^{-1}) =\allowbreak{} \sigma_0 V(\sigma_0^3)^{-1}$ and $\sigma_0^{-1}\gamma_{\tau\mu}\sigma_0^3 =\allowbreak{} V$.
+
+\emph{Item 2.} Expanding $\bigl((q, dq) -\allowbreak{} 1\bigr)^2(M_\mu, dM_\mu) =\allowbreak{} (q, dq)^2(V_{4_1}, 0)$ in $R[\varepsilon]/(\varepsilon^2)$ equates the base components to $(q - 1)^2 M_\mu = q^2 V_{4_1}$ and the tangent components to
+
+\[
+(q - 1)^2\,dM_\mu + 2(q - 1)M_\mu\,dq = 2 q V_{4_1}\,dq.
+\]
+
+Multiplying the tangent identity by $q$ and replacing $q^2 V_{4_1}$ with $(q - 1)^2 M_\mu$ gives
+
+\[
+q(q - 1)^2\,dM_\mu + 2 q(q - 1)M_\mu\,dq = 2(q - 1)^2 M_\mu\,dq,
+\]
+which rearranges to $(q -\allowbreak{} 1)\bigl(q(q -\allowbreak{} 1)\,dM_\mu +\allowbreak{} 2 M_\mu\,dq\bigr) =\allowbreak{} 0$. Multiplying on the left by $(q - 1)^{-1} \in R^\times$ yields $q(q - 1)\,dM_\mu = -2 M_\mu\,dq$. Next, expanding $(M_\mu, dM_\mu)(C_p, C_p'\,dq) -\allowbreak{} (K_{12}, dK_{12}) =\allowbreak{} (r_{pe}, 0)$ gives $M_\mu C_p = r_{pe} + K_{12}$ on the base component and $C_p\,dM_\mu +\allowbreak{} M_\mu C_p'\,dq =\allowbreak{} dK_{12}$ on the tangent component. Multiplying the tangent equation by $2$ and substituting $2 M_\mu\,dq = -q(q - 1)\,dM_\mu$ eliminates $dq$ to give
+
+\[
+\bigl(2 C_p - q(q - 1)C_p'\bigr)\,dM_\mu = 2\,dK_{12},
+\]
+and multiplying both sides by $(r_{pe} + K_{12})K_{12}$ while substituting $r_{pe} + K_{12} = M_\mu C_p$ on the right produces $(r_{pe} +\allowbreak{} K_{12})\bigl(2 C_p -\allowbreak{} q(q -\allowbreak{} 1)C_p'\bigr)(K_{12}\,dM_\mu) =\allowbreak{} (2 K_{12} C_p)(M_\mu\,dK_{12})$. Because $q\cdot q^{-1} = 1$, expanding $(q -\allowbreak{} q^{-1})^2 +\allowbreak{} 4 =\allowbreak{} q^2 +\allowbreak{} 2 +\allowbreak{} q^{-2} =\allowbreak{} (q +\allowbreak{} q^{-1})^2$ gives $h^2 + 4 = (q + q^{-1})^2$ and $q h = q^2 - 1$. Finally, when $z(q^2 + 1) = q^3$, multiplying $z^2 - h z - 1$ by $(q^2 + 1)^2$ yields
+
+\[
+\bigl(z(q^2 + 1)\bigr)^2 - h(q^2 + 1)\bigl(z(q^2 + 1)\bigr) - (q^2 + 1)^2 = q^6 - (q h)q^2(q^2 + 1) - (q^2 + 1)^2 = -(q^4 + q^2 + 1),
+\]
+so multiplying $h^5 z(z^2 - h z - 1)$ by $q^2(q^2 + 1)^3$ produces $-(q h)^5(q^4 +\allowbreak{} q^2 +\allowbreak{} 1) =\allowbreak{} -(q^2 -\allowbreak{} 1)^5(q^4 +\allowbreak{} q^2 +\allowbreak{} 1)$.
+\end{proof}
+
+\phantomsection\label{rem:muon-n5-connector-and-frechet-comparison}\phantomsection\label{rem:tower-binding-energy}\begin{table}[htbp]
   \centering
   \caption{Tower-binding-energy formula predictions $B_{\mathrm{pred}}$ vs observed $B_{\mathrm{obs}}$ for representative isotopes from hydrogen through calcium, at $q_0 \approx 1.110$. Zero fitted parameters; mean mass error 0.071\% across $Z = 1$ to $Z = 20$.}
   \label{tbl:tower-binding-energy-table-data}
@@ -93856,6 +93929,11 @@ Nikolay Malkin.
   elliptic and rational curves}}.
 \newblock PhD thesis, 2021.
 
+\bibitem{manin-marcolli2002}
+Y.~I. Manin and M.~Marcolli.
+\newblock {Continued fractions, modular symbols, and noncommutative geometry}.
+\newblock {\em Selecta Mathematica}, 8(3):475--521, 2002.
+
 \bibitem{manin1988}
 Yuri~I. Manin.
 \newblock {\em {Quantum Groups and Non-Commutative Geometry}}.
@@ -94328,6 +94406,18 @@ Marc Rosso and Vaughan F.~R. Jones.
 \newblock {On the invariants of torus knots derived from quantum groups}.
 \newblock {\em Journal of Knot Theory and Its Ramifications}, 2(1):97--112,
   1993.
+
+\bibitem{rozansky1995}
+L.~Rozansky.
+\newblock {Witten's invariants of rational homology spheres at prime values of
+  K and trivial connection contribution}.
+\newblock 1995.
+
+\bibitem{rozansky1997}
+L.~Rozansky.
+\newblock {Higher order terms in the Melvin-Morton expansion of the colored
+  Jones polynomial}.
+\newblock {\em Communications in Mathematical Physics}, 183(2):291--306, 1997.
 
 \bibitem{rucker2012}
 Rudy Rucker.
