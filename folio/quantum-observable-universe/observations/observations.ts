@@ -240,6 +240,9 @@ export default chapter({
         "miyazawa-mec-twostage-mb-and-cat6-pion-scales-proof",
         "miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
         "miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison",
+        "coupled-qou-beyond-sm-predictive-system",
+        "coupled-qou-beyond-sm-predictive-system-proof",
+        "coupled-qou-beyond-sm-predictive-system-comparison",
       ],
     }),
     section({
