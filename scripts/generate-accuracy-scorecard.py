@@ -505,7 +505,7 @@ PRODUCTION_NUCLEAR_ARM = (
 _PROD_WITNESS_LINK = f"[witness]({PRODUCTION_NUCLEAR_ARM[0]})"
 _PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit; " + _PROD_WITNESS_LINK + " `arm_4`):"
 _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
-    ("Table 3.1b", "**All Measured", "Nuclear rest masses, 2542 nuclei (median)", "Median", "§2d"),
+    ("Table 3.1b", "**Production arm", f"Nuclear rest masses, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
     ("Table 3.2b", "**Production arm", f"Nuclear binding energy, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
     ("Table 3.4b", "**Production arm", f"β⁻-decay energy, 1009 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", ""),
     ("Table 3.5b", "**Production arm", f"α-decay energy, 1051 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Relative", ""),
@@ -554,7 +554,13 @@ def _key_table(text: str) -> str:
         k = _col(hdr, errc)
         err = r[k] if k is not None else "—"
         w = _col(hdr, "Within")
-        within = (f"no: {r[w].split('/')[0].strip(' `')} of {r[1].strip('`')} within 1σ" if w is not None else "no σ comparison (spread far above AME uncertainty)")
+        w_cnt = r[w].split('/')[0].strip(' `') if w is not None else ""
+        if w is None:
+            within = "no σ comparison (spread far above AME uncertainty)"
+        elif w_cnt in ("—", ""):
+            within = "no σ comparison (the witness records no per-nuclide pulls)"
+        else:
+            within = f"no: {w_cnt} of {r[1].strip('`')} within 1σ"
         last = r[-1]
         st = _status_word(last) if last.startswith("**[") else f"**Conditional**, see {_D2}"
         rows.append(f"| {lab} | — | not computed | AME2020 | — | {err} | {within} | {st} |")
@@ -1380,6 +1386,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_mean(b_rels) * HUNDRED, 2)}%` | `{_fmt_fixed(_median(b_rels) * HUNDRED, 2)}%` | "
             f"`{_fmt_ppq(_median(b_rels))}` | `{_fmt_fixed(bpa_pred, 3)}` | `{_fmt_fixed(bpa_exp, 3)}` |"
         )
+    # Production-arm rest mass (owner card 2026-12-10, "Recompute on arm_4 (Recommended)"): the producer
+    # of PRODUCTION_NUCLEAR_ARM composes M = Z m_p^pred + N m_n^pred - B_arm over the 2,548 measured
+    # nuclides; the key table's rest-mass row reads this row. The band rows above stay the tetrahedral arm.
+    _prod_arm_m = lnsc["ablation_arms"][PRODUCTION_NUCLEAR_ARM[1]]
+    mass_band_rows.append(
+        f"| {_PROD_ROW_LABEL} rest mass, all measured ($A = 2\\dots 270$) | `2548` | "
+        f"`{_fmt_fixed(_m(_prod_arm_m['rest_mass_2548_mean_pct']), 4)}%` | **`{_fmt_fixed(_m(_prod_arm_m['rest_mass_2548_median_pct']), 4)}%`** | "
+        f"`{_fmt_ppq(_m(_prod_arm_m['rest_mass_2548_median_pct']) / HUNDRED)}` | — | — | "
+        f"**[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** on "
+        f"[`conj:lipkin-nogami-shared-core-qbeta-qalpha`](folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md) "
+        f"(`2,542`-nuclide subset: `{_fmt_fixed(_m(_prod_arm_m['rest_mass_2542_subset_median_pct']), 4)}%` median) |"
+    )
 
     cond_ledger_rows: list[str] = []
     for _rid, _r in es_rows.items():
@@ -4066,14 +4084,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Not at `1 ppQ`** (input floor `3.13e5 ppQ`) | {_group(cat1_pairs)} |"
         ),
         (
-            f"| **1. Mass** (Nuclear Rest Mass $A \\ge 2$) | 3D $q$-tetrahedral `m_symbolic_MeV` vs AME2020 | `{len(nuclide_records)}` | "
+            f"| **1. Mass** (Nuclear Rest Mass $A \\ge 2$) | Tetrahedral arm: 3D $q$-tetrahedral `m_symbolic_MeV` vs AME2020 (production arm `arm_4`: `{_fmt_fixed(_m(lnsc['ablation_arms'][PRODUCTION_NUCLEAR_ARM[1]]['rest_mass_2548_median_pct']), 4)}%` median on `2,548`, Table 3.1b) | `{len(nuclide_records)}` | "
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
             f"`{_fmt_ppq(_median(all_m_rels))}` | `{nuc_m_1s} / {len(nuclide_records)}` | `{nuc_m_3s} / {len(nuclide_records)}` | "
             f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored constituent $m_n$) | "
             f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap, linear spectral measure & strong charge symmetry for Z > N) |"
         ),
         (
-            f"| **2. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Production 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2b–c) | "
+            f"| **2. Binding Energy** ($A \\ge 2$, 3D $q$-Tetrahedral) | Tetrahedral arm (production until 2026-12-10): 3D FCC $q$-tetrahedral + TV hinge simplicial network (Table 3.2b–c; production arm `arm_4`: `{_fmt_fixed(_m(lnsc['ablation_arms'][PRODUCTION_NUCLEAR_ARM[1]]['binding_2548_median_pct']), 3)}%` median on `2,548`) | "
             f"`{len(nuclide_records)}` (`{cnt_2548}` w/ ${{}}^3\\mathrm{{He}}, {{}}^4\\mathrm{{He}}$) | "
             f"**`{_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['mean_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | "
             f"**`{_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}%`** (mass table `B_pred_MeV`; `{_fmt_fixed(_m(t3d_bands['All_measured_A_ge_2']['median_abs_rel_err_3d_beta']) * HUNDRED, 2)}%` 3D $\\beta$-gap, Table 3.2c) | `{_fmt_ppq(_median(all_b_rels))}` | "
