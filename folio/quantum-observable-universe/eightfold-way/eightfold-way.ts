@@ -71,7 +71,6 @@ export default chapter({
       blocks: [
         "baryon-multiplets-intro",
         "flavoured-quantum-observable-universe",
-        "quantum-schur-weyl-duality",
         "schur-weyl-eightfold",
         "schur-weyl-eightfold-proof",
         "borromean-decuplet-derivation",

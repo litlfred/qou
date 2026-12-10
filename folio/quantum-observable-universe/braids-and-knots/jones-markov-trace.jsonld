@@ -12,8 +12,9 @@
   ],
   "label": "thm:jones-markov-trace",
   "kind": "theorem",
-  "title": "Existence and non-degeneracy of the Markov trace (Jones, 1987)",
+  "title": "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
   ],

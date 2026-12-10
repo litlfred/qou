@@ -1,0 +1,8 @@
+{
+  "_comment": "Draining baseline for computations/audits/truncating_open_import_audit.py (bean qou-oyde). Maps repo-relative path -> count of truncating with-open(w) blocks that import inside. Counts may only shrink; fix with qou_substrate.witness.atomic_write_json or WitnessBuilder.save().",
+  "total_files": 1,
+  "total_sites": 1,
+  "files": {
+    "computations/probes/qbeta_exponentiated_per_block_probe.py": 1
+  }
+}

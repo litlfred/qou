@@ -1131,9 +1131,20 @@ def main() -> int:
             return q_n_cott + d_sym + d_coul + d_sh_hf + (p_dau - p_par) + delta_be_qbeta_tfsd_mev(za)
 
         rels_2548: list[mp.mpf] = []
-        for zi, ni, _ai, _lbl, b_ame, _m_ame, _in2542 in nuclides_2548:
+        # Composite nuclear rest mass M = Z m_p^pred + N m_n^pred - B_arm against
+        # M_AME = Z m_p + N m_n - B_AME, the same composition as the 2,548 atlas weld
+        # (owner card 2026-12-10, "Recompute on arm_4 (Recommended)"). A reporting
+        # addition: no new physics and no parameter; B_arm is unchanged.
+        mass_rels_2548: list[mp.mpf] = []
+        mass_rels_2542: list[mp.mpf] = []
+        for zi, ni, _ai, _lbl, b_ame, m_ame, in2542 in nuclides_2548:
             bp = bmap[(zi, ni)]
             rels_2548.append(abs(bp - b_ame) / b_ame * hundred)
+            m_pred_nuc = mp.mpf(zi) * m_p_pred + mp.mpf(ni) * m_n_pred - bp
+            m_rel_pct = abs(m_pred_nuc - m_ame) / m_ame * hundred
+            mass_rels_2548.append(m_rel_pct)
+            if in2542:
+                mass_rels_2542.append(m_rel_pct)
 
         qa_1051_pct: list[mp.mpf] = []
         qa_heavy_pct: list[mp.mpf] = []
@@ -1230,6 +1241,11 @@ def main() -> int:
         arms_out[arm_name] = {
             "binding_2548_median_pct": fmt(_median(rels_2548)),
             "binding_2548_mean_pct": fmt(_mean(rels_2548)),
+            "rest_mass_2548_median_pct": fmt(_median(mass_rels_2548)),
+            "rest_mass_2548_mean_pct": fmt(_mean(mass_rels_2548)),
+            "rest_mass_2542_subset_median_pct": fmt(_median(mass_rels_2542)),
+            "rest_mass_2542_subset_mean_pct": fmt(_mean(mass_rels_2542)),
+            "rest_mass_2542_subset_count": len(mass_rels_2542),
             "qalpha_1051_median_pct": fmt(_median(qa_1051_pct)),
             "qalpha_heavy_A_ge_150_median_pct": fmt(_median(qa_heavy_pct)),
             "qalpha_midheavy_150_to_209_median_pct": fmt(_median(qa_mid_150_210_pct)),
