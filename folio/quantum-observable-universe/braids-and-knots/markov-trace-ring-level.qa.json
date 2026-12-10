@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bf512951aaa3",
+          "ts": "4fd16a9abe38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:dirac-sibling-author-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T16:00:40.498Z",
+        "reviewed_sha": "c1e895c4191e7ec5131bc2ea34fa6beb5d61cdea",
+        "notes": "Author review (not independent), 2026-12-10: items 1-5 = the 7 conjuncts of markov_trace_ring_level (tr 1 = 1; trace; tr(iota x) = tr x; Markov sigma with q^3 dinv and sigma^-1 with qi dinv; TL value q dinv and (q dinv)(q+qi)=1). Lean Hecke R q qi n is the paper's H_{n+1}; relation sigma^2 = (q-qi)sigma + q qi. Existence only; uniqueness stays cited in thm:jones-markov-trace. Independent re-review requested."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T16:00:40.498Z"
+}
