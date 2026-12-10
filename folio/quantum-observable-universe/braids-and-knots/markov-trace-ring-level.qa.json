@@ -16,8 +16,25 @@
         "reviewed_at": "2026-12-10T16:00:40.498Z",
         "reviewed_sha": "c1e895c4191e7ec5131bc2ea34fa6beb5d61cdea",
         "notes": "Author review (not independent), 2026-12-10: items 1-5 = the 7 conjuncts of markov_trace_ring_level (tr 1 = 1; trace; tr(iota x) = tr x; Markov sigma with q^3 dinv and sigma^-1 with qi dinv; TL value q dinv and (q dinv)(q+qi)=1). Lean Hecke R q qi n is the paper's H_{n+1}; relation sigma^2 = (q-qi)sigma + q qi. Existence only; uniqueness stays cited in thm:jones-markov-trace. Independent re-review requested."
+      },
+      {
+        "field_hash": {
+          "md": "bf512951aaa3",
+          "ts": "4fd16a9abe38",
+          "lean": "f820add54718",
+          "lean_statement": "7d48b25239da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T19:01:53.561Z",
+        "reviewed_sha": "81769aa1afbea0ed9dd1babf328c193e3e4b7260",
+        "notes": "Independent agreement review (reviewer did not author). markov_trace_ring_level (q*qi = 1, (1+q^2)*dinv = 1, every n): tr(1) = 1, tr(xy) = tr(yx), tower compatibility, tr(iota(x) sigma) = q^3 dinv tr(x) = z tr(x), tr(iota(x) sigma^-1) = qi dinv tr(x), tr(iota(x)(q - sigma)) = q dinv tr(x), and q dinv (q + qi) = 1: items 1-5 exactly (Lean's Hecke index n counts generators; the narrative's H_n counts strands, a relabelling covering all n). Non-vacuous: normalizedOcneanuTrace is the concrete d = 2 weighted trace, and tr(1) = 1 with the Markov move fixes it as nonzero. Existence only, as stated; uniqueness and weights are left to thm:jones-markov-trace. Narrative proof explains (Jimbo matrix, colour weights q^{2b}, the colour-independent curl sum q^3). Compiled: lean-direct-cone -j 1, 4/4; no sorry; axioms propext, Classical.choice, Quot.sound. Users: of the 19 repointed, none states uniqueness, y_lambda, Schur-Weyl vanishing, a TL quotient or a C-only fact; vhat-pair-commutation-trace, block-multiplicativity-v-free and corrected-markov-trace work with a Markov trace of free parameter z taken as a hypothesis, so they need no existence statement at all; habiro-pochhammer-bridge uses no trace property. No user needs (b)."
       }
     ]
   },
-  "updated_at": "2026-12-10T16:00:40.498Z"
+  "updated_at": "2026-12-10T19:01:53.561Z"
 }
