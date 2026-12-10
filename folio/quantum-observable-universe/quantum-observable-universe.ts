@@ -54,18 +54,29 @@ export default paper({
     "in the genus-four Bring surface $\\Sigma_4$ ($\\chi = -6$), to Archimedean " +
     "period evaluations at the substrate parameter $q_0$, and finally to " +
     "dimensionless mass ratios, binding energies, and couplings.  " +
-    "Part~I establishes the categorical axioms, the five-step framing arc across " +
-    "Archimedean and non-Archimedean models, and the quantum lifting and descent " +
-    "tower.  Part~II develops the structural mechanics: braid and Hecke " +
-    "representations, the geometry of Bring's surface, the knot--particle and " +
-    "confinement hierarchy, the Eightfold Way flavour and octonionic colour " +
-    "structure, the categorical mass endomorphism and $q$-hyperbolic kinematics, " +
-    "the elementary-particle and nuclear mass pipeline, many-body Gröbner--Shirshov " +
-    "binding, and the emergence of contact-geometric gravity.  Part~III compares " +
-    "the resulting spectra against experimental data and extends the braid " +
-    "formalism to molecular and organic chemistry.  Part~IV treats brane fluid " +
-    "dynamics, Markov-trace stochastic mechanics, information-theoretic complexity, " +
-    "and internalised measurement.",
+    "The work is in six volumes and appendices.  " +
+    "Volume~0, the Prologue, says where the results and key formulas are and " +
+    "gives reading paths for physicists and for mathematicians.  " +
+    "Volume~I, Braided Monoidal Foundations, states the categorical axioms of " +
+    "quantum universes and quantum observable universes, builds electrical " +
+    "networks and their Kron reduction from categorical steps, and constructs the " +
+    "quantum lifting and descent tower.  " +
+    "Volume~II, Transcription, carries the category to physics along the five-step " +
+    "arc: braid and Hecke representations with the Jones--Markov trace, the " +
+    "categorical mass endomorphism, $q$-hyperbolic geometry, and Bring's surface.  " +
+    "Volume~III, The Gauge Category and its Standard-Model Representations (in preparation), " +
+    "treats " +
+    "crossings, exchange and chirality, hypercharge, flavour multiplets, couplings " +
+    "and mixing as algebraic structure, before any value is evaluated.  " +
+    "Volume~IV, Particles, Matter and Dynamics, develops the knot--particle and " +
+    "confinement hierarchy, the Eightfold Way, the mass pipeline, nuclear binding, " +
+    "molecular and organic chemistry, brane fluid dynamics, Markov-trace stochastic " +
+    "mechanics, information theory, measurement, and contact-geometric gravity.  " +
+    "Volume~V, Empirical Comparisons, sets the predicted spectra against " +
+    "experimental data.  " +
+    "The appendices hold reference tables, algorithms, the Standard-Model " +
+    "parameter ledger, surreal and non-Archimedean extensions, notes on the Lean " +
+    "formalisation, the notation register, and classical results used by reference.",
   macros: {
     // NOTE: `\pp` is intentionally NOT defined here. The shared preamble
     // (latex/preamble.tex) defines `\pp` = `p` (the p-adic / finite-field
