@@ -639,4 +639,114 @@ end QouUniversalInput
 
 end UniversalQouSubring
 
+/-! ## Bundled statement of `thm:denominator-free-commring-formulations` -/
+
+open QouUniversalInput in
+/-- **`thm:denominator-free-commring-formulations`, parts 1–4, over every commutative ring `R`.**
+1. `R⟨⟨u⟩⟩` (`HurwitzSeries R`, a `CommRing`) has `γ_i ⋆ γ_j = C(i+j, i) γ_{i+j}`, the shift
+   derivative is a derivation, `exp_DP(au) ⋆ exp_DP(bu) = exp_DP((a+b)u)` with `exp_DP(u)` a unit,
+   `τ_H : R[[u]] →+* R⟨⟨u⟩⟩`, and the rescaled even `4₁` cumulants lift to
+   `γ₂ + 147 γ₄ + 155919 γ₆ + 627382323 γ₈ ∈ ℤ⟨⟨u⟩⟩`.
+2. `B(X)` satisfies `(1 - 4X) ϑ B - 2X B = 0`; an odd-Euler tower obeys the order-3 equation and
+   `(2n+1)² [Xⁿ] P₂ = C(2n, n)`, is unique without `ℕ`-torsion, has no solution over `ℤ`, and is
+   inhabited over `ℚ`.
+3. `A_j(q + q⁻¹ - 2) = q^j + q^{-j}`, `u^m` divides the `m`-th Habiro term, the partial sums
+   stabilise `u`-adically and evaluate to Kashaev's sum, and `J(4₁; u)` begins
+   `1 - u + 4u² - 35u³ + 543u⁴ - 13162u⁵ + 459507u⁶`.
+4. The universal localisation identities hold in `R` and commute with every ring map. -/
+theorem denominator_free_commring_formulations :
+    -- Part 1
+    (∀ (R : Type) [CommRing R] (i j : ℕ),
+      (HurwitzSeries.dpGamma i : HurwitzSeries R) * HurwitzSeries.dpGamma j =
+        HurwitzSeries.C (Nat.choose (i + j) i : R) * HurwitzSeries.dpGamma (i + j)) ∧
+    (∀ (R : Type) [CommRing R] (f g : HurwitzSeries R),
+      HurwitzSeries.dpDeriv (f * g) =
+        HurwitzSeries.dpDeriv f * g + f * HurwitzSeries.dpDeriv g) ∧
+    (∀ (R : Type) [CommRing R] (a b : R),
+      HurwitzSeries.expDPScaled a * HurwitzSeries.expDPScaled b =
+        HurwitzSeries.expDPScaled (a + b)) ∧
+    (∀ (R : Type) [CommRing R],
+      ((HurwitzSeries.expDPUnit R : (HurwitzSeries R)ˣ) : HurwitzSeries R) =
+        HurwitzSeries.expDP R) ∧
+    (∀ (R : Type) [CommRing R] (f : PowerSeries R) (n : ℕ),
+      (HurwitzSeries.toHurwitz R f).coeff n = (n.factorial : R) * PowerSeries.coeff n f) ∧
+    (HurwitzSeries.toHurwitz ℚ HurwitzSeries.fourOneEvenScaledPowerSeries =
+        HurwitzSeries.map (Int.castRingHom ℚ) HurwitzSeries.fourOneEvenKashaevHurwitz ∧
+      HurwitzSeries.fourOneEvenKashaevHurwitz.coeff 2 = 1 ∧
+      HurwitzSeries.fourOneEvenKashaevHurwitz.coeff 4 = 147 ∧
+      HurwitzSeries.fourOneEvenKashaevHurwitz.coeff 6 = 155919 ∧
+      HurwitzSeries.fourOneEvenKashaevHurwitz.coeff 8 = 627382323) ∧
+    (∀ m ∈ ([1, 2, 3, 4] : List ℕ),
+      ((2 * m).factorial : ℚ) * (omega41Quad (2 * m)).rat * (27 / 4 : ℚ) ^ m =
+        (HurwitzSeries.fourOneEvenKashaevHurwitz.coeff (2 * m) : ℚ)) ∧
+    -- Part 2
+    (∀ (R : Type) [CommRing R],
+      (1 - 4 * PowerSeries.X) * eulerThetaR (centralBinomSeriesR R) -
+        2 * PowerSeries.X * centralBinomSeriesR R = 0) ∧
+    (∀ (R : Type) [CommRing R] (P1 P2 : PowerSeries R), IsOddEulerPeriodTower R P1 P2 →
+      (1 - 4 * PowerSeries.X) * eulerThetaR (oddEulerD (oddEulerD P2)) -
+          2 * PowerSeries.X * oddEulerD (oddEulerD P2) = 0 ∧
+        ∀ n : ℕ, (2 * (n : R) + 1) ^ 2 * PowerSeries.coeff n P2 = (n.centralBinom : R)) ∧
+    (∀ (R : Type) [CommRing R] [NoZeroSMulDivisors ℕ R] (P1 P2 Q1 Q2 : PowerSeries R),
+      IsOddEulerPeriodTower R P1 P2 → IsOddEulerPeriodTower R Q1 Q2 → P1 = Q1 ∧ P2 = Q2) ∧
+    (¬ ∃ P1 P2 : PowerSeries ℤ, IsOddEulerPeriodTower ℤ P1 P2) ∧
+    IsOddEulerPeriodTower ℚ (ratCatalanPeriodJet 1) (ratCatalanPeriodJet 2) ∧
+    -- Part 3
+    (∀ (R : Type) [CommRing R] (q : Rˣ) (j : ℕ),
+      (chebChordPoly R j).eval ((q : R) + ((q⁻¹ : Rˣ) : R) - 2) =
+        (q : R) ^ j + ((q⁻¹ : Rˣ) : R) ^ j) ∧
+    (∀ (R : Type) [CommRing R] (m : ℕ), Polynomial.X ^ m ∣ habiroChordTermPoly R m) ∧
+    (∀ (R : Type) [CommRing R] (k M₁ M₂ : ℕ), k < M₁ → k < M₂ →
+      (habiroChordPartialPoly R M₁).coeff k = (habiroChordPartialPoly R M₂).coeff k) ∧
+    (∀ (R : Type) [CommRing R] (q : Rˣ) (M : ℕ),
+      (habiroChordPartialPoly R M).eval ((q : R) + ((q⁻¹ : Rˣ) : R) - 2) =
+        kashaevFourOneSum q M) ∧
+    (∀ (R : Type) [CommRing R],
+      PowerSeries.coeff 0 (habiroFourOneFormalSeries R) = 1 ∧
+      PowerSeries.coeff 1 (habiroFourOneFormalSeries R) = -1 ∧
+      PowerSeries.coeff 2 (habiroFourOneFormalSeries R) = 4 ∧
+      PowerSeries.coeff 3 (habiroFourOneFormalSeries R) = -35 ∧
+      PowerSeries.coeff 4 (habiroFourOneFormalSeries R) = 543 ∧
+      PowerSeries.coeff 5 (habiroFourOneFormalSeries R) = -13162 ∧
+      PowerSeries.coeff 6 (habiroFourOneFormalSeries R) = 459507) ∧
+    -- Part 4
+    (∀ (R : Type) [CommRing R] (I : QouUniversalInput R),
+      ((I.hbarQUnit : Rˣ) : R) = I.hbarQ ∧
+      ((I.barSymmUUnit : Rˣ) : R) = I.barSymmU ∧
+      ((I.q : R) ^ 2 + 1) * I.convDWeightZ = (I.q : R) ^ 3 ∧
+      ((I.q : R) ^ 2 + 1) * (I.heckeH * I.convDWeightZ + 1) = (I.q : R) ^ 4 + 1 ∧
+      (I.q : R) ^ 2 * I.hbarQ * I.e0OverMe = 1 ∧
+      ((I.q : R) - 1) ^ 2 * I.eOscOverMe = 1 ∧
+      ((I.heckeH ^ 2 + 4) * (I.q : R) ^ 3) * I.borromeanFactor =
+        (4 + I.heckeH ^ 2 - 3 * I.heckeH ^ 4 - I.heckeH ^ 6) *
+          (((I.q : R) + ((I.q⁻¹ : Rˣ) : R)) *
+            ((I.q : R) ^ 2 + 1 + ((I.q⁻¹ : Rˣ) : R) ^ 2)) ∧
+      I.koideUntwistedTraceSym = I.koideUntwistedTraceMixed) ∧
+    (∀ (R S : Type) [CommRing R] [CommRing S] (φ : R →+* S) (I : QouUniversalInput R),
+      (I.map φ).hbarQ = φ I.hbarQ ∧
+      (I.map φ).barSymmU = φ I.barSymmU ∧
+      (I.map φ).convDWeightZ = φ I.convDWeightZ ∧
+      (I.map φ).e0OverMe = φ I.e0OverMe ∧
+      (I.map φ).eOscOverMe = φ I.eOscOverMe ∧
+      (I.map φ).borromeanFactor = φ I.borromeanFactor) :=
+  ⟨fun _ _ i j => HurwitzSeries.dpGamma_mul_dpGamma i j,
+    fun _ _ f g => HurwitzSeries.dpDeriv_mul f g,
+    fun _ _ a b => HurwitzSeries.expDPScaled_mul a b,
+    fun _ _ => rfl,
+    fun _ _ f n => HurwitzSeries.coeff_toHurwitz f n,
+    HurwitzSeries.toHurwitz_fourOneEvenScaled_eq_int,
+    omega41Quad_even_matches_fourOneEvenKashaevHurwitz,
+    fun R _ => centralBinom_picardFuchs_eq_zero R,
+    fun _ _ _ _ h => oddEulerPeriodTower_order3_picardFuchs h,
+    fun _ _ _ _ _ _ _ hP hQ => oddEulerPeriodTower_unique_of_noZeroSMulDivisors hP hQ,
+    not_exists_oddEulerPeriodTower_int,
+    isOddEulerPeriodTower_rat,
+    fun _ _ q j => chebChordPoly_eval_chord q j,
+    fun R _ m => X_pow_dvd_habiroChordTermPoly R m,
+    fun _ _ _ _ _ h₁ h₂ => habiroChordPartialPoly_coeff_stabilizes h₁ h₂,
+    fun _ _ q M => habiroChordPartialPoly_eval_eq_kashaevFourOneSum q M,
+    fun R _ => habiroFourOneFormalSeries_coeffs_zero_to_six R,
+    fun _ _ I => I.universal_observables_identities,
+    fun _ _ _ _ φ I => QouUniversalInput.observables_map φ I⟩
+
 end QOU.Core.DenominatorFreeCommRingFormulations

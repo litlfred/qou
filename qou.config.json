@@ -2,8 +2,8 @@
   "_comment": "This instance's CONFIGURATION -- what the qou folio IS (adapter, QA axes, viewer, simulators, feedback store). Renamed from `harness.config.json` on 2026-09-26 because platform main declares that name RETIRED: `export const LEGACY_HARNESS_CONFIG = \"harness.config.json\"` in cat-harness/schemas/harness-config.ts, docstring 'kept as a constant so check:instance-config can FIND it, never so a reader can fall back to it'. The live name is `<name>.config.json` at the instantiation root, per the owner's 2026-09-20 ruling quoted in that file. Paired with `qou.json`, the declaration.",
   "contentType": "paper",
   "adapter": "paper",
-  "_adapterModule_comment": "Re-pointed 2026-10-04 (story S1): the paper adapter moved from cat-harness/adapters/paper to folio-assistant-sci/adapters/paper (PaperContentAdapter, folio-assistant-sci/adapters/paper/index.ts). Still reached through the `folio-assistant/` platform link that scripts/setup-folio-assistant.sh creates; after the repo split only this path and the dependency below change.",
-  "adapterModule": "folio-assistant/folio-assistant-sci/adapters/paper/index.ts",
+  "_adapterModule_comment": "Re-pointed 2026-10-04 (story S1): the paper adapter moved from cat-harness/adapters/paper to folio-assistant-sci/adapters/paper (PaperContentAdapter). Re-pointed again 2026-12-07 (qou-s12u) from the `folio-assistant/` link to the root mount of folio-assistant-sci.",
+  "adapterModule": "folio-assistant-sci/adapters/paper/index.ts",
   "_dependencies_comment": "Added 2026-10-04 (story S1). The fetchable edge behind qou.json `needs`: folio-assistant-sci still lives inside the folio-assistant monorepo, so `git` is that repository, `ref` equals .folio-assistant-pin, and `path` is the sci directory behind the local platform link. When the sci repository is seeded only this entry changes.",
   "dependencies": {
     "folioAssistant": [
@@ -11,7 +11,7 @@
         "name": "folio-assistant-sci",
         "git": "https://github.com/litlfred/folio-assistant",
         "ref": "3c4d9a7ccd3c1c2cc86076ba063d4e360c100978",
-        "path": "folio-assistant/folio-assistant-sci"
+        "path": "folio-assistant-sci"
       }
     ]
   },
@@ -23,7 +23,7 @@
   "feedbackDir": ".folio-feedback",
   "viewer": {
     "_comment": "`port` is read (src/index.ts -> FolioServer.viewerPort). `dir` currently is not read by anything — kept because it is the documented shape in harness.config.example.json and it does resolve.",
-    "dir": "folio-assistant/cat-harness-tools/viewer",
+    "dir": "cat-harness-tools/viewer",
     "port": 8080
   },
   "simulators": {

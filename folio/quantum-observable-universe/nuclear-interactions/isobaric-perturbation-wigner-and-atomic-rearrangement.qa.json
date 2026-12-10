@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7b5be1447684",
+          "ts": "85b001070479",
+          "lean": "bfd4707d5cb1",
+          "lean_statement": "0e24a3ef1a04"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w7a5-qbeta-sub8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T17:52:06.538Z",
+        "reviewed_sha": "1930067951ee5b6b2a0ca48eea8c777bb929e6c9",
+        "notes": "Verified 1-to-1 item-by-item equivalence between Items 1-4 of thm:isobaric-perturbation-wigner-and-atomic-rearrangement (and prf:isobaric-perturbation-wigner-and-atomic-rearrangement) and the four conjuncts of QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement.isobaric_perturbation_wigner_and_atomic_rearrangement_package over [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 [Field], 0 division /, 0 classical, 0 Real)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T17:52:06.538Z"
+}

@@ -15,7 +15,7 @@ export default theorem({
     "periods",
   ],
   lean: {
-    ref: "qou:QOU.Core.HuygensTautochroneAndAbelCatalanBridge.centralBinomSeries_mul_one_sub_two_X_catalanSeries_eq_one",
+    ref: "qou:QOU.MassTheory.Backing.HuygensAbelCatalanPeriodBridge.huygens_abel_catalan_period_bridge",
     validation: "leanok",
   },
   computation: {

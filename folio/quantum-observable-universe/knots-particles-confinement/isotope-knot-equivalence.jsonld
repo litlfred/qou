@@ -21,7 +21,7 @@
     "isotope",
     "atom-knot"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AtomKnot.isIsotope_equivalence",
+  "leanRef": "qou:QOU.BraidsAndKnots.IsotopeKnot.equivalence",
   "text": "isotope-knot-equivalence.md",
   "leanSource": "isotope-knot-equivalence.lean",
   "provenance": "authored"

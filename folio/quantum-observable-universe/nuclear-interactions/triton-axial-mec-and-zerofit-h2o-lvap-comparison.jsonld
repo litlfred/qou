@@ -1,0 +1,52 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-triton-axial-mec-and-zerofit-h2o-lvap-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:triton-axial-mec-and-zerofit-h2o-lvap-comparison",
+  "kind": "remark",
+  "title": "Empirical comparison of ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ $D$-state and $\\Delta(1232)$ axial meson-exchange half-life arms and zero-fit Slater--Clementi--Coulson $\\mathrm{O\\text{--}H}$ bond energy and water $L_{\\mathrm{vap}}$ arms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-triton-axial-mec-and-zerofit-h2o-lvap",
+    "papers/quantum-observable-universe/blocks/conj-triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
+    "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-triton-axial-mec-and-zerofit-h2o-lvap",
+  "cites": [
+    "references/schiavilla1998",
+    "references/baroni2016",
+    "references/ericson-weise1988",
+    "references/fujita-miyazawa1957",
+    "references/hall-post1967",
+    "references/sirlin1967",
+    "references/wilkinson1982",
+    "references/slater1930",
+    "references/clementi-raimondi1963",
+    "references/heitler-london1927",
+    "references/cusachs1965",
+    "references/pauling1931",
+    "references/bent1961",
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "tritium",
+    "beta-decay",
+    "half-life",
+    "meson-exchange-currents",
+    "covalent-bonding",
+    "slater-screening",
+    "comparison-boundary"
+  ],
+  "text": "triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
+  "provenance": "authored"
+}

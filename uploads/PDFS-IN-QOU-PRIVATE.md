@@ -17,6 +17,19 @@ Owner ruling 2026-11-25: third-party PDFs stay in the private repository `litlfr
 - `uploads/tverberg.pdf`
 - `uploads/zeemanpl.pdf`
 
+Agentic-SE / MCDM arXiv PDFs removed from public qou in `a0fbe79bf0` (2026-11-15); owner card 2026-11-29 (bean qou-bnq7) put them in qou-private (litlfred/qou-private#9):
+
+- `uploads/2402.02172v5.pdf`
+- `uploads/2404.04834v4.pdf`
+- `uploads/2405.14766v2.pdf`
+- `uploads/2505.06046v4.pdf`
+- `uploads/2507.23348v1.pdf`
+- `uploads/2508.21620v2.pdf`
+- `uploads/2509.06388v1.pdf`
+- `uploads/2601.04544v1.pdf`
+- `uploads/2607.00053v1.pdf`
+- `uploads/2607.20636v1.pdf`
+
 Library entries whose PDF is held there (their derived KG, sections and structure.json stay in qou). These pointers lived in each entry's `structure.json` as `source.private_location` until 2026-11-27; that key is not in the `pdf-structure/v1` schema, which is strict, so `check:l1-complete` refused the site build on it.
 
 - `library/arxiv-2202.03067v4/2202.03067v4.pdf`

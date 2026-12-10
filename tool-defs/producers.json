@@ -1598,7 +1598,7 @@
         "computations/probes/hoefsmit-seminormal-form-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/hoefsmit-seminormal-form.ts"
+        "folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.ts"
       ],
       "scriptExists": true
     },
@@ -1709,7 +1709,7 @@
         "computations/probes/piece-a-corner-removal.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/piece-a-corner-removal-obligation.ts"
+        "folio/quantum-observable-universe/quantum-observable-universes/piece-a-corner-removal-obligation.ts"
       ],
       "scriptExists": true
     },

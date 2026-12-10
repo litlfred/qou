@@ -1304,6 +1304,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "figure-eight-branching-rule.lean:60-73 conclusion `(f3 + f111 - f21 : ℤ) + (-f21 : ℤ) * (h ^ 2 : ℝ) = (same)` by `rfl`; `opaque skewSYTCount … := fun _ _ => 0`; docstring 'this declaration asserts nothing'; also `axiom figure_eight_b_zero_iff_row_or_col_axiom`",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "c00b0733edbd",
+          "ts": "86b40e56a660",
+          "lean": "42a13d3c1a77"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:03:06.000Z",
+        "reviewed_sha": "79b2482ff37955e88b6c184ae4be81117e537b8a",
+        "evidence": "figure_eight_branching_rule now states the restated formula for (σ₀σ₁⁻¹)² with +f^{λ/[2,1]}(2h²+h⁴) and is linked. Lean proves the base characters (1, 1, −1+2h²+h⁴) from explicit seminormal matrices checked against the Hecke and braid relations; the restriction step of the narrative (ρ_λ↓H_3 = ⊕ f^{λ/μ} ρ_μ) enters as hypothesis hbranch, matching the proof's Restriction paragraph. Compiles with lean-direct, no sorry."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1795,6 +1813,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "c00b0733edbd",
+          "ts": "86b40e56a660",
+          "lean": "42a13d3c1a77"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:03:06.000Z",
+        "reviewed_sha": "79b2482ff37955e88b6c184ae4be81117e537b8a",
+        "evidence": "figure_eight_branching_rule now states the restated formula for (σ₀σ₁⁻¹)² with +f^{λ/[2,1]}(2h²+h⁴) and is linked. Lean proves the base characters (1, 1, −1+2h²+h⁴) from explicit seminormal matrices checked against the Hecke and braid relations; the restriction step of the narrative (ρ_λ↓H_3 = ⊕ f^{λ/μ} ρ_μ) enters as hypothesis hbranch, matching the proof's Restriction paragraph. Compiles with lean-direct, no sorry."
       }
     ],
     "da-citation-misuse": [

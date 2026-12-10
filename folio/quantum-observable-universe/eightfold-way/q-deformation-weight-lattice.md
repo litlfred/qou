@@ -48,7 +48,7 @@ The following are proved:
 - The root-angle ratio $\cos\theta = a_{ij}/a_{ii} = -1/2$
 .
 
-**What is not established here.**
+**Pending.**
 That Drinfeld--Jimbo quantisation leaves the root datum and its weight
 combinatorics invariant is the
 [deformation theorem for highest-weight modules](#prop:quantum-weight-multiplicities);

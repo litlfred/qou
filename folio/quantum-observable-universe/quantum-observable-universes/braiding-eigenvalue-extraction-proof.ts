@@ -8,6 +8,7 @@ export default proof({
     "thm:su2-emergence",
     "def:quantum-observable-universe",
     "def:aether-parameter",
-    "conj:fibre-rank-naturality",
+    "conj:fibre-rank-naturality", "conj:fibre-polynomial-growth",
+    "conj:braiding-eigenvalue-extraction-conjecture",
   ],
 });

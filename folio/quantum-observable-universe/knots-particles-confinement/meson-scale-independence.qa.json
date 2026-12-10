@@ -1369,19 +1369,58 @@
       {
         "field_hash": {
           "md": "bb37a926b2bb",
-          "ts": "ce990d2054dc",
-          "lean": "8a2a5c5ff333",
-          "lean_statement": "e1d2e8599bb5"
+          "ts": "ee8c7b78518d",
+          "lean": "7533d3a9ab61",
+          "lean_statement": "8ccc5f82ff52"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-E",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:14.352Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "meson-scale-independence.lean:21 'def hopfComplementVolume : ℝ := 0' and :25 'def borromeanComplementVolume : ℝ := 7.32772'; theorem :43-46 proves 'hopfComplementVolume = 0 ∧ 0 < borromeanComplementVolume ∧ ∀ m_e ℏq_inv2, m_e * hopfComplementVolume * ℏq_inv2 = 0' by rfl/norm_num/simp. Definitional restatement: the vanishing is baked into a def, the Borromean volume is a hard-coded decimal (not 8G), and neither the normalisation Vol(K)/ħ_q² on L_+ nor the character-ratio (scale-invariance) claim is stated. Narrative proof is explanatory and itself says the volume fact is not formalised.",
+        "notes": "Smallest fix: either drop the lean.ref (mark the proposition as resting on the cited Seifert-fibred/simplicial-volume fact) or state in Lean the part that is algebraic: for any mass assignment m and c>0, the ratios m_K/m_π are invariant under m ↦ c·m, so no ratio-valued function determines m_π. Remove the 7.32772 literal (no empirical/decimal values in formal proofs)."
+      },
+      {
+        "field_hash": {
+          "md": "a513504247e6",
+          "ts": "95f2e64cc0e2",
+          "lean": "6593f94a45d8",
+          "lean_statement": "3b76d34f5d5f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:38:36.892Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "severity": "major",
+        "evidence": "Statement (.md line 1, italic) asserts 'The Hecke character ratios under additional crossings fix only ratios of meson masses, such as m_K/m_pi.' Neither Lean nor the narrative proves this: meson_scale_independence (.lean:65-68) takes an arbitrary family cs of RatioConstraint as hypothesis, and the proof only asserts 'Each Hecke character ratio fixed by adding crossings to the meson word is a condition of this form.' The rescaling part matches Lean (ratio_rescale .lean:55, meson_scale_independence existence form, no measured values), but lean.ref names only the existence form, while the statement's 'for every c > 0' is ratio_rescale.",
+        "notes": "Smallest fix: move the Hecke sentence out of the italic statement into a remark marked not proved (or phrase the statement as 'Suppose the meson masses are constrained only by ratio conditions b m_i = a m_j ...'); optionally make meson_scale_independence conclude the forall-c rescaling as a conjunct so lean.ref covers the whole statement."
+      },
+      {
+        "field_hash": {
+          "md": "ff3f16390064",
+          "ts": "e5ee971f28d3",
+          "lean": "a83d414de067",
+          "lean_statement": "0471b3ba8d96"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:proof-backlog",
+          "id": "agent:kpc-rereview-R7",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T18:49:33.956Z",
-        "reviewed_sha": "c225f16096f509bfaf74e38fb46aa7f35d437791",
-        "notes": "Narrative proof rewritten to follow the lean.ref declaration step by step; Lean verified sorry-free (PR #13059)."
+        "reviewed_at": "2026-12-08T00:51:05.618Z",
+        "reviewed_sha": "81bd5a45b1a084ee323b60033bdc69bd0363976a",
+        "evidence": "Narrowed italic statement (ratio conditions b m_i = a m_j; positive m satisfying a family; every c>0 gives positive c·m satisfying them; so m_pi not determined) = meson_scale_independence (meson-scale-independence.lean:68-72): conjunct 1 'forall c, 0 < c → (forall i, 0 < c * m i) ∧ (forall C ∈ cs, C.Holds (fun i => c * m i))', conjunct 2 '∃ m', positive, satisfies cs, m' π ≠ m π'. Over an ordered comm ring, no division, no measured values, no sorry; compiles. Hecke-ratio claim and Seifert-fibred volume vanishing now sit in remarks marked 'not proved here' / 'cited, not proved here', fixing R5's fail. Proof explains the ratio/rescaling mechanism.",
+        "notes": "Result is elementary but genuine; the physics content (Hecke ratios are ratio conditions) is explicitly a hypothesis outside the statement."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2576,6 +2615,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:49:33.956Z",
+  "updated_at": "2026-12-08T00:51:05.618Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

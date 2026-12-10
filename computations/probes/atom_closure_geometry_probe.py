@@ -81,13 +81,16 @@ def _close(atom_canonical_crossings, spherogram, Z, N, inter, order, avg):
     """Markov-close the word and ask SnapPy for a hyperbolic structure."""
     crossings = atom_canonical_crossings(Z, N, include_inter=inter,
                                          intra_order=order)
+    from canonical_braid_crossings import sign_for_ctype  # noqa: PLC0415
     word: list[int] = []
     for gen, ctype in crossings:
         letter = gen + 1
-        if ctype == "sigma":
-            word.append(letter)
-        elif ctype == "sigma_inv":
-            word.append(-letter)
+        # Braid sign via the canonical encoding, 0 for BOTH averaged kinds
+        # (bean qou-odkf: it raises on an unknown ctype, where a private
+        # `elif` chain would have resolved it as an averaged letter).
+        sign = sign_for_ctype(ctype)
+        if sign:
+            word.append(sign * letter)
         elif avg == "+":
             word.append(letter)
         elif avg == "-":

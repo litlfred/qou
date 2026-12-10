@@ -2,7 +2,7 @@ Let $\Gamma$ be the vertex graph of the regular map $\{5,4\}$ of :refterm[Bring'
 $$
   E - (V - 1) - (F - 1) = 2 - \chi = 2g = 8
 $$
-edges remain, and their fundamental cycles give a basis of $H_1$. This matches the dimension of $H^1(\text{Bring}; \mathbb{R})$ proved in Lean.
+edges remain, and their fundamental cycles give a basis of $H_1$.
 
 By Kirchhoff's matrix-tree theorem \cite{biggs1993}, the number of spanning trees is the product of the nonzero Laplace eigenvalues divided by the number of vertices. For $\Gamma$, whose spectrum is given in [the discrete sunset](#prop:bring-discrete-sunset), this is
 $$

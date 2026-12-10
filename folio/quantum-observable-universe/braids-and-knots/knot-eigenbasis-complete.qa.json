@@ -1066,6 +1066,24 @@
         },
         "reviewed_at": "2026-08-09T13:00:19.171Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
+      },
+      {
+        "field_hash": {
+          "md": "09230a25f3eb",
+          "ts": "d1caff1ad3ab",
+          "lean": "db5fee60613e",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:08.634Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.Braiding.knot_eigenbasis_complete (braids-and-knots/knot-eigenbasis-complete.lean:353): conclusion obtained by projecting fields 'complete' and 'summands_detected' of the input structure KnotEigenbasisData over arbitrary Type* carriers; no semisimplicity, Schur-Weyl, Alexander or detection content is derived. Self-assuming structure hypothesis => vacuous.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1308,6 +1326,24 @@
         "reviewed_sha": "c87aa9c757e841db81341bde59da76b34fd2ece6",
         "severity": "major",
         "evidence": "Re-review after #8075 (summands now labelled by partitions; knot-type reading moved to a remark). knot-eigenbasis-complete.lean:382 is unchanged and still projects KnotEigenbasisData fields (decomp.complete etc.), so the conclusion is assumed rather than derived."
+      },
+      {
+        "field_hash": {
+          "md": "09230a25f3eb",
+          "ts": "d1caff1ad3ab",
+          "lean": "db5fee60613e",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:08.607Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.Braiding.knot_eigenbasis_complete (braids-and-knots/knot-eigenbasis-complete.lean:353) takes 'kec : KnotEigenbasisData q qi n' whose fields are the conclusions: SchurWeylDecomposition.complete ': forall v : tensorPower, exists mu ... summand_embed mu h w s = v' (tensorPower, V_irrep, S_irrep are arbitrary Type* fields, not V^{\\otimes n} or Hecke modules), AlexanderSurjectivity.surjective over arbitrary Link/Braid types, and 'summands_detected : forall mu in decomp.partitions, exists beta, trBlock mu (braid_rep beta) != 0'. The theorem just composes complete with summands_detected. Semisimplicity, q-Schur-Weyl / TL factorisation, the two-row restriction, Alexander's theorem, nonvanishing of y_lambda and the direct-limit spanning (items 1-3) are all assumed, not proved. Hypotheses assume the conclusion: vacuous. (two_strand_decomposition / two_strand_blocks_detected at n=2 over R are genuine but are a special case.)",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2588,6 +2624,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T23:30:07.134Z",
+  "updated_at": "2026-12-07T23:52:08.634Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

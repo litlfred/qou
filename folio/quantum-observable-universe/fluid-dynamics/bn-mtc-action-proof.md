@@ -1,14 +1,11 @@
-**Idea.** A transposition squares to the identity; the braiding does not. A homomorphism out of $S_n$ must send the square of a transposition to the identity, so a representation that sends $\sigma_i$ to an element whose square is not the identity cannot pass through $S_n$.
-
-**Proof.** Well-definedness of $\rho_n$ is the coherence theorem for braided
+**Proof.** The representation comes for free from the axioms of a braided category, and the only question is whether it remembers the difference between a crossing and its inverse; that is decided by the square of the braiding on $\mathbf{V} \otimes \mathbf{V}$. Each $c_i$ is invertible because $c_{\mathbf{V},\mathbf{V}}$ is an isomorphism, so $\rho_n$ lands in automorphisms. Well-definedness of $\rho_n$ is the coherence theorem for braided
 monoidal categories: the assignment $\sigma_i \mapsto c_i$ satisfies
 the braid relations $\sigma_i \sigma_{i+1} \sigma_i =
-\sigma_{i+1} \sigma_i \sigma_{i+1}$ by the hexagon axiom for $c$,
+\sigma_{i+1} \sigma_i \sigma_{i+1}$ by the hexagon axioms together with naturality of $c$ (the Yang–Baxter equation),
 and $\sigma_i \sigma_j = \sigma_j \sigma_i$ for $|i - j| \geq 2$ by
 the interchange law.
 
-Non-factorisation through $S_n$: the symmetric group relation
-$\sigma_i^{\,2} = e$ would force
+Non-factorisation through $S_n$: $S_n$ is $B_n$ modulo the relations $\sigma_i^{\,2} = e$, so $\rho_n$ factors through $S_n$ exactly when every $\rho_n(\sigma_i^{\,2})$ is the identity. The relation $\sigma_i^{\,2} = e$ would force
 $\rho_n(\sigma_i^{\,2}) = c_{\mathbf{V}, \mathbf{V}}^{\,2}
 = \mathrm{id}_{\mathbf{V} \otimes \mathbf{V}}$
 on the $i$-th factor, contradicting the hypothesis

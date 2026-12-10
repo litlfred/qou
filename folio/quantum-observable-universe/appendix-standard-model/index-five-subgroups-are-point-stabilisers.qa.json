@@ -17,7 +17,26 @@
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8ab1b2a1990",
+          "ts": "d7c5a9798408",
+          "lean": "22f03ed740e6",
+          "lean_statement": "20a5dc142111"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:08.446Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. l.123-124 `(H : Subgroup (Perm (Fin 5))) (h : H.index = 5) : ∃ i, ∀ g, g ∈ H ↔ g ∈ stab i` is exactly md:1. Proof (fixes_point_of_card l.51) follows the narrative step for step: orbit-stabiliser |O|∣24, H preserves O, setStab_card_two_three (=12) contradiction, setStab_fixes_point for |O|∈{1,4}, then card equality with stab_card (=24, StrandsAreBringEllipticQuotients.lean:52). stab is the honest filter g i = i. No sorry/axiom."
+      }
     ]
   },
-  "updated_at": "2026-11-28T22:55:41.707Z"
+  "updated_at": "2026-12-07T23:36:08.446Z"
 }

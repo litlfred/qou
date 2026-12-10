@@ -1620,6 +1620,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "12341d0dad8d",
+          "ts": "f401ce87eeb1",
+          "lean": "502ac7746163",
+          "lean_statement": "47269941ad9a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:30.850Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "antisym_vanishes_iff_two_roots: over an ordered field, q>0, from the three Hoefsmit normalisation equations, y_(1^3)=0 iff z=q or z(q^2+1)=q^3, and z=q forces (1,0,0); the uniqueness clause is conventionD_unique_nontrivial in the same file."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2251,5 +2269,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z"
+  "updated_at": "2026-12-07T19:04:30.850Z"
 }

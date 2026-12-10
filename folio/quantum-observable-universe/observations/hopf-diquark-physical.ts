@@ -11,5 +11,5 @@ export default remark({
     "color-superconductivity",
     "borromean",
   ],
-  uses: ["def:hopf-diquark", "conj:borromean-quark"],
+  uses: ["def:hopf-diquark", "def:borromean-quark"],
 });

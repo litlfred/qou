@@ -27,7 +27,8 @@
     "LP-duality",
     "deconfinement"
   ],
-  "leanRef": "qou:QOU.MathlibInfra.ConfinementLayerTower.hierarchical_confinement_of_gap_gt_perturbation",
+  "leanRef": "qou:QOU.Molecular.AdiabaticConfinement.adiabatic_confinement_gap_stability",
   "text": "adiabatic-confinement-gap-stability.md",
+  "leanSource": "adiabatic-confinement-gap-stability.lean",
   "provenance": "authored"
 }

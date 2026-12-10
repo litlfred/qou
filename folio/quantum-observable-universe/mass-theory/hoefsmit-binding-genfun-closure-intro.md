@@ -1,0 +1,3 @@
+Organizing multi-baryon binding energies by cluster size parallels the jet-degree filtration induced by Gröbner-Shirshov normal forms on $H_n(q)$. Collecting those per-cluster contributions into a formal generating series $G(x; q)$ yields a linear $q$-difference equation driven by the Hoefsmit transfer kernel.
+
+Unlike constant-coefficient differential recurrences, nontrivial first-order $q$-difference equations encounter rational-function obstructions analogous to Hölder's hypertranscendence theorem for the gamma function. At the representation level, the signed character weights $\Delta_\lambda = (-1)^{n(\lambda)} \dim V_\lambda$ unify with Euler-characteristic indices from three-dimensional gauge theories.

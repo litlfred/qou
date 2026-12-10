@@ -1,9 +1,0 @@
-The equivalence is definitional, and the proof consists in seeing why. A $q$-dilogarithm datum is a triple: argument operations (product, complement, division), an evaluation potential, and the requirement that the potential satisfy the five-term relation for those operations. Being a solution of the pentagon and being the potential of such a datum are therefore the same condition, read in two directions.
-
-*Forward.* Let $f$ satisfy the five-term relation for the fixed operations. Then the operations, $f$, and the fact that $f$ satisfies the relation together form a $q$-dilogarithm datum whose argument operations are the given ones and whose evaluation map is $f$.
-
-*Reverse.* If $f$ is the evaluation map of a datum with the given operations, the datum's defining condition is the five-term relation for $f$, so $f$ satisfies the pentagon.
-
-Nothing in either direction uses a property of the carrier beyond an addition, which is why the biconditional holds over any such carrier. The content that makes the proposition worth stating lies elsewhere. The [$q$-dilogarithm](#def:q-dilogarithm) is singled out among level-two primitives by this relation, and the [inhabitation result](#prop:q-dilogarithm-exists) says that the level-two primitive so normalised is unique, so the pentagon names $\mathrm{Li}_2^q$ rather than merely constraining it. What the argument does not provide is the descent from the morphism-level Mac Lane pentagon on the associator $\alpha_{X,Y,Z}$ to this scalar relation: that step is the shuffle–associator identification of \cite{faddeev_kashaev1994}, cited and not proved, as the statement's scope boundary records.
-
-The Lean theorem `QOU.QuantumObservableUniverses.DilogPentagonAssociator.pentagon_iff_isDilog` is exactly this argument: the forward direction packages $(A, f, h_f)$ as a `QDilogData`, and the reverse returns its `five_term` field. The categorical-to-scalar descent is not formalised. $\square$

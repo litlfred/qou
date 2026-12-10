@@ -18,7 +18,7 @@ export default proposition({
     "3b-cond",
   ],
   lean: {
-    ref: "qou:QOU.BraidKnot.CanonicalMarkovWeightsH3.explicitInstance",
+    ref: "qou:QOU.BraidKnot.canonicalMarkovWeightsH3_explicitInstance_spec",
   },
   authorNotes: [
     {

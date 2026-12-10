@@ -12,12 +12,10 @@
   ],
   "label": "prf:isotope-knot-equivalence",
   "kind": "proof",
-  "title": "Proof that the isotope relation is an equivalence relation",
+  "title": "Proof of a reflexive, symmetric, transitive isotope relation is an equivalence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-isotope-knot-equivalence",
-    "papers/quantum-observable-universe/blocks/def-isotope-knot"
+    "papers/quantum-observable-universe/blocks/prop-isotope-knot-equivalence"
   ],
-  "leanRef": "qou:QOU.BraidKnot.AtomKnot.isIsotope_equivalence",
   "text": "isotope-knot-equivalence-proof.md",
   "provenance": "authored"
 }

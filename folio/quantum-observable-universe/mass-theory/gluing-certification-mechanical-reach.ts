@@ -22,7 +22,7 @@ export default theorem({
     "certificates",
   ],
   lean: {
-    ref: "qou:QOU.Knot.GeneratedCertifiedHigh.Cert10100.satisfiesEdgeEquations",
+    ref: "qou:QOU.MassTheory.Backing.GluingCertificationMechanicalReach.gluing_certification_mechanical_reach",
     validation: "leanok",
   },
   uses: ["thm:gluing-equations-do-not-detect-hyperbolicity"],

@@ -45,6 +45,8 @@ $$
 *Combine.* $2 i\,S_3(2\pi/5) = 8 i \pi^3 / 125$, so
 $S_3(2\pi/5) = 4 \pi^3 / 125$.
 
+**Second route, by the sine series.** The same value follows from the series itself. For $0 \le \theta \le 2\pi$ the sine series $\sum_{m \ge 1} \sin(m\theta)/m^3$ is the Fourier series of the cubic $(\theta^3 - 3\pi\theta^2 + 2\pi^2\theta)/12$, a rescaled Bernoulli polynomial $B_3$. At $\theta = 2\pi/5$ the three terms are $\tfrac{8}{125}\pi^3$, $-\tfrac{12}{25}\pi^3$ and $\tfrac45\pi^3$, which sum to $\tfrac{48}{125}\pi^3$; dividing by $12$ gives $4\pi^3/125$. This is the $n = 5$ case of the [closed form at every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form), and it is the route the formal proof takes.
+
 *Tate-rationality.* Since $(2\pi i)^3 = -8 \pi^3 i$,
 $$
   i\,\mathrm{Im}\,\mathrm{Li}_3(\zeta_5) \;=\; \frac{4 \pi^3 i}{125} \;=\; -\frac{(2\pi i)^3}{250} \;\in\; (2\pi i)^3 \cdot \mathbb{Q}. \qquad \square

@@ -51,19 +51,19 @@ noncomputable section
 variable {K : Type*} [Field K]
 
 /-- Crossing-pair mass `S_ab`, the convention-D Markov trace. -/
-def pairSkein (q a b : K) : K := pairMassD q a b
+noncomputable def pairSkein (q a b : K) : K := pairMassD q a b
 
 /-- Proton mass `S_uu + 2·S_ud` under the pair Skein formula. -/
-def protonMass (q u d : K) : K := pairSkein q u u + 2 * pairSkein q u d
+noncomputable def protonMass (q u d : K) : K := pairSkein q u u + 2 * pairSkein q u d
 
 /-- Neutron mass `2·S_ud + S_dd` under the pair Skein formula. -/
-def neutronMass (q u d : K) : K := 2 * pairSkein q u d + pairSkein q d d
+noncomputable def neutronMass (q u d : K) : K := 2 * pairSkein q u d + pairSkein q d d
 
 /-- The positive-crossing weight `w₊ = z_D`. -/
-def wPos (q : K) : K := zD q
+noncomputable def wPos (q : K) : K := zD q
 
 /-- The negative-crossing weight `w₋ = z_D − h`. -/
-def wNeg (q : K) : K := zD q - hD q
+noncomputable def wNeg (q : K) : K := zD q - hD q
 
 theorem kappaD_eq_wPos_add_wNeg (q : K) : kappaD q = wPos q + wNeg q := by
   rw [kappaD_eq]; unfold wPos wNeg; ring

@@ -12,15 +12,10 @@
   ],
   "label": "prf:meson-scale-independence",
   "kind": "proof",
-  "title": "Proof that the meson mass scale is not fixed by the volume normalisation or by character ratios",
+  "title": "Proof of the meson mass scale $m_\\pi$ is independent of $(m_\\mathfrak{e}, q_0)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-meson-scale-independence",
-    "papers/quantum-observable-universe/blocks/def-categorical-meson"
+    "papers/quantum-observable-universe/blocks/prop-meson-scale-independence"
   ],
-  "cites": [
-    "references/thurston1978"
-  ],
-  "leanRef": "qou:QOU.ParticleInteractions.ratios_do_not_fix_scale",
   "text": "meson-scale-independence-proof.md",
   "provenance": "authored"
 }

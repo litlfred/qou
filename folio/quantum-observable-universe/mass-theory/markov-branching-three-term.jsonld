@@ -26,7 +26,7 @@
     "temperley-lieb",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.QBeta.TemperleyLiebTower.markov_branching_general",
+  "leanRef": "qou:QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term",
   "text": "markov-branching-three-term.md",
   "provenance": "authored"
 }

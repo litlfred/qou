@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "piron1976",
+  "type": "book",
+  "title": "Foundations of Quantum Physics",
+  "author": [
+    {
+      "family": "Piron",
+      "given": "Constantin"
+    }
+  ],
+  "publisher": "W. A. Benjamin",
+  "publisher-place": "Reading, MA",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "note": "Mathematical Physics Monograph Series, vol. 19. Geneva operational quantum-logic axiomatics and observational yes-no cuts (beans qou-5vkl, qou-pt01)."
+}

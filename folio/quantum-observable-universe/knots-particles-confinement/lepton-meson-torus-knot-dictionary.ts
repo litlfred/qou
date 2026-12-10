@@ -1,8 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:lepton-meson-torus-knot-dictionary",
-  lean: { ref: "qou:QOU.ParticleInteractions.electron_label" },
+export default definition({
+  label: "def:lepton-meson-torus-knot-dictionary",
+  renamedFrom: ["prop:lepton-meson-torus-knot-dictionary"],
+  lean: { ref: "qou:QOU.ParticleInteractions.lepton_meson_crossing_match" },
   title:
     "Generation dictionary: leptons vs mesons at $H_3$",
   uses: ["def:categorical-meson"],

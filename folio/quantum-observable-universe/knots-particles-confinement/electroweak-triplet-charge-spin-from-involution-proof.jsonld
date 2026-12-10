@@ -12,13 +12,12 @@
   ],
   "label": "prf:ew-triplet-charge-spin-from-involution",
   "kind": "proof",
-  "title": "Proof that the sector label and charge are computed by the spin involution",
+  "title": "Bar-parity of the even-twist carriers and the forced quantum numbers",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-ew-triplet-charge-spin-from-involution",
     "papers/quantum-observable-universe/blocks/def-spin-involution",
     "papers/quantum-observable-universe/blocks/prop-self-dual-higgs-real-volume"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.ew_charge_spin_forced",
   "text": "electroweak-triplet-charge-spin-from-involution-proof.md",
   "provenance": "authored"
 }

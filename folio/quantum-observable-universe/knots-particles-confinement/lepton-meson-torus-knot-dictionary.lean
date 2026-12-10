@@ -54,43 +54,4 @@ theorem meson_crossing_is_sum :
     mesonCrossingCount 2 = leptonTorusKnotIndex 1 + leptonTorusKnotIndex 1 := by
   refine ⟨rfl, rfl, rfl⟩
 
-/-! ## The labels read off the words
-
-The generation labels are crossing counts of explicit braid words, and the closure type
-(knot or two-component link) is the cycle structure of the word's permutation. A braid word
-is a list of generator indices; its crossing count is its length; its permutation is the
-product of the adjacent transpositions. -/
-
-open Equiv
-
-/-- The permutation of a positive braid word on `n` strands. -/
-def wordPerm {n : ℕ} (w : List (Fin n × Fin n)) : Perm (Fin n) :=
-  (w.map fun p => swap p.1 p.2).prod
-
-/-- The electron word `σ₀σ₁σ₀ ∈ B₃`. -/
-def electronWord : List (Fin 3 × Fin 3) := [(0, 1), (1, 2), (0, 1)]
-
-/-- The two-strand torus word `σ₁^m ∈ B₂`. -/
-def torusWord (m : ℕ) : List (Fin 2 × Fin 2) := List.replicate m (0, 1)
-
-/-- **Electron label.** `σ₀σ₁σ₀` has 3 crossings, and its permutation is the transposition
-`(0 2)` with `1` fixed: two cycles, so the closure has two components (the Hopf link). -/
-theorem electron_label : electronWord.length = leptonTorusKnotIndex 0 ∧
-    wordPerm electronWord = swap 0 2 := by
-  refine ⟨rfl, ?_⟩
-  decide
-
-/-- **Muon and tau labels.** `σ₁^{2k+1}` has `2k+1` crossings, and its permutation is the
-transposition of the two strands, a single cycle: the closure `T(2, 2k+1)` is a knot. The
-labels 5 and 7 are `k = 2, 3`. -/
-theorem torus_label (k : ℕ) : (torusWord (2 * k + 1)).length = 2 * k + 1 ∧
-    wordPerm (torusWord (2 * k + 1)) = swap 0 1 := by
-  refine ⟨by simp [torusWord], ?_⟩
-  simp only [wordPerm, torusWord, List.map_replicate, List.prod_replicate]
-  rw [pow_succ, pow_mul, sq, swap_mul_self, one_pow, one_mul]
-
-theorem muon_tau_labels :
-    (torusWord 5).length = leptonTorusKnotIndex 1 ∧ (torusWord 7).length = leptonTorusKnotIndex 2 :=
-  ⟨by simp [torusWord, leptonTorusKnotIndex], by simp [torusWord, leptonTorusKnotIndex]⟩
-
 end QOU.ParticleInteractions

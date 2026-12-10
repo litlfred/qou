@@ -105,18 +105,28 @@ export default chapter({
       ],
     }),
     section({
-      title: "Exact $5_2$ trace-field and Habiro star identities",
+      title: "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum",
       label: "sec:fivetwo-habiro-identities",
       blocks: [
+        "intro-fivetwo-habiro-identities",
         "habiro-tail-star-identity",
         "habiro-tail-star-identity-proof",
         "fivetwo-trace-field",
         "fivetwo-trace-field-proof",
+        "fivetwo-trace-field-arithmetic",
         "fivetwo-saddle-sum-rule",
         "fivetwo-saddle-sum-rule-proof",
         "fivetwo-bar-odd-arithmetic-home",
         "fivetwo-dt-spectrum-split",
         "fivetwo-dt-spectrum-split-proof",
+      ],
+    }),
+    section({
+      title: "Unimodular Stokes matrices, level-seven transport, and collision-height certificates",
+      label: "sec:fivetwo-stokes-and-collision-sdp",
+      renamedFrom: ["sec:collision-height-sdp"],
+      blocks: [
+        "intro-fivetwo-stokes-and-collision-sdp",
         "fivetwo-stokes-unimodular",
         "fivetwo-stokes-unimodular-proof",
         "figure-eight-stokes-leading",
@@ -128,12 +138,6 @@ export default chapter({
         "fivetwo-envelope-transport-proof",
         "fivetwo-discriminant-vanishes",
         "fivetwo-discriminant-vanishes-proof",
-      ],
-    }),
-    section({
-      title: "Collision-height semidefinite certificates",
-      label: "sec:collision-height-sdp",
-      blocks: [
         "collision-height-sdp-certificate",
       ],
     }),

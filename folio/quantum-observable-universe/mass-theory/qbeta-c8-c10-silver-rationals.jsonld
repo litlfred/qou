@@ -25,7 +25,7 @@
     "closed-form",
     "lean"
   ],
-  "leanRef": "qou:QOU.QBeta.qbeta_c10_at_silver",
+  "leanRef": "qou:QOU.MassTheory.Backing.QBetaC8C10SilverRationals.qbeta_c8_c10_silver_rationals",
   "text": "qbeta-c8-c10-silver-rationals.md",
   "leanSource": "qbeta-c8-c10-silver-rationals.lean",
   "provenance": "authored"

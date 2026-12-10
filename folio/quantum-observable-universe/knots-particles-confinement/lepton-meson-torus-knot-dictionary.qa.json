@@ -2197,23 +2197,6 @@
         "severity": "major",
         "evidence": "Re-review after the electron relabel. The ruling conflict in the previous entry is fixed: the electron row is σ₀σ₁σ₀ ∈ B₃ with Hopf-link closure, the trefoil T(2,3) is named only as backup, and muon/tau are explicitly marked as having no three-strand word. The Lean change is comments only: leptonTorusKnotIndex / meson tables are still hard-coded Fin 3 → ℕ data with rfl theorems, so the correspondence remains a definition, not a result. Pre-existing finding, unchanged in substance.",
         "notes": "Advisory (minor): the electron's closure is now the Hopf link while the meson column is a 'Hopf-bound quark pair'; the block should say whether the two Hopf links are the same object or only share the name."
-      },
-      {
-        "field_hash": {
-          "md": "69ddec397e16",
-          "ts": "bb7797e972fe",
-          "lean": "fe156a80d6ae",
-          "lean_statement": "5a16db0d7bba"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:proof-backlog",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T18:49:33.922Z",
-        "reviewed_sha": "c225f16096f509bfaf74e38fb46aa7f35d437791",
-        "notes": "Narrative proof rewritten to follow the lean.ref declaration step by step; Lean verified sorry-free (PR #13059)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3962,6 +3945,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:49:33.922Z",
+  "updated_at": "2026-11-21T12:44:48.000Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

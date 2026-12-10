@@ -1,11 +1,24 @@
-The idea is that the isotope relation is defined as equality of one piece of data, the proton-quark block $w_{q^Z}$, at fixed $Z$. Any relation of the form "these two objects have the same value of $f$" is an equivalence relation, because equality of values is one. So the three properties are inherited from equality.
+**Proof.** The relation compares two atom-knots through a single feature, the
+proton-quark block of their normal forms, and asks only that the two blocks be
+equal. Any relation of the form "$f(K_1) = f(K_2)$" for a function $f$ is an
+equivalence relation, because equality is one; here $f$ sends an atom-knot of
+fixed $Z$ to its block $w_{q^Z}$. On atom-knots of any proton count the same
+argument applies to $f(K) = (Z, w_{q^Z})$, which records the proton count as
+well; restricted to fixed $Z$ it gives back agreement of the blocks. All three
+equivalence properties follow directly from that observation.
 
-Write $K_1 \sim K_2$ when $Z(K_1) = Z(K_2)$ and $w_{q^Z}^{(1)} = w_{q^Z}^{(2)}$.
+*Reflexivity.* $f(K) = f(K)$, so $K \sim K$. The definition of isotopes allows
+$N_1 = N_2$, so a knot is an isotope of itself.
 
-- **Reflexivity.** Every atom-knot $K$ has the same $Z$ and the same proton-quark block as itself, so $K \sim K$.
-- **Symmetry.** If $Z(K_1) = Z(K_2)$ and $w_{q^Z}^{(1)} = w_{q^Z}^{(2)}$, the same two equalities read backwards give $K_2 \sim K_1$.
-- **Transitivity.** If $K_1 \sim K_2$ and $K_2 \sim K_3$, chaining the equalities of $Z$ and of the proton-quark blocks through $K_2$ gives $K_1 \sim K_3$. $\square$
+*Symmetry.* $f(K_1) = f(K_2)$ implies $f(K_2) = f(K_1)$.
 
-An equivalence class is therefore labelled by its common $Z$ and proton-quark block, and its members differ only in the neutron-quark block $w_{\bar q^N}$ and the inter-nucleon connector $w_{\mathrm{inter}}$. The quotient of atom-knots at fixed $Z$ by $\sim$ is the element class for $Z$: for $Z = 6$ it collects ${}^{12}\mathrm{C}$, ${}^{13}\mathrm{C}$, ${}^{14}\mathrm{C}$, and so on.
+*Transitivity.* $f(K_1) = f(K_2)$ and $f(K_2) = f(K_3)$ give $f(K_1) = f(K_3)$.
 
-In Lean, `isIsotope_refl`, `isIsotope_symm` and `isIsotope_trans` are the three bullets, and `isIsotope_equivalence` packages them as an `Equivalence` on `AtomKnot`.
+The same observation describes the classes: each class is a fibre of $f$, so it
+is labelled by its common proton-quark block $w_{q^Z}$, and its members differ
+only in the remaining factors of the normal form, the neutron-quark block
+$w_{\bar q^{N}}$ and the connector $w_{\mathrm{inter}}$. For fixed $Z$ the
+quotient by $\sim$ is the set of these labels, the element classes; for
+example, at $Z = 6$ the class of the carbon block contains the knots for
+${}^{12}\mathrm{C}$, ${}^{13}\mathrm{C}$, ${}^{14}\mathrm{C}$ and the other carbon
+isotopes. $\square$

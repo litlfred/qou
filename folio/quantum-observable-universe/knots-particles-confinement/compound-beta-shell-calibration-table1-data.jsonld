@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Hecke-algebra transition levels across non-magic, magic-crossing, and double-magic $\\beta$-decays",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-compound-beta-shell-calibration"
+    "papers/quantum-observable-universe/blocks/rem-compound-beta-shell-calibration"
   ],
   "tags": [
     "extracted-table"

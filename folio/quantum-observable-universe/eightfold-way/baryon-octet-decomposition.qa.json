@@ -1511,7 +1511,45 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9d4bab1785b9",
+          "ts": "6b5ecb104d8c",
+          "lean": "f44d628d22bb",
+          "lean_statement": "a8aaa8c462f2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:35.651Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] The ref'd theorem is a tautology: 'theorem weight_function_cannot_separate_lambda_sigma0 {S} (f : Weight → S) : ∀ wLam wSig, wLam = (0,0) → wSig = (0,0) → f wLam = f wSig := by rintro wLam wSig rfl rfl; rfl' (:139-140). The octet weights are a hard-coded literal 'def octetWeights := [(1,1),(-1,1),(2,0),(0,0),(0,0),(-2,0),(1,-1),(-1,-1)]' and octet_weights_not_nodup is `decide` on it, so the narrative proof's derivation of the weights by subtraction (6 = 1 + 2m + 1 etc.) is not in Lean (answer baked in). The decomposition 3⊗3⊗3 = 10+8+8+1 is only the numeral 10*1+8*2+1*1 = 3^3 (schur_weyl_cube_arithmetic). The diquark-projector half of the statement (P_Lambda, P_Sigma0, tr(P J_2) = q^{±2}, tr(P_Sigma0 V) = q^6 tr(P_Lambda V), the V^3 trace-difference formula) has no Lean behind this ref. MATH ERROR in the narrative proof, baryon-octet-decomposition-proof.md:55-57: the displayed sigma_2 = [[q^3/(q^2+1), 1], [(q^4+q^2+1)/(q^2+1)^2, q/(q^2+1)]] has trace q, not q - q^{-1}, and fails both the braid and quadratic relations (checked in exact rationals at q = 2 and q = 3/2). The (2,2) entry must be -q^{-1}/(q^2+1) = -1/(q(q^2+1)); with that correction the stated traces (q^2, q^{-2}, ratio q^6, and the V^3 difference formula) all check numerically. Measured masses appear in the .md only as comparators, not in the proof.",
+        "notes": "Proposed fix: (1) Correct the sigma_2 (2,2) entry in the proof to -1/(q(q^2+1)). (2) Either point lean.ref to (or add) a Lean theorem carrying the diquark-projector content (e.g. via QOU/EightfoldWay/BaryonOctetDiquarkGmoDerivation.lean tlExchange12_diquark_eigenvalues_and_hyperfine_split plus a V^3 trace-difference lemma on rho21), or narrow the statement's 'proved' sentences to the weight-list facts. (3) Derive octetWeights from the content multiset (subtraction count) instead of a literal list, so non-injectivity is not baked in."
+      },
+      {
+        "field_hash": {
+          "md": "6a2aa5674a9a",
+          "ts": "2f5ef13d3386",
+          "lean": "f44d628d22bb",
+          "lean_statement": "a8aaa8c462f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:03:02.638Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. Both earlier findings are fixed. The .md now reads 'whose traces match the 3 × 3 baryon weight-space sub-projectors on σ1 and σ2', and the ratio is now 1.02876. The Scope note says the decomposition is cited (jimbo1986) and that 'What is machine-checked about the weights starts from that table'. That matches the Lean: octetWeights is a literal list (OctetWeightDegeneracy.lean:105), and its facts (not_nodup, only-at-origin, isospin_not_a_function_of_weight, decuplet nodup) are decided on it. The referenced theorem is rfl-level ('rintro wLam wSig rfl rfl; rfl'), but the scope is honest. I recomp"
+      }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z"
+  "updated_at": "2026-12-08T00:03:02.638Z"
 }

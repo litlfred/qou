@@ -1,8 +1,8 @@
-*The categorical mass of the particle $\varrho$ decomposes into six derived terms:*
+For a particle $\varrho$ with canonical braid word $T_w$ at :refterm[aether parameter]{#aether-parameter} $q_0$, the **six-term mass expression** $\mathfrak{m}_6(\varrho)$ is the sum of six terms:
 
 $$
 \begin{aligned}
-  \mathfrak{m}(\varrho)
+  \mathfrak{m}_6(\varrho)
   \;=\;&
   \underbrace{|\mathrm{tr}_M(T_w)|}_{\text{Term 1}}
   \;+\;
@@ -18,7 +18,5 @@ $$
   \underbrace{\sum_{\ell \geq 2} \frac{\mathrm{Res}_{q = \zeta_\ell}[\cdot]}{q_0 - \zeta_\ell}}_{\text{Term 6}}.
 \end{aligned}
 $$
-
-Every term evaluates uniquely from the canonical braid word and :refterm[aether parameter]{#aether-parameter}. The formulation strictly enforces the Markov trace invariance across all observables. The breakdown identifies exactly the origin of isospin and parity violations. 
 
 Term 1 carries the core topological invariant. Terms 2 and 3 evaluate the specific knot's processing cost on the :refterm[aether]{#aether}. Term 4 captures the universal vacuum representation overhead. Term 5 measures the chirality of the knot, separating particles from antiparticles. Term 6 adds the higher-stratum cyclotomic poles.

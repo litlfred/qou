@@ -13,7 +13,7 @@ export default proposition({
     "markov-trace",
     "uniqueness",
   ],
-  lean: { ref: "qou:QOU.MassTheory.rj_canonical_inner_product",
+  lean: { ref: "qou:QOU.Archimedean.rj_canonical_inner_product",
     validation: "not_checked",
   },
   uses: [
@@ -21,8 +21,20 @@ export default proposition({
   ],
   cites: [
     "rosso-jones1993",
+    "wenzl1988",
+    "jones1987",
   ],
+  provedIn: {
+    cite: "rosso-jones1993",
+    locator:
+      "Thm. 1 & §3 (torus-knot Adams-operation hook formula for general coprime (r, s)); Markov trace character weights w_λ = d_λ(q)/[2]_q^r, two-row radical, and Schur orthogonality on R(H_r(q)) in wenzl1988, §2–§3, Thm. 3.4 & jones1987, §5–§6",
+  },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "The general-$r$ Markov-trace character-weight descent $\\langle [\\lambda], [\\mu]\\rangle_{\\mathrm{RJ}} = d_\\lambda(q)\\,\\delta_{\\lambda\\mu}$ ($w_\\lambda = d_\\lambda(q)/[2]_q^r$, radical spanned by partitions with more than two rows) and the coprime torus-knot hook formula $[2]_q^r\\,\\mathrm{tr}_M(\\gamma^s) = [r+1]_q q^{s(r-1)} - [r-1]_q q^{s(r-3)}$ are cited (`provedIn`) to Rosso--Jones Thm. 1 / §3 and Wenzl §2--§3, Thm. 3.4 (see also Jones §5--§6); `rj_canonical_inner_product.lean` and `RossoJonesH4.lean` machine-check the $r = 2, 3, 4$ cases and Markov parameter $z_D = q^2/[2]_q$.",
+    },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration rj_canonical_inner_product proves that the Markov parameter is $q^2/[2]_q$, the hook-product identity $\\prod_{i<r}[2+i] = [r+1]\\prod_{i<r}[r-i]$, and part (iii) at $r = 2$; the descent of $\\mathrm{tr}_M$ to the form $d_\\lambda(q)\\,\\delta_{\\lambda\\mu}$ on $R(H_r(q))$ for general $r$ is not formalised." },
     {
       kind: "note",

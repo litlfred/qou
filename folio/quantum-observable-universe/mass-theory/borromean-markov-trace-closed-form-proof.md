@@ -72,7 +72,7 @@ $\mathcal{B}_3$ differs from that of the 3-component unlink, whose trace is $1$.
 The three irreps of $S_3$ / $H_3(q)$ contribute distinctly to the
 Frobenius expansion $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda$.
 
-The decomposition depends on the normalisation of the trace. Here it is the Jones-closure normalisation $\mathrm{tr}_M = V_{\mathrm{Jones}}/[2]_q^{\,c-1}$ of the closed form above, whose weights are $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$ and $y_{(1^3)} = 0$ ([Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](h3-markov-wenzl-weights.md)). The Wenzl-bridge (Ocneanu) normalisation has non-zero weights on all three partitions and gives a different trace value on $\beta_{\mathrm{Bor}}$, so its per-partition numbers do not apply to the closed form.
+The decomposition depends on the normalisation of the trace. Here it is the Jones-closure normalisation $\mathrm{tr}_M = V_{\mathrm{Jones}}/[2]_q^{\,c-1}$ of the closed form above, whose weights are $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$ and $y_{(1^3)} = 0$ ([Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](#prop:h3-markov-wenzl-weights)). The Wenzl-bridge (Ocneanu) normalisation has non-zero weights on all three partitions and gives a different trace value on $\beta_{\mathrm{Bor}}$, so its per-partition numbers do not apply to the closed form.
 
 In this convention the per-partition decomposition is:
 

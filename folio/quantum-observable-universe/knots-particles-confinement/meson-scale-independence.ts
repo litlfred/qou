@@ -3,9 +3,9 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:meson-scale-independence",
   title:
-    "The meson mass scale $m_\\pi$ is independent of $(m_\\mathfrak{e}, q_0)$",
+    "Mass ratios do not fix the meson scale $m_\\pi$",
   lean: {
-    ref: "qou:QOU.ParticleInteractions.ratios_do_not_fix_scale",
+    ref: "qou:QOU.ParticleInteractions.meson_scale_independence",
   },
   uses: [
     "def:categorical-meson",
@@ -15,6 +15,8 @@ export default proposition({
   cites: [
     "jones1987",
     "wenzl1988c",
+    "gromov1982",
+    "thurston1978",
   ],
   tags: [
     "meson",
@@ -27,13 +29,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration meson_scale_independence proves that the Hopf-link complement volume is $0$, that the Borromean complement volume is positive, and that $m_e \\cdot 0 \\cdot \\hbar_q^{-2} = 0$; the independence of $m_\\pi$ from $(m_e, q_0)$ is not formalised.",
-    },
-    {
-      kind: "status",
-      date: "2026-12-07",
-      body: "Lean now carries the non-identifiability: `ratios_do_not_fix_scale` (any solution of the ratio constraints m_j = r_j · m_π with m_π ≠ 0 rescales to another solution with a different m_π, over any field) and `volume_normalisation_zero`. The vanishing of the Hopf-complement volume is cited (Seifert-fibred complement), not formalised.",
+      date: "2026-12-08",
+      body: "The Lean declaration meson_scale_independence proves the ratio statement over an ordered commutative ring: positive mass assignments satisfying a family of ratio conditions $b\\, m_i = a\\, m_j$ are closed under rescaling by every $c > 0$, so the conditions do not determine $m_\\pi$. That the Hecke character ratios under added crossings are conditions of this form is a hypothesis, stated in the remark after the statement as not proved. The vanishing of the volume normalisation on the Hopf link (zero simplicial volume of a Seifert-fibred complement) is cited in the remark after the statement and not formalised.",
     },
   ],
 });

@@ -23,7 +23,8 @@
   ],
   "cites": [
     "references/leitnerpawloski2004",
-    "references/okounkov-vershik1996"
+    "references/okounkov-vershik1996",
+    "references/kassel1995"
   ],
   "tags": [
     "inner-product",
@@ -31,7 +32,7 @@
     "orthogonality",
     "pawlowski-leitner"
   ],
-  "leanRef": "qou:QOU.PawLeiInnerProduct",
+  "leanRef": "qou:QOU.PawLeiInnerProduct.pawLei_pos_def",
   "text": "pawlowski-leitner-inner-product.md",
   "leanSource": "pawlowski-leitner-inner-product.lean",
   "provenance": "authored"

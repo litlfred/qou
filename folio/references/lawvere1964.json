@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lawvere1964",
+  "type": "article-journal",
+  "title": "An elementary theory of the category of sets",
+  "author": [
+    {
+      "family": "Lawvere",
+      "given": "F. William"
+    }
+  ],
+  "container-title": "Proceedings of the National Academy of Sciences of the United States of America",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  },
+  "volume": "52",
+  "issue": "6",
+  "page": "1506-1511",
+  "DOI": "10.1073/pnas.52.6.1506",
+  "URL": "https://doi.org/10.1073/pnas.52.6.1506"
+}

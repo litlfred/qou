@@ -92,18 +92,18 @@ namespace HeckeInf
 
 variable (R : Type u) [CommRing R] (q qi : R)
 
-noncomputable instance : Ring (HeckeInf R q qi) :=
+instance : Ring (HeckeInf R q qi) :=
   inferInstanceAs (Ring (RingQuot (HeckeInfRel R q qi)))
 
-noncomputable instance : Algebra R (HeckeInf R q qi) :=
+instance : Algebra R (HeckeInf R q qi) :=
   inferInstanceAs (Algebra R (RingQuot (HeckeInfRel R q qi)))
 
 /-- Canonical quotient map `FreeAlgebra R ℕ →ₐ[R] HeckeInf R q qi`. -/
-noncomputable def mk : FreeAlgebra R ℕ →ₐ[R] HeckeInf R q qi :=
+def mk : FreeAlgebra R ℕ →ₐ[R] HeckeInf R q qi :=
   RingQuot.mkAlgHom R (HeckeInfRel R q qi)
 
 /-- Generator `σ_i ∈ HeckeInf R q qi` (`i : ℕ`). -/
-noncomputable def σ (i : ℕ) : HeckeInf R q qi :=
+def σ (i : ℕ) : HeckeInf R q qi :=
   mk R q qi (FreeAlgebra.ι R i)
 
 theorem sigma_quadratic (i : ℕ) :
@@ -123,7 +123,7 @@ theorem sigma_far (i j : ℕ) (h : i + 1 < j) :
   simpa only [σ, mk, map_mul] using hr
 
 /-- Universal property of `HeckeInf R q qi`. -/
-noncomputable def lift {A : Type*} [Ring A] [Algebra R A] (g : ℕ → A)
+def lift {A : Type*} [Ring A] [Algebra R A] (g : ℕ → A)
     (hquad : ∀ i, g i * g i = (q - qi) • g i + (q * qi) • 1)
     (hbraid : ∀ i, g i * g (i + 1) * g i = g (i + 1) * g i * g (i + 1))
     (hfar : ∀ i j, i + 1 < j → g i * g j = g j * g i) :
@@ -154,7 +154,7 @@ end HeckeInf
 
 /-- **Carrier 1 (`BraidMonoidGen`):** `[CommRing R]` Artin braid-monoid generator package on
 `HeckeInf R q qi`. -/
-noncomputable def heckeInfBraidMonoidGen (R : Type u) [CommRing R] (q qi : R) :
+def heckeInfBraidMonoidGen (R : Type u) [CommRing R] (q qi : R) :
     QOU.BraidKnot.HeckeSymmetricCenter.BraidMonoidGen (HeckeInf R q qi) where
   σ := HeckeInf.σ R q qi
   braid := HeckeInf.sigma_braid R q qi
@@ -167,7 +167,7 @@ instance heckeInfBraidRelation (R : Type u) [CommRing R] (q qi : R) :
   far_commute i j h := HeckeInf.sigma_far R q qi i j (by omega)
 
 /-- Canonical `R`-algebra embedding of finite-strand `Hecke R q qi n` into `HeckeInf R q qi`. -/
-noncomputable def heckeToInf (R : Type u) [CommRing R] (q qi : R) (n : ℕ) :
+def heckeToInf (R : Type u) [CommRing R] (q qi : R) (n : ℕ) :
     QOU.SchurWeyl.Hecke R q qi n →ₐ[R] HeckeInf R q qi :=
   QOU.SchurWeyl.Hecke.lift R q qi n (fun i => HeckeInf.σ R q qi i.1)
     (fun i => HeckeInf.sigma_quadratic R q qi i.1)
@@ -275,7 +275,7 @@ theorem hecke_inf_sigma_injective (R : Type u) [CommRing R] [Nontrivial R] :
 
 /-- **Carrier 2b (`QOU.Hecke.BraidRelation` & `FarCommutativity`):** finite-strand generator
 embedding into `QOU.SchurWeyl.Hecke R q qi (n - 1)`. -/
-noncomputable def heckeGenEmbed (R : Type u) [CommRing R] (q qi : R) (n : ℕ)
+def heckeGenEmbed (R : Type u) [CommRing R] (q qi : R) (n : ℕ)
     (g : QOU.Hecke.Generator n) : QOU.SchurWeyl.Hecke R q qi (n - 1) :=
   QOU.SchurWeyl.Hecke.σ R q qi (n - 1) g.idx
 
@@ -435,7 +435,7 @@ theorem sigma_inv_commute {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
 
 /-- Lifted `K`-algebra map `Hecke K q qi n →ₐ[K] TwistAlg τ (Hecke K q qi n)` underlying the
 `τ`-semilinear bar endomorphism. -/
-noncomputable def heckeBarTwistAlgHom {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
+def heckeBarTwistAlgHom {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
     (τ : K →+* K) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ) :
     QOU.SchurWeyl.Hecke K q qi n →ₐ[K] TwistAlg τ (QOU.SchurWeyl.Hecke K q qi n) :=
   QOU.SchurWeyl.Hecke.lift K q qi n
@@ -455,7 +455,7 @@ noncomputable def heckeBarTwistAlgHom {K : Type*} [CommRing K] {q qi : K} (hqi :
 
 /-- Constructive `τ`-semilinear bar ring endomorphism on `Hecke K q qi n` over any `[CommRing K]`
 with `q * qi = 1`, `τ q = qi`, `τ qi = q`. -/
-noncomputable def heckeBarRingHom {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
+def heckeBarRingHom {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
     (τ : K →+* K) (hτq : τ q = qi) (hτqi : τ qi = q) (n : ℕ) :
     QOU.SchurWeyl.Hecke K q qi n →+* QOU.SchurWeyl.Hecke K q qi n where
   toFun x := (heckeBarTwistAlgHom hqi τ hτq hτqi n x).untwist
@@ -531,7 +531,7 @@ noncomputable def heckeLaurentBarInvolution (R : Type u) [CommRing R] (n : ℕ) 
 
 /-- **Carrier 3b (`IsBar`):** constructive `IsBar q n τ` discharge for every `[Field K]`,
 `q : K` (`q ≠ 0`), and ring endomorphism `τ : K →+* K` with `τ q = q⁻¹`. -/
-noncomputable def heckeFieldBarEndo (K : Type u) [Field K] (q : K) (hq0 : q ≠ 0)
+def heckeFieldBarEndo (K : Type u) [Field K] (q : K) (hq0 : q ≠ 0)
     (τ : K →+* K) (hτ : τ q = q⁻¹) (n : ℕ) :
     QOU.SchurWeyl.Hecke K q q⁻¹ n →+* QOU.SchurWeyl.Hecke K q q⁻¹ n :=
   heckeBarRingHom (mul_inv_cancel₀ hq0) τ hτ (by rw [map_inv₀, hτ, inv_inv]) n
@@ -597,17 +597,17 @@ open CategoryTheory MonoidalCategory
 open HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 
 /-- **Carrier 5a (`JimboHom`):** identity morphism in `JimboHom R q d ⟨n⟩ ⟨n⟩`. -/
-noncomputable def jimboIdHom (R : Type u) [CommRing R] (q : Rˣ) (d n : ℕ) :
+def jimboIdHom (R : Type u) [CommRing R] (q : Rˣ) (d n : ℕ) :
     JimboHom R q d ⟨n⟩ ⟨n⟩ :=
   𝟙 (⟨n⟩ : JimboSchurWeylCat R q d)
 
 /-- **Carrier 5b (`JimboHom`):** `(m, n)`-strand Jimbo `R`-matrix shuffle braiding morphism. -/
-noncomputable def jimboBraidingHom (R : Type u) [CommRing R] (q : Rˣ) (d m n : ℕ) :
+def jimboBraidingHom (R : Type u) [CommRing R] (q : Rˣ) (d m n : ℕ) :
     JimboHom R q d ⟨m + n⟩ ⟨n + m⟩ :=
   (jimboBraidingIso R q d ⟨m⟩ ⟨n⟩).hom
 
 /-- **Carrier 5c (`JimboHom`):** concrete 2-strand Jimbo `R`-matrix morphism on `(R^d)^{⊗ 2}`. -/
-noncomputable def jimboRMatrixHom (R : Type u) [CommRing R] (q : Rˣ) (d : ℕ) :
+def jimboRMatrixHom (R : Type u) [CommRing R] (q : Rˣ) (d : ℕ) :
     JimboHom R q d ⟨2⟩ ⟨2⟩ :=
   (tauJimboFunctor R q d).map (β_ (⟨1⟩ : HeckeCat R q) ⟨1⟩).hom
 
@@ -651,7 +651,7 @@ def colLexEmb : (ℕ × ℕ) ↪ (ℕ ×ₗ ℕ) :=
 
 /-- **Carrier 6a (`StandardTableau`):** row-superstandard Young tableau for **every** `l : Partition`
 (filling rows left-to-right from top row to bottom row). -/
-noncomputable def rowSuperstandardTableau (l : Partition) :
+def rowSuperstandardTableau (l : Partition) :
     StandardTableau l (cells l).card :=
   let s : Finset (ℕ ×ₗ ℕ) := (cells l).map rowLexEmb
   have hs : s.card = (cells l).card := Finset.card_map _
@@ -674,7 +674,7 @@ noncomputable def rowSuperstandardTableau (l : Partition) :
 
 /-- **Carrier 6b (`StandardTableau`):** column-superstandard Young tableau for **every** `l : Partition`
 (filling columns top-to-bottom from leftmost column to rightmost column). -/
-noncomputable def colSuperstandardTableau (l : Partition) :
+def colSuperstandardTableau (l : Partition) :
     StandardTableau l (cells l).card :=
   let s : Finset (ℕ ×ₗ ℕ) := (cells l).map colLexEmb
   have hs : s.card = (cells l).card := Finset.card_map _

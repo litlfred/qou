@@ -196,4 +196,75 @@ def flatVortex (vortex : Type*) :
   mass := 0
   decomp := by simp
 
+/-! ## Content-bearing carrier (no instance)
+
+In `TopologicalDecompositionMass` the mass is itself a field of the class, so
+`decomp` relates fields of one instance to each other and any data
+`(holonomy, dilog)` inhabits it by setting `mass := holonomy + Σ dilog`
+(`flatVortex` is such a witness).  It therefore asserts nothing about a mass
+defined independently of the instance.
+
+`TopologicalDecompositionMassOf` below takes the mass, the holonomy
+contribution, the number of blow-up centres and the quantum-dilogarithm
+contributions as **parameters** supplied from outside the class, and asserts the
+decomposition for every vortex.  For arbitrary parameters it is false, so it
+has real content; no instance is registered, and none is to be registered until
+the decomposition is proved for the corpus's mass, holonomy and quantum
+dilogarithm (none of which is constructed in Lean yet).  Over a generic additive
+commutative monoid: the norms of the narrative belong to the archimedean
+comparison, not to the shape of the claim. -/
+
+-- @conjecture: primary
+-- Ref: [leitner2026] conj:topological-decomposition-mass
+/-- **Topological decomposition of vortex mass** (content-bearing conjecture
+carrier; no instance).  For every vortex `v`, the mass `mass v` equals the
+holonomy contribution `holonomy v` plus the sum of the `N v` blow-up
+contributions `dilog v i`. -/
+class TopologicalDecompositionMassOf {R V : Type*} [AddCommMonoid R]
+    (mass holonomy : V → R) (N : V → ℕ) (dilog : (v : V) → Fin (N v) → R) : Prop where
+  /-- The decomposition `𝔪(ϱ) = ‖Hol(ϱ₀)‖ + Σᵢ ‖Φ_q(zᵢ)‖`, for every vortex. -/
+  decomp : ∀ v, mass v = holonomy v + ∑ i, dilog v i
+
+namespace TopologicalDecompositionMassOf
+
+variable {R V : Type*} [AddCommMonoid R]
+  {mass holonomy : V → R} {N : V → ℕ} {dilog : (v : V) → Fin (N v) → R}
+
+/-- **Flat vortices (conditional).**  A vortex with no blow-up centres has mass
+equal to its holonomy contribution. -/
+theorem mass_eq_holonomy_of_flat
+    [h : TopologicalDecompositionMassOf mass holonomy N dilog] (v : V) (hN : N v = 0) :
+    mass v = holonomy v := by
+  rw [h.decomp v]
+  have : ∑ i : Fin (N v), dilog v i = 0 :=
+    Finset.sum_eq_zero fun i _ => absurd i.isLt (by omega)
+  rw [this, add_zero]
+
+/-- **Blow-ups add mass (conditional).**  Over an ordered additive monoid, when
+every blow-up contribution is non-negative the mass is at least the holonomy
+contribution. -/
+theorem holonomy_le_mass {R V : Type*} [AddCommMonoid R] [PartialOrder R]
+    [IsOrderedAddMonoid R]
+    {mass holonomy : V → R} {N : V → ℕ} {dilog : (v : V) → Fin (N v) → R}
+    [h : TopologicalDecompositionMassOf mass holonomy N dilog] (v : V)
+    (hd : ∀ i, 0 ≤ dilog v i) : holonomy v ≤ mass v := by
+  rw [h.decomp v]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => hd i)
+
+/-- Every instance of the content-bearing carrier gives, vortex by vortex, data
+for the older field-carrying class with the *given* mass in its `mass` field. -/
+def toFieldClass [PartialOrder R] [IsOrderedAddMonoid R]
+    [h : TopologicalDecompositionMassOf mass holonomy N dilog] (v : V)
+    (hhol : 0 ≤ holonomy v) (hd : ∀ i, 0 ≤ dilog v i) :
+    TopologicalDecompositionMass R V where
+  holonomy := holonomy v
+  holonomy_nonneg := hhol
+  N := N v
+  dilog := dilog v
+  dilog_nonneg := hd
+  mass := mass v
+  decomp := h.decomp v
+
+end TopologicalDecompositionMassOf
+
 end QOU.TopologicalMass

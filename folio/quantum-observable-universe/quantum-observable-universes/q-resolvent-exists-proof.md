@@ -1,17 +1,14 @@
-Two constructions:
+**Proof.** The orthogonal idempotents split $\mathcal{A}$ into blocks on which $\widehat{\Delta_q}$ is the scalar $\lambda_j$, so $s + \widehat{\Delta_q}$ is the scalar $s + \lambda_j$ on the $j$-th block, and inverting it means inverting each scalar. Concretely, the inverse is
 
-1. **Laplace transform.**  By
-   ([existence of categorical Laplace transform](#prop:categorical-laplace-exists)),
-   $\mathcal{L}[\exp(-t \widehat{\Delta_q})](s)$ is well-defined for
-   every $s$ in the domain of the Laplace pairing.  The resulting
-   morphism equals $R_q(s)$ by the spectral identity
-   $\int_0^\infty e^{-(s + \lambda)t} dt = (s + \lambda)^{-1}$.
+$$
+  R_q(s) = \sum_j (s + \lambda_j)^{-1}\, \pi_j .
+$$
 
-2. **Peter--Weyl diagonal.**  Under the Fourier decomposition of
-   $\widehat{\Delta_q}$ with eigenvalues $\lambda_j(q)$, define
-   $R_q(s) = \bigoplus_j \pi_j / (s + \lambda_j(q))$ on each
-   isotypic summand.  This is well-defined whenever $s + \lambda_j(q) \ne 0$
-   for every $j$ — i.e. outside the categorical spectrum.  The
-   direct sum converges formally in $\mathrm{End}(\bigoplus_j V_j \otimes V_j^\vee)$.
+*Diagonal elements multiply coefficientwise.* For coefficients $a_j, b_j \in R$, expanding the product and using $\pi_i \pi_j = \delta_{ij}\pi_i$ kills every cross term:
+$$
+  \Bigl(\sum_i a_i \pi_i\Bigr)\Bigl(\sum_j b_j \pi_j\Bigr) = \sum_j a_j b_j\, \pi_j .
+$$
 
-Both constructions yield the same morphism.
+*The scalar is diagonal too.* Because the idempotents sum to $1$, the scalar $s$ (that is, $s \cdot 1$ in $\mathcal{A}$) equals $\sum_j s\, \pi_j$. Hence $s + \widehat{\Delta_q} = \sum_j (s + \lambda_j)\, \pi_j$, a diagonal element.
+
+*The inverse.* Multiplying $\sum_j (s + \lambda_j)\pi_j$ by $\sum_j (s + \lambda_j)^{-1}\pi_j$ on either side gives, by the first step, $\sum_j \pi_j$, which is $1$. So the diagonal element with coefficients $(s + \lambda_j)^{-1}$, which exist because each $s + \lambda_j$ is a unit, is a two-sided inverse. $\square$

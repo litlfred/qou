@@ -1554,7 +1554,44 @@
         "reviewed_at": "2026-08-24T19:31:17.668Z",
         "reviewed_sha": "5951b6c26fdcf9ae3c4da4cb5904cd0f881e7e30"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a25383d9d6e2",
+          "ts": "2f3c3317aaf6",
+          "lean": "fdde72a7c8ab",
+          "lean_statement": "9e5696541642"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:17.284Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New finite_connes_forces_trivial_kernel: for a module A over an ordered field, a seminorm L (subadditive, |t|-homogeneous), linear phi, psi, and M bounding |phi b - psi b| on L b <= 1, every k with L k = 0 has phi k = psi k (both signs). Old ref was one-sided and worked only on A = the scalar field."
+      },
+      {
+        "field_hash": {
+          "md": "a25383d9d6e2",
+          "ts": "2f3c3317aaf6",
+          "lean": "7baab70f489a",
+          "lean_statement": "5f5de315843c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:15:40.332Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "finite_connes_forces_trivial_kernel: over an ordered commutative ring whose positive elements are units (every ordered field), a seminorm L, linear states phi psi, a bound M on |phi b - psi b| over L b <= 1 forces phi k = psi k whenever L k = 0; the line t k argument with t = M d^{-1} + 1."
+      }
     ]
   },
-  "updated_at": "2026-08-24T19:31:17.668Z"
+  "updated_at": "2026-12-07T20:15:40.332Z"
 }

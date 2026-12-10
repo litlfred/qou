@@ -117,6 +117,10 @@ structure TopologicalMassDecomposition (M : Type*) where
   -- Ref: [leitner2026] §4-torsion
   transient_supported_on_boundary : ∀ (i : Fin numBlowups), ∃ p : M, p ∈ bb.boundary
 
+/-- Not derived here: this returns the structure field
+    `TopologicalMassDecomposition.decomposition` as it is, so the content
+    is carried by that structure argument. A derivation is pending (§3b
+    placeholder). -/
 theorem topological_mass_decomposition {M : Type*}
     (tmd : TopologicalMassDecomposition M) :
     tmd.totalMass = tmd.baselineHolonomy +
