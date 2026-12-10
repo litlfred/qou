@@ -1472,6 +1472,21 @@
         "reviewed_at": "2026-12-10T18:47:19.606Z",
         "reviewed_sha": "c2d7484bedfb0441ba078662fcf81067f61f6880",
         "notes": "Independent agreement review of the re-typed modes (reviewer did not author). Lean VertexOperatorModes.mode is exactly a_m(x) = E_n(a sigma_n^m iota(x)); the narrative's derived claims match: right H_n-module map (mode_mul_right, from the bimodule hypothesis), a_{m+2} = h a_{m+1} + a_m (mode_recurrence), every mode a combination of a_0, a_1 (mode_eq_comb), tr_M(a sigma^m) = tr_n(a_m(1)) (trace_mode_one, given tr_{n+1} = tr_n o E_n). Scope caveat: Lean has m : Nat; the narrative's m in Z rests on sigma_n^{-1} = sigma_n - h, stated in the narrative and the author note, not formalised. E_n is a hypothesis-carrying input (existence for the Hecke tower not proved), as the note says. The VOA wrapper (V = (+) J^n(A_0), vacuum, L_0, T) is not in the Lean and is not claimed to be. Compiled with lean-direct-cone -j 1 as part of the #13375 cone; no sorry; axioms at most propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "018fe4d03682",
+          "ts": "a011559460be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:30:12.141Z",
+        "reviewed_sha": "8bb52741a93e482719e3cf901dc8138b310f026f",
+        "notes": "Re-check at head 8bb52741a93. Narrative: V = (+)_n H_n, modes a_m(x) = E_n(a sigma_n^m iota(x)) for a in H_{n+1}, E_n an H_n-bimodule map, Hecke relation gives a_{m+2} = (q-q^-1)a_{m+1}+a_m, every mode a combination of a_0,a_1, tr_M(a sigma^m) = tr_n(a_m(1)), T = iota. Lean VertexOperatorModes: mode, HeckeTower (levels H n, iota, s, E bimodule+k-homogeneous, s^2 = h s + 1), V := DirectSum, levelMode, translation, mode_recurrence, mode_eq_comb, mode_mul_right, trace_mode_one. Scope note (not drift): Lean indexes m in N; the narrative reduces m<0 to m>=0 via sigma^-1 = sigma - (q-q^-1). HeckeTower is an abstract tower; the concrete H_n(q) is an instance. Compiled v4.24.0; axioms propext/Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2216,6 +2231,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-10T18:47:19.606Z",
+  "updated_at": "2026-12-10T23:30:12.141Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

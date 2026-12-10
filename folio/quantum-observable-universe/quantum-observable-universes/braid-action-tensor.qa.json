@@ -1036,6 +1036,23 @@
         },
         "reviewed_at": "2026-08-09T13:00:19.171Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
+      },
+      {
+        "field_hash": {
+          "md": "5df3230e072f",
+          "ts": "87e5670f1e75",
+          "lean": "8710600e2bfd",
+          "lean_statement": "0ec0e42369fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:30:00.182Z",
+        "reviewed_sha": "8bb52741a93e482719e3cf901dc8138b310f026f",
+        "notes": "Genuine homomorphism out of the presented group via relator checks (gen_relators); no True/trivial."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1277,6 +1294,23 @@
         "reviewed_sha": "c2d7484bedfb0441ba078662fcf81067f61f6880",
         "severity": "major",
         "evidence": "Independent re-check after the move (md 5df3230e072f, lean fff5ba2ea46c: unchanged from the 2026-12-07 fail, so the move did not invalidate that verdict; the ratchet's NEW flag is the path rename). Narrative: 'For each object V ... and each n >= 2, there is a group homomorphism rho_n: B_n -> Aut_C(V^{otimes n})'. Lean QOU.Braiding.braid_action_tensor (braid-action-tensor.lean:231) builds only BraidRepB3: gen1, gen2 on (V(x)V)(x)V and the single braid relation (yang_baxter_braiding). That is n = 3, with no far-commutativity, no invertibility packaged as Aut, and no homomorphism out of a presented B_n. Fix: narrow the statement to n = 3 (or cite Kassel XIII.1.3 via provedIn), or formalise general n."
+      },
+      {
+        "field_hash": {
+          "md": "5df3230e072f",
+          "ts": "87e5670f1e75",
+          "lean": "8710600e2bfd",
+          "lean_statement": "0ec0e42369fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:30:00.101Z",
+        "reviewed_sha": "8bb52741a93e482719e3cf901dc8138b310f026f",
+        "notes": "Re-check at head 8bb52741a93 (general n). Narrative: for braided C, each V and n>=2, a homomorphism rho_n: B_n -> Aut(V^{(x)n}) with sigma_i -> id^{i-1} (x) c_{V,V} (x) id^{n-i-1}. Lean braid_action_tensor V m : BraidGroup m ->* Aut (tensorPow V (m+1)) (BraidGroup m = Artin presentation on m+1 strands, m generators), braid_action_tensor_σ sends σ i to genAut V m i = braiding on factors i,i+1 (0-indexed) of the left-nested power; relations from far_comm and braid_rel for all n, YBE from hexagon+naturality. Lean is over any braided monoidal category (narrative's QOU hypothesis is only used for the braided structure). Compiled v4.24.0 single-threaded; axioms propext/Classical.choice/Quot.sound, no sorry."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2497,6 +2531,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-10T18:47:19.807Z",
+  "updated_at": "2026-12-10T23:30:00.182Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
