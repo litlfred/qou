@@ -19,6 +19,12 @@ $$
   q - z = (q + q^{-1})\bigl(y_{(2,1)} + y_{(1^3)}\bigr).
 $$
 
-**Step 4. Dividing, and the radical.** Dividing Steps 2 and 3 by $q + q^{-1}$ (nonzero for $q$ an indeterminate or a positive real) gives the two displayed identities. They hold for every $z$ and $q$, because nothing else was used. At $z = q^3/(q^2+1)$ the antisymmetric weight is $y_{(1^3)} = 0$, so Step 3 reads $\mu_- = y_{(2,1)}$. $\square$
+**Step 4. Dividing.** Dividing Steps 2 and 3 by $q + q^{-1}$, which is nonzero by hypothesis, gives the two displayed identities. They hold for every $z$ and $q$, because nothing else was used.
 
-Steps 2 and 3 are `mu_triplet_eq_branch` and `mu_singlet_eq_branch` in `QOU.QBeta.GramSignature`, each a single `linear_combination` with the coefficients used above; Step 4 at the radical is `mu_singlet_eq_y21_of_radical` and its triplet companion `mu_triplet_eq_one_sub_y21_of_radical`.
+**Step 5. Why the antisymmetric weight vanishes at convention D.** Two equations cannot fix three weights, so a third trace value is needed, and the useful one is $e^- = \sigma_0\sigma_1\sigma_0$: its character is $q^3$ on $(3)$, $-q^{-3}$ on $(1^3)$ and $0$ on $(2,1)$, so the hypothesis $\mathrm{tr}_M(e^-) = (q - q^{-1})z^2 + z$ is a third linear equation, $q^3 y_{(3)} - q^{-3} y_{(1^3)} = (q - q^{-1})z^2 + z$, that does not involve $y_{(2,1)}$ at all. Now solve the system for $y_{(1^3)}$. The second equation of Step 1 determines $y_{(2,1)}$ only if its coefficient $q - q^{-1}$ is nonzero, which is the hypothesis $q^2 - 1 \neq 0$ (at $q^2 = 1$ the algebra degenerates to the group algebra of $S_3$ and the $\sigma$ row stops separating the blocks). Eliminating $y_{(3)}$ and $y_{(2,1)}$ and clearing the powers of $q$ leaves the closed form
+$$
+  y_{(1^3)}\,(q^2 + 1)(q^4 + q^2 + 1) \;=\; q^2\,(z - q)\,\bigl(z(q^2 + 1) - q^3\bigr).
+$$
+Its right-hand side is a product with two roots in $z$: $z = q$, the trivial trace, and $z(q^2 + 1) = q^3$, convention D. At convention D the right-hand side is $0$, and since $(q^2+1)(q^4+q^2+1) \neq 0$ the weight $y_{(1^3)}$ is $0$. Putting this into Step 3 gives $\mu_- = y_{(2,1)}$. So convention D is not merely compatible with a vanishing antisymmetric weight: it is the one non-trivial Markov parameter that produces it. $\square$
+
+Steps 2 and 3 are `mu_triplet_eq_branch` and `mu_singlet_eq_branch` in `QOU.QBeta.GramSignature`, each a single `linear_combination` with the coefficients used above. Step 5 is `antisym_weight_closed_form` (the elimination, done by one `linear_combination` after clearing denominators) and `antisym_weight_eq_zero_of_conventionD`. `branching_identity_isospin_weights_package` bundles the two identities and the convention-D clause in the form stated.

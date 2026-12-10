@@ -6,5 +6,5 @@ export default proof({
   title: "Proof that word reversal preserves every trace on the Hecke algebra",
   uses: ["prop:t-from-trace-cyclicity"],
   cites: ["geckpfeiffer2000", "jones1987"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_orientationReversal" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package" },
 });
