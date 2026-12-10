@@ -50,6 +50,7 @@ export default chapter({
         "markov-moves-trace-identities",
         "markov-moves-trace-identities-proof",
         "markov-curl-twist",
+        "universal-temperley-lieb-vacuum-ring",
       ],
     }),
 
