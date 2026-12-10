@@ -635,7 +635,14 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "B3": ("Hecke relation and Ocneanu expectation wired for every tower instance",
            "`HeckeTemperleyLieb/OcneanuExpectationLadder.lean`, `OcneanuExpectationHecke.lean`", "Open. Not on a scored row."),
     "B4": ("Jones–Wenzl sorted-word rule τ_k = [k+1]/[2]ᵏ used as an input",
-           "`docs/audits/2026-12-07-mass-tower-colour-walk-and-cabled-cut.md`", "Open. Not on a scored row."),
+           "`QOU/MassTheory/MTower/ColourWeightFromTrace.lean`, `QOU/MassTheory/MTower/TauJWSl2.lean`; "
+           "`docs/audits/2026-12-07-colour-weight-from-trace.md`",
+           "Closed (derived). Hecke side: [2]^(k+1)·tr(Sym_k) = [k+2]·c_k with Sym_k² = c_k·Sym_k, so the "
+           "normalised projector has tr = τ_(k+1), equal to the sorted-word sum (`tr_sym_conventionD`, "
+           "`sym_mul_sym`, `tr_sym_sorted_words`; instance on the built Laurent tower `laurent_tr_sym`). "
+           "Temperley–Lieb side: [2]ᵏ·tr(p_k) = [k+1] for the Jones–Wenzl object of Karoubi(TL) under every "
+           "Markov trace with δε = 1 (`tau_jw_sl2`, `tau_jw_sorted_words`; instance: the Jimbo trace at q = 2). "
+           "Not on a scored row."),
     "B5": ("E_Z not invariant under Markov stabilisation (M5)", "ruling 2026-12-04 (b = L)", "Open; same as B1."),
     "B6": ("Verma origin: slot additivity (principle 2) and P+ (principle 5); N18 slot-level half not reached",
            "`prop:mtower-verma-origin` (PR #11621), `ClusterLocality` (PR #12694)", "Open."),
