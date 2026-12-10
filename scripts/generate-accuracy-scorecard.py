@@ -2983,6 +2983,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ew_tn_pred = _m(ew_tn["tau_n_pred_s"])
     ew_tn_rel = _m(ew_tn["rel_pct"]) / HUNDRED
     ew_tn_pull = _m(ew_tn["pull_exp_sigma"])
+    # Owner card 2026-12-10 ("Keep 2×2, add |V_us*| as Selected (Recommended)"; "Also fixes the triangle
+    # row's label"): the 3x3 skew-Cayley entries use the kaon-pion contrast R_K/pi = [3]_q[4]_q, the pair
+    # (3,4) that the kaon-to-pion row records as Selected; one selected ingredient makes the whole estimate
+    # Selected (glossary-estimate-status). The 2x2 Cayley row stays the scored |V_ud|, |V_us| row.
+    ew_vus_pred = _m(ewut["skew_cayley_3x3_ckm_unitarity"]["V_us_star_85dps"])
+    ew_vus_sp = _m(ewut["skew_cayley_3x3_ckm_unitarity"]["V_us_star_sigma_pred"])
+    ew_vus_rel = (ew_vus_pred - vus_exp) / vus_exp
+    ew_vus_pull = (ew_vus_pred - vus_exp) / vus_unc
+    ew_sel = (
+        f"**[Selected]({gl_rel})**: rests on the kaon–pion contrast $R_{{K/\\pi}} = [3]_q[4]_q$, the pair $(3,4)$ selected in the "
+        f"kaon-to-pion row (one selected ingredient makes the estimate selected); also on "
+        f"[`conj:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md)"
+    )
     ck_un = ckm3["candidate_arms"]["arms"][1]
     ck_fr = ckm3["candidate_arms"]["arms"][2]
     vub_p = _m(ck_fr["pdg_2024_comparisons"]["V_ub"]["model"])
@@ -3016,16 +3029,23 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$K_\\beta / (2\\,\\lvert V_{{ud}}^\\star\\rvert^2 (1 + \\Delta_R^V))$, $\\lvert V_{{ud}}^\\star\\rvert = {_fmt_fixed(_m(ew_ft['V_ud_used']), 6)}$ | "
             f"`{_fmt_fixed(ew_ft_pred, 2)} s` | `{_fmt_fixed(ew_ft_exp, 2)} ± {_fmt_fixed(ew_ft_unc, 2)} s` | "
             f"**`{_fmt_rel_human(ew_ft_rel)}`** | `{_fmt_ppq(ew_ft_rel)}` | **`{_fmt_fixed(ew_ft_pull, 2, signed=True)}σ`** | "
-            f"**[Conditional]({gl_rel})** on [`conj:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md), "
+            f"{ew_sel}, "
             f"[`conj:inner-gamma-w-radiative-box-beta-shift`](folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
             f"`166.7x` error reduction over tree-level `+1.34%` (Hardy–Towner 2020); agreement {_ag(None, ew_ft_pull)} |"
+        ),
+        (
+            f"| Cabibbo element $\\lvert V_{{us}}^\\star\\rvert$ ($3\\times 3$ skew-Cayley; not scored, the $2\\times 2$ Cayley row is) | "
+            f"$\\lvert V^\\star_{{12}}\\rvert$ of the rational skew-Cayley matrix with $\\varepsilon_F$ from $R_{{K/\\pi}} = [3]_q[4]_q$ | "
+            f"`{_fmt_fixed(ew_vus_pred, 6)} ± {_fmt_sci(ew_vus_sp, 2)}` | `{_fmt_fixed(vus_exp, 5)} ± {_fmt_fixed(vus_unc, 5)}` | "
+            f"`{_fmt_rel_human(ew_vus_rel)}` | `{_fmt_ppq(ew_vus_rel)}` | `{_fmt_fixed(ew_vus_pull, 2, signed=True)}σ` | "
+            f"{ew_sel}: a fit, whatever its agreement; agreement {_ag(None, ew_vus_pull)} |"
         ),
         (
             f"| Correlated free-neutron lifetime $\\tau_n^\\star$ (bottle-vs-beam window) | "
             f"Simultaneous $G_F^2\\lvert V_{{ud}}^\\star\\rvert^2(1+\\Delta_R^V)$ lock with $\\mathcal{{F}}t^\\star$ ($\\lambda^\\star = {_fmt_fixed(_m(ew_tn['lambda_used']), 5)}$) | "
             f"`{_fmt_fixed(ew_tn_pred, 2)} s` | `878.4 ± 0.5 s` (`887.7 ± 2.2 s` beam) | "
             f"`{_fmt_rel_human(ew_tn_rel)}` | `{_fmt_ppq(ew_tn_rel)}` | `{_fmt_fixed(ew_tn_pull, 1, signed=True)}σ` | "
-            f"**[Conditional]({gl_rel})** on [`conj:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md), "
+            f"{ew_sel}, "
             f"[`conj:inner-gamma-w-radiative-box-beta-shift`](folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
             f"sits strictly between bottle (`878.4 s`) and beam (`887.7 s`), `-0.40 s` from the `883.05 s` midpoint |"
         ),
