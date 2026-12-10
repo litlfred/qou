@@ -346,7 +346,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No false claims identified in 'Core aspect ratio equals Levi form condition number on the normal plane': mathematical reasoning is consistent.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
@@ -413,7 +413,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Core aspect ratio equals Levi form condition number on the normal plane'.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
@@ -480,7 +480,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Core aspect ratio equals Levi form condition number on the normal plane'.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
@@ -514,7 +514,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The argument flow in 'Core aspect ratio equals Levi form condition number on the normal plane' is logically sound, mapping onto the cited dependencies.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
@@ -581,7 +581,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No citations are present in 'Core aspect ratio equals Levi form condition number on the normal plane', hence no citation misuse is possible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
@@ -615,7 +615,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "Key terms and symbols in 'Core aspect ratio equals Levi form condition number on the normal plane' are mathematically defined and unambiguous.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
@@ -649,7 +649,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The algebraic and logical relations in 'Core aspect ratio equals Levi form condition number on the normal plane' are independent of empirical tuning parameters.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
@@ -683,7 +683,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The physical concepts described in 'Core aspect ratio equals Levi form condition number on the normal plane' are consistent with quantum observable mechanics.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
@@ -717,7 +717,7 @@
         "reviewed_at": "2026-07-07T14:26:56.260868Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The derivation steps and formal definitions in 'Core aspect ratio equals Levi form condition number on the normal plane' are reproducible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/core-levi-form.ts:1",
+        "evidence": "folio/quantum-observable-universe/brings-surface/core-levi-form.ts:1",
         "severity": "minor"
       },
       {
