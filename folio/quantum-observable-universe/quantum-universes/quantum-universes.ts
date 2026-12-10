@@ -65,6 +65,8 @@ export default chapter({
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
         "quantum-universe",
+        "trace-prefix-causal-site",
+        "trace-prefix-causal-site-proof",
         "trace-monoid-braid-words",
         "quantum-universe-exists",
         "quantum-universe-exists-proof",

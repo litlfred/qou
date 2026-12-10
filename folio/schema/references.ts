@@ -4177,6 +4177,15 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "baeyer1885" },
   { id: "huckel1931" },
   { id: "woodward-hoffmann1969" },
+  // 2026-12-10: trace monoids, prefix lattices and the causal site (prop:trace-prefix-causal-site, rem:trace-monoid-braid-words).
+  { id: "cartier-foata1969" },
+  { id: "mazurkiewicz1977" },
+  { id: "diekert-rozenberg1995" },
+  { id: "elrifai-morton1994" },
+  { id: "diekert1990" },
+  { id: "birkhoff1937" },
+  { id: "nielsen-plotkin-winskel1981" },
+  { id: "johnstone2002" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
