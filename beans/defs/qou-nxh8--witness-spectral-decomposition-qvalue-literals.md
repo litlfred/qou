@@ -1,0 +1,23 @@
+---
+# qou-nxh8
+$schema: bean/1.0.0
+title: 'Witness the spectral-decomposition-qvalue-* literals (26) from spectral_decomposition_qvalue_d.py'
+status: todo
+type: task
+priority: normal
+tags:
+    - compute-parity
+    - witness
+    - unstaffed
+parent: qou-10v9
+created_at: 2026-12-10T20:00:00Z
+updated_at: 2026-12-10T20:00:00Z
+---
+
+Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim "Witnesses for paper-only numbers"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.
+
+**Gap.** `predicted-spectra/spectral-decomposition-qvalue-*` carry 26 decimal literals with no witness, template or `:val`.
+
+**Producer candidate.** `computations/spectral_decomposition_qvalue_d.py`.
+
+**Done when.** The producer (≥ 80 dps, no float64) emits a witness carrying each literal, the blocks cite it (template or `computation`), and any literal that disagrees is listed with before/after in a draft PR.
