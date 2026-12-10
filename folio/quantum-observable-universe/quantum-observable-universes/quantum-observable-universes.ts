@@ -602,6 +602,8 @@ export default chapter({
         "piece-a-hook-content-identity-proof",
         "piece-a-corner-removal-obligation",
         "piece-a-corner-removal-obligation-proof",
+        "jackson-q-bessel-contiguity-recurrence",
+        "jackson-q-bessel-contiguity",
         "outro-quantum-observable-universes",
       ],
     }),
