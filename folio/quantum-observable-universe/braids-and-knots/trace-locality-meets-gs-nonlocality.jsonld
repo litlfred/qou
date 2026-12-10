@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Markov locality of single Hecke crossings",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/rem-non-commutative-probability-dictionary"
   ],
   "proofs": [

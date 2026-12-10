@@ -911,7 +911,7 @@
       "definition": "**Definition (discretely self-similar Leray profile).** Fix a point $x_0 \\in \\mathbb{R}^3$ and a time $T^*$. Leray's similarity variables are $$ y = \\frac{x - x_0}{\\sqrt{T^* - t}}, \\qquad s = -\\log(T^* - t), \\qquad t < T^* . $$ A **Leray profile** is a vector field $V(y, s)$ on $\\mathbb{R}^3 \\times \\mathbb{R}$, and the velocity field it defines is $$ v(x, t) = (T^* - t)^{-1/2}\\, V\\bigl(y, s\\bigr). $$ The profile is **discretely self-similar** with period $P > 0$ if $V(y, s + P) = V(y, s)$ for all $y$ and $s$. It is **steady** if $V$ does not depend on $s$.",
       "notation": "discretely-self-similar",
       "scopeNote": "Defined at def:leray-profile (definition) in \"Fluid Dynamics of the Brane\", section \"Approaches and open problems\"; Lean: qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/leray-profile.md#def:leray-profile",
+      "source": "folio/quantum-observable-universe/brings-surface/leray-profile.md#def:leray-profile",
       "status": "authored"
     },
     {
@@ -983,7 +983,7 @@
       "definition": "An **embeddable knot operator** is a knot operator $K$ together with an embedding of its braid into the ambient $3$-manifold, carrying an **overlap weight** $w \\in (0, 1]$ determined by the embedding direction relative to the bond axis. Its **binding contribution** is",
       "notation": "embeddable-knot-operator",
       "scopeNote": "Defined at def:embeddable-knot-operator (definition) in \"Molecular Construction from Nucleon Braids\", section \"Carbon monoxide: heteronuclear bonding\"; Lean: qou:QOU.Molecular.embeddableBinding.",
-      "source": "folio/quantum-observable-universe/molecular-construction/embeddable-knot-operator.md#def:embeddable-knot-operator",
+      "source": "folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.md#def:embeddable-knot-operator",
       "status": "authored"
     },
     {
@@ -1064,7 +1064,7 @@
       "definition": "*Let $G_{ij} = \\mathrm{tr}_M(b_i \\cdot b_j)$ be the Gram matrix of the Frobenius pairing on the NF basis $\\{b_i\\}$ of $H_3(q)$ ([Frobenius Gram matrix](#prop:frobenius-gram-matrix)), read at $z = q^3/(q^2+1)$ on the quotient $H_3/\\mathrm{rad}\\,\\mathrm{tr}_M \\cong \\mathrm{TL}_3$, where the induced pairing is non-degenerate. For a state $K = \\sum_i c_i b_i$ in NF, the **Frobenius dual** is the unique element $K^\\vee \\in H_3(q)$ satisfying $\\langle K^\\vee, b_j \\rangle_F = c_j$ for all $j$. Explicitly:*",
       "notation": "frobenius-dual-h3",
       "scopeNote": "Defined at def:frobenius-dual-h3 (definition) in \"Mass Analysis\", section \"Markov corrections, the Temperley–Lieb radical, and the Gram matrix\"; Lean: qou:QOU.MassTheory.Archimedean.frobeniusDual.",
-      "source": "folio/quantum-observable-universe/mass-theory/frobenius-dual-h3.md#def:frobenius-dual-h3",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/frobenius-dual-h3.md#def:frobenius-dual-h3",
       "status": "authored"
     },
     {
@@ -1091,7 +1091,7 @@
       "definition": "*Let $(A, \\tau)$ be a self-dual Frobenius algebra and $\\beta \\in A$ a braid word. Let $\\beta^*$ denote the image of $\\beta$ under the algebra antipode. The **chirality factor** of $\\beta$ is the normalized Frobenius norm:*",
       "notation": "frobenius-self-pairing-chirality",
       "scopeNote": "Defined at def:frobenius-self-pairing-chirality (definition) in \"Mass Analysis\", section \"Spectral Sequence, Chirality, and Confinement Normal-Form Structure\"; Lean: qou:QOU.BraidsAndKnots.BraidKnot.chiralityFactor.",
-      "source": "folio/quantum-observable-universe/mass-theory/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality",
       "status": "authored"
     },
     {
@@ -2072,7 +2072,7 @@
       "definition": "Let $\\mathfrak{r}(\\phi,\\psi), \\mathfrak{g}(\\phi,\\psi), \\mathfrak{b}(\\phi,\\psi)$ be the color-sector parametrisation on the Reeb bundle $\\mathcal{R}_p$. The **$q$-Reeb flow** $\\phi^q_t$, $t \\in [0,\\pi]$, acts on the red sector by",
       "notation": "q-reeb-flow-on-color-coords",
       "scopeNote": "Defined at def:q-reeb-flow-on-color-coords (definition) in \"Mass Analysis\", section \"Exceptional Divisor, Reeb Bundle, and Vertex Operators\"; Lean: qou:QOU.Core.QReebFlowOnColorCoords.",
-      "source": "folio/quantum-observable-universe/mass-theory/q-reeb-flow-on-color-coords.md#def:q-reeb-flow-on-color-coords",
+      "source": "folio/quantum-observable-universe/brings-surface/q-reeb-flow-on-color-coords.md#def:q-reeb-flow-on-color-coords",
       "status": "authored"
     },
     {
@@ -2666,7 +2666,7 @@
       "definition": "Fix a set $\\mathcal{O}$ of observables. A subword $x$ placed between $u$ and $v$ is **virtual** for $\\mathcal{O}$ if",
       "notation": "virtual-subword",
       "scopeNote": "Defined at def:virtual-subword (definition) in \"Physical Observations\", section \"Complexity and Interpretation\"; Lean: qou:QOU.VirtualSubword.IsVirtual.",
-      "source": "folio/quantum-observable-universe/observations/virtual-subword.md#def:virtual-subword",
+      "source": "folio/quantum-observable-universe/braids-and-knots/virtual-subword.md#def:virtual-subword",
       "status": "authored"
     },
     {

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-markov-trace-frobenius-selection-witness-table",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:markov-trace-frobenius-selection-witness-table",
+  "kind": "remark",
+  "title": "Numerical cross-check of the selected Markov trace on the atomic words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-markov-trace-frobenius-selection",
+  "cites": [
+    "references/codata2022"
+  ],
+  "text": "markov-trace-frobenius-selection-witness-table.md",
+  "provenance": "authored"
+}
