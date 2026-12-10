@@ -38,6 +38,9 @@ export default chapter({
         "vacuum-monoid-proof",
         "vacuum-ring",
         "vacuum-ring-proof",
+        "categorical-trace",
+        "categorical-trace-properties",
+        "categorical-trace-properties-proof",
       ],
     }),
 
