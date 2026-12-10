@@ -27,7 +27,7 @@ export default definition({
         "Modes re-typed through the conditional expectation E_n : H_{n+1} -> H_n " +
         "(owner card 2026-12-10, \"Re-type via E_n (Recommended)\"). The old formula " +
         "a_m = tr_M(R_(a) z^m) was a scalar, not an element of End V. Lean: " +
-        "`QOU/QuantumObservableUniverses/VertexOperatorModes.lean` (`mode`, `mode_mul_right`, " +
+        "`QOU/QuantumObservableUniverses/VertexOperatorModes.lean` (`mode`, `mode_add`, `mode_mul_right`, " +
         "`mode_recurrence`, `mode_eq_comb`, `mode_old_state`, `mode_one_old_state`, " +
         "`trace_mode_one`), over a commutative ring with E as a hypothesis-carrying input " +
         "(existence of E for the Hecke tower is not proved there; compare " +
