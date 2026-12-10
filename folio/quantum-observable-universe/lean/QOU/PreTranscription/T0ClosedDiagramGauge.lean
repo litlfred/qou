@@ -76,6 +76,19 @@ theorem closed_diagram_gauge_invariance (F G : C ⥤ D) [F.Monoidal] [G.Monoidal
   refine ⟨fun γ _ => QOU.PreTranscription.T0RingFree.monoidalNatEnd_app_unit_eq_id F γ, scalarReadout_id F,
     scalarReadout_comp F, fun γ _ => ⟨scalarReadout_eq_of_monoidal F G γ, fun f => γ.naturality f⟩⟩
 
+/-- **Two monoidally isomorphic functors.**  For a monoidal natural isomorphism `η : F ≅ G` of
+strong monoidal functors (for instance two transcriptions `C ⥤ ModuleCat R`): every monoidal
+natural endomorphism of `F` is the identity on `𝟙`, the readouts of closed diagrams agree, and an
+open endomorphism is carried to its conjugate, `G f = η⁻¹_X ≫ F f ≫ η_X`. -/
+theorem closed_readout_of_monoidal_iso (F G : C ⥤ D) [F.Monoidal] [G.Monoidal] (η : F ≅ G)
+    [NatTrans.IsMonoidal η.hom] :
+    (∀ (g : F ⟶ F) [NatTrans.IsMonoidal g], g.app (𝟙_ C) = 𝟙 (F.obj (𝟙_ C))) ∧
+    (∀ s : 𝟙_ C ⟶ 𝟙_ C, scalarReadout F s = scalarReadout G s) ∧
+    (∀ {X : C} (f : X ⟶ X), G.map f = η.inv.app X ≫ F.map f ≫ η.hom.app X) := by
+  obtain ⟨h1, -, -, h3⟩ := closed_diagram_gauge_invariance F G
+  refine ⟨h1, (h3 η.hom).1, fun {X} f => ?_⟩
+  rw [(h3 η.hom).2 f, Iso.inv_hom_id_app_assoc]
+
 end Gauge
 
 end QOU.PreTranscription.T0ClosedDiagramGauge

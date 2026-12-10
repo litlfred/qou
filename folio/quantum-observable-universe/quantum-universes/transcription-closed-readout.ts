@@ -5,7 +5,7 @@ export default corollary({
   title: "Two transcriptions agree on closed diagrams",
   tags: ["category-theory", "transcription-functor", "tannaka-krein", "gauge"],
   lean: {
-    ref: "qou:QOU.Core.TranscriptionClosedReadout.transcription_closed_readout",
+    ref: "qou:QOU.PreTranscription.T0ClosedDiagramGauge.closed_readout_of_monoidal_iso",
     validation: "not_checked",
   },
   uses: ["prop:closed-diagram-observer-independence", "def:quantum-universe", "def:tannaka-dual"],

@@ -31,7 +31,7 @@
     "tannaka-krein",
     "gauge"
   ],
-  "leanRef": "qou:QOU.Core.TranscriptionClosedReadout.transcription_closed_readout",
+  "leanRef": "qou:QOU.PreTranscription.T0ClosedDiagramGauge.closed_readout_of_monoidal_iso",
   "text": "transcription-closed-readout.md",
   "provenance": "authored"
 }
