@@ -188,9 +188,12 @@ if (unmapped.length) {
 }
 
 const outputs: [string, string][] = [["notation-sources.md", notationSources(all)]];
-// A volume with no definitions and no notation (today Volume 0) gets no index.
+// A volume gets an index when it has a definition or a notation block, or when
+// notation/ already holds its hand-written index manifest (a volume whose
+// chapters are written before its definitions arrive).
 const indexed = (n: string) =>
-  all.some((e) => chapterOrder(n).includes(e.chapter) && (e.kind === "definition" || isNotation(e)));
+  all.some((e) => chapterOrder(n).includes(e.chapter) && (e.kind === "definition" || isNotation(e))) ||
+  existsSync(join(outDir, `${volumeSlug(n)}.ts`));
 for (const v of meqouVolumes)
   if (indexed(v.number)) outputs.push([`${volumeSlug(v.number)}.md`, volumeIndex(v.number, all)]);
 

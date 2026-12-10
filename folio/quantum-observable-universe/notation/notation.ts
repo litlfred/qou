@@ -229,6 +229,7 @@ export default chapter({
         "volume-index-iv",
         "volume-index-v",
         "volume-index-vi",
+        "volume-index-vii",
       ],
     }),
   ],

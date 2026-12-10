@@ -6,7 +6,7 @@
  * is to be split into separate papers MEQOU 0, I, II, ..., in logical order.
  * Volume 0 is the entry point that tells a physicist where the results and key
  * formulas are. Comparisons with experimental data sit in one marked
- * comparison chapter at the end of Volumes IV and V, and no proof cites them.
+ * comparison chapter at the end of Volumes V and VI, and no proof cites them.
  *
  * This file is DATA ONLY and changes nothing that is rendered. The paper
  * manifest (./quantum-observable-universe.ts) still lists every chapter in its
@@ -87,20 +87,54 @@ export const meqouVolumes: MeqouVolume[] = [
   },
   {
     number: "IV",
+    title: "The Gauge Category and its Standard-Model Representations",
+    // Owner card 2026-12-10: "Approve the plan (Recommended)". Built from the
+    // gauge category alone: the particle chapters of Volume V cite this
+    // volume, and it cites none of them. The completeness theorem that reads
+    // it through the particle layer stays in the Standard Model annex.
+    chapters: [
+      "sm-crossings-gauge",
+      "sm-strands-chirality",
+      "sm-hypercharge-orientation",
+      "sm-flavour-generations",
+      "sm-couplings-mixing",
+    ],
+    outline: [
+      "IV.1 Crossings and their gauge realisation",
+      "IV.1.1 Crossing data",
+      "IV.1.2 Hecke realisation and the hypercharge invariant",
+      "IV.2 Strands, exchange and chirality",
+      "IV.2.1 Exchange channels",
+      "IV.2.2 Generations from strand counts",
+      "IV.3 Hypercharge as an orientation",
+      "IV.3.1 The sign problem",
+      "IV.3.2 Strands as elliptic quotients",
+      "IV.3.3 Slots",
+      "IV.4 Flavour multiplets and generations",
+      "IV.4.1 Multiplets",
+      "IV.4.2 Generations",
+      "IV.5 Couplings and mixing as structure",
+      "IV.5.1 Couplings",
+      "IV.5.2 Mixing",
+      "IV.5.3 Scales",
+    ],
+  },
+  {
+    number: "V",
     title: "Particles and Couplings",
     chapters: [
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",
       "predicted-spectra",
-      // Whole chapter for now; its nuclear sections move to Volume V's
+      // Whole chapter for now; its nuclear sections move to Volume VI's
       // comparison chapter in a later PR.
       "observations",
     ],
     comparison: ["observations"],
   },
   {
-    number: "V",
+    number: "VI",
     title: "Nuclei, Atoms and Molecules",
     chapters: [
       "nuclear-interactions",
@@ -109,7 +143,7 @@ export const meqouVolumes: MeqouVolume[] = [
     ],
   },
   {
-    number: "VI",
+    number: "VII",
     title: "Dynamics, Information and Emergence",
     chapters: [
       "gravity-spacetime",
@@ -123,9 +157,9 @@ export const meqouVolumes: MeqouVolume[] = [
 
 /** Annex chapter directory -> the volume it is to travel with. */
 export const annexes: Record<string, string> = {
-  "appendix-knot-periodic-table": "V",
-  "appendix-mass-binding-algorithms": "V",
-  "appendix-standard-model": "IV",
+  "appendix-knot-periodic-table": "VI",
+  "appendix-mass-binding-algorithms": "VI",
+  "appendix-standard-model": "V",
   "appendix-surreals": "I",
   "appendix-formalisation-notes": "0",
   notation: "0",
