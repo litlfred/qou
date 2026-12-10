@@ -492,11 +492,23 @@ _KEY_ROWS = [  # (table, first-cell prefix, label)
     ("Table 3.3a", "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (2-loop", "Fine-structure constant 1/α (Form C)"),
     ("Table 3.3a", "Watson–FCC Thomson–blob ${}^3\\mathrm{He}", "³He − ³H Coulomb energy"),
 ]
+# Production nuclear arm (owner card 2026-12-10, question "What should the headline report?", option
+# "One combined arm (Recommended)": "#13354 arm_4: 0.556% / 9.63% / 18.4%; declare it production").
+# The combined arm switches on every pre-registered mechanism of #13354 (Lipkin-Nogami projection,
+# shared-A-core shape relaxation, Pauli 4N blocking, single-Yukawa Coulomb); it is the best arm on none
+# of the three rows, so this is not a selection by score. The witness keeps `selected = "none"`: no
+# arm was chosen by the probe. Recorded in docs/coordination/owner-rulings.md.
+PRODUCTION_NUCLEAR_ARM = (
+    "computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json",
+    "arm_4_combined_ln_shared_hf_pauli_y1",
+)
+_PROD_WITNESS_LINK = f"[witness]({PRODUCTION_NUCLEAR_ARM[0]})"
+_PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit; " + _PROD_WITNESS_LINK + " `arm_4`):"
 _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
     ("Table 3.1b", "**All Measured", "Nuclear rest masses, 2542 nuclei (median)", "Median", "§2d"),
-    ("Table 3.2b", "**All Measured", "Nuclear binding energy, 2542 nuclei (median)", "Median", "§2d"),
-    ("Table 3.4b", "**3D $q$-Tetrahedral, production binding", "β⁻-decay energy, 1009 nuclei (median)", "Median", ""),
-    ("Table 3.5b", "**3D $q$-Tetrahedral Simplicial, smooth", "α-decay energy, 1051 nuclei (median)", "Relative", ""),
+    ("Table 3.2b", "**Production arm", f"Nuclear binding energy, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
+    ("Table 3.4b", "**Production arm", f"β⁻-decay energy, 1009 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", ""),
+    ("Table 3.5b", "**Production arm", f"α-decay energy, 1051 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Relative", ""),
 ]
 _D2 = "[§2d](#2d-mass-and-binding-rows-every-conditional-under-them)"
 
@@ -1730,6 +1742,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| **Pauli $4N$-core pair blocking + Strutinsky–Lipkin–Nogami number projection across `2,548` nuclides** ($A = 2\\dots 270$, `0` fit; combined LN+shared-HF+Pauli single-Yukawa arm `{_fmt_fixed(_m(ln_a4['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ln_a4['binding_2548_median_pct']), 4)}%`; ${{}}^{{208}}\\mathrm{{Pb}}$ neutral $Q_\\alpha = {_fmt_fixed(_m(ln_a4['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}} < 0$; Strutinsky $k^2=4$ + surface $K_4$ quartet arm `{_fmt_fixed(_m(ssaq_a4['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ssaq_a4['binding_2548_median_pct']), 4)}%`, no arm selected) | `2548` | — | — | "
         f"**`{_fmt_fixed(_m(ln_a3['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ln_a3['binding_2548_median_pct']), 4)}%`** | "
         f"`{_fmt_ppq(_m(ln_a3['binding_2548_median_pct']) / HUNDRED)}` | {ln_cond_link}: [`thm:lipkin-nogami-shared-core-qbeta-qalpha`](folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.md) |"
+    )
+    # Production nuclear arm (owner card 2026-12-10, "One combined arm (Recommended)"): the key table's
+    # binding, Q_beta- and Q_alpha rows read these three rows, which all read PRODUCTION_NUCLEAR_ARM.
+    prod_arm = lnsc["ablation_arms"][PRODUCTION_NUCLEAR_ARM[1]]
+    binding_band_rows.append(
+        f"| {_PROD_ROW_LABEL} binding, all measured ($A = 2\\dots 270$) | `2548` | — | "
+        f"`{_fmt_fixed(_m(prod_arm['binding_2548_mean_pct']), 3)}%` | **`{_fmt_fixed(_m(prod_arm['binding_2548_median_pct']), 3)}%`** | "
+        f"`{_fmt_ppq(_m(prod_arm['binding_2548_median_pct']) / HUNDRED)}` | — | {ln_cond_link} |"
     )
 
     binding_3d_bench_rows: list[str] = []
@@ -3267,6 +3287,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"{iq_cond_link}, {saog_cond_link}: [`thm:coupled-qou-beyond-sm-predictive-system`](folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system.md) lowers bare-nuclear `{_fmt_fixed(_m(cb_bare_qb['median_rel_err_pct']), 3)}%` (`{_fmt_fixed(_m(cb_bare_qb['high_Z_ge_70_median_rel_err_pct']), 2)}%` on $Z\\ge 70$) to **`{_fmt_fixed(_m(cb_tietz_qb['median_rel_err_pct']), 3)}%`** Tietz (`{_fmt_fixed(_m(cb_tfsd_qb['median_rel_err_pct']), 3)}%` TFSD, `{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_median_rel_err_pct']), 2)}%` on $Z\\ge 70$ via `+{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_shift_range_keV'][0]), 2)}` to `+{_fmt_fixed(_m(cb_tietz_qb['high_Z_ge_70_shift_range_keV'][1]), 2)} keV` atomic shift, `0` fit, no profile selected) |"
     )
     beta_band_rows.append(
+        f"| {_PROD_ROW_LABEL} composite $Q_{{\\beta^-}}$ ($A \\ge 2$) | `1009` | `{int(prod_arm['qbeta_1013_exothermic_count'])}/1013` (unified) | `—` | "
+        f"**`{_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 3)}%`** | `{_fmt_ppq(_m(prod_arm['qbeta_1009_canonical_median_pct']) / HUNDRED)}` | "
+        f"{ln_cond_link}: `{_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_abs_keV']), 1)} keV` median / `{_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_mean_abs_keV']), 1)} keV` mean $\\lvert\\Delta Q\\rvert$ |"
+    )
+    beta_band_rows.append(
         f"| **Lipkin–Nogami Number-Projected Pairing ($\\Delta_{{\\mathrm{{LN}}}} + \\lambda_2 > 0$ at Magic Closures) + Shared-$A$-Core Quadratic Shape Relaxation Composite $Q_{{\\beta^-}}$ ($A \\ge 2$, `0` fit)** | `1009` (`1013` unified) | "
         f"**`{int(ln_a2['qbeta_1013_exothermic_count'])}/1013`** (`{int(ln_a1['qbeta_1013_exothermic_count'])}/1013` LN) | `—` | "
         f"**`{_fmt_fixed(_m(ln_a1['qbeta_1009_canonical_median_pct']), 3)}%`** (**`{_fmt_fixed(_m(ln_a1['qbeta_1013_unified_median_pct']), 3)}%`** on `1,013`) | `{_fmt_ppq(_m(ln_a1['qbeta_1009_canonical_median_pct']) / HUNDRED)}` | "
@@ -3574,6 +3599,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**All-`1,051` Med `{_fmt_fixed(_m(ssaq_a4['qalpha_1051_median_pct']), 2)}%`** (**`544` Mid-Mass Med `{_fmt_fixed(_m(ssaq_a4['qalpha_mid_544_A150_to_209_median_pct']), 2)}%`**; Fock+skin $A\\ge 210$ med **`{_fmt_fixed(_m(ssaq_a2['qalpha_band_A_ge_210_median_pct']), 2)}%`**) | "
         f"`{_fmt_ppq(_m(ssaq_a4['qalpha_1051_median_pct']) / HUNDRED)}` | "
         f"{ssaq_cond_link}: [`thm:surface-symmetry-skin-and-alpha-quartet`](folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet.md) cuts all-`1,051` derived-$Q_\\alpha$ median `18.77%` $\\to$ **`{_fmt_fixed(_m(ssaq_a4['qalpha_1051_median_pct']), 2)}%`** and `544` mid-mass $150\\le A<210$ median `24.96%` $\\to$ **`{_fmt_fixed(_m(ssaq_a4['qalpha_mid_544_A150_to_209_median_pct']), 2)}%`** while falsifying frozen-midpoint $\\theta_2^2$ across $\\Delta A = 4$ (`{_fmt_fixed(_m(ssaq_arms['arm_5_matched_skin_fock_hf2h_k4_quartet']['qalpha_1051_median_pct']), 2)}%`, `0` fit, no arm selected) |"
+    )
+    alpha_derived_rows.append(
+        f"| {_PROD_ROW_LABEL} derived $Q_\\alpha$ | `N = 1051` | "
+        f"`208Pb` stable (`{_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)} MeV`) | "
+        f"$A\\ge 150$ med `{_fmt_fixed(_m(prod_arm['qalpha_heavy_A_ge_150_median_pct']), 2)}%`; $150\\le A\\le 209$ med `{_fmt_fixed(_m(prod_arm['qalpha_midheavy_150_to_209_median_pct']), 2)}%` | "
+        f"**Med `{_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}%`** | "
+        f"`{_fmt_ppq(_m(prod_arm['qalpha_1051_median_pct']) / HUNDRED)}` | "
+        f"{ln_cond_link}: 6-emitter WKB median `{_fmt_fixed(_m(prod_arm['wkb_6_emitter_median_abs_dex']), 3)} dex` |"
     )
 
     part_c_by_nuc = {h["nuclide"]: h for h in ad["part_c_derived_qalpha_benchmark"]["heavy_emitters"]}
@@ -4737,6 +4770,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "u238_wkb_hartree_tfs_tietz_dex": _hv(_m(cb_u238_t["dex_prolate_BCS"])),
         "binding_2548_pauli_core_blocking_median_err_pct": _hv(_m(ln_a3["binding_2548_median_pct"])),
         "qbeta_1009_lipkin_nogami_median_err_pct": _hv(_m(ln_a1["qbeta_1009_canonical_median_pct"])),
+        # Production nuclear arm (owner card 2026-12-10): the key-table binding, Q_beta- and Q_alpha rows.
+        "binding_production_median_err_pct": _hv(_m(prod_arm["binding_2548_median_pct"])),
+        "qbeta_production_median_err_pct": _hv(_m(prod_arm["qbeta_1009_canonical_median_pct"])),
+        "qalpha_production_median_err_pct": _hv(_m(prod_arm["qalpha_1051_median_pct"])),
         "qbeta_1013_lipkin_nogami_median_err_pct": _hv(_m(ln_a1["qbeta_1013_unified_median_pct"])),
         "wkb_6_emitter_lipkin_nogami_pauli_dn_median_abs_dex": _hv(_m(ln_a5["wkb_6_emitter_median_abs_dex"])),
         "qalpha_1051_strutinsky_2h_k4_quartet_median_err_pct": _hv(_m(ssaq_a4["qalpha_1051_median_pct"])),
