@@ -55,7 +55,6 @@ Cross-checks performed:
   (5) Gluing-equation residuals (edge1, edge2, meridian) at every u.
 """
 
-import json
 import os
 import subprocess
 from datetime import datetime, timezone
@@ -559,18 +558,22 @@ def main():
     }
     here = os.path.dirname(os.path.abspath(__file__))
     dest = os.path.join(here, "qbeta-deformed-one-loop-parity.witness.json")
-    with open(dest, "w") as fh:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(witness, fh, indent=2)
-        fh.write("\n")
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    from qou_substrate.witness import WitnessBuilder as _WB
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        dest,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("\nallPassed:", witness["allPassed"])
     print("Wrote", os.path.basename(dest))
     return 0 if witness["allPassed"] else 1
