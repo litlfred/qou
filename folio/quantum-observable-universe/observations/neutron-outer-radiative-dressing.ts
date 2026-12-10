@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass" },
   tags: ["beta-decay"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `OuterRadiativeDressingClass` in [`NeutronOuterRadiativeCorrection.lean`](../lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean)." },
     {
       kind: "status",
       date: "2026-12-07",

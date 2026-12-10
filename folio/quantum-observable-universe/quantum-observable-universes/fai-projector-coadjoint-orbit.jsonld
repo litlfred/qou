@@ -25,7 +25,7 @@
     "involution",
     "categorical-trace"
   ],
-  "leanRef": "qou:QOU.Core.fai_projector_coadjoint_orbit",
+  "leanRef": "qou:QOU.Core.fai_projector_involution_and_orbit",
   "text": "fai-projector-coadjoint-orbit.md",
   "provenance": "authored"
 }

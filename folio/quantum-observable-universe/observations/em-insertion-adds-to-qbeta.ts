@@ -12,6 +12,7 @@ export default conjecture({
   tags: ["beta-decay", "neutron-mass"],
   uses: ["conj:decay-energy-scale"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`shift_eq`, `shift_eq_flavour`) | Lean: class `EMInsertionAddsToQ` in [`EMInsertionNeutronMass.lean`](../lean/QOU/Nuclear/EMInsertionNeutronMass.lean). Decomposition: [`docs/audits/2026-12-06-neutron-mass-offset-decomposition.md`](../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md)." },
     {
       kind: "status",
       date: "2026-12-07",

@@ -18,6 +18,12 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-aether-parameter",
   "cites": [
+    "references/habiro2002",
+    "references/habiro2004",
+    "references/kashiwara1990",
+    "references/kashiwara1991",
+    "references/lakshmibai-seshadri1991",
+    "references/littelmann1995",
     "references/lusztig1993"
   ],
   "tags": [

@@ -1,0 +1,188 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-08T22:20:14.929900+00:00",
+  "commitSha": "b4dd7019aecf1a2653360d1488c4cd024dfee1b1",
+  "assertions": [
+    {
+      "name": "stage_t2_h3a_central_proj_and_quadrupole_symbolic_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit (Stage-T2 [CommRing R] identities)"
+    },
+    {
+      "name": "diquark_polarization_and_fbor_85dps_identity",
+      "computed": "1.15871489778631908597107272993e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "chi21R_diquarkContrast_borromeanV3 & borromean_trace_factor_cleared"
+    },
+    {
+      "name": "strong_positive_and_quadrupole_negative_sign_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "strong_pos_and_quadrupole_neg (Delta m_strong > 0, Delta m_quad < 0)"
+    },
+    {
+      "name": "delta_m_np_borromean_quadrupole_within_1pct_codata",
+      "computed": "0.62348925169591298631",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1",
+      "source": "CODATA 2022 neutron-proton mass difference (1.29333251 MeV; +0.6235% vs -1.33% C1-C3)"
+    },
+    {
+      "name": "neutron_mass_borromean_quadrupole_within_10ppm_codata",
+      "computed": "8.5824641099885865956",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "10",
+      "source": "CODATA 2022 neutron mass (939.56542194 MeV; +8.58 ppm vs -18.35 ppm C1-C3)"
+    },
+    {
+      "name": "free_neutron_qbeta_borromean_quadrupole_within_1p5pct_codata",
+      "computed": "1.0307354315275754591",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.5",
+      "source": "CODATA 2022 free-neutron Q_{beta^-} = Delta m_np - m_e (0.78233356 MeV; +1.03% vs -2.20% C1-C3)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "borromean-diquark-quadrupole-split-probe",
+  "scriptFile": "borromean_diquark_quadrupole_split_probe.py",
+  "scriptHash": "2ff243721698",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/borromean_diquark_quadrupole_split_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/borromean_diquark_quadrupole_split_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit probe for the Stage-T2 H_3(q) Borromean diquark polarization split (+1.37109 MeV) and trace-free quark charge quadrupole R-framing contraction (-0.06970 MeV), yielding Delta m_np = 1.30140 MeV (+0.62% vs CODATA), m_n = 939.57349 MeV (+8.58 ppm), and free-neutron Q_{beta^-} = 0.79040 MeV (+1.03%).",
+  "contentBlock": "prop:borromean-diquark-quadrupole-split",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "calibration_inputs": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_half_85dps": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656",
+      "q0_inv_half_85dps": "0.9491671528006758263373515393209125799502221119202272485702352662868576960973936067566",
+      "h0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "two_q0_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "three_q0_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "F_Bor_q0_85dps": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+      "m_e_MeV": "0.5109989506900000000000000",
+      "m_e_sigma_MeV": "1.600000000000000000000000e-10",
+      "mass_ratio_p_e": "1836.152673426000000000000",
+      "mass_ratio_p_e_sigma": "3.200000000000000000000000e-8",
+      "m_p_calibrated_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_p_direct_CODATA_MeV": "938.2720894300000000000000",
+      "m_p_direct_sigma_MeV": "0.0000002900000000000000000000000",
+      "m_pi_charged_MeV": "139.57039",
+      "m_pi_charged_sigma_MeV": "0.00018",
+      "dq0_drpe_analytic": "-0.00014736020971631772045064887794869852"
+    },
+    "stage_t2_symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "jm_comm_defect": 0,
+      "e21_idempotent_defect": 0,
+      "e21_quadratic_V_defect": 0,
+      "e21_V3_reduction_defect": 0,
+      "diquark_polarization_symbolic_formula": "h^3 * (q^2 + q^-2) * (q^2 + 1 + q^-2)",
+      "borromean_split_ratio_formula": "R_Bor^(4)(q) = h^4 * (q^2 + q^-2) * [3]_q / [2]_q^3",
+      "proton_cleared_charge_quadrupole": [
+        6,
+        -3,
+        -3
+      ],
+      "neutron_cleared_charge_quadrupole": [
+        -6,
+        3,
+        3
+      ],
+      "flavour_vector_norms_sq": {
+        "scalar_diquark_0_1_m1": 2,
+        "axial_diquark_2_m1_m1": 6,
+        "symmetric_decuplet_1_1_1": 3
+      }
+    },
+    "borromean_diquark_quadrupole_split": {
+      "diquark_polarization_trace_P_diff_V3": "0.05683762138899444505018501012287329595419818916227694615410445018239051310266982423427",
+      "borromean_split_num_h4_h2p2_h2p3": "0.01188249011041659877519346590870172183650665585423247962870966768330803886138680566421",
+      "R_Bor4_bare_ratio": "0.001461295575253599548071221796874963663218389513696773584771449964552984697056360882578",
+      "R_Bor4_inv_ratio": "684.3242509828688690969088",
+      "R_Bor_framed_ratio_q_inv_half": "0.001387013760563684803030539975439924235318559410957644791667571802398796681848853555946",
+      "R_Bor_quadrupole_framing_shift_ratio": "-0.00007428181468991474504068182143503942789983010273912879310387816215418801520750732663226",
+      "ribbon_twist_ratio_j32_over_j12_q6": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632",
+      "delta_m_strong_diquark_MeV": "1.371092852664098584609741368713076004331632053523800035028397583856859204534606253406",
+      "delta_m_strong_sigma_pred_MeV": "4.74626879994602894462903975232e-10",
+      "delta_m_quadrupole_shift_MeV": "-0.06969655347555961561641840313913333783436089827780093421641957374590279051201937767143",
+      "delta_m_quadrupole_sigma_pred_MeV": "2.54287219071752916317145932864e-11",
+      "delta_m_np_pred_MeV": "1.301396299188538968993322965573942666497271155245999100811978010110956414022586875734",
+      "delta_m_np_sigma_pred_MeV": "4.49328345767958384543912486071e-10",
+      "delta_m_np_exp_codata2022_MeV": "1.293332510000000000000000",
+      "delta_m_np_exp_from_masses_MeV": "1.293332510000000000000000",
+      "delta_m_np_sigma_exp_codata2022_MeV": "0.0000003800000000000000000000000",
+      "delta_m_np_rel_err": "0.00623489251695912986314939657238",
+      "delta_m_np_rel_pct": "0.6234892516959129863149397",
+      "delta_m_np_pull_exp_sigma": "21220.497864576234193",
+      "m_n_pred_MeV": "939.5734857265127863329333229655739426664972711552459991008119780101109564140225868757",
+      "m_n_sigma_pred_MeV": "0.000000294635555450840905683874124385",
+      "m_n_exp_codata2022_MeV": "939.5654219400000000000000",
+      "m_n_sigma_exp_codata2022_MeV": "0.0000004800000000000000000000000",
+      "m_n_rel_err": "0.00000858246410998858659564664222997",
+      "m_n_rel_ppm": "8.582464109988586595646642",
+      "m_n_pull_exp_sigma": "16799.555234971526944",
+      "q_beta_free_neutron_pred_MeV": "0.7903973484985389689933229655739426664972711552459991008119780101109564140225868757344",
+      "q_beta_free_neutron_sigma_pred_MeV": "3.11610956569633136626258502375e-10",
+      "q_beta_free_neutron_exp_MeV": "0.7823335593100000000000000",
+      "q_beta_free_neutron_exp_from_masses_MeV": "0.7823335593100000000000000",
+      "q_beta_free_neutron_sigma_exp_MeV": "0.0000003800000336842090333869234",
+      "q_beta_free_neutron_rel_err": "0.0103073543152757545909998239648",
+      "q_beta_free_neutron_rel_pct": "1.030735431527575459099982",
+      "q_beta_free_neutron_pull_exp_sigma": "21220.495983535122347",
+      "nucleon_split_scale_discharge_audit": {
+        "scored_c1_c3_delta_m_np_MeV": "1.276089",
+        "scored_c1_c3_delta_m_np_rel_pct": "-1.333",
+        "scored_c1_c3_q_beta_MeV": "0.765090",
+        "scored_c1_c3_q_beta_rel_pct": "-2.204",
+        "scored_c1_c3_m_n_rel_ppm": "-18.35",
+        "error_reduction_factor_delta_m_np": "2.13838489817",
+        "error_reduction_factor_q_beta": "2.13835668454",
+        "error_reduction_factor_m_n": "2.13808059840",
+        "epistemic_verdict": "Conditional on BorromeanDiquarkQuadrupoleSplitClass (conj:borromean-diquark-quadrupole-split): nucleonSplitScale_of_borromeanDiquarkQuadrupole instantiates QOU.Nuclear.SplitScale.NucleonSplitScale at Lambda = m_p with eps = q_0^(-1/2) R_Bor^(4)(q_0), cutting the C1-C3 residuals >2.1x across Delta m_np (-1.33% -> +0.62%), m_n (-18.35 ppm -> +8.58 ppm), and Q_beta (-2.20% -> +1.03%) with zero free parameters while keeping the physical SU(6) R-framed m_p scale bridge explicit."
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

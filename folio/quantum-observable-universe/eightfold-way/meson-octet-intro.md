@@ -1,0 +1,1 @@
+Tensoring the three-dimensional fundamental representation with its dual splits as $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$, placing the pseudoscalar and vector meson multiplets on the $A_2$ root hexagon while exposing why first-order octet breaking satisfies the Gell-Mann-Okubo sum rule identically.

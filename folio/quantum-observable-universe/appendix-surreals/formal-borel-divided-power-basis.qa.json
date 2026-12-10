@@ -20,8 +20,25 @@
         "severity": "minor",
         "evidence": "formal-borel-divided-power-basis.md:16 'satisfies $\\bigl(\\iota_R^{(2)}(f)\\bigr)_m = m!\\,\\bigl(\\iota_R(f)\\bigr)_m$' and :17 'satisfies $\\iota_{R, q}\\bigl(\\sum_{n \\ge 0} \\zeta^n\\bigr)_n = [n]_q!$'; formal-borel-divided-power-basis.lean:46-48 bundles only '(toHurwitz2 R (geomSeries (-1 : R))).coeff m = (-1 : R) ^ m * ((m.factorial : R) ^ 2) ∧ toQHurwitz (1 : R) f m = (toHurwitz R f).coeff m'",
         "notes": "QOU.AppendixSurreals.formal_borel_divided_power_basis faithfully states items 1-3 and the Gevrey-1 iff (formalBorel as LinearEquiv, borelConv intertwining, geom->expDPScaled, toHurwitz(geom 1)=formalBorel(factorialSeries), dpDeriv, gamma1 product, Q-algebra compatibility); sorry-free, standard axioms. But two item-4 sub-claims of the narrative are absent from the ref'd statement: the general identity iota2(f)_m = m! iota(f)_m and iota_{R,q}(sum zeta^n)_n = [n]_q! (both proved in the library as coeff_toHurwitz2_eq_mul_toHurwitz and toQHurwitz_geomSeries_one, but not bundled)."
+      },
+      {
+        "field_hash": {
+          "md": "a39b52770329",
+          "ts": "cc973a61a8bd",
+          "lean": "8237d9c4d06a",
+          "lean_statement": "ab9e18e4da12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:20.691Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "formal_borel_divided_power_basis now also bundles (toHurwitz2 f)_m = m! (toHurwitz f)_m and toQHurwitz q (geom 1) m = qFactPoly q m, so all four items (LinearEquiv formalBorel, borelConv intertwining, geom->expDPScaled, factorial taming, dpDeriv, gamma1 product, Q-algebra compatibility, double-factorial, q-specialisation, Gevrey-1 iff) match the statement and the narrative's coefficientwise proof. Sorry-free, standard axioms."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:54:14.093Z"
+  "updated_at": "2026-12-08T01:25:20.691Z"
 }

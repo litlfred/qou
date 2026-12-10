@@ -19,6 +19,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-three-parameters-wedderburn"
   ],
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
   "tags": [
     "wedderburn",
     "calibration",

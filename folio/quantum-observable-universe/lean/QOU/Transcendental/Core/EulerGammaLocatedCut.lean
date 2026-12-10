@@ -55,7 +55,7 @@ theorem eulerGamma_convergesTo :
       linarith
     linarith
   rw [heq]
-  refine convergesTo_of_rate (C := 2) fun n => ?_
+  refine QOU.Core.CutLimit.convergesTo_of_rate (C := 2) fun n => ?_
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have h1 := one_half_lt_eulerMascheroniConstant
     have h2 := eulerMascheroniConstant_lt_two_thirds

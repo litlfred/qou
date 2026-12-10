@@ -1,0 +1,1 @@
+Assembling the three-channel brane-tower binding functional with the constituent proton, neutron, and $m_e$ baselines produces parameter-free binding energies and total atomic masses across light elements from $Z = 1$ through $Z = 20$, juxtaposed directly against experimental nuclear mass evaluations at the empirical comparison threshold.

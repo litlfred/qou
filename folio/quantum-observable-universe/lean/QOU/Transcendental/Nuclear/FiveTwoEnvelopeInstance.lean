@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeInstance.EnvelopeSTotalConcreteOfUniqueCollision
+import QOU.Core.FiveTwoCollisionAlgebra
 
 /-!
 # The transport's hypotheses, discharged at the *concrete* labelling — `qou-glbl`
@@ -70,17 +71,67 @@ Archimedean step: T1 envelopeS_total_concrete_final
 namespace QOU.QBeta.FiveTwoDeformedSaddle
 open Real Complex Set QOU.MathlibExt
 
-/-- **The collision EXISTS**, by the intermediate value theorem — and both ends
-are already theorems: `pairDisc 0 < 0` (the pair is complex at `φ = 0`) and
-`pairDisc π > 0` (it is real at `φ = π`, from the cubic). Nothing numeric. -/
+/-- **The collision EXISTS at the exact closed-form root
+`arccos ((3 − (5 + 4√2)√(8√2 − 11)) / 4)`**: at `t* = (1 + √(8√2 − 11)) / 2 ∈ (1/2, 1)`,
+`collQuartic t* = 0` and `unitCubic c* t* = 0` (`QOU.Core.FiveTwoCollisionAlgebra`),
+so `realRootPath (arccos c*) = t*` and `pairDisc (arccos c*) = 0`. -/
 theorem exists_collision : ∃ c ∈ Set.Ioo (0 : ℝ) π, pairDisc c = 0 := by
-  have hsub := intermediate_value_Ioo Real.pi_pos.le
-    (continuous_pairDisc.continuousOn (s := Set.Icc 0 π))
-  have hmem : (0 : ℝ) ∈ Set.Ioo (pairDisc 0) (pairDisc π) :=
-    ⟨pairDisc_zero_neg, pairDisc_pi_pos Real.cos_pi (unitCubic_realRootPath π)
-      (realRootPath_pos π) (realRootPath_lt_one π)⟩
-  obtain ⟨c, hc, hcz⟩ := hsub hmem
-  exact ⟨c, hc, hcz⟩
+  set s : ℝ := Real.sqrt 2
+  have hs0 : 0 ≤ s := Real.sqrt_nonneg 2
+  have hs : s ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h11 : (11 : ℝ) < 8 * s := by nlinarith [hs0, hs]
+  have h12 : 8 * s < (12 : ℝ) := by nlinarith [hs0, hs]
+  set r : ℝ := Real.sqrt (8 * s - 11)
+  have hr0 : 0 < r := Real.sqrt_pos.mpr (by linarith)
+  have hr : r ^ 2 = 8 * s - 11 := Real.sq_sqrt (by linarith)
+  have hr1 : r < 1 := by nlinarith [hr0, hr, h12]
+  set t0 : ℝ := (1 + r) / 2
+  set c0 : ℝ := (3 - (5 + 4 * s) * r) / 4
+  have hT : 2 * t0 = 1 + r := by ring
+  have hC : 4 * c0 = 3 - (5 + 4 * s) * r := by ring
+  have hc0_lt : c0 < 1 := by nlinarith [hr0, hs0]
+  have hc0_gt : -1 < c0 := by
+    have hprod : ((5 + 4 * s) * r) ^ 2 < 49 := by
+      have hsq : ((5 + 4 * s) * r) ^ 2 = 13 + 16 * s := by
+        linear_combination ((5 + 4 * s) ^ 2) * hr + (128 * s + 144) * hs
+      nlinarith [hs0, hs, hsq]
+    have hpos : 0 ≤ (5 + 4 * s) * r := by positivity
+    have hlt7 : (5 + 4 * s) * r < 7 := by nlinarith [hprod, hpos]
+    linarith
+  have hcos : Real.cos (Real.arccos c0) = c0 := Real.cos_arccos hc0_gt.le hc0_lt.le
+  have harc0 : 0 < Real.arccos c0 := by
+    rcases eq_or_lt_of_le (Real.arccos_nonneg c0) with heq | hlt
+    · exfalso; rw [← heq, Real.cos_zero] at hcos; linarith
+    · exact hlt
+  have harcpi : Real.arccos c0 < π := by
+    rcases lt_or_eq_of_le (Real.arccos_le_pi c0) with hlt | heq
+    · exact hlt
+    · exfalso; rw [heq, Real.cos_pi] at hcos; linarith
+  refine ⟨Real.arccos c0, ⟨harc0, harcpi⟩, ?_⟩
+  have hcub : unitCubic c0 t0 = 0 := by
+    have hrel := collCos_relation hs hr hT hC
+    unfold unitCubic
+    linear_combination -hrel
+  have ht_eq : realRootPath (Real.arccos c0) = t0 := by
+    unfold realRootPath
+    rw [hcos]
+    exact (eq_realRoot hc0_lt.le (by linarith : 0 < t0) hcub).symm
+  have hpm : pairDisc (Real.arccos c0) * realRootPath (Real.arccos c0) ^ 2
+      * (realRootPath (Real.arccos c0) - 1) ^ 2 =
+        collQuartic (realRootPath (Real.arccos c0)) :=
+    pairDisc_mul_eq_collQuartic (unitCubic_realRootPath (Real.arccos c0))
+  have hq0 : collQuartic t0 = 0 := by
+    have := collQuarticG_of hs hr hT
+    unfold collQuartic collQuarticG at *
+    exact this
+  rw [ht_eq, hq0] at hpm
+  have hpos_fac : 0 < t0 ^ 2 * (t0 - 1) ^ 2 :=
+    mul_pos (sq_pos_of_pos (by linarith)) (sq_pos_of_neg (by linarith))
+  have hzero : pairDisc (Real.arccos c0) * (t0 ^ 2 * (t0 - 1) ^ 2) = 0 := by
+    linear_combination hpm
+  rcases mul_eq_zero.mp hzero with hz | hfac
+  · exact hz
+  · exfalso; linarith
 
 /-- **The transport, unconditionally.**
 
@@ -89,7 +140,8 @@ theorem exists_collision : ∃ c ∈ Set.Ioo (0 : ℝ) π, pairDisc c = 0 := by
 Gap A, closed. Every hypothesis is discharged: the labelling is constructed, its
 branch routing settled, `VSide` and the two log sums proved at it, `heⱼ` pinned by
 `k = 0` in four regimes, continuity carried across the cut at `φ = π` by
-`continuousAt_re_cLiTwoExt`, and the collision both located (IVT) and shown
+`continuousAt_re_cLiTwoExt`, and the collision both exhibited in closed form at
+`arccos ((3 − (5 + 4√2)√(8√2 − 11)) / 4)` and shown
 unique (a quartic with one minimum).
 
 ⚠ **This is not the sum rule.** `S(0) = −3π²/2` *is* the 5₂ sum rule and

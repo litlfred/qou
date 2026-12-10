@@ -519,6 +519,24 @@
           "def_hash": "928b5cc3cbd7"
         },
         "reviewed_tree": "39be6ef6ca307fe46491d657b8a592b9402c86aa"
+      },
+      {
+        "field_hash": {
+          "md": "64a796e83dc6",
+          "ts": "87025536ab5e",
+          "lean": "3f3bce098a3d",
+          "lean_statement": "fc142501fbe1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:03.020Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "gamma-gamma-two-nucleon-tower-vertex.lean gamma_gamma_two_nucleon_tower_vertex_complete proves braid-word writhe homomorphism, C(N+1,2) component-pair writhe partition, linking-neutral pure-chiral reduction, cabled word writhe bounds [4c, 4c+2], +1-staircase group telescoping, Hecke V-trace, and H_12->H_6->H_3 Ocneanu descent (0 sorry).",
+        "notes": "Formalized signed braid-word writhe and C(N+1,2) component partition; removed unused conjecture link from .md:32."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1581,8 +1599,26 @@
         "severity": "minor",
         "evidence": "Items 2-4 agree (staircaseProduct_eq_endpoints :134, trH3_chiralVertex :227, two_nucleon_H12_to_H6_descent / full_tower_H12_to_H3_descent). Item 1 does not: md:12 claims braid-algebra monomials, 'total writhe is the sum of self-writhes and pairwise crossing counts over all C(N+1,2) closure-component pairs, every linking-neutral monomial has writhe 0', but gamma-gamma-two-nucleon-tower-vertex.lean:59 assigns writhe by fiat (def choiceWrithe on an abstract PhotonTermChoice) and :109 cabledSupportWrithe := b0+b2+4c is a definition, not computed from words; the linking-neutral => writhe 0 step is not formalised. Also md:32 still conditions the full descent on '[symmetric-crystal pairing](#conj:symmetric-crystal-pair-production)', a hypothesis the Lean does not take (ts:35 says it was dropped).",
         "notes": "Fix: either formalise writhe as a homomorphism on braid words and the component decomposition, or restate item 1 as the combinatorial count it is; delete the conj link from md:32."
+      },
+      {
+        "field_hash": {
+          "md": "64a796e83dc6",
+          "ts": "87025536ab5e",
+          "lean": "3f3bce098a3d",
+          "lean_statement": "fc142501fbe1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:03.051Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "gamma-gamma-two-nucleon-tower-vertex.lean gamma_gamma_two_nucleon_tower_vertex_complete matches Items 1-4 of statement and proof including word-level writhe homomorphism, C(N+1,2) component-pair sum, cabled word Sigma_1^c writhe bounds, staircase telescoping, tr_{H_3}(V) = z^2 - hz, and both H_12->H_6 and H_12->H_3 Ocneanu factorisations (0 sorry).",
+        "notes": "Bundled Items 1-4 into gamma_gamma_two_nucleon_tower_vertex_complete, aligned .md:32 with proof/Lean hypotheses, and repointed lean.ref."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:25.914Z"
+  "updated_at": "2026-12-10T06:01:03.051Z"
 }

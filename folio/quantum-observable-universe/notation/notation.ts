@@ -40,8 +40,8 @@ export default chapter({
       title: "Glossary of monoidal, rigid, and enriched categorical notions",
       label: "sec:glossary-monoidal",
       blocks: [
-        "glossary-hom-set",
         "glossary-monoidal-intro",
+        "glossary-hom-set",
         "glossary-monoidal-category",
         "glossary-braided-monoidal-category",
         "glossary-symmetric-monoidal-category",
@@ -54,6 +54,8 @@ export default chapter({
         "glossary-pivotal-category",
         "glossary-compact-closed-category",
         "glossary-r-linear-category",
+        "glossary-categorical-bra-ket",
+        "categorical-bra-ket-complements",
         "glossary-no-quasi-zeros",
         "glossary-cemetery-group",
       ],
@@ -83,7 +85,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Glossary of standard terms: rings, polynomials and algebras",
+      title: "Glossary of standard terms: rings, ideals and valuations",
       label: "sec:glossary-std-algebra",
       blocks: [
         "glossary-std-intro",
@@ -96,6 +98,13 @@ export default chapter({
         "glossary-subring",
         "glossary-ring-homomorphism",
         "glossary-valuation",
+      ],
+    }),
+    section({
+      title: "Glossary of standard terms: polynomials, series and algebras",
+      label: "sec:glossary-std-polynomials-algebras",
+      blocks: [
+        "intro-glossary-std-polynomials-algebras",
         "glossary-polynomial",
         "glossary-laurent-polynomial",
         "glossary-power-series",
@@ -117,6 +126,7 @@ export default chapter({
       title: "Glossary of standard terms: groups, monoids and actions",
       label: "sec:glossary-std-groups",
       blocks: [
+        "intro-glossary-std-groups",
         "glossary-monoid",
         "glossary-group",
         "glossary-abelian-group",
@@ -136,6 +146,7 @@ export default chapter({
       title: "Glossary of standard terms: linear algebra and representations",
       label: "sec:glossary-std-linear",
       blocks: [
+        "intro-glossary-std-linear",
         "glossary-vector-space",
         "glossary-linear-map",
         "glossary-tensor-product",
@@ -152,6 +163,7 @@ export default chapter({
       title: "Glossary of standard terms: combinatorics and number theory",
       label: "sec:glossary-std-numbers",
       blocks: [
+        "intro-glossary-std-numbers",
         "glossary-partition",
         "glossary-young-diagram",
         "glossary-young-tableau",
@@ -170,6 +182,7 @@ export default chapter({
       title: "Glossary of standard terms: categories and homological algebra",
       label: "sec:glossary-std-categories",
       blocks: [
+        "intro-glossary-std-categories",
         "glossary-category",
         "glossary-functor",
         "glossary-natural-transformation",
@@ -190,6 +203,7 @@ export default chapter({
       title: "Glossary of standard terms: topology, geometry, probability and knots",
       label: "sec:glossary-std-topology",
       blocks: [
+        "intro-glossary-std-topology",
         "glossary-topological-space",
         "glossary-metric-space",
         "glossary-manifold",
@@ -204,16 +218,11 @@ export default chapter({
       ],
     }),
     section({
-      title: "Index of definitions, theorems, propositions, and conjectures",
+      title: "Index of definitions, theorems, and per-volume notation indices",
       label: "sec:definition-index",
+      renamedFrom: ["sec:volume-indices"],
       blocks: [
         "definition-index",
-      ],
-    }),
-    section({
-      title: "Definition and notation indices by volume",
-      label: "sec:volume-indices",
-      blocks: [
         "volume-index-i",
         "volume-index-ii",
         "volume-index-iii",

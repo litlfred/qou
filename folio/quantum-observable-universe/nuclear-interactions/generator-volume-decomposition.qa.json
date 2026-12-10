@@ -1404,6 +1404,24 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
         "evidence": "Class B (partial): headline ordered-form factorisation matches generator-volume-decomposition.lean generator_volume_decomposition_ordered (any comm ring, Markov trace as hypothesis) and _log; but statement claims at generator-volume-decomposition.md:1 'tr_M(sigma_0 sigma_1 sigma_0) = hz^2 + z \\neq z^3' and at .md:19 'total step count ... matches ... binom(A,2)' have no Lean (Lean docstring: 'The counterexample ... is not formalised'). Also .ts lacks proofs[] and its 2026-11-29 caveat ('holds by definition') is stale. Fix: add the two small lemmas, list prf:generator-volume-decomposition in proofs[], drop stale caveat."
+      },
+      {
+        "field_hash": {
+          "md": "2d2c4acdde5c",
+          "ts": "8cbf6900a5c2",
+          "lean": "1ea8033b21bb",
+          "lean_statement": "ad4a9bb8fceb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.801Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "generator-volume-decomposition.lean generator_volume_decomposition_complete conjoins 2x2 Hecke transfer reduction, CommRing ordered Markov-trace factorisation, logarithmic volume sum, non-ordered tr_M(sigma_0 sigma_1 sigma_0) = h z^2 + z != z^3 at z_D (q > 0), and total step count sum_{i<A}(A-1-i) = choose A 2 (0 sorry).",
+        "notes": "Added non_ordered_sigma010_trace, non_ordered_sigma010_ne_cube_at_zD, total_crossing_steps_eq_choose_two, wired proofs[], and repointed lean.ref."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2647,6 +2665,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:12.245Z",
+  "updated_at": "2026-12-10T06:01:02.801Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

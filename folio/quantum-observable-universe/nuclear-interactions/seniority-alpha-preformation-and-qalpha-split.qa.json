@@ -18,8 +18,25 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
         "evidence": "Class B (lean.ref claims less). lean.ref seniority_alpha_preformation_and_qalpha_split_package (lean/QOU/Nuclear/SeniorityAlphaPreformation.lean:320-340) bundles only the two Q_alpha identities, W_MJ = 4W, the Kramers-square decomposition and five Q table values. It omits .md:13 (endothermic sign under constant step), .md:18 particle-hole symmetry and '2 W_MJ(m,1) - W_MJ(m,2) = 8', and all of item 3 (.md:26-30: S_MJ(m,1)=1/(m+1), S_MJ = W/(2 Omega^2), 0<S<=1/2, Gamow barrier). Each is proved as a separate theorem in the same module (:99, :134, :154, :179, :192, :220, :258), and the narrative proof matches them; the agreement gap is only that the cited declaration does not carry them. Minor: Lean docstrings at :96 and :256 quote measured figures (6.84 MeV < 9.54 MeV; 222Rn/226Ra/238U)."
+      },
+      {
+        "field_hash": {
+          "md": "018708666085",
+          "ts": "e0706f69b0bc",
+          "lean": "265be4246ce6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.835Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "SeniorityAlphaPreformation.lean:325-361 states every clause of md items 1-4 (Q split, error split, endothermicity, W_MJ=4W, particle-hole, 2W1-W2=8, Omega^2-W decomposition, single pair 1/(m+1), W/(2Omega^2), 0<S<=1/2<=1, barrier excess, five rational products); field hypotheses become IsUnit over CommRing, a generalisation"
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:08.791Z"
+  "updated_at": "2026-12-08T00:52:04.835Z",
+  "source_hashes": null
 }

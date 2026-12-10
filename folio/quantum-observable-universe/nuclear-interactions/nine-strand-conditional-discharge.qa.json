@@ -18,8 +18,26 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
         "evidence": "Class B: the statement claims 7 assertions (md:3-38), but lean/QOU/Nuclear/NineStrandConditionalDischarge.lean:1615 nine_strand_conditional_discharge_package conjoins only parts of 1, 2, 4 and 7. Missing: all of assertion 3 (W_L trace formulas, no metric isometry, Hilbert–Schmidt polynomial), all of 5 (scale separation / q-interval), all of 6 (Schwinger slots), the Δ3 rep, f_lep uniqueness and K_q non-traciality of 1, D_m for general m and the Q(i) root exclusions of 4, and det L_full = 0 of 7. Sibling theorems exist in the file (no_commRing_metric_isometry_wl6MinMatrix, c9_lambda_scale_hierarchy_rat, schwinger_slot_discrimination_commRing, ...) but are outside the ref. The package docstring says it restates the assumed NineStrandHopfQuantum. The proof (prf md:40-50) is a terse computation list with no mechanism paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "3eaa5c80730e",
+          "ts": "a47693c28781",
+          "lean": "ff0952e485b8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.856Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "severity": "major",
+        "evidence": "md:31 item 5 still asserts '1 < V_lo < V_hi < (q(q-1))^-1 < q((q-1)(2q-1))^-1 over Q for q in [11099/10000, 11100/10000]' (V_lo,V_hi undefined); NineStrandConditionalDischarge.lean:1792-1801 proves only the symbolic part. Also md:35-38 item 7 states Q_beta(3H)=2Lambda L(q)-dE_Coul unconditionally while lean:1685 takes [NineStrandEnergyBalance mn mp me 0 dF] (the C9-H postulate)."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:51.162Z"
+  "updated_at": "2026-12-08T00:52:04.856Z",
+  "source_hashes": null
 }

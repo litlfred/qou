@@ -1,4 +1,4 @@
-**Derivation chain.**
+**Argument.**
 
 **Step 1 (Bloch group, Bloch 1978).** Define the Bloch group of $F$:
 
@@ -104,9 +104,9 @@ to the regulator $\mathrm{reg}_2$ with all $r_2$ complex places
 as coordinates; the top arrow is read place by place, $\tau_{\mathrm{arch}}$
 being taken at each embedding $\sigma_j$.
 
-### Scope of the result
+### Scope of the argument
 
-**Proved**:
+**Given Step 3**:
 - $G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1$ has dimension
  $\dim K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = r_2$ (Borel for
  $n = 2$), where $r_2$ = number of complex places of $F$.
@@ -114,13 +114,13 @@ being taken at each embedding $\sigma_j$.
  Bloch–Suslin regulator on $K_3^{\mathrm{ind}}(F)$.
 - For each Bring-natural $F = \mathbb{Q}(z_K)$, the depth-2 row
  of [Transcendental-accounting ledger: every period in the paper, indexed by Goncharov depth](#rem:transcendental-accounting)
- is a *theorem*, not a conjecture.
+ reduces to the theorems of Bloch, Suslin and Borel.
 
-**Not proved by this**:
+**Not given by this**:
 - Identification of *abstract Hopf algebras*: $G^{(2)}(\mathcal{H}_q)$
  as a Hopf algebra over $F$ vs $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$
  as a $\mathbb{Q}$-vector space. The image-direction match is
- what is proved here; abstract structural equivalence requires
+ what the argument gives; abstract structural equivalence requires
  the motivic interpretation of $\mathcal{H}_q$ (open).
 - Generation of *all* of $\mathcal{P}_2 / \mathcal{P}_1$ across
  *all* number fields by $G^{(2)}(\mathcal{H}_q)$. This is depth-2

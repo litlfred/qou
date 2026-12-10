@@ -91,4 +91,23 @@ theorem LeviColourGl3Braiding.restrict_V (q : kˣ) (R : Matrix (Fin 3 × Fin 3) 
   rw [h.eq_jimbo]
   exact jimbo_restrict 2 q i j a b
 
+/-- **Formal Refutation of `LeviColourGl3Braiding` for Symmetric Off-Block Aether Braidings:**
+Every scaled-flip braiding between `V` and the line `det⁻¹` has equal `(0, 2)` and `(2, 0)`
+diagonal entries (`R (0, 2) (0, 2) = R (2, 0) (2, 0)`, namely `0`), whereas `jimbo 3 q` has
+`(0, 2) ↦ 0` and `(2, 0) ↦ q - q⁻¹`. Whenever `q - q⁻¹ ≠ 0` (`q² ≠ 1`), no such braiding can
+satisfy `LeviColourGl3Braiding q R`. -/
+theorem not_leviColourGl3Braiding_of_symmetric_offBlock
+    (q : kˣ) (R : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) k)
+    (hflip : R (0, 2) (0, 2) = R (2, 0) (2, 0))
+    (hq : (q : k) - ((q⁻¹ : kˣ) : k) ≠ 0) :
+    ¬ LeviColourGl3Braiding q R := by
+  intro h
+  rw [h.eq_jimbo] at hflip
+  have h02 : jimbo 3 q (0, 2) (0, 2) = 0 := by
+    simp [jimbo]
+  have h20 : jimbo 3 q (2, 0) (2, 0) = (q : k) - ((q⁻¹ : kˣ) : k) := by
+    simp [jimbo]
+  rw [h02, h20] at hflip
+  exact hq hflip.symm
+
 end QOU.StandardModel.ColourLeviA2

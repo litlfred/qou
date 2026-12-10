@@ -1463,6 +1463,24 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
         "evidence": "Class B/D: silver-ratio-beta-decay-null.lean:41 proves only deltaNet q = 0 <-> h=0 or h=2, with deltaNet defined (:26) directly as h(h-2)/2 (not as net(n)-net(p)) and hq : q>0 unused. Unformalised: equality with (q^2-1)(q^2-2q-1)/(2q^2); that on q>0 the roots are exactly q=1 and q=1+sqrt2 (.md:25); item 2 'net(p) = net(n) = ... = 0' (.md:35); sigma's eigenvalues being 1 +- sqrt2. Lean docstring :57 says roots are 'equal to q^{+-1} at the silver ratio' - wrong, 1-sqrt2 = -q^{-1}; .ts title says 'at q = 1 +- sqrt2' though 1-sqrt2 is excluded."
+      },
+      {
+        "field_hash": {
+          "md": "c704898094bc",
+          "ts": "90096ad225e4",
+          "lean": "31c7f264e9ac",
+          "lean_statement": "ebb43c1044d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.957Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "silver-ratio-beta-decay-null.lean silver_ratio_beta_decay_null_complete defines deltaNet = netNeutron - netProton, proves all 3 boxed forms, h in {0,2} / E_x in {0,1} / E_x^2=E_x, positive roots q in {1, 1+sqrt 2} (1-sqrt 2 < 0), Hecke eigenvalues {q, -q^-1} = {1 +- sqrt 2} at q=1+sqrt 2, net(p)=net(n)=0, hbar_q^2 = 6-4 sqrt 2 in (0,1), and q -> infty limits (0 sorry).",
+        "notes": "Completed full proposition bundle, corrected .ts title to q = 1 + sqrt 2, and repointed lean.ref."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3513,6 +3531,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:25.956Z",
+  "updated_at": "2026-12-10T06:01:02.957Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

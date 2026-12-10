@@ -1,10 +1,10 @@
 Let $K$ be a field and $A$ a finite-dimensional $K$-algebra.
 
-1. *Self-duality.* If the Frobenius form $\int_A \colon A \to K$ makes the pairing $(a, b) \mapsto \int_A \mu(a \otimes b)$ non-degenerate, then $a \mapsto \int_A \mu(a \otimes -)$ is an isomorphism $A \xrightarrow{\sim} A^{\vee}$.
-2. *The involution and its inverse.* Suppose $2$ is invertible in $K$, and let $\rho$ be a projector of trace $1$ on a two-dimensional fibre, $\rho^2 = \rho$ and $\operatorname{tr}\rho = 1$. Then $2\rho - \mathrm{id}_V$ is an involution of $V$, the shift $\sigma(\rho) = \rho - \tfrac12\mathrm{id}_V$ is traceless, and $\rho = \sigma(\rho) + \tfrac12\mathrm{id}_V$, so $\sigma$ is injective on such projectors; it sends a point of the :refterm[projective line object]{#projective-line-object} $\mathbb{P}(V)$, a rank-1 projector, into the traceless part $\mathrm{Ad}(A)$.
+1. *Self-duality.* If the Frobenius form $\int_A \colon A \to K$ makes the pairing $(a, b) \mapsto \int_A \mu(a \otimes b)$ non-degenerate, then $a \mapsto \int_A \mu(a \otimes -)$ is a bijection, a linear isomorphism $A \xrightarrow{\sim} A^{\vee}$.
+2. *The involution and its inverse.* Let $R$ be a commutative ring in which $2$ is a unit, and work on a two-dimensional fibre, $2 \times 2$ matrices over $R$. Then $\rho \mapsto 2\rho - 1$ is a bijection from the projectors of trace $1$, $\rho^2 = \rho$ and $\operatorname{tr}\rho = 1$, onto the traceless involutions, $X^2 = 1$ and $\operatorname{tr} X = 0$, with inverse $X \mapsto \tfrac12(X + 1)$. Since $2\rho - 1 = 2\sigma(\rho)$ for the shift $\sigma(\rho) = \rho - \tfrac12\mathrm{id}_V$, the map $\sigma$ is a bijection from these projectors onto the set of traceless $X$ with $(2X)^2 = 1$; in particular it is injective and sends a point of the :refterm[projective line object]{#projective-line-object} $\mathbb{P}(V)$, a rank-1 projector, into the traceless part $\mathrm{Ad}(A)$.
 3. *Observability for $\mathfrak{sl}_2$.* Over a domain in which $2 \neq 0$, the adjoint module of $\mathfrak{sl}_2$ has no nonzero invariant vector, so $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ when $\mathrm{Ad}(A)$ is the adjoint representation of $\mathfrak{sl}_2$.
 
-That the image of $\sigma$ is the coadjoint orbit of a highest-weight vector, and that observability holds for every gauge group acting irreducibly on $\mathrm{Ad}(A)$, is the [fibre–adjoint orbit conjecture](#conj:fiber-adjoint-involution-conjecture).
+When the fibre is identified with $A$, so that $\mathrm{Ad}(A)$ sits inside $A$, the injections of items 2 and 1 compose as in the diagram
 
 ```tex
 \begin{equation}\label{eq:fiber-adjoint-involution-diagram}
@@ -17,3 +17,5 @@ That the image of $\sigma$ is the coadjoint orbit of a highest-weight vector, an
 \end{tikzcd}
 \end{equation}
 ```
+
+That the image of $\sigma$ is the coadjoint orbit of a highest-weight vector, and that observability holds for every gauge group acting irreducibly on $\mathrm{Ad}(A)$, is the [fibre–adjoint orbit conjecture](#conj:fiber-adjoint-involution-conjecture).

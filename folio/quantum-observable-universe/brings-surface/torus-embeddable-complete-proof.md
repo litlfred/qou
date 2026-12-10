@@ -8,4 +8,4 @@ Embedding $T_{m,n}$ in $\Sigma_4$ is governed by genus: the knot embeds exactly 
 
 *From the list to embedding.* Each of the six pairs has genus $1, 2, 3, 4, 3, 4$ respectively, all at most $4$, so each of them embeds.
 
-The two directions together give the equivalence. Adding the unknot $T_{1,0}$, which is not of the form $1 < m < n$, completes the list of localized torus knots. In Lean the equivalence is `torus_embeddable_iff`, with `torusKnotEmbeddable` defined as the genus bound. The forward direction is a finite case check (`interval_cases`) over the box the product bound gives, and the reverse direction is a direct evaluation of the genus on the six pairs. $\square$
+The two directions together give the equivalence. Adding the unknot $T_{1,0}$, which is not of the form $1 < m < n$, completes the list of localized torus knots. $\square$

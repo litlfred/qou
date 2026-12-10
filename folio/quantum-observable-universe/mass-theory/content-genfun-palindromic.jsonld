@@ -19,6 +19,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-content-genfun-palindromic"
   ],
+  "cites": [
+    "references/stanley1999"
+  ],
   "leanRef": "qou:QOU.Mass.ContentGenfun.C4_palindromic",
   "text": "content-genfun-palindromic.md",
   "leanSource": "content-genfun-palindromic.lean",

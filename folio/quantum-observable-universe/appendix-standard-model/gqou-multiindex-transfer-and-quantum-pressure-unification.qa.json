@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "641974e4c60f",
+          "ts": "7758525c0ebb",
+          "lean": "872ab7b2a553"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sibling4-w8a7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:03:26.280Z",
+        "reviewed_sha": "5c3eb549d7f82da481c423f650c33de09a10d482",
+        "evidence": "Verified exact 1-to-1 correspondence between Items 1-3 of thm:gqou-multiindex-transfer-and-quantum-pressure-unification and QOU.StandardModel.StandardModelCompletenessAndObstructions.gqou_multiindex_transfer_and_quantum_pressure_package (0 sorry, 0 axioms)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:03:26.280Z"
+}

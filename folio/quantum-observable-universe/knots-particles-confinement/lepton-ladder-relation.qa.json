@@ -20,8 +20,25 @@
         "severity": "major",
         "evidence": "lean.ref QOU.ParticleSPolyRelations.lepton_ladder_relation (lean/QOU/StandardModel/ParticleSPolyRelations.lean:142) '(1 + h ^ 2) • tau h = (1 + 3 * h ^ 2 + h ^ 4) • muon h + h • vtx h' matches the second display, over any CommRing, sorry-free, in the H3 regular-representation model M6 R. But the block states three claims: the recurrence x_{n+2} = h x_{n+1} + x_n (proved separately, :128 lepton_ladder_recurrence, with vtx/muon/tau_eq_ladder), and the cyclotomic evaluations q^2(1+h^2) = q^4-q^2+1, q^4(1+3h^2+h^4) = q^8-q^6+q^4-q^2+1, which have no Lean statement at all (only a doc comment at :26, which also says 'over q²'). The referenced declaration is narrower than the statement.",
         "notes": "Smallest fix: add a ring identity lemma with q*qi = 1, h = q - qi for the two cyclotomic evaluations (divided-power/ring-first, no fractions), and a bundled theorem conjoining recurrence, x1/x4/x6 identifications, relation and evaluations; point lean.ref at it. Or narrow the .md to the relation. Narrative proof (via recurrence) checked correct; Lean proves the relation by normal-form reduction instead."
+      },
+      {
+        "field_hash": {
+          "md": "c36395aa419a",
+          "ts": "618690696f28",
+          "lean": "5e2c0e171c86",
+          "lean_statement": "c5c7e4609d0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-rereview-R1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:39:08.101Z",
+        "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
+        "evidence": "lean.ref QOU.ParticleSPolyRelations.lepton_ladder (ParticleSPolyRelations.lean:192) conjoins the recurrence '∀ n, ladder h (n + 2) = h • ladder h (n + 1) + ladder h n' (ladder h n = a h ^ n * bInv h = σ0^n σ1^{-1}), vtx/muon/tau = ladder 1/4/6, '(1 + h ^ 2) • tau h = (1 + 3 * h ^ 2 + h ^ 4) • muon h + h • vtx h', and the two evaluations under q * qi = 1 with h = q - qi as ring identities (no fractions). Matches the .md exactly; the Φ12/Φ20 identification is outside the statement in a remark saying it is not formalised. Substantive (Hecke-relation rewriting, gs_reduce, linear_combination), no sorry; olean srcsha matches. Narrative proof derives recurrence from σ0^2=hσ0+1 and eliminates x3 by hand, explaining the mechanism."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:46:04.114Z"
+  "updated_at": "2026-12-08T00:39:08.101Z"
 }

@@ -18,8 +18,26 @@
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
         "evidence": "Class B: lean/QOU/Nuclear/TetrahedronEdgeQWeylBridge.lean:785 package quantifies item 1 only over T : QWeylTetrahedron R (Module.End R (ℤ → R)), where md:3-11 states it for an arbitrary R-algebra A (the general lemmas exist). It omits the first-order jet flow of item 2 (jet1_qweyl_iff_derivation :411), the Euler identity X∂S_tet = ln(1-X) of item 3 (eulerDeriv_tetBulkDilog :587) and the m=n adj/det corollary of item 4. In item 3 the dilation of B is the hand-substituted 'pN N n', not seqZpp applied to bDeltaN. What the package does state agrees and has no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "eaa83f5e330c",
+          "ts": "a9f587ed8b66",
+          "lean": "aca9f1086ebf",
+          "lean_statement": "db2b6d08cab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.988Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "tetrahedron-edge-q-weyl-bridge.lean tetrahedron_edge_q_weyl_bridge_complete quantifies Item 1 over arbitrary R-algebras A + End_R(Z->R) non-vacuity + qHalf=1 triality, bundles both Jet2 and Jet1 in Item 2, applies seqZpp q directly to bDeltaN & bDeltaInf (realized injectively in FractionRing (PowerSeries Z)) + eulerDeriv_tetBulkDilog in Item 3, and includes m=n adjugate/det Nahm symmetry in Item 4 (0 R, 0 sorry).",
+        "notes": "Strengthened co-located master theorem across all 4 items and repointed lean.ref."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:18:51.206Z"
+  "updated_at": "2026-12-10T06:01:02.988Z"
 }

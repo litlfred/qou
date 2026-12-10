@@ -1,9 +1,15 @@
-Existence here is a matter of the operations an $R$-linear category provides: every ingredient of the formula is a morphism $X \to Y$ or a scalar of $R$, and the hom-set $\mathrm{Hom}(X, Y)$ is closed under composition with $\pi_V$, under multiplication by scalars, and under addition. So the formula names a morphism $X \to Y$, with no hypothesis on $d$ or $\pi_V$.
+The idempotent $\pi_V$ splits every morphism into $Y$ into a vertical part $\pi_V \circ f$ and a horizontal part $\pi_H \circ f$, with $f = \pi_H \circ f + \pi_V \circ f$. The formula for $d_q$ adds to $q^{-1} d$ a correction $(1 - q^{-1})\,\pi_V \circ d$ that lives entirely in the vertical part. The correction is chosen to top the vertical part of $q^{-1} d$ back up to the vertical part of $d$, and, being vertical, it cannot disturb the horizontal part. Both claims rest on one fact: projecting twice onto the vertical part is the same as projecting once.
 
-**The vertical term.** The morphisms $d \colon X \to Y$ and $\pi_V \colon Y \to Y$ compose, because the target of $d$ is the source of $\pi_V$, and the composite $\pi_V \circ d$ is again a morphism $X \to Y$.
+*(2) The vertical part is unchanged.* Applying $\pi_V$ to the formula and using $\pi_V \circ \pi_V = \pi_V$ on the correction term,
+$$
+  \pi_V \circ d_q = q^{-1}\, \pi_V \circ d + (1 - q^{-1})\, \pi_V \circ \pi_V \circ d = \bigl(q^{-1} + 1 - q^{-1}\bigr)\, \pi_V \circ d = \pi_V \circ d .
+$$
+The two scalar coefficients add to $1$ because idempotence lets the correction term land on the same morphism $\pi_V \circ d$ as the first term. Without idempotence the correction would contribute $(1 - q^{-1})\,\pi_V^2 \circ d$ instead, and the vertical part would be changed by $(1 - q^{-1})(\pi_V^2 - \pi_V) \circ d$.
 
-**The two scalars.** Since $q$ is a unit, $q^{-1}$ and $1 - q^{-1}$ are elements of $R$. Linearity of $\mathbf{C}$ over $R$ makes $\mathrm{Hom}(X, Y)$ an $R$-module, so $q^{-1} d$ and $(1 - q^{-1})\,\pi_V \circ d$ are morphisms $X \to Y$.
+*(1) The horizontal part is rescaled.* Since $\pi_H = \mathrm{id}_Y - \pi_V$, the horizontal part of $d_q$ is $d_q$ minus its vertical part, and by (2) that vertical part is $\pi_V \circ d$:
+$$
+  \pi_H \circ d_q = d_q - \pi_V \circ d = q^{-1} d + (1 - q^{-1})\, \pi_V \circ d - \pi_V \circ d = q^{-1}\bigl(d - \pi_V \circ d\bigr) = q^{-1}\, \pi_H \circ d .
+$$
+So the whole effect of the deformation is the factor $q^{-1}$ on the horizontal part; every step uses only composition, the $R$-module structure and addition in $\mathrm{Hom}(X, Y)$, which the $R$-linear preadditive structure provides.
 
-**The sum.** Preadditivity makes $\mathrm{Hom}(X, Y)$ an abelian group, so the sum of these two morphisms is a morphism $X \to Y$; this is $d_q$.
-
-**The de Rham instance.** Taking $X = \Omega^k(A)$, $Y = \Omega^{k+1}(A)$, $d$ the differential of the non-commutative de Rham complex and $\pi_V = \varTheta_A \wedge \iota_\xi$ the contact projection of the [categorical Reeb derivation](#def:categorical-reeb), the three steps apply verbatim for each $k$. $\square$
+*The de Rham instance.* With $X = \Omega^k(A)$, $Y = \Omega^{k+1}(A)$, $d$ the differential of the non-commutative de Rham complex and $\pi_V = \varTheta_A \wedge \iota_\xi$ the contact projection of the [categorical Reeb derivation](#def:categorical-reeb), assumed idempotent, the two computations apply verbatim for each $k$. $\square$

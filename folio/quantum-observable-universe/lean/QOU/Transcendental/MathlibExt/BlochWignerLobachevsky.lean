@@ -350,8 +350,8 @@ theorem BlochWigner_lob_real_eq_zero (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
 /-- The **regular** ideal tetrahedron `z = e^{iπ/3}` has all three angles equal
 to `π/3` — the degenerate case where the general formula must reproduce the
 corpus's figure-8 value. Recorded as the angle statement, which is what
-`tetAngles_sum_eq_pi` constrains; the numerical reconciliation with
-`Cl₂(π/3)` needs `ClausenDuplication` below. -/
+`tetAngles_sum_eq_pi` constrains; the exact identity `D(e^{iπ/3}) = Cl₂(π/3)`
+follows from the Clausen duplication formula `Cl_2_duplication` above. -/
 theorem regular_tet_angles_sum :
     Real.pi / 3 + Real.pi / 3 + Real.pi / 3 = Real.pi := by ring
 
@@ -404,9 +404,8 @@ that `Vol(5₂) = 3·D(y₊)`.
 
 This is the actual mathematical content of the identity `D(y₊) = Vol(5₂)/3`.
 It is a fact of hyperbolic geometry (Thurston's gluing equations plus Mostow
-rigidity), not an algebraic one, and it is far outside Mathlib's reach. The
-numerical check stands at 20 digits — limited by the `Vol(5₂)` literal, not by
-the computation — but a numerical check is not a proof.
+rigidity at the upper-half-plane root `y₊` of `y³ − 2y² + 3y − 1 = 0`), not an
+algebraic one, and it remains outside Mathlib's reach as an open geometric input.
 
 The shape and the volume are **parameters**, so the class stays `Prop`-valued
 and carries only hypotheses. There is deliberately **no instance**.

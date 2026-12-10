@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass" },
   tags: ["alpha-em"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`formB_formC_exclusive`) | Lean: class `FormBMinimalKernelClass` in [`AlphaEmConditionalReduction.lean`](../lean/QOU/StandardModel/AlphaEmConditionalReduction.lean); exclusivity in [`AlphaEmFormBFormCExclusive.lean`](../lean/QOU/Transcendental/StandardModel/AlphaEmFormBFormCExclusive.lean)." },
     {
       kind: "status",
       date: "2026-12-07",

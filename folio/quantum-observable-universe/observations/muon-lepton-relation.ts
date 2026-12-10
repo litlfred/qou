@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation" },
   tags: ["muon-mass"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `MuonLeptonRelation` in [`MuonLeptonRelation.lean`](../lean/QOU/MassTheory/MuonLeptonRelation.lean)." },
     {
       kind: "status",
       date: "2026-12-07",

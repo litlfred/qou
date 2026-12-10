@@ -38,7 +38,7 @@ export default proposition({
   title:
     "Orientation reversal as Markov-trace word reversal (trace cyclicity dual)",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_orientationReversal",
+    ref: "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package",
     validation: "leanok",
   },
   uses: [

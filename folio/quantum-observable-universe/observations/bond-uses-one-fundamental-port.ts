@@ -11,6 +11,8 @@ export default conjecture({
   lean: { ref: "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort" },
   tags: ["nuclear-binding"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): strand_pair_stops_at_four, one_port_admits_seven in QOU/Nuclear/NuclearBindingConjectures.lean" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `BondUsesOneFundamentalPort` and theorems `share_of_W6`, `share_eq_two_mul_cap3Strand_of_W6` in [`BondFundamentalPortConjecture.lean`](../lean/QOU/Nuclear/BondFundamentalPortConjecture.lean). | Lean: [`BondPortNeutrality.lean`](../lean/QOU/Nuclear/BondPortNeutrality.lean); audit `docs/audits/2026-12-05-bond-port-count-valence-rule.md`." },
     {
       kind: "status",
       date: "2026-12-07",

@@ -43,7 +43,4 @@ and $x^{-(2l - m)} = x^m$, so $x^m + x^{-m}$ takes the same value at $m$ and
 $2l - m$; and replacing $x$ by $x^{-1}$ swaps the two terms, which leaves the
 sum unchanged.
 
-Every identity here is checked in Lean in `QOU.Nuclear.FoldLevelLadder`
-(`three_mul_foldClosure`, `closure_mul_spacing`, `sd_affine`, `sd_quadratic`,
-`sd_classicalCasimir`, `flavour_logLinear`, `sd_exp`, `sd_exp_succ`,
-`sd_exp_strictMono`, `qCasimir_bar`, `qCasimir_linkage`). $\square$
+$\square$

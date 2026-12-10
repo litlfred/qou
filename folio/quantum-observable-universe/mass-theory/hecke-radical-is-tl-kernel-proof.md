@@ -12,8 +12,8 @@ other eigenvalue $-q^{-1}$. The map $\theta$ exchanges $q$ and $-q^{-1}$.
 Throughout, $K$ has characteristic zero, $q \ne 0$ is not a root of unity, and
 $\mathrm{tr}$ is the Markov trace at $z = q^3/(q^2+1)$.
 
-**Step 1: $\theta$ is an algebra involution.** Put $h = q - q^{-1}$. From
-$\sigma_i^2 = h\sigma_i + 1$ we get $\sigma_i(\sigma_i - h) = 1$, so
+**Step 1: $\theta$ is an algebra involution.** Put $h = q - q^{-1}$. The relation
+$\sigma_i^2 = h\sigma_i + 1$ yields $\sigma_i(\sigma_i - h) = 1$, so
 $-\sigma_i^{-1} = h - \sigma_i$. The elements $\tau_i = h - \sigma_i$ satisfy the same
 relations as the $\sigma_i$. For the quadratic relation,
 $\tau_i^2 = h^2 - 2h\sigma_i + (h\sigma_i + 1) = h\tau_i + 1$. Far commutation is
@@ -26,8 +26,8 @@ eigenvalues it acts by $q \mapsto h - q = -q^{-1}$ and back.
 
 **Step 2: $H_n(q)/\mathrm{rad} \cong TL_{n+1}(\delta)$ with
 $\sigma_i \mapsto q - e_i$.** The radical is a two-sided ideal, because
-$\mathrm{tr}$ is cyclic. We build a surjection from Temperley–Lieb onto the quotient and
-then count dimensions.
+$\mathrm{tr}$ is cyclic. Constructing a surjection from Temperley–Lieb onto the quotient and
+counting dimensions establishes the isomorphism.
 
 *A surjection $TL \to H/\mathrm{rad}$.* Let $\rho$ be Jimbo's representation of
 $H_n(q)$ on $V^{\otimes(n+1)}$ with $\dim V = 2$ \cite{jimbo1986}. In it,
@@ -58,7 +58,7 @@ is bijective. So $\psi$ is an isomorphism, and the composite
 $\Phi \colon H_n(q) \to H_n(q)/\mathrm{rad} \xrightarrow{\psi^{-1}} TL_{n+1}$ has
 $\ker\Phi = \mathrm{rad}$ and $\Phi(\sigma_i) = q - e_i$.
 
-**Step 3: $\pi\circ\theta = \Phi$.** From $\pi(q\sigma_i + 1) = q e_i$ we get
+**Step 3: $\pi\circ\theta = \Phi$.** The identity $\pi(q\sigma_i + 1) = q e_i$ yields
 $\pi(\sigma_i) = e_i - q^{-1}$. Hence
 
 $$

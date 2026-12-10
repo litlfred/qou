@@ -1,4 +1,4 @@
-The family $d_q$ of the definition, with its two limits:
+The family $d_q$ of [the aether parameter](#def:aether-parameter), with its two limits:
 
 ```tex
 \begin{equation}\label{eq:substrate-family-diagram}
@@ -12,4 +12,4 @@ The family $d_q$ of the definition, with its two limits:
 \end{equation}
 ```
 
-At $q = 1$, $d_q$ recovers $d$. As $q \to \infty$, $d_q$ projects fully onto the Reeb direction. When realized physically over a base space $M$, $q$ becomes a local :refterm[aether]{#aether} field $q \colon M \to k^{\times}$. Algebraically, this corresponds to the Lusztig integral form $\mathcal{U}^{\mathbb{Z}}_q(\mathfrak{su}(2))$, which undergoes a base change via $q \mapsto q_0$.
+At $q = 1$, $d_q$ recovers $d$. As $q \to \infty$, $d_q$ projects fully onto the Reeb direction. When realized physically over a base space $M$, $q$ becomes a local :refterm[aether]{#aether} field $q \colon M \to k^{\times}$. Algebraically, this corresponds to the Lusztig integral form $\mathcal{U}^{\mathbb{Z}}_q(\mathfrak{su}(2))$ over $\mathbb{Z}[q, q^{-1}]$ \cite{lusztig1993}, which specialises to any commutative base ring $R$ via $q \mapsto q_0 \in R^{\times}$. Three ring-free integral constructions govern the surrounding limits: Habiro's cyclotomic completion $\widehat{\mathbb{Z}[q]} = \varprojlim_n \mathbb{Z}[q]/((q)_n)$ \cite{habiro2002,habiro2004} packages root-of-unity specialisations and formal $(q - 1)^k$ Taylor jets into a single integral domain without passing to an Archimedean field; Kashiwara's crystal lattices \cite{kashiwara1990,kashiwara1991} isolate the $q \to 0$ combinatorial skeleton over $\mathbb{Z}[q]$; and the Lakshmibai--Seshadri standard-monomial and Littelmann path models \cite{lakshmibai-seshadri1991,littelmann1995} construct characteristic-free integral weight bases compatible with arbitrary base change.

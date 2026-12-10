@@ -4,6 +4,4 @@ Fix the central extension $1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfra
 $$
   c'_{\alpha\beta\gamma} = \beta_{\alpha\beta}\,\beta_{\beta\gamma}\,\beta_{\alpha\gamma}^{-1}\; c_{\alpha\beta\gamma} = (\delta\beta)_{\alpha\beta\gamma}\; c_{\alpha\beta\gamma},
 $$
-so the two cocycles are cohomologous and represent the same class. A different choice of local lifts of the objects changes the gluing lifts in the same way, by sections of $\mathcal{B}$, and so is covered by the same computation. Passing to a refinement of the cover restricts the cocycle and does not change its class in $H^2(\mathcal{S}, \mathcal{B})$ \cite{yekutieli2010}. Hence $\kappa_n$ depends only on the extension and on $g$.
-
-The Lean declaration `QOU.QuantumCharClasses.defect_cohomologous` checks the displayed identity on the Čech data of a fixed cover: for two lifts $\xi, \xi'$ through a homomorphism with central kernel that agree downstairs, $\xi'\xi^{-1}$ is kernel-valued and the two defects differ by its coboundary. Independence of the cover under refinement is cited and not formalised. $\square$
+so the two cocycles are cohomologous and represent the same class. A different choice of local lifts of the objects changes the gluing lifts in the same way, by sections of $\mathcal{B}$, and so is covered by the same computation. Passing to a refinement of the cover restricts the cocycle and does not change its class in $H^2(\mathcal{S}, \mathcal{B})$ \cite{yekutieli2010}. Hence $\kappa_n$ depends only on the extension and on $g$. $\square$

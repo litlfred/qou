@@ -11,6 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.StandardModel.BaryonSector.BaryonNumberModSuperselection" },
   tags: ["proton-decay"],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`no_open_channel_mod`, `proton_width_zero_mod`) | Lean: class `BaryonNumberModSuperselection` in [`BaryonNumberSuperselection.lean`](../lean/QOU/StandardModel/BaryonNumberSuperselection.lean), with modulus $n = 3$." },
     {
       kind: "status",
       date: "2026-12-07",
