@@ -6,14 +6,12 @@ export default theorem({
     "prop:three-parameters-wedderburn",
     "def:transfer-matrix-operator",
   ],
+  cites: ["geckpfeiffer2000"],
   authorNotes: [
-    { kind: "note", date: "2026-12-10", body: "Neutral statement (owner card 2026-12-10, \"Split the mass formulas\"): the theorem is stated for any braid word with typed crossings; its reading on the atomic braid (constituent masses, scale alpha = m_e x 8G conditional on conj:binding-scale-catalan, the particle motivation of the weights) is rem:wedderburn-functional-atomic-reading. The functional W_alpha is the alpha-term of the Lean atomicMass, i.e. atomicMass p 0 0 inv; the Lean is unchanged and still carries the constituent-mass fields m_p, m_n, m_e of the reading." },
-    { kind: "note", date: "2026-12-07", body: "The functional is a definition resting on (W) the weights -2[3]_q and h_A^2, which are choices; the proved content is the extremal-block correspondence of Phi_1, Phi_2, Phi_3 and the relation 2 beta_3 + beta_2 + 6 = 0. The Lean atomicMass is a definition with free beta_2, beta_3; the block correspondence is not formalised." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean reference `atomicMass` is a definition of $Z m_p + N m_n + Z m_e + \\alpha(\\Phi_1 + \\beta_2\\Phi_2 + \\beta_3\\Phi_3)$ with free coefficients $\\beta_2, \\beta_3$ and free invariants, not a theorem; the coefficients $-2[3]_q$ and $h_A^2$, the transfer-matrix formulas for $\\Phi_1, \\Phi_2, \\Phi_3$ and their correspondence with the extremal Wedderburn blocks are not formalised." },
-    { kind: "note", date: "2026-11-21", body: "Lean names for the facts stated in the prose: `extremal_exhausts_iff_n_le_three` (extremal blocks exhaust the partition lattice iff n ≤ 3), `non_extremal_irreps_at_n_eq_four`, `adjacentChain_twice_lt_allPairs_twice`, and `QOU.Mass.WedderburnMassFormulaCoefficients.beta3_of_beta2` (2β₃ + β₂ + 6 = 0)." },
+    { kind: "status", date: "2026-12-10", body: "Neutral statement (owner cards 2026-12-10: \"Split the mass formulas\"; \"fix so it is correctlt stated/proved\"). Items 1-3 (multiplicative transfer matrix, eigenvalues = the two extremal characters, Markov readout), the log readouts of Phi_1, Phi_2, Phi_3, the weight relation 2 beta_3 + beta_2 + 6 = 0 and the n >= 4 partition facts are formalised ring-first in the sibling (headline three_invariant_readouts; phi1_eq, phi2_eq, phi2_add_phi3, weights_relation, extra_partitions_of_four_le). Cited, not formalised: the n = 3 block list (prop:three-parameters-wedderburn) and the block-partition correspondence at generic q (Geck-Pfeiffer Ch. 7-8). The weights are the choice (W). The atomic reading is rem:wedderburn-functional-atomic-reading." },
   ],
   title: "Three-invariant Wedderburn functional of a transfer chain",
-  lean: { ref: "qou:QOU.WedderburnMass.atomicMass",
+  lean: { ref: "qou:QOU.WedderburnMass.Crossing.three_invariant_readouts",
     validation: "not_checked",
   },
 });

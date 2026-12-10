@@ -17,7 +17,10 @@
     "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn",
     "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
-  "leanRef": "qou:QOU.WedderburnMass.atomicMass",
+  "cites": [
+    "references/geckpfeiffer2000"
+  ],
+  "leanRef": "qou:QOU.WedderburnMass.Crossing.three_invariant_readouts",
   "text": "wedderburn-mass-formula.md",
   "leanSource": "wedderburn-mass-formula.lean",
   "provenance": "authored"
