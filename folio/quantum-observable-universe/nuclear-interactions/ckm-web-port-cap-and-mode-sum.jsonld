@@ -32,7 +32,7 @@
     "polylogarithm",
     "nuclear-binding"
   ],
-  "leanRef": "qou:QOU.Nuclear.CKMWebPortCapAndModeSumBlock.ckm_web_port_cap_and_mode_sum_full",
+  "leanRef": "qou:QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap",
   "text": "ckm-web-port-cap-and-mode-sum.md",
   "leanSource": "ckm-web-port-cap-and-mode-sum.lean",
   "provenance": "authored"
