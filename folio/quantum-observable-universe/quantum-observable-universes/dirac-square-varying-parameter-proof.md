@@ -8,4 +8,6 @@
 
 **The derivatives of $q$.** By item 3 applied to $\mathcal{D}$, the correction of item 1 is $-q^{-1}[\mathcal{D}, q]q^{-1}M$. Computing $[\mathcal{D}, q]$ from $\mathcal{D} = P + q^{-1}M$ gives $[P, q] + q^{-1}[M, q]$, because $[q^{-1}M, q] = q^{-1}Mq - q q^{-1}M = q^{-1}(Mq - qM)$, using $q q^{-1} = q^{-1}q$. With $\beta_V = [P, q]$ and $\beta_H = [M, q]$ this is item 4.
 
-**Constant parameter.** If $q^{-1}$ commutes with $N$ and $P$, both commutators in item 2 vanish, so $[\mathcal{D}, q^{-1}] = 0$, and item 1 loses its last term. That is item 5. $\square$
+**Constant parameter.** If $q^{-1}$ commutes with $N$ and $P$, both commutators in item 2 vanish, so $[\mathcal{D}, q^{-1}] = 0$, and item 1 loses its last term. That is item 5.
+
+**The twist and the contraction.** Write $T_q = q^{-1}\pi_H + \pi_V$. Composing with $\iota$ gives $q^{-1}(\iota \circ \pi_H) + \iota \circ \pi_V$. The first term vanishes by hypothesis, and $\iota \circ \pi_V = \iota \circ (\mathrm{id} - \pi_H) = \iota$. So $\iota \circ T_q = \iota$, which is item 6. Neither idempotence nor orthogonality of the projections is used; the single hypothesis $\iota \circ \pi_H = 0$ is what makes the twist invisible. $\square$

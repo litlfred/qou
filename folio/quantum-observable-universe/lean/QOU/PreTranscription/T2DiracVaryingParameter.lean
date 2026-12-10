@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.NoncommRing
+import Mathlib.CategoryTheory.Linear.Basic
 
 /-!
 # Stage `T2`: the square of the categorical Dirac operator with a varying parameter
@@ -24,6 +25,11 @@ The operator is `D = qi * N + (1 − qi) * P = P + qi * (N − P)`, the corpus f
 4. `dirac_sq_varying_dq`: if `[P, q] = βV` (the Reeb derivative of `q`) and `[N − P, q] = βH` (its
    horizontal derivative), then `D² = P² + qi (P M + M P) + qi² M² − qi (βV + qi βH) qi M`.
 5. `dirac_sq_const`: if `qi` commutes with `N` and `P`, the correction vanishes.
+6. `twist_comp_contraction`: in an `R`-linear category, if the contraction `ι` kills horizontal
+   forms (`(𝟙 − π_V) ≫ ι = 0`), then the aether-parameter twist `T_q = q⁻¹ (𝟙 − π_V) + π_V` is
+   invisible to it: `T_q ≫ ι = ι`. So `q` cannot enter the degree-zero operator through the
+   twist; it enters only through the weights `q⁻¹`, `1 − q⁻¹` of `N` and `P`. No idempotence of
+   `π_V` is needed.
 
 Ring-first: no field, no fraction, no commutativity of `E`.
 -/
@@ -100,5 +106,25 @@ theorem dirac_square_varying_parameter {q qi : E} (h1 : q * qi = 1) (h2 : qi * q
           P * P + qi * (P * (N - P) + (N - P) * P) + qi * qi * ((N - P) * (N - P))) :=
   ⟨dirac_sq_varying qi N P, comm_dirac_qi qi N P, dirac_sq_varying_dq h1 h2 N P βV βH hV hH,
     dirac_sq_const qi N P⟩
+
+section Twist
+
+open CategoryTheory
+
+universe u v w
+
+variable {R : Type w} [CommRing R] {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
+
+/-- **The twist is invisible to a contraction that kills horizontal forms.** -/
+theorem twist_comp_contraction {Y Z : C} (qinv : R) (πV : Y ⟶ Y) (ι : Y ⟶ Z)
+    (hH : (𝟙 Y - πV) ≫ ι = 0) :
+    (qinv • (𝟙 Y - πV) + πV) ≫ ι = ι := by
+  have hV : πV ≫ ι = ι := by
+    have h := hH
+    rw [Preadditive.sub_comp, Category.id_comp, sub_eq_zero] at h
+    exact h.symm
+  rw [Preadditive.add_comp, Linear.smul_comp, hH, smul_zero, zero_add, hV]
+
+end Twist
 
 end QOU.PreTranscription.T2DiracVaryingParameter

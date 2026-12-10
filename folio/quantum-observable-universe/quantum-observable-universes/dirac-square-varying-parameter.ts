@@ -9,14 +9,14 @@ export default proposition({
     ref: "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter",
     validation: "leanok",
   },
-  uses: ["def:categorical-dirac-operator"],
+  uses: ["def:categorical-dirac-operator", "def:aether-parameter"],
   proofs: ["prf:dirac-square-varying-parameter"],
   authorNotes: [
     {
       kind: "note",
       date: "2026-12-10",
       body:
-        "Owner card 2026-12-10, verbatim option: \"Prove (𝒟^q)² for central q (Recommended)\". Lean QOU/PreTranscription/T2DiracVaryingParameter.lean: a ring identity in E = End(A) (noncomm_ring), axioms [propext]. The squared operator is the corpus Dirac operator q⁻¹N + (1 − q⁻¹)P, not the composite (id + (q − 1)ι)∘∇ of the owner's note.",
+        "Owner card 2026-12-10, verbatim option: \"Prove (𝒟^q)² for central q (Recommended)\". Lean QOU/PreTranscription/T2DiracVaryingParameter.lean: a ring identity in E = End(A) (noncomm_ring), axioms [propext]. Item 6 is twist_comp_contraction in the same file (needs only ι ∘ π_H = 0; no idempotence). The squared operator is the corpus Dirac operator q⁻¹N + (1 − q⁻¹)P, not the composite (id + (q − 1)ι)∘∇ of the owner's note.",
     },
   ],
 });

@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "The square of the Dirac operator with a varying parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-dirac-square-varying-parameter"
