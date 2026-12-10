@@ -9,7 +9,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-07T00:45:00Z
+updated_at: 2026-12-10T19:30:00Z
 parent: qou-2tzh
 ---
 
@@ -23,7 +23,7 @@ No braid relation produces (N-Z)^2/A. Four pieces carry isospin:
 1. Production strong part (cells face/tet/hinge + edges): isospin only through which strands are p or n, giving cell-type weights. Model T_z^2 coefficient -0.13 vs AME -1.52; |T_z| cusp about 6x AME. Not a Casimir.
 2. Flavour K = q^H is grouplike, rank 1: M_flav = M0 - Z delta, delta = 2 E0 ln q; exact zero second difference along an isobar (NucleusFlavourTerm.lean flavourMass_second_difference). Gives the beta step, never a parabola. Checked at higher weights: ln K linear in T_z exactly (d2 = 0).
 3. Ledger gaps: G2 (block-dependent braid coefficient T(T+1) at level 3A, "evaluate the convention-D trace block by block", NOT DONE) and G3 (em rank 0-2, Coulomb Z(Z-1)/2). G2 is the candidate home of the term.
-4. Conditional, not in production: Pauli ladder (PR 11262/12127; PauliLadderSymmetry.lean sorry-free), a_kin = eps_F/3 = 11.673 MeV on 4T^2/A. Level filling is derived; spacing at corpus density is a Reading. Discrepancy: 8.025 (PR 11877 text) vs 11.673 (committed witness), unresolved. DOS mass factor 4.79/11.67 explains why the cochain Laplacian gives only part (PR 12379 volume-deficit audit).
+4. Conditional, not in production: Pauli ladder (PR 11262/12127; PauliLadderSymmetry.lean sorry-free), a_kin = eps_F/3 = 11.673 MeV on 4T^2/A. Level filling is derived; spacing at corpus density is a Reading. Discrepancy: 8.025 (PR 11877 text) vs 11.673 (committed witness): RESOLVED 2026-12-10 as a radius convention (see 3o). DOS mass factor 4.79/11.67 explains why the cochain Laplacian gives only part (PR 12379 volume-deficit audit).
 Vertex/operator tables (VOA dictionary, six-operators, knot-operator basis, nuclear operator dictionary C1-C7): no symmetry-energy, isospin Casimir or T(T+1) row. Isospin is Tower-invisible (Schur-Weyl): it enters only through the block label lambda = (m,k), T = (m-k)/2, so the missing row is a G2 block-label weight.
 Weights: ladder weight = single-particle spacing d, cost d(N-Z)^2/8. Two-coupling SU(4): V = w10 P(S=1,T=0) + w01 P(S=0,T=1); kappa = gW/32, mu = -gD/16, mu/kappa = -0.786, w10/w01 = 2.30 fixed by Markov weights; scale g not derived (N-14 gap 122x short). Gibbs weights p+- = q^+-1/[2] = (1+-o)/2, z_D = q p+ give the linear piece only.
 
@@ -74,7 +74,7 @@ Held (PR 12541 light ingest): Lattimer-Prakash 2000 (astro-ph/0002232), Danielew
 
 ## 8. Ranked leads and next steps (owner = this thread unless noted)
 1. G2 block-by-block evaluation: convention-D Markov trace at level 3A, T(T+1) coefficient per Wedderburn block (derives the quadratic term; needs Lean character check of QOU/Nuclear/* vs tables). Owner: this thread plus Lean sibling.
-2. A-dependent coefficient: q-tetrahedral surface fraction (q-dimensions of tet/hinge/edge cells instead of counts), compiled Lean class, then Conditional column; fix the a_kin 8.025 vs 11.673 discrepancy first. Owner: this thread, check with the asymmetry-A-shape thread.
+2. A-dependent coefficient: q-tetrahedral surface fraction (q-dimensions of tet/hinge/edge cells instead of counts), compiled Lean class, then Conditional column; the a_kin 8.025 vs 11.673 discrepancy is resolved (3o, radius convention). Owner: this thread, check with the asymmetry-A-shape thread.
 3. Level and fold growth: run (section 3a), linear-in-level best but not significant; remaining: per-chain fit, q-dimension version, F1 variant.
 4. Kostant cubic Dirac as origin of T(T+1) via SU(4) over SU(2)_I x SU(2)_S Casimir difference; needs Kostant 1999.
 5. Two-coupling SU(4) scale g (122x short at N-14): underived, owner call on instance.
@@ -171,3 +171,6 @@ Fixed-density ladder on r0 (1009 beta- rows, 2000 log-uniform decoys): K2 sphere
 
 ### 3n (2026-12-07): density reconciliation, Law H local density (owner card 00:50Z "A: record + derive shared density"; owner 01:04Z "Work fcc" / "With both. Reconciliation")
 Preregistered 039717745; audit 2026-12-07-sector-share-symmetry-term.md §8; PR 12599 head 1041e64cf7eb. One FCC core density (c_fcc lambda_pi A^(1/3)) folded with the Law H Gaussian sigma = 0.58787 lambda_pi (from c_eq(3) = q0^2). Coulomb sees point charges on FCC sites (PR 12624: 36 mirror pairs, 1.8 % median); the ladder's kinetic term in local density gets g(A) = 0.70 (A=28) to 0.84 (A=200), mean a_eff 9.27 MeV, SSE 13880 vs ruled FCC 20537 vs lambda_pi optimum 11633: 75 % of the gap, no parameter. Remainder: g rises with A, data want flat 8.0. Band mass (x 1/2.4366) would undershoot (mean ~3.8 MeV, analytic, not run). Scope split agreed: Coulomb thread owns Coulomb; "Resolve the three-radii units issue" owns the shared convention object and all-rows scorecard; this bean owns the ladder scale.
+
+### 3o (2026-12-10): a_kin 8.025 vs 11.673 RESOLVED, radius convention (owner card "Yes, mark resolved (Recommended)"; PR 13387; audit docs/audits/2026-12-10-second-cumulant-double-row.md §3)
+Both are a_kin = eps_F/3 with eps_F = (9 pi/8)^(2/3) (hbar c)^2/(2 m_N r0^2) (computations/pauli_ladder_conditional.py). 11.6732 MeV at r0_FCC = (3/(4 pi sqrt2))^(1/3) (3/2) lambda_pi (owner tap 2026-12-04, committed witness); 8.0224 MeV at r0 = lambda_pi (K2 sphere, qou-10v9; PR 11877 text says 8.025). Exact ratio (lambda_pi/r0_FCC)^2 = (32 sqrt2 pi/81)^(2/3) = 1.45508, q-independent, no (ln q0)^2 content. Not a missing term; the corpus value is 11.673 at the FCC network density. The Sklyanin double-row second-cumulant route was checked and dropped (no t(z), no fixed K, no z-q link in the corpus).
