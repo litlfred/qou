@@ -3969,6 +3969,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "flag2021" },
   { id: "freyd-etal1985" },
   { id: "kaad-senior2011" },
+  // Ring-level Dirac operator (owner 2026-12-10, "fix categorical durac issues")
+  { id: "kraehmer2004" },
+  { id: "heckenberger-kolb2003" },
+  { id: "kustermans-murphy-tuset2001" },
+  { id: "lim2020" },
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },

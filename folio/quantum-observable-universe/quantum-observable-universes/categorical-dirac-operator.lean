@@ -5,16 +5,16 @@ import Mathlib.CategoryTheory.Linear.Basic
 /-!
 # QOU.CategoricalDiracOperator
 
-The q-deformed covariant derivative `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`,
-serving as the categorical Dirac operator.
+The categorical Dirac operator `𝒟_∇ = q⁻¹ N + (1 - q⁻¹) P` at ring level.
 
-The defining formula is an `R`-linear combination of two endomorphisms
-(`∇` and its Reeb contraction `ι_ξ∇`), so the ambient category `C` must be
-`R`-linear — exactly the `k`-linear hypothesis the `(𝐂, A, τ)` triple of
-[`def:quantum-observable-universe`] already carries (`𝐂 = 𝐑𝐞𝐩(SU_q(2))`,
-the fibre functor abstracting `Vect_k`).  Without `R`-linearity the sum is
-not even expressible; with it the operator is pinned to the formula by the
-`dirac_formula` field rather than being a free morphism.
+`N` is an endomorphism representative of the connection `∇`, `q` a unit of `R`, and `P` the
+Reeb term: for an interior product `ι : Ω¹ ⟶ A`, `P = ∇ ≫ (A ◁ ι) ≫ μ`, the even Laplacian of
+the odd pair `(∇, (A ◁ ι) ≫ μ)` (`QOU.PreTranscription.T2OddDirac`; the identification is
+`CategoricalDirac.reebTerm_eq_even_laplacian` in the `-exists` sibling). The defining formula
+is an `R`-linear combination of two endomorphisms, so `C` must be `R`-linear; the `dirac`
+morphism is pinned by `dirac_formula`. No transcription functor, gauge group or dagger is
+used. The aether parameter and the Reeb contraction `ι_ξ` of a quantum observable universe are
+one choice of `q` and `ι` (`rem:categorical-dirac-operator-remark`).
 
 LaTeX: `\label{def:categorical-dirac-operator}`
 -/
@@ -25,17 +25,15 @@ namespace QOU
 
 universe u v
 
-/-- **Categorical Dirac operator** `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`.
+/-- **Categorical Dirac operator** `𝒟_∇ = q⁻¹ N + (1 - q⁻¹) P`.
 
-    The `q`-deformed covariant derivative on a quantum observable universe,
-    stated over an `R`-linear monoidal category `C` (the `k`-linearity of the
-    `(𝐂, A, τ)` triple).  The `dirac` morphism is **not** a free field: the
-    `dirac_formula` field forces it to equal the `R`-linear combination
-    `q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`, where:
+    Stated over an `R`-linear braided monoidal category `C`. The `dirac` morphism is **not** a
+    free field: the `dirac_formula` field forces it to equal the `R`-linear combination
+    `q⁻¹ N + (1 - q⁻¹) P`, where:
 
     - `nablaEndo` is the endomorphism representative of the connection `∇`;
-    - `reeb` is the Reeb contraction `ι_ξ∇`;
-    - `q`, `qinv` are the substrate parameter and its inverse (`q_unit`).
+    - `reeb` is the Reeb term `P` (for an interior product `ι`, `P = ∇ ≫ (A ◁ ι) ≫ μ`);
+    - `q`, `qinv` are a unit of `R` and its inverse (`q_unit`).
 
     When `qinv = 1` the formula reduces to `nablaEndo`, the undeformed
     connection.
@@ -49,7 +47,7 @@ structure CategoricalDiracOperator (R : Type*) [CommRing R]
     (fh : FrobeniusHopfData C) where
   /-- The underlying connection `∇` (Definition `def:categorical-connection`). -/
   connection : CategoricalConnection C fh
-  /-- The substrate parameter `q ∈ R`. -/
+  /-- The parameter `q ∈ R` (a unit). -/
   q : R
   /-- The inverse `q⁻¹ ∈ R`. -/
   qinv : R
@@ -57,12 +55,12 @@ structure CategoricalDiracOperator (R : Type*) [CommRing R]
   q_unit : q * qinv = 1
   /-- The endomorphism representative of the connection `∇ : A → A`. -/
   nablaEndo : fh.obj ⟶ fh.obj
-  /-- The Reeb contraction `ι_ξ∇ : A → A`. -/
+  /-- The Reeb term `P : A → A`. -/
   reeb : fh.obj ⟶ fh.obj
   /-- The Dirac morphism `𝒟_∇ : A → A`. -/
   dirac : fh.obj ⟶ fh.obj
-  /-- **Defining formula**: `𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`, the `R`-linear
-      combination of the connection and its Reeb contraction. -/
+  /-- **Defining formula**: `𝒟_∇ = q⁻¹ N + (1 - q⁻¹) P`, the `R`-linear
+      combination of the connection term and the Reeb term. -/
   dirac_formula : dirac = qinv • nablaEndo + (1 - qinv) • reeb
 
 end QOU

@@ -249,4 +249,43 @@ theorem cellDirac_hodge_sq (d0 : Matrix E V R) (d1 : Matrix F E R) (h : d1 * d0 
   rw [oddDirac_hodge_sq _ _ _ _ _ _ hd hδ, blockBicone_diag, blockBicone_diag]
   rfl
 
+/-- **Proposition (the ring-level Dirac operator on a cell complex).** Bundles
+`blockBicone_total`, `hodgePlus_block`, `hodgeMinus_block`, `oddDirac_block` and
+`cellDirac_hodge_sq`. -/
+theorem cell_dirac_bridge (d0 : Matrix E V R) (d1 : Matrix F E R) (h : d1 * d0 = 0) :
+    ((blockBicone (obj R V) (obj R F)).fst ≫ (blockBicone (obj R V) (obj R F)).inl +
+        (blockBicone (obj R V) (obj R F)).snd ≫ (blockBicone (obj R V) (obj R F)).inr =
+      𝟙 (blockBicone (obj R V) (obj R F)).pt) ∧
+    toMatrix (hodgePlus (blockBicone (obj R V) (obj R F))
+        (ofMatrix (X := obj R V) (Y := obj R E) d0ᵀ)
+        (ofMatrix (X := obj R F) (Y := obj R E) d1)) = diracB d0 d1 ∧
+    toMatrix (hodgeMinus (blockBicone (obj R V) (obj R F))
+        (ofMatrix (X := obj R E) (Y := obj R V) d0)
+        (ofMatrix (X := obj R E) (Y := obj R F) d1ᵀ)) = (diracB d0 d1)ᵀ ∧
+    toMatrix (oddDirac (blockBicone (obj R (V ⊕ F)) (obj R E))
+        (ofMatrix (X := obj R (V ⊕ F)) (Y := obj R E) (diracB d0 d1))
+        (ofMatrix (X := obj R E) (Y := obj R (V ⊕ F)) (diracB d0 d1)ᵀ)) =
+      Matrix.fromBlocks 0 (diracB d0 d1) (diracB d0 d1)ᵀ 0 ∧
+    toMatrix
+        (oddDirac (blockBicone (blockBicone (obj R V) (obj R F)).pt (obj R E))
+            (hodgePlus (blockBicone (obj R V) (obj R F))
+              (ofMatrix (X := obj R V) (Y := obj R E) d0ᵀ)
+              (ofMatrix (X := obj R F) (Y := obj R E) d1))
+            (hodgeMinus (blockBicone (obj R V) (obj R F))
+              (ofMatrix (X := obj R E) (Y := obj R V) d0)
+              (ofMatrix (X := obj R E) (Y := obj R F) d1ᵀ)) ≫
+          oddDirac (blockBicone (blockBicone (obj R V) (obj R F)).pt (obj R E))
+            (hodgePlus (blockBicone (obj R V) (obj R F))
+              (ofMatrix (X := obj R V) (Y := obj R E) d0ᵀ)
+              (ofMatrix (X := obj R F) (Y := obj R E) d1))
+            (hodgeMinus (blockBicone (obj R V) (obj R F))
+              (ofMatrix (X := obj R E) (Y := obj R V) d0)
+              (ofMatrix (X := obj R E) (Y := obj R F) d1ᵀ))) =
+        Matrix.fromBlocks (Matrix.fromBlocks (d0ᵀ * d0) 0 0 (d1 * d1ᵀ)) 0 0
+          (d0 * d0ᵀ + d1ᵀ * d1) ∧
+      Matrix.fromBlocks (d0ᵀ * d0) 0 0 (d1 * d1ᵀ) = diracB d0 d1 * (diracB d0 d1)ᵀ ∧
+      d0 * d0ᵀ + d1ᵀ * d1 = (diracB d0 d1)ᵀ * diracB d0 d1 :=
+  ⟨blockBicone_total _ _, hodgePlus_block d0 d1, hodgeMinus_block d0 d1, oddDirac_block d0 d1,
+    cellDirac_hodge_sq d0 d1 h⟩
+
 end QOU.Electromagnetism.CellDiracBridge

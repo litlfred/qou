@@ -138,6 +138,24 @@ theorem oddDirac_hodge_sq {X₀ X₁ X₂ : D} (b : BinaryBicone X₀ X₂) (c :
   rw [oddDirac_sq, hodgePlus_comp_hodgeMinus b d₀ d₁ δ₀ δ₁ hd hδ,
     hodgeMinus_comp_hodgePlus b d₀ d₁ δ₀ δ₁]
 
+/-- **Theorem (square of the odd Dirac operator).** Bundles `oddDirac_sq`,
+`oddDirac_anticomm_grading` and `oddDirac_hodge_sq`: the square is the block-diagonal
+Laplacian, the operator is odd for the grading, and for the Hodge pair of a two-step complex with
+codifferential the square is the Hodge Laplacian. -/
+theorem odd_dirac_square_laplacian {V₀ V₁ : D} (b : BinaryBicone V₀ V₁) (xPlus : V₀ ⟶ V₁)
+    (xMinus : V₁ ⟶ V₀) {X₀ X₁ X₂ : D} (e : BinaryBicone X₀ X₂) (c : BinaryBicone e.pt X₁)
+    (d₀ : X₀ ⟶ X₁) (d₁ : X₁ ⟶ X₂) (δ₀ : X₁ ⟶ X₀) (δ₁ : X₂ ⟶ X₁) (hd : d₀ ≫ d₁ = 0)
+    (hδ : δ₁ ≫ δ₀ = 0) :
+    (oddDirac b xPlus xMinus ≫ oddDirac b xPlus xMinus =
+        b.fst ≫ (xPlus ≫ xMinus) ≫ b.inl + b.snd ≫ (xMinus ≫ xPlus) ≫ b.inr) ∧
+      (oddDirac b xPlus xMinus ≫ grading b + grading b ≫ oddDirac b xPlus xMinus = 0) ∧
+      (oddDirac c (hodgePlus e d₀ δ₁) (hodgeMinus e δ₀ d₁) ≫
+          oddDirac c (hodgePlus e d₀ δ₁) (hodgeMinus e δ₀ d₁) =
+        c.fst ≫ (e.fst ≫ (d₀ ≫ δ₀) ≫ e.inl + e.snd ≫ (δ₁ ≫ d₁) ≫ e.inr) ≫ c.inl +
+          c.snd ≫ (δ₀ ≫ d₀ + d₁ ≫ δ₁) ≫ c.inr) :=
+  ⟨oddDirac_sq b xPlus xMinus, oddDirac_anticomm_grading b xPlus xMinus,
+    oddDirac_hodge_sq e c d₀ d₁ δ₀ δ₁ hd hδ⟩
+
 end Hodge
 
 section Braiding
@@ -194,6 +212,21 @@ theorem braidDirac_sq_eq_id_iff (X Y : D) (b : BinaryBicone (X ⊗ Y) (Y ⊗ X))
     exact ⟨h₀, h₁⟩
   · rintro ⟨h₀, h₁⟩
     rw [h₀, h₁, Category.id_comp, Category.id_comp]
+
+/-- **Proposition (braiding Dirac operator and the twist).** Bundles `braidDirac_sq_twist` and
+`braidDirac_sq_eq_id_iff`: under the balancing axiom the square of the braiding Dirac operator is
+the twist defect on each block, and it is the identity block exactly on transparent pairs. -/
+theorem braiding_dirac_twist_defect {X Y : D} (b : BinaryBicone (X ⊗ Y) (Y ⊗ X)) (θX : X ≅ X)
+    (θY : Y ≅ Y) (θXY : X ⊗ Y ≅ X ⊗ Y) (θYX : Y ⊗ X ≅ Y ⊗ X)
+    (hXY : θXY.hom = (θX.hom ⊗ₘ θY.hom) ≫ (β_ X Y).hom ≫ (β_ Y X).hom)
+    (hYX : θYX.hom = (θY.hom ⊗ₘ θX.hom) ≫ (β_ Y X).hom ≫ (β_ X Y).hom) :
+    (oddDirac b (β_ X Y).hom (β_ Y X).hom ≫ oddDirac b (β_ X Y).hom (β_ Y X).hom =
+        b.fst ≫ ((θX.inv ⊗ₘ θY.inv) ≫ θXY.hom) ≫ b.inl +
+          b.snd ≫ ((θY.inv ⊗ₘ θX.inv) ≫ θYX.hom) ≫ b.inr) ∧
+      (oddDirac b (β_ X Y).hom (β_ Y X).hom ≫ oddDirac b (β_ X Y).hom (β_ Y X).hom =
+          b.fst ≫ b.inl + b.snd ≫ b.inr ↔
+        (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y) ∧ (β_ Y X).hom ≫ (β_ X Y).hom = 𝟙 (Y ⊗ X)) :=
+  ⟨braidDirac_sq_twist b θX θY θXY θYX hXY hYX, braidDirac_sq_eq_id_iff X Y b⟩
 
 end Braiding
 
