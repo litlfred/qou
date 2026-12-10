@@ -385,6 +385,7 @@ export default chapter({
         "gluon-stabiliser-ledger",
         "categorical-neutron",
         "categorical-neutron-properties",
+        "half-writhe-not-electric-charge",
         "categorical-meson",
         "meson-scale-independence",
         "meson-scale-independence-calibration",
