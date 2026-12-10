@@ -3,7 +3,7 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:vertex-operator",
   defines: ["vertex-operator"],
-  lean: { ref: "qou:QOU.VertexOperator", validation: "not_checked" },
+  lean: { ref: "qou:QOU.QuantumObservableUniverses.VertexOperatorModes.mode" },
   title: "Vertex operator on the exceptional divisor",
   tags: [
     "vertex-operator", "exceptional-divisor", "reeb-bundle",
@@ -22,30 +22,19 @@ export default definition({
   authorNotes: [
     {
       kind: "note",
-      date: "2026-09-04",
+      date: "2026-12-10",
       body:
-        "Two changes, both narrowing what the Lean claims rather than " +
-        "widening it. (1) `VertexOperator` now takes the base space as a " +
-        "TYPE PARAMETER `B` instead of naming `ReebBundle q`. That was not " +
-        "merely unreachable (a content-block sibling cannot import a " +
-        "sibling — they sit outside the Lake globs) but **type-wrong**: " +
-        "`def:reeb-bundle` is `structure ReebBundle (q : R)` over the " +
-        "REALS, with `q > 1` and a `Real.exp` holonomy, and its own header " +
-        "says it is not part of the formal proof chain — while this file " +
-        "is over the categorical ground ring `R_q = Z[q, q^-1]`. Applying " +
-        "an R-indexed structure to a Laurent polynomial is the ss7c " +
-        "straddle the ground-ring convention exists to prevent; an " +
-        "archimedean consumer instantiates `B := ReebBundle q0` after the " +
-        "tau functor. (2) `ope_is_skein` was a bare `axiom`, polluting " +
-        "`#print axioms` for everything downstream. It is now a theorem — " +
-        "and the proof is record construction, because `OPE` carries the " +
-        "eigenvalues as FIELDS. So assuming it bought nothing, and what it " +
-        "establishes is that such an OPE EXISTS, not that the Hecke pair " +
-        "is FORCED. Forcing it needs `OPE` to carry the generator's action " +
-        "and derive the eigenvalues from the quadratic relation; until " +
-        "then `q` and `-q^-1` are put in by hand and the statement cannot " +
-        "tell a right pair from a wrong one. Both facts are in the file's " +
-        "docstrings rather than left to be rediscovered.",
+        "Modes re-typed through the conditional expectation E_n : H_{n+1} -> H_n " +
+        "(owner card 2026-12-10, \"Re-type via E_n (Recommended)\"). The old formula " +
+        "a_m = tr_M(R_(a) z^m) was a scalar, not an element of End V. Lean: " +
+        "`QOU/QuantumObservableUniverses/VertexOperatorModes.lean` (`mode`, `mode_mul_right`, " +
+        "`mode_recurrence`, `mode_eq_comb`, `mode_old_state`, `mode_one_old_state`, " +
+        "`trace_mode_one`), over a commutative ring with E as a hypothesis-carrying input " +
+        "(existence of E for the Hecke tower is not proved there; compare " +
+        "`MathlibExt.Electrical.MarkovKron`). Lean covers m >= 0; negative modes use " +
+        "sigma_n^{-1} = sigma_n - (q - q^{-1}). The previous record-only sibling " +
+        "(`QOU.VertexOperator`, `OPE`, `ope_is_skein`) is in fsh-guts " +
+        "retired-blocks/quantum-observable-universes/vertex-operator.lean.",
     },
   ],
 });
