@@ -1,40 +1,50 @@
 /**
- * MEQOU volume map: which existing chapter of this paper belongs to which
- * volume of *The Mechanics and Elements of Quantum Observable Universes*.
+ * MEQOU volume map: which chapter of this paper belongs to which volume of
+ * *The Mechanics and Elements of Quantum Observable Universes*, and which
+ * chapters form the separate Appendices part.
  *
- * Owner ruling 2026-11-28 (docs/coordination/owner-rulings.md): the monograph
- * is to be split into separate papers MEQOU 0, I, II, ..., in logical order.
- * Volume 0 is the entry point that tells a physicist where the results and key
- * formulas are. Comparisons with experimental data sit in one marked
- * comparison chapter at the end of Volumes IV and V, and no proof cites them.
+ * Owner rulings (docs/coordination/owner-rulings.md):
+ *  - 2026-11-28: the monograph is to be split into separate papers MEQOU 0,
+ *    I, II, ..., in logical order. Volume 0 tells a physicist where the
+ *    results and key formulas are. Nothing outside a comparison chapter may
+ *    depend on one.
+ *  - 2026-12-10: appendices are a separate "Appendices" part, not inside the
+ *    last volume, holding computational tables and material not suited to the
+ *    exposition.
+ *  - 2026-12-10: one structure for both the PDF Parts and this map, with the
+ *    volume names Prologue; Braided Monoidal Foundations; Transcription; The
+ *    Gauge Category and its Standard-Model Representations; Particles, Matter
+ *    and Dynamics; Empirical Comparisons.
  *
- * This file is DATA ONLY and changes nothing that is rendered. The paper
- * manifest (./quantum-observable-universe.ts) still lists every chapter in its
- * current order. Two things stand between this map and separate volume PDFs,
- * and `scripts/check-meqou-volumes.ts` measures the first:
+ * The paper manifest (./quantum-observable-universe.ts) lists the chapters in
+ * this order and opens each volume from I on with a `partTitle` banner of the
+ * volume's title; the Appendices chapter opens with a banner too. Volume 0 has
+ * no banner: the chapters before the first Part are the front matter.
+ *
+ * Two things stand between this map and separate volume PDFs, and
+ * `scripts/check-meqou-volumes.ts` measures the first:
  *
  *  1. Forward dependencies across volumes. A block whose `uses[]` names a block
  *     in a LATER volume cannot be compiled in its own volume. The checker
- *     prints the count and the worst chapter pairs; the baseline is recorded
- *     in the PR that added this file.
+ *     prints the count and the worst chapter pairs.
  *  2. Pipeline support. A paper manifest resolves each chapter as
  *     `<paperDir>/<dir>/<dir>.ts`, so a volume paper cannot yet list a chapter
  *     that lives in this directory, and labels across papers need the
  *     `paper-dir:label` form.
  *
  * Every chapter directory in the paper manifest must appear here exactly once,
- * either in a volume or in `annexes`. The checker enforces that.
+ * either in a volume or in `appendices`. The checker enforces that.
  */
 
 export interface MeqouVolume {
-  /** Roman numeral, "0" for the prolegomena. */
+  /** Roman numeral, "0" for the prologue. */
   number: string;
   title: string;
-  /** Chapter directories, in reading order. */
+  /** Chapter directories, in reading order. May be empty while a volume is planned. */
   chapters: string[];
   /**
-   * Planned section outline, when the owner has fixed one. Planning data
-   * only: the sections are written in the chapters themselves.
+   * Planned outline (sections, or chapters for a volume whose chapters are
+   * not yet in the paper). Planning data only: nothing here is rendered.
    */
   outline?: string[];
   /**
@@ -49,7 +59,7 @@ export const MEQOU_TITLE = "The Mechanics and Elements of Quantum Observable Uni
 export const meqouVolumes: MeqouVolume[] = [
   {
     number: "0",
-    title: "Prolegomena",
+    title: "Prologue",
     chapters: ["introduction", "authors-note"],
     // Owner, 2026-11-28 18:52Z. Dense mathematics is kept to one column with a
     // brief explanation of the notation, and every formula is cross-linked to
@@ -67,67 +77,78 @@ export const meqouVolumes: MeqouVolume[] = [
   },
   {
     number: "I",
-    title: "Quantum Universes and their Models",
+    title: "Braided Monoidal Foundations",
     chapters: [
       "quantum-universes",
       "quantum-observable-universes",
-      "models-of-qous",
+      "quantum-networks-and-entanglement",
       "lifting-and-descent",
     ],
   },
   {
     number: "II",
-    title: "Braids, Hecke Algebras and the Mass Endomorphism",
-    chapters: ["braids-and-knots", "quantum-networks-and-entanglement", "mass-endomorphism", "climax-volume-mass"],
+    title: "Transcription",
+    chapters: [
+      "models-of-qous",
+      "braids-and-knots",
+      "mass-endomorphism",
+      "climax-volume-mass",
+      "brings-surface",
+    ],
   },
   {
     number: "III",
-    title: "Bring's Surface",
-    chapters: ["brings-surface"],
+    title: "The Gauge Category and its Standard-Model Representations",
+    // No chapters in the paper yet. Planned chapters (directory in
+    // parentheses), from the Standard-Model volume plan of 2026-12-10; the
+    // pull requests that add them list each directory here when it lands.
+    chapters: [],
+    outline: [
+      "III.1 Crossings and their gauge realisation (sm-crossings-gauge)",
+      "III.2 Strands, exchange and chirality (sm-strands-chirality)",
+      "III.3 Hypercharge as an orientation (sm-hypercharge-orientation)",
+      "III.4 Flavour multiplets and generations (sm-flavour-generations)",
+      "III.5 Couplings and mixing as structure (sm-couplings-mixing)",
+    ],
   },
   {
     number: "IV",
-    title: "Particles and Couplings",
+    title: "Particles, Matter and Dynamics",
     chapters: [
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",
-      "predicted-spectra",
-      // Whole chapter for now; its nuclear sections move to Volume V's
-      // comparison chapter in a later PR.
-      "observations",
-    ],
-    comparison: ["observations"],
-  },
-  {
-    number: "V",
-    title: "Nuclei, Atoms and Molecules",
-    chapters: [
       "nuclear-interactions",
       "molecular-construction",
       "organic-chemistry",
-    ],
-  },
-  {
-    number: "VI",
-    title: "Dynamics, Information and Emergence",
-    chapters: [
-      "gravity-spacetime",
       "fluid-dynamics",
       "stochastic-mechanics",
       "information-theory",
       "measurement-observation",
+      "gravity-spacetime",
     ],
+  },
+  {
+    number: "V",
+    title: "Empirical Comparisons",
+    chapters: ["predicted-spectra", "observations"],
+    comparison: ["predicted-spectra", "observations"],
   },
 ];
 
-/** Annex chapter directory -> the volume it is to travel with. */
-export const annexes: Record<string, string> = {
-  "appendix-knot-periodic-table": "V",
-  "appendix-mass-binding-algorithms": "V",
-  "appendix-standard-model": "IV",
-  "appendix-surreals": "I",
-  "appendix-formalisation-notes": "0",
-  notation: "0",
-  "appendix-classical-results": "0",
-};
+/** Title of the part that follows the last volume. */
+export const APPENDICES_TITLE = "Appendices";
+
+/**
+ * The Appendices part, in order: computational tables, reference data and
+ * material not suited to the exposition. It belongs to no volume.
+ */
+export const appendices: string[] = [
+  "appendix-knot-periodic-table",
+  "appendix-mass-binding-algorithms",
+  "appendix-standard-model",
+  "appendix-surreals",
+  "appendix-formalisation-notes",
+  "notation",
+  "appendix-classical-results",
+];
