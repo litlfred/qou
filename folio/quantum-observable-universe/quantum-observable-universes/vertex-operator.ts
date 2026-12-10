@@ -36,5 +36,16 @@ export default definition({
         "(`QOU.VertexOperator`, `OPE`, `ope_is_skein`) is in fsh-guts " +
         "retired-blocks/quantum-observable-universes/vertex-operator.lean.",
     },
+    {
+      kind: "note",
+      date: "2026-12-10",
+      body:
+        "Graded space identified with the Hecke tower, V = (+)_n H_n (owner card 2026-12-10, " +
+        "\"Yes, V := (+) H_n (Recommended)\"). Lean: `HeckeTower` (levels, inclusions, new-strand " +
+        "generators, conditional expectations), `HeckeTower.V` (the direct sum), " +
+        "`HeckeTower.levelMode` (modes of a state of V_{n+1} acting on V_n), " +
+        "`HeckeTower.translation` (T = L_{-1} = iota), `levelMode_mul_right`, `levelMode_eq_comb`. " +
+        "Lean covers m >= 0; negative modes reduce to these through sigma_n^{-1} = sigma_n - h.",
+    },
   ],
 });

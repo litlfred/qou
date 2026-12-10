@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Algebra.Hom
+import Mathlib.Algebra.DirectSum.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 
@@ -33,6 +34,16 @@ it is the trace of the new mode at the vacuum (`trace_mode_one`).
 * `mode_old_state`: for a state `a = ι b` from the level below, `a_m x = b · E (s^m) · x`;
   with the Markov property `E s = z`, `a_1 x = z • (b x)` (`mode_one_old_state`).
 * `trace_mode_one`: if `tr_A = tr_B ∘ E`, then `tr_A (a s^m) = tr_B (a_m 1)`.
+* `HeckeTower`, `HeckeTower.V`: the graded state space `V = ⊕_{n ≥ 0} V_n` with `V_n = H_n`
+  (owner card 2026-12-10, *"Yes, V := ⊕ H_n (Recommended)"*): levels, inclusions `ι`, new-strand
+  generators, conditional expectations. `HeckeTower.levelMode` is the mode of a state of
+  `V_{n+1}` acting on `V_n`; `HeckeTower.translation` is `T = L_{-1} = ι`.
+  `HeckeTower.levelMode_mul_right` and `HeckeTower.levelMode_eq_comb` are the results above on
+  every level of the tower.
+
+Modes are indexed by `m : ℕ`. A mode with `m < 0` is not a separate declaration: in the Hecke
+algebra `σ_n⁻¹ = σ_n - h`, so every negative power of `σ_n` is a polynomial in `σ_n` and every
+negative mode is a combination of `a_1` and `a_0`, as `mode_eq_comb` gives for `m ≥ 0`.
 
 Over a commutative ring `k`; no inverse is used. Nothing here fixes `q`, `h` or `z`.
 
@@ -120,5 +131,67 @@ theorem mode_one_old_state (hbim : ∀ (x y : B) (c : A), E (ι x * c * ι y) = 
 theorem trace_mode_one (trA : A → k) (trB : B → k) (htr : ∀ c, trA c = trB (E c))
     (m : ℕ) : trA (a * s ^ m) = trB (mode ι E s a m 1) := by
   rw [mode_apply, map_one, mul_one, htr]
+
+/-! ## The graded state space `V = ⊕_n H_n` -/
+
+universe w
+
+/-- **The graded state space of the vertex operator algebra**, `V = ⊕_{n ≥ 0} V_n` with
+`V_n = H n`, the Hecke tower: each level is a `k`-algebra, `ι n` adds a strand, `s n ∈ H (n + 1)`
+is the generator on the new strand with Hecke quadratic `s² = h s + 1` (`h = q − q⁻¹`), and
+`E n : H (n + 1) → H n` is the conditional expectation, a `k`-homogeneous `H n`-bimodule map. -/
+structure HeckeTower (k : Type*) [CommRing k] where
+  /-- Level `n` of the tower, `V_n = H_n`. -/
+  H : ℕ → Type w
+  /-- Each level is a ring. -/
+  [ring : ∀ n, Ring (H n)]
+  /-- Each level is a `k`-algebra. -/
+  [alg : ∀ n, Algebra k (H n)]
+  /-- The inclusion `H_n → H_{n+1}` (add a strand). -/
+  ι : ∀ n, H n →ₐ[k] H (n + 1)
+  /-- The generator `σ_n` on the new strand. -/
+  s : ∀ n, H (n + 1)
+  /-- The conditional expectation `E_n : H_{n+1} → H_n`. -/
+  E : ∀ n, H (n + 1) →+ H n
+  /-- The Hecke parameter `h = q − q⁻¹`. -/
+  h : k
+  /-- The Hecke quadratic on every level. -/
+  hecke : ∀ n, s n ^ 2 = h • s n + 1
+  /-- `E_n` is an `H_n`-bimodule map. -/
+  bimod : ∀ n (x y : H n) (c : H (n + 1)), E n (ι n x * c * ι n y) = x * E n c * y
+  /-- `E_n` is `k`-homogeneous. -/
+  homog : ∀ n (c : k) (y : H (n + 1)), E n (c • y) = c • E n y
+
+attribute [instance] HeckeTower.ring HeckeTower.alg
+
+namespace HeckeTower
+
+variable {k : Type*} [CommRing k] (T : HeckeTower.{w} k)
+
+/-- The graded state space `V = ⊕_n V_n`, `V_n = H_n`. -/
+abbrev V : Type w := DirectSum ℕ fun n => T.H n
+
+/-- The level `V_n` sits in `V` as its degree-`n` summand (conformal weight `n`). -/
+def ofLevel (n : ℕ) : T.H n →+ T.V := DirectSum.of (fun n => T.H n) n
+
+/-- The `m`-th mode of a state `a ∈ V_{n+1}`, an operator on the level `V_n`. -/
+def levelMode (n : ℕ) (a : T.H (n + 1)) (m : ℕ) : T.H n → T.H n :=
+  mode (T.ι n) (T.E n) (T.s n) a m
+
+/-- The translation operator `T = L_{-1} = ι : V_n → V_{n+1}`. -/
+def translation (n : ℕ) : T.H n →ₐ[k] T.H (n + 1) := T.ι n
+
+/-- On every level, each mode is a right `H_n`-module map. -/
+theorem levelMode_mul_right (n : ℕ) (a : T.H (n + 1)) (m : ℕ) (x y : T.H n) :
+    T.levelMode n a m (x * y) = T.levelMode n a m x * y :=
+  mode_mul_right (T.ι n) (T.E n) (T.s n) a (T.bimod n) m x y
+
+/-- On every level, every mode is a combination of the two channel modes `a_1`, `a_0`. -/
+theorem levelMode_eq_comb (n : ℕ) (a : T.H (n + 1)) (x : T.H n) (m : ℕ) :
+    T.levelMode n a m x =
+      balF T.h m • T.levelMode n a 1 x + balG T.h m • T.levelMode n a 0 x :=
+  mode_eq_comb (T.ι n) (T.E n) (T.s n) a (T.homog n) T.h (T.hecke n) x m
+
+end HeckeTower
 
 end QOU.QuantumObservableUniverses.VertexOperatorModes
