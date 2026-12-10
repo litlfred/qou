@@ -60,6 +60,7 @@ export default chapter({
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
         "quantum-universe",
+        "trace-monoid-braid-words",
         "quantum-universe-exists",
         "quantum-universe-exists-proof",
         "tau-notation",
