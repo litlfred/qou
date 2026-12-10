@@ -14,6 +14,6 @@ export default proposition({
   lean: { ref: "qou:QOU.ParticleInteractions.corrected_markov_trace" },
   cites: ["jones1987"],
   uses: [
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
 });

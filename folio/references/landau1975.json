@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "landau1975",
+  "type": "book",
+  "title": "The Classical Theory of Fields",
+  "author": [
+    {
+      "family": "Landau",
+      "given": "Lev D."
+    },
+    {
+      "family": "Lifshitz",
+      "given": "Evgeny M."
+    }
+  ],
+  "edition": "4th revised English",
+  "publisher": "Pergamon Press",
+  "publisher-place": "Oxford",
+  "collection-title": "Course of Theoretical Physics",
+  "volume": 2,
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "note": "Standard textbook source for the relativistic energy-momentum relation E^2/c^2 = p^2 + m^2 c^2 (§9, Energy and momentum). Metadata as commonly cited; no full text held in the library."
+}
