@@ -32,6 +32,7 @@
     "beta_composite_signed_gm_spin_median_err_pct": "9.7273140923852199972",
     "binding_2542_shared_a4_y1_peel_mean_err_pct": "1.1504418712256347760",
     "binding_2542_shared_a4_y1_peel_median_err_pct": "0.56111169531203987361",
+    "binding_2548_pauli_core_blocking_median_err_pct": "0.55588772228770044677",
     "binding_2548_topological_weld_mean_err_pct": "1.1311732466477904704",
     "binding_2548_topological_weld_median_err_pct": "0.56040299644230308280",
     "binding_3d_mean_err_pct": "7.5973132698638597408",
@@ -91,9 +92,13 @@
     "q_beta_nine_strand_pred_MeV": "0.28869339858058499158",
     "q_beta_t3_rel_pct": "-2.2040565632846173048",
     "qalpha_1051_shared_a4_y1_peel_median_err_pct": "18.770122295106234452",
+    "qalpha_1051_strutinsky_2h_k4_quartet_median_err_pct": "15.591197569586159725",
     "qalpha_heavy_actinide_hartree_tfs_tietz_median_err_pct": "6.2355107914399923731",
     "qalpha_heavy_shared_a4_y1_peel_median_err_pct": "17.038985173749989803",
+    "qalpha_mid544_strutinsky_2h_k4_quartet_median_err_pct": "19.450978493662442501",
     "qbeta_1009_hartree_tfs_tietz_median_err_pct": "9.7206285486997006654",
+    "qbeta_1009_lipkin_nogami_median_err_pct": "9.5946309108617567597",
+    "qbeta_1013_lipkin_nogami_median_err_pct": "9.6089169378683311540",
     "qbeta_3H_to_3He_topological_weld_keV": "24.638570950468379870",
     "qou_active_enumerated_operator_count": 35,
     "qou_flat_1h_d4_operator_count": 27,
@@ -109,6 +114,7 @@
     "v_weak_sigma": "0.11420353839410179044",
     "water_lvap_clementi_raimondi_polar_kJmol": "40.103869040317549302",
     "wkb_6_emitter_hartree_tfs_tietz_median_abs_dex": "0.78909285038189021858",
+    "wkb_6_emitter_lipkin_nogami_pauli_dn_median_abs_dex": "0.35876689715855643442",
     "wkb_6_emitter_octupole_y40_median_abs_dex": "0.82893188989405860112"
   }
 }
