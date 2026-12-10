@@ -198,6 +198,40 @@ export default chapter({
         "commutative-qou",
         "u1-equivariant-reduction",
         "u1-equivariant-reduction-proof",
+        "categorical-reeb-derivation",
+        "reeb-thermal-circle",
+        "reeb-charge-circle",
+        "categorical-q-lie-bracket",
+        "q-lie-bracket",
+        "q-reeb-vector-field",
+        "reeb-bundle",
+        "projective-line-su2",
+      ],
+    }),
+
+    // ── Braiding, the Jones–Markov trace and the vertex operator ─────
+    // Owner ruling 2026-12-10: the vertex operator sits right after the
+    // fibre-rank-two (C^2) step, with the braid group, U_q(su2), its
+    // R-matrix and the Jones–Markov trace it needs hoisted ahead of it
+    // from braids-and-knots (labels unchanged).
+    section({
+      title: "Braiding, the Jones--Markov trace and the vertex operator",
+      label: "sec:braiding-markov-vertex-operator",
+      blocks: [
+        "braiding-markov-vertex-operator-intro",
+        "braid-group",
+        "braid-action-tensor",
+        "braid-action-tensor-proof",
+        "su2-basis",
+        "su2-generators",
+        "braid-twist-flip",
+        "quantum-su2",
+        "r-matrix-braiding-structure",
+        "r-matrix-braiding-structure-proof",
+        "r-matrix-braiding",
+        "jones-markov-trace",
+        "jones-markov-trace-proof",
+        "vertex-operator",
       ],
     }),
 
@@ -255,9 +289,6 @@ export default chapter({
         "brings-coordinate-ring",
         "categorical-reeb-brings",
         "substrate-parameter-planck",
-        "categorical-reeb-derivation",
-        "reeb-thermal-circle",
-        "reeb-charge-circle",
         "rigid-dualizing-complex",
         "substrate-self-duality",
         "substrate-self-duality-proof",
@@ -429,7 +460,6 @@ export default chapter({
         "categorical-dq-squared-proof",
         "categorical-dq-squared-horizontal",
         "categorical-dq-squared-curvature",
-        "categorical-q-lie-bracket",
         "categorical-q-connection",
         "categorical-q-connection-exists",
         "categorical-q-connection-exists-proof",
@@ -445,12 +475,9 @@ export default chapter({
       label: "sec:q-deformed-operators",
       blocks: [
         "q-deformed-operators-intro",
-        "q-lie-bracket",
-        "q-reeb-vector-field",
         "q-reeb-flow",
         "substrate-radial-coordinate",
         "substrate-radial-coordinate-proof",
-        "reeb-bundle",
       ],
     }),
 
@@ -620,7 +647,6 @@ export default chapter({
         "su2-volume-from-rigidity",
         "su2-emergence-example",
         "weight-decomposition-def-su2",
-        "projective-line-su2",
         "fiber-adjoint-su2",
         "connection-su2",
         "substrate-parameter-su2",
