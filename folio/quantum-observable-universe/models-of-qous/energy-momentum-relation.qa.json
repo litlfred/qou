@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0e44aedf09f6",
+          "ts": "728bac9477d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T14:27:00.133Z",
+        "reviewed_sha": "d8b014095ea74fd3e693b8fc3618dd417597d5cb",
+        "notes": "Statement matches QOU.Core.EnergyMomentumRelation.causal_cone_energy_momentum over [CommRing R]: hypotheses c(q-1)=1 and γ²(c²-v²)=c²; conclusions E²-p²c²=(mc²)², energy 1 m c = mc², (q-1)²·mc² = m. Narrative proof's factorisation m²c²·γ²(c²-v²) is the linear_combination (m²c²)·hγ step. Non-vacuous: γ=1, v=0 satisfies the hypothesis (lorentz_condition_rest). Compiled with lean 4.24 directly; axioms propext, Quot.sound. Author's own review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T14:27:00.133Z"
+}

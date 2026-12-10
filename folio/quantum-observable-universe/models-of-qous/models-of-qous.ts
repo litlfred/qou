@@ -42,6 +42,20 @@ export default chapter({
       ],
     }),
 
+    // ── Causal cone and the energy–momentum relation (owner 2026-12-10) ─
+    section({
+      title: "The causal cone and the energy--momentum relation",
+      label: "sec:causal-cone-energy-momentum",
+      blocks: [
+        "causal-cone-energy-momentum-intro",
+        "information-speed-of-light",
+        "energy-momentum-relation",
+        "energy-momentum-relation-proof",
+        "mass-energy-equivalence",
+        "mass-energy-legendre-proof",
+      ],
+    }),
+
     // ═══════════════════════════════════════════════════════════════════
     // PART A: GENERAL MODELS  (existing content, awaiting relocation)
     // ═══════════════════════════════════════════════════════════════════

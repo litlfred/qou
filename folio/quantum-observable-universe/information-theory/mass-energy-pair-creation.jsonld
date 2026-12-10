@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Pair-creation threshold in terms of energy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-energy",
+    "papers/quantum-observable-universe/blocks/cor-braid-rest-energy",
     "papers/quantum-observable-universe/blocks/rem-pair-creation-energy"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-mass-energy",
+  "interprets": "papers/quantum-observable-universe/blocks/cor-braid-rest-energy",
   "tags": [
     "mass-energy",
     "pair-creation",
