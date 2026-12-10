@@ -39,9 +39,6 @@ export default chapter({
       blocks: [
         "particle-conjectures-intro",
         "higgs-t28",
-        "s5-equivariant-torus-knots",
-        "s5-equivariant-torus-knots-table-data",
-        "s5-equivariant-torus-knots-proof",
         "symmetry-preserving-leptons",
         "three-generations-even-ladder",
         "three-generations-even-ladder-proof",

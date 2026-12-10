@@ -1638,7 +1638,7 @@
         "computations/probes/knot-factor-amphicheiral-BD-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/knot-factor-amphicheiral.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/knot-factor-amphicheiral.ts"
       ],
       "scriptExists": true
     },
@@ -1648,7 +1648,7 @@
         "computations/probes/knot-factor-borromean-composite-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/knot-factor-borromean-composite.ts"
+        "folio/quantum-observable-universe/mass-endomorphism/knot-factor-borromean-composite.ts"
       ],
       "scriptExists": true
     },

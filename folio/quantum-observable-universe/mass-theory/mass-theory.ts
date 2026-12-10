@@ -1103,12 +1103,6 @@ export default chapter({
       label: "sec:plancherel-knot-factor-mass-tower",
       blocks: [
         "plancherel-knot-factor-mass-tower-intro",
-        "knot-factor-spectral-derivation",
-        "knot-factor-spectral-derivation-proof",
-        "knot-factor-amphicheiral",
-        "knot-factor-amphicheiral-proof",
-        "knot-factor-borromean-composite",
-        "knot-factor-borromean-composite-proof",
         "knot-factor-shell-closed",
         "knot-factor-shell-closed-proof",
         "pauli-factor-wedderburn",

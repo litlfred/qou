@@ -3,8 +3,8 @@
   "label": "prf:knot-factor-spectral-form",
   "kind": "proof",
   "paths": {
-    "ts": "folio/quantum-observable-universe/mass-theory/knot-factor-spectral-derivation-proof.ts",
-    "md": "folio/quantum-observable-universe/mass-theory/knot-factor-spectral-derivation-proof.md"
+    "ts": "folio/quantum-observable-universe/braids-and-knots/knot-factor-spectral-derivation-proof.ts",
+    "md": "folio/quantum-observable-universe/braids-and-knots/knot-factor-spectral-derivation-proof.md"
   },
   "source_hashes": {
     "md": "26aad59e5b9b",

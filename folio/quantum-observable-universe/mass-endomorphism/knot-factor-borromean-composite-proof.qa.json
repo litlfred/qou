@@ -1,33 +1,21 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prf:s5-equivariant-torus-knots",
+  "label": "prf:knot-factor-borromean-composite",
   "kind": "proof",
   "paths": {
-    "ts": "folio/quantum-observable-universe/observations/s5-equivariant-torus-knots-proof.ts",
-    "md": "folio/quantum-observable-universe/observations/s5-equivariant-torus-knots-proof.md"
+    "ts": "folio/quantum-observable-universe/mass-endomorphism/knot-factor-borromean-composite-proof.ts",
+    "md": "folio/quantum-observable-universe/mass-endomorphism/knot-factor-borromean-composite-proof.md"
   },
   "source_hashes": {
-    "md": "37c5fe759300",
-    "ts": "4a85bdc38be6"
+    "md": "4be20d177d5c",
+    "ts": "e950d55fc289"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
-        "reviewed_at": "2026-08-08T08:22:01Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-sweep",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
     "bib-cite-resolves": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -38,7 +26,7 @@
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
           "deps_hash": "c6456bf489a8"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "notes": "block has no .lean sibling"
       }
@@ -46,9 +34,9 @@
     "fit-section-chapter": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies fit-section-chapter. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies fit-section-chapter. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -59,9 +47,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -86,9 +74,9 @@
     "da-false-claim": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-false-claim. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-false-claim. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -99,9 +87,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -114,9 +102,9 @@
     "da-vacuous": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-vacuous. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-vacuous. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -127,9 +115,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -142,9 +130,9 @@
     "da-circular": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-circular. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-circular. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -155,9 +143,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -170,9 +158,9 @@
     "da-overclaim": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-overclaim. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-overclaim. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -183,9 +171,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -198,9 +186,9 @@
     "da-hidden-dof": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-hidden-dof. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-hidden-dof. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -211,9 +199,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -226,9 +214,9 @@
     "da-non-sequitur": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-non-sequitur. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-non-sequitur. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -239,9 +227,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -252,8 +240,8 @@
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "fail",
         "reviewer": {
@@ -261,33 +249,35 @@
           "id": "agent:sidecar-review-2026-11-15",
           "version": "v1"
         },
-        "reviewed_at": "2026-11-15T22:00:14.292Z",
+        "reviewed_at": "2026-11-15T21:57:24.935Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "severity": "major",
-        "evidence": "[sidecar review 2026-11-15, issue #8030] Lean defines `s5OddOrdersGe3 : Set ℕ := {3, 5}` and proves `s ∈ {3,5} ↔ s = 3 ∨ s = 5`: a tautology. Neither embeddings, ℤ_s actions nor S₅ appear. \"Equivariant embedding of a knot into a Riemann surface\" is not defined (a knot lives in a 3-manifold; Σ is 2-dimensional). prf proves only the necessary direction (an element of order s must exist in S₅; element orders {1,…,6} computed correctly). Sufficiency (s ∈ {3,5} ⇒ an equivariant embedding exists) is not argued."
+        "evidence": "proof:1-3 'Brunnian-ness decouples the Hecke pairings … χ_λ(β_Bor_k) = ∏ χ_λ(β_{4_1}^{(i)})' (unsupported; statement md:1 keeps decoupling as a hypothesis; Borromean components are unknots); proof:5-8 'applying the amphicheiral corollary componentwise gives (1−h²)^k' contradicts md:15 'derives … a_K = 1 − w_alt(1+h²) rather than the displayed 1 − h²'; proof:10-11 '⁴He … a derived value'",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
       },
       {
         "field_hash": {
-          "md": "2f21246ef5a9",
-          "ts": "0bd46312df3e"
+          "md": "1a0ee6c42db9",
+          "ts": "aee381257f06"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:proof-qa-rerun-2026-12-07",
-          "version": "v1"
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
         },
-        "reviewed_at": "2026-12-07T18:28:09Z",
-        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
-        "notes": "Objection no longer applies: the statement no longer speaks of equivariant embeddings of a knot into a Riemann surface; it states two group-theoretic tests (S5 has an element of order s; of order 2s). The proof covers both directions of each: the cycle-type table gives every element order of S5 as exactly {1,...,6} (existence and exhaustiveness), so odd s >= 3 occurs iff s in {3,5}, and 2s occurs iff s = 3 (transposition times disjoint 3-cycle). Lean ref is now the genuine s5_has_order_iff, not the old tautology."
+        "reviewed_at": "2026-12-07T14:15:31.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "Objection no longer applies: the statement now keeps both decoupling and the per-component value 1-h^2 as hypotheses (and explains the difference from cor:knot-factor-amphicheiral), and the proof uses only those two hypotheses: product of k equal factors. No Brunnian decoupling claim, no componentwise amphicheiral import, no 4He claim remain. Opening sentence now states that the corollary is arithmetic once the hypotheses are separated. Lean sibling knot_factor_borromean has no sorry."
       }
     ],
     "da-lean-narrative-divergence": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-lean-narrative-divergence. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-lean-narrative-divergence. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -298,9 +288,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -313,9 +303,9 @@
     "da-citation-misuse": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-citation-misuse. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-citation-misuse. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -326,9 +316,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -341,9 +331,9 @@
     "da-definitional-ambiguity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-definitional-ambiguity. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-definitional-ambiguity. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -354,9 +344,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -369,9 +359,9 @@
     "da-empirical-fragility": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-empirical-fragility. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-empirical-fragility. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -382,9 +372,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -397,9 +387,9 @@
     "da-physical-implausibility": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-physical-implausibility. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-physical-implausibility. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -410,9 +400,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -425,9 +415,9 @@
     "da-reproducibility": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-reproducibility. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-reproducibility. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -438,9 +428,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -453,9 +443,9 @@
     "da-referee-verdict": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-referee-verdict. No issues found.",
-        "reviewed_at": "2026-07-07T23:33:41Z",
-        "reviewed_sha": "cbffdc1192cb5c0e1cb3059a7bbdfac395afecb3",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-referee-verdict. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -466,9 +456,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -496,9 +486,9 @@
     "milnor-brevity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
-        "reviewed_at": "2026-07-08T19:38:48.000Z",
-        "reviewed_sha": "cd7924bfa2773bdf9da431da89cb53744819b70f",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit mechanism demonstrating structural components securely bounded accurately.",
+        "reviewed_at": "2026-07-08T14:48:21.000Z",
+        "reviewed_sha": "e91b8b0806459662e922c28bcbb24ad125c52a67",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -511,8 +501,8 @@
     "voice-status-leak": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -522,15 +512,15 @@
           "script_hash": "bbc03dd9670f",
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-probe-narrative": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -540,15 +530,15 @@
           "script_hash": "c43b7731faf9",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T11:33:41.617Z",
+        "reviewed_at": "2026-08-09T11:33:08.299Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
       }
     ],
     "cite-named-theorem": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -558,15 +548,15 @@
           "script_hash": "c43b7731faf9",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T11:33:41.617Z",
+        "reviewed_at": "2026-08-09T11:33:08.299Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
       }
     ],
     "voice-agent-speak": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -576,15 +566,15 @@
           "script_hash": "c43b7731faf9",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T11:33:41.617Z",
+        "reviewed_at": "2026-08-09T11:33:08.299Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
       }
     ],
     "voice-emoji-content": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -594,15 +584,15 @@
           "script_hash": "d3230d986a2b",
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-first-person-work": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -612,15 +602,15 @@
           "script_hash": "6d35011108e2",
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-time-stamped-notes": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -630,15 +620,15 @@
           "script_hash": "4dc9ee1f7d79",
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-unicode-crash": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -648,15 +638,15 @@
           "script_hash": "c35d809edf9a",
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-editorializing": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -666,15 +656,31 @@
           "script_hash": "5a542b9ddb77",
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "fbce966c690e",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-voice.ts",
+          "version": "v1",
+          "script_hash": "d57f31bc95cf",
+          "script_commit_sha": "3157bb0064d2a3a253ef3ae7bea19b5bbe12e591"
+        },
+        "reviewed_at": "2026-07-13T00:59:15.685Z",
+        "reviewed_sha": "8cf9825cc277fc1d21a85adeb8a9ee1b543c8554"
+      },
+      {
+        "field_hash": {
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -685,29 +691,13 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
-      },
-      {
-        "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-voice.ts",
-          "version": "v1",
-          "script_hash": "7e311e463351",
-          "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
-        },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-title-scholarly": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -717,15 +707,31 @@
           "script_hash": "dbe50250022f",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "fbce966c690e",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-voice.ts",
+          "version": "v1",
+          "script_hash": "d57f31bc95cf",
+          "script_commit_sha": "3157bb0064d2a3a253ef3ae7bea19b5bbe12e591"
+        },
+        "reviewed_at": "2026-07-13T00:59:15.685Z",
+        "reviewed_sha": "8cf9825cc277fc1d21a85adeb8a9ee1b543c8554"
+      },
+      {
+        "field_hash": {
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -736,29 +742,13 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
-      },
-      {
-        "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-voice.ts",
-          "version": "v1",
-          "script_hash": "20fe4199458f",
-          "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
-        },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "voice-author-notes-pollution": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -768,15 +758,15 @@
           "script_hash": "c43b7731faf9",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T11:33:41.617Z",
+        "reviewed_at": "2026-08-09T11:33:08.299Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
       }
     ],
     "voice-status-section": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -786,15 +776,15 @@
           "script_hash": "c43b7731faf9",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T11:33:41.617Z",
+        "reviewed_at": "2026-08-09T11:33:08.299Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
       }
     ],
     "framework-canonical": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -804,15 +794,15 @@
           "script_hash": "cf3d4ea0ab0a",
           "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "wall-side-correct": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -830,8 +820,8 @@
     "q-usage-regime-detected": [
       {
         "field_hash": {
-          "ts": "4a85bdc38be6",
-          "md": "37c5fe759300"
+          "ts": "e950d55fc289",
+          "md": "4be20d177d5c"
         },
         "result": "pass",
         "reviewer": {
@@ -841,14 +831,14 @@
         },
         "reviewed_at": "2026-08-09T16:53:02.544Z",
         "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93",
-        "notes": "{\"regimes\":[\"na\"],\"chapter\":\"observations\",\"expected\":[\"fixed-q0\",\"generic-R\",\"na\",\"real-gt-1\",\"real-positive\",\"symbolic\"]}"
+        "notes": "{\"regimes\":[\"na\"],\"chapter\":\"mass-theory\",\"expected\":[\"fixed-q0\",\"generic-R\",\"na\",\"real-gt-1\",\"real-positive\",\"symbolic\"]}"
       }
     ],
     "q-usage-fixed-q0-leak": [
       {
         "field_hash": {
-          "ts": "4a85bdc38be6",
-          "md": "37c5fe759300"
+          "ts": "e950d55fc289",
+          "md": "4be20d177d5c"
         },
         "result": "n/a",
         "reviewer": {
@@ -863,8 +853,8 @@
     "q-usage-archimedean-in-categorical-chapter": [
       {
         "field_hash": {
-          "ts": "4a85bdc38be6",
-          "md": "37c5fe759300"
+          "ts": "e950d55fc289",
+          "md": "4be20d177d5c"
         },
         "result": "n/a",
         "reviewer": {
@@ -879,8 +869,8 @@
     "q-usage-positivity-implicit": [
       {
         "field_hash": {
-          "ts": "4a85bdc38be6",
-          "md": "37c5fe759300"
+          "ts": "e950d55fc289",
+          "md": "4be20d177d5c"
         },
         "result": "n/a",
         "reviewer": {
@@ -895,8 +885,8 @@
     "q-usage-modulus-vs-real-mismatch": [
       {
         "field_hash": {
-          "ts": "4a85bdc38be6",
-          "md": "37c5fe759300"
+          "ts": "e950d55fc289",
+          "md": "4be20d177d5c"
         },
         "result": "n/a",
         "reviewer": {
@@ -911,8 +901,8 @@
     "q-usage-root-of-unity-undeclared": [
       {
         "field_hash": {
-          "ts": "4a85bdc38be6",
-          "md": "37c5fe759300"
+          "ts": "e950d55fc289",
+          "md": "4be20d177d5c"
         },
         "result": "pass",
         "reviewer": {
@@ -927,8 +917,8 @@
     "q-usage-narrative-chapter-mismatch": [
       {
         "field_hash": {
-          "ts": "4a85bdc38be6",
-          "md": "37c5fe759300"
+          "ts": "e950d55fc289",
+          "md": "4be20d177d5c"
         },
         "result": "pass",
         "reviewer": {
@@ -943,8 +933,8 @@
     "proof-no-trivial-skeleton": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -955,7 +945,7 @@
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
           "deps_hash": "21d9ff417741"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "notes": "block has no .lean sibling"
       }
@@ -963,8 +953,8 @@
     "canonical-calibration-count": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -974,15 +964,15 @@
           "script_hash": "c58bf6bca27b",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "canonical-witness-pinned": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -992,15 +982,15 @@
           "script_hash": "3050ae1775d6",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "canonical-script-not-deprecated": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1010,15 +1000,15 @@
           "script_hash": "89bcd82bd3ff",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "canonical-dilogarithm-context": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1028,15 +1018,15 @@
           "script_hash": "a065b3633f0f",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "canonical-no-hardcoded-observable": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1046,15 +1036,15 @@
           "script_hash": "96a346415fd2",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "compute-witness-exists": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1064,15 +1054,15 @@
           "script_hash": "47384e4fd1b4",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "compute-lp-dual-present": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1082,15 +1072,15 @@
           "script_hash": "772b3e8dc930",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "detangler-no-forward-ref": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1100,15 +1090,15 @@
           "script_hash": "f6f0b2cd1afb",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "detangler-section-band": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1118,15 +1108,15 @@
           "script_hash": "696ee4c80040",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "detangler-no-xchapter-fwd": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1136,15 +1126,15 @@
           "script_hash": "b01f61430d2a",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "detangler-archimedean-wall": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1154,7 +1144,7 @@
           "script_hash": "3edb7220507a",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "notes": "block has no .lean sibling"
       }
@@ -1162,8 +1152,8 @@
     "detangler-block-tanglement": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1173,7 +1163,7 @@
           "script_hash": "ac7512959351",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "metrics": {
           "fwd_emitted": 0,
@@ -1181,8 +1171,8 @@
           "tanglement_score": 0,
           "out_degree": 1,
           "in_degree": 0,
-          "cone_size": 2,
-          "depth": 2,
+          "cone_size": 230,
+          "depth": 53,
           "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
@@ -1193,8 +1183,8 @@
     "detangler-graph-energy": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1204,7 +1194,7 @@
           "script_hash": "aacb0bf5d4b9",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "metrics": {
           "graph_energy": 0,
@@ -1216,8 +1206,8 @@
     "detangler-topic-coherence": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1227,15 +1217,15 @@
           "script_hash": "280aea9a61d8",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "detangler-no-dependency-cycle": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1245,15 +1235,15 @@
           "script_hash": "39dfc0abf653",
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "bib-cited-ref-has-url": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1264,7 +1254,7 @@
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
           "deps_hash": "c6456bf489a8"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "notes": "block has no .lean sibling"
       }
@@ -1272,8 +1262,8 @@
     "bib-cited-ref-metadata-ok": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1284,7 +1274,7 @@
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
           "deps_hash": "c6456bf489a8"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "notes": "block has no .lean sibling"
       }
@@ -1292,8 +1282,8 @@
     "bib-cited-ref-has-screenshot": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1304,16 +1294,28 @@
           "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
           "deps_hash": "c6456bf489a8"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "notes": "block has no .lean sibling"
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
       }
     ],
     "uses-editorial-hygiene": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1324,7 +1326,7 @@
           "script_commit_sha": "7b12c02ea38e6126e44e887d9e5f3242d0916315",
           "deps_hash": "c7f602946422"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "metrics": {
           "uses_count": 1,
@@ -1336,8 +1338,8 @@
     "uses-formal-coverage": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1348,7 +1350,7 @@
           "script_commit_sha": "7b12c02ea38e6126e44e887d9e5f3242d0916315",
           "deps_hash": "f9b547e15cfd"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "notes": "block has no .lean sibling"
       }
@@ -1356,8 +1358,8 @@
     "lean-ref-owns-decl": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1368,17 +1370,17 @@
           "script_commit_sha": "7b12c02ea38e6126e44e887d9e5f3242d0916315",
           "deps_hash": "c7f602946422"
         },
-        "reviewed_at": "2026-08-09T13:01:31.034Z",
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/language-trap-audit.ts",
@@ -1386,32 +1388,33 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "no negation-contrast constructions"
+        "severity": "major",
+        "evidence": "1 negation-contrast construction(s): \", not fit.\" — state the positive claim directly"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.029Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "'topologically admissible but symmetry-broken'",
-        "notes": "substantive mathematical contrast between the genus criterion and the stronger equivariant criterion; kept"
+        "reviewed_at": "2026-08-21T21:01:10.683Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "FIXED: the Application closed on 'its knot factor is $(1-h^2)^2$ — derived, not fit.' — assertion by denial. Now states the positive claim.",
+        "notes": "fix applied: '$(1 - h^2)^2$ — derived, not fit.' -> '$(1 - h^2)^2$, a derived value.'"
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1421,31 +1424,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.076Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:10.728Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "Read the full proof block (10 lines, Brunnian decoupling + Application note); judged all ten categories in context; no further trap constructions."
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1455,31 +1458,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "dash density acceptable (0 in 157 words)"
+        "evidence": "dash density acceptable (1 in 43 words)"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.177Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:10.771Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "The block's only spaced em-dash was the one in the negation-contrast, removed by that fix; no dashes remain."
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1489,31 +1492,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "triple density acceptable (0 in 157 words)"
+        "evidence": "triple density acceptable (0 in 43 words)"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.229Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:10.814Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "Read the full proof block (10 lines, Brunnian decoupling + Application note); judged all ten categories in context; no further trap constructions."
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1523,31 +1526,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.273Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:10.855Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "Read the full proof block (10 lines, Brunnian decoupling + Application note); judged all ten categories in context; no further trap constructions."
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1557,31 +1560,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.324Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:10.901Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "Read the full proof block (10 lines, Brunnian decoupling + Application note); judged all ten categories in context; no further trap constructions."
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1591,31 +1594,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.380Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:10.944Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "Read the full proof block (10 lines, Brunnian decoupling + Application note); judged all ten categories in context; no further trap constructions."
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1625,31 +1628,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.418Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:10.987Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "Read the full proof block (10 lines, Brunnian decoupling + Application note); judged all ten categories in context; no further trap constructions."
       }
     ],
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1659,31 +1662,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.453Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:11.029Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "Read the full proof block (10 lines, Brunnian decoupling + Application note); judged all ten categories in context; no further trap constructions."
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
@@ -1693,31 +1696,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:30:59.399Z",
+        "reviewed_at": "2026-08-15T10:31:00.880Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
       },
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "6f2f1a5294c3",
+          "ts": "e950d55fc289"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:obs-b6",
+          "id": "agent:v01",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:37:24.488Z",
-        "reviewed_sha": "7c07899a9932c5e615c678db168b61f6969ee7e1",
-        "evidence": "full-block read; no such construction present"
+        "reviewed_at": "2026-08-21T21:01:11.073Z",
+        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
+        "evidence": "Read the full proof block (10 lines, Brunnian decoupling + Application note); judged all ten categories in context; no further trap constructions."
       }
     ],
     "wall-base-ring-minimal": [
       {
         "field_hash": {
-          "md": "37c5fe759300",
-          "ts": "4a85bdc38be6"
+          "md": "4be20d177d5c",
+          "ts": "e950d55fc289"
         },
         "result": "n/a",
         "reviewer": {
@@ -1731,25 +1734,8 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "field_hash": {
-          "md": "2f21246ef5a9",
-          "ts": "0bd46312df3e"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:proof-qa-rerun-2026-12-07",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T18:28:09Z",
-        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
-        "notes": "Item 1 matches QOU.s5_has_order_iff and item 2 matches QOU.s5_has_order_two_mul_iff in observations/s5-equivariant-torus-knots.lean (verified exit 0, sorry-free); both are proved from cycle types (orders divide 60, 5 | order forces a 5-cycle), the same finite argument as the table. The leftover tautology s5_equivariant_classification in the same file is unused by the block."
-      }
     ]
   },
-  "updated_at": "2026-12-07T18:28:09Z",
+  "updated_at": "2026-11-15T21:57:24.935Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

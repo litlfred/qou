@@ -125,6 +125,8 @@ export default chapter({
             "knot-eigenbasis-complete",
             "knot-eigenbasis-complete-proof",
             "knot-eigenbasis-complete-reading",
+            "knot-factor-spectral-derivation",
+            "knot-factor-spectral-derivation-proof",
           ],
         }),
       ],
@@ -140,6 +142,8 @@ export default chapter({
         "knot-notation-convention-table2-data",
         "knot-notation-convention-table1-data",
         "fundamental-knots-operator-basis",
+        "a2-from-three-strands",
+        "a2-from-three-strands-proof",
       ],
     }),
 
