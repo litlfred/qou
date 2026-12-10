@@ -158,6 +158,8 @@ export default chapter({
         "fibre-rank-naturality",
         "fibre-polynomial-growth",
         "q-generic-ground-ring",
+        "loop-parameter-lift",
+        "loop-parameter-lift-proof",
       ],
     }),
     section({
