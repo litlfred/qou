@@ -31,6 +31,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | [Braids and Knots](#chap:path-integrals-braiding) |
+| Scope, Borromean corollary, chirality, and notation for the $H_3$ Wenzl weights | [rem:h3-markov-wenzl-weights-context](#rem:h3-markov-wenzl-weights-context) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 | Saturation, and notation for the full-twist and mass endomorphism | [rem:categorical-neutrality-saturated-shells-notation](#rem:categorical-neutrality-saturated-shells-notation) | [The Mass Endomorphism](#chap:mass-endomorphism) |
 
 ### Volume III: Bring's Surface
@@ -43,7 +44,6 @@ The symbol register above is the primary notation index. Notation that a chapter
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Scope, Borromean corollary, chirality, and notation for the $H_3$ Wenzl weights | [rem:h3-markov-wenzl-weights-context](#rem:h3-markov-wenzl-weights-context) | [Mass Analysis](#chap:mass-theory) |
 | Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Mass Analysis](#chap:mass-theory) |
 | Topological knot formulas for fundamental and composite particles | [rem:knot-formula-table](#rem:knot-formula-table) | [Predicted Particle Spectra](#chap:predicted-spectra) |
 

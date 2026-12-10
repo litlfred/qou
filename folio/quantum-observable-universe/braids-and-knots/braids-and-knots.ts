@@ -25,8 +25,6 @@ export default chapter({
       blocks: [
         "braids-and-knots-intro",
         "categorical-braiding-intro",
-        "braid-action-tensor",
-        "braid-action-tensor-proof",
         "colour-singlet-flavour-generator",
         "colour-singlet-flavour-generator-proof",
         "colour-singlet-exterior-flavour-symmetric",
@@ -53,13 +51,15 @@ export default chapter({
           blocks: [
             "hecke-quotient-markov-bar-intro",
             "markov-axioms-primitive",
-            "jones-markov-trace",
-            "jones-markov-trace-proof",
             "trace-locality-meets-gs-nonlocality",
             "trace-locality-meets-gs-nonlocality-proof",
             "hecke-satisfies-blitvic-hypothesis",
             "hecke-satisfies-blitvic-hypothesis-proof",
             "bar-involution",
+            "bar-involution-parity-decomposition",
+            "bar-involution-parity-decomposition-proof",
+            "phi-b-bar-parity-decomposition",
+            "phi-b-bar-parity-decomposition-proof",
           ],
         }),
         section({
@@ -115,6 +115,8 @@ export default chapter({
             "tl-is-the-xxz-chain",
             "chi-sym-alt-closed-form",
             "chi-sym-alt-closed-form-proof",
+            "closed-braid-connected-sum",
+            "connected-sum-multiplicativity",
           ],
         }),
         section({
@@ -135,7 +137,6 @@ export default chapter({
       label: "sec:braid-symmetric",
       blocks: [
         "braid-symmetric-intro",
-        "braid-group",
         "knot-notation-convention",
         "knot-notation-convention-table2-data",
         "knot-notation-convention-table1-data",
@@ -148,8 +149,6 @@ export default chapter({
       label: "sec:su2-so3",
       blocks: [
         "su2-so3-intro",
-        "su2-basis",
-        "su2-generators",
         "so3-generators",
       ],
     }),
@@ -163,7 +162,6 @@ export default chapter({
         "braid-involutions-intro",
         "lagrange-resolvent-transform",
         "lagrange-resolvent-transform-proof",
-        "braid-twist-flip",
       ],
     }),
 
@@ -190,7 +188,6 @@ export default chapter({
       label: "sec:enveloping-algebras",
       blocks: [
         "enveloping-algebras-intro",
-        "quantum-su2",
         "q-casimir",
         "q-casimir-classical-limit",
         "q-casimir-classical-limit-proof",
@@ -198,9 +195,15 @@ export default chapter({
         "q-casimir-exists-proof",
         "q-casimir-unique",
         "q-casimir-unique-proof",
-        "r-matrix-braiding-structure",
-        "r-matrix-braiding-structure-proof",
-        "r-matrix-braiding",
+        "hoefsmit-seminormal-form",
+        "hoefsmit-seminormal-form-proof",
+        "hoefsmit-ew-cell-content",
+        "hoefsmit-ew-cell-content-table1-data",
+        "hoefsmit-ew-cell-content-table2-data",
+        "feynman-eigenbasis-decomposition",
+        "feynman-eigenbasis-decomposition-proof",
+        "vertex-is-exceptional-divisor",
+        "feynman-trace-collapse",
       ],
     }),
     section({
@@ -285,6 +288,8 @@ export default chapter({
         "bar-involution-cosymmetry-folding-proof",
         "shaped-tetrahedra-qsc-and-nonabelian-stokes",
         "shaped-tetrahedra-qsc-and-nonabelian-stokes-proof",
+        "hecke-curvature-2-cocycle",
+        "curvature-rank",
       ],
     }),
 
@@ -327,6 +332,8 @@ export default chapter({
         "braid-link-types",
         "complements-folded-alcove-walks-weyl-chambers",
         "bar-involution-cosymmetry-folding-rostov-remark",
+        "hecke-curvature-2-cocycle-remark",
+        "curvature-rank-remark",
       ],
     }),
 
@@ -381,6 +388,7 @@ export default chapter({
         "figure-eight-reeb-theta-value",
         "figure-eight-muon-anchor-reading",
         "shaped-tetrahedra-qsc-and-nonabelian-stokes-complements",
+        "vertex-operator-affine-coordinate",
       ],
     }),
   ],

@@ -4183,6 +4183,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "baeyer1885" },
   { id: "huckel1931" },
   { id: "woodward-hoffmann1969" },
+  // 2026-12-10: classical energy-momentum relation, cited by prop:energy-momentum-relation.
+  { id: "landau1975" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
