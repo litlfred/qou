@@ -16,8 +16,25 @@
         "reviewed_at": "2026-12-10T14:27:00.959Z",
         "reviewed_sha": "d8b014095ea74fd3e693b8fc3618dd417597d5cb",
         "notes": "Conditional corollary: QOU.Core.CategoricalHamiltonianLegendre.braidRestEnergy_eq_holonomyMass_div_sq_of_boost_equiv assumes [BraidBoostInertialEquivalence] (the conjecture, §3b-cond, zero instances) and 1<q, and proves braidRestEnergy β = m(β)·c_q² ∧ = m(β)/(q-1)², by rewriting inertial mass to holonomy mass and applying worldlineEnergy_rest, as the narrative proof does. Library module unchanged by this PR. Author's own review."
+      },
+      {
+        "field_hash": {
+          "md": "5dec670a1e20",
+          "ts": "44ab51bbe08d",
+          "lean": "61fefb3d99be",
+          "lean_statement": "9c5b40b11130"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:59:01.539Z",
+        "reviewed_sha": "4509b7aeb89fdc3bb5d3d0740d7633f0e25ef6e9",
+        "notes": "Independent agreement review (reviewer did not author). braidRestEnergy_eq_holonomyMass_div_sq_of_boost_equiv under [BraidBoostInertialEquivalence] (the conjecture's content, zero instances, 3b-cond): rest energy = m(beta) c_q^2 = m(beta)/(q-1)^2 for q > 1. Matches the conditional corollary; holonomyMass abstract in Lean (generalisation). Compiled here (lean-direct-cone -j 1: EnergyMomentumRelation 1/1, CategoricalHamiltonianLegendreReal cone 29/29; sibling mass-energy-equivalence.lean compiled directly, exit 0); no sorry. Reviewed at f6d07ad5bc; re-recorded after the byte-identical move to lifting-and-descent (4509b7aeb8)."
       }
     ]
   },
-  "updated_at": "2026-12-10T14:27:00.959Z"
+  "updated_at": "2026-12-10T18:59:01.539Z"
 }
