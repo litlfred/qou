@@ -293,13 +293,12 @@ theorem figureEightOp_trace {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) :
   field_simp
   linear_combination (-2 * q ^ 4) * hb
 
-/-- **Unit modulus of the eigenvalues of the seminormal `M_{4₁}`.** For `φ⁻¹ < q < φ`,
-every `λ : ℂ` with `det(M_{4₁} − λ) = 0` has `‖λ‖ = 1`. -/
-theorem figureEightOp_eigenvalue_unit_modulus {q b : ℝ} (hq : 0 < q)
-    (hb : BindingSq q b) (hφ : q ^ 2 < q + 1) (hφinv : 1 < q ^ 2 + q) (lam : ℂ)
+/-- **Characteristic equation of the seminormal `M_{4₁}`.** Every eigenvalue `λ`
+(a root of `det(M_{4₁} − λ) = 0`) satisfies `λ² − t λ + 1 = 0` with
+`t = figureEightTrace q`, because `det M_{4₁} = 1` and `tr M_{4₁} = t`. -/
+theorem figureEightOp_char_eq {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) (lam : ℂ)
     (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
-    ‖lam‖ = 1 := by
-  apply figure_eight_unit_modulus_on_golden_window hq hφ hφinv lam
+    lam ^ 2 - ((figureEightTrace q : ℝ) : ℂ) * lam + 1 = 0 := by
   have hdet := figureEightOp_det hq hb
   have htr := figureEightOp_trace hq hb
   rw [Matrix.det_fin_two] at hev hdet
@@ -314,5 +313,102 @@ theorem figureEightOp_eigenvalue_unit_modulus {q b : ℝ} (hq : 0 < q)
     rw [hdet]; simp
   push_cast at hdetC
   linear_combination hev - hdetC
+
+
+/-- **Unit modulus of the eigenvalues of the seminormal `M_{4₁}`.** For `φ⁻¹ < q < φ`,
+every `λ : ℂ` with `det(M_{4₁} − λ) = 0` has `‖λ‖ = 1`. -/
+theorem figureEightOp_eigenvalue_unit_modulus {q b : ℝ} (hq : 0 < q)
+    (hb : BindingSq q b) (hφ : q ^ 2 < q + 1) (hφinv : 1 < q ^ 2 + q) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    ‖lam‖ = 1 :=
+  figure_eight_unit_modulus_on_golden_window hq hφ hφinv lam
+    (figureEightOp_char_eq hq hb lam hev)
+
+/-! ## The two endpoints and the outside of the window -/
+
+/-- **Trace `2` at both endpoints.** At `q = φ` (`q² = q + 1`) and at `q = φ⁻¹`
+(`q² + q = 1`) one of the golden factors of `tr M_{4₁} − 2` vanishes. -/
+theorem figureEightTrace_endpoint {q : ℝ} (hq : 0 < q)
+    (h : q ^ 2 = q + 1 ∨ q ^ 2 + q = 1) : figureEightTrace q = 2 := by
+  have hfac := figureEightTrace_sub_two_factored hq.ne'
+  have hz : (q ^ 2 - q - 1) * ((q ^ 2 + q - 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) = 0 := by
+    rcases h with h | h
+    · have : q ^ 2 - q - 1 = 0 := by linarith
+      rw [this, zero_mul]
+    · have : q ^ 2 + q - 1 = 0 := by linarith
+      rw [this]; ring
+  rw [hz, zero_div] at hfac
+  linarith
+
+/-- **Trace above `2` outside the window.** For `q > φ` (`q + 1 < q²`) or
+`0 < q < φ⁻¹` (`q² + q < 1`) both golden factors have the same sign and the two
+cyclotomic factors are positive, so `tr M_{4₁} > 2`. -/
+theorem figureEightTrace_gt_two_outside {q : ℝ} (hq : 0 < q)
+    (h : q + 1 < q ^ 2 ∨ q ^ 2 + q < 1) : 2 < figureEightTrace q := by
+  have hfac := figureEightTrace_sub_two_factored hq.ne'
+  have hC : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (q - 1)]
+  have hD : 0 < q ^ 2 + q + 1 := by positivity
+  have hkey : 0 < (q ^ 2 - q - 1) * ((q ^ 2 + q - 1) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
+    rcases h with h | h
+    · have hA : 0 < q ^ 2 - q - 1 := by linarith
+      have hB : 0 < q ^ 2 + q - 1 := by linarith
+      positivity
+    · have hA : q ^ 2 - q - 1 < 0 := by linarith
+      have hB : q ^ 2 + q - 1 < 0 := by linarith
+      exact mul_pos_of_neg_of_neg hA (mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hB hC) hD)
+  have : 0 < figureEightTrace q - 2 := by rw [hfac]; positivity
+  linarith
+
+/-- **Eigenvalue `1` at the endpoints.** At `q ∈ {φ⁻¹, φ}` the characteristic
+equation is `(λ − 1)² = 0`. -/
+theorem figureEightOp_eigenvalue_endpoint {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b)
+    (h : q ^ 2 = q + 1 ∨ q ^ 2 + q = 1) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    lam = 1 := by
+  have hc := figureEightOp_char_eq hq hb lam hev
+  rw [figureEightTrace_endpoint hq h] at hc
+  have hsq : (lam - 1) ^ 2 = 0 := by push_cast at hc; linear_combination hc
+  exact sub_eq_zero.mp (pow_eq_zero_iff (two_ne_zero) |>.mp hsq)
+
+/-- **Real eigenvalues off the unit circle outside the window.** For `q > φ` or
+`0 < q < φ⁻¹`, every eigenvalue `λ` of `M_{4₁}` is real and `‖λ‖ ≠ 1`. -/
+theorem figureEightOp_eigenvalue_outside {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b)
+    (h : q + 1 < q ^ 2 ∨ q ^ 2 + q < 1) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    lam.im = 0 ∧ ‖lam‖ ≠ 1 := by
+  have hc := figureEightOp_char_eq hq hb lam hev
+  have ht := figureEightTrace_gt_two_outside hq h
+  set t := figureEightTrace q
+  have hre := congrArg Complex.re hc
+  have him := congrArg Complex.im hc
+  simp [pow_two] at hre him
+  have hy : lam.im = 0 := by
+    by_contra hy
+    have hx : 2 * lam.re = t := by
+      have : lam.im * (2 * lam.re - t) = 0 := by linear_combination him
+      rcases mul_eq_zero.mp this with h0 | h0
+      · exact absurd h0 hy
+      · linarith
+    nlinarith [sq_nonneg lam.im, sq_pos_of_ne_zero hy]
+  refine ⟨hy, fun hn => ?_⟩
+  have hn2 : lam.re ^ 2 + lam.im ^ 2 = 1 := by
+    have := Complex.sq_norm lam
+    rw [hn, Complex.normSq_apply] at this
+    linarith
+  rw [hy] at hn2 hre
+  nlinarith [sq_nonneg (t * lam.re - 2)]
+
+/-- **The figure-eight Reeb rotation, all three regimes.** For real `q > 0` and the
+seminormal `M_{4₁} = (σ₁σ₂⁻¹)²` on `V_(2,1)`, every eigenvalue `λ`:
+(1) has `‖λ‖ = 1` for `φ⁻¹ < q < φ`; (2) equals `1` at `q ∈ {φ⁻¹, φ}`;
+(3) is real with `‖λ‖ ≠ 1` for `q > φ` or `q < φ⁻¹`. -/
+theorem figure_eight_reeb_rotation {q b : ℝ} (hq : 0 < q) (hb : BindingSq q b) (lam : ℂ)
+    (hev : ((figureEightOp q b).map (fun x : ℝ => (x : ℂ)) - lam • 1).det = 0) :
+    ((q ^ 2 < q + 1 ∧ 1 < q ^ 2 + q) → ‖lam‖ = 1) ∧
+    ((q ^ 2 = q + 1 ∨ q ^ 2 + q = 1) → lam = 1) ∧
+    ((q + 1 < q ^ 2 ∨ q ^ 2 + q < 1) → lam.im = 0 ∧ ‖lam‖ ≠ 1) :=
+  ⟨fun h => figureEightOp_eigenvalue_unit_modulus hq hb h.1 h.2 lam hev,
+   fun h => figureEightOp_eigenvalue_endpoint hq hb h lam hev,
+   fun h => figureEightOp_eigenvalue_outside hq hb h lam hev⟩
 
 end QOU.BraidsAndKnots
