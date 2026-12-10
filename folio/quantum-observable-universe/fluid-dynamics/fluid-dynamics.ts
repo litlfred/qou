@@ -25,6 +25,8 @@ export default chapter({
         "discrete-quantum-pressure",
         "discrete-quantum-pressure-madelung-factor",
         "tower-quantum-pressure",
+        "group-like-quantum-stress",
+        "group-like-quantum-stress-proof",
         "relational-quantum-pressure-gradient",
         "relational-quantum-pressure-gradient-proof",
         "equatorial-polar-kinetic-and-simplicial-hodge",
