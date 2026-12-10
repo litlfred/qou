@@ -58,9 +58,11 @@ $\Phi_3$ are choices. They satisfy $h_{\mathrm{A}}^2 = [3]_q - 3$, i.e.
 $2\beta_3 + \beta_2 + 6 = 0$, so the functional has one $q$-integer weight and
 no fitted parameter besides $\alpha$.*
 
-*The three blocks read here are the **extremal** ones, labelled by $(n)$,
-$(n-1,1)$ and $(1^n)$. For $n = 3$ they are all the Wedderburn blocks of
-$H_3(q)$ ([three-parameter decomposition](#prop:three-parameters-wedderburn)).
-For every $n \ge 4$ they are not: $(n-2, 2)$ and $(n-2, 1, 1)$ are further
+*The blocks read here are the two one-dimensional **extremal** blocks $(n)$
+and $(1^n)$, through $\Phi_2$ and $\Phi_3$, together with the Markov-trace
+readout $\Phi_1$. For $n = 3$ the extremal blocks $(3)$, $(2,1)$, $(1^3)$ are
+all the Wedderburn blocks of $H_3(q)$
+([three-parameter decomposition](#prop:three-parameters-wedderburn)).
+For every $n \ge 4$ the blocks $(n)$, $(n-1,1)$, $(1^n)$ are not all of them: $(n-2, 2)$ and $(n-2, 1, 1)$ are further
 partitions of $n$, hence further blocks of the split semisimple $H_n(q)$ at
 generic $q$ \cite[Ch. 7–8]{geckpfeiffer2000}.*
