@@ -20,7 +20,7 @@
     "references/geckpfeiffer2000",
     "references/jones1987"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_orientationReversal",
+  "leanRef": "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.t_from_trace_cyclicity_package",
   "text": "t-from-trace-cyclicity-proof.md",
   "provenance": "authored"
 }

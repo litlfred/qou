@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-frakD-energy-decomposition",
     "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],
-  "leanRef": "qou:QOU.MassTheory.FrakD.even_add_odd",
+  "leanRef": "qou:QOU.MassTheory.FrakD.bar_parity_decomposition",
   "text": "frakD-energy-decomposition-proof.md",
   "provenance": "authored"
 }

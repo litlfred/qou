@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-branching-identity-isospin-weights",
     "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term"
   ],
-  "leanRef": "qou:QOU.QBeta.GramSignature.mu_singlet_eq_y21_of_radical",
+  "leanRef": "qou:QOU.QBeta.GramSignature.branching_identity_isospin_weights_package",
   "text": "branching-identity-isospin-weights-proof.md",
   "provenance": "authored"
 }
