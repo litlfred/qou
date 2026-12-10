@@ -12,7 +12,7 @@ export default proposition({
   },
   uses: [
     // broken-ref removed (Phase 7): def:ew-interface-knot
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
   cites: ["jones1987", "markov1936"],
   computation: {
