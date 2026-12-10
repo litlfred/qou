@@ -154,10 +154,9 @@ theorem two_mul_re_eq {y₁ y₃ : ℂ}
 
 /-! ### Route 3, formalized: the Landen image cubic
 
-Numerically (bean `qou-0yqu`, Route 3) the Landen substitution `z = y/(y−1)`
-maps the three 5₂ roots exactly onto the roots of `z³ − z² + 1` — residual
-`0.0` at all three. That is pure algebra, so it is proved here rather than
-left as an observation.
+Algebraically (bean `qou-0yqu`, Route 3), the Landen substitution `z = y/(y−1)`
+maps the three roots of the `5₂` saddle cubic `y³ − 2y² + 3y − 1 = 0` onto the
+roots of `z³ − z² + 1 = 0`. That is pure ring algebra, proved directly below.
 
 The route is still a dead end for the sum rule: it relates `Σ Li₂(yⱼ)` to a
 sum over a *different* algebraic set, giving one new equation and one new

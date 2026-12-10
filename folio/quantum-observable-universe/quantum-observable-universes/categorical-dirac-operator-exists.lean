@@ -4,15 +4,19 @@ import Mathlib.CategoryTheory.Linear.Basic
 
 
 /-!
-# QOU.CategoricalDirac.exists — existence of the categorical Dirac operator
+# QOU.CategoricalDirac.exists — the categorical Dirac operator with its Reeb term
 
-`𝒟_∇ = q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇` exists as a morphism in the `R`-linear
-monoidal category `C`: it is the `R`-linear combination of the connection
-endomorphism `∇` and its Reeb contraction `ι_ξ∇`, well-defined in any
-`R`-linear category (`def:quantum-observable-universe` carries the
-`k`-linearity).  The witness genuinely realises the defining formula — the
-`dirac` field of the constructed operator **equals** the combination, not a
-trivial identity.
+Over an `R`-linear braided monoidal category `C` with Frobenius–Hopf object `A`
+(multiplication `μ`) and a connection `∇ : A → A ⊗ Ω¹`, an interior product
+`ι_ξ : Ω¹ → A` with the Reeb derivation gives the Reeb term
+
+  `ι_ξ∇ = μ ∘ (1_A ⊗ ι_ξ) ∘ ∇ : A → A`,
+
+and with a unit `q` (`q · qinv = 1`) and a connection term `N ∈ End A` the
+Dirac morphism `𝒟 = q⁻¹ N + (1 − q⁻¹) ι_ξ∇`. The theorem below builds this
+operator and proves three properties of it that use the unit relation:
+the fraction-free equation `q 𝒟 = N + (q − 1) ι_ξ∇`, the fact that `𝒟` is the
+**only** endomorphism satisfying it, and the classical limit `q = 1 ⇒ 𝒟 = N`.
 
 LaTeX: `\label{prop:categorical-dirac-operator-exists}`
 
@@ -28,37 +32,84 @@ namespace QOU
 
 universe u v
 
-/-- **Existence of the categorical Dirac operator.**
+section
 
-    In an `R`-linear monoidal category `C`, for any connection `∇`, any
-    endomorphism representatives `nablaEndo` (`∇`) and `reeb` (`ι_ξ∇`), and
-    any unit substrate parameter `q` (`q · qinv = 1`), there exists a
-    `CategoricalDiracOperator R C fh` whose Dirac morphism is exactly the
-    `R`-linear combination `q⁻¹ ∇ + (1 - q⁻¹) ι_ξ∇`.
-
-    This replaces the earlier `Nonempty (CategoricalDiracOperator C fh)`
-    proved by a trivial identity witness: the existential now pins the
-    `dirac` field to the defining formula, so the witness genuinely realises
-    [`def:categorical-dirac-operator`]. -/
--- Ref: [connes1994]
-theorem CategoricalDirac.exists
-    {R : Type*} [CommRing R]
+variable {R : Type*} [CommRing R]
     {C : Type u} [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     [CategoryTheory.Preadditive C] [CategoryTheory.Linear R C]
+
+/-- The Reeb term `ι_ξ∇ = μ ∘ (1_A ⊗ ι_ξ) ∘ ∇ : A → A` of a connection, for an
+interior product `ι_ξ : Ω¹ → A`. -/
+def CategoricalDirac.reebTerm {fh : FrobeniusHopfData C}
+    (connection : CategoricalConnection C fh) (iota : connection.Omega1 ⟶ fh.obj) :
+    fh.obj ⟶ fh.obj :=
+  connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul
+
+/-- For any categorical Dirac operator, `q 𝒟 = N + (q − 1) P`: multiplying the
+defining combination by `q` clears the inverse, using `q · q⁻¹ = 1`. -/
+theorem CategoricalDiracOperator.q_smul_dirac {fh : FrobeniusHopfData C}
+    (D : CategoricalDiracOperator R C fh) :
+    D.q • D.dirac = D.nablaEndo + (D.q - 1) • D.reeb := by
+  rw [D.dirac_formula, smul_add, smul_smul, smul_smul, D.q_unit, one_smul, mul_sub,
+    mul_one, D.q_unit]
+
+omit [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] in
+/-- The equation `q E = N + (q − 1) P` has at most one solution `E`, and it is
+`q⁻¹ N + (1 − q⁻¹) P`: multiply by `q⁻¹`. -/
+theorem CategoricalDirac.eq_of_q_smul {X Y : C} (q qinv : R) (q_unit : q * qinv = 1)
+    (N P E : X ⟶ Y) (hE : q • E = N + (q - 1) • P) :
+    E = qinv • N + (1 - qinv) • P := by
+  have h1 : qinv * q = 1 := by rw [mul_comm, q_unit]
+  calc E = (qinv * q) • E := by rw [h1, one_smul]
+    _ = qinv • (N + (q - 1) • P) := by rw [← smul_smul, hE]
+    _ = qinv • N + (1 - qinv) • P := by
+      rw [smul_add, smul_smul, mul_sub, h1, mul_one]
+
+/-- **The categorical Dirac operator with Reeb term `μ ∘ (1 ⊗ ι_ξ) ∘ ∇`.**
+
+    Given a connection `∇`, an interior product `ι_ξ : Ω¹ → A`, a unit `q`
+    (`q · qinv = 1`) and a connection term `N ∈ End A`, there is a categorical
+    Dirac operator `𝒟` with connection `∇`, parameter `q`, connection term `N`
+    and Reeb term `P = μ ∘ (1_A ⊗ ι_ξ) ∘ ∇`, and:
+    1. `q 𝒟 = N + (q − 1) P`;
+    2. every `E ∈ End A` with `q E = N + (q − 1) P` equals `𝒟`;
+    3. if `q = 1` then `𝒟 = N` (the Reeb term drops out). -/
+-- Ref: [connes1994]
+theorem CategoricalDirac.exists
     (fh : FrobeniusHopfData C)
     (connection : CategoricalConnection C fh)
+    (iota : connection.Omega1 ⟶ fh.obj)
     (q qinv : R) (q_unit : q * qinv = 1)
-    (nablaEndo reeb : fh.obj ⟶ fh.obj) :
+    (N : fh.obj ⟶ fh.obj) :
     ∃ D : CategoricalDiracOperator R C fh,
-      D.dirac = qinv • nablaEndo + (1 - qinv) • reeb :=
-  ⟨{ connection := connection
-     q := q
-     qinv := qinv
-     q_unit := q_unit
-     nablaEndo := nablaEndo
-     reeb := reeb
-     dirac := qinv • nablaEndo + (1 - qinv) • reeb
-     dirac_formula := rfl }, rfl⟩
+      D.connection = connection ∧ D.q = q ∧ D.qinv = qinv ∧ D.nablaEndo = N ∧
+      D.reeb = connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul ∧
+      q • D.dirac = N + (q - 1) • (connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul) ∧
+      (∀ E : fh.obj ⟶ fh.obj,
+        q • E = N + (q - 1) • (connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul) →
+          E = D.dirac) ∧
+      (q = 1 → D.dirac = N) := by
+  let P := CategoricalDirac.reebTerm connection iota
+  let D : CategoricalDiracOperator R C fh :=
+    { connection := connection
+      q := q
+      qinv := qinv
+      q_unit := q_unit
+      nablaEndo := N
+      reeb := P
+      dirac := qinv • N + (1 - qinv) • P
+      dirac_formula := rfl }
+  have hD : q • D.dirac = N + (q - 1) • P := D.q_smul_dirac
+  refine ⟨D, rfl, rfl, rfl, rfl, rfl, hD, ?_, ?_⟩
+  · intro E hE
+    rw [CategoricalDirac.eq_of_q_smul q qinv q_unit N P E hE,
+      CategoricalDirac.eq_of_q_smul q qinv q_unit N P D.dirac hD]
+  · intro hq
+    have hqinv : qinv = 1 := by rw [← q_unit, hq, one_mul]
+    show qinv • N + (1 - qinv) • P = N
+    rw [hqinv, one_smul, sub_self, zero_smul, add_zero]
+
+end
 
 end QOU

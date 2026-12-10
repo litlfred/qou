@@ -56,6 +56,11 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-07",
+      body: "lean.ref repointed from markovTraceAxiomaticClosedForm (the three coefficient polynomials only) to markov_trace_axiomatic_closed_form (sibling .lean): on the presented Hecke tower over any commutative ring, the Markov trace towerTr and every normalised linear functional with the Markov axiom take the value a₇a₄z² + (a₇b₄ + b₇a₄)z + b₇b₄ on the proton word (tower indices σ₀⁷σ₁⁴); over a field at h = q − q⁻¹, z = q³/(q²+1) the value is N(q)/(q⁷(q²+1)²) with N an explicit integer polynomial, N(0) = −1, and N(q) = −28 whenever q² = −1. The value at q₀ is an evaluation and is not in Lean. Sorry-free; axioms propext, Classical.choice, Quot.sound.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-07",
       body: "In convention D (z = q³/(q²+1)) the closed form has denominator q⁷(q²+1)², one q²+1 per Markov peel; at the proton pin tr_M(σ₁⁷σ₂⁴)(q₀) = 1.88431946725498 and ρ_p = 974.44. The seminormal `char_fast` route takes its y_λ from the same three axioms, so its agreement with the closed form (14 digits) checks the arithmetic, not the convention. Solving the Markov weights at this z gives y_{(1³)} = 0, the same fact as the Gram radical in prop:gram-matrix-h3-symbolic.",
       see: "computations/markov/markov_trace_axiomatic_proton.py",
     },
@@ -91,7 +96,7 @@ export default proposition({
     requires: ["sympy"],
   },
   lean: {
-    ref: "qou:QOU.BraidKnot.markovTraceAxiomaticClosedForm",
+    ref: "qou:QOU.BraidKnot.markov_trace_axiomatic_closed_form",
     validation: "not_checked",
   },
   tags: [

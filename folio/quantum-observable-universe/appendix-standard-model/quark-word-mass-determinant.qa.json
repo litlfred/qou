@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "76baa1b1b376",
+          "ts": "67b907d8b1cb",
+          "lean": "6bbf7423e547",
+          "lean_statement": "8f48b921c043"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:19.083Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Exposition: ok. Item 1 = det_up_mul_det_down (:60) '(massUp m wp).det * (massDown m wm).det = (∏ k, m k) ^ 2 * (wp * wm) ^ n' over any CommRing; item 2 = det_product_square_of_dual_weights (:67) + cartan_weights_dual (:72); item 3 = det_product_nonneg (:80), det_product_pos (:86) over a strictly ordered ring with 0 <= wp*wm; item 4 = det_missing_top (:95) '(m 0 * m 1) ^ 2 * m 2 * (wp ^ 2 * wm ^ 3)' and det_missing_top_can_be_negative (:104) '= -1' over Z. Product form 'word part x weight part' is a hypothesis in both the .md statement (M_u = diag(m_k w_+)) and Lean (massUp/massDown defs). No sorry/axiom. Proo"
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:19.083Z"
+}

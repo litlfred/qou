@@ -102,6 +102,24 @@
         "reviewed_at": "2026-12-07T15:46:52.000Z",
         "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
         "evidence": "re-stamped after removing construction-history notes; prior finding stands: Statement restated (owner-approved). Lean still differs: MarkovEquilibrium assumes the trivial-block product and weight_normalised (w_(n) = 1), and asks vanishing on every non-trivial partition, so its conclusion is a = 1. Recorded in a .ts note for the formaliser."
+      },
+      {
+        "field_hash": {
+          "md": "18ab57b71fea",
+          "ts": "ddcdeacd3f2d",
+          "lean": "1b0ccd1f1d39"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T17:59:56.000Z",
+        "reviewed_sha": "058e9ff706a7c5e16e6d0d28a9ed346fff93790c",
+        "evidence": "knot_factor_shell_closed now matches the statement: MarkovEquilibrium is (E) restricted to weighted non-trivial blocks; the trivial-block product is derived (trivialChar_mul_mirror: q^e · q^(-e) = 1, d_(n) = 1); weight_normalised is gone and the conclusion is knotFactor = w_(n). Only the identification of the HeckeExpansion data with the braid word (hc, hc_mirror, hdim) enters as hypotheses, since HeckeExpansion carries no algebra. Compiles with lean-direct, no sorry."
       }
     ],
     "milnor-amalgamated-flow": [

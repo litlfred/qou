@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-hurwitz-dart-walk-and-chevalley-weil-a5",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:hurwitz-dart-walk-and-chevalley-weil-a5",
+  "kind": "theorem",
+  "title": "Hurwitz {5,4} dart-walk embedding energy and cellular Chevalley–Weil $A_5$ decomposition $H^1 = 2 W_4$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-bring-map-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/rem-fivefold-symmetry"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hurwitz-dart-walk-and-chevalley-weil-a5"
+  ],
+  "cites": [
+    "references/hurwitz1891",
+    "references/gross-tucker1987",
+    "references/chevalley-weil1934",
+    "references/edge1978",
+    "references/broughton1991",
+    "references/broughton-paulhus-wootton2022",
+    "references/paulhus-wootton2025"
+  ],
+  "tags": [
+    "brings-surface",
+    "combinatorial-map",
+    "hurwitz-monodromy",
+    "chevalley-weil",
+    "icosahedral",
+    "S5"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5.hurwitz_dart_walk_and_chevalley_weil_a5_master",
+  "text": "hurwitz-dart-walk-and-chevalley-weil-a5.md",
+  "provenance": "authored"
+}

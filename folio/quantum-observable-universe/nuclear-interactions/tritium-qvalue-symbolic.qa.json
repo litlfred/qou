@@ -1295,38 +1295,20 @@
       {
         "field_hash": {
           "md": "d4bcb4e117cb",
-          "ts": "297fc5b1f356",
-          "lean": "49700382cae3",
-          "lean_statement": "feaec5aac823"
+          "ts": "865771b8eeaa",
+          "lean": "03f528f80ba0",
+          "lean_statement": "41d9912187c5"
         },
-        "result": "warn",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:39.867Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "reviewed_at": "2026-12-08T00:18:23.522Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
-        "evidence": "The old ref did not resolve; the library theorem (QOU.ParticleInteractions.tritium_qvalue_symbolic) is correct but over R with field_simp and a class context. New ring-first sibling: from 2q*a=-(q^2-1), 4q^3*b=-3(q^2-1)(q^2+1)^2 and Q=a*b*(a-b)*m_e over any CommRing it derives 32q^7*Q = 3m_e(q^2-1)^3(q^2+1)^2(3q^4+4q^2+3) (Steps 1-3), and over a strictly ordered comm ring for q>1 it proves a<0, b<0, a-b>0, a*b*(a-b)>0 and Q>0 for m_e>0 (the sign claim at the end of the proof). lean-verify exit 0, sorry-free, no new axioms; library file untouched.",
-        "notes": "Optional prose tightening (not made): the statement presents the closed form unconditionally, while the proof says it is conditional on the identification Q = (Sigma_char + delta_A) m_e with delta_3 = 0. Draft: prepend 'Under the parity-offset identification $Q = (\\Sigma_{\\mathrm{char}} + \\delta_A)\\,m_e$ with $\\delta_3 = 0$, the $Q$-value ...'."
-      },
-      {
-        "field_hash": {
-          "md": "33039168948c",
-          "ts": "297fc5b1f356",
-          "lean": "49700382cae3",
-          "lean_statement": "feaec5aac823"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T19:42:42.071Z",
-        "reviewed_sha": "0164fbcd564891d7c1b2d4837143856bd4365ffb",
-        "evidence": "Statement narrowed per owner card 2026-12-07 to what the lean.ref proves; cited parts carry cites."
+        "evidence": "Class C (statement omits a Lean hypothesis). The algebra agrees: lean/QOU/Confinement/tritium_qvalue_symbolic.lean:69-77 derives Q = m_e*3(q^2-1)^3(q^2+1)^2(3q^4+4q^2+3)/(32q^7) from a = -h/2, b = -3(q^2-1)(q^2+1)^2/(4q^3) by field_simp; ring, as in -proof.md Steps 2-3. But the Lean rests on the class field ':59 qvalue_branching : Q = a * b * (a - b) * m_e' (TritiumQvalueContext, no instance), which -proof.md:1 names as a modelling input ('the argument below is conditional on it'), while the statement .md:1 says Q 'admits an exact closed form' unconditionally and .md:11 attributes it to the branching factorization alone. Statement should carry the condition (and q > 1). Also .md:27-34 puts measured Q_exp = 0.0186 MeV / CODATA in the statement block (not in proof or Lean)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2525,6 +2507,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:42:42.071Z",
+  "updated_at": "2026-12-08T00:18:23.522Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -1289,13 +1289,13 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b0",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:48.980Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "atomic_lp_solvable_iff proves over any CommRing that the 2x2 system has a solution iff 1-z^2+hz is a unit (= nonzero over a field) and that it is unique; atomic_lp_stability_solvable (strictly ordered comm ring, any algebra with s^2=h s+1 and linear trace) proves (1-z^2+hz)(q^2+1)^2=q^4+q^2+1>0 at z_D and the cleared closed forms alpha(q^4+q^2+1)=(q^2+1)^2, beta q(q^4+q^2+1)=-(q^2+1) in both directions. Matches Steps 1-4. lean-verify exit 0, sorry-free. The cached olean is stale (does not contain the decl) though the source compiles.",
-        "notes": "Stale authorNote only (no statement change needed): the 2026-08-08 note still describes the file's ℝ-decimal lemma (annihilation_ratios_distinct) as its content; the ref'd theorem is now the ring-first solvability theorem. Suggest a dated status note saying so."
+        "reviewed_at": "2026-12-08T00:18:13.097Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "Equivalent: lean/QOU/Confinement/atomic_lp_stability.lean:247 atomic_lp_solvable_iff (exists iff IsUnit(1-z^2+hz), unique) + :277 atomic_lp_stability_solvable (det*(q^2+1)^2=q^4+q^2+1>0, annihilators have exactly alpha=(q^2+1)^2/(q^4+q^2+1), beta=-(q^2+1)/(q(q^4+q^2+1)), and conversely) match md:1 and proof Steps 1-4 at same generality (any algebra with s^2=hs+1, linear trace). Note: same file still carries decimal literals 0.537 and 1.109978595554181 (:117,:121) and a stale module docstring (:15-23) outside the lean.ref cone.",
+        "notes": "Finding (not in cone): remove/recycle bareAnnihilationRatio/dressedAnnihilationRatio decimal literals and refresh module header and .ts authorNote (still describe the 0.537 / q^-10 claim)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3069,6 +3069,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:48.980Z",
+  "updated_at": "2026-12-08T00:18:13.097Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

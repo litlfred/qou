@@ -272,20 +272,38 @@
       {
         "field_hash": {
           "md": "6f9effe6f21e",
-          "ts": "e12ae552c746",
-          "lean": "2e1e34170522",
-          "lean_statement": "de6432962b18"
+          "ts": "82293409829f",
+          "lean": "acb877333334",
+          "lean_statement": "de60a1fa628b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:35.136Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class B/D: lean.ref resolves to lean/QOU/Confinement/GramMatrixH3Symbolic.lean:192 'noncomputable def gramMatrix (u : ℝ)', a definition and not a theorem, built on the convention-C entries (:143 'in convention C (z = √q/(q+1))'). The statement (md:1-27) is about general z: det factorisation, det = 0 at z = q^3/(q^2+1), rank 5, and det ≠ 0 off the four roots. The matching Lean is HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean:111 QOU.Machinery.H3.gramMatrix_det and :181 gramMatrix_det_ne_zero, plus GramMatrixH3Symbolic.lean:678/694 gramMatrixD_mulVec_radical/det_eq_zero. Rank exactly 5 is not in the ref'd cone. Fix: repoint lean.ref to a package of these."
+      },
+      {
+        "field_hash": {
+          "md": "6f9effe6f21e",
+          "ts": "93e3e8ff5cd1",
+          "lean": "2955d9826bc5",
+          "lean_statement": "0b085470f451"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:w9p5-slice-e-drain",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:49.073Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "Old ref named a def (the convention-C ℝ matrix in u=sqrt q). New ring-first sibling over QOU.Machinery.H3.gramMatrix z h (entries tied to tr_M(b_i b_j) by gramMatrix_eq), with q*qi=1, h=q-qi, z(q^2+1)=q^3: item 1 symmetry and G[0,0]=1 for all z; item 2 q^8 det G = -(z-q)^5(qz+1)^5((q^2+1)z-q^3)(q^3z+qz+1) for all z (any CommRing); item 3 G v = 0 for v=(-q^3,q^2,q^2,-q,-q,1), det G = 0, the leading 5x5 minor equals (2z^2-2hz-1)(z^2-hz-1)^4 and (q^2+1)^10 * minor = -(q^4+1)(q^2-q+1)^4(q^2+q+1)^4, and over a strictly ordered comm ring every null vector is a multiple of v (rank exactly 5) and G is not positive definite; item 4 over any domain det G = 0 iff z is one of the four roots. q^2+1 is shown to be a unit from the two relations, so no field is used. lean-verify exit 0, sorry-free, standard axioms only.",
-        "notes": "Stale authorNote (no statement change): the 2026-08-23 status note says claim (2), the generic factorisation, is 'symbolic-exact, not Lean-proved'; it is now Lean-proved (gram_det_factor, and QOU.Machinery.H3.gramMatrix_det). Suggest a dated status note; the Hoefsmit-seminormal wording in the title describes the NF-basis trace-pairing Gram, which may deserve a check by the owner."
+        "reviewed_at": "2026-12-10T06:01:02.832Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "gram-matrix-h3-symbolic.lean gram_matrix_h3_symbolic_complete proves Items 1-4: trace pairing & symmetry/G[0,0]=1 for all (z,h); split det G(q,z) factorization over [Field K] (q != 0); at z = q^3/(q^2+1), det = 0, leading 5x5 minor != 0, rank = 5, 1D radical span(-q^3,q^2,q^2,-q,-q,1) = -q^3(-q^-1)^ell_i, not PosDef; and det != 0 iff z avoids the 4 roots (0 sorry).",
+        "notes": "Created co-located complete bundle over general z and canonical z_D with rank=5 proof, and repointed lean.ref."
       }
     ],
     "proof-statement-integrity": [
@@ -2860,6 +2878,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:49.073Z",
+  "updated_at": "2026-12-10T06:01:02.832Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

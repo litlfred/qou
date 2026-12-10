@@ -5,40 +5,22 @@
       {
         "field_hash": {
           "md": "841d05bbb303",
-          "ts": "045df211ebf0",
-          "lean": "d4d79a3c27ed",
-          "lean_statement": "ed19e087891f"
+          "ts": "8b47d4d7ff7e",
+          "lean": "8b37640e6682",
+          "lean_statement": "944f2767320e"
         },
-        "result": "warn",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b3",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:58.618Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "severity": "minor",
-        "evidence": "The new sibling's headline collects the proved library results from ToricConicOpt/NuclearChamberGS.lean, which are genuine (decide/abel/omega, no sorry, no axiom). Part 2: all 11 binomials are in ker A0 and strictly cost-decreasing on the 5-facet chamber, over any linearly ordered additive group. Part 3: the reducer gives the 5He, 12C, 14N, 9Be and 9B normal forms, each certified irreducible. Part 4: the Hoyle/8Be orientation, the Mayer-Jensen magic prefix sums, and u_s>0 or w_s>0 on fibers with C_s>=1. Not proved: the Part 1 counts (28/17/27/73), that the 11 binomials are the reduced Groebner basis of I_A0 (so normal forms do not depend on reduction order), and 'globally confluent' shell promotions. The narrative proof says openly that it does not argue the first two.",
-        "notes": "Statement narrowing or conjecture (owner decision). Option A, narrow: Part 1 becomes 'an exact enumeration (computational witness chamber-gs-model-a-b.witness.json) gives 28 unsigned Graver binomials, 17 circuits, a 27-element universal Groebner basis and 73 Groebner-fan chambers'. Part 2 becomes '...all eleven binomials ... are simultaneously strictly cost-decreasing (c.g > 0); the computation attached to the proposition identifies them as the reduced Groebner basis G_phys'. In Part 4, 'are globally confluent' becomes 'are never blocked by an empty-and-full shell (u_s > 0 or w_s > 0 on every fiber with C_s >= 1)'. Option B: split Part 1 and the reducedness of G_phys into a conjecture or computational remark backed by the witness, with a tracking bean."
-      },
-      {
-        "field_hash": {
-          "md": "04d2e83fd5ab",
-          "ts": "045df211ebf0",
-          "lean": "d4d79a3c27ed",
-          "lean_statement": "ed19e087891f"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T19:42:41.984Z",
-        "reviewed_sha": "0164fbcd564891d7c1b2d4837143856bd4365ffb",
-        "evidence": "Statement narrowed per owner card 2026-12-07 to what the lean.ref proves; cited parts carry cites."
+        "reviewed_at": "2026-12-08T00:18:58.679Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class B (Lean and proof weaker than statement): lean.ref NuclearChamberGS.lean:129 gPhys_strict_cost_decrease_of_chamber proves only that the 11 binomials strictly decrease cost on C_phys. .md item 1 (28 Graver, 17 circuits, 27 UGB, 73 chambers) and item 2's 'minimal reduced Gröbner basis G_phys' are unproved in both Lean and narrative: proof.md:1 'Two parts of the statement are not argued below: the enumeration in part 1 ... and the fact that the eleven binomials ... form the reduced Gröbner basis'. Items 3-4 are in sibling decls (:210,:221,:249,:278,:287) outside the ref."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:42:41.984Z"
+  "updated_at": "2026-12-08T00:18:58.679Z"
 }

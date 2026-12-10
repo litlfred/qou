@@ -97,6 +97,44 @@
         "severity": "major",
         "evidence": "Lean rewrites with the fields `chartSwap_eq_torus` and `reebFlow_eq_torus`, so it is self-assuming. The proof contradicts itself. ξ = ½diag(1,−1) is Hermitian, not in su(2), so exp(tξ) = diag(e^{t/2}, e^{−t/2}) is not unitary. The proof's own corollary has φ_t act by the real scaling e^{−t}, so ⟨φ_t⟩ ≅ ℝ_{>0}, not U(1) = T_q.",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "c3d33d6182ce",
+          "ts": "3b555ac48808",
+          "lean": "5b3b548fdaf8",
+          "lean_statement": "e3a5bd7d117d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:15:29.567Z",
+        "reviewed_sha": "24f603e0ea6b9e761dba24f36be9fede5b1d7fe2",
+        "severity": "major",
+        "evidence": "reeb-u1-chart-swap.lean:59,72 'chartSwap_eq_torus : chartSwap = torusT' ... 'rw [d.chartSwap_eq_torus, d.reebFlow_eq_torus]'",
+        "notes": "Statement and Lean agree and the proof is honest, but the result is content-free: (H1) and (H2) are assumed as structure fields and the conclusion is transitivity of the two assumed equalities, the self-assuming pattern; all mathematical content is in the unformalised remark. Fix: either formalise a concrete model (e.g. the q = 1 case: in PGL2(C) acting on P^1, the image of the diagonal torus diag(e^{it/2}, e^{-it/2}) equals {Z -> e^{i Theta} Z}) and state the proposition for it, or restate as a conjecture (H1),(H2) for SU_q(2) with a tracking bean and keep the transitivity as a remark."
+      },
+      {
+        "field_hash": {
+          "md": "544e0e188fdd",
+          "ts": "f4224c5ec02b",
+          "lean": "5b3b548fdaf8",
+          "lean_statement": "e3a5bd7d117d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:20.435Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "reeb-u1-chart-swap.lean: structure fields 'chartSwap_eq_torus : chartSwap = torusT' and 'reebFlow_eq_torus : reebFlow = torusT'; theorem eqReeb ... := by rw [d.chartSwap_eq_torus, d.reebFlow_eq_torus].",
+        "notes": "md asserts chart-swap subgroup = Reeb subgroup = image of T_q in Aut(P(V)). Lean QOU.ChartSwap.eqReeb is a rw through two structure fields chartSwap_eq_torus and reebFlow_eq_torus of ChartSwapReebData, i.e. Steps 2-3 (the whole content) are assumed; only Step 4 transitivity is checked, over an abstract group G with arbitrary subgroups (self-assuming hypothesis, Class A). The narrative proof states this honestly. Proposed fix: formalise at least the classical q=1 model (SU(2) left T-action on CP^1, Z ↦ e^{iΘ}Z and exp(tξ) both have image = T-image, Θ = -t) and repoint lean.ref, or downgrade the claim to conditional on the two identifications."
       }
     ],
     "proof-statement-integrity": [
@@ -2181,6 +2219,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:13.227Z",
+  "updated_at": "2026-12-08T00:15:29.567Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

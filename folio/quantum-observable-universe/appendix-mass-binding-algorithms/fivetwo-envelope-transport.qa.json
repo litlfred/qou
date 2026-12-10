@@ -1372,7 +1372,26 @@
         "evidence": "full-text read of the block (plus title/kind from the .ts sibling); all ten trap categories judged in context, not only scanner candidates",
         "notes": "no manufactured construction of this class found; no fix needed"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b681582bce81",
+          "ts": "f4568324eca4",
+          "lean": "d7de7409f4f5",
+          "lean_statement": "e737fb27120c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:42:54.714Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Lean envelopeS_total: ContinuousOn S [0,pi] and HasDerivAt S (2 phi) on Ico 0 pi minus one point c gives S pi = S 0 + pi^2; matches the statement exactly. Lean routes through envelope_integrate / constant-off-one-point, the narrative through the mean value theorem split at c; same argument. Non-vacuity companion present. Cone (22 modules) compiled lean-direct; axioms standard."
+      }
     ]
   },
-  "updated_at": "2026-08-22T07:03:46.904Z"
+  "updated_at": "2026-12-07T23:42:54.714Z"
 }

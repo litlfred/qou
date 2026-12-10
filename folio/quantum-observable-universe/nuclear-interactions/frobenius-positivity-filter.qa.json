@@ -1297,19 +1297,19 @@
       {
         "field_hash": {
           "md": "1b33ed0db828",
-          "ts": "0632caa8e9b1",
-          "lean": "ad855e91e98a",
-          "lean_statement": "db3eb3769696"
+          "ts": "fe061f2310b6",
+          "lean": "bf85d4a24734",
+          "lean_statement": "9a356deacc0d"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:49.104Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "The old ref did not resolve (real decl QOU.ParticleInteractions.frobenius_positivity_filter). The library file has no actual sorry (the word occurs only in docstrings) and proves the count: exactly 2^(A-1) of the 2^A sign patterns are odd, and 2^(A-1) even, for A>=1. The narrative's 'why parity decides the sign' step was prose only; the new sibling proves it (prod_neg_iff_odd_negatives: over a strictly ordered comm ring a product of nonzero factors is negative iff the count of negative factors is odd, in ZMod 2) and packages it with the two counts and card = 2^A. The first sentence of the statement is a definition (Iff.rfl in the library). lean-verify exit 0, sorry-free; library file untouched."
+        "reviewed_at": "2026-12-08T00:16:53.244Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/TwistedFrobeniusHopf/frobenius_positivity_filter.lean:179-185: for A>=1, given hchar (excluded iff odd total parity in Fin A -> ZMod 2), card of excluded = 2^(A-1), derived via parity_odd_card (tail/cons bijection) -- same hypothesis (sign mechanism), same count and same bijection argument as .md:3 and -proof.md:5; first sentence is definitional in both (frobeniusPositive_iff := Iff.rfl, proof.md:1). No sorry."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2521,6 +2521,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:49.104Z",
+  "updated_at": "2026-12-08T00:16:53.244Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

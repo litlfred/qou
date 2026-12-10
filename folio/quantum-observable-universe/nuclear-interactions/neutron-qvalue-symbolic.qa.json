@@ -1389,12 +1389,12 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:39.800Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "The ref names the z_D section theorem (not the retired Form A class theorem). Over a strictly ordered commutative ring, with q*qi=1, z(q^2+1)=q^3, 2t=1 and E0*q(q-1)(1-(1-qi)^2)=m_e as explicit inputs, the typed-crossing elements NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h) in any R-algebra and a linear trace with tr 1=1, tr s_i=z, it proves |tr(NF(n)-NF(p))|*E0*2q(q^2+1)(2q-1) = m_e(q+1)(q^4+1). This is exactly Steps 1-4 of the narrative proof (the L+ cancellation is neutron_nf_delta). lean-verify exit 0, sorry-free, axioms propext/choice/Quot.sound only. The numerical sections, scored V^3 value and pivot comparison in the statement are other refs and not claimed here."
+        "reviewed_at": "2026-12-08T00:18:25.879Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201 neutron_qvalue_symbolic proves, over an ordered comm ring with explicit inputs NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear tr with tr1=1, tr s_i=z, z(q^2+1)=q^3, E0*q(q-1)(1-hbar^2)=m_e, that |tr(NF(n)-NF(p))|*E0*2q(q^2+1)(2q-1) = m_e(q+1)(q^4+1): exactly proof steps 1-4. Finding: statement .md:48,:55 carries measured inputs/comparisons (m_e ~ 0.511 MeV, CODATA 0.7823 MeV, percentages) inside the proposition block; Form A/Form B O(h^2) relation unformalised."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3237,6 +3237,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:39.800Z",
+  "updated_at": "2026-12-08T00:18:25.879Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -15,7 +15,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues",
     "papers/quantum-observable-universe/blocks/prop-knot-particle-correspondence",
-    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
+    "papers/quantum-observable-universe/blocks/conj-fermion-boson-weight"
   ],
   "tags": [
     "periodic-table",

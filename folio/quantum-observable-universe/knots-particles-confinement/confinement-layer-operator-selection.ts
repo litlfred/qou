@@ -8,7 +8,7 @@ export default remark({
   interprets: "def:derived-atom",
   uses: [
     "def:derived-atom",
-    "prop:confinement-universality",
+    "rem:confinement-universality",
   ],
   cites: [
     "farkas1902",

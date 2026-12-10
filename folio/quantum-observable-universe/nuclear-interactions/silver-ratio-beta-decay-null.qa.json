@@ -1449,20 +1449,38 @@
       {
         "field_hash": {
           "md": "c704898094bc",
-          "ts": "1db186051007",
+          "ts": "399994b800a8",
           "lean": "d89ab271a4c4",
           "lean_statement": "4507cc4f3c43"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:25.956Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class B/D: silver-ratio-beta-decay-null.lean:41 proves only deltaNet q = 0 <-> h=0 or h=2, with deltaNet defined (:26) directly as h(h-2)/2 (not as net(n)-net(p)) and hq : q>0 unused. Unformalised: equality with (q^2-1)(q^2-2q-1)/(2q^2); that on q>0 the roots are exactly q=1 and q=1+sqrt2 (.md:25); item 2 'net(p) = net(n) = ... = 0' (.md:35); sigma's eigenvalues being 1 +- sqrt2. Lean docstring :57 says roots are 'equal to q^{+-1} at the silver ratio' - wrong, 1-sqrt2 = -q^{-1}; .ts title says 'at q = 1 +- sqrt2' though 1-sqrt2 is excluded."
+      },
+      {
+        "field_hash": {
+          "md": "c704898094bc",
+          "ts": "90096ad225e4",
+          "lean": "31c7f264e9ac",
+          "lean_statement": "ebb43c1044d3"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:w9p5-slice-e-drain",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:38.112Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "QA flagged the old theorem as proof-narrative-lean-equiv fail. It defines deltaNet directly as h(h-2)/2 over R, so the result is a definitional mul_eq_zero, and its q > 0 hypothesis is unused. It never derives Delta from the nets or translates roots to q. The new file (the stem.lean belongs to the sibling thread and was not edited) works over CommRing with 2 invertible and q a unit. It defines net(p) = 1 - h/2 and net(n) = 1 - 3h/2 + h^2/2 and proves the three forms are equal. Over a domain it proves Delta = 0 iff h in {0,2} iff E in {0,1} iff E^2 = E. It also proves h = 2 iff q^2-2q-1 = 0 iff -1/q = 2-q, that q and -1/q are Hecke eigenvalues, that both nets are 0 at h = 2, and that hbar = 3-q with hbar^2 = 10-4q at the silver root. Over R it proves aether_roots (q > 0: Delta = 0 iff q = 1 or q = 1+sqrt2) and hbar^2 = 6-4sqrt2 in (0,1). The volume-conjecture / q->infinity remark is not formalised.",
-        "notes": "Not a statement change. The authorNotes status entry in silver-ratio-beta-decay-null.ts says 'sigma-eigenvalues = q^{+-1}'. They are q and -q^{-1}; the statement and proof prose are correct. The old library Lean docstring makes the same slip. Also: the ref now points to silver-ratio-beta-decay-null-ring.lean while the stem.lean sibling (sibling thread) still holds the weaker decl. The sibling thread may want to merge or retire it."
+        "reviewed_at": "2026-12-10T06:01:02.957Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "silver-ratio-beta-decay-null.lean silver_ratio_beta_decay_null_complete defines deltaNet = netNeutron - netProton, proves all 3 boxed forms, h in {0,2} / E_x in {0,1} / E_x^2=E_x, positive roots q in {1, 1+sqrt 2} (1-sqrt 2 < 0), Hecke eigenvalues {q, -q^-1} = {1 +- sqrt 2} at q=1+sqrt 2, net(p)=net(n)=0, hbar_q^2 = 6-4 sqrt 2 in (0,1), and q -> infty limits (0 sorry).",
+        "notes": "Completed full proposition bundle, corrected .ts title to q = 1 + sqrt 2, and repointed lean.ref."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -3513,6 +3531,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:38.112Z",
+  "updated_at": "2026-12-10T06:01:02.957Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

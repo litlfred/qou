@@ -1573,14 +1573,14 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:33.282Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "Lean takes arbitrary content : Channel -> Content and B : Content -> R, two channels with equal content, 0 < B(content triplet) and B(content singlet) <= 0, and derives False. That is exactly the proof: a factorisation through content is constant on fibres, and only the two signs are used. Hypotheses are inputs (the sign pattern), not the conclusion. Minor style point: it is stated over [Field R] where a strictly ordered ring is enough; not changed because InterfaceScalar.lean is out of scope."
+        "reviewed_at": "2026-12-08T00:18:12.188Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Nuclear/InterfaceScalar.lean:379 content_keyed_interface_refuted states exactly the fibre argument of the proof (content : Channel -> Content, B : Content -> R over an ordered field, same content, 0 < B on triplet, B <= 0 on singlet -> False); only signs used, as in the narrative. Finding (not drift): measured values 2.224566 MeV / -0.066 MeV appear in the statement .md:8,:41, and the archimedean boilerplate (.md 'numerical evaluation at q_0') is inapplicable to an ordered-field argument."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:33.282Z"
+  "updated_at": "2026-12-08T00:18:12.188Z"
 }

@@ -1,5 +1,4 @@
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Tactic
+import QOU.Transcendental.MassTheory.KZUnitModulusPrune.UnitModulusNeRealGtOne
 
 /-!
 # A unit-modulus monodromy eigenvalue is never the real pin `q₀` (Step-2 option C, the prune)
@@ -21,16 +20,14 @@ the framework's connection with KZ is *not* asserted. Archimedean by nature (`�
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987) — KZ monodromy factors through the Hecke
 --      algebra, with `q` a root of unity at rational level.
 -- Ref: [leitner2026] docs/audits/2026-09-06-step-2-plan-hecke-monodromy.md §2C
+
+The earlier steps of this file are a chain of modules under `KZUnitModulusPrune/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 exp_I_ne_real_gt_one
 -/
 
 namespace QOU.Mass.KZUnitModulusPrune
-
-/-- **C-prune.** A monodromy eigenvalue of the form `exp(iθ)` with `θ` real has modulus one, so it
-is never a real number greater than one — in particular never the substrate pin `q₀ ≈ 1.11`. -/
-theorem unit_modulus_ne_real_gt_one (θ : ℝ) {q : ℝ} (hq : 1 < q) :
-    ‖Complex.exp (θ * Complex.I)‖ ≠ q := by
-  rw [Complex.norm_exp_ofReal_mul_I]
-  exact ne_of_lt hq
 
 /-- The same statement as an inequality on the complex number itself: `exp(iθ) ≠ q` for real
 `q > 1`. -/
@@ -41,6 +38,5 @@ theorem exp_I_ne_real_gt_one (θ : ℝ) {q : ℝ} (hq : 1 < q) :
   simp only [Complex.norm_exp_ofReal_mul_I, Complex.norm_real, Real.norm_eq_abs] at this
   rw [abs_of_pos (lt_trans zero_lt_one hq)] at this
   exact (ne_of_lt hq) this
-
 
 end QOU.Mass.KZUnitModulusPrune

@@ -12,14 +12,14 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:58.433Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "The statement is explicitly conditional: its hypothesis is b(Z,N) = kappa*2(Z-N). The class WLambdaChiralBinding has that hypothesis as its only Prop field (bindingOdd_eq_chiral), not the conclusion. The theorem derives b(Z,N)-b(N,Z) = 4 kappa (Z-N) by ring over any CommRing, and binding_isovector_A_independent proves the A-independence. The class can be instantiated (kappa=0), so it is not vacuous. The file is sorry-free."
+        "reviewed_at": "2026-12-08T00:18:38.115Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "BraidKnotOctonion/BindingIsovectorChiralResidue.lean:61 binding_isovector_mirror_from_chiral derives bindingOdd Z N - bindingOdd N Z = 4*kappa*(Z-N) from the conditional class WLambdaChiralBinding (:43, field bindingOdd_eq_chiral = the md:2 hypothesis 'b = kappa*2(Z-N)'), over CommRing by ring. A-independence is in :71. This is the same conditional statement at the same generality. Minor notes: the class has no instance, as the md declares; the docstring at :68 says the slope is '2κ' where md:8 and the proof say 4κ."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:58.433Z"
+  "updated_at": "2026-12-08T00:18:38.115Z"
 }

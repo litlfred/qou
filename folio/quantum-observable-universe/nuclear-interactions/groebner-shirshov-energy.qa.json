@@ -1059,6 +1059,42 @@
         },
         "reviewed_at": "2026-08-09T13:01:26.287Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
+      },
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b",
+          "lean_statement": "5e19bb802d8b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:10.590Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "lean.ref target groebner-shirshov-energy.lean:178 is a noncomputable def returning a real number, not a proposition; nothing is proved by the referenced declaration."
+      },
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b",
+          "lean_statement": "5e19bb802d8b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:26.409Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "lean.ref target groebner-shirshov-energy.lean:171 is a noncomputable def returning a real number, not a proposition; the referenced declaration proves nothing."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1286,55 +1322,38 @@
       {
         "field_hash": {
           "md": "5c5c691d722a",
-          "ts": "a9e2b693f4cf",
-          "lean": "da8f9e8452ec",
-          "lean_statement": "c1f8bffb2da4"
+          "ts": "39178509b779",
+          "lean": "9165f003348b",
+          "lean_statement": "5e19bb802d8b"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b3",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:58.674Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "reviewed_at": "2026-12-08T00:18:10.564Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "major",
-        "evidence": "The old ref names a def (an alias of totalEnergyChange), and the old Part 1 Lean (stepEnergyChange = 0 on YB/farComm) holds by definition. I extended the sibling with lengthPreserving_step_energy_eq: a length- and coefficient-preserving rewrite of a term whose old and new words occur nowhere else leaves wordEnergy unchanged (proved on Finsupp). I added energyPathChange_eq_of_common_endpoint: Part 2, with confluence supplied as the hypothesis that both paths end at the same nf. The new headline groebner_shirshov_energy_statement conjoins these with the existing Part 3 (heckeStep_energy_change), Part 4 (skein and Markov trace over CommRing) and the short-model beta-decay E(p)-E(n) = -|h|. Confluence of the Bokut-Shiao basis itself is cited, not formalised. A new lemma, lengthPreserving_step_can_change_energy_on_merge, shows Part 1 as written is false without isolation: rewriting s2s1s2 -> s1s2s1 in s1s2s1 - s2s1s2 takes E from 6 to 0.",
-        "notes": "Statement correction (Part 1 is false as stated). Proposed wording: '1. **Only Hecke reductions change E on isolated terms.** The Yang-Baxter relation, far commutativity and the other Bokut-Shiao rules preserve coefficients and word lengths, so applied to a term whose old and new words occur in no other term of xi they leave E unchanged; the Hecke relation is the only generator that changes E on such a term. When the rewritten word merges with an existing term, E can change under any rule (for example sigma1sigma2sigma1 - sigma2sigma1sigma2 has E = 6 and reduces to 0).' Part 2 should say that confluence is cited from the Groebner-Shirshov main theorem (unital-groebner-bases:thm:ugb-main / bergman1978) rather than proved here. The 2026-11-29 caveat is stale after the repoint."
+        "evidence": "Class A: lean.ref groebner-shirshov-energy.lean:178 is a def ('noncomputable def groebner_shirshov_energy (q) (coeffs) : ℝ := totalEnergyChange q coeffs'), not a theorem; totalEnergyChange sums |c|*(q-1/q) >= 0 (:57,:103), contradicting .md item 3 'The sign is not fixed: for |h|(l-1)<2 the step lowers E'. Item 1 is definitional (stepEnergyChange .yangBaxter := 0, :70-72); item 2 confluence not formalised. Substantive matches exist (heckeStep_energy_change, energyPath_telescopes, trace_hecke_skein_invariance, beta_decay_energy_sub_shortModel) but are not the ref."
       },
       {
         "field_hash": {
-          "md": "025b34482a12",
-          "ts": "7dbfb866c9d3",
-          "lean": "da8f9e8452ec",
-          "lean_statement": "c1f8bffb2da4"
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b",
+          "lean_statement": "5e19bb802d8b"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b3",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:42:41.942Z",
-        "reviewed_sha": "0164fbcd564891d7c1b2d4837143856bd4365ffb",
-        "evidence": "Statement narrowed per owner card 2026-12-07 to what the lean.ref proves; cited parts carry cites."
-      },
-      {
-        "field_hash": {
-          "md": "b2315c9172b1",
-          "ts": "7dbfb866c9d3",
-          "lean": "da8f9e8452ec",
-          "lean_statement": "c1f8bffb2da4"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T19:43:26.136Z",
-        "reviewed_sha": "0164fbcd564891d7c1b2d4837143856bd4365ffb",
-        "evidence": "Statement narrowed per owner card 2026-12-07 to what the lean.ref proves; confluence cited (bergman1978)."
+        "reviewed_at": "2026-12-08T00:18:26.383Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class A: lean.ref groebner-shirshov-energy.lean:171 is a def ('noncomputable def groebner_shirshov_energy (q : ℝ) (coeffs : List ℝ) : ℝ := totalEnergyChange q coeffs'), not a theorem; totalEnergyChange (:89) sums heckeEnergyChange = |coeff|*(q-1/q) >= 0 (:48), contradicting .md item 3 'The sign is not fixed: for |h|(l-1)<2 the step lowers E'. Item 1 is definitional ('| .yangBaxter => 0', :66); item 2 confluence unformalised. Matching theorems exist (heckeStep_energy_change, energyPath_telescopes, trace_hecke_skein_invariance, beta_decay_energy_sub_shortModel) but are not the ref."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2578,6 +2597,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:43:26.136Z",
+  "updated_at": "2026-12-08T00:18:26.409Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

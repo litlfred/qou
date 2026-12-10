@@ -484,12 +484,12 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:37.919Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "markov_repeat_forces_quadratic (CommRing, R-algebra) derives z^2 = hz + 1 from linearity, tr 1 = 1, tr sigma = z, the Hecke relation and stabilisation at W = sigma. conventionD_markov_defect gives the closed form -(q^2-q+1)(q^2+q+1)/(q^2+1)^2, and conventionD_markov_defect_neg shows it is negative for q > 0. markov_stabilisation_fails_on_repeat (the ref) combines these to get tr(sigma sigma) != z tr(sigma) for every q > 0. This covers every step of the narrative proof, with hypotheses as inputs. Style: the ordered part is stated over Field with field_simp (library file, not edited)."
+        "reviewed_at": "2026-12-08T00:18:40.894Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Nuclear/InterfaceScalar.lean:523 markov_stabilisation_fails_on_repeat (linear tr, tr 1 = 1, tr σ = q^3/(q^2+1), σ^2 = (q-q^-1)σ+1, q>0 ⊢ tr(σσ) ≠ z·tr σ) composes markov_repeat_forces_quadratic (:481, z^2 = hz+1) with conventionD_markov_defect(_neg) (:502/:512, closed form -(q^2-q+1)(q^2+q+1)/(q^2+1)^2 < 0). These are exactly md:1-15 and the proof's steps, with the same hypotheses and generality (ordered field). No sorry."
       }
     ],
     "proof-substantive": [
@@ -1926,5 +1926,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:37.919Z"
+  "updated_at": "2026-12-08T00:18:40.894Z"
 }

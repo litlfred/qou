@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:ckm-web-port-cap-and-mode-sum",
   lean: {
-    ref: "qou:QOU.Nuclear.CKMWebPortCapAndModeSumBlock.ckm_web_port_cap_and_mode_sum_full",
+    ref: "qou:QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap",
     validation: "leanok",
   },
   title:
@@ -26,6 +26,7 @@ export default proposition({
     "nuclear-binding",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Owner card 2026-12-07 (q0 window): the bounds 1760 < Li_{-2}(q^{-1}) < 1761 and 1954 < M_1(q) < 1955 on 1109978/10^6 <= q <= 1109979/10^6 are now the paragraph 'Evaluation at the input q_0', an evaluation with no Lean. Item 3 is backed by orbitalModeSum_finite_identity, polylogNegTwoSeries_identities and modeSumMultiplierM1_closed; modeSumMultiplierM1_proton_bracket is no longer cited by the block and is queued for the Recycle Bin with the other q0-only theorems." },
     {
       kind: "status",
       date: "2026-12-02",

@@ -5,21 +5,21 @@
       {
         "field_hash": {
           "md": "e7d355151b70",
-          "ts": "6bf7ace6e2af",
-          "lean": "03620d19139d",
-          "lean_statement": "df0c427dece1"
+          "ts": "6b4eb457c97f",
+          "lean": "b542d64f65f6",
+          "lean_statement": "6f50897e2934"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b0",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:38.343Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "The old ref is a correct, non-vacuous proof of item 3: the trace identity for every word in sigma_1^+-1 and sigma_2^+-1, from explicit Jimbo matrices. Items 1 and 2 were in separate lemmas. The new sibling theorem bundles all three items: the abstract reflected-trace lemma with 1, product and inverse closure; Hecke, inverse, flip-swap and mirror for R-check; and J P_m J = P_-m, [Delta, P_m] = 0 and the word statement. Ring: any CommRing with q*qi = 1, which is more general than the statement needs."
+        "reviewed_at": "2026-12-08T00:18:13.873Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "Equivalent: items 1-3 of md:3-8 are lean/QOU/Nuclear/ChiralHolonomyChargeSymmetry.lean trace_weight_symm :97 + reflected_one/mul/of_inverse :59-87, rCheck_flipConj :165 + rCheck_mirror :174, charge_symmetry_three_strands :361 (every word in sigma1^{+-1}, sigma2^{+-1}, any CommRing with q*qi=1). Proof md steps map 1:1; sorry-free, no class hypotheses."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:38.343Z"
+  "updated_at": "2026-12-08T00:18:13.873Z"
 }

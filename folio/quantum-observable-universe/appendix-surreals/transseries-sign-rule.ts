@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:transseries-sign-rule",
   lean: {
-    ref: "qou:QOU.Observations.TransseriesDepthOne.pos_add_iff_of_orderTop_lt",
+    ref: "qou:QOU.Observations.TransseriesDepthOne.transseries_sign_rule",
     validation: "not_checked",
   },
   title:

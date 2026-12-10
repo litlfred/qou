@@ -3,7 +3,8 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:tetrahedron-edge-q-weyl-bridge",
   lean: {
-    ref: "qou:QOU.Nuclear.TetrahedronEdgeQWeylBridgeBlock.tetrahedron_edge_q_weyl_bridge_full",
+    ref: "qou:QOU.Nuclear.TetrahedronEdgeQWeylBridge.tetrahedron_edge_q_weyl_bridge_complete",
+    validation: "validated",
   },
   title:
     "Tetrahedral edge $q$-Weyl algebra $\\mathcal{W}_q(\\Delta)$: $\\mathbb{Z}_3$ triality, tangent Heisenberg shadow, block annihilation, and Neumann--Zagier symplectic gluing",

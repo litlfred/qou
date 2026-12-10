@@ -30,7 +30,7 @@ hypothesis.
 ## The component factor is NOT `1 - h²` under the stated normalisation
 
 Stating uniformity separately makes visible something the old shape hid. This
-file's own upstream, `QOU.BraidKnot.knot_factor_amphicheiral`, derives
+file's own upstream, `QOU.BraidKnot.knot_factor_amphicheiral_sign_flip`, derives
 
     a_K(β, β*) = 1 - w_alt · (1 + h²)
 
@@ -78,7 +78,7 @@ theorem knot_factor_borromean_of_uniform {k : ℕ} {component : Fin k → ℝ}
     `1 - h²` has total knot factor `(1 - h²)^k`.
 
     The per-component value is a *hypothesis* here, not an import: see the
-    module header — `knot_factor_amphicheiral` derives `1 - w_alt(1 + h²)`
+    module header — `knot_factor_amphicheiral_sign_flip` derives `1 - w_alt(1 + h²)`
     under the normalisation it states. -/
 -- Ref: [leitner2026] Ch. Braids and Knots, §Knot factor / Borromean
 theorem knot_factor_borromean {k : ℕ} (h : ℝ) {component : Fin k → ℝ}
@@ -88,7 +88,7 @@ theorem knot_factor_borromean {k : ℕ} (h : ℝ) {component : Fin k → ℝ}
   knot_factor_borromean_of_uniform huniform decouple
 
 /-- **The same composite in the form the upstream corollary proves.** With each
-    component at `1 - w_alt(1 + h²)` — what `knot_factor_amphicheiral` derives —
+    component at `1 - w_alt(1 + h²)` — what `knot_factor_amphicheiral_sign_flip` derives —
     the composite is that quantity to the `k`. -/
 theorem knot_factor_borromean_amphicheiral {k : ℕ} (w_alt h : ℝ)
     {component : Fin k → ℝ} {composite : ℝ}

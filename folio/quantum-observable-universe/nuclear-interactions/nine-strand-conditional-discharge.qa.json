@@ -5,40 +5,39 @@
       {
         "field_hash": {
           "md": "3eaa5c80730e",
-          "ts": "c6ff7a8e4e8b",
-          "lean": "066f8c62d59c",
-          "lean_statement": "f335f915b64c"
+          "ts": "867fe065d964",
+          "lean": "5490e1ddd1ef"
         },
-        "result": "warn",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:38.243Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
+        "reviewed_at": "2026-12-08T00:18:51.162Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "severity": "minor",
-        "evidence": "The old package covered only parts of items 1, 2, 4 and 7. Its Q_beta = 2 Lambda L(q) conjunct came from an instance NineStrandEnergyBalance with E_Omega = 0, and the NineStrandHopfQuantum conjunct restated that instance. The new theorem is built from 25 real library lemmas and covers items 1-7. It states the two item-2 postulates exactly as the statement does: E_rest is closure-invariant and split-additive, and the balance holds with E_Omega = E_rest(Omega_init). It derives E_rest(Omega_init) = 0, Q_beta(n) = 2 Lambda L(q), and the tritium endpoint 2 Lambda L(q) - Delta E_Coul. Q_beta stays conditional on the energy-balance postulate, as the statement says; the theorem does not claim more than that.",
-        "notes": "Item 5's rational hierarchy 1 < V_lo < V_hi < (q(q-1))^-1 < q((q-1)(2q-1))^-1 for q in [11099/10000, 11100/10000] uses the numerical proton pin q0. Under the no-q0-numerics-in-Lean rule it is left out of the new ref (it is still proved in the library as c9_lambda_scale_hierarchy_rat). Proposed: move that clause to a remark or benchmark block. Draft wording for item 5: '...leaves q(2E_0(q-1)) = 2m_e and (2q-1)(2E_0^tower(q-1)) = 2q m_e at q = 1.' (drop the 'with 1 < V_lo < ... for q in [...]' tail.)"
+        "evidence": "Class B: the statement claims 7 assertions (md:3-38), but lean/QOU/Nuclear/NineStrandConditionalDischarge.lean:1615 nine_strand_conditional_discharge_package conjoins only parts of 1, 2, 4 and 7. Missing: all of assertion 3 (W_L trace formulas, no metric isometry, Hilbert–Schmidt polynomial), all of 5 (scale separation / q-interval), all of 6 (Schwinger slots), the Δ3 rep, f_lep uniqueness and K_q non-traciality of 1, D_m for general m and the Q(i) root exclusions of 4, and det L_full = 0 of 7. Sibling theorems exist in the file (no_commRing_metric_isometry_wl6MinMatrix, c9_lambda_scale_hierarchy_rat, schwinger_slot_discrimination_commRing, ...) but are outside the ref. The package docstring says it restates the assumed NineStrandHopfQuantum. The proof (prf md:40-50) is a terse computation list with no mechanism paragraph."
       },
       {
         "field_hash": {
-          "md": "e2b0018b3e1e",
-          "ts": "c6ff7a8e4e8b",
-          "lean": "066f8c62d59c",
-          "lean_statement": "f335f915b64c"
+          "md": "3eaa5c80730e",
+          "ts": "a47693c28781",
+          "lean": "ff0952e485b8"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-r2",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:42:42.111Z",
-        "reviewed_sha": "0164fbcd564891d7c1b2d4837143856bd4365ffb",
-        "evidence": "Statement narrowed per owner card 2026-12-07 to what the lean.ref proves; cited parts carry cites."
+        "reviewed_at": "2026-12-08T00:52:04.856Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "severity": "major",
+        "evidence": "md:31 item 5 still asserts '1 < V_lo < V_hi < (q(q-1))^-1 < q((q-1)(2q-1))^-1 over Q for q in [11099/10000, 11100/10000]' (V_lo,V_hi undefined); NineStrandConditionalDischarge.lean:1792-1801 proves only the symbolic part. Also md:35-38 item 7 states Q_beta(3H)=2Lambda L(q)-dE_Coul unconditionally while lean:1685 takes [NineStrandEnergyBalance mn mp me 0 dF] (the C9-H postulate)."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:42:42.111Z"
+  "updated_at": "2026-12-08T00:52:04.856Z",
+  "source_hashes": null
 }

@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "otsuka2005",
+  "type": "article-journal",
+  "title": "Evolution of Nuclear Shells due to the Tensor Force",
+  "author": [
+    {
+      "family": "Otsuka",
+      "given": "Takaharu"
+    },
+    {
+      "family": "Suzuki",
+      "given": "Toshio"
+    },
+    {
+      "family": "Fujimoto",
+      "given": "Rintaro"
+    },
+    {
+      "family": "Grawe",
+      "given": "Hubert"
+    },
+    {
+      "family": "Akaishi",
+      "given": "Yoshinori"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "95",
+  "issue": "23",
+  "page": "232502",
+  "DOI": "10.1103/PhysRevLett.95.232502",
+  "URL": "https://doi.org/10.1103/PhysRevLett.95.232502"
+}

@@ -19,8 +19,9 @@
   ],
   "cites": [
     "references/murasugi1996",
-    "references/morton1986",
-    "references/franks1987"
+    "references/lickorish1997",
+    "references/franks1987",
+    "references/morton1986"
   ],
   "tags": [
     "neutrino",
@@ -33,7 +34,7 @@
     "photon",
     "virtual-particles"
   ],
-  "leanRef": "qou:QOU.Archimedean.T35_box_braid_combinatorial_core",
+  "leanRef": "qou:QOU.Archimedean.photon_neutrino_requires_T35",
   "text": "box-braid-irreducibility.md",
   "leanSource": "box-braid-irreducibility.lean",
   "provenance": "authored"

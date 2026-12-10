@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:mass-identity-unique",
   title: "Uniqueness of the inertial mass identity",
-  lean: { ref: "qou:QOU.MassIdentity.unique",
+  lean: { ref: "qou:QOU.MassIdentity.scaling_of_induced_comultiplication",
     validation: "not_checked",
   },
   uses: [

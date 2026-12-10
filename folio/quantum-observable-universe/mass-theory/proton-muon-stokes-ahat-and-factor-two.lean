@@ -50,4 +50,58 @@ theorem proton_muon_stokes_ahat_and_factor_two_bridge
   ProtonMuonCarrierAndFactorTwoBridge.proton_muon_stokes_ahat_and_factor_two_bridge
     qU w hloop hsym hq h1 h2 hp hreq h2f hmu hf
 
+/-- **Full statement** of `prop:proton-muon-stokes-ahat-and-factor-two`, every clause of the
+four items in one conjunction:
+1. `h_q = (q + 1) ħ_q` and `q ħ_q² = q + q⁻¹ - 2` for a unit `q` of a commutative ring, and the
+   relative muon residual `(m_μ - r_μ)/r_μ = (12 - k_req)/(2 r_μ F_Bor(q))` over a field;
+2. `(q(X) ħ_q(X)²) Â(X)² = X²` in `ℚ[[X]]`, the coefficients `1, -1/12, 1/240, -1/6048` of
+   `Â(X)²`, and the divided-power cleared-denominator identity through degree `8`;
+3. `Σ_{u,v} w(u,v) = 2 Σ_{u<v} w(u,v)`, its constant-load form `|V| d = 2 Σ_{u<v} w(u,v)`, and the
+   counts `2·4 = 8`, `2·6 = 12`;
+4. the `H_3(q)` Plancherel partition of unity, bar duality, and the four weights equal to `1/6`
+   at `q = 1`.
+
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.md -/
+theorem proton_muon_stokes_ahat_and_factor_two
+    {R : Type*} [CommRing R] (qU : Rˣ) {γ : ℕ → R} (hγ : IsDividedPowerSeq γ)
+    {V : Type*} [Fintype V] [LinearOrder V] (w : V → V → R) (d : R)
+    (hloop : ∀ v : V, w v v = 0) (hsym : ∀ u v : V, w u v = w v u)
+    (hreg : ∀ u : V, (∑ v : V, w u v) = d)
+    {F : Type*} [Field F] {q v mpRatio mmuExp kReq : F}
+    (hq : q ≠ 0) (h1 : 1 + q ≠ 0) (h2 : 1 + q + q ^ 2 ≠ 0)
+    (hp : massProton q v = mpRatio)
+    (hreq : 2 * mmuExp * fBor q - kReq = mpRatio)
+    (h2f : (2 : F) ≠ 0) (h3f : (3 : F) ≠ 0) (hmu : mmuExp ≠ 0) (hf : fBor q ≠ 0) :
+    (heckeStepUnit qU = ((qU : R) + 1) * hbarQUnit qU ∧
+      (qU : R) * (hbarQUnit qU) ^ 2 = symmChordUnit qU ∧
+      (massMuon q v - mmuExp) / mmuExp = (12 - kReq) / (2 * mmuExp * fBor q)) ∧
+    ((qSeries * hbarQSeries ^ 2) * ahatSqSeries = PowerSeries.X ^ 2 ∧
+      PowerSeries.coeff 0 ahatSqSeries = 1 ∧
+      PowerSeries.coeff 2 ahatSqSeries = -(1 / 12) ∧
+      PowerSeries.coeff 4 ahatSqSeries = 1 / 240 ∧
+      PowerSeries.coeff 6 ahatSqSeries = -(1 / 6048) ∧
+      ((2 * γ 2) * (210 * γ 0) = 210 * (γ 1 * γ 1) ∧
+        (2 * γ 2) * (-35 * γ 2) + (2 * γ 4) * (210 * γ 0) = 0 ∧
+        (2 * γ 2) * (21 * γ 4) + (2 * γ 4) * (-35 * γ 2) + (2 * γ 6) * (210 * γ 0) = 0 ∧
+        (2 * γ 2) * (-25 * γ 6) + (2 * γ 4) * (21 * γ 4) + (2 * γ 6) * (-35 * γ 2) +
+          (2 * γ 8) * (210 * γ 0) = 0)) ∧
+    (siteIncidentSum w = 2 * unorderedBondSum w ∧
+      (Fintype.card V : R) * d = 2 * unorderedBondSum w ∧
+      2 * 4 = (8 : ℕ) ∧ 2 * 6 = (12 : ℕ)) ∧
+    (plancherelTrivIwahori q + 2 * plancherelStdIwahori q + plancherelSignIwahori q = 1 ∧
+      plancherelSignIwahori q⁻¹ = plancherelTrivIwahori q ∧
+      plancherelSignIwahori (1 : F) = 1 / 6 ∧
+      plancherelSignQuadratic (1 : F) = 1 / 6 ∧
+      plancherelSignBalanced (1 : F) = 1 / 6 ∧
+      plancherelTrivIwahori (1 : F) = 1 / 6) := by
+  obtain ⟨hc0, _, hc2, _, hc4, _, hc6⟩ := coeff_ahatSqSeries_low
+  exact ⟨⟨heckeStepUnit_eq_q_add_one_mul_hbarQUnit qU, q_mul_hbarQUnit_sq_eq_symmChordUnit qU,
+      muon_rel_error_eq_twelve_sub_kReq_div hp hreq h2f hmu hf⟩,
+    ⟨q_mul_hbarQ_sq_mul_ahatSqSeries_eq_X_sq, hc0, hc2, hc4, hc6,
+      ahat_divided_power_cleared_denom_order8 hγ⟩,
+    ⟨siteIncidentSum_eq_two_mul_unorderedBondSum w hloop hsym,
+      regular_site_load_eq_two_mul_unorderedBondSum w d hloop hsym hreg, by norm_num, by norm_num⟩,
+    ⟨h3_iwahori_plancherel_sum_eq_one h1 h2, plancherelSignIwahori_inv_eq_triv hq h1 h2,
+      plancherelSign_candidates_at_one h2f h3f⟩⟩
+
 end QOU.MassTheory

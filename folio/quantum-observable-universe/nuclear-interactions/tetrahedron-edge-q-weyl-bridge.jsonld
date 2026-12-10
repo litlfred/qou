@@ -38,7 +38,7 @@
     "triality",
     "ahat-polynomial"
   ],
-  "leanRef": "qou:QOU.Nuclear.TetrahedronEdgeQWeylBridgeBlock.tetrahedron_edge_q_weyl_bridge_full",
+  "leanRef": "qou:QOU.Nuclear.TetrahedronEdgeQWeylBridge.tetrahedron_edge_q_weyl_bridge_complete",
   "text": "tetrahedron-edge-q-weyl-bridge.md",
   "leanSource": "tetrahedron-edge-q-weyl-bridge.lean",
   "provenance": "authored"

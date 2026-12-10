@@ -24,7 +24,7 @@
     "exterior-derivative",
     "deformation"
   ],
-  "leanRef": "qou:QOU.categorical_dq_squared",
+  "leanRef": "qou:QOU.CategoricalDqSquared.categorical_dq_squared",
   "text": "categorical-dq-squared.md",
   "leanSource": "categorical-dq-squared.lean",
   "provenance": "authored"

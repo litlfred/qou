@@ -1649,19 +1649,19 @@
       {
         "field_hash": {
           "md": "3729f431c8f9",
-          "ts": "ee2d4bc1dfcf",
-          "lean": "923359e4ba1e",
-          "lean_statement": "8c83b92e697f"
+          "ts": "07701ff79044",
+          "lean": "309ae81bccf7",
+          "lean_statement": "49e5c2023b19"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:37.991Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "The old ref already matched the boxed claim (generic z, the two reduced inequalities as hypotheses, so mu- < z+d < mu+). The new ring-first sibling restates it with inverses carried as qi, w, s, and also formalises the proof's reduction at z = q^3/(q^2+1), h = q - 1/q, q > 0: floor iff q^3 < q^2+1 (floor_iff), ceiling iff q^5-q^4+q^3-q^2-1 < 0 (ceiling_iff), and band_at_markov_param under those polynomial conditions. Not formalised: the numerical roots 1.4656 and 1.2499, the monotonicity-on-q>=1 sentence, and the q0 table."
+        "reviewed_at": "2026-12-08T00:18:15.777Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Nuclear/GramSignature.lean:696 band_strictly_between takes exactly the two reduced inequalities and d in [-h,0] and concludes mu_- < z+d < mu_+ over an ordered field, for general z (statement's z=q^3/(q^2+1) is a special case); proof's floor/ceiling steps match. Findings: the q-polynomial reductions (q^3<q^2+1, q^5-q^4+q^3-q^2-1<0) in the proof are unformalised; the statement prose cites the empirical B_AME(2H) point (.md:40) - measured values should not sit in a proposition."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2294,5 +2294,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:37.991Z"
+  "updated_at": "2026-12-08T00:18:15.777Z"
 }

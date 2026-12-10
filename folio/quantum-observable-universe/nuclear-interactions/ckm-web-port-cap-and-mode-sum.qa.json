@@ -4,41 +4,21 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "d23411a62853",
-          "ts": "1708684684b1",
-          "lean": "fbb1f04c8e5e",
-          "lean_statement": "7b743b134a07"
-        },
-        "result": "warn",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T19:32:38.556Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "severity": "minor",
-        "evidence": "The old ref proved only the two 3A cap inequalities of item 1, though non-vacuously. The new theorem adds: the port counts, neutrality, handshake and K_4/K_5 saturation; the handshaking identity; all item-2 reductions ([2]^2 - [3] = 1, circle, tadpole, bigon, meridian, square), |S3| = 6, |S4| = 24, 1440, and S3/S4 invariance; and item 3's finite mode-sum identity, the formal power-series identities and the closed form of M_1. Webs are modelled by explicit small matrices; that is the same reading the narrative proof uses.",
-        "notes": "Item 3's enclosures 1760 < Li_-2(q^-1) < 1761 and 1954 < M_1(q) < 1955 on q in [1109978, 1109979]*10^-6 are numerical-q0 statements. They remain in the library (modeSumMultiplierM1_proton_bracket) but are left out of the new ref. Proposed: move them to a comparison remark. Draft: drop 'whenever 1109978/1000000 <= q <= 1109979/1000000, 1760 < Li_-2(q^-1) < 1761 and 1954 < M_1(q) < 1955' from item 3 and put it in a benchmark note."
-      },
-      {
-        "field_hash": {
-          "md": "125e188e37bb",
-          "ts": "1708684684b1",
-          "lean": "fbb1f04c8e5e",
-          "lean_statement": "7b743b134a07"
+          "md": "9f58b947fc54",
+          "ts": "e13b439a024d",
+          "lean": "74fd6ef7e581"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:42:42.141Z",
-        "reviewed_sha": "0164fbcd564891d7c1b2d4837143856bd4365ffb",
-        "evidence": "Statement narrowed per owner card 2026-12-07 to what the lean.ref proves; cited parts carry cites."
+        "reviewed_at": "2026-12-08T00:17:59.173Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "All three items formalised sorry-free in lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean at matching generality: handshake identity :158 and both 3A port-cap bounds :278 (ordered comm ring, more general than the stated strict ordered field), q-identities/elliptic square :362-:437, S3/S4 invariance :501-:536, finite mode-sum identity :577, PowerSeries Q identities :645, M1 closed form :725; q0 evaluation is correctly outside the proposition."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:42:42.141Z"
+  "updated_at": "2026-12-08T00:17:59.173Z"
 }

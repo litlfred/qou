@@ -35,7 +35,7 @@
     "mass-ratio",
     "third-generation"
   ],
-  "leanRef": "qou:QOU.Mass.Gen3.phiMassRatio",
+  "leanRef": "qou:QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert.gen3_meson_phi_hecke_seifert",
   "text": "gen3-meson-phi-hecke-seifert.md",
   "leanSource": "gen3-meson-phi-hecke-seifert.lean",
   "provenance": "authored"

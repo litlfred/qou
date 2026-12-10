@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-coupled-qou-beyond-sm-predictive-system-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:coupled-qou-beyond-sm-predictive-system-comparison",
+  "kind": "remark",
+  "title": "Empirical comparison: coupled three-stage beyond-Standard-Model electroweak, quark, and neutrino running and opposite-sign neutral-atomic $Q_{\\beta^-}$ and $Q_\\alpha$ electron rearrangement shifts",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-coupled-qou-beyond-sm-predictive-system",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-coupled-qou-beyond-sm-predictive-system",
+  "cites": [
+    "references/georgi-quinn-weinberg1974",
+    "references/pendleton-ross1981",
+    "references/chetyrkin-kniehl-steinhauser1997",
+    "references/antusch-drees-kersten-lindner-ratz2001",
+    "references/thomas1927",
+    "references/froman1957",
+    "references/pdg2024",
+    "references/esteban-nufit2024",
+    "references/ame2020",
+    "references/nubase2020"
+  ],
+  "tags": [
+    "benchmarks",
+    "weinberg-angle",
+    "bottom-quark-mass",
+    "neutrino-masses",
+    "beta-decay",
+    "alpha-decay"
+  ],
+  "text": "coupled-qou-beyond-sm-predictive-system-comparison.md",
+  "provenance": "authored"
+}

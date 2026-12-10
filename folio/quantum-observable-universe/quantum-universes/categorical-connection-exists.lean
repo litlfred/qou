@@ -1,4 +1,7 @@
 import QOU.Core.GaugeTheory
+import Mathlib.RingTheory.Kaehler.Basic
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.LinearAlgebra.Dual.Defs
 
 
 /-!
@@ -40,5 +43,14 @@ theorem CategoricalConnection.exists
      leibniz_rhs :=
        fh.mul ≫ (CategoryTheory.MonoidalCategory.rightUnitor fh.obj).inv
      leibniz := rfl }⟩
+
+/-- **Existence of a categorical connection** ([`prop:categorical-connection-exists`]), in
+    the module model: for commutative `A` over `R`, the universal derivation
+    `d : A → Ω¹_{A/R}` is a connection (it satisfies the Leibniz rule). -/
+-- Ref: [leitner2026] quantum-universes/categorical-connection-exists-proof.md
+theorem CategoricalConnection.exists_kaehler (R A : Type*) [CommRing R] [CommRing A]
+    [Algebra R A] :
+    ∃ c : Derivation R A (Ω[A⁄R]), ∀ a b : A, c (a * b) = a • c b + b • c a :=
+  ⟨KaehlerDifferential.D R A, fun a b => (KaehlerDifferential.D R A).leibniz a b⟩
 
 end QOU

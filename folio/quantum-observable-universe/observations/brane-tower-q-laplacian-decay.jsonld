@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-heat-equation",
     "papers/quantum-observable-universe/blocks/def-q-resolvent",
-    "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum"
+    "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-brane-tower-q-laplacian-decay"

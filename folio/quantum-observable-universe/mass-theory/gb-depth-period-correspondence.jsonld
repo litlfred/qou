@@ -15,7 +15,8 @@
   "title": "GS-depth $\\leftrightarrow$ Goncharov period-depth correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists",
-    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-unique",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal",
     "papers/quantum-observable-universe/blocks/def-q-resolvent",
     "papers/quantum-observable-universe/blocks/lem-surreal-squeeze",
     "papers/quantum-observable-universe/blocks/rem-figure-8-archimedean-illustration",

@@ -27,8 +27,7 @@
     "markov-trace",
     "deuteron"
   ],
-  "leanRef": "qou:QOU.Nuclear.BindingFunctionalIsTheLog.binding_functional_is_the_log",
+  "leanRef": "qou:QOU.QBeta.InterfaceScalar.binding_functional_is_the_log_package",
   "text": "binding-functional-is-the-log.md",
-  "leanSource": "binding-functional-is-the-log.lean",
   "provenance": "authored"
 }

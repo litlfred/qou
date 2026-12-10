@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:neutron-proton-isospin-two-row-em-bridge",
   lean: {
-    ref: "qou:QOU.Nuclear.NeutronProtonIsospinTwoRowEmBridgeBlock.neutron_proton_isospin_two_row_em_bridge_full",
+    ref: "qou:QOU.Nuclear.NeutronProtonIsospinTwoRowBridge.neutron_proton_isospin_two_row_and_em_bridge_full_package",
     validation: "leanok",
   },
   title:

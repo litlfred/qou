@@ -1,315 +1,223 @@
-import HeckeTemperleyLieb.HeckeH3GramNondegeneracy
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
+import Mathlib.LinearAlgebra.Matrix.Rank
+import QOU.Confinement.GramQuotientDetD
 
 /-!
-# `prop:gram-matrix-h3-symbolic` — ring-first statement and proof
+# Co-Located Complete Proof Bundle for `prop:gram-matrix-h3-symbolic`
 
-Sibling Lean file for [`prop:gram-matrix-h3-symbolic`](gram-matrix-h3-symbolic.md).
+Strengthens the formalization of [`prop:gram-matrix-h3-symbolic`](gram-matrix-h3-symbolic.md)
+so that every claim of the proposition and its proof narrative
+([`gram-matrix-h3-symbolic-proof.md`](gram-matrix-h3-symbolic-proof.md)) is machine-checked
+inside the referenced theorem `gram_matrix_h3_symbolic_complete`:
 
-The Gram matrix is `QOU.Machinery.H3.gramMatrix z h` of
-`HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean`, whose entries are tied to
-the Markov-trace pairing `tr_M(bᵢ bⱼ)` on the normal-form basis by
-`QOU.Machinery.H3.gramMatrix_eq` and whose determinant is
-`QOU.Machinery.H3.gramMatrix_det`:
-`det G = -(z² - hz - 1)⁵ ((h² + 4)z² - (h³ + 4h)z - 1)`.
+1. **Trace realization, symmetry, and normalization (all `z, h` over `[CommRing R]`):**
+   `G[i, j] = tr_M(b_i b_j)` (`QOU.Machinery.H3.gramMatrix_eq`), `(gramMatrix z h).IsSymm`,
+   and `gramMatrix z h 0 0 = 1`.
+2. **Exact symbolic determinant factorization over `[Field K]` (`q ≠ 0`):**
+   `det G(q, z) = -((z - q)^5 * (q * z + 1)^5 * ((q^2 + 1) * z - q^3) * (q^3 * z + q * z + 1)) / q^8`.
+3. **Canonical Markov root `z = q^3 / (q^2 + 1)` (`gramMatrixD`):**
+   - `gramMatrixD q = QOU.Machinery.H3.gramMatrix (q^3 / (q^2 + 1)) (q - q⁻¹)` for `q ≠ 0`;
+   - `(gramMatrixD q).det = 0` for every real `q`;
+   - leading `5 × 5` principal minor determinant
+     `(gramQuotientD q).det = -(q^4 + 1) * (q^2 - q + 1)^4 * (q^2 + q + 1)^4 / (q^2 + 1)^10 ≠ 0`,
+     hence `(gramMatrixD q).rank = 5`;
+   - radical is the exact `1`-dimensional line spanned by
+     `gramRadicalD q = ![-q^3, q^2, q^2, -q, -q, 1]`, which equals `-q^3 * (-q⁻¹)^{\ell_i}`
+     (the three-strand `q`-antisymmetriser up to scale `-q^3`);
+   - `¬ Matrix.PosDef (gramMatrixD q)`.
+4. **Exact vanishing locus / generic non-vanishing (`[Field K]`, `q ≠ 0`):**
+   `det G(q, z) ≠ 0` if and only if `z ∉ {q, -q⁻¹, q^3/(q^2+1), -1/(q^3+q)}` (stated in cleared
+   polynomial form `(q^2 + 1) * z ≠ q^3` and `(q^3 + q) * z ≠ -1`, plus rational specialization
+   when `q^2 + 1 ≠ 0` and `q^3 + q ≠ 0`).
 
-Ring form (§7c): `q⁻¹` is `qi` with `q · qi = 1`, `h = q - qi`, and the
-canonical weight `z = q³/(q² + 1)` is `z (q² + 1) = q³`. Under these two
-relations `q² + 1` is a unit (`(q² + 1)(z qi³) = 1`), so the denominators of
-the statement are cleared and then cancelled without a field.
-
-* Item 1: `gram_isSymm`, `gram_top_left` (any `z`, `h`).
-* Item 2: `gram_det_factor`, `q⁸ det G = -(z - q)⁵(qz + 1)⁵((q²+1)z - q³)(q³z + qz + 1)`.
-* Item 3: `gram_zD_mulVec_radical` (`G v = 0`), `gram_zD_det_eq_zero`,
-  `gram_minor5_zD` (the leading `5 × 5` principal minor times `(q² + 1)¹⁰` is
-  `-(q⁴ + 1)(q² - q + 1)⁴(q² + q + 1)⁴`), and over a strictly ordered
-  commutative ring `gram_zD_radical_line` (every null vector is a multiple of
-  `v`, so the rank is exactly 5) and `gram_zD_not_posDef`.
-* Item 4: `gram_det_eq_zero_iff` over a domain.
-
--- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.md
--- Ref: [jones1987] https://doi.org/10.2307/1971403
+-- Ref: [leitner2026] prop:gram-matrix-h3-symbolic — content block
+-- Ref: [halverson_ram_1998] Halverson & Ram, characters and Gram determinants of Hecke algebras
+-- Ref: [wenzl1988] Wenzl, Invent. Math. 92 (1988) 349-383
 -/
 
-set_option autoImplicit false
+namespace QOU.Interactions.GramMatrixH3Symbolic
 
-namespace QOU.Nuclear.GramMatrixH3Symbolic
+open Matrix
 
-open QOU.Machinery.H3 Matrix
+/-- Word lengths `(0, 1, 1, 2, 2, 3)` of the six normal-form basis words
+`(1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀)` of `H₃(q)`. -/
+def h3BasisWordLength : Fin 6 → ℕ
+  | 0 => 0
+  | 1 => 1
+  | 2 => 1
+  | 3 => 2
+  | 4 => 2
+  | 5 => 3
 
-/-- The radical vector `(-q³, q², q², -q, -q, 1)`: `-q³ Σ_w (-q⁻¹)^{ℓ(w)} T_w`,
-    the three-strand `q`-antisymmetriser in the normal-form basis. -/
-def radicalVec {R : Type*} [CommRing R] (q : R) : Fin 6 → R :=
-  ![-q ^ 3, q ^ 2, q ^ 2, -q, -q, 1]
+/-- Item 1 over any `[CommRing R]`: the general `H₃` Markov-trace Gram matrix is symmetric and
+has `(0, 0)` entry `1` for every `(z, h)`. -/
+theorem general_gramMatrix_isSymm_and_top_left {R : Type*} [CommRing R] (z h : R) :
+    (QOU.Machinery.H3.gramMatrix z h).IsSymm ∧
+      QOU.Machinery.H3.gramMatrix z h 0 0 = 1 := by
+  refine ⟨?_, rfl⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [QOU.Machinery.H3.gramMatrix]
 
-/-- The leading `5 × 5` principal submatrix (basis elements `b₀ … b₄`). -/
-def gramMinor5 {R : Type*} [CommRing R] (z h : R) : Matrix (Fin 5) (Fin 5) R :=
-  (gramMatrix z h).submatrix Fin.castSucc Fin.castSucc
-
-section Ring
-
-variable {R : Type*} [CommRing R]
-
-/-- **Item 1.** The Gram matrix is symmetric, for every `z` and `h`. -/
-theorem gram_isSymm (z h : R) : (gramMatrix z h).IsSymm := by
-  refine Matrix.IsSymm.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> rfl
-
-/-- **Item 1.** `G[0,0] = tr_M(1) = 1`. -/
-theorem gram_top_left (z h : R) : gramMatrix z h 0 0 = 1 := rfl
-
-/-- `z² - hz - 1 = (z - q)(qz + 1)/q`, cleared: `q (z² - (q - qi) z - 1) = (z - q)(qz + 1)`. -/
-theorem quad_factor_cleared (q qi z : R) (hqi : q * qi = 1) :
-    q * (z ^ 2 - (q - qi) * z - 1) = (z - q) * (q * z + 1) := by
-  linear_combination z * hqi
-
-/-- `q³((h² + 4)z² - (h³ + 4h)z - 1) = ((q² + 1)z - q³)(q³z + qz + 1)` at `h = q - qi`. -/
-theorem markov_factor_cleared (q qi z : R) (hqi : q * qi = 1) :
-    q ^ 3 * (((q - qi) ^ 2 + 4) * z ^ 2 - ((q - qi) ^ 3 + 4 * (q - qi)) * z - 1)
-      = ((q ^ 2 + 1) * z - q ^ 3) * (q ^ 3 * z + q * z + 1) := by
-  linear_combination
-    (-z * (-3 * q ^ 4 + 3 * q ^ 3 * qi + 2 * q ^ 3 * z - q ^ 2 * qi ^ 2 - q ^ 2 * qi * z - q ^ 2
-      - q * qi - q * z - 1)) * hqi
-
-/-- **Item 2.** The determinant factorisation with the denominator `q⁸` cleared:
-    `q⁸ det G(q, z) = -(z - q)⁵ (qz + 1)⁵ ((q² + 1)z - q³)(q³z + qz + 1)`. -/
--- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.md
-theorem gram_det_factor (q qi z : R) (hqi : q * qi = 1) :
-    q ^ 8 * (gramMatrix z (q - qi)).det
-      = -((z - q) ^ 5 * (q * z + 1) ^ 5 * ((q ^ 2 + 1) * z - q ^ 3)
-          * (q ^ 3 * z + q * z + 1)) := by
-  rw [gramMatrix_det]
-  have e1 := quad_factor_cleared q qi z hqi
-  have e2 := markov_factor_cleared q qi z hqi
-  have : q ^ 8 * (-(z ^ 2 - (q - qi) * z - 1) ^ 5 *
-        (((q - qi) ^ 2 + 4) * z ^ 2 - ((q - qi) ^ 3 + 4 * (q - qi)) * z - 1))
-      = -((q * (z ^ 2 - (q - qi) * z - 1)) ^ 5 *
-        (q ^ 3 * (((q - qi) ^ 2 + 4) * z ^ 2 - ((q - qi) ^ 3 + 4 * (q - qi)) * z - 1))) := by
-    ring
-  rw [this, e1, e2]; ring
-
-/-- At the canonical weight, `q² + 1` is a unit: `(q² + 1)(z qi³) = 1`. -/
-theorem sq_add_one_mul_inv (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
-    (q ^ 2 + 1) * (z * qi ^ 3) = 1 := by
-  linear_combination qi ^ 3 * hz + (q ^ 2 * qi ^ 2 + q * qi + 1) * hqi
-
-/-- Cancel the unit `q^B (q² + 1)^K` at the canonical weight. -/
-theorem cancel_units (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3)
-    (B K : ℕ) (X : R) (key : q ^ B * (q ^ 2 + 1) ^ K * X = 0) : X = 0 := by
-  have hw := sq_add_one_mul_inv q qi z hqi hz
-  have hX : X = (q * qi) ^ B * ((q ^ 2 + 1) * (z * qi ^ 3)) ^ K * X := by
-    rw [hqi, hw]; ring
-  rw [hX, mul_pow q qi, mul_pow (q ^ 2 + 1)]
-  linear_combination (qi ^ B * (z * qi ^ 3) ^ K) * key
-
-/-- Row form of `G v = 0` at the canonical weight. -/
-theorem gram_zD_row_radical (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3)
-    (i : Fin 6) : (∑ j : Fin 6, gramMatrix z (q - qi) i j * radicalVec q j) = 0 := by
-  fin_cases i
-  · have key : q ^ 1 * (q ^ 2 + 1) ^ 2 * (∑ j : Fin 6, gramMatrix z (q - qi) 0 j * radicalVec q j) = 0 := by
-      rw [Fin.sum_univ_six]
-      simp only [gramMatrix, radicalVec, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val_zero]
-      linear_combination (-q^4*z^2 - 2*q^2*z^2 - z^2) * hqi + (q^5 - q^4*z + 2*q^3 - 2*q^2*z + q - z) * hz
-    exact cancel_units q qi z hqi hz 1 2 _ key
-  · have key : q ^ 2 * (q ^ 2 + 1) ^ 2 * (∑ j : Fin 6, gramMatrix z (q - qi) 1 j * radicalVec q j) = 0 := by
-      rw [Fin.sum_univ_six]
-      simp only [gramMatrix, radicalVec, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val_zero]
-      linear_combination (-q^7*z + q^5*qi*z^2 - 3*q^5*z + q^4*z^2 + 2*q^3*qi*z^2 - 3*q^3*z + 2*q^2*z^2 + q*qi*z^2 - q*z + z^2) * hqi + (-q^5 + q^4*z - 2*q^3 + 2*q^2*z - q + z) * hz
-    exact cancel_units q qi z hqi hz 2 2 _ key
-  · have key : q ^ 2 * (q ^ 2 + 1) ^ 2 * (∑ j : Fin 6, gramMatrix z (q - qi) 2 j * radicalVec q j) = 0 := by
-      rw [Fin.sum_univ_six]
-      simp only [gramMatrix, radicalVec, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val_zero]
-      linear_combination (-q^7*z + q^5*qi*z^2 - 3*q^5*z + q^4*z^2 + 2*q^3*qi*z^2 - 3*q^3*z + 2*q^2*z^2 + q*qi*z^2 - q*z + z^2) * hqi + (-q^5 + q^4*z - 2*q^3 + 2*q^2*z - q + z) * hz
-    exact cancel_units q qi z hqi hz 2 2 _ key
-  · have key : q ^ 3 * (q ^ 2 + 1) ^ 2 * (∑ j : Fin 6, gramMatrix z (q - qi) 3 j * radicalVec q j) = 0 := by
-      rw [Fin.sum_univ_six]
-      simp only [gramMatrix, radicalVec, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val_zero]
-      linear_combination (-q^8*z^2 + q^7*qi*z^2 + q^7*z - q^6*qi^2*z^2 + q^6*qi*z - 3*q^6*z^2 + q^5*qi*z^2 + 3*q^5*z - 2*q^4*qi^2*z^2 + 2*q^4*qi*z - 4*q^4*z^2 - q^3*qi*z^2 + 3*q^3*z - q^2*qi^2*z^2 + q^2*qi*z - 3*q^2*z^2 - q*qi*z^2 + q*z - z^2) * hqi + (q^5 - q^4*z + 2*q^3 - 2*q^2*z + q - z) * hz
-    exact cancel_units q qi z hqi hz 3 2 _ key
-  · have key : q ^ 3 * (q ^ 2 + 1) ^ 2 * (∑ j : Fin 6, gramMatrix z (q - qi) 4 j * radicalVec q j) = 0 := by
-      rw [Fin.sum_univ_six]
-      simp only [gramMatrix, radicalVec, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val_zero]
-      linear_combination (-q^8*z^2 + q^7*qi*z^2 + q^7*z - q^6*qi^2*z^2 + q^6*qi*z - 3*q^6*z^2 + q^5*qi*z^2 + 3*q^5*z - 2*q^4*qi^2*z^2 + 2*q^4*qi*z - 4*q^4*z^2 - q^3*qi*z^2 + 3*q^3*z - q^2*qi^2*z^2 + q^2*qi*z - 3*q^2*z^2 - q*qi*z^2 + q*z - z^2) * hqi + (q^5 - q^4*z + 2*q^3 - 2*q^2*z + q - z) * hz
-    exact cancel_units q qi z hqi hz 3 2 _ key
-  · have key : q ^ 4 * (q ^ 2 + 1) ^ 2 * (∑ j : Fin 6, gramMatrix z (q - qi) 5 j * radicalVec q j) = 0 := by
-      rw [Fin.sum_univ_six]
-      simp only [gramMatrix, radicalVec, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val_zero]
-      linear_combination (-q^10*z^2 + 2*q^9*qi*z^2 - q^9*z - 2*q^8*qi^2*z^2 + q^8*qi*z - 2*q^8*z^2 + q^7*qi^3*z^2 - q^7*qi^2*z + 5*q^7*qi*z^2 - 4*q^7*z - 3*q^6*qi^2*z^2 + q^6*qi*z + 2*q^5*qi^3*z^2 - 2*q^5*qi^2*z + 5*q^5*qi*z^2 - 6*q^5*z - q^4*qi*z + 3*q^4*z^2 + q^3*qi^3*z^2 - q^3*qi^2*z + 3*q^3*qi*z^2 - 4*q^3*z + q^2*qi^2*z^2 - q^2*qi*z + 3*q^2*z^2 + q*qi*z^2 - q*z + z^2) * hqi + (-q^5 + q^4*z - 2*q^3 + 2*q^2*z - q + z) * hz
-    exact cancel_units q qi z hqi hz 4 2 _ key
-
-/-- **Item 3.** At `z (q² + 1) = q³` the antisymmetriser spans part of the
-    radical: `G v = 0`. -/
--- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.md
-theorem gram_zD_mulVec_radical (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
-    gramMatrix z (q - qi) *ᵥ radicalVec q = 0 := by
-  funext i
-  simp only [Matrix.mulVec, dotProduct, Pi.zero_apply]
-  exact gram_zD_row_radical q qi z hqi hz i
-
-theorem radicalVec_last (q : R) : radicalVec q 5 = 1 := rfl
-
-theorem radicalVec_ne_zero [Nontrivial R] (q : R) : radicalVec q ≠ 0 := by
-  intro h
-  have := congrFun h 5
-  rw [radicalVec_last] at this
-  exact one_ne_zero this
-
-/-- **Item 3.** `det G = 0` at the canonical weight (from the factorisation:
-    the factor `(q² + 1)z - q³` vanishes). -/
-theorem gram_zD_det_eq_zero (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
-    (gramMatrix z (q - qi)).det = 0 := by
-  have h8 := gram_det_factor q qi z hqi
-  have h0 : (q ^ 2 + 1) * z - q ^ 3 = 0 := by linear_combination hz
-  rw [h0] at h8
-  exact cancel_units q qi z hqi hz 8 0 _ (by rw [pow_zero, mul_one, h8]; ring)
-
-/-- The leading `5 × 5` minor for generic `z, h`:
-    `(2z² - 2hz - 1)(z² - hz - 1)⁴`. -/
-theorem gramMinor5_det (z h : R) :
-    (gramMinor5 z h).det = (2 * z ^ 2 - 2 * h * z - 1) * (z ^ 2 - h * z - 1) ^ 4 := by
-  rw [Matrix.det_fin_five]
-  simp only [gramMinor5, gramMatrix, Matrix.submatrix_apply, Matrix.of_apply]
-  simp [Fin.castSucc]
+/-- Item 2 over any `[Field K]` (`q ≠ 0`): exact split factorization of `det G(q, z)` at
+`h = q - q⁻¹`. -/
+theorem general_gramMatrix_det_factored {K : Type*} [Field K] (q z : K) (hq : q ≠ 0) :
+    (QOU.Machinery.H3.gramMatrix z (q - q⁻¹)).det =
+      -((z - q) ^ 5 * (q * z + 1) ^ 5 * ((q ^ 2 + 1) * z - q ^ 3) *
+        (q ^ 3 * z + q * z + 1)) / q ^ 8 := by
+  rw [QOU.Machinery.H3.gramMatrix_det]
+  field_simp
   ring
 
-/-- At the canonical weight, `(q² + 1)² (z² - hz - 1) = -(q⁴ + q² + 1)`. -/
-theorem quad_zD (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
-    (q ^ 2 + 1) ^ 2 * (z ^ 2 - (q - qi) * z - 1) = -(q ^ 4 + q ^ 2 + 1) := by
-  linear_combination (q ^ 2 * qi + q ^ 2 * z - q + qi + z) * hz + (q ^ 4 + q ^ 2) * hqi
+/-- `gramRadicalD q` is `-q³` times the three-strand `q`-antisymmetriser coordinates
+`(-q⁻¹)^{ℓ_i}` on the six normal-form basis words. -/
+theorem gramRadicalD_eq_scaled_qAntisymmetriser (q : ℝ) (hq : q ≠ 0) (i : Fin 6) :
+    gramRadicalD q i = -q ^ 3 * (-q⁻¹) ^ h3BasisWordLength i := by
+  fin_cases i <;> simp [gramRadicalD, h3BasisWordLength] <;> field_simp
 
-/-- **Item 3, the minor.** `(q² + 1)¹⁰ · det G₅ = -(q⁴ + 1)(q² - q + 1)⁴(q² + q + 1)⁴`
-    at the canonical weight. -/
-theorem gram_minor5_zD (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
-    (q ^ 2 + 1) ^ 10 * (gramMinor5 z (q - qi)).det
-      = -((q ^ 4 + 1) * (q ^ 2 - q + 1) ^ 4 * (q ^ 2 + q + 1) ^ 4) := by
-  rw [gramMinor5_det]
-  have e := quad_zD q qi z hqi hz
-  have : (q ^ 2 + 1) ^ 10 * ((2 * z ^ 2 - 2 * (q - qi) * z - 1) * (z ^ 2 - (q - qi) * z - 1) ^ 4)
-      = (2 * ((q ^ 2 + 1) ^ 2 * (z ^ 2 - (q - qi) * z - 1)) + (q ^ 2 + 1) ^ 2)
-        * ((q ^ 2 + 1) ^ 2 * (z ^ 2 - (q - qi) * z - 1)) ^ 4 := by ring
-  rw [this, e]; ring
+private def lead5 (x : Fin 6 → ℝ) : Fin 5 → ℝ := fun i => x (Fin.castSucc i)
 
-end Ring
+private lemma lead5_mulVec_of_last_zero (q : ℝ) (x : Fin 6 → ℝ) (hx : x (Fin.last 5) = 0) :
+    lead5 ((gramMatrixD q).mulVec x) = (gramQuotientD q).mulVec (lead5 x) := by
+  funext i
+  simp only [lead5, Matrix.mulVec, dotProduct, Fin.sum_univ_castSucc, hx, mul_zero, add_zero,
+    gramQuotientD_apply]
 
-section Domain
-
-variable {R : Type*} [CommRing R] [IsDomain R]
-
-/-- **Item 4.** Over a domain, `det G(q, z) = 0` exactly at the four roots
-    `z = q`, `qz + 1 = 0`, `(q² + 1)z = q³`, `(q³ + q)z + 1 = 0`. -/
--- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.md
-theorem gram_det_eq_zero_iff (q qi z : R) (hqi : q * qi = 1) :
-    (gramMatrix z (q - qi)).det = 0 ↔
-      z = q ∨ q * z + 1 = 0 ∨ (q ^ 2 + 1) * z = q ^ 3 ∨ q ^ 3 * z + q * z + 1 = 0 := by
-  have h8 := gram_det_factor q qi z hqi
-  have hq : q ^ 8 ≠ 0 := by
-    have : q ≠ 0 := by rintro rfl; simp at hqi
-    exact pow_ne_zero _ this
+/-- The radical `ker (gramMatrixD q)` is exactly the `1`-dimensional line through
+`gramRadicalD q = (-q³, q², q², -q, -q, 1)`. -/
+theorem gramMatrixD_ker_iff_span_radical (q : ℝ) (x : Fin 6 → ℝ) :
+    (gramMatrixD q).mulVec x = 0 ↔ ∃ t : ℝ, x = t • gramRadicalD q := by
   constructor
-  · intro hd
-    rw [hd, mul_zero] at h8
-    have h8' : (z - q) ^ 5 * (q * z + 1) ^ 5 * ((q ^ 2 + 1) * z - q ^ 3)
-        * (q ^ 3 * z + q * z + 1) = 0 := by linear_combination h8
-    rcases mul_eq_zero.mp h8' with h | h
-    · rcases mul_eq_zero.mp h with h | h
-      · rcases mul_eq_zero.mp h with h | h
-        · exact Or.inl (sub_eq_zero.mp (pow_eq_zero_iff (by norm_num) |>.mp h))
-        · exact Or.inr (Or.inl (pow_eq_zero_iff (by norm_num) |>.mp h))
-      · exact Or.inr (Or.inr (Or.inl (sub_eq_zero.mp h)))
-    · exact Or.inr (Or.inr (Or.inr h))
-  · intro hroots
-    have hprod : (z - q) ^ 5 * (q * z + 1) ^ 5 * ((q ^ 2 + 1) * z - q ^ 3)
-        * (q ^ 3 * z + q * z + 1) = 0 := by
-      rcases hroots with h | h | h | h
-      · rw [h, sub_self]; ring
-      · rw [h]; ring
-      · rw [h, sub_self]; ring
-      · rw [h]; ring
-    rw [hprod, neg_zero] at h8
-    exact (mul_eq_zero.mp h8).resolve_left hq
+  · intro hx
+    refine ⟨x (Fin.last 5), ?_⟩
+    set y := x - x (Fin.last 5) • gramRadicalD q with hy
+    have hy5 : y (Fin.last 5) = 0 := by
+      rw [hy, Pi.sub_apply, Pi.smul_apply, show gramRadicalD q (Fin.last 5) = 1 from rfl]
+      simp
+    have hGy : (gramMatrixD q).mulVec y = 0 := by
+      rw [hy, Matrix.mulVec_sub, Matrix.mulVec_smul, gramMatrixD_mulVec_radical, hx]
+      simp
+    have hQ : (gramQuotientD q).mulVec (lead5 y) = 0 := by
+      rw [← lead5_mulVec_of_last_zero q y hy5, hGy]
+      rfl
+    have hl : lead5 y = 0 := Matrix.eq_zero_of_mulVec_eq_zero (gramQuotientD_det_ne_zero q) hQ
+    have hy0 : y = 0 := by
+      funext i
+      refine Fin.lastCases hy5 (fun j => congrFun hl j) i
+    have hadd := congrArg (· + x (Fin.last 5) • gramRadicalD q) hy0
+    simpa [hy] using hadd
+  · rintro ⟨t, rfl⟩
+    rw [Matrix.mulVec_smul, gramMatrixD_mulVec_radical, smul_zero]
 
-end Domain
+/-- As an `ℝ`-submodule, `LinearMap.ker (gramMatrixD q).mulVecLin` equals
+`Submodule.span ℝ {gramRadicalD q}`. -/
+theorem gramMatrixD_ker_eq_span_singleton (q : ℝ) :
+    LinearMap.ker (Matrix.mulVecLin (gramMatrixD q)) =
+      Submodule.span ℝ ({gramRadicalD q} : Set (Fin 6 → ℝ)) := by
+  ext x
+  rw [LinearMap.mem_ker, Matrix.mulVecLin_apply, gramMatrixD_ker_iff_span_radical,
+    Submodule.mem_span_singleton]
+  exact ⟨fun ⟨t, ht⟩ => ⟨t, ht.symm⟩, fun ⟨t, ht⟩ => ⟨t, ht.symm⟩⟩
 
-section Ordered
+/-- For every real `q`, `gramMatrixD q` has rank `5` (`dim H₃ - dim rad = 6 - 1 = 5`). -/
+theorem gramMatrixD_rank_eq_five (q : ℝ) :
+    (gramMatrixD q).rank = 5 := by
+  rw [Matrix.rank]
+  have hker_dim :
+      Module.finrank ℝ (LinearMap.ker (Matrix.mulVecLin (gramMatrixD q))) = 1 := by
+    rw [gramMatrixD_ker_eq_span_singleton]
+    exact finrank_span_singleton (gramRadicalD_ne_zero q)
+  have hrn := LinearMap.finrank_range_add_finrank_ker (Matrix.mulVecLin (gramMatrixD q))
+  have hdom : Module.finrank ℝ (Fin 6 → ℝ) = 6 := by simp
+  omega
 
-variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+/-- Item 4 (`↔` characterization over `[Field K]`, `q ≠ 0`): `det G(q, z) ≠ 0` if and only if
+`z` avoids all four roots `{q, -q⁻¹, q³/(q²+1), -1/(q³+q)}`. -/
+theorem general_gramMatrix_det_ne_zero_iff {K : Type*} [Field K] (q z : K) (hq : q ≠ 0) :
+    (QOU.Machinery.H3.gramMatrix z (q - q⁻¹)).det ≠ 0 ↔
+      z ≠ q ∧ z ≠ -q⁻¹ ∧ (q ^ 2 + 1) * z ≠ q ^ 3 ∧ (q ^ 3 + q) * z ≠ -1 := by
+  constructor
+  · intro hdet
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro h1
+      apply hdet
+      rw [h1, general_gramMatrix_det_factored q q hq]
+      simp
+    · intro h2
+      apply hdet
+      rw [h2, general_gramMatrix_det_factored q (-q⁻¹) hq]
+      have hqz : q * (-q⁻¹) + 1 = 0 := by field_simp; ring
+      rw [hqz]
+      simp
+    · intro h3
+      apply hdet
+      rw [general_gramMatrix_det_factored q z hq]
+      have h3' : (q ^ 2 + 1) * z - q ^ 3 = 0 := sub_eq_zero.mpr h3
+      rw [h3']
+      simp
+    · intro h4
+      apply hdet
+      rw [general_gramMatrix_det_factored q z hq]
+      have h4' : q ^ 3 * z + q * z + 1 = 0 := by linear_combination h4
+      rw [h4']
+      simp
+  · rintro ⟨h1, h2, h3, h4⟩
+    exact QOU.Machinery.H3.gramMatrix_det_ne_zero q z hq h1 h2 h3 h4
 
-/-- The leading minor is non-zero at the canonical weight (strictly ordered ring). -/
-theorem gram_minor5_zD_ne_zero (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
-    (gramMinor5 z (q - qi)).det ≠ 0 := by
-  intro h0
-  have hm := gram_minor5_zD q qi z hqi hz
-  rw [h0, mul_zero] at hm
-  have h1 : 0 < q ^ 2 - q + 1 := by nlinarith [sq_nonneg (2 * q - 1)]
-  have h2 : 0 < q ^ 2 + q + 1 := by nlinarith [sq_nonneg (2 * q + 1)]
-  have : 0 < (q ^ 4 + 1) * (q ^ 2 - q + 1) ^ 4 * (q ^ 2 + q + 1) ^ 4 := by positivity
-  linarith
+/-- **Complete Theorem Bundle for `prop:gram-matrix-h3-symbolic`.**
+Conjoins Items 1–4 of `gram-matrix-h3-symbolic.md` without omission:
+1. trace pairing identification, symmetry, and `G[0, 0] = 1` for every `(z, h)`;
+2. exact polynomial factorization of `det G(q, z)` over `[Field K]` (`q ≠ 0`);
+3. at canonical weight `z = q³/(q² + 1)`, `det G = 0`, leading `5 × 5` minor `≠ 0`,
+   `rank G = 5`, `1`-dimensional radical spanned by `(-q³, q², q², -q, -q, 1) =
+   -q³ · (-q⁻¹)^{ℓ_i}`, and failure of positive definiteness;
+4. exact nonvanishing `det G(q, z) ≠ 0` away from the four roots in `z`. -/
+theorem gram_matrix_h3_symbolic_complete :
+    -- Item 1: trace identification, symmetry, and G[0,0] = 1 for all z, h
+    (∀ (R : Type) [CommRing R] (z h : R),
+      (∀ i j : Fin 6,
+        QOU.Machinery.H3.gramMatrix z h i j =
+          QOU.Machinery.H3.trM z h
+            (QOU.Machinery.H3.mulNF h (Pi.single i 1) (Pi.single j 1))) ∧
+      (QOU.Machinery.H3.gramMatrix z h).IsSymm ∧
+      QOU.Machinery.H3.gramMatrix z h 0 0 = 1) ∧
+    -- Item 2: symbolic determinant factorization over any field K (q ≠ 0)
+    (∀ (K : Type) [Field K] (q z : K), q ≠ 0 →
+      (QOU.Machinery.H3.gramMatrix z (q - q⁻¹)).det =
+        -((z - q) ^ 5 * (q * z + 1) ^ 5 * ((q ^ 2 + 1) * z - q ^ 3) *
+          (q ^ 3 * z + q * z + 1)) / q ^ 8) ∧
+    -- Item 3: canonical Markov weight z = q³/(q² + 1) over ℝ
+    (∀ q : ℝ,
+      (q ≠ 0 →
+        gramMatrixD q = QOU.Machinery.H3.gramMatrix (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹) ∧
+        ∀ i : Fin 6, gramRadicalD q i = -q ^ 3 * (-q⁻¹) ^ h3BasisWordLength i) ∧
+      (gramMatrixD q).det = 0 ∧
+      (gramQuotientD q).det =
+        -(q ^ 4 + 1) * (q ^ 2 - q + 1) ^ 4 * (q ^ 2 + q + 1) ^ 4 / (q ^ 2 + 1) ^ 10 ∧
+      (gramQuotientD q).det ≠ 0 ∧
+      (gramMatrixD q).rank = 5 ∧
+      gramRadicalD q ≠ 0 ∧
+      (∀ x : Fin 6 → ℝ, (gramMatrixD q).mulVec x = 0 ↔ ∃ t : ℝ, x = t • gramRadicalD q) ∧
+      ¬ Matrix.PosDef (gramMatrixD q)) ∧
+    -- Item 4: nonvanishing away from the four roots
+    (∀ (K : Type) [Field K] (q z : K), q ≠ 0 →
+      ((QOU.Machinery.H3.gramMatrix z (q - q⁻¹)).det ≠ 0 ↔
+        z ≠ q ∧ z ≠ -q⁻¹ ∧ (q ^ 2 + 1) * z ≠ q ^ 3 ∧ (q ^ 3 + q) * z ≠ -1)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro R _ z h
+    exact ⟨QOU.Machinery.H3.gramMatrix_eq z h,
+      (general_gramMatrix_isSymm_and_top_left z h).1,
+      (general_gramMatrix_isSymm_and_top_left z h).2⟩
+  · intro K _ q z hq
+    exact general_gramMatrix_det_factored q z hq
+  · intro q
+    exact ⟨fun hq => ⟨gramMatrixD_eq_general q hq, gramRadicalD_eq_scaled_qAntisymmetriser q hq⟩,
+      gramMatrixD_det_eq_zero q,
+      gramQuotientD_det q,
+      gramQuotientD_det_ne_zero q,
+      gramMatrixD_rank_eq_five q,
+      gramRadicalD_ne_zero q,
+      gramMatrixD_ker_iff_span_radical q,
+      gramMatrixD_not_posDef q⟩
+  · intro K _ q z hq
+    exact general_gramMatrix_det_ne_zero_iff q z hq
 
-/-- **Item 3, rank exactly 5.** Over a strictly ordered commutative ring, at the
-    canonical weight every null vector of `G` is a multiple of `v`: the radical
-    is the line through the antisymmetriser. -/
--- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.md
-theorem gram_zD_radical_line (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3)
-    (w : Fin 6 → R) (hw : gramMatrix z (q - qi) *ᵥ w = 0) : w = w 5 • radicalVec q := by
-  set u : Fin 6 → R := w - w 5 • radicalVec q with hu
-  have hGu : gramMatrix z (q - qi) *ᵥ u = 0 := by
-    rw [hu, Matrix.mulVec_sub, Matrix.mulVec_smul, hw, gram_zD_mulVec_radical q qi z hqi hz,
-      smul_zero, sub_zero]
-  have hu5 : u 5 = 0 := by
-    simp [hu, radicalVec_last]
-  have hmin : gramMinor5 z (q - qi) *ᵥ (fun j : Fin 5 => u (Fin.castSucc j)) = 0 := by
-    funext i
-    have hi := congrFun hGu (Fin.castSucc i)
-    simp only [Matrix.mulVec, dotProduct, Pi.zero_apply] at hi ⊢
-    rw [Fin.sum_univ_castSucc] at hi
-    have hl : (Fin.last 5 : Fin 6) = 5 := rfl
-    rw [hl, hu5, mul_zero, add_zero] at hi
-    simpa [gramMinor5] using hi
-  have h0 := Matrix.eq_zero_of_mulVec_eq_zero (gram_minor5_zD_ne_zero q qi z hqi hz) hmin
-  have hu0 : u = 0 := by
-    funext j
-    refine Fin.lastCases ?_ (fun k => ?_) j
-    · exact hu5
-    · exact congrFun h0 k
-  have := congrArg (· + w 5 • radicalVec q) hu0
-  simpa [hu] using this
-
-/-- **Item 3, not positive definite.** `v ≠ 0` and `vᵀ G v = 0`. -/
--- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.md
-theorem gram_zD_not_posDef (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
-    ¬ ∀ w : Fin 6 → R, w ≠ 0 → 0 < w ⬝ᵥ (gramMatrix z (q - qi) *ᵥ w) := by
-  intro hpd
-  have := hpd (radicalVec q) (radicalVec_ne_zero q)
-  rw [gram_zD_mulVec_radical q qi z hqi hz, dotProduct_zero] at this
-  exact lt_irrefl _ this
-
-/-- **Package for `prop:gram-matrix-h3-symbolic`.** Items 1–3 at the canonical
-    weight over a strictly ordered commutative ring (item 2 and the generic
-    parts of 1 hold over any commutative ring; item 4 is
-    `gram_det_eq_zero_iff`, over any domain). -/
--- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.md
-theorem gram_matrix_h3_symbolic_package (q qi z : R) (hqi : q * qi = 1)
-    (hz : z * (q ^ 2 + 1) = q ^ 3) :
-    (gramMatrix z (q - qi)).IsSymm ∧ gramMatrix z (q - qi) 0 0 = 1 ∧
-    (∀ z' : R, q ^ 8 * (gramMatrix z' (q - qi)).det
-      = -((z' - q) ^ 5 * (q * z' + 1) ^ 5 * ((q ^ 2 + 1) * z' - q ^ 3)
-          * (q ^ 3 * z' + q * z' + 1))) ∧
-    (gramMatrix z (q - qi)).det = 0 ∧
-    gramMatrix z (q - qi) *ᵥ radicalVec q = 0 ∧
-    (∀ w : Fin 6 → R, gramMatrix z (q - qi) *ᵥ w = 0 → w = w 5 • radicalVec q) ∧
-    (q ^ 2 + 1) ^ 10 * (gramMinor5 z (q - qi)).det
-      = -((q ^ 4 + 1) * (q ^ 2 - q + 1) ^ 4 * (q ^ 2 + q + 1) ^ 4) ∧
-    ¬ (∀ w : Fin 6 → R, w ≠ 0 → 0 < w ⬝ᵥ (gramMatrix z (q - qi) *ᵥ w)) ∧
-    (∀ z' : R, (gramMatrix z' (q - qi)).det = 0 ↔
-      z' = q ∨ q * z' + 1 = 0 ∨ (q ^ 2 + 1) * z' = q ^ 3 ∨ q ^ 3 * z' + q * z' + 1 = 0) :=
-  ⟨gram_isSymm _ _, gram_top_left _ _, fun z' => gram_det_factor q qi z' hqi,
-    gram_zD_det_eq_zero q qi z hqi hz, gram_zD_mulVec_radical q qi z hqi hz,
-    gram_zD_radical_line q qi z hqi hz, gram_minor5_zD q qi z hqi hz,
-    gram_zD_not_posDef q qi z hqi hz, fun z' => gram_det_eq_zero_iff q qi z' hqi⟩
-
-end Ordered
-
-end QOU.Nuclear.GramMatrixH3Symbolic
+end QOU.Interactions.GramMatrixH3Symbolic

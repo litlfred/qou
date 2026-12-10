@@ -25,7 +25,7 @@
     "annihilator-structure",
     "graded-mikusinski-foundation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.HeckeBaerStarGeneric.not_hecke_baer_star_generic_sketch",
+  "leanRef": "qou:QOU.BraidKnot.HeckeBaerStarGeneric.hecke_baer_star_generic",
   "text": "hecke-baer-star-generic.md",
   "leanSource": "hecke-baer-star-generic.lean",
   "provenance": "authored"

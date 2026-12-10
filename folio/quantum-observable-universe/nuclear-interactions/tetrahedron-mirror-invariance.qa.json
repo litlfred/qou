@@ -5,21 +5,40 @@
       {
         "field_hash": {
           "md": "ef43f03265ca",
-          "ts": "23c8dba457e2",
-          "lean": "cd722fa065e0",
-          "lean_statement": "17c2ad80b730"
+          "ts": "7a0da40f3e2d",
+          "lean": "966309e04334",
+          "lean_statement": "4e1e5f6f52d1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:02.354Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "minor",
+        "evidence": "Class B (scope, minor): lean.ref TetrahedronMirrorInvariance.lean:95 sixjSq_inv covers .md item 2 and, through its cone (qfact_inv, qint_inv), item 1; generality matches or exceeds the .md (CommRing, q a unit vs field, q≠0). .md item 3 ('framing twist ratio ... is inverted by q→q^-1 ... If K is ordered and q>1, it differs from its mirror') is proved by twistRatio_mirror :108 and twistRatio_ne_mirror :113, outside the referenced declaration."
+      },
+      {
+        "field_hash": {
+          "md": "ef43f03265ca",
+          "ts": "dafc45992db7",
+          "lean": "eed2f9326801",
+          "lean_statement": "5b001ca73f5c"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-r2",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:38.621Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "evidence": "The old ref (sixjSq_inv) correctly proves item 2's 6j claim for all integer arguments; items 1 and 3 were separate lemmas. The new sibling theorem bundles [n] and [n]! invariance, triSq/racahSum/sixjSq invariance, twistRatio = q^4, the mirror inverting it, and twistRatio(q^-1) != twistRatio(q) for q > 1 in a strict ordered ring. The 6j symbol is the q-Racah closed form, as the statement says; it is not derived from a ribbon category."
+        "reviewed_at": "2026-12-08T00:52:04.782Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "TetrahedronMirrorInvariance.lean:129-139 package: qint/qfact/triSq/racahSum/sixjSq invariant under q->q^-1 for all labels over any comm ring with q a unit (md:1 field, q!=0), twist ratio = q^4, inverted by mirror, differs for q>1 over ordered ring; same claims as md items 1-3"
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:38.621Z"
+  "updated_at": "2026-12-08T00:52:04.782Z",
+  "source_hashes": null
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schwer2006",
+  "type": "article-journal",
+  "title": "Galleries, Hall-Littlewood polynomials, and structure constants of the spherical Hecke algebra",
+  "author": [
+    {
+      "family": "Schwer",
+      "given": "Christoph"
+    }
+  ],
+  "container-title": "International Mathematics Research Notices",
+  "volume": "2006",
+  "page": "1-31",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.1155/imrn/2006/75395",
+  "URL": "https://doi.org/10.1155/imrn/2006/75395",
+  "note": "Article ID 75395, CrossRef-verified DOI 10.1155/imrn/2006/75395 (arXiv:math/0506287). Positively folded alcove galleries and spherical Hecke structure constants."
+}

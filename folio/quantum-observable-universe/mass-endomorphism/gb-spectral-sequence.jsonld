@@ -18,7 +18,9 @@
   ],
   "cites": [
     "references/geckpfeiffer2000",
-    "references/weibel1994"
+    "references/weibel1994",
+    "references/lux-szoke2003",
+    "references/lux-pahlings2010"
   ],
   "tags": [
     "spectral-sequence",

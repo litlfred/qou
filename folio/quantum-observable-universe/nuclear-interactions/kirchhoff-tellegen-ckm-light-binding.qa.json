@@ -4,23 +4,22 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "9a21c86c8b1b",
-          "ts": "e924ddd6fbbc",
-          "lean": "df542982900e"
+          "md": "56a2665dde7f",
+          "ts": "9992daa401a9",
+          "lean": "928a88008c3c"
         },
-        "result": "warn",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:back-nuclear-proofs-with-lean",
+          "id": "agent:reviewer-nuclear-b4",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:32:38.450Z",
-        "reviewed_sha": "875874649f4ad96998008a8e0912247676305fdf",
-        "severity": "minor",
-        "evidence": "The ref is item 4, which the statement itself makes conditional on the port-reduction conjecture. The class fields define b2n, b2H, b3P3 and b3K3 as ePort * logMap(determinant ratios) and assume monotone logMap, gNp > 0, gNp^2 < 2 and Delta_cyc >= 0. The four signs are then derived through the determinant algebra and monotonicity; they are not projected from a field. A Q model instance exists. Items 1-3 are separate real lemmas: chiNn_pos_and_lt_one, chiNn_proton_bracket, gershgorin_fcc_deg12_pos_def, the gyrator determinants, det_openChainP3LaplacianGyrator_sub_sq, det_closedTriangleK3LaplacianGyratorMat and det_one_add_tetrahedralK4Gyrator. SIBLING block, so no Lean was edited or re-run.",
-        "notes": "Item 1's bracket 99458/100000 < chi_nn(q) < 99459/100000, -1/24 < delta chi_nn < 0 and the Gershgorin clause are stated on q in [1109978, 1109979]*10^-6, the numerical proton pin q0. They are proved in Lean (chiNn_proton_bracket, gershgorin_fcc_deg12_pos_def), so q0 numerics are in a Lean statement. Proposed for the strong-binding thread: move the bracket clause to the comparison section, and state the Gershgorin positivity for any q with |delta chi_nn(q)| < 1/24. Draft: 'whenever -1/24 < delta chi_nn(q) < 0, every vertex of degree d <= 12 satisfies 1 + 2 d delta chi_nn(q) > 0'."
+        "reviewed_at": "2026-12-08T00:17:32.871Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class C (item 4 = lean.ref). .md:25 conditions on conj:kirchhoff-tellegen-port-reduction-hypothesis, whose statement is 'B_A = E_port L(det L_A)' with L_A = I_A + L(dchi) + G_Tellegen and g_np(q) = q - q^{-1}. The Lean class it conditions on encodes a different reduction: KirchhoffTellegenLightBinding.lean:448 'hb2n : b2n = ePort * logMap (chiNn q)' (not det L_2n = 1 + 2 dchi_nn), :449 'hb2H : b2H = ePort * logMap ((1 + deuteronGyrator gNp).det)' (drops dchi_np), :450-458 b3P3/b3K3 use I + G only and '1 + 2*(2*gNp^2) + deltaCycK3' instead of det L_K3 of item 3; gNp is a free parameter with gNp^2 < 2, not q - q^{-1}. -proof.md:7 follows the Lean, so narrative proof and Lean agree with each other but not with the conjecture the statement invokes. Items 1-3 match their Lean theorems (gershgorin_fcc_deg12_pos_def_of_twoQ_lt :702, det_*LaplacianGyrator* :628-670, det_one_add_tetrahedralK4Gyrator :380)."
       }
     ]
   },
-  "updated_at": "2026-12-07T19:32:38.450Z"
+  "updated_at": "2026-12-08T00:17:32.871Z"
 }

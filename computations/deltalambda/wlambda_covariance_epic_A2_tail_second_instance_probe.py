@@ -20,7 +20,6 @@ SIGN ONSET (the honest refinement of (TAIL)):
   observed). Nothing here contradicts recorded data; it sharpens the
   statement a proof must target.
 """
-import json
 import math
 import sys
 import time
@@ -127,17 +126,23 @@ def main():
         "verdict": verdict, "per_n": rows, "runtime_s": f"{time.time() - t0:.3f}",
     }
     path = (_HERE_W / "wlambda-covariance-epic-A2-tail-second-instance.witness.json")
-    with open(path, "w") as fh:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        out.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            out, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(out, fh, indent=1, default=str)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    out.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        out, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        path,
+        out,
+        indent=1,
+        ensure_ascii=True,
+        default=str,
+    )
     print(f"\nall_ok={all_ok} onset_ok={onset_ok}  witness -> {path} "
           f"({time.time()-t0:.1f}s)")
     return 0 if (all_ok and onset_ok) else 1

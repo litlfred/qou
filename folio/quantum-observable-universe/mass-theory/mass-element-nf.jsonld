@@ -29,7 +29,7 @@
     "brane-tower",
     "photon-massless"
   ],
-  "leanRef": "qou:QOU.BraidKnot.HeckeMassNF",
+  "leanRef": "qou:QOU.MassTheory.Backing.MassElementNF.mass_element_nf",
   "text": "mass-element-nf.md",
   "leanSource": "mass-element-nf.lean",
   "provenance": "authored"

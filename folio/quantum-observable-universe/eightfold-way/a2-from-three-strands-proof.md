@@ -25,7 +25,9 @@ $s_1(\alpha_2) = \alpha_2 + \alpha_1 = s_2(\alpha_1)$ and
 $s_i(\alpha_i) = -\alpha_i$. The orbit of $\{\alpha_1, \alpha_2\}$ under
 $\langle s_1, s_2\rangle$ is therefore
 $\{\pm\alpha_1, \pm\alpha_2, \pm(\alpha_1 + \alpha_2)\}$, six roots. Every root
-has squared length $2$, so the angle $\theta$ between two roots satisfies
+has squared length $2$, and conversely the integer combinations
+$x\alpha_1 + y\alpha_2$ of squared length $2x^2 - 2xy + 2y^2 = 2$ are exactly
+these six, since the form bounds $x^2, y^2 \leq 1$. The angle $\theta$ between two roots satisfies
 $\cos\theta = \langle \alpha, \beta\rangle / 2 \in \{\pm 1, \pm\tfrac12\}$: the
 simple roots meet at $120^\circ$ ($a_{12} = -1$), and the six roots, ordered
 by angle, are $60^\circ$ apart. The Coxeter number is the order of
@@ -49,9 +51,7 @@ the three zero differences contribute $0$ three times, of which one is the
 trace (singlet) and two remain in the adjoint, giving multiplicity $2$ at the
 origin.
 
-The Cartan datum and the identities $a_{12} = a_{21} = -1$ are checked in Lean
-(`cartanMatrix_A2`, `cartan_A2_offdiag`, `serre_exponent_A2`,
-`root_angle_ratio_A2`). The labelling of irreducibles by dominant weights belongs to the
+The labelling of irreducibles by dominant weights belongs to the
 Schur--Weyl partner $U_q(\mathfrak{sl}_3)$, whose weights are the ones computed
 above; the irreducibles of $H_3(q)$ itself are labelled by the three partitions
 of $3$. $\square$

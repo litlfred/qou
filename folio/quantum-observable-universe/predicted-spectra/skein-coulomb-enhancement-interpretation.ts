@@ -6,7 +6,7 @@ export default remark({
   title: "Magnitude, transition classes, and what the QOU predicts",
   uses: [
     "rem:skein-coulomb-enhancement",
-    "prop:hadron-half-life",
+    "def:hadron-half-life",
     "def:electron-knot",
   ],
   authorNotes: [

@@ -10,4 +10,4 @@ $$
 
 so $w$ is constant, equal to $w(0) = \pi_j u_0$. Hence $\pi_j u(t) = \exp(-t\,\Delta_q|_{V_j})\,\pi_j u_0$. This holds for every $j$, and $u(t)$ is determined by its projections.
 
-No semisimplicity of $\Delta_q$ is used: the matrix exponential on each $V_j$ handles a non-diagonalisable block as well. $\square$
+No semisimplicity of $\Delta_q$ is used: the matrix exponential on each $V_j$ handles a non-diagonalisable block as well.
