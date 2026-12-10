@@ -25,7 +25,7 @@
   "defines": [
     "categorical-dirac-operator"
   ],
-  "leanRef": "qou:QOU.CategoricalDiracOperator",
+  "leanRef": "qou:QOU.CategoricalDiracOperatorWithContraction",
   "text": "categorical-dirac-operator.md",
   "leanSource": "categorical-dirac-operator.lean",
   "provenance": "authored"

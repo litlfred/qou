@@ -4,7 +4,7 @@ export default definition({
   label: "def:categorical-dirac-operator",
   title: "Categorical Dirac operator",
   tags: ["dirac", "connection", "q-deformed"],
-  lean: { ref: "qou:QOU.CategoricalDiracOperator",
+  lean: { ref: "qou:QOU.CategoricalDiracOperatorWithContraction",
     validation: "not_checked",
   },
   uses: [

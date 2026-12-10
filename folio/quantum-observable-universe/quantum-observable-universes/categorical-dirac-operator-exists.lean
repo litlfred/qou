@@ -142,6 +142,31 @@ theorem CategoricalDirac.exists
   · intro b
     exact CategoricalDirac.reebTerm_eq_even_laplacian connection iota b
 
+/-- **Existence with the interior product recorded**: for every connection, interior product
+`ι`, unit `q` and connection term `N` there is a categorical Dirac operator with contraction whose
+Reeb term satisfies the constraint `P = μ ∘ (1_A ⊗ ι) ∘ ∇` and whose Dirac morphism is
+`q⁻¹ N + (1 − q⁻¹) P`. -/
+theorem CategoricalDirac.exists_withContraction
+    (fh : FrobeniusHopfData C)
+    (connection : CategoricalConnection C fh)
+    (iota : connection.Omega1 ⟶ fh.obj)
+    (q qinv : R) (q_unit : q * qinv = 1)
+    (N : fh.obj ⟶ fh.obj) :
+    ∃ D : CategoricalDiracOperatorWithContraction R C fh,
+      D.connection = connection ∧ D.reeb = connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul ∧
+        D.nablaEndo = N ∧
+      D.dirac = qinv • N + (1 - qinv) • (connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul) :=
+  ⟨{ connection := connection
+     q := q
+     qinv := qinv
+     q_unit := q_unit
+     nablaEndo := N
+     reeb := connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul
+     dirac := qinv • N + (1 - qinv) • (connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul)
+     dirac_formula := rfl
+     iota := iota
+     reeb_formula := rfl }, rfl, rfl, rfl, rfl⟩
+
 end
 
 end QOU

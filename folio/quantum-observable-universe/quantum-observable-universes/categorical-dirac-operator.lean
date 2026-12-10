@@ -63,4 +63,19 @@ structure CategoricalDiracOperator (R : Type*) [CommRing R]
       combination of the connection term and the Reeb term. -/
   dirac_formula : dirac = qinv • nablaEndo + (1 - qinv) • reeb
 
+/-- **Categorical Dirac operator with its interior product** (`def:categorical-dirac-operator`):
+    a categorical Dirac operator together with the interior product `ι : Ω¹ ⟶ A` from which its
+    Reeb term is built, `reeb = ∇ ≫ (A ◁ ι) ≫ μ` (the paper's `P = μ ∘ (1_A ⊗ ι) ∘ ∇`). An
+    extension rather than new fields of `CategoricalDiracOperator`, so existing instances whose
+    Reeb term is given directly keep compiling. -/
+structure CategoricalDiracOperatorWithContraction (R : Type*) [CommRing R]
+    (C : Type u) [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear R C]
+    (fh : FrobeniusHopfData C) extends CategoricalDiracOperator R C fh where
+  /-- The interior product `ι : Ω¹ ⟶ A`. -/
+  iota : connection.Omega1 ⟶ fh.obj
+  /-- **Constraint**: the Reeb term is `P = μ ∘ (1_A ⊗ ι) ∘ ∇`. -/
+  reeb_formula : reeb = connection.nabla ≫ (fh.obj ◁ iota) ≫ fh.mul
+
 end QOU
