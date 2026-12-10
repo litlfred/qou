@@ -31,6 +31,17 @@ export default chapter({
     }),
 
     section({
+      title: "Closed diagrams, traces and observers",
+      label: "sec:closed-diagrams",
+      blocks: [
+        "vacuum-monoid",
+        "vacuum-monoid-proof",
+        "vacuum-ring",
+        "vacuum-ring-proof",
+      ],
+    }),
+
+    section({
       title: "The Quantum Universe",
       label: "sec:quantum-universe",
       blocks: [

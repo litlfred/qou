@@ -52,6 +52,7 @@ export default chapter({
         "glossary-right-dual",
         "glossary-rigid-category",
         "glossary-pivotal-category",
+        "glossary-vacuum-monoid",
         "glossary-compact-closed-category",
         "glossary-r-linear-category",
         "glossary-categorical-bra-ket",
