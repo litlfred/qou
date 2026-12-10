@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
   lean: {
-    ref: "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_package",
+    ref: "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete",
   },
   title:
     "$Q(A_3) \\simeq_{\\mathbb{Z}} D_3$ root-lattice isometry, Kashiwara crystal saturation, and Watson--Cserti $12$-neighbour harmonic identity",

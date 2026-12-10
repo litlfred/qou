@@ -35,9 +35,27 @@
         "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
         "severity": "minor",
         "evidence": "md:11 asserts 'the dual weight lattice P(A3) ≅ D3* is body-centered cubic (BCC)'; KashiwaraCrystalAndA3D3RootLattice.lean:498-499 proves only (1,1,1) not in D3 and Phi(3,-1,-1,-1)=(2,2,2); P(A3)≅D3* is neither in the Lean nor the narrative proof. Items 2-3 and rest of item 1 agree (lean:486-528)."
+      },
+      {
+        "field_hash": {
+          "md": "2494b3e45c90",
+          "ts": "367aa157fd59",
+          "lean": "266d4d8d24d8",
+          "lean_statement": "fe8a53640f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.863Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.lean kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete extends the 3-item package with explicit Q-dual characterization D3DualLatticeQ = BccHalfLatticeQ and isometric weight-lattice bijection A3WeightLatticeQ <-> D3DualLatticeQ (0 R, 0 sorry), matching updated proof narrative.",
+        "notes": "Formalized P(A_3) ~= D_3* = BCC over Q, added dual pairing sentences to -proof.md, and repointed lean.ref."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:52:04.070Z",
+  "updated_at": "2026-12-10T06:01:02.863Z",
   "source_hashes": null
 }
