@@ -7800,8 +7800,7 @@
 "float": 2
 },
 "crates/qou-mesh-wasm/src/lib.rs": {
-"float": 2,
-"truncation": 1
+"float": 2
 },
 "crates/qou-modular/src/interval.rs": {
 "float": 13
