@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
-  "sourceCommitSha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
-  "sourceTree": "666469dd96c7bb8081932eb25cb6561140e6668c",
-  "sourceCommitAt": "2026-12-09T23:59:11+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/6eeeb360a74c5f3785694f06c89f3c3535c8ed3a",
+  "sourceCommitSha": "6eeeb360a74c5f3785694f06c89f3c3535c8ed3a",
+  "sourceTree": "641838c3ca2f0619888e4b1a22c53477e932967f",
+  "sourceCommitAt": "2026-12-10T00:40:40+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -15830,7 +15830,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 31643,
+      "fileCount": 31664,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {

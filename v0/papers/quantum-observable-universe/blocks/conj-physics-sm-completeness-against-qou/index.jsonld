@@ -15,6 +15,7 @@
   "title": "Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",

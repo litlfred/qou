@@ -16,6 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
     "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
     "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3"
   ],
