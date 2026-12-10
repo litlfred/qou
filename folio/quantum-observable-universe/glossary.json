@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T15:23:34.602Z",
+  "generated": "2026-12-10T20:10:48.204Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -22,9 +22,9 @@
     },
     {
       "slug": "adelic-base-ring",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Knot-Indexed Bi-Filtration and the Adelic Base Ring",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "Kummer filtration and motivic Galois enrichment",
       "block": "def:adelic-base-ring",
       "kind": "definition",
       "lean": "qou:QOU.AlgebraicSubstrate.AdelicBaseRing"
@@ -76,9 +76,9 @@
     },
     {
       "slug": "aether-line-bundle",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Braiding eigenvalues and the aether parameter",
       "block": "def:aether-line-bundle",
       "kind": "definition",
       "lean": "qou:SubstrateLineBundle"
@@ -112,9 +112,9 @@
     },
     {
       "slug": "algebraic-quantum-volume",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Transfer Matrix and Topological Mass",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:algebraic-quantum-volume",
       "kind": "definition",
       "lean": "qou:AlgebraicQuantumVolume"
@@ -796,18 +796,18 @@
     },
     {
       "slug": "classical-limit-functor",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "Kummer filtration and motivic Galois enrichment",
       "block": "def:classical-limit-functor",
       "kind": "definition",
       "lean": "qou:QOU.AlgebraicSubstrate.ClassicalLimitFunctor"
     },
     {
       "slug": "classical-limit-obstruction",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "Kummer filtration and motivic Galois enrichment",
       "block": "def:classical-limit-obstruction",
       "kind": "definition",
       "lean": "qou:QOU.ClassicalLimitObstruction"
@@ -1147,9 +1147,9 @@
     },
     {
       "slug": "curvature-rank",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Bar Involutions, Cellular Depth Filtration, and Hecke Curvature Rank",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Arithmetic of the braid towers",
       "block": "def:curvature-rank",
       "kind": "definition",
       "lean": "qou:QOU.WedderburnMass.curvatureRank"
@@ -1291,9 +1291,9 @@
     },
     {
       "slug": "discretely-self-similar",
-      "chapter": "fluid-dynamics",
-      "chapterTitle": "Fluid Dynamics of the Brane",
-      "section": "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Physical elaborations",
       "block": "def:leray-profile",
       "kind": "definition",
       "lean": "qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile"
@@ -1696,9 +1696,9 @@
     },
     {
       "slug": "gauge-action-groupoid",
-      "chapter": "appendix-standard-model",
-      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
-      "section": "Scope and categorical gauge symmetry",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Categorical action",
       "block": "def:gauge-action-groupoid",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.GaugeActionGroupoid"
@@ -1894,9 +1894,9 @@
     },
     {
       "slug": "habiro-ring",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Hoefsmit Convergence and the $z$-Habiro Completion",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:habiro-ring",
       "kind": "definition",
       "lean": "qou:QOU.HabiroRing.HabiroElement"
@@ -1948,9 +1948,9 @@
     },
     {
       "slug": "hecke-curvature-2-cocycle",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Bar Involutions, Cellular Depth Filtration, and Hecke Curvature Rank",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Arithmetic of the braid towers",
       "block": "def:hecke-curvature-2-cocycle",
       "kind": "definition",
       "lean": "qou:QOU.WedderburnMass.heckeResidue"
@@ -2110,9 +2110,9 @@
     },
     {
       "slug": "information-speed-of-light",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Lieb--Robinson causal velocity, Legendre mass--energy equivalence, and photon threading",
+      "chapter": "lifting-and-descent",
+      "chapterTitle": "Lifting and Descent",
+      "section": "The causal cone and the energy--momentum relation",
       "block": "def:information-speed-of-light",
       "kind": "definition",
       "lean": "qou:QOU.Information.speedOfLight"
@@ -3289,9 +3289,9 @@
     },
     {
       "slug": "phi-q-piece",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:phi-q-piece",
       "kind": "definition",
       "lean": "qou:PhiQPiece.subLink"
@@ -3550,9 +3550,9 @@
     },
     {
       "slug": "q-from-epsilon",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "The Reeb infinitesimal and motivic-Galois braid commutation",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "The algebraic layer and the Reeb derivation",
       "block": "def:q-from-epsilon",
       "kind": "definition",
       "lean": "qou:QOU.BringsSurface.QFromEpsilon"
@@ -3694,9 +3694,9 @@
     },
     {
       "slug": "quantum-bloch-group",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Topological Mass Decomposition and Quantum Dilogarithm",
       "block": "def:quantum-bloch-group",
       "kind": "definition",
       "lean": "qou:QOU.QuantumBlochGroup"
@@ -3919,9 +3919,9 @@
     },
     {
       "slug": "reeb-bundle",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Exceptional Divisor, Reeb Bundle, and Vertex Operators",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "$q$-Deformed operators",
       "block": "def:reeb-bundle",
       "kind": "definition",
       "lean": "qou:QOU.ReebBundle"
@@ -3937,9 +3937,9 @@
     },
     {
       "slug": "reeb-epsilon",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "The Reeb infinitesimal and motivic-Galois braid commutation",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "The algebraic layer and the Reeb derivation",
       "block": "def:reeb-epsilon",
       "kind": "definition",
       "lean": "qou:QOU.BringsSurface.ReebEpsilon"
@@ -4918,9 +4918,9 @@
     },
     {
       "slug": "vertex-operator",
-      "chapter": "mass-theory",
-      "chapterTitle": "Mass Analysis",
-      "section": "Exceptional Divisor, Reeb Bundle, and Vertex Operators",
+      "chapter": "braids-and-knots",
+      "chapterTitle": "Braids and Knots",
+      "section": "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix",
       "block": "def:vertex-operator",
       "kind": "definition",
       "lean": "qou:QOU.VertexOperator"

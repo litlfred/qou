@@ -38,6 +38,8 @@ export default chapter({
         "x5-z5-automorphism-proof",
         "x5-bring-weight-identification",
         "x5-bring-weight-identification-proof",
+        "hyperelliptic-z5-classification",
+        "hyperelliptic-z5-classification-proof",
       ],
     }),
     section({
@@ -241,6 +243,10 @@ export default chapter({
         "unit-particle-state",
         "topological-charge-quantization",
         "defect-legendrian-knot",
+        "core-levi-form",
+        "levi-degeneracy-conjecture",
+        "core-levi-interpretation",
+        "townsend-biot-savart-strain",
       ],
     }),
     section({

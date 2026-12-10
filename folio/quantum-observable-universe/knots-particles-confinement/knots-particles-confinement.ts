@@ -244,10 +244,7 @@ export default chapter({
         "electroweak-triplet-far-commuting-minimal-scope",
         "electroweak-higgs-torus-link-triplet",
         "lepton-boson-strand-label",
-        "hoefsmit-ew-cell-content",
         "hoefsmit-ew-cell-content-context",
-        "hoefsmit-ew-cell-content-table1-data",
-        "hoefsmit-ew-cell-content-table2-data",
       ],
     }),
 

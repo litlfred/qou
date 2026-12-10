@@ -28,8 +28,8 @@
       "prefLabel": "adelic base ring",
       "definition": "*The **adelic base ring** of the QOU framework is the ring of adeles of $\\mathbb{Q}$,*",
       "notation": "adelic-base-ring",
-      "scopeNote": "Defined at def:adelic-base-ring (definition) in \"Mass Analysis\", section \"Knot-Indexed Bi-Filtration and the Adelic Base Ring\"; Lean: qou:QOU.AlgebraicSubstrate.AdelicBaseRing.",
-      "source": "folio/quantum-observable-universe/mass-theory/adelic-substrate.md#def:adelic-base-ring",
+      "scopeNote": "Defined at def:adelic-base-ring (definition) in \"Lifting and Descent\", section \"Kummer filtration and motivic Galois enrichment\"; Lean: qou:QOU.AlgebraicSubstrate.AdelicBaseRing.",
+      "source": "folio/quantum-observable-universe/lifting-and-descent/adelic-substrate.md#def:adelic-base-ring",
       "status": "authored"
     },
     {
@@ -82,8 +82,8 @@
       "prefLabel": "aether line bundle",
       "definition": "The **aether line bundle** is the trivial $\\mathbb{G}_m$-torsor",
       "notation": "aether-line-bundle",
-      "scopeNote": "Defined at def:aether-line-bundle (definition) in \"Fluid Dynamics of the Brane\", section \"The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting\"; Lean: qou:SubstrateLineBundle.",
-      "source": "folio/quantum-observable-universe/fluid-dynamics/substrate-line-bundle.md#def:aether-line-bundle",
+      "scopeNote": "Defined at def:aether-line-bundle (definition) in \"Quantum Observable Universes\", section \"Braiding eigenvalues and the aether parameter\"; Lean: qou:SubstrateLineBundle.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/substrate-line-bundle.md#def:aether-line-bundle",
       "status": "authored"
     },
     {
@@ -118,8 +118,8 @@
       "prefLabel": "algebraic quantum volume",
       "definition": "*Let $W \\in H_n(q)$ be a knot operator representing a confined state. The **algebraic quantum volume** of $W$ is its full canonical Markov trace, an element of $\\mathbb{Z}[q^{\\pm 1}][(q^{2}+1)^{-1}]$ at $z = q^{3}/(q^{2}+1)$:*",
       "notation": "algebraic-quantum-volume",
-      "scopeNote": "Defined at def:algebraic-quantum-volume (definition) in \"Mass Analysis\", section \"Transfer Matrix and Topological Mass\"; Lean: qou:AlgebraicQuantumVolume.",
-      "source": "folio/quantum-observable-universe/mass-theory/algebraic-quantum-volume.md#def:algebraic-quantum-volume",
+      "scopeNote": "Defined at def:algebraic-quantum-volume (definition) in \"The Mass Endomorphism\", section \"Topological Mass Decomposition and Quantum Dilogarithm\"; Lean: qou:AlgebraicQuantumVolume.",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/algebraic-quantum-volume.md#def:algebraic-quantum-volume",
       "status": "authored"
     },
     {
@@ -802,8 +802,8 @@
       "prefLabel": "classical limit",
       "definition": "The **classical limit** is a monoidal functor $\\mathcal{L} : \\mathbf{C}_q \\longrightarrow \\mathbf{C}_1$ from the braided monoidal category $\\mathbf{C}_q$ (at deformation parameter $q$) to the symmetric monoidal category $\\mathbf{C}_1$ (at $q = 1$). The functor $\\mathcal{L}$ acts on the aether algebra by:",
       "notation": "classical-limit-functor",
-      "scopeNote": "Defined at def:classical-limit-functor (definition) in \"Stochastic Mechanics\", section \"The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower\"; Lean: qou:QOU.AlgebraicSubstrate.ClassicalLimitFunctor.",
-      "source": "folio/quantum-observable-universe/stochastic-mechanics/classical-limit-functor.md#def:classical-limit-functor",
+      "scopeNote": "Defined at def:classical-limit-functor (definition) in \"Lifting and Descent\", section \"Kummer filtration and motivic Galois enrichment\"; Lean: qou:QOU.AlgebraicSubstrate.ClassicalLimitFunctor.",
+      "source": "folio/quantum-observable-universe/lifting-and-descent/classical-limit-functor.md#def:classical-limit-functor",
       "status": "authored"
     },
     {
@@ -811,8 +811,8 @@
       "prefLabel": "classical limit obstruction",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum universe over a Noetherian ring $R$ with aether parameter $q$ and classical limit functor $\\mathcal{L} : \\mathbf{C}_q \\to \\mathbf{C}_1$ ([classical limit functor](#def:classical-limit-functor)). The **classical limit obstruction** of the quantum universe is the Hochschild cohomology group",
       "notation": "classical-limit-obstruction",
-      "scopeNote": "Defined at def:classical-limit-obstruction (definition) in \"Stochastic Mechanics\", section \"The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower\"; Lean: qou:QOU.ClassicalLimitObstruction.",
-      "source": "folio/quantum-observable-universe/stochastic-mechanics/classical-limit-obstruction.md#def:classical-limit-obstruction",
+      "scopeNote": "Defined at def:classical-limit-obstruction (definition) in \"Lifting and Descent\", section \"Kummer filtration and motivic Galois enrichment\"; Lean: qou:QOU.ClassicalLimitObstruction.",
+      "source": "folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction.md#def:classical-limit-obstruction",
       "status": "authored"
     },
     {
@@ -1153,8 +1153,8 @@
       "prefLabel": "curvature-rank",
       "definition": "*The **curvature-rank** $r(T_w)$ is the smallest non-negative integer $r$ mapping the $r$-fold iterated curvature $F^{\\,r}(T_w)$ into the $J^{\\,r}(q) \\setminus J^{\\,r+1}(q)$ filtration stratum.*",
       "notation": "curvature-rank",
-      "scopeNote": "Defined at def:curvature-rank (definition) in \"Mass Analysis\", section \"Bar Involutions, Cellular Depth Filtration, and Hecke Curvature Rank\"; Lean: qou:QOU.WedderburnMass.curvatureRank.",
-      "source": "folio/quantum-observable-universe/mass-theory/curvature-rank.md#def:curvature-rank",
+      "scopeNote": "Defined at def:curvature-rank (definition) in \"Braids and Knots\", section \"Arithmetic of the braid towers\"; Lean: qou:QOU.WedderburnMass.curvatureRank.",
+      "source": "folio/quantum-observable-universe/braids-and-knots/curvature-rank.md#def:curvature-rank",
       "status": "authored"
     },
     {
@@ -1297,8 +1297,8 @@
       "prefLabel": "discretely self-similar",
       "definition": "**Definition (discretely self-similar Leray profile).** Fix a point $x_0 \\in \\mathbb{R}^3$ and a time $T^*$. Leray's similarity variables are $$ y = \\frac{x - x_0}{\\sqrt{T^* - t}}, \\qquad s = -\\log(T^* - t), \\qquad t < T^* . $$ A **Leray profile** is a vector field $V(y, s)$ on $\\mathbb{R}^3 \\times \\mathbb{R}$, and the velocity field it defines is $$ v(x, t) = (T^* - t)^{-1/2}\\, V\\bigl(y, s\\bigr). $$ The profile is **discretely self-similar** with period $P > 0$ if $V(y, s + P) = V(y, s)$ for all $y$ and $s$. It is **steady** if $V$ does not depend on $s$.",
       "notation": "discretely-self-similar",
-      "scopeNote": "Defined at def:leray-profile (definition) in \"Fluid Dynamics of the Brane\", section \"Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality\"; Lean: qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile.",
-      "source": "folio/quantum-observable-universe/fluid-dynamics/leray-profile.md#def:leray-profile",
+      "scopeNote": "Defined at def:leray-profile (definition) in \"Quantum Observable Universes\", section \"Physical elaborations\"; Lean: qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/leray-profile.md#def:leray-profile",
       "status": "authored"
     },
     {
@@ -1702,8 +1702,8 @@
       "prefLabel": "gauge action groupoid",
       "definition": "Let $R$ be an additive abelian group of action values. A **gauge action groupoid** over $R$ is a groupoid $\\mathbf{G}$ — objects the *topological states* (knot and braid configurations), morphisms the *gauge transformations* (reversible deformations, braiding operations, cobordism moves) — equipped with an action functional",
       "notation": "gauge-action-groupoid",
-      "scopeNote": "Defined at def:gauge-action-groupoid (definition) in \"Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger\", section \"Scope and categorical gauge symmetry\"; Lean: qou:QOU.StandardModel.GaugeActionGroupoid.",
-      "source": "folio/quantum-observable-universe/appendix-standard-model/gauge-action-groupoid.md#def:gauge-action-groupoid",
+      "scopeNote": "Defined at def:gauge-action-groupoid (definition) in \"Quantum Observable Universes\", section \"Categorical action\"; Lean: qou:QOU.StandardModel.GaugeActionGroupoid.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/gauge-action-groupoid.md#def:gauge-action-groupoid",
       "status": "authored"
     },
     {
@@ -1900,8 +1900,8 @@
       "prefLabel": "$q$-Habiro ring",
       "definition": "*Let $R = \\mathbb{Z}[q]$. The **$q$-Habiro ring** $\\widehat{\\mathbb{Z}[q]}_q$ is the inverse limit of the polynomial rings $R / ( (q; q)_n )$ as $n \\to \\infty$, where $(q; q)_n = \\prod_{k=1}^n (1 - q^k)$ is the $q$-Pochhammer symbol:*",
       "notation": "habiro-ring",
-      "scopeNote": "Defined at def:habiro-ring (definition) in \"Mass Analysis\", section \"Hoefsmit Convergence and the $z$-Habiro Completion\"; Lean: qou:QOU.HabiroRing.HabiroElement.",
-      "source": "folio/quantum-observable-universe/mass-theory/habiro-ring.md#def:habiro-ring",
+      "scopeNote": "Defined at def:habiro-ring (definition) in \"The Mass Endomorphism\", section \"Topological Mass Decomposition and Quantum Dilogarithm\"; Lean: qou:QOU.HabiroRing.HabiroElement.",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/habiro-ring.md#def:habiro-ring",
       "status": "authored"
     },
     {
@@ -1954,8 +1954,8 @@
       "prefLabel": "Hecke curvature 2-cocycle",
       "definition": "*The **Hecke curvature 2-cocycle** is the 2-form-valued bilinear map $F \\in C^2(H_n(R, q), H_n(R, q))$ defined on generator pairs by the deviation from Hecke and Yang-Baxter flat relations:*",
       "notation": "hecke-curvature-2-cocycle",
-      "scopeNote": "Defined at def:hecke-curvature-2-cocycle (definition) in \"Mass Analysis\", section \"Bar Involutions, Cellular Depth Filtration, and Hecke Curvature Rank\"; Lean: qou:QOU.WedderburnMass.heckeResidue.",
-      "source": "folio/quantum-observable-universe/mass-theory/hecke-curvature-2-cocycle.md#def:hecke-curvature-2-cocycle",
+      "scopeNote": "Defined at def:hecke-curvature-2-cocycle (definition) in \"Braids and Knots\", section \"Arithmetic of the braid towers\"; Lean: qou:QOU.WedderburnMass.heckeResidue.",
+      "source": "folio/quantum-observable-universe/braids-and-knots/hecke-curvature-2-cocycle.md#def:hecke-curvature-2-cocycle",
       "status": "authored"
     },
     {
@@ -2116,8 +2116,8 @@
       "prefLabel": "speed of light",
       "definition": "The **speed of light** at aether parameter $q$ is the ratio of the spatial coupling weight $q^{-1}$ to the temporal coupling weight $\\hbar_q = 1 - q^{-1}$ of the [$q$-connection](#ex:q-connection):",
       "notation": "information-speed-of-light",
-      "scopeNote": "Defined at def:information-speed-of-light (definition) in \"Information-Theoretic Perspectives\", section \"Lieb--Robinson causal velocity, Legendre mass--energy equivalence, and photon threading\"; Lean: qou:QOU.Information.speedOfLight.",
-      "source": "folio/quantum-observable-universe/information-theory/information-speed-of-light.md#def:information-speed-of-light",
+      "scopeNote": "Defined at def:information-speed-of-light (definition) in \"Lifting and Descent\", section \"The causal cone and the energy--momentum relation\"; Lean: qou:QOU.Information.speedOfLight.",
+      "source": "folio/quantum-observable-universe/lifting-and-descent/information-speed-of-light.md#def:information-speed-of-light",
       "status": "authored"
     },
     {
@@ -3295,8 +3295,8 @@
       "prefLabel": "$\\Phi_q$-piece $K_S \\subseteq S^3$",
       "definition": "Let $\\beta \\in B_n$ be a braid. For each subset $S \\subseteq \\{0, \\dots, n-2\\}$, the **$\\Phi_q$-piece $K_S \\subseteq S^3$** is the link obtained from $\\widehat{\\beta}$ by $L_0$-smoothing every crossing not in $S$ while leaving crossings in $S$ intact.",
       "notation": "phi-q-piece",
-      "scopeNote": "Defined at def:phi-q-piece (definition) in \"Mass Analysis\", section \"Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume\"; Lean: qou:PhiQPiece.subLink.",
-      "source": "folio/quantum-observable-universe/mass-theory/phi-q-piece.md#def:phi-q-piece",
+      "scopeNote": "Defined at def:phi-q-piece (definition) in \"The Mass Endomorphism\", section \"Topological Mass Decomposition and Quantum Dilogarithm\"; Lean: qou:PhiQPiece.subLink.",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/phi-q-piece.md#def:phi-q-piece",
       "status": "authored"
     },
     {
@@ -3556,8 +3556,8 @@
       "prefLabel": "aether parameter associated to $\\varepsilon$",
       "definition": "Let $\\varepsilon \\in \\mathrm{Der}(A)$ be the [Reeb infinitesimal](#def:reeb-epsilon). The **aether parameter associated to $\\varepsilon$** is",
       "notation": "q-from-epsilon",
-      "scopeNote": "Defined at def:q-from-epsilon (definition) in \"Stochastic Mechanics\", section \"The Reeb infinitesimal and motivic-Galois braid commutation\"; Lean: qou:QOU.BringsSurface.QFromEpsilon.",
-      "source": "folio/quantum-observable-universe/stochastic-mechanics/q-from-epsilon.md#def:q-from-epsilon",
+      "scopeNote": "Defined at def:q-from-epsilon (definition) in \"Quantum Observable Universes\", section \"The algebraic layer and the Reeb derivation\"; Lean: qou:QOU.BringsSurface.QFromEpsilon.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/q-from-epsilon.md#def:q-from-epsilon",
       "status": "authored"
     },
     {
@@ -3700,8 +3700,8 @@
       "prefLabel": "quantum Bloch group",
       "definition": "The classical Bloch group $\\mathcal{B}(\\mathbb{C})$ is defined by the five-term relation of the dilogarithm $\\mathrm{Li}_2$. The **quantum Bloch group** $\\mathfrak{B}(q)(R)$ replaces this with the **pentagon identity** of the quantum dilogarithm $\\Phi_q$:",
       "notation": "quantum-bloch-group",
-      "scopeNote": "Defined at def:quantum-bloch-group (definition) in \"Mass Analysis\", section \"Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm\"; Lean: qou:QOU.QuantumBlochGroup.",
-      "source": "folio/quantum-observable-universe/mass-theory/quantum-bloch-group.md#def:quantum-bloch-group",
+      "scopeNote": "Defined at def:quantum-bloch-group (definition) in \"The Mass Endomorphism\", section \"Topological Mass Decomposition and Quantum Dilogarithm\"; Lean: qou:QOU.QuantumBlochGroup.",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/quantum-bloch-group.md#def:quantum-bloch-group",
       "status": "authored"
     },
     {
@@ -3925,8 +3925,8 @@
       "prefLabel": "Reeb bundle",
       "definition": "Let $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ be a QOU. Let $\\mathcal{S}_p \\cong \\mathbb{P}^1(\\mathbb{C})$ be the exceptional divisor at a brane point $p$. The **Reeb bundle** at $p$ is the principal $U(1)$-bundle",
       "notation": "reeb-bundle",
-      "scopeNote": "Defined at def:reeb-bundle (definition) in \"Mass Analysis\", section \"Exceptional Divisor, Reeb Bundle, and Vertex Operators\"; Lean: qou:QOU.ReebBundle.",
-      "source": "folio/quantum-observable-universe/mass-theory/reeb-bundle.md#def:reeb-bundle",
+      "scopeNote": "Defined at def:reeb-bundle (definition) in \"Quantum Observable Universes\", section \"$q$-Deformed operators\"; Lean: qou:QOU.ReebBundle.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-bundle.md#def:reeb-bundle",
       "status": "authored"
     },
     {
@@ -3943,8 +3943,8 @@
       "prefLabel": "Reeb infinitesimal",
       "definition": "The **Reeb infinitesimal** is the distinguished element",
       "notation": "reeb-epsilon",
-      "scopeNote": "Defined at def:reeb-epsilon (definition) in \"Stochastic Mechanics\", section \"The Reeb infinitesimal and motivic-Galois braid commutation\"; Lean: qou:QOU.BringsSurface.ReebEpsilon.",
-      "source": "folio/quantum-observable-universe/stochastic-mechanics/reeb-epsilon.md#def:reeb-epsilon",
+      "scopeNote": "Defined at def:reeb-epsilon (definition) in \"Quantum Observable Universes\", section \"The algebraic layer and the Reeb derivation\"; Lean: qou:QOU.BringsSurface.ReebEpsilon.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-epsilon.md#def:reeb-epsilon",
       "status": "authored"
     },
     {
@@ -4915,8 +4915,8 @@
       "prefLabel": "vertex operator algebra",
       "definition": "The **vertex operator algebra** at $p$ is the triple $(V, Y, |0\\rangle)$, with the vacuum state written in categorical bra–ket notation on the weight-zero carrier $A_0 \\subseteq V$. The $\\mathbb{Z}_{\\geq 0}$-graded state space is the brane tower:",
       "notation": "vertex-operator",
-      "scopeNote": "Defined at def:vertex-operator (definition) in \"Mass Analysis\", section \"Exceptional Divisor, Reeb Bundle, and Vertex Operators\"; Lean: qou:QOU.VertexOperator.",
-      "source": "folio/quantum-observable-universe/mass-theory/vertex-operator.md#def:vertex-operator",
+      "scopeNote": "Defined at def:vertex-operator (definition) in \"Braids and Knots\", section \"Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix\"; Lean: qou:QOU.VertexOperator.",
+      "source": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.md#def:vertex-operator",
       "status": "authored"
     },
     {
