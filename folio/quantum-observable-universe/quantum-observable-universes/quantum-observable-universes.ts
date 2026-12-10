@@ -95,6 +95,7 @@ export default chapter({
       label: "sec:vectors-hadrons",
       blocks: [
         "vectors-hadrons-intro",
+        "quantum-schur-weyl-duality",
         "adjoint-trace",
         "pawlowski-leitner-basis",
         "pawlowski-leitner-basis-proof",
@@ -158,6 +159,12 @@ export default chapter({
         "fibre-rank-naturality",
         "fibre-polynomial-growth",
         "q-generic-ground-ring",
+        "q-gaussian-obstruction-at-q0",
+        "q-gaussian-obstruction-at-q0-proof",
+        "substrate-line-bundle",
+        "substrate-line-bundle-remark",
+        "observability-q-independent",
+        "observability-q-independent-proof",
       ],
     }),
     section({
@@ -254,6 +261,13 @@ export default chapter({
         "rigid-dualizing-complex",
         "substrate-self-duality",
         "substrate-self-duality-proof",
+        "reeb-epsilon",
+        "reeb-epsilon-remark",
+        "q-from-epsilon",
+        "q-from-epsilon-remark",
+        "adelic-reeb-restricted-product",
+        "adelic-reeb-restricted-product-proof",
+        "adelic-tate-squeeze",
       ],
     }),
 
@@ -313,6 +327,10 @@ export default chapter({
         "dirac-power-expansion",
         "dirac-power-expansion-proof",
         "categorical-hamiltonian",
+        "gauge-action-groupoid",
+        "woronowicz-3d-kostant-quillen-bismut-spinor",
+        "woronowicz-3d-kostant-quillen-bismut-spinor-proof",
+        "woronowicz-3d-laurent-torus-spinor",
       ],
     }),
 
@@ -433,6 +451,7 @@ export default chapter({
         "q-reeb-flow",
         "substrate-radial-coordinate",
         "substrate-radial-coordinate-proof",
+        "reeb-bundle",
       ],
     }),
 
@@ -499,6 +518,8 @@ export default chapter({
         "q-logarithm",
         "q-logarithm-exists",
         "q-logarithm-unique",
+        "jackson-q-bessel-contiguity-recurrence",
+        "jackson-q-bessel-contiguity",
       ],
     }),
     section({
@@ -634,6 +655,8 @@ export default chapter({
         "frobenius-hopf-substrate-remark",
         "brings-coordinate-ring-remark",
         "substrate-parameter-planck-remark",
+        "substrate-line-bundle-base-not-fibre",
+        "reeb-bundle-remark",
       ],
     }),
     section({

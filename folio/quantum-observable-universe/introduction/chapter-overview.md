@@ -75,7 +75,7 @@ The :refterm[aether]{#aether} parameter $q_0 \approx 1.10998$ is fixed by the pr
 
 [*Stochastic Mechanics*](#chap:stochastic-mechanics) translates the Markov trace into a stochastic process, linking the categorical aether to quantum diffusion.
 
-[*Information-Theoretic Perspectives*](#chap:info-theory) frames QOU mechanics as Turing-complete. Confluent reductions govern the logic. The Reeb flow builds a fractal event horizon. From the derived causal-cone speed $c_q = 1/(q - 1)$ ([information speed of light](#def:information-speed-of-light)), the worldline Legendre transform derives rest energy $E(0) = m_{\mathrm{in}} c_q^{2}$ unconditionally and $\mathfrak{E}(\beta) = \mathfrak{m}(\beta) c_q^{2}$ conditionally on equating kinematic inertia with static holonomy mass ([mass--energy equivalence](#prop:mass-energy)).
+[*Information-Theoretic Perspectives*](#chap:info-theory) frames QOU mechanics as Turing-complete. Confluent reductions govern the logic. The Reeb flow builds a fractal event horizon. From the derived causal-cone speed $c_q = 1/(q - 1)$ ([information speed of light](#def:information-speed-of-light)), the worldline Legendre transform derives rest energy $E(0) = m_{\mathrm{in}} c_q^{2}$ unconditionally ([mass--energy equivalence](#prop:mass-energy), proved with the models of a QOU) and $\mathfrak{E}(\beta) = \mathfrak{m}(\beta) c_q^{2}$ conditionally on equating kinematic inertia with static holonomy mass ([rest energy of a braid class](#cor:braid-rest-energy)).
 
 [*Measurement and Observation*](#chap:measurement-observation) internalizes the observer. Observation acts as an open braid map, depositing energy equivalents into the colour fibre upon measurement.
 

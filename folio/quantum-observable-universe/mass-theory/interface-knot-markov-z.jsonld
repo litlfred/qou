@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Interface-knot contribution to canonical-atom Markov trace equals the Markov parameter z exactly",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "cites": [
     "references/jones1987",
