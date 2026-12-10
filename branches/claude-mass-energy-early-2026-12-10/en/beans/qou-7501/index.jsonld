@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-7501",
+  "dcterms:title": "Restate mass-element-nf to the transient part",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T15:00:00Z",
+  "dcterms:modified": "2026-12-07T17:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7501--restate-mass-element-nf-to-the-transient-part.md"
+  },
+  "dcterms:description": "`prop:mass-element-nf` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n(a) a_0 = 0 is shown only for the transient part (it lies in ker tau_0); the descended part at level 0 is gamma itself, and the electron table says a_5 includes the descended part. (b) Equal coefficients on sigma_0/sigma_1 and L+/L- need a swap symmetry of beta that nothing derives. (c) a_1, a_3, a_5 > 0 rests on electron numbers at the muon-pinned q0. (d) 'the descent involution at level n kills degree <= (n-1) mod 3' is asserted. (e) conj:mass-endomorphism supplies none of (a)-(d). The Lean class HeckeMassNF takes the claim as fields and has no instance.\n\n## Suggested fix\n\nRestate to the transient part with the symmetry as a hypothesis; drop the positivity claim or move it to a remark.\n\n## Done when\n\nThe statement is restated (owner card) or reclassified, and a `prf:` block is written for what is then provable, or the block is marked open with the reason.\n\n## Result\n\nDone in litlfred/qou#12946 (merged 2026-12-07): statement restated to what is provable (owner card \"Approve all 28 as drafted\", 15:44Z) and a prf: block written."
+}

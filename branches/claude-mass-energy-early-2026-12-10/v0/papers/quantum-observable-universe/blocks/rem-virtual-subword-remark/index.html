@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:virtual-subword-remark</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-virtual-subword-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:virtual-subword-remark",
+  "kind": "remark",
+  "title": "Virtual subwords, cut entanglement and the Borromean connected part",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-virtual-subword"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-virtual-subword",
+  "tags": [
+    "definition-commentary"
+  ],
+  "text": "virtual-subword-remark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-virtual-subword-remark/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:virtual-subword-remark</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-virtual-subword-remark</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:virtual-subword-remark">en/quantum-observable-universe/#rem:virtual-subword-remark</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Virtual subwords, cut entanglement and the Borromean connected part.</strong> <strong>Observables.</strong> Equivalently, <code class="language-math math-inline">f</code> is a class function: <code class="language-math math-inline">f(ywy^{-1}) = f(w)</code>. Every Markov trace and every irreducible character <code class="language-math math-inline">\chi_\lambda</code> of <code class="language-math math-inline">H_n(q)</code> is an observable in this sense.</p>
+<p>Equality in normal form implies conjugacy, and the converse fails. Observables see only <code class="language-math math-inline">\approx</code>.</p>
+<p>Two kinds are virtual for every set of observables:</p>
+<ol>
+<li><em>Pair creation</em>: <code class="language-math math-inline">x = y\,y^{-1}</code>.</li>
+<li><em>Emission and reabsorption</em>: a loop <code class="language-math math-inline">y\,w\,y^{-1}</code> around a word <code class="language-math math-inline">w</code> satisfies <code class="language-math math-inline">f(y\,w\,y^{-1}) = f(w)</code> for every observable <code class="language-math math-inline">f</code>.</li>
+</ol>
+<p>A <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-virtual-subword">virtual subword</a> is part of the word but changes no observable. Nothing in this definition calls it a particle, so it carries no propagator.</p>
+<p><strong>Entanglement across a cut.</strong> Every crossing of <code class="language-math math-inline">w</code> is counted in exactly one of <code class="language-math math-inline">c_A(w)</code> and <code class="language-math math-inline">s_A(w)</code>, so</p>
+<pre><code class="language-math math-display">  \mathrm{wr}(w) = c_A(w) + s_A(w).</code></pre>
+<p>For a pure braid, <code class="language-math math-inline">c_A(w)</code> is twice the linking number between the two groups of strands.</p>
+<p><strong>Trivial-block shift.</strong> In the one-dimensional trivial block of <code class="language-math math-inline">H_n(q)</code>, where <code class="language-math math-inline">\sigma_i \mapsto q</code> and <code class="language-math math-inline">\sigma_i^{-1} \mapsto q^{-1}</code>, every word evaluates to</p>
+<pre><code class="language-math math-display">  q^{\mathrm{wr}(w)} = q^{c_A(w)} \cdot q^{s_A(w)}.</code></pre>
+<p>The shift therefore splits into an entangled part and a self-twist part. A shift <code class="language-math math-inline">q^{\pm 2}</code> comes from either an entangled pair or a self-twist, and the block alone cannot tell which.</p>
+<p><strong>Pairwise entanglement is not enough.</strong> On three strands take <code class="language-math math-inline">V = \sigma_0 \sigma_1^{-1}</code>. The word <code class="language-math math-inline">V^3</code> is pure, and every one-versus-two cut has <code class="language-math math-inline">c_A(V^3) = 0</code>. Yet <code class="language-math math-inline">V^3 \neq 1</code>, since its image under the reduced Burau representation at <code class="language-math math-inline">t = 2</code> is not the identity. Its closure is the Borromean rings. The entanglement of <code class="language-math math-inline">V^3</code> is three-party: it is detected by the Milnor invariant <code class="language-math math-inline">\bar\mu_{123}</code> and not by any pairwise linking number. A complete definition of entanglement therefore needs the Milnor hierarchy. Pairwise linking is its first level, which corresponds to a Bell-type pair, while <code class="language-math math-inline">\bar\mu_{123}</code> corresponds to a GHZ-type triple.</p>
+<p><strong>Connected part.</strong> On a pair this is <code class="language-math math-inline">\phi_F(\{a,b\}) = F(\{a,b\}) - F(\{a\}) - F(\{b\}) + F(\varnothing)</code>. Suppose <code class="language-math math-inline">T</code> splits into disjoint nonempty parts <code class="language-math math-inline">T_1</code> and <code class="language-math math-inline">T_2</code> with <code class="language-math math-inline">F(U) = F(U \cap T_1) + F(U \cap T_2)</code> for every <code class="language-math math-inline">U \subseteq T</code>. Then <code class="language-math math-inline">\phi_F(T) = 0</code>. So <code class="language-math math-inline">\phi_F(T) \neq 0</code> means that the strands of <code class="language-math math-inline">T</code> do not split into two non-interacting groups, and it certifies <code class="language-math math-inline">|T|</code>-party entanglement relative to <code class="language-math math-inline">F</code>. Both statements are proved in the formalisation without extra hypotheses.</p>
+<p>The natural choice of <code class="language-math math-inline">F</code> comes from a knot invariant that turns split union into a product. For the Jones polynomial, <code class="language-math math-inline">G(L) = \delta\, V_L(t)</code> with <code class="language-math math-inline">\delta = -(t^{1/2} + t^{-1/2})</code> satisfies <code class="language-math math-inline">G(L_1 \sqcup L_2) = G(L_1)\, G(L_2)</code> and <code class="language-math math-inline">G(\text{unknot}) = \delta</code>. Take <code class="language-math math-inline">F(T) = \log G(L_T) - |T| \log \delta</code> for nonempty <code class="language-math math-inline">T</code>, where <code class="language-math math-inline">L_T</code> is the closure of the sub-braid on the strands of <code class="language-math math-inline">T</code>, and set <code class="language-math math-inline">F(\varnothing) = 0</code>. Then <code class="language-math math-inline">F</code> vanishes on every unlink and is additive on split sublinks. The case <code class="language-math math-inline">|T| = 2</code> is the pairwise (Bell) level, and the case <code class="language-math math-inline">|T| = 3</code> with every pair contribution zero is the three-party (GHZ) level. The connected part has the same Möbius form as the connected three-body term of the binding sum. Whether the two are the same object is pending.</p>
+<p>For <code class="language-math math-inline">V^3</code> every sublink with at most two components is an unlink, so all single and pair contributions vanish and</p>
+<pre><code class="language-math math-display">  \phi_F(\{1,2,3\}) = \log \frac{V_{\mathrm{Bor}}(t)}{\delta^2}
+  = \log\!\left(1 - \frac{(t-1)^4 (t^2+t+1)}{t^2 (t+1)^2}\right)
+  = -\tfrac{3}{4} (\log t)^4 + O\big((\log t)^6\big).</code></pre>
+<p>This is exact over <code class="language-math math-inline">\mathbb{Z}[t^{\pm 1/2}]</code>. It vanishes at <code class="language-math math-inline">t = 1</code>, so the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> cannot see the three-party entanglement, and it is nonzero for every <code class="language-math math-inline">t > 0</code> with <code class="language-math math-inline">t \neq 1</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/virtual-subword-remark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/virtual-subword-remark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:virtual-subword-remark</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Virtual subwords, cut entanglement and the Borromean connected part</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-virtual-subword</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-virtual-subword</dd>
+<dt>tags</dt><dd>definition-commentary</dd>
+<dt>text</dt><dd>virtual-subword-remark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

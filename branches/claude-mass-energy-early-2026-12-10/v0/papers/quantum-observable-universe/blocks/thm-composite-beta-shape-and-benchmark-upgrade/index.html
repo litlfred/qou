@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:composite-beta-shape-and-benchmark-upgrade</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:composite-beta-shape-and-benchmark-upgrade",
+  "kind": "theorem",
+  "title": "Behrens--B\\\"uhring uniform-sphere $1\\mathrm{u}$ shape-factor enhancement, Wigner $\\mathrm{SU}(4)$ $+16$ linear-cusp excess, and rank-$2$ Fermi-hop / radial-star $Q_{\\beta^-}$ telescoping",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split",
+    "papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-composite-beta-shape-and-benchmark-upgrade"
+  ],
+  "cites": [
+    "references/behrens-buhring1971",
+    "references/behrens-buhring1982",
+    "references/wilkinson1982",
+    "references/rose1936",
+    "references/sirlin1967",
+    "references/wigner1937"
+  ],
+  "tags": [
+    "beta-decay",
+    "half-life",
+    "shape-factor",
+    "finite-nuclear-size",
+    "radiative-corrections",
+    "wigner-su4",
+    "sylvester-determinant",
+    "radial-star",
+    "q-value"
+  ],
+  "leanRef": "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.composite_beta_shape_and_benchmark_package",
+  "text": "composite-beta-shape-and-benchmark-upgrade.md",
+  "leanSource": "composite-beta-shape-and-benchmark-upgrade.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:composite-beta-shape-and-benchmark-upgrade</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:composite-beta-shape-and-benchmark-upgrade">en/quantum-observable-universe/#thm:composite-beta-shape-and-benchmark-upgrade</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Behrens--B"uhring uniform-sphere <code class="language-math math-inline">1\mathrm{u}</code> shape-factor enhancement, Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> <code class="language-math math-inline">+16</code> linear-cusp excess, and rank-<code class="language-math math-inline">2</code> Fermi-hop / radial-star <code class="language-math math-inline">Q_{\beta^-}</code> telescoping.</strong> Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring. For a dimensionless Coulomb coupling <code class="language-math math-inline">u \in R</code>, define the cleared uniform-sphere surface finite-nuclear-size polynomials <code class="language-math math-inline">L_{0,\mathrm{cl}}^{\mathrm{surf}}(u) = 10 - u^2</code>, <code class="language-math math-inline">L_{0,\mathrm{cl}}^{\mathrm{Wilk}}(u) = 60 - 13 u^2</code>, and <code class="language-math math-inline">L_{1,\mathrm{cl}}^{\mathrm{surf}}(u) = 280 - 3 u^2</code>, and for momenta <code class="language-math math-inline">(a, b) \in R^2</code> and centrifugal ratio <code class="language-math math-inline">\lambda_2 \in R</code> define the first-forbidden unique (<code class="language-math math-inline">1\mathrm{u}</code>, <code class="language-math math-inline">\Delta J = 2</code>, <code class="language-math math-inline">\Delta\pi = -</code>) shape-factor polynomial <code class="language-math math-inline">C_{1\mathrm{u}}(a, b, \lambda_2) = a^2 + \lambda_2 b^2</code> [@behrens-buhring1971; @behrens-buhring1982]. For a free-neutron release <code class="language-math math-inline">Q_n \in R</code> and isobaric binding increments <code class="language-math math-inline">(\Delta B_{\mathrm{star}}, \Delta E_{\mathrm{Wig,kin}}, \Delta B_{\mathrm{pair,sh}}, \Delta E_{\mathrm{Coul}}) \in R^4</code>, define the three-dimensional composite <code class="language-math math-inline">\beta^-</code> release <code class="language-math math-inline">Q_{\beta^-}^{3\mathrm{D}} = Q_n + \Delta B_{\mathrm{star}} + \Delta E_{\mathrm{Wig,kin}} + \Delta B_{\mathrm{pair,sh}} - \Delta E_{\mathrm{Coul}}</code>.</p>
+<ol>
+<li>
+<p>(Uniform-sphere radial Dirac polynomials, <code class="language-math math-inline">+\tfrac{5}{56} u^2</code> centrifugal <code class="language-math math-inline">\lambda_2</code> enhancement, Rose screening shift, and dressed half-life shortening.) <em>The cleared <code class="language-math math-inline">k = 1</code> and <code class="language-math math-inline">k = 2</code> surface factors satisfy Wilkinson's surface-plus-curvature decomposition and the cross-multiplied centrifugal finite-size identity [@behrens-buhring1971; @wilkinson1982]</em></p>
+<pre><code class="language-math math-display">  6\,L_{0,\mathrm{cl}}^{\mathrm{surf}}(u) - 7 u^2 = L_{0,\mathrm{cl}}^{\mathrm{Wilk}}(u),
+  \qquad
+  56\,L_{0,\mathrm{cl}}^{\mathrm{surf}}(u) + 50 u^2 = 2\,L_{1,\mathrm{cl}}^{\mathrm{surf}}(u),</code></pre>
+<p><em>so whenever <code class="language-math math-inline">u \neq 0</code>, <code class="language-math math-inline">56\,L_{0,\mathrm{cl}}^{\mathrm{surf}}(u) &#x3C; 2\,L_{1,\mathrm{cl}}^{\mathrm{surf}}(u)</code> (corresponding over a field of characteristic zero to <code class="language-math math-inline">\bigl(1 - \tfrac{3}{280} u^2\bigr) - \bigl(1 - \tfrac{1}{10} u^2\bigr) = +\tfrac{25}{280} u^2 = +\tfrac{5}{56} u^2 > 0</code>). Decomposing <code class="language-math math-inline">\lambda_2 = \lambda_2^{\mathrm{pt}} + \delta\lambda_2</code> gives <code class="language-math math-inline">C_{1\mathrm{u}}(a, b, \lambda_2^{\mathrm{pt}} + \delta\lambda_2) = C_{1\mathrm{u}}(a, b, \lambda_2^{\mathrm{pt}}) + \delta\lambda_2 b^2</code>, which strictly exceeds <code class="language-math math-inline">C_{1\mathrm{u}}(a, b, \lambda_2^{\mathrm{pt}})</code> whenever <code class="language-math math-inline">b \neq 0</code> and <code class="language-math math-inline">\delta\lambda_2 > 0</code>, while shifting total electron energy <code class="language-math math-inline">W \mapsto W - V_0</code> by an atomic screening potential <code class="language-math math-inline">V_0 \in R</code> [@rose1936] shifts squared momentum as <code class="language-math math-inline">(W - V_0)^2 - 1 = (W^2 - 1) - V_0(2 W - V_0)</code>. Moreover, if bare and dressed half-lives <code class="language-math math-inline">(t_{\mathrm{bare}}, t_{\mathrm{dressed}}) \in R^2</code> satisfy <code class="language-math math-inline">t_{\mathrm{bare}}\,f_{\mathrm{bare}} = \mathcal{K}_\beta</code> and <code class="language-math math-inline">t_{\mathrm{dressed}}(f_{\mathrm{bare}} + \delta f_{\mathrm{FNS}})(1 + \delta_{\mathrm{rad}}) = \mathcal{K}_\beta</code> [@behrens-buhring1982; @sirlin1967] with <code class="language-math math-inline">\mathcal{K}_\beta > 0</code>, <code class="language-math math-inline">f_{\mathrm{bare}} > 0</code>, <code class="language-math math-inline">\delta f_{\mathrm{FNS}} \ge 0</code>, <code class="language-math math-inline">\delta_{\mathrm{rad}} \ge 0</code>, and <code class="language-math math-inline">\delta f_{\mathrm{FNS}} + f_{\mathrm{bare}}\,\delta_{\mathrm{rad}} + \delta f_{\mathrm{FNS}}\,\delta_{\mathrm{rad}} > 0</code>, then <code class="language-math math-inline">0 &#x3C; t_{\mathrm{dressed}} &#x3C; t_{\mathrm{bare}}</code>.</em></p>
+</li>
+<li>
+<p>(Thermodynamic <code class="language-math math-inline">1\mathrm{D} \to 3\mathrm{D}</code> replacement identity, universal <code class="language-math math-inline">+16</code> Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> linear-cusp excess, and six-benchmark supermultiplet steps.) <em>For every one-dimensional transfer-matrix estimate <code class="language-math math-inline">Q_{\mathrm{TM}} \in R</code>,</em></p>
+<pre><code class="language-math math-display">  Q_{\beta^-}^{3\mathrm{D}} - Q_{\mathrm{TM}}
+  = (Q_n - Q_{\mathrm{TM}}) + \Delta B_{\mathrm{star}} + \Delta E_{\mathrm{Wig,kin}} + \Delta B_{\mathrm{pair,sh}} - \Delta E_{\mathrm{Coul}},</code></pre>
+<p><em>and at a mirror doublet (<code class="language-math math-inline">\Delta B_{\mathrm{star}} = \Delta E_{\mathrm{Wig,kin}} = \Delta B_{\mathrm{pair,sh}} = 0</code>), <code class="language-math math-inline">Q_{\beta^-}^{3\mathrm{D}} = Q_n - \Delta E_{\mathrm{Coul}}</code>. For cleared four-row Wigner <code class="language-math math-inline">\mathrm{SU}(4)</code> isospin Casimir <code class="language-math math-inline">W_4(d) = d^2 + 8 d</code> (<code class="language-math math-inline">d = N - Z = 2 T</code>) and quadratic projection <code class="language-math math-inline">Z_4(d) = d^2</code> (<code class="language-math math-inline">= 4 T_z^2</code>) [@wigner1937], every isobaric <code class="language-math math-inline">\beta^-</code> step <code class="language-math math-inline">d \mapsto d - 2</code> satisfies</em></p>
+<pre><code class="language-math math-display">  \bigl(W_4(d) - W_4(d - 2)\bigr) - \bigl(Z_4(d) - Z_4(d - 2)\bigr) = 16.</code></pre>
+<p><em>On sorted four-row spin--isospin Young diagrams <code class="language-math math-inline">\lambda_1 \ge \lambda_2 \ge \lambda_3 \ge \lambda_4</code> with cleared Racah quadratic Casimir <code class="language-math math-inline">4 C_2(\lambda) = 4(\lambda_1^2 + \lambda_2^2 + \lambda_3^2 + \lambda_4^2) + 4(3\lambda_1 + \lambda_2 - \lambda_3 - 3\lambda_4) - (\lambda_1 + \lambda_2 + \lambda_3 + \lambda_4)^2</code>, every <code class="language-math math-inline">(k + 1, k + 1, k, k)</code> diagram (<code class="language-math math-inline">k \in \mathbb{Z}</code>, encompassing both even--even <code class="language-math math-inline">(2k, 2k + 2)</code> at <code class="language-math math-inline">T = 1, S = 0</code> and self-conjugate odd--odd <code class="language-math math-inline">(2k + 1, 2k + 1)</code> at <code class="language-math math-inline">T = 0, S = 1</code> inside the <code class="language-math math-inline">6 = (1, 0, 0)</code> of <code class="language-math math-inline">\mathrm{SU}(4)</code>) has <code class="language-math math-inline">4 C_2(k + 1, k + 1, k, k) = 20</code>, and across the six benchmark pairs <code class="language-math math-inline">[(1, 2), (6, 8), (27, 33), (38, 52), (55, 82), (83, 127)]</code>, the ground-supermultiplet differences <code class="language-math math-inline">4\Delta C_2^{\mathrm{SU}(4)}(Z, N) = 4 C_2(Z, N) - 4 C_2(Z + 1, N - 1)</code> equal <code class="language-math math-inline">[0, 0, 48, 56, 120, 200]</code>.</em></p>
+</li>
+<li>
+<p>(Coordinate-free rank-<code class="language-math math-inline">2</code> Fermi-hop Schur expansion, single-step degree-<code class="language-math math-inline">4</code> radial-star telescoping, and strict <code class="language-math math-inline">3\mathrm{D}</code> exothermicity.) <em>For any two-orbital Fermi-surface resolvent entries <code class="language-math math-inline">(g_{PP}, g_{PN}, g_{NP}, g_{NN}) \in R^4</code>, the rank-<code class="language-math math-inline">2</code> Schur determinant polynomial <code class="language-math math-inline">\mathcal{S}_2(g_{PP}, g_{PN}, g_{NP}, g_{NN}) = (1 + g_{PP})(1 - g_{NN}) + g_{PN} g_{NP}</code> expands as</em></p>
+<pre><code class="language-math math-display">  \mathcal{S}_2(g_{PP}, g_{PN}, g_{NP}, g_{NN})
+  = 1 + (g_{PP} - g_{NN}) - (g_{PP} g_{NN} - g_{PN} g_{NP}),</code></pre>
+<p><em>while for the cleared degree-<code class="language-math math-inline">4</code> radial-star strong-binding polynomial <code class="language-math math-inline">P_{\mathrm{cl}}(g, c, u_\star) = g^4 c_0 + g^3 c_1 u_\star + g^2 c_2 u_\star^2 + g c_3 u_\star^3 + c_4 u_\star^4</code>, advancing intra-star proton occupancy <code class="language-math math-inline">u_\star \mapsto u_\star + 1</code> cancels <code class="language-math math-inline">g^4 c_0</code> and telescopes to</em></p>
+<pre><code class="language-math math-display">  P_{\mathrm{cl}}(g, c, u_\star + 1) - P_{\mathrm{cl}}(g, c, u_\star)
+  = g^3 c_1 + (2 u_\star + 1) g^2 c_2 + (3 u_\star^2 + 3 u_\star + 1) g c_3 + (4 u_\star^3 + 6 u_\star^2 + 4 u_\star + 1) c_4.</code></pre>
+<p><em>Whenever <code class="language-math math-inline">\Delta E_{\mathrm{Coul}} &#x3C; Q_n + \Delta B_{\mathrm{star}} + \Delta E_{\mathrm{Wig,kin}} + \Delta B_{\mathrm{pair,sh}}</code>, the composite release is strictly exothermic, <code class="language-math math-inline">0 &#x3C; Q_{\beta^-}^{3\mathrm{D}}</code>.</em></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/composite-beta-shape-and-benchmark-upgrade.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/composite-beta-shape-and-benchmark-upgrade.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:composite-beta-shape-and-benchmark-upgrade</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Behrens--B\&quot;uhring uniform-sphere $1\mathrm{u}$ shape-factor enhancement, Wigner $\mathrm{SU}(4)$ $+16$ linear-cusp excess, and rank-$2$ Fermi-hop / radial-star $Q_{\beta^-}$ telescoping</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fcc-gamow-teller-selection</li><li>papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split</li><li>papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-composite-beta-shape-and-benchmark-upgrade</dd>
+<dt>cites</dt><dd><ul><li>references/behrens-buhring1971</li><li>references/behrens-buhring1982</li><li>references/wilkinson1982</li><li>references/rose1936</li><li>references/sirlin1967</li><li>references/wigner1937</li></ul></dd>
+<dt>tags</dt><dd><ul><li>beta-decay</li><li>half-life</li><li>shape-factor</li><li>finite-nuclear-size</li><li>radiative-corrections</li><li>wigner-su4</li><li>sylvester-determinant</li><li>radial-star</li><li>q-value</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.composite_beta_shape_and_benchmark_package</dd>
+<dt>text</dt><dd>composite-beta-shape-and-benchmark-upgrade.md</dd>
+<dt>leanSource</dt><dd>composite-beta-shape-and-benchmark-upgrade.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

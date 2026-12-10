@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rwds",
+  "dcterms:title": "Cleanup: re-scope 'K_q(x,y) exists uniquely, completely rigid' over-claim to (a)-hypothesis wherever it appears live",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T17:09:30Z",
+  "dcterms:modified": "2026-07-18T17:11:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-89f9/",
+    "dcterms:identifier": "qou-89f9",
+    "dcterms:title": "Session: alien-calculus ↔ Habiro connection deep-dives + overclaim cleanup"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rwds--cleanup-re-scope-k-qxy-exists-uniquely-completely.md"
+  },
+  "dcterms:description": "Resurgent-reconstruction uniqueness needs PROVED endless continuability; the binding tail is NOT q-holonomic at low order, so exact-WKB/holonomic theorem base does not apply. 'K_q exists uniquely, completely rigid' is a hypothesis, not a conclusion. Grep content/ for any block/remark that states the binding kernel reconstruction as rigid/unique/exists without the not-q-holonomic caveat; apply §'Before declaring refuted/ruled-out' (a)/(b) discipline in reverse (over-CLAIM, not over-refute) — label conjecture/hypothesis. Ref: 2026-07-12-alien-calculus-review-binding-gevrey-half.md §1 verdict table row 3, Stages 3-6 re-verify addendum."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dnk5",
+  "dcterms:title": "RC drain: colour-singlet-flavour-generator (agreement unreviewed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:47:41Z",
+  "dcterms:modified": "2026-12-08T00:01:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-kmab/",
+    "dcterms:identifier": "qou-kmab",
+    "dcterms:title": "Drain braids-and-knots result-completeness (48 items)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dnk5--rc-drain-colour-singlet-flavour-generator-agreemen.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/colour-singlet-flavour-generator.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (disagree), recorded in colour-singlet-flavour-generator.qa.json. lean.ref singlet_rescale is a scalar identity; items 1-2 only for n=3 elsewhere; items 3-4 unformalised. Fix: formalise items 1-4 for (K^3)^n, or narrow. Math fix: ask the owner on a card first."
+}

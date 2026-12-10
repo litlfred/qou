@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fivetwo-envelope-transport</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fivetwo-envelope-transport",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fivetwo-envelope-transport",
+  "kind": "proposition",
+  "title": "The $5_2$ envelope transports to $S(\\pi) - S(0) = \\pi^2$, tolerating the one point where the root labelling fails",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule"
+  ],
+  "tags": [
+    "five-two",
+    "envelope",
+    "monodromy",
+    "symmetric-function",
+    "deformed-saddle",
+    "non-vacuity"
+  ],
+  "leanRef": "qou:QOU.QBeta.FiveTwoDeformedSaddle.envelopeS_total",
+  "text": "fivetwo-envelope-transport.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fivetwo-envelope-transport/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fivetwo-envelope-transport</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fivetwo-envelope-transport</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-envelope-transport">en/quantum-observable-universe/#prop:fivetwo-envelope-transport</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The <code class="language-math math-inline">5_2</code> envelope transports to <code class="language-math math-inline">S(\pi) - S(0) = \pi^2</code>, tolerating the one point where the root labelling fails.</strong> <em>Let <code class="language-math math-inline">S(\varphi) = \sum_j \mathrm{Re}\, V(x(\varphi), y_j(\varphi))</code>
+be the envelope of the <code class="language-math math-inline">5_2</code> deformed saddle along the unit-circle arc
+<code class="language-math math-inline">x(\varphi) = e^{i\varphi}</code>. Suppose <code class="language-math math-inline">S</code> is continuous on <code class="language-math math-inline">[0,\pi]</code> and satisfies</em></p>
+<pre><code class="language-math math-display">\frac{dS}{d\varphi} = 2\varphi
+\qquad\text{for every } \varphi \in [0,\pi) \text{ except possibly one point.}</code></pre>
+<p><em>Then</em></p>
+<pre><code class="language-math math-display">S(\pi) - S(0) = \pi^{2} .</code></pre>
+<h2>The one exceptional point is not a fudge</h2>
+<p>The excluded point is <code class="language-math math-inline">\varphi_0</code>, where the discriminant of the saddle curve
+vanishes. There two root branches collide, and no differentiable labelling of
+the three roots exists through it. That is a genuine monodromy obstruction, not
+a gap in the argument, and the honest response is the one taken here: the three
+root-paths <code class="language-math math-inline">y_1, y_2, y_3</code> enter as <strong>parameters</strong>, and their differentiability
+is a hypothesis rather than a construction.</p>
+<p>What makes this harmless is that <code class="language-math math-inline">S</code> is a <strong>symmetric</strong> function of the roots.
+As a function of <code class="language-math math-inline">\varphi</code> it therefore needs no labelling at all — it is well
+defined and continuous across <code class="language-math math-inline">\varphi_0</code>, precisely where the individual
+branches collide and swap. The labelling is required only to differentiate term
+by term, which is a local operation, so it is needed only away from <code class="language-math math-inline">\varphi_0</code>.</p>
+<p>In general, a
+symmetric function of a family of roots is insensitive to the monodromy that
+permutes them, and an obstruction to labelling the branches is not an
+obstruction to the symmetric total.</p>
+<h2>Non-vacuity is proved, not assumed</h2>
+<p>A conditional statement is worthless if its hypotheses are unsatisfiable, and
+that is checked here: a companion result
+exhibits <code class="language-math math-inline">S(\varphi) = \varphi^{2}</code> satisfying both hypotheses, with the
+conclusion reading <code class="language-math math-inline">\pi^{2} = 0 + \pi^{2}</code>.</p>
+<p>That example is deliberately trivial: its purpose is to rule out the vacuous
+reading, not to supply evidence. The content check is the actual envelope, below.</p>
+<h2>Scope</h2>
+<p>As stated, the proposition is the integration step: it takes the derivative
+and continuity as hypotheses and passes from them to the total <code class="language-math math-inline">\pi^{2}</code>,
+tolerating one exceptional point.</p>
+<p>For the concrete labelling of the three roots along the arc, both hypotheses
+are now proved in Lean
+(<code>FiveTwoEnvelopeInstance.lean</code>). There <code class="language-math math-inline">S' = 2\varphi</code> holds at every
+<code class="language-math math-inline">\varphi \in (0,\pi)</code> where the pair discriminant is nonzero
+(<code>hasDerivAt_envelopeS_concrete_of_ne</code>), and <code class="language-math math-inline">S</code> is continuous on <code class="language-math math-inline">[0,\pi]</code>,
+including the endpoint <code class="language-math math-inline">\varphi = \pi</code> where two dilogarithm arguments lie on
+the cut (<code>continuousOn_envelopeS_concrete</code>). The collision exists by the
+intermediate value theorem and is unique, because the discriminant reduces to a
+quartic with a single minimum in the relevant range. Together these give
+<code class="language-math math-inline">S(\pi) - S(0) = \pi^{2}</code> for the actual envelope with no remaining hypothesis
+(<code>envelopeS_total_concrete_final</code>).</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-envelope-transport.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-envelope-transport.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fivetwo-envelope-transport</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The $5_2$ envelope transports to $S(\pi) - S(0) = \pi^2$, tolerating the one point where the root labelling fails</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule</dd>
+<dt>tags</dt><dd><ul><li>five-two</li><li>envelope</li><li>monodromy</li><li>symmetric-function</li><li>deformed-saddle</li><li>non-vacuity</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QBeta.FiveTwoDeformedSaddle.envelopeS_total</dd>
+<dt>text</dt><dd>fivetwo-envelope-transport.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

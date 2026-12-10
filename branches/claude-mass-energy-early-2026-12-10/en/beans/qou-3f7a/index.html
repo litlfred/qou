@@ -1,0 +1,1528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix the two RED q0 gates: anchor flip + value drift ratchet (qou-3f7a)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3f7a",
+  "dcterms:title": "Fix the two RED q0 gates: anchor flip + value drift ratchet",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T02:13:12Z",
+  "dcterms:modified": "2026-11-29T10:24:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cdx1/",
+    "dcterms:identifier": "qou-cdx1",
+    "dcterms:title": "MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3f7a--fix-the-two-red-q0-gates-anchor-flip-value-drift-r.md"
+  },
+  "dcterms:description": "---\n\n## A commit from this bean's own drain STRIPPED a q0 stamp (found 2026-09-04, session on qou-y98b)\n\n`9c2058f0bd` (*\\\"drain(qou-3f7a): q0 drift NEW 10 -> 5\\\"*) removed **both**\n`q0Anchor` and `q0Value` from `computations/chi-neutron-h3.witness.json`,\nleaving it unstamped. It is now a NEW entry on the sibling\n**q0-anchor refill ratchet** (`computations/audits/q0_anchor_ratchet.py`).\n\n**Net effect of that commit on the anchor gate: +2.** It touched 10 files,\n**added** `q0Anchor` to 3 witnesses and **stripped** it from 1. So this is one\nfile, not a systematic problem with the drain — recorded because the direction\nis the interesting part: *a commit whose purpose is draining one q0 gate\nrefilled another.*\n\n**Established, not inferred, that the stamp was correct and its removal is a\nregression:** the producer is\n[`computations/delta_lambda_empirical_tabulation.py`](computations/delta_lambda_empirical_tabulation.py),\nand line 93 is `from q_parameter import Q_MP` — it *does* read the proton q0.\nSo `q0Anchor: proton` was right, and nothing was written in its place; the\nwitness is now simply undeclared rather than correctly re-declared\n`independent`. Evidence:\n\n    git show 82a76eb752:computations/chi-neutron-h3.witness.json\n      -> {'q0Anchor': 'proton', 'q0Value': '1.10997858275138080759...'}\n    (current)\n      -> NO q0 KEYS\n    git show 9c2058f0bd -- computations/chi-neutron-h3.witness.json\n      -  \\\"q0Anchor\\\": \\\"proton\\\",\n      -  \\\"q0Value\\\": \\\"1.1099785827513808075916690956107688798744991218736\\\"\n\n**NOT fixed here, deliberately.** The remedy is to re-run that producer, which\nwrites sibling witnesses and sits inside this bean's tranche — someone else's\nlive work. My judgement (not a finding): whoever owns this tranche should\nre-run it as part of the next pass rather than have a passing branch reach into\nit. The no-op is safe: the ratchet keeps reporting it, and the number it costs\nis 1.\n\nCross-reference: `qou-q0rf` (the refill is the arrival rate). This is a\nmechanism that bean does not record — its data is *new witnesses arriving\nunstamped*, whereas this is *an existing stamp being removed by a drain*.\n\n\n---\n\n## 🛑 RETRACTION of the section above — I named the wrong producer and the wrong story (2026-09-04, same session)\n\nThe section immediately above says `9c2058f0bd` **stripped** a q0 stamp from\n`chi-neutron-h3.witness.json` and calls it a regression. **Three of its claims\nare wrong.** Corrected here; PR #6591 carries the fix.\n\n**1. The producer.** I named\n[`computations/delta_lambda_empirical_tabulation.py`](computations/delta_lambda_empirical_tabulation.py)\nand cited its line 93 `from q_parameter import Q_MP` as proof the `proton`\nstamp was correct. That file is a **CONSUMER** — the witness appears in it as a\n`chi_witness` INPUT (line 119). I found it with `grep -rl <witness filename>`,\nwhich finds readers exactly as readily as writers, and took the first hit.\n\nThe real writer is **`per_irrep_pole_atom._write_chi_cache`**. What I should\nhave done first: read the witness's own provenance — it has **none**, no\n`scriptFile`, no `witness` block, which is itself the diagnosis.\n\n**2. It was not a strip; it was a re-run of a BARE producer.** `9c2058f0bd`'s\nown commit message says so: *\"chi-neutron-h3 is a sibling witness the per_irrep\nproducer writes; it is legitimate output of that run, not churn.\"* The\n`q0Anchor: proton` it erased had been **hand-added downstream** by `a4d9906659`\n(2026-08-10), not written by any producer. This is the **bare-producer** class\nAGENTS.md names verbatim: *\"Some producers never emit provenance… Re-running\none deletes the field this audit keys on. Fix the producer to emit provenance\nfirst.\"*\n\n**3. The erased stamp was WRONG anyway, so the re-run was an improvement.**\nMeasured: `chi_lambda_symbolic` returns `q_character_on_braid_word(shape,\ncrossings, Q)` with `Q` a **sympy Symbol**, and no field in the\n`_write_chi_cache` payload references `Q0_FLOAT` / `q_parameter` / `q0`. The\ncache is q0-INDEPENDENT. `proton` asserted a pin it does not have — the exact\nfailure `qou-q0rf` warns about. The re-run replaced a false assertion with\nsilence, which is better, though `independent` + reason is better still.\n\n**Two more chi caches carry the same wrong `proton`**: `chi-proton-h3` and\n`chi-helium-3-h9`. Fixed at the producer in #6591.\n\n**Nothing here is `qou-3f7a`'s to repair.** The prior section asked this\ntranche to re-run a producer; that was based on the misidentification. Drop it.\n\n\n---\n\n## MEASURED 2026-09-07, and DELIBERATELY NOT DRAINED — the producer belongs to a live sibling\n\nWorked from litlfred/qou#6971. Fresh gate numbers, because the ones in this bean's\naudit are from 2026-08-29:\n\n    q0-anchor refill ratchet    baseline 1677    drained since 188    NEW 97\n    q0-value drift ratchet      2781 q0-bearing fields\n                                stale 207        baseline 329         NEW 5\n\nNote the shape on the anchor gate: **188 drained and 97 refilled**. That is the\nrevolving door `qou-mnrd` names, not a monotone drain, and it is the reason a\nbulk pass here is worth less than it looks.\n\nThe 5 drift NEW are all −0.0769 / −0.0798 ppb, i.e. the muon re-pin delta this\nbean exists for. One of them, `hadron-knot-table.witness.json`, is named in\nAGENTS.md as the last file on the retired pin.\n\n### The named regression is still live, and the fix is NOT mine to make\n\nThis bean records that `9c2058f0bd` stripped `q0Anchor`/`q0Value` from\n`computations/chi-neutron-h3.witness.json`. Confirmed still stripped today — the\nwitness has neither key. The prior agent's judgement (\"whoever owns this tranche\nshould re-run it\") is correct, and there is now a concrete reason:\n\n**`origin/claude/anchor-followups-2026-08-08` is actively editing the very\nproducer.** Its diff to `delta_lambda_empirical_tabulation.py` (+12/−5, last\ncommit 35 h ago) replaces `q0_float = float(Q_MP)` with `q0_mp = mp.mpf(Q_MP)`\nand lifts the breakdown strings before arithmetic — the same float64-laundering\nclass as `qou-1evu` on my own branch.\n\nSo re-running that producer from here would emit a witness from the OLD producer\nversion, which their change supersedes. That is worse than the no-op.\n\n### The cross-branch finding neither bean carries\n\n**When that sibling re-runs the producer for their own fix, the stripped q0 stamp\ncomes back for free** — the producer reads `Q_MP` at line 93, so `q0Anchor:\nproton` was correct and nothing replaced it. One q0-anchor-ratchet entry closes\nas a side effect of a float64 fix, and neither bean mentions the other. Posting\nthis to their PR.\n\n### Why the bulk drain is not on #6971\n\n83 `Q0_FLIP` + 165 drift sites is a sweep in a different theme from that PR\n(hardcoded constants), and AGENTS.md forbids widening a PR on the agent's own\ninitiative. It stays this bean's, on its own branch. What #6971 does carry is the\nestablishment that **none** of the q0 gates' NEW findings intersect its diff —\nchecked file by file, empty intersection on all three gates.\n\n\n---\n\n## 2026-09-07 — the named regression is a FALSE POSITIVE, and this bean's own finding is backwards\n\nI recorded the prior agent's reading on 2026-09-07 without checking it. Checked\nnow, it does not hold.\n\n### The witness has NO producer, so \"re-run the producer\" was never the fix\n\nThis bean says `9c2058f0bd` stripped `q0Anchor`/`q0Value` from\n`computations/chi-neutron-h3.witness.json`, that the stamp was correct, and that\nthe remedy is to re-run `delta_lambda_empirical_tabulation.py` because \"line 93\nis `from q_parameter import Q_MP` -- it *does* read the proton q0.\"\n\nTwo errors in that:\n\n1. **That script READS this witness, it does not write it.** It appears in the\n   script's `chi_witness` list (line 119). Its `Q_MP` import is for its own\n   output. Grepped for a writer: every other reference in the tree is to the\n   *numeric* `chi-neutron-h3-at-q0-50dps.witness.json`, a different file. This\n   one has `producer: None`, `computation: None`, `scriptFile: None` and\n   `auditOnly: docs/audits/2026-05-08-per-irrep-pole-18-21-research-note.md`.\n   **Nothing produces it.**\n\n2. **Its content is purely SYMBOLIC, so it has no anchor to stamp.** Measured:\n\n       chi_q_symbolic: '(q**4 + 2*q**2 + 1)/(4*q)'\n       chi_q_symbolic: '(q**22 + q**20 + ... - 1)/(4*q**11)'\n       q0-literal occurrences in the whole file: 0\n       n_partitions 3/3, partial False\n\n   A chi^lambda in the formal variable q is anchor-independent by construction.\n\n**So the stamp asserted a dependence the object does not have, and removing it\nwas CORRECT.** The drain commit was right; the regression is the ratchet\nreporting it, and the entry should be exempted rather than restored.\n\n### Sizing the rest of the ratchet's backlog -- and my own detector was wrong twice\n\nThe interesting question is how much of the 110 NEW is the same false positive.\nThree passes, each one making my false-positive claim SMALLER:\n\n    pass 1  \"no q0 literal in the payload\"        -> 64 of 110  (58%)\n    pass 2  + producer's own source reads q0      -> 16 candidates\n    pass 3  + one-hop import cone, infra excluded ->  7 candidates  (6.4%)\n\nPass 1 was wrong because a producer can compute at q0 and report only derived\nnumbers -- `c5_sign_is_robust_convergence_claim_is_not_probe` reads `q_at()` and\nechoes no literal. Pass 2 was wrong because it ignored the import cone. Pass 3's\nfirst run was ALSO wrong: 14 of 15 \"reached q0\" through `_path_bridge`, which is\na `sys.path` bootstrap and supplies nothing -- verified directly against its\nsource. Excluding infra modules and stripping comments/docstrings before matching\ngave the 7.\n\n**Corrected totals for the 110 NEW:**\n\n    A  carries a q0 literal                      46   genuine\n    B  no literal, producer reads q0 directly    16   genuine\n    C  reaches q0 via a real one-hop import       8   genuine\n    C' no q0 reachable at one hop                 7   candidate anchor-free\n    D  no producer resolvable                    32   undetermined\n\nSo **>= 70 of 110 are genuine** and at most 7 are false positives -- an upper\nbound, since the cone check is one hop deep. **This drain is real work, not a\ndetector artifact.** That is the opposite of what pass 1 suggested and worth\nknowing before anyone budgets it.\n\n### The sibling blocker has weakened but the coordination note stands\n\n`origin/claude/anchor-followups-2026-08-08` is now **2 days idle with no PR**,\nand its `float(Q_MP)` -> `mp.mpf(Q_MP)` fix is still NOT on main (line 403 still\ncasts). It is not a live claim by the stalled-claim rule, but porting their\nunmerged work is a separate decision from this bean's drain, and I have not taken\nit.\n\n\n--------\n\n## 2026-09-07 — the chi-neutron-h3 finding above is WRONG, and 45 % of the refill has no producer to fix\n\nWorked under PR #7061. Two corrections and one sizing, all measured.\n\n### 1. CORRECTION: `q0Anchor: proton` on `chi-neutron-h3.witness.json` was NOT right\n\nThe section above states that the stamp's removal by `9c2058f0bd` \"is a\nregression\", establishing it from the *consumer*: `delta_lambda_empirical_tabulation.py`\nline 93 is `from q_parameter import Q_MP`, so it reads the proton q0.\n\n**That is a consumer's property, not the file's.** Read the file itself and it\nholds nothing but symbolic rational functions in `q`:\n\n    [3]      (q**4 + 2*q**2 + 1)/(4*q)\n    [2,1]    (q**22 + q**20 + q**18 + q**12 - q**10 - q**4 - q**2 - 1)/(4*q**11)\n    [1,1,1]  (-q**4 - 2*q**2 - 1)/(4*q**3)\n\nIts field is `chi_lambda_symbolic`; `partial: False`. The whole blob contains\n**no** `1.10997`, **no** `q0`, **no** `mpf`, **no** `50dps`. It is symbolic in\n`q` and does not evaluate at any pin.\n\nSo the correct token is **`independent`**, not `proton`, and `9c2058f0bd`\nremoved a **wrong** stamp. It was incomplete only in writing nothing in its\nplace. The direction of the earlier finding is inverted: this was not a\nregression to revert, it was a half-finished correction to complete.\n\nThe reasoning error is the documented provenance/arity conflation — inferring a\nfile's anchor from a script that *reads* it. The consumer reads this cache and\nseparately evaluates at q0; both facts are true and only one is about the file.\n\n### 2. CORRECTION: the stated remedy cannot work — that producer does not write it\n\n\"The remedy is to re-run that producer\" — measured, it is not. Re-ran\n`delta_lambda_empirical_tabulation.py` (exit 0, 2.1 s): it writes\n`delta-lambda-empirical-tabulation.witness.json` and `chi-neutron-h3.witness.json`\nstill has NO q0 keys afterwards. That script only **reads** the chi caches\n(`_load_chi_cache`, and a config table at lines 117-139 naming the files to\nload).\n\nNothing in live `computations/` writes it. Every writer is under\n`_deprecated/`. `hecke/hecke_character_symbolic.py` also only reads it\n(`_load_chi_witness`). It is a committed symbolic-character cache with no live\nproducer.\n\n### 3. SIZING: the ratchet's instruction is unfollowable for 45 % of its own queue\n\nThe ratchet prints \"Each needs ONE of these **AT THE PRODUCER** (never hand-edit\nthe JSON)\". Measured over its full NEW list:\n\n| | count | share |\n|---|---|---|\n| NEW unstamped witnesses (the refill) | **110** | |\n| producer-stamped (has `scriptHash`/`commitSha`) | 60 | 55 % |\n| **NO stamp at all** — data cache or hand-maintained file | **50** | **45 %** |\n| contain no q0 literal anywhere | 64 | 58 % |\n\nFor those 50 there is no producer to declare in the manifest and no `build()`\nto enter, so the only available action is the one the ratchet forbids. That is\nnot a defect in the ratchet's advice for the 60; it is a category the advice\ndoes not cover.\n\n`Q0_AUDIT_EXEMPT` already exists and holds 90 entries, so there is precedent\nfor scoping such files out rather than stamping them.\n\n### What is NOT done here, and why\n\nNothing was hand-edited and no exemption was added. Both are scope decisions\nabout what the ratchet is *for*, and they move a number other agents read.\nFramed for the owner on PR #7061.\n\n### Not to be confused with the sibling gate\n\n`q0_anchor_consistency_audit.py` is a **different** gate and is live work on\nPR #7048 (`qou-9ot5`) as of today. Independently re-measured here, agreeing\nwith theirs exactly: `Q0_FLIP 1` (`hadron-knot-table`, documented not-drainable\n— >50 min for one bound atom of nineteen) and `Q0_ANCHOR_UNRECOGNISED 4` (all\nfour in their scope, two already fixed on their branch). **Nothing in that gate\nwas touched here**, per the one-owner rule for mechanical work.\n\n## 2026-09-08: canonical ledger for the q₀-gate family is qou-1c4y (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 re-audit verdict: **REPARENT** (bean `qou-am5t`)\n\nThe q0 ANCHOR axis (ruling R2, proton pin), not the convention axis (R1). Both\nlanded in the same 2026-08-15 ruling, which is why they share a milestone, but\nthey are independent surfaces with independent audits. Keep open, re-home.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n\n## RETRACTION, same session — this bean was CORRECTLY parented and my verdict above was wrong (bean `qou-am5t`)\n\nThe 2026-10-10 verdict above says **REPARENT**, on the reasoning that this is the\nq0/colour axis rather than the convention axis and therefore the wrong milestone.\n**That reasoning is wrong, and `qou-cdx1`'s own title says so**:\n\n> `MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)`\n\nIts body states the three rulings explicitly — **R1** convention D canonical / C\nexcised, **R2** proton pin canonical, **R3** `bring_color_weighted` canonical.\nSo the milestone is a THREE-RULING milestone, not a C-excision milestone, and a\nq0-pin bean (R2) or a colour-weight bean (R3) sits under it by design.\n\nMy §9 paragraph calling the shared milestone an artefact of the two rulings\n\"landing in the same message\" had it backwards: they share a milestone because\nthe milestone was scoped to cover all three, deliberately.\n\n**This bean stays under `qou-cdx1`. It is not re-parented, and the REPARENT\nverdict above is withdrawn.** Everything else in that verdict — that it is live\nand worth doing — stands.\n\nThird correction of this session, and the same class each time: a claim about a\nbean made without reading that bean's own primary text closely enough. The first\nwas `qou-m7py` (called satisfied off one grepped line), the second was the\n66-unscoped paper classifier.\n\n## Round 86 Progress (PR #8398)\n- Branch: `feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1`\n- Commit 1 (code + probe): `b5de63778dc1a1dd5f06089955f845fb94bba20f`\n- Commit 2 (witness): `cda43c1b21fb03c917cb1d6c4ebc184aeff1e706` (`scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18`)\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3f7a/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-3f7a</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Fix the two RED q0 gates: anchor flip + value drift ratchet</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-29T02:13:12Z">2026-08-29 02:13 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:24:26Z">2026-11-29 10:24 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3f7a--fix-the-two-red-q0-gates-anchor-flip-value-drift-r.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3f7a--fix-the-two-red-q0-gates-anchor-flip-value-drift-r.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-3f7a</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-cdx1/">MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</a> <a href="../qou-cdx1/"><code>qou-cdx1</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-29T02:13:12Z">2026-08-29 02:13 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:24:26Z">2026-11-29 10:24 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<hr>
+<h2>A commit from this bean's own drain STRIPPED a q0 stamp (found 2026-09-04, session on <a href="../qou-y98b/">qou-y98b</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> (<em>"drain(<a href="./">qou-3f7a</a>): q0 drift NEW 10 -> 5"</em>) removed <strong>both</strong>
+<code>q0Anchor</code> and <code>q0Value</code> from <a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-neutron-h3.witness.json"><code>computations/chi-neutron-h3.witness.json</code></a>,
+leaving it unstamped. It is now a NEW entry on the sibling
+<strong>q0-anchor refill ratchet</strong> (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/audits/q0_anchor_ratchet.py"><code>computations/audits/q0_anchor_ratchet.py</code></a>).</p>
+<p><strong>Net effect of that commit on the anchor gate: +2.</strong> It touched 10 files,
+<strong>added</strong> <code>q0Anchor</code> to 3 witnesses and <strong>stripped</strong> it from 1. So this is one
+file, not a systematic problem with the drain — recorded because the direction
+is the interesting part: <em>a commit whose purpose is draining one q0 gate
+refilled another.</em></p>
+<p><strong>Established, not inferred, that the stamp was correct and its removal is a
+regression:</strong> the producer is
+<a href="computations/delta_lambda_empirical_tabulation.py"><code>computations/delta_lambda_empirical_tabulation.py</code></a>,
+and line 93 is <code>from q_parameter import Q_MP</code> — it <em>does</em> read the proton q0.
+So <code>q0Anchor: proton</code> was right, and nothing was written in its place; the
+witness is now simply undeclared rather than correctly re-declared
+<code>independent</code>. Evidence:</p>
+<pre><code>git show 82a76eb752:computations/chi-neutron-h3.witness.json
+  -> {'q0Anchor': 'proton', 'q0Value': '1.10997858275138080759...'}
+(current)
+  -> NO q0 KEYS
+git show 9c2058f0bd -- computations/chi-neutron-h3.witness.json
+  -  \"q0Anchor\": \"proton\",
+  -  \"q0Value\": \"1.1099785827513808075916690956107688798744991218736\"
+</code></pre>
+<p><strong>NOT fixed here, deliberately.</strong> The remedy is to re-run that producer, which
+writes sibling witnesses and sits inside this bean's tranche — someone else's
+live work. My judgement (not a finding): whoever owns this tranche should
+re-run it as part of the next pass rather than have a passing branch reach into
+it. The no-op is safe: the ratchet keeps reporting it, and the number it costs
+is 1.</p>
+<p>Cross-reference: <a href="../qou-q0rf/"><code>qou-q0rf</code></a> (the refill is the arrival rate). This is a
+mechanism that bean does not record — its data is <em>new witnesses arriving
+unstamped</em>, whereas this is <em>an existing stamp being removed by a drain</em>.</p>
+<hr>
+<h2>🛑 RETRACTION of the section above — I named the wrong producer and the wrong story (2026-09-04, same session)</h2>
+<p>The section immediately above says <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> <strong>stripped</strong> a q0 stamp from
+<code>chi-neutron-h3.witness.json</code> and calls it a regression. <strong>Three of its claims
+are wrong.</strong> Corrected here; <a href="https://github.com/litlfred/qou/pull/6591">PR #6591</a> carries the fix.</p>
+<p><strong>1. The producer.</strong> I named
+<a href="computations/delta_lambda_empirical_tabulation.py"><code>computations/delta_lambda_empirical_tabulation.py</code></a>
+and cited its line 93 <code>from q_parameter import Q_MP</code> as proof the <code>proton</code>
+stamp was correct. That file is a <strong>CONSUMER</strong> — the witness appears in it as a
+<code>chi_witness</code> INPUT (line 119). I found it with <code>grep -rl &#x3C;witness filename></code>,
+which finds readers exactly as readily as writers, and took the first hit.</p>
+<p>The real writer is <strong><code>per_irrep_pole_atom._write_chi_cache</code></strong>. What I should
+have done first: read the witness's own provenance — it has <strong>none</strong>, no
+<code>scriptFile</code>, no <code>witness</code> block, which is itself the diagnosis.</p>
+<p><strong>2. It was not a strip; it was a re-run of a BARE producer.</strong> <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a>'s
+own commit message says so: <em>"chi-neutron-h3 is a sibling witness the per_irrep
+producer writes; it is legitimate output of that run, not churn."</em> The
+<code>q0Anchor: proton</code> it erased had been <strong>hand-added downstream</strong> by <a href="https://github.com/litlfred/qou/commit/a4d9906659"><code>a4d9906659</code></a>
+(2026-08-10), not written by any producer. This is the <strong>bare-producer</strong> class
+AGENTS.md names verbatim: <em>"Some producers never emit provenance… Re-running
+one deletes the field this audit keys on. Fix the producer to emit provenance
+first."</em></p>
+<p><strong>3. The erased stamp was WRONG anyway, so the re-run was an improvement.</strong>
+Measured: <code>chi_lambda_symbolic</code> returns <code>q_character_on_braid_word(shape, crossings, Q)</code> with <code>Q</code> a <strong>sympy Symbol</strong>, and no field in the
+<code>_write_chi_cache</code> payload references <code>Q0_FLOAT</code> / <code>q_parameter</code> / <code>q0</code>. The
+cache is q0-INDEPENDENT. <code>proton</code> asserted a pin it does not have — the exact
+failure <a href="../qou-q0rf/"><code>qou-q0rf</code></a> warns about. The re-run replaced a false assertion with
+silence, which is better, though <code>independent</code> + reason is better still.</p>
+<p><strong>Two more chi caches carry the same wrong <code>proton</code></strong>: <code>chi-proton-h3</code> and
+<code>chi-helium-3-h9</code>. Fixed at the producer in <a href="https://github.com/litlfred/qou/issues/6591">#6591</a>.</p>
+<p><strong>Nothing here is <a href="./"><code>qou-3f7a</code></a>'s to repair.</strong> The prior section asked this
+tranche to re-run a producer; that was based on the misidentification. Drop it.</p>
+<hr>
+<h2>MEASURED 2026-09-07, and DELIBERATELY NOT DRAINED — the producer belongs to a live sibling</h2>
+<p>Worked from <a href="https://github.com/litlfred/qou/issues/6971">litlfred/qou#6971</a>. Fresh gate numbers, because the ones in this bean's
+audit are from 2026-08-29:</p>
+<pre><code>q0-anchor refill ratchet    baseline 1677    drained since 188    NEW 97
+q0-value drift ratchet      2781 q0-bearing fields
+                            stale 207        baseline 329         NEW 5
+</code></pre>
+<p>Note the shape on the anchor gate: <strong>188 drained and 97 refilled</strong>. That is the
+revolving door <a href="../qou-mnrd/"><code>qou-mnrd</code></a> names, not a monotone drain, and it is the reason a
+bulk pass here is worth less than it looks.</p>
+<p>The 5 drift NEW are all −0.0769 / −0.0798 ppb, i.e. the muon re-pin delta this
+bean exists for. One of them, <code>hadron-knot-table.witness.json</code>, is named in
+AGENTS.md as the last file on the retired pin.</p>
+<h3>The named regression is still live, and the fix is NOT mine to make</h3>
+<p>This bean records that <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> stripped <code>q0Anchor</code>/<code>q0Value</code> from
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-neutron-h3.witness.json"><code>computations/chi-neutron-h3.witness.json</code></a>. Confirmed still stripped today — the
+witness has neither key. The prior agent's judgement ("whoever owns this tranche
+should re-run it") is correct, and there is now a concrete reason:</p>
+<p><strong><code>origin/claude/anchor-followups-2026-08-08</code> is actively editing the very
+producer.</strong> Its diff to <code>delta_lambda_empirical_tabulation.py</code> (+12/−5, last
+commit 35 h ago) replaces <code>q0_float = float(Q_MP)</code> with <code>q0_mp = mp.mpf(Q_MP)</code>
+and lifts the breakdown strings before arithmetic — the same float64-laundering
+class as <a href="../qou-1evu/"><code>qou-1evu</code></a> on my own branch.</p>
+<p>So re-running that producer from here would emit a witness from the OLD producer
+version, which their change supersedes. That is worse than the no-op.</p>
+<h3>The cross-branch finding neither bean carries</h3>
+<p><strong>When that sibling re-runs the producer for their own fix, the stripped q0 stamp
+comes back for free</strong> — the producer reads <code>Q_MP</code> at line 93, so <code>q0Anchor: proton</code> was correct and nothing replaced it. One q0-anchor-ratchet entry closes
+as a side effect of a float64 fix, and neither bean mentions the other. Posting
+this to their PR.</p>
+<h3>Why the bulk drain is not on <a href="https://github.com/litlfred/qou/issues/6971">#6971</a></h3>
+<p>83 <code>Q0_FLIP</code> + 165 drift sites is a sweep in a different theme from that PR
+(hardcoded constants), and AGENTS.md forbids widening a PR on the agent's own
+initiative. It stays this bean's, on its own branch. What <a href="https://github.com/litlfred/qou/issues/6971">#6971</a> does carry is the
+establishment that <strong>none</strong> of the q0 gates' NEW findings intersect its diff —
+checked file by file, empty intersection on all three gates.</p>
+<hr>
+<h2>2026-09-07 — the named regression is a FALSE POSITIVE, and this bean's own finding is backwards</h2>
+<p>I recorded the prior agent's reading on 2026-09-07 without checking it. Checked
+now, it does not hold.</p>
+<h3>The witness has NO producer, so "re-run the producer" was never the fix</h3>
+<p>This bean says <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> stripped <code>q0Anchor</code>/<code>q0Value</code> from
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/chi-neutron-h3.witness.json"><code>computations/chi-neutron-h3.witness.json</code></a>, that the stamp was correct, and that
+the remedy is to re-run <code>delta_lambda_empirical_tabulation.py</code> because "line 93
+is <code>from q_parameter import Q_MP</code> -- it <em>does</em> read the proton q0."</p>
+<p>Two errors in that:</p>
+<ol>
+<li>
+<p><strong>That script READS this witness, it does not write it.</strong> It appears in the
+script's <code>chi_witness</code> list (line 119). Its <code>Q_MP</code> import is for its own
+output. Grepped for a writer: every other reference in the tree is to the
+<em>numeric</em> <code>chi-neutron-h3-at-q0-50dps.witness.json</code>, a different file. This
+one has <code>producer: None</code>, <code>computation: None</code>, <code>scriptFile: None</code> and
+<code>auditOnly: docs/audits/2026-05-08-per-irrep-pole-18-21-research-note.md</code>.
+<strong>Nothing produces it.</strong></p>
+</li>
+<li>
+<p><strong>Its content is purely SYMBOLIC, so it has no anchor to stamp.</strong> Measured:</p>
+<pre><code>chi_q_symbolic: '(q**4 + 2*q**2 + 1)/(4*q)'
+chi_q_symbolic: '(q**22 + q**20 + ... - 1)/(4*q**11)'
+q0-literal occurrences in the whole file: 0
+n_partitions 3/3, partial False
+</code></pre>
+<p>A chi^lambda in the formal variable q is anchor-independent by construction.</p>
+</li>
+</ol>
+<p><strong>So the stamp asserted a dependence the object does not have, and removing it
+was CORRECT.</strong> The drain commit was right; the regression is the ratchet
+reporting it, and the entry should be exempted rather than restored.</p>
+<h3>Sizing the rest of the ratchet's backlog -- and my own detector was wrong twice</h3>
+<p>The interesting question is how much of the 110 NEW is the same false positive.
+Three passes, each one making my false-positive claim SMALLER:</p>
+<pre><code>pass 1  "no q0 literal in the payload"        -> 64 of 110  (58%)
+pass 2  + producer's own source reads q0      -> 16 candidates
+pass 3  + one-hop import cone, infra excluded ->  7 candidates  (6.4%)
+</code></pre>
+<p>Pass 1 was wrong because a producer can compute at q0 and report only derived
+numbers -- <code>c5_sign_is_robust_convergence_claim_is_not_probe</code> reads <code>q_at()</code> and
+echoes no literal. Pass 2 was wrong because it ignored the import cone. Pass 3's
+first run was ALSO wrong: 14 of 15 "reached q0" through <code>_path_bridge</code>, which is
+a <code>sys.path</code> bootstrap and supplies nothing -- verified directly against its
+source. Excluding infra modules and stripping comments/docstrings before matching
+gave the 7.</p>
+<p><strong>Corrected totals for the 110 NEW:</strong></p>
+<pre><code>A  carries a q0 literal                      46   genuine
+B  no literal, producer reads q0 directly    16   genuine
+C  reaches q0 via a real one-hop import       8   genuine
+C' no q0 reachable at one hop                 7   candidate anchor-free
+D  no producer resolvable                    32   undetermined
+</code></pre>
+<p>So <strong>>= 70 of 110 are genuine</strong> and at most 7 are false positives -- an upper
+bound, since the cone check is one hop deep. <strong>This drain is real work, not a
+detector artifact.</strong> That is the opposite of what pass 1 suggested and worth
+knowing before anyone budgets it.</p>
+<h3>The sibling blocker has weakened but the coordination note stands</h3>
+<p><code>origin/claude/anchor-followups-2026-08-08</code> is now <strong>2 days idle with no PR</strong>,
+and its <code>float(Q_MP)</code> -> <code>mp.mpf(Q_MP)</code> fix is still NOT on main (line 403 still
+casts). It is not a live claim by the stalled-claim rule, but porting their
+unmerged work is a separate decision from this bean's drain, and I have not taken
+it.</p>
+<hr>
+<h2>2026-09-07 — the chi-neutron-h3 finding above is WRONG, and 45 % of the refill has no producer to fix</h2>
+<p>Worked under <a href="https://github.com/litlfred/qou/pull/7061">PR #7061</a>. Two corrections and one sizing, all measured.</p>
+<h3>1. CORRECTION: <code>q0Anchor: proton</code> on <code>chi-neutron-h3.witness.json</code> was NOT right</h3>
+<p>The section above states that the stamp's removal by <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a> "is a
+regression", establishing it from the <em>consumer</em>: <code>delta_lambda_empirical_tabulation.py</code>
+line 93 is <code>from q_parameter import Q_MP</code>, so it reads the proton q0.</p>
+<p><strong>That is a consumer's property, not the file's.</strong> Read the file itself and it
+holds nothing but symbolic rational functions in <code>q</code>:</p>
+<pre><code>[3]      (q**4 + 2*q**2 + 1)/(4*q)
+[2,1]    (q**22 + q**20 + q**18 + q**12 - q**10 - q**4 - q**2 - 1)/(4*q**11)
+[1,1,1]  (-q**4 - 2*q**2 - 1)/(4*q**3)
+</code></pre>
+<p>Its field is <code>chi_lambda_symbolic</code>; <code>partial: False</code>. The whole blob contains
+<strong>no</strong> <code>1.10997</code>, <strong>no</strong> <code>q0</code>, <strong>no</strong> <code>mpf</code>, <strong>no</strong> <code>50dps</code>. It is symbolic in
+<code>q</code> and does not evaluate at any pin.</p>
+<p>So the correct token is <strong><code>independent</code></strong>, not <code>proton</code>, and <a href="https://github.com/litlfred/qou/commit/9c2058f0bd"><code>9c2058f0bd</code></a>
+removed a <strong>wrong</strong> stamp. It was incomplete only in writing nothing in its
+place. The direction of the earlier finding is inverted: this was not a
+regression to revert, it was a half-finished correction to complete.</p>
+<p>The reasoning error is the documented provenance/arity conflation — inferring a
+file's anchor from a script that <em>reads</em> it. The consumer reads this cache and
+separately evaluates at q0; both facts are true and only one is about the file.</p>
+<h3>2. CORRECTION: the stated remedy cannot work — that producer does not write it</h3>
+<p>"The remedy is to re-run that producer" — measured, it is not. Re-ran
+<code>delta_lambda_empirical_tabulation.py</code> (exit 0, 2.1 s): it writes
+<code>delta-lambda-empirical-tabulation.witness.json</code> and <code>chi-neutron-h3.witness.json</code>
+still has NO q0 keys afterwards. That script only <strong>reads</strong> the chi caches
+(<code>_load_chi_cache</code>, and a config table at lines 117-139 naming the files to
+load).</p>
+<p>Nothing in live <code>computations/</code> writes it. Every writer is under
+<code>_deprecated/</code>. <a href="https://github.com/litlfred/qou/blob/HEAD/computations/hecke/hecke_character_symbolic.py"><code>hecke/hecke_character_symbolic.py</code></a> also only reads it
+(<code>_load_chi_witness</code>). It is a committed symbolic-character cache with no live
+producer.</p>
+<h3>3. SIZING: the ratchet's instruction is unfollowable for 45 % of its own queue</h3>
+<p>The ratchet prints "Each needs ONE of these <strong>AT THE PRODUCER</strong> (never hand-edit
+the JSON)". Measured over its full NEW list:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+<th>share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NEW unstamped witnesses (the refill)</td>
+<td><strong>110</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>producer-stamped (has <code>scriptHash</code>/<code>commitSha</code>)</td>
+<td>60</td>
+<td>55 %</td>
+</tr>
+<tr>
+<td><strong>NO stamp at all</strong> — data cache or hand-maintained file</td>
+<td><strong>50</strong></td>
+<td><strong>45 %</strong></td>
+</tr>
+<tr>
+<td>contain no q0 literal anywhere</td>
+<td>64</td>
+<td>58 %</td>
+</tr>
+</tbody>
+</table>
+<p>For those 50 there is no producer to declare in the manifest and no <code>build()</code>
+to enter, so the only available action is the one the ratchet forbids. That is
+not a defect in the ratchet's advice for the 60; it is a category the advice
+does not cover.</p>
+<p><code>Q0_AUDIT_EXEMPT</code> already exists and holds 90 entries, so there is precedent
+for scoping such files out rather than stamping them.</p>
+<h3>What is NOT done here, and why</h3>
+<p>Nothing was hand-edited and no exemption was added. Both are scope decisions
+about what the ratchet is <em>for</em>, and they move a number other agents read.
+Framed for the owner on <a href="https://github.com/litlfred/qou/pull/7061">PR #7061</a>.</p>
+<h3>Not to be confused with the sibling gate</h3>
+<p><code>q0_anchor_consistency_audit.py</code> is a <strong>different</strong> gate and is live work on
+<a href="https://github.com/litlfred/qou/pull/7048">PR #7048</a> (<a href="../qou-9ot5/"><code>qou-9ot5</code></a>) as of today. Independently re-measured here, agreeing
+with theirs exactly: <code>Q0_FLIP 1</code> (<code>hadron-knot-table</code>, documented not-drainable
+— >50 min for one bound atom of nineteen) and <code>Q0_ANCHOR_UNRECOGNISED 4</code> (all
+four in their scope, two already fixed on their branch). <strong>Nothing in that gate
+was touched here</strong>, per the one-owner rule for mechanical work.</p>
+<h2>2026-09-08: canonical ledger for the q₀-gate family is <a href="../qou-1c4y/">qou-1c4y</a> (the AGENTS.md-named migration tracker); see docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md §6.3 item 3 / §7.3 C3. Sixteen q₀-gate beans, ~10 % cross-reference density, now all point there.</h2>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>The q0 ANCHOR axis (ruling R2, proton pin), not the convention axis (R1). Both
+landed in the same 2026-08-15 ruling, which is why they share a milestone, but
+they are independent surfaces with independent audits. Keep open, re-home.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>RETRACTION, same session — this bean was CORRECTLY parented and my verdict above was wrong (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>The 2026-10-10 verdict above says <strong>REPARENT</strong>, on the reasoning that this is the
+q0/colour axis rather than the convention axis and therefore the wrong milestone.
+<strong>That reasoning is wrong, and <a href="../qou-cdx1/"><code>qou-cdx1</code></a>'s own title says so</strong>:</p>
+<blockquote>
+<p><code>MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)</code></p>
+</blockquote>
+<p>Its body states the three rulings explicitly — <strong>R1</strong> convention D canonical / C
+excised, <strong>R2</strong> proton pin canonical, <strong>R3</strong> <code>bring_color_weighted</code> canonical.
+So the milestone is a THREE-RULING milestone, not a C-excision milestone, and a
+q0-pin bean (R2) or a colour-weight bean (R3) sits under it by design.</p>
+<p>My §9 paragraph calling the shared milestone an artefact of the two rulings
+"landing in the same message" had it backwards: they share a milestone because
+the milestone was scoped to cover all three, deliberately.</p>
+<p><strong>This bean stays under <a href="../qou-cdx1/"><code>qou-cdx1</code></a>. It is not re-parented, and the REPARENT
+verdict above is withdrawn.</strong> Everything else in that verdict — that it is live
+and worth doing — stands.</p>
+<p>Third correction of this session, and the same class each time: a claim about a
+bean made without reading that bean's own primary text closely enough. The first
+was <a href="../qou-m7py/"><code>qou-m7py</code></a> (called satisfied off one grepped line), the second was the
+66-unscoped paper classifier.</p>
+<h2>Round 86 Progress (<a href="https://github.com/litlfred/qou/pull/8398">PR #8398</a>)</h2>
+<ul>
+<li>Branch: <code>feat/round86-irrcubic-resolvent3-dimsum5-tau1-satdiff-43c1</code></li>
+<li>Commit 1 (code + probe): <a href="https://github.com/litlfred/qou/commit/b5de63778dc1a1dd5f06089955f845fb94bba20f"><code>b5de63778dc1a1dd5f06089955f845fb94bba20f</code></a></li>
+<li>Commit 2 (witness): <a href="https://github.com/litlfred/qou/commit/cda43c1b21fb03c917cb1d6c4ebc184aeff1e706"><code>cda43c1b21fb03c917cb1d6c4ebc184aeff1e706</code></a> (<code>scriptSha256 = d48339de07d62c85bc2a014c14ff39ca61b8c6091d44dbc01d9abdb15245ae18</code>)</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

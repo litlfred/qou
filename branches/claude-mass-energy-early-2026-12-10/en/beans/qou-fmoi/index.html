@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact chi_lambda at A=4 needs a sparse-mpf character product (dense mpmath is ~571 h) (qou-fmoi)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fmoi",
+  "dcterms:title": "Exact chi_lambda at A=4 needs a sparse-mpf character product (dense mpmath is ~571 h)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T09:11:25Z",
+  "dcterms:modified": "2026-11-27T14:18:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fmoi--exact-chi-lambda-at-a4-needs-a-sparse-mpf-characte.md"
+  },
+  "dcterms:description": "## The incompatibility\n\n`su4_1111_markov_trace_probe` (PROBE 2b, the genuine Schur-Weyl [1⁴] A=4\nobject) has been dead on `main` with\n\n    ValueError: scipy.sparse does not support dtype object\n\nNot a scipy bug and not a probe bug in isolation — the two halves disagree\nabout precision:\n\n- `mass_at_3A_proper.atom_braid_word_3A` carries **exact `mpf`** offsets by\n  default (`allow_float64=False`, an explicit precision gate). Measured on the\n  A=4 word: **25 of 47** crossings carry an `mpf` — 22 `(int, mpf)`, 3\n  `(mpf, mpf)`.\n- `mass_at_3A_proper.chi_lambda_of_word` builds the product in **scipy sparse**\n  and returns `float(...)`. It is a float64 routine by construction.\n\nSo a precision upgrade upstream silently killed a downstream consumer. Same\nmechanism as the mpf-f-string class in `qou-geqa`, one layer up: there the\n`TypeError` was in formatting, here it is in the linear algebra.\n\n## Why the obvious fixes do not work\n\n**`float(c)`** makes it exit 0 in 0.01 s and emit entirely plausible numbers.\nBanned — AGENTS.md §\"PROBES ARE NOT EXEMPT\" names \"note it as a limitation and\nship\" as the wrong move, and this probe's own verdict discipline turns on\nwhether a scale-free ratio lands at ×2.093.\n\n**`hoefsmit_mpmath.chi_lambda_of_word_mp`** is the correct exact route — dense\nmpmath, same accumulation order, already in the corpus. It is unaffordable\nhere, measured rather than estimated:\n\n| irrep | dim | exact χ cost |\n|---|---|---|\n| (6,6) — smallest of ten | 132 | **65.7 s** (measured) |\n| (5,3,3,1) — largest | 4158 | **~571 h** (cubic scaling) |\n\nOne irrep of ten, for one isotope.\n\n## What the conditioning measurement does and does not say\n\nAt dim=132, against the 50-dps exact reference, the float64 character agrees to\n**15 digits** (rel. err 1.7e-16) — so this word is well conditioned and float64\nloses nothing to cancellation *there*.\n\nTwo things that is not. It is not permission to ship float64. And it is not a\nstatement about dim=4158, where the 47-factor product is far denser and was not\ntested — testing it requires the exact value, which is the thing that costs\n571 h.\n\n## The actual route\n\nNeither cast nor dense mpmath. The seminormal σ_i carry **at most 2 nonzeros\nper row** (1×1 and 2×2 blocks), so:\n\n1. **Sparse mpf product** — dict-of-rows, cost bounded by `nnz` per step rather\n   than `dim³`; or\n2. **Trace-only row propagation** — `tr(ΠM) = Σ_i e_iᵀ (ΠM) e_i`, propagating one\n   sparse row vector through the 47 factors. Rough order: 47 × dim × 2 mpf ops\n   per row × dim rows ≈ 5e8 for dim=4158 — hours, not centuries, and exact.\n\nBoth stay in exact arithmetic. Either would also unblock any other A≥4 consumer\nof the exact word, so this is infrastructure rather than a one-probe fix.\n\n## Interim state (this branch)\n\nThe probe now **refuses explicitly** rather than dying inside scipy: a guard\n`ExactCharacterInfeasible` naming the dim, the cost, the required fix and the\nrule. It exits non-zero — correctly, in the same category as\n`low_isotope_mass_table` and `qbeta_braid_nf_sdp_offset_probe`. The A=4 [1⁴]\nquestion stays **unanswered**, which is the honest state; it was not previously\nanswered either, only opaque.\n\n## 2026-08-24 — route VALIDATED, and two of my own numbers corrected\n\nPrototyped the trace-only sparse product and ran it against the dense routine.\n**It works, and the gap is three orders of magnitude.**\n\n### Measured, at the canonical working precision (dps = 70)\n\n```\ndim=132  word=47 factors\n  dense   chi = 20.472734309881024467    81.2 s\n  sparse  chi = 20.472734309881024467     1.0 s     (80.8x)\n  relative difference  7.077e-71\n```\n\n`7e-71` at a 70-digit working precision is **exact agreement to the arithmetic**\n— the two routes compute the same number, which is what makes the timing\nmeaningful.\n\nExtrapolating quadratically over the ten irreps (132, 165, 462, 891, 1408,\n1485, 1650, 2376, 2673, 4158):\n\n| route | all ten irreps |\n|---|---|\n| dense mpmath | **~1135 h** |\n| trace-only sparse, nnz/row = 1 | **~36 min** |\n| trace-only sparse, nnz/row = 2 | **~73 min** |\n\nThe dim=132 irrep's `sigma_0` is diagonal (1.00 nonzero/row); larger irreps\ncarry 2×2 blocks, so the honest figure is the second row. **Call it an hour.**\nThe A=4 [1⁴] object is a lunch break, not a decade.\n\n### Method\n\n`tr(Π M_k) = Σ_i e_iᵀ (Π M_k) e_i`. Propagate one row vector through the 47\nfactors as a dict of nonzeros — `v ← c·(v·σ_g) + d·v` — and read component `i`.\nThe product is never materialised, so cost is `dim² · |word| · nnz_per_row`\nrather than `dim³ · |word|`. Accumulation order matches\n`chi_lambda_of_word_mp` (left-to-right), which is why the values agree exactly\nrather than merely closely.\n\n### CORRECTION 1 — the dense cost was understated\n\nThis bean said 65.7 s at dim=132 ⇒ ~571 h at dim=4158. Both figures were\nmeasured at **`mp.dps = 15`**, mpmath's default. `_precision`'s own docstring\nwarns about exactly this: *\"IMPORTING THIS MODULE DOES NOT SET mp.dps … the\nnumber reads as measured while carrying ~15 significant digits.\"* Neither\n`su4_1111_markov_trace_probe` nor `hoefsmit_mpmath` raises it, so a harness that\nomits `set_compute_dps()` silently benchmarks float64-grade arithmetic. At the\nreal dps=70 it is **81.2 s ⇒ ~705 h**.\n\n### CORRECTION 2 — the conditioning claim is RETRACTED\n\nThis bean, the probe docstring and PR #5615 all said:\n\n> at dim=132, against the 50-dps exact reference, the float64 character agrees\n> to **15 digits** — so this word is well conditioned and float64 loses nothing\n> to cancellation *there*.\n\n**That is void.** Both sides of the comparison were at dps=15, so the agreement\nwas the **floor of the arithmetic on both sides** and carried no information\nabout the mathematics. It is precisely the invalid form AGENTS.md names —\n*\"agreement at 1e-16 in float64 is the floor of the arithmetic, not evidence\nabout the mathematics\"* — committed in the same PR that quotes the rule.\n\n**There is currently no evidence about conditioning here, in either direction.**\nDo not cite it. Now that the sparse route is cheap, the question is answerable\nfor real: run sparse-exact against float64 at several dims and see whether the\nagreement degrades with size.\n\n### Still to do\n\nImplementation is unchanged in shape but now has a measured target: placement\n(alongside `chi_lambda_of_word_mp` in `hoefsmit_mpmath`), tests against the\ndense routine at small dims, and a decision about whether `su4`'s guard lifts\nor the probe routes to the new function. The prototype lives in this session's\nscratchpad; it is ~30 lines.\n\n## 2026-08-24, later — the retracted conditioning question, now actually answered\n\nThe retraction above said *\"there is currently no evidence here about\nconditioning, in either direction.\"* With the sparse route validated, getting\nthat evidence costs about a minute, so here it is — float64 against the sparse\nexact route at dps=70 (itself cross-validated against dense mpmath to 7e-71):\n\n| shape | dim | float64 rel. error | digits |\n|---|---:|---:|---:|\n| (6,6) | 132 | 2.779e-16 | 15 |\n| (9,1,1,1) | 165 | 4.073e-16 | 15 |\n| (3,3,3,3) | 462 | 5.715e-17 | 16 |\n| (8,3,1) | 891 | 2.999e-15 | 14 |\n\n**float64 holds 14–16 digits across a 6.7× range of dim, degrading mildly.**\nExtrapolating to dim=4158 (another 4.7×) suggests ~13 digits — **not measured\nthere**, and the largest irrep is exactly where a 47-factor product is densest.\n\n### Why this is worth recording rather than quietly dropping\n\n**The retracted claim was approximately right and entirely unsupported.** It\nsaid \"15 digits\"; the truth is 14–16. Had I not re-measured, I would have\ncarried a correct-looking number whose evidence was worthless — and would have\nhad no way to know the difference. Being close to the truth is not the same as\nhaving evidence for it, and the repair is to get the evidence, not to keep the\nguess because it turned out fine.\n\n### What it licenses — narrower than it looks\n\nIt says the **character product** is well conditioned. It does **not** say the\nprobe may use float64:\n\n- The `su4` verdict also depends on the `y_λ` Wenzl weights and the ratios\n  built from them; none of that is measured here.\n- AGENTS.md's rule is about **carriage through the analysis**, not the accuracy\n  of one number. A probe conclusion gets written into beans, audit docs and\n  content blocks where nothing re-derives it.\n- dim=4158 is untested, and it is the case that matters.\n\nSo the guard stays, and the sparse implementation remains the right fix. What\nchanged is that we now know float64 was not *silently* wrong here — which is\nuseful for triaging the OTHER float64-into-sparse sites (`qou-q7lf`,\n`hecke_core_legacy`), where the same question will come up and can now be asked\nthe same cheap way.\n\n## Correction: the engine has 14 candidate consumers, not zero\n\nI said on merging #5648 that \"nothing currently needs it, since the case I built\nit for prunes to one cheap irrep\". That was measured only against `su4`.\n\nMeasured properly — producers that call `chi_lambda_of_word` **and** build their\nword with `atom_braid_word_3A`, which carries exact `mpf` offsets:\n\n    binding_rotation_phase_lead          phase3_deuteron_tritium_h_expansion\n    wedderburn_jones_markov              ocneanu_weights\n    tr_m_q_hecke_seminormal              h6_deuteron_free_word_chi_lambda_probe\n    su4_1111_markov_trace_probe          trace_convention_reconciliation\n    he3_tritium_cosh_asymmetry_diagnosis term5_v2_chirality\n    hoefsmit_mpmath                      canonical_brane_tower\n    binding_per_bond_decomposition       mass_at_3A_proper\n\n**14 producers are on the silent-coercion path** after `qou-qrsp` made\n`chi_lambda_of_word` coerce its word coefficients to `float` at the contract.\n\n### What that does and does not establish\n\nIt establishes the *set*, not the *need*. `qou-qrsp` measured the coercion at\nhalf an ulp per coefficient, and for `su4` the verdict was unaffected — all four\nmetrics agreed with the exact route to ~16 digits. Whether any of the other 13\nhas a conclusion sensitive to that loss is **unmeasured**, and the su4 result is\nmild evidence they do not.\n\nThe cheap check now exists for each: run the caller against\n`chi_lambda_of_word_sparse_mp` and compare. That is what settled it for `su4`,\nand it is a per-caller question rather than a corpus sweep.\n\n\n## 2026-08-24 — the engine HAS a consumer, and the corpus already named the blocker it retires\n\n**CORRECTION FIRST.** On merging #5648 I said \"nothing currently needs the\nengine\", then corrected that to \"14 producers on the silent-coercion path\". BOTH\nfigures were loose: they counted files that merely MENTION `chi_lambda_of_word`\nand `atom_braid_word_3A`, which sweeps in the engine module itself, its own test,\nand docstring text. Measured by the definition that matters — who IMPORTS the\nfloat64 kernel:\n\n    8 importers of `mass_at_3A_proper.chi_lambda_of_word`\n      -2 already handled (the sparse test; `su4_1111_markov_trace_probe`, migrated)\n    = 6 remaining consumers, all with live call sites, 5 of which WRITE A WITNESS\n\nDo not quote 14 or 19.\n\n### The case does not rest on a verdict flip, and should not be argued that way\n\n`mass_at_3A_proper.py:561` is `def chi_lambda_of_word(...) -> float`, and its own\ndocstring is explicit: *\"This is a float64 kernel, and the return annotation is\nthe contract ... no caller has ever received more than 53 bits from here.\"* So\nfive committed witnesses carry numbers from a float64 kernel. Under the STRICT\nNO-FLOAT64 rule that is a defect on its own terms — \"note it as a limitation and\nship\" is banned, and a float64 result \"resolves to ~1e-16 no matter what is\ntrue\". Whether any of the six has a VERDICT that turns on the extra bits is still\nUNMEASURED, and I am not claiming it does.\n\n### The corpus had already written down the blocker the engine removes\n\nSame docstring, closing line: *\"at A = 4 the largest irrep is f^λ = 4158, i.e.\n~7.2e10 mpf operations per matrix multiply, so that route is not a drop-in for\nthe A ≥ 4 producers.\"*\n\nThat is exactly the wall `chi_lambda_of_word_sparse_mp` goes around. Hoefsmit\nseminormal matrices carry ≤2 nonzeros per row, so propagating one sparse row\nthrough the word costs O(dim²·|word|·nnz) instead of O(dim³·|word|) — the\nmeasured 82–223× — and the stated reason the exact route \"is not a drop-in\" no\nlonger holds. The justification for the engine was sitting in the very function\nit replaces.\n\n### Next honest step\n\nMigrate the five witness-writing consumers, cheapest dim first, and diff each\nwitness. That measurement is what would decide whether any verdict moves; until\nit is run, the claim is \"removes a float64 kernel from five witnesses\", not\n\"changes a result\".\n\n\n## 2026-08-24 (later) — MEASURED: the float64 kernel gives ~14 digits, not 16, and TWO of my own claims above are corrected\n\n### Correction 1: it is FOUR producers, not five, and one is already exact\n\nI wrote \"6 remaining consumers, 5 of which write a witness\". Reading the CALL\nSITES rather than the import list:\n\n    h6_deuteron_free_word_chi_lambda_probe  ALREADY EXACT -- it computes with\n      chi_lambda_of_word_mp (lines 122-124) and calls the float64 kernel at 127\n      only as a CROSS-CHECK (`chi_b64`). Not a defect. Remove it from the list.\n\nSo: **5 files use the float64 route exclusively, 4 of which write a witness** --\n`native_5_strand_baryon`, `phase3_deuteron_tritium_h_expansion`,\n`rho_k_h3a_gg_trajectory`, `tr_m_q_hecke_seminormal` (witness-writing), plus\n`canonical_brane_tower` (no witness).\n\n**An import is a proxy, not a verdict.** I inferred float64 payloads from an\nimport list without reading what the call site did with the result -- the same\nshape as \"a non-zero exit is not a defect\" and \"a source-text grep is not the\nanswer\", which this bean's own notes already warn about. Third time.\n\n### Correction 2: for `tr_m_q_hecke_seminormal` this is not a kernel swap\n\nThat producer is float64 END TO END, not merely through the character:\n`q_val: float = Q_0_FLOAT` is its q0, and every emitted field is `float(...)`\n(`y_at_q0`, `chi_q_at_q0`, `contribution`). Migrating it means carrying q as\n`mpf` from `Q_50_DIGIT_STR`, taking y_lambda exact, and serializing via\n`_precision.fmt` -- a producer rewrite whose numbers move, not a one-line\nsubstitution. Budget it accordingly.\n\n### The measurement: ~14 good digits, and the loss GROWS with word length\n\n`computations/probes/chi_lambda_float64_precision_loss_probe.py` (new, committed,\nwrites no witness). Proton pin, exact side at dps 70:\n\n    deuteron  A=2, |word| = 23   worst rel gap 5.36e-15   24.1x the ulp floor\n    helium-3  A=3, |word| = 35   worst rel gap 8.17e-15   36.8x the ulp floor\n\n\"float64, therefore ~1e-16\" was the assumption I would otherwise have shipped.\n1e-16 is the FLOOR, not a measurement -- a character is a trace of a PRODUCT over\nthe whole word, so rounding accumulates with length and the (c, d) coefficients\nalternate in sign. 23 ops -> 35 ops moved the loss 24x -> 37x, so A >= 4 is worse\nagain.\n\n### Why the number decides something\n\nThe L1 goal is internal cross-method agreement <= 1 ppQ = 1e-15. **Every gap\nmeasured is larger than that.** So a quantity computed through this kernel\ncannot meet L1 -- arithmetically, not as a matter of taste about float64. Any\nproducer reporting more than ~14 significant digits from it, or claiming\nagreement \"to 1 ppQ\", is reporting its own rounding.\n\nThat is the consumer case for the engine, and it does not depend on a verdict\nflipping. Whether any of the four CONCLUSIONS changes is still unmeasured; at 14\ndigits, a probe reporting 4 significant figures is unaffected and should be left\nalone.\n\n\n## 2026-08-24 (later still) — the consumers PUBLISH past the ceiling, which is what scopes the migration\n\nThe 14-digit ceiling alone does not establish that anything is wrong: a witness\nstoring SIX significant digits is untouched by a 14-digit kernel. So I measured\nwhat the four float64-only producers actually publish, over their committed\nwitnesses:\n\n    native-5-strand-baryon        n= 25  max 18 digits    68% carry > 14\n    rho-k-h3a-gg-trajectory       n=106  max 17 digits    83% carry > 14\n    tr-m-q-hecke-seminormal       n= 65  max 18 digits    93% carry > 14\n    phase3-deuteron-tritium-...          no bare floats in data\n\n**Three of the four publish three to four digits of their own rounding, stored\nas data.** Digits past the 14th are not determined by the computation that\nproduced them.\n\nThat makes the migration a CORRECTNESS fix for those three rather than hygiene,\nand it also bounds it: `phase3_deuteron_tritium_h_expansion` publishes no bare\nfloats and is the cheapest to leave alone. Census wired into the probe\n(`consumer_census()`), so it is re-runnable rather than a number in a bean.\n\n### What this does NOT establish\n\nIt does not show a CONCLUSION moves. A trajectory reported at `.6g` in the\nconsole is unaffected whatever the stored JSON carries; the defect is in what is\npublished, not necessarily in what was argued from. Keep those separate.\n\n### Migration shape, from reading the three\n\n- `rho_k_h3a_gg_trajectory` is MOSTLY exact already -- `Q_MP`, `mp.mpf` for\n  `y_at_q0`/`dim_q_at_q0`, and most `float()` is inside f-strings (display,\n  permitted). The genuine leaks are four: the word coefficients\n  (`float(c), float(d)`, l.127/129), the stored character (`float(chi)`, l.148),\n  `build_seminormal_matrices(..., q=float(Q_MP))` (l.216) and\n  `y_lambda_at(n, q_val=float(Q_MP))` (l.212). The LP input `float(abs(target))`\n  (l.325) is a legitimate solver boundary -- Clarabel takes float.\n- `tr_m_q_hecke_seminormal` is float64 end to end (`q_val: float = Q_0_FLOAT`);\n  a rewrite, not a swap.\n- `native_5_strand_baryon` not yet read.\n\nNone of the four uses `_precision.fmt` for serialization -- that is the other\nhalf of the fix, and is what stops 18 digits being written in the first place.\n\n\n### Cross-check against the raw-float64 ratchet — and a miscount of mine, caught before it shipped\n\nAll three float64-publishing consumers are already on the drain list in\n`computations/raw-float64-baseline.json`, with raw-float64 field counts:\n\n    native-5-strand-baryon        25\n    rho-k-h3a-gg-trajectory       84\n    tr-m-q-hecke-seminormal       65\n    phase3-deuteron-tritium-...   NOT baselined\n\n**I nearly wrote \"3 of the 6 baseline entries are these consumers.\"** That was\nwrong: the file's top level has six KEYS (`note`, `enforced_rule`,\n`drain_owner`, `files_count`, `fields_count`, `files`) and the real count is\n`files_count: 1410`. I counted the wrapper, not the contents. Being in a\n1410-file baseline is unremarkable and is NOT corroboration -- the opposite of\nthe striking coincidence I was about to report. Same error class as everything\nelse in this bean: a proxy read as the answer.\n\nWhat IS real: the ONE consumer my census found clean (no bare floats in data) is\nthe ONE not baselined. Two methods, same negative, on the same single file.\n\nSo the migration is a DRAIN, not a new finding -- AGENTS.md's \"baselines drain,\nnever grow\" already owns these three. What the census adds is the REASON they\nshould drain ahead of the other 1407: they do not merely carry raw float64, they\npublish 3-4 digits of rounding as data, and the kernel feeding them is measured\nat ~14 digits. That is a stronger argument than \"raw float64 present\".\n\n\n### CORRECTION — it is FOUR of four, and the \"clean\" one escaped through a shared blind spot\n\nThe census above walked BARE FLOATS and reported `phase3_deuteron_tritium_h_expansion`\nas carrying none, i.e. clean. **It is not clean.** It stores its values as\nSTRINGS -- `\"12.7030229395046\"`, fifteen significant digits -- which is what\n`_precision.fmt` emits. Re-measured counting string-serialized numbers too:\n\n    native-5-strand-baryon        n= 28  max 18 digits    71% carry > 14\n    rho-k-h3a-gg-trajectory       n=136  max 17 digits    82% carry > 14\n    tr-m-q-hecke-seminormal       n= 70  max 18 digits    87% carry > 14\n    phase3-deuteron-tritium-...   n=  6  max 15 digits   100% carry > 14\n\nAll four publish digits their own computation does not determine.\n\n**And the corroboration I reported one entry above is WITHDRAWN.** I wrote:\n\"the one consumer the census found clean is the one NOT baselined. Two methods,\nsame negative, same single file.\" That is not two methods -- the raw-float64\nratchet keys on the same REPRESENTATION my walker did, so both are blind to a\nstring. They agreed because they share the blind spot, not because they\nindependently confirmed anything.\n\n**Two detectors agreeing is not corroboration when they key on the same thing.**\nThat belongs in the detector-blindness taxonomy\n(`docs/audits/2026-08-15-detector-blindness-taxonomy.md`), which already records\nthat four of its thirteen blind spellings were found BY detectors written to\ncatch the previous blind spot. This is a fifth, and it was caught only because I\nre-verified a negative by a different method before merging -- the negative is\nthe result nobody re-checks.\n\n## 2026-10-10 — second consumer hits the same wall\n\n`computations/brane_tower_isospin_diagnosis.py`, ported in issue litlfred/qou#7552 to `per_generator_V_hat_3A` with `QOU_H3A_MPF=1`, computes proton through helium-3 at mpf and fails at helium-4: `syt_prefix_cache` hands an object-dtype matrix to `scipy.sparse` (ValueError, mass_at_3A_proper.py:431 -> syt_prefix_cache.py:199). The witness records helium-4 as not computed rather than falling back to float64. Carrier for the port: `qou-g16t`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8345, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-12-07 — new machinery that may unlock this (bean scan)\n\nThread \"Scan beans for newly tractable compute wins\", 2026-12-07. A match, not a result: nothing below was run.\n\nTwo exact routes now exist that were not here when the 571 h estimate was made: the exact Hecke engines `computations/probes/light_nuclei_a2_a3/hecke_flint.py` and `hecke_tl.py` (2026-11-27), and certified Arb balls with no global precision (`computations/certified_cut.py`, PR #12661). Either replaces dense mpmath; the second keeps the 15-digit conditioning question answerable with a proved radius.\n\n## 2026-12-07 — claimed (thread \"Compute chi exactly at A equals 4\")\n\nClaimed by the session https://claude.ai/code/session_01Qmmkt7hjrWhFkUHxpaUBwt, branch `claude/chi-a4-certified-arb`.\n\nMeasured on arrival, before any new code: the sparse Arb engine already on main\n(`chi_lambda_of_word_sparse_exact`, 2026-12-02) computes all ten A = 4 irreps of\ne_4[h_3], including (5,3,3,1) at dim 4158, in **75 s in total** (33 s for dim 4158)\nat 85 dps. The 571 h figure is retired by that measurement.\n\nWhat it does NOT give is a proved radius for χ_λ(q₀): its Arb balls start from\nmpf-rounded seminormal entries and mpf-rounded word letters with radius zero, so\nthe reported radius covers the product only, not the rounding of its inputs.\nPlan: rebuild the computation with q as an Arb ball, every Hoefsmit entry and every\nword letter evaluated in Arb from q (all are rational in q), and the non-symmetric\nseminormal form b_ij = 1, b_ji = a a' + 1 (same trace, no square root). The\npreregistration is `computations/probes/chi_a4_certified/PREREGISTRATION.md`.\n\n## 2026-12-07 — RESULT: χ_λ at A = 4, exact and certified, all ten irreps (PR #12708)\n\nAll three preregistered checks pass (`computations/probes/chi_a4_certified/RESULTS.md`).\n\n- **Exact:** each χ_λ(W) is a Laurent polynomial in q^{1/2} over ℚ (≤ 101 terms,\n  denominators 2^k·3), from 512 signed braid words through `pyhecke_native.chi_lambdas_via_gp`\n  with exact weights. 26 min on 4 cores.\n- **Certified:** Arb at 400 bits from `q0_ball(400)`, every entry and letter in Arb; relative\n  radius ≤ 7.3e-113. 78 s for all ten, 36 s at dim 4158.\n- The two routes overlap for all ten λ; the old 85-dps engine is within 1.1e-83.\n- **Float64 at dim 4158, the open question above:** 13–14 digits (rel. err 1.4e-14),\n  no growth with dim from 132 to 4158; worst on the small characters (8,3,1), (6,4,2).\n\nClose this bean when PR #12708 merges.\n\n## 2026-12-07 — closed: PR #12708 merged (04:04Z)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-fmoi/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-fmoi</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Exact chi_lambda at A=4 needs a sparse-mpf character product (dense mpmath is ~571 h)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-24T09:11:25Z">2026-08-24 09:11 UTC</time></span>
+      <span>Updated <time datetime="2026-11-27T14:18:32Z">2026-11-27 14:18 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fmoi--exact-chi-lambda-at-a4-needs-a-sparse-mpf-characte.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-fmoi--exact-chi-lambda-at-a4-needs-a-sparse-mpf-characte.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-fmoi</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-24T09:11:25Z">2026-08-24 09:11 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-27T14:18:32Z">2026-11-27 14:18 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The incompatibility</h2>
+<p><code>su4_1111_markov_trace_probe</code> (PROBE 2b, the genuine Schur-Weyl [1⁴] A=4
+object) has been dead on <code>main</code> with</p>
+<pre><code>ValueError: scipy.sparse does not support dtype object
+</code></pre>
+<p>Not a scipy bug and not a probe bug in isolation — the two halves disagree
+about precision:</p>
+<ul>
+<li><code>mass_at_3A_proper.atom_braid_word_3A</code> carries <strong>exact <code>mpf</code></strong> offsets by
+default (<code>allow_float64=False</code>, an explicit precision gate). Measured on the
+A=4 word: <strong>25 of 47</strong> crossings carry an <code>mpf</code> — 22 <code>(int, mpf)</code>, 3
+<code>(mpf, mpf)</code>.</li>
+<li><code>mass_at_3A_proper.chi_lambda_of_word</code> builds the product in <strong>scipy sparse</strong>
+and returns <code>float(...)</code>. It is a float64 routine by construction.</li>
+</ul>
+<p>So a precision upgrade upstream silently killed a downstream consumer. Same
+mechanism as the mpf-f-string class in <a href="../qou-geqa/"><code>qou-geqa</code></a>, one layer up: there the
+<code>TypeError</code> was in formatting, here it is in the linear algebra.</p>
+<h2>Why the obvious fixes do not work</h2>
+<p><strong><code>float(c)</code></strong> makes it exit 0 in 0.01 s and emit entirely plausible numbers.
+Banned — AGENTS.md §"PROBES ARE NOT EXEMPT" names "note it as a limitation and
+ship" as the wrong move, and this probe's own verdict discipline turns on
+whether a scale-free ratio lands at ×2.093.</p>
+<p><strong><code>hoefsmit_mpmath.chi_lambda_of_word_mp</code></strong> is the correct exact route — dense
+mpmath, same accumulation order, already in the corpus. It is unaffordable
+here, measured rather than estimated:</p>
+<table>
+<thead>
+<tr>
+<th>irrep</th>
+<th>dim</th>
+<th>exact χ cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(6,6) — smallest of ten</td>
+<td>132</td>
+<td><strong>65.7 s</strong> (measured)</td>
+</tr>
+<tr>
+<td>(5,3,3,1) — largest</td>
+<td>4158</td>
+<td><strong>~571 h</strong> (cubic scaling)</td>
+</tr>
+</tbody>
+</table>
+<p>One irrep of ten, for one isotope.</p>
+<h2>What the conditioning measurement does and does not say</h2>
+<p>At dim=132, against the 50-dps exact reference, the float64 character agrees to
+<strong>15 digits</strong> (rel. err 1.7e-16) — so this word is well conditioned and float64
+loses nothing to cancellation <em>there</em>.</p>
+<p>Two things that is not. It is not permission to ship float64. And it is not a
+statement about dim=4158, where the 47-factor product is far denser and was not
+tested — testing it requires the exact value, which is the thing that costs
+571 h.</p>
+<h2>The actual route</h2>
+<p>Neither cast nor dense mpmath. The seminormal σ_i carry <strong>at most 2 nonzeros
+per row</strong> (1×1 and 2×2 blocks), so:</p>
+<ol>
+<li><strong>Sparse mpf product</strong> — dict-of-rows, cost bounded by <code>nnz</code> per step rather
+than <code>dim³</code>; or</li>
+<li><strong>Trace-only row propagation</strong> — <code>tr(ΠM) = Σ_i e_iᵀ (ΠM) e_i</code>, propagating one
+sparse row vector through the 47 factors. Rough order: 47 × dim × 2 mpf ops
+per row × dim rows ≈ 5e8 for dim=4158 — hours, not centuries, and exact.</li>
+</ol>
+<p>Both stay in exact arithmetic. Either would also unblock any other A≥4 consumer
+of the exact word, so this is infrastructure rather than a one-probe fix.</p>
+<h2>Interim state (this branch)</h2>
+<p>The probe now <strong>refuses explicitly</strong> rather than dying inside scipy: a guard
+<code>ExactCharacterInfeasible</code> naming the dim, the cost, the required fix and the
+rule. It exits non-zero — correctly, in the same category as
+<code>low_isotope_mass_table</code> and <code>qbeta_braid_nf_sdp_offset_probe</code>. The A=4 [1⁴]
+question stays <strong>unanswered</strong>, which is the honest state; it was not previously
+answered either, only opaque.</p>
+<h2>2026-08-24 — route VALIDATED, and two of my own numbers corrected</h2>
+<p>Prototyped the trace-only sparse product and ran it against the dense routine.
+<strong>It works, and the gap is three orders of magnitude.</strong></p>
+<h3>Measured, at the canonical working precision (dps = 70)</h3>
+<pre><code>dim=132  word=47 factors
+  dense   chi = 20.472734309881024467    81.2 s
+  sparse  chi = 20.472734309881024467     1.0 s     (80.8x)
+  relative difference  7.077e-71
+</code></pre>
+<p><code>7e-71</code> at a 70-digit working precision is <strong>exact agreement to the arithmetic</strong>
+— the two routes compute the same number, which is what makes the timing
+meaningful.</p>
+<p>Extrapolating quadratically over the ten irreps (132, 165, 462, 891, 1408,
+1485, 1650, 2376, 2673, 4158):</p>
+<table>
+<thead>
+<tr>
+<th>route</th>
+<th>all ten irreps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dense mpmath</td>
+<td><strong>~1135 h</strong></td>
+</tr>
+<tr>
+<td>trace-only sparse, nnz/row = 1</td>
+<td><strong>~36 min</strong></td>
+</tr>
+<tr>
+<td>trace-only sparse, nnz/row = 2</td>
+<td><strong>~73 min</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The dim=132 irrep's <code>sigma_0</code> is diagonal (1.00 nonzero/row); larger irreps
+carry 2×2 blocks, so the honest figure is the second row. <strong>Call it an hour.</strong>
+The A=4 [1⁴] object is a lunch break, not a decade.</p>
+<h3>Method</h3>
+<p><code>tr(Π M_k) = Σ_i e_iᵀ (Π M_k) e_i</code>. Propagate one row vector through the 47
+factors as a dict of nonzeros — <code>v ← c·(v·σ_g) + d·v</code> — and read component <code>i</code>.
+The product is never materialised, so cost is <code>dim² · |word| · nnz_per_row</code>
+rather than <code>dim³ · |word|</code>. Accumulation order matches
+<code>chi_lambda_of_word_mp</code> (left-to-right), which is why the values agree exactly
+rather than merely closely.</p>
+<h3>CORRECTION 1 — the dense cost was understated</h3>
+<p>This bean said 65.7 s at dim=132 ⇒ ~571 h at dim=4158. Both figures were
+measured at <strong><code>mp.dps = 15</code></strong>, mpmath's default. <code>_precision</code>'s own docstring
+warns about exactly this: <em>"IMPORTING THIS MODULE DOES NOT SET mp.dps … the
+number reads as measured while carrying ~15 significant digits."</em> Neither
+<code>su4_1111_markov_trace_probe</code> nor <code>hoefsmit_mpmath</code> raises it, so a harness that
+omits <code>set_compute_dps()</code> silently benchmarks float64-grade arithmetic. At the
+real dps=70 it is <strong>81.2 s ⇒ ~705 h</strong>.</p>
+<h3>CORRECTION 2 — the conditioning claim is RETRACTED</h3>
+<p>This bean, the probe docstring and <a href="https://github.com/litlfred/qou/pull/5615">PR #5615</a> all said:</p>
+<blockquote>
+<p>at dim=132, against the 50-dps exact reference, the float64 character agrees
+to <strong>15 digits</strong> — so this word is well conditioned and float64 loses nothing
+to cancellation <em>there</em>.</p>
+</blockquote>
+<p><strong>That is void.</strong> Both sides of the comparison were at dps=15, so the agreement
+was the <strong>floor of the arithmetic on both sides</strong> and carried no information
+about the mathematics. It is precisely the invalid form AGENTS.md names —
+<em>"agreement at 1e-16 in float64 is the floor of the arithmetic, not evidence
+about the mathematics"</em> — committed in the same PR that quotes the rule.</p>
+<p><strong>There is currently no evidence about conditioning here, in either direction.</strong>
+Do not cite it. Now that the sparse route is cheap, the question is answerable
+for real: run sparse-exact against float64 at several dims and see whether the
+agreement degrades with size.</p>
+<h3>Still to do</h3>
+<p>Implementation is unchanged in shape but now has a measured target: placement
+(alongside <code>chi_lambda_of_word_mp</code> in <code>hoefsmit_mpmath</code>), tests against the
+dense routine at small dims, and a decision about whether <code>su4</code>'s guard lifts
+or the probe routes to the new function. The prototype lives in this session's
+scratchpad; it is ~30 lines.</p>
+<h2>2026-08-24, later — the retracted conditioning question, now actually answered</h2>
+<p>The retraction above said <em>"there is currently no evidence here about
+conditioning, in either direction."</em> With the sparse route validated, getting
+that evidence costs about a minute, so here it is — float64 against the sparse
+exact route at dps=70 (itself cross-validated against dense mpmath to 7e-71):</p>
+<table>
+<thead>
+<tr>
+<th>shape</th>
+<th align="right">dim</th>
+<th align="right">float64 rel. error</th>
+<th align="right">digits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(6,6)</td>
+<td align="right">132</td>
+<td align="right">2.779e-16</td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td>(9,1,1,1)</td>
+<td align="right">165</td>
+<td align="right">4.073e-16</td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td>(3,3,3,3)</td>
+<td align="right">462</td>
+<td align="right">5.715e-17</td>
+<td align="right">16</td>
+</tr>
+<tr>
+<td>(8,3,1)</td>
+<td align="right">891</td>
+<td align="right">2.999e-15</td>
+<td align="right">14</td>
+</tr>
+</tbody>
+</table>
+<p><strong>float64 holds 14–16 digits across a 6.7× range of dim, degrading mildly.</strong>
+Extrapolating to dim=4158 (another 4.7×) suggests ~13 digits — <strong>not measured
+there</strong>, and the largest irrep is exactly where a 47-factor product is densest.</p>
+<h3>Why this is worth recording rather than quietly dropping</h3>
+<p><strong>The retracted claim was approximately right and entirely unsupported.</strong> It
+said "15 digits"; the truth is 14–16. Had I not re-measured, I would have
+carried a correct-looking number whose evidence was worthless — and would have
+had no way to know the difference. Being close to the truth is not the same as
+having evidence for it, and the repair is to get the evidence, not to keep the
+guess because it turned out fine.</p>
+<h3>What it licenses — narrower than it looks</h3>
+<p>It says the <strong>character product</strong> is well conditioned. It does <strong>not</strong> say the
+probe may use float64:</p>
+<ul>
+<li>The <code>su4</code> verdict also depends on the <code>y_λ</code> Wenzl weights and the ratios
+built from them; none of that is measured here.</li>
+<li>AGENTS.md's rule is about <strong>carriage through the analysis</strong>, not the accuracy
+of one number. A probe conclusion gets written into beans, audit docs and
+content blocks where nothing re-derives it.</li>
+<li>dim=4158 is untested, and it is the case that matters.</li>
+</ul>
+<p>So the guard stays, and the sparse implementation remains the right fix. What
+changed is that we now know float64 was not <em>silently</em> wrong here — which is
+useful for triaging the OTHER float64-into-sparse sites (<a href="../qou-q7lf/"><code>qou-q7lf</code></a>,
+<code>hecke_core_legacy</code>), where the same question will come up and can now be asked
+the same cheap way.</p>
+<h2>Correction: the engine has 14 candidate consumers, not zero</h2>
+<p>I said on merging <a href="https://github.com/litlfred/qou/issues/5648">#5648</a> that "nothing currently needs it, since the case I built
+it for prunes to one cheap irrep". That was measured only against <code>su4</code>.</p>
+<p>Measured properly — producers that call <code>chi_lambda_of_word</code> <strong>and</strong> build their
+word with <code>atom_braid_word_3A</code>, which carries exact <code>mpf</code> offsets:</p>
+<pre><code>binding_rotation_phase_lead          phase3_deuteron_tritium_h_expansion
+wedderburn_jones_markov              ocneanu_weights
+tr_m_q_hecke_seminormal              h6_deuteron_free_word_chi_lambda_probe
+su4_1111_markov_trace_probe          trace_convention_reconciliation
+he3_tritium_cosh_asymmetry_diagnosis term5_v2_chirality
+hoefsmit_mpmath                      canonical_brane_tower
+binding_per_bond_decomposition       mass_at_3A_proper
+</code></pre>
+<p><strong>14 producers are on the silent-coercion path</strong> after <a href="../qou-qrsp/"><code>qou-qrsp</code></a> made
+<code>chi_lambda_of_word</code> coerce its word coefficients to <code>float</code> at the contract.</p>
+<h3>What that does and does not establish</h3>
+<p>It establishes the <em>set</em>, not the <em>need</em>. <a href="../qou-qrsp/"><code>qou-qrsp</code></a> measured the coercion at
+half an ulp per coefficient, and for <code>su4</code> the verdict was unaffected — all four
+metrics agreed with the exact route to ~16 digits. Whether any of the other 13
+has a conclusion sensitive to that loss is <strong>unmeasured</strong>, and the su4 result is
+mild evidence they do not.</p>
+<p>The cheap check now exists for each: run the caller against
+<code>chi_lambda_of_word_sparse_mp</code> and compare. That is what settled it for <code>su4</code>,
+and it is a per-caller question rather than a corpus sweep.</p>
+<h2>2026-08-24 — the engine HAS a consumer, and the corpus already named the blocker it retires</h2>
+<p><strong>CORRECTION FIRST.</strong> On merging <a href="https://github.com/litlfred/qou/issues/5648">#5648</a> I said "nothing currently needs the
+engine", then corrected that to "14 producers on the silent-coercion path". BOTH
+figures were loose: they counted files that merely MENTION <code>chi_lambda_of_word</code>
+and <code>atom_braid_word_3A</code>, which sweeps in the engine module itself, its own test,
+and docstring text. Measured by the definition that matters — who IMPORTS the
+float64 kernel:</p>
+<pre><code>8 importers of `mass_at_3A_proper.chi_lambda_of_word`
+  -2 already handled (the sparse test; `su4_1111_markov_trace_probe`, migrated)
+= 6 remaining consumers, all with live call sites, 5 of which WRITE A WITNESS
+</code></pre>
+<p>Do not quote 14 or 19.</p>
+<h3>The case does not rest on a verdict flip, and should not be argued that way</h3>
+<p><code>mass_at_3A_proper.py:561</code> is <code>def chi_lambda_of_word(...) -> float</code>, and its own
+docstring is explicit: <em>"This is a float64 kernel, and the return annotation is
+the contract ... no caller has ever received more than 53 bits from here."</em> So
+five committed witnesses carry numbers from a float64 kernel. Under the STRICT
+NO-FLOAT64 rule that is a defect on its own terms — "note it as a limitation and
+ship" is banned, and a float64 result "resolves to ~1e-16 no matter what is
+true". Whether any of the six has a VERDICT that turns on the extra bits is still
+UNMEASURED, and I am not claiming it does.</p>
+<h3>The corpus had already written down the blocker the engine removes</h3>
+<p>Same docstring, closing line: <em>"at A = 4 the largest irrep is f^λ = 4158, i.e.
+~7.2e10 mpf operations per matrix multiply, so that route is not a drop-in for
+the A ≥ 4 producers."</em></p>
+<p>That is exactly the wall <code>chi_lambda_of_word_sparse_mp</code> goes around. Hoefsmit
+seminormal matrices carry ≤2 nonzeros per row, so propagating one sparse row
+through the word costs O(dim²·|word|·nnz) instead of O(dim³·|word|) — the
+measured 82–223× — and the stated reason the exact route "is not a drop-in" no
+longer holds. The justification for the engine was sitting in the very function
+it replaces.</p>
+<h3>Next honest step</h3>
+<p>Migrate the five witness-writing consumers, cheapest dim first, and diff each
+witness. That measurement is what would decide whether any verdict moves; until
+it is run, the claim is "removes a float64 kernel from five witnesses", not
+"changes a result".</p>
+<h2>2026-08-24 (later) — MEASURED: the float64 kernel gives ~14 digits, not 16, and TWO of my own claims above are corrected</h2>
+<h3>Correction 1: it is FOUR producers, not five, and one is already exact</h3>
+<p>I wrote "6 remaining consumers, 5 of which write a witness". Reading the CALL
+SITES rather than the import list:</p>
+<pre><code>h6_deuteron_free_word_chi_lambda_probe  ALREADY EXACT -- it computes with
+  chi_lambda_of_word_mp (lines 122-124) and calls the float64 kernel at 127
+  only as a CROSS-CHECK (`chi_b64`). Not a defect. Remove it from the list.
+</code></pre>
+<p>So: <strong>5 files use the float64 route exclusively, 4 of which write a witness</strong> --
+<code>native_5_strand_baryon</code>, <code>phase3_deuteron_tritium_h_expansion</code>,
+<code>rho_k_h3a_gg_trajectory</code>, <code>tr_m_q_hecke_seminormal</code> (witness-writing), plus
+<code>canonical_brane_tower</code> (no witness).</p>
+<p><strong>An import is a proxy, not a verdict.</strong> I inferred float64 payloads from an
+import list without reading what the call site did with the result -- the same
+shape as "a non-zero exit is not a defect" and "a source-text grep is not the
+answer", which this bean's own notes already warn about. Third time.</p>
+<h3>Correction 2: for <code>tr_m_q_hecke_seminormal</code> this is not a kernel swap</h3>
+<p>That producer is float64 END TO END, not merely through the character:
+<code>q_val: float = Q_0_FLOAT</code> is its q0, and every emitted field is <code>float(...)</code>
+(<code>y_at_q0</code>, <code>chi_q_at_q0</code>, <code>contribution</code>). Migrating it means carrying q as
+<code>mpf</code> from <code>Q_50_DIGIT_STR</code>, taking y_lambda exact, and serializing via
+<code>_precision.fmt</code> -- a producer rewrite whose numbers move, not a one-line
+substitution. Budget it accordingly.</p>
+<h3>The measurement: ~14 good digits, and the loss GROWS with word length</h3>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/chi_lambda_float64_precision_loss_probe.py"><code>computations/probes/chi_lambda_float64_precision_loss_probe.py</code></a> (new, committed,
+writes no witness). Proton pin, exact side at dps 70:</p>
+<pre><code>deuteron  A=2, |word| = 23   worst rel gap 5.36e-15   24.1x the ulp floor
+helium-3  A=3, |word| = 35   worst rel gap 8.17e-15   36.8x the ulp floor
+</code></pre>
+<p>"float64, therefore ~1e-16" was the assumption I would otherwise have shipped.
+1e-16 is the FLOOR, not a measurement -- a character is a trace of a PRODUCT over
+the whole word, so rounding accumulates with length and the (c, d) coefficients
+alternate in sign. 23 ops -> 35 ops moved the loss 24x -> 37x, so A >= 4 is worse
+again.</p>
+<h3>Why the number decides something</h3>
+<p>The L1 goal is internal cross-method agreement &#x3C;= 1 ppQ = 1e-15. <strong>Every gap
+measured is larger than that.</strong> So a quantity computed through this kernel
+cannot meet L1 -- arithmetically, not as a matter of taste about float64. Any
+producer reporting more than ~14 significant digits from it, or claiming
+agreement "to 1 ppQ", is reporting its own rounding.</p>
+<p>That is the consumer case for the engine, and it does not depend on a verdict
+flipping. Whether any of the four CONCLUSIONS changes is still unmeasured; at 14
+digits, a probe reporting 4 significant figures is unaffected and should be left
+alone.</p>
+<h2>2026-08-24 (later still) — the consumers PUBLISH past the ceiling, which is what scopes the migration</h2>
+<p>The 14-digit ceiling alone does not establish that anything is wrong: a witness
+storing SIX significant digits is untouched by a 14-digit kernel. So I measured
+what the four float64-only producers actually publish, over their committed
+witnesses:</p>
+<pre><code>native-5-strand-baryon        n= 25  max 18 digits    68% carry > 14
+rho-k-h3a-gg-trajectory       n=106  max 17 digits    83% carry > 14
+tr-m-q-hecke-seminormal       n= 65  max 18 digits    93% carry > 14
+phase3-deuteron-tritium-...          no bare floats in data
+</code></pre>
+<p><strong>Three of the four publish three to four digits of their own rounding, stored
+as data.</strong> Digits past the 14th are not determined by the computation that
+produced them.</p>
+<p>That makes the migration a CORRECTNESS fix for those three rather than hygiene,
+and it also bounds it: <code>phase3_deuteron_tritium_h_expansion</code> publishes no bare
+floats and is the cheapest to leave alone. Census wired into the probe
+(<code>consumer_census()</code>), so it is re-runnable rather than a number in a bean.</p>
+<h3>What this does NOT establish</h3>
+<p>It does not show a CONCLUSION moves. A trajectory reported at <code>.6g</code> in the
+console is unaffected whatever the stored JSON carries; the defect is in what is
+published, not necessarily in what was argued from. Keep those separate.</p>
+<h3>Migration shape, from reading the three</h3>
+<ul>
+<li><code>rho_k_h3a_gg_trajectory</code> is MOSTLY exact already -- <code>Q_MP</code>, <code>mp.mpf</code> for
+<code>y_at_q0</code>/<code>dim_q_at_q0</code>, and most <code>float()</code> is inside f-strings (display,
+permitted). The genuine leaks are four: the word coefficients
+(<code>float(c), float(d)</code>, l.127/129), the stored character (<code>float(chi)</code>, l.148),
+<code>build_seminormal_matrices(..., q=float(Q_MP))</code> (l.216) and
+<code>y_lambda_at(n, q_val=float(Q_MP))</code> (l.212). The LP input <code>float(abs(target))</code>
+(l.325) is a legitimate solver boundary -- Clarabel takes float.</li>
+<li><code>tr_m_q_hecke_seminormal</code> is float64 end to end (<code>q_val: float = Q_0_FLOAT</code>);
+a rewrite, not a swap.</li>
+<li><code>native_5_strand_baryon</code> not yet read.</li>
+</ul>
+<p>None of the four uses <code>_precision.fmt</code> for serialization -- that is the other
+half of the fix, and is what stops 18 digits being written in the first place.</p>
+<h3>Cross-check against the raw-float64 ratchet — and a miscount of mine, caught before it shipped</h3>
+<p>All three float64-publishing consumers are already on the drain list in
+<a href="https://github.com/litlfred/qou/blob/HEAD/computations/raw-float64-baseline.json"><code>computations/raw-float64-baseline.json</code></a>, with raw-float64 field counts:</p>
+<pre><code>native-5-strand-baryon        25
+rho-k-h3a-gg-trajectory       84
+tr-m-q-hecke-seminormal       65
+phase3-deuteron-tritium-...   NOT baselined
+</code></pre>
+<p><strong>I nearly wrote "3 of the 6 baseline entries are these consumers."</strong> That was
+wrong: the file's top level has six KEYS (<code>note</code>, <code>enforced_rule</code>,
+<code>drain_owner</code>, <code>files_count</code>, <code>fields_count</code>, <code>files</code>) and the real count is
+<code>files_count: 1410</code>. I counted the wrapper, not the contents. Being in a
+1410-file baseline is unremarkable and is NOT corroboration -- the opposite of
+the striking coincidence I was about to report. Same error class as everything
+else in this bean: a proxy read as the answer.</p>
+<p>What IS real: the ONE consumer my census found clean (no bare floats in data) is
+the ONE not baselined. Two methods, same negative, on the same single file.</p>
+<p>So the migration is a DRAIN, not a new finding -- AGENTS.md's "baselines drain,
+never grow" already owns these three. What the census adds is the REASON they
+should drain ahead of the other 1407: they do not merely carry raw float64, they
+publish 3-4 digits of rounding as data, and the kernel feeding them is measured
+at ~14 digits. That is a stronger argument than "raw float64 present".</p>
+<h3>CORRECTION — it is FOUR of four, and the "clean" one escaped through a shared blind spot</h3>
+<p>The census above walked BARE FLOATS and reported <code>phase3_deuteron_tritium_h_expansion</code>
+as carrying none, i.e. clean. <strong>It is not clean.</strong> It stores its values as
+STRINGS -- <code>"12.7030229395046"</code>, fifteen significant digits -- which is what
+<code>_precision.fmt</code> emits. Re-measured counting string-serialized numbers too:</p>
+<pre><code>native-5-strand-baryon        n= 28  max 18 digits    71% carry > 14
+rho-k-h3a-gg-trajectory       n=136  max 17 digits    82% carry > 14
+tr-m-q-hecke-seminormal       n= 70  max 18 digits    87% carry > 14
+phase3-deuteron-tritium-...   n=  6  max 15 digits   100% carry > 14
+</code></pre>
+<p>All four publish digits their own computation does not determine.</p>
+<p><strong>And the corroboration I reported one entry above is WITHDRAWN.</strong> I wrote:
+"the one consumer the census found clean is the one NOT baselined. Two methods,
+same negative, same single file." That is not two methods -- the raw-float64
+ratchet keys on the same REPRESENTATION my walker did, so both are blind to a
+string. They agreed because they share the blind spot, not because they
+independently confirmed anything.</p>
+<p><strong>Two detectors agreeing is not corroboration when they key on the same thing.</strong>
+That belongs in the detector-blindness taxonomy
+(<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-15-detector-blindness-taxonomy.md"><code>docs/audits/2026-08-15-detector-blindness-taxonomy.md</code></a>), which already records
+that four of its thirteen blind spellings were found BY detectors written to
+catch the previous blind spot. This is a fifth, and it was caught only because I
+re-verified a negative by a different method before merging -- the negative is
+the result nobody re-checks.</p>
+<h2>2026-10-10 — second consumer hits the same wall</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/brane_tower_isospin_diagnosis.py"><code>computations/brane_tower_isospin_diagnosis.py</code></a>, ported in issue <a href="https://github.com/litlfred/qou/issues/7552">litlfred/qou#7552</a> to <code>per_generator_V_hat_3A</code> with <code>QOU_H3A_MPF=1</code>, computes proton through helium-3 at mpf and fails at helium-4: <code>syt_prefix_cache</code> hands an object-dtype matrix to <code>scipy.sparse</code> (ValueError, mass_at_3A_proper.py:431 -> syt_prefix_cache.py:199). The witness records helium-4 as not computed rather than falling back to float64. Carrier for the port: <a href="../qou-g16t/"><code>qou-g16t</code></a>.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8345">#8345</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<h2>2026-12-07 — new machinery that may unlock this (bean scan)</h2>
+<p>Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.</p>
+<p>Two exact routes now exist that were not here when the 571 h estimate was made: the exact Hecke engines <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/light_nuclei_a2_a3/hecke_flint.py"><code>computations/probes/light_nuclei_a2_a3/hecke_flint.py</code></a> and <code>hecke_tl.py</code> (2026-11-27), and certified Arb balls with no global precision (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/certified_cut.py"><code>computations/certified_cut.py</code></a>, <a href="https://github.com/litlfred/qou/pull/12661">PR #12661</a>). Either replaces dense mpmath; the second keeps the 15-digit conditioning question answerable with a proved radius.</p>
+<h2>2026-12-07 — claimed (thread "Compute chi exactly at A equals 4")</h2>
+<p>Claimed by the session <a href="https://claude.ai/code/session_01Qmmkt7hjrWhFkUHxpaUBwt">https://claude.ai/code/session_01Qmmkt7hjrWhFkUHxpaUBwt</a>, branch <code>claude/chi-a4-certified-arb</code>.</p>
+<p>Measured on arrival, before any new code: the sparse Arb engine already on main
+(<code>chi_lambda_of_word_sparse_exact</code>, 2026-12-02) computes all ten A = 4 irreps of
+e_4[h_3], including (5,3,3,1) at dim 4158, in <strong>75 s in total</strong> (33 s for dim 4158)
+at 85 dps. The 571 h figure is retired by that measurement.</p>
+<p>What it does NOT give is a proved radius for χ_λ(q₀): its Arb balls start from
+mpf-rounded seminormal entries and mpf-rounded word letters with radius zero, so
+the reported radius covers the product only, not the rounding of its inputs.
+Plan: rebuild the computation with q as an Arb ball, every Hoefsmit entry and every
+word letter evaluated in Arb from q (all are rational in q), and the non-symmetric
+seminormal form b_ij = 1, b_ji = a a' + 1 (same trace, no square root). The
+preregistration is <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/chi_a4_certified/PREREGISTRATION.md"><code>computations/probes/chi_a4_certified/PREREGISTRATION.md</code></a>.</p>
+<h2>2026-12-07 — RESULT: χ_λ at A = 4, exact and certified, all ten irreps (<a href="https://github.com/litlfred/qou/pull/12708">PR #12708</a>)</h2>
+<p>All three preregistered checks pass (<a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/chi_a4_certified/RESULTS.md"><code>computations/probes/chi_a4_certified/RESULTS.md</code></a>).</p>
+<ul>
+<li><strong>Exact:</strong> each χ_λ(W) is a Laurent polynomial in q^{1/2} over ℚ (≤ 101 terms,
+denominators 2^k·3), from 512 signed braid words through <code>pyhecke_native.chi_lambdas_via_gp</code>
+with exact weights. 26 min on 4 cores.</li>
+<li><strong>Certified:</strong> Arb at 400 bits from <code>q0_ball(400)</code>, every entry and letter in Arb; relative
+radius ≤ 7.3e-113. 78 s for all ten, 36 s at dim 4158.</li>
+<li>The two routes overlap for all ten λ; the old 85-dps engine is within 1.1e-83.</li>
+<li><strong>Float64 at dim 4158, the open question above:</strong> 13–14 digits (rel. err 1.4e-14),
+no growth with dim from 132 to 4158; worst on the small characters (8,3,1), (6,4,2).</li>
+</ul>
+<p>Close this bean when <a href="https://github.com/litlfred/qou/pull/12708">PR #12708</a> merges.</p>
+<h2>2026-12-07 — closed: <a href="https://github.com/litlfred/qou/pull/12708">PR #12708</a> merged (04:04Z).</h2>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discharging the keystone conjecture and its one vacuous premise (qou-kyst)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kyst",
+  "dcterms:title": "Discharging the keystone conjecture and its one vacuous premise",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T08:10:00Z",
+  "dcterms:modified": "2026-11-29T10:26:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kyst--discharging-the-keystone-and-its-vacuous-premise.md"
+  },
+  "dcterms:description": "The two things above the C1 chain that are open by nature rather than by\nneglect. Beaned so they are not mistaken for oversights.\n\n## 1. `conj:qdifference-kernel-prolongation-symbol` — class with no instance\n\n`folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean`\ndeclares `class QDifferenceKernelIsProlongationSymbol (R) [CommRing R]` and\nproves `kernel_is_prolongation_symbol` **from the class field**. There is no\ninstance anywhere. That is the honest open state for a `conjecture` block\n(§3b-tax), not a defect — and `lean.validation: \"validated\"` is correct, since\nthe schema defines it as *\"built and type-checked successfully\"*, a build-status\nfield. (I flagged this as overstating on 2026-08-08 and retracted it; see\n`qou-slpd`.)\n\n**Discharging it means constructing an instance**, i.e. proving the kernel `R`\nreally is the jet-prolongation operator symbol. Per the block's own 2026-07-20\nnotes the GGM clause is already **refuted at module level** (Door-i), and the\nowner re-scoping decision (F1 rewrite to R1 / F2 mark the GGM clause refuted /\nF3 split) is **still open**. Nothing should be attempted on the Lean until that\nframing call is made — otherwise the instance would be built against a statement\nthe corpus has already decided is wrong in part.\n\n**Blocked on: an owner framing decision.** This is the one item in this cluster\nthat genuinely cannot be unblocked by reading a source.\n\n## 2. `prop:mi-sw-abelianisation` — vacuous, and hard to fix\n\n`QOU/BringsSurface.lean`:\n\n```lean\ntheorem mi_sw_abelianisation (_bs) (n) (sw_period mi_integral : ℕ → ℝ)\n    (fake_flat_abelian : ∀ k, mi_integral k = sw_period k) :\n    mi_integral n = sw_period n := fake_flat_abelian n\n```\n\nHypothesis is conclusion; the proof is a projection. Marked `validation:\n\"trivial\"` on 2026-08-08 with an author note and a flag at the declaration.\n\nDischarging it means proving the three steps of its own outline:\n\n1. an SU(2) bundle over `S²` is trivial, so the connection abelianises to U(1);\n2. fake-flatness `F_A = B` forces the 2-form datum into the Cartan subalgebra on\n   the exceptional divisor `E_c`;\n3. the MI integral then reduces to the classical contour integral of `λ_SW^(n)`.\n\n**Realistic assessment: Mathlib cannot support this.** (1) needs principal\nbundles and classifying spaces over `S²`; (2) needs nonabelian gauge theory and\nLie-algebra-valued 2-forms; (3) needs Yekutieli's nonabelian multiplicative\nintegration. None of that exists. The honest options are (a) leave it `trivial`\nwith the flag, which is where it is now, or (b) restate the block as a\n*definition* or an explicit *premise* rather than a proposition, so the corpus\nstops carrying a proposition whose Lean is a restatement. **(b) is an owner\ncall and is the cheap one.**\n\nRelates: `qou-slpd`, `qou-c1ln`, `qou-c1wr`.\n\n## 2026-08-08 — owner said proceed; both items actioned as far as evidence allows\n\n**Keystone — F2 taken, F1/F3 left open.** Of the three re-scoping options, F2\n(\"mark the GGM clause refuted\") is the one already carried by evidence, so that\nis the one recorded, in a new author note on the block. The refutation is now\nmachine-checked rather than asserted: `newtonSlopes_c1_ne_ggm` derives both\nNewton-polygon slope multisets from the operators' coefficient valuations and\nproves they differ, so with RSZ Thm 2.2.1(i) (polygon is a module invariant) and\nThm 2.2.4 (slope multiset preserved by every gauge) **no q-difference-module\nidentification of C1 with GGM exists**. F1 (rewrite the block to R1) and F3\n(split it) are *not* foreclosed — they change the block's title and statement,\nwhich is editorial and still the owner's. The class still has no instance; that\nremains the honest open state for the surviving R1 clause.\n\n**`prop:mi-sw-abelianisation` — restated, no longer vacuous.**\n`QOU/BringsSurface.lean` now has `class MISWAbelianisation (sw_period\nmi_integral) : Prop` with the abelianisation as its single field, and\n`mi_sw_abelianisation` derives the conclusion from `[K : MISWAbelianisation …]`.\nThis is not cosmetic: the old theorem could be discharged by handing it its own\nconclusion, whereas an instance must exhibit the abelianisation. The open state\nis now in the *type*. `validation` moved `trivial` → `stub`.\n\nMathlib still cannot support a real instance (principal bundles over `S²`,\nnonabelian gauge theory, Yekutieli multiplicative integration), so no-instance\nis expected to persist. What changed is that it is stated rather than disguised\n— which was the actual defect.\n\n## 2026-08-08 — F3 confirmed by the owner and implemented\n\n**Block A** `conj:qdifference-kernel-prolongation-symbol` — retitled, and the\n`equivalently, the monodromy/Stokes data …` clause **removed** from the\nstatement. Label unchanged, so no `uses[]` edge moved;\n`conj:schwinger-measure-computational-time` depends on the prolongation-symbol\nclaim alone and is unaffected. Consequences (1)/(2) and the keystone paragraph\nnever used the refuted clause and are untouched.\n\n**Block B** `conj:c1-ggm-bar-parity-faces` — new, carrying the Door-iv/v\nterminus as its own falsifiable claim: the tensor square is anisoclinic with\nslopes `{+1,0,−1} ⊃ {+1,−1}`, agrees with the Stokes carrier as a graded module\nwith its Stokes data, and the sole residual is the diagonal `ℤ/2` character\n`(−1)^m`. It gives `doorV_parity_no_identity` its **first content-block home** —\nthat theorem is real (a non-negative-cone argument, not a near-match) and had\nno block referencing it.\n\n### One-voice fix, owner-flagged mid-implementation\n\nThe first draft of both blocks used branch jargon — \"the binding module C1\",\n\"GGM eq-49\" — in the **paper** prose. That is audit/agent vocabulary and does\nnot belong in the manuscript voice. Rewritten to define the objects instead of\nlabelling them:\n\n* `𝒦` — the rank-2 module of the binding q-lift recurrence\n  `[m+2]_q b_{m+2} = b_{m+1} + b_m`, i.e. of\n  `L_𝒦 = (q²x−1)σ² − (q−1)σ − (q−1)` with `x = q^m`, pure isoclinic of slope ½.\n* `𝒢` — the module of `y_{m+2} − (2−q^{m+1})y_{m+1} + y_m = 0`, the Stokes\n  carrier of the resurgent colored-Jones series, cited to\n  `[garoufalidis-gu-marino2021]` rather than to \"GGM eq-49\".\n\nSame treatment applied to `prop:c1-theta-zero-locus-and-pole-divisor`, which had\ninherited \"the ramified C1 operator\". **Rule going forward: `.md` is the\nmanuscript and carries no branch labels (C1, C2, GGM, Door-i…, Route A…);\n`authorNotes` is the working channel and they are fine there.**\n\n### Still open, unchanged\n\n`QDifferenceKernelIsProlongationSymbol` has no instance — the honest state for\nthe surviving claim. `MISWAbelianisation` likewise. Neither F1 nor F3 was ever\ngoing to change that; the split only stops the block asserting something the\ncorpus has refuted.\n\n## Progress Update (PR #8235)\n- **Status**: `in-progress` (awaiting Merge Manager merge of `litlfred/qou#8235` at `83fd5b4cb41e61d75f72ddd82bda505e34bd92f4`).\n- **Lean Formalization**: `QOU.QBeta.ThimbleDecompositionAndSymmetricPolytopeBrick.qdifference_prolongation_symbol_commutator_obstruction_identity` (Decomposition of the q-difference prolongation symbol E_M - q*M_E, classical limit at q = 1, and nonvanishing obstruction on a commutative shadow.)\n- **80-dps Witness**: `computations/probes/thimble-decomposition-and-symmetric-polytope-brick.witness.json` (`scriptHash: e55db77fb2bb`, `scriptCommitSha: 6020aea5785046b552772c9a42fc52ac2db9f3a2`).\n\n## 2026-11-22 — wave-2 review of the claiming PR (thread \"Work dilogarithm and Bloch beans\")\n\nThe claim on this bean comes from PR #8235 (`QOU/QBeta/ThimbleDecompositionAndSymmetricPolytopeBrick.lean`, opened 2026-11-16/17, still open, `mergeable_state: dirty`). I read every theorem in that file. Each one is an identity in scalar variables over `ℚ` or `ℝ` (`ring` / `linarith` / `field_simp`), and where the bean's claim appears it appears as a hypothesis (for example `#8224` proves `A_ω = 3` from the hypothesis `a_omega_phi = 3`). No theorem touches the bean's actual objects (no `LiTwo`, `blochD`, `Φ_b`, state integral, measure or limit). **So PR #8235 does not discharge this bean.** The W4 triage (PR #8531, `docs/coordination/2026-11-20-batch-pr-triage.md` on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.\n\nStatus left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**APPLIES.** pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.\n\n\n## 2026-11-23 Backlog Drain Batch 2 Audit (qou-j79y, claude/backlog-drain-batch2-20261123)\n- **Audited against `origin/main` (`cfd526231ce`, including #9180..#9219):** F2/F3 keystone split (`conj:qdifference-kernel-prolongation-symbol` + `conj:c1-ggm-bar-parity-faces` + `newtonSlopes_c1_ne_ggm`), `[MISWAbelianisation]` de-vacuification (`lean/QOU/BringsSurface.lean`), and W4 GGM `A_ω = 3` Stokes assembly (`fe4f1320214`, `cbcc435344f`) are on `origin/main`; open PR #8235 remains unmerged hollow scalar algebra.\n- **Narrowed remaining open sub-problem (Rule 13a guard — stays `in-progress`):** Non-vacuous instantiation of `QDifferenceKernelIsProlongationSymbol` (`mass-theory/qdifference-kernel-prolongation-symbol.lean`, `0` instances on `origin/main`) and constructive principal-bundle/multiplicative-integral proof of `MISWAbelianisation`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-kyst/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-kyst</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-medium">priority: medium</span>
+  </div>
+  <h1>Discharging the keystone conjecture and its one vacuous premise</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-08T08:10:00Z">2026-08-08 08:10 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:26:36Z">2026-11-29 10:26 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kyst--discharging-the-keystone-and-its-vacuous-premise.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-kyst--discharging-the-keystone-and-its-vacuous-premise.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-kyst</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>medium</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-r9ih/">Dilog conjecture: cusp closure + Part B toolkit + Part A convergence</a> <a href="../qou-r9ih/"><code>qou-r9ih</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-08T08:10:00Z">2026-08-08 08:10 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:26:36Z">2026-11-29 10:26 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>The two things above the C1 chain that are open by nature rather than by
+neglect. Beaned so they are not mistaken for oversights.</p>
+<h2>1. <code>conj:qdifference-kernel-prolongation-symbol</code> — class with no instance</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean"><code>folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean</code></a>
+declares <code>class QDifferenceKernelIsProlongationSymbol (R) [CommRing R]</code> and
+proves <code>kernel_is_prolongation_symbol</code> <strong>from the class field</strong>. There is no
+instance anywhere. That is the honest open state for a <code>conjecture</code> block
+(§3b-tax), not a defect — and <code>lean.validation: "validated"</code> is correct, since
+the schema defines it as <em>"built and type-checked successfully"</em>, a build-status
+field. (I flagged this as overstating on 2026-08-08 and retracted it; see
+<a href="../qou-slpd/"><code>qou-slpd</code></a>.)</p>
+<p><strong>Discharging it means constructing an instance</strong>, i.e. proving the kernel <code>R</code>
+really is the jet-prolongation operator symbol. Per the block's own 2026-07-20
+notes the GGM clause is already <strong>refuted at module level</strong> (Door-i), and the
+owner re-scoping decision (F1 rewrite to R1 / F2 mark the GGM clause refuted /
+F3 split) is <strong>still open</strong>. Nothing should be attempted on the Lean until that
+framing call is made — otherwise the instance would be built against a statement
+the corpus has already decided is wrong in part.</p>
+<p><strong>Blocked on: an owner framing decision.</strong> This is the one item in this cluster
+that genuinely cannot be unblocked by reading a source.</p>
+<h2>2. <code>prop:mi-sw-abelianisation</code> — vacuous, and hard to fix</h2>
+<p><code>QOU/BringsSurface.lean</code>:</p>
+<pre><code class="language-lean">theorem mi_sw_abelianisation (_bs) (n) (sw_period mi_integral : ℕ → ℝ)
+    (fake_flat_abelian : ∀ k, mi_integral k = sw_period k) :
+    mi_integral n = sw_period n := fake_flat_abelian n
+</code></pre>
+<p>Hypothesis is conclusion; the proof is a projection. Marked <code>validation: "trivial"</code> on 2026-08-08 with an author note and a flag at the declaration.</p>
+<p>Discharging it means proving the three steps of its own outline:</p>
+<ol>
+<li>an SU(2) bundle over <code>S²</code> is trivial, so the connection abelianises to U(1);</li>
+<li>fake-flatness <code>F_A = B</code> forces the 2-form datum into the Cartan subalgebra on
+the exceptional divisor <code>E_c</code>;</li>
+<li>the MI integral then reduces to the classical contour integral of <code>λ_SW^(n)</code>.</li>
+</ol>
+<p><strong>Realistic assessment: Mathlib cannot support this.</strong> (1) needs principal
+bundles and classifying spaces over <code>S²</code>; (2) needs nonabelian gauge theory and
+Lie-algebra-valued 2-forms; (3) needs Yekutieli's nonabelian multiplicative
+integration. None of that exists. The honest options are (a) leave it <code>trivial</code>
+with the flag, which is where it is now, or (b) restate the block as a
+<em>definition</em> or an explicit <em>premise</em> rather than a proposition, so the corpus
+stops carrying a proposition whose Lean is a restatement. <strong>(b) is an owner
+call and is the cheap one.</strong></p>
+<p>Relates: <a href="../qou-slpd/"><code>qou-slpd</code></a>, <a href="../qou-c1ln/"><code>qou-c1ln</code></a>, <a href="../qou-c1wr/"><code>qou-c1wr</code></a>.</p>
+<h2>2026-08-08 — owner said proceed; both items actioned as far as evidence allows</h2>
+<p><strong>Keystone — F2 taken, F1/F3 left open.</strong> Of the three re-scoping options, F2
+("mark the GGM clause refuted") is the one already carried by evidence, so that
+is the one recorded, in a new author note on the block. The refutation is now
+machine-checked rather than asserted: <code>newtonSlopes_c1_ne_ggm</code> derives both
+Newton-polygon slope multisets from the operators' coefficient valuations and
+proves they differ, so with RSZ Thm 2.2.1(i) (polygon is a module invariant) and
+Thm 2.2.4 (slope multiset preserved by every gauge) <strong>no q-difference-module
+identification of C1 with GGM exists</strong>. F1 (rewrite the block to R1) and F3
+(split it) are <em>not</em> foreclosed — they change the block's title and statement,
+which is editorial and still the owner's. The class still has no instance; that
+remains the honest open state for the surviving R1 clause.</p>
+<p><strong><code>prop:mi-sw-abelianisation</code> — restated, no longer vacuous.</strong>
+<code>QOU/BringsSurface.lean</code> now has <code>class MISWAbelianisation (sw_period mi_integral) : Prop</code> with the abelianisation as its single field, and
+<code>mi_sw_abelianisation</code> derives the conclusion from <code>[K : MISWAbelianisation …]</code>.
+This is not cosmetic: the old theorem could be discharged by handing it its own
+conclusion, whereas an instance must exhibit the abelianisation. The open state
+is now in the <em>type</em>. <code>validation</code> moved <code>trivial</code> → <code>stub</code>.</p>
+<p>Mathlib still cannot support a real instance (principal bundles over <code>S²</code>,
+nonabelian gauge theory, Yekutieli multiplicative integration), so no-instance
+is expected to persist. What changed is that it is stated rather than disguised
+— which was the actual defect.</p>
+<h2>2026-08-08 — F3 confirmed by the owner and implemented</h2>
+<p><strong>Block A</strong> <code>conj:qdifference-kernel-prolongation-symbol</code> — retitled, and the
+<code>equivalently, the monodromy/Stokes data …</code> clause <strong>removed</strong> from the
+statement. Label unchanged, so no <code>uses[]</code> edge moved;
+<code>conj:schwinger-measure-computational-time</code> depends on the prolongation-symbol
+claim alone and is unaffected. Consequences (1)/(2) and the keystone paragraph
+never used the refuted clause and are untouched.</p>
+<p><strong>Block B</strong> <code>conj:c1-ggm-bar-parity-faces</code> — new, carrying the Door-iv/v
+terminus as its own falsifiable claim: the tensor square is anisoclinic with
+slopes <code>{+1,0,−1} ⊃ {+1,−1}</code>, agrees with the Stokes carrier as a graded module
+with its Stokes data, and the sole residual is the diagonal <code>ℤ/2</code> character
+<code>(−1)^m</code>. It gives <code>doorV_parity_no_identity</code> its <strong>first content-block home</strong> —
+that theorem is real (a non-negative-cone argument, not a near-match) and had
+no block referencing it.</p>
+<h3>One-voice fix, owner-flagged mid-implementation</h3>
+<p>The first draft of both blocks used branch jargon — "the binding module C1",
+"GGM eq-49" — in the <strong>paper</strong> prose. That is audit/agent vocabulary and does
+not belong in the manuscript voice. Rewritten to define the objects instead of
+labelling them:</p>
+<ul>
+<li><code>𝒦</code> — the rank-2 module of the binding q-lift recurrence
+<code>[m+2]_q b_{m+2} = b_{m+1} + b_m</code>, i.e. of
+<code>L_𝒦 = (q²x−1)σ² − (q−1)σ − (q−1)</code> with <code>x = q^m</code>, pure isoclinic of slope ½.</li>
+<li><code>𝒢</code> — the module of <code>y_{m+2} − (2−q^{m+1})y_{m+1} + y_m = 0</code>, the Stokes
+carrier of the resurgent colored-Jones series, cited to
+<code>[garoufalidis-gu-marino2021]</code> rather than to "GGM eq-49".</li>
+</ul>
+<p>Same treatment applied to <code>prop:c1-theta-zero-locus-and-pole-divisor</code>, which had
+inherited "the ramified C1 operator". <strong>Rule going forward: <code>.md</code> is the
+manuscript and carries no branch labels (C1, C2, GGM, Door-i…, Route A…);
+<code>authorNotes</code> is the working channel and they are fine there.</strong></p>
+<h3>Still open, unchanged</h3>
+<p><code>QDifferenceKernelIsProlongationSymbol</code> has no instance — the honest state for
+the surviving claim. <code>MISWAbelianisation</code> likewise. Neither F1 nor F3 was ever
+going to change that; the split only stops the block asserting something the
+corpus has refuted.</p>
+<h2>Progress Update (<a href="https://github.com/litlfred/qou/pull/8235">PR #8235</a>)</h2>
+<ul>
+<li><strong>Status</strong>: <code>in-progress</code> (awaiting Merge Manager merge of <a href="https://github.com/litlfred/qou/issues/8235"><code>litlfred/qou#8235</code></a> at <a href="https://github.com/litlfred/qou/commit/83fd5b4cb41e61d75f72ddd82bda505e34bd92f4"><code>83fd5b4cb41e61d75f72ddd82bda505e34bd92f4</code></a>).</li>
+<li><strong>Lean Formalization</strong>: <code>QOU.QBeta.ThimbleDecompositionAndSymmetricPolytopeBrick.qdifference_prolongation_symbol_commutator_obstruction_identity</code> (Decomposition of the q-difference prolongation symbol E_M - q*M_E, classical limit at q = 1, and nonvanishing obstruction on a commutative shadow.)</li>
+<li><strong>80-dps Witness</strong>: <code>computations/probes/thimble-decomposition-and-symmetric-polytope-brick.witness.json</code> (<code>scriptHash: e55db77fb2bb</code>, <code>scriptCommitSha: 6020aea5785046b552772c9a42fc52ac2db9f3a2</code>).</li>
+</ul>
+<h2>2026-11-22 — wave-2 review of the claiming PR (thread "Work dilogarithm and Bloch beans")</h2>
+<p>The claim on this bean comes from <a href="https://github.com/litlfred/qou/pull/8235">PR #8235</a> (<code>QOU/QBeta/ThimbleDecompositionAndSymmetricPolytopeBrick.lean</code>, opened 2026-11-16/17, still open, <code>mergeable_state: dirty</code>). I read every theorem in that file. Each one is an identity in scalar variables over <code>ℚ</code> or <code>ℝ</code> (<code>ring</code> / <code>linarith</code> / <code>field_simp</code>), and where the bean's claim appears it appears as a hypothesis (for example <a href="https://github.com/litlfred/qou/issues/8224"><code>#8224</code></a> proves <code>A_ω = 3</code> from the hypothesis <code>a_omega_phi = 3</code>). No theorem touches the bean's actual objects (no <code>LiTwo</code>, <code>blochD</code>, <code>Φ_b</code>, state integral, measure or limit). <strong>So <a href="https://github.com/litlfred/qou/pull/8235">PR #8235</a> does not discharge this bean.</strong> The W4 triage (<a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>, <a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a> on that branch) listed it as NEEDS-REWORK for conflicts only, because its scan deliberately does not flag real- or rational-typed one-liners.</p>
+<p>Status left unchanged: resetting the claim and closing the PR are the owner's call, and the recommendation went to the coordinator. The work this bean describes is still open, as stated above this note.</p>
+<h2>2026-11-22 — applicability verdict (STRICT review, wave-2 brief)</h2>
+<p><strong>APPLIES.</strong> pure mathematics; no retired premise found (grep for photon/trefoil/convention C/census/muon pin/virtual photon: none); claim is hollow (vacuous brick PR, see note above), the open work stands.</p>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (<a href="../qou-j79y/">qou-j79y</a>, claude/backlog-drain-batch2-20261123)</h2>
+<ul>
+<li><strong>Audited against <code>origin/main</code> (<a href="https://github.com/litlfred/qou/commit/cfd526231ce"><code>cfd526231ce</code></a>, including <a href="https://github.com/litlfred/qou/issues/9180">#9180</a>..<a href="https://github.com/litlfred/qou/issues/9219">#9219</a>):</strong> F2/F3 keystone split (<code>conj:qdifference-kernel-prolongation-symbol</code> + <code>conj:c1-ggm-bar-parity-faces</code> + <code>newtonSlopes_c1_ne_ggm</code>), <code>[MISWAbelianisation]</code> de-vacuification (<code>lean/QOU/BringsSurface.lean</code>), and W4 GGM <code>A_ω = 3</code> Stokes assembly (<a href="https://github.com/litlfred/qou/commit/fe4f1320214"><code>fe4f1320214</code></a>, <a href="https://github.com/litlfred/qou/commit/cbcc435344f"><code>cbcc435344f</code></a>) are on <code>origin/main</code>; open <a href="https://github.com/litlfred/qou/pull/8235">PR #8235</a> remains unmerged hollow scalar algebra.</li>
+<li><strong>Narrowed remaining open sub-problem (Rule 13a guard — stays <code>in-progress</code>):</strong> Non-vacuous instantiation of <code>QDifferenceKernelIsProlongationSymbol</code> (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/qdifference-kernel-prolongation-symbol.lean"><code>mass-theory/qdifference-kernel-prolongation-symbol.lean</code></a>, <code>0</code> instances on <code>origin/main</code>) and constructive principal-bundle/multiplicative-integral proof of <code>MISWAbelianisation</code>.</li>
+</ul>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

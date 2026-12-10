@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kyz8",
+  "dcterms:title": "H2: record wall reduction — biconditional ⟶ single UV-exhaustion hypothesis; wire bridge docstring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T20:51:49Z",
+  "dcterms:modified": "2026-07-24T20:53:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lbim/",
+    "dcterms:identifier": "qou-lbim",
+    "dcterms:title": "Session: converse half — classical-bounded + UV-exhaustion ⇒ surreal-finite (wall → single hypothesis)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kyz8--h2-record-wall-reduction-biconditional-single-uv-e.md"
+  },
+  "dcterms:description": ""
+}

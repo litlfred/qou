@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "3c2x",
+  "dcterms:title": "Exposure sweep: witnesses generated 592eade9..strip (towered Q_50_DIGIT_STR, ~1 day) — identify via git log on *.witness.json + q-value grep, refresh offenders",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T19:59:23Z",
+  "dcterms:modified": "2026-07-04T00:05:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/3c2x--exposure-sweep-witnesses-generated-592eade9strip-t.md"
+  },
+  "dcterms:description": "## Candidate list (identified 2026-07-03, session if9d38)\n\nWitness files touched in 592eade9..main (candidates — each needs a\n\"did it consume Q_50_DIGIT_STR / q_at()?\" check; witnesses reading the\nmuon-layer q-pinning witness or carrying their own q are unaffected):\n\ncomputations/aj-figure-eight-certificate.witness.json\ncomputations/aj-figure-eight-operator-construct-verify.witness.json\ncomputations/aj-operator-aw-shape-probe.witness.json\ncomputations/aj-trefoil-operator-construct-verify.witness.json\ncomputations/audits/fitted-labelled-canonical-audit.witness.json\ncomputations/audits/noncanonical-reentry-audit.witness.json\ncomputations/balanced-head-dominance-binding-period-probe.witness.json\ncomputations/compute-audit-scan.witness.json\ncomputations/deligne-stable-range-binding-period-probe.witness.json\ncomputations/derivation-chain-audit.witness.json\ncomputations/m-p-borromean-verification-50dps.witness.json\ncomputations/meson-per-knot-density.witness.json\ncomputations/meson-vol-density.witness.json\ncomputations/parabolic-cylinder-channel-mixing-probe.witness.json\ncomputations/probe-9b-h-power-asymmetry.witness.json\ncomputations/probes/probe-convention-d-vs-c-borromean.witness.json\ncomputations/probes/probe-h3-central-idempotents-exact.witness.json\ncomputations/probes/probe-trace-convention-production-impact.witness.json\ncomputations/proton-mass-codata-50dps.witness.json\ncomputations/qbeta/qbeta-bar-split-ord17.witness.json\ncomputations/qbeta/qbeta-ck-sseries-exact-rational.witness.json\ncomputations/qbeta/qbeta-even-channel-bar-split.witness.json\ncomputations/qbeta/qbeta-pc15-casoratian-bar-parity.witness.json\ncomputations/rho-k-graded-atomic-mass.witness.json\ncomputations/zero-point-channel-energy-probe.witness.json"
+}

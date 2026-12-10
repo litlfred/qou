@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lyct",
+  "dcterms:title": "Remark interpreting [murakami2004] at QOU.Knot.FigureEightComplexVolume",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:13Z",
+  "dcterms:modified": "2026-11-24T13:03:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-aqfj/",
+    "dcterms:identifier": "qou-aqfj",
+    "dcterms:title": "Remark-interpreting queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lyct--remark-interpreting-murakami2004-at-qouknotfiguree.md"
+  },
+  "dcterms:description": "The ref() note carries an explicit 'not independently verified, a reader should confirm' caveat and records the v1 title/single author. The uploaded v3 is now in the corpus and the q_eval normalisation is confirmed verbatim; the caveat should be discharged and the entry aligned with the uploaded version (added author, revised title).\n\n**From the source**\n- Thm 2.2 + Cor. 2.4 — There is a neighbourhood U of 0 in C on which (u + 2 pi i) lim_N log J_N(E; exp((u + 2 pi i)/N))/N exists, defines a complex-analytic H(u) with H(0) = i Vol(S^3 minus E) and dH/du = v + pi i; Cor. 2.4 turns this into Vol and CS of the manifold obtained by generalised Dehn surgery at u.\n  Use here: Supplies both the exact q_eval = exp((u + 2 pi i)/N) normalisation the corpus uses and the 'small |u| only' control region that FigureEightDeformedMeridianWinding.lean needs for its scope-(a) exclusion of the winding-lattice route to an anchor-free q_0.\n\nSource: `library/arxiv-math-0401084v3/0401084v3.pdf` (`murakami2004`)\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\n## 2026-11-22 — fixed in PR #9116: murakami2004.json corrected from the PDF (title, authors Murakami & Yokota); references.bib regenerated.\n\nSession: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu\n\n\n\n## 2026-11-24 — Tranche 3 origin/main reconciliation\n\nVerified on origin/main (acb646cc6fe): murakami2004.json corrected from held v3 PDF (Murakami & Yokota) and references.bib regenerated in merged PR #9116 (0abc267a149 / 3885f1e31ec)."
+}

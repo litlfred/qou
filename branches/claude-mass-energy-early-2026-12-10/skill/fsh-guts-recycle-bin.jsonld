@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/fsh-guts-recycle-bin.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/mass-energy-early-2026-12-10",
+    "sha": "6e909c26b43e72c2e2fdf565f3acb6c62035e6f8",
+    "pr": "claude/mass-energy-early-2026-12-10",
+    "run": "48569288783"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/fsh-guts-recycle-bin",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "fsh-guts-recycle-bin",
+      "title": "fsh-guts is the Recycle Bin",
+      "description": "\"fsh-guts is the Recycle Bin: the default way to get rid of old content. Never delete; never delete anything from a KG without the owner's explicit consent. How to retire content (scripts/retire-to-fsh-guts.sh), how the deletion guard checks it, and how to record consent.\"",
+      "instructionsPath": "skills/local/fsh-guts-recycle-bin.md",
+      "instructionLines": 160,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

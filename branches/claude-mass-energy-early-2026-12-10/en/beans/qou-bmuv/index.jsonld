@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bmuv",
+  "dcterms:title": "R2-d: A>=3 theta_lambda per-rep magnitude gate — derive-or-refute the scale",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:33:06Z",
+  "dcterms:modified": "2026-07-13T15:52:45Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bmuv--r2-d-a3-theta-lambda-per-rep-magnitude-gate-derive.md"
+  },
+  "dcterms:description": ""
+}

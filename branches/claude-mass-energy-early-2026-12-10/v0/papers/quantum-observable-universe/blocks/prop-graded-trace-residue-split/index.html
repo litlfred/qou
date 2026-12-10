@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:graded-trace-residue-split</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:graded-trace-residue-split",
+  "kind": "proposition",
+  "title": "Graded-trace residue split on the confinement filtration",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-graded-trace-residue-split"
+  ],
+  "tags": [
+    "filtration",
+    "graded-trace",
+    "residue",
+    "strutinsky",
+    "associated-graded",
+    "mass",
+    "spectral-sequence"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.graded_trace_residue_split_of_section",
+  "text": "graded-trace-residue-split.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:graded-trace-residue-split</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:graded-trace-residue-split">en/quantum-observable-universe/#prop:graded-trace-residue-split</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Graded-trace residue split on the confinement filtration.</strong> <em>Let <code class="language-math math-inline">J^0 = \mathbf{H}_n(q) \supseteq J^1 \supseteq \cdots \supseteq J^N = 0</code> be a finite descending filtration of the Hecke algebra by submodules over the coefficient ring of <code class="language-math math-inline">q</code> (the confinement filtration), let <code class="language-math math-inline">\sigma_\ell : J^\ell \to J^\ell / J^{\ell+1}</code> be the symbol maps, and fix for each <code class="language-math math-inline">\ell</code> a linear lift <code class="language-math math-inline">s_\ell</code> with <code class="language-math math-inline">\sigma_\ell \circ s_\ell = \mathrm{id}</code>. For <code class="language-math math-inline">x \in J^0</code> put <code class="language-math math-inline">r_0 = x</code> and <code class="language-math math-inline">r_{\ell+1} = r_\ell - s_\ell(\sigma_\ell r_\ell)</code>. Then <code class="language-math math-inline">r_\ell \in J^\ell</code> for every <code class="language-math math-inline">\ell</code>, and for every truncation depth <code class="language-math math-inline">1 \le k \le N</code> the Markov trace splits as</em></p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(T_w, q)
+  \;=\;
+  \mathrm{tr}_{\mathrm{gr}}^{(k)}(T_w, q)
+  \;+\;
+  \mathrm{Res}^{(k)}(T_w, q),
+  \qquad
+  \mathrm{tr}_{\mathrm{gr}}^{(k)} = \sum_{\ell &#x3C; k} \mathrm{tr}_M\bigl(s_\ell(\sigma_\ell r_\ell)\bigr),
+  \quad
+  \mathrm{Res}^{(k)} = \mathrm{tr}_M(r_k),</code></pre>
+<p><em>with <code class="language-math math-inline">x = T_w</code> and <code class="language-math math-inline">r_k \in J^k</code>. Once the lifts are fixed, this split is unique, and it holds for generic <code class="language-math math-inline">q</code>. The graded trace evaluates on the associated graded algebra, transported back by the lifts; for <code class="language-math math-inline">k = 1</code> it is the leading-order term. The residue is the trace of the part of <code class="language-math math-inline">T_w</code> lying in the deeper stratum <code class="language-math math-inline">J^k</code>.</em></p>
+<p>A different choice of lifts moves a term from the graded part to the residue and leaves the total unchanged, so the split is canonical only relative to the chosen lifts, for example standard-basis words of minimal filtration degree. Specialising to <code class="language-math math-inline">q = q_0</code> gives the split at the aether parameter.</p>
+<p><strong>Reading.</strong> The residue is expected to coincide with the residue sum <code class="language-math math-inline">\mathrm{Res}_{\mathrm{GB}}</code> that tallies the rewriting defects from higher filtration strata via the Habiro expansion; that identification is not part of the proposition. Under it, the split mirrors Strutinsky's macroscopic-plus-shell decomposition, with the graded trace as the smooth, macroscopic liquid-drop baseline and the residue as the oscillating shell corrections.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/graded-trace-residue-split.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/graded-trace-residue-split.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:graded-trace-residue-split</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Graded-trace residue split on the confinement filtration</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-graded-trace-residue-split</dd>
+<dt>tags</dt><dd><ul><li>filtration</li><li>graded-trace</li><li>residue</li><li>strutinsky</li><li>associated-graded</li><li>mass</li><li>spectral-sequence</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.graded_trace_residue_split_of_section</dd>
+<dt>text</dt><dd>graded-trace-residue-split.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:simplicial-jm4-topological-regime-splice-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-simplicial-jm4-topological-regime-splice-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:simplicial-jm4-topological-regime-splice-comparison",
+  "kind": "remark",
+  "title": "Cutoff-free $85$-dps light-to-bulk topological splice across $A = 2dots 16$ (`n = 65`) and the $2{,}542$-nuclide `AME2020` binding table",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
+    "papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary",
+  "cites": [
+    "references/ikeda-takigawa-horiuchi1968",
+    "references/wigner1937",
+    "references/saito1969",
+    "references/murphy1992",
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "simplicial-homology",
+    "jucys-murphy",
+    "alpha-clustering",
+    "oxygen-16",
+    "deuteron",
+    "triton",
+    "light-nuclei",
+    "benchmarks"
+  ],
+  "text": "simplicial-jm4-topological-regime-splice-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-simplicial-jm4-topological-regime-splice-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:simplicial-jm4-topological-regime-splice-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-simplicial-jm4-topological-regime-splice-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:simplicial-jm4-topological-regime-splice-comparison">en/quantum-observable-universe/#rem:simplicial-jm4-topological-regime-splice-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Cutoff-free <code class="language-math math-inline">85</code>-dps light-to-bulk topological splice across <code class="language-math math-inline">A = 2dots 16</code> (<code>n = 65</code>) and the <code class="language-math math-inline">2{,}542</code>-nuclide <code>AME2020</code> binding table.</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#prop:simplicial-jm4-topological-regime-boundary">the simplicial <code class="language-math math-inline">K_4</code> cavity and four-row Jucys--Murphy regime-boundary proposition</a> at the proton-calibrated parameter <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> (<code class="language-math math-inline">85</code> decimal places, <code class="language-math math-inline">95</code>-dps working precision, zero fitted parameters, zero selected arms; inputs <code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> [@codata2022], and <code class="language-math math-inline">m_{\pi^\pm}</code> [@pdg2024]) against all <code class="language-math math-inline">65</code> light nuclides (<code class="language-math math-inline">2 \le A \le 16</code>) and the full <code class="language-math math-inline">2{,}542</code>-nuclide (<code class="language-math math-inline">Z \ge 1, N \ge 1</code>) <code>AME2020</code> binding table [@ame2020] eliminates any hand-picked light-to-bulk crossover parameter while resolving the few-body and <code class="language-math math-inline">p</code>-shell distortion of bulk <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> functionals:</p>
+<ol>
+<li><em>Cutoff-free routing across the two proved topological phase boundaries.</em> In the <code class="language-math math-inline">2{,}542</code>-nuclide table, the algebraic classifier <code class="language-math math-inline">\Phi(Z, N)</code> of Item 4 partitions the chart purely through <code class="language-math math-inline">(2 E(K_A), C_4^{(2)}(A))</code> into:
+<ul>
+<li><code class="language-math math-inline">\mathsf{OpenFewBody}</code> (<code class="language-math math-inline">2 E(K_A) &#x3C; 12 \iff A \in \{2, 3\}</code>, <code class="language-math math-inline">n = 2</code> scored <code class="language-math math-inline">Z \ge 1, N \ge 1</code> nuclides plus <code class="language-math math-inline">{}^3\mathrm{He}</code>): evaluating the rational <code class="language-math math-inline">\mathsf{G} = \mathrm{diag}(8, 1)</code> coupled <code class="language-math math-inline">{}^3S_1\text{--}{}^3D_1</code> Sturm--Liouville operator on the unimodular Reeb-contracted dipole one-pion-exchange channel (<code class="language-math math-inline">\Lambda_D = q_0^{1/3}\tfrac{\sqrt{3}}{2}m_{\mathfrak{p}}</code>, <code class="language-math math-inline">f_\pi = \hbar_q m_{\mathfrak{p}}</code>, short-range Coester floor <code class="language-math math-inline">-\tfrac{1}{2}h_0 m_{\mathfrak{p}}</code> inside <code class="language-math math-inline">r &#x3C; 2\bar\lambda_{\mathfrak{p}}</code>) yields <code class="language-math math-inline">B({}^2\mathrm{H}) = 2.18270\;\mathrm{MeV}</code> (<code class="language-math math-inline">D</code>-state weight <code class="language-math math-inline">P_D = 4.9614\%</code>, <code class="language-math math-inline">-1.882\%</code> vs <code>AME2020</code> <code class="language-math math-inline">2.22457\;\mathrm{MeV}</code>, compared with <code class="language-math math-inline">-2.20301\;\mathrm{MeV}</code>, <code class="language-math math-inline">-199.0\%</code>, under unspliced bulk damping), while the open <code class="language-math math-inline">2</code>-simplex <code class="language-math math-inline">K_3 = \partial\Delta^2</code> evaluator gives <code class="language-math math-inline">B({}^3\mathrm{H}) = 8.43699\;\mathrm{MeV}</code> (<code class="language-math math-inline">-0.5282\%</code> vs <code>AME2020</code> <code class="language-math math-inline">8.48180\;\mathrm{MeV}</code>, compared with <code class="language-math math-inline">3.99597\;\mathrm{MeV}</code>, <code class="language-math math-inline">-52.89\%</code>, unspliced) and Watson--<code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> Coulomb shift <code class="language-math math-inline">\Delta E_C({}^3\mathrm{He}) = \alpha_{\mathrm{EM}}(q_0)m_{\mathfrak{p}} / \bigl(8 G_q(q_0) q_0^2\bigr) = 0.75777\;\mathrm{MeV}</code> gives <code class="language-math math-inline">B({}^3\mathrm{He}) = 7.67922\;\mathrm{MeV}</code> (<code class="language-math math-inline">-0.5030\%</code> vs <code>AME2020</code> <code class="language-math math-inline">7.71804\;\mathrm{MeV}</code>).</li>
+<li><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code> (<code class="language-math math-inline">2 E(K_A) \ge 12</code> and <code class="language-math math-inline">C_4^{(2)}(A) \le 0 \iff 4 \le A \le 16</code>, <code class="language-math math-inline">n = 63</code> scored nuclides): evaluating the balanced four-row <code class="language-math math-inline">\mathrm{SU}(4)</code> supermultiplet partition <code class="language-math math-inline">(n_0, n_1, n_2, n_3)</code> of Item 3 [@wigner1937] together with the octahedral-void-free (<code class="language-math math-inline">O = 0</code>) Ikeda <code class="language-math math-inline">\alpha</code>-cluster and vertex-tethered halo complexes of <a href="../../../../../en/quantum-observable-universe/#prop:alpha-cluster-dumbbell-and-halo-geometry">the few-body <code class="language-math math-inline">\alpha</code>-cluster proposition</a> [@ikeda-takigawa-horiuchi1968; @saito1969] and the virial <code class="language-math math-inline">1p \to 2s1d</code> harmonic-oscillator shell step <code class="language-math math-inline">\tfrac{1}{2}\hbar\omega_{K2}(A)\Delta Q_{\mathrm{osc}}(Z, N)</code> lowers the <code class="language-math math-inline">A = 2\dots 16</code> binding residual across all <code class="language-math math-inline">65</code> nuclides (including <code class="language-math math-inline">33</code> drip-line particle-unbound resonances) from <code class="language-math math-inline">11.187\%</code> mean / <code class="language-math math-inline">6.7014\%</code> median to <strong><code class="language-math math-inline">3.0795\%</code> mean / <code class="language-math math-inline">1.8818\%</code> median</strong> (<code class="language-math math-inline">1.7483\%</code> mean / <code class="language-math math-inline">1.1865\%</code> median on the <code class="language-math math-inline">32</code> valley-of-stability nuclides with <code class="language-math math-inline">\lvert N - Z\rvert \le 2</code>; companion pure balanced-partition arm without explicit <code class="language-math math-inline">3\alpha/4\alpha</code> hinge overrides: <code class="language-math math-inline">3.1336\%</code> mean / <code class="language-math math-inline">2.1627\%</code> median across all <code class="language-math math-inline">65</code>, and <code class="language-math math-inline">1.8582\%</code> mean / <code class="language-math math-inline">1.1865\%</code> median on <code class="language-math math-inline">\lvert N - Z\rvert \le 2</code>).</li>
+<li><code class="language-math math-inline">\mathsf{BulkHoneycomb}</code> (<code class="language-math math-inline">0 &#x3C; C_4^{(2)}(A) \iff A \ge 17</code>, <code class="language-math math-inline">n = 2{,}477</code> scored nuclides): across the exact four-row <code class="language-math math-inline">[4, 4, 4, 4] \to [5, 4, 4, 4]</code> zero-crossing (<code class="language-math math-inline">C_4^{(2)}(16) = 0 \to C_4^{(2)}(17) = +8</code>), <code class="language-math math-inline">{}^{16}\mathrm{O}</code> closes at <code class="language-math math-inline">127.445\;\mathrm{MeV}</code> (<code class="language-math math-inline">-0.1365\%</code> vs <code>AME2020</code> <code class="language-math math-inline">127.619\;\mathrm{MeV}</code>) and <code class="language-math math-inline">{}^{17}\mathrm{O}</code> enters the unmodified bulk <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> tetrahedral--octahedral functional at <code class="language-math math-inline">133.322\;\mathrm{MeV}</code> (<code class="language-math math-inline">+1.184\%</code> vs <code>AME2020</code> <code class="language-math math-inline">131.762\;\mathrm{MeV}</code>) with zero discontinuity or blending window.</li>
+</ul>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Nuclide <code class="language-math math-inline">(Z, N)</code></th>
+<th align="right">Phase <code class="language-math math-inline">\Phi(Z, N)</code></th>
+<th align="right"><code class="language-math math-inline">2 E(K_A)</code></th>
+<th align="right"><code class="language-math math-inline">C_4^{(2)}(A)</code></th>
+<th align="right"><code class="language-math math-inline">B_{\mathrm{AME2020}}</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right">Unspliced color-tube (<code class="language-math math-inline">\mathrm{MeV}</code> / <code class="language-math math-inline">\%</code>)</th>
+<th align="right">Cutoff-free spliced (<code class="language-math math-inline">\mathrm{MeV}</code> / <code class="language-math math-inline">\%</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">{}^2\mathrm{H}\;(1, 1)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{OpenFewBody}</code></td>
+<td align="right"><code class="language-math math-inline">2</code></td>
+<td align="right"><code class="language-math math-inline">-2</code></td>
+<td align="right"><code class="language-math math-inline">2.22457</code></td>
+<td align="right"><code class="language-math math-inline">-2.20301</code> (<code class="language-math math-inline">-199.0\%</code>)</td>
+<td align="right"><code class="language-math math-inline">2.18270</code> (<code class="language-math math-inline">-1.882\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^3\mathrm{H}\;(1, 2)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{OpenFewBody}</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">-6</code></td>
+<td align="right"><code class="language-math math-inline">8.48180</code></td>
+<td align="right"><code class="language-math math-inline">3.99597</code> (<code class="language-math math-inline">-52.89\%</code>)</td>
+<td align="right"><code class="language-math math-inline">8.43699</code> (<code class="language-math math-inline">-0.5282\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^3\mathrm{He}\;(2, 1)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{OpenFewBody}</code></td>
+<td align="right"><code class="language-math math-inline">6</code></td>
+<td align="right"><code class="language-math math-inline">-6</code></td>
+<td align="right"><code class="language-math math-inline">7.71804</code></td>
+<td align="right"><code class="language-math math-inline">7.67922</code> (<code class="language-math math-inline">-0.5030\%</code>)</td>
+<td align="right"><code class="language-math math-inline">7.67922</code> (<code class="language-math math-inline">-0.5030\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^4\mathrm{He}\;(2, 2)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">12</code></td>
+<td align="right"><code class="language-math math-inline">-12</code></td>
+<td align="right"><code class="language-math math-inline">28.2957</code></td>
+<td align="right"><code class="language-math math-inline">27.0634</code> (<code class="language-math math-inline">-4.355\%</code>)</td>
+<td align="right"><code class="language-math math-inline">27.0634</code> (<code class="language-math math-inline">-4.355\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^6\mathrm{Li}\;(3, 3)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">30</code></td>
+<td align="right"><code class="language-math math-inline">-10</code></td>
+<td align="right"><code class="language-math math-inline">31.9940</code></td>
+<td align="right"><code class="language-math math-inline">32.7896</code> (<code class="language-math math-inline">+2.487\%</code>)</td>
+<td align="right"><code class="language-math math-inline">31.4651</code> (<code class="language-math math-inline">-1.653\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^7\mathrm{Li}\;(3, 4)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">42</code></td>
+<td align="right"><code class="language-math math-inline">-12</code></td>
+<td align="right"><code class="language-math math-inline">39.2451</code></td>
+<td align="right"><code class="language-math math-inline">38.8997</code> (<code class="language-math math-inline">-0.8799\%</code>)</td>
+<td align="right"><code class="language-math math-inline">39.2009</code> (<code class="language-math math-inline">-0.1125\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^9\mathrm{Be}\;(4, 5)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">72</code></td>
+<td align="right"><code class="language-math math-inline">-12</code></td>
+<td align="right"><code class="language-math math-inline">58.1640</code></td>
+<td align="right"><code class="language-math math-inline">54.7423</code> (<code class="language-math math-inline">-5.883\%</code>)</td>
+<td align="right"><code class="language-math math-inline">57.7704</code> (<code class="language-math math-inline">-0.6767\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{10}\mathrm{Be}\;(4, 6)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">90</code></td>
+<td align="right"><code class="language-math math-inline">-10</code></td>
+<td align="right"><code class="language-math math-inline">64.9763</code></td>
+<td align="right"><code class="language-math math-inline">60.3463</code> (<code class="language-math math-inline">-7.126\%</code>)</td>
+<td align="right"><code class="language-math math-inline">65.5938</code> (<code class="language-math math-inline">+0.9503\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{12}\mathrm{C}\;(6, 6)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">132</code></td>
+<td align="right"><code class="language-math math-inline">-12</code></td>
+<td align="right"><code class="language-math math-inline">92.1617</code></td>
+<td align="right"><code class="language-math math-inline">83.3021</code> (<code class="language-math math-inline">-9.613\%</code>)</td>
+<td align="right"><code class="language-math math-inline">90.7860</code> (<code class="language-math math-inline">-1.493\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{14}\mathrm{C}\;(6, 8)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">182</code></td>
+<td align="right"><code class="language-math math-inline">-2</code></td>
+<td align="right"><code class="language-math math-inline">105.284</code></td>
+<td align="right"><code class="language-math math-inline">92.0664</code> (<code class="language-math math-inline">-12.55\%</code>)</td>
+<td align="right"><code class="language-math math-inline">104.206</code> (<code class="language-math math-inline">-1.024\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{14}\mathrm{N}\;(7, 7)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">182</code></td>
+<td align="right"><code class="language-math math-inline">-2</code></td>
+<td align="right"><code class="language-math math-inline">104.659</code></td>
+<td align="right"><code class="language-math math-inline">92.9496</code> (<code class="language-math math-inline">-11.19\%</code>)</td>
+<td align="right"><code class="language-math math-inline">105.931</code> (<code class="language-math math-inline">+1.216\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{15}\mathrm{N}\;(7, 8)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">210</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">115.492</code></td>
+<td align="right"><code class="language-math math-inline">103.413</code> (<code class="language-math math-inline">-10.46\%</code>)</td>
+<td align="right"><code class="language-math math-inline">115.473</code> (<code class="language-math math-inline">-0.0168\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{16}\mathrm{O}\;(8, 8)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{IkedaPolyhedra}</code></td>
+<td align="right"><code class="language-math math-inline">240</code></td>
+<td align="right"><code class="language-math math-inline">0</code></td>
+<td align="right"><code class="language-math math-inline">127.619</code></td>
+<td align="right"><code class="language-math math-inline">120.399</code> (<code class="language-math math-inline">-5.658\%</code>)</td>
+<td align="right"><code class="language-math math-inline">127.445</code> (<code class="language-math math-inline">-0.1365\%</code>)</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{17}\mathrm{O}\;(8, 9)</code></td>
+<td align="right"><code class="language-math math-inline">\mathsf{BulkHoneycomb}</code></td>
+<td align="right"><code class="language-math math-inline">272</code></td>
+<td align="right"><code class="language-math math-inline">+8</code></td>
+<td align="right"><code class="language-math math-inline">131.762</code></td>
+<td align="right"><code class="language-math math-inline">124.024</code> (<code class="language-math math-inline">-5.873\%</code>)</td>
+<td align="right"><code class="language-math math-inline">133.322</code> (<code class="language-math math-inline">+1.184\%</code>)</td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li><em>Global <code class="language-math math-inline">2{,}542</code>-nuclide binding and nuclear rest-mass scorecard across all three parameter-free bulk baselines.</em> Applying the identical <code class="language-math math-inline">\Phi(Z, N)</code> topological splice across all <code class="language-math math-inline">2{,}542</code> <code>AME2020</code> nuclides with <code class="language-math math-inline">Z \ge 1, N \ge 1</code> reduces the global mean <code class="language-math math-inline">\lvert\Delta B\rvert / B</code> by <code class="language-math math-inline">-0.2073</code> to <code class="language-math math-inline">-0.3418</code> percentage points across every zero-fit <code class="language-math math-inline">\mathsf{BulkHoneycomb}</code> realization:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Parameter-free nuclear functional (<code class="language-math math-inline">0</code> fits, no selected arm)</th>
+<th align="right"><code class="language-math math-inline">A = 2\dots 16</code> Mean / Med (<code class="language-math math-inline">n = 65</code>)</th>
+<th align="right"><code class="language-math math-inline">A = 2\dots 16</code> <code class="language-math math-inline">\lvert N - Z\rvert \le 2</code> Mean / Med (<code class="language-math math-inline">n = 32</code>)</th>
+<th align="right">Global <code class="language-math math-inline">2{,}542</code> Mean <code class="language-math math-inline">\lvert\Delta B\rvert / B</code></th>
+<th align="right">Global <code class="language-math math-inline">2{,}542</code> Median <code class="language-math math-inline">\lvert\Delta B\rvert / B</code></th>
+<th align="right">Global <code class="language-math math-inline">2{,}542</code> Energy-Weighted</th>
+<th align="right">Rest-Mass <code class="language-math math-inline">M_{\mathrm{nuc}}</code> Median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unspliced extensive color-tube functional</td>
+<td align="right"><code class="language-math math-inline">11.187\%</code> / <code class="language-math math-inline">6.7014\%</code></td>
+<td align="right"><code class="language-math math-inline">15.176\%</code> / <code class="language-math math-inline">8.2172\%</code></td>
+<td align="right"><code class="language-math math-inline">2.3177\%</code></td>
+<td align="right"><code class="language-math math-inline">1.7997\%</code></td>
+<td align="right"><code class="language-math math-inline">1.8477\%</code></td>
+<td align="right"><code class="language-math math-inline">0.01580\%</code></td>
+</tr>
+<tr>
+<td>Topologically spliced extensive color-tube functional</td>
+<td align="right"><code class="language-math math-inline">3.0795\%</code> / <code class="language-math math-inline">1.8818\%</code></td>
+<td align="right"><code class="language-math math-inline">1.7483\%</code> / <code class="language-math math-inline">1.1865\%</code></td>
+<td align="right"><code class="language-math math-inline">2.1104\%</code> (<code class="language-math math-inline">-0.2073\;\mathrm{pp}</code>)</td>
+<td align="right"><code class="language-math math-inline">1.7732\%</code></td>
+<td align="right"><code class="language-math math-inline">1.8406\%</code></td>
+<td align="right"><code class="language-math math-inline">0.01536\%</code></td>
+</tr>
+<tr>
+<td>Unspliced unified <code class="language-math math-inline">B^{\star\star}_{K2}</code> pion-sphere functional</td>
+<td align="right"><code class="language-math math-inline">16.446\%</code> / <code class="language-math math-inline">9.4111\%</code></td>
+<td align="right"><code class="language-math math-inline">22.080\%</code> / <code class="language-math math-inline">8.6792\%</code></td>
+<td align="right"><code class="language-math math-inline">1.8660\%</code></td>
+<td align="right"><code class="language-math math-inline">1.2801\%</code></td>
+<td align="right"><code class="language-math math-inline">1.1597\%</code></td>
+<td align="right"><code class="language-math math-inline">0.01093\%</code></td>
+</tr>
+<tr>
+<td>Topologically spliced unified <code class="language-math math-inline">B^{\star\star}_{K2}</code> functional</td>
+<td align="right"><code class="language-math math-inline">3.0795\%</code> / <code class="language-math math-inline">1.8818\%</code></td>
+<td align="right"><code class="language-math math-inline">1.7483\%</code> / <code class="language-math math-inline">1.1865\%</code></td>
+<td align="right"><code class="language-math math-inline">1.5242\%</code> (<code class="language-math math-inline">-0.3418\;\mathrm{pp}</code>)</td>
+<td align="right"><code class="language-math math-inline">1.2538\%</code></td>
+<td align="right"><code class="language-math math-inline">1.1513\%</code></td>
+<td align="right"><code class="language-math math-inline">0.01068\%</code></td>
+</tr>
+<tr>
+<td>Unspliced unified <code class="language-math math-inline">B^{\star\star}_{K1,\mathrm{uncap}}</code> unscreened functional</td>
+<td align="right"><code class="language-math math-inline">14.138\%</code> / <code class="language-math math-inline">6.9900\%</code></td>
+<td align="right"><code class="language-math math-inline">21.079\%</code> / <code class="language-math math-inline">9.1507\%</code></td>
+<td align="right"><code class="language-math math-inline">1.3332\%</code></td>
+<td align="right"><code class="language-math math-inline">0.7492\%</code></td>
+<td align="right"><code class="language-math math-inline">0.7795\%</code></td>
+<td align="right"><code class="language-math math-inline">0.00669\%</code></td>
+</tr>
+<tr>
+<td>Topologically spliced unified <code class="language-math math-inline">B^{\star\star}_{K1,\mathrm{uncap}}</code> functional</td>
+<td align="right"><code class="language-math math-inline">3.0795\%</code> / <code class="language-math math-inline">1.8818\%</code></td>
+<td align="right"><code class="language-math math-inline">1.7483\%</code> / <code class="language-math math-inline">1.1865\%</code></td>
+<td align="right"><code class="language-math math-inline">1.0504\%</code> (<code class="language-math math-inline">-0.2828\;\mathrm{pp}</code>)</td>
+<td align="right"><code class="language-math math-inline">0.7455\%</code></td>
+<td align="right"><code class="language-math math-inline">0.7737\%</code></td>
+<td align="right"><code class="language-math math-inline">0.00665\%</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/simplicial-jm4-topological-regime-splice-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/simplicial-jm4-topological-regime-splice-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:simplicial-jm4-topological-regime-splice-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Cutoff-free $85$-dps light-to-bulk topological splice across $A = 2dots 16$ (`n = 65`) and the $2{,}542$-nuclide `AME2020` binding table</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary</li><li>papers/quantum-observable-universe/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry</li><li>papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-simplicial-jm4-topological-regime-boundary</dd>
+<dt>cites</dt><dd><ul><li>references/ikeda-takigawa-horiuchi1968</li><li>references/wigner1937</li><li>references/saito1969</li><li>references/murphy1992</li><li>references/ame2020</li><li>references/codata2022</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>simplicial-homology</li><li>jucys-murphy</li><li>alpha-clustering</li><li>oxygen-16</li><li>deuteron</li><li>triton</li><li>light-nuclei</li><li>benchmarks</li></ul></dd>
+<dt>text</dt><dd>simplicial-jm4-topological-regime-splice-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

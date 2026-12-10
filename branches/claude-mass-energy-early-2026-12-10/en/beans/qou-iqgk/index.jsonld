@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-iqgk",
+  "dcterms:title": "Settle conj:bond-share-is-contact-count: A nuclear bond keeps the bulk share at every contact",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:33:13Z",
+  "dcterms:modified": "2026-12-07T23:33:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dtrs/",
+    "dcterms:identifier": "qou-dtrs",
+    "dcterms:title": "Drain result-completeness: observations chapter (2026-12-07, second worker)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iqgk--settle-conjbond-share-is-contact-count-a-nuclear-b.md"
+  },
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/bond-share-is-contact-count.ts` (conj:bond-share-is-contact-count, \"A nuclear bond keeps the bulk share at every contact\"). Lean carrier: `QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+}

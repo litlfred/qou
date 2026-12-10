@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "w9uk",
+  "dcterms:title": "Session: cheat-sheet derivation gaps + currency (claude/cheat-sheet-derivation-gaps-0ykco4)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-02T11:55:59Z",
+  "dcterms:modified": "2026-07-05T05:20:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/w9uk--session-cheat-sheet-derivation-gaps-currency-claud.md"
+  },
+  "dcterms:description": ""
+}

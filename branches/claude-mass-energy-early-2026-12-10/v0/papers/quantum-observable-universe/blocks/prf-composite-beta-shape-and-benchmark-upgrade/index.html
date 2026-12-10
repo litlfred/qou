@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:composite-beta-shape-and-benchmark-upgrade</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-composite-beta-shape-and-benchmark-upgrade",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:composite-beta-shape-and-benchmark-upgrade",
+  "kind": "proof",
+  "title": "Cleared radial-Dirac polynomial identities, ordered half-life cross-multiplication, four-row Racah Casimir evaluation, and radial-star binomial telescoping",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade"
+  ],
+  "leanRef": "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.composite_beta_shape_and_benchmark_package",
+  "text": "composite-beta-shape-and-benchmark-upgrade-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-composite-beta-shape-and-benchmark-upgrade/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:composite-beta-shape-and-benchmark-upgrade</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-composite-beta-shape-and-benchmark-upgrade</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:composite-beta-shape-and-benchmark-upgrade">en/quantum-observable-universe/#prf:composite-beta-shape-and-benchmark-upgrade</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Cleared radial-Dirac polynomial identities, ordered half-life cross-multiplication, four-row Racah Casimir evaluation, and radial-star binomial telescoping.</strong> For Item 1, expanding the cleared surface polynomials directly in <code class="language-math math-inline">R</code> gives <code class="language-math math-inline">6(10 - u^2) - 7 u^2 = 60 - 13 u^2 = L_{0,\mathrm{cl}}^{\mathrm{Wilk}}(u)</code> and <code class="language-math math-inline">56(10 - u^2) + 50 u^2 = 560 - 6 u^2 = 2(280 - 3 u^2) = 2\,L_{1,\mathrm{cl}}^{\mathrm{surf}}(u)</code>. Over a strict linearly ordered commutative ring, <code class="language-math math-inline">u \neq 0</code> implies <code class="language-math math-inline">u^2 > 0</code> and hence <code class="language-math math-inline">2\,L_{1,\mathrm{cl}}^{\mathrm{surf}}(u) - 56\,L_{0,\mathrm{cl}}^{\mathrm{surf}}(u) = 50 u^2 > 0</code>. Distributing multiplication over addition gives <code class="language-math math-inline">a^2 + (\lambda_2^{\mathrm{pt}} + \delta\lambda_2) b^2 = (a^2 + \lambda_2^{\mathrm{pt}} b^2) + \delta\lambda_2 b^2</code>, whose increment <code class="language-math math-inline">\delta\lambda_2 b^2</code> is strictly positive whenever <code class="language-math math-inline">\delta\lambda_2 > 0</code> and <code class="language-math math-inline">b \neq 0</code> (as <code class="language-math math-inline">b^2 > 0</code>), while <code class="language-math math-inline">(W - V_0)^2 - 1 = W^2 - 2 W V_0 + V_0^2 - 1 = (W^2 - 1) - V_0(2 W - V_0)</code>. Setting <code class="language-math math-inline">f_{\mathrm{dressed}} = (f_{\mathrm{bare}} + \delta f_{\mathrm{FNS}})(1 + \delta_{\mathrm{rad}})</code>, expansion yields <code class="language-math math-inline">f_{\mathrm{dressed}} - f_{\mathrm{bare}} = \delta f_{\mathrm{FNS}} + f_{\mathrm{bare}}\,\delta_{\mathrm{rad}} + \delta f_{\mathrm{FNS}}\,\delta_{\mathrm{rad}} > 0</code>, whence <code class="language-math math-inline">f_{\mathrm{dressed}} > f_{\mathrm{bare}} > 0</code>. If <code class="language-math math-inline">t_{\mathrm{bare}} \le 0</code> (respectively <code class="language-math math-inline">t_{\mathrm{dressed}} \le 0</code>), then <code class="language-math math-inline">t_{\mathrm{bare}}\,f_{\mathrm{bare}} \le 0</code> (respectively <code class="language-math math-inline">t_{\mathrm{dressed}}\,f_{\mathrm{dressed}} \le 0</code>), contradicting <code class="language-math math-inline">\mathcal{K}_\beta > 0</code>; thus <code class="language-math math-inline">t_{\mathrm{bare}} > 0</code> and <code class="language-math math-inline">t_{\mathrm{dressed}} > 0</code>. Subtracting <code class="language-math math-inline">t_{\mathrm{dressed}}\,f_{\mathrm{dressed}} = \mathcal{K}_\beta</code> from <code class="language-math math-inline">t_{\mathrm{bare}}\,f_{\mathrm{bare}} = \mathcal{K}_\beta</code> and adding <code class="language-math math-inline">t_{\mathrm{bare}}(f_{\mathrm{dressed}} - f_{\mathrm{bare}})</code> to both sides gives <code class="language-math math-inline">(t_{\mathrm{bare}} - t_{\mathrm{dressed}}) f_{\mathrm{dressed}} = t_{\mathrm{bare}}(f_{\mathrm{dressed}} - f_{\mathrm{bare}}) > 0</code>, so <code class="language-math math-inline">t_{\mathrm{bare}} - t_{\mathrm{dressed}} > 0</code> because <code class="language-math math-inline">f_{\mathrm{dressed}} > 0</code>, proving <code class="language-math math-inline">0 &#x3C; t_{\mathrm{dressed}} &#x3C; t_{\mathrm{bare}}</code>.</p>
+<p>For Item 2, adding and subtracting <code class="language-math math-inline">Q_{\mathrm{TM}}</code> inside <code class="language-math math-inline">Q_{\beta^-}^{3\mathrm{D}} - Q_{\mathrm{TM}} = (Q_n + \Delta B_{\mathrm{star}} + \Delta E_{\mathrm{Wig,kin}} + \Delta B_{\mathrm{pair,sh}} - \Delta E_{\mathrm{Coul}}) - Q_{\mathrm{TM}}</code> yields <code class="language-math math-inline">(Q_n - Q_{\mathrm{TM}}) + \Delta B_{\mathrm{star}} + \Delta E_{\mathrm{Wig,kin}} + \Delta B_{\mathrm{pair,sh}} - \Delta E_{\mathrm{Coul}}</code>, and substituting <code class="language-math math-inline">\Delta B_{\mathrm{star}} = \Delta E_{\mathrm{Wig,kin}} = \Delta B_{\mathrm{pair,sh}} = 0</code> leaves <code class="language-math math-inline">Q_n - \Delta E_{\mathrm{Coul}}</code>. Expanding <code class="language-math math-inline">W_4(d) - W_4(d - 2) = (d^2 + 8 d) - \bigl((d - 2)^2 + 8(d - 2)\bigr) = 4 d - 4 + 16 = 4(d + 3)</code> and <code class="language-math math-inline">Z_4(d) - Z_4(d - 2) = d^2 - (d - 2)^2 = 4(d - 1)</code> gives <code class="language-math math-inline">\bigl(W_4(d) - W_4(d - 2)\bigr) - \bigl(Z_4(d) - Z_4(d - 2)\bigr) = 4(d + 3) - 4(d - 1) = 16</code>. Substituting <code class="language-math math-inline">(\lambda_1, \lambda_2, \lambda_3, \lambda_4) = (k + 1, k + 1, k, k)</code> into <code class="language-math math-inline">4 C_2(\lambda)</code> gives <code class="language-math math-inline">4\bigl(2(k + 1)^2 + 2 k^2\bigr) + 4\bigl(3(k + 1) + (k + 1) - k - 3 k\bigr) - (4 k + 2)^2 = (16 k^2 + 16 k + 8) + 16 - (16 k^2 + 16 k + 4) = 20</code>. Sorting the minimal unpaired four-row occupancies <code class="language-math math-inline">[\lceil N/2\rceil, \lfloor N/2\rfloor, \lceil Z/2\rceil, \lfloor Z/2\rfloor]</code> in weakly decreasing order at <code class="language-math math-inline">(Z, N)</code> and <code class="language-math math-inline">(Z + 1, N - 1)</code> for <code class="language-math math-inline">(1, 2), (6, 8), (27, 33), (38, 52), (55, 82), (83, 127)</code> gives parent--daughter partitions <code class="language-math math-inline">(1, 1, 1, 0) \to (1, 1, 1, 0)</code> (<code class="language-math math-inline">15 - 15 = 0</code>), <code class="language-math math-inline">(4, 4, 3, 3) \to (4, 4, 3, 3)</code> (<code class="language-math math-inline">20 - 20 = 0</code>), <code class="language-math math-inline">(17, 16, 14, 13) \to (16, 16, 14, 14)</code> (<code class="language-math math-inline">84 - 36 = 48</code>), <code class="language-math math-inline">(26, 26, 19, 19) \to (26, 25, 20, 19)</code> (<code class="language-math math-inline">168 - 112 = 56</code>), <code class="language-math math-inline">(41, 41, 28, 27) \to (41, 40, 28, 28)</code> (<code class="language-math math-inline">495 - 375 = 120</code>), and <code class="language-math math-inline">(64, 63, 42, 41) \to (63, 63, 42, 42)</code> (<code class="language-math math-inline">1140 - 940 = 200</code>).</p>
+<p>For Item 3, expanding <code class="language-math math-inline">(1 + g_{PP})(1 - g_{NN}) + g_{PN} g_{NP} = 1 + g_{PP} - g_{NN} - g_{PP} g_{NN} + g_{PN} g_{NP}</code> and regrouping yields <code class="language-math math-inline">1 + (g_{PP} - g_{NN}) - (g_{PP} g_{NN} - g_{PN} g_{NP})</code>. Expanding the binomial differences <code class="language-math math-inline">(u_\star + 1) - u_\star = 1</code>, <code class="language-math math-inline">(u_\star + 1)^2 - u_\star^2 = 2 u_\star + 1</code>, <code class="language-math math-inline">(u_\star + 1)^3 - u_\star^3 = 3 u_\star^2 + 3 u_\star + 1</code>, and <code class="language-math math-inline">(u_\star + 1)^4 - u_\star^4 = 4 u_\star^3 + 6 u_\star^2 + 4 u_\star + 1</code> inside <code class="language-math math-inline">P_{\mathrm{cl}}(g, c, u_\star + 1) - P_{\mathrm{cl}}(g, c, u_\star)</code> cancels <code class="language-math math-inline">g^4 c_0</code> and yields the stated cubic polynomial in <code class="language-math math-inline">u_\star</code>. Finally, subtracting <code class="language-math math-inline">\Delta E_{\mathrm{Coul}}</code> from both sides of <code class="language-math math-inline">\Delta E_{\mathrm{Coul}} &#x3C; Q_n + \Delta B_{\mathrm{star}} + \Delta E_{\mathrm{Wig,kin}} + \Delta B_{\mathrm{pair,sh}}</code> gives <code class="language-math math-inline">0 &#x3C; Q_{\beta^-}^{3\mathrm{D}}</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/composite-beta-shape-and-benchmark-upgrade-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/composite-beta-shape-and-benchmark-upgrade-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:composite-beta-shape-and-benchmark-upgrade</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Cleared radial-Dirac polynomial identities, ordered half-life cross-multiplication, four-row Racah Casimir evaluation, and radial-star binomial telescoping</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.composite_beta_shape_and_benchmark_package</dd>
+<dt>text</dt><dd>composite-beta-shape-and-benchmark-upgrade-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-deuteron-fusion-frame",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:deuteron-fusion-frame",
+  "kind": "proof",
+  "title": "Proof of the fusion frame of the deuteron law",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-deuteron-fusion-frame"
+  ],
+  "text": "deuteron-fusion-frame-proof.md",
+  "provenance": "authored"
+}

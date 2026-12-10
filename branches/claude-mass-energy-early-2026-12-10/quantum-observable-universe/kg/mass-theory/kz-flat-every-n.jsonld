@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kz-flat-every-n",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kz-flat-every-n",
+  "kind": "proposition",
+  "title": "A KZ-type connection is flat exactly when its residues satisfy the infinitesimal pure braid relations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-kz-connection-sl2"
+  ],
+  "cites": [
+    "references/kohno1987",
+    "references/drinfeld1991"
+  ],
+  "tags": [
+    "kz-connection",
+    "drinfeld-kohno",
+    "lie-algebra",
+    "flatness",
+    "differential-equation"
+  ],
+  "leanRef": "qou:QOU.Mass.InfinitesimalPureBraid.curvature_zero_iff_isFlat",
+  "text": "kz-flat-every-n.md",
+  "provenance": "authored"
+}

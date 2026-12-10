@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:transcription-fibre-rank-two</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:transcription-fibre-rank-two",
+  "kind": "proof",
+  "title": "Proof that classical specialization forces fibre rank two and rational emergent unitarity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
+  ],
+  "text": "transcription-fibre-rank-two-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:transcription-fibre-rank-two</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:transcription-fibre-rank-two">en/quantum-observable-universe/#prf:transcription-fibre-rank-two</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that classical specialization forces fibre rank two and rational emergent unitarity.</strong> The first two items rest on different facts. Item 1 is a rank count after specialising to <code class="language-math math-inline">q = 1</code>, where the braiding becomes the flip and the exterior square has its classical size. Item 2 is linear algebra of a single <code class="language-math math-inline">2 \times 2</code> matrix: the loop equation forces the discriminant of the symmetric part to be a perfect square, so the isotropic vectors of <code class="language-math math-inline">E</code> are rational and <code class="language-math math-inline">E</code> can be brought to the standard form without adjoining square roots.</p>
+<p><em>Item 1.</em> The argument counts ranks after specialising to <code class="language-math math-inline">q = 1</code>, and the hypothesis taken from <a href="../../../../../en/quantum-observable-universe/#conj:fibre-rank-naturality">fibre-rank naturality</a> is what makes the count meaningful: it says that the antisymmetric volume quotient, formed over <code class="language-math math-inline">R</code> from the braiding, becomes after base change along <code class="language-math math-inline">\varphi_1</code> the quotient formed from the specialised braiding. That braiding is the flip on <code class="language-math math-inline">S^n \otimes_S S^n</code>, so the quotient is the classical exterior square <code class="language-math math-inline">\Lambda^2_S(S^n)</code>, free of rank <code class="language-math math-inline">\binom n2</code> on the wedges <code class="language-math math-inline">e_i \wedge e_j</code>, <code class="language-math math-inline">i &#x3C; j</code>. The volume constraint makes the same quotient isomorphic to <code class="language-math math-inline">\tau_1(\mathbf{1}) = S</code>, free of rank <code class="language-math math-inline">1</code>. Over a nonzero commutative ring the rank of a free module is well defined, so <code class="language-math math-inline">\binom n2 = 1</code>. This equation has the single natural-number solution <code class="language-math math-inline">n = 2</code>: <code class="language-math math-inline">\binom 02 = \binom 12 = 0</code>, <code class="language-math math-inline">\binom 22 = 1</code>, and <code class="language-math math-inline">\binom n2 \geq 3</code> for <code class="language-math math-inline">n \geq 3</code>. No inner product enters at any step.</p>
+<p><em>Item 2, the identities.</em> Write <code class="language-math math-inline">D = ad - bc</code>. Since <code class="language-math math-inline">2ad = 2D + 2bc</code>, the left side of the loop equation is <code class="language-math math-inline">2D - (b - c)^2</code>, and the equation becomes <code class="language-math math-inline">(b - c)^2 = (2 + q + q^{-1})D = \tfrac{(q + 1)^2}{q}D</code>. With <code class="language-math math-inline">q > 0</code> the factor is positive, so <code class="language-math math-inline">D</code> has the sign of a square; as <code class="language-math math-inline">E</code> is invertible, <code class="language-math math-inline">D > 0</code> and <code class="language-math math-inline">b \neq c</code>, which is the second display. For the symmetric part, <code class="language-math math-inline">\det(E + E^{\mathsf T}) = 4ad - (b + c)^2 = 4D - (b - c)^2</code>, and substituting the first identity gives <code class="language-math math-inline">-\tfrac{(q - 1)^2}{q}D = -\bigl(\tfrac{q - 1}{q + 1}(b - c)\bigr)^2</code>. This is strictly negative because <code class="language-math math-inline">q \neq 1</code> and <code class="language-math math-inline">b \neq c</code>, and the discriminant <code class="language-math math-inline">(b + c)^2 - 4ad</code> is its negative, a nonzero square in <code class="language-math math-inline">K</code>.</p>
+<p><em>Item 2, the change of basis.</em> A vector <code class="language-math math-inline">v</code> is isotropic for <code class="language-math math-inline">E</code> when <code class="language-math math-inline">v^{\mathsf T} E v = a v_0^2 + (b + c) v_0 v_1 + d v_1^2 = 0</code>. The discriminant of this quadratic form is <code class="language-math math-inline">(b + c)^2 - 4ad</code>, a nonzero square, so the form factors over <code class="language-math math-inline">K</code> and has two independent isotropic lines with rational generators <code class="language-math math-inline">u, w</code>. In the basis <code class="language-math math-inline">(u, w)</code> the matrix of <code class="language-math math-inline">E</code> is <code class="language-math math-inline">\bigl(\begin{smallmatrix} 0 &#x26; x \\ y &#x26; 0 \end{smallmatrix}\bigr)</code>. The loop equation is invariant under <code class="language-math math-inline">E \mapsto G^{\mathsf T} E G</code>, because <code class="language-math math-inline">(G^{\mathsf T} E G)^{-1} (G^{\mathsf T} E G)^{\mathsf T}</code> is conjugate to <code class="language-math math-inline">E^{-1} E^{\mathsf T}</code>. For the off-diagonal matrix it reads <code class="language-math math-inline">x^2 + (q + q^{-1})xy + y^2 = 0</code>, that is <code class="language-math math-inline">(x + qy)(x + q^{-1}y) = 0</code>, so <code class="language-math math-inline">y/x</code> is <code class="language-math math-inline">-q^{-1}</code> or <code class="language-math math-inline">-q</code>. Swapping <code class="language-math math-inline">u</code> and <code class="language-math math-inline">w</code> exchanges <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code>, so one may take <code class="language-math math-inline">y = -q^{-1}x</code>, and replacing <code class="language-math math-inline">w</code> by <code class="language-math math-inline">w/x</code> gives <code class="language-math math-inline">G^{\mathsf T} E G = E_{\mathrm{std}}</code> with <code class="language-math math-inline">G</code> rational. The metric <code class="language-math math-inline">H = (GG^{\mathsf T})^{-1}</code> satisfies <code class="language-math math-inline">v^{\mathsf T} H v = \lVert G^{-1}v \rVert^2</code>, a sum of squares in an ordered field that vanishes only for <code class="language-math math-inline">v = 0</code>, so it is positive definite. Finally <code class="language-math math-inline">E_{\mathrm{std}}^2 = -q^{-1}I_2</code> and <code class="language-math math-inline">q\,\mathrm{Tr}(E_{\mathrm{std}}^{\mathsf T}E_{\mathrm{std}}) = q(1 + q^{-2}) = q + q^{-1}</code> by direct multiplication. This is the sense in which the positive-definite structure of <a href="../../../../../en/quantum-observable-universe/#lem:su2-emergence-dagger-unitarity">inner-product preservation</a> is produced by the loop equation rather than assumed.</p>
+<p>Item 2 thus needs nothing beyond the ordered field: no square root is adjoined and no axiom of the universe is used. Item 1, by contrast, has two parts of different status. The arithmetic <code class="language-math math-inline">\binom n2 = 1 \iff n = 2</code> holds unconditionally. The identification of the specialised volume quotient with <code class="language-math math-inline">\Lambda^2_S(S^n)</code> is the hypothesis; stated as rank-naturality, it says that the two channels of the braiding on <code class="language-math math-inline">\tau(V_0) \otimes \tau(V_0)</code> have the ranks of a symmetry, <code class="language-math math-inline">s + r = n^2</code> and <code class="language-math math-inline">s - r = n</code>, so the antisymmetric rank is <code class="language-math math-inline">r = \binom n2</code>, and the volume constraint <code class="language-math math-inline">r = 1</code> then forces <code class="language-math math-inline">n = 2</code>.</p>
+<p><em>Item 3.</em> By hypothesis the Clebsch–Gordan rule <code class="language-math math-inline">W_1 \otimes W_{k+1} \cong W_k \oplus W_{k+2}</code>, <code class="language-math math-inline">W_0 = \mathbf 1</code>, <code class="language-math math-inline">W_1 = V_0</code>, holds (as it does in <code class="language-math math-inline">\mathbf C</code> at generic <code class="language-math math-inline">q</code>), and <code class="language-math math-inline">\tau</code> is additive and strong monoidal, so <code class="language-math math-inline">d_0 = 1</code>, <code class="language-math math-inline">d_1 = n</code> and <code class="language-math math-inline">d_{k+2} = n d_{k+1} - d_k</code>. Ranks are non-negative; <code class="language-math math-inline">n = 0</code> would give <code class="language-math math-inline">d_2 = -1</code> and <code class="language-math math-inline">n = 1</code> would give <code class="language-math math-inline">d_3 = -1</code>, so <code class="language-math math-inline">n \ge 2</code>. If <code class="language-math math-inline">n \ge 3</code>, induction gives <code class="language-math math-inline">0 &#x3C; d_k</code> and <code class="language-math math-inline">2 d_k \le d_{k+1}</code>, since <code class="language-math math-inline">d_{k+2} \ge 3 d_{k+1} - d_k \ge 2 d_{k+1}</code>; hence <code class="language-math math-inline">d_k \ge 2^k</code>, which exceeds any bound <code class="language-math math-inline">C(k+1)^m</code> at <code class="language-math math-inline">k = 2^t - 1</code> for <code class="language-math math-inline">t</code> large. So polynomial growth forces <code class="language-math math-inline">n = 2</code>, and then induction gives <code class="language-math math-inline">d_k = k + 1</code>. The whole argument runs over <code class="language-math math-inline">\mathbb Z</code>: the recurrence needs only that rank is invariant under isomorphism, additive on direct sums and multiplicative on tensor products, and no real number enters. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:transcription-fibre-rank-two</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that classical specialization forces fibre rank two and rational emergent unitarity</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity</li><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li></ul></dd>
+<dt>text</dt><dd>transcription-fibre-rank-two-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

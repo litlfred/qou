@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-wigner-2-coefficient",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wigner-2-coefficient",
+  "kind": "proposition",
+  "title": "Wigner-2 coefficient $C_{[3,2,1]} = w_{[3,2,1]} \\cdot h/2$ from self-conjugate trace pairing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "tags": [
+    "wigner",
+    "self-conjugate",
+    "seminormal",
+    "shadow-price",
+    "isospin",
+    "cyclotomic"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.Wigner2Coefficient.wigner_2_coefficient",
+  "text": "wigner-2-coefficient.md",
+  "leanSource": "wigner-2-coefficient.lean",
+  "provenance": "authored"
+}

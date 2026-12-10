@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wv8g",
+  "dcterms:title": "Salvage review: 12 Lean modules exist only on 7 unlanded branches",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-10-04T15:31:24Z",
+  "dcterms:modified": "2026-10-12T19:36:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wv8g--salvage-review-12-lean-modules-exist-only-on-7-unl.md"
+  },
+  "dcterms:description": "Sample of the 60 newest unlanded branches: 27 carry content not on main. Branch-only modules include ModularDoubleLocusSeparation, TLCarrierBridge, BondCutSymmetryFibreTower(+Bound), CyclotomicEvaluationRingHom, SingleCrossingChainFactorizes and six Casimir/Wenzl files on p-neq-np-gaps-n8dxxl. All use pre-move content/ paths. Full census: 461 branches marked salvage-review; none may be deleted.\n\nFound by the orphaned-content census 2026-10-04 (inventory: 3,383 rows). Report only: no math or physics content is to be changed; this item links, builds or places existing content.\n\n## 2026-10-12 — one of the twelve landed: CyclotomicEvaluationRingHom\n\nSalvaged from `claude/habiro-cyclotomic-binding-2026-09-12` (PR #7225, never\nmerged) onto `folio/quantum-observable-universe/lean/QOU/Habiro/`, within this\nbean's own scope — *\"this item links, builds or places existing content\"*. No\nmathematics was changed.\n\n**Verified rather than assumed**, because the olean cache is a month-old\nsnapshot and both of this file's QOU dependencies were stale against it\n(`QOU.Common.CyclotomicValueTruncates` and `QOU.Habiro.CyclotomicEvaluation`:\noleans 2026-08-30, sources 2026-09-27). The whole three-module cone was rebuilt\n**from today's source** with `lean -DautoImplicit=false -s 65536`, exit 0; all\n**21** declarations print `[propext, Classical.choice, Quot.sound]`, no\n`sorryAx`; `check-sidecars.sh` reports the file §7c-clean (\"no ℝ, generic OK\").\n\nTwo salvage notes for whoever takes the other eleven:\n\n1. **Repathing the file is not the whole job.** This one's docstring cited\n   `QOU.Habiro.CyclotomicEvaluationAtSubstrate`, which has never existed — and\n   could not, since §4 of the same file proves there is nothing at the substrate\n   pin to instantiate. Check a branch-only module's *internal* references, not\n   just its path.\n2. **`lean`-direct against the restored cache would have been a false green\n   here.** The deps were stale by a month; only the from-source rebuild of the\n   cone is evidence about `main`.\n\nBean stays `todo`: eleven modules remain, and the census decision is tagged\n`needs-owner`."
+}

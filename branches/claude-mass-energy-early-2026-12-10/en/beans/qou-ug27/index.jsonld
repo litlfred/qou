@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ug27",
+  "dcterms:title": "Photon Cartan split: a flag-independent formulation (the k+p split depends on the GT flag)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-30T23:13:05Z",
+  "dcterms:modified": "2026-11-30T23:13:05Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mfx2/",
+    "dcterms:identifier": "qou-mfx2",
+    "dcterms:title": "EPIC: def → polylog derivation of the mass tower (links 1–4, sign, conjugation invariance)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ug27--photon-cartan-split-a-flag-independent-formulation.md"
+  },
+  "dcterms:description": "Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: prop:photon-cartan-split (PR #10535). The split is the eigenspace decomposition of Ad diag(1,-1), the Gelfand-Tsetlin flag; only traces, determinants and the pair invariant of (sigma_0, V) are flag-independent (offdiag_product_traces). Task: state the split invariantly (e.g. via the H_2 subalgebra and its commutant) or show which content is flag-free."
+}

@@ -1,0 +1,1866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toffoli-lp-stability straddles C and D in one file: D Gram, C-frame Phi and P_77 feeding the witness (qou-3j5m)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3j5m",
+  "dcterms:title": "toffoli-lp-stability straddles C and D in one file: D Gram, C-frame Phi and P_77 feeding the witness",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:33:50Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3j5m--toffoli-lp-stability-straddles-c-and-d-in-one-file.md"
+  },
+  "dcterms:description": "FOUND 2026-08-29 while reviewing what landed on main for the y_lambda/convention-D\narc (qou-qdtk, qou-ulxr, both now closed). This is the SAME CLASS in a different\nchapter, reached by a different accessor -- which is why the y_lambda-keyed audit\n(computations/audits/ylambda_threerow_frame_audit.py) never saw it.\n\nMEASURED, in computations/toffoli-lp-stability.py:\n\n  line 136  gram_matrix()        z = q**3 / (q**2 + 1)   # convention D  <- labelled\n  line  74  toffoli_diagonal()   (q + mp.sqrt(q) - 1) / (q + 1)\n  line  81  q_and_amplitude()    (q-1)(q*s+s-1)(q*s+q+1) / (2*(q+1)**2), s = sqrt(q)\n\nBoth closed forms are LIVE -- 7 uses each -- and both reach the witness:\n\n  line 196  \"P_77\":      toffoli_diagonal(q)\n  line 197  \"Phi_qAND\":  q_and_amplitude(q)\n  line 241  \"physical_q0_stable\": toffoli_diagonal(Q0) > 0 and q_and_amplitude(Q0) > 0\n\nSo the q-GoL block's HEADLINE STABILITY CLAIM is computed entirely from the two\nC-frame forms, in a file whose Gram matrix is explicitly convention D.\n\nWHY THEY ARE CONVENTION C, structurally rather than by pattern-match: half-integer\npowers of q cannot arise from a rational function of q. z_D = q^3/(q^2+1) is\nrational; z_C = sqrt(q)/(q+1) is not. The `(q+1)^2` denominator is the C\nfingerprint and `(q^2+1)` is D's -- the same discriminator AGENTS.md records for\nthe Markov peel (\"(q^2+1) divides the denominator\" as a complete convention test).\n\nAND Phi IS z-DERIVED, so this is not an incidental sqrt: content/quantum-observable-\nuniverse/information-theory/toffoli-transfer-matrix.md item 2 states the traced\nvolume as `V_1 = z(q)*c + d`. A quantity built from z(q) inherits the convention.\n\nBLAST RADIUS, in the paper rather than the call graph. Every block quoting Phi or\nP_77 is quoting a C-frame number:\n  information-theory/q-game-of-life.md              (the q-AND amplitude; the\n                                                     stability condition; \"q0 ~ 1.110\n                                                     lies safely inside the stable\n                                                     regime\")\n  information-theory/toffoli-transfer-matrix.md      (defines Phi)\n  information-theory/toffoli-transfer-matrix-interpretation.md\n  information-theory/toffoli-q-and.md                (the q ~ 0.466 sign-change\n                                                     threshold)\n  information-theory/toffoli-lp-stability-proof.md   (solves Phi(q) = 0; q_Phi ~ 0.4656)\n  information-theory/toffoli-lp-stability-table{1,2}-data.md\n\nNOT ESTABLISHED, and deliberately not guessed:\n  * what Phi is under D. The derivation chain from z to Phi is content-side and I\n    did not reconstruct it. Substituting z_D into the existing closed form is NOT\n    a migration -- the same rule AGENTS.md states for the c_k ladder.\n  * how far the numbers move, hence whether the stability verdict survives. The\n    C-frame threshold q_Phi ~ 0.4656 is a root of (q^{3/2} + q^{1/2} - 1); under D\n    the corresponding object is a different function with a different root set, so\n    the quoted MARGIN between q0 and the threshold is C-frame too.\n\nSCOPE: (a). This says the file computes two conventions at once and that the\npublished stability numbers are C's. It does NOT say the stability conclusion is\nwrong -- that needs the D derivation, which is the actual work here.\n\n\n## PROVED 2026-08-29, not inferred — and the golden ratio is a C artifact\n\nThe `sqrt(q)` was suggestive, not proof: a square root can enter from a framing\nfactor with nothing to do with z. So I RECONSTRUCTED the published closed form\nfrom the transfer-matrix block's own recipe instead.\n\nProbe: computations/probes/toffoli_diagonal_convention_frame_probe.py\nWitness: toffoli-diagonal-convention-frame.witness.json (3 assertions, all passed)\nmpmath 50 dps, no float64.\n\nRESULT 1 — the frame is identified, exactly.\n\n    P_77 published  ==  z_C(q) + (q-1)/(q+1)\n\nover 7 values of q, worst |difference| **1.34e-51**. Against z_D the SMALLEST\n|difference| over the same values is 0.113 — never close. So the published\ndiagonal IS the `V_1 = z*c + d` recipe at c = 1, d = (q-1)/(q+1), with z = z_C.\n\nRESULT 2 — the golden-ratio threshold does not survive the convention.\n\n    1/phi^2                        0.3819660112501051518\n    P_77(1/phi^2), published (C)   0.0            <- vanishes exactly\n    same recipe with z_D there    -0.398580917583 <- does not vanish\n    its root instead               0.66313789836736143447   (+73.6%)\n\nThe content block's \"vanishes exactly at the golden ratio threshold q = 1/phi^2\"\nis a property of the C-frame closed form, not of the gate.\n\nRESULT 3 — at q0 the VERDICT survives; the NUMBER does not.\n\n    published (C)      0.551443414318   positive\n    same recipe, z_D   0.664811117281   positive     gap +20.6%\n\nSo \"q0 lies safely inside the stable regime\" is unaffected. What is affected is\nevery quoted magnitude and every quoted threshold.\n\nSCOPE, and the boundary is the point. Substituting z_D into a closed form derived\nunder C is NOT a migration — AGENTS.md states this for the c_k ladder and it\napplies verbatim. The z_D column does NOT say what the convention-D Toffoli\ndiagonal is. It says the golden-ratio root is NOT FRAME-INVARIANT, hence cannot\nbe quoted unconditionally. Deriving the D-frame diagonal is the open work.\n\nWORTH FLAGGING TO WHOEVER PICKS THIS UP: the golden ratio recurs across the corpus\n(beans qou-84in, qou-r4hg, qou-zpgk are golden-window items; there is also\nbrings-surface/fivefold-sheets-golden-ratio and golden-ratio-degeneration-brings).\nThis result says NOTHING about those — they are a different construction and I did\nnot look at them. But an appearance of phi that traces back to a z_C closed form is\nnow a known failure mode, and checking is cheap: reconstruct from the recipe and\nswap z.\n\n\n## Two follow-ons from tracing the other phi appearances\n\nI said the corpus's other golden-ratio appearances were \"different construction,\nnot examined\" and that checking was cheap. Checked. One is a defect, one is not\nmine to claim.\n\n### (A) fivefold-sheets-golden-ratio names the WRONG polynomial — measured\n\nThe block reads: \"The q-AND polynomial P_{7,6}(q) has a zero at q = 1/phi^2\".\n\n    P_77(1/phi^2) = 0.0            <- zero, this is the DIAGONAL\n    P_76(1/phi^2) = 0.038196601    <- NOT zero\n    P_76's actual zero            = 0.465571231876768027, root of q^{3/2}+q^{1/2}-1\n\nSo the zero belongs to the Toffoli diagonal P_77, not to the q-AND amplitude\nP_76 = Phi. A plain wrong-symbol defect, independent of any convention question,\nand it is in the paper. Corrected in place, and the C-frame scope added rather\nthan leaving a C-frame identification stated unconditionally.\n\n### (B) golden-ratio-degeneration-brings is a SEPARATE construction — NOT claimed\n\nIts (s^2 + s - 1) comes from the Descartes/Bring Weierstrass coefficient\n(descartes-elliptic-curve.md: 5(s^2+s-1)(4s^4-s^3-4s^2+s+4)/(27 s^3)), not from\nthe z*c + d recipe. Same quadratic in s = sqrt(q), different origin.\n\nSo the same quadratic surfaces in two independent places, and only ONE of them is\nproved z_C-derived. Whether the elliptic curve's s is the same sqrt(q) and whether\nITS phi is convention-dependent is a separate question I have NOT answered, and I\nam not asserting it. Recording the coincidence because it is the obvious next\nthing to check and because assuming it either way would be wrong.\n\nThe beans qou-84in / qou-r4hg / qou-zpgk (golden window, SubstrateRegime.lean)\nwere not examined at all.\n\n\n## DERIVED 2026-08-29 — and my own \"a z-swap is not a migration\" caveat was too strong HERE\n\nProbe: computations/probes/toffoli_qand_convention_d_derivation.py (3/3 pass)\n\nI declined the swap on the c_k-ladder precedent. That precedent is right in general\nand does not apply to Phi, for a reason the proof block supplies itself.\n\n`toffoli-transfer-matrix-proof.md` gives the chain:\n\n    V_1 = z*c + d,  Delta_1 = 0 for a target flip,\n    P_flip = V_1 * Delta_0,  V_0 = z*a_0 + b_0\n    => Phi = z*(z*Delta_a0 + Delta_b0) = Delta_a0 * z^2 + Delta_b0 * z\n\nSo Phi is a QUADRATIC IN z whose coefficients are properties of the chain. And the\ndecomposition is UNIQUE: z_C = sqrt(q)/(q+1) is not in Q(q), so {1, z_C} is a\nQ(q)-basis of Q(q)(sqrt q) and matching rational vs sqrt parts pins A and B.\nSplitting the published Phi by parity in s = sqrt(q):\n\n    A = Delta_a0 = (q-1)^2 (q+1)^2 / (2q)         BOTH RATIONAL IN q\n    B = Delta_b0 = (q-1)(q^2+q+1) / (2(q+1))      hence frame-independent\n\nand A*z_C^2 + B*z_C - Phi_published = 0 SYMBOLICALLY, not numerically.\n\nThe convention therefore enters through z ALONE. Evaluating the same A, B at the\ncanonical z_D is the framework's own construction at the canonical parameter, not a\nsubstitution into a foreign closed form.\n\n    Phi_D(q) = q^3 (q-1) (q^6 + 2q^5 + q^4 - q^3 + q^2 + q + 1)\n               -------------------------------------------------\n                          2 (q+1) (q^2+1)^2\n\nTHE CONSEQUENCE, and it is a content-level one. The sextic has NO REAL ROOTS\n(sympy real_roots = []), so Phi_D vanishes on (0, inf) at **q = 1 only** — the\nclassical limit the block already states as item 5. Convention C additionally had\nthe root of q^{3/2}+q^{1/2}-1 at q = 0.465571231876768027, which\n`toffoli-q-and.md` publishes as a threshold \"below which the q-AND changes sign,\nimparting a phase reversal to the target\", and which\n`toffoli-lp-stability-proof.md` solves for as q_Phi ~ 0.4656.\n\n**That second threshold does not exist under the canonical convention.**\nPhi_D(0.4656) = -0.0209, not zero.\n\nAt q0 both are positive (Phi_C = 0.0495, Phi_D = 0.0625, ratio 1.261), so the\nq-GoL STABILITY VERDICT survives. What does not survive is the phase-reversal\nthreshold and every magnitude.\n\nSTILL NOT DERIVED: the diagonal P_77. The same uniqueness gives P_77 = z +\n(q-1)/(q+1) as the unique z-linear form, but the proof block does not state that\nthe diagonal HAS that shape — its V_1 table gives d = 0 for the pp pair — so the\nD-frame diagonal is conditional on that shape, not derived. Which means the\n1/phi^2 golden-ratio threshold is established as C-frame (previous entry) but its\nD replacement is NOT yet known.\n\n\n## RETRACTION 2026-08-29 — I claimed the diagonal was derived. It is not.\n\nCommit 039910ce46 (\"derive P_77 too\") is WRONG on its central claim and this\nsupersedes it. What it got right: (q-1)/(q+1) == h*z_C^2 exactly, h = q - 1/q.\nWhat does not follow: that P_77 = z + h z^2 is THE decomposition.\n\nBOTH of these are exact at z_C:\n\n    P_77 = z + (q-1)/(q+1)     constant + degree 1\n    P_77 = z + h z^2           no constant, degree 2\n\nand they DISAGREE at the canonical z. At q0: 0.664811117281 vs 0.691166478358.\nThe off-diagonal P_66 carries the same ambiguity — both c0 + c1 z and c1 z + c2 z^2\nreproduce it exactly with coefficients rational in q.\n\nTHE REASON IS COUNTABLE. The parity split in s = sqrt(q) gives TWO equations (the\nrational part, the sqrt part). A z-polynomial of degree <= 3 has FOUR unknowns.\nUniqueness needs the degree and the constant term fixed from outside the data.\n\nWHY Phi SURVIVES AND THE DIAGONAL DOES NOT. `toffoli-transfer-matrix-proof.md`\nSTATES Phi's chain: P_flip = V_1 * Delta_0, V_0 = z a_0 + b_0. That forces no\nconstant term and degree exactly 2 — two unknowns, two equations, determined. The\ncorpus states no such chain for the diagonal. So the difference between \"derived\"\nand \"undetermined\" here is a sentence of prose in one block, not a property of the\narithmetic. I mistook a consistent fit for a derivation, which is the exact error\nclass this arc exists to catch.\n\nCONSEQUENCE FOR THE OWNER'S OPTION 1 (correct the blocks to the D forms):\n**it is only half-completable today.** Phi can be corrected. The diagonal cannot,\nso the q_star = 1/phi^2 golden-ratio threshold can be SCOPED as C-frame but not\nreplaced. The half-D chapter I named as Option 1's risk is unavoidable without new\ninput.\n\nWHAT WOULD SETTLE IT: the Hecke element whose Markov trace is the diagonal. Every\nelement of H_3 traces to sum_w c_w z^{|w|} on the normal-form basis [(), (0,), (1,),\n(0,1), (1,0), (0,1,0)], so the element gives all four coefficients at once and the\nD form immediately. Reconstructing the 3-strand Toffoli transfer matrix from the\nbraid is the open work, and it is real work, not a sweep.\n\n\n## UN-RETRACTION 2026-08-29 — the construction exists, and it settles the diagonal\n\nMy retraction was correct given only the published closed form, and over-cautious\ngiven the corpus. `computations/_deprecated/toffoli-braid.py` records the\nconstruction the content blocks report:\n\n    V_i     = z*a_i + b_i     (a_i, b_i) from chain_reduce -- RATIONAL in q, no z\n    P_{k,k} = prod_i V_i      over range(A-1); for A = 3, TWO factors\n\nSo the diagonal is (z a_0 + b_0)(z a_1 + b_1): degree exactly 2, and whether a\nconstant appears is DECIDED by the ordering, not assumed. Computing it for state\n7 = |111> (all-pp, every crossing (c,d) = (1,0)):\n\n    P_77 = z + h z^2,  h = q - 1/q,  CONSTANT TERM ZERO\n\nand at z_C that reproduces the published (q + q^{1/2} - 1)/(q + 1) EXACTLY\n(symbolic zero). So:\n\n    P_77_D(q) = q^3 (q^4 + 1) / (q^2 + 1)^2,  positive for every q > 0\n\nThe rival z + (q-1)/(q+1) (0.6648 at q0 vs 0.6912) is excluded by the construction.\n\nFOUR POSITIONS ON ONE QUESTION, recorded because the pattern is the lesson:\n  v1 conditional     -- a fit with no backing. Right to be cautious.\n  v2 derived         -- right answer, wrong reasoning (an identity at z_C does not\n                        single out a decomposition).\n  v3 undetermined    -- correct given ONLY the closed form; 2 equations, 4 unknowns.\n  v4 derived         -- from the construction. A NEW SOURCE, not v2's argument again.\n\nThe general lesson: when a decomposition is underdetermined by the data, do not\nstop at \"undetermined\" -- look for the construction. It was in the tree, in a\n_deprecated file, and neither the content blocks nor the live producer cite it.\n\nA DISCREPANCY I CANNOT RESOLVE, reported: the same construction does NOT reproduce\nthe published P_66 = (q^4 + q^{7/2} + 2q^{3/2} + q^{1/2} - 1)/(2(q+1)^2) for ANY of\nthe eight 3-strand orderings. Residual -0.186 at q0, -2.23 at q = 2 -- far outside\nrounding. P_77 from the same code matches exactly, so the construction is the\ncredible side, but what the published P_66 IS remains open. Someone should look.\n\nOPTION 1 IS NOW COMPLETABLE for both thresholds: q_Phi (via Phi_D) and q_star (via\nP_77_D). P_66's interpretation-table entry needs the discrepancy settled first.\n\n\n## 2026-08-29 — OPTION 1 IS BLOCKED, and P_66 was the smallest part of it\n\nChasing the P_66 discrepancy found that it is not a P_66 problem. Probe:\ncomputations/probes/toffoli_published_vs_construction_audit.py (4/4).\n\nThe ONLY construction the corpus records is\n`computations/_deprecated/toffoli-braid.py` — a file neither the content blocks\nnor the live producer cite. An independent reconstruction of it (written from the\ncontent block's prose) reproduces that producer EXACTLY, symbolic zero on both\ndiagonals. So the recipe is the framework's, not my paraphrase.\n\nAgainst it, of the four published entries ONE matches, at q = 111/100:\n\n    P_77   construction  0.5514527845   published  0.5514527845   MATCH\n    P_66   construction  0.4153790120   published  0.6010         NO\n    P_76   construction -0.1415316448   published +0.0495 (=Phi)  NO\n    P_67   construction +0.1415316448   published -0.0495         NO\n\nWORSE, THE PROOF BLOCK'S KEY LEMMA IS CONVENTION-DEPENDENT. \"Target-flip\nblindness of the control crossing\", Delta_1 = 0, is what reduces the 1-jet to\nP_flip = V_1 * Delta_0 and hence to c * Phi. chain_reduce pairs generator i with\nevery j > i, so generator 1 is the crossing (1,2) — control-control only if the\nTARGET IS STRAND 0. The producer's toffoli_output flips `k & 1`, the LAST strand.\n\n    target = last  (producer)       Delta_1 = -0.1045   NOT zero\n    target = first (block's prose)  Delta_1 =  0        zero\n\nAND EVEN UNDER THE BLOCK'S OWN CONVENTION the chain does not give the published\nPhi: V_1^par * Delta_0 = -0.0466748 against Phi = +0.0495489, ratio -0.942 — 6% in\nmagnitude and a sign flip.\n\nWHAT THIS DOES TO THE CONVENTION WORK. The Phi derivation upstream (A z^2 + B z,\nA and B rational) is still correct AS ALGEBRA about the published closed form, and\nP_77 is safe because it matches its construction. But for Phi, P_66 and P_67 the\nprior question is now open: the published closed form is not what the recorded\nconstruction produces, so migrating it to convention D would carry the discrepancy\nto a new value and make it harder to see.\n\nSO OPTION 1 SPLITS:\n  * P_77 / q_star = 1/phi^2  -- CAN be corrected. Derived, matches its construction.\n  * Phi / q_Phi = 0.4656     -- SHOULD NOT be, until the discrepancy is adjudicated.\n  * P_66, P_67                -- same.\n\nNOT CLAIMED: that the published forms are wrong. The construction is in a\n_deprecated file and may itself be superseded by a derivation not in the tree.\nWhat is established is that the two disagree on three of four entries, that the\nkey lemma is convention-dependent and false as the producer runs, and that the\ncorpus does not record which side is current. That is an owner call.\n\n\n## WHICH OBJECT IS CURRENT — answered from the deprecation criteria themselves\n\n`computations/_deprecated/README.md` states the criteria for that directory:\n\n  \"dead exploratory probes ... - no content block consumes them ... - no audit report\n   cites them - the witness body itself contains no assertions\"\n\nSo toffoli-braid.py was moved for being ORPHANED, not for being WRONG. That is a\nWIRING judgement, not a correctness one, and it inverts the natural reading of\n\"deprecated\".\n\nAnd the live producer does not derive anything. `toffoli-lp-stability.py` defines\n`toffoli_diagonal` and `q_and_amplitude` as HARD-CODED closed forms, evaluates them\non a q-grid, computes `gram_matrix(q)` alongside, and NEVER connects the two — the\nGram is used only for eigenvalues. So:\n\n  * published closed forms  -- transcribed literals in the content blocks AND in the\n                               live producer. NO derivation anywhere in the tree.\n  * the construction        -- derives all 64 entries from crossing coefficients,\n                               and its P_77 matches the published P_77 exactly.\n\nVERDICT. Derivable: the construction, uniquely — it is the only thing in the tree\nthat computes these amplitudes from anything. Canonical: the construction has the\nstronger claim (it derives, it agrees on the one entry that can be checked, and its\ndeprecation was about consumers). The three disagreements are most plausibly\nTRANSCRIPTION DRIFT in hand-written content blocks that nothing re-derived — which\nis also why the producer got orphaned: nothing consumed it, so nothing caught it.\n\nCaveats kept: the construction is z_C-based and A = 3 only, and an unrecorded\nderivation cannot be excluded. This is an owner call, not mine to close.\n\n## THE GOLDEN THRESHOLD ITSELF SURVIVES — a scope correction to my own framing\n\nI had been writing as though q_star = 1/phi^2 were C-frame. It is not. It has TWO\nindependent sources in the corpus:\n\n  1. the root of s^2 + s - 1 in the Weierstrass coefficient of the Descartes curve\n     E_q (descartes-elliptic-curve.md: 5(s^2+s-1)(4s^4-s^3-4s^2+s+4)/(27 s^3)) --\n     NO z anywhere in it, hence convention-independent;\n  2. the zero of the Toffoli diagonal P_77 -- z_C-derived, and gone under D.\n\nSo the threshold stands; the whole golden-ratio structure of the info-theory\nchapter (golden-ratio-transport, golden-threshold-time-marker, julia-set-reeb,\ngolden-julia-dynamics) rests on (1) and is untouched. What convention D removes is\nthe COINCIDENCE that the Toffoli diagonal also vanishes there. That is a far more\ncontained claim than the one I was about to make, and getting it wrong would have\nmis-scoped a dozen blocks.\n\n## EXECUTED: the P_77 / q_star half of Option 1 (4 blocks)\n\n  toffoli-transfer-matrix.md              item 6 + a Convention scope note with the\n                                          derived P_77^D and the coincidence framing\n  toffoli-lp-stability.md                 the \"P_77 vanishes at q_star\" threshold row\n  fivefold-sheets-golden-ratio.md         replaced my earlier placeholder scope note\n                                          with the derived form\n  toffoli-transfer-matrix-interpretation  the P_77 table row, both frames\n\nNOT touched, per the audit above: Phi, q_Phi, P_66, P_67.\n\n\n## A FOURTH disagreement — and it WEAKENS my own \"transcription drift\" reading\n\nTested the block's UNIVERSALITY claim: P_flip = c_{k1k2} * Phi with c = 1 for every\ncontrol pair, so all three amplitudes equal Phi = +0.0495 (the interpretation\ntable lists all three as \"1x\"). Against the construction, target = last strand:\n\n    pp      -0.1306159003\n    mixed   -0.1176706540\n    nn      -0.1070109882\n\nThree DIFFERENT values, all negative where the table says +0.0495. So the\nconstruction does not produce the universal factorization the block's Statement 1\nasserts.\n\nWHY THIS MATTERS FOR THE VERDICT. I wrote that the three disagreements were \"most\nplausibly transcription drift in hand-written blocks\". That reading is now weaker:\na mistyped number cannot produce a STRUCTURAL claim. Universality is either a real\nproperty of some derivation, or a mistake in one. So either\n\n  (a) the published forms come from a different, unrecorded derivation that DOES\n      have universality -- in which case the construction is not the current object\n      despite being the only one in the tree that computes; or\n  (b) that derivation is wrong.\n\nI cannot distinguish these, and I should not have leaned as far toward drift as I\ndid. What stands unchanged: the construction is the ONLY thing in the tree that\nderives anything here, it agrees with the published P_77 exactly, and its\ndeprecation was about consumers rather than correctness.\n\nRunning total: 4 independent disagreements (P_66 value, P_76/P_67 value AND sign,\nthe Delta_1 = 0 lemma, universality) against 1 agreement (P_77).\n\n\n## 2026-08-29 — the adjudication material is complete; universality settles which branch is open\n\nThe investigation asked for (\\\"which of the two disagreeing objects is current\nand derivable/canonical\\\") is done for the P_77 half and blocked-with-reason for\nthe other three. Summary of what is now measured\n(computations/probes/toffoli_published_vs_construction_audit.py, 6/6):\n\n**P_77 — SETTLED, published == construction.** The published closed form\n(q + sqrt(q) - 1)/(q + 1) is exactly what _deprecated/toffoli-braid.py produces\n(symbolic zero). It is convention C, it is derivable, and its convention-D\npartner q^3(q^4+1)/(q^2+1)^2 is now derived and carried in the blocks. Done.\n\n**Phi, P_66, P_67 — NOT settled, and now demonstrably NOT this construction.**\n\n    P_66   construction 0.4153790120   published 0.6010017280\n    P_76   construction -0.1415316448  published +0.0495489435 (claimed = Phi)\n    P_67   construction +0.1415316448  published -0.0495489435\n\nTwo structural facts on top of the numeric gap:\n\n1. The proof block's key lemma Delta_1 = 0 (\\\"target-flip blindness of the\n   control crossing\\\") is convention-dependent. chain_reduce pairs generator i\n   with every j > i, so generator 1 is the crossing (1,2) — control-control only\n   if the target is strand 0. The producer's toffoli_output flips k & 1, the LAST\n   strand. Measured: target = last, Delta_1 = -0.1045 (not zero); target = first,\n   Delta_1 = 0.\n\n2. **Universality fails under BOTH indexings.** The block asserts\n   P_flip = c_{k1k2} * Phi with c = 1 for every control pair; the interpretation\n   table lists all three as +0.0495 \\\"1x\\\". At q = 111/100:\n\n       control   target = LAST   target = FIRST   first / Phi\n       pp         -0.13061590     -0.04667483      -0.9420\n       mixed      -0.11767065     -0.03258679      -0.6577\n       nn         -0.10701099     -0.02078434      -0.4195\n\n   Three amplitudes, not one — including in the target-FIRST reading, which is\n   the block's own prose and the only one where its key lemma holds.\n\n**Why (2) is the load-bearing one.** It closes a branch I could not close\nbefore. A number that disagrees can be transcription drift; a structural\nproperty that fails cannot be. So \\\"the published trio is this construction,\nmis-copied\\\" is out. What remains is a branch this probe cannot test: an\nunrecorded derivation absent from the tree. The construction lives in a\n_deprecated file that neither the content blocks nor the live producer cite, so\nthat is a real possibility, not a formality.\n\n**Consequence for the convention work.** Migrating Phi / P_66 / P_67 to\nconvention D would carry an unresolved disagreement to a new value, so it stays\nblocked on the owner. P_77 is unaffected and is done. The straddle this bean\nopened with — toffoli-lp-stability.py computing physical_q0_stable from two\nC-frame closed forms inside a D-Gram file — is unchanged and still live; the\nP_77 half of it is now at least derivable in both frames.\n\n**Open, for the owner.** Which is the framework's object for Phi / P_66 / P_67:\nthe published closed forms, or _deprecated/toffoli-braid.py? Nothing in the tree\nrecords it, and the two disagree in value AND in structure. I have deliberately\nnot edited those blocks.\n\n\n## RESOLVED BY DERIVATION 2026-08-30 (owner: \"no determination. we need to rederive/investigate/resolve\")\n\n`computations/probes/toffoli_trio_rederivation.py`, 6/6 assertions. Five results.\n\n**R1. Φ is not in the construction's image AT ALL.** Exhaustive exact-rational\nsearch — 32 objects (both generators × all 8 orderings, plus every\nparent–daughter difference over both indexings) and all 528 pairwise products,\nat six q where √q is rational, in `Fraction` arithmetic: **zero matches**, as a\nsingle object or as a product of two.\n\nThe structural reason, and it is decisive: split Φ over the ℚ(q)-basis {1, √q}\nand its z-coefficient is **(q³−1)/(2(q+1))** — a `(q+1)` in the DENOMINATOR.\nEvery `chain_reduce` object has denominators that are powers of q alone, because\nthe only source of one is `h = q − 1/q`. A `(q+1)` cannot arise. So\n`P₇₆ = 1·Φ` is unrecoverable under ANY indexing or convention: the right-hand\nside is not a quantity this construction produces.\n\n**R2. The producer OVERWRITES its own entry, and the committed value is the\noverwrite.** `build_matrix` loops k = 0..7 and, when the Toffoli output m ≠ k,\nwrites BOTH `M[m][k]` and `M[k][m]`. Only k = 6 and k = 7 qualify — and they are\neach other's m, so both iterations write both cells and **k = 7, running last,\nwins**. At q = 111/100:\n\n    parent |110> (the docstring's convention)   -0.13061590026045\n    parent |111> (the k=7 overwrite)            -0.14153164476025   <- the witness\n\n**R3. And the overwrite is deliberate — it IMPOSES the antisymmetry.** The\nsecond write is commented *\"Reverse transition (use parent context for\nantisymmetry)\"* and uses `V_par` for both directions. With one shared context\n`P₆₇ = −P₇₆` holds trivially. Derived honestly — each entry from its own input\ncolumn, as the docstring specifies — **antisymmetry is FALSE in both\nconventions**. Block item 4 is not a result; it is an assumption implemented by\nusing the wrong parent for one of the two entries. Same shape as asserting a\nvalue and proving it by `rfl`.\n\n**R4. The block contradicts itself twice, without any external object.**\n(a) Item 1 factors `P_flip = c·Φ` and its own table gives **c = 1 for all three\ncontrol pairs** — so item 1 asserts universality. But the same table's `d`\ncolumn differs per pair, and item 2 says `V̂₁ = zc + d` is \"type-dependent\". The\nfactorization drops `d`, which is where the type-dependence lives.\n(b) The opening sentence fixes \"target strand 3\"; item 2's `Δ₁ = 0` requires the\ntarget to be strand 1. `toffoli_output` flips `k & 1`, the LAST strand — so the\nopening sentence is the framework's convention and item 2 is the false one.\n\n**R5. What survives.** `P₇₇` reproduces the published closed form exactly\n(symbolic zero), and block item 5 (all target-flip amplitudes vanish as q → 1)\n**holds** — the derived `P₇₆` retains its `(q−1)` factor. Two of the block's\nclaims stand; three do not.\n\n## The derived replacements\n\n    convention C   P_76 = -(q-1)(q^2+3q+1) / (2q(q+1))        [rational in q]\n    convention D   P_76 = -(q-1)(q+1)(q^6+q^4+2q^2+1) / (2q(q^2+1)^2)\n    convention D   P_67 =  (q-1)(q+1)(2q^6+q^4+q^2+1) / (2q(q^2+1)^2)\n    convention D   P_66 =  (q^4+1)(q^4+q^2+2) / (4q(q^2+1)^2)\n    convention D   P_77 =  q^3(q^4+1) / (q^2+1)^2             [unchanged]\n\n## What is NOT claimed\n\nThat the published forms are arbitrary. An unrecorded derivation could still\nproduce them and this probe cannot speak to one absent from the tree. What is\nsettled: the corpus's own recorded construction does not, under any indexing or\nconvention, and three of the block's four claims are false against it — two of\nthem by the block's own internal contradiction.\n\n## Still to do\n\nThe content edits: `toffoli-transfer-matrix.md` items 1-4, and\n`toffoli-q-and.md`, whose entire factor-anatomy section describes Φ's factors\n`(q^{3/2}+q^{1/2}-1)` and `(q^{3/2}+q+1)` — including the q ≈ 0.466 sign-reversal\nthreshold, which belongs to a polynomial the construction does not produce.\n\n\n## REOPENED 2026-08-30 — the straddle this bean OPENED on is now fixed, and it flips a headline claim\n\nThe bean's original scope — `computations/toffoli-lp-stability.py` computing its\nGram in convention **D** while `toffoli_diagonal()` and `q_and_amplitude()` were\nhard-coded convention-**C** closed forms, both feeding `physical_q0_stable` —\nwas never fixed by the derivation tranche. Fixed now, and the result is not\ncosmetic.\n\n**Migrated:**\n* `toffoli_diagonal` → `P₇₇^D = q³(q⁴+1)/(q²+1)²`. A straight frame change.\n* `q_and_amplitude` → the **derived** `P₇₆^D = −(q−1)(q+1)(q⁶+q⁴+2q²+1)/(2q(q²+1)²)`.\n  NOT a frame change: the published Φ is not in the construction's image.\n* Both C forms retained as `*_HISTORICAL`, unwired, with the reason.\n\n**`physical_q0_stable` now reports False, and that is the honest answer.**\n\n    P_77 C (published)   +0.5514        P_77 D (derived)   +0.6912\n    Phi  C (published)   +0.0495\n    P_76 C (derived)     -0.1306        P_76 D (derived)   -0.1438\n\nThe block claims: *\"P₇₇(q₀) ≈ 0.5514, Φ(q₀) ≈ 0.0495. **Both are strictly\npositive.** The q-Toffoli is LP-stable at the physical substrate value.\"* The\npositivity half fails.\n\n**And it is NOT a convention artefact.** The derived q-AND is negative at q₀ in\nconvention **C** as well as D. The failure follows from replacing Φ with the\namplitude the construction actually produces, not from the frame change. A\nmigration alone would have left the claim standing.\n\n**Both stability thresholds also vanish.** `stable_regime_lp` was \"q > q⋆\" and\n`stable_regime_physical` was \"(q⋆, q_Φ) ∪ (1, ∞)\". Under the derived forms\n`P₇₇^D` is strictly positive for **all** q > 0 (no q⋆ to be above), and the\nderived q-AND's sextic `q⁶+q⁴+2q²+1` has **no positive real root** (no q_Φ) — so\nits only sign change on q > 0 is at q = 1. Conclusions rewritten to what is\nmeasured.\n\n## THE DECISION, and it is the owner's\n\n**Is positivity the right LP-stability criterion for the target-flip\namplitude, or is non-vanishing?**\n\n* **What it means.** The gate tests `P₇₇(q₀) > 0 AND q_AND(q₀) > 0`. The\n  diagonal passes. The q-AND is a *transition* amplitude; whether its sign\n  carries physical meaning, or only its magnitude, is a modelling question the\n  producer cannot settle. If non-vanishing is the criterion, the q-Toffoli is\n  stable at q₀ after all (|P₇₆| = 0.1438 ≠ 0) and only the *wording* of the\n  claim needs correcting.\n* **What it costs.** Positivity: rewrite item 4 of `prop:toffoli-lp-stability`\n  to its negation, and revisit item 1's \"all Hecke amplitudes carry the correct\n  sign\". Non-vanishing: a one-line criterion change plus a corrected sentence.\n* **What it risks.** Choosing non-vanishing *because it keeps the claim green*\n  is exactly the move the anti-fit discipline forbids; it needs an independent\n  reason. Choosing positivity retires a published stability result.\n* **What it commits to.** Either way the block's quoted numbers (0.5514,\n  0.0495) go — the first is C-frame, the second is not an object of the\n  construction.\n* **Default if nothing is done.** The witness reports `physical_q0_stable:\n  False` with the criterion recorded beside it, and the content block still\n  claims stability. That inconsistency is live and visible, which is better\n  than a silently-weakened gate, but it should not stand for long.\n\n**My judgement, not a finding:** I would NOT weaken the criterion. The block\nstates positivity as the LP-feasibility condition in item 1 as well as item 4,\nso positivity is what the framework claims, and the honest correction is to\nretire the claim rather than re-tune the test to survive it.\n\n**Content block deliberately NOT edited** pending that call.\n\n\n## 2026-08-30 — I ANSWERED MY OWN BLOCKING QUESTION FROM THE CORPUS, and nearly claimed something false on the way\n\nI asked the owner: positivity or non-vanishing? Before asking again I ran the\ncorpus-grep I should have run first. It settles the question, and it caught a\nwrong claim I was one step from making.\n\n### The near-miss, recorded because it is the point\n\nReading `operator-selection-lp.md` I found the LP's feasibility conditions are\nthe net constraint, **Frobenius positivity `Σ_j G_ij x_j ≥ 0`** on the\nGram-weighted selection vector, and boundedness — none of which mentions a\ntransfer-matrix entry. And `toffoli-lp-stability.py` **solves no LP at all**: no\n`linprog`, no selection vector, no net constraint, no dual. I was about to\nconclude *\"the stability gate is unconnected to the LP it is named for\"*.\n\n**That would have been wrong.** `toffoli-lp-stability-proof.md` states the link\nexplicitly:\n\n> *\"Positivity of `G·t(q)` therefore reduces to the positivity of the product\n> `P_{7,7}(q)·W_std(q)` with the appropriate sign from `Φ(q)`.\"*\n\nSo there IS a stated reduction from LP feasibility to amplitude positivity. The\nproducer not solving an LP is by design — the reduction is what licenses the\nsign test. **Checking the proof block before generalising from the producer is\nwhat saved this.**\n\n### The question is ANSWERED: positivity\n\nThe proof block makes amplitude positivity the LP-feasibility condition and\nsays so twice (\"all amplitudes of the correct sign\"; \"The proof stands on the\ntwo amplitude positivities\"). So positivity is what the framework claims, not a\nchoice I get to make — my recommendation was right, but it is now settled by\nthe corpus rather than by my judgement. **The owner does not need to rule on\nthis.**\n\n### But the proof block carries three claims the derivation retires — all measured\n\n**Claim 1: \"For q > 1: both P₇₇(q) > 0 and Φ(q) > 0.\"**\n\n    q            1.1          1.5          2            5\n    P_77 D    +0.6715      +1.9371      +5.4400     +115.75\n    P_76 D    -0.1301      -0.8660      -2.6700      -57.873\n    P_76 C    -0.1193      -0.5167      -0.9167       -2.7333\n\nThe derived q-AND is negative for **every** q > 1, in both conventions. FAILS.\n\n**Claim 2: the two positivities \"are convention-independent\".** `P₇₇` has a\npositive zero in C (`q⋆ = 1/φ² = 0.38197`) and its convention-D numerator\n`q³(q⁴+1)` has **no** positive real root. FAILS.\n\n**Claim 3: the thresholds.** `q⋆` comes from `x²+x−1`, the numerator of the\nconvention-C diagonal; `q_Φ ≈ 0.4656` from `x³+x−1`, a factor of Φ, which is\nnot in the construction's image. Both derive from retired objects.\n\n### The residual gap — a finding, not a question\n\nThe reduction itself is asserted, not derived, and the unspecified part is\nprecisely the one that matters here: *\"with the appropriate sign from `Φ(q)`\"*.\nNothing in the source says what the appropriate sign IS or why. So even with\npositivity established as the criterion, whether a **negative** target-flip\namplitude actually breaks `G·t ≥ 0` is not established by the corpus — it is\nthe missing step in a reduction the proof block states in one clause.\n\nThat is the honest residue, and it belongs in the proof block as an open note\nrather than as a question to the owner.\n\n\n## RESOLVED 2026-08-30 — PR #6095, four commits\n\nThe blocking question this bean carried — *is the LP-stability criterion\nPOSITIVITY or NON-VANISHING?* — was raised as an owner decision and **did\nnot need one.** `toffoli-lp-stability-proof.md` states the criterion twice\nand both times it is positivity (\"Positivity of G·t(q) therefore reduces to\nthe positivity of the product P_77·W_std\"; \"the proof stands on the two\namplitude positivities\"), and `prop:operator-selection-lp` agrees at the LP\nlevel — its Frobenius constraint is `Sum_j G_ij x_j >= 0`, an inequality.\nSo the recommendation I gave was right and is now settled by the source\nrather than by my judgement. Question withdrawn from the PR.\n\nWHAT THAT COSTS, narrowly. The proof reduces `G·t >= 0` to positivity of\n`P_77 · W_std` \"with the appropriate sign from Phi(q)\". First half survives\nuntouched (`P_77·W_std = +0.4624` at q0, positive for all q > 0). Second\nhalf is the retired one, and the qualifying clause now carrying the weight\nis asserted in that one sub-clause and derived NOWHERE. So: the argument\nfor stability does not close. NOT that the gate is LP-unstable — no block\nclaims that, in either direction.\n\nNINE BLOCKS corrected, not one. The retired objects (Phi, the golden-ratio\nthreshold q*, the antisymmetry P_67 = -P_76) had reached eight blocks\ndownstream of the one #6033 fixed:\ntoffoli-lp-stability{,-proof,-table1-data,-table2-data},\ntoffoli-transfer-matrix-{interpretation,proof},\ntm-interactions{,-table2-data}, q-game-of-life{,-proof,-interpretation}.\nDerived at q0 under D: P_77 +0.6912, P_66 +0.5407, P_67 +0.1572,\nP_76 -0.1438.\n\nTWO LEAN DEFECTS, both PRE-EXISTING and both found only because the\nverification was actually run:\n\n  1. toffoli-lp-stability.lean DID NOT COMPILE ON MAIN. `q_param` is\n     unresolvable there — it lives in namespace QOU.GroundRing and the file\n     imports only QOU.QuantumObservableUniverse. Confirmed by lean-direct\n     against `git show origin/main:...`, same error, line 38. A content-block\n     Lean sibling is covered by NO CI, so nothing would ever have caught it.\n  2. `toffoli_shadow_bounded : exists k, 0 < k and k < 10 := <303/100,...>`\n     removed. Vacuous (mentions no Toffoli, no Gram, no q) AND its constant\n     is a number the content block retired on 2026-08-09. Zero consumers.\n\n`toffoli_lp_stable` kept, proof untouched — `q > q* <-> q + sqrt q - 1 > 0`\nis a true fact about a real function; only the docstring identifying that\nfunction with a live amplitude is withdrawn.\n\nVERIFIED: lean-direct exit 0 against the real 15-module import cone;\n#print axioms clean on all six theorems, no sorryAx; render preflight clean\non all nine .md; qa-sweep re-run on 11 sidecars; re-verified after rebasing\nonto main (124 commits), branch-only diff byte-identical across the rebase.\n\n\n## CORRECTION 2026-08-30 — my \"the corpus settles it\" was an over-claim\n\nThe prepare-merge rebase surfaced sibling bean qou-nmqd, which reached the same\nconvention-D derivation independently and landed first. Its body states, of\npositivity vs non-vanishing: \"They are not the same condition and cannot both\nbe the criterion.\"\n\nI had written that the corpus settles the question outright, in the PR body and\nin the entry above. That is too strong and is corrected. What the corpus settles\nis narrower, per-property:\n\n  LP FEASIBILITY -> positivity.  prop:operator-selection-lp's Frobenius\n                    constraint is the INEQUALITY sum_j G_ij x_j >= 0, and the\n                    LP proof states the amplitude condition as positivity twice.\n  UNIVERSALITY   -> non-vanishing.  rem:toffoli-q-and needs the flip channel to\n                    FIRE, and says P_76(q) != 0 for every q != 1.  A NEGATIVE\n                    amplitude fires; universality is untouched at q0.\n\nSo the two are not rivals -- each is right for its own property, which is where\nI disagree with the sibling. But the sibling is right that something is still\nopen, and it is not what either of us first said it was: what is open is WHICH\nOF THE TWO PROPERTIES the phrase \"the evolution is well-defined\" is asserting.\nprop:q-game-of-life has historically meant both at once and they have now come\napart at the substrate.\n\nBoth readings are now stated in q-game-of-life.md with the open item named in\nthose terms, so the corpus is honest under either.\n\nA SECOND GAP, upstream of the choice and surfaced by neither branch: the LP\nproof reduces feasibility to positivity of P_77 * W_std \"with the appropriate\nsign from\" the off-diagonal amplitude, and that clause is derived NOWHERE. The\nfirst factor survives (P_77 * W_std = +0.4624 at q0, positive for all q > 0).\nDeciding the property above does not close this; it is prior to it.\n\nFILED SEPARATELY while running prepare-merge: qou-cr3v, two scratch_*.lean\nfiles on main duplicating real modules (6 un-importable FQN collisions, gate at\n63 vs baseline 57). Not this arc's, not this branch's regression.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10154 (`47558d790fbdc1db5595a84b7ea94d3d30650eb8`)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-3j5m/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-3j5m</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>toffoli-lp-stability straddles C and D in one file: D Gram, C-frame Phi and P_77 feeding the witness</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-29T16:33:50Z">2026-08-29 16:33 UTC</time></span>
+      <span>Updated <time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3j5m--toffoli-lp-stability-straddles-c-and-d-in-one-file.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-3j5m--toffoli-lp-stability-straddles-c-and-d-in-one-file.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-3j5m</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-29T16:33:50Z">2026-08-29 16:33 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-28T21:10:00Z">2026-11-28 21:10 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>FOUND 2026-08-29 while reviewing what landed on main for the y_lambda/convention-D
+arc (<a href="../qou-qdtk/">qou-qdtk</a>, <a href="../qou-ulxr/">qou-ulxr</a>, both now closed). This is the SAME CLASS in a different
+chapter, reached by a different accessor -- which is why the y_lambda-keyed audit
+(computations/audits/ylambda_threerow_frame_audit.py) never saw it.</p>
+<p>MEASURED, in computations/toffoli-lp-stability.py:</p>
+<p>line 136  gram_matrix()        z = q<strong>3 / (q</strong>2 + 1)   # convention D  &#x3C;- labelled
+line  74  toffoli_diagonal()   (q + mp.sqrt(q) - 1) / (q + 1)
+line  81  q_and_amplitude()    (q-1)(q<em>s+s-1)(q</em>s+q+1) / (2*(q+1)**2), s = sqrt(q)</p>
+<p>Both closed forms are LIVE -- 7 uses each -- and both reach the witness:</p>
+<p>line 196  "P_77":      toffoli_diagonal(q)
+line 197  "Phi_qAND":  q_and_amplitude(q)
+line 241  "physical_q0_stable": toffoli_diagonal(Q0) > 0 and q_and_amplitude(Q0) > 0</p>
+<p>So the q-GoL block's HEADLINE STABILITY CLAIM is computed entirely from the two
+C-frame forms, in a file whose Gram matrix is explicitly convention D.</p>
+<p>WHY THEY ARE CONVENTION C, structurally rather than by pattern-match: half-integer
+powers of q cannot arise from a rational function of q. z_D = q^3/(q^2+1) is
+rational; z_C = sqrt(q)/(q+1) is not. The <code>(q+1)^2</code> denominator is the C
+fingerprint and <code>(q^2+1)</code> is D's -- the same discriminator AGENTS.md records for
+the Markov peel ("(q^2+1) divides the denominator" as a complete convention test).</p>
+<p>AND Phi IS z-DERIVED, so this is not an incidental sqrt: content/quantum-observable-
+universe/information-theory/toffoli-transfer-matrix.md item 2 states the traced
+volume as <code>V_1 = z(q)*c + d</code>. A quantity built from z(q) inherits the convention.</p>
+<p>BLAST RADIUS, in the paper rather than the call graph. Every block quoting Phi or
+P_77 is quoting a C-frame number:
+information-theory/q-game-of-life.md              (the q-AND amplitude; the
+stability condition; "q0 ~ 1.110
+lies safely inside the stable
+regime")
+information-theory/toffoli-transfer-matrix.md      (defines Phi)
+information-theory/toffoli-transfer-matrix-interpretation.md
+information-theory/toffoli-q-and.md                (the q ~ 0.466 sign-change
+threshold)
+information-theory/toffoli-lp-stability-proof.md   (solves Phi(q) = 0; q_Phi ~ 0.4656)
+information-theory/toffoli-lp-stability-table{1,2}-data.md</p>
+<p>NOT ESTABLISHED, and deliberately not guessed:</p>
+<ul>
+<li>what Phi is under D. The derivation chain from z to Phi is content-side and I
+did not reconstruct it. Substituting z_D into the existing closed form is NOT
+a migration -- the same rule AGENTS.md states for the c_k ladder.</li>
+<li>how far the numbers move, hence whether the stability verdict survives. The
+C-frame threshold q_Phi ~ 0.4656 is a root of (q^{3/2} + q^{1/2} - 1); under D
+the corresponding object is a different function with a different root set, so
+the quoted MARGIN between q0 and the threshold is C-frame too.</li>
+</ul>
+<p>SCOPE: (a). This says the file computes two conventions at once and that the
+published stability numbers are C's. It does NOT say the stability conclusion is
+wrong -- that needs the D derivation, which is the actual work here.</p>
+<h2>PROVED 2026-08-29, not inferred — and the golden ratio is a C artifact</h2>
+<p>The <code>sqrt(q)</code> was suggestive, not proof: a square root can enter from a framing
+factor with nothing to do with z. So I RECONSTRUCTED the published closed form
+from the transfer-matrix block's own recipe instead.</p>
+<p>Probe: computations/probes/toffoli_diagonal_convention_frame_probe.py
+Witness: toffoli-diagonal-convention-frame.witness.json (3 assertions, all passed)
+mpmath 50 dps, no float64.</p>
+<p>RESULT 1 — the frame is identified, exactly.</p>
+<pre><code>P_77 published  ==  z_C(q) + (q-1)/(q+1)
+</code></pre>
+<p>over 7 values of q, worst |difference| <strong>1.34e-51</strong>. Against z_D the SMALLEST
+|difference| over the same values is 0.113 — never close. So the published
+diagonal IS the <code>V_1 = z*c + d</code> recipe at c = 1, d = (q-1)/(q+1), with z = z_C.</p>
+<p>RESULT 2 — the golden-ratio threshold does not survive the convention.</p>
+<pre><code>1/phi^2                        0.3819660112501051518
+P_77(1/phi^2), published (C)   0.0            &#x3C;- vanishes exactly
+same recipe with z_D there    -0.398580917583 &#x3C;- does not vanish
+its root instead               0.66313789836736143447   (+73.6%)
+</code></pre>
+<p>The content block's "vanishes exactly at the golden ratio threshold q = 1/phi^2"
+is a property of the C-frame closed form, not of the gate.</p>
+<p>RESULT 3 — at q0 the VERDICT survives; the NUMBER does not.</p>
+<pre><code>published (C)      0.551443414318   positive
+same recipe, z_D   0.664811117281   positive     gap +20.6%
+</code></pre>
+<p>So "q0 lies safely inside the stable regime" is unaffected. What is affected is
+every quoted magnitude and every quoted threshold.</p>
+<p>SCOPE, and the boundary is the point. Substituting z_D into a closed form derived
+under C is NOT a migration — AGENTS.md states this for the c_k ladder and it
+applies verbatim. The z_D column does NOT say what the convention-D Toffoli
+diagonal is. It says the golden-ratio root is NOT FRAME-INVARIANT, hence cannot
+be quoted unconditionally. Deriving the D-frame diagonal is the open work.</p>
+<p>WORTH FLAGGING TO WHOEVER PICKS THIS UP: the golden ratio recurs across the corpus
+(beans <a href="../qou-84in/">qou-84in</a>, <a href="../qou-r4hg/">qou-r4hg</a>, <a href="../qou-zpgk/">qou-zpgk</a> are golden-window items; there is also
+brings-surface/fivefold-sheets-golden-ratio and golden-ratio-degeneration-brings).
+This result says NOTHING about those — they are a different construction and I did
+not look at them. But an appearance of phi that traces back to a z_C closed form is
+now a known failure mode, and checking is cheap: reconstruct from the recipe and
+swap z.</p>
+<h2>Two follow-ons from tracing the other phi appearances</h2>
+<p>I said the corpus's other golden-ratio appearances were "different construction,
+not examined" and that checking was cheap. Checked. One is a defect, one is not
+mine to claim.</p>
+<h3>(A) fivefold-sheets-golden-ratio names the WRONG polynomial — measured</h3>
+<p>The block reads: "The q-AND polynomial P_{7,6}(q) has a zero at q = 1/phi^2".</p>
+<pre><code>P_77(1/phi^2) = 0.0            &#x3C;- zero, this is the DIAGONAL
+P_76(1/phi^2) = 0.038196601    &#x3C;- NOT zero
+P_76's actual zero            = 0.465571231876768027, root of q^{3/2}+q^{1/2}-1
+</code></pre>
+<p>So the zero belongs to the Toffoli diagonal P_77, not to the q-AND amplitude
+P_76 = Phi. A plain wrong-symbol defect, independent of any convention question,
+and it is in the paper. Corrected in place, and the C-frame scope added rather
+than leaving a C-frame identification stated unconditionally.</p>
+<h3>(B) golden-ratio-degeneration-brings is a SEPARATE construction — NOT claimed</h3>
+<p>Its (s^2 + s - 1) comes from the Descartes/Bring Weierstrass coefficient
+(descartes-elliptic-curve.md: 5(s^2+s-1)(4s^4-s^3-4s^2+s+4)/(27 s^3)), not from
+the z*c + d recipe. Same quadratic in s = sqrt(q), different origin.</p>
+<p>So the same quadratic surfaces in two independent places, and only ONE of them is
+proved z_C-derived. Whether the elliptic curve's s is the same sqrt(q) and whether
+ITS phi is convention-dependent is a separate question I have NOT answered, and I
+am not asserting it. Recording the coincidence because it is the obvious next
+thing to check and because assuming it either way would be wrong.</p>
+<p>The beans <a href="../qou-84in/">qou-84in</a> / <a href="../qou-r4hg/">qou-r4hg</a> / <a href="../qou-zpgk/">qou-zpgk</a> (golden window, SubstrateRegime.lean)
+were not examined at all.</p>
+<h2>DERIVED 2026-08-29 — and my own "a z-swap is not a migration" caveat was too strong HERE</h2>
+<p>Probe: computations/probes/toffoli_qand_convention_d_derivation.py (3/3 pass)</p>
+<p>I declined the swap on the c_k-ladder precedent. That precedent is right in general
+and does not apply to Phi, for a reason the proof block supplies itself.</p>
+<p><code>toffoli-transfer-matrix-proof.md</code> gives the chain:</p>
+<pre><code>V_1 = z*c + d,  Delta_1 = 0 for a target flip,
+P_flip = V_1 * Delta_0,  V_0 = z*a_0 + b_0
+=> Phi = z*(z*Delta_a0 + Delta_b0) = Delta_a0 * z^2 + Delta_b0 * z
+</code></pre>
+<p>So Phi is a QUADRATIC IN z whose coefficients are properties of the chain. And the
+decomposition is UNIQUE: z_C = sqrt(q)/(q+1) is not in Q(q), so {1, z_C} is a
+Q(q)-basis of Q(q)(sqrt q) and matching rational vs sqrt parts pins A and B.
+Splitting the published Phi by parity in s = sqrt(q):</p>
+<pre><code>A = Delta_a0 = (q-1)^2 (q+1)^2 / (2q)         BOTH RATIONAL IN q
+B = Delta_b0 = (q-1)(q^2+q+1) / (2(q+1))      hence frame-independent
+</code></pre>
+<p>and A<em>z_C^2 + B</em>z_C - Phi_published = 0 SYMBOLICALLY, not numerically.</p>
+<p>The convention therefore enters through z ALONE. Evaluating the same A, B at the
+canonical z_D is the framework's own construction at the canonical parameter, not a
+substitution into a foreign closed form.</p>
+<pre><code>Phi_D(q) = q^3 (q-1) (q^6 + 2q^5 + q^4 - q^3 + q^2 + q + 1)
+           -------------------------------------------------
+                      2 (q+1) (q^2+1)^2
+</code></pre>
+<p>THE CONSEQUENCE, and it is a content-level one. The sextic has NO REAL ROOTS
+(sympy real_roots = []), so Phi_D vanishes on (0, inf) at <strong>q = 1 only</strong> — the
+classical limit the block already states as item 5. Convention C additionally had
+the root of q^{3/2}+q^{1/2}-1 at q = 0.465571231876768027, which
+<code>toffoli-q-and.md</code> publishes as a threshold "below which the q-AND changes sign,
+imparting a phase reversal to the target", and which
+<code>toffoli-lp-stability-proof.md</code> solves for as q_Phi ~ 0.4656.</p>
+<p><strong>That second threshold does not exist under the canonical convention.</strong>
+Phi_D(0.4656) = -0.0209, not zero.</p>
+<p>At q0 both are positive (Phi_C = 0.0495, Phi_D = 0.0625, ratio 1.261), so the
+q-GoL STABILITY VERDICT survives. What does not survive is the phase-reversal
+threshold and every magnitude.</p>
+<p>STILL NOT DERIVED: the diagonal P_77. The same uniqueness gives P_77 = z +
+(q-1)/(q+1) as the unique z-linear form, but the proof block does not state that
+the diagonal HAS that shape — its V_1 table gives d = 0 for the pp pair — so the
+D-frame diagonal is conditional on that shape, not derived. Which means the
+1/phi^2 golden-ratio threshold is established as C-frame (previous entry) but its
+D replacement is NOT yet known.</p>
+<h2>RETRACTION 2026-08-29 — I claimed the diagonal was derived. It is not.</h2>
+<p>Commit 039910ce46 ("derive P_77 too") is WRONG on its central claim and this
+supersedes it. What it got right: (q-1)/(q+1) == h*z_C^2 exactly, h = q - 1/q.
+What does not follow: that P_77 = z + h z^2 is THE decomposition.</p>
+<p>BOTH of these are exact at z_C:</p>
+<pre><code>P_77 = z + (q-1)/(q+1)     constant + degree 1
+P_77 = z + h z^2           no constant, degree 2
+</code></pre>
+<p>and they DISAGREE at the canonical z. At q0: 0.664811117281 vs 0.691166478358.
+The off-diagonal P_66 carries the same ambiguity — both c0 + c1 z and c1 z + c2 z^2
+reproduce it exactly with coefficients rational in q.</p>
+<p>THE REASON IS COUNTABLE. The parity split in s = sqrt(q) gives TWO equations (the
+rational part, the sqrt part). A z-polynomial of degree &#x3C;= 3 has FOUR unknowns.
+Uniqueness needs the degree and the constant term fixed from outside the data.</p>
+<p>WHY Phi SURVIVES AND THE DIAGONAL DOES NOT. <code>toffoli-transfer-matrix-proof.md</code>
+STATES Phi's chain: P_flip = V_1 * Delta_0, V_0 = z a_0 + b_0. That forces no
+constant term and degree exactly 2 — two unknowns, two equations, determined. The
+corpus states no such chain for the diagonal. So the difference between "derived"
+and "undetermined" here is a sentence of prose in one block, not a property of the
+arithmetic. I mistook a consistent fit for a derivation, which is the exact error
+class this arc exists to catch.</p>
+<p>CONSEQUENCE FOR THE OWNER'S OPTION 1 (correct the blocks to the D forms):
+<strong>it is only half-completable today.</strong> Phi can be corrected. The diagonal cannot,
+so the q_star = 1/phi^2 golden-ratio threshold can be SCOPED as C-frame but not
+replaced. The half-D chapter I named as Option 1's risk is unavoidable without new
+input.</p>
+<p>WHAT WOULD SETTLE IT: the Hecke element whose Markov trace is the diagonal. Every
+element of H_3 traces to sum_w c_w z^{|w|} on the normal-form basis [(), (0,), (1,),
+(0,1), (1,0), (0,1,0)], so the element gives all four coefficients at once and the
+D form immediately. Reconstructing the 3-strand Toffoli transfer matrix from the
+braid is the open work, and it is real work, not a sweep.</p>
+<h2>UN-RETRACTION 2026-08-29 — the construction exists, and it settles the diagonal</h2>
+<p>My retraction was correct given only the published closed form, and over-cautious
+given the corpus. <code>computations/_deprecated/toffoli-braid.py</code> records the
+construction the content blocks report:</p>
+<pre><code>V_i     = z*a_i + b_i     (a_i, b_i) from chain_reduce -- RATIONAL in q, no z
+P_{k,k} = prod_i V_i      over range(A-1); for A = 3, TWO factors
+</code></pre>
+<p>So the diagonal is (z a_0 + b_0)(z a_1 + b_1): degree exactly 2, and whether a
+constant appears is DECIDED by the ordering, not assumed. Computing it for state
+7 = |111> (all-pp, every crossing (c,d) = (1,0)):</p>
+<pre><code>P_77 = z + h z^2,  h = q - 1/q,  CONSTANT TERM ZERO
+</code></pre>
+<p>and at z_C that reproduces the published (q + q^{1/2} - 1)/(q + 1) EXACTLY
+(symbolic zero). So:</p>
+<pre><code>P_77_D(q) = q^3 (q^4 + 1) / (q^2 + 1)^2,  positive for every q > 0
+</code></pre>
+<p>The rival z + (q-1)/(q+1) (0.6648 at q0 vs 0.6912) is excluded by the construction.</p>
+<p>FOUR POSITIONS ON ONE QUESTION, recorded because the pattern is the lesson:
+v1 conditional     -- a fit with no backing. Right to be cautious.
+v2 derived         -- right answer, wrong reasoning (an identity at z_C does not
+single out a decomposition).
+v3 undetermined    -- correct given ONLY the closed form; 2 equations, 4 unknowns.
+v4 derived         -- from the construction. A NEW SOURCE, not v2's argument again.</p>
+<p>The general lesson: when a decomposition is underdetermined by the data, do not
+stop at "undetermined" -- look for the construction. It was in the tree, in a
+_deprecated file, and neither the content blocks nor the live producer cite it.</p>
+<p>A DISCREPANCY I CANNOT RESOLVE, reported: the same construction does NOT reproduce
+the published P_66 = (q^4 + q^{7/2} + 2q^{3/2} + q^{1/2} - 1)/(2(q+1)^2) for ANY of
+the eight 3-strand orderings. Residual -0.186 at q0, -2.23 at q = 2 -- far outside
+rounding. P_77 from the same code matches exactly, so the construction is the
+credible side, but what the published P_66 IS remains open. Someone should look.</p>
+<p>OPTION 1 IS NOW COMPLETABLE for both thresholds: q_Phi (via Phi_D) and q_star (via
+P_77_D). P_66's interpretation-table entry needs the discrepancy settled first.</p>
+<h2>2026-08-29 — OPTION 1 IS BLOCKED, and P_66 was the smallest part of it</h2>
+<p>Chasing the P_66 discrepancy found that it is not a P_66 problem. Probe:
+computations/probes/toffoli_published_vs_construction_audit.py (4/4).</p>
+<p>The ONLY construction the corpus records is
+<code>computations/_deprecated/toffoli-braid.py</code> — a file neither the content blocks
+nor the live producer cite. An independent reconstruction of it (written from the
+content block's prose) reproduces that producer EXACTLY, symbolic zero on both
+diagonals. So the recipe is the framework's, not my paraphrase.</p>
+<p>Against it, of the four published entries ONE matches, at q = 111/100:</p>
+<pre><code>P_77   construction  0.5514527845   published  0.5514527845   MATCH
+P_66   construction  0.4153790120   published  0.6010         NO
+P_76   construction -0.1415316448   published +0.0495 (=Phi)  NO
+P_67   construction +0.1415316448   published -0.0495         NO
+</code></pre>
+<p>WORSE, THE PROOF BLOCK'S KEY LEMMA IS CONVENTION-DEPENDENT. "Target-flip
+blindness of the control crossing", Delta_1 = 0, is what reduces the 1-jet to
+P_flip = V_1 * Delta_0 and hence to c * Phi. chain_reduce pairs generator i with
+every j > i, so generator 1 is the crossing (1,2) — control-control only if the
+TARGET IS STRAND 0. The producer's toffoli_output flips <code>k &#x26; 1</code>, the LAST strand.</p>
+<pre><code>target = last  (producer)       Delta_1 = -0.1045   NOT zero
+target = first (block's prose)  Delta_1 =  0        zero
+</code></pre>
+<p>AND EVEN UNDER THE BLOCK'S OWN CONVENTION the chain does not give the published
+Phi: V_1^par * Delta_0 = -0.0466748 against Phi = +0.0495489, ratio -0.942 — 6% in
+magnitude and a sign flip.</p>
+<p>WHAT THIS DOES TO THE CONVENTION WORK. The Phi derivation upstream (A z^2 + B z,
+A and B rational) is still correct AS ALGEBRA about the published closed form, and
+P_77 is safe because it matches its construction. But for Phi, P_66 and P_67 the
+prior question is now open: the published closed form is not what the recorded
+construction produces, so migrating it to convention D would carry the discrepancy
+to a new value and make it harder to see.</p>
+<p>SO OPTION 1 SPLITS:</p>
+<ul>
+<li>P_77 / q_star = 1/phi^2  -- CAN be corrected. Derived, matches its construction.</li>
+<li>Phi / q_Phi = 0.4656     -- SHOULD NOT be, until the discrepancy is adjudicated.</li>
+<li>P_66, P_67                -- same.</li>
+</ul>
+<p>NOT CLAIMED: that the published forms are wrong. The construction is in a
+_deprecated file and may itself be superseded by a derivation not in the tree.
+What is established is that the two disagree on three of four entries, that the
+key lemma is convention-dependent and false as the producer runs, and that the
+corpus does not record which side is current. That is an owner call.</p>
+<h2>WHICH OBJECT IS CURRENT — answered from the deprecation criteria themselves</h2>
+<p><code>computations/_deprecated/README.md</code> states the criteria for that directory:</p>
+<p>"dead exploratory probes ... - no content block consumes them ... - no audit report
+cites them - the witness body itself contains no assertions"</p>
+<p>So toffoli-braid.py was moved for being ORPHANED, not for being WRONG. That is a
+WIRING judgement, not a correctness one, and it inverts the natural reading of
+"deprecated".</p>
+<p>And the live producer does not derive anything. <code>toffoli-lp-stability.py</code> defines
+<code>toffoli_diagonal</code> and <code>q_and_amplitude</code> as HARD-CODED closed forms, evaluates them
+on a q-grid, computes <code>gram_matrix(q)</code> alongside, and NEVER connects the two — the
+Gram is used only for eigenvalues. So:</p>
+<ul>
+<li>published closed forms  -- transcribed literals in the content blocks AND in the
+live producer. NO derivation anywhere in the tree.</li>
+<li>the construction        -- derives all 64 entries from crossing coefficients,
+and its P_77 matches the published P_77 exactly.</li>
+</ul>
+<p>VERDICT. Derivable: the construction, uniquely — it is the only thing in the tree
+that computes these amplitudes from anything. Canonical: the construction has the
+stronger claim (it derives, it agrees on the one entry that can be checked, and its
+deprecation was about consumers). The three disagreements are most plausibly
+TRANSCRIPTION DRIFT in hand-written content blocks that nothing re-derived — which
+is also why the producer got orphaned: nothing consumed it, so nothing caught it.</p>
+<p>Caveats kept: the construction is z_C-based and A = 3 only, and an unrecorded
+derivation cannot be excluded. This is an owner call, not mine to close.</p>
+<h2>THE GOLDEN THRESHOLD ITSELF SURVIVES — a scope correction to my own framing</h2>
+<p>I had been writing as though q_star = 1/phi^2 were C-frame. It is not. It has TWO
+independent sources in the corpus:</p>
+<ol>
+<li>the root of s^2 + s - 1 in the Weierstrass coefficient of the Descartes curve
+E_q (descartes-elliptic-curve.md: 5(s^2+s-1)(4s^4-s^3-4s^2+s+4)/(27 s^3)) --
+NO z anywhere in it, hence convention-independent;</li>
+<li>the zero of the Toffoli diagonal P_77 -- z_C-derived, and gone under D.</li>
+</ol>
+<p>So the threshold stands; the whole golden-ratio structure of the info-theory
+chapter (golden-ratio-transport, golden-threshold-time-marker, julia-set-reeb,
+golden-julia-dynamics) rests on (1) and is untouched. What convention D removes is
+the COINCIDENCE that the Toffoli diagonal also vanishes there. That is a far more
+contained claim than the one I was about to make, and getting it wrong would have
+mis-scoped a dozen blocks.</p>
+<h2>EXECUTED: the P_77 / q_star half of Option 1 (4 blocks)</h2>
+<p>toffoli-transfer-matrix.md              item 6 + a Convention scope note with the
+derived P_77^D and the coincidence framing
+toffoli-lp-stability.md                 the "P_77 vanishes at q_star" threshold row
+fivefold-sheets-golden-ratio.md         replaced my earlier placeholder scope note
+with the derived form
+toffoli-transfer-matrix-interpretation  the P_77 table row, both frames</p>
+<p>NOT touched, per the audit above: Phi, q_Phi, P_66, P_67.</p>
+<h2>A FOURTH disagreement — and it WEAKENS my own "transcription drift" reading</h2>
+<p>Tested the block's UNIVERSALITY claim: P_flip = c_{k1k2} * Phi with c = 1 for every
+control pair, so all three amplitudes equal Phi = +0.0495 (the interpretation
+table lists all three as "1x"). Against the construction, target = last strand:</p>
+<pre><code>pp      -0.1306159003
+mixed   -0.1176706540
+nn      -0.1070109882
+</code></pre>
+<p>Three DIFFERENT values, all negative where the table says +0.0495. So the
+construction does not produce the universal factorization the block's Statement 1
+asserts.</p>
+<p>WHY THIS MATTERS FOR THE VERDICT. I wrote that the three disagreements were "most
+plausibly transcription drift in hand-written blocks". That reading is now weaker:
+a mistyped number cannot produce a STRUCTURAL claim. Universality is either a real
+property of some derivation, or a mistake in one. So either</p>
+<p>(a) the published forms come from a different, unrecorded derivation that DOES
+have universality -- in which case the construction is not the current object
+despite being the only one in the tree that computes; or
+(b) that derivation is wrong.</p>
+<p>I cannot distinguish these, and I should not have leaned as far toward drift as I
+did. What stands unchanged: the construction is the ONLY thing in the tree that
+derives anything here, it agrees with the published P_77 exactly, and its
+deprecation was about consumers rather than correctness.</p>
+<p>Running total: 4 independent disagreements (P_66 value, P_76/P_67 value AND sign,
+the Delta_1 = 0 lemma, universality) against 1 agreement (P_77).</p>
+<h2>2026-08-29 — the adjudication material is complete; universality settles which branch is open</h2>
+<p>The investigation asked for ("which of the two disagreeing objects is current
+and derivable/canonical") is done for the P_77 half and blocked-with-reason for
+the other three. Summary of what is now measured
+(computations/probes/toffoli_published_vs_construction_audit.py, 6/6):</p>
+<p><strong>P_77 — SETTLED, published == construction.</strong> The published closed form
+(q + sqrt(q) - 1)/(q + 1) is exactly what _deprecated/toffoli-braid.py produces
+(symbolic zero). It is convention C, it is derivable, and its convention-D
+partner q^3(q^4+1)/(q^2+1)^2 is now derived and carried in the blocks. Done.</p>
+<p><strong>Phi, P_66, P_67 — NOT settled, and now demonstrably NOT this construction.</strong></p>
+<pre><code>P_66   construction 0.4153790120   published 0.6010017280
+P_76   construction -0.1415316448  published +0.0495489435 (claimed = Phi)
+P_67   construction +0.1415316448  published -0.0495489435
+</code></pre>
+<p>Two structural facts on top of the numeric gap:</p>
+<ol>
+<li>
+<p>The proof block's key lemma Delta_1 = 0 ("target-flip blindness of the
+control crossing") is convention-dependent. chain_reduce pairs generator i
+with every j > i, so generator 1 is the crossing (1,2) — control-control only
+if the target is strand 0. The producer's toffoli_output flips k &#x26; 1, the LAST
+strand. Measured: target = last, Delta_1 = -0.1045 (not zero); target = first,
+Delta_1 = 0.</p>
+</li>
+<li>
+<p><strong>Universality fails under BOTH indexings.</strong> The block asserts
+P_flip = c_{k1k2} * Phi with c = 1 for every control pair; the interpretation
+table lists all three as +0.0495 "1x". At q = 111/100:</p>
+<pre><code>control   target = LAST   target = FIRST   first / Phi
+pp         -0.13061590     -0.04667483      -0.9420
+mixed      -0.11767065     -0.03258679      -0.6577
+nn         -0.10701099     -0.02078434      -0.4195
+</code></pre>
+<p>Three amplitudes, not one — including in the target-FIRST reading, which is
+the block's own prose and the only one where its key lemma holds.</p>
+</li>
+</ol>
+<p><strong>Why (2) is the load-bearing one.</strong> It closes a branch I could not close
+before. A number that disagrees can be transcription drift; a structural
+property that fails cannot be. So "the published trio is this construction,
+mis-copied" is out. What remains is a branch this probe cannot test: an
+unrecorded derivation absent from the tree. The construction lives in a
+_deprecated file that neither the content blocks nor the live producer cite, so
+that is a real possibility, not a formality.</p>
+<p><strong>Consequence for the convention work.</strong> Migrating Phi / P_66 / P_67 to
+convention D would carry an unresolved disagreement to a new value, so it stays
+blocked on the owner. P_77 is unaffected and is done. The straddle this bean
+opened with — toffoli-lp-stability.py computing physical_q0_stable from two
+C-frame closed forms inside a D-Gram file — is unchanged and still live; the
+P_77 half of it is now at least derivable in both frames.</p>
+<p><strong>Open, for the owner.</strong> Which is the framework's object for Phi / P_66 / P_67:
+the published closed forms, or _deprecated/toffoli-braid.py? Nothing in the tree
+records it, and the two disagree in value AND in structure. I have deliberately
+not edited those blocks.</p>
+<h2>RESOLVED BY DERIVATION 2026-08-30 (owner: "no determination. we need to rederive/investigate/resolve")</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/toffoli_trio_rederivation.py"><code>computations/probes/toffoli_trio_rederivation.py</code></a>, 6/6 assertions. Five results.</p>
+<p><strong>R1. Φ is not in the construction's image AT ALL.</strong> Exhaustive exact-rational
+search — 32 objects (both generators × all 8 orderings, plus every
+parent–daughter difference over both indexings) and all 528 pairwise products,
+at six q where √q is rational, in <code>Fraction</code> arithmetic: <strong>zero matches</strong>, as a
+single object or as a product of two.</p>
+<p>The structural reason, and it is decisive: split Φ over the ℚ(q)-basis {1, √q}
+and its z-coefficient is <strong>(q³−1)/(2(q+1))</strong> — a <code>(q+1)</code> in the DENOMINATOR.
+Every <code>chain_reduce</code> object has denominators that are powers of q alone, because
+the only source of one is <code>h = q − 1/q</code>. A <code>(q+1)</code> cannot arise. So
+<code>P₇₆ = 1·Φ</code> is unrecoverable under ANY indexing or convention: the right-hand
+side is not a quantity this construction produces.</p>
+<p><strong>R2. The producer OVERWRITES its own entry, and the committed value is the
+overwrite.</strong> <code>build_matrix</code> loops k = 0..7 and, when the Toffoli output m ≠ k,
+writes BOTH <code>M[m][k]</code> and <code>M[k][m]</code>. Only k = 6 and k = 7 qualify — and they are
+each other's m, so both iterations write both cells and <strong>k = 7, running last,
+wins</strong>. At q = 111/100:</p>
+<pre><code>parent |110> (the docstring's convention)   -0.13061590026045
+parent |111> (the k=7 overwrite)            -0.14153164476025   &#x3C;- the witness
+</code></pre>
+<p><strong>R3. And the overwrite is deliberate — it IMPOSES the antisymmetry.</strong> The
+second write is commented <em>"Reverse transition (use parent context for
+antisymmetry)"</em> and uses <code>V_par</code> for both directions. With one shared context
+<code>P₆₇ = −P₇₆</code> holds trivially. Derived honestly — each entry from its own input
+column, as the docstring specifies — <strong>antisymmetry is FALSE in both
+conventions</strong>. Block item 4 is not a result; it is an assumption implemented by
+using the wrong parent for one of the two entries. Same shape as asserting a
+value and proving it by <code>rfl</code>.</p>
+<p><strong>R4. The block contradicts itself twice, without any external object.</strong>
+(a) Item 1 factors <code>P_flip = c·Φ</code> and its own table gives <strong>c = 1 for all three
+control pairs</strong> — so item 1 asserts universality. But the same table's <code>d</code>
+column differs per pair, and item 2 says <code>V̂₁ = zc + d</code> is "type-dependent". The
+factorization drops <code>d</code>, which is where the type-dependence lives.
+(b) The opening sentence fixes "target strand 3"; item 2's <code>Δ₁ = 0</code> requires the
+target to be strand 1. <code>toffoli_output</code> flips <code>k &#x26; 1</code>, the LAST strand — so the
+opening sentence is the framework's convention and item 2 is the false one.</p>
+<p><strong>R5. What survives.</strong> <code>P₇₇</code> reproduces the published closed form exactly
+(symbolic zero), and block item 5 (all target-flip amplitudes vanish as q → 1)
+<strong>holds</strong> — the derived <code>P₇₆</code> retains its <code>(q−1)</code> factor. Two of the block's
+claims stand; three do not.</p>
+<h2>The derived replacements</h2>
+<pre><code>convention C   P_76 = -(q-1)(q^2+3q+1) / (2q(q+1))        [rational in q]
+convention D   P_76 = -(q-1)(q+1)(q^6+q^4+2q^2+1) / (2q(q^2+1)^2)
+convention D   P_67 =  (q-1)(q+1)(2q^6+q^4+q^2+1) / (2q(q^2+1)^2)
+convention D   P_66 =  (q^4+1)(q^4+q^2+2) / (4q(q^2+1)^2)
+convention D   P_77 =  q^3(q^4+1) / (q^2+1)^2             [unchanged]
+</code></pre>
+<h2>What is NOT claimed</h2>
+<p>That the published forms are arbitrary. An unrecorded derivation could still
+produce them and this probe cannot speak to one absent from the tree. What is
+settled: the corpus's own recorded construction does not, under any indexing or
+convention, and three of the block's four claims are false against it — two of
+them by the block's own internal contradiction.</p>
+<h2>Still to do</h2>
+<p>The content edits: <code>toffoli-transfer-matrix.md</code> items 1-4, and
+<code>toffoli-q-and.md</code>, whose entire factor-anatomy section describes Φ's factors
+<code>(q^{3/2}+q^{1/2}-1)</code> and <code>(q^{3/2}+q+1)</code> — including the q ≈ 0.466 sign-reversal
+threshold, which belongs to a polynomial the construction does not produce.</p>
+<h2>REOPENED 2026-08-30 — the straddle this bean OPENED on is now fixed, and it flips a headline claim</h2>
+<p>The bean's original scope — <a href="https://github.com/litlfred/qou/blob/HEAD/computations/toffoli-lp-stability.py"><code>computations/toffoli-lp-stability.py</code></a> computing its
+Gram in convention <strong>D</strong> while <code>toffoli_diagonal()</code> and <code>q_and_amplitude()</code> were
+hard-coded convention-<strong>C</strong> closed forms, both feeding <code>physical_q0_stable</code> —
+was never fixed by the derivation tranche. Fixed now, and the result is not
+cosmetic.</p>
+<p><strong>Migrated:</strong></p>
+<ul>
+<li><code>toffoli_diagonal</code> → <code>P₇₇^D = q³(q⁴+1)/(q²+1)²</code>. A straight frame change.</li>
+<li><code>q_and_amplitude</code> → the <strong>derived</strong> <code>P₇₆^D = −(q−1)(q+1)(q⁶+q⁴+2q²+1)/(2q(q²+1)²)</code>.
+NOT a frame change: the published Φ is not in the construction's image.</li>
+<li>Both C forms retained as <code>*_HISTORICAL</code>, unwired, with the reason.</li>
+</ul>
+<p><strong><code>physical_q0_stable</code> now reports False, and that is the honest answer.</strong></p>
+<pre><code>P_77 C (published)   +0.5514        P_77 D (derived)   +0.6912
+Phi  C (published)   +0.0495
+P_76 C (derived)     -0.1306        P_76 D (derived)   -0.1438
+</code></pre>
+<p>The block claims: <em>"P₇₇(q₀) ≈ 0.5514, Φ(q₀) ≈ 0.0495. <strong>Both are strictly
+positive.</strong> The q-Toffoli is LP-stable at the physical substrate value."</em> The
+positivity half fails.</p>
+<p><strong>And it is NOT a convention artefact.</strong> The derived q-AND is negative at q₀ in
+convention <strong>C</strong> as well as D. The failure follows from replacing Φ with the
+amplitude the construction actually produces, not from the frame change. A
+migration alone would have left the claim standing.</p>
+<p><strong>Both stability thresholds also vanish.</strong> <code>stable_regime_lp</code> was "q > q⋆" and
+<code>stable_regime_physical</code> was "(q⋆, q_Φ) ∪ (1, ∞)". Under the derived forms
+<code>P₇₇^D</code> is strictly positive for <strong>all</strong> q > 0 (no q⋆ to be above), and the
+derived q-AND's sextic <code>q⁶+q⁴+2q²+1</code> has <strong>no positive real root</strong> (no q_Φ) — so
+its only sign change on q > 0 is at q = 1. Conclusions rewritten to what is
+measured.</p>
+<h2>THE DECISION, and it is the owner's</h2>
+<p><strong>Is positivity the right LP-stability criterion for the target-flip
+amplitude, or is non-vanishing?</strong></p>
+<ul>
+<li><strong>What it means.</strong> The gate tests <code>P₇₇(q₀) > 0 AND q_AND(q₀) > 0</code>. The
+diagonal passes. The q-AND is a <em>transition</em> amplitude; whether its sign
+carries physical meaning, or only its magnitude, is a modelling question the
+producer cannot settle. If non-vanishing is the criterion, the q-Toffoli is
+stable at q₀ after all (|P₇₆| = 0.1438 ≠ 0) and only the <em>wording</em> of the
+claim needs correcting.</li>
+<li><strong>What it costs.</strong> Positivity: rewrite item 4 of <code>prop:toffoli-lp-stability</code>
+to its negation, and revisit item 1's "all Hecke amplitudes carry the correct
+sign". Non-vanishing: a one-line criterion change plus a corrected sentence.</li>
+<li><strong>What it risks.</strong> Choosing non-vanishing <em>because it keeps the claim green</em>
+is exactly the move the anti-fit discipline forbids; it needs an independent
+reason. Choosing positivity retires a published stability result.</li>
+<li><strong>What it commits to.</strong> Either way the block's quoted numbers (0.5514,
+0.0495) go — the first is C-frame, the second is not an object of the
+construction.</li>
+<li><strong>Default if nothing is done.</strong> The witness reports <code>physical_q0_stable: False</code> with the criterion recorded beside it, and the content block still
+claims stability. That inconsistency is live and visible, which is better
+than a silently-weakened gate, but it should not stand for long.</li>
+</ul>
+<p><strong>My judgement, not a finding:</strong> I would NOT weaken the criterion. The block
+states positivity as the LP-feasibility condition in item 1 as well as item 4,
+so positivity is what the framework claims, and the honest correction is to
+retire the claim rather than re-tune the test to survive it.</p>
+<p><strong>Content block deliberately NOT edited</strong> pending that call.</p>
+<h2>2026-08-30 — I ANSWERED MY OWN BLOCKING QUESTION FROM THE CORPUS, and nearly claimed something false on the way</h2>
+<p>I asked the owner: positivity or non-vanishing? Before asking again I ran the
+corpus-grep I should have run first. It settles the question, and it caught a
+wrong claim I was one step from making.</p>
+<h3>The near-miss, recorded because it is the point</h3>
+<p>Reading <code>operator-selection-lp.md</code> I found the LP's feasibility conditions are
+the net constraint, <strong>Frobenius positivity <code>Σ_j G_ij x_j ≥ 0</code></strong> on the
+Gram-weighted selection vector, and boundedness — none of which mentions a
+transfer-matrix entry. And <code>toffoli-lp-stability.py</code> <strong>solves no LP at all</strong>: no
+<code>linprog</code>, no selection vector, no net constraint, no dual. I was about to
+conclude <em>"the stability gate is unconnected to the LP it is named for"</em>.</p>
+<p><strong>That would have been wrong.</strong> <code>toffoli-lp-stability-proof.md</code> states the link
+explicitly:</p>
+<blockquote>
+<p><em>"Positivity of <code>G·t(q)</code> therefore reduces to the positivity of the product
+<code>P_{7,7}(q)·W_std(q)</code> with the appropriate sign from <code>Φ(q)</code>."</em></p>
+</blockquote>
+<p>So there IS a stated reduction from LP feasibility to amplitude positivity. The
+producer not solving an LP is by design — the reduction is what licenses the
+sign test. <strong>Checking the proof block before generalising from the producer is
+what saved this.</strong></p>
+<h3>The question is ANSWERED: positivity</h3>
+<p>The proof block makes amplitude positivity the LP-feasibility condition and
+says so twice ("all amplitudes of the correct sign"; "The proof stands on the
+two amplitude positivities"). So positivity is what the framework claims, not a
+choice I get to make — my recommendation was right, but it is now settled by
+the corpus rather than by my judgement. <strong>The owner does not need to rule on
+this.</strong></p>
+<h3>But the proof block carries three claims the derivation retires — all measured</h3>
+<p><strong>Claim 1: "For q > 1: both P₇₇(q) > 0 and Φ(q) > 0."</strong></p>
+<pre><code>q            1.1          1.5          2            5
+P_77 D    +0.6715      +1.9371      +5.4400     +115.75
+P_76 D    -0.1301      -0.8660      -2.6700      -57.873
+P_76 C    -0.1193      -0.5167      -0.9167       -2.7333
+</code></pre>
+<p>The derived q-AND is negative for <strong>every</strong> q > 1, in both conventions. FAILS.</p>
+<p><strong>Claim 2: the two positivities "are convention-independent".</strong> <code>P₇₇</code> has a
+positive zero in C (<code>q⋆ = 1/φ² = 0.38197</code>) and its convention-D numerator
+<code>q³(q⁴+1)</code> has <strong>no</strong> positive real root. FAILS.</p>
+<p><strong>Claim 3: the thresholds.</strong> <code>q⋆</code> comes from <code>x²+x−1</code>, the numerator of the
+convention-C diagonal; <code>q_Φ ≈ 0.4656</code> from <code>x³+x−1</code>, a factor of Φ, which is
+not in the construction's image. Both derive from retired objects.</p>
+<h3>The residual gap — a finding, not a question</h3>
+<p>The reduction itself is asserted, not derived, and the unspecified part is
+precisely the one that matters here: <em>"with the appropriate sign from <code>Φ(q)</code>"</em>.
+Nothing in the source says what the appropriate sign IS or why. So even with
+positivity established as the criterion, whether a <strong>negative</strong> target-flip
+amplitude actually breaks <code>G·t ≥ 0</code> is not established by the corpus — it is
+the missing step in a reduction the proof block states in one clause.</p>
+<p>That is the honest residue, and it belongs in the proof block as an open note
+rather than as a question to the owner.</p>
+<h2>RESOLVED 2026-08-30 — <a href="https://github.com/litlfred/qou/pull/6095">PR #6095</a>, four commits</h2>
+<p>The blocking question this bean carried — <em>is the LP-stability criterion
+POSITIVITY or NON-VANISHING?</em> — was raised as an owner decision and <strong>did
+not need one.</strong> <code>toffoli-lp-stability-proof.md</code> states the criterion twice
+and both times it is positivity ("Positivity of G·t(q) therefore reduces to
+the positivity of the product P_77·W_std"; "the proof stands on the two
+amplitude positivities"), and <code>prop:operator-selection-lp</code> agrees at the LP
+level — its Frobenius constraint is <code>Sum_j G_ij x_j >= 0</code>, an inequality.
+So the recommendation I gave was right and is now settled by the source
+rather than by my judgement. Question withdrawn from the PR.</p>
+<p>WHAT THAT COSTS, narrowly. The proof reduces <code>G·t >= 0</code> to positivity of
+<code>P_77 · W_std</code> "with the appropriate sign from Phi(q)". First half survives
+untouched (<code>P_77·W_std = +0.4624</code> at q0, positive for all q > 0). Second
+half is the retired one, and the qualifying clause now carrying the weight
+is asserted in that one sub-clause and derived NOWHERE. So: the argument
+for stability does not close. NOT that the gate is LP-unstable — no block
+claims that, in either direction.</p>
+<p>NINE BLOCKS corrected, not one. The retired objects (Phi, the golden-ratio
+threshold q*, the antisymmetry P_67 = -P_76) had reached eight blocks
+downstream of the one <a href="https://github.com/litlfred/qou/issues/6033">#6033</a> fixed:
+toffoli-lp-stability{,-proof,-table1-data,-table2-data},
+toffoli-transfer-matrix-{interpretation,proof},
+tm-interactions{,-table2-data}, q-game-of-life{,-proof,-interpretation}.
+Derived at q0 under D: P_77 +0.6912, P_66 +0.5407, P_67 +0.1572,
+P_76 -0.1438.</p>
+<p>TWO LEAN DEFECTS, both PRE-EXISTING and both found only because the
+verification was actually run:</p>
+<ol>
+<li>toffoli-lp-stability.lean DID NOT COMPILE ON MAIN. <code>q_param</code> is
+unresolvable there — it lives in namespace QOU.GroundRing and the file
+imports only QOU.QuantumObservableUniverse. Confirmed by lean-direct
+against <code>git show origin/main:...</code>, same error, line 38. A content-block
+Lean sibling is covered by NO CI, so nothing would ever have caught it.</li>
+<li><code>toffoli_shadow_bounded : exists k, 0 &#x3C; k and k &#x3C; 10 := &#x3C;303/100,...></code>
+removed. Vacuous (mentions no Toffoli, no Gram, no q) AND its constant
+is a number the content block retired on 2026-08-09. Zero consumers.</li>
+</ol>
+<p><code>toffoli_lp_stable</code> kept, proof untouched — <code>q > q* &#x3C;-> q + sqrt q - 1 > 0</code>
+is a true fact about a real function; only the docstring identifying that
+function with a live amplitude is withdrawn.</p>
+<p>VERIFIED: lean-direct exit 0 against the real 15-module import cone;
+#print axioms clean on all six theorems, no sorryAx; render preflight clean
+on all nine .md; qa-sweep re-run on 11 sidecars; re-verified after rebasing
+onto main (124 commits), branch-only diff byte-identical across the rebase.</p>
+<h2>CORRECTION 2026-08-30 — my "the corpus settles it" was an over-claim</h2>
+<p>The prepare-merge rebase surfaced sibling bean <a href="../qou-nmqd/">qou-nmqd</a>, which reached the same
+convention-D derivation independently and landed first. Its body states, of
+positivity vs non-vanishing: "They are not the same condition and cannot both
+be the criterion."</p>
+<p>I had written that the corpus settles the question outright, in the PR body and
+in the entry above. That is too strong and is corrected. What the corpus settles
+is narrower, per-property:</p>
+<p>LP FEASIBILITY -> positivity.  prop:operator-selection-lp's Frobenius
+constraint is the INEQUALITY sum_j G_ij x_j >= 0, and the
+LP proof states the amplitude condition as positivity twice.
+UNIVERSALITY   -> non-vanishing.  rem:toffoli-q-and needs the flip channel to
+FIRE, and says P_76(q) != 0 for every q != 1.  A NEGATIVE
+amplitude fires; universality is untouched at q0.</p>
+<p>So the two are not rivals -- each is right for its own property, which is where
+I disagree with the sibling. But the sibling is right that something is still
+open, and it is not what either of us first said it was: what is open is WHICH
+OF THE TWO PROPERTIES the phrase "the evolution is well-defined" is asserting.
+prop:q-game-of-life has historically meant both at once and they have now come
+apart at the substrate.</p>
+<p>Both readings are now stated in q-game-of-life.md with the open item named in
+those terms, so the corpus is honest under either.</p>
+<p>A SECOND GAP, upstream of the choice and surfaced by neither branch: the LP
+proof reduces feasibility to positivity of P_77 * W_std "with the appropriate
+sign from" the off-diagonal amplitude, and that clause is derived NOWHERE. The
+first factor survives (P_77 * W_std = +0.4624 at q0, positive for all q > 0).
+Deciding the property above does not close this; it is prior to it.</p>
+<p>FILED SEPARATELY while running prepare-merge: <a href="../qou-cr3v/">qou-cr3v</a>, two scratch_*.lean
+files on main duplicating real modules (6 un-importable FQN collisions, gate at
+63 vs baseline 57). Not this arc's, not this branch's regression.</p>
+<h2>Merge Resolution (2026-11-28)</h2>
+<ul>
+<li>Closed on <code>origin/main</code> via <a href="https://github.com/litlfred/qou/pull/10154">PR #10154</a> (<a href="https://github.com/litlfred/qou/commit/47558d790fbdc1db5595a84b7ea94d3d30650eb8"><code>47558d790fbdc1db5595a84b7ea94d3d30650eb8</code></a>).</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

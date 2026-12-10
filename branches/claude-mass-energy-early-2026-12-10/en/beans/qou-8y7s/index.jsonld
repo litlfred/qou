@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8y7s",
+  "dcterms:title": "SM status: chip-away ledger — strike 69 % mirror claim, 2/7 → 1/5 scoreable, append 2026-08-26→30 entries",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T04:44:24Z",
+  "dcterms:modified": "2026-09-03T04:48:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ggdk/",
+    "dcterms:identifier": "qou-ggdk",
+    "dcterms:title": "Session: SM 26-term status — report, ledger + cheat-sheet refresh, in-paper 4-C contradiction, Lean hygiene, per-term beans (claude/standard-model-terms-status-ftoejr)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8y7s--sm-status-chip-away-ledger-strike-69-mirror-claim.md"
+  },
+  "dcterms:description": "Done 2026-09-03 on claude/standard-model-terms-status-ftoejr: struck the 69 % line (145), corrected 2/7 → 1/5 scoreable / 0/5 unconditional, added session-log row + a 2026-09-03 currency section covering 08-26→09-03 landings. Commit: 9907e811."
+}

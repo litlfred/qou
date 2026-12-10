@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-staged-surreal-lawvere-cuts",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:staged-surreal-lawvere-cuts",
+  "kind": "theorem",
+  "title": "Laurent pole-jet grades, staged rational Lawvere cuts, and the $W_0$-to-$W_2$ morphism obstruction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hyperreal-limit-transfer",
+    "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge"
+  ],
+  "cites": [
+    "references/lawvere1973",
+    "references/conway1976",
+    "references/mahler1932",
+    "references/bugeaud2004",
+    "references/bettin-drappeau2019"
+  ],
+  "tags": [
+    "surreals",
+    "lawvere-cuts",
+    "laurent-polynomials",
+    "figure-eight-knot",
+    "mahler-measure",
+    "liouville-bound",
+    "kashaev-invariant"
+  ],
+  "leanRef": "qou:QOU.Core.StagedSurrealLawvereCut.staged_surreal_lawvere_cuts",
+  "text": "staged-surreal-lawvere-cuts.md",
+  "provenance": "authored"
+}

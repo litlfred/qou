@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qs8q",
+  "dcterms:title": "Land stalled #4901/#4886: rebase onto main, union sidecars, fix silent merge breakages (PR #4917)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T04:48:20Z",
+  "dcterms:modified": "2026-08-10T10:30:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qs8q--land-stalled-49014886-rebase-onto-main-union-sidec.md"
+  },
+  "dcterms:description": ""
+}

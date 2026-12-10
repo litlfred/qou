@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:physics-sm-completeness-against-qou</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:physics-sm-completeness-against-qou",
+  "kind": "conjecture",
+  "title": "Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+  ],
+  "cites": [
+    "references/minkowski1977",
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "open-problem",
+    "operator-completeness",
+    "dark-sector",
+    "hecke-kernel"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
+  "text": "physics-sm-completeness-against-qou-question.md",
+  "leanSource": "physics-sm-completeness-against-qou-question.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:physics-sm-completeness-against-qou</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-completeness-against-qou">en/quantum-observable-universe/#conj:physics-sm-completeness-against-qou</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?.</strong> <strong>Formal Question.</strong> Under <a href="../../../../../en/quantum-observable-universe/#thm:qou-operator-exhaustion-vs-physics-sm">the <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5</code> operator-exhaustion comparison theorem</a>, the <code class="language-math math-inline">25</code>-term minimal massless-neutrino Physics Standard Model <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(25)}</code> is already incomplete at mass dimension <code class="language-math math-inline">d \le 4</code> by two <code class="language-math math-inline">\Lambda^0 K^5</code> operators <span class="cite" data-keys="minkowski1977 lohitsiri-tong2020-hypercharge-flt">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minkowski1977/">Minkowski 1977</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lohitsiri-tong2020-hypercharge-flt/">Lohitsiri and Tong 2020</a>]</span>, the <code class="language-math math-inline">27</code>-term massive-neutrino Physics Standard Model <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code> matches the leading flat-modulus, single-doublet, <code class="language-math math-inline">d \le 4</code> slice <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)}</code> (Rows 1--27) with zero symmetric difference, and the <code class="language-math math-inline">35</code>-class active algebraic tower <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}</code> contains eight explicit beyond-Standard-Model operator terms (Rows 28--35: <code class="language-math math-inline">\lvert\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)}\rvert = 8</code>). Let <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}}</code> denote the complete low-energy flat-space operator algebra obtained by projecting the full Gröbner--Shirshov normal-form basis, Wedderburn central idempotents, and genus-<code class="language-math math-inline">4</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a> handle homology of <code class="language-math math-inline">(H_n(R, q), \mathrm{tr}_M, \Sigma_4, \Lambda_{\mathrm{FCC}})</code> to energies <code class="language-math math-inline">E \ll M_{H_2}(q_0)</code> at constant <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> (<code class="language-math math-inline">\nabla q = 0</code>) (<a href="../../../../../en/quantum-observable-universe/#def:gauge-action-groupoid">categorical gauge action groupoid</a>, <a href="../../../../../en/quantum-observable-universe/#conj:gauge-hecke-realization">Hecke realization</a>, <a href="../../../../../en/quantum-observable-universe/#conj:sm-gauge-truncation">gauge truncation</a>), decomposed (Row 36) as</p>
+<pre><code class="language-math math-display">  \bigl\lvert \mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}} \bigr\rvert
+  \;=\;
+  27 \;+\; N_{\ker\rho_{G_{\mathrm{SM}}}} \;+\; N_{\mathrm{centre}}
+  \qquad
+  \bigl(\text{full active-plus-infrared count }35 + N_{\ker\rho_{G_{\mathrm{SM}}}} + N_{\mathrm{centre}}\bigr),</code></pre>
+<p>where <code class="language-math math-inline">N_{\ker\rho_{G_{\mathrm{SM}}}} \in \mathbb{N}</code> counts independent low-energy <code class="language-math math-inline">G_{\mathrm{SM}}</code>-neutral topological knot operators in the kernel <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code> of the Standard Model gauge representation (<code class="language-math math-inline">36 \cdot Z[\ker G_{\mathrm{SM}}]</code>, carrying <em>balanced-writhe knot energy</em> at zero net gauge writhe <code class="language-math math-inline">w = 2 Q_{\mathrm{EM}} = 0</code>, <code class="language-math math-inline">6Y = 0</code>, and trivial colour/weak-isospin action, as illustrated by the amphicheiral figure-eight crossing word <code class="language-math math-inline">\varepsilon(4_1) = (1, -1, 1, -1)</code> with <code class="language-math math-inline">\sum_i \varepsilon_i = 0</code> and <code class="language-math math-inline">\sum_i \lvert\varepsilon_i\rvert = 4 > 0</code> in <a href="../../../../../en/quantum-observable-universe/#thm:gqou-multiindex-transfer-and-quantum-pressure-unification">the multi-index, transfer-matrix, and quantum-pressure unification theorem</a>) and <code class="language-math math-inline">N_{\mathrm{centre}} \in \mathbb{N}</code> counts independent low-energy non-Markov centre-average operators outside <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code>. Which of the two mutually exclusive branches holds?</p>
+<ol>
+<li><em>Branch I — Infrared completeness of the <code class="language-math math-inline">27</code>-term Physics Standard Model (<code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)} = \emptyset</code>, i.e. <code class="language-math math-inline">N_{\ker\rho_{G_{\mathrm{SM}}}} = N_{\mathrm{centre}} = 0</code>).</em> Every low-energy flat-space operator produced by the mathematical exhaustion of <code class="language-math math-inline">(H_n(R, q), \mathrm{tr}_M, \Sigma_4, \Lambda_{\mathrm{FCC}})</code> below <code class="language-math math-inline">M_{H_2}(q_0)</code> reduces to an algebraic combination of the <code class="language-math math-inline">27</code> operator classes of <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code>. Under Branch I, the massive-neutrino Physics Standard Model is infrared-complete relative to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a>, predicting zero sub-<code class="language-math math-inline">M_{H_2}(q_0)</code> elementary beyond-Standard-Model particles, axions, or dark-sector fields <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>.</li>
+<li><em>Branch II — Infrared incompleteness of the <code class="language-math math-inline">27</code>-term Physics Standard Model (<code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)} \neq \emptyset</code>, i.e. <code class="language-math math-inline">N_{\ker\rho_{G_{\mathrm{SM}}}} + N_{\mathrm{centre}} > 0</code>).</em> The mathematical exhaustion of <code class="language-math math-inline">(H_n(R, q), \mathrm{tr}_M, \Sigma_4, \Lambda_{\mathrm{FCC}})</code> retains at least one surviving low-energy operator below <code class="language-math math-inline">M_{H_2}(q_0)</code> at <code class="language-math math-inline">\nabla q = 0</code> — specifically a <code class="language-math math-inline">G_{\mathrm{SM}}</code>-neutral closed-braid or Brunnian knot class in <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code> carrying non-zero hyperbolic volume mass (<code class="language-math math-inline">Q_{\mathrm{EM}} = Y = 0</code>, decoupled from gauge currents) or a non-Markov central projector — that the <code class="language-math math-inline">27</code>-term Physics Standard Model omits.</li>
+</ol>
+<p>Settling whether <code class="language-math math-inline">N_{\ker\rho_{G_{\mathrm{SM}}}} + N_{\mathrm{centre}}</code> equals zero or is strictly positive requires determining the full kernel <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code> across <code class="language-math math-inline">B_n \to H_n(R, q)</code> for <code class="language-math math-inline">n \ge 5</code> together with the infrared decoupling projector from the braided categorical action.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/physics-sm-completeness-against-qou-question.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/physics-sm-completeness-against-qou-question.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:physics-sm-completeness-against-qou</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Formal Question: Is the Physics Standard Model Complete With Respect to QOU's Exhausted Operator Algebra?</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm</li><li>papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-gauge-action-groupoid</li><li>papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization</li><li>papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/minkowski1977</li><li>references/lohitsiri-tong2020-hypercharge-flt</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>open-problem</li><li>operator-completeness</li><li>dark-sector</li><li>hecke-kernel</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion</dd>
+<dt>text</dt><dd>physics-sm-completeness-against-qou-question.md</dd>
+<dt>leanSource</dt><dd>physics-sm-completeness-against-qou-question.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

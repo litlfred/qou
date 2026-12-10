@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:q-bessel-second-order-qdifference</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-bessel-second-order-qdifference",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-bessel-second-order-qdifference",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-q-bessel-c-k-recurrence-cfinite"
+  ],
+  "leanRef": "qou:QOU.Mass.HahnExton.hahn_exton_second_order",
+  "text": "q-bessel-second-order-qdifference.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-q-bessel-second-order-qdifference/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:q-bessel-second-order-qdifference</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-bessel-second-order-qdifference</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-bessel-second-order-qdifference">en/quantum-observable-universe/#prf:q-bessel-second-order-qdifference</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof.</strong> The generating function satisfies a three-term <code class="language-math math-inline">q</code>-difference equation because its coefficients satisfy a two-term recurrence: shifting <code class="language-math math-inline">w \mapsto qw</code> multiplies <code class="language-math math-inline">c_k</code> by <code class="language-math math-inline">q^k</code>, and the right combination of shifts reproduces the factor <code class="language-math math-inline">(1 - q^k)(1 - q^{\nu+k})</code> of the recurrence, while multiplying by <code class="language-math math-inline">w</code> shifts the index by one.</p>
+<p>Throughout, <code class="language-math math-inline">q</code> and the order <code class="language-math math-inline">\nu</code> are formal parameters in a field; the argument is purely <code class="language-math math-inline">q</code>-difference-algebraic. Write <code class="language-math math-inline">(x;q)_k = \prod_{j=0}^{k-1}\bigl(1 - x q^{j}\bigr)</code> for the <code class="language-math math-inline">q</code>-Pochhammer symbol, and let</p>
+<pre><code class="language-math math-display">g(w) \;=\; \sum_{k \ge 0} c_k\, w^{k},
+\qquad
+c_k \;=\; \frac{(-1)^k\, q^{k(k-1)/2}}{(q;q)_k\,\bigl(q^{\nu+1};q\bigr)_k},</code></pre>
+<p>be the generating function of the Hahn–Exton <code class="language-math math-inline">q</code>-Bessel coefficients of order <code class="language-math math-inline">\nu</code>. By the <a href="../../../../../en/quantum-observable-universe/#rem:q-bessel-c-k-recurrence-cfinite">contiguity recurrence</a>, the coefficients satisfy the first-order relation</p>
+<pre><code class="language-math math-display">c_k\,\bigl(1 - q^{k}\bigr)\bigl(1 - q^{\nu+k}\bigr) \;=\; -\,q^{k-1}\, c_{k-1},
+\qquad k \ge 1. \qquad (\star)</code></pre>
+<p><strong>Step 1 (assemble the three <code class="language-math math-inline">q</code>-shifts).</strong> The <code class="language-math math-inline">q</code>-shifted series are <code class="language-math math-inline">g(qw) = \sum_{k} c_k\, q^{k} w^{k}</code> and <code class="language-math math-inline">g(q^2 w) = \sum_{k} c_k\, q^{2k} w^{k}</code>. Hence</p>
+<pre><code class="language-math math-display">q^{\nu}\, g(q^2 w) - \bigl(1 + q^{\nu}\bigr)\, g(q w) + g(w)
+\;=\; \sum_{k \ge 0} c_k \Bigl( q^{\nu+2k} - \bigl(1 + q^{\nu}\bigr) q^{k} + 1 \Bigr) w^{k},</code></pre>
+<p>and the bracket factors,</p>
+<pre><code class="language-math math-display">q^{\nu+2k} - \bigl(1 + q^{\nu}\bigr) q^{k} + 1
+\;=\; \bigl(1 - q^{k}\bigr)\bigl(1 - q^{\nu+k}\bigr),</code></pre>
+<p>as one checks by expanding the right-hand side. The bracket is exactly the factor multiplying <code class="language-math math-inline">c_k</code> in <code class="language-math math-inline">(\star)</code>, and Step 3 uses this to reduce the three-term equation to <code class="language-math math-inline">(\star)</code>.</p>
+<p><strong>Step 2 (the source term).</strong> Re-indexing a single <code class="language-math math-inline">q</code>-shift multiplied by <code class="language-math math-inline">w</code>,</p>
+<pre><code class="language-math math-display">w\, g(q w) \;=\; \sum_{k \ge 0} c_k\, q^{k} w^{k+1} \;=\; \sum_{k \ge 1} c_{k-1}\, q^{k-1} w^{k}.</code></pre>
+<p><strong>Step 3 (coefficient comparison).</strong> Combining Steps 1 and 2, the <code class="language-math math-inline">w^{k}</code> coefficient of</p>
+<pre><code class="language-math math-display">q^{\nu}\, g(q^2 w) - \bigl(1 + q^{\nu} - w\bigr)\, g(q w) + g(w)</code></pre>
+<p>is <code class="language-math math-inline">c_0 \bigl(1 - q^{0}\bigr)\bigl(1 - q^{\nu}\bigr) = 0</code> for <code class="language-math math-inline">k = 0</code>, and</p>
+<pre><code class="language-math math-display">c_k\,\bigl(1 - q^{k}\bigr)\bigl(1 - q^{\nu+k}\bigr) + q^{k-1}\, c_{k-1}</code></pre>
+<p>for <code class="language-math math-inline">k \ge 1</code>. By <code class="language-math math-inline">(\star)</code> every coefficient vanishes, so the generating function satisfies the second-order <code class="language-math math-inline">q</code>-difference equation</p>
+<pre><code class="language-math math-display">q^{\nu}\, g(q^2 w) \;-\; \bigl(1 + q^{\nu} - w\bigr)\, g(q w) \;+\; g(w) \;=\; 0.
+\qquad (\star\star)</code></pre>
+<p>Writing <code class="language-math math-inline">\eta</code> for the <code class="language-math math-inline">q</code>-shift operator <code class="language-math math-inline">(\eta f)(w) = f(qw)</code>, equation <code class="language-math math-inline">(\star\star)</code> reads <code class="language-math math-inline">\bigl[\,q^{\nu}\eta^{2} - \bigl(1 + q^{\nu} - w\bigr)\eta + 1\,\bigr] g = 0</code>: a second-order <code class="language-math math-inline">q</code>-difference operator in the three points <code class="language-math math-inline">w</code>, <code class="language-math math-inline">qw</code>, <code class="language-math math-inline">q^2 w</code>, whose linear term <code class="language-math math-inline">+w</code> in the middle coefficient is the source making the coefficient ladder descend.</p>
+<p><strong>Step 4 (equivalence of <code class="language-math math-inline">(\star\star)</code> and <code class="language-math math-inline">(\star)</code>).</strong> The computation in Steps 1–3 is reversible: <code class="language-math math-inline">(\star\star)</code> holds if and only if every <code class="language-math math-inline">w^{k}</code> coefficient vanishes, and for <code class="language-math math-inline">k \ge 1</code> that vanishing is exactly <code class="language-math math-inline">(\star)</code>. The "second order" refers to the <code class="language-math math-inline">q</code>-difference order (three <code class="language-math math-inline">q</code>-shifted arguments); on the coefficients the equation collapses to a two-term relation between consecutive <code class="language-math math-inline">c_k</code>, precisely because the middle coefficient factors through the <code class="language-math math-inline">(\star)</code> denominator as in Step 1. Equivalently, shifting the index to <code class="language-math math-inline">k+1</code>, the coefficient relation is</p>
+<pre><code class="language-math math-display">\Bigl( q^{\nu+2k+2} - q^{k+1} - q^{\nu+k+1} + 1 \Bigr) c_{k+1} + q^{k}\, c_k = 0,
+\qquad
+q^{\nu+2k+2} - q^{k+1} - q^{\nu+k+1} + 1 = \bigl(1 - q^{k+1}\bigr)\bigl(1 - q^{\nu+k+1}\bigr).</code></pre>
+<p><strong>Step 5 (classical contraction).</strong> In the limit <code class="language-math math-inline">q \to 1^{-}</code> the rescaled operator contracts to the ordinary Bessel operator <code class="language-math math-inline">w\, g'' + (\nu + 1)\, g' + g</code> acting on <code class="language-math math-inline">g(w)</code>: the denominators degenerate as <code class="language-math math-inline">1 - q^{k} \sim k\,(1-q)</code> and <code class="language-math math-inline">1 - q^{\nu+k} \sim (\nu+k)(1-q)</code>, so the rescaled coefficient ratio satisfies <code class="language-math math-inline">\lim_{q \to 1^{-}} (1-q)^{2}\, c_k / c_{k-1} = -1/\bigl(k(\nu+k)\bigr)</code>, the coefficient recurrence of the classical Bessel series <code class="language-math math-inline">\sum_{k} (-1)^k z^k / \bigl(k!\, (\nu+1)_k\bigr)</code> in a formal variable <code class="language-math math-inline">z</code>, where <code class="language-math math-inline">(\nu+1)_k</code> is the ordinary Pochhammer symbol. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/q-bessel-second-order-qdifference.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/q-bessel-second-order-qdifference.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:q-bessel-second-order-qdifference</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-q-bessel-c-k-recurrence-cfinite</dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.HahnExton.hahn_exton_second_order</dd>
+<dt>text</dt><dd>q-bessel-second-order-qdifference.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

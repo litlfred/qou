@@ -1,0 +1,1849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: 12 conjecture carriers axiomatised as `holds : Prop` assert nothing (qou-tsnp)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tsnp",
+  "dcterms:title": "GAP: 12 conjecture carriers axiomatised as `holds : Prop` assert nothing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T00:12:10Z",
+  "dcterms:modified": "2026-10-04T15:12:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tsnp--gap-12-conjecture-carriers-axiomatised-as-holds-pr.md"
+  },
+  "dcterms:description": "## The defect\n\nTwelve conjecture sibling carriers are axiomatised as\n\n```lean\nclass C where\n  holds : Prop\n```\n\nA field of type `Prop` names *some* proposition; it does not assert it.\n`instance : C := ⟨True⟩` discharges the class, so the carrier asserts\nnothing. This is the AGENTS.md §3b-tax failure (\"the carrier must assert\nsomething\"), in a shape neither `proof-no-empty-prop-carrier` (fires on\n*zero* fields) nor `proof-claims-unencoded`'s `true-class-field` pattern\n(fires on a field typed literally `: True`) currently catches.\n\n**Known, not new.** Named vacuous for one instance in\n[`2026-06-07-klr-gs-order-formalization-plan.md` §Layer 1](../docs/audits/2026-06-07-klr-gs-order-formalization-plan.md)\n(\"the current stub `class CrystalGraphRealization where holds : Prop` is\nvacuous\"), and as `reduction_holds : Prop` in\n[`2026-06-24-devils-advocate-wave10.md`](../docs/audits/2026-06-24-devils-advocate-wave10.md).\nThis bean is the **corpus-wide census** and the drain queue.\n\n## Scope — the 12 (verified: no library decl exists under the ref leaf)\n\n| block | class |\n|---|---|\n| `mass-theory/borromean-bloch-group-element` | `BorromeanBlochGroupElement` |\n| `mass-theory/dim-master-pentagon` | `DimMasterPentagon` |\n| `mass-theory/isospin-from-canonical-bowtie` | `IsospinFromCanonicalBowtie` |\n| `mass-theory/kashaev-density-equals-sdp-multiplicity` | `KashaevDensityEqualsSdpMultiplicity` |\n| `mass-theory/p-from-braid-mirror` | `PFromBraidMirror` |\n| `mass-theory/poincare-lefschetz-borromean` | `PoincareLefschetzBorromean` |\n| `nuclear-interactions/spin-from-so3-fiber` | `SpinFromSo3Fiber` |\n| `nuclear-interactions/t-from-trace-cyclicity` | `TFromTraceCyclicity` |\n| `nuclear-interactions/type-b-folding-cpt` | `TypeBFoldingCpt` |\n| `nuclear-interactions/wigner-su4-from-spin-isospin` | `WignerSu4FromSpinIsospin` |\n| `q-geometric-langlands/mirror-3d-3d-correspondence` | `Mirror3d3dCorrespondence` |\n| `stochastic-mechanics/lusztig-canonical-basis-q-eq-1` | `LusztigCanonicalBasisQEq1` |\n\n**Count correction.** An earlier pass put this at 18, then 16. Both were\ntoo high: 4 of the 16 (`brunnian-property-of-borromean`,\n`gs-graded-markov-trace-existence`, `hyperbolic-volume-transcendence`,\n`q-gl-conjecture`) do have substantive library formalisations, declared\nunder the **ref's leaf name in a differently-named file**, which a\nclass-name match misses. Those 4 were shadows and are now deleted. 12 is\nthe verified figure.\n\n## Repair shape\n\nPer §3b-tax and the klr plan: replace `holds : Prop` with fields that\nencode the conjecture's **content** — parameter-quantified statements in\nthe shape of the claim, so that an instance is a real commitment and\ndownstream `[C]`-conditional theorems are conditional on something.\n\nThe exemplars now reachable after the shadow deletions show the target\nshape, e.g. `QOU.Archimedean.HyperbolicVolumeIndependence.no_relation`\n(a full algebraic-independence statement) and\n`QOU.QGeometricLanglands.QGeometricLanglandsConjecture` (functor +\n`hecke_compatible` + `recovers_eigenvalue`).\n\n**Not mechanical.** Each requires reading the block's `.md` and stating\nits actual claim in Lean. Do not batch-rewrite. Do not substitute a\n`sorry`-carrying restatement for an honest one — a carrier with no\ninstance is the correct representation of an open conjecture.\n\n## Guard\n\nThis is the *ideal* end state, not a licence to fabricate content. If a\nconjecture's claim cannot yet be stated against existing types (the\n`categorical-proton` failure mode — the type has no field for the\nasserted property), the honest outcome is to say so and leave the\ncarrier, noting what type must grow first.\n\n## Progress\n\n**1 of 12 closed — `t-from-trace-cyclicity` (2026-08-09).**\n`holds : Prop` replaced by\n[`QOU/BraidsAndKnots/TFromTraceCyclicity.lean`](../content/quantum-observable-universe/lean/QOU/BraidsAndKnots/TFromTraceCyclicity.lean):\n\n- **4 unconditional theorems** — `timeReversal_involutive` (T² = id),\n  `timeReversal_crossings`, `timeReversal_perm` (generator indices + signs\n  preserved), `timeReversal_append`. Verified `lean`-direct **exit 0**;\n  `#print axioms` = `[propext]` only, **no `sorryAx`**.\n- **1 conjectural class field** — `trace_reversal_invariant`, quantified\n  over every representation and every braid word (the shape of the claim,\n  not an opaque `Prop`).\n\nSibling stub deleted; module wired into `QOU.lean`; `.ts` set to\n`validation: \"validated\"`.\n\n### Two findings from doing it\n\n1. **The block's stated derivation is a non-sequitur.** The `.md` gets\n   reversal invariance \"by the Markov trace cyclicity axiom\". Cyclicity\n   gives *rotation* invariance (`markovTrace_append_comm`); reversal is a\n   different operation and `tr(ABC) ≠ tr(CBA)` for non-commuting matrices.\n   The claim is plausible via the generator-fixing anti-automorphism, but\n   that route is not in the corpus — hence a class field, not a proof.\n   Recorded as an `authorNotes` caveat on the block.\n2. **`BraidWord` is overloaded** — `QOU.BraidWord` (a `structure` in\n   `PhotonThreading.lean`) vs `QOU.Archimedean.BraidWord (n : ℕ)`. A bare\n   `open QOU` silently resolves to the wrong one and the file will not\n   elaborate. Anything touching Hecke braid words must fully qualify.\n\n**11 remain.** Each needs the same treatment: read the `.md`, state the\nactual claim, prove what is unconditional, carry only the genuinely open\npart as a class field.\n\n\n## 2026-08-23 — census WIDENED 9x, from PR #5562 (branch bring-surface-categorical-trace)\n\nContribution from another branch, not a takeover of this bean.\n\n**A re-runnable detector now exists**: `scripts/free-prop-field-audit.py`\n(`--self-test`, 4 hand-read cases). Worth having because this bean's own count\nhistory (18 -> 16 -> 12) is the hand-count decay problem.\n\n```\nfree `: Prop` fields: 166 in 113 carrier(s), 101 file(s)\n  UNPINNED-EMPTY      109  (66%)\n  UNPINNED-FAKE-IF     39  (23%)\n  PINNED               18  (11%)\n```\n\n**113 is NOT a fourth correction of the 12 — read this before \"fixing\" the\ncount.** The three prior corrections were all downward because the earlier\nfigure was WRONG, so a bigger number here has exactly the shape of a fourth bad\ncount. It is not. Different SETS:\n\n- only **21** of the 113 have a field literally named `holds`\n- **11** are on this bean's list of 12. The twelfth, `TFromTraceCyclicity`,\n  **has since been repaired** — it now carries a real quantified statement\n  (`∀ ρ w, markovTrace ρ (timeReversal w) = markovTrace ρ w`). So the live\n  count for this bean's own scope is **11**, not 12.\n- the other **102** are outside this bean's scope by construction:\n  **67 in LIBRARY files** (`lean/QOU/**`), 30 chapter siblings, 5 glossary.\n\n**The library concentration is what the `holds`-named + conjecture-sibling scope\ncould not see**, and it is the more consequential half — these are definitions,\nnot conjecture stubs:\n\n| carrier | free fields | what the docstring says it encodes |\n|---|---|---|\n| `IwahoriHeckeAlgebra` | `hecke_relation`, `braid_relation`, `far_commute` | the Hecke presentation itself (§7a) |\n| `MarkovTraceRecursion` | `markov_axiom_holds` | the Markov axiom |\n| `ClassicalLimitFunctor` | `is_exact` | exactness — the docstring ADMITS it |\n\n**Three buckets, because not every free `Prop` is a defect.** A field PINNING it\n(`regular_iff : regular ↔ 0 < x`) makes `True` refutable. A field merely\nasserting it (`hP : P`) or using it as an antecedent (`impl : P → X`) does not —\nthe antecedent case is its own weaker defect where the CONDITIONALITY is fake\nwhile the consequents may still carry content.\n\n**Verified, not asserted**: `docs/audits/2026-08-23-free-prop-field-triviality-probe.lean`,\n`lean` exit 0 — three carriers instantiated as `⟨True, …⟩`, and a\n`[HabiroFlowSolution]`-conditional theorem shown unconditional.\n\n**Scope**: a claim about Lean ENCODINGS, not the mathematics. That\n`IwahoriHeckeAlgebra`'s Lean does not encode the Hecke relation says nothing\nabout whether the relation holds.\n\nFull write-up: `docs/audits/2026-08-23-free-prop-field-census.md`.\n\n\n### 2026-08-23 (2) — units correction, and the wiring decision this needs\n\n**Units.** The census bucket table counts **FIELDS**; a drain queue is\n**CARRIERS**. 109 `UNPINNED-EMPTY` fields sit in **77** carriers; 39 `FAKE-IF`\nfields in 32. I wrote \"109 ... carriers\" in PR #5562's body — corrected there and\nin the audit doc. Quoting the field count as a carrier count overstates the\nqueue by 40%.\n\n**The wiring decision.** Adding this as a criterion to\n`content/pipeline/lean-vacuity-axiom-audit.ts` closes a measured blind spot —\n**zero** of these carriers appear in the ledger under any criterion today. But\n`--check-ledger` exits 1 unless every non-exempt candidate carries a fresh\nverdict, so wiring it seeds a large `needs-agent` batch and turns the gate red\n**for every branch**, not just the one that wires it:\n\n| | ledger | gate |\n|---|---|---|\n| today | 124 | green |\n| wire `UNPINNED-EMPTY` only | ~201 (+77) | red until all 77 are read |\n| wire `EMPTY` + `FAKE-IF` | ~233 (+109) | red until all 109 are read |\n\nThat is a sequencing call for the owner, not something to land quietly — so it\nis recorded here rather than done. `scripts/free-prop-field-audit.py` is the\ninterim: it measures the class without gating anyone.\n\n\n## 2026-09-03 — the population is 24, and the defect is an INVERTED IMPLICATION\n\nThis bean opened on `class C where holds : Prop` — a carrier that names a\nproposition without asserting it. Measured corpus-wide on `origin/main` (2552\nfiles) with `scripts/lean-cited-not-proved-audit.py --kind prop-field`, the\nshape is broader than `holds`, and narrower than the raw `Prop`-field count.\n\n| | count |\n|---|---|\n| `Prop`-typed fields | 95 |\n| parameterised (a `Prop` used as a *component* of another field's statement) | 56 — legitimate |\n| self-nominating (a companion field's type IS the `Prop` field) | 39 |\n| — **consumed**: a proof term projects the witness | **24 — the defect** |\n| — unconsumed: an open input carried as an input | 15 — honest §3b |\n\n**The sharper statement of the defect.** The recurring encoding is\n\n```lean\nX      : Prop        -- antecedent, named but not stated\nh_X    : X           -- ...and its witness, supplied by the class\nimpl_t : X -> Q\ntheorem t [ctx] : Q := ctx.impl_t ctx.h_X\n```\n\nwhich is **inhabitation-equivalent to a single field `: Q`** (take `X := True`).\nSo the antecedent is free and a docstring reading *\"X forces Q\"* is, in the\nLean, *\"Q\"*. **The convention inverts the implication it was written to\nexpress.** `qou_ns_in_qou.lean` is the clean illustration: its docstring says\n\"observability forces chi(A) != 0\", `descartesQOU` literally sets\n`observability := True`, and steps 2-3 of the same chain ARE genuine\nimplications between content-bearing data.\n\n**A mechanical collapse is NOT the fix.** It changes nothing logically, so a\nbulk pass would be AGENTS.md §1a audit-dodging. It is not detector-destroying\n(`lean-self-assuming-audit.py` has a class-field mode that catches the collapsed\nshape — 11 corpus-wide, over 8 files disjoint from these), so it is defensible\nas a *legibility* fix, but it must never be reported as progress on derivation.\n\n**What actually closes one: a proved upstream lemma to build on.** That is what\nmade `tm_eigenspace_decomp` tractable (PR #6543) — the splitting it had been\nassuming is `JetChain.decomposition`, proved in `JetProlongation`, so the class\nwas left carrying only the two genuinely-open inputs, as equations in its own\ndata.\n\nChecked and REJECTED as targets, so the next agent does not re-open them:\n`NonAbelianStokes` (its own docstring says the carrier is self-certifying and\ngenuine models await a Mathlib Lie-valued-forms library that #6512 established\ndoes not exist); `MassGap` (`impl_witness` already forces a content-bearing\n`YangMillsMassGap`, so collapsing is logically identical); `qou_ns_in_qou`\n(scrupulously scoped under an owner directive — reported, not reshaped).\n\n**The sharpest instance, and it is not fixable here.**\n`QOU/AppendixSurreals/B1TorusKnotRowsTheorem.lean` carries `bloch_suslin : Prop`\nand `garoufalidis_le : Prop` with witnesses fed straight into the conclusion —\ntwo named literature results laundered through opaque `Prop`s — and its\nconclusion's predicate `b1_holds : Nat -> Nat -> Prop` is itself\ninstance-chosen, so the theorem is fully vacuous. Neither result is in Mathlib\nnor derivable from the corpus.\n\nBoth discriminators were found by a FALSE POSITIVE on a file opened intending to\nfix it (`noble_gas_characterization.lean`, then `BringWPlaneMonodromy.lean`) —\nin each case the detector's own output would have damaged a correct file, and\nonly reading the file stopped it.\n\nFull write-up: [`docs/audits/2026-09-03-prop-field-implication-inversion.md`](../docs/audits/2026-09-03-prop-field-implication-inversion.md).\n\n\n## 2026-09-05 — progress, and one entry whose prescribed action is WRONG\n\nThree of this list worked in order (D9 → D10 → D11), reading each block first per\n*\"not mechanical … do not batch-rewrite\"*. Two repaired; the third is mis-scoped.\n\n**Repaired, in the prescribed shape** — content encoded as caller-supplied\nparameters so the class is refutable, refutability discharged as a theorem, **no\ninstance** provided:\n\n- `IsospinFromCanonicalBowtie` (D9) — PR #6671. Content is the block's\n  `Δm/M_N = ℏ_q²·h·[2]_q·(1+ℏ_q³)/3`; conventions **read from the producer**\n  `verify_isospin_bar_anomaly.py`, and one would have been wrong if guessed —\n  `[2]_q` there is the **symmetric** `q + q⁻¹`, not `QGenericBase.qBracket`'s\n  unbalanced `1 + q`.\n- `SpinFromSo3Fiber` (D10) — PR #6683. Content is the block's own named missing\n  object, the level → Wedderburn-coefficient map, constrained at `h² = 0` and\n  `h⁴ = −3/4`. The block's Family-A identity is **derived as a theorem**, not\n  axiomatised. Guard case applied: the functor's *construction* is left unstated\n  and what must grow first is named (a level type indexed against `H₃`'s blocks).\n\n**🛑 `WignerSu4FromSpinIsospin` (D11) — the same repair would be WRONG.** A\nsubstantive D11 carrier already exists: `QOU.WignerSU4FromSpinIsospin` at\n`lean/QOU/ParticleInteractions/WignerSU4FromSpinIsospin.lean` (imported at\n`QOU.lean:421`), with two real parameter-quantified fields\n(`E_gate = E_0·log(1/W_λ)`, `c_λ = B_AME/E_gate`) plus three `: True` fields that\neach carry an `opaque marker` docstring naming why they are unstatable. The `.ts`\nrefs the **stub** instead — the names differ by **capitalisation and namespace**\n(`WignerSu4` in `QOU.BraidsAndKnots` vs `WignerSU4` in `QOU`), and the stub's own\nheader named a third path that does not exist.\n\nSo this is **this bean's own shadow case**, a fifth one its 18 → 16 → 12 correction\ncould not catch: that pass keyed on *\"the ref's leaf name in a differently-named\nfile\"*, and here the file name matches while the case and namespace do not.\nWriting content into the stub would create a second D11 competing with the real\ncarrier. **The defect is the ref, not the encoding.**\n\nBlast radius measured: **zero consumers** of either class. The ref repoint is left\nas an author decision (§0a prefers candidate-2 resolution, which would need a\nnamespace alignment in a directory that has no single convention). Finding:\n`docs/audits/2026-09-05-d11-is-a-mis-ref-not-a-vacuous-carrier.md`.\n\n**Net for this queue:** two closed, one re-classified. The syntax count is right;\nfor D11 the implied action is not.\n\n## 2026-09-05 — re-measured: the repair queue is FIVE, and my matcher was wrong five times\n\nRead every one of the twelve declarations directly (not matched). Result:\n\n**Already repaired (6):** `IsospinFromCanonicalBowtie` (#6671, this session),\n`SpinFromSo3Fiber` (#6683, this session), `PoincareLefschetzBorromean` (3 fields,\nsomeone else), `BorromeanBlochGroupElement` (`{B : Type*} [AddCommGroup B]`),\n`LusztigCanonicalBasisQEq1` (`(R : Type u) [CommRing R] (q : R)`), and\n`TFromTraceCyclicity` — the last **done differently**: stub deleted, `.ts` ref\n`qou:QOU.BraidsAndKnots.TFromTraceCyclicity` matching the library carrier's\nnamespace exactly. That is a worked example of the disposition D11 still needs.\n\n**Mis-ref (1):** `WignerSu4FromSpinIsospin` — see the 2026-09-05 section above.\n\n**GENUINELY OPEN (5):** `DimMasterPentagon`, `KashaevDensityEqualsSdpMultiplicity`,\n`PFromBraidMirror`, `TypeBFoldingCpt`, `Mirror3d3dCorrespondence`. Each confirmed to\nhave exactly ONE `^class` in its file whose sole field is `holds : Prop`.\n\nSo this bean's title (12) and its body's live count (11) are both right about the\ncensus and neither is the number **needing the repair**, which is **5**.\n\n**🛑 THE METHOD TRAP, which is the part worth keeping.** Five successive matchers,\neach returning a plausible number, each wrong on a different Lean feature: (1) missed\nthe file it was pointed at — reported 3 content-free carriers against a true 17;\n(2) read **docstring continuation lines as fields**; (3) didn't skip **module**\ndocstrings `/-! … -/`, so it read a *quoted example of the old carrier* as a live\nclass and **reported D9 and D10 as unrepaired one hour after I repaired them**;\n(4) required `where` on the declaration line, so it called two repaired carriers\nMISSING because their signatures are multi-line. Only direct reading was right.\n\nTrap 3 is the one that stings: `qou-hprp` had already written it down — *\"a grep\nthat reads comments as code would have sent an agent to fix the one file in the\nchapter that is already correct\"* — and I did exactly that, to two files, in a\nsession that had read that bean. The control that would have caught 1, 3 and 4 is\nthe same each time: **a carrier known to be repaired must not come back as\nunrepaired.**\n\nFull detail: `docs/audits/2026-09-05-qou-tsnp-queue-is-five-and-five-parsers-were-wrong.md`.\n\n## 2026-09-05 (final) — all five open carriers repaired; what is left is two author decisions\n\nThe five from the re-measurement above are closed. Each in the prescribed shape:\ncontent encoded as **caller-supplied parameters** (per `ConditionalClasses.lean`'s\nown rule — *\"an `∃` over a quantity you get to pick cannot be false, while a `∀`\nabout a quantity the caller supplies can\"*), refutability **discharged as a\ntheorem** rather than claimed in a docstring, and **no instance** provided.\n\n| carrier | PR | encoded | derived | left unstated, and what must grow first |\n|---|---|---|---|---|\n| `PFromBraidMirror` | #6728 | `involutive`, `writhe_neg`, `fixes_q` — the third is what separates `P` from bar | `p_fixed_point_writhe_zero` | `bar = P·C·T`; needs one braid-word type carrying `P`, `C`, `T` at once |\n| `DimMasterPentagon` | #6731 | master identity + specialisation | the transport | — |\n| `KashaevDensityEqualsSdpMultiplicity` | #6734 | the prefactor identity | — | the density half; said plainly rather than fabricated |\n| `Mirror3d3dCorrespondence` | #6737 | `four_loop_matches`, `borromean_h4 = −3/4` | `mirror3d3d_four_loop_value` | a 3d `N=2` partition-function type with a loop-order expansion |\n| `TypeBFoldingCpt` | #6741 | `fold_reverses`, `foldAct_involutive`, `stable_iff_fixed`, `anti_iff_moved` | **four** theorems, incl. `typeBFold_no_global_chirality_grading` | `CPT = C⊗P⊗T` (same missing object #6728 names); the type-`B`-*specifically* label needs a root-system/Cartan type |\n\nThree properties of this batch worth keeping:\n\n1. **Two carriers independently named the same missing object.** #6728 and #6741\n   both stopped at `bar = P·C·T` / `CPT = C⊗P⊗T` for the same reason — no single\n   type carries `C`, `P`, `T` and the fold action simultaneously. Two agents\n   reaching the same boundary from different blocks is evidence the boundary is\n   real, not a convenience.\n2. **#6741 re-derives a corpus result from its own repaired fields.**\n   `typeBFold_no_global_chirality_grading` entails\n   `StandardModel.Chirality.stable_matter_and_global_chirality_incompatible`.\n   That is the strongest available check that a repaired carrier asserts enough:\n   it now implies a known non-trivial fact about its own subject, and with the\n   sign the right way round.\n3. **The D11 lesson was applied prospectively, twice.** A library-twin check ran\n   before #6737 and #6741 and came back empty for the first; for the second it\n   came back **non-empty** — `QOU.BraidKnot.SymmetricCrystalPairProduction`\n   already carries the bar-invariance leg — so that leg was deliberately **not**\n   restated. D11's failure mode (a second carrier competing with a real one) was\n   avoided by design rather than caught after the fact.\n\n**Seven dead pointers dropped across the batch** — `lean/QOU/…/<Carrier>.lean`\n\"(file pending)\" headers naming files that do not exist, plus one `.md` section\nreference with no such section. This rot is systematic in the queue, not\nincidental; a carrier repair should grep its own header before trusting it.\n\n### What remains — both are author decisions, neither is repair work\n\n- **D11 `WignerSu4FromSpinIsospin` ref repoint** (the mis-ref above). Zero\n  consumers of either class, so the no-op is safe and cheap.\n- **The 2026-08-23 wiring decision** (`UNPINNED-EMPTY` as a ledger criterion,\n  which turns `--check-ledger` red corpus-wide until ~77 carriers are read).\n\nBoth are framed with evidence, options, defaults and blast radius in\n[`docs/audits/2026-09-05-four-decisions-from-the-carrier-queue.md`](../docs/audits/2026-09-05-four-decisions-from-the-carrier-queue.md)\n(PR #6740).\n\n### One defect found — it was in FOUR merged PRs, not two, and it is now fixed\n\n`voice-scholarly-default`'s `SECOND_PERSON_RE`\n([`qa-checkers-voice.ts:873`](../folio-assistant/content/pipeline/qa-checkers-voice.ts))\nlists `get` in its `you (?:can|…|get|…)` alternation, and the criterion reads\nLean docstrings when a `.lean` is present (`qa-criteria-registry.ts:177`,\n`also_invalidated_by: [\"lean\"]`). Every carrier that quoted\n`ConditionalClasses.lean`'s design rule **verbatim** therefore contains a\nmatching string, and each read `pass` **only because its sidecar predates the\nrepair**. Measured on `spin-from-so3-fiber` (#6683): recorded lean hash\n`01a66001ac03` against a live `dc3554e7761d`; `p-from-braid-mirror` (#6728),\n`828d9508850d` against `8c59ae7dbda4`.\n\n**The count needed correcting, and the correction is the point.** #6741's report\nnamed **two** siblings. Re-measured by running the actual regex over every\nsidecar'd content-block `.lean` in the tree — rather than over the two files\nnamed — the answer is **four**: #6683, #6728, #6734 (`kashaev-…`) and #6737\n(`mirror-3d-3d-…`). #6671 and #6731 never carried the quote; #6741 paraphrased.\nA report naming instances is not a measurement of the population, even when the\ninstances it names are real.\n\n**Fixed** on the decision-brief branch under the adjacent-bug rule: all four\nparaphrase the rule instead of quoting it, the regex now returns **0** hits\nacross sidecar'd content Lean, and all four verify `lean`-direct **exit 0**.\n\nThe general hazard stands and is not fixed by this: **a stale sidecar reads\nexactly like a pass**, so a sweep against a file its sidecar predates certifies\nnothing. Four criteria-clean verdicts here were about files that no longer\nexisted in that form.\n\n## 2026-09-05 (ruled) — D11 closed, and TWO MORE mis-refs found in the same shape\n\nThe author ruled *\"do as recommended\"* on the four-decision brief. D11 — the one item this\nbean had left as an author decision — is **closed**, and applying the ruling turned up two\nfurther instances of the same defect that were not in this bean's list of twelve.\n\n**D11 is closed, but not the way the brief described.** The library carrier this bean\ncalled *\"substantive, 2 real fields\"* was **uninhabitable**: both content fields quantified\nover all reals with no hypothesis, so `E_gate = E_0·log(1/W_λ)` at `E_gate := 1, E_0 := 0`\nforces `1 = 0`, and `¬ Nonempty WignerSU4FromSpinIsospin` was provable (`lean`-direct,\nexit 0). **That is a worse defect than the `holds : Prop` stub it was to replace** — a\nvacuous carrier makes a conditional theorem conditional on *nothing*; an uninhabitable one\nmakes it **vacuously true**, which reads as *proved*. Both were repaired: stub deleted,\nfile moved to `QOU/BraidsAndKnots/` so decl path matches file path, and the class\nre-stated on caller-supplied parameters.\n\n**New shape for this bean's taxonomy: `_satisfiable` as well as `_refutable`.** Every\nrepair in this queue discharged refutability. D11 shows that is only half the check —\n*\"no instance is provided\"* and *\"no instance could exist\"* are indistinguishable from\noutside, and this carrier was the second while reading as the first. Carriers should\ndischarge **both** directions.\n\n**Two more mis-refs, found by decision 4.** `quantum-langlands-dual` and\n`reverse-limit-q-to-infinity` each carry a `holds : Prop` stub **shadowing** a substantive\nlibrary carrier via §0a candidate-1 — `QOU.Conjectures.QuantumLanglandsDual` (4 fields) and\n`QOU.IwahoriHecke.TypeA.ReverseLimitQToInfinity` (a proved identity **with an instance**).\nNeither is on this bean's list of twelve, because that list was built from carriers\n*verified to have no library decl under the ref leaf* — and here the leaf names differ from\nthe ref's namespace, exactly the D11 blind spot. Both stubs deleted; the Langlands ref\nrepointed.\n\n**So the shadow class is bigger than the three this bean has recorded** (`TFromTraceCyclicity`,\nD11, and the four from the 18 → 16 → 12 correction). The mis-ref is a *sibling* defect to\n`holds : Prop`, not a subcase, and no detector in this bean's history looks for it: the\n`free-prop-field-audit` finds the vacuous class and says nothing about whether a real one\nexists elsewhere under a different name. Worth a bean of its own if the pattern recurs.\n\n### Method note — a cached `fail` prints as absent\n\n`qa-sweep`'s summary line counts only criteria **evaluated in that run**. Measured: a second\nsweep of `p-from-braid-mirror` printed `0 critical, 0 major, 0 minor` while its sidecar held\n`detangler-no-forward-ref` as `fail`/major from an earlier run. **A false clean**, and it\nwould have gone into a PR body as \"all seven blocks clean\". Read the sidecar entry, not the\nsummary. Same lesson as the stale sidecars one entry up, one level higher: the artifact that\nreports the verdict is not the verdict.\n\n\n## 2026-09-12 — contribution from `claude/w1-route3-…` (PR #7208), plus three corrections I owe this bean\n\nNot a takeover. I found this bean **after** doing four repairs, which is itself the finding.\n\n### Corrections to what I published before reading this bean\n\n1. **\"The right population query is a detector run over the tree, not a ledger query — that\n   has not been done here.\"** **Wrong.** `scripts/free-prop-field-audit.py` has existed\n   since 2026-08-23 and this bean carries its census. I reached the 2026-08-23 *probe* by\n   corpus-grep and never asked whether a *detector* had followed it.\n\n2. **My repair shape is weaker than this bean's target.** This bean says: replace\n   `holds : Prop` with fields that *encode the conjecture's content*, and *\"Not mechanical.\n   Each requires reading the block's `.md` and stating its actual claim.\"* I\n   **parameterised** — `class C (P : Prop) where holds : P` — which makes `⟨True⟩` fail to\n   type-check and moves the triviality to a *visible* instantiation site, but supplies no\n   mathematics. Measured: all four **do clear the detector**. Whether that counts as closed\n   for this bean's purposes is the bean owner's call, not mine.\n\n   Where I judged the claim genuinely unstatable against existing types, I said so in the\n   docstring rather than fabricating content — which is this bean's own **Guard**. That\n   applies to `WenzlPositivityImpliesSubstratePositivity` and `OSReflectionPositivity`\n   (no Frobenius pairing, no Reeb `U(1)`, no antipode in the import cone).\n\n3. **I polluted the census and mis-measured my own pollution.** I put demonstration\n   carriers in `content/…/QOU/ProofHygiene/SelfAssumingContexts.lean`, which the audit\n   globs. I then said \"only `PropUniverseWithConjunction` pollutes\" — that grep was against\n   a **truncated log**. Measured properly it was **both** carriers: 3 fields, 2 carriers.\n   Both are now moved to `docs/audits/2026-09-12-prop-universe-carrier-shape.lean`,\n   alongside the 2026-08-23 probe, which is where such demonstrations belong precisely\n   because the audit globs `content/**` only.\n\n### Measurements\n\n**Census is down by a third since this bean's August entry**, and four of that is mine:\n\n| | 2026-08-23 | 2026-09-12 |\n|---|---|---|\n| free `: Prop` fields | 166 | **104** |\n| carriers | 113 | **72** |\n| files | 101 | **71** |\n\nCleared by this PR (each verified absent from a fresh audit run):\n`WenzlPositivityImpliesSubstratePositivity`, `OSReflectionPositivity`,\n`DeltaLambdaPiecewise`, `BringSurfaceSmoothness`.\n\n### `--self-test` reports 3/4, and it is a STALE TEST, not a regression\n\n`CoreLeviFormContext.levi_form_regular: (carrier not found)`. The carrier was **removed\ndeliberately** as part of this very drain —\n`QOU/FluidDynamics/core_levi_form.lean` now opens *\"This module used to hold\n`CoreLeviFormContext` together with a projection that … **Why the declaration was\nempty.**\"* So the test case was fixed out of existence. Left alone here because retargeting\nanother bean's detector is that bean's call, but worth knowing: a future agent reading\n`self-test: 3/4` will otherwise conclude the detector is broken and distrust its counts.\n\n### The one that is NOT like the others\n\n`prop:brings-smoothness-resolution` is a **`proposition`**, not a conjecture sibling, and\nits cited Lean proof was `⟨⟨True, True, True⟩, trivial, trivial, trivial⟩` — the triviality\n*cashed into a claimed proof of a paper proposition*. Separate bean `qou-c46w`, priority\nhigh, awaiting an owner decision on the block kind. Scanned the other live carriers for\nthat shape (self-tested against this known positive): **no others**.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-hprp` (work-plan reorganisation 2026-10-04). Evidence: both: carriers shaped `holds : Prop` [B]; tsnp(12) likely subset of hprp(23) — verify; STALLED claim (in-progress, last update 2026-09-12)\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-tsnp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-tsnp</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-scrapped">scrapped</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: 12 conjecture carriers axiomatised as `holds : Prop` assert nothing</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-09T00:12:10Z">2026-08-09 00:12 UTC</time></span>
+      <span>Updated <time datetime="2026-10-04T15:12:47Z">2026-10-04 15:12 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tsnp--gap-12-conjecture-carriers-axiomatised-as-holds-pr.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-tsnp--gap-12-conjecture-carriers-axiomatised-as-holds-pr.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-tsnp</code></td></tr>
+      <tr><th scope="row">Status</th><td>scrapped</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-09T00:12:10Z">2026-08-09 00:12 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:12:47Z">2026-10-04 15:12 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>The defect</h2>
+<p>Twelve conjecture sibling carriers are axiomatised as</p>
+<pre><code class="language-lean">class C where
+  holds : Prop
+</code></pre>
+<p>A field of type <code>Prop</code> names <em>some</em> proposition; it does not assert it.
+<code>instance : C := ⟨True⟩</code> discharges the class, so the carrier asserts
+nothing. This is the AGENTS.md §3b-tax failure ("the carrier must assert
+something"), in a shape neither <code>proof-no-empty-prop-carrier</code> (fires on
+<em>zero</em> fields) nor <code>proof-claims-unencoded</code>'s <code>true-class-field</code> pattern
+(fires on a field typed literally <code>: True</code>) currently catches.</p>
+<p><strong>Known, not new.</strong> Named vacuous for one instance in
+<a href="../docs/audits/2026-06-07-klr-gs-order-formalization-plan.md"><code>2026-06-07-klr-gs-order-formalization-plan.md</code> §Layer 1</a>
+("the current stub <code>class CrystalGraphRealization where holds : Prop</code> is
+vacuous"), and as <code>reduction_holds : Prop</code> in
+<a href="../docs/audits/2026-06-24-devils-advocate-wave10.md"><code>2026-06-24-devils-advocate-wave10.md</code></a>.
+This bean is the <strong>corpus-wide census</strong> and the drain queue.</p>
+<h2>Scope — the 12 (verified: no library decl exists under the ref leaf)</h2>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mass-theory/borromean-bloch-group-element</code></td>
+<td><code>BorromeanBlochGroupElement</code></td>
+</tr>
+<tr>
+<td><code>mass-theory/dim-master-pentagon</code></td>
+<td><code>DimMasterPentagon</code></td>
+</tr>
+<tr>
+<td><code>mass-theory/isospin-from-canonical-bowtie</code></td>
+<td><code>IsospinFromCanonicalBowtie</code></td>
+</tr>
+<tr>
+<td><code>mass-theory/kashaev-density-equals-sdp-multiplicity</code></td>
+<td><code>KashaevDensityEqualsSdpMultiplicity</code></td>
+</tr>
+<tr>
+<td><code>mass-theory/p-from-braid-mirror</code></td>
+<td><code>PFromBraidMirror</code></td>
+</tr>
+<tr>
+<td><code>mass-theory/poincare-lefschetz-borromean</code></td>
+<td><code>PoincareLefschetzBorromean</code></td>
+</tr>
+<tr>
+<td><code>nuclear-interactions/spin-from-so3-fiber</code></td>
+<td><code>SpinFromSo3Fiber</code></td>
+</tr>
+<tr>
+<td><code>nuclear-interactions/t-from-trace-cyclicity</code></td>
+<td><code>TFromTraceCyclicity</code></td>
+</tr>
+<tr>
+<td><code>nuclear-interactions/type-b-folding-cpt</code></td>
+<td><code>TypeBFoldingCpt</code></td>
+</tr>
+<tr>
+<td><code>nuclear-interactions/wigner-su4-from-spin-isospin</code></td>
+<td><code>WignerSu4FromSpinIsospin</code></td>
+</tr>
+<tr>
+<td><code>q-geometric-langlands/mirror-3d-3d-correspondence</code></td>
+<td><code>Mirror3d3dCorrespondence</code></td>
+</tr>
+<tr>
+<td><code>stochastic-mechanics/lusztig-canonical-basis-q-eq-1</code></td>
+<td><code>LusztigCanonicalBasisQEq1</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Count correction.</strong> An earlier pass put this at 18, then 16. Both were
+too high: 4 of the 16 (<code>brunnian-property-of-borromean</code>,
+<code>gs-graded-markov-trace-existence</code>, <code>hyperbolic-volume-transcendence</code>,
+<code>q-gl-conjecture</code>) do have substantive library formalisations, declared
+under the <strong>ref's leaf name in a differently-named file</strong>, which a
+class-name match misses. Those 4 were shadows and are now deleted. 12 is
+the verified figure.</p>
+<h2>Repair shape</h2>
+<p>Per §3b-tax and the klr plan: replace <code>holds : Prop</code> with fields that
+encode the conjecture's <strong>content</strong> — parameter-quantified statements in
+the shape of the claim, so that an instance is a real commitment and
+downstream <code>[C]</code>-conditional theorems are conditional on something.</p>
+<p>The exemplars now reachable after the shadow deletions show the target
+shape, e.g. <code>QOU.Archimedean.HyperbolicVolumeIndependence.no_relation</code>
+(a full algebraic-independence statement) and
+<code>QOU.QGeometricLanglands.QGeometricLanglandsConjecture</code> (functor +
+<code>hecke_compatible</code> + <code>recovers_eigenvalue</code>).</p>
+<p><strong>Not mechanical.</strong> Each requires reading the block's <code>.md</code> and stating
+its actual claim in Lean. Do not batch-rewrite. Do not substitute a
+<code>sorry</code>-carrying restatement for an honest one — a carrier with no
+instance is the correct representation of an open conjecture.</p>
+<h2>Guard</h2>
+<p>This is the <em>ideal</em> end state, not a licence to fabricate content. If a
+conjecture's claim cannot yet be stated against existing types (the
+<code>categorical-proton</code> failure mode — the type has no field for the
+asserted property), the honest outcome is to say so and leave the
+carrier, noting what type must grow first.</p>
+<h2>Progress</h2>
+<p><strong>1 of 12 closed — <code>t-from-trace-cyclicity</code> (2026-08-09).</strong>
+<code>holds : Prop</code> replaced by
+<a href="../content/quantum-observable-universe/lean/QOU/BraidsAndKnots/TFromTraceCyclicity.lean"><code>QOU/BraidsAndKnots/TFromTraceCyclicity.lean</code></a>:</p>
+<ul>
+<li><strong>4 unconditional theorems</strong> — <code>timeReversal_involutive</code> (T² = id),
+<code>timeReversal_crossings</code>, <code>timeReversal_perm</code> (generator indices + signs
+preserved), <code>timeReversal_append</code>. Verified <code>lean</code>-direct <strong>exit 0</strong>;
+<code>#print axioms</code> = <code>[propext]</code> only, <strong>no <code>sorryAx</code></strong>.</li>
+<li><strong>1 conjectural class field</strong> — <code>trace_reversal_invariant</code>, quantified
+over every representation and every braid word (the shape of the claim,
+not an opaque <code>Prop</code>).</li>
+</ul>
+<p>Sibling stub deleted; module wired into <code>QOU.lean</code>; <code>.ts</code> set to
+<code>validation: "validated"</code>.</p>
+<h3>Two findings from doing it</h3>
+<ol>
+<li><strong>The block's stated derivation is a non-sequitur.</strong> The <code>.md</code> gets
+reversal invariance "by the Markov trace cyclicity axiom". Cyclicity
+gives <em>rotation</em> invariance (<code>markovTrace_append_comm</code>); reversal is a
+different operation and <code>tr(ABC) ≠ tr(CBA)</code> for non-commuting matrices.
+The claim is plausible via the generator-fixing anti-automorphism, but
+that route is not in the corpus — hence a class field, not a proof.
+Recorded as an <code>authorNotes</code> caveat on the block.</li>
+<li><strong><code>BraidWord</code> is overloaded</strong> — <code>QOU.BraidWord</code> (a <code>structure</code> in
+<code>PhotonThreading.lean</code>) vs <code>QOU.Archimedean.BraidWord (n : ℕ)</code>. A bare
+<code>open QOU</code> silently resolves to the wrong one and the file will not
+elaborate. Anything touching Hecke braid words must fully qualify.</li>
+</ol>
+<p><strong>11 remain.</strong> Each needs the same treatment: read the <code>.md</code>, state the
+actual claim, prove what is unconditional, carry only the genuinely open
+part as a class field.</p>
+<h2>2026-08-23 — census WIDENED 9x, from <a href="https://github.com/litlfred/qou/pull/5562">PR #5562</a> (branch bring-surface-categorical-trace)</h2>
+<p>Contribution from another branch, not a takeover of this bean.</p>
+<p><strong>A re-runnable detector now exists</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/free-prop-field-audit.py"><code>scripts/free-prop-field-audit.py</code></a>
+(<code>--self-test</code>, 4 hand-read cases). Worth having because this bean's own count
+history (18 -> 16 -> 12) is the hand-count decay problem.</p>
+<pre><code>free `: Prop` fields: 166 in 113 carrier(s), 101 file(s)
+  UNPINNED-EMPTY      109  (66%)
+  UNPINNED-FAKE-IF     39  (23%)
+  PINNED               18  (11%)
+</code></pre>
+<p><strong>113 is NOT a fourth correction of the 12 — read this before "fixing" the
+count.</strong> The three prior corrections were all downward because the earlier
+figure was WRONG, so a bigger number here has exactly the shape of a fourth bad
+count. It is not. Different SETS:</p>
+<ul>
+<li>only <strong>21</strong> of the 113 have a field literally named <code>holds</code></li>
+<li><strong>11</strong> are on this bean's list of 12. The twelfth, <code>TFromTraceCyclicity</code>,
+<strong>has since been repaired</strong> — it now carries a real quantified statement
+(<code>∀ ρ w, markovTrace ρ (timeReversal w) = markovTrace ρ w</code>). So the live
+count for this bean's own scope is <strong>11</strong>, not 12.</li>
+<li>the other <strong>102</strong> are outside this bean's scope by construction:
+<strong>67 in LIBRARY files</strong> (<code>lean/QOU/**</code>), 30 chapter siblings, 5 glossary.</li>
+</ul>
+<p><strong>The library concentration is what the <code>holds</code>-named + conjecture-sibling scope
+could not see</strong>, and it is the more consequential half — these are definitions,
+not conjecture stubs:</p>
+<table>
+<thead>
+<tr>
+<th>carrier</th>
+<th>free fields</th>
+<th>what the docstring says it encodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IwahoriHeckeAlgebra</code></td>
+<td><code>hecke_relation</code>, <code>braid_relation</code>, <code>far_commute</code></td>
+<td>the Hecke presentation itself (§7a)</td>
+</tr>
+<tr>
+<td><code>MarkovTraceRecursion</code></td>
+<td><code>markov_axiom_holds</code></td>
+<td>the Markov axiom</td>
+</tr>
+<tr>
+<td><code>ClassicalLimitFunctor</code></td>
+<td><code>is_exact</code></td>
+<td>exactness — the docstring ADMITS it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three buckets, because not every free <code>Prop</code> is a defect.</strong> A field PINNING it
+(<code>regular_iff : regular ↔ 0 &#x3C; x</code>) makes <code>True</code> refutable. A field merely
+asserting it (<code>hP : P</code>) or using it as an antecedent (<code>impl : P → X</code>) does not —
+the antecedent case is its own weaker defect where the CONDITIONALITY is fake
+while the consequents may still carry content.</p>
+<p><strong>Verified, not asserted</strong>: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-free-prop-field-triviality-probe.lean"><code>docs/audits/2026-08-23-free-prop-field-triviality-probe.lean</code></a>,
+<code>lean</code> exit 0 — three carriers instantiated as <code>⟨True, …⟩</code>, and a
+<code>[HabiroFlowSolution]</code>-conditional theorem shown unconditional.</p>
+<p><strong>Scope</strong>: a claim about Lean ENCODINGS, not the mathematics. That
+<code>IwahoriHeckeAlgebra</code>'s Lean does not encode the Hecke relation says nothing
+about whether the relation holds.</p>
+<p>Full write-up: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-08-23-free-prop-field-census.md"><code>docs/audits/2026-08-23-free-prop-field-census.md</code></a>.</p>
+<h3>2026-08-23 (2) — units correction, and the wiring decision this needs</h3>
+<p><strong>Units.</strong> The census bucket table counts <strong>FIELDS</strong>; a drain queue is
+<strong>CARRIERS</strong>. 109 <code>UNPINNED-EMPTY</code> fields sit in <strong>77</strong> carriers; 39 <code>FAKE-IF</code>
+fields in 32. I wrote "109 ... carriers" in <a href="https://github.com/litlfred/qou/pull/5562">PR #5562</a>'s body — corrected there and
+in the audit doc. Quoting the field count as a carrier count overstates the
+queue by 40%.</p>
+<p><strong>The wiring decision.</strong> Adding this as a criterion to
+<code>content/pipeline/lean-vacuity-axiom-audit.ts</code> closes a measured blind spot —
+<strong>zero</strong> of these carriers appear in the ledger under any criterion today. But
+<code>--check-ledger</code> exits 1 unless every non-exempt candidate carries a fresh
+verdict, so wiring it seeds a large <code>needs-agent</code> batch and turns the gate red
+<strong>for every branch</strong>, not just the one that wires it:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ledger</th>
+<th>gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>today</td>
+<td>124</td>
+<td>green</td>
+</tr>
+<tr>
+<td>wire <code>UNPINNED-EMPTY</code> only</td>
+<td>~201 (+77)</td>
+<td>red until all 77 are read</td>
+</tr>
+<tr>
+<td>wire <code>EMPTY</code> + <code>FAKE-IF</code></td>
+<td>~233 (+109)</td>
+<td>red until all 109 are read</td>
+</tr>
+</tbody>
+</table>
+<p>That is a sequencing call for the owner, not something to land quietly — so it
+is recorded here rather than done. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/free-prop-field-audit.py"><code>scripts/free-prop-field-audit.py</code></a> is the
+interim: it measures the class without gating anyone.</p>
+<h2>2026-09-03 — the population is 24, and the defect is an INVERTED IMPLICATION</h2>
+<p>This bean opened on <code>class C where holds : Prop</code> — a carrier that names a
+proposition without asserting it. Measured corpus-wide on <code>origin/main</code> (2552
+files) with <code>scripts/lean-cited-not-proved-audit.py --kind prop-field</code>, the
+shape is broader than <code>holds</code>, and narrower than the raw <code>Prop</code>-field count.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Prop</code>-typed fields</td>
+<td>95</td>
+</tr>
+<tr>
+<td>parameterised (a <code>Prop</code> used as a <em>component</em> of another field's statement)</td>
+<td>56 — legitimate</td>
+</tr>
+<tr>
+<td>self-nominating (a companion field's type IS the <code>Prop</code> field)</td>
+<td>39</td>
+</tr>
+<tr>
+<td>— <strong>consumed</strong>: a proof term projects the witness</td>
+<td><strong>24 — the defect</strong></td>
+</tr>
+<tr>
+<td>— unconsumed: an open input carried as an input</td>
+<td>15 — honest §3b</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The sharper statement of the defect.</strong> The recurring encoding is</p>
+<pre><code class="language-lean">X      : Prop        -- antecedent, named but not stated
+h_X    : X           -- ...and its witness, supplied by the class
+impl_t : X -> Q
+theorem t [ctx] : Q := ctx.impl_t ctx.h_X
+</code></pre>
+<p>which is <strong>inhabitation-equivalent to a single field <code>: Q</code></strong> (take <code>X := True</code>).
+So the antecedent is free and a docstring reading <em>"X forces Q"</em> is, in the
+Lean, <em>"Q"</em>. <strong>The convention inverts the implication it was written to
+express.</strong> <code>qou_ns_in_qou.lean</code> is the clean illustration: its docstring says
+"observability forces chi(A) != 0", <code>descartesQOU</code> literally sets
+<code>observability := True</code>, and steps 2-3 of the same chain ARE genuine
+implications between content-bearing data.</p>
+<p><strong>A mechanical collapse is NOT the fix.</strong> It changes nothing logically, so a
+bulk pass would be AGENTS.md §1a audit-dodging. It is not detector-destroying
+(<code>lean-self-assuming-audit.py</code> has a class-field mode that catches the collapsed
+shape — 11 corpus-wide, over 8 files disjoint from these), so it is defensible
+as a <em>legibility</em> fix, but it must never be reported as progress on derivation.</p>
+<p><strong>What actually closes one: a proved upstream lemma to build on.</strong> That is what
+made <code>tm_eigenspace_decomp</code> tractable (<a href="https://github.com/litlfred/qou/pull/6543">PR #6543</a>) — the splitting it had been
+assuming is <code>JetChain.decomposition</code>, proved in <code>JetProlongation</code>, so the class
+was left carrying only the two genuinely-open inputs, as equations in its own
+data.</p>
+<p>Checked and REJECTED as targets, so the next agent does not re-open them:
+<code>NonAbelianStokes</code> (its own docstring says the carrier is self-certifying and
+genuine models await a Mathlib Lie-valued-forms library that <a href="https://github.com/litlfred/qou/issues/6512">#6512</a> established
+does not exist); <code>MassGap</code> (<code>impl_witness</code> already forces a content-bearing
+<code>YangMillsMassGap</code>, so collapsing is logically identical); <code>qou_ns_in_qou</code>
+(scrupulously scoped under an owner directive — reported, not reshaped).</p>
+<p><strong>The sharpest instance, and it is not fixable here.</strong>
+<code>QOU/AppendixSurreals/B1TorusKnotRowsTheorem.lean</code> carries <code>bloch_suslin : Prop</code>
+and <code>garoufalidis_le : Prop</code> with witnesses fed straight into the conclusion —
+two named literature results laundered through opaque <code>Prop</code>s — and its
+conclusion's predicate <code>b1_holds : Nat -> Nat -> Prop</code> is itself
+instance-chosen, so the theorem is fully vacuous. Neither result is in Mathlib
+nor derivable from the corpus.</p>
+<p>Both discriminators were found by a FALSE POSITIVE on a file opened intending to
+fix it (<code>noble_gas_characterization.lean</code>, then <code>BringWPlaneMonodromy.lean</code>) —
+in each case the detector's own output would have damaged a correct file, and
+only reading the file stopped it.</p>
+<p>Full write-up: <a href="../docs/audits/2026-09-03-prop-field-implication-inversion.md"><code>docs/audits/2026-09-03-prop-field-implication-inversion.md</code></a>.</p>
+<h2>2026-09-05 — progress, and one entry whose prescribed action is WRONG</h2>
+<p>Three of this list worked in order (D9 → D10 → D11), reading each block first per
+<em>"not mechanical … do not batch-rewrite"</em>. Two repaired; the third is mis-scoped.</p>
+<p><strong>Repaired, in the prescribed shape</strong> — content encoded as caller-supplied
+parameters so the class is refutable, refutability discharged as a theorem, <strong>no
+instance</strong> provided:</p>
+<ul>
+<li><code>IsospinFromCanonicalBowtie</code> (D9) — <a href="https://github.com/litlfred/qou/pull/6671">PR #6671</a>. Content is the block's
+<code>Δm/M_N = ℏ_q²·h·[2]_q·(1+ℏ_q³)/3</code>; conventions <strong>read from the producer</strong>
+<code>verify_isospin_bar_anomaly.py</code>, and one would have been wrong if guessed —
+<code>[2]_q</code> there is the <strong>symmetric</strong> <code>q + q⁻¹</code>, not <code>QGenericBase.qBracket</code>'s
+unbalanced <code>1 + q</code>.</li>
+<li><code>SpinFromSo3Fiber</code> (D10) — <a href="https://github.com/litlfred/qou/pull/6683">PR #6683</a>. Content is the block's own named missing
+object, the level → Wedderburn-coefficient map, constrained at <code>h² = 0</code> and
+<code>h⁴ = −3/4</code>. The block's Family-A identity is <strong>derived as a theorem</strong>, not
+axiomatised. Guard case applied: the functor's <em>construction</em> is left unstated
+and what must grow first is named (a level type indexed against <code>H₃</code>'s blocks).</li>
+</ul>
+<p><strong>🛑 <code>WignerSu4FromSpinIsospin</code> (D11) — the same repair would be WRONG.</strong> A
+substantive D11 carrier already exists: <code>QOU.WignerSU4FromSpinIsospin</code> at
+<code>lean/QOU/ParticleInteractions/WignerSU4FromSpinIsospin.lean</code> (imported at
+<code>QOU.lean:421</code>), with two real parameter-quantified fields
+(<code>E_gate = E_0·log(1/W_λ)</code>, <code>c_λ = B_AME/E_gate</code>) plus three <code>: True</code> fields that
+each carry an <code>opaque marker</code> docstring naming why they are unstatable. The <code>.ts</code>
+refs the <strong>stub</strong> instead — the names differ by <strong>capitalisation and namespace</strong>
+(<code>WignerSu4</code> in <code>QOU.BraidsAndKnots</code> vs <code>WignerSU4</code> in <code>QOU</code>), and the stub's own
+header named a third path that does not exist.</p>
+<p>So this is <strong>this bean's own shadow case</strong>, a fifth one its 18 → 16 → 12 correction
+could not catch: that pass keyed on <em>"the ref's leaf name in a differently-named
+file"</em>, and here the file name matches while the case and namespace do not.
+Writing content into the stub would create a second D11 competing with the real
+carrier. <strong>The defect is the ref, not the encoding.</strong></p>
+<p>Blast radius measured: <strong>zero consumers</strong> of either class. The ref repoint is left
+as an author decision (§0a prefers candidate-2 resolution, which would need a
+namespace alignment in a directory that has no single convention). Finding:
+<a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-d11-is-a-mis-ref-not-a-vacuous-carrier.md"><code>docs/audits/2026-09-05-d11-is-a-mis-ref-not-a-vacuous-carrier.md</code></a>.</p>
+<p><strong>Net for this queue:</strong> two closed, one re-classified. The syntax count is right;
+for D11 the implied action is not.</p>
+<h2>2026-09-05 — re-measured: the repair queue is FIVE, and my matcher was wrong five times</h2>
+<p>Read every one of the twelve declarations directly (not matched). Result:</p>
+<p><strong>Already repaired (6):</strong> <code>IsospinFromCanonicalBowtie</code> (<a href="https://github.com/litlfred/qou/issues/6671">#6671</a>, this session),
+<code>SpinFromSo3Fiber</code> (<a href="https://github.com/litlfred/qou/issues/6683">#6683</a>, this session), <code>PoincareLefschetzBorromean</code> (3 fields,
+someone else), <code>BorromeanBlochGroupElement</code> (<code>{B : Type*} [AddCommGroup B]</code>),
+<code>LusztigCanonicalBasisQEq1</code> (<code>(R : Type u) [CommRing R] (q : R)</code>), and
+<code>TFromTraceCyclicity</code> — the last <strong>done differently</strong>: stub deleted, <code>.ts</code> ref
+<code>qou:QOU.BraidsAndKnots.TFromTraceCyclicity</code> matching the library carrier's
+namespace exactly. That is a worked example of the disposition D11 still needs.</p>
+<p><strong>Mis-ref (1):</strong> <code>WignerSu4FromSpinIsospin</code> — see the 2026-09-05 section above.</p>
+<p><strong>GENUINELY OPEN (5):</strong> <code>DimMasterPentagon</code>, <code>KashaevDensityEqualsSdpMultiplicity</code>,
+<code>PFromBraidMirror</code>, <code>TypeBFoldingCpt</code>, <code>Mirror3d3dCorrespondence</code>. Each confirmed to
+have exactly ONE <code>^class</code> in its file whose sole field is <code>holds : Prop</code>.</p>
+<p>So this bean's title (12) and its body's live count (11) are both right about the
+census and neither is the number <strong>needing the repair</strong>, which is <strong>5</strong>.</p>
+<p><strong>🛑 THE METHOD TRAP, which is the part worth keeping.</strong> Five successive matchers,
+each returning a plausible number, each wrong on a different Lean feature: (1) missed
+the file it was pointed at — reported 3 content-free carriers against a true 17;
+(2) read <strong>docstring continuation lines as fields</strong>; (3) didn't skip <strong>module</strong>
+docstrings <code>/-! … -/</code>, so it read a <em>quoted example of the old carrier</em> as a live
+class and <strong>reported D9 and D10 as unrepaired one hour after I repaired them</strong>;
+(4) required <code>where</code> on the declaration line, so it called two repaired carriers
+MISSING because their signatures are multi-line. Only direct reading was right.</p>
+<p>Trap 3 is the one that stings: <a href="../qou-hprp/"><code>qou-hprp</code></a> had already written it down — <em>"a grep
+that reads comments as code would have sent an agent to fix the one file in the
+chapter that is already correct"</em> — and I did exactly that, to two files, in a
+session that had read that bean. The control that would have caught 1, 3 and 4 is
+the same each time: <strong>a carrier known to be repaired must not come back as
+unrepaired.</strong></p>
+<p>Full detail: <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-05-qou-tsnp-queue-is-five-and-five-parsers-were-wrong.md"><code>docs/audits/2026-09-05-qou-tsnp-queue-is-five-and-five-parsers-were-wrong.md</code></a>.</p>
+<h2>2026-09-05 (final) — all five open carriers repaired; what is left is two author decisions</h2>
+<p>The five from the re-measurement above are closed. Each in the prescribed shape:
+content encoded as <strong>caller-supplied parameters</strong> (per <code>ConditionalClasses.lean</code>'s
+own rule — <em>"an <code>∃</code> over a quantity you get to pick cannot be false, while a <code>∀</code>
+about a quantity the caller supplies can"</em>), refutability <strong>discharged as a
+theorem</strong> rather than claimed in a docstring, and <strong>no instance</strong> provided.</p>
+<table>
+<thead>
+<tr>
+<th>carrier</th>
+<th>PR</th>
+<th>encoded</th>
+<th>derived</th>
+<th>left unstated, and what must grow first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PFromBraidMirror</code></td>
+<td><a href="https://github.com/litlfred/qou/issues/6728">#6728</a></td>
+<td><code>involutive</code>, <code>writhe_neg</code>, <code>fixes_q</code> — the third is what separates <code>P</code> from bar</td>
+<td><code>p_fixed_point_writhe_zero</code></td>
+<td><code>bar = P·C·T</code>; needs one braid-word type carrying <code>P</code>, <code>C</code>, <code>T</code> at once</td>
+</tr>
+<tr>
+<td><code>DimMasterPentagon</code></td>
+<td><a href="https://github.com/litlfred/qou/issues/6731">#6731</a></td>
+<td>master identity + specialisation</td>
+<td>the transport</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>KashaevDensityEqualsSdpMultiplicity</code></td>
+<td><a href="https://github.com/litlfred/qou/issues/6734">#6734</a></td>
+<td>the prefactor identity</td>
+<td>—</td>
+<td>the density half; said plainly rather than fabricated</td>
+</tr>
+<tr>
+<td><code>Mirror3d3dCorrespondence</code></td>
+<td><a href="https://github.com/litlfred/qou/issues/6737">#6737</a></td>
+<td><code>four_loop_matches</code>, <code>borromean_h4 = −3/4</code></td>
+<td><code>mirror3d3d_four_loop_value</code></td>
+<td>a 3d <code>N=2</code> partition-function type with a loop-order expansion</td>
+</tr>
+<tr>
+<td><code>TypeBFoldingCpt</code></td>
+<td><a href="https://github.com/litlfred/qou/issues/6741">#6741</a></td>
+<td><code>fold_reverses</code>, <code>foldAct_involutive</code>, <code>stable_iff_fixed</code>, <code>anti_iff_moved</code></td>
+<td><strong>four</strong> theorems, incl. <code>typeBFold_no_global_chirality_grading</code></td>
+<td><code>CPT = C⊗P⊗T</code> (same missing object <a href="https://github.com/litlfred/qou/issues/6728">#6728</a> names); the type-<code>B</code>-<em>specifically</em> label needs a root-system/Cartan type</td>
+</tr>
+</tbody>
+</table>
+<p>Three properties of this batch worth keeping:</p>
+<ol>
+<li><strong>Two carriers independently named the same missing object.</strong> <a href="https://github.com/litlfred/qou/issues/6728">#6728</a> and <a href="https://github.com/litlfred/qou/issues/6741">#6741</a>
+both stopped at <code>bar = P·C·T</code> / <code>CPT = C⊗P⊗T</code> for the same reason — no single
+type carries <code>C</code>, <code>P</code>, <code>T</code> and the fold action simultaneously. Two agents
+reaching the same boundary from different blocks is evidence the boundary is
+real, not a convenience.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/6741">#6741</a> re-derives a corpus result from its own repaired fields.</strong>
+<code>typeBFold_no_global_chirality_grading</code> entails
+<code>StandardModel.Chirality.stable_matter_and_global_chirality_incompatible</code>.
+That is the strongest available check that a repaired carrier asserts enough:
+it now implies a known non-trivial fact about its own subject, and with the
+sign the right way round.</li>
+<li><strong>The D11 lesson was applied prospectively, twice.</strong> A library-twin check ran
+before <a href="https://github.com/litlfred/qou/issues/6737">#6737</a> and <a href="https://github.com/litlfred/qou/issues/6741">#6741</a> and came back empty for the first; for the second it
+came back <strong>non-empty</strong> — <code>QOU.BraidKnot.SymmetricCrystalPairProduction</code>
+already carries the bar-invariance leg — so that leg was deliberately <strong>not</strong>
+restated. D11's failure mode (a second carrier competing with a real one) was
+avoided by design rather than caught after the fact.</li>
+</ol>
+<p><strong>Seven dead pointers dropped across the batch</strong> — <code>lean/QOU/…/&#x3C;Carrier>.lean</code>
+"(file pending)" headers naming files that do not exist, plus one <code>.md</code> section
+reference with no such section. This rot is systematic in the queue, not
+incidental; a carrier repair should grep its own header before trusting it.</p>
+<h3>What remains — both are author decisions, neither is repair work</h3>
+<ul>
+<li><strong>D11 <code>WignerSu4FromSpinIsospin</code> ref repoint</strong> (the mis-ref above). Zero
+consumers of either class, so the no-op is safe and cheap.</li>
+<li><strong>The 2026-08-23 wiring decision</strong> (<code>UNPINNED-EMPTY</code> as a ledger criterion,
+which turns <code>--check-ledger</code> red corpus-wide until ~77 carriers are read).</li>
+</ul>
+<p>Both are framed with evidence, options, defaults and blast radius in
+<a href="../docs/audits/2026-09-05-four-decisions-from-the-carrier-queue.md"><code>docs/audits/2026-09-05-four-decisions-from-the-carrier-queue.md</code></a>
+(<a href="https://github.com/litlfred/qou/pull/6740">PR #6740</a>).</p>
+<h3>One defect found — it was in FOUR merged PRs, not two, and it is now fixed</h3>
+<p><code>voice-scholarly-default</code>'s <code>SECOND_PERSON_RE</code>
+(<a href="../folio-assistant/content/pipeline/qa-checkers-voice.ts"><code>qa-checkers-voice.ts:873</code></a>)
+lists <code>get</code> in its <code>you (?:can|…|get|…)</code> alternation, and the criterion reads
+Lean docstrings when a <code>.lean</code> is present (<code>qa-criteria-registry.ts:177</code>,
+<code>also_invalidated_by: ["lean"]</code>). Every carrier that quoted
+<code>ConditionalClasses.lean</code>'s design rule <strong>verbatim</strong> therefore contains a
+matching string, and each read <code>pass</code> <strong>only because its sidecar predates the
+repair</strong>. Measured on <code>spin-from-so3-fiber</code> (<a href="https://github.com/litlfred/qou/issues/6683">#6683</a>): recorded lean hash
+<a href="https://github.com/litlfred/qou/commit/01a66001ac03"><code>01a66001ac03</code></a> against a live <a href="https://github.com/litlfred/qou/commit/dc3554e7761d"><code>dc3554e7761d</code></a>; <code>p-from-braid-mirror</code> (<a href="https://github.com/litlfred/qou/issues/6728">#6728</a>),
+<a href="https://github.com/litlfred/qou/commit/828d9508850d"><code>828d9508850d</code></a> against <a href="https://github.com/litlfred/qou/commit/8c59ae7dbda4"><code>8c59ae7dbda4</code></a>.</p>
+<p><strong>The count needed correcting, and the correction is the point.</strong> <a href="https://github.com/litlfred/qou/issues/6741">#6741</a>'s report
+named <strong>two</strong> siblings. Re-measured by running the actual regex over every
+sidecar'd content-block <code>.lean</code> in the tree — rather than over the two files
+named — the answer is <strong>four</strong>: <a href="https://github.com/litlfred/qou/issues/6683">#6683</a>, <a href="https://github.com/litlfred/qou/issues/6728">#6728</a>, <a href="https://github.com/litlfred/qou/issues/6734">#6734</a> (<code>kashaev-…</code>) and <a href="https://github.com/litlfred/qou/issues/6737">#6737</a>
+(<code>mirror-3d-3d-…</code>). <a href="https://github.com/litlfred/qou/issues/6671">#6671</a> and <a href="https://github.com/litlfred/qou/issues/6731">#6731</a> never carried the quote; <a href="https://github.com/litlfred/qou/issues/6741">#6741</a> paraphrased.
+A report naming instances is not a measurement of the population, even when the
+instances it names are real.</p>
+<p><strong>Fixed</strong> on the decision-brief branch under the adjacent-bug rule: all four
+paraphrase the rule instead of quoting it, the regex now returns <strong>0</strong> hits
+across sidecar'd content Lean, and all four verify <code>lean</code>-direct <strong>exit 0</strong>.</p>
+<p>The general hazard stands and is not fixed by this: <strong>a stale sidecar reads
+exactly like a pass</strong>, so a sweep against a file its sidecar predates certifies
+nothing. Four criteria-clean verdicts here were about files that no longer
+existed in that form.</p>
+<h2>2026-09-05 (ruled) — D11 closed, and TWO MORE mis-refs found in the same shape</h2>
+<p>The author ruled <em>"do as recommended"</em> on the four-decision brief. D11 — the one item this
+bean had left as an author decision — is <strong>closed</strong>, and applying the ruling turned up two
+further instances of the same defect that were not in this bean's list of twelve.</p>
+<p><strong>D11 is closed, but not the way the brief described.</strong> The library carrier this bean
+called <em>"substantive, 2 real fields"</em> was <strong>uninhabitable</strong>: both content fields quantified
+over all reals with no hypothesis, so <code>E_gate = E_0·log(1/W_λ)</code> at <code>E_gate := 1, E_0 := 0</code>
+forces <code>1 = 0</code>, and <code>¬ Nonempty WignerSU4FromSpinIsospin</code> was provable (<code>lean</code>-direct,
+exit 0). <strong>That is a worse defect than the <code>holds : Prop</code> stub it was to replace</strong> — a
+vacuous carrier makes a conditional theorem conditional on <em>nothing</em>; an uninhabitable one
+makes it <strong>vacuously true</strong>, which reads as <em>proved</em>. Both were repaired: stub deleted,
+file moved to <code>QOU/BraidsAndKnots/</code> so decl path matches file path, and the class
+re-stated on caller-supplied parameters.</p>
+<p><strong>New shape for this bean's taxonomy: <code>_satisfiable</code> as well as <code>_refutable</code>.</strong> Every
+repair in this queue discharged refutability. D11 shows that is only half the check —
+<em>"no instance is provided"</em> and <em>"no instance could exist"</em> are indistinguishable from
+outside, and this carrier was the second while reading as the first. Carriers should
+discharge <strong>both</strong> directions.</p>
+<p><strong>Two more mis-refs, found by decision 4.</strong> <code>quantum-langlands-dual</code> and
+<code>reverse-limit-q-to-infinity</code> each carry a <code>holds : Prop</code> stub <strong>shadowing</strong> a substantive
+library carrier via §0a candidate-1 — <code>QOU.Conjectures.QuantumLanglandsDual</code> (4 fields) and
+<code>QOU.IwahoriHecke.TypeA.ReverseLimitQToInfinity</code> (a proved identity <strong>with an instance</strong>).
+Neither is on this bean's list of twelve, because that list was built from carriers
+<em>verified to have no library decl under the ref leaf</em> — and here the leaf names differ from
+the ref's namespace, exactly the D11 blind spot. Both stubs deleted; the Langlands ref
+repointed.</p>
+<p><strong>So the shadow class is bigger than the three this bean has recorded</strong> (<code>TFromTraceCyclicity</code>,
+D11, and the four from the 18 → 16 → 12 correction). The mis-ref is a <em>sibling</em> defect to
+<code>holds : Prop</code>, not a subcase, and no detector in this bean's history looks for it: the
+<code>free-prop-field-audit</code> finds the vacuous class and says nothing about whether a real one
+exists elsewhere under a different name. Worth a bean of its own if the pattern recurs.</p>
+<h3>Method note — a cached <code>fail</code> prints as absent</h3>
+<p><code>qa-sweep</code>'s summary line counts only criteria <strong>evaluated in that run</strong>. Measured: a second
+sweep of <code>p-from-braid-mirror</code> printed <code>0 critical, 0 major, 0 minor</code> while its sidecar held
+<code>detangler-no-forward-ref</code> as <code>fail</code>/major from an earlier run. <strong>A false clean</strong>, and it
+would have gone into a PR body as "all seven blocks clean". Read the sidecar entry, not the
+summary. Same lesson as the stale sidecars one entry up, one level higher: the artifact that
+reports the verdict is not the verdict.</p>
+<h2>2026-09-12 — contribution from <code>claude/w1-route3-…</code> (<a href="https://github.com/litlfred/qou/pull/7208">PR #7208</a>), plus three corrections I owe this bean</h2>
+<p>Not a takeover. I found this bean <strong>after</strong> doing four repairs, which is itself the finding.</p>
+<h3>Corrections to what I published before reading this bean</h3>
+<ol>
+<li>
+<p><strong>"The right population query is a detector run over the tree, not a ledger query — that
+has not been done here."</strong> <strong>Wrong.</strong> <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/free-prop-field-audit.py"><code>scripts/free-prop-field-audit.py</code></a> has existed
+since 2026-08-23 and this bean carries its census. I reached the 2026-08-23 <em>probe</em> by
+corpus-grep and never asked whether a <em>detector</em> had followed it.</p>
+</li>
+<li>
+<p><strong>My repair shape is weaker than this bean's target.</strong> This bean says: replace
+<code>holds : Prop</code> with fields that <em>encode the conjecture's content</em>, and <em>"Not mechanical.
+Each requires reading the block's <code>.md</code> and stating its actual claim."</em> I
+<strong>parameterised</strong> — <code>class C (P : Prop) where holds : P</code> — which makes <code>⟨True⟩</code> fail to
+type-check and moves the triviality to a <em>visible</em> instantiation site, but supplies no
+mathematics. Measured: all four <strong>do clear the detector</strong>. Whether that counts as closed
+for this bean's purposes is the bean owner's call, not mine.</p>
+<p>Where I judged the claim genuinely unstatable against existing types, I said so in the
+docstring rather than fabricating content — which is this bean's own <strong>Guard</strong>. That
+applies to <code>WenzlPositivityImpliesSubstratePositivity</code> and <code>OSReflectionPositivity</code>
+(no Frobenius pairing, no Reeb <code>U(1)</code>, no antipode in the import cone).</p>
+</li>
+<li>
+<p><strong>I polluted the census and mis-measured my own pollution.</strong> I put demonstration
+carriers in <code>content/…/QOU/ProofHygiene/SelfAssumingContexts.lean</code>, which the audit
+globs. I then said "only <code>PropUniverseWithConjunction</code> pollutes" — that grep was against
+a <strong>truncated log</strong>. Measured properly it was <strong>both</strong> carriers: 3 fields, 2 carriers.
+Both are now moved to <a href="https://github.com/litlfred/qou/blob/HEAD/docs/audits/2026-09-12-prop-universe-carrier-shape.lean"><code>docs/audits/2026-09-12-prop-universe-carrier-shape.lean</code></a>,
+alongside the 2026-08-23 probe, which is where such demonstrations belong precisely
+because the audit globs <code>content/**</code> only.</p>
+</li>
+</ol>
+<h3>Measurements</h3>
+<p><strong>Census is down by a third since this bean's August entry</strong>, and four of that is mine:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2026-08-23</th>
+<th>2026-09-12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>free <code>: Prop</code> fields</td>
+<td>166</td>
+<td><strong>104</strong></td>
+</tr>
+<tr>
+<td>carriers</td>
+<td>113</td>
+<td><strong>72</strong></td>
+</tr>
+<tr>
+<td>files</td>
+<td>101</td>
+<td><strong>71</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Cleared by this PR (each verified absent from a fresh audit run):
+<code>WenzlPositivityImpliesSubstratePositivity</code>, <code>OSReflectionPositivity</code>,
+<code>DeltaLambdaPiecewise</code>, <code>BringSurfaceSmoothness</code>.</p>
+<h3><code>--self-test</code> reports 3/4, and it is a STALE TEST, not a regression</h3>
+<p><code>CoreLeviFormContext.levi_form_regular: (carrier not found)</code>. The carrier was <strong>removed
+deliberately</strong> as part of this very drain —
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/FluidDynamics/core_levi_form.lean"><code>QOU/FluidDynamics/core_levi_form.lean</code></a> now opens <em>"This module used to hold
+<code>CoreLeviFormContext</code> together with a projection that … <strong>Why the declaration was
+empty.</strong>"</em> So the test case was fixed out of existence. Left alone here because retargeting
+another bean's detector is that bean's call, but worth knowing: a future agent reading
+<code>self-test: 3/4</code> will otherwise conclude the detector is broken and distrust its counts.</p>
+<h3>The one that is NOT like the others</h3>
+<p><code>prop:brings-smoothness-resolution</code> is a <strong><code>proposition</code></strong>, not a conjecture sibling, and
+its cited Lean proof was <code>⟨⟨True, True, True⟩, trivial, trivial, trivial⟩</code> — the triviality
+<em>cashed into a claimed proof of a paper proposition</em>. Separate bean <a href="../qou-c46w/"><code>qou-c46w</code></a>, priority
+high, awaiting an owner decision on the block kind. Scanned the other live carriers for
+that shape (self-tested against this known positive): <strong>no others</strong>.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <a href="../qou-hprp/"><code>qou-hprp</code></a> (work-plan reorganisation 2026-10-04). Evidence: both: carriers shaped <code>holds : Prop</code> [B]; tsnp(12) likely subset of hprp(23) — verify; STALLED claim (in-progress, last update 2026-09-12)
+Content is untouched; only this work item is closed.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

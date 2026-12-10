@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vaud",
+  "dcterms:title": "The committed vacuity-audit JSON is stale by 78 defects — it reports 44 where the corpus has 122",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-08-08T16:20:00Z",
+  "dcterms:modified": "2026-08-19T21:17:20Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vaud--the-committed-vacuity-audit-json-is-stale-by-78-defects.md"
+  },
+  "dcterms:description": "Found while measuring an unrelated detector change (`vrfw`), and filed\nseparately so that change stays reviewable.\n\n`docs/audits/2026-06-17-lean-vacuity-axiom-audit.json` is the committed output\nof `content/pipeline/lean-vacuity-axiom-audit.ts`. Regenerating it against the\ncurrent corpus, **with the detector unmodified**:\n\n| | hits | exempt | defects |\n|---|---|---|---|\n| committed on `main` | 126 | 82 | **44** |\n| regenerated, same detector | 203 | 81 | **122** |\n\nSet-diff on `(file, line, category, decl)`: **96 added, 15 removed.**\n\nThe 15 removals are mostly the same declarations under a changed `decl`\nspelling — `A5Irrep.reebCasimir_not_injective` → `reebCasimir_not_injective`,\n`JonesBirthday.exists_knot` → `exists_knot` — i.e. a namespace-qualification\nchange in the emitter, not findings that went away. The 96 additions are corpus\ndrift: real candidates that have landed since the file was last regenerated.\n\n## Why it matters\n\nThe committed artifact **understates the corpus by 78 defects**, and it is what\na reader consults. Anyone sizing the vacuity backlog from this file gets 44, and\nthe true figure is 122. Bean `qou-z3k1`'s method note already learned the\nadjacent lesson the hard way — *\"Grepping audit prose is not the same as running\nthe gate\"* — and this is the same hazard one layer down: reading the committed\noutput is not the same as regenerating it.\n\n## Reproduce\n\n```sh\nbun run content/pipeline/lean-vacuity-axiom-audit.ts content\ngit diff --stat docs/audits/2026-06-17-lean-vacuity-axiom-audit.json\n```\n\n## What this needs, and why it was not just done\n\nRegenerating is one command. Committing the result is not a mechanical act:\n\n- it moves the reported defect count 44 → 122, which will read as a regression\n  unless the drift is stated where the number is;\n- 96 candidates arrive uninspected, and the `--check-ledger` CI gate is\n  diff-scoped precisely so an inspection backlog does not block unrelated PRs.\n  Landing them all at once does not break that gate, but it does hand the\n  drain queue a large batch with no triage;\n- the file's own name pins it to `2026-06-17`, while the emitter writes to that\n  path regardless of date. Whether refreshing means overwriting a dated audit or\n  starting a new one is a convention question for whoever owns the artifact.\n\nNone of that is hard; all of it is a decision about the audit's contract rather\nthan a fix. Filed rather than swept into a detector PR.\n\n\n\n## RESOLVED 2026-08-19 (verified on current main @ 5b158ef0)\nThe committed docs/audits/2026-06-17-lean-vacuity-axiom-audit.json is now a FRESH FULL-CORPUS scan: scanned_files=2911, files_flagged=170, total_defects=99, generated 2026-08-15T23:26:52 — regenerated the same day the clobbering root cause (qou-c7jp) was fixed. The stale '44 vs 122' state this bean reported is gone. Root cause fixed + regression-tested under qou-h43i."
+}

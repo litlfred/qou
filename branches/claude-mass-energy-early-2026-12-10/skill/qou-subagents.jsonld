@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-subagents.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/mass-energy-early-2026-12-10",
+    "sha": "6e909c26b43e72c2e2fdf565f3acb6c62035e6f8",
+    "pr": "claude/mass-energy-early-2026-12-10",
+    "run": "48569288783"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-subagents",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-subagents",
+      "title": "QOU subagents with persistent memory",
+      "description": "\"The five subagents under .claude/agents/ with project memory, what each remembers, and how a session hands them context.\"",
+      "instructionsPath": "skills/local/qou-subagents.md",
+      "instructionLines": 137,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l1h5",
+  "dcterms:title": "WALL (out of scope, honest): faithfulness leg / P,NP,#P complexity theory — NO Mathlib infra exists AND #P-hardness⇏P≠NP is a real barrier. Keep PNeqNPInQOU opaque; do NOT fabricate",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:21:38Z",
+  "dcterms:modified": "2026-11-22T21:58:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-b1je/",
+    "dcterms:identifier": "qou-b1je",
+    "dcterms:title": "EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l1h5--wall-out-of-scope-honest-faithfulness-leg-pnpp-com.md"
+  },
+  "dcterms:description": "## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Honest out-of-scope wall; nothing has changed it."
+}

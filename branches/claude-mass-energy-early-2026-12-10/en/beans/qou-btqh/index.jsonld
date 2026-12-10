@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-btqh",
+  "dcterms:title": "GAP: drain upstream float64 feeding braid-encoding-audit cross-check (option_b_proton_mass_full_chain + markov-trace-assembly)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-03T11:07:00Z",
+  "dcterms:modified": "2026-09-04T06:37:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-btqh--gap-drain-upstream-float64-feeding-braid-encoding.md"
+  },
+  "dcterms:description": "Split off from qou-6sts (raw-float64 ratchet drain, 2026-09-03). The\nbraid-encoding-audit witness cannot reach 0 dirty float64 fields by a\nproducer-side fix, because 6 of its fields ECHO float64 stored upstream:\n\n- `tr_M_cross_check.proton.phase_1_6_closed_form` and\n  `.electron.phase_1_6_closed_form` read `tr_M_at_q0` from\n  `option-b-proton-mass-full-chain.witness.json` — **float64 in that upstream\n  witness** (producer `computations/option_b_proton_mass_full_chain.py`).\n- `.markov_trace_assembly_chain` reads `target_value` from\n  `markov-trace-assembly-proton.derivation.json` — likewise float64.\n- `.axiomatic_content_block` (1.88432) is a hardcoded 6-sig-fig content-block\n  quote consumed by an assertion.\n- the two assertion metrics comparing those float64 quantities.\n\nFix at the SOURCE: make `option_b_proton_mass_full_chain.py` and the\nmarkov-trace-assembly producer carry `mpmath.mpf` end-to-end and serialize with\n`_precision.fmt`, then re-run braid_encoding_audit.py; the 6 residual fields\nshould clear to full precision. Do NOT stringify the upstream floats downstream\nto fake a ratchet pass (that is the 'float64 input poisons the result' anti-pattern).\nRun scripts/precision-gates.sh --changed at each producer. This is a cross-producer\nchange (2 upstream producers + 1 content-block quote), out of scope for the 6sts\nproducer-side drain.\n\nDRAINED (2026-09-04). 4 commits pushed on claude/cool-johnson-t1wveh (PR #6569): option_b + proton-assembly derivation + braid-encoding-audit all carry tr_M(q_0) as mpf/full-precision strings, not float64. braid-encoding-audit 6->0, option-b 8->0; both baseline entries removed (stricter than 0). Verified: raw-float64 --strict NEW=2/REGRESSED=0, the 2 NEW inherited from main (toroidal-legendre-weinberg-gate, c2-diagonal probe), not my files. axiomatic_content_block carried verbatim as '1.88432' (6-sig-fig approx quote; NOT padded). Assertion 2 still FAILS by design (0.392 two-route tr_M disagreement, bean qou-soj6) - untouched. Tree clean. Awaiting merge permission.\n\nMERGED 2026-09-04 (PR #6569, rebase-and-merge, main HEAD 100f218a7c). prepare-merge: rebased through main's ~70 commits of churn (2 passes), producers re-run clean post-rebase, drain held (0 known-dirty). Isolation verified: my 3 files cited in ZERO red precision gates; raw-float64 --strict REGRESSED=0, all NEW dirty inherited from main (toroidal-legendre, c2-diagonal +3, other arcs). Copilot review requested."
+}

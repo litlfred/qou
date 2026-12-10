@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yofd",
+  "dcterms:title": "W2: E_unit higher-order counit via Broda/Magnus uploads (deuteron -9.2% residual; coordinate #4127)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T15:53:19Z",
+  "dcterms:modified": "2026-07-24T20:55:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yofd--w2-e-unit-higher-order-counit-via-brodamagnus-uplo.md"
+  },
+  "dcterms:description": ""
+}

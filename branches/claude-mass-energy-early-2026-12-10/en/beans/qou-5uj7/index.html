@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral distance = tropical limit of the Feynman path sum: formalize d_Connes = minimal Reeb step count (qou-5uj7)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5uj7",
+  "dcterms:title": "Spectral distance = tropical limit of the Feynman path sum: formalize d_Connes = minimal Reeb step count",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T12:04:33Z",
+  "dcterms:modified": "2026-11-24T09:20:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5uj7--spectral-distance-tropical-limit-of-the-feynman-pa.md"
+  },
+  "dcterms:description": "Branch: claude/anchor-followups-2026-08-08. From the owner's question: \"can we\nformalize that spectral distance is an aggregation of computational distances?\nis this like the computational paths in Feynman diagrams?\"\n\nAnswer: yes to both, and the corpus already holds both halves. Precise below,\nwith established results separated from the QOU-specific step that is NOT.\n\n## THE STATEMENT\n\nConnes spectral distance and the Feynman path sum are THE SAME PATH STRUCTURE\nunder two different semirings:\n\n    Feynman            (C, +, x)              weight e^{iS/hbar}   coherent SUM\n    Connes/Wasserstein (R u {inf}, min, +)    weight = cost        MINIMUM\n\nrelated by TROPICALIZATION: Sum_paths e^{-S/hbar} -> min_paths S as hbar -> 0\n(Laplace / Varadhan; Maslov dequantization). So the spectral distance is the\nTROPICAL LIMIT of the path sum.\n\n## IS IT AN AGGREGATION? Yes -- of TRANSPORT PLANS, not of paths.\n\nConnes distance has exactly the Kantorovich-Rubinstein form:\n\n    d_Connes(phi,psi) = sup{ |phi(a) - psi(a)| : ||[D,a]|| <= 1 }\n    W_1(mu,nu)        = sup{ Int f dmu - Int f dnu : Lip(f) <= 1 }\n\n||[D,a]|| IS the Lipschitz seminorm. So Connes distance is a NONCOMMUTATIVE\nWASSERSTEIN-1 distance, i.e. an optimal-transport cost. The AGGREGATION is on\nthe PRIMAL side -- min over couplings pi of Int d(x,y) dpi, each coupling\naggregating mass x distance -- and the sup formula is its DUAL. On a discrete\nstructure each d(x,y) is itself min-over-paths of the step count.\n\nSo: aggregation yes; but a MINIMUM over transport plans, not a coherent sum over\npaths. That is exactly the difference from Feynman, and it is the semiring.\n\n## WHAT THE CORPUS ALREADY HAS\n\n  * Path sum -> finite trace. Ch 10, QOU.FeynmanPathIntegrals:\n      lem:feynman-trace-collapse   \"Path integral collapses to a finite sum on\n                                    the eigenbasis\"\n      lem:feynman-markov-identification  \"Markov-weighted eigenbasis sum equals\n                                    the Markov trace\"\n      prop:feynman-categorical-trace, prop:feynman-classical-limit\n      folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.md\n    i.e. the corpus HAS ALREADY replaced Int Dphi e^{iS/hbar} with the Markov\n    trace on the knot eigenbasis.\n  * The algebra and trace: Hecke H_n(q) + Markov.\n  * The Dirac operator: categorical-dirac-operator{,-exists,-unique}, Lean-proved\n    existent AND unique. D_grad = q^-1 grad + (1-q^-1) iota_xi grad.\n  * The step structure: Reeb / Planck steps (discrete-planck-step.md).\n\nMISSING: the spectral distance itself. One construction. NCG appears in the\ncorpus only as ALGEBRA (the universal Kahler-differential SES,\ndocs/audits/2026-05-03-tau-hat-n-proton-realisation.md:81-87), never as metric\ngeometry -- no spectral triple is ever formed.\n\n## THE TARGET THEOREM\n\n    d_Connes(states) = minimal Reeb step count\n\nCheckable in the finite case, and a theorem statement rather than a programme.\nIf it holds, the framework has a DERIVED metric instead of the assumed ones\n(Fubini-Study on Bring's surface, round metric on P(V) = S^2) catalogued in\nqou-mumr -- which would unblock the position-space density that qou-usft is\nstuck on.\n\n## ESTABLISHED vs NOT -- do not blur these\n\n  ESTABLISHED (literature):\n    - Connes distance = Kantorovich-Rubinstein form; ||[D,a]|| as Lipschitz\n      seminorm (Rieffel, compact quantum metric spaces; d'Andrea-Martinetti for\n      the Wasserstein identification).\n    - On discrete spectral triples / graphs, Connes distance = shortest-path\n      metric. Caveat: WHICH D matters; the result is sensitive to the choice.\n    - Tropicalization of path sums (Maslov dequantization, Laplace method).\n  NOT ESTABLISHED, and this is the actual work:\n    - that QOU's REEB STEPS are the graph edges of that spectral triple. Nothing\n      currently connects the categorical Dirac operator to the Reeb step count.\n\n## THE HONEST RISK\n\nThe Feynman weight is e^{iS/hbar} -- IMAGINARY and oscillatory. Tropicalization\nis clean for e^{-S/hbar} (real, Euclidean). Getting from the corpus's\noscillatory path sum to a min-plus cost needs a Wick rotation or an equivalent.\nThe corpus's bar-involution machinery (bar-even = cosh = retained, bar-odd =\nsinh = radiated) is a PLAUSIBLE hook, since bar-even/odd is exactly a\nreal/imaginary split. That is a LEAD, not a step. Do not present it as one.\n\n## RELATION TO THE OTHER OPEN BEANS\n\n  qou-mumr  -- catalogues that all existing metrics are ASSUMED (archimedean\n               specialisation). This bean is the route to a derived one.\n  qou-usft  -- blocked on the absence of a position-space density. A derived\n               metric is the prerequisite.\n  qou-7e67  -- ruling 3, \"derive the archimedean identification\", is THIS.\n               The hyperbolic-volume -> Euclidean-length gap and the missing\n               metric are the same gap.\n\n## TRANSPORT PLANS, in detail (owner asked)\n\nA transport plan pi is a JOINT distribution on pairs: pi(x,y) = how much mass\nmoves from x to y, constrained to respect both endpoints:\n\n    Sum_y pi(x,y) = mu(x)      everything at x goes somewhere\n    Sum_x pi(x,y) = nu(y)      everything arriving at y came from somewhere\n\nIn the finite case that is literally a NON-NEGATIVE MATRIX with prescribed row\nand column sums.\n\n  PRIMAL   W_1 = min over pi of Sum_{x,y} c(x,y) pi(x,y)\n           -- minimise total MASS x DISTANCE. THIS is the aggregation: each plan\n           aggregates every bit of mass against how far it travels; you take the\n           cheapest plan.\n  DUAL     W_1 = sup over f, Lip(f) <= 1, of [ Sum f mu - Sum f nu ]\n           -- f is a PRICE. A broker collects at f(x), delivers at f(y);\n           competition forces f(x)-f(y) <= c(x,y). Best revenue = least cost.\n\nMONGE vs KANTOROVICH matters here. Monge demanded a MAP (each point goes to one\ndestination). Kantorovich allows mass to SPLIT across destinations, which is\nwhat makes the problem convex and gives duality -- and splitting is exactly what\nsuperposition needs.\n\nConnes is that dual verbatim:  measures -> states, functions -> algebra\nelements, Lip(f) <= 1 -> ||[D,a]|| <= 1.\n\n### THE CAVEAT THAT DECIDES WHERE THIS FORMALIZATION LIVES\n\nThe DUAL is clean noncommutatively; the PRIMAL is NOT. A noncommutative\n\"coupling\" needs a joint state on A (x) A with prescribed marginals, and quantum\noptimal transport is an ACTIVE RESEARCH AREA with competing, non-equivalent\ndefinitions (Carlen-Maas; De Palma-Trevisan; Golse-Mouhot-Paul). Do not assume a\nprimal exists just because the dual does.\n\n=> THEREFORE: FORMALIZE IN THE FINITE / DISCRETE CASE, where the primal is a\n   finite LP and the plan is an explicit matrix. Reeb steps suggest exactly that\n   setting. A continuum or genuinely noncommutative attempt would import an\n   unsettled research question as a dependency.\n\n## MACHINERY VERIFIED (scratchpad/connes_demo.py, exact rational arithmetic)\n\n5-cycle 0-1-2-3-4-0 with a chord 1-3. For all 10 vertex pairs:\n    shortest path == Connes dual == transport primal.   ALL AGREE.\nWeighted variant (edge (1,3) re-weighted 1 -> 3): the dual correctly reroutes,\nreproducing the WEIGHTED shortest path (d(1,3) = 2 via vertex 2, not 3).\n\nCONSEQUENCE, and it is the sharp question for QOU:\n\n    \"WHICH D\" == \"WHICH STEP COSTS\".\n\nThe Dirac operator supplies the EDGE COSTS. So the open QOU question is not\n\"can we get a metric\" -- the machinery demonstrably works -- but:\n\n    what edge costs does the CATEGORICAL DIRAC OPERATOR\n    D_grad = q^-1 grad + (1 - q^-1) iota_xi grad  actually supply,\n    and are they the Reeb step costs?\n\n## FORMALIZATION PLAN (finite case)\n\n  [ ] 1. Extract the edge/hopping structure implied by the categorical Dirac\n         operator. What are its matrix elements between adjacent states?\n  [ ] 2. Identify the STATE SET. Reeb steps act on what, exactly? Fibre states?\n         Knot types (the Ch 10 eigenbasis)? This must be pinned before any\n         distance is well-posed.\n  [ ] 3. Form the finite spectral triple (A, H, D) and compute d_Connes on it.\n  [ ] 4. Compare to the Reeb step count. TARGET THEOREM:\n             d_Connes(states) = minimal Reeb step count.\n  [ ] 5. If it holds: Lean it, finite case first.\n  [ ] 6. Only then ask whether it yields a position-space density (qou-usft).\n\n  FALSIFIER, stated up front: if the categorical Dirac operator's hopping\n  structure does not connect Reeb-adjacent states, or connects them with\n  non-uniform costs that do not match the step count, the identification is\n  FALSE and this bean should be closed negative rather than rescued.\n\n## STEP 1 DONE — what the categorical Dirac operator actually supplies\n\nDefinition (categorical-dirac-operator.md):\n\n    D_grad = q^-1 grad + (1 - q^-1) iota_xi grad  :  A -> Omega^1(A)\n\n### FINDING 1 — it is a DERIVATION, not a spectral triple. Retarget.\n\nD_grad maps A -> Omega^1(A). That is a first-order DIFFERENTIAL CALCULUS, NOT a\nself-adjoint operator on a Hilbert space. A Connes spectral triple (A, H, D)\nneeds H and a self-adjoint D with [D,a] bounded on H. The corpus has no H.\n\nBut this is GOOD news, because in NCG the commutator [D,a] REPRESENTS the\ndifferential \"da\" -- so D_grad is already playing the role of a |-> [D,a], i.e.\nexactly the object the Lipschitz seminorm is built from:\n\n    L(a) := || D_grad(a) ||_{Omega^1}\n    d(phi,psi) = sup{ |phi(a) - psi(a)| : L(a) <= 1 }\n\n=> THE RIGHT TARGET IS RIEFFEL'S COMPACT QUANTUM METRIC SPACE, not a Connes\n   spectral triple. Rieffel's framework needs a Lip-NORM (a seminorm with\n   Leibniz, kernel = scalars, and the right compactness), NOT a Hilbert space.\n   It is strictly weaker and it is what the corpus already has. Retarget step 3\n   of the plan accordingly: build the Lip-norm, not the triple.\n\n### FINDING 2 — the Reeb coefficient IS hbar_q, identically\n\n    coefficient on grad        q^-1      = 0.90091828395574149216\n    coefficient on Reeb part  (1 - q^-1) = 0.099081716044258507839\n    hbar_q = (q-1)/q                     = 0.099081716044258507839\n    difference                             4.93e-32  (round-off at 30 dps)\n\n(1 - 1/q) = (q-1)/q is an ALGEBRAIC IDENTITY, not a numerical coincidence. So\nhbar_q is structurally THE REEB-DIRECTION WEIGHT IN THE DIRAC OPERATOR -- which\nis precisely a step COST in the sense the transport picture needs. And the two\ncoefficients form a CONVEX COMBINATION summing to exactly 1:\n\n    q = 1     -> pure grad (undeformed covariant derivative)\n    q -> inf  -> pure Reeb (contact component)\n    q0        -> 90.09 % grad + 9.908 % Reeb\n\n### BEARING ON qou-adwi (the two incompatible Planck lengths)\n\nThis is structural support for the resolution hypothesised there -- that the two\nvalues are DIFFERENT QUANTITIES, not contradictory values for one:\n\n    hbar_q ~ 0.0991  = the REEB SHARE of the Dirac operator, i.e. a step cost\n    ell_P  == 1      = the TOTAL, i.e. the normalising unit\n\nand the coefficients summing to exactly 1 is the reason. Under a Lipschitz\nnormalisation L(a) <= 1 the unit is set by the whole operator, so a Reeb step\nwould carry cost proportional to hbar_q within a unit-normalised total.\n\nSTATED AS SUPPORT, NOT PROOF. I have shown the coefficients sum to 1 and that\nell_P == 1; I have NOT shown these are the same 1. Do not close qou-adwi on\nthis. It does, however, move the likely resolution from \"one of them is wrong\"\nto \"they are the share and the total\".\n\n### REVISED PLAN\n\n  [x] 1. Extract the edge/hopping structure -- DONE. It is a derivation into\n         1-forms with a q^-1 / hbar_q split between gradient and Reeb parts.\n  [ ] 2. Identify the STATE SET (fibre states? the Ch 10 knot eigenbasis?).\n         Still the blocking unknown -- no distance is well-posed without it.\n  [ ] 3. RETARGETED: build the Rieffel LIP-NORM L(a) = ||D_grad a||, verify the\n         Lip-norm axioms (Leibniz; kernel = scalars). NOT a spectral triple.\n  [ ] 4. Compute d and compare to the Reeb step count.\n  [ ] 5. Lean the finite case.\n  [ ] 6. Only then ask about a position-space density.\n\n  NEW SUB-QUESTION from Finding 2: because D_grad is a CONVEX COMBINATION of a\n  gradient part and a Reeb part, the induced metric is NOT purely the Reeb step\n  count -- it also sees the gradient direction, at 9x the weight. So the naive\n  target \"d_Connes = minimal Reeb step count\" is probably WRONG as stated: it\n  should be the Reeb count only in the q -> infinity limit, where D_grad ->\n  iota_xi grad. At q0 the metric mixes both. Revise the target theorem before\n  attempting it.\n\n## Round 77 Formalization Update (2026-11-17)\n\n- **PR**: https://github.com/litlfred/qou/pull/8270 (`6053dcb4a4cd613867cf11286810e234a6e19f69`)\n- **Lean Module**: `folio/quantum-observable-universe/lean/QOU/QBeta/DeformedVolumeParityAndDiracReebConvexSplitBrick.lean` (wired into `folio/quantum-observable-universe/lean/QOU.lean`, verified with `lean -DautoImplicit=false -s 65536` exit 0, 0 `sorry`/`axiom`/`native_decide`, 0 findings across all 7 static Lean audits).\n- **80-dps Probe & Witness**: `computations/probes/deformed_volume_parity_and_dirac_reeb_convex_split_brick_probe.py` (`scriptCommitSha: 9d5b1ea5cef1335474ac59e8528d4646769eddc6`) and `computations/probes/deformed-volume-parity-and-dirac-reeb-convex-split-brick.witness.json` (`allPassed: true`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8270, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9207 (5a350c1a535)."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-5uj7/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-5uj7</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Spectral distance = tropical limit of the Feynman path sum: formalize d_Connes = minimal Reeb step count</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-09T12:04:33Z">2026-08-09 12:04 UTC</time></span>
+      <span>Updated <time datetime="2026-11-24T09:20:48Z">2026-11-24 09:20 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5uj7--spectral-distance-tropical-limit-of-the-feynman-pa.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5uj7--spectral-distance-tropical-limit-of-the-feynman-pa.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-5uj7</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../b9cj/">Open conjectures (formal mathematics)</a> <a href="../b9cj/"><code>b9cj</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-09T12:04:33Z">2026-08-09 12:04 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T09:20:48Z">2026-11-24 09:20 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Branch: claude/anchor-followups-2026-08-08. From the owner's question: "can we
+formalize that spectral distance is an aggregation of computational distances?
+is this like the computational paths in Feynman diagrams?"</p>
+<p>Answer: yes to both, and the corpus already holds both halves. Precise below,
+with established results separated from the QOU-specific step that is NOT.</p>
+<h2>THE STATEMENT</h2>
+<p>Connes spectral distance and the Feynman path sum are THE SAME PATH STRUCTURE
+under two different semirings:</p>
+<pre><code>Feynman            (C, +, x)              weight e^{iS/hbar}   coherent SUM
+Connes/Wasserstein (R u {inf}, min, +)    weight = cost        MINIMUM
+</code></pre>
+<p>related by TROPICALIZATION: Sum_paths e^{-S/hbar} -> min_paths S as hbar -> 0
+(Laplace / Varadhan; Maslov dequantization). So the spectral distance is the
+TROPICAL LIMIT of the path sum.</p>
+<h2>IS IT AN AGGREGATION? Yes -- of TRANSPORT PLANS, not of paths.</h2>
+<p>Connes distance has exactly the Kantorovich-Rubinstein form:</p>
+<pre><code>d_Connes(phi,psi) = sup{ |phi(a) - psi(a)| : ||[D,a]|| &#x3C;= 1 }
+W_1(mu,nu)        = sup{ Int f dmu - Int f dnu : Lip(f) &#x3C;= 1 }
+</code></pre>
+<p>||[D,a]|| IS the Lipschitz seminorm. So Connes distance is a NONCOMMUTATIVE
+WASSERSTEIN-1 distance, i.e. an optimal-transport cost. The AGGREGATION is on
+the PRIMAL side -- min over couplings pi of Int d(x,y) dpi, each coupling
+aggregating mass x distance -- and the sup formula is its DUAL. On a discrete
+structure each d(x,y) is itself min-over-paths of the step count.</p>
+<p>So: aggregation yes; but a MINIMUM over transport plans, not a coherent sum over
+paths. That is exactly the difference from Feynman, and it is the semiring.</p>
+<h2>WHAT THE CORPUS ALREADY HAS</h2>
+<ul>
+<li>Path sum -> finite trace. Ch 10, QOU.FeynmanPathIntegrals:
+lem:feynman-trace-collapse   "Path integral collapses to a finite sum on
+the eigenbasis"
+lem:feynman-markov-identification  "Markov-weighted eigenbasis sum equals
+the Markov trace"
+prop:feynman-categorical-trace, prop:feynman-classical-limit
+folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.md
+i.e. the corpus HAS ALREADY replaced Int Dphi e^{iS/hbar} with the Markov
+trace on the knot eigenbasis.</li>
+<li>The algebra and trace: Hecke H_n(q) + Markov.</li>
+<li>The Dirac operator: categorical-dirac-operator{,-exists,-unique}, Lean-proved
+existent AND unique. D_grad = q^-1 grad + (1-q^-1) iota_xi grad.</li>
+<li>The step structure: Reeb / Planck steps (discrete-planck-step.md).</li>
+</ul>
+<p>MISSING: the spectral distance itself. One construction. NCG appears in the
+corpus only as ALGEBRA (the universal Kahler-differential SES,
+docs/audits/2026-05-03-tau-hat-n-proton-realisation.md:81-87), never as metric
+geometry -- no spectral triple is ever formed.</p>
+<h2>THE TARGET THEOREM</h2>
+<pre><code>d_Connes(states) = minimal Reeb step count
+</code></pre>
+<p>Checkable in the finite case, and a theorem statement rather than a programme.
+If it holds, the framework has a DERIVED metric instead of the assumed ones
+(Fubini-Study on Bring's surface, round metric on P(V) = S^2) catalogued in
+<a href="../qou-mumr/">qou-mumr</a> -- which would unblock the position-space density that <a href="../qou-usft/">qou-usft</a> is
+stuck on.</p>
+<h2>ESTABLISHED vs NOT -- do not blur these</h2>
+<p>ESTABLISHED (literature):
+- Connes distance = Kantorovich-Rubinstein form; ||[D,a]|| as Lipschitz
+seminorm (Rieffel, compact quantum metric spaces; d'Andrea-Martinetti for
+the Wasserstein identification).
+- On discrete spectral triples / graphs, Connes distance = shortest-path
+metric. Caveat: WHICH D matters; the result is sensitive to the choice.
+- Tropicalization of path sums (Maslov dequantization, Laplace method).
+NOT ESTABLISHED, and this is the actual work:
+- that QOU's REEB STEPS are the graph edges of that spectral triple. Nothing
+currently connects the categorical Dirac operator to the Reeb step count.</p>
+<h2>THE HONEST RISK</h2>
+<p>The Feynman weight is e^{iS/hbar} -- IMAGINARY and oscillatory. Tropicalization
+is clean for e^{-S/hbar} (real, Euclidean). Getting from the corpus's
+oscillatory path sum to a min-plus cost needs a Wick rotation or an equivalent.
+The corpus's bar-involution machinery (bar-even = cosh = retained, bar-odd =
+sinh = radiated) is a PLAUSIBLE hook, since bar-even/odd is exactly a
+real/imaginary split. That is a LEAD, not a step. Do not present it as one.</p>
+<h2>RELATION TO THE OTHER OPEN BEANS</h2>
+<p><a href="../qou-mumr/">qou-mumr</a>  -- catalogues that all existing metrics are ASSUMED (archimedean
+specialisation). This bean is the route to a derived one.
+<a href="../qou-usft/">qou-usft</a>  -- blocked on the absence of a position-space density. A derived
+metric is the prerequisite.
+<a href="../qou-7e67/">qou-7e67</a>  -- ruling 3, "derive the archimedean identification", is THIS.
+The hyperbolic-volume -> Euclidean-length gap and the missing
+metric are the same gap.</p>
+<h2>TRANSPORT PLANS, in detail (owner asked)</h2>
+<p>A transport plan pi is a JOINT distribution on pairs: pi(x,y) = how much mass
+moves from x to y, constrained to respect both endpoints:</p>
+<pre><code>Sum_y pi(x,y) = mu(x)      everything at x goes somewhere
+Sum_x pi(x,y) = nu(y)      everything arriving at y came from somewhere
+</code></pre>
+<p>In the finite case that is literally a NON-NEGATIVE MATRIX with prescribed row
+and column sums.</p>
+<p>PRIMAL   W_1 = min over pi of Sum_{x,y} c(x,y) pi(x,y)
+-- minimise total MASS x DISTANCE. THIS is the aggregation: each plan
+aggregates every bit of mass against how far it travels; you take the
+cheapest plan.
+DUAL     W_1 = sup over f, Lip(f) &#x3C;= 1, of [ Sum f mu - Sum f nu ]
+-- f is a PRICE. A broker collects at f(x), delivers at f(y);
+competition forces f(x)-f(y) &#x3C;= c(x,y). Best revenue = least cost.</p>
+<p>MONGE vs KANTOROVICH matters here. Monge demanded a MAP (each point goes to one
+destination). Kantorovich allows mass to SPLIT across destinations, which is
+what makes the problem convex and gives duality -- and splitting is exactly what
+superposition needs.</p>
+<p>Connes is that dual verbatim:  measures -> states, functions -> algebra
+elements, Lip(f) &#x3C;= 1 -> ||[D,a]|| &#x3C;= 1.</p>
+<h3>THE CAVEAT THAT DECIDES WHERE THIS FORMALIZATION LIVES</h3>
+<p>The DUAL is clean noncommutatively; the PRIMAL is NOT. A noncommutative
+"coupling" needs a joint state on A (x) A with prescribed marginals, and quantum
+optimal transport is an ACTIVE RESEARCH AREA with competing, non-equivalent
+definitions (Carlen-Maas; De Palma-Trevisan; Golse-Mouhot-Paul). Do not assume a
+primal exists just because the dual does.</p>
+<p>=> THEREFORE: FORMALIZE IN THE FINITE / DISCRETE CASE, where the primal is a
+finite LP and the plan is an explicit matrix. Reeb steps suggest exactly that
+setting. A continuum or genuinely noncommutative attempt would import an
+unsettled research question as a dependency.</p>
+<h2>MACHINERY VERIFIED (scratchpad/connes_demo.py, exact rational arithmetic)</h2>
+<p>5-cycle 0-1-2-3-4-0 with a chord 1-3. For all 10 vertex pairs:
+shortest path == Connes dual == transport primal.   ALL AGREE.
+Weighted variant (edge (1,3) re-weighted 1 -> 3): the dual correctly reroutes,
+reproducing the WEIGHTED shortest path (d(1,3) = 2 via vertex 2, not 3).</p>
+<p>CONSEQUENCE, and it is the sharp question for QOU:</p>
+<pre><code>"WHICH D" == "WHICH STEP COSTS".
+</code></pre>
+<p>The Dirac operator supplies the EDGE COSTS. So the open QOU question is not
+"can we get a metric" -- the machinery demonstrably works -- but:</p>
+<pre><code>what edge costs does the CATEGORICAL DIRAC OPERATOR
+D_grad = q^-1 grad + (1 - q^-1) iota_xi grad  actually supply,
+and are they the Reeb step costs?
+</code></pre>
+<h2>FORMALIZATION PLAN (finite case)</h2>
+<p>[ ] 1. Extract the edge/hopping structure implied by the categorical Dirac
+operator. What are its matrix elements between adjacent states?
+[ ] 2. Identify the STATE SET. Reeb steps act on what, exactly? Fibre states?
+Knot types (the Ch 10 eigenbasis)? This must be pinned before any
+distance is well-posed.
+[ ] 3. Form the finite spectral triple (A, H, D) and compute d_Connes on it.
+[ ] 4. Compare to the Reeb step count. TARGET THEOREM:
+d_Connes(states) = minimal Reeb step count.
+[ ] 5. If it holds: Lean it, finite case first.
+[ ] 6. Only then ask whether it yields a position-space density (<a href="../qou-usft/">qou-usft</a>).</p>
+<p>FALSIFIER, stated up front: if the categorical Dirac operator's hopping
+structure does not connect Reeb-adjacent states, or connects them with
+non-uniform costs that do not match the step count, the identification is
+FALSE and this bean should be closed negative rather than rescued.</p>
+<h2>STEP 1 DONE — what the categorical Dirac operator actually supplies</h2>
+<p>Definition (categorical-dirac-operator.md):</p>
+<pre><code>D_grad = q^-1 grad + (1 - q^-1) iota_xi grad  :  A -> Omega^1(A)
+</code></pre>
+<h3>FINDING 1 — it is a DERIVATION, not a spectral triple. Retarget.</h3>
+<p>D_grad maps A -> Omega^1(A). That is a first-order DIFFERENTIAL CALCULUS, NOT a
+self-adjoint operator on a Hilbert space. A Connes spectral triple (A, H, D)
+needs H and a self-adjoint D with [D,a] bounded on H. The corpus has no H.</p>
+<p>But this is GOOD news, because in NCG the commutator [D,a] REPRESENTS the
+differential "da" -- so D_grad is already playing the role of a |-> [D,a], i.e.
+exactly the object the Lipschitz seminorm is built from:</p>
+<pre><code>L(a) := || D_grad(a) ||_{Omega^1}
+d(phi,psi) = sup{ |phi(a) - psi(a)| : L(a) &#x3C;= 1 }
+</code></pre>
+<p>=> THE RIGHT TARGET IS RIEFFEL'S COMPACT QUANTUM METRIC SPACE, not a Connes
+spectral triple. Rieffel's framework needs a Lip-NORM (a seminorm with
+Leibniz, kernel = scalars, and the right compactness), NOT a Hilbert space.
+It is strictly weaker and it is what the corpus already has. Retarget step 3
+of the plan accordingly: build the Lip-norm, not the triple.</p>
+<h3>FINDING 2 — the Reeb coefficient IS hbar_q, identically</h3>
+<pre><code>coefficient on grad        q^-1      = 0.90091828395574149216
+coefficient on Reeb part  (1 - q^-1) = 0.099081716044258507839
+hbar_q = (q-1)/q                     = 0.099081716044258507839
+difference                             4.93e-32  (round-off at 30 dps)
+</code></pre>
+<p>(1 - 1/q) = (q-1)/q is an ALGEBRAIC IDENTITY, not a numerical coincidence. So
+hbar_q is structurally THE REEB-DIRECTION WEIGHT IN THE DIRAC OPERATOR -- which
+is precisely a step COST in the sense the transport picture needs. And the two
+coefficients form a CONVEX COMBINATION summing to exactly 1:</p>
+<pre><code>q = 1     -> pure grad (undeformed covariant derivative)
+q -> inf  -> pure Reeb (contact component)
+q0        -> 90.09 % grad + 9.908 % Reeb
+</code></pre>
+<h3>BEARING ON <a href="../qou-adwi/">qou-adwi</a> (the two incompatible Planck lengths)</h3>
+<p>This is structural support for the resolution hypothesised there -- that the two
+values are DIFFERENT QUANTITIES, not contradictory values for one:</p>
+<pre><code>hbar_q ~ 0.0991  = the REEB SHARE of the Dirac operator, i.e. a step cost
+ell_P  == 1      = the TOTAL, i.e. the normalising unit
+</code></pre>
+<p>and the coefficients summing to exactly 1 is the reason. Under a Lipschitz
+normalisation L(a) &#x3C;= 1 the unit is set by the whole operator, so a Reeb step
+would carry cost proportional to hbar_q within a unit-normalised total.</p>
+<p>STATED AS SUPPORT, NOT PROOF. I have shown the coefficients sum to 1 and that
+ell_P == 1; I have NOT shown these are the same 1. Do not close <a href="../qou-adwi/">qou-adwi</a> on
+this. It does, however, move the likely resolution from "one of them is wrong"
+to "they are the share and the total".</p>
+<h3>REVISED PLAN</h3>
+<p>[x] 1. Extract the edge/hopping structure -- DONE. It is a derivation into
+1-forms with a q^-1 / hbar_q split between gradient and Reeb parts.
+[ ] 2. Identify the STATE SET (fibre states? the Ch 10 knot eigenbasis?).
+Still the blocking unknown -- no distance is well-posed without it.
+[ ] 3. RETARGETED: build the Rieffel LIP-NORM L(a) = ||D_grad a||, verify the
+Lip-norm axioms (Leibniz; kernel = scalars). NOT a spectral triple.
+[ ] 4. Compute d and compare to the Reeb step count.
+[ ] 5. Lean the finite case.
+[ ] 6. Only then ask about a position-space density.</p>
+<p>NEW SUB-QUESTION from Finding 2: because D_grad is a CONVEX COMBINATION of a
+gradient part and a Reeb part, the induced metric is NOT purely the Reeb step
+count -- it also sees the gradient direction, at 9x the weight. So the naive
+target "d_Connes = minimal Reeb step count" is probably WRONG as stated: it
+should be the Reeb count only in the q -> infinity limit, where D_grad ->
+iota_xi grad. At q0 the metric mixes both. Revise the target theorem before
+attempting it.</p>
+<h2>Round 77 Formalization Update (2026-11-17)</h2>
+<ul>
+<li><strong>PR</strong>: <a href="https://github.com/litlfred/qou/pull/8270">https://github.com/litlfred/qou/pull/8270</a> (<a href="https://github.com/litlfred/qou/commit/6053dcb4a4cd613867cf11286810e234a6e19f69"><code>6053dcb4a4cd613867cf11286810e234a6e19f69</code></a>)</li>
+<li><strong>Lean Module</strong>: <code>folio/quantum-observable-universe/lean/QOU/QBeta/DeformedVolumeParityAndDiracReebConvexSplitBrick.lean</code> (wired into <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU.lean"><code>folio/quantum-observable-universe/lean/QOU.lean</code></a>, verified with <code>lean -DautoImplicit=false -s 65536</code> exit 0, 0 <code>sorry</code>/<code>axiom</code>/<code>native_decide</code>, 0 findings across all 7 static Lean audits).</li>
+<li><strong>80-dps Probe &#x26; Witness</strong>: <code>computations/probes/deformed_volume_parity_and_dirac_reeb_convex_split_brick_probe.py</code> (<code>scriptCommitSha: 9d5b1ea5cef1335474ac59e8528d4646769eddc6</code>) and <code>computations/probes/deformed-volume-parity-and-dirac-reeb-convex-split-brick.witness.json</code> (<code>allPassed: true</code>).</li>
+</ul>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8270">#8270</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p>Closed via post-merge reconciliation: landed on origin/main in <a href="https://github.com/litlfred/qou/pull/9207">PR #9207</a> (5a350c1a535).</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "branch": "claude/mass-energy-early-2026-12-10",
+  "sha": "6e909c2",
+  "built": "2026-12-10T15:59:16Z (built locally by an agent)",
+  "pr": "13363",
+  "prUrl": "https://github.com/litlfred/qou/pull/13363",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/mass-energy-early-2026-12-10",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/6e909c26b43e72c2e2fdf565f3acb6c62035e6f8",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-9t44/index.html",
+    "en/beans/qou-d69e/index.html",
+    "en/beans/qou-ik28/index.html",
+    "en/beans/qou-p3gv/index.html",
+    "en/beans/qou-pj0t/index.html",
+    "en/beans/qou-sgx8/index.html",
+    "en/beans/qou-y4ay/index.html",
+    "en/lean/qou/d/QOU.Core.CategoricalHamiltonianLegendre.braidRestEnergy_eq_holonomyMass_div_sq_of_boost_equiv/index.html",
+    "v0/papers/quantum-observable-universe/blocks/cor-braid-rest-energy/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-braid-rest-energy/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-energy-momentum-relation/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-energy-momentum-relation/index.html",
+    "v0/papers/quantum-observable-universe/blocks/sec-causal-cone-energy-momentum-intro/index.html"
+  ]
+}

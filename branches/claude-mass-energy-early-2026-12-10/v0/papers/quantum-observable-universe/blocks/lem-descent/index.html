@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lem:descent</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-descent",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:descent",
+  "kind": "lemma",
+  "title": "Descent along the brane tower",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-recursive-brane-tower"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-descent"
+  ],
+  "examples": [
+    "papers/quantum-observable-universe/blocks/ex-descent-lemma-su2"
+  ],
+  "tags": [
+    "descent",
+    "frobenius-hopf",
+    "star-homomorphism"
+  ],
+  "defines": [
+    "descent"
+  ],
+  "leanRef": "qou:QOU.descentHom_surjective",
+  "text": "descent-lemma.md",
+  "leanSource": "descent-lemma.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/lem-descent/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>lem:descent</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-descent</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:descent">en/quantum-observable-universe/#lem:descent</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Lemma I.4.8</span> <strong>Descent along the brane tower.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a>. Let <code class="language-math math-inline">\{A_n\}_{n \geq 0}</code> be the <a href="../../../../../en/quantum-observable-universe/#def:recursive-brane-tower">recursive brane tower</a> for <code class="language-math math-inline">n \geq 1</code>. Let <code class="language-math math-inline">q</code> denote the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>. The restriction morphism <code class="language-math math-inline">r_n \colon A_n \to A_{n-1}</code> is split by the structure map <code class="language-math math-inline">\ell_n</code>, and for <code class="language-math math-inline">A = \mathcal{O}(G)</code> both are Hopf maps. At <code class="language-math math-inline">n = 1</code> it returns <code class="language-math math-inline">A_0 = A</code>, so <code class="language-math math-inline">(\mathbf{C}, A_0, \tau)</code> is the original quantum observable universe. At <code class="language-math math-inline">n \ge 2</code> only the Hopf structure of <code class="language-math math-inline">A_{n-1}</code> is recovered: no Frobenius form is required on <code class="language-math math-inline">A_{n-1}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:jet-prolongation">jet prolongation</a>), and <code class="language-math math-inline">(\mathbf{C}, A_{n-1}, \tau)</code> is not claimed to be a quantum observable universe.</p>
+<p>Let <code class="language-math math-inline">\ell_n \colon A_{n-1} \to A_n</code> be the ascent map, a section of <code class="language-math math-inline">r_n</code>, so that <code class="language-math math-inline">r_n \circ \ell_n = \mathrm{id}</code>, and put <code class="language-math math-inline">e_n = \ell_n \circ r_n</code>. The induced <dfn class="defterm" id="term-descent">descent</dfn> map is the compression</p>
+<pre><code class="language-math math-display">  \mathfrak{d}_n(\varphi) = r_n \circ \varphi \circ \ell_n,
+  \qquad
+  \mathfrak{d}_n \colon \mathrm{End}_{\mathbf{C}}(A_n) \longrightarrow \mathrm{End}_{\mathbf{C}}(A_{n-1}).</code></pre>
+<p>It is a surjective linear map. Its restriction to the block-diagonal subalgebra</p>
+<pre><code class="language-math math-display">  \mathrm{End}_{\mathbf{C}}(A_n)^{e_n} = \{\varphi \in \mathrm{End}_{\mathbf{C}}(A_n) : \varphi \circ e_n = e_n \circ \varphi\}</code></pre>
+<p>is a surjective algebra homomorphism onto <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_{n-1})</code>. On all of <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_n)</code> the map <code class="language-math math-inline">\mathfrak{d}_n</code> is not multiplicative in general. When <code class="language-math math-inline">A_n</code> is a direct sum of <code class="language-math math-inline">k</code> copies of a simple object <code class="language-math math-inline">X</code> with <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(X) = K</code> a field, and <code class="language-math math-inline">A_{n-1}</code> is a sum of <code class="language-math math-inline">j</code> copies of <code class="language-math math-inline">X</code> with <code class="language-math math-inline">0 &#x3C; j &#x3C; k</code>, no surjective algebra homomorphism <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_n) \to \mathrm{End}_{\mathbf{C}}(A_{n-1})</code> exists at all.</p>
+<p>If <code class="language-math math-inline">r_n</code> and <code class="language-math math-inline">\ell_n</code> are Hopf morphisms, they are equivariant for the adjoint action <code class="language-math math-inline">h \triangleright a = \sum h_{(1)}\, a\, S(h_{(2)})</code>, with <code class="language-math math-inline">A_{n-1}</code> acting on <code class="language-math math-inline">A_n</code> through <code class="language-math math-inline">\ell_n</code>. The descent map then intertwines the induced <code class="language-math math-inline">G_q</code>-actions on endomorphisms: it commutes with every operator <code class="language-math math-inline">\varphi \mapsto \sum_i \rho_n(u_i) \circ \varphi \circ \rho_n(v_i)</code>, in particular with the Hopf adjoint action and with group conjugation, and these actions preserve <code class="language-math math-inline">\mathrm{End}_{\mathbf{C}}(A_n)^{e_n}</code>.</p>
+<p>In the archimedean realisation the levels are Hilbert spaces <code class="language-math math-inline">H_n \supseteq H_{n-1}</code>, the section <code class="language-math math-inline">\ell_n</code> is an isometry and <code class="language-math math-inline">r_n = \ell_n^{\dagger}</code>. Then <code class="language-math math-inline">\mathfrak{d}_n(\varphi) = \ell_n^{\dagger} \varphi \ell_n</code> satisfies <code class="language-math math-inline">\mathfrak{d}_n(\varphi^{\dagger}) = \mathfrak{d}_n(\varphi)^{\dagger}</code>, the bounded operators commuting with <code class="language-math math-inline">e_n = \ell_n \ell_n^{\dagger}</code> form a <code class="language-math math-inline">*</code>-subalgebra, and <code class="language-math math-inline">\mathfrak{d}_n</code> is a surjective <code class="language-math math-inline">*</code>-homomorphism from it onto <code class="language-math math-inline">B(H_{n-1})</code>. Under the identification of the section algebras <code class="language-math math-inline">\Gamma(J^1 \mathcal{S}_n, \mathrm{SU}_{q_n}(2))</code> with these operator algebras, this is the surjective <code class="language-math math-inline">*</code>-homomorphism <code class="language-math math-inline">\Gamma(J^1 \mathcal{S}_n, \mathrm{SU}_{q_n}(2)) \to \Gamma(J^1 \mathcal{S}_{n-1}, \mathrm{SU}_{q_{n-1}}(2))</code> on block-diagonal sections.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/descent-lemma.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/descent-lemma.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Lemma</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>lem:descent</dd>
+<dt>kind</dt><dd>lemma</dd>
+<dt>title</dt><dd>Descent along the brane tower</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-recursive-brane-tower</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-descent</dd>
+<dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-descent-lemma-su2</dd>
+<dt>tags</dt><dd><ul><li>descent</li><li>frobenius-hopf</li><li>star-homomorphism</li></ul></dd>
+<dt>defines</dt><dd>descent</dd>
+<dt>leanRef</dt><dd>qou:QOU.descentHom_surjective</dd>
+<dt>text</dt><dd>descent-lemma.md</dd>
+<dt>leanSource</dt><dd>descent-lemma.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

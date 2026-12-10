@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
+  "kind": "remark",
+  "title": "Proton-anchored 85-dps magic-shell closure benchmarks across $2{,}542$ nuclides and single-Yukawa surface-diffuseness Coulomb across $36$ mirror pairs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+    "papers/quantum-observable-universe/blocks/conj-framing-spin-orbit-and-yukawa-mirror-coulomb",
+    "papers/quantum-observable-universe/blocks/conj-folded-yukawa-shell-term"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+  "cites": [
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/mayer1949",
+    "references/haxel-jensen-suess1949",
+    "references/nolen-schiffer1969"
+  ],
+  "tags": [
+    "spin-orbit",
+    "magic-numbers",
+    "mirror-nuclei",
+    "coulomb",
+    "yukawa-potential",
+    "comparison-boundary"
+  ],
+  "text": "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison">en/quantum-observable-universe/#rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Proton-anchored 85-dps magic-shell closure benchmarks across <code class="language-math math-inline">2{,}542</code> nuclides and single-Yukawa surface-diffuseness Coulomb across <code class="language-math math-inline">36</code> mirror pairs.</strong> <em>Archimedean comparison boundary.</em> Evaluating <a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb">the pre-fibre framing spin--orbit and single-Yukawa mirror-Coulomb proposition</a> at the proton-calibrated modulus <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> (<code class="language-math math-inline">\hbar_{q_0} = q_0 - q_0^{-1} = 0.20906030\dots</code>, <code class="language-math math-inline">[2]_{q_0} = 2.01089687\dots</code>) with <code class="language-math math-inline">m_e</code> [@codata2022], predicted nucleon mass <code class="language-math math-inline">m_{\mathfrak{p}} = 938.2720894\;\mathrm{MeV}</code>, pion Compton wavelength <code class="language-math math-inline">\bar\lambda_\pi = \hbar c / m_{\pi^\pm} = 1.41381693\;\mathrm{fm}</code> [@pdg2024], and Form-B <code class="language-math math-inline">\alpha_{\mathrm{EM}}^{-1}(q_0) = 137.035999127</code> yields two zero-parameter nuclear benchmark suites against the 2020 Atomic Mass Evaluation [@ame2020] under the framing spin--orbit and Yukawa mirror-Coulomb conjecture:</p>
+<ol>
+<li><em>Strand-framing Thomas--Dirac spin--orbit magic closures across <code class="language-math math-inline">2{,}542</code> nuclides and <code>A10</code> mirror symmetry.</em> The dimensionless framing Thomas--Dirac coupling and energy carrier evaluate to
+<pre><code class="language-math math-display">  \eta_{\mathrm{TD}}(q_0) = \frac{\hbar_{q_0}^2 (\hbar c)^2}{2 m_{\mathfrak{p}}^2 \bar\lambda_\pi^2} = 4.83550823 \times 10^{-4},
+  \qquad
+  E_{\mathrm{TD}}(q_0) = m_{\mathfrak{p}}\,\eta_{\mathrm{TD}}(q_0) = 0.45370224\;\mathrm{MeV}.</code></pre>
+Weighting <code class="language-math math-inline">\tfrac{1}{4}\bigl(\Sigma_{\mathrm{SO},4}(Z) + \Sigma_{\mathrm{SO},4}(N_n)\bigr)</code> by <code class="language-math math-inline">E_{\mathrm{TD}}(q_0)</code> introduces exact <code class="language-math math-inline">0\;\mathrm{MeV}</code> net drift on closed harmonic-oscillator shells (<code class="language-math math-inline">n \in \{2, 8, 20, 40, 70\}</code>) and parameter-free intruder closure peaks <code class="language-math math-inline">\ell(\ell + 1) E_{\mathrm{TD}}(q_0) \in \{5.4444, 9.0740, 13.6111, 19.0555\}\;\mathrm{MeV}</code> per species at <code class="language-math math-inline">n \in \{28, 50, 82, 126\}</code> [@mayer1949; @haxel-jensen-suess1949] (<code class="language-math math-inline">+32.6666\;\mathrm{MeV}</code> on doubly-magic <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code>), without the binary64 radial-grid discretization of the folded-Yukawa shell-term conjecture. Simultaneously, enforcing <code class="language-math math-inline">\min(Z, N_n)</code> strong placement eliminates the <code class="language-math math-inline">31.0263\;\mathrm{MeV}</code> unmirrored sublattice asymmetry between <code class="language-math math-inline">{}^{40}\mathrm{Ar}</code> (<code class="language-math math-inline">320.8813\;\mathrm{MeV}</code>) and <code class="language-math math-inline">{}^{40}\mathrm{Ti}</code> (<code class="language-math math-inline">289.8549\;\mathrm{MeV}</code>) identically (<code class="language-math math-inline">353.8983\;\mathrm{MeV}</code> on both). Across all <code class="language-math math-inline">2{,}542</code> measured <code class="language-math math-inline">A \ge 2</code> nuclides, mean / median absolute relative binding errors and the six-shape detrended distance-from-magic residual slope (<code class="language-math math-inline">A \ge 16</code>, reference frontier diagnostic <code class="language-math math-inline">-0.58\;\mathrm{MeV/step}</code>) move as follows:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">2{,}542</code>-nuclide binding arm (<code class="language-math math-inline">0</code> fitted parameters)</th>
+<th align="right">Mean / median <code class="language-math math-inline">\vert B - B_{\mathrm{AME}}\vert  / B_{\mathrm{AME}}</code></th>
+<th align="right">Magic-distance slope (<code class="language-math math-inline">\mathrm{MeV/step}</code>)</th>
+<th align="right"><code class="language-math math-inline">{}^{16}\mathrm{O}</code> / <code class="language-math math-inline">{}^{40}\mathrm{Ca}</code> error</th>
+<th align="right"><code class="language-math math-inline">{}^{56}\mathrm{Fe}</code> / <code class="language-math math-inline">{}^{120}\mathrm{Sn}</code> / <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code> error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unmirrored three-strand port-capped placement (no shell)</td>
+<td align="right"><code class="language-math math-inline">23.78\%</code> / <code class="language-math math-inline">24.79\%</code></td>
+<td align="right"><code class="language-math math-inline">-1.1066</code></td>
+<td align="right"><code class="language-math math-inline">-8.62\%</code> / <code class="language-math math-inline">-7.59\%</code></td>
+<td align="right"><code class="language-math math-inline">-21.48\%</code> / <code class="language-math math-inline">-29.40\%</code> / <code class="language-math math-inline">-33.76\%</code></td>
+</tr>
+<tr>
+<td><code>A10</code> <code class="language-math math-inline">\min(Z, N_n)</code> contact budget, pre-shell (<code class="language-math math-inline">B_{\mathrm{pre}}</code>)</td>
+<td align="right"><code class="language-math math-inline">5.69\%</code> / <code class="language-math math-inline">5.09\%</code></td>
+<td align="right"><code class="language-math math-inline">-0.7617</code></td>
+<td align="right"><code class="language-math math-inline">-16.53\%</code> / <code class="language-math math-inline">-10.75\%</code></td>
+<td align="right"><code class="language-math math-inline">-11.10\%</code> / <code class="language-math math-inline">-6.35\%</code> / <code class="language-math math-inline">-3.59\%</code></td>
+</tr>
+<tr>
+<td>Production <code class="language-math math-inline">B_{\mathrm{pre}}</code> + binary64 grid folded-Yukawa shell</td>
+<td align="right"><code class="language-math math-inline">5.84\%</code> / <code class="language-math math-inline">5.41\%</code></td>
+<td align="right"><code class="language-math math-inline">-0.4610</code></td>
+<td align="right"><code class="language-math math-inline">-7.77\%</code> / <code class="language-math math-inline">-7.64\%</code></td>
+<td align="right"><code class="language-math math-inline">-12.00\%</code> / <code class="language-math math-inline">-6.17\%</code> / <code class="language-math math-inline">-2.95\%</code></td>
+</tr>
+<tr>
+<td><code>A10</code> <code class="language-math math-inline">B_{\mathrm{pre}}</code> + exact 85-dps Thomas--Dirac spin--orbit <code class="language-math math-inline">\delta B_{\mathrm{TD}}</code></td>
+<td align="right"><strong><code class="language-math math-inline">4.53\%</code> / <code class="language-math math-inline">3.85\%</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">-0.5038</code></strong></td>
+<td align="right"><code class="language-math math-inline">-16.53\%</code> / <code class="language-math math-inline">-10.75\%</code></td>
+<td align="right"><strong><code class="language-math math-inline">-9.07\%</code> / <code class="language-math math-inline">-5.46\%</code> / <code class="language-math math-inline">-1.59\%</code></strong></td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li><em>Single-Yukawa surface-diffuseness site-pair Coulomb across <code class="language-math math-inline">36</code> (<code class="language-math math-inline">A = 5\text{--}75</code>) + <code class="language-math math-inline">{}^3\mathrm{H}/{}^3\mathrm{He}</code> mirror pairs.</em> With two-strand Yukawa range <code class="language-math math-inline">a = \bar\lambda_\pi / 2 = 0.706908\;\mathrm{fm}</code>, inverse screening length <code class="language-math math-inline">\mu = 2 / \bar\lambda_\pi = 1.414610\;\mathrm{fm}^{-1}</code>, and packed <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> site spacing <code class="language-math math-inline">d = \tfrac{3}{2}\bar\lambda_\pi = 2.120725\;\mathrm{fm}</code> (<code class="language-math math-inline">\mu d = 3</code>), folding the site core once via <code class="language-math math-inline">V_{\mathrm{Y1}}(r_{ij}) = \alpha_{\mathrm{EM}}\hbar c\,(1 - e^{-\mu r_{ij}}) / r_{ij}</code> cures the short-range double-smearing suppression of <code class="language-math math-inline">V_{\mathrm{YY}}(r_{ij})</code> [@nolen-schiffer1969] while preserving heavy-pair accuracy and passing the preregistered flatness threshold <code class="language-math math-inline">|\rho| &#x3C; 0.4</code> over <code class="language-math math-inline">A \ge 11</code>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">T = \tfrac{1}{2}</code> mirror-pair Coulomb formulation (<code class="language-math math-inline">0</code> fitted parameters)</th>
+<th align="right">Median <code class="language-math math-inline">\vert \Delta E_C\text{ err}\vert </code> (<code class="language-math math-inline">N = 36</code>, <code class="language-math math-inline">A = 5\text{--}75</code>)</th>
+<th align="right">Median <code class="language-math math-inline">\vert \Delta E_C\text{ err}\vert </code> (<code class="language-math math-inline">N = 35</code>, <code class="language-math math-inline">A = 7\text{--}75</code>)</th>
+<th align="right">Spearman <code class="language-math math-inline">\rho(\text{err}, A)</code> (<code class="language-math math-inline">A \ge 11</code> / all <code class="language-math math-inline">37</code>)</th>
+<th align="right"><code class="language-math math-inline">{}^3\mathrm{H}/{}^3\mathrm{He}</code> (<code class="language-math math-inline">A = 3</code>) / <code class="language-math math-inline">{}^5\mathrm{He}/{}^5\mathrm{Li}</code> (<code class="language-math math-inline">A = 5</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production uniform-ball / light-shape cell <code class="language-math math-inline">c = q_0^2</code></td>
+<td align="right"><code class="language-math math-inline">23.16\%</code></td>
+<td align="right"><code class="language-math math-inline">23.17\%</code></td>
+<td align="right"><code class="language-math math-inline">-0.848</code> / <code class="language-math math-inline">-0.890</code></td>
+<td align="right"><code class="language-math math-inline">+0.76\%</code> / <code class="language-math math-inline">+3.76\%</code></td>
+</tr>
+<tr>
+<td>Bare point-charge <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> site-pair sum (<code class="language-math math-inline">1 / r_{ij}</code>)</td>
+<td align="right"><code class="language-math math-inline">4.19\%</code></td>
+<td align="right"><code class="language-math math-inline">4.22\%</code></td>
+<td align="right"><code class="language-math math-inline">+0.126</code> / <code class="language-math math-inline">+0.051</code></td>
+<td align="right"><code class="language-math math-inline">-11.10\%</code> / <code class="language-math math-inline">+3.94\%</code></td>
+</tr>
+<tr>
+<td>Double-folded <code class="language-math math-inline">Y_a * Y_a</code> site-pair sum (<code class="language-math math-inline">S_{1/2}</code>)</td>
+<td align="right"><code class="language-math math-inline">1.83\%</code></td>
+<td align="right"><code class="language-math math-inline">1.78\%</code></td>
+<td align="right"><code class="language-math math-inline">+0.566</code> (<code class="language-math math-inline">\ge 0.4</code>) / <code class="language-math math-inline">+0.543</code></td>
+<td align="right"><code class="language-math math-inline">-22.16\%</code> / <code class="language-math math-inline">-7.76\%</code></td>
+</tr>
+<tr>
+<td>Single-Yukawa one-density convolution <code class="language-math math-inline">(1 - e^{-\mu r_{ij}}) / r_{ij}</code> (<code class="language-math math-inline">d = \tfrac{3}{2}\bar\lambda_\pi</code>)</td>
+<td align="right"><strong><code class="language-math math-inline">2.51\%</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">2.66\%</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">+0.299</code> (<code class="language-math math-inline">&#x3C; 0.4</code>) / <code class="language-math math-inline">+0.247</code></strong></td>
+<td align="right"><code class="language-math math-inline">-15.52\%</code> / <strong><code class="language-math math-inline">-0.68\%</code></strong></td>
+</tr>
+<tr>
+<td>Single-Yukawa <code class="language-math math-inline">(1 - e^{-\mu r_{ij}}) / r_{ij}</code> (<code class="language-math math-inline">d_{T=0} = q_0^2\bar\lambda_\pi</code> at <code class="language-math math-inline">A &#x3C; 4</code>, <code class="language-math math-inline">\tfrac{3}{2}\bar\lambda_\pi</code> at <code class="language-math math-inline">A \ge 4</code>)</td>
+<td align="right"><strong><code class="language-math math-inline">2.51\%</code></strong> (<code class="language-math math-inline">2.45\%</code> all <code class="language-math math-inline">37</code>)</td>
+<td align="right"><strong><code class="language-math math-inline">2.66\%</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">+0.299</code> (<code class="language-math math-inline">&#x3C; 0.4</code>)</strong></td>
+<td align="right"><strong><code class="language-math math-inline">-0.97\%</code></strong> (<code>0.7563 MeV</code>) / <strong><code class="language-math math-inline">-0.68\%</code></strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Proton-anchored 85-dps magic-shell closure benchmarks across $2{,}542$ nuclides and single-Yukawa surface-diffuseness Coulomb across $36$ mirror pairs</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb</li><li>papers/quantum-observable-universe/blocks/conj-framing-spin-orbit-and-yukawa-mirror-coulomb</li><li>papers/quantum-observable-universe/blocks/conj-folded-yukawa-shell-term</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb</dd>
+<dt>cites</dt><dd><ul><li>references/ame2020</li><li>references/codata2022</li><li>references/pdg2024</li><li>references/mayer1949</li><li>references/haxel-jensen-suess1949</li><li>references/nolen-schiffer1969</li></ul></dd>
+<dt>tags</dt><dd><ul><li>spin-orbit</li><li>magic-numbers</li><li>mirror-nuclei</li><li>coulomb</li><li>yukawa-potential</li><li>comparison-boundary</li></ul></dd>
+<dt>text</dt><dd>framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

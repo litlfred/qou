@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingest the knot-energy literature (O'Hara, Freedman-He-Wang, survey) (qou-6xt9)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6xt9",
+  "dcterms:title": "Ingest the knot-energy literature (O'Hara, Freedman-He-Wang, survey)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T11:56:16Z",
+  "dcterms:modified": "2026-11-24T00:59:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6xt9--ingest-the-knot-energy-literature-ohara-freedman-h.md"
+  },
+  "dcterms:description": "## THE PREMISE WAS WRONG, AND IT WAS MY CLAIM (2026-09-13)\n\nI sold option A as \"unblocks citation for qou-bn8e\", on my own finding that the\nlibrary holds no knot-energy source. The library finding is CORRECT. The\ninference from it was NOT.\n\nMEASURED: content/schema/references.ts ALREADY CARRIES BOTH PAPERS.\n  ohara1991     line 5560  \"Energy of a knot\", Topology 30(2) 241-247, 1991\n                DOI 10.1016/0040-9383(91)90010-2\n  freedman1994  line 3100  \"Mobius energy of knots and unknots\",\n                Annals of Math 139(1) 1-50, 1994, DOI 10.2307/2946626\n\nAnd MobiusEnergy.lean ALREADY CITES THEM -- `-- Ref: [freedman1994]\nhttps://doi.org/10.2307/2946626` at line 113, `Ref: [ohara1991],\n[freedman1994]` at 127, plus the header bibliography at lines 30-32.\n\nSo qou-bn8e is NOT blocked on an uncitable theorem. It can cite O'Hara today\nand does. This is the negatives-rule failure in AGENTS.md, one level up: I\nmeasured the LIBRARY SURFACE and reported a conclusion about the CORPUS's\nability to cite. Those are different claims and only the first was measured.\n\nCONTAMINATED, and corrected: the AskUserQuestion option A description\n(\"Unblocks citation for qou-bn8e\"), option B's description (\"qou-bn8e stays\nblocked on an uncitable theorem\"), and the chat report that accompanied them.\nThe bean qou-pc85 body-append and PR #7284's comment say only that the library\nholds no source, which is true and is NOT contaminated.\n\n## WHAT IS ACTUALLY MISSING (both network-blocked)\n\n1. GREPPABLE FULL TEXT in library/. Citation works; corpus-grep path 5 cannot\n   see these papers, so an agent asking \"does the corpus hold the knot-energy\n   literature\" gets a true no. Narrower value than I claimed, still real.\n2. THE ohara1991 DOI IS UNVERIFIED. Its own note carries\n   \"HUMAN-REVIEW: unreviewed -- DOI needs verification; an alternate candidate\n   DOI 10.1016/0040-9383(91)90030-7 was seen during 2026-06-08 ingestion.\"\n   Two candidates, flagged since June, and resolving it needs exactly the\n   access that is blocked.\n\n## EGRESS ROUTE TABLE WALKED (per local/sandbox-egress route 5)\n\nEvery academic host is connect_rejected at ORGANISATION POLICY -- proxy\nreports selective:false, so this is not an allowlist an agent can extend:\n\n  arxiv.org, www.arxiv.org             000  connect_rejected\n  export.arxiv.org/api                 403\n  api.openalex.org                     000\n  api.semanticscholar.org              000\n  api.crossref.org                     000\n  doi.org                              000\n  www.ams.org, projecteuclid.org       000\n\nOPEN, and probed the documented way rather than by bare host:\n  github.com /info/refs?service=git-upload-pack   200\n  git ls-remote                                    works\n  api.github.com                                   200\n    (an earlier 403 here was GitHub's own anonymous SEARCH rate limit,\n     not egress -- do not record it as a block)\n\nRoute 1 (is it on GitHub?): searched. ZERO repositories; ONE code hit, a .bib\nin designbynumbers/plcurve. A bib is citation metadata, which per the section\nabove is the half the corpus already has -- and the MCP GitHub tool is scoped\nto litlfred/*, so reading it needs the anonymous git lane, not the API.\nRoute 2 (bundled in a pip package): N/A, these are journal PDFs.\nRoute 3 (data-URL env override): N/A.\n\n## WHAT A NETWORK-OPEN ENVIRONMENT SHOULD RUN\n\nNothing an agent can do here. The working route is the one this corpus has\nalways used for PDFs (library/arxiv-0808.1533v1 and library/helicity03mmj both\narrived this way): THE OWNER DROPS THE PDFs IN uploads/, then\n\n  python3 scripts/migrate-uploads-to-library.py\n\nsections them into library/<doc-id>/sections/ and corpus-grep path 5 sees them.\n\nTargets, in the order they pay off for this arc:\n  1. O'Hara, \"Energy of a knot\", Topology 30 (1991) 241-247\n     -- also settles the DOI ambiguity above\n  2. Freedman-He-Wang, \"Mobius energy of knots and unknots\",\n     Ann. of Math. 139 (1994) 1-50 -- carries the E(K) >= 2*pi*c(K)+4\n     crossing bound, which is option C's most promising discriminator\n  3. a survey (O'Hara's book \"Energy of knots and conformal geometry\", or a\n     Blatt/Reiter regularity survey) for the minimiser-existence statements\n\nBEAN STAYS OPEN -- blocked on owner upload, not on anything derivable here.\n\nPR #7299 merged WITHOUT this item. Still blocked on owner upload into uploads/ + scripts/migrate-uploads-to-library.py. Issue #7298 reopened to carry it.\n\n\n## LARGELY RESOLVED 2026-09-13 — owner uploaded, ingest run, DOI settled\n\nOwner dropped 13 PDFs in uploads/ (commit 29880e8900). Both pipeline steps\nrun clean: pdf-structure.py 13 ok / 0 failed; migrate-uploads-to-library.py\n--selftest PASS, --apply moved 13, --verify reports 0 library dirs without\nstructure.json and 0 PDFs left flat.\n\nDELIVERED, both halves this bean existed for:\n\n1. GREPPABLE FULL TEXT. Path 5 previously returned ZERO on this arc's own\n   subject. It now returns 13 files for \"energy of a knot\", 9 for\n   \"Möbius energy\", 2 for \"Palais-Smale\", 9 for \"self-repulsive\".\n   O'Hara 1991 plus ten modern regularity/existence papers, including\n   \"On the Palais-Smale condition in geometric knot theory\" — which is the\n   minimiser-existence gate option C could not stateimi.\n\n2. THE ohara1991 DOI IS SETTLED, against the full text rather than a\n   registry. The PDF is the Elsevier export for PII 0040938391900102 =\n   10.1016/0040-9383(91)90010-2; page 1 reads ENERGY OF A KNOT / JUN\n   O'HARA, 7 pages, matching Topology 30(2) 241-247. The recorded DOI is\n   RIGHT; the alternate candidate ...(91)90030-7 is WRONG and is dropped\n   with a do-not-reinstate note. HUMAN-REVIEW flag cleared after 3 months.\n\n## 🛑 WHY THIS STAYS OPEN: FREEDMAN-HE-WANG 1994 WAS NOT UPLOADED\n\nNo Annals of Mathematics PDF is among the 13. So the crossing bound\nE(K) >= 2*pi*c(K)+4 still has no full text here. Its CITATION works and is\nunaffected (freedman1994, DOI 10.2307/2946626, not flagged) — only the\ntext is missing.\n\nScope that honestly: the bound is NOT statable against LinkEmbedding today\nregardless, because that structure carries no crossing number, so a Lean\nstatement of it would be true by vacuity. FHW's text is therefore wanted\nfor READING, not for an immediate formalisation. Low urgency; the bean\nstays open so it is not forgotten.\n\nCandidate source if wanted: https://www.jstor.org/stable/2946626\n\n## FINDING THAT CAME OUT OF THE ACCEPTANCE TEST\n\nTaxonomy row 41: corpus-grep path 5 typed in ASCII misses typographic\nUnicode, BIDIRECTIONALLY. `O'Hara` ASCII 0 vs Unicode 48; but `Poincare`\nASCII 190 vs Unicode 145, where ASCII wins. Search both forms; do not\nnormalise one way. My first reading (`use Unicode`) was wrong and the row\nrecords it.\n\n\n## 🟩 THE FHW CROSSING BOUND IS NOW IN THE LIBRARY — via the BAMS announcement\n\nThis bean stays open on one item: *\"FREEDMAN-HE-WANG 1994 WAS NOT UPLOADED … the\ncrossing bound `E(K) ≥ 2πc(K)+4` still has no full text here.\"*\n\n**The bound is now here.** The owner's second drop (2026-09-13 14:42, 7 PDFs)\nincludes `arxiv-math-9301212v1` =\n\n> **Bryson, Freedman, He & Wang, \"Möbius Invariance of Knot Energy\",\n> Bull. Amer. Math. Soc. 28(1), January 1993, 99–103.**\n\nIts **Theorem D** is verbatim the bound this bean wants, quoted from the ingested\nsection text:\n\n```\nTheorem D. If γ is topologically tame, let c([γ]) denote the (topological) crossing\n          2πc([γ]) + 4 ≤ E(γ).\nSince an essential knot must have three or more crossings, we obtain the following…\n          c([γ]) ≤ c(γ) ≤ E(γ)/2π\n```\n\nThe abstract also delivers this bean's **target 3** (minimiser-existence\nstatements): *\"round circles are precisely the absolute minima for energy; there\nis a minimum energy threshold below which knotting cannot occur; minimizers\nwithin prime knot types exist and are regular\"*, plus the estimate on the number\nof knot types below energy `M`.\n\n### 🛑 Scope it honestly — this is the ANNOUNCEMENT, not the Annals paper\n\n`math/9301212v1` is **5 pages** and announces results; Freedman–He–Wang, *Möbius\nenergy of knots and unknots*, Ann. of Math. **139** (1994) 1–50 is **50 pages**\nand carries the proofs. So:\n\n* **Reading and citing the bound: unblocked.** Theorem D is stated, with its\n  corollaries, in greppable text.\n* **The proof of the bound: still not held.** If this arc ever needs to follow\n  the argument rather than invoke the statement, the Annals paper is still\n  wanted (`https://www.jstor.org/stable/2946626`).\n\n**Left open deliberately**, for two reasons: the distinction above is real, and\nthis is your bean — the stated blocker (\"blocked on owner upload\") is discharged\nbut the Annals text is not here, so the close is yours to call, not mine.\n\n### Also in the second drop, same arc\n\n| doc-id | work |\n|---|---|\n| `52036` | Kim & Kusner, *Torus Knots Extremizing the Möbius Energy* |\n| `1-s20-s0166864101002632-main` | Rawdon & Simon, *Möbius energy of thick knots* |\n| `arxiv-math-0108215v1` | Rawdon, *Möbius Energy of Thick Knots* |\n| `s00526-018-1443-6` | Blatt & Vorderobermeier, *Analyticity of critical points of the Möbius energy*, Calc. Var. **58**:16 (2019) |\n| `arxiv-1011.4891v1` | Sossinsky, *Mechanical Normal Forms of Knots and Flat Knots* |\n| `funaba-2014-j-phys-conf-ser-544-012019` | J. Phys. Conf. Ser. 544 012019 |\n\n`s00526-018-1443-6` is **not** a duplicate of `arxiv-1904.13129v1` — checked\nrather than assumed: different title and a different author set (Blatt &\nVorderobermeier vs Vorderobermeier solo).\n\n### Credit and a correction to my own framing\n\nI ingested the first 13 in parallel with you, not knowing this bean existed\n(it arrived in my merge). **Your pass did more than mine** — the `ohara1991` DOI\nsettled against full text, clearing a HUMAN-REVIEW flag open since June, and the\negress route table. My marginal contribution is the `doc_brief` propagation (the\nmerge showed your section files lacked it — 97 add/add hunks, every one\nours-adds-`doc_brief` / theirs-empty), the `INDEX.md` regeneration, and the\nChen–Chen–Zhong duplicate adjudication.\n\n**And your correction applies to me.** I wrote that the `qou-pc85` arc was\n\"reasoning about O'Hara energies with the literature invisible to it\". Your bean\nalready records the sharper truth: `references.ts` carries `ohara1991` and\n`freedman1994`, and `MobiusEnergy.lean` already cites them — so **citation was\nnever blocked**; only greppable full text was missing. My PR body is corrected.\n\n### State after the second drop\n\n```\nlibrary dirs 705, INDEX rows 683, gap 22 = duplicates 21 + containers 1   (exact)\nmigrate --verify: 0 dirs without structure.json, 0 PDFs flat in uploads/\n```\n\n\n## 🛑 I OVER-CLAIMED \"the FHW bound is now held\" — the STATEMENT is, half the PROOF is, and its other half cites a work whose identity is UNRESOLVED\n\nEarlier today I recorded that `arxiv-math-9301212v1` (Bryson–Freedman–He–Wang,\nBull. AMS 28(1) 1993) puts the crossing bound `2πc([γ]) + 4 ≤ E(γ)` in the\nlibrary as its **Theorem D**. That is true and stands. Reading the *proof*\nrather than the statement sharpens it three ways.\n\n### 1. Theorem D's proof is two halves, and only one is in this document\n\nVerbatim from the ingested text:\n\n```\nProof of Theorem D. Theorem 2.5 of [FH] gives the inequality\n                    c([γ]) ≤ c(γ) ≤ E(γ)/2π\nfor proper rectifiable lines. According to the Möbius Invariance Property, the\nenergy will increase by exactly 4 if a Möbius transformation is used to move the\nline off infinity and into closed position. □\n```\n\nSo the bound decomposes as **`c ≤ E/2π` (imported from [FH] Thm 2.5, NOT proved\nhere) + exactly 4 (from the Möbius Invariance Property, which IS proved here in\nfull)**. My earlier phrasing — \"citing the bound is unblocked; the proof is still\nnot held\" — was too coarse in the safe direction but still wrong: *half* the\nproof is held, and it is the half that this corpus's own Lean work is about.\n\n### 2. 🛑 [FH] IS NOT DEMONSTRABLY `freedman1994`\n\nThe announcement's reference list reads:\n\n```\n[FH] M. H. Freedman and Z.-X. He, On the 'energy' of knots and unknots (to appear).\n[O1] Jun O'Hara, Energy of a knot, Topology 30 (1991), 241–247.\n```\n\n`[O1]` matches `ohara1991` exactly. **`[FH]` does not match `freedman1994`**, on\ntwo independent fields:\n\n| | `[FH]`, as cited 1993 | `freedman1994` in references.ts |\n|---|---|---|\n| authors | Freedman, He — **two** | Freedman, He, **Wang** — three |\n| title | *On the 'energy' of knots and unknots* | *Möbius energy of knots and unknots* |\n\nSubject and timing match, so the natural reading is that [FH] is the preprint\nthat became the Annals paper with Wang added and the title changed. **That is a\nguess and is recorded as one.** Resolving it needs the Annals text or a\nbibliographic lookup, and both are egress-blocked here (see `qou-6xt9`'s route\ntable). The alternative — that [FH] is a distinct Freedman–He paper — is not\nexcluded by anything held.\n\n**Why it matters rather than being pedantry:** if they are different works, then\na citation of `[freedman1994]` for \"Theorem 2.5\" points at a source that does\nnot contain it. Nothing in the corpus cites a numbered theorem of\n`freedman1994` today, so nothing is currently wrong — this is a trap to avoid,\nnot a defect to fix.\n\n### 3. What IS now verifiable against held text: `qou-zfs6`'s assumed inversion laws\n\n`qou-zfs6` records, honestly, *\"ASSUMED, cited, not derived: the two classical\ninversion laws … ([ohara1991], [freedman1994])\"*. The announcement's Möbius\nInvariance proof is present in full and uses exactly that structure — its\nequation (2) carries the Jacobian factors\n\n```\nEε(I ∘ γ) = ∫∫ ( 1/|I∘γ(u) − I∘γ(v)|²  −  1/D(I∘γ(u), I∘γ(v))² )\n              × ‖I′(γ(u))‖ · ‖I′(γ(v))‖  du dv\n```\n\nwhich is the second assumed law (`|I(γ(s))′| = 1/|γ(s)−a|²`) appearing as the\narclength density, and it is the same cancellation `qou-zfs6` §7 formalises —\n*\"the arclength Jacobians 1/|γ−a|² are exactly what cancel the chord factors\"*.\nThe first law is then applied in the step the text calls *\"a short calculation\n(using the law of cosines)\"*.\n\nSo those two laws move from **cited-but-unreadable-here** to **cited and\ncheckable against held text** — though note the document attributes the\n*calculation* to itself, not to [O1]/[FH], so the `([ohara1991],\n[freedman1994])` attribution in the bean is still not verified by this find; what\nis verified is that the laws are standard and used exactly as assumed.\n\n### Nothing here changes any Lean\n\n`mobiusInvariant_forces_inverse_square` and its siblings are untouched — they are\nproved from the invariance hypothesis, not from these citations. The\nrealisable-triples question `qou-zfs6` stays open on is also untouched: this\ndocument quantifies over actual space curves, so it says nothing about whether\nthe characterisation survives on realisable distance triples only.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-11-23 Backlog Drain Batch 2 Audit (qou-nr6r, claude/backlog-drain-batch2-20261123)\n- **100% landed on `origin/main`:** O'Hara 1991 (`library/1-s20-0040938391900102-main`), Freedman–He–Wang 1993 Bull. AMS announcement (`library/arxiv-math-9301212v1`), and `folio/references/ohara1991.json` DOI verification (`10.1016/0040-9383(91)90010-2`) merged in PR #7311 (`58941e013677a2b79bc370681ada23baa6353bb4`), supplemented by Bryson–Freedman–He–Wang 1993 crossing bound ingestion in PRs #7315 (`712b506a11df5d337463e776c8cd7070c1e6895c`) & #7316 (`d2924e6f6bc9d904e0ac40987504ff6940fab233`). Closed paired GitHub issue #7298 and marking mechanical intake bean `completed`."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-6xt9/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-6xt9</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>Ingest the knot-energy literature (O'Hara, Freedman-He-Wang, survey)</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-13T11:56:16Z">2026-09-13 11:56 UTC</time></span>
+      <span>Updated <time datetime="2026-11-24T00:59:36Z">2026-11-24 00:59 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6xt9--ingest-the-knot-energy-literature-ohara-freedman-h.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-6xt9--ingest-the-knot-energy-literature-ohara-freedman-h.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-6xt9</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-mub3/">Exposition drain and chapter work</a> <a href="../qou-mub3/"><code>qou-mub3</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-13T11:56:16Z">2026-09-13 11:56 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-24T00:59:36Z">2026-11-24 00:59 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<h2>THE PREMISE WAS WRONG, AND IT WAS MY CLAIM (2026-09-13)</h2>
+<p>I sold option A as "unblocks citation for <a href="../qou-bn8e/">qou-bn8e</a>", on my own finding that the
+library holds no knot-energy source. The library finding is CORRECT. The
+inference from it was NOT.</p>
+<p>MEASURED: content/schema/references.ts ALREADY CARRIES BOTH PAPERS.
+ohara1991     line 5560  "Energy of a knot", Topology 30(2) 241-247, 1991
+DOI 10.1016/0040-9383(91)90010-2
+freedman1994  line 3100  "Mobius energy of knots and unknots",
+Annals of Math 139(1) 1-50, 1994, DOI 10.2307/2946626</p>
+<p>And MobiusEnergy.lean ALREADY CITES THEM -- <code>-- Ref: [freedman1994] https://doi.org/10.2307/2946626</code> at line 113, <code>Ref: [ohara1991], [freedman1994]</code> at 127, plus the header bibliography at lines 30-32.</p>
+<p>So <a href="../qou-bn8e/">qou-bn8e</a> is NOT blocked on an uncitable theorem. It can cite O'Hara today
+and does. This is the negatives-rule failure in AGENTS.md, one level up: I
+measured the LIBRARY SURFACE and reported a conclusion about the CORPUS's
+ability to cite. Those are different claims and only the first was measured.</p>
+<p>CONTAMINATED, and corrected: the AskUserQuestion option A description
+("Unblocks citation for <a href="../qou-bn8e/">qou-bn8e</a>"), option B's description ("<a href="../qou-bn8e/">qou-bn8e</a> stays
+blocked on an uncitable theorem"), and the chat report that accompanied them.
+The bean <a href="../qou-pc85/">qou-pc85</a> body-append and <a href="https://github.com/litlfred/qou/pull/7284">PR #7284</a>'s comment say only that the library
+holds no source, which is true and is NOT contaminated.</p>
+<h2>WHAT IS ACTUALLY MISSING (both network-blocked)</h2>
+<ol>
+<li>GREPPABLE FULL TEXT in library/. Citation works; corpus-grep path 5 cannot
+see these papers, so an agent asking "does the corpus hold the knot-energy
+literature" gets a true no. Narrower value than I claimed, still real.</li>
+<li>THE ohara1991 DOI IS UNVERIFIED. Its own note carries
+"HUMAN-REVIEW: unreviewed -- DOI needs verification; an alternate candidate
+DOI 10.1016/0040-9383(91)90030-7 was seen during 2026-06-08 ingestion."
+Two candidates, flagged since June, and resolving it needs exactly the
+access that is blocked.</li>
+</ol>
+<h2>EGRESS ROUTE TABLE WALKED (per local/sandbox-egress route 5)</h2>
+<p>Every academic host is connect_rejected at ORGANISATION POLICY -- proxy
+reports selective:false, so this is not an allowlist an agent can extend:</p>
+<p>arxiv.org, <a href="http://www.arxiv.org">www.arxiv.org</a>             000  connect_rejected
+export.arxiv.org/api                 403
+api.openalex.org                     000
+api.semanticscholar.org              000
+api.crossref.org                     000
+doi.org                              000
+<a href="http://www.ams.org">www.ams.org</a>, projecteuclid.org       000</p>
+<p>OPEN, and probed the documented way rather than by bare host:
+github.com /info/refs?service=git-upload-pack   200
+git ls-remote                                    works
+api.github.com                                   200
+(an earlier 403 here was GitHub's own anonymous SEARCH rate limit,
+not egress -- do not record it as a block)</p>
+<p>Route 1 (is it on GitHub?): searched. ZERO repositories; ONE code hit, a .bib
+in designbynumbers/plcurve. A bib is citation metadata, which per the section
+above is the half the corpus already has -- and the MCP GitHub tool is scoped
+to litlfred/*, so reading it needs the anonymous git lane, not the API.
+Route 2 (bundled in a pip package): N/A, these are journal PDFs.
+Route 3 (data-URL env override): N/A.</p>
+<h2>WHAT A NETWORK-OPEN ENVIRONMENT SHOULD RUN</h2>
+<p>Nothing an agent can do here. The working route is the one this corpus has
+always used for PDFs (library/arxiv-0808.1533v1 and library/helicity03mmj both
+arrived this way): THE OWNER DROPS THE PDFs IN uploads/, then</p>
+<p>python3 scripts/migrate-uploads-to-library.py</p>
+<p>sections them into library//sections/ and corpus-grep path 5 sees them.</p>
+<p>Targets, in the order they pay off for this arc:</p>
+<ol>
+<li>O'Hara, "Energy of a knot", Topology 30 (1991) 241-247
+-- also settles the DOI ambiguity above</li>
+<li>Freedman-He-Wang, "Mobius energy of knots and unknots",
+Ann. of Math. 139 (1994) 1-50 -- carries the E(K) >= 2<em>pi</em>c(K)+4
+crossing bound, which is option C's most promising discriminator</li>
+<li>a survey (O'Hara's book "Energy of knots and conformal geometry", or a
+Blatt/Reiter regularity survey) for the minimiser-existence statements</li>
+</ol>
+<p>BEAN STAYS OPEN -- blocked on owner upload, not on anything derivable here.</p>
+<p><a href="https://github.com/litlfred/qou/pull/7299">PR #7299</a> merged WITHOUT this item. Still blocked on owner upload into uploads/ + scripts/migrate-uploads-to-library.py. <a href="https://github.com/litlfred/qou/issues/7298">Issue #7298</a> reopened to carry it.</p>
+<h2>LARGELY RESOLVED 2026-09-13 — owner uploaded, ingest run, DOI settled</h2>
+<p>Owner dropped 13 PDFs in uploads/ (commit 29880e8900). Both pipeline steps
+run clean: pdf-structure.py 13 ok / 0 failed; migrate-uploads-to-library.py
+--selftest PASS, --apply moved 13, --verify reports 0 library dirs without
+structure.json and 0 PDFs left flat.</p>
+<p>DELIVERED, both halves this bean existed for:</p>
+<ol>
+<li>
+<p>GREPPABLE FULL TEXT. Path 5 previously returned ZERO on this arc's own
+subject. It now returns 13 files for "energy of a knot", 9 for
+"Möbius energy", 2 for "Palais-Smale", 9 for "self-repulsive".
+O'Hara 1991 plus ten modern regularity/existence papers, including
+"On the Palais-Smale condition in geometric knot theory" — which is the
+minimiser-existence gate option C could not stateimi.</p>
+</li>
+<li>
+<p>THE ohara1991 DOI IS SETTLED, against the full text rather than a
+registry. The PDF is the Elsevier export for PII 0040938391900102 =
+10.1016/0040-9383(91)90010-2; page 1 reads ENERGY OF A KNOT / JUN
+O'HARA, 7 pages, matching Topology 30(2) 241-247. The recorded DOI is
+RIGHT; the alternate candidate ...(91)90030-7 is WRONG and is dropped
+with a do-not-reinstate note. HUMAN-REVIEW flag cleared after 3 months.</p>
+</li>
+</ol>
+<h2>🛑 WHY THIS STAYS OPEN: FREEDMAN-HE-WANG 1994 WAS NOT UPLOADED</h2>
+<p>No Annals of Mathematics PDF is among the 13. So the crossing bound
+E(K) >= 2<em>pi</em>c(K)+4 still has no full text here. Its CITATION works and is
+unaffected (freedman1994, DOI 10.2307/2946626, not flagged) — only the
+text is missing.</p>
+<p>Scope that honestly: the bound is NOT statable against LinkEmbedding today
+regardless, because that structure carries no crossing number, so a Lean
+statement of it would be true by vacuity. FHW's text is therefore wanted
+for READING, not for an immediate formalisation. Low urgency; the bean
+stays open so it is not forgotten.</p>
+<p>Candidate source if wanted: <a href="https://www.jstor.org/stable/2946626">https://www.jstor.org/stable/2946626</a></p>
+<h2>FINDING THAT CAME OUT OF THE ACCEPTANCE TEST</h2>
+<p>Taxonomy row 41: corpus-grep path 5 typed in ASCII misses typographic
+Unicode, BIDIRECTIONALLY. <code>O'Hara</code> ASCII 0 vs Unicode 48; but <code>Poincare</code>
+ASCII 190 vs Unicode 145, where ASCII wins. Search both forms; do not
+normalise one way. My first reading (<code>use Unicode</code>) was wrong and the row
+records it.</p>
+<h2>🟩 THE FHW CROSSING BOUND IS NOW IN THE LIBRARY — via the BAMS announcement</h2>
+<p>This bean stays open on one item: <em>"FREEDMAN-HE-WANG 1994 WAS NOT UPLOADED … the
+crossing bound <code>E(K) ≥ 2πc(K)+4</code> still has no full text here."</em></p>
+<p><strong>The bound is now here.</strong> The owner's second drop (2026-09-13 14:42, 7 PDFs)
+includes <code>arxiv-math-9301212v1</code> =</p>
+<blockquote>
+<p><strong>Bryson, Freedman, He &#x26; Wang, "Möbius Invariance of Knot Energy",
+Bull. Amer. Math. Soc. 28(1), January 1993, 99–103.</strong></p>
+</blockquote>
+<p>Its <strong>Theorem D</strong> is verbatim the bound this bean wants, quoted from the ingested
+section text:</p>
+<pre><code>Theorem D. If γ is topologically tame, let c([γ]) denote the (topological) crossing
+          2πc([γ]) + 4 ≤ E(γ).
+Since an essential knot must have three or more crossings, we obtain the following…
+          c([γ]) ≤ c(γ) ≤ E(γ)/2π
+</code></pre>
+<p>The abstract also delivers this bean's <strong>target 3</strong> (minimiser-existence
+statements): <em>"round circles are precisely the absolute minima for energy; there
+is a minimum energy threshold below which knotting cannot occur; minimizers
+within prime knot types exist and are regular"</em>, plus the estimate on the number
+of knot types below energy <code>M</code>.</p>
+<h3>🛑 Scope it honestly — this is the ANNOUNCEMENT, not the Annals paper</h3>
+<p><code>math/9301212v1</code> is <strong>5 pages</strong> and announces results; Freedman–He–Wang, <em>Möbius
+energy of knots and unknots</em>, Ann. of Math. <strong>139</strong> (1994) 1–50 is <strong>50 pages</strong>
+and carries the proofs. So:</p>
+<ul>
+<li><strong>Reading and citing the bound: unblocked.</strong> Theorem D is stated, with its
+corollaries, in greppable text.</li>
+<li><strong>The proof of the bound: still not held.</strong> If this arc ever needs to follow
+the argument rather than invoke the statement, the Annals paper is still
+wanted (<code>https://www.jstor.org/stable/2946626</code>).</li>
+</ul>
+<p><strong>Left open deliberately</strong>, for two reasons: the distinction above is real, and
+this is your bean — the stated blocker ("blocked on owner upload") is discharged
+but the Annals text is not here, so the close is yours to call, not mine.</p>
+<h3>Also in the second drop, same arc</h3>
+<table>
+<thead>
+<tr>
+<th>doc-id</th>
+<th>work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>52036</code></td>
+<td>Kim &#x26; Kusner, <em>Torus Knots Extremizing the Möbius Energy</em></td>
+</tr>
+<tr>
+<td><code>1-s20-s0166864101002632-main</code></td>
+<td>Rawdon &#x26; Simon, <em>Möbius energy of thick knots</em></td>
+</tr>
+<tr>
+<td><code>arxiv-math-0108215v1</code></td>
+<td>Rawdon, <em>Möbius Energy of Thick Knots</em></td>
+</tr>
+<tr>
+<td><code>s00526-018-1443-6</code></td>
+<td>Blatt &#x26; Vorderobermeier, <em>Analyticity of critical points of the Möbius energy</em>, Calc. Var. <strong>58</strong>:16 (2019)</td>
+</tr>
+<tr>
+<td><code>arxiv-1011.4891v1</code></td>
+<td>Sossinsky, <em>Mechanical Normal Forms of Knots and Flat Knots</em></td>
+</tr>
+<tr>
+<td><code>funaba-2014-j-phys-conf-ser-544-012019</code></td>
+<td>J. Phys. Conf. Ser. 544 012019</td>
+</tr>
+</tbody>
+</table>
+<p><code>s00526-018-1443-6</code> is <strong>not</strong> a duplicate of <code>arxiv-1904.13129v1</code> — checked
+rather than assumed: different title and a different author set (Blatt &#x26;
+Vorderobermeier vs Vorderobermeier solo).</p>
+<h3>Credit and a correction to my own framing</h3>
+<p>I ingested the first 13 in parallel with you, not knowing this bean existed
+(it arrived in my merge). <strong>Your pass did more than mine</strong> — the <code>ohara1991</code> DOI
+settled against full text, clearing a HUMAN-REVIEW flag open since June, and the
+egress route table. My marginal contribution is the <code>doc_brief</code> propagation (the
+merge showed your section files lacked it — 97 add/add hunks, every one
+ours-adds-<code>doc_brief</code> / theirs-empty), the <a href="https://github.com/litlfred/qou/blob/HEAD/INDEX.md"><code>INDEX.md</code></a> regeneration, and the
+Chen–Chen–Zhong duplicate adjudication.</p>
+<p><strong>And your correction applies to me.</strong> I wrote that the <a href="../qou-pc85/"><code>qou-pc85</code></a> arc was
+"reasoning about O'Hara energies with the literature invisible to it". Your bean
+already records the sharper truth: <code>references.ts</code> carries <code>ohara1991</code> and
+<code>freedman1994</code>, and <code>MobiusEnergy.lean</code> already cites them — so <strong>citation was
+never blocked</strong>; only greppable full text was missing. My PR body is corrected.</p>
+<h3>State after the second drop</h3>
+<pre><code>library dirs 705, INDEX rows 683, gap 22 = duplicates 21 + containers 1   (exact)
+migrate --verify: 0 dirs without structure.json, 0 PDFs flat in uploads/
+</code></pre>
+<h2>🛑 I OVER-CLAIMED "the FHW bound is now held" — the STATEMENT is, half the PROOF is, and its other half cites a work whose identity is UNRESOLVED</h2>
+<p>Earlier today I recorded that <code>arxiv-math-9301212v1</code> (Bryson–Freedman–He–Wang,
+Bull. AMS 28(1) 1993) puts the crossing bound <code>2πc([γ]) + 4 ≤ E(γ)</code> in the
+library as its <strong>Theorem D</strong>. That is true and stands. Reading the <em>proof</em>
+rather than the statement sharpens it three ways.</p>
+<h3>1. Theorem D's proof is two halves, and only one is in this document</h3>
+<p>Verbatim from the ingested text:</p>
+<pre><code>Proof of Theorem D. Theorem 2.5 of [FH] gives the inequality
+                    c([γ]) ≤ c(γ) ≤ E(γ)/2π
+for proper rectifiable lines. According to the Möbius Invariance Property, the
+energy will increase by exactly 4 if a Möbius transformation is used to move the
+line off infinity and into closed position. □
+</code></pre>
+<p>So the bound decomposes as <strong><code>c ≤ E/2π</code> (imported from [FH] Thm 2.5, NOT proved
+here) + exactly 4 (from the Möbius Invariance Property, which IS proved here in
+full)</strong>. My earlier phrasing — "citing the bound is unblocked; the proof is still
+not held" — was too coarse in the safe direction but still wrong: <em>half</em> the
+proof is held, and it is the half that this corpus's own Lean work is about.</p>
+<h3>2. 🛑 [FH] IS NOT DEMONSTRABLY <code>freedman1994</code></h3>
+<p>The announcement's reference list reads:</p>
+<pre><code>[FH] M. H. Freedman and Z.-X. He, On the 'energy' of knots and unknots (to appear).
+[O1] Jun O'Hara, Energy of a knot, Topology 30 (1991), 241–247.
+</code></pre>
+<p><code>[O1]</code> matches <code>ohara1991</code> exactly. <strong><code>[FH]</code> does not match <code>freedman1994</code></strong>, on
+two independent fields:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>[FH]</code>, as cited 1993</th>
+<th><code>freedman1994</code> in references.ts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>authors</td>
+<td>Freedman, He — <strong>two</strong></td>
+<td>Freedman, He, <strong>Wang</strong> — three</td>
+</tr>
+<tr>
+<td>title</td>
+<td><em>On the 'energy' of knots and unknots</em></td>
+<td><em>Möbius energy of knots and unknots</em></td>
+</tr>
+</tbody>
+</table>
+<p>Subject and timing match, so the natural reading is that [FH] is the preprint
+that became the Annals paper with Wang added and the title changed. <strong>That is a
+guess and is recorded as one.</strong> Resolving it needs the Annals text or a
+bibliographic lookup, and both are egress-blocked here (see <a href="./"><code>qou-6xt9</code></a>'s route
+table). The alternative — that [FH] is a distinct Freedman–He paper — is not
+excluded by anything held.</p>
+<p><strong>Why it matters rather than being pedantry:</strong> if they are different works, then
+a citation of <code>[freedman1994]</code> for "Theorem 2.5" points at a source that does
+not contain it. Nothing in the corpus cites a numbered theorem of
+<code>freedman1994</code> today, so nothing is currently wrong — this is a trap to avoid,
+not a defect to fix.</p>
+<h3>3. What IS now verifiable against held text: <a href="../qou-zfs6/"><code>qou-zfs6</code></a>'s assumed inversion laws</h3>
+<p><a href="../qou-zfs6/"><code>qou-zfs6</code></a> records, honestly, <em>"ASSUMED, cited, not derived: the two classical
+inversion laws … ([ohara1991], [freedman1994])"</em>. The announcement's Möbius
+Invariance proof is present in full and uses exactly that structure — its
+equation (2) carries the Jacobian factors</p>
+<pre><code>Eε(I ∘ γ) = ∫∫ ( 1/|I∘γ(u) − I∘γ(v)|²  −  1/D(I∘γ(u), I∘γ(v))² )
+              × ‖I′(γ(u))‖ · ‖I′(γ(v))‖  du dv
+</code></pre>
+<p>which is the second assumed law (<code>|I(γ(s))′| = 1/|γ(s)−a|²</code>) appearing as the
+arclength density, and it is the same cancellation <a href="../qou-zfs6/"><code>qou-zfs6</code></a> §7 formalises —
+<em>"the arclength Jacobians 1/|γ−a|² are exactly what cancel the chord factors"</em>.
+The first law is then applied in the step the text calls <em>"a short calculation
+(using the law of cosines)"</em>.</p>
+<p>So those two laws move from <strong>cited-but-unreadable-here</strong> to <strong>cited and
+checkable against held text</strong> — though note the document attributes the
+<em>calculation</em> to itself, not to [O1]/[FH], so the <code>([ohara1991], [freedman1994])</code> attribution in the bean is still not verified by this find; what
+is verified is that the laws are standard and used exactly as assumed.</p>
+<h3>Nothing here changes any Lean</h3>
+<p><code>mobiusInvariant_forces_inverse_square</code> and its siblings are untouched — they are
+proved from the invariance hypothesis, not from these citations. The
+realisable-triples question <a href="../qou-zfs6/"><code>qou-zfs6</code></a> stays open on is also untouched: this
+document quantifies over actual space curves, so it says nothing about whether
+the characterisation survives on realisable distance triples only.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-11-23 Backlog Drain Batch 2 Audit (<a href="../qou-nr6r/">qou-nr6r</a>, claude/backlog-drain-batch2-20261123)</h2>
+<ul>
+<li><strong>100% landed on <code>origin/main</code>:</strong> O'Hara 1991 (<a href="https://github.com/litlfred/qou/tree/HEAD/library/1-s20-0040938391900102-main"><code>library/1-s20-0040938391900102-main</code></a>), Freedman–He–Wang 1993 Bull. AMS announcement (<a href="https://github.com/litlfred/qou/tree/HEAD/library/arxiv-math-9301212v1"><code>library/arxiv-math-9301212v1</code></a>), and <a href="https://github.com/litlfred/qou/blob/HEAD/folio/references/ohara1991.json"><code>folio/references/ohara1991.json</code></a> DOI verification (<code>10.1016/0040-9383(91)90010-2</code>) merged in <a href="https://github.com/litlfred/qou/pull/7311">PR #7311</a> (<a href="https://github.com/litlfred/qou/commit/58941e013677a2b79bc370681ada23baa6353bb4"><code>58941e013677a2b79bc370681ada23baa6353bb4</code></a>), supplemented by Bryson–Freedman–He–Wang 1993 crossing bound ingestion in <a href="https://github.com/litlfred/qou/pull/7315">PRs #7315</a> (<a href="https://github.com/litlfred/qou/commit/712b506a11df5d337463e776c8cd7070c1e6895c"><code>712b506a11df5d337463e776c8cd7070c1e6895c</code></a>) &#x26; <a href="https://github.com/litlfred/qou/issues/7316">#7316</a> (<a href="https://github.com/litlfred/qou/commit/d2924e6f6bc9d904e0ac40987504ff6940fab233"><code>d2924e6f6bc9d904e0ac40987504ff6940fab233</code></a>). Closed paired GitHub <a href="https://github.com/litlfred/qou/issues/7298">issue #7298</a> and marking mechanical intake bean <code>completed</code>.</li>
+</ul>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

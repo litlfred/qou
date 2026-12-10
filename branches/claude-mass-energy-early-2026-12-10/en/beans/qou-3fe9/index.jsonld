@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3fe9",
+  "dcterms:title": "Cite 1102.3530v1.pdf at rem:complex-volume-character-variety-path",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:35:00Z",
+  "dcterms:modified": "2026-10-10T07:26:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-19m0/",
+    "dcterms:identifier": "qou-19m0",
+    "dcterms:title": "Cite queue (P5.EXPO)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3fe9--cite-11023530v1pdf-at-remcomplex-volume-character.md"
+  },
+  "dcterms:description": "The complex-volume path block discusses the Vol + i*CS pairing and its phase companion along the deformation path; this document gives the 4_1-specific colored-Jones extraction of CS together with the torsion.\n\n**From the source**\n- Abstract / §1 — From the asymptotic behaviour of an evaluation of the colored Jones polynomial of the figure-eight knot one can extract both the Chern-Simons invariant and the twisted Reidemeister torsion associated with an SL(2,C) representation of the knot-group.\n  Use here: Supplies, for the exact knot QOU anchors on, the joint colored-Jones to (CS, torsion) extraction that rem:complex-volume-character-variety-path and the 1-loop/torsion blocks currently treat as unsourced background.\n\nSource: `library/arxiv-1102.3530v1/1102.3530v1.pdf` — no `references.ts` entry yet\nRelevance: **core** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-1102.3530v1/  ->  [murakami-h2011]\n  The colored Jones polynomial, the Chern-Simons invariant, and the Reidemeister torsion\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [murakami-h2011] as the citation key when you do it.\n\n\n## 2026-10-10 — pointer\n\nTracked under carrier M14 (qou-9w2m) of epic `qou-d8c7` \"Mass endomorphism\" (issue litlfred/qou#7547). Parent and status unchanged; the epic body lists what is still open for this item and where it sits in the attack-vector catalogue.\n\n## 2026-10-10 — Done in issue litlfred/qou#7552: `complex-volume-character-variety-path.md` cites `\\cite[Thm.~1.4]{murakami-h2011}`, scoped to 4_1 on the irreducible branch, 0<u<0.9624, and says it covers nothing at the abelian endpoint."
+}

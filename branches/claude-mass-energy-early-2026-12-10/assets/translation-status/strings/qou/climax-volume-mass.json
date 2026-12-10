@@ -1,0 +1,256 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "climax-volume-mass",
+ "hashes": {
+  "ar": "c2d1235591dc6ec8",
+  "es": "04ef3e97b1af7447",
+  "fr": "4742c1863f8d30bf",
+  "ru": "e83f3b954d2ca5fc",
+  "zh": "94f9ee37410d310b"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "q-Hyperbolic Geometry",
+   "hash": "3a699137ce7940eb",
+   "sources": [
+    "folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الهندسة الزائدية q",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Geometría q-hiperbólica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Géométrie q-hyperbolique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "q-гиперболическая геометрия",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "q-双曲几何",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical Mobius energy and self-avoidance",
+   "hash": "2a07181129927ade",
+   "sources": [
+    "folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طاقة موبيوس الفئوية وتجنّب التقاطع الذاتي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Energía de Möbius categórica y autoevitación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Énergie de Möbius catégorique et auto-évitement",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорная энергия Мёбиуса и самоизбегание",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴默比乌斯能量与自回避",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Crossing energy, skein asymmetry, and the Coulomb–strong ratio",
+   "hash": "2f8b7ac34a20a6ad",
+   "sources": [
+    "folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طاقة التقاطع، ولاتناظر السكين، ونسبة كولوم إلى القوية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Energía de cruce, asimetría de madeja y el cociente Coulomb–fuerte",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Énergie de croisement, asymétrie des écheveaux et rapport Coulomb–fort",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Энергия пересечения, скейн-асимметрия и отношение кулоновского и сильного взаимодействий",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "交叉能量、斜结不对称性与库仑–强作用之比",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Lagrange Resolvents and $q$-Deformed Kinematics",
+   "hash": "5d665e70133392d5",
+   "sources": [
+    "folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "محلِّلات لاغرانج والكينماتيكا المشوَّهة $q$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Resolventes de Lagrange y cinemática $q$-deformada",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Résolvantes de Lagrange et cinématique $q$-déformée",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Резольвенты Лагранжа и $q$-деформированная кинематика",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "拉格朗日预解式与 $q$-形变运动学",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Knot-operator energy",
+   "hash": "6997ae5b1791420c",
+   "sources": [
+    "folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طاقة مؤثر العقدة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Energía de los operadores de nudo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Énergie des opérateurs de nœuds",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Энергия узловых операторов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "纽结算子能量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Braiding Relations and the Spectral Filter",
+   "hash": "8137635877b245e2",
+   "sources": [
+    "folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "علاقات الضفر والمرشِّح الطيفي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Relaciones de trenzado y el filtro espectral",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Relations de tressage et filtre spectral",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Соотношения сплетения и спектральный фильтр",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫结关系与谱滤子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

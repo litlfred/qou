@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-augmentation-jet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-augmentation-jet",
+  "kind": "proposition",
+  "title": "The augmentation jet of $H_n(q)$ vanishes, and a photon is not augmentation-normalised",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon"
+  ],
+  "cites": [
+    "references/iwahori1964",
+    "references/kassel2008"
+  ],
+  "tags": [
+    "photon",
+    "hecke-algebra",
+    "augmentation",
+    "jet",
+    "tangent-space"
+  ],
+  "leanRef": "qou:QOU.PhotonJet.hecke_sub_mul_self",
+  "text": "photon-augmentation-jet.md",
+  "provenance": "authored"
+}

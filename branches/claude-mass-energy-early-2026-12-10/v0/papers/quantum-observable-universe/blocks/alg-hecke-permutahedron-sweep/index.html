@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alg:hecke-permutahedron-sweep</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/alg-hecke-permutahedron-sweep",
+  "@type": [
+    "folio-assistant-core:Algorithm",
+    "doco:Section"
+  ],
+  "label": "alg:hecke-permutahedron-sweep",
+  "kind": "algorithm",
+  "title": "Hecke Right Multiplication as a Permutahedron Edge Sweep ($\\mathcal{L}_0$)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/alg-hecke-gs-monotone-transfer"
+  ],
+  "cites": [
+    "references/iwahori1964",
+    "references/bokut2001",
+    "references/kangleeleeoh2002"
+  ],
+  "tags": [
+    "mba",
+    "groebner-shirshov",
+    "permutahedron",
+    "flag-graph",
+    "graph-rewriting"
+  ],
+  "leanRef": "qou:QOU.GrobnerShirshov.FlagPanel.panel_quadratic",
+  "text": "hecke-permutahedron-sweep.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/alg-hecke-permutahedron-sweep/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>alg:hecke-permutahedron-sweep</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/alg-hecke-permutahedron-sweep</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#alg:hecke-permutahedron-sweep">en/quantum-observable-universe/#alg:hecke-permutahedron-sweep</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Algorithm</span> <strong>Hecke Right Multiplication as a Permutahedron Edge Sweep (<code class="language-math math-inline">\mathcal{L}_0</code>).</strong> <strong>Prior art.</strong> The permutation basis <code class="language-math math-inline">\{T_p : p \in S_n\}</code> of <code class="language-math math-inline">H_n(q)</code> and its right-multiplication rule</p>
+<pre><code class="language-math math-display">T_p\,\sigma_i \;=\; \begin{cases} T_{p s_i}, &#x26; \ell(p s_i) > \ell(p),\\ h\,T_p + q_0\,T_{p s_i}, &#x26; \ell(p s_i) &#x3C; \ell(p),\end{cases}</code></pre>
+<p>are those of <strong>Nagayoshi Iwahori</strong> <span class="cite" data-keys="iwahori1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/iwahori1964/">Iwahori 1964</a>]</span>. In his realisation of the Hecke ring on the flags of <code class="language-math math-inline">\mathbb{F}_q^n</code>, <code class="language-math math-inline">\sigma_i</code> is the adjacency operator of the relation "differ only in the <code class="language-math math-inline">i</code>-th subspace". Every <code class="language-math math-inline">i</code>-panel is a clique on <code class="language-math math-inline">q+1</code> flags, so <code class="language-math math-inline">A_i^2 = (q-1)A_i + q</code>. The rank-two residues are projective planes for <code class="language-math math-inline">|i-j| = 1</code> and squares for <code class="language-math math-inline">|i-j| \ge 2</code>. The completed Gröbner–Shirshov normal form of <strong>Leonid A. Bokut</strong> and <strong>L.-S. Shiao</strong> <span class="cite" data-keys="bokut2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bokut2001/">Bokut and Shiao 2001</a>]</span> and of <strong>Seok-Jin Kang</strong>, <strong>In-Sok Lee</strong>, <strong>Kyu-Hwan Lee</strong> and <strong>Hyekyung Oh</strong> <span class="cite" data-keys="kangleeleeoh2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kangleeleeoh2002/">Kang et al. 2002</a>, Prop. 4.3]</span> labels each <code class="language-math math-inline">T_p</code> by the lexicographically least reduced word of <code class="language-math math-inline">p</code> (<a href="../../../../../en/quantum-observable-universe/#def:hecke-normal-form">Hecke normal form</a>).</p>
+<ul>
+<li><strong>Input:</strong> A word <code class="language-math math-inline">\sigma_{i_1}\cdots\sigma_{i_L}</code> in <code class="language-math math-inline">H_n(q)</code>, or a factor sequence <code class="language-math math-inline">\prod_k (c_k\sigma_{g_k} + d_k)</code>, together with the quadratic coefficients <code class="language-math math-inline">(h, q_0)</code> in <code class="language-math math-inline">\sigma_i^2 = h\,\sigma_i + q_0</code>.</li>
+<li><strong>Output:</strong> The exact coordinates <code class="language-math math-inline">\sum_{p \in S_n} c_p\,T_p</code>, which are identical to the Gröbner–Shirshov normal form of <a href="../../../../../en/quantum-observable-universe/#alg:hecke-gs-monotone-transfer">the completed reduction</a>.</li>
+<li><strong>QOU delta (dense edge sweep):</strong> The <code class="language-math math-inline">i</code>-coloured edges <code class="language-math math-inline">\{p, p s_i\}</code> of the permutahedron of <code class="language-math math-inline">S_n</code> form a perfect matching. On each matched pair, right multiplication by <code class="language-math math-inline">\sigma_i</code> acts by the fixed <code class="language-math math-inline">2\times 2</code> block <code class="language-math math-inline">(x_p, x_{ps_i}) \mapsto (q_0\,x_{ps_i},\; x_p + h\,x_{ps_i})</code>, for <code class="language-math math-inline">\ell(p) &#x3C; \ell(ps_i)</code>. Index <code class="language-math math-inline">S_n</code> by Lehmer rank and precompute the <code class="language-math math-inline">n-1</code> matchings once, at a cost of <code class="language-math math-inline">(n-1)\,n!/2</code> pairs. Each generator is then one in-place pass over <code class="language-math math-inline">n!/2</code> pairs, with no lookups or allocation. A hybrid keeps the sparse support map while the support is below <code class="language-math math-inline">n!/50</code>, then switches to the dense array.</li>
+</ul>
+<p><strong>Verification.</strong></p>
+<ul>
+<li><em>Identical output.</em> For <code class="language-math math-inline">n = 6,\dots,9</code> and random positive words of length <code class="language-math math-inline">4n</code>, <code class="language-math math-inline">8n</code> and <code class="language-math math-inline">12n</code>, the hybrid output equals the sparse output exactly, word for word. In one wall-clock run the hybrid sweep is <code class="language-math math-inline">0.73</code> to <code class="language-math math-inline">58</code> times as fast as the sparse product. It is slower only at small support (the <code class="language-math math-inline">n = 9</code>, length-<code class="language-math math-inline">36</code> words, whose support is <code class="language-math math-inline">59/5670</code> of <code class="language-math math-inline">S_9</code>), and the gain is largest when the support fills <code class="language-math math-inline">S_n</code>.</li>
+<li><em>Agreement with Iwahori's flag action.</em> On the flag graphs of <code class="language-math math-inline">(q,n) = (2,3), (3,3), (5,3), (2,4)</code> (21, 52, 186 and 315 flags), the panel operators satisfy the quadratic, braid and far-commutation relations. For 30 random words each, the product <code class="language-math math-inline">A_{i_1}\cdots A_{i_L}</code> equals <code class="language-math math-inline">\sum_p c_p\,T_p</code>, where <code class="language-math math-inline">T_p</code> is the relation "relative position <code class="language-math math-inline">p</code>" and the <code class="language-math math-inline">c_p</code> come from the completed rewriting system. The check uses exact integers.</li>
+<li><em>Formal pieces.</em> <code>panel_quadratic</code> proves <code class="language-math math-inline">A^2 = (q-1)A + q</code> for the adjacency matrix of a clique on <code class="language-math math-inline">q+1</code> vertices. <code>twistEdge_sq</code> proves the balanced quadratic relation for the <code class="language-math math-inline">2\times 2</code> edge block in the convention <code class="language-math math-inline">\sigma \mapsto q\cdot 1 - e</code>.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-algorithm" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Algorithm</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>alg:hecke-permutahedron-sweep</dd>
+<dt>kind</dt><dd>algorithm</dd>
+<dt>title</dt><dd>Hecke Right Multiplication as a Permutahedron Edge Sweep ($\mathcal{L}_0$)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-hecke-normal-form</li><li>papers/quantum-observable-universe/blocks/alg-hecke-gs-monotone-transfer</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/iwahori1964</li><li>references/bokut2001</li><li>references/kangleeleeoh2002</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mba</li><li>groebner-shirshov</li><li>permutahedron</li><li>flag-graph</li><li>graph-rewriting</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.GrobnerShirshov.FlagPanel.panel_quadratic</dd>
+<dt>text</dt><dd>hecke-permutahedron-sweep.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p494",
+  "dcterms:title": "PROVE(lean): instance:HyperbolicVolumeIndependence — noncomputable instance : HyperbolicVolumeIndependence where no_relation  [cited manuscript,zagier1986]",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T23:31:01Z",
+  "dcterms:modified": "2026-11-22T21:58:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-gdcu/",
+    "dcterms:identifier": "qou-gdcu",
+    "dcterms:title": "PROVE(lean) queue (P2)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p494--provelean-instancehyperbolicvolumeindependence-non.md"
+  },
+  "dcterms:description": "**File:** `QOU/Archimedean/HyperbolicVolumeIndependence.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicVolumeIndependence.lean\n\n### `instance:HyperbolicVolumeIndependence`  —  line 42  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `noncomputable instance : HyperbolicVolumeIndependence where no_relation `\n- **Cited:** `[zagier1986]`, `[manuscript]`, `[zagier1986]`\n  - [zagier1986] Zagier (1986), *Hyperbolic Manifolds and Special Values of Dedekind Zeta-Functions* — https://doi.org/10.1007/BFb0084581\n  - [manuscript] quantum-observable-universe/predicted-spectra/hyperbolic-volume-transcendence.md\n- **Tractability:** ℚ-linear independence of hyperbolic volumes (Bloch–Wigner dilogarithm); Mathlib has no Bloch group / dilog transcendence infrastructure.\n- **Next step:** Infra-blocked: needs Mathlib theory that does not exist. Track upstream; do not launder via axiom/class.\n\n## Verdict CONFIRMED 2026-08-31 (audit: docs/audits/2026-08-31-individuating-the-fourteen-infra-blocked-verdicts.md)\n\nIndividuated with the other thirteen. For THIS item the boilerplate verdict is right: the named\ntheory is genuinely absent from Mathlib and is genuinely required. Kept as-is.\n\nRecorded because the same verdict was WRONG on several siblings; \"confirmed\" here means checked,\nnot merely un-revisited.\n\n## Claim reset and applicability review 2026-11-22T21:40:00Z\n\nReset in-progress -> todo on owner card 2026-11-22 (\"Do all three\", analytic-conjectures drain thread). No bean update or main commit was carrying this claim. Re-claim with `bun run beans:claim` if you pick it up.\n\nApplicability check against the rulings in force on 2026-11-22 (docs/coordination/owner-rulings.md): strand colour states, the rescaled generator b = -qX, convention D, photon norm 1, block-level U(1)_em charge, the photon/electron words. Verdict: Still applies. Q-linear independence of hyperbolic volumes; the Mathlib gap is real (confirmed 2026-08-31). On main the instance is conditional on `HyperbolicVolumeIndependenceAxiom` (HyperbolicVolumeIndependence.lean:41), which is the honest open state.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Q-linear independence of hyperbolic volumes; real Mathlib gap. On main the instance is conditional on HyperbolicVolumeIndependenceAxiom, the honest open state.\n\n\nCorrection 2026-11-22T22:00:00Z: the reset note above lists \"photon norm 1\" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it."
+}

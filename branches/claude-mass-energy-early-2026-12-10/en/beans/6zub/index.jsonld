@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "6zub",
+  "dcterms:title": "Trefoil eval cores: prove trefoil_eval_at_root_prev/_next (RJ sum root-of-unity periodicity; the two remaining cited sorries in AJTrefoilAnnihilation)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-04T07:43:30Z",
+  "dcterms:modified": "2026-07-06T18:11:58Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/6zub--trefoil-eval-cores-prove-trefoil-eval-at-root-prev.md"
+  },
+  "dcterms:description": ""
+}

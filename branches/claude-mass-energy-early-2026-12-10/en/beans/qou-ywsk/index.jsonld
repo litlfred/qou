@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ywsk",
+  "dcterms:title": "Phase 4: Move brings-surface blocks to eightfold-way",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-04T01:29:46Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ywsk--phase-4-move-brings-surface-blocks-to-eightfold-wa.md"
+  },
+  "dcterms:description": "## Body added 2026-10-10 — bean was TITLE-ONLY for 9 weeks\n\n**Task:** move Bring-surface blocks into the `eightfold-way` chapter (Phase 4 of\n#5023 §10).\n\n**State, verified 2026-10-10:** NOT done.\n`folio/quantum-observable-universe/brings-surface/` holds **181** blocks.\n\n**That number is the finding.** At 181 blocks this is a chapter-scale migration,\nnot a tidy-up, and it is the owner-gated 8 -> 4 restructure. Owner-gated.\n\n**Scoping question for whoever picks it up:** the plan says *Bring-surface\nblocks*, not *the whole chapter*. Which subset? Nobody has written that down,\nand the two readings differ by ~175 blocks. Settle that before touching anything.\n\n## Round 68 Update (PR #8247)\n- Formalized in `DetanglerDagFinkelsteinNucleonThreeChapterShellFillingAndBringsScoping.lean` and verified via 80-dps `mpmath` witness in PR #8247.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8247, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

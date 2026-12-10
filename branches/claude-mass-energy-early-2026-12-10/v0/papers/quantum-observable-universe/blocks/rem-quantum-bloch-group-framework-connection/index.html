@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:quantum-bloch-group-framework-connection</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-quantum-bloch-group-framework-connection",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quantum-bloch-group-framework-connection",
+  "kind": "remark",
+  "title": "Quantum Bloch group: framework connection and the pre-archimedean refinement",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-bloch-group",
+    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-quantum-bloch-group",
+  "cites": [
+    "references/li-wang2006",
+    "references/neumann2004",
+    "references/wagner2025"
+  ],
+  "tags": [
+    "quantum-bloch-group",
+    "regulator",
+    "habiro",
+    "pre-archimedean"
+  ],
+  "text": "quantum-bloch-group-framework-connection.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-quantum-bloch-group-framework-connection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:quantum-bloch-group-framework-connection</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-quantum-bloch-group-framework-connection</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:quantum-bloch-group-framework-connection">en/quantum-observable-universe/#rem:quantum-bloch-group-framework-connection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Quantum Bloch group: framework connection and the pre-archimedean refinement.</strong> The pentagon identity of the quantum dilogarithm <code class="language-math math-inline">\Phi_q</code> — the
+Yang–Baxter equation in exponential form — connects to the QOU
+framework as follows:</p>
+<ol>
+<li>
+<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_n</code> is generated by the Yang–Baxter
+equation <code class="language-math math-inline">\sigma_i\sigma_{i+1}\sigma_i =
+\sigma_{i+1}\sigma_i\sigma_{i+1}</code>.</p>
+</li>
+<li>
+<p>The Hecke relation <code class="language-math math-inline">\sigma_i^2 = h_{\mathrm{A}}\sigma_i + 1</code> is
+the <strong>linearisation</strong> of the quantum pentagon identity.</p>
+</li>
+<li>
+<p>The traced volumes <code class="language-math math-inline">\hat{V}_i(q)</code> satisfy the Hecke
+relation because they are matrix elements of
+<code class="language-math math-inline">\rho(\sigma_i)</code> in the standard representation.</p>
+</li>
+<li>
+<p>The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-algebraic-quantum-volume">algebraic quantum volume</a>
+<code class="language-math math-inline">\mathrm{Vol}_q = \prod \hat{V}_i</code> therefore satisfies
+the pentagon identity (multiplicatively), and its
+logarithm <code class="language-math math-inline">\Phi_1 = \tfrac{1}{2}\sum \ln(\hat{V}_i \cdot \overline{\hat{V}_i})</code> satisfies the
+five-term relation (additively).</p>
+</li>
+</ol>
+<p>This explains <strong>why</strong> <code class="language-math math-inline">\Phi_1</code> is a quantum dilogarithm:
+the traced volumes are exponentials of quantum dilogarithm
+values, and their product lives in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-bloch-group">quantum Bloch group</a>.
+The regulator map <code class="language-math math-inline">\mathfrak{B}(q) \to \mathbb{R}</code> sends
+the algebraic volume to the hyperbolic volume, recovering
+<code class="language-math math-inline">\mathrm{Vol}(S^3 \setminus K)</code> from the algebraic data.
+The classical counterpart of this sentence is proved for the
+A-polynomial curve <code class="language-math math-inline">Y</code> of a knot rather than for <code class="language-math math-inline">\mathfrak{B}(q)</code>:
+the regulator 1-form <code class="language-math math-inline">\eta(l,m) = \log|l|\,d\arg m - \log|m|\,d\arg l</code>
+is exact on the hyperbolic component, and its loop integrals,
+divided by <code class="language-math math-inline">4\pi^2</code>, lie in <code class="language-math math-inline">\tfrac{1}{N}\mathbb{Z}</code>, where <code class="language-math math-inline">N</code> is the order
+of the symbol <code class="language-math math-inline">\{l,m\}</code> in <code class="language-math math-inline">K_2(\mathbb{C}(Y))</code>
+<span class="cite" data-keys="li-wang2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/li-wang2006/">Li and Wang 2006</a>, Thm. 3.3]</span>. That theorem does not treat the quantum
+Bloch group, so the passage from <code class="language-math math-inline">\mathfrak{B}(q)</code> to the regulator
+above is not covered by it.</p>
+<p>Two published constructions sit beside this picture, each with a limit. On the classical side, the branch ambiguity of the dilogarithm is resolved by the extended Bloch group <code class="language-math math-inline">\widehat{\mathcal{B}}(\mathbb{C})</code> of flattened shape parameters: the extended Rogers dilogarithm gives a well-defined map <code class="language-math math-inline">R\colon\widehat{\mathcal{B}}(\mathbb{C})\to\mathbb{C}/\pi^2\mathbb{Z}</code>, and its composite with <code class="language-math math-inline">H_3(\mathrm{PSL}(2,\mathbb{C});\mathbb{Z})\to\widehat{\mathcal{B}}(\mathbb{C})</code> computes volume and Chern--Simons invariant together, where the ordinary Bloch group fixes the Chern--Simons part only up to an additive ambiguity <span class="cite" data-keys="neumann2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/neumann2004/">Neumann 2004</a>, §1]</span>. On the <code class="language-math math-inline">q</code>-side, for a number field <code class="language-math math-inline">F</code> Garoufalidis, Scholze, Wheeler and Zagier construct a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-habiro-ring">Habiro ring</a> of <code class="language-math math-inline">F</code> and a regulator <code class="language-math math-inline">K_3(F)\to\mathrm{Pic}</code> of that ring, whose image line bundles carry <code class="language-math math-inline">q</code>-series from perturbative Chern--Simons theory as sections; this geometry disappears after <code class="language-math math-inline">(q-1)</code>-completion <span class="cite" data-keys="wagner2025">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wagner2025/">Wagner 2025</a>, §1.1]</span>. Neither construction is the quantum Bloch group <code class="language-math math-inline">\mathfrak{B}(q)</code> of this paper: the first is classical, and the second lives over the Habiro ring of a number field rather than over <code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code> with the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a>. They are recorded as the nearest literature statements of the same shape, not as cases of the claim above.</p>
+<p>The <strong>Kashaev invariant</strong> is the state sum version:
+<code class="language-math math-inline">\langle K \rangle = \sum_j \prod_{\text{tetrahedra}}
+\Phi_q(x_j)^{\pm 1}</code>, living in the Habiro ring.  For the
+Borromean rings, this gives <code class="language-math math-inline">\langle \mathcal{B}_3 \rangle</code>
+whose archimedean evaluation yields <code class="language-math math-inline">8G</code>.</p>
+<h2>Pre-archimedean side: <code class="language-math math-inline">\mathfrak{B}(\widehat{\mathbb{Z}[q]})</code></h2>
+<p>The quantum Bloch group <code class="language-math math-inline">\mathfrak{B}(q)</code> has a natural
+<strong>pre-archimedean refinement</strong> over the Habiro ring
+<code class="language-math math-inline">\widehat{\mathbb{Z}[q]}</code> (Habiro 2002), without passing through
+the complex numbers:</p>
+<table>
+<thead>
+<tr>
+<th>Side</th>
+<th>Bloch group</th>
+<th>Regulator <code class="language-math math-inline">\Phi_1</code></th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pre-archimedean</strong></td>
+<td><code class="language-math math-inline">\mathfrak{B}(\widehat{\mathbb{Z}[q]})</code></td>
+<td><code class="language-math math-inline">\tfrac{1}{2}\sum \ln(\hat{V}_i \cdot \overline{\hat{V}_i})</code></td>
+<td>Habiro ring; bar = <code class="language-math math-inline">q \leftrightarrow q^{-1}</code></td>
+</tr>
+<tr>
+<td><strong>Archimedean</strong> (<code class="language-math math-inline">\tau_{\mathrm{arch}}</code> at real <code class="language-math math-inline">q_0</code>, real <code class="language-math math-inline">\hat{V}_i</code>)</td>
+<td><code class="language-math math-inline">\mathcal{B}(\mathbb{C})</code></td>
+<td><code class="language-math math-inline">\sum \ln\lvert\hat{V}_i\rvert</code></td>
+<td>Borel regulator <code class="language-math math-inline">r_1: K_1(\mathbb{C}) \to \mathbb{R}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The bar-involution form <code class="language-math math-inline">\tfrac{1}{2}\ln(V \cdot \overline{V})</code> at
+the pre-archimedean level is what the framework uses for <code class="language-math math-inline">\rho_K</code>'s
+single-generator piece (<a href="../../../../../en/quantum-observable-universe/rho-k-graded-expansion.md">graded expansion of <code class="language-math math-inline">\rho_K</code></a>).
+At the archimedean specialization with real <code class="language-math math-inline">q_0</code> and real <code class="language-math math-inline">\hat{V}_i</code>,
+this reduces to the classical Borel regulator <code class="language-math math-inline">\sum \ln\lvert\hat{V}_i\rvert</code> —
+the form that appears in
+<a href="../../../../../en/quantum-observable-universe/borromean-bloch-group-element.md">Borromean rings represent a non-trivial element of <code class="language-math math-inline">K_3(\mathbb{C})</code> / Bloch group with regulator <code class="language-math math-inline">r_2 = 8G</code></a>
+under the Beilinson regulator <code class="language-math math-inline">r_2: K_3(\mathbb{C}) \to \mathbb{R}</code>.</p>
+<p>This makes the QOU framework's K-theoretic content categorically
+explicit: <code class="language-math math-inline">\rho_K</code> is a graded regulator on <code class="language-math math-inline">\mathfrak{B}(\widehat{\mathbb{Z}[q]})</code>
+whose archimedean evaluation at <code class="language-math math-inline">q_0 \in \mathbb{R}_{>1}</code> recovers the
+classical hyperbolic K_3 regulator. The pre-archimedean form respects
+the Hecke bar-involution; the archimedean form respects the standard
+<code class="language-math math-inline">\mathbb{R}</code>-valued K-theory.</p>
+<p>This refines the discussion in
+<a href="../../../../../en/quantum-observable-universe/borromean-bloch-group-element.md">Borromean rings represent a non-trivial element of <code class="language-math math-inline">K_3(\mathbb{C})</code> / Bloch group with regulator <code class="language-math math-inline">r_2 = 8G</code></a>:
+the framework's working object is the <strong>pre-archimedean
+<code class="language-math math-inline">\mathfrak{B}(\widehat{\mathbb{Z}[q]})</code></strong>, and the Beilinson regulator
+<code class="language-math math-inline">r_2</code> is the archimedean realization of the graded <code class="language-math math-inline">\rho_K</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/quantum-bloch-group-framework-connection.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/quantum-bloch-group-framework-connection.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:quantum-bloch-group-framework-connection</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Quantum Bloch group: framework connection and the pre-archimedean refinement</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-bloch-group</li><li>papers/quantum-observable-universe/blocks/def-habiro-ring</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-bloch-group</dd>
+<dt>cites</dt><dd><ul><li>references/li-wang2006</li><li>references/neumann2004</li><li>references/wagner2025</li></ul></dd>
+<dt>tags</dt><dd><ul><li>quantum-bloch-group</li><li>regulator</li><li>habiro</li><li>pre-archimedean</li></ul></dd>
+<dt>text</dt><dd>quantum-bloch-group-framework-connection.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/hecke-engine/src/bin/hecke_canonical_chi.rs`."><title>hecke_canonical_chi.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="hecke_canonical_chi" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"><link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><script src="../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../assets/css/navbar-row.css"><script src="../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../.."></head><body class="rustdoc src"><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/rust-api/src/hecke_canonical_chi/hecke_canonical_chi.rs.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">hecke_canonical_chi/</div>hecke_canonical_chi.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! Canonical χ^λ CLI for atomic braids.
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! Computes `χ^λ(β_canonical(Z, N))` for every partition `λ ⊢ n`
+<a href=#4 id=4 data-nosnippet>4</a>//! at a single braid word, using
+<a href=#5 id=5 data-nosnippet>5</a>//! [`hecke_engine::wenzl_lr::chi_lambda_canonical_h_n_f64`] (f64
+<a href=#6 id=6 data-nosnippet>6</a>//! Hoefsmit seminormal evaluation with averaged-crossing
+<a href=#7 id=7 data-nosnippet>7</a>//! expansion).
+<a href=#8 id=8 data-nosnippet>8</a>//!
+<a href=#9 id=9 data-nosnippet>9</a>//! Unlike `hecke-tr-m-wenzl-lr` (which factors via LR and computes
+<a href=#10 id=10 data-nosnippet>10</a>//! a *tensor-product* `β_1 ⊗ β_2 ⊗ ...` — wrong for canonical
+<a href=#11 id=11 data-nosnippet>11</a>//! atomic braids per the 2026-05-17 audit), this binary takes the
+<a href=#12 id=12 data-nosnippet>12</a>//! FULL canonical word at H_n and evaluates χ^λ directly. The
+<a href=#13 id=13 data-nosnippet>13</a>//! averaged-crossing expansion is the only "non-trivial" step.
+<a href=#14 id=14 data-nosnippet>14</a>//!
+<a href=#15 id=15 data-nosnippet>15</a>//! Used by the canonical |tr_M| consumer (Σ_λ y_λ · χ^λ) to bypass
+<a href=#16 id=16 data-nosnippet>16</a>//! the broken tensor-product path. Reference:
+<a href=#17 id=17 data-nosnippet>17</a>//! `docs/audits/2026-05-17-knot-fusion-step1-audit.md`.
+<a href=#18 id=18 data-nosnippet>18</a>//!
+<a href=#19 id=19 data-nosnippet>19</a>//! Input (stdin or `--in PATH`): JSON
+<a href=#20 id=20 data-nosnippet>20</a>//!
+<a href=#21 id=21 data-nosnippet>21</a>//! ```json
+<a href=#22 id=22 data-nosnippet>22</a>//! {
+<a href=#23 id=23 data-nosnippet>23</a>//!   "n_strands": 12,
+<a href=#24 id=24 data-nosnippet>24</a>//!   "q": 1.1099785955541805,
+<a href=#25 id=25 data-nosnippet>25</a>//!   "label": "helium-4",
+<a href=#26 id=26 data-nosnippet>26</a>//!   "word": [[1, 1], [-1, 2], [0, 3], ...]
+<a href=#27 id=27 data-nosnippet>27</a>//! }
+<a href=#28 id=28 data-nosnippet>28</a>//! ```
+<a href=#29 id=29 data-nosnippet>29</a>//!
+<a href=#30 id=30 data-nosnippet>30</a>//! `word`: `[(sign, gen_1based), ...]`; sign ∈ {-1, 0, +1};
+<a href=#31 id=31 data-nosnippet>31</a>//! 0 = averaged half-sum `0.5·(σ + σ⁻¹)`.
+<a href=#32 id=32 data-nosnippet>32</a>//!
+<a href=#33 id=33 data-nosnippet>33</a>//! Output: per-partition χ^λ values (unnormalised — caller divides
+<a href=#34 id=34 data-nosnippet>34</a>//! by `averaging_denominator = 2^k` for `k` averaged crossings).
+<a href=#35 id=35 data-nosnippet>35</a>//!
+<a href=#36 id=36 data-nosnippet>36</a>//! # 🛑 COLOUR-BLIND: not the canonical convention for A ≥ 2
+<a href=#37 id=37 data-nosnippet>37</a>//!
+<a href=#38 id=38 data-nosnippet>38</a>//! The wire format above admits exactly three crossing kinds
+<a href=#39 id=39 data-nosnippet>39</a>//! (`sign ∈ {-1, 0, +1}`), and the averaged one is the plain half-sum
+<a href=#40 id=40 data-nosnippet>40</a>//! `σ − (h/2)·1`. QOU's canonical p–n interface crossing is
+<a href=#41 id=41 data-nosnippet>41</a>//! `σ − h·(1/2 − δ/4)·1` with `δ = flavor_split_leading(q₀)` — owner ruling
+<a href=#42 id=42 data-nosnippet>42</a>//! R3, `bring_color_weighted`. **There is no encoding for it here**, so a
+<a href=#43 id=43 data-nosnippet>43</a>//! caller building an atomic braid with A ≥ 2 silently gets the colour-blind
+<a href=#44 id=44 data-nosnippet>44</a>//! crossing at the p–n interface.
+<a href=#45 id=45 data-nosnippet>45</a>//!
+<a href=#46 id=46 data-nosnippet>46</a>//! Measured 2026-09-05 (bean `qou-49vn`): against `atom_braid_word_3A` the two
+<a href=#47 id=47 data-nosnippet>47</a>//! words differ at **exactly one letter** — index 11 for D and T, index 23 for
+<a href=#48 id=48 data-nosnippet>48</a>//! ³He, none for a single nucleon — and the resulting traces differ by one
+<a href=#49 id=49 data-nosnippet>49</a>//! shared constant, `rust/peel = 0.99985852535684389…`, identical to 17
+<a href=#50 id=50 data-nosnippet>50</a>//! significant figures across all three composites. That is 1.41475e-4
+<a href=#51 id=51 data-nosnippet>51</a>//! relative, eleven orders above the 1 ppQ L1 target, so it is not round-off.
+<a href=#52 id=52 data-nosnippet>52</a>//!
+<a href=#53 id=53 data-nosnippet>53</a>//! A = 1 (proton, neutron) has no p–n interface and agrees with the markov
+<a href=#54 id=54 data-nosnippet>54</a>//! peel to ~1.7e-18. **Do not use this binary as a colour-weighted arbiter for
+<a href=#55 id=55 data-nosnippet>55</a>//! A ≥ 2.** Teaching the wire format the fourth crossing kind is tracked in
+<a href=#56 id=56 data-nosnippet>56</a>//! `qou-49vn` and moves numbers, so it needs owner sign-off.
+<a href=#57 id=57 data-nosnippet>57</a>//!
+<a href=#58 id=58 data-nosnippet>58</a>//! Usage:
+<a href=#59 id=59 data-nosnippet>59</a>//! ```text
+<a href=#60 id=60 data-nosnippet>60</a>//! hecke-canonical-chi --in spec.json --out witness.json
+<a href=#61 id=61 data-nosnippet>61</a>//! cat spec.json | hecke-canonical-chi &gt; witness.json
+<a href=#62 id=62 data-nosnippet>62</a>//! ```
+<a href=#63 id=63 data-nosnippet>63</a>
+<a href=#64 id=64 data-nosnippet>64</a></span><span class="kw">use </span>clap::Parser;
+<a href=#65 id=65 data-nosnippet>65</a><span class="kw">use </span>hecke_engine::wenzl_lr::{
+<a href=#66 id=66 data-nosnippet>66</a>    averaging_denominator, chi_lambda_canonical_all_partitions_f64,
+<a href=#67 id=67 data-nosnippet>67</a>    chi_lambda_canonical_all_partitions_mpfr,
+<a href=#68 id=68 data-nosnippet>68</a>    Crossing, CrossingPair, WenzlFactor,
+<a href=#69 id=69 data-nosnippet>69</a>};
+<a href=#70 id=70 data-nosnippet>70</a><span class="kw">use </span>serde::{Deserialize, Serialize};
+<a href=#71 id=71 data-nosnippet>71</a><span class="kw">use </span>std::fs;
+<a href=#72 id=72 data-nosnippet>72</a><span class="kw">use </span>std::io::{<span class="self">self</span>, Read};
+<a href=#73 id=73 data-nosnippet>73</a><span class="kw">use </span>std::path::PathBuf;
+<a href=#74 id=74 data-nosnippet>74</a><span class="kw">use </span>std::time::Instant;
+<a href=#75 id=75 data-nosnippet>75</a>
+<a href=#76 id=76 data-nosnippet>76</a><span class="attr">#[derive(Parser, Debug)]
+<a href=#77 id=77 data-nosnippet>77</a>#[command(name = <span class="string">"hecke-canonical-chi"</span>, version)]
+<a href=#78 id=78 data-nosnippet>78</a></span><span class="kw">struct </span>Args {
+<a href=#79 id=79 data-nosnippet>79</a>    <span class="doccomment">/// Path to the input JSON spec; if absent, reads stdin.
+<a href=#80 id=80 data-nosnippet>80</a>    </span><span class="attr">#[arg(long)]
+<a href=#81 id=81 data-nosnippet>81</a>    </span>r#in: <span class="prelude-ty">Option</span>&lt;PathBuf&gt;,
+<a href=#82 id=82 data-nosnippet>82</a>    <span class="doccomment">/// Path to the output JSON; if absent, writes to stdout.
+<a href=#83 id=83 data-nosnippet>83</a>    </span><span class="attr">#[arg(long)]
+<a href=#84 id=84 data-nosnippet>84</a>    </span>out: <span class="prelude-ty">Option</span>&lt;PathBuf&gt;,
+<a href=#85 id=85 data-nosnippet>85</a>    <span class="doccomment">/// MPFR precision in decimal digits.  Default 50 (matches the
+<a href=#86 id=86 data-nosnippet>86</a>    /// canonical QOU mpfr-50dps convention; per user direction
+<a href=#87 id=87 data-nosnippet>87</a>    /// "only do arbitrary precision w/ ≥ 50 dps").  Set to 0 to
+<a href=#88 id=88 data-nosnippet>88</a>    /// fall back to the f64 path (legacy / fast prototyping only).
+<a href=#89 id=89 data-nosnippet>89</a>    </span><span class="attr">#[arg(long, default_value_t = <span class="number">50</span>)]
+<a href=#90 id=90 data-nosnippet>90</a>    </span>dps: u32,
+<a href=#91 id=91 data-nosnippet>91</a>}
+<a href=#92 id=92 data-nosnippet>92</a>
+<a href=#93 id=93 data-nosnippet>93</a><span class="attr">#[derive(Serialize, Deserialize, Debug)]
+<a href=#94 id=94 data-nosnippet>94</a></span><span class="kw">struct </span>InputSpec {
+<a href=#95 id=95 data-nosnippet>95</a>    n_strands: usize,
+<a href=#96 id=96 data-nosnippet>96</a>    <span class="doccomment">/// f64 q value (used only on the legacy `--dps 0` fallback path).
+<a href=#97 id=97 data-nosnippet>97</a>    </span><span class="attr">#[serde(default)]
+<a href=#98 id=98 data-nosnippet>98</a>    </span>q: f64,
+<a href=#99 id=99 data-nosnippet>99</a>    <span class="doccomment">/// 50+-dps decimal-string q value (used on the default MPFR path).
+<a href=#100 id=100 data-nosnippet>100</a>    /// Required when `--dps &gt; 0` (default 50).
+<a href=#101 id=101 data-nosnippet>101</a>    </span><span class="attr">#[serde(default)]
+<a href=#102 id=102 data-nosnippet>102</a>    </span>q_str: String,
+<a href=#103 id=103 data-nosnippet>103</a>    label: String,
+<a href=#104 id=104 data-nosnippet>104</a>    <span class="doccomment">/// `[(sign, gen_1based), ...]` with sign ∈ {-1, 0, +1}
+<a href=#105 id=105 data-nosnippet>105</a>    /// (0 = averaged half-sum).
+<a href=#106 id=106 data-nosnippet>106</a>    </span>word: Vec&lt;(i32, u32)&gt;,
+<a href=#107 id=107 data-nosnippet>107</a>}
+<a href=#108 id=108 data-nosnippet>108</a>
+<a href=#109 id=109 data-nosnippet>109</a><span class="attr">#[derive(Serialize)]
+<a href=#110 id=110 data-nosnippet>110</a></span><span class="kw">struct </span>ChiTerm {
+<a href=#111 id=111 data-nosnippet>111</a>    lambda: Vec&lt;usize&gt;,
+<a href=#112 id=112 data-nosnippet>112</a>    <span class="doccomment">/// Decimal string at `dps` precision (MPFR path) or
+<a href=#113 id=113 data-nosnippet>113</a>    /// `format!("{}", f64)` (legacy f64 path).
+<a href=#114 id=114 data-nosnippet>114</a>    </span>chi_q_normalised: String,
+<a href=#115 id=115 data-nosnippet>115</a>    chi_q_unnormalised: String,
+<a href=#116 id=116 data-nosnippet>116</a>    precision_dps: u32,
+<a href=#117 id=117 data-nosnippet>117</a>}
+<a href=#118 id=118 data-nosnippet>118</a>
+<a href=#119 id=119 data-nosnippet>119</a><span class="attr">#[derive(Serialize)]
+<a href=#120 id=120 data-nosnippet>120</a></span><span class="kw">struct </span>Output {
+<a href=#121 id=121 data-nosnippet>121</a>    computation: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str,
+<a href=#122 id=122 data-nosnippet>122</a>    description: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str,
+<a href=#123 id=123 data-nosnippet>123</a>    schema_version: u32,
+<a href=#124 id=124 data-nosnippet>124</a>    label: String,
+<a href=#125 id=125 data-nosnippet>125</a>    n_strands: usize,
+<a href=#126 id=126 data-nosnippet>126</a>    n_crossings: usize,
+<a href=#127 id=127 data-nosnippet>127</a>    n_averaged_crossings: usize,
+<a href=#128 id=128 data-nosnippet>128</a>    averaging_denominator: String,
+<a href=#129 id=129 data-nosnippet>129</a>    q: f64,
+<a href=#130 id=130 data-nosnippet>130</a>    n_partitions: usize,
+<a href=#131 id=131 data-nosnippet>131</a>    duration_ms: u128,
+<a href=#132 id=132 data-nosnippet>132</a>    chi_lambda_terms: Vec&lt;ChiTerm&gt;,
+<a href=#133 id=133 data-nosnippet>133</a>}
+<a href=#134 id=134 data-nosnippet>134</a>
+<a href=#135 id=135 data-nosnippet>135</a><span class="kw">fn </span>read_input(args: <span class="kw-2">&amp;</span>Args) -&gt; io::Result&lt;InputSpec&gt; {
+<a href=#136 id=136 data-nosnippet>136</a>    <span class="kw">let </span>raw = <span class="kw">match </span><span class="kw-2">&amp;</span>args.r#in {
+<a href=#137 id=137 data-nosnippet>137</a>        <span class="prelude-val">Some</span>(p) =&gt; fs::read_to_string(p)<span class="question-mark">?</span>,
+<a href=#138 id=138 data-nosnippet>138</a>        <span class="prelude-val">None </span>=&gt; {
+<a href=#139 id=139 data-nosnippet>139</a>            <span class="kw">let </span><span class="kw-2">mut </span>buf = String::new();
+<a href=#140 id=140 data-nosnippet>140</a>            io::stdin().read_to_string(<span class="kw-2">&amp;mut </span>buf)<span class="question-mark">?</span>;
+<a href=#141 id=141 data-nosnippet>141</a>            buf
+<a href=#142 id=142 data-nosnippet>142</a>        }
+<a href=#143 id=143 data-nosnippet>143</a>    };
+<a href=#144 id=144 data-nosnippet>144</a>    serde_json::from_str(<span class="kw-2">&amp;</span>raw).map_err(|e| {
+<a href=#145 id=145 data-nosnippet>145</a>        io::Error::new(io::ErrorKind::InvalidData, <span class="macro">format!</span>(<span class="string">"JSON parse: {}"</span>, e))
+<a href=#146 id=146 data-nosnippet>146</a>    })
+<a href=#147 id=147 data-nosnippet>147</a>}
+<a href=#148 id=148 data-nosnippet>148</a>
+<a href=#149 id=149 data-nosnippet>149</a><span class="kw">fn </span>run(args: Args) -&gt; io::Result&lt;()&gt; {
+<a href=#150 id=150 data-nosnippet>150</a>    <span class="kw">let </span>spec = read_input(<span class="kw-2">&amp;</span>args)<span class="question-mark">?</span>;
+<a href=#151 id=151 data-nosnippet>151</a>    <span class="kw">let </span>word: Vec&lt;CrossingPair&gt; = spec
+<a href=#152 id=152 data-nosnippet>152</a>        .word
+<a href=#153 id=153 data-nosnippet>153</a>        .iter()
+<a href=#154 id=154 data-nosnippet>154</a>        .map(|(s, g)| (Crossing::from_sign(<span class="kw-2">*</span>s), <span class="kw-2">*</span>g))
+<a href=#155 id=155 data-nosnippet>155</a>        .collect();
+<a href=#156 id=156 data-nosnippet>156</a>    <span class="comment">// Wrap as a single-factor "WenzlFactor" to reuse the
+<a href=#157 id=157 data-nosnippet>157</a>    // averaging_denominator helper.
+<a href=#158 id=158 data-nosnippet>158</a>    </span><span class="kw">let </span>factor = WenzlFactor {
+<a href=#159 id=159 data-nosnippet>159</a>        label: spec.label.clone(),
+<a href=#160 id=160 data-nosnippet>160</a>        n_strands: spec.n_strands,
+<a href=#161 id=161 data-nosnippet>161</a>        word: word.clone(),
+<a href=#162 id=162 data-nosnippet>162</a>    };
+<a href=#163 id=163 data-nosnippet>163</a>    <span class="comment">// **Direct-averaging path (2026-05-18, PR #682)**: the underlying
+<a href=#164 id=164 data-nosnippet>164</a>    // `chi_lambda_canonical_h_n_{f64,mpfr}` now substitutes the averaged
+<a href=#165 id=165 data-nosnippet>165</a>    // matrix `(σ + σ⁻¹)/2 = σ - h/2 · I` directly per crossing, so the
+<a href=#166 id=166 data-nosnippet>166</a>    // χ value returned is ALREADY the half-sum-averaged χ^λ. The
+<a href=#167 id=167 data-nosnippet>167</a>    // legacy 2^k sub-word enumeration would have returned the
+<a href=#168 id=168 data-nosnippet>168</a>    // *unnormalised* sum and required a downstream divide by
+<a href=#169 id=169 data-nosnippet>169</a>    // `averaging_denominator = 2^k`; with direct substitution that
+<a href=#170 id=170 data-nosnippet>170</a>    // post-hoc division is no longer needed.
+<a href=#171 id=171 data-nosnippet>171</a>    //
+<a href=#172 id=172 data-nosnippet>172</a>    // We report `averaging_denominator = "1"` so downstream consumers
+<a href=#173 id=173 data-nosnippet>173</a>    // (canonical_tr_m_via_rust.py: `tr_M = ... / averaging_denom`)
+<a href=#174 id=174 data-nosnippet>174</a>    // divide by 1 (a no-op). `n_averaged_crossings` is kept as
+<a href=#175 id=175 data-nosnippet>175</a>    // informational metadata.
+<a href=#176 id=176 data-nosnippet>176</a>    </span><span class="kw">let </span>_legacy_avg_denom = averaging_denominator(<span class="kw-2">&amp;</span>[factor]);
+<a href=#177 id=177 data-nosnippet>177</a>    <span class="kw">let </span>avg_denom: u64 = <span class="number">1</span>;
+<a href=#178 id=178 data-nosnippet>178</a>    <span class="kw">let </span>n_avg = word.iter().filter(|(c, <span class="kw">_</span>)| <span class="kw-2">*</span>c == Crossing::Averaged).count();
+<a href=#179 id=179 data-nosnippet>179</a>    <span class="kw">let </span>t0 = Instant::now();
+<a href=#180 id=180 data-nosnippet>180</a>    <span class="comment">// Branch: MPFR path (default, dps &gt;= 50) vs f64 fallback (--dps 0).
+<a href=#181 id=181 data-nosnippet>181</a>    </span><span class="kw">let </span>dps = args.dps;
+<a href=#182 id=182 data-nosnippet>182</a>    <span class="kw">let </span>chi_terms: Vec&lt;ChiTerm&gt; = <span class="kw">if </span>dps == <span class="number">0 </span>{
+<a href=#183 id=183 data-nosnippet>183</a>        <span class="kw">let </span>chi_results = chi_lambda_canonical_all_partitions_f64(
+<a href=#184 id=184 data-nosnippet>184</a>            spec.n_strands, <span class="kw-2">&amp;</span>word, spec.q,
+<a href=#185 id=185 data-nosnippet>185</a>        );
+<a href=#186 id=186 data-nosnippet>186</a>        <span class="kw">let </span>denom_f = avg_denom <span class="kw">as </span>f64;
+<a href=#187 id=187 data-nosnippet>187</a>        chi_results
+<a href=#188 id=188 data-nosnippet>188</a>            .iter()
+<a href=#189 id=189 data-nosnippet>189</a>            .map(|(lam, chi)| ChiTerm {
+<a href=#190 id=190 data-nosnippet>190</a>                lambda: lam.clone(),
+<a href=#191 id=191 data-nosnippet>191</a>                chi_q_unnormalised: chi.to_string(),
+<a href=#192 id=192 data-nosnippet>192</a>                chi_q_normalised: (chi / denom_f).to_string(),
+<a href=#193 id=193 data-nosnippet>193</a>                precision_dps: <span class="number">17</span>,  <span class="comment">// f64 ~15-17 sig figs
+<a href=#194 id=194 data-nosnippet>194</a>            </span>})
+<a href=#195 id=195 data-nosnippet>195</a>            .collect()
+<a href=#196 id=196 data-nosnippet>196</a>    } <span class="kw">else </span>{
+<a href=#197 id=197 data-nosnippet>197</a>        <span class="comment">// MPFR path: q passed as decimal string; preserves the
+<a href=#198 id=198 data-nosnippet>198</a>        // canonical 50-dps q_0 precision through the FFI.
+<a href=#199 id=199 data-nosnippet>199</a>        </span><span class="kw">let </span>q_str = <span class="kw">if </span>spec.q_str.is_empty() {
+<a href=#200 id=200 data-nosnippet>200</a>            <span class="comment">// Per AGENTS.md "only do arbitrary precision w/ &gt;= 50 dps":
+<a href=#201 id=201 data-nosnippet>201</a>            // if MPFR mode (--dps &gt; 0) is requested but no decimal
+<a href=#202 id=202 data-nosnippet>202</a>            // string was provided, refuse to silently downgrade to
+<a href=#203 id=203 data-nosnippet>203</a>            // f64 (which would cap precision at ~15-17 digits).
+<a href=#204 id=204 data-nosnippet>204</a>            // Re-run with `--dps 0` for the f64 fallback path or
+<a href=#205 id=205 data-nosnippet>205</a>            // pass `q_str` to keep MPFR precision.
+<a href=#206 id=206 data-nosnippet>206</a>            </span><span class="macro">eprintln!</span>(
+<a href=#207 id=207 data-nosnippet>207</a>                <span class="string">"hecke-canonical-chi: MPFR mode (--dps {dps}) requires \
+<a href=#208 id=208 data-nosnippet>208</a>                 `q_str` in the JSON spec to preserve the requested \
+<a href=#209 id=209 data-nosnippet>209</a>                 precision. Pass `q_str` (decimal string), or re-run \
+<a href=#210 id=210 data-nosnippet>210</a>                 with `--dps 0` for the f64 fallback path."
+<a href=#211 id=211 data-nosnippet>211</a>            </span>);
+<a href=#212 id=212 data-nosnippet>212</a>            std::process::exit(<span class="number">2</span>);
+<a href=#213 id=213 data-nosnippet>213</a>        } <span class="kw">else </span>{
+<a href=#214 id=214 data-nosnippet>214</a>            spec.q_str.clone()
+<a href=#215 id=215 data-nosnippet>215</a>        };
+<a href=#216 id=216 data-nosnippet>216</a>        <span class="kw">let </span>chi_results = chi_lambda_canonical_all_partitions_mpfr(
+<a href=#217 id=217 data-nosnippet>217</a>            spec.n_strands, <span class="kw-2">&amp;</span>word, <span class="kw-2">&amp;</span>q_str, dps,
+<a href=#218 id=218 data-nosnippet>218</a>        );
+<a href=#219 id=219 data-nosnippet>219</a>        <span class="comment">// Normalise by averaging_denominator at MPFR precision.
+<a href=#220 id=220 data-nosnippet>220</a>        </span><span class="kw">let </span>denom_str = avg_denom.to_string();
+<a href=#221 id=221 data-nosnippet>221</a>        <span class="kw">let </span>prec = (dps <span class="kw">as </span>f64 * <span class="number">3.322 </span>+ <span class="number">16.0</span>) <span class="kw">as </span>u32;
+<a href=#222 id=222 data-nosnippet>222</a>        chi_results
+<a href=#223 id=223 data-nosnippet>223</a>            .iter()
+<a href=#224 id=224 data-nosnippet>224</a>            .map(|(lam, chi_str)| {
+<a href=#225 id=225 data-nosnippet>225</a>                <span class="kw">use </span>rug::Float;
+<a href=#226 id=226 data-nosnippet>226</a>                <span class="comment">// Parse failures here would corrupt the χ^λ output
+<a href=#227 id=227 data-nosnippet>227</a>                // (returning 0 silently misrepresents non-zero values
+<a href=#228 id=228 data-nosnippet>228</a>                // as zero downstream). Fail explicitly per
+<a href=#229 id=229 data-nosnippet>229</a>                // AGENTS.md "fail explicitly rather than returning a
+<a href=#230 id=230 data-nosnippet>230</a>                // default value like zero".
+<a href=#231 id=231 data-nosnippet>231</a>                </span><span class="kw">let </span>chi = Float::parse(chi_str)
+<a href=#232 id=232 data-nosnippet>232</a>                    .map(|p| Float::with_val(prec, p))
+<a href=#233 id=233 data-nosnippet>233</a>                    .unwrap_or_else(|e| {
+<a href=#234 id=234 data-nosnippet>234</a>                        <span class="macro">panic!</span>(
+<a href=#235 id=235 data-nosnippet>235</a>                            <span class="string">"hecke-canonical-chi: failed to parse chi value \
+<a href=#236 id=236 data-nosnippet>236</a>                             {chi_str:?} for partition {lam:?}: {e}"
+<a href=#237 id=237 data-nosnippet>237</a>                        </span>)
+<a href=#238 id=238 data-nosnippet>238</a>                    });
+<a href=#239 id=239 data-nosnippet>239</a>                <span class="kw">let </span>denom = Float::parse(<span class="kw-2">&amp;</span>denom_str)
+<a href=#240 id=240 data-nosnippet>240</a>                    .map(|p| Float::with_val(prec, p))
+<a href=#241 id=241 data-nosnippet>241</a>                    .unwrap_or_else(|e| {
+<a href=#242 id=242 data-nosnippet>242</a>                        <span class="macro">panic!</span>(
+<a href=#243 id=243 data-nosnippet>243</a>                            <span class="string">"hecke-canonical-chi: failed to parse averaging \
+<a href=#244 id=244 data-nosnippet>244</a>                             denominator {denom_str:?}: {e}"
+<a href=#245 id=245 data-nosnippet>245</a>                        </span>)
+<a href=#246 id=246 data-nosnippet>246</a>                    });
+<a href=#247 id=247 data-nosnippet>247</a>                <span class="kw">let </span>normalised = Float::with_val(prec, <span class="kw-2">&amp;</span>chi / <span class="kw-2">&amp;</span>denom);
+<a href=#248 id=248 data-nosnippet>248</a>                ChiTerm {
+<a href=#249 id=249 data-nosnippet>249</a>                    lambda: lam.clone(),
+<a href=#250 id=250 data-nosnippet>250</a>                    chi_q_unnormalised: chi_str.clone(),
+<a href=#251 id=251 data-nosnippet>251</a>                    chi_q_normalised: normalised
+<a href=#252 id=252 data-nosnippet>252</a>                        .to_string_radix(<span class="number">10</span>, <span class="prelude-val">Some</span>(dps <span class="kw">as </span>usize)),
+<a href=#253 id=253 data-nosnippet>253</a>                    precision_dps: dps,
+<a href=#254 id=254 data-nosnippet>254</a>                }
+<a href=#255 id=255 data-nosnippet>255</a>            })
+<a href=#256 id=256 data-nosnippet>256</a>            .collect()
+<a href=#257 id=257 data-nosnippet>257</a>    };
+<a href=#258 id=258 data-nosnippet>258</a>    <span class="kw">let </span>dt = t0.elapsed().as_millis();
+<a href=#259 id=259 data-nosnippet>259</a>    <span class="kw">let </span>out = Output {
+<a href=#260 id=260 data-nosnippet>260</a>        computation: <span class="string">"hecke-canonical-chi"</span>,
+<a href=#261 id=261 data-nosnippet>261</a>        description:
+<a href=#262 id=262 data-nosnippet>262</a>            <span class="string">"COLOUR-BLIND χ^λ at H_n for an atomic braid via direct \
+<a href=#263 id=263 data-nosnippet>263</a>             Hoefsmit seminormal evaluation with averaged-crossing \
+<a href=#264 id=264 data-nosnippet>264</a>             expansion.  NOT the canonical convention for A &gt;= 2: the \
+<a href=#265 id=265 data-nosnippet>265</a>             wire format has no encoding for the colour-weighted p-n \
+<a href=#266 id=266 data-nosnippet>266</a>             interface crossing (sigma - h*(1/2 - delta/4)) that owner \
+<a href=#267 id=267 data-nosnippet>267</a>             ruling R3 makes canonical, so composites are off by \
+<a href=#268 id=268 data-nosnippet>268</a>             1.41475e-4 relative (bean qou-49vn).  A = 1 is unaffected.  Default path is MPFR at `--dps` (&gt;=50 per \
+<a href=#269 id=269 data-nosnippet>269</a>             the QOU mpfr-50dps convention); legacy f64 fallback \
+<a href=#270 id=270 data-nosnippet>270</a>             available via `--dps 0`.  Avoids the broken tensor- \
+<a href=#271 id=271 data-nosnippet>271</a>             product LR composition of `hecke-tr-m-wenzl-lr`; this \
+<a href=#272 id=272 data-nosnippet>272</a>             is the primitive used by the canonical |tr_M| consumer. \
+<a href=#273 id=273 data-nosnippet>273</a>             Reference: docs/audits/2026-05-17-knot-fusion-step1-audit.md."</span>,
+<a href=#274 id=274 data-nosnippet>274</a>        schema_version: <span class="number">1</span>,
+<a href=#275 id=275 data-nosnippet>275</a>        label: spec.label,
+<a href=#276 id=276 data-nosnippet>276</a>        n_strands: spec.n_strands,
+<a href=#277 id=277 data-nosnippet>277</a>        n_crossings: word.len(),
+<a href=#278 id=278 data-nosnippet>278</a>        n_averaged_crossings: n_avg,
+<a href=#279 id=279 data-nosnippet>279</a>        averaging_denominator: avg_denom.to_string(),
+<a href=#280 id=280 data-nosnippet>280</a>        q: spec.q,
+<a href=#281 id=281 data-nosnippet>281</a>        n_partitions: chi_terms.len(),
+<a href=#282 id=282 data-nosnippet>282</a>        duration_ms: dt,
+<a href=#283 id=283 data-nosnippet>283</a>        chi_lambda_terms: chi_terms,
+<a href=#284 id=284 data-nosnippet>284</a>    };
+<a href=#285 id=285 data-nosnippet>285</a>    <span class="kw">let </span>json = serde_json::to_string_pretty(<span class="kw-2">&amp;</span>out)
+<a href=#286 id=286 data-nosnippet>286</a>        .map_err(|e| io::Error::new(io::ErrorKind::Other, <span class="macro">format!</span>(<span class="string">"JSON ser: {}"</span>, e)))<span class="question-mark">?</span>;
+<a href=#287 id=287 data-nosnippet>287</a>    <span class="kw">match </span>args.out {
+<a href=#288 id=288 data-nosnippet>288</a>        <span class="prelude-val">Some</span>(p) =&gt; fs::write(p, json)<span class="question-mark">?</span>,
+<a href=#289 id=289 data-nosnippet>289</a>        <span class="prelude-val">None </span>=&gt; <span class="macro">println!</span>(<span class="string">"{}"</span>, json),
+<a href=#290 id=290 data-nosnippet>290</a>    }
+<a href=#291 id=291 data-nosnippet>291</a>    <span class="prelude-val">Ok</span>(())
+<a href=#292 id=292 data-nosnippet>292</a>}
+<a href=#293 id=293 data-nosnippet>293</a>
+<a href=#294 id=294 data-nosnippet>294</a><span class="kw">fn </span>main() {
+<a href=#295 id=295 data-nosnippet>295</a>    <span class="kw">let </span>args = Args::parse();
+<a href=#296 id=296 data-nosnippet>296</a>    <span class="kw">if let </span><span class="prelude-val">Err</span>(e) = run(args) {
+<a href=#297 id=297 data-nosnippet>297</a>        <span class="macro">eprintln!</span>(<span class="string">"hecke-canonical-chi: {}"</span>, e);
+<a href=#298 id=298 data-nosnippet>298</a>        std::process::exit(<span class="number">1</span>);
+<a href=#299 id=299 data-nosnippet>299</a>    }
+<a href=#300 id=300 data-nosnippet>300</a>}
+</code></pre></div></section></main></body></html>

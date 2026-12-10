@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-hecke-seminormal-character-closure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-hecke-seminormal-character-closure",
+  "kind": "proposition",
+  "title": "Partition-sum form of $\\mathrm{tr}_M$ via Wenzl $y_\\lambda$ and Hoefsmit $\\chi^\\lambda_q$ agrees with the canonical Markov-axiom reducer",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-hecke-seminormal-character-closure"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/hoefsmit1974",
+    "references/mathas1999",
+    "references/jones1987",
+    "references/jing-liu-2021"
+  ],
+  "tags": [
+    "q-hecke-character",
+    "seminormal",
+    "hoefsmit",
+    "wenzl",
+    "jones-markov",
+    "partition-sum",
+    "cross-check",
+    "infrastructure"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ReducerCharacterClosure.q_hecke_seminormal_character_closure",
+  "text": "q-hecke-seminormal-character-closure.md",
+  "leanSource": "q-hecke-seminormal-character-closure.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-half-twist-dihedral-framing-and-pion-sphere-ladder",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:half-twist-dihedral-framing-and-pion-sphere-ladder",
+  "kind": "theorem",
+  "title": "Closed-dihedral spin-$\\tfrac{1}{2}$ half-twist skein framing, five-class honeycomb boundary excess, and three-scale pion-sphere Pauli-ladder unification",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",
+    "papers/quantum-observable-universe/blocks/prop-level-3a-two-row-isobaric-parabola",
+    "papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing",
+    "papers/quantum-observable-universe/blocks/conj-one-nuclear-density"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-half-twist-dihedral-framing-and-pion-sphere-ladder"
+  ],
+  "cites": [
+    "references/turaev-viro1992",
+    "references/jones1987",
+    "references/wigner1937",
+    "references/danielewicz-lee2009"
+  ],
+  "tags": [
+    "edge-share",
+    "skein-theory",
+    "turaev-viro",
+    "symmetry-energy",
+    "pauli-ladder",
+    "nuclear-binding",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.halfTwist_dihedral_framing_and_pionSphere_ladder_package",
+  "text": "half-twist-dihedral-framing-and-pion-sphere-ladder.md",
+  "leanSource": "half-twist-dihedral-framing-and-pion-sphere-ladder.lean",
+  "provenance": "authored"
+}

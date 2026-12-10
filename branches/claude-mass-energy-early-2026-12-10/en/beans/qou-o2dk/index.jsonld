@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o2dk",
+  "dcterms:title": "W4: register the general-n instance; unblock TauFunctorReduction observationFrame_* consumers",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T13:00:16Z",
+  "dcterms:modified": "2026-10-04T15:25:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-utb3/",
+    "dcterms:identifier": "qou-utb3",
+    "dcterms:title": "MarkovTrace general-n instance — Ocneanu tower route (unblocks TauFunctorReduction F-laws)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o2dk--w4-register-the-general-n-instance-unblock-taufunc.md"
+  },
+  "dcterms:description": "## W1 re-scope note (2026-07-25, qou-xik5 audit)\n\nInstances ALREADY exist at n=2 (`H2A`) and n=3 (`markovTrace_H3A`) — the\n`observationFrame_*` consumers are non-vacuously served at those levels today.\nW4's real content is n ≥ 4: (i) concrete n=4 — `H4A` Ring/Algebra wrapper\nmirroring `H3A` + `gram_symm` closure via `computations/markov/gen_gram_closure.py`\n→ `MarkovTraceH4Gram` (MarkovTraceH4.lean:218-231 marks it CLOSEABLE); (ii) the\ngeneric-n conditional registration from W2-W3. Acceptance criteria contain no\npositivity (`docs/audits/2026-07-25-markovtrace-w1-class-fields-audit.md`).\nAll three class fields now have consumers (`observationFrame_smul` added), so\na registered instance immediately feeds all three F3-linearity theorems.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] SchurWeyl/MarkovTraceInstance (ocneanuMarkovTrace) + HeckeColimitMarkovTrace instance; consumer wiring to TauFunctorReduction may remain (verify)"
+}

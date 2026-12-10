@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sdx9",
+  "dcterms:title": "Quadrature and truncated series to closed forms or closed-form cuts",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-04T19:20:00Z",
+  "dcterms:modified": "2026-12-07T04:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sdx0/",
+    "dcterms:identifier": "qou-sdx0",
+    "dcterms:title": "Milestone: exact forms everywhere — strangle non-exact saddle locations and all non-exact compute"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sdx9--quadrature-and-truncated-series-to-closed-forms-and-cuts.md"
+  },
+  "dcterms:description": "316 numeric quadrature calls (151 files), 474 truncation sites (90 files, rust 45). An integral becomes its closed form (dilog / Clausen / Bloch value) or an exact rational bound; a truncated series gets a closed-form remainder so the output is a cut, not a float. Related: divided-power strangler, Habiro/adic cuts.\n\n## 2026-12-07 — new machinery that may unlock this (bean scan)\n\nThread \"Scan beans for newly tractable compute wins\", 2026-12-07. A match, not a result: nothing below was run.\n\nTwo families of truncation sites now have exact remainders: Hasse-type series via the exact rate C/(N+1) on located cuts (Hasse branch, `HasseConvergence`), and mass-tower slot sums via `slot_renewal` / `observation_renewal` (PR #12649). Euler q-exponential and its q-difference equation on cuts over Q (PR #12683, `Core/QExpEulerStep.lean`) covers q-exponential tails. `li_2_q` already stops on a proved bound. Coordinate with the thread draining non-exact compute (qou-sdx10).\n\n## 2026-12-07 — claimed\n\nClaimed by `claude/series-remainder-cuts-2026-12-07` (PR #12701, issue #12700), thread \"Make truncated-series remainders exact\". Scope: the three families in the note above. Preregistration committed first.\n\n## 2026-12-07 — three families done, PR #12701 handed to the merge steward\n\nHead `0df26c0d966c`. Hasse series at real s>0 has a geometric exact cut (`HasseGeometricCut.eta_geometric_cut`); renewal/slot tails (`RenewalTail`); Euler q-exp cuts in Python. Helpers: `qou_substrate.series_cuts`. Two sites converted (peter-weyl q_exp_euler, keystone qpoch_inf). Remaining for this bean: the other quadrature/truncation families (Borel–Padé, state integrals, Li2^q at q>1) and the identifier-based `trunc` hits, most of which are exact formal truncations. Results: `docs/audits/2026-12-07-series-remainder-cuts-RESULTS.md`."
+}

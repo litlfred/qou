@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "3srw",
+  "dcterms:title": "Lean QWeberInterpolation class + proofs (maximize proved content)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T05:53:43Z",
+  "dcterms:modified": "2026-07-03T06:10:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/3srw--lean-qweberinterpolation-class-proofs-maximize-pro.md"
+  },
+  "dcterms:description": ""
+}

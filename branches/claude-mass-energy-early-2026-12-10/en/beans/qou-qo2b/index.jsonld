@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qo2b",
+  "dcterms:title": "Follow-up (bpgu): restate the individual shifted constraint equations (spacetime-recovery, shifted quadric, shifted/reduced cubic) in spectral w_i. Blocked on pinning the block's h_2/h_3 convention — h_2 appears to be the SPECIFIC quadratic form (sigma*b + r*g), not the full e_2/complete-homogeneous; chi_zeta(c) also needs its definition traced. Do NOT guess the convention. The general transport is already proved (QOU.Mass.ColorTubeSpectralBridge).",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T17:55:59Z",
+  "dcterms:modified": "2026-08-01T20:40:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qo2b--follow-up-bpgu-restate-the-individual-shifted-cons.md"
+  },
+  "dcterms:description": ""
+}

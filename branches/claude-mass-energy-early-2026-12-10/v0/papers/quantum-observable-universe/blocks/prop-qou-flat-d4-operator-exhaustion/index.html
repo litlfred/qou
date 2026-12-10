@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:qou-flat-d4-operator-exhaustion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:qou-flat-d4-operator-exhaustion",
+  "kind": "proposition",
+  "title": "Flat-modulus single-doublet $d \\le 4$ operator exhaustion on $\\Lambda^{\\mathrm{even}} K^5$, bijection with the $27$-term massive-neutrino Standard Model, two-operator incompleteness of the $25$-term minimal Standard Model, and $d = 5$ Weinberg uniqueness",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qou-flat-d4-operator-exhaustion"
+  ],
+  "cites": [
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/minkowski1977",
+    "references/babu-leung-pantaleone1993"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "operator-completeness",
+    "anomaly-cancellation",
+    "weinberg-operator"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison",
+  "text": "qou-flat-d4-operator-exhaustion.md",
+  "leanSource": "qou-flat-d4-operator-exhaustion.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:qou-flat-d4-operator-exhaustion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:qou-flat-d4-operator-exhaustion">en/quantum-observable-universe/#prop:qou-flat-d4-operator-exhaustion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Flat-modulus single-doublet <code class="language-math math-inline">d \le 4</code> operator exhaustion on <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5</code>, bijection with the <code class="language-math math-inline">27</code>-term massive-neutrino Standard Model, two-operator incompleteness of the <code class="language-math math-inline">25</code>-term minimal Standard Model, and <code class="language-math math-inline">d = 5</code> Weinberg uniqueness.</strong> On the five-strand handle module <code class="language-math math-inline">K^5</code> of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>) with <a href="../../../../../en/quantum-observable-universe/#def:gauge-action-groupoid">categorical gauge action groupoid</a> and <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">sixteen-state exterior generation module</a>, let <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}</code> denote the <code class="language-math math-inline">35</code>-class active symmetry-admissible operator catalog (Rows 1--35), <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)} \subset \mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}</code> its flat-modulus, single-doublet, mass-dimension <code class="language-math math-inline">d \le 4</code> (<code class="language-math math-inline">2d \le 8</code>) filtration slice (Rows 1--27), <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(25)}</code> the <code class="language-math math-inline">25</code>-term minimal massless-neutrino Physics Standard Model operator set, and <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code> the <code class="language-math math-inline">27</code>-term massive-neutrino Physics Standard Model operator set:</p>
+<ol>
+<li><em>Single-generation <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5</code> Weyl census and integer-cleared anomaly vanishing.</em> The even exterior algebra <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5 = \Lambda^0 K^5 \oplus \Lambda^2 K^5 \oplus \Lambda^4 K^5</code> has dimension <code class="language-math math-inline">\binom{5}{0} + \binom{5}{2} + \binom{5}{4} = 1 + 10 + 5 = 16</code>, partitioning into the six left-handed Weyl multiplets <code class="language-math math-inline">(Q_L, u_R^c, d_R^c, L_L, e_R^c, \nu_R^c)</code> of dimensions <code class="language-math math-inline">d_m = (6, 3, 3, 2, 1, 1)</code> and integer-cleared hypercharges <code class="language-math math-inline">6 Y_m = (1, -4, 2, -3, 6, 0)</code> whose gravitational, <code class="language-math math-inline">\mathrm{SU}(3)^2\mathrm{U}(1)</code>, <code class="language-math math-inline">\mathrm{SU}(2)^2\mathrm{U}(1)</code>, and cubic <code class="language-math math-inline">\mathrm{U}(1)^3</code> anomaly sums vanish identically <span class="cite" data-keys="lohitsiri-tong2020-hypercharge-flt">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lohitsiri-tong2020-hypercharge-flt/">Lohitsiri and Tong 2020</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#prop:hypercharge-fermat-cubic">Fermat-cubic hypercharge cancellation</a>):</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_m d_m (6 Y_m) = 0, \qquad
+  2(6 Y_{Q_L}) + 6 Y_{u_R^c} + 6 Y_{d_R^c} = 0, \qquad
+  3(6 Y_{Q_L}) + 6 Y_{L_L} = 0, \qquad
+  \sum_m d_m (6 Y_m)^3 = 0.</code></pre>
+<ol start="2">
+<li><em>Set-theoretic bijection with <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code>, two-operator incompleteness of <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(25)}</code>, and eight-operator active complement.</em> The <code class="language-math math-inline">35</code> enumerated active operator classes are pairwise distinct, with <code class="language-math math-inline">\lvert\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)}\rvert = 27</code>, <code class="language-math math-inline">\lvert\mathcal{O}_{\mathrm{SM}}^{(25)}\rvert = 25</code>, empty symmetric difference</li>
+</ol>
+<pre><code class="language-math math-display">  \mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)} \triangle \mathcal{O}_{\mathrm{SM}}^{(27)} \;=\; \emptyset,</code></pre>
+<p>exact two-element complement <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)} \setminus \mathcal{O}_{\mathrm{SM}}^{(25)}</code> consisting of the <code class="language-math math-inline">\Lambda^0 K^5</code> right-handed <code class="language-math math-inline">\nu_R</code> kinetic operator and the Type-I <code class="language-math math-inline">\nu_R</code> Yukawa/Majorana seesaw pair <span class="cite" data-keys="minkowski1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minkowski1977/">Minkowski 1977</a>]</span>, and eight-element active beyond-Standard-Model complement <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)}</code> (Rows 28--35: Type-B <code class="language-math math-inline">H_2</code> kinetic/mass, Type-B <code class="language-math math-inline">(2,1)</code> equipartition portal, dimension-<code class="language-math math-inline">5</code> Weinberg singlet, dimension-<code class="language-math math-inline">6</code> Pati--Salam contact, <code class="language-math math-inline">3</code>-body Brunnian and Miyazawa contact, simplicial Regge braid-entropy gravity, local-<code class="language-math math-inline">q(x)</code> differential Hecke and ribbon dispersion, and Reeb KMS <code class="language-math math-inline">q</code>-differential dissipation).</p>
+<ol start="3">
+<li><em>Exhaustive <code class="language-math math-inline">d \le 4</code> and <code class="language-math math-inline">d = 5</code> chiral matter--Higgs singlet classification without <code class="language-math math-inline">\nu_R</code>.</em> Across all <code class="language-math math-inline">12 \times 36 = 432</code> unconjugated chiral matter--Higgs exponent tuples <code class="language-math math-inline">(b, n_H, n_{\tilde H})</code> without <code class="language-math math-inline">\nu_R</code> satisfying <code class="language-math math-inline">2 \le 2d \le 10</code>, the gauge-singlet operators at <code class="language-math math-inline">2d \le 8</code> (<code class="language-math math-inline">d \le 4</code>) are the five monomials <code class="language-math math-inline">\lvert H\rvert^2</code>, <code class="language-math math-inline">\lvert H\rvert^4</code>, <code class="language-math math-inline">Q_L \tilde H u_R^c</code>, <code class="language-math math-inline">Q_L H d_R^c</code>, and <code class="language-math math-inline">L_L H e_R^c</code>, zero gauge singlets carry <code class="language-math math-inline">\Delta L \neq 0</code> (or colour-singlet <code class="language-math math-inline">\Delta(3B) \neq 0</code>) at <code class="language-math math-inline">2d \le 8</code>, and at <code class="language-math math-inline">2d = 10</code> (<code class="language-math math-inline">d = 5</code>) the <code class="language-math math-inline">\Delta L = +2</code> Weinberg singlet <code class="language-math math-inline">(L_L H)^2</code> (<code class="language-math math-inline">(b, n_H, n_{\tilde H}) = (L_L L_L, 2, 0)</code>) is unique <span class="cite" data-keys="babu-leung-pantaleone1993">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/babu-leung-pantaleone1993/">Babu et al. 1993</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#thm:weinberg-dim5-rg-and-chiral-ckm-alpha">dimension-five Weinberg RG and chiral quark ratio</a>).</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/qou-flat-d4-operator-exhaustion.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/qou-flat-d4-operator-exhaustion.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:qou-flat-d4-operator-exhaustion</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Flat-modulus single-doublet $d \le 4$ operator exhaustion on $\Lambda^{\mathrm{even}} K^5$, bijection with the $27$-term massive-neutrino Standard Model, two-operator incompleteness of the $25$-term minimal Standard Model, and $d = 5$ Weinberg uniqueness</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-gauge-action-groupoid</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic</li><li>papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-qou-flat-d4-operator-exhaustion</dd>
+<dt>cites</dt><dd><ul><li>references/lohitsiri-tong2020-hypercharge-flt</li><li>references/minkowski1977</li><li>references/babu-leung-pantaleone1993</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>operator-completeness</li><li>anomaly-cancellation</li><li>weinberg-operator</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison</dd>
+<dt>text</dt><dd>qou-flat-d4-operator-exhaustion.md</dd>
+<dt>leanSource</dt><dd>qou-flat-d4-operator-exhaustion.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

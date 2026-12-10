@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "udmw",
+  "dcterms:title": "Lean telescope bookkeeping: shift-ratio lemmas + division-free reformulation + Finset.sum telescope to fully discharge the AJFigureEight general-N sorry (certificate content already proved in AJFigureEightCertificate.lean)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T14:57:51Z",
+  "dcterms:modified": "2026-07-03T19:55:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/udmw--lean-telescope-bookkeeping-shift-ratio-lemmas-divi.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-znxr",
+  "dcterms:title": "INCONSISTENCY: two disagreeing definitions of ephemeral witness field — _EPHEMERAL_META_FIELDS omits invocation, precision-gates masks it",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-23T08:33:36Z",
+  "dcterms:modified": "2026-08-23T08:35:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-znxr--inconsistency-two-disagreeing-definitions-of-ephem.md"
+  },
+  "dcterms:description": "NOT A DEFECT — closing. The divergence is deliberate and documented in\nscripts/precision-gates.sh:434, with the rationale spelled out:\n\n  \"Masked here rather than in witness.py because `invocation` is genuine\n   provenance -- it tells a reader how to reproduce the number -- and 309\n   in-repo importers depend on that module's comparison semantics. Widening\n   the shared mask to fix one gate's churn is the wrong blast radius.\"\n\nThat is the right call and I am not changing it. What I got wrong was assuming\ntwo definitions disagreeing implies one is broken.\n\nCONSEQUENCE I DID need to act on: any comparison-based staleness measurement\nmust adopt the SAME local widening, or a producer whose committed witness was\nwritten under different argv reads as SUBSTANTIVE on argv alone. Applied to\ncomputations/audits/q0_muon_witness_staleness_triage.py (bean qou-tkp0), citing\nthis rationale rather than restating it."
+}

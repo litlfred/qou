@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "769m",
+  "dcterms:title": "Drain QA sidecar queue",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-13T18:46:24Z",
+  "dcterms:modified": "2026-06-13T19:01:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../zwtw/",
+    "dcterms:identifier": "zwtw",
+    "dcterms:title": "Session: flavor-split-habiro merge"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/769m--drain-qa-sidecar-queue.md"
+  },
+  "dcterms:description": ""
+}

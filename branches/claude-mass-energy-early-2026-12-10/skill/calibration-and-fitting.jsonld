@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/calibration-and-fitting.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/mass-energy-early-2026-12-10",
+    "sha": "6e909c26b43e72c2e2fdf565f3acb6c62035e6f8",
+    "pr": "claude/mass-energy-early-2026-12-10",
+    "run": "48569288783"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/calibration-and-fitting",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "calibration-and-fitting",
+      "title": "Calibration and fitting in QOU",
+      "description": "\"QOU's instance of the fitting discipline: the model-by-default ruling, no fitting except CAL-1/2/3, the canonical derivation chain cheat sheet, and the ≈ convention with its surreal-equality form.\"",
+      "instructionsPath": "skills/local/calibration-and-fitting.md",
+      "instructionLines": 442,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

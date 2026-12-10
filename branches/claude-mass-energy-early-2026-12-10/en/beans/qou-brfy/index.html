@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does an H_4 Farey layering exist? — the one search that decides the Bring route (qou-brfy)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-brfy",
+  "dcterms:title": "Does an H_4 Farey layering exist? — the one search that decides the Bring route",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-06T11:52:20Z",
+  "dcterms:modified": "2026-11-29T10:25:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brfy--does-an-h4-farey-layering-exist-bring-route-decider.md"
+  },
+  "dcterms:description": "OPENED 2026-09-06 from the owner proposal: \"if we fix on brings, then every\nhyperbolic knot convolution gets knot complement. from there to triangulation.\"\n\nWHAT IS HELD (audit 2026-09-06-universal-triangulation-ep-route-assessment §9):\n  * once-punctured-torus bundles <- LR word of the monodromy (Floyd-Hatcher);\n    ALREADY INTERNAL to this repo for 4_1 via the braid-monodromy probe.\n  * two-bridge links S(p,q) <- LR word of the continued fraction of p/q\n    (Gueritaud; FKP arxiv-0808.2716v4 §2.4). Covers 4_1 = S(5,2) AND\n    5_2 = S(7,3) under ONE functor. Beaned separately as qou-yvyd.\n  * Bring's surface: arxiv-2402.08782v1 (Kattan-Singerman), Bring = H/H_4(5),\n    20-sided hyperbolic polygon, Hecke-Farey fractions, Farey circuits.\n\nTHE GAP, and it is the whole question. The layering machinery runs on the\nMODULAR GROUP H_3 = PSL(2,Z) -- the Farey tessellation there is the\nonce-punctured-torus combinatorics and R, L generate it. Bring's surface is\npresented by H_4, a DIFFERENT Hecke group. Nothing in the corpus or the held\nlibrary asserts an H_4 analogue of the Floyd-Hatcher / Gueritaud layering.\n\nTHE TASK: settle whether an H_4 (or general H_q) layered-triangulation theorem\nexists in the literature. This is a SEARCH with a definite answer -- either it\nexists and is not yet held here, or it is genuinely open. It decides whether\n\"fix on Bring's\" reaches a TRIANGULATION at all, or only a TESSELLATION.\n\nCAUTION carried from the same audit: a Farey/flip story on a SURFACE is\n2-dimensional; Pachner 2-3 moves on a 3-manifold triangulation are not the same\nmoves. The two connect through BUNDLES over the surface, which is exactly what\nthe first row above is. Keeping that distinction is what makes the route\ncheckable rather than suggestive.\n\n## SEARCHED 2026-09-06 — NOT FOUND. Scope-(a), stated precisely.\n\nSURFACE SEARCHED:\n  (i)  full held library, BOTH sections/ and ocr/ tiers, for \"Hecke group\":\n       EXACTLY ONE hit -- arxiv-2402.08782v1, the Bring paper itself -- and it\n       scores ZERO on triangulation vocabulary (ideal triangulation / layered /\n       tetrahedr / 3-manifold).\n  (ii) 8 held docs carry layered-triangulation vocabulary (4geo-dedi-rev,\n       angled-survey, arxiv-0808.2716v4, arxiv-1303.5278v1, arxiv-1604.02688v1,\n       arxiv-2601.05136v2, arxiv-2604.16077v1, topologicalinvariance3dindex).\n       NONE of them mentions a Hecke group.\n  (iii) one targeted web search.\n\nRESULT: the two literatures are DISJOINT across everything searched. The\nlayering program (Akiyoshi, Lackenby, Gueritaud; an early special case of Agol's\nveering triangulations) runs on the FAREY GRAPH OF THE MODULAR GROUP -- once-\npunctured torus bundles, 4-punctured sphere bundles, two-bridge links, layered\nsolid tori. \"Farey maps associated with Hecke groups\" DO exist as a body of\ntheory, but nothing found carries an H_4 Farey word to a layered ideal\ntriangulation of a 3-MANIFOLD.\n\nSCOPE-(a), NOT (b). This is \"not found across the held library plus one targeted\nsearch\", NOT \"no such theorem exists\". What would separate them: a systematic\nread of the Hecke-group Farey-map literature. Worth noting H_q is ARITHMETIC\nonly for q = 3, 4, 6 -- so H_4 being arithmetic means an analogue is not\nobviously excluded on those grounds.\n\nTWO ACQUISITION REQUESTS, neither held:\n  * arXiv:2108.09349 \"Geometric triangulations of a family of hyperbolic\n    3-braids\". DIRECTLY on triangulating BRAID CLOSURES, which is exactly\n    qou-eptr question 2 (are the per-atom closures hyperbolic?). Higher value\n    to this arc than the H_4 question itself.\n  * arXiv:math/0406242 Gueritaud (appendix Futer), \"On canonical triangulations\n    of once-punctured torus bundles and two-bridge link complements\" -- the\n    PRIMARY source for both rows of the audit's §9 family table, currently\n    cited only indirectly via FKP arxiv-0808.2716v4. Note `futer-gueritaud-\n    angled` is already a references.ts key, so the author is cited but this\n    paper is not held.\n\n\n---\n\n## ANSWERED 2026-09-07 — and the reason is an invariant, not a failed search\n\nThe 2026-09-06 entry above recorded a scope-(a) \"SEARCHED — NOT FOUND\". That is\nnow superseded by a **structural** reason, which is stronger: the transfer fails\nbecause its *input does not exist*, and the H_4 source says so itself.\n\n### The obstruction\n\nThe Floyd-Hatcher / Gueritaud layering machinery consumes a **diagonal flip in a\ntriangulated surface** -- one flip dual to exactly one ideal tetrahedron.\nKattan-Singerman (`kattan2024`, arXiv:2402.08782v1, HELD and already cited)\nstate the relevant contrast as the premise of their own paper:\n\n  \"The Farey map F ... is the universal TRIANGULAR map, in that every\n   triangular map on an orientable surface is a quotient of F by a subgroup of\n   the modular group Gamma\"\n\n  \"...Bring's surface ... comes from a regular 4-GONAL map.  We now use the\n   universal 4-gonal map and the modular group is replaced by the Hecke group\n   H_4.\"\n\n  \"Type {5,4} means that all faces are quadrilaterals and all vertices have\n   valency 5.\"\n\nA quadrangulation has **no diagonal to exchange**, so the layering theorem has\nno input.  This is a type mismatch, not a gap in the literature search.\n\n### The price of manufacturing one, counted exactly\n\nEuler on Bring's {5,4} map (p*F = 2E, q*V = 2E, V - E + F = 2 - 2g, g = 4):\n\n  V = 24,  E = 60,  F = 30,  V - E + F = -6  (checks against genus 4)\n  2E = 120 = |S_5|  (matches the paper's Thm 2.1)\n\nTriangulating each quadrilateral face is a free binary choice per face:\n\n  2^30 = 1,073,741,824 refinements\n\nSelecting among ~10^9 to match a target is **selection against the target** --\nfitting under the NO-FITTING directive with no continuous parameter tuned.\n\n### Measured, not asserted\n\nThe corpus's whole warrant for \"Bring is presented by H_4\" is this one paper,\nand grepped whole it contains ZERO occurrences of: triangulation, 3-manifold,\nideal tetrahedron, knot, link, volume.  One of \"hyperbolic\".  Its sections are\ncongruence subgroups of Hecke groups / universal q-gonal maps / Hecke-Farey\nfractions / poles / equivalence classes of vertices.  A 2-dimensional\nmaps-and-dessins paper end to end.\n\n### Artifacts\n\n  computations/probes/h4_universal_map_is_4gonal_probe.py          17/17, exit 0\n  folio/quantum-observable-universe/lean/QOU/Brings/HeckeMapFaceSize.lean\n      6 declarations, sorry-free, #print axioms clean\n  PR #6975 (draft), issue #6974\n\n### SCOPE — (a), and deliberately NOT (b).  THE BEAN STAYS OPEN.\n\nEstablished: the Floyd-Hatcher/Gueritaud route does not carry from H_3 to H_4,\nfor a named invariant reason (face size 4 vs 3).\n\nNOT established, and NOT claimed:\n  * that no other H_4 -> 3-manifold construction exists;\n  * that Bring's surface is irrelevant to the framework (its role elsewhere is\n    untouched);\n  * anything about H_q for q >= 5.\n\nPer AGENTS.md, a (b) exclusion needs a proved invariant forbidding the\nINGREDIENT in ANY closure.  What is proved here forbids one specific transfer.\nSo this bean remains open on the residual question: is there a DIFFERENT route\nfrom H_4 / Bring to a 3-manifold triangulation?\n\n### Literature gap, named for whoever takes that residual question\n\n  Rosen lambda-continued fractions (Rosen 1954, Duke)        0 docs held\n  any doc mentioning a Hecke group AND continued fractions   0 docs held\n\nThat is the H_q analogue of the continued fraction of p/q -- the input\nGueritaud's layering consumes.  It is NOT needed to settle the question above,\nwhich the face-size argument settles without it; it would be needed by any\nfuture attempt to build an H_4 word calculus.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n---\n\n## Round 47 Progress (`lane-e925`, 2026-11-16 — PR #8154)\n\n- **PR:** [litlfred/qou#8154](https://github.com/litlfred/qou/pull/8154) (`ffb527fcd5e3aac0c7b00570fecb3e6dded50749`), signed `ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749` ([comment](https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171)).\n- **New sorry-free Lean 4 formalisation in `folio/quantum-observable-universe/lean/QOU/Hecke/LevelLocalPathSumSupport.lean`:**\n  - Proves `bring_quadrangulation_invariants` ($V = 24, E = 60, F = 30, 5V = 2E = 4F = 120, V - E + F = -6 = 2 - 2g$ for $g = 4$) and `bring_diagonal_refinement_triangulation_invariants` (splitting each of the $F = 30$ quadrangular faces by a diagonal yields $2^{30} = 1{,}073{,}741{,}824$ triangulations with $V' = 24, E' = 90, F' = 60, 3F' = 2E' = 180$, and Euler characteristic $V' - E' + F' = -6$, whereas no uniform vertex degree $d \\in \\mathbb{N}$ satisfies $24d = 180$ since $180 \\bmod 24 = 12 \\ne 0$).\n- **Verified in `computations/probes/low_isotope_binding_substrate_probe.py` (`low-isotope-binding-substrate-probe.witness.json`):** assertion `qou_brfy_bring_quadrangulation_and_triangulation_invariants` PASSES.\n\n\n\n## 2026-11-17 sibling sweep\nUniversal-triangulation thread, part B2 (the Farey layering search itself) left undone. Part B1 is its own task under qou-gwte.\nRecorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.\n\n\n## 2026-11-23: route 2 bypasses the Farey layering via commensurability (B2)\n\nRoute 2 does not need an H₄ Farey layering. `computations/probes/bring_route2/` sends\nbraids to Bring's surface through Γ₀(2) and the commensurability D: z ↦ z/√2 (H₄ ↔ Γ₀(2)⁺),\nnot through a homomorphism B₃ → H₄. It no longer needs an H₄ word calculus built from a\nlayering. What is now proved, sorry-free, on branch `claude/project-thread-gd72mx`\n(commit `6ebf7db5a48`, no PR yet):\n\n- `QOU/BringHeckeCommensurability.lean` (already on main): L1 and L2.\n- `QOU/BringHeckeNoOrderThree.lean`: L3. H₄ has no element of order 3, so every\n  homomorphism B₃ → H₄ has abelian image. This is why the homomorphism route is closed.\n- `QOU/BringTriangleTraces.lean`: the five probe words have |tr| ∈ ℤ[φ] in Δ(2,4,5), for\n  every realisation.\n\nStill open: whether an H₄ Farey layering exists at all (the face-size argument above).\nRoute 2 lets the Bring route proceed without answering it. No energy has been chosen\n(preregistration §2), so this bean stays open.\n\n## 2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, PR #9726)\n\nReviewed for the χ = −6 chain thread. Route 2 (commensurability) still bypasses the layering; the residual existence question is unchanged. Not attempted.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-brfy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-brfy</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>Does an H_4 Farey layering exist? — the one search that decides the Bring route</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-06T11:52:20Z">2026-09-06 11:52 UTC</time></span>
+      <span>Updated <time datetime="2026-11-29T10:25:18Z">2026-11-29 10:25 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-brfy--does-an-h4-farey-layering-exist-bring-route-decider.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-brfy--does-an-h4-farey-layering-exist-bring-route-decider.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-brfy</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-06T11:52:20Z">2026-09-06 11:52 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:25:18Z">2026-11-29 10:25 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>OPENED 2026-09-06 from the owner proposal: "if we fix on brings, then every
+hyperbolic knot convolution gets knot complement. from there to triangulation."</p>
+<p>WHAT IS HELD (audit 2026-09-06-universal-triangulation-ep-route-assessment §9):</p>
+<ul>
+<li>once-punctured-torus bundles &#x3C;- LR word of the monodromy (Floyd-Hatcher);
+ALREADY INTERNAL to this repo for 4_1 via the braid-monodromy probe.</li>
+<li>two-bridge links S(p,q) &#x3C;- LR word of the continued fraction of p/q
+(Gueritaud; FKP arxiv-0808.2716v4 §2.4). Covers 4_1 = S(5,2) AND
+5_2 = S(7,3) under ONE functor. Beaned separately as <a href="../qou-yvyd/">qou-yvyd</a>.</li>
+<li>Bring's surface: arxiv-2402.08782v1 (Kattan-Singerman), Bring = H/H_4(5),
+20-sided hyperbolic polygon, Hecke-Farey fractions, Farey circuits.</li>
+</ul>
+<p>THE GAP, and it is the whole question. The layering machinery runs on the
+MODULAR GROUP H_3 = PSL(2,Z) -- the Farey tessellation there is the
+once-punctured-torus combinatorics and R, L generate it. Bring's surface is
+presented by H_4, a DIFFERENT Hecke group. Nothing in the corpus or the held
+library asserts an H_4 analogue of the Floyd-Hatcher / Gueritaud layering.</p>
+<p>THE TASK: settle whether an H_4 (or general H_q) layered-triangulation theorem
+exists in the literature. This is a SEARCH with a definite answer -- either it
+exists and is not yet held here, or it is genuinely open. It decides whether
+"fix on Bring's" reaches a TRIANGULATION at all, or only a TESSELLATION.</p>
+<p>CAUTION carried from the same audit: a Farey/flip story on a SURFACE is
+2-dimensional; Pachner 2-3 moves on a 3-manifold triangulation are not the same
+moves. The two connect through BUNDLES over the surface, which is exactly what
+the first row above is. Keeping that distinction is what makes the route
+checkable rather than suggestive.</p>
+<h2>SEARCHED 2026-09-06 — NOT FOUND. Scope-(a), stated precisely.</h2>
+<p>SURFACE SEARCHED:
+(i)  full held library, BOTH sections/ and ocr/ tiers, for "Hecke group":
+EXACTLY ONE hit -- arxiv-2402.08782v1, the Bring paper itself -- and it
+scores ZERO on triangulation vocabulary (ideal triangulation / layered /
+tetrahedr / 3-manifold).
+(ii) 8 held docs carry layered-triangulation vocabulary (4geo-dedi-rev,
+angled-survey, arxiv-0808.2716v4, arxiv-1303.5278v1, arxiv-1604.02688v1,
+arxiv-2601.05136v2, arxiv-2604.16077v1, topologicalinvariance3dindex).
+NONE of them mentions a Hecke group.
+(iii) one targeted web search.</p>
+<p>RESULT: the two literatures are DISJOINT across everything searched. The
+layering program (Akiyoshi, Lackenby, Gueritaud; an early special case of Agol's
+veering triangulations) runs on the FAREY GRAPH OF THE MODULAR GROUP -- once-
+punctured torus bundles, 4-punctured sphere bundles, two-bridge links, layered
+solid tori. "Farey maps associated with Hecke groups" DO exist as a body of
+theory, but nothing found carries an H_4 Farey word to a layered ideal
+triangulation of a 3-MANIFOLD.</p>
+<p>SCOPE-(a), NOT (b). This is "not found across the held library plus one targeted
+search", NOT "no such theorem exists". What would separate them: a systematic
+read of the Hecke-group Farey-map literature. Worth noting H_q is ARITHMETIC
+only for q = 3, 4, 6 -- so H_4 being arithmetic means an analogue is not
+obviously excluded on those grounds.</p>
+<p>TWO ACQUISITION REQUESTS, neither held:</p>
+<ul>
+<li>arXiv:2108.09349 "Geometric triangulations of a family of hyperbolic
+3-braids". DIRECTLY on triangulating BRAID CLOSURES, which is exactly
+<a href="../qou-eptr/">qou-eptr</a> question 2 (are the per-atom closures hyperbolic?). Higher value
+to this arc than the H_4 question itself.</li>
+<li>arXiv:math/0406242 Gueritaud (appendix Futer), "On canonical triangulations
+of once-punctured torus bundles and two-bridge link complements" -- the
+PRIMARY source for both rows of the audit's §9 family table, currently
+cited only indirectly via FKP arxiv-0808.2716v4. Note <code>futer-gueritaud- angled</code> is already a references.ts key, so the author is cited but this
+paper is not held.</li>
+</ul>
+<hr>
+<h2>ANSWERED 2026-09-07 — and the reason is an invariant, not a failed search</h2>
+<p>The 2026-09-06 entry above recorded a scope-(a) "SEARCHED — NOT FOUND". That is
+now superseded by a <strong>structural</strong> reason, which is stronger: the transfer fails
+because its <em>input does not exist</em>, and the H_4 source says so itself.</p>
+<h3>The obstruction</h3>
+<p>The Floyd-Hatcher / Gueritaud layering machinery consumes a <strong>diagonal flip in a
+triangulated surface</strong> -- one flip dual to exactly one ideal tetrahedron.
+Kattan-Singerman (<code>kattan2024</code>, arXiv:2402.08782v1, HELD and already cited)
+state the relevant contrast as the premise of their own paper:</p>
+<p>"The Farey map F ... is the universal TRIANGULAR map, in that every
+triangular map on an orientable surface is a quotient of F by a subgroup of
+the modular group Gamma"</p>
+<p>"...Bring's surface ... comes from a regular 4-GONAL map.  We now use the
+universal 4-gonal map and the modular group is replaced by the Hecke group
+H_4."</p>
+<p>"Type {5,4} means that all faces are quadrilaterals and all vertices have
+valency 5."</p>
+<p>A quadrangulation has <strong>no diagonal to exchange</strong>, so the layering theorem has
+no input.  This is a type mismatch, not a gap in the literature search.</p>
+<h3>The price of manufacturing one, counted exactly</h3>
+<p>Euler on Bring's {5,4} map (p<em>F = 2E, q</em>V = 2E, V - E + F = 2 - 2g, g = 4):</p>
+<p>V = 24,  E = 60,  F = 30,  V - E + F = -6  (checks against genus 4)
+2E = 120 = |S_5|  (matches the paper's Thm 2.1)</p>
+<p>Triangulating each quadrilateral face is a free binary choice per face:</p>
+<p>2^30 = 1,073,741,824 refinements</p>
+<p>Selecting among ~10^9 to match a target is <strong>selection against the target</strong> --
+fitting under the NO-FITTING directive with no continuous parameter tuned.</p>
+<h3>Measured, not asserted</h3>
+<p>The corpus's whole warrant for "Bring is presented by H_4" is this one paper,
+and grepped whole it contains ZERO occurrences of: triangulation, 3-manifold,
+ideal tetrahedron, knot, link, volume.  One of "hyperbolic".  Its sections are
+congruence subgroups of Hecke groups / universal q-gonal maps / Hecke-Farey
+fractions / poles / equivalence classes of vertices.  A 2-dimensional
+maps-and-dessins paper end to end.</p>
+<h3>Artifacts</h3>
+<p>computations/probes/h4_universal_map_is_4gonal_probe.py          17/17, exit 0
+folio/quantum-observable-universe/lean/QOU/Brings/HeckeMapFaceSize.lean
+6 declarations, sorry-free, #print axioms clean
+<a href="https://github.com/litlfred/qou/pull/6975">PR #6975</a> (draft), <a href="https://github.com/litlfred/qou/issues/6974">issue #6974</a></p>
+<h3>SCOPE — (a), and deliberately NOT (b).  THE BEAN STAYS OPEN.</h3>
+<p>Established: the Floyd-Hatcher/Gueritaud route does not carry from H_3 to H_4,
+for a named invariant reason (face size 4 vs 3).</p>
+<p>NOT established, and NOT claimed:</p>
+<ul>
+<li>that no other H_4 -> 3-manifold construction exists;</li>
+<li>that Bring's surface is irrelevant to the framework (its role elsewhere is
+untouched);</li>
+<li>anything about H_q for q >= 5.</li>
+</ul>
+<p>Per AGENTS.md, a (b) exclusion needs a proved invariant forbidding the
+INGREDIENT in ANY closure.  What is proved here forbids one specific transfer.
+So this bean remains open on the residual question: is there a DIFFERENT route
+from H_4 / Bring to a 3-manifold triangulation?</p>
+<h3>Literature gap, named for whoever takes that residual question</h3>
+<p>Rosen lambda-continued fractions (Rosen 1954, Duke)        0 docs held
+any doc mentioning a Hecke group AND continued fractions   0 docs held</p>
+<p>That is the H_q analogue of the continued fraction of p/q -- the input
+Gueritaud's layering consumes.  It is NOT needed to settle the question above,
+which the face-size argument settles without it; it would be needed by any
+future attempt to build an H_4 word calculus.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-07 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<hr>
+<h2>Round 47 Progress (<code>lane-e925</code>, 2026-11-16 — <a href="https://github.com/litlfred/qou/pull/8154">PR #8154</a>)</h2>
+<ul>
+<li><strong>PR:</strong> <a href="https://github.com/litlfred/qou/pull/8154">litlfred/qou#8154</a> (<a href="https://github.com/litlfred/qou/commit/ffb527fcd5e3aac0c7b00570fecb3e6dded50749"><code>ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code></a>), signed <code>ready: ffb527fcd5e3aac0c7b00570fecb3e6dded50749</code> (<a href="https://github.com/litlfred/qou/pull/8154#issuecomment-6925680171">comment</a>).</li>
+<li><strong>New sorry-free Lean 4 formalisation in <code>folio/quantum-observable-universe/lean/QOU/Hecke/LevelLocalPathSumSupport.lean</code>:</strong>
+<ul>
+<li>Proves <code>bring_quadrangulation_invariants</code> ($V = 24, E = 60, F = 30, 5V = 2E = 4F = 120, V - E + F = -6 = 2 - 2g$ for $g = 4$) and <code>bring_diagonal_refinement_triangulation_invariants</code> (splitting each of the $F = 30$ quadrangular faces by a diagonal yields $2^{30} = 1{,}073{,}741{,}824$ triangulations with $V' = 24, E' = 90, F' = 60, 3F' = 2E' = 180$, and Euler characteristic $V' - E' + F' = -6$, whereas no uniform vertex degree $d \in \mathbb{N}$ satisfies $24d = 180$ since $180 \bmod 24 = 12 \ne 0$).</li>
+</ul>
+</li>
+<li><strong>Verified in <a href="https://github.com/litlfred/qou/blob/HEAD/computations/probes/low_isotope_binding_substrate_probe.py"><code>computations/probes/low_isotope_binding_substrate_probe.py</code></a> (<code>low-isotope-binding-substrate-probe.witness.json</code>):</strong> assertion <code>qou_brfy_bring_quadrangulation_and_triangulation_invariants</code> PASSES.</li>
+</ul>
+<h2>2026-11-17 sibling sweep</h2>
+<p>Universal-triangulation thread, part B2 (the Farey layering search itself) left undone. Part B1 is its own task under <a href="../qou-gwte/">qou-gwte</a>.
+Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-files/qou-sibling-consolidation/table.md). Source session archived; work not lost.</p>
+<h2>2026-11-23: route 2 bypasses the Farey layering via commensurability (B2)</h2>
+<p>Route 2 does not need an H₄ Farey layering. <a href="https://github.com/litlfred/qou/tree/HEAD/computations/probes/bring_route2"><code>computations/probes/bring_route2/</code></a> sends
+braids to Bring's surface through Γ₀(2) and the commensurability D: z ↦ z/√2 (H₄ ↔ Γ₀(2)⁺),
+not through a homomorphism B₃ → H₄. It no longer needs an H₄ word calculus built from a
+layering. What is now proved, sorry-free, on branch <code>claude/project-thread-gd72mx</code>
+(commit <a href="https://github.com/litlfred/qou/commit/6ebf7db5a48"><code>6ebf7db5a48</code></a>, no PR yet):</p>
+<ul>
+<li><code>QOU/BringHeckeCommensurability.lean</code> (already on main): L1 and L2.</li>
+<li><code>QOU/BringHeckeNoOrderThree.lean</code>: L3. H₄ has no element of order 3, so every
+homomorphism B₃ → H₄ has abelian image. This is why the homomorphism route is closed.</li>
+<li><code>QOU/BringTriangleTraces.lean</code>: the five probe words have |tr| ∈ ℤ[φ] in Δ(2,4,5), for
+every realisation.</li>
+</ul>
+<p>Still open: whether an H₄ Farey layering exists at all (the face-size argument above).
+Route 2 lets the Bring route proceed without answering it. No energy has been chosen
+(preregistration §2), so this bean stays open.</p>
+<h2>2026-11-27 — χ = −6 chain thread (session_01VQDpPbyS5NspZ1YQT2xsE6, <a href="https://github.com/litlfred/qou/pull/9726">PR #9726</a>)</h2>
+<p>Reviewed for the χ = −6 chain thread. Route 2 (commensurability) still bypasses the layering; the residual existence question is unchanged. Not attempted.</p>
+<h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
+<p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

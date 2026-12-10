@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9wwu",
+  "dcterms:title": "Write narrative proofs: physics-facing chapters (nuclear-interactions 26, predicted-spectra 20, molecular-construction 14, observations 8)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T14:51:23Z",
+  "dcterms:modified": "2026-11-29T14:51:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9wwu--write-narrative-proofs-physics-facing-chapters-nuc.md"
+  },
+  "dcterms:description": "Expect many R rows here; triage first. Same authoring rules as the mass-theory task."
+}

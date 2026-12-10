@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:shared-cluster-octupole-alpha-and-spin-projected-beta</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:shared-cluster-octupole-alpha-and-spin-projected-beta",
+  "kind": "theorem",
+  "title": "Pre-Archimedean shared-$(A - 4)$ discrete $\\alpha$-peel core cancellation, equilibrium virial deformation stabilization, lower-branch $2 \\times 2$ parity-projected octupole fixed points, cleared $P_4$ hexadecapole identities, and Land\\'e--Nordheim spin-projected Gallagher--Moszkowski $Q_{\\beta^-}$ narrowing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-isobaric-perturbation-wigner-and-atomic-rearrangement",
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-shared-cluster-octupole-alpha-and-spin-projected-beta"
+  ],
+  "cites": [
+    "references/bohr-wheeler1939",
+    "references/mayer1949",
+    "references/nilsson1955",
+    "references/bohr-mottelson-pines1958",
+    "references/gallagher-moszkowski1958",
+    "references/moller1995"
+  ],
+  "tags": [
+    "alpha-decay",
+    "beta-decay",
+    "octupole-deformation",
+    "hexadecapole",
+    "gallagher-moszkowski",
+    "nilsson-model",
+    "pairing"
+  ],
+  "leanRef": "qou:QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.shared_cluster_octupole_alpha_and_spin_projected_beta_package",
+  "text": "shared-cluster-octupole-alpha-and-spin-projected-beta.md",
+  "leanSource": "shared-cluster-octupole-alpha-and-spin-projected-beta.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:shared-cluster-octupole-alpha-and-spin-projected-beta</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:shared-cluster-octupole-alpha-and-spin-projected-beta">en/quantum-observable-universe/#thm:shared-cluster-octupole-alpha-and-spin-projected-beta</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Pre-Archimedean shared-<code class="language-math math-inline">(A - 4)</code> discrete <code class="language-math math-inline">\alpha</code>-peel core cancellation, equilibrium virial deformation stabilization, lower-branch <code class="language-math math-inline">2 \times 2</code> parity-projected octupole fixed points, cleared <code class="language-math math-inline">P_4</code> hexadecapole identities, and Land'e--Nordheim spin-projected Gallagher--Moszkowski <code class="language-math math-inline">Q_{\beta^-}</code> narrowing.</strong> Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, let <code class="language-math math-inline">a_{\mathrm{vol}} \in R</code> and <code class="language-math math-inline">B_{\mathrm{res}} : \mathbb{N} \to \mathbb{N} \to \mathbb{N} \to R</code> be arbitrary, let <code class="language-math math-inline">Z, N \in \mathbb{N}</code> satisfy <code class="language-math math-inline">2 \le Z</code> and <code class="language-math math-inline">2 \le N</code>, let <code class="language-math math-inline">A_r, Z_r, N_r \in R</code> satisfy <code class="language-math math-inline">N_r \neq Z_r</code>, let <code class="language-math math-inline">C_L, \beta_{\mathrm{eq}} \in R</code> satisfy <code class="language-math math-inline">0 &#x3C; C_L</code> and <code class="language-math math-inline">\beta_{\mathrm{eq}} \neq 0</code>, let <code class="language-math math-inline">E_{\mathrm{gs}}, \Delta E_3, V_{\mathrm{oct}} \in R</code> satisfy <code class="language-math math-inline">E_{\mathrm{gs}}(E_{\mathrm{gs}} - \Delta E_3) = V_{\mathrm{oct}}^2</code>, <code class="language-math math-inline">0 &#x3C; \Delta E_3</code>, and <code class="language-math math-inline">2 E_{\mathrm{gs}} \le \Delta E_3</code>, let <code class="language-math math-inline">l_{\mathrm{orb}} \in R</code> be arbitrary, and let <code class="language-math math-inline">d_\sigma, n_\sigma, \Delta_{\mathrm{LN}}, V_{\mathrm{GM}} \in R</code> satisfy <code class="language-math math-inline">0 &#x3C; n_\sigma &#x3C; d_\sigma</code> and <code class="language-math math-inline">0 &#x3C; V_{\mathrm{GM}}</code> (<a href="../../../../../en/quantum-observable-universe/#thm:isobaric-perturbation-wigner-and-atomic-rearrangement">shared-<code class="language-math math-inline">A</code> isobaric perturbation and Wigner supermultiplet theorem</a>, <a href="../../../../../en/quantum-observable-universe/#thm:radial-star-self-consistent-qalpha-and-prolate-wkb">self-consistent radial-star <code class="language-math math-inline">Q_\alpha^\star</code> and prolate WKB theorem</a>):</p>
+<ol>
+<li><em>Pre-Archimedean shared-<code class="language-math math-inline">(A - 4)</code> discrete <code class="language-math math-inline">(2, 2)</code> <code class="language-math math-inline">\alpha</code>-peel core cancellation, symmetry-denominator step positivity, discrete Coulomb pair peel, and equilibrium virial deformation stabilization.</em> Define total binding <code class="language-math math-inline">B(z, n) := a_{\mathrm{vol}}(z + n) + B_{\mathrm{res}}(z + n, z, n) \in R</code> and twice-cleared multipole deformation binding gain <code class="language-math math-inline">\delta B_{\mathrm{def},2}(\alpha_L, C_L, \beta_L) := 2\alpha_L \beta_L - C_L \beta_L^2 \in R</code> <span class="cite" data-keys="bohr-wheeler1939 nilsson1955">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohr-wheeler1939/">Bohr and Wheeler 1939</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nilsson1955/">Nilsson 1955</a>]</span>. Along every <code class="language-math math-inline">\alpha</code>-decay step <code class="language-math math-inline">(Z, N) \to (Z - 2, N - 2)</code> with <code class="language-math math-inline">2 \le Z</code> and <code class="language-math math-inline">2 \le N</code>, the shared <code class="language-math math-inline">(A - 4)a_{\mathrm{vol}}</code> linear bulk core cancels identically in <code class="language-math math-inline">R</code> prior to Archimedean evaluation, isospin excess is preserved while discrete proton-pair counts peel by <code class="language-math math-inline">4 Z_r - 6</code>, the cleared symmetry-denominator jump is strictly positive for <code class="language-math math-inline">N_r \neq Z_r</code>, and variational equilibrium <code class="language-math math-inline">\alpha_L = C_L \beta_{\mathrm{eq}}</code> yields strictly positive multipole binding stabilization:</li>
+</ol>
+<pre><code class="language-math math-display">B(Z, N) - B(Z - 2, N - 2) = 4 a_{\mathrm{vol}} + \bigl(B_{\mathrm{res}}(Z + N, Z, N) - B_{\mathrm{res}}((Z - 2) + (N - 2), Z - 2, N - 2)\bigr),</code></pre>
+<pre><code class="language-math math-display">(N_r - 2) - (Z_r - 2) = N_r - Z_r, \qquad Z_r(Z_r - 1) - (Z_r - 2)(Z_r - 3) = 4 Z_r - 6, \qquad 0 &#x3C; A_r(N_r - Z_r)^2 - (A_r - 4)(N_r - Z_r)^2,</code></pre>
+<pre><code class="language-math math-display">\delta B_{\mathrm{def},2}(C_L \beta_{\mathrm{eq}}, C_L, \beta_{\mathrm{eq}}) = C_L \beta_{\mathrm{eq}}^2 \qquad\text{and}\qquad 0 &#x3C; \delta B_{\mathrm{def},2}(C_L \beta_{\mathrm{eq}}, C_L, \beta_{\mathrm{eq}}).</code></pre>
+<ol start="2">
+<li><em>Lower-branch <code class="language-math math-inline">2 \times 2</code> parity-projected octupole stabilization and closed-shell spherical fixed point.</em> On the lower branch <code class="language-math math-inline">2 E_{\mathrm{gs}} \le \Delta E_3</code> of the cleared <code class="language-math math-inline">2 \times 2</code> parity-doublet eigenvalue equation <code class="language-math math-inline">E_{\mathrm{gs}}(E_{\mathrm{gs}} - \Delta E_3) = V_{\mathrm{oct}}^2</code> with <code class="language-math math-inline">0 &#x3C; \Delta E_3</code> <span class="cite" data-keys="mayer1949 moller1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mayer1949/">Mayer 1949</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/moller1995/">Moller et al. 1995</a>]</span>, the ground-state shift is non-positive, vanishes if and only if the cooperative octupole coupling vanishes, and is strictly negative whenever <code class="language-math math-inline">V_{\mathrm{oct}} \neq 0</code>:</li>
+</ol>
+<pre><code class="language-math math-display">E_{\mathrm{gs}} \le 0, \qquad \bigl(E_{\mathrm{gs}} = 0 \iff V_{\mathrm{oct}} = 0\bigr), \qquad\text{and}\qquad \bigl(V_{\mathrm{oct}} \neq 0 \implies E_{\mathrm{gs}} &#x3C; 0\bigr).</code></pre>
+<ol start="3">
+<li><em>Eight-times-cleared axial hexadecapole <code class="language-math math-inline">P_4</code> polar normalization and zero-mean antiderivative cancellation.</em> Define the eight-times-cleared homogeneous degree-<code class="language-math math-inline">4</code> Legendre hexadecapole polynomial <code class="language-math math-inline">P_{4,\mathrm{cl}}(z, r^2) := 35 z^4 - 30 z^2 r^2 + 3 (r^2)^2 \in R</code> and forty-times-cleared unit-interval antiderivative <code class="language-math math-inline">F_{4,\mathrm{cl}}(x) := 7 x^5 - 10 x^3 + 3 x \in R</code> <span class="cite" data-keys="moller1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/moller1995/">Moller et al. 1995</a>]</span>. Both satisfy exact polar normalization and zero-mean spherical integral cancellation over <code class="language-math math-inline">R</code>:</li>
+</ol>
+<pre><code class="language-math math-display">P_{4,\mathrm{cl}}(1, 1) = 8 \qquad\text{and}\qquad F_{4,\mathrm{cl}}(1) - F_{4,\mathrm{cl}}(-1) = 0.</code></pre>
+<ol start="4">
+<li><em>Cleared Land'e <code class="language-math math-inline">jj</code>-coupling spin-projection dichotomy and Gallagher--Moszkowski <code class="language-math math-inline">\mathrm{ee}\to\mathrm{oo}</code> versus <code class="language-math math-inline">\mathrm{oo}\to\mathrm{ee}</code> asymmetry narrowing.</em> Across spin-orbit aligned (<code class="language-math math-inline">2j = 2 l_{\mathrm{orb}} + 1</code>) and anti-aligned (<code class="language-math math-inline">2j = 2 l_{\mathrm{orb}} - 1</code>) subshells in <code class="language-math math-inline">R</code> <span class="cite" data-keys="mayer1949 gallagher-moszkowski1958">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mayer1949/">Mayer 1949</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gallagher-moszkowski1958/">Gallagher and Moszkowski 1958</a>]</span>, the cleared Land'e intrinsic spin expectation obeys opposite-sign identities:</li>
+</ol>
+<pre><code class="language-math math-display">(2 l_{\mathrm{orb}} + 1)\bigl((2 l_{\mathrm{orb}} + 1)(2 l_{\mathrm{orb}} + 3) + 3 - 4 l_{\mathrm{orb}}(l_{\mathrm{orb}} + 1)\bigr) = 2(2 l_{\mathrm{orb}} + 1)(2 l_{\mathrm{orb}} + 3),</code></pre>
+<pre><code class="language-math math-display">(2 l_{\mathrm{orb}} + 1)\bigl((2 l_{\mathrm{orb}} - 1)(2 l_{\mathrm{orb}} + 1) + 3 - 4 l_{\mathrm{orb}}(l_{\mathrm{orb}} + 1)\bigr) = -2(2 l_{\mathrm{orb}} - 1)(2 l_{\mathrm{orb}} + 1).</code></pre>
+<p>Define the spin-cleared four-parity nuclear pairing energy <code class="language-math math-inline">P_4^{\mathrm{GM}}(d_\sigma, n, \Delta_{\mathrm{LN}}, V_{\mathrm{GM}}; \epsilon_Z, \epsilon_N) \in R</code> equal to <code class="language-math math-inline">+d_\sigma \Delta_{\mathrm{LN}}</code> when <code class="language-math math-inline">(\epsilon_Z, \epsilon_N) = (\mathrm{true}, \mathrm{true})</code>, <code class="language-math math-inline">-d_\sigma \Delta_{\mathrm{LN}} + n V_{\mathrm{GM}}</code> when <code class="language-math math-inline">(\epsilon_Z, \epsilon_N) = (\mathrm{false}, \mathrm{false})</code>, and <code class="language-math math-inline">0</code> otherwise <span class="cite" data-keys="bohr-mottelson-pines1958 gallagher-moszkowski1958">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohr-mottelson-pines1958/">Bohr et al. 1958</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gallagher-moszkowski1958/">Gallagher and Moszkowski 1958</a>]</span>. Replacing unattenuated <code class="language-math math-inline">n = d_\sigma</code> by spherical-to-Nilsson spin projection <code class="language-math math-inline">0 &#x3C; n_\sigma &#x3C; d_\sigma</code> lowers the even--even-to-odd--odd pairing step by <code class="language-math math-inline">(d_\sigma - n_\sigma) V_{\mathrm{GM}}</code> and narrows the <code class="language-math math-inline">\mathrm{oo}\to\mathrm{ee}</code> versus <code class="language-math math-inline">\mathrm{ee}\to\mathrm{oo}</code> pairing spread by <code class="language-math math-inline">2(d_\sigma - n_\sigma) V_{\mathrm{GM}} > 0</code>:</p>
+<pre><code class="language-math math-display">\bigl(P_4^{\mathrm{GM}}(d_\sigma, d_\sigma, \Delta_{\mathrm{LN}}, V_{\mathrm{GM}}; \mathrm{false}, \mathrm{false}) - P_4^{\mathrm{GM}}(d_\sigma, d_\sigma, \Delta_{\mathrm{LN}}, V_{\mathrm{GM}}; \mathrm{true}, \mathrm{true})\bigr) - \bigl(P_4^{\mathrm{GM}}(d_\sigma, n_\sigma, \Delta_{\mathrm{LN}}, V_{\mathrm{GM}}; \mathrm{false}, \mathrm{false}) - P_4^{\mathrm{GM}}(d_\sigma, n_\sigma, \Delta_{\mathrm{LN}}, V_{\mathrm{GM}}; \mathrm{true}, \mathrm{true})\bigr) = (d_\sigma - n_\sigma) V_{\mathrm{GM}},</code></pre>
+<pre><code class="language-math math-display">0 &#x3C; 2(d_\sigma - n_\sigma) V_{\mathrm{GM}}.</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:shared-cluster-octupole-alpha-and-spin-projected-beta</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Pre-Archimedean shared-$(A - 4)$ discrete $\alpha$-peel core cancellation, equilibrium virial deformation stabilization, lower-branch $2 \times 2$ parity-projected octupole fixed points, cleared $P_4$ hexadecapole identities, and Land\'e--Nordheim spin-projected Gallagher--Moszkowski $Q_{\beta^-}$ narrowing</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-isobaric-perturbation-wigner-and-atomic-rearrangement</li><li>papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-shared-cluster-octupole-alpha-and-spin-projected-beta</dd>
+<dt>cites</dt><dd><ul><li>references/bohr-wheeler1939</li><li>references/mayer1949</li><li>references/nilsson1955</li><li>references/bohr-mottelson-pines1958</li><li>references/gallagher-moszkowski1958</li><li>references/moller1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>alpha-decay</li><li>beta-decay</li><li>octupole-deformation</li><li>hexadecapole</li><li>gallagher-moszkowski</li><li>nilsson-model</li><li>pairing</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.shared_cluster_octupole_alpha_and_spin_projected_beta_package</dd>
+<dt>text</dt><dd>shared-cluster-octupole-alpha-and-spin-projected-beta.md</dd>
+<dt>leanSource</dt><dd>shared-cluster-octupole-alpha-and-spin-projected-beta.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

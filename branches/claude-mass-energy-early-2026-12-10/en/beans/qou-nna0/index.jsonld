@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nna0",
+  "dcterms:title": "A2: joint second-order Plancherel structure of the R_k entering Cov(Sum_h, R_4)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T06:16:45Z",
+  "dcterms:modified": "2026-08-30T06:22:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nna0--a2-joint-second-order-plancherel-structure-of-the.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nA2 was scoped as *\"assemble the joint second-order Plancherel structure of the\n`R_k` entering `Cov(Sigma_h, R_4)`\"*. There are no `R_k` entering\n`Cov(Sigma_h, R_4)` by way of `Sigma_h`: bean `qou-470y` shows `Sigma_h` is not\na polynomial in the free cumulants at all, so the object A2 would assemble does\nnot exist.\n\nThis is not \"A2 walled\" in the sense the workplan anticipated — it is A2 being\n**premised on a step that cannot be taken**. The workplan rated A1 low-risk and\nA2 the crux; the risk was in fact concentrated entirely in A1, and inverted.\n\nScrapped rather than left open so the work plan does not carry a task whose\ninput is now known not to exist. If a future route makes some *other*\npolynomial function stand in for `Sigma_h`, that is a new bean with a new\npremise, not this one resumed."
+}

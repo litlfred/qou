@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bczh",
+  "dcterms:title": "Consolidation sweep: #3810/#3809 reconcile + bean 8we6 post-gate-fail note + sibling intents",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-17T14:44:53Z",
+  "dcterms:modified": "2026-07-17T14:44:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-xhjl/",
+    "dcterms:identifier": "qou-xhjl",
+    "dcterms:title": "Session: 1ppq path reevaluation post-week (faddeev branch)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bczh--consolidation-sweep-38103809-reconcile-bean-8we6-p.md"
+  },
+  "dcterms:description": ""
+}

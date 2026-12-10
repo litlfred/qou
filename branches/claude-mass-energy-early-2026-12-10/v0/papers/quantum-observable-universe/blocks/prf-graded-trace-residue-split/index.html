@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:graded-trace-residue-split</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-graded-trace-residue-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:graded-trace-residue-split",
+  "kind": "proof",
+  "title": "Proof of the graded-trace residue split for a filtered algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split"
+  ],
+  "text": "graded-trace-residue-split-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-graded-trace-residue-split/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:graded-trace-residue-split</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-graded-trace-residue-split</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:graded-trace-residue-split">en/quantum-observable-universe/#prf:graded-trace-residue-split</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the graded-trace residue split for a filtered algebra.</strong> <strong>Idea.</strong> A filtration <code class="language-math math-inline">J^0 \supseteq J^1 \supseteq \cdots</code> says which elements count as leading and which count as corrections. The symbol <code class="language-math math-inline">\sigma_\ell : J^\ell \to J^\ell/J^{\ell+1}</code> keeps the leading part and forgets the rest. If we choose a way <code class="language-math math-inline">s_\ell</code> to lift a leading part back into the algebra, every element becomes its lifted leading part plus something one level deeper. A linear trace respects this sum. Repeating down the filtration gives the smooth part as a sum of graded contributions, and what is left over is the residue.</p>
+<p><strong>Step 1: one filtration step.</strong> Let <code class="language-math math-inline">J^{\ell+1} \subseteq J^\ell</code> be submodules over a commutative ring <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">\sigma = \sigma_\ell</code> be the quotient map <code class="language-math math-inline">J^\ell \to J^\ell/J^{\ell+1}</code>, and let <code class="language-math math-inline">s</code> be a linear section, so that <code class="language-math math-inline">\sigma(s(y)) = y</code>. For <code class="language-math math-inline">x \in J^\ell</code> put <code class="language-math math-inline">r = x - s(\sigma x)</code>. Then <code class="language-math math-inline">\sigma(r) = \sigma x - \sigma x = 0</code>, so <code class="language-math math-inline">r \in J^{\ell+1}</code>, and</p>
+<pre><code class="language-math math-display">x = s(\sigma x) + r, \qquad r \in J^{\ell+1}.</code></pre>
+<p>The decomposition is unique. Suppose <code class="language-math math-inline">x = s(y) + r'</code> with <code class="language-math math-inline">r' \in J^{\ell+1}</code>. Applying <code class="language-math math-inline">\sigma</code> kills <code class="language-math math-inline">r'</code> and gives <code class="language-math math-inline">\sigma x = y</code>, so <code class="language-math math-inline">r' = r</code>. For any <code class="language-math math-inline">R</code>-linear <code class="language-math math-inline">\tau</code>, applying <code class="language-math math-inline">\tau</code> gives</p>
+<pre><code class="language-math math-display">\tau(x) = \tau\bigl(s(\sigma x)\bigr) + \tau(r).</code></pre>
+<p>The first term depends on <code class="language-math math-inline">x</code> only through its symbol <code class="language-math math-inline">\sigma x</code>. It is the trace evaluated on the associated graded piece, transported back by <code class="language-math math-inline">s</code>. The second term is the trace of an element of the next stratum. If <code class="language-math math-inline">\tau</code> vanishes on <code class="language-math math-inline">J^{\ell+1}</code>, the second term is zero and the trace is purely graded. This is the level-zero, pure-descended case.</p>
+<p><strong>Step 2: the whole filtration.</strong> Now let <code class="language-math math-inline">J^0 \supseteq J^1 \supseteq \cdots \supseteq J^N = 0</code>. At each level, combine the section and the symbol into one linear map <code class="language-math math-inline">e_\ell = s_\ell \circ \sigma_\ell</code> that lifts the symbol, so that <code class="language-math math-inline">m - e_\ell(m) \in J^{\ell+1}</code> for <code class="language-math math-inline">m \in J^\ell</code>. Starting from <code class="language-math math-inline">x \in J^0</code>, define the successive residues</p>
+<pre><code class="language-math math-display">r_0 = x, \qquad r_{\ell+1} = r_\ell - e_\ell(r_\ell).</code></pre>
+<p>By Step 1 and induction, <code class="language-math math-inline">r_\ell \in J^\ell</code> for every <code class="language-math math-inline">\ell</code>. The definition telescopes:</p>
+<pre><code class="language-math math-display">x = \sum_{\ell &#x3C; k} e_\ell(r_\ell) + r_k \qquad \text{for every } k,</code></pre>
+<p>and so</p>
+<pre><code class="language-math math-display">\tau(x) = \sum_{\ell &#x3C; k} \tau\bigl(e_\ell(r_\ell)\bigr) + \tau(r_k), \qquad r_k \in J^k.</code></pre>
+<p>This is the split of the statement, cut at depth <code class="language-math math-inline">k</code>. The sum is the graded trace <code class="language-math math-inline">\mathrm{tr}_{\mathrm{gr}}^{(k)}</code> of the first <code class="language-math math-inline">k</code> levels. The last term is the residue, the part of the trace carried by the stratum <code class="language-math math-inline">J^k</code> that the truncation does not see. At <code class="language-math math-inline">k = N</code> we have <code class="language-math math-inline">r_N \in J^N = 0</code>, so the residue vanishes and the trace is the sum of its graded parts alone.</p>
+<p><strong>What the split depends on.</strong> The graded term <code class="language-math math-inline">\tau(s_\ell(\sigma_\ell x))</code> uses the chosen lifts. A different lift changes it by <code class="language-math math-inline">\tau</code> of an element of <code class="language-math math-inline">J^{\ell+1}</code>, and changes the residue by the opposite amount. So the split is unique once the lifts are fixed, and the total <code class="language-math math-inline">\tau(x)</code> never depends on the choice. Nothing in Steps 1 and 2 uses a particular value of <code class="language-math math-inline">q</code>: they hold over any commutative coefficient ring, so for generic <code class="language-math math-inline">q</code> and for every specialisation of it. With <code class="language-math math-inline">\tau = \mathrm{tr}_M</code> and <code class="language-math math-inline">x = T_w</code>, this gives <code class="language-math math-inline">\mathrm{tr}_M(T_w) = \mathrm{tr}_{\mathrm{gr}}^{(k)}(T_w) + \mathrm{Res}^{(k)}(T_w)</code>. The identification of the residue with the Habiro residue sum <code class="language-math math-inline">\mathrm{Res}_{\mathrm{GB}}</code> is a reading, not part of the statement, and is not proved here. ∎</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/graded-trace-residue-split-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/graded-trace-residue-split-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:graded-trace-residue-split</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the graded-trace residue split for a filtered algebra</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split</dd>
+<dt>text</dt><dd>graded-trace-residue-split-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

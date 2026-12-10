@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nt07",
+  "dcterms:title": "N-table G: Gravity (N28) and the D² split",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T16:00:00Z",
+  "dcterms:modified": "2026-12-04T16:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nt07--epic-n-table-gravity-n28-and-the-d2-split.md"
+  },
+  "dcterms:description": "N28: the gravity summand tr(q·R_∫) of the categorical action is the Palatini four-form (rank-4 frame with ε, tr_A R_∫ as Scal, q as normalisation). N27 retired Dec 4 as derived from N28. Blocked routes: categorical Bianchi for R_∫, T_q undefined, no outer symmetry (#10781, #10783). Child qou-nt08: the D² split disagreement."
+}

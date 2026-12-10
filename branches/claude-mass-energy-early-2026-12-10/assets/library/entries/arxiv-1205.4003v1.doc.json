@@ -1,0 +1,816 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1205.4003v1",
+  "title": "arxiv-1205.4003v1",
+  "variant": "pdf",
+  "pages": 16,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Main Results",
+      "number": "1.1",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-11-main-results"
+    },
+    {
+      "level": 1,
+      "title": "Preliminaries",
+      "number": "2",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-2-preliminaries"
+    },
+    {
+      "level": 2,
+      "title": "Partitions",
+      "number": "2.1",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-21-partitions"
+    },
+    {
+      "level": 2,
+      "title": "Operators on the (q,t)-Fock space",
+      "number": "2.2",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-22-operators-on-the-qt-fock-space"
+    },
+    {
+      "level": 1,
+      "title": "The Extended Non-commutative Central Limit Theorem",
+      "number": "3",
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-3-the-extended-non-commutative-central-limit-the"
+    },
+    {
+      "level": 1,
+      "title": "Stochastic Interpolation",
+      "number": "4",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-4-stochastic-interpolation"
+    },
+    {
+      "level": 1,
+      "title": "Random Matrix Models",
+      "number": "5",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-5-random-matrix-models"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 185,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "underlying pair-partitions",
+          "heading": false
+        },
+        {
+          "term": "non-commutative central",
+          "heading": false
+        },
+        {
+          "term": "ibϵ",
+          "heading": false
+        },
+        {
+          "term": "annihilation operators",
+          "heading": false
+        },
+        {
+          "term": "random matrix",
+          "heading": false
+        }
+      ],
+      "extract": "TWO-PARAMETER NON-COMMUTATIVE CENTRAL LIMIT THEOREM NATASHA BLITVI´C Abstract. The non-commutative Central Limit Theorem (CLT) introduced by Speicher in 1992 states that given a sequence (bi)i≥1 of non-commutative random variables satisfying the commuta- tion relation bϵ ibϵ′ j = s(j, i) bϵ′ j bϵ i, s(j, i) ∈{−1, 1}, the ∗-moments of the normalized partial sum SN = (b1 + . . . + bN)/ √ N are given by a Wick-type",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 3,
+      "labelStart": "1",
+      "labelEnd": "3",
+      "words": 1140,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "non-commutative probability",
+          "heading": false
+        },
+        {
+          "term": "q-commutation relation",
+          "heading": false
+        },
+        {
+          "term": "anti-commuting elements",
+          "heading": false
+        },
+        {
+          "term": "commutation relation",
+          "heading": false
+        },
+        {
+          "term": "speicher",
+          "heading": false
+        },
+        {
+          "term": "m2n",
+          "heading": false
+        },
+        {
+          "term": "operators satisfying",
+          "heading": false
+        },
+        {
+          "term": "probability space",
+          "heading": false
+        }
+      ],
+      "extract": "In non-commutative probability, probabilistic interpretations of operator algebraic frameworks give rise to non-commutative analogues of classical results in probability theory. The general setting is that of a non-commutative probability space (A, ϕ), formed by a ∗-algebra A, containing the non-commutative random variables, and a positive linear functional ϕ : A →C, playing the role of expectation. A particularly",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-11-main-results",
+      "number": "1.1",
+      "title": "Main Results",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 5,
+      "labelStart": "3",
+      "labelEnd": "5",
+      "words": 1011,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "non-commutative clt",
+          "heading": false
+        },
+        {
+          "term": "commutation coeﬃcients",
+          "heading": false
+        },
+        {
+          "term": "ibϵ",
+          "heading": false
+        },
+        {
+          "term": "commutation relation",
+          "heading": false
+        },
+        {
+          "term": "extended non-commutative",
+          "heading": false
+        },
+        {
+          "term": "fock space",
+          "heading": false
+        },
+        {
+          "term": "consider sequence",
+          "heading": false
+        },
+        {
+          "term": "annihilation",
+          "heading": false
+        }
+      ],
+      "extract": "Theorem of [9]. The setting now concerns a sequence {bi}i∈N of non-commutative random variables satisfying the commutation relation bϵ ibϵ′ j = µϵ′,ϵ(j, i) bϵ′ j bϵ i with ϵ, ϵ′ ∈{1, ∗}, µϵ′,ϵ(i, j) ∈R, (7) for i̸ = j. The consistency of the above commutation relation is ensured by requiring that for all i < j and ϵ, ϵ′ ∈{1, ∗} µ1,1(i, j) = 1 µ∗,∗(i, j), µ1,∗(i, j) = 1 µ∗,1(i, j), (8) µ∗,1(i, j) = t µ∗,∗(i, j),",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-2-preliminaries",
+      "number": "2",
+      "title": "Preliminaries",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 45,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "overviews",
+          "heading": false
+        },
+        {
+          "term": "constructs",
+          "heading": false
+        },
+        {
+          "term": "realize",
+          "heading": false
+        }
+      ],
+      "extract": "The present section overviews the key combinatorial constructs used to encode the mechanics of the non-commutative Central Limit Theorem. It also overviews the Hilbert space framework that provides a natural setting in which to realize the limits of the random matrix models of Corollary 1.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-003-21-partitions",
+      "number": "2.1",
+      "title": "Partitions",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": "5",
+      "labelEnd": "6",
+      "words": 583,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "partitions",
+          "heading": true
+        },
+        {
+          "term": "nest",
+          "heading": false
+        },
+        {
+          "term": "pair partitions",
+          "heading": false
+        },
+        {
+          "term": "nestings",
+          "heading": false
+        },
+        {
+          "term": "cross",
+          "heading": false
+        },
+        {
+          "term": "equivalence classes",
+          "heading": false
+        },
+        {
+          "term": "equivalence class",
+          "heading": false
+        },
+        {
+          "term": "crossings",
+          "heading": false
+        }
+      ],
+      "extract": "will be extensively used to encode equivalence classes of products of random variables, based on the repetition patterns of individual elements. Speciﬁcally, any two r-vectors will be declared equivalent if element repetitions occur at same locations in both vectors; i.e. for (i(1), . . . , i(r)), (j(1), . . . , j(r)) ∈ [N]r, (i(1), . . . , i(r)) ∼(j(1), . . . , j(r)) ⇐⇒ for all 1 ≤k1 < k2 ≤r, i(k1) = i(k2) iﬀj(k1)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-22-operators-on-the-qt-fock-space",
+      "number": "2.2",
+      "title": "Operators on the (q,t)-Fock space",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": "6",
+      "labelEnd": "7",
+      "words": 496,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fock space",
+          "heading": true
+        },
+        {
+          "term": "annihilation operators",
+          "heading": false
+        },
+        {
+          "term": "tnh",
+          "heading": false
+        },
+        {
+          "term": "tnest",
+          "heading": false
+        },
+        {
+          "term": "qcross",
+          "heading": false
+        },
+        {
+          "term": "ﬁeld operators",
+          "heading": false
+        },
+        {
+          "term": "h2n",
+          "heading": false
+        }
+      ],
+      "extract": "parameter deformation of the classical Bosonic and Fermionic Fock spaces. Consider the tensor algebra on the Hilbert space H (taken as real and separable) given by F(H ) := L n≥0(C⊗H )⊗n, with (C ⊗H )0 deﬁned as a complex vector space spanned by a real unit vector Ω̸ ∈H . The algebra F(H ) is spanned by the pure tensors {h1 ⊗. . . ⊗hn | n ∈N, h1, . . . , hn ∈H } ∪{Ω}. The completion of F(H ) with respect to the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-3-the-extended-non-commutative-central-limit-the",
+      "number": "3",
+      "title": "The Extended Non-commutative Central Limit Theorem",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 12,
+      "labelStart": "7",
+      "labelEnd": "12",
+      "words": 2703,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "commutation coeﬃcients",
+          "heading": false
+        },
+        {
+          "term": "moment incurs",
+          "heading": false
+        },
+        {
+          "term": "non-commutative",
+          "heading": true
+        },
+        {
+          "term": "commutation relation",
+          "heading": false
+        },
+        {
+          "term": "naturally-ordered form",
+          "heading": false
+        },
+        {
+          "term": "coeﬃcients incurred",
+          "heading": false
+        },
+        {
+          "term": "incurs factor",
+          "heading": false
+        },
+        {
+          "term": "non-commutative clt",
+          "heading": false
+        }
+      ],
+      "extract": "The goal of this section is to extend the “deterministic formulation” of the non-commutative Central Limit Theorem of Speicher [9]. The deterministic result diﬀers from the previously stated Theorem 1 in that the sequence of commutation signs (s(i, j))i,j, taking values in {−1, 1} and associated with the commutation relations bϵ ibϵ′ j = s(j, i)bϵ′ j bϵ i, is now ﬁxed. In [9], an analogous Wick-type formula is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-4-stochastic-interpolation",
+      "number": "4",
+      "title": "Stochastic Interpolation",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 15,
+      "labelStart": "12",
+      "labelEnd": "15",
+      "words": 1734,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "commutation coeﬃcients",
+          "heading": false
+        },
+        {
+          "term": "tnest",
+          "heading": false
+        },
+        {
+          "term": "qcross",
+          "heading": false
+        },
+        {
+          "term": "coeﬃcient sequence",
+          "heading": false
+        },
+        {
+          "term": "nestings",
+          "heading": false
+        },
+        {
+          "term": "contributes factor",
+          "heading": false
+        },
+        {
+          "term": "product measure",
+          "heading": false
+        },
+        {
+          "term": "nest",
+          "heading": false
+        }
+      ],
+      "extract": "Recall that, analogously to Theorem 1 in [9], the “deterministic version” of the non-commutative CLT hinges on an existence of the limit (28), which is determined by the sequence of commutation coeﬃcients {µϵ,ϵ′(i, j)}. Rather than providing more explicit conditions for the existence of the above limit, this section follows the philosophy of [9] and instead considers the scenario where the coeﬃcients “may have been",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-5-random-matrix-models",
+      "number": "5",
+      "title": "Random Matrix Models",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 16,
+      "labelStart": "15",
+      "labelEnd": "16",
+      "words": 699,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bjb",
+          "heading": false
+        },
+        {
+          "term": "mixed moments",
+          "heading": false
+        },
+        {
+          "term": "ibϵ",
+          "heading": false
+        },
+        {
+          "term": "bjbi",
+          "heading": false
+        },
+        {
+          "term": "bibj",
+          "heading": false
+        },
+        {
+          "term": "annihilation",
+          "heading": false
+        },
+        {
+          "term": "advice",
+          "heading": false
+        },
+        {
+          "term": "joint",
+          "heading": false
+        }
+      ],
+      "extract": "Considering some prescribed sequence {µϵ,ϵ′(i, j)}ϵ,ϵ′∈{1,∗},i,j∈N,i̸=j of real-valued commmutation coeﬃcients satisfying (A)–(B), Lemma 1 exhibits a set of elements of a matrix algebra that satisfy the corresponding commutativity structure. The construction is analogous to the one given in Lemma 1 and the latter is in fact stated in a form that renders the present generalization natural. Proof of Lemma 2. To show",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 16,
+      "labelStart": "16",
+      "labelEnd": "16",
+      "words": 192,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hypercontractivity",
+          "heading": false
+        },
+        {
+          "term": "free probability",
+          "heading": false
+        },
+        {
+          "term": "speicher",
+          "heading": false
+        },
+        {
+          "term": "nica",
+          "heading": false
+        },
+        {
+          "term": "voiculescu",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        }
+      ],
+      "extract": "[1] P. Biane. Free hypercontractivity. Comm. Math. Phys., 184(2):457–474, 1997. [2] P. Biane. Free probability for probabilists. In Quantum probability communications, Vol. XI (Grenoble, 1998), QP-PQ, XI, pages 55–71. World Sci. Publ., River Edge, NJ, 2003. [3] N. Blitvi´c. The (q, t)-gaussian process. Submitted, arxiv:1111.6565, 2012. [4] M. Bo˙zejko and R. Speicher. An example of a generalized Brownian motion.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "non-commutative clt",
+      "heading": false
+    },
+    {
+      "term": "non-commutative random",
+      "heading": false
+    },
+    {
+      "term": "non-commutative probability",
+      "heading": false
+    },
+    {
+      "term": "commutation coeﬃcients",
+      "heading": false
+    },
+    {
+      "term": "non-commutative central",
+      "heading": true
+    },
+    {
+      "term": "commutation relation",
+      "heading": false
+    },
+    {
+      "term": "non-commutative probablity",
+      "heading": false
+    },
+    {
+      "term": "consider non-commutative",
+      "heading": false
+    },
+    {
+      "term": "extended non-commutative",
+      "heading": true
+    },
+    {
+      "term": "commutation signs",
+      "heading": false
+    },
+    {
+      "term": "ibϵ",
+      "heading": false
+    },
+    {
+      "term": "mixed moments",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Two elements of [N]r (for N = 10, r = 6) that belong to the same equivalence class, where the latter is represented as the corresponding partition V ∈P(r) given by V = {(1, 2, 4), (3, 5), (6)}",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "An example of a crossing [left] and nesting [right] of a pair partition V = {(e1, z1), . . . , (en, zn)} of [2n]",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Example of three pair partitions on [2n] = {1, . . . , 6}: cross(V1) = 3, nest(V1)",
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "The process of bringing a mixed moment into a naturally-ordered form involves commuting all the inversions and all the nestings in each of the underlying pair partitions",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "The process of bringing a mixed moment into a naturally-ordered form involves commuting all the inversions and all the nestings in each of the underlying pair partitions",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 9,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 10,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p16); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 10 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1205.4003v1"
+  }
+}

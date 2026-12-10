@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:cottingham-np-split</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-cottingham-np-split",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:cottingham-np-split",
+  "kind": "conjecture",
+  "title": "Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy closure for the nucleon mass difference",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
+    "papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split",
+    "papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly"
+  ],
+  "cites": [
+    "references/cottingham1963",
+    "references/gasser-leutwyler1975",
+    "references/walker-loud-carlson-miller2012",
+    "references/borsanyi-et-al-2015",
+    "references/codata2022"
+  ],
+  "tags": [
+    "cottingham",
+    "isospin",
+    "type-b-hecke",
+    "diquark",
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.CottinghamTypeBNucleonSplitClass",
+  "text": "cottingham-np-split-conjecture.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-cottingham-np-split/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:cottingham-np-split</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-cottingham-np-split</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:cottingham-np-split">en/quantum-observable-universe/#conj:cottingham-np-split</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Two-scale Type-B <code class="language-math math-inline">(3, 1)</code> strong character split and dispersive Cottingham electromagnetic self-energy closure for the nucleon mass difference.</strong> <strong>Conjecture.</strong> On the four-strand Type-B boundary pole element <code class="language-math math-inline">P_1 = (V^3 - 1)(D_1 - 1) \in H_4(q)</code> of <a href="../../../../../en/quantum-observable-universe/#prop:type-b-higgs-pole-split">the Type-B Hecke boundary pole proposition</a> and the Euclidean Cottingham dispersive self-energy of <a href="../../../../../en/quantum-observable-universe/#prop:cottingham-np-split">the diquark quadrupole and Pell-hyperbola Cottingham proposition</a>:</p>
+<ol>
+<li>The strong isospin-breaking nucleon split equals <code class="language-math math-inline">\Delta\mathfrak{m}_{\mathrm{strong}} = -\chi_{(3,1)}(P_1)\,\mathfrak{m}_p = (q^2 - 1)^4\,\mathfrak{m}_p > 0</code>, while the dispersive electromagnetic Cottingham self-energy <code class="language-math math-inline">\Delta\mathfrak{m}_{\mathrm{EM}} = \Delta\mathfrak{m}_{np}^{\mathrm{Born}} + \Delta\mathfrak{m}_{np}^{\mathrm{sub}} + \Delta\mathfrak{m}_{np}^{\mathrm{ct}} &#x3C; 0</code> is fixed at the Reeb dipole scale <code class="language-math math-inline">\Lambda_D^{\mathrm{Reeb}}(q) = \mathfrak{m}_p / q</code> by the two-loop electromagnetic coupling <code class="language-math math-inline">\alpha_{\mathrm{EM}}(q)</code> and chiral isovector magnetic polarizability <code class="language-math math-inline">\beta_M^{n - p}(q)</code>.</li>
+<li>Their additive sum defines the two-scale nucleon mass difference <code class="language-math math-inline">\Delta\mathfrak{m}_{np} = \Delta\mathfrak{m}_{\mathrm{strong}} + \Delta\mathfrak{m}_{\mathrm{EM}} &#x3C; \Delta\mathfrak{m}_{\mathrm{strong}}</code>, yielding the neutron rest mass <code class="language-math math-inline">\mathfrak{m}_n = \mathfrak{m}_p + \Delta\mathfrak{m}_{np}</code> and the free-neutron <code class="language-math math-inline">\beta^-</code> decay endpoint <code class="language-math math-inline">Q_{\beta^-}(n) = \Delta\mathfrak{m}_{np} - m_e</code>.</li>
+</ol>
+<p>At the <a href="../../../../../en/quantum-observable-universe/#conj:proton-borromean-assembly">proton Borromean modulus</a> <code class="language-math math-inline">q_0 \approx :val[cott_q0_85dps]</code>, clause 1 gives <code class="language-math math-inline">\Delta\mathfrak{m}_{\mathrm{strong}} \approx +:val[cott_dm_strong_typeb_MeV]</code> against the negative Cottingham shift <code class="language-math math-inline">:val[cott_dm_wl_disp_su6_MeV]</code> (one-body Reeb-<code class="language-math math-inline">\mathrm{SU}(6)</code> once-subtracted elastic pole), <code class="language-math math-inline">:val[cott_dm_wl_disp_MeV]</code> (Miyazawa--Reeb once-subtracted elastic pole), and <code class="language-math math-inline">:val[cott_armB_dm_em_MeV]</code> (full Born plus chiral magnetic-polarizability subtraction at <code class="language-math math-inline">\Lambda_0 = 2m_\rho</code>) <span class="cite" data-keys="cottingham1963 gasser-leutwyler1975 walker-loud-carlson-miller2012 borsanyi-et-al-2015">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cottingham1963/">Cottingham 1963</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gasser-leutwyler1975/">Gasser and Leutwyler 1975</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/walker-loud-carlson-miller2012/">Walker-Loud et al. 2012</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/borsanyi-et-al-2015/">Borsanyi et al. 2015</a>]</span>, and clause 2 gives <code class="language-math math-inline">\Delta\mathfrak{m}_{np} \approx :val[cott_su6_dm_np_MeV]</code> (<code class="language-math math-inline">+:val[cott_su6_dm_np_rel_pct]\%</code>) to <code class="language-math math-inline">:val[cott_armB_dm_np_MeV]</code> (<code class="language-math math-inline">+:val[cott_armB_dm_np_rel_pct]\%</code>), <code class="language-math math-inline">\mathfrak{m}_n \approx :val[cott_su6_m_n_MeV]</code> (<code class="language-math math-inline">+:val[cott_su6_m_n_rel_ppm]\;\mathrm{ppm}</code>) to <code class="language-math math-inline">:val[cott_armB_m_n_MeV]</code> (<code class="language-math math-inline">+:val[cott_armB_m_n_rel_ppm]\;\mathrm{ppm}</code>), and <code class="language-math math-inline">Q_{\beta^-}(n) \approx :val[cott_su6_q_beta_MeV]</code> (<code class="language-math math-inline">+:val[cott_su6_q_beta_rel_pct]\%</code>) to <code class="language-math math-inline">:val[cott_armB_q_beta_MeV]</code> (<code class="language-math math-inline">+:val[cott_armB_q_beta_rel_pct]\%</code>) against CODATA 2022 <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> without fitted parameters. Because the dipole Sachs form-factor profile and dispersive subtraction matching scale enter as posited hadronic identifications, this two-scale decomposition is recorded as a conditional hypothesis rather than a theorem.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:cottingham-np-split</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy closure for the nucleon mass difference</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-cottingham-np-split</li><li>papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split</li><li>papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split</li><li>papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/cottingham1963</li><li>references/gasser-leutwyler1975</li><li>references/walker-loud-carlson-miller2012</li><li>references/borsanyi-et-al-2015</li><li>references/codata2022</li></ul></dd>
+<dt>tags</dt><dd><ul><li>cottingham</li><li>isospin</li><li>type-b-hecke</li><li>diquark</li><li>beta-decay</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.CottinghamTypeBNucleonSplitClass</dd>
+<dt>text</dt><dd>cottingham-np-split-conjecture.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

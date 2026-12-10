@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-s3bd",
+  "dcterms:title": "Result-completeness drain: appendix-standard-model (28 items)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-07T23:29:21Z",
+  "dcterms:modified": "2026-12-08T00:29:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s3bd--result-completeness-drain-appendix-standard-model.md"
+  },
+  "dcterms:description": "Claimed by project thread 'Drain Standard Model and eightfold-way proofs' (session https://claude.ai/code/session_01Qmmkt5yLeTnteQeZSNXDAi), 2026-12-07. Items from scripts/result-completeness-ratchet.py on main:\n\n- [ ] agreement appendix-standard-model/braid-chirality-blind-to-hypercharge-sign unreviewed\n- [ ] agreement appendix-standard-model/bring-conjugation-on-gm unreviewed\n- [ ] agreement appendix-standard-model/bring-twist-flips-hypercharge unreviewed\n- [ ] agreement appendix-standard-model/chirality-sign-is-hypercharge-sign unreviewed\n- [ ] agreement appendix-standard-model/colour-strand-count unreviewed\n- [ ] agreement appendix-standard-model/complex-volume-sign-placement unreviewed\n- [ ] agreement appendix-standard-model/even-strand-generation unreviewed\n- [ ] agreement appendix-standard-model/fermi-pair-wedge unreviewed\n- [ ] structural appendix-standard-model/gauge-hecke-realization conjecture-untracked\n- [ ] agreement appendix-standard-model/hecke-sign-channel-is-fermi unreviewed\n- [ ] agreement appendix-standard-model/hypercharge-fermat-cubic unreviewed\n- [ ] agreement appendix-standard-model/hypercharge-glue-aligns-orientations unreviewed\n- [ ] agreement appendix-standard-model/hypercharge-glue-witt-class unreviewed\n- [ ] agreement appendix-standard-model/hypercharge-sign-is-bring-orientation unreviewed\n- [ ] agreement appendix-standard-model/index-five-subgroups-are-point-stabilisers unreviewed\n- [ ] agreement appendix-standard-model/linking-does-not-fix-charge unreviewed\n- [ ] agreement appendix-standard-model/markov-trace-keeps-both-channels unreviewed\n- [ ] agreement appendix-standard-model/neutral-lepton-fixes-charges unreviewed\n- [ ] agreement appendix-standard-model/odd-strands-force-chirality unreviewed\n- [ ] agreement appendix-standard-model/quark-top-row-from-weight-symmetry unreviewed\n- [ ] agreement appendix-standard-model/quark-word-mass-determinant unreviewed\n- [ ] agreement appendix-standard-model/slot-from-even-shape unreviewed\n- [ ] structural appendix-standard-model/sm-gauge-truncation conjecture-untracked\n- [ ] agreement appendix-standard-model/strand-charges-are-holomorphic-differentials unreviewed\n- [ ] agreement appendix-standard-model/strand-count-from-bring unreviewed\n- [ ] agreement appendix-standard-model/strand-slot-separates-gen1 unreviewed\n- [ ] agreement appendix-standard-model/strands-are-bring-elliptic-quotients unreviewed\n- [ ] agreement appendix-standard-model/weyl-fermion-count-mod-sixteen unreviewed"
+}

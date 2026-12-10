@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:feynman-history-vs-spectral-collapse</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:feynman-history-vs-spectral-collapse",
+  "kind": "theorem",
+  "title": "Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner",
+    "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
+    "papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition",
+    "papers/quantum-observable-universe/blocks/def-feynman-trace-collapse",
+    "papers/quantum-observable-universe/blocks/lem-feynman-markov-identification",
+    "papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-feynman-history-vs-spectral-collapse"
+  ],
+  "cites": [
+    "references/feynman1948",
+    "references/jones1987",
+    "references/wenzl1988",
+    "references/hoefsmit1974",
+    "references/okounkov-vershik1996",
+    "references/ram2006"
+  ],
+  "tags": [
+    "feynman",
+    "path-integral",
+    "hecke-algebra",
+    "markov-trace",
+    "schur-weyl",
+    "jucys-murphy",
+    "gelfand-tsetlin",
+    "hoefsmit"
+  ],
+  "leanRef": "qou:QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package",
+  "text": "feynman-history-vs-spectral-collapse.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:feynman-history-vs-spectral-collapse</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-feynman-history-vs-spectral-collapse</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:feynman-history-vs-spectral-collapse">en/quantum-observable-universe/#thm:feynman-history-vs-spectral-collapse</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">q, q^{-1} \in R</code> satisfy <code class="language-math math-inline">q q^{-1} = 1</code>, and set <code class="language-math math-inline">h_A = q - q^{-1}</code> and <code class="language-math math-inline">[2]_q = q + q^{-1}</code>.</em></p>
+<ol>
+<li>
+<p><strong>(<code class="language-math math-inline">H_2(R, q)</code> folded-history recursion vs two-eigenvalue collapse.)</strong>
+<em>Define <code class="language-math math-inline">(f_L, g_L) \in R \times R</code> recursively by <code class="language-math math-inline">(f_0, g_0) = (0, 1)</code> and <code class="language-math math-inline">(f_{L+1}, g_{L+1}) = (h_A f_L + g_L, f_L)</code>, encoding the permutation-basis expansion <code class="language-math math-inline">\sigma_1^L = f_L\,\sigma_1 + g_L\,T_e</code> under <code class="language-math math-inline">\sigma_1^2 = h_A \sigma_1 + 1</code>. For every <code class="language-math math-inline">L \in \mathbb{N}</code>, the <code class="language-math math-inline">[2]_q^2</code>-cleared Markov trace at <code class="language-math math-inline">z\,[2]_q = q^2</code> satisfies</em></p>
+<pre><code class="language-math math-display">  f_L\,q^2 [2]_q + g_L\,[2]_q^2
+  \;=\;
+  (q^2 + 1 + q^{-2})\,q^L + (-q^{-1})^L.</code></pre>
+</li>
+<li>
+<p><strong>(<code class="language-math math-inline">H_3(R, q)</code> all-word folded-history sum vs two-row sector trace.)</strong>
+<em>On the <code class="language-math math-inline">6</code>-element permutation basis <code class="language-math math-inline">\{T_e, T_{s_1}, T_{s_2}, T_{s_1 s_2}, T_{s_2 s_1}, T_{w_0}\}</code> of <code class="language-math math-inline">H_3(R, q)</code> equipped with the folded-walk transitions for <code class="language-math math-inline">\{\sigma_1^{\pm 1}, \sigma_2^{\pm 1}\}</code> <span class="cite" data-keys="ram2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ram2006/">Ram 2006</a>]</span>, let <code class="language-math math-inline">\mathrm{tr}_{M,\mathrm{cl}}</code> denote the <code class="language-math math-inline">[2]_q^2</code>-cleared Markov trace determined by <code class="language-math math-inline">\mathrm{tr}_M(T_e) = 1</code>, <code class="language-math math-inline">\mathrm{tr}_M(T_{s_i}) = z</code>, <code class="language-math math-inline">\mathrm{tr}_M(T_{s_i s_j}) = z^2</code>, and <code class="language-math math-inline">\mathrm{tr}_M(T_{w_0}) = h_A z^2 + z</code> at <code class="language-math math-inline">z\,[2]_q = q^2</code>. Let <code class="language-math math-inline">\rho_{(3)}(\sigma_i^{\pm 1}) = q^{\pm 1}</code> on <code class="language-math math-inline">S_{(3)} = R</code> and let <code class="language-math math-inline">\rho_{(2,1)}</code> be the division-free <code class="language-math math-inline">2 \times 2</code> representation on <code class="language-math math-inline">S_{(2,1)} = R \times R</code> defined by</em></p>
+<pre><code class="language-math math-display">  \rho_{(2,1)}(\sigma_1) = \begin{pmatrix} q &#x26; 1 \\ 0 &#x26; -q^{-1} \end{pmatrix},
+  \qquad
+  \rho_{(2,1)}(\sigma_2) = \begin{pmatrix} -q^{-1} &#x26; 0 \\ 1 &#x26; q \end{pmatrix},
+  \qquad
+  \rho_{(2,1)}(\sigma_i^{-1}) = \rho_{(2,1)}(\sigma_i) - h_A I_2.</code></pre>
+<p><em>Then the three-row sector <code class="language-math math-inline">S_{(1,1,1)}</code> carries weight <code class="language-math math-inline">0</code>, and for every signed <code class="language-math math-inline">3</code>-strand braid word <code class="language-math math-inline">W \in \{\sigma_1^{\pm 1}, \sigma_2^{\pm 1}\}^*</code> of arbitrary crossing length <code class="language-math math-inline">L</code>,</em></p>
+<pre><code class="language-math math-display">  \mathrm{tr}_{M,\mathrm{cl}}\bigl(\rho_{\mathrm{perm}}(W)\bigr)
+  \;=\;
+  (q^2 + q^{-2})\,\rho_{(3)}(W) + \mathrm{tr}_{S_{(2,1)}}\bigl(\rho_{(2,1)}(W)\bigr).</code></pre>
+<p><em>In particular, <code class="language-math math-inline">\mathrm{tr}_{M,\mathrm{cl}}(\sigma_1 \sigma_2) = q^4</code>, <code class="language-math math-inline">\mathrm{tr}_{M,\mathrm{cl}}\bigl((\sigma_1 \sigma_2)^3\bigr) = q^8 + q^4 + 2</code>, and for the figure-eight braid <code class="language-math math-inline">4_1 = (\sigma_1 \sigma_2^{-1})^2</code>, <code class="language-math math-inline">\mathrm{tr}_{S_{(2,1)}}(4_1) = q^4 - 2q^2 + 1 - 2q^{-2} + q^{-4}</code> and <code class="language-math math-inline">\mathrm{tr}_{M,\mathrm{cl}}(4_1) = q^4 - q^2 + 1 - q^{-2} + q^{-4}</code> <span class="cite" data-keys="jones1987 wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span>.</em></p>
+</li>
+<li>
+<p><strong>(Gelfand--Tsetlin <code class="language-math math-inline">1 \times 1</code> simultaneous eigenbasis vs non-commutative <code class="language-math math-inline">B_3</code> obstruction.)</strong>
+<em>Let <code class="language-math math-inline">J_2 = \rho_{(2,1)}(\sigma_1)^2</code> and <code class="language-math math-inline">J_3 = \rho_{(2,1)}(\sigma_2)\,\rho_{(2,1)}(\sigma_1)^2\,\rho_{(2,1)}(\sigma_2)</code>, and define the division-free Young seminormal vectors <code class="language-math math-inline">v_{T_1} = (1, 0)</code> and <code class="language-math math-inline">v_{T_2} = (-1, q + q^{-1})</code> in <code class="language-math math-inline">S_{(2,1)} = R \times R</code> <span class="cite" data-keys="hoefsmit1974 okounkov-vershik1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/okounkov-vershik1996/">Okounkov and Vershik 1996</a>]</span>. Then <code class="language-math math-inline">J_2 J_3 = J_3 J_2 = \rho_{(2,1)}\bigl((\sigma_1 \sigma_2)^3\bigr) = I_2</code>, and</em></p>
+<pre><code class="language-math math-display">  J_2 v_{T_1} = q^2 v_{T_1}, \quad
+  J_2 v_{T_2} = q^{-2} v_{T_2}, \quad
+  J_3 v_{T_1} = q^{-2} v_{T_1}, \quad
+  J_3 v_{T_2} = q^2 v_{T_2}.</code></pre>
+<p><em>Conversely, the commutator <code class="language-math math-inline">C = \rho_{(2,1)}(\sigma_1)\rho_{(2,1)}(\sigma_2) - \rho_{(2,1)}(\sigma_2)\rho_{(2,1)}(\sigma_1)</code> equals <code class="language-math math-inline">\left(\begin{smallmatrix} 1 &#x26; q + q^{-1} \\ -(q + q^{-1}) &#x26; -1 \end{smallmatrix}\right)</code> with <code class="language-math math-inline">\det C = q^2 + 1 + q^{-2}</code>: every common eigenvector <code class="language-math math-inline">u \in R \times R</code> of <code class="language-math math-inline">\rho_{(2,1)}(\sigma_1)</code> and <code class="language-math math-inline">\rho_{(2,1)}(\sigma_2)</code> satisfies <code class="language-math math-inline">(q^2 + 1 + q^{-2})\,u = (0, 0)</code>, no pair of common eigenvectors spans <code class="language-math math-inline">R \times R</code> when <code class="language-math math-inline">R</code> is nontrivial, and on <code class="language-math math-inline">4_1 = (\sigma_1 \sigma_2^{-1})^2</code> the second coordinate of <code class="language-math math-inline">\rho_{(2,1)}(4_1)\,v_{T_1}</code> equals <code class="language-math math-inline">q - q^{-1} + q^{-3}</code>.</em></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/feynman-history-vs-spectral-collapse.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/feynman-history-vs-spectral-collapse.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:feynman-history-vs-spectral-collapse</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-folded-walk-jet-cutoff-and-interval-pruner</li><li>papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights</li><li>papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition</li><li>papers/quantum-observable-universe/blocks/def-feynman-trace-collapse</li><li>papers/quantum-observable-universe/blocks/lem-feynman-markov-identification</li><li>papers/quantum-observable-universe/blocks/prop-feynman-categorical-trace</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-feynman-history-vs-spectral-collapse</dd>
+<dt>cites</dt><dd><ul><li>references/feynman1948</li><li>references/jones1987</li><li>references/wenzl1988</li><li>references/hoefsmit1974</li><li>references/okounkov-vershik1996</li><li>references/ram2006</li></ul></dd>
+<dt>tags</dt><dd><ul><li>feynman</li><li>path-integral</li><li>hecke-algebra</li><li>markov-trace</li><li>schur-weyl</li><li>jucys-murphy</li><li>gelfand-tsetlin</li><li>hoefsmit</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package</dd>
+<dt>text</dt><dd>feynman-history-vs-spectral-collapse.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

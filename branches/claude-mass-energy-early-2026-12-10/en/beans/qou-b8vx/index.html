@@ -1,0 +1,1752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q-integer audit coverage gap: 208 of 366 definitions are not symbolically evaluable (q0-pinned or needing module globals) — the convention of those 208 is UNMEASURED (qou-b8vx)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b8vx",
+  "dcterms:title": "q-integer audit coverage gap: 208 of 366 definitions are not symbolically evaluable (q0-pinned or needing module globals) — the convention of those 208 is UNMEASURED",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T14:02:19Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4cu3/",
+    "dcterms:identifier": "qou-4cu3",
+    "dcterms:title": "EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b8vx--q-integer-audit-coverage-gap-208-of-366-definition.md"
+  },
+  "dcterms:description": "MEASURED 2026-09-13. New audit: computations/audits/q_integer_global_resolution_audit.py. It resolves module globals instead of giving up on them -- walks each module's own top-level assignments, evaluates them symbolically against one root symbol, binds the result, and only then applies the function.\n\nRESULT: 63 of 173 previously-unmeasurable definitions are now measured (36.4%, previously 0).\n\n  53  symmetric\n   5  classical\n   3  symmetric[n=2]   (fixed-n, argument is the MODULUS)\n   2  OTHER            (not q-integers at all -- name-pattern false positives:\n                        L2_bracket is a dilogarithm bracket, _qbeta_dln_dlnq a\n                        log-derivative)\n 110  UNRESOLVED\n\nSo 61 of the 63 are genuine q-integers and ALL of them are accounted: 56 symmetric, 5 classical. Zero new conventions.\n\nTHE 5 CLASSICAL, and 4 of them are fine:\n   c1_kernel_door_v_residual_probe.py::qint_geo\n   c1_kernel_level_reading_probe.py::qint_geo\n   derivative_only_dq_vs_c1_kernel_probe.py::qint_geo\n   ramified_shift_calculus_prune_probe.py::qint_geo\n   qbessel_mu_lambda_vs_qlommel_zeros.py::q_int          <-- the one to check\nThe four  SELF-DECLARE: the classical bracket IS the geometric sum\n1+q+...+q^(n-1), so the name states the convention. Deliberate. The fifth sits\nunder the ambiguous name  and needs a per-file basis determination --\nthat is qou-gl58 territory, handed over rather than guessed at here.\n\nA DEFECT IN MY OWN FIRST VERSION, caught and fixed before reporting. It assumed\na one-argument definition's argument is the INDEX. It is not always:  is [2]_q -- complete, symbolically comparable, no\nmodule global involved. Calling it as f(2),f(3),f(5) computes 2+1/2, 3+1/3 and\nclassifies noise; five definitions were reported OTHER on that basis. The\nduplication audit's symbolic_signature ALREADY guards this by trying both\nargument orders (its own docstring records the  incident); I wrote\nthe successor without the guard. Third instance of the same class this session.\nFixed by classify_fixed_n, which tries f(q) FIRST and reads the fixed n off.\n\nWHY 110 REMAIN, measured not guessed:\n   47  no top-level assignment (the global is a parameter, an import, or set\n       in a function)\n   19  q-independent (the global resolves to a constant, so the definition is\n       genuinely q0-pinned in the strong sense)\n   13  depends on unresolvable Q_MP\n    5  Q0   4  q0   2  _Q0_RESOLVED   2  _TBL   2  HERE  \nThe Q_MP cluster (13) is the largest single lever and is the obvious next step.\n\nSCOPE, stated so the number is not misread: this audit counts TOP-LEVEL\nFunctionDefs only (173). A walk that also descends into nested functions finds\n259. Neither is wrong; they answer different questions, and the 173 is the\npopulation the duplication audit actually skips.\n\nAn UNRESOLVED definition is UNMEASURED, not agreeing -- the conflation this\nbean exists to prevent. Bean stays IN-PROGRESS: 110 of 173 are still dark.\n\nSHELL-MANGLING NOTE 2026-09-13: the append above, and the commit message of\nthe same change, were written with backtick-quoted identifiers inside a\ndouble-quoted shell string, so the shell ran them as command substitution and\nATE them. Lost from the commit message: h, qint_geo, q_int, q_int2, Q_MP, Q0,\nq0, _Q0_RESOLVED, _TBL, HERE, and the example 'def q_int2(q): return q + 1/q'.\nThe measurements are unaffected -- only the prose lost identifiers. Repaired\nhere via a quoted heredoc, which cannot substitute. The commit message itself\nis left as it landed rather than force-pushing over a branch that already has\nan open PR; this bean is the durable record.\n\nFULL TEXT OF WHAT WAS EATEN:\n  - the unresolvable-global histogram: 13 Q_MP, 5 Q0, 4 q0, 2 _Q0_RESOLVED,\n    2 _TBL, 2 HERE\n  - the argument-order example: a one-arg definition whose argument is the\n    MODULUS, e.g. one returning q + 1/q, is [2]_q -- complete and comparable,\n    no module global involved. Calling it as f(2),f(3),f(5) computes 2+1/2,\n    3+1/3 and classifies noise.\n  - the four self-declaring classical definitions are named qint_geo; the\n    fifth, needing a basis determination, is named q_int.\n\nEXTENDED 2026-09-13, same session: 63 -> 81 of 173 resolved (36.4% -> 46.8%).\n\nThree blockers removed, each a real gap in the resolver rather than a corpus fact:\n\n1. IMPORTS. resolve() read only a module's OWN assignments, so any name bound\n   by \"from M import X\" was invisible. Now follows the import to M and resolves\n   there, with a cycle guard and depth limit. Also walks function bodies,\n   because this corpus routinely defers an import into a def to dodge a\n   circular import, and such a binding is as real as a module-level one.\n\n2. INDENTATION IS NOT SCOPE. q_parameter binds its entire anchor block inside a\n   module-level try:, so a scan of unindented statements missed Q_MP -- the\n   single most-imported modulus name in the corpus -- and every definition\n   downstream of it read as unmeasurable. Now walks module-level try/if/with\n   bodies and except handlers.\n\n3. THE ANCHOR ROOT. q_parameter builds the block as Q_MP = mpf(_d[\"q\"]) from\n   the anchor witness, which no ROOT_SOURCES entry matched. Now recognised --\n   but ONLY inside modules AGENTS.md designates as the canonical q0 accessors\n   (q_parameter, qou_substrate.constants). Scoping it that way is the\n   difference between citing the corpus's own designation and inferring\n   meaning from a spelling, which this audit otherwise refuses to do.\n\nTALLY NOW:\n    70  symmetric\n     5  classical\n     3  symmetric[n=2]        (fixed-n; argument is the modulus)\n     1  symmetric_in_sqrt_q\n     2  OTHER                 (not q-integers: a dilogarithm bracket and a\n                               log-derivative -- name-pattern false positives)\n    92  UNRESOLVED\n\nTHE ONE sqrt-VARIABLE HIT IS CORRECT, AND THE FILE IS EXEMPLARY.\ndeuteron_trefoil_qinvariant_closed_form_probe.py defines BOTH, adjacently:\n    qint(n)    in A = sqrt(q)\n    qint_q(n)  in q, under the comment \"balanced quantum integer in q (not\n               sqrt q): [n]_{q} = (q^n - q^-n)/(q-q^-1)\"\nThe author was aware of exactly the distinction that made the q-Hankel probe a\ndefect (qou-9nn0) and handled it explicitly. This is the corpus getting it\nright; recorded so a future sweep does not \"fix\" it.\n\nWHAT THE REMAINING 92 ARE, and the first bucket is an ANSWER not a gap:\n    29  q-independent -- the global resolves to a CONSTANT, so the definition\n        is genuinely q0-pinned in the strong sense. Its convention is not\n        symbolically askable; it is a number. That is the answer for those 29,\n        not a failure to measure them.\n    25  no top-level assignment (bound in a function, or a parameter)\n    14  Q_MP chain still failing -- the anchor-module root fires, so these\n        reach Q_MP by some route other than a module-level import; UNDIAGNOSED\n     3  import cycle or depth limit\n     2  _TBL   2  HERE   2  Q   1  json   (data-file loads; correctly opaque)\n\nSo the honest split of 173 is: 81 classified, 29 established as genuinely\nq0-pinned, 63 still dark. Bean stays IN-PROGRESS.\n\nCORRECTION + THIRD PASS 2026-09-13: 81 -> 102 of 173 (46.8% -> 59.0%).\n\n*** I MUST RETRACT THE \"29 GENUINELY q0-PINNED\" FIGURE FROM THE APPEND ABOVE. ***\nI reported 29 definitions as \"q-independent -- the global resolves to a\nCONSTANT, so the definition is genuinely q0-pinned... That is the answer for\nthose 29, not a failure to measure them.\" It was a failure to measure them.\n23 of the 29 were MY OWN BUG manufacturing a reassuring answer. The real\nfigure is 6.\n\nTHE BUG. The corpus writes, idiomatically:\n      from q_parameter import Q_MP as Q0\n      q = mp.mpf(str(Q0))\nMy shim's mpf did sympify(str(x)). A str() round-trip through sympify rebuilds\nSymbol('q') WITHOUT the positive=True assumption -- a DIFFERENT symbol object\nfrom the canonical Q this audit tests against. So `free_symbols & {Q}` came\nback empty and the resolver concluded \"q-independent (a constant, not the\nmodulus)\" about a value that IS the modulus, reached by the corpus's own\ncanonical accessor.\n\nComparing symbols by IDENTITY when the corpus round-trips them through STRINGS\nis the same wrong-object comparison that has now bitten this work four times\n(audit sec 21.3 item 2; the sqrt-variable misclassification in qou-9nn0; the\nindex-vs-modulus argument bug earlier today). What makes this instance the\nworst is its DIRECTION: the other three produced visible nonsense -- 4**q/2**q,\n2+1/2 -- that invited inspection. This one produced a calm, plausible,\nWRONG negative and I wrote it up as a finding.\n\nFixed by _canonical_q(), which collapses every symbol named q onto the\ncanonical Q before the dependence test.\n\nTALLY NOW:\n    91  symmetric\n     5  classical\n     3  symmetric[n=2]\n     1  symmetric_in_sqrt_q       (correct and deliberate -- see above)\n     2  OTHER                     (not q-integers at all)\n    71  UNRESOLVED\n\nHONEST SPLIT OF 173:  102 classified by convention\n                        6 genuinely q-independent (was claimed 29)\n                       65 still dark\n\nStill zero new conventions across all 102. The remaining 71:\n    26  no top-level assignment\n    14  Q_MP chain -- DIAGNOSED but NOT fixed. The blocker is ALIASED imports:\n        `from q_parameter import Q_MP as Q0` keys my import map under Q0, so a\n        module that also mentions Q_MP by its original name does not resolve\n        it. Tractable; not attempted here.\n     6  q-independent (genuine)\n     3  import cycle or depth limit\n     2  _TBL   2  HERE   2  Q   1  json   (data-file loads, correctly opaque)\n\nFOURTH PASS 2026-09-13: 102 -> 117 of 173 (59.0% -> 67.6%). Q_MP cluster gone.\n\n*** MY \"DIAGNOSED: ALIASED IMPORTS\" CLAIM IN THE APPEND ABOVE WAS WRONG. ***\nI wrote that the 14-strong Q_MP cluster was blocked because \"from q_parameter\nimport Q_MP as Q0 keys my import map under Q0\". Measured: the imports were\ncaptured CORRECTLY the whole time -- instrumenting the failing path shows\n'Q_MP' in module imports? True -> q_parameter::Q_MP on every one of them.\n\nTHE ACTUAL CAUSE: my cycle guard tripped on itself across a module hop. The\ncorpus writes\n      from q_parameter import Q_MP\n      Q = Q_MP\nResolving Q walks to Q_MP with seen = {Q, Q_MP}, hops into q_parameter, and\nthe FIRST line of resolve() sees Q_MP already in seen and reports a cycle --\nagainst a chain two steps long and perfectly acyclic. The guard was keyed by\nBARE NAME, so a name that legitimately appears in two modules looked like a\nloop.\n\nFixed by keying the guard MODULE::NAME across a hop.\n\nThat is TWO wrong diagnoses I asserted in this area today (the other: reporting\n23 of my own str()-roundtrip failures as \"genuinely q0-pinned\"). Both were\nstated confidently in a commit message before being instrumented. The cheap\nguard that caught both, and that I should have reached for first BOTH times:\nrun the resolver on the actual failing path and print what it returns, instead\nof reasoning about why it ought to work.\n\nTALLY NOW:\n   105  symmetric\n     6  classical\n     3  symmetric[n=2]\n     1  symmetric_in_sqrt_q     (correct + deliberate; see above)\n     2  OTHER                   (not q-integers at all)\n    56  UNRESOLVED\n\nHONEST SPLIT OF 173:  117 classified / 6 genuinely q-independent / 50 dark\nStill ZERO new conventions across all 117 -- that result has now survived four\npasses and a tripling of the measured population.\n\nREMAINING 56:\n    27  no top-level assignment (bound inside a function, or a parameter) --\n        now the dominant blocker and the obvious next lever\n     6  q-independent (genuine)\n     2  Q_INV_MP   2  _TBL   2  HERE   2  Q   1  json\n\nFIFTH PASS 2026-09-13: 117 -> 128 of 173 (67.6% -> 74.0%). Bean's question is now\nsubstantially answered.\n\n*** A THIRD FIGURE OF MINE RETRACTED: the \"27 blocked on function-scope\nbinding\" in the append above was mostly MY OWN DETECTOR NOISE. *** Measured by\nlisting what those 27 actually block on, the free names were i, k, j, r, eta,\nf, hv, fmt, at_q0, _sub, trace_poly_closed, c3_target_at -- ordinary loop and\ncomprehension variables, and the names of helper FUNCTIONS. My free-name\ndetector collected only ast.Assign targets as local, so every comprehension\ntarget, for-target, walrus, nested def name, lambda arg and except-alias in the\nfunction read as an unresolved module global. \"no top-level assignment\" is now\n27 -> 7.\n\nThat is the THIRD time in this bean that a number I published described my\ntooling rather than the corpus (the others: 29 \"genuinely q0-pinned\" -> 6; the\nQ_MP cluster \"diagnosed as aliased imports\" -> a self-tripping cycle guard).\nEvery one was found the same way: LIST THE MEMBERS, do not reason about the\nbucket. I have now relearned this five times in one session.\n\nTHE ONE REAL GAP among those 27, and it was worth the pass: TUPLE UNPACKING.\n      q, h = sp.symbols('q h', positive=True)\n      Q, H, TOL, WALL = (Q_MP, HA_MP, mp.mpf('1e-9'), 3)\nBoth bind q at module scope; top_level_assignments took only ast.Name targets\nand skipped both. Now records each element as a SUBSCRIPT of the right-hand\nside, so resolve() evaluates RHS[i] with machinery it already had.\n\nTALLY NOW:\n   112  symmetric\n    10  classical\n     3  symmetric[n=2]\n     1  symmetric_in_sqrt_q   (correct + deliberate)\n     2  OTHER                 (not q-integers at all)\n    45  UNRESOLVED\n\nHONEST SPLIT OF 173:  128 classified / 6 genuinely q-independent / 39 dark\nSTILL ZERO NEW CONVENTIONS across all 128 -- survived five passes while the\nmeasured population went 0 -> 128.\n\nTHE 10 CLASSICAL, which is the actionable output for qou-gl58:\n   binding_weight_markov_pinning_probe.py::qint\n   gs_tower_jet_degree_body_order_probe.py::q_int\n   hecke/tw_gram_square_class_crosscheck.py::q_int\n   lever1_kernel_maj_involution_identification.py::qint_u\n   probes/c1_kernel_door_v_residual_probe.py::qint_geo        ) self-declaring:\n   probes/c1_kernel_level_reading_probe.py::qint_geo          ) \"geo\" IS the\n   probes/derivative_only_dq_vs_c1_kernel_probe.py::qint_geo  ) geometric sum\n   probes/ramified_shift_calculus_prune_probe.py::qint_geo    )\n   qbeta/qbessel_mu_lambda_vs_qlommel_zeros.py::q_int\n   substrate/lever1_qinvolution_kernel_test.py::qint_asym     <- \"asym\" declares it too\nSo 5 of 10 SELF-DECLARE their convention in the function name (4x _geo, 1x\n_asym). The remaining 5 sit under the ambiguous names q_int / qint and need a\nper-file basis determination -- handed to qou-gl58, not guessed at here. Note\ntw_gram_square_class_crosscheck is a T_w/Iwahori-basis file, where audit sec 22\nestablished the classical bracket is CORRECT; that one is very likely fine.\n\nREMAINING 45: 7 no top-level assignment, 6 genuinely q-independent, 2\nQ_INV_MP, 2 not-evaluable TypeError, 2 q0, and a tail of data-file loads that\nare correctly opaque. Heterogeneous -- better left measured and characterised\nthan chased with a sixth heuristic.\n\n\n---\n\n## 2026-09-13 (pass 6) — 133/175, and the \"heterogeneous\" judgement was wrong\n\nI stopped this bean at 128/173 saying the rest were *\"heterogeneous and better\nleft measured than chased with a sixth heuristic.\"* **That judgement was the\nthing to distrust**, and my own closing line said so: *\"LIST THE MEMBERS, do\nnot reason about the bucket.\"* I listed them, and 5 of the 47 were a sixth\ndetector gap.\n\n**POPULATION MOVED: 175, not 173** — main landed two new producers. Re-measure;\ndo not quote 173.\n\n| | pass 5 | pass 6 |\n|---|---|---|\n| symmetric | 112 | **117** |\n| classical | 10 | 10 |\n| `symmetric[n=2]` | 3 | 3 |\n| `symmetric_in_sqrt_q` | 1 | 1 |\n| OTHER (not q-integers) | 2 | 2 |\n| **UNRESOLVED** | 47 | **42** |\n| **RESOLVED** | 128/173 | **133/175 (76.0 %)** |\n\n**STILL ZERO NEW CONVENTIONS** — six passes, population 0 → 133. All five\nnewly-measured are symmetric.\n\n### The sixth gap: a module's own import ALIAS\n\n`q_parameter` writes `import mpmath as _mp`. The evaluator bound only `mp` and\n`mpmath`, so every constant in that module needing evaluation died on the name\n`_mp`:\n\n    Q_INV_MP     = _mp.mpf(1) / Q_MP        -> 1/q\n    HA_MP        = Q_MP - Q_INV_MP          -> q - 1/q\n\nThat is 3 + 2 = 5 definitions, reported as `depends on unresolvable\nQ_INV_MP` / `HA_MP` and reading exactly like corpus opacity.\n\n**Why it hid so well, and this is the reusable part.** `Q_MP` itself resolves\nFINE — it short-circuits on `_ANCHOR_KEYS` at the top of `resolve()`, *before*\nany evaluation happens. So the one name a reader would test to check whether\nthe anchor module is reachable is **the one name that does not need the\nalias**. A spot-check on `Q_MP` returns a confident green while every sibling\nconstant in the same block is dark.\n\nThe fix reads the module's OWN `import` statement (plain `import X as Y` is\nnow recorded as `Y -> X::*`) and binds that alias. It is corpus-derived, not\nspelling inference: the module says what `_mp` means.\n\nNote `HA_MP = q - 1/q` is the **symmetric-bracket denominator**, so these\ndefinitions were always likely symmetric — which is exactly why measuring\nrather than assuming was the point.\n\n### What actually remains (42), listed not characterised\n\n    8  no top-level assignment\n    6  q-independent (a constant, not the modulus)   <- ANSWERED, not dark\n    4  not evaluable (TypeError)                     <- was 2; +2 new producers\n    2  depends on `q0`\n    2  depends on `_TBL`      <- a json.loads of a data file; correctly opaque\n    2  depends on `HERE`      <- a path constant; q-independent by construction\n    2  depends on `Q`\n    2  call failed (SympifyError)\n    …tail\n\nSo the honest split is **133 classified / 6 genuinely q-independent / 36\ndark** — and `_TBL` and `HERE` are two more that are *correctly* unresolvable\nrather than gaps, which would make it 32.\n\n**I am not claiming the remaining 36 are all real opacity.** That is the claim\nthat was wrong last time. They are unmeasured, and on this session's record\nthe prior should be that some fraction are still my tooling.\n\n\n---\n\n## 2026-09-13 (pass 7) — 134/175, and the audit was dark on the CANONICAL q-integer\n\n**133 -> 134 (76.6 %)**, UNRESOLVED 42 -> 41. Small numerically; the identity\nof the recovered definition is the finding.\n\n### It was `qou_substrate.constants.q_int`\n\nThe corpus's **canonical q-integer entry point** — the one AGENTS.md's package\nlayer publishes, and the one I excised a float64 fallback from earlier in this\nsame session. The audit could not measure the definition the whole bean is\nabout. It now classifies **symmetric**.\n\n### Two gaps, and I got the first one wrong\n\n**My first hypothesis was the anchor SOLVER**, and it was not sufficient.\n`constants.py` binds `Q = _solve_q_proton_f64(MASS_RATIO_P_E, VOL_FIGURE_EIGHT)`\n— a numerical root-find no symbolic evaluator can execute. Adding\n`ANCHOR_SOLVERS` was **correct and necessary** (AGENTS.md names that function\nverbatim as what makes `constants.py` proton-pinned, so recognising it cites\nthe corpus rather than inferring from a spelling) — but the run came back\n**unchanged at 133**, which is how I learned it was not the whole story.\n\n**The real blocker was scope.** `in_anchor_module` was set ONLY when\n`resolve()` **hopped into** a module via an import, and defaulted `False` at\nthe top-level call site. So for a definition that already **lives in**\n`constants.py` or `q_parameter.py`, none of the anchor-module special cases\ncould ever fire. *\"The module I'm in\"* and *\"the module I hopped to\"* were\nbeing treated as different questions when they are the same one. One argument\nat one call site.\n\nBoth fixes are in; the solver recognition is load-bearing once the scope fix\nlets it run.\n\n### `q_int_err` correctly stays unresolved\n\nIts body is `|d[n]_q/dq| * Q_ERR` — an **uncertainty propagation**, not a\nbracket. It depends on `Q_ERR`, and it should not classify as a q-integer.\nRecording this so a later pass does not chase it as a gap.\n\n### Tally\n\n| | pass 6 | pass 7 |\n|---|---|---|\n| symmetric | 117 | **118** |\n| UNRESOLVED | 42 | **41** |\n| **RESOLVED** | 133/175 | **134/175 (76.6 %)** |\n\n**Still zero new conventions** — seven passes, population 0 -> 134.\n\n### The audit now LISTS its unresolved members\n\nAdded, because this bean's own closing line is *\"LIST THE MEMBERS, do not\nreason about the bucket\"* and the script printed only counts — so using it\ncorrectly required leaving it. Grouped by reason. That listing is how pass 7's\ngap was found at all.\n\n### What the listing shows about the remaining 41\n\nSeveral of the `[8] no top-level assignment` group are **not q-integer\ndefinitions**: `verify_bracket_cancellation`, `check_bracketing` (test\nhelpers), `load_qbeta_precision_ladder` (a loader). So the name-pattern\ncandidate selection has false positives here, and 41 overstates the genuinely\ndark set. Not chased further this pass — recorded rather than estimated.\n\nCorrectly opaque and not gaps: `_TBL` (2, a `json.loads` of a data file),\n`HERE` (2, a path constant), and the 6 already answered as q-independent.\n\n\n---\n\n## 2026-09-13 (pass 8) — the DENOMINATOR was wrong: 175 -> 164, coverage 76.6 % -> 81.1 %\n\nPass 7 recorded, without measuring, that *\"several of the `[8] no top-level\nassignment` group are not q-integer definitions ... 41 overstates the\ngenuinely dark set.\"* This measures it.\n\n### The selector is a SUBSTRING match\n\n`NAMEPAT = ('q_int', 'qint', 'qb', 'q_bracket', 'qbracket', 'q_num',\n'bracket')` tested with `any(k in node.name.lower() ...)`. Two\nfalse-positive families, both measured on the full tree:\n\n* **`qb` inside `qbeta` (8).** In this corpus `qbeta` is the **beta-decay\n  Q-value** — a different quantity from `[n]_q` entirely (AGENTS.md's CAL-2\n  row). `_sigma_qbeta`, `dc3_dQbeta`, `_qbeta_dln_dlnq`,\n  `load_qbeta_precision_ladder` have no bracket in them at all.\n* **A verb-named helper (4).** `verify_bracket_cancellation` returns `bool`;\n  `check_bracketing` returns a dict report — test helpers, not definitions.\n  `L2_bracket` is a dilogarithm bracket `ln z/(1-z)^2 - ln(1-z)/z^2`;\n  `mirror_bracket` is `5*2^(-A-1) - 13*4^(-A)`.\n\n**The thirteenth is GENUINE and was NOT excluded**: `_bracket` in\n`em_linking_invariant_probe.py`, whose docstring and body are exactly\n`(q^n - q^-n)/(q - q^-1)`. So the inner-substring match is narrowed by the\ntwo measured families, not thrown away — a blanket \"no inner matches\" rule\nwould have lost a real definition.\n\n### THE CHECK THAT MATTERS: the tally was never contaminated\n\nEvery one of the 12 false positives landed in **OTHER (2)** or\n**UNRESOLVED (10)**. **Not one was counted as a convention.** Confirmed\nfrom the other side by the re-run: `symmetric` stayed **118** and `classical`\nstayed **10** across the narrowing. So the \"zero new conventions\" result —\nwhich is what this bean actually exists to establish — was never at risk.\nThey only inflated the denominator and the dark set.\n\n### Corrected figures\n\n| | pass 7 | pass 8 |\n|---|---|---|\n| denominator | 175 | **164** |\n| UNRESOLVED | 41 | **31** |\n| **RESOLVED** | 134/175 (76.6 %) | **133/164 (81.1 %)** |\n| symmetric | 118 | 118 |\n| classical | 10 | 10 |\n\nResolved moves 134 -> 133 because one of the two removed OTHERs was counted\nas resolved. The percentage rises because the denominator falls further.\n\n### Secondary defect: the two audits disagreed about test files\n\nReconciling an off-by-one (my check said 10 dropped, the audit's denominator\nmoved 11) found it: **this audit skipped only `_deprecated`, while the\nsibling `q_integer_duplication_audit` skips `_deprecated`, `/tests/`,\n`.lake`, `node_modules`.** So it was walking test files and counting\n`test_smoke.py::test_q_int_quantum_integers` as a definition. A test\nASSERTS a bracket; it does not DEFINE one, and two sibling audits\ndisagreeing about that is a difference with no reason behind it. Skip lists\nnow aligned.\n\nThat alignment changes **no number today** — the `test_` prefix rule already\ncaught that one function — but it removes a divergence that would bite the\nnext time either audit is extended.\n\n### Still zero new conventions\n\nEight passes, measured population 0 -> 133. That invariant has now survived\na change of denominator as well as a sevenfold expansion.\n\n### What remains: 31\n\nNot re-characterised here. Pass 7's listing stands, minus the 10 removed.\nTwo known false positives deliberately survive the narrowing (`L2_bracket`,\n`mirror_bracket`) because excluding them would need a rule I have not\nmeasured, and an unmeasured rule is how the denominator got wrong in the\nfirst place.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## 2026-10-10 re-audit verdict: **REPARENT** (bean `qou-am5t`)\n\nNot the Markov-parameter convention. q-integer definitions are a DIFFERENT\nconvention axis (Gaussian bracket vs classical `(q^n-1)/(q-1)`); conflating\nthe two is how the convention question came to look 57 beans deep. Keep open,\nre-home with `qou-qint`/`qou-gl58`.\n\nFull 41-bean triage table and the method behind it: [`docs/coordination/convention-d-migration-status.md`](../../docs/coordination/convention-d-migration-status.md) §9.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8319, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-09-13: \"audit(qou-b8vx): retract my own \"29 genuinely q0-pinned\" — 23 were my bug; 81 -> 102\"). The work may be partly or fully done. Read the bean before you close it."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-b8vx/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-b8vx</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>q-integer audit coverage gap: 208 of 366 definitions are not symbolically evaluable (q0-pinned or needing module globals) — the convention of those 208 is UNMEASURED</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-09-07T14:02:19Z">2026-09-07 14:02 UTC</time></span>
+      <span>Updated <time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b8vx--q-integer-audit-coverage-gap-208-of-366-definition.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-b8vx--q-integer-audit-coverage-gap-208-of-366-definition.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-b8vx</code></td></tr>
+      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-4cu3/">EPIC: the q-integer convention axis — Gaussian bracket vs classical (q^n-1)/(q-1), and qInt naming both</a> <a href="../qou-4cu3/"><code>qou-4cu3</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-09-07T14:02:19Z">2026-09-07 14:02 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>MEASURED 2026-09-13. New audit: computations/audits/q_integer_global_resolution_audit.py. It resolves module globals instead of giving up on them -- walks each module's own top-level assignments, evaluates them symbolically against one root symbol, binds the result, and only then applies the function.</p>
+<p>RESULT: 63 of 173 previously-unmeasurable definitions are now measured (36.4%, previously 0).</p>
+<p>53  symmetric
+5  classical
+3  symmetric[n=2]   (fixed-n, argument is the MODULUS)
+2  OTHER            (not q-integers at all -- name-pattern false positives:
+L2_bracket is a dilogarithm bracket, _qbeta_dln_dlnq a
+log-derivative)
+110  UNRESOLVED</p>
+<p>So 61 of the 63 are genuine q-integers and ALL of them are accounted: 56 symmetric, 5 classical. Zero new conventions.</p>
+<p>THE 5 CLASSICAL, and 4 of them are fine:
+c1_kernel_door_v_residual_probe.py::qint_geo
+c1_kernel_level_reading_probe.py::qint_geo
+derivative_only_dq_vs_c1_kernel_probe.py::qint_geo
+ramified_shift_calculus_prune_probe.py::qint_geo
+qbessel_mu_lambda_vs_qlommel_zeros.py::q_int          &#x3C;-- the one to check
+The four  SELF-DECLARE: the classical bracket IS the geometric sum
+1+q+...+q^(n-1), so the name states the convention. Deliberate. The fifth sits
+under the ambiguous name  and needs a per-file basis determination --
+that is <a href="../qou-gl58/">qou-gl58</a> territory, handed over rather than guessed at here.</p>
+<p>A DEFECT IN MY OWN FIRST VERSION, caught and fixed before reporting. It assumed
+a one-argument definition's argument is the INDEX. It is not always:  is [2]_q -- complete, symbolically comparable, no
+module global involved. Calling it as f(2),f(3),f(5) computes 2+1/2, 3+1/3 and
+classifies noise; five definitions were reported OTHER on that basis. The
+duplication audit's symbolic_signature ALREADY guards this by trying both
+argument orders (its own docstring records the  incident); I wrote
+the successor without the guard. Third instance of the same class this session.
+Fixed by classify_fixed_n, which tries f(q) FIRST and reads the fixed n off.</p>
+<p>WHY 110 REMAIN, measured not guessed:
+47  no top-level assignment (the global is a parameter, an import, or set
+in a function)
+19  q-independent (the global resolves to a constant, so the definition is
+genuinely q0-pinned in the strong sense)
+13  depends on unresolvable Q_MP
+5  Q0   4  q0   2  _Q0_RESOLVED   2  _TBL   2  HERE<br>
+The Q_MP cluster (13) is the largest single lever and is the obvious next step.</p>
+<p>SCOPE, stated so the number is not misread: this audit counts TOP-LEVEL
+FunctionDefs only (173). A walk that also descends into nested functions finds
+259. Neither is wrong; they answer different questions, and the 173 is the
+population the duplication audit actually skips.</p>
+<p>An UNRESOLVED definition is UNMEASURED, not agreeing -- the conflation this
+bean exists to prevent. Bean stays IN-PROGRESS: 110 of 173 are still dark.</p>
+<p>SHELL-MANGLING NOTE 2026-09-13: the append above, and the commit message of
+the same change, were written with backtick-quoted identifiers inside a
+double-quoted shell string, so the shell ran them as command substitution and
+ATE them. Lost from the commit message: h, qint_geo, q_int, q_int2, Q_MP, Q0,
+q0, _Q0_RESOLVED, _TBL, HERE, and the example 'def q_int2(q): return q + 1/q'.
+The measurements are unaffected -- only the prose lost identifiers. Repaired
+here via a quoted heredoc, which cannot substitute. The commit message itself
+is left as it landed rather than force-pushing over a branch that already has
+an open PR; this bean is the durable record.</p>
+<p>FULL TEXT OF WHAT WAS EATEN:</p>
+<ul>
+<li>the unresolvable-global histogram: 13 Q_MP, 5 Q0, 4 q0, 2 _Q0_RESOLVED,
+2 _TBL, 2 HERE</li>
+<li>the argument-order example: a one-arg definition whose argument is the
+MODULUS, e.g. one returning q + 1/q, is [2]_q -- complete and comparable,
+no module global involved. Calling it as f(2),f(3),f(5) computes 2+1/2,
+3+1/3 and classifies noise.</li>
+<li>the four self-declaring classical definitions are named qint_geo; the
+fifth, needing a basis determination, is named q_int.</li>
+</ul>
+<p>EXTENDED 2026-09-13, same session: 63 -> 81 of 173 resolved (36.4% -> 46.8%).</p>
+<p>Three blockers removed, each a real gap in the resolver rather than a corpus fact:</p>
+<ol>
+<li>
+<p>IMPORTS. resolve() read only a module's OWN assignments, so any name bound
+by "from M import X" was invisible. Now follows the import to M and resolves
+there, with a cycle guard and depth limit. Also walks function bodies,
+because this corpus routinely defers an import into a def to dodge a
+circular import, and such a binding is as real as a module-level one.</p>
+</li>
+<li>
+<p>INDENTATION IS NOT SCOPE. q_parameter binds its entire anchor block inside a
+module-level try:, so a scan of unindented statements missed Q_MP -- the
+single most-imported modulus name in the corpus -- and every definition
+downstream of it read as unmeasurable. Now walks module-level try/if/with
+bodies and except handlers.</p>
+</li>
+<li>
+<p>THE ANCHOR ROOT. q_parameter builds the block as Q_MP = mpf(_d["q"]) from
+the anchor witness, which no ROOT_SOURCES entry matched. Now recognised --
+but ONLY inside modules AGENTS.md designates as the canonical q0 accessors
+(q_parameter, qou_substrate.constants). Scoping it that way is the
+difference between citing the corpus's own designation and inferring
+meaning from a spelling, which this audit otherwise refuses to do.</p>
+</li>
+</ol>
+<p>TALLY NOW:
+70  symmetric
+5  classical
+3  symmetric[n=2]        (fixed-n; argument is the modulus)
+1  symmetric_in_sqrt_q
+2  OTHER                 (not q-integers: a dilogarithm bracket and a
+log-derivative -- name-pattern false positives)
+92  UNRESOLVED</p>
+<p>THE ONE sqrt-VARIABLE HIT IS CORRECT, AND THE FILE IS EXEMPLARY.
+deuteron_trefoil_qinvariant_closed_form_probe.py defines BOTH, adjacently:
+qint(n)    in A = sqrt(q)
+qint_q(n)  in q, under the comment "balanced quantum integer in q (not
+sqrt q): [n]_{q} = (q^n - q^-n)/(q-q^-1)"
+The author was aware of exactly the distinction that made the q-Hankel probe a
+defect (<a href="../qou-9nn0/">qou-9nn0</a>) and handled it explicitly. This is the corpus getting it
+right; recorded so a future sweep does not "fix" it.</p>
+<p>WHAT THE REMAINING 92 ARE, and the first bucket is an ANSWER not a gap:
+29  q-independent -- the global resolves to a CONSTANT, so the definition
+is genuinely q0-pinned in the strong sense. Its convention is not
+symbolically askable; it is a number. That is the answer for those 29,
+not a failure to measure them.
+25  no top-level assignment (bound in a function, or a parameter)
+14  Q_MP chain still failing -- the anchor-module root fires, so these
+reach Q_MP by some route other than a module-level import; UNDIAGNOSED
+3  import cycle or depth limit
+2  _TBL   2  HERE   2  Q   1  json   (data-file loads; correctly opaque)</p>
+<p>So the honest split of 173 is: 81 classified, 29 established as genuinely
+q0-pinned, 63 still dark. Bean stays IN-PROGRESS.</p>
+<p>CORRECTION + THIRD PASS 2026-09-13: 81 -> 102 of 173 (46.8% -> 59.0%).</p>
+<p>*** I MUST RETRACT THE "29 GENUINELY q0-PINNED" FIGURE FROM THE APPEND ABOVE. ***
+I reported 29 definitions as "q-independent -- the global resolves to a
+CONSTANT, so the definition is genuinely q0-pinned... That is the answer for
+those 29, not a failure to measure them." It was a failure to measure them.
+23 of the 29 were MY OWN BUG manufacturing a reassuring answer. The real
+figure is 6.</p>
+<p>THE BUG. The corpus writes, idiomatically:
+from q_parameter import Q_MP as Q0
+q = mp.mpf(str(Q0))
+My shim's mpf did sympify(str(x)). A str() round-trip through sympify rebuilds
+Symbol('q') WITHOUT the positive=True assumption -- a DIFFERENT symbol object
+from the canonical Q this audit tests against. So <code>free_symbols &#x26; {Q}</code> came
+back empty and the resolver concluded "q-independent (a constant, not the
+modulus)" about a value that IS the modulus, reached by the corpus's own
+canonical accessor.</p>
+<p>Comparing symbols by IDENTITY when the corpus round-trips them through STRINGS
+is the same wrong-object comparison that has now bitten this work four times
+(audit sec 21.3 item 2; the sqrt-variable misclassification in <a href="../qou-9nn0/">qou-9nn0</a>; the
+index-vs-modulus argument bug earlier today). What makes this instance the
+worst is its DIRECTION: the other three produced visible nonsense -- 4<strong>q/2</strong>q,
+2+1/2 -- that invited inspection. This one produced a calm, plausible,
+WRONG negative and I wrote it up as a finding.</p>
+<p>Fixed by _canonical_q(), which collapses every symbol named q onto the
+canonical Q before the dependence test.</p>
+<p>TALLY NOW:
+91  symmetric
+5  classical
+3  symmetric[n=2]
+1  symmetric_in_sqrt_q       (correct and deliberate -- see above)
+2  OTHER                     (not q-integers at all)
+71  UNRESOLVED</p>
+<p>HONEST SPLIT OF 173:  102 classified by convention
+6 genuinely q-independent (was claimed 29)
+65 still dark</p>
+<p>Still zero new conventions across all 102. The remaining 71:
+26  no top-level assignment
+14  Q_MP chain -- DIAGNOSED but NOT fixed. The blocker is ALIASED imports:
+<code>from q_parameter import Q_MP as Q0</code> keys my import map under Q0, so a
+module that also mentions Q_MP by its original name does not resolve
+it. Tractable; not attempted here.
+6  q-independent (genuine)
+3  import cycle or depth limit
+2  _TBL   2  HERE   2  Q   1  json   (data-file loads, correctly opaque)</p>
+<p>FOURTH PASS 2026-09-13: 102 -> 117 of 173 (59.0% -> 67.6%). Q_MP cluster gone.</p>
+<p>*** MY "DIAGNOSED: ALIASED IMPORTS" CLAIM IN THE APPEND ABOVE WAS WRONG. ***
+I wrote that the 14-strong Q_MP cluster was blocked because "from q_parameter
+import Q_MP as Q0 keys my import map under Q0". Measured: the imports were
+captured CORRECTLY the whole time -- instrumenting the failing path shows
+'Q_MP' in module imports? True -> q_parameter::Q_MP on every one of them.</p>
+<p>THE ACTUAL CAUSE: my cycle guard tripped on itself across a module hop. The
+corpus writes
+from q_parameter import Q_MP
+Q = Q_MP
+Resolving Q walks to Q_MP with seen = {Q, Q_MP}, hops into q_parameter, and
+the FIRST line of resolve() sees Q_MP already in seen and reports a cycle --
+against a chain two steps long and perfectly acyclic. The guard was keyed by
+BARE NAME, so a name that legitimately appears in two modules looked like a
+loop.</p>
+<p>Fixed by keying the guard MODULE::NAME across a hop.</p>
+<p>That is TWO wrong diagnoses I asserted in this area today (the other: reporting
+23 of my own str()-roundtrip failures as "genuinely q0-pinned"). Both were
+stated confidently in a commit message before being instrumented. The cheap
+guard that caught both, and that I should have reached for first BOTH times:
+run the resolver on the actual failing path and print what it returns, instead
+of reasoning about why it ought to work.</p>
+<p>TALLY NOW:
+105  symmetric
+6  classical
+3  symmetric[n=2]
+1  symmetric_in_sqrt_q     (correct + deliberate; see above)
+2  OTHER                   (not q-integers at all)
+56  UNRESOLVED</p>
+<p>HONEST SPLIT OF 173:  117 classified / 6 genuinely q-independent / 50 dark
+Still ZERO new conventions across all 117 -- that result has now survived four
+passes and a tripling of the measured population.</p>
+<p>REMAINING 56:
+27  no top-level assignment (bound inside a function, or a parameter) --
+now the dominant blocker and the obvious next lever
+6  q-independent (genuine)
+2  Q_INV_MP   2  _TBL   2  HERE   2  Q   1  json</p>
+<p>FIFTH PASS 2026-09-13: 117 -> 128 of 173 (67.6% -> 74.0%). Bean's question is now
+substantially answered.</p>
+<p>*** A THIRD FIGURE OF MINE RETRACTED: the "27 blocked on function-scope
+binding" in the append above was mostly MY OWN DETECTOR NOISE. *** Measured by
+listing what those 27 actually block on, the free names were i, k, j, r, eta,
+f, hv, fmt, at_q0, _sub, trace_poly_closed, c3_target_at -- ordinary loop and
+comprehension variables, and the names of helper FUNCTIONS. My free-name
+detector collected only ast.Assign targets as local, so every comprehension
+target, for-target, walrus, nested def name, lambda arg and except-alias in the
+function read as an unresolved module global. "no top-level assignment" is now
+27 -> 7.</p>
+<p>That is the THIRD time in this bean that a number I published described my
+tooling rather than the corpus (the others: 29 "genuinely q0-pinned" -> 6; the
+Q_MP cluster "diagnosed as aliased imports" -> a self-tripping cycle guard).
+Every one was found the same way: LIST THE MEMBERS, do not reason about the
+bucket. I have now relearned this five times in one session.</p>
+<p>THE ONE REAL GAP among those 27, and it was worth the pass: TUPLE UNPACKING.
+q, h = sp.symbols('q h', positive=True)
+Q, H, TOL, WALL = (Q_MP, HA_MP, mp.mpf('1e-9'), 3)
+Both bind q at module scope; top_level_assignments took only ast.Name targets
+and skipped both. Now records each element as a SUBSCRIPT of the right-hand
+side, so resolve() evaluates RHS[i] with machinery it already had.</p>
+<p>TALLY NOW:
+112  symmetric
+10  classical
+3  symmetric[n=2]
+1  symmetric_in_sqrt_q   (correct + deliberate)
+2  OTHER                 (not q-integers at all)
+45  UNRESOLVED</p>
+<p>HONEST SPLIT OF 173:  128 classified / 6 genuinely q-independent / 39 dark
+STILL ZERO NEW CONVENTIONS across all 128 -- survived five passes while the
+measured population went 0 -> 128.</p>
+<p>THE 10 CLASSICAL, which is the actionable output for <a href="../qou-gl58/">qou-gl58</a>:
+binding_weight_markov_pinning_probe.py::qint
+gs_tower_jet_degree_body_order_probe.py::q_int
+hecke/tw_gram_square_class_crosscheck.py::q_int
+lever1_kernel_maj_involution_identification.py::qint_u
+probes/c1_kernel_door_v_residual_probe.py::qint_geo        ) self-declaring:
+probes/c1_kernel_level_reading_probe.py::qint_geo          ) "geo" IS the
+probes/derivative_only_dq_vs_c1_kernel_probe.py::qint_geo  ) geometric sum
+probes/ramified_shift_calculus_prune_probe.py::qint_geo    )
+qbeta/qbessel_mu_lambda_vs_qlommel_zeros.py::q_int
+substrate/lever1_qinvolution_kernel_test.py::qint_asym     &#x3C;- "asym" declares it too
+So 5 of 10 SELF-DECLARE their convention in the function name (4x _geo, 1x
+_asym). The remaining 5 sit under the ambiguous names q_int / qint and need a
+per-file basis determination -- handed to <a href="../qou-gl58/">qou-gl58</a>, not guessed at here. Note
+tw_gram_square_class_crosscheck is a T_w/Iwahori-basis file, where audit sec 22
+established the classical bracket is CORRECT; that one is very likely fine.</p>
+<p>REMAINING 45: 7 no top-level assignment, 6 genuinely q-independent, 2
+Q_INV_MP, 2 not-evaluable TypeError, 2 q0, and a tail of data-file loads that
+are correctly opaque. Heterogeneous -- better left measured and characterised
+than chased with a sixth heuristic.</p>
+<hr>
+<h2>2026-09-13 (pass 6) — 133/175, and the "heterogeneous" judgement was wrong</h2>
+<p>I stopped this bean at 128/173 saying the rest were <em>"heterogeneous and better
+left measured than chased with a sixth heuristic."</em> <strong>That judgement was the
+thing to distrust</strong>, and my own closing line said so: <em>"LIST THE MEMBERS, do
+not reason about the bucket."</em> I listed them, and 5 of the 47 were a sixth
+detector gap.</p>
+<p><strong>POPULATION MOVED: 175, not 173</strong> — main landed two new producers. Re-measure;
+do not quote 173.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>pass 5</th>
+<th>pass 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>symmetric</td>
+<td>112</td>
+<td><strong>117</strong></td>
+</tr>
+<tr>
+<td>classical</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>symmetric[n=2]</code></td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>symmetric_in_sqrt_q</code></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>OTHER (not q-integers)</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>UNRESOLVED</strong></td>
+<td>47</td>
+<td><strong>42</strong></td>
+</tr>
+<tr>
+<td><strong>RESOLVED</strong></td>
+<td>128/173</td>
+<td><strong>133/175 (76.0 %)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>STILL ZERO NEW CONVENTIONS</strong> — six passes, population 0 → 133. All five
+newly-measured are symmetric.</p>
+<h3>The sixth gap: a module's own import ALIAS</h3>
+<p><code>q_parameter</code> writes <code>import mpmath as _mp</code>. The evaluator bound only <code>mp</code> and
+<code>mpmath</code>, so every constant in that module needing evaluation died on the name
+<code>_mp</code>:</p>
+<pre><code>Q_INV_MP     = _mp.mpf(1) / Q_MP        -> 1/q
+HA_MP        = Q_MP - Q_INV_MP          -> q - 1/q
+</code></pre>
+<p>That is 3 + 2 = 5 definitions, reported as <code>depends on unresolvable Q_INV_MP</code> / <code>HA_MP</code> and reading exactly like corpus opacity.</p>
+<p><strong>Why it hid so well, and this is the reusable part.</strong> <code>Q_MP</code> itself resolves
+FINE — it short-circuits on <code>_ANCHOR_KEYS</code> at the top of <code>resolve()</code>, <em>before</em>
+any evaluation happens. So the one name a reader would test to check whether
+the anchor module is reachable is <strong>the one name that does not need the
+alias</strong>. A spot-check on <code>Q_MP</code> returns a confident green while every sibling
+constant in the same block is dark.</p>
+<p>The fix reads the module's OWN <code>import</code> statement (plain <code>import X as Y</code> is
+now recorded as <code>Y -> X::*</code>) and binds that alias. It is corpus-derived, not
+spelling inference: the module says what <code>_mp</code> means.</p>
+<p>Note <code>HA_MP = q - 1/q</code> is the <strong>symmetric-bracket denominator</strong>, so these
+definitions were always likely symmetric — which is exactly why measuring
+rather than assuming was the point.</p>
+<h3>What actually remains (42), listed not characterised</h3>
+<pre><code>8  no top-level assignment
+6  q-independent (a constant, not the modulus)   &#x3C;- ANSWERED, not dark
+4  not evaluable (TypeError)                     &#x3C;- was 2; +2 new producers
+2  depends on `q0`
+2  depends on `_TBL`      &#x3C;- a json.loads of a data file; correctly opaque
+2  depends on `HERE`      &#x3C;- a path constant; q-independent by construction
+2  depends on `Q`
+2  call failed (SympifyError)
+…tail
+</code></pre>
+<p>So the honest split is <strong>133 classified / 6 genuinely q-independent / 36
+dark</strong> — and <code>_TBL</code> and <code>HERE</code> are two more that are <em>correctly</em> unresolvable
+rather than gaps, which would make it 32.</p>
+<p><strong>I am not claiming the remaining 36 are all real opacity.</strong> That is the claim
+that was wrong last time. They are unmeasured, and on this session's record
+the prior should be that some fraction are still my tooling.</p>
+<hr>
+<h2>2026-09-13 (pass 7) — 134/175, and the audit was dark on the CANONICAL q-integer</h2>
+<p><strong>133 -> 134 (76.6 %)</strong>, UNRESOLVED 42 -> 41. Small numerically; the identity
+of the recovered definition is the finding.</p>
+<h3>It was <code>qou_substrate.constants.q_int</code></h3>
+<p>The corpus's <strong>canonical q-integer entry point</strong> — the one AGENTS.md's package
+layer publishes, and the one I excised a float64 fallback from earlier in this
+same session. The audit could not measure the definition the whole bean is
+about. It now classifies <strong>symmetric</strong>.</p>
+<h3>Two gaps, and I got the first one wrong</h3>
+<p><strong>My first hypothesis was the anchor SOLVER</strong>, and it was not sufficient.
+<code>constants.py</code> binds <code>Q = _solve_q_proton_f64(MASS_RATIO_P_E, VOL_FIGURE_EIGHT)</code>
+— a numerical root-find no symbolic evaluator can execute. Adding
+<code>ANCHOR_SOLVERS</code> was <strong>correct and necessary</strong> (AGENTS.md names that function
+verbatim as what makes <code>constants.py</code> proton-pinned, so recognising it cites
+the corpus rather than inferring from a spelling) — but the run came back
+<strong>unchanged at 133</strong>, which is how I learned it was not the whole story.</p>
+<p><strong>The real blocker was scope.</strong> <code>in_anchor_module</code> was set ONLY when
+<code>resolve()</code> <strong>hopped into</strong> a module via an import, and defaulted <code>False</code> at
+the top-level call site. So for a definition that already <strong>lives in</strong>
+<code>constants.py</code> or <code>q_parameter.py</code>, none of the anchor-module special cases
+could ever fire. <em>"The module I'm in"</em> and <em>"the module I hopped to"</em> were
+being treated as different questions when they are the same one. One argument
+at one call site.</p>
+<p>Both fixes are in; the solver recognition is load-bearing once the scope fix
+lets it run.</p>
+<h3><code>q_int_err</code> correctly stays unresolved</h3>
+<p>Its body is <code>|d[n]_q/dq| * Q_ERR</code> — an <strong>uncertainty propagation</strong>, not a
+bracket. It depends on <code>Q_ERR</code>, and it should not classify as a q-integer.
+Recording this so a later pass does not chase it as a gap.</p>
+<h3>Tally</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>pass 6</th>
+<th>pass 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>symmetric</td>
+<td>117</td>
+<td><strong>118</strong></td>
+</tr>
+<tr>
+<td>UNRESOLVED</td>
+<td>42</td>
+<td><strong>41</strong></td>
+</tr>
+<tr>
+<td><strong>RESOLVED</strong></td>
+<td>133/175</td>
+<td><strong>134/175 (76.6 %)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Still zero new conventions</strong> — seven passes, population 0 -> 134.</p>
+<h3>The audit now LISTS its unresolved members</h3>
+<p>Added, because this bean's own closing line is <em>"LIST THE MEMBERS, do not
+reason about the bucket"</em> and the script printed only counts — so using it
+correctly required leaving it. Grouped by reason. That listing is how pass 7's
+gap was found at all.</p>
+<h3>What the listing shows about the remaining 41</h3>
+<p>Several of the <code>[8] no top-level assignment</code> group are <strong>not q-integer
+definitions</strong>: <code>verify_bracket_cancellation</code>, <code>check_bracketing</code> (test
+helpers), <code>load_qbeta_precision_ladder</code> (a loader). So the name-pattern
+candidate selection has false positives here, and 41 overstates the genuinely
+dark set. Not chased further this pass — recorded rather than estimated.</p>
+<p>Correctly opaque and not gaps: <code>_TBL</code> (2, a <code>json.loads</code> of a data file),
+<code>HERE</code> (2, a path constant), and the 6 already answered as q-independent.</p>
+<hr>
+<h2>2026-09-13 (pass 8) — the DENOMINATOR was wrong: 175 -> 164, coverage 76.6 % -> 81.1 %</h2>
+<p>Pass 7 recorded, without measuring, that <em>"several of the <code>[8] no top-level assignment</code> group are not q-integer definitions ... 41 overstates the
+genuinely dark set."</em> This measures it.</p>
+<h3>The selector is a SUBSTRING match</h3>
+<p><code>NAMEPAT = ('q_int', 'qint', 'qb', 'q_bracket', 'qbracket', 'q_num', 'bracket')</code> tested with <code>any(k in node.name.lower() ...)</code>. Two
+false-positive families, both measured on the full tree:</p>
+<ul>
+<li><strong><code>qb</code> inside <code>qbeta</code> (8).</strong> In this corpus <code>qbeta</code> is the <strong>beta-decay
+Q-value</strong> — a different quantity from <code>[n]_q</code> entirely (AGENTS.md's CAL-2
+row). <code>_sigma_qbeta</code>, <code>dc3_dQbeta</code>, <code>_qbeta_dln_dlnq</code>,
+<code>load_qbeta_precision_ladder</code> have no bracket in them at all.</li>
+<li><strong>A verb-named helper (4).</strong> <code>verify_bracket_cancellation</code> returns <code>bool</code>;
+<code>check_bracketing</code> returns a dict report — test helpers, not definitions.
+<code>L2_bracket</code> is a dilogarithm bracket <code>ln z/(1-z)^2 - ln(1-z)/z^2</code>;
+<code>mirror_bracket</code> is <code>5*2^(-A-1) - 13*4^(-A)</code>.</li>
+</ul>
+<p><strong>The thirteenth is GENUINE and was NOT excluded</strong>: <code>_bracket</code> in
+<code>em_linking_invariant_probe.py</code>, whose docstring and body are exactly
+<code>(q^n - q^-n)/(q - q^-1)</code>. So the inner-substring match is narrowed by the
+two measured families, not thrown away — a blanket "no inner matches" rule
+would have lost a real definition.</p>
+<h3>THE CHECK THAT MATTERS: the tally was never contaminated</h3>
+<p>Every one of the 12 false positives landed in <strong>OTHER (2)</strong> or
+<strong>UNRESOLVED (10)</strong>. <strong>Not one was counted as a convention.</strong> Confirmed
+from the other side by the re-run: <code>symmetric</code> stayed <strong>118</strong> and <code>classical</code>
+stayed <strong>10</strong> across the narrowing. So the "zero new conventions" result —
+which is what this bean actually exists to establish — was never at risk.
+They only inflated the denominator and the dark set.</p>
+<h3>Corrected figures</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>pass 7</th>
+<th>pass 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>denominator</td>
+<td>175</td>
+<td><strong>164</strong></td>
+</tr>
+<tr>
+<td>UNRESOLVED</td>
+<td>41</td>
+<td><strong>31</strong></td>
+</tr>
+<tr>
+<td><strong>RESOLVED</strong></td>
+<td>134/175 (76.6 %)</td>
+<td><strong>133/164 (81.1 %)</strong></td>
+</tr>
+<tr>
+<td>symmetric</td>
+<td>118</td>
+<td>118</td>
+</tr>
+<tr>
+<td>classical</td>
+<td>10</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Resolved moves 134 -> 133 because one of the two removed OTHERs was counted
+as resolved. The percentage rises because the denominator falls further.</p>
+<h3>Secondary defect: the two audits disagreed about test files</h3>
+<p>Reconciling an off-by-one (my check said 10 dropped, the audit's denominator
+moved 11) found it: <strong>this audit skipped only <code>_deprecated</code>, while the
+sibling <code>q_integer_duplication_audit</code> skips <code>_deprecated</code>, <code>/tests/</code>,
+<code>.lake</code>, <code>node_modules</code>.</strong> So it was walking test files and counting
+<code>test_smoke.py::test_q_int_quantum_integers</code> as a definition. A test
+ASSERTS a bracket; it does not DEFINE one, and two sibling audits
+disagreeing about that is a difference with no reason behind it. Skip lists
+now aligned.</p>
+<p>That alignment changes <strong>no number today</strong> — the <code>test_</code> prefix rule already
+caught that one function — but it removes a divergence that would bite the
+next time either audit is extended.</p>
+<h3>Still zero new conventions</h3>
+<p>Eight passes, measured population 0 -> 133. That invariant has now survived
+a change of denominator as well as a sevenfold expansion.</p>
+<h3>What remains: 31</h3>
+<p>Not re-characterised here. Pass 7's listing stands, minus the 10 removed.
+Two known false positives deliberately survive the narrowing (<code>L2_bracket</code>,
+<code>mirror_bracket</code>) because excluding them would need a rule I have not
+measured, and an unmeasured rule is how the denominator got wrong in the
+first place.</p>
+<h2>Claim reset 2026-10-04</h2>
+<p>Was in-progress with no bean update since 2026-09-13 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with <code>bun run beans:claim</code> if you pick it up.</p>
+<h2>2026-10-10 re-audit verdict: <strong>REPARENT</strong> (bean <a href="../qou-am5t/"><code>qou-am5t</code></a>)</h2>
+<p>Not the Markov-parameter convention. q-integer definitions are a DIFFERENT
+convention axis (Gaussian bracket vs classical <code>(q^n-1)/(q-1)</code>); conflating
+the two is how the convention question came to look 57 beans deep. Keep open,
+re-home with <a href="../qou-qint/"><code>qou-qint</code></a>/<a href="../qou-gl58/"><code>qou-gl58</code></a>.</p>
+<p>Full 41-bean triage table and the method behind it: <a href="../../docs/coordination/convention-d-migration-status.md"><code>docs/coordination/convention-d-migration-status.md</code></a> §9.</p>
+<h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
+<p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8319">#8319</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<p><strong>Review before closing:</strong> a main commit subject names this bean with a closing word (2026-09-13: "audit(<a href="./">qou-b8vx</a>): retract my own "29 genuinely q0-pinned" — 23 were my bug; 81 -> 102"). The work may be partly or fully done. Read the bean before you close it.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

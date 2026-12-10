@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1 (live): certify an UPPER bound on Xbot so the e_inf join needs no G1 (qou-as81)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-as81",
+  "dcterms:title": "A1 (live): certify an UPPER bound on Xbot so the e_inf join needs no G1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-10-10T07:03:48Z",
+  "dcterms:modified": "2026-10-11T08:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3e6w/",
+    "dcterms:identifier": "qou-3e6w",
+    "dcterms:title": "EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-jz80/",
+      "dcterms:identifier": "qou-jz80",
+      "dcterms:title": "A6: land PR #7419 — the conflicts are TWO PATH MIGRATIONS, not a content conflict"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-as81--a1-live-certify-an-upper-bound-on-xbot-so-the-e-in.md"
+  },
+  "dcterms:description": "**The arc's live front.**  Parent epic `qou-3e6w`.  Carries PR\n[#7419](https://github.com/litlfred/qou/pull/7419) (open, 5 commits, `mergeable_state: dirty`).\n\n## Why an upper bound on `Xbot`, and not G1\n\nThe `e_∞` join (#7335) substitutes `Xbot := Xblock`, which is licensed only by **G1**\n(`Xbot(s) ≤ Xblock(s)`, bean A2).  But the join does not *need* a pointwise inequality — it\nneeds a **finite window**.  Separate certified caps `B_top` and `B_bot` give the same cut\nwith G1 nowhere in the argument.  So this task **bypasses** G1 rather than proving it.\n\n## State as of 2026-09-15 (on the PR branch, not on `main`)\n\n**The per-row coercivity transfers, and is 9.6× too loose.**  0 violations over 17,534\n`(profile, pe)` pairs, tightest slack `0.4012`; uniform cap **20.7758** against an enumerated\n`Xbot` maximum of **2.1598**.  #7349's top-edge analogue was 1.82× and *even that* gave an\nunenumerable cut.  (A bug of mine first summed caps across all nine `pe` frames for **171.11**;\na block occupies exactly one frame, so the bound is the max over `pe` — `20.78` at `pe = 6`.\n3.9× inflation, caught before it was quoted.)\n\n**The concave relaxation reaches the bottom edge.**  Four premises verified rather than assumed:\n\n- **The real-`u` extension is EXACT at integers, not merely valid.**  `delta_excess`'s one-body\n  term `fi(β) − fi(b0)` is a partial sum with no canonical real extension.  The obvious integral\n  extension `∫₀ᵘ eps(b0+t)dt` is concave *and* an upper bound — and **not exact at integers**, so\n  it would carry avoidable slack at every one.  `R(b0) − R(b0+u)` with `R(x) = Σ_{j≥1} eps(x+j)`\n  is both, because the constant `Σ_m eps(m)` cancels.  36 `(pe, block)` pairs, worst diff **8.66e-25**.\n- **Concave:** min gap `0.0057` over 300 random feasible triples.\n- **Closed-form tails and the analytic gradient** agree with direct sums to `6.2e-25` / `4.2e-16`.\n- **`Γ_j` is exactly block-length-free** (`1.7e-23` across `T = 3, 7, 11`): the block rows above\n  `j` and the undisplaced tail above the block are one sum split at an arbitrary place.  So a\n  length-`T` program is the restriction of **one** program to its first `T` coordinates, and a\n  certificate at a zero-padded ascent point bounds every length at once.\n\n**Result:** 0 monotonicity violations, worst KKT residual `8.9e-14`, per-program certificate\nclosing with slack `3.9e-12` at **1.23×** the enumerated maximum (`T ≤ 6` smoke range).\nEnumerated `Xbot` max (`BMAX=10, BUMAX=3`): `2.159802376118285961604` at `s = 14`,\n`bot [1,1,1,1,2,2,2,2,1,1]`, `pe = 3`.  The relaxed sup peaks at **`pe = 3`** (2.742) and declines\n(4: 2.672, 5: 2.414, 6: 1.978) — so the enumeration's `P_EXT_MAX = 8` is comfortably past the peak\nand the integer argmax frame matches the relaxed one.\n\n## 🛑 The one structural obstruction, and it is about the CLASS not the analysis\n\n**#7349's block-length bound does NOT transfer.**  Its blocks have every entry `≥ 1`, so a row\nwhose tangent slope falls below `ln q₀/2` contributes a strictly **negative** cap and the\ncumulative cap eventually drops below the certified bound.  The bottom class permits **zero**\nentries (`bot_profiles` requires only the leading one positive), so `u ≥ 0`, every row cap is\n`≥ 0`, and the cumulative cap **never falls**.\n\nI wrote the transfer first and asserted padded rows are charged zero.  **They are not** — every\n`Γ_j` is strictly positive, in the pure AP exactly `Σ_{i odd ≥ 1} gx(b0_j + i)`, the odd gaps the\none-body term reaches and the gap-2 ladder does not.  Measured padded charge **2.4707** at `pe = 2`.\nCaught by a guard that refused to return a truncated sum, not by reading the code: the termination\ntest was written for `cap == 0`, which never fires.\n\n## The open step\n\n**The plain relaxation is valid and measurably NOT tight** — a real `u` collects a gain from an\narbitrarily small displacement on arbitrarily many rows; no integer block can, since entries jump\n`0 → 1`.  At `pe = 2` the relaxed sup is still rising by `+0.2301` at `T = 6`.\n\nSo the gap is an **integrality gap**, and the attack is a valid inequality rather than more compute:\nevery integer `u_j ≥ 0` has `u_j² ≥ u_j`, hence\n\n    sup_integer G  ≤  sup_{real u ≥ 0} [ G(u) + λ Σ (u_j² − u_j) ]   for any λ ≥ 0,\n\nand `+λΣu²` eats into `G`'s own `−(ln q₀/2)Σu²`, so the program stays **concave** for\n`λ < ln q₀/2`.\n\n**Select `λ` on the CERTIFICATE, never on the T-free tangent sum** — that proxy goes the *wrong*\nway (14.17 at `λ=0` rising to 251 near the concavity limit), because the cap is\n`Γ'²/(2(ln q₀ − 2λ))` and the denominator collapses faster than the numerator shrinks on the\ndominant row.  Selecting by it returns `λ = 0` and discards the whole tightening.\n\n**And the incumbent must be the INTEGER maximum.**  `B_RELAX` (the `λ=0` ascent value) is *not*\na lower bound on `sup G_λ`, because `G_λ(u) = G(u) + λΣu(u−1)` is smaller wherever coordinates sit\nbelow 1.  What survives the change of program is the integer maximum, where `Σu(u−1) ≥ 0`.\n\n## Two search bugs, both caught by invariants rather than inspection\n\n1. **Cold start + value-based stopping.**  `pe = 2` returned `1.8466` at `T = 6` against `2.0310`\n   at `T = 5` — impossible, since padding the `T=5` optimum with a zero is feasible at `T=6`.\n   From `u = 0` every barrier is at its tightest and coordinates unlock one sweep at a time; and\n   `|G_k − G_{k−1}| < 1e-16` was satisfied while the largest coordinate gradient was still `1.12`.\n   **Warm-start across `T`; stop on the projected gradient, not the value.**\n2. **The lower barrier is not 0.**  A row *below* `i` displaced by more than the gap forces\n   `u_i > u_j − (b0_i − b0_j) > 0`.  The search maximised over `[0, hi]` and evaluated the\n   derivative at an infeasible `0`, where `gx` returns a **plausible negative number** rather than\n   failing.  `gx` now **refuses** a non-positive argument and `_lo_for` keeps it from having to.\n\n## Also two apples-to-oranges comparisons of mine, fixed\n\n`B_BOT = max(B_CERT, B_ALLT)` (B_CERT covers only `T ≤ TMAX`), and `_TIGHTENS` comparing a\nmax-over-`pe` figure at `λ*` against a single-frame figure at `λ=0`.  The λ gain must be reported\nlike for like at the scan frame.\n\n## Artifacts\n\n- `computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py` (R1–R6) — on the PR branch.\n- `computations/deltalambda/rev_e_infinity_xbot_coercivity_probe.py` (X1–X4, 4/4) + witness.\n- `folio/quantum-observable-universe/lean/QOU/BraidKnot/SupergradientCertificate.lean` — nine\n  sorry-free declarations, `#print axioms` → `propext, Classical.choice, Quot.sound` only.\n\n## Next concrete step\n\nRe-run the full probe (the final `B_allT`, the λ scan, `pe0` and the G1-free cut were only\npartially observed before a container restart), then land it via task A6.\n\n**Do not close on a partial run.**\n\n\n## 2026-10-10 — R5 partial, the tightness number, and a BUDGET finding that blocks the PR\n\nFull re-run attempted on `main` + `claude/xbot-upper-bound-2026-09-15` (#7419). **R1–R4\ncomplete and green; R5 reached 7 of 9 frames; R6 never ran.** The corrections this forced\nto `qou-hok7`'s recorded figures are on that bean, including one that is inverted rather\nthan stale.\n\n### 🛑 The probe does not fit in one run window, and that is the live blocker\n\nMeasured: **~58 min to complete R1–R4, then ~30 min for 7 of R5's 9 frames**, at which\npoint the 90-minute background limit killed it. Remaining when killed: 2 frames, the `lam`\nscan (a grid of ascents at the worst frame), and R6. The script is **straight-line with no\n`--only` / no resume** — a restart re-runs R1–R4 from scratch before reaching R5, so a\nsecond attempt is a coin flip against the 2-hour maximum.\n\n**So #7419 cannot be merged on its own stated standard yet**, and the obstruction is not\nmathematical. Three ways out, in the order I would try them:\n\n1. **Checkpoint R1–R4.** They are cheap verifications whose results do not change between\n   runs; caching them to a sidecar and skipping on a hash match recovers ~58 min, which is\n   the whole shortfall. This is the fix I would make.\n2. **A `--only` selector.** Smaller than (1) and makes the probe usable interactively, but\n   it does not help an unattended full run.\n3. Narrow `TMAX`/`JPAD`. **Rejected** — that is fitting the test to the budget, and the\n   `T <= 12` sweep is exactly what corrected `qou-hok7`'s `pe` profile.\n\n### R5 as far as it got — ascent at 26 rows, all-T bound over 32\n\n| `pe` | relaxed sup at the ascent point | all-T bound | KKT residual |\n|---|---|---|---|\n| 0 | 1.53872109027161153 | 2.15980237611828596 | 8.691e-14 |\n| 1 | 2.31171169398245923 | 2.31171169400596190 | 9.826e-14 |\n| 2 | 2.81390919493735196 | 2.81390919496107597 | 9.320e-14 |\n| 3 | 3.10309806570584077 | 3.10309806572697677 | 7.974e-14 |\n| 4 | 3.23776802870188959 | 3.23776802872415138 | 8.297e-14 |\n| 5 | 3.27638211927474961 | 3.27638211929654931 | 7.697e-14 |\n| 6 | 3.27708095409687544 | 3.27708095412283411 | 9.445e-14 |\n\nThree things worth keeping from that table, none of which needed the last two frames:\n\n- **The all-T bound agrees with the ascent value to ~2.4e-11 at every frame.** That is the\n  T-freeness of `Gamma_j` doing its job: the certificate at a zero-padded point bounds every\n  longer block, so one certificate covers all lengths and the 32-row evaluation adds\n  essentially nothing over the 26-row ascent.\n- **`pe = 0`'s all-T bound is the enumerated maximum to 18 digits** (`2.15980237611828596`\n  vs `2.159802376118285961604`). Not a coincidence and not a bug: the certificate is\n  reported against `max(integer incumbent, G_lam(w))`, and at `pe = 0` the relaxed value\n  (1.5387) sits *below* the integer maximum, so the incumbent dominates.\n- **Padded charge is exactly 0.0 at every frame**, for the reason\n  `box_charge_eq_zero_of_nonpos` names (`g <= 0`, `lo = w = 0`). See the inverted claim on\n  `qou-hok7`.\n\n### The tightness number to watch — 1.517x, not 1.23x\n\nPeak all-T bound so far is **3.27708** at `pe = 6`, against the enumerated `Xbot` maximum\n**2.159802376118285961604**: a ratio of **1.517x**. The `T <= 6` smoke range suggested\n**1.23x**, so the gap widens with the window rather than closing, and `pe = 6` was still\nrising (3.27638 -> 3.27708, nearly flat) when the run died.\n\nCompare: #7349's certified top edge closed at **1.04x** and even its 1.82x predecessor gave\nan unenumerable cut of 90. The coercivity route was **9.62x**. So 1.517x keeps the concave\nroute clearly alive and clearly not yet a tool — **and the honest statement of the result\nis \"1.5x with the cut not yet computed\", not \"the certificate closes with slack 3.9e-12\"**,\nwhich is a statement about the *smoke range* and is how this would get over-reported.\n\nWhat is still unmeasured, and would decide it: the two remaining frames, the `lam` scan\n(which is the only thing that can pull 1.517x down, since the gap is an integrality gap),\nand R6's actual cut width.\n\n**Do not quote 1.23x. Do not merge #7419 until R5/R6 complete.**\n\n\n## 2026-10-10 (later) — R5 COMPLETE and PASSED, and it refutes three claims I made an hour earlier\n\nSecond full re-run, killed at the **2-hour maximum** (the harness's longest window) with\n**5 of 6 checks green**: R1-R4 and **R5 complete**. R6 printed its banner and nothing else.\nSo the arc now has a real `B_allT`, and it is not the number I was quoting.\n\n### The result\n\n    B_allT = 3.37712160481715115067163  at pe = 8, lam = 0.010434072\n           = 1.56363x the enumerated Xbot maximum 2.159802376118285961604\n    Gamma_max measured      = 1.418957192   (uniform bound 2*Rg(0) = 4.392059968)\n    wall depth bound: pe0   = 66  for blocks of length <= 26\n    worst KKT residual over the 9 frames ~ 9.2e-14\n\n`lam* = 0.010434072` is **non-zero**, so the `u^2 >= u` tightening was selected and exercised\nrather than discarded — which is what the \"select on the certificate, never on the tangent sum\"\nrule was written for. 1.56363x is therefore the **post-tightening** figure.\n\n### The full R5 profile, and why I misread it\n\n| pe | ascent value | all-T bound | padded charge |\n|---|---|---|---|\n| 0 | 1.53872109027161153 | 2.15980237611828596 | 0.0 |\n| 1 | 2.31171169398245923 | 2.31171169400596190 | 0.0 |\n| 2 | 2.81390919493735196 | 2.81390919496107597 | 0.0 |\n| 3 | 3.10309806570584077 | 3.10309806572697677 | 0.0 |\n| 4 | 3.23776802870188959 | 3.23776802872415138 | 0.0 |\n| 5 | 3.27638211927474961 | 3.27638211929654931 | 0.0 |\n| 6 | 3.27708095409687544 | 3.27708095412283411 | 0.0 |\n| 7 | 3.27708095409687544 | 3.27708095412057675 | 0.0 |\n| **8** | 3.27705877732425894 | **3.37712160481715115** | **0.100063** |\n\n### 🛑 Three claims of mine, all wrong, all from reading an incomplete run\n\n1. **\"The bound has saturated in `pe` — a plateau, not a climb.\"** Wrong. `pe = 6` and `pe = 7`\n   agreeing to 18 digits is a **local flat**, and `pe = 8` jumps **+0.10004**. The maximum sits\n   on the **last frame scanned**.\n2. **\"`PEMAX` is adequate for R5 on R5's own showing.\"** Wrong, and backwards: a maximum at the\n   boundary of the scanned range is precisely the \"still rising at the edge\" signature I had\n   just claimed was retired. It is the same defect that made this bean's `T <= 6` `pe` profile\n   wrong, one check later. **`PEMAX = 8` is NOT self-justifying for R5** — R4's turnover at\n   `pe = 4` does not transfer, because R5 runs a different program (full padded length, `lam`\n   tightening) and its profile is monotone where R4's turns over.\n3. **\"Padded charge is 0.0 on every single frame, so `sum_charge_extend` is the operative lemma\n   and `sum_charge_extend_le` is never exercised.\"** Wrong at `pe = 8`: **0.100063**. The zero\n   holds at `pe <= 7` only.\n\nNote what 1 and 3 have in common: both were true of the **8 frames that had run** and false of\nthe **9th**, and in both cases the 9th is the one that matters. Reading a monotone-looking\nprefix as a converged whole is the error, and it is the third time this session the same shape\nhas bitten (the `T <= 6` profile; the stale `.lake` tree; this).\n\n### What survives, and one conservative choice that paid off within the hour\n\n- **`fe54aa347ff` is still correct as Lean.** `padded_tail_charge_eq_zero` is *conditional* on\n  `Gamma J <= lam`; at `pe = 8` that premise evidently fails for some row, so the theorem simply\n  does not apply there. A conditional lemma is not refuted by its hypothesis failing.\n- **Keeping `sum_charge_extend_le` was right, for exactly the reason given.** Its retention note\n  read: *\"nothing yet proves the charge is zero at EVERY admissible ascent point rather than at\n  the nine measured ones.\"* The counterexample arrived two frames later. The tail-bounded form\n  is **load-bearing at `pe = 8`** and must not be removed.\n- `tail 0.0` still holds at all nine frames — it is the *padded block*, not the geometric tail,\n  that is non-zero at `pe = 8`.\n\n### 🛑 The probe cannot complete in one harness window — the checkpoint is now REQUIRED\n\nRun 1: killed at 90 min with R5 at 7/9. Run 2: killed at **120 min, the maximum**, with R5\ncomplete and R6 unstarted. Timings are reproducible: R1-R4 ~58 min both times, R5 ~55 min.\nR6 needs more than the ~2 min left. **Do not simply restart it** - the harness note is explicit\nthat a job already at the longest window should not be re-run unchanged, and two data points say\nit does not fit.\n\nSo the checkpoint is no longer a nice-to-have. Design constraints, measured:\n\n- R5 needs **`_r4`** (the per-`(pe,T)` records, to pick the worst frame) and **`_ARG[(pe,T)]`**\n  (the ascent point, as a warm start). A flag cannot skip R4; state must persist.\n- The probe is **deterministic**: `pe = 2` returned `2.74201217067973621` byte-identically across\n  both runs. So a checkpoint is sound in principle.\n- Key it on a hash of **both** sources - this probe and the executed\n  `rev_e_infinity_edge_limit_probe.py` - and make a key mismatch **refuse to load**, loudly, so\n  no report can claim 6/6 fresh from a resumed run.\n- **Do NOT** pass the worst frame in as a hint. That turns R5's frame selection from a\n  measurement into an input.\n- **Do NOT** narrow `TMAX`/`JPAD`/`PEMAX` to fit the budget. Correction 2 above makes that\n  worse, not better: `PEMAX` may need to **grow**.\n\n### Consequences for the arc\n\n- **#7419 still cannot merge on its own standard.** R6's cut is the one number its conclusion\n  needs and it has never been computed.\n- **`PEMAX` must be re-measured**, not inherited. If `B_allT` keeps rising past `pe = 8` the\n  1.56363x is itself a lower bound and the G1-free cut is wider still.\n- **Quote 1.56363x, not 1.23x and not 1.517x.** Both earlier figures were partial-run artifacts\n  of mine; 1.23x was the `T <= 6` smoke range and 1.517x was the 8-frame prefix.\n\n\n## 🛑 2026-10-10 — R6 EVALUATED, AND IT FAILS. Scope-(a) negative, with the target quantified\n\nR6 never ran inside either killed run. Evaluated directly from R5's recorded `B_allT`, executing\nthe probe's own prelude so `cut_for`, `xrun`, `E_INF_7335` and `B_TOP_CERT` are the **committed**\ndefinitions (nothing retyped), with `xrun` memoised across the two thresholds — which cannot\nchange the answer, since the two `cut_for` calls differ only in `th`.\n\n    E_INF_7335  = 2.439296455120784027065\n    B_TOP_CERT  = 2.253735567000904882966        (#7349, certified)\n    B_allT      = 3.37712160481715115067163      (R5, pe = 8, lam = 0.010434072)\n\n    cut via G1   (B_top, B_top)  = 27     ->  6,325,874 blocks   ENUMERABLE\n    cut G1-FREE  (B_top, B_allT) = 48     ->  NOT enumerable (> 32)\n    widening                     = 21\n\n    R6 verdict (cut_free <= 32):  FALSE\n\n**`cut via G1 = 27` reproduces #7349's cut exactly**, which is the consistency check that makes\nthe 48 credible rather than a harness artifact.\n\n### The verdict, scoped per AGENTS.md\n\n**Scope (a), not (b).** What is established: *the concave relaxation plus the `u^2 >= u`\ntightening, as assembled, gives a `B_bot` that is not tight enough to make the G1-free cut\nenumerable.* That constrains a **magnitude**, not an ingredient. Nothing here shows no `B_bot`\ncan be tight enough — and the required tightness is now a number rather than a hope.\n\n### How tight `B_bot` has to be — the forward target\n\n`cut_for = max{ell : xrun(ell) > th}` with `th = E_INF - B_top - B_bot`, so\n`cut <= K  iff  xrun(K+1) <= th  iff  B_bot <= E_INF - B_top - xrun(K+1)`:\n\n| goal | `xrun(K+1)` | `B_bot` must be <= | as a ratio of the enumerated max | overshoot now |\n|---|---|---|---|---|\n| **cut <= 32** (enumerable at all) | `xrun(33) = -2.37879957477410162` | **2.5643604628939807681** | **1.1873125x** | **0.8127611419** |\n| cut <= 27 (lose nothing vs G1) | `xrun(28) = -2.11794595238436931` | 2.3035068405042484508 | 1.0665359x | 1.073614764 |\n\nSo the bypass needs `B_bot` tightened from **1.5636x to 1.1873x** — a **24 % improvement** — to\nbe enumerable at all, and to **1.0665x** to cost nothing against the G1 route. For calibration,\n#7349's top edge reached **1.04x** by the same concave-relaxation route, so 1.1873x is not\nobviously out of reach. **That is the number the next attempt is aiming at, and it was not\navailable before this evaluation.**\n\n### Where the remaining looseness is, and what it is NOT\n\n- **`lam` is already doing work** — `lam* = 0.010434072` is non-zero, so the integrality-gap\n  tightening is exercised, not discarded. The residual 1.5636x is what survives it.\n- **`PEMAX` is the open flank.** `B_allT`'s maximum sits at `pe = 8`, the **last frame scanned**\n  (`pe = 6 ≡ pe = 7` is a local flat; `pe = 8` jumps +0.10004). If the bound keeps rising,\n  1.5636x is itself a lower bound and the cut of 48 is optimistic. **Re-measure `PEMAX` before\n  trusting 48 as the gap to close.**\n- The padded charge at `pe = 8` is **0.100063** — the only frame where it is non-zero, and\n  almost exactly the `pe = 7 -> 8` jump. Worth checking whether the `pe = 8` excess IS the\n  padded charge: if so, a tighter padding argument at that one frame recovers most of it.\n\n### 🛑 R6's real cost, and the probe's true total\n\nMeasured: `cut_for` is `max(ell for ell in range(1, 3000) if xrun(ell) > th)`, i.e. ~2,999 calls\nto the committed `_ap_value` on a length-`ell` word at 1e-40 scale. **2610 s (43.5 min)** for the\nfirst threshold; the second was **0 s** purely because of the memoisation. Un-memoised, as the\nprobe runs it, **R6 is ~87 min on its own.**\n\nSo the probe's true total is **R1-R4 ~58 min + R5 ~55 min + R6 ~87 min = ~200 min** against a\n**120-min** harness ceiling. It does not fit, and no single-window restart can make it fit. This\nalso corrects my own claims twice over: I called R6 \"seconds of work\", then \"minutes\". It is\nthree quarters of an hour even memoised.\n\n**Two safe speedups, both verifiable, neither changing a result:**\n\n1. **Memoise `xrun`.** The two `cut_for` calls share every value. Halves R6. Zero semantic change.\n2. **Early-break on monotonicity.** `best` stops moving at `ell ~ 250` and `xrun` is antitone over\n   the range (checked: `xrun(33) > xrun(49)`). Verify antitonicity over the scanned window and\n   break once `xrun(ell) <= th`, and R6 becomes near-instant — the scan to 3000 is ~12x wasteful.\n   **Verify, do not assume**: the probe deliberately scans the full range, so the monotonicity\n   has to be established rather than asserted.\n\n### Consequence for the arc and for #7419\n\n- **A1 does not close as assembled.** The G1 bypass is live but not yet a tool, and that is now a\n  measured statement with a target attached rather than a verdict.\n- **#7419's conclusion needs rewriting, not just its figures.** Its body says the next step is\n  \"the same tightening rather than a new idea\"; the tightening has now been applied and leaves\n  1.5636x. The honest headline is: *the concave route transfers, the `u^2 >= u` tightening is\n  exercised, and the resulting cut is 48 — unenumerable, 21 wider than the G1 route, needing a\n  further 24 % on `B_bot`.*\n- **G1 itself is untouched** (`qou-o7c0`): still neither proved nor refuted. It has not become\n  more necessary — the bypass is a magnitude short, not wrong.\n\n## 2026-10-10 — the `pe = 8` padding lead: CONFIRMED in mechanism, worth only 12.3 % of the gap\n\nCheap falsifiable check on the hypothesis recorded above, done in exact arithmetic (`Decimal`,\nprec 40) over R5's own committed figures — **no probe run**, so it costs nothing and is\nreproducible from this bean alone.\n\n| `pe` | ascent `G_λ(w)` | all-`T` certified bound | bound − ascent |\n|---:|---|---|---|\n| 0 | 1.53872109027161153 | 2.15980237611828596 | 0.62108128584667443 |\n| 6 | 3.27708095409687544 | 3.27708095412283411 | 2.595867e-11 |\n| 7 | 3.27708095409687544 | 3.27708095412057675 | 2.370131e-11 |\n| 8 | 3.27705877732425894 | 3.37712160481715115 | **0.10006282749289221** |\n\n### 1. The hypothesis is CONFIRMED — the `pe = 8` excess IS the padded charge\n\n`bound − ascent` at `pe = 8` is `0.10006282749289221`, which matches the reported padded charge\n`0.100063` to every digit the report carries. So the `pe = 8` frame's bound is exactly its own\nascent value plus the charge the padded tail contributes, and nothing else. The mechanism is\nsettled: a tighter padding argument at that one frame would remove precisely that much.\n\n### 2. 🛑 And it REFUTES my own claim that this would \"recover most of the overshoot\"\n\nThe sentence recorded above — *\"a tighter padding argument at that one frame recovers most of\nit\"* — is **wrong**, and this is the correction. Removing the padded charge entirely gives\n\n```\nB_allT - charge = 3.27705877732425894  =  1.5172957 x the enumerated Xbot max\nrequired for cut <= 32                 =  1.1873125 x\nrequired for cut <= 27 (G1 parity)     =  1.0665359 x\n```\n\nThe overshoot against the `cut <= 32` target is `0.81276114192317038`. The padded charge is\n**12.31 %** of it. Killing the charge outright still leaves **0.71269831443027817** short of\n`cut <= 32`, and `0.97355193682001049` short of G1 parity. **The padding is not the obstruction.**\n\n**The live obstruction is the relaxation's own integrality gap**, after the `u_j^2 >= u_j`\ntightening at `lam = 0.010434072` has already been applied: `1.5173x` against a required\n`1.1873x`. That is where A1 has to find its 24 %, and it is a statement about the concave\nrelaxation itself, not about the certificate's bookkeeping at the padded tail.\n\n### 3. The `PEMAX` worry is WEAKENED, not confirmed\n\nThe note above says *\"if the bound keeps rising, 1.5636x is itself a lower bound\"* — read off the\n**bound** column, which does rise at `pe = 8`. Read off the **ascent** column instead and the\npicture inverts: `pe = 6` and `pe = 7` agree to 18 digits, and `pe = 8` is *marginally lower*\n(`3.27705877732425894` vs `3.27708095409687544`, down 2.22e-8). So the relaxed supremum has\n**saturated** by `pe ~ 6`; only the certificate's slack grows at `pe = 8`.\n\nThat does not make `PEMAX` safe — a saturated ascent over three frames is not a proof of\nsaturation, and the whole point of the `pe` scan is that the ascent is where the mathematics\nlives. But the specific reason for alarm I gave (a rising bound at the last scanned frame) is an\nartifact of the charge, and `PEMAX` drops below the integrality gap in priority.\n\n### 4. Why `pe = 0`'s gap is large and uninteresting\n\n`0.62108` at `pe = 0` is **not** charge: it is the certificate reporting against\n`max(integer incumbent 2.1598, G_λ(w) = 1.5387)`, i.e. the incumbent dominating a weak ascent\npoint. It says nothing about padding or about the relaxation's tightness.\n\n**Next on A1**, re-ordered by this finding: the relaxation's integrality gap (the 24 %), not the\npadding and not `PEMAX`. The keyed checkpoint + `xrun` memoisation remain needed to run anything\nend-to-end, but they are infrastructure, not the front.\n\n## 2026-10-10 — 🟥 THE OBJECTIVE-PENALTY ROUTE IS EXCLUDED, with a floor and a reopening condition\n\nFormalize-first prune, done entirely from the recorded figures and the probe's own source — **no\nprobe run**. This supersedes both leads the section above re-pointed to, because it bounds them\nsimultaneously. Lean:\n[`QOU/BraidKnot/PenaltyFamilyCeiling.lean`](folio/quantum-observable-universe/lean/QOU/BraidKnot/PenaltyFamilyCeiling.lean),\n10 theorems, `lean`-direct exit 0 with `-DautoImplicit=false -s 65536`, no warnings, all ten\nsorry-free (`#print axioms`: `propext`, `Classical.choice`, `Quot.sound` only).\n\n### The argument\n\nThree steps, none of them about `G`:\n\n1. **A bounded penalty buys at most its own depth.** If a bound `B` is valid for `f + h` and\n   `h >= -M`, then `f <= B + M` everywhere (`drop_le_of_bounded_penalty`).\n2. **A separable penalty's depth is `J` times its per-row depth** (`sum_penalty_ge`). A *padded*\n   row sits at `u = 0`, where every penalty in the family vanishes — so the depth does **not**\n   grow with block length. Same `T`-freeness as `Gamma_j`.\n3. **The deepest an admissible per-coordinate penalty can dip is `-lam/4`**\n   (`unit_penalty_ge_neg_quarter`), and the depth is attained at the half-integer\n   (`unit_penalty_eq_neg_quarter`), so the cap is the right number rather than vacuously loose.\n   The inequality is `lam*(t - 1/2)^2 >= 0`, so it needs **no** `0 <= t <= 1` hypothesis — the\n   first draft carried two and Lean's linter reported both unused. That matters: the depth is a\n   property of the cell shape alone and transfers to every cell without a per-cell argument.\n\n### The result — a FLOOR, charge-free\n\n`certified_floor`: if the unpenalised objective reaches `S` somewhere and the penalty never dips\nbelow `-M`, **every** bound valid for the penalised objective is at least `S - M`.\n\n    sup_real G  >=  3.27708095409687544      (the lam = 0 ascent at pe = 6, KKT residual 9.4e-14)\n    M           <=  26 * lam_max / 4  =  0.339107341038438415      (lam_max = ln q0/2, J = JPAD = 26)\n    ------------------------------------------------------------------------------------\n    floor       >=  2.937973613058437025  =  1.360297426 x the enumerated Xbot maximum\n    cut <= 32   requires 2.5643604628939807681  =  1.187312548 x\n\n**The floor EXCEEDS the requirement by 0.373613150**, so the family is **excluded**, not merely\nshort (`floor_exceeds_cut32_requirement`). G1 parity is 0.634466773 out of reach.\n\n### 🛑 And my own first arrangement of this was weaker and subtly wrong\n\nI first compared the depth `0.3391` against the *certificate's* overshoot\n`B_allT - need32 = 0.8128` and reported \"a factor 2.4 short\" (commit `ee171422404`). `B_allT`\nbundles the padded box charge `0.100063` in with the relaxation gap, so that arrangement\n(a) credits the penalty for work the padding lead would have to do, and (b) states the\nobstruction as a *shortfall*, which leaves open the reading that padding + penalty **together**\nmight close it. The floor is charge-free — it binds with the charge set to zero — so it closes\nthat reading. Corrected in `0a51d0cc5a2`; the honest budget figure is **2.1x**, not 2.397x.\n\n### What this does to the two leads of the previous section\n\n- **The padding lead (0.100063) cannot rescue the route.** The floor already assumes it has been\n  taken in full.\n- **A finer `lam` grid cannot either** — and the grid *is* coarse. Read from source,\n  `_LAMS = [LAM_MAX * f / 20 for f in (0, 4, 10)]` is **three points**: `0`, `0.2 lam_max`,\n  `0.5 lam_max`. Verified exactly: `0.2 * lam_max = 0.010434072032` against the reported\n  `lam* = 0.010434072` (|diff| 3.2e-11). So `lam*` is the **middle of a three-point grid** —\n  genuinely bracketed, resolution ±0.3 `lam_max`, and the top half of `[0, lam_max)` never\n  sampled. Refining it is legitimate and is now known to be worth at most `0.339 - 0.068`.\n- **`lam* = 0.010434072 = ln q0 / 10` is a GRID ARTIFACT, not a derived constant.** It is\n  `(1/5) * (ln q0 / 2)`, and `ln q0 = 0.10434072...`, which is why the digits look like a\n  one-place shift of `ln q0`. Do not \"derive\" it.\n\n### A second source-level defect, independent of the ceiling\n\nStage 1 scans `lam` at **one** frame, `_pe_scan`, chosen as the `pe` maximising R4's **ascent**;\nstage 2 then applies that fixed `lam*` to every frame, and the bound **binds** at the frame with\nthe largest **charge**. Those are different frames, and that is provable from the recorded\nstage-2 column alone: `pe = 6`/`pe = 7` have ascent `3.27708095409687544` against `pe = 8`'s\n`3.27705877732425894`, yet `pe = 8` carries the largest bound. At the ascent-argmax frame the\npadded charge `lam` exists to kill is `2.4e-11`; at the binding frame it is `0.1`. So `lam` is\nselected where its advertised mechanism is inactive and applied where it is worth `0.1`.\n\nWorth fixing on general grounds — but by the ceiling it cannot close A1 either, so it is\nhygiene, not the front.\n\n### The free improvement that is also capped: the sawtooth\n\nThe pointwise-optimal admissible penalty is **not** `lam(u^2 - u)` but the sawtooth\n`lam * frac(u) * (frac(u) - 1)`, which vanishes at **every** non-negative integer instead of\ngrowing like `lam u^2`. Consequences, all verified:\n\n- **Valid** — it is `0` at every integer, so `sup_integer G` is unchanged.\n- **Concavity-preserving at the same `lam`** — same curvature `2 lam` on each cell interior, and\n  its derivative jumps **down** by `2 lam` at each integer, which is what concavity wants.\n- **Pointwise no worse** — the two coincide on `[0, 1]`, and for `u >= 1` the quadratic has gone\n  non-negative (`quadratic_nonneg_of_one_le`) while the sawtooth stays non-positive\n  (`sawtooth_le_quadratic_of_one_le`). Numerically checked over `u` in `[0, 6]`, 0 violations.\n- **Capped by the same `-lam/4`**, so it is a cleaner formulation, not a way out.\n\n🛑 I briefly thought the sawtooth at `lam = lam_max` would cancel `G`'s curvature exactly and make\nthe relaxation **exact**. **It does not, and the reason is worth recording.** That needs `G`'s\nper-coordinate curvature to be the constant `-ln q0`, which it is not: `dG_coord`'s `x`-dependence\nruns through `Rg(b+x)`, `Wg(h-x)` and a `gx(...)` term per pair, all nonlinear, so the\n`-(LNQ - 2 lam) x` term is only part of the curvature and `G` is not separable (the pair terms\n`epsx(g) - epsx(g + u_jp - u_j)` are genuine cross terms). Checked against the source before\nwriting it down, which is the only reason it is in this paragraph rather than in a PR body.\n\n### What reopens the route — the one falsifiable condition\n\n`budget_needed_for_cut_32`: the per-row curvature budget would have to satisfy\n\n    lam  >=  4 * (3.27708095409687544 - 2.5643604628939807681) / 26  =  0.1096493063  =  2.102 x lam_max\n\nand `0.1497806329 = 2.871 x lam_max` for G1 parity. **`lam_max = ln q0 / 2` is a SUFFICIENT\nconcavity condition in the probe, not a measured budget** — `G` carries extra negative curvature\nfrom exactly the `Rg` / `Wg` / `gx` terms above — so the true admissible budget may be larger and\nmeasuring it is a well-posed question. That measurement is now the only thing that reopens the\npenalty route, and it is cheap compared with a probe run: it is a Hessian bound on `G`, not a\nsearch.\n\n### Where the room actually is\n\nThe exclusion is **scope (b) for the objective-penalty route, conditional on the budget**. It says\nnothing against changing the **feasible set** rather than the objective — a disjunctive /\nsupport-branching relaxation, in which each coordinate is split `u_j = 0` against `u_j >= 1` and\nthe box lower bound on the second branch becomes `1` rather than `0`. That removes exactly the\nmechanism the probe's own docstring names as the gap's source (\"an arbitrarily small displacement\non arbitrarily many rows\"), and it is outside the family this prune covers. The obstacle there is\nbranch count (`2^J` in general); whether the antitonicity of `Gamma_j` makes the optimal support an\ninitial segment — which would cut it to `J + 1 = 27` branches — is **not established** and is the\nnext question worth a Lean lemma rather than a probe.\n\n### Minor, noted not acted on\n\n`SupergradientCertificate.lean`, `SearchCoercivity.lean` and now `PenaltyFamilyCeiling.lean` are\n**not imported by `QOU.lean`**, so `lake build QOU` does not check any of the arc's Lean —\nonly `lean`-direct and `scripts/lean-library-sweep.py` do. That is precisely the \"standalone\nlibrary file escapes every per-block checker\" hazard AGENTS.md names. Adding them would change\nwhat the root module gates on, so it is an owner call, not a tidy-up.\n\n## 2026-10-10 — the reopening condition FIRED, then CLOSED on measurement. Three readings, in order.\n\nI published the exclusion above as **conditional** on `lam_max = ln q0 / 2` being the real\nconcavity budget, and wrote `budget_needed_for_cut_32` precisely so that the condition was a\nnumber someone could go and measure. It was measured within the hour, by me, and the sequence\nmatters more than the answer.\n\n| reading | method | budget | vs `lam_max` | needed `2.1018x` |\n|---|---|---|---|---|\n| 1. published | assumed `ln q0 / 2` | 0.0521703602 | 1x | not reached |\n| 2. **diagonal of `H_G`** | `max_i H_ii` | 0.4130496872 | **7.9173x** | **REACHED — looked like a reopening** |\n| 3. **full `H_G`** | `lam_max(H_G)` | **0.0643955003** | **1.2343x** | not reached — **CLOSED** |\n\nProducer:\n[`computations/deltalambda/rev_e_infinity_hessian_budget_probe.py`](computations/deltalambda/rev_e_infinity_hessian_budget_probe.py)\n(committed; exits 0 on the measurement, and exits 0 with an explicit **SKIP** banner on a branch\nwhere the relaxation probe is absent, so it can never be read as a pass it did not make).\n\n### The answer\n\n`G + lam*sum(u^2 - u)` is concave **iff** `H_G + 2 lam I <= 0`, i.e. `lam <= -lam_max(H_G)/2`.\nMeasured over the Hessian of the probe's own gradient `dG_coord`, at `mp.dps = 60` with the\nseries caches cleared, at `pe in {0, 4, 8}`, `T in {4, 8, 12, 20, 26}` and three `u` levels:\n\n    tightest sampled   lam <= 0.06439550031177121   at pe = 0, T = JPAD = 26, u ~ 0\n                            = 1.2343311 x ln q0 / 2\n    floor at that budget    3.27708095409687544 - 26*0.0643955.../4  =  2.858510202070363\n                            = 1.323505444 x the enumerated maximum\n    cut <= 32 requires      2.564360462893981  =  1.187312548 x\n    margin                  0.294149739176   (it was 0.373613150 at ln q0 / 2)\n\nSo the probe's `ln q0 / 2` is **conservative by 23 %, not by the 110 % the route needs.** Raising\n`lam` to its true limit deepens the penalty from `0.339107341` to `0.418570752` and moves the\nfloor from `1.3603x` to `1.3235x`. **The exclusion survives, and is no longer conditional on a\nsufficient bound** — Lean `floor_at_measured_budget_exceeds_cut32` (11 theorems now, all\nsorry-free).\n\n### 🛑 Reading 2 is the trap, and I would have published it\n\n`lam_max(H_G) >= max_i H_ii`, so the **diagonal** also bounds the budget from above — and\nloosely. At `T = 26` the diagonal reads `max_i H_ii = -0.8260994`, giving `lam <= 0.4130497 =\n7.9173x`, which clears the `2.1018x` requirement by nearly 4x and reads as a decisive\n**reopening** of the route I had just excluded. The cross terms — the pair gains\n`epsx(g) - epsx(g + u_jp - u_j)`, which are exactly what makes `G` non-separable — inflate that\nreading by **6.41x**.\n\nI ran the diagonal first *because* it is cheap (`3T` evaluations against `T^2`), wrote the\ncaveat into the script before running it, and still had to re-read my own caveat to avoid\nreporting \"the route reopens at 7.93x\". **Both numbers are printed by the committed probe** so\nthe gap is visible rather than inferred. This is the same shape as the padded-charge error two\nsections up: a quantity that bounds the right thing in the right direction, taken for the thing\nitself.\n\n### And a second trap, which cost a whole run\n\nSecond-differencing `G` at the probe's own `mp.dps = 25` with `h = 1e-18` returns\n\n    max_i H_ii ~ +9e11   (positive curvature, on a provably concave function)\n\n— `(G(u+h) - 2G(u) + G(u-h))/h^2` loses ~36 digits. The committed probe central-differences the\n**gradient** instead (one order of difference, not two), at `dps = 60`, and reports the\nHessian's own pre-symmetrisation **asymmetry** as a conditioning witness: measured `< 2.4e-41`\nat every point, against entries of order 1. A symmetric matrix that comes back asymmetric is the\ncheapest available signal that the step or the precision is wrong, and it costs nothing.\n\n### What this does and does not settle\n\n- **Settles:** the objective-penalty route cannot close A1, now including at the true curvature\n  budget rather than at the probe's sufficient one. That is the last of the three leads this\n  arc was carrying (padding charge `0.100063` = 12.31 %; a finer `lam` grid; a larger budget).\n- **Does not settle:** the measurement samples uniform `u` at three levels, `pe in {0,4,8}`, and\n  `T <= JPAD`. A sampled point is an **upper** bound on a budget that is an infimum over the\n  domain, which is why a value *below* the requirement closes the route and a value above it\n  would have proved nothing. Unmeasured: non-uniform `u`, points near the domain boundary, and\n  `T > JPAD`. The budget also **decreases** with the row count throughout the sample (`T = 4`:\n  5.05x, `8`: 2.67x, `12`: 1.90x, `20`: 1.38x, `26`: 1.235x) and is still decreasing at\n  `T = JPAD`, so the relevant value is at most the one reported — the exclusion gets *stronger*\n  with the row count, not weaker.\n- **Unchanged:** the room is in the **feasible set**, not the objective. Support branching\n  (`u_j = 0` against `u_j >= 1`, so the box's lower bound on the second branch is `1`) is outside\n  the family this prune covers, and whether `Gamma_j`'s antitonicity makes the optimal support an\n  initial segment — `J + 1 = 27` branches instead of `2^26` — remains **not established** and is\n  the next Lean lemma worth writing.\n\n### Two infra findings from verifying the above\n\n- **🛑 The module-const precision gate was red because of me, and all five LOSSY entries in the\n  corpus were in my new probe.** `SUP_G_LOWER`, `ENUM_XBOT`, `NEED_CUT32`, `NEED_CUT27` and\n  `REQ_CUT32` were `mp.mpf('...')` at module scope, i.e. built at the default `mp.dps = 15` and\n  already truncated when the first comparison read them. The substance is unaffected — the\n  conclusion turns on the third digit, not the sixteenth — but **the digits past 15 in the\n  probe's own printed floor were not trustworthy**, which is exactly the class\n  `module_const_precision_audit.py` exists to catch. Fixed as it prescribes\n  (`set_compute_dps()` above the constants); LOSSY `5 -> 0`, that gate exits 0, and the\n  measurement reproduces byte-for-byte. Imported from the **package**\n  (`qou_substrate.precision`) rather than the bare `_precision` shim, and both the measurement\n  and SKIP paths re-verified under `env -u PYTHONPATH` — the `_path_bridge` ordering trap.\n- **The library sweep's verdict is non-deterministic** — `1 ok` on one run and\n  `UNVERIFIED (missing olean <pkg>, build order)` on later ones, naming `Qq` then\n  `LeanSearchClient`, both of which are present on disk in **both** olean trees. Tracked as\n  bean `qou-fo7l` with the per-run table; not chased here. Run 1's `Batteries.Data.Array.Merge`\n  WAS a genuine gap and `scripts/lean-sync-olean-trees.sh` closed it (paper mathlib tree\n  `2713 -> 3486` oleans), so the sync is worth knowing about on its own. The Lean's green rests\n  on `lean -DautoImplicit=false -s 65536` exit 0 plus `#print axioms` clean on all 12\n  declarations, and on the one clean sweep run.\n\n## 2026-10-10 — support branching: antitonicity does NOT license the 27-branch reduction (Lean)\n\n[`SupportBranchingValidity.lean`](https://github.com/litlfred/qou/blob/claude/bring-surface-categorical-trace-wtrwtb/folio/quantum-observable-universe/lean/QOU/BraidKnot/SupportBranchingValidity.lean),\n7 theorems, `lean -DautoImplicit=false -s 65536` exit 0, `#print axioms` clean (no `sorryAx`).\nAll statements are over arbitrary real functions; no probe number enters.\n\n1. **A fixed-`w` supergradient certificate is invariant under the support split**\n   (`affine_box_max_eq_split_max`, `certificate_split_eq`). Per coordinate, `max g(x-w)` over\n   `{0} ∪ [1,U]` equals the max over `[0,U]` for `U >= 1`: both endpoints survive the split.\n   So branching helps only if the ascent point is re-solved per branch — one concave solve per\n   branch. This was the unverified \"the architecture cannot exploit integrality\" remark; it is\n   now a theorem.\n2. **Antitone `Gamma_j` alone does not make an initial segment optimal**\n   (`antitone_slope_not_sufficient`): two concave rows, slopes 2 > 1 at the origin, curvatures\n   3 and 1/10; on `u >= 1` row 1 reaches 5/2 while row 0 never exceeds -1. The slope at `u = 0`\n   says nothing about the value on `u >= 1`, which is where a support branch lives.\n3. **What it does license** (`sum_le_sum_initial_segment`, `separable_branch_max_le_initial`):\n   for a SEPARABLE branch bound `sum_{j in S} c_j` with `c` antitone, initial segments dominate,\n   so `2^J -> J+1`. But such a bound needs no branching at all\n   (`separable_branch_le_positive_part`), and `G` is not separable (pair terms).\n\nScope: (b) for the implication \"antitone Gamma ⟹ initial-segment support suffices\" (a proved\ncounterexample shows it does not follow). Whether `G` itself has an initial-segment-optimal\nsupport is NOT settled — it would need an exchange property of `G`, unmeasured.\n\n**New lead, not yet checked against the literature in the library (corpus-grep for\nMurota / L-natural / discrete convex analysis: no hits).** `G` has exactly the form\n`sum_j phi_j(u_j) + sum_{j<jp} psi(u_jp - u_j)` with every univariate piece concave\n(one-body `-R`, tail `-W`, cost `-(ln q0/2) u^2`, linear wall cost, pair `-eps(g + d)`). On `Z^J`\nthat is the textbook L♮-concave form (Murota, *Discrete Convex Analysis*, 2003), whose integer\nmaximum is characterised by local optimality over `±χ_X` and found by steepest ascent without\nenumeration. If that holds here, the integer maximum per `(pe, T)` is certifiable directly, and\nthe integrality gap the relaxation fights would not need branching. To verify before relying on.\n\n## 2026-10-11 — the L♮ form is ESTABLISHED, not merely credible: the structural half is proved\n\nConverging on the sibling's lead (`96c3c65e83e`) rather than re-deriving it, per the\nparallel-exploration rule. Their result 1 — *\"a fixed-`w` supergradient certificate is invariant\nunder the support split\"* — is the remark I had left **unverified** at the end of my previous\nentry (*\"the architecture may be structurally unable to exploit integrality\"*). It is now their\ntheorem, and I did not re-prove it.\n\nWhat they flagged *\"to verify before relying on\"* was the L♮-concave form. **Both halves of the\nstructural claim are now proved**, and only the algorithmic half is left.\n\n### The chain, and where each link now stands\n\n| link | status |\n|---|---|\n| **C1** `G = Σ_j φ_j(u_j) + Σ_{j<k} ψ(u_k − u_j)` | read off the live source; 5/5 fragments asserted machine-side, so a reshape of `G` fails the probe instead of passing on a stale reading |\n| **C2** every univariate piece concave | **PROVED** — `neg_exp_series_concave` |\n| **C2b** the premise that proof consumes (coefficients positive) | **EXHAUSTIVE** — all 62,946 of them |\n| **C1 + C2 ⟹ discrete midpoint concavity** | **PROVED** — `concave_exchange_inward` + `parity_spread` |\n| **⟹ `G` is L♮-concave on `ℤ^J`** | **established** |\n| local optimum over `±χ_X` ⟹ global; steepest ascent terminates | **OPEN — nothing downstream may assume it** |\n\n### C2 is a theorem, and the reason is one line of reading\n\nWith `t = q₀² > 1` and `L = ln t > 0`, every univariate piece of `G` is **minus a non-negative\ncombination of decaying exponentials**, straight off the producer's own definitions:\n\n- `epsx x = −log(1 − t^{−x}) = Σ_{k≥1} (1/k)·e^{−kLx}` — Mercator, all coefficients `1/k > 0`;\n- `R x = Σ_{r≥1} c_r e^{−rLx}` with `c_r = t^{−r}/(r(1 − t^{−r})) > 0`, which is literally what\n  the code accumulates as `_ER[r] * z**r`;\n- `W y = epsx y + Σ_{r≥1} ((D_r − 1)/r)·e^{−rLy}`, where the `− 1` is the producer's own\n  splitting off of `δ = 0`, so `D_r − 1 = Σ_{δ∈Δ, δ≥1} t^{−rδ}`.\n\nA non-negative combination of `e^{−rLx}` is convex, hence `−R(b+u)`, `−W(c−u)` and `−epsx(g+d)`\nare concave. `neg_exp_series_concave` is that statement in the two-point form\n`concave_exchange_inward` consumes, over a `Finset` — so it is **uniform in the truncation order\n`RSER`**: a partial sum of a non-negative combination is one too.\n\n**C2b, the premise, is verified exhaustively rather than sampled.** All **62,946** `W`\ncoefficients over `pe = 0..8`, `T = 1..26`, `r = 1..269`, plus all 269 `R` coefficients:\n`min(D_r − 1) = 1.743778818e-49` (at `pe=0, T=1, r=269`) and\n`min t^{−r}/(1−t^{−r}) = 4.17585777776e-25`. Both strictly positive. Note where the minimum\nsits — **at the truncation edge `r = RSER`**, which is exactly where a sampled check would have\nmissed it. Also provable in general: `1/(1−w) > 1` for `0 < w < 1` covers `m = 0`, and for\n`m ≥ 1` the head already contains the `δ = 0` term `= 1` plus a positive tail. Now wired into\nthe probe as check C2b.\n\n### The implication, proved rather than cited\n\n[`QOU/BraidKnot/LNaturalConcaveForm.lean`](folio/quantum-observable-universe/lean/QOU/BraidKnot/LNaturalConcaveForm.lean)\n— **8 theorems**, `lean -DautoImplicit=false -s 65536` **exit 0**, `#print axioms` clean on all\neight (no `sorryAx`), `scripts/lean-library-sweep.py --only-exact` **1 ok / 0 RED**.\n\n- **`concave_exchange_inward`** — a concave `φ` cannot lose by an inward exchange preserving the\n  sum. Parametrising the inward pair as `p = (1−t)x + ty`, `q = tx + (1−t)y` makes it one line,\n  no division, no `ConcaveOn` instance. Handles the separable part outright, since\n  `|p_j − q_j| ≤ 1`.\n- **`parity_spread`** — the DIFFERENCE part is where it could fail, and the obstruction is\n  concrete: `(d_p, d_q) = (1, −1)` against `(d_x, d_y) = (0, 0)` would demand\n  `ψ(0) + ψ(0) ≤ ψ(1) + ψ(−1)`, **false** for concave `ψ`. With `m = x_j+y_j = 2s+r`,\n  `n = x_k+y_k = 2t+e`, `A = x_j−y_j`, `B = x_k−y_k`:\n\n      (d_p − d_x)(d_p − d_y)  =  ((r − e)² − (A − B)²)/4 ,\n\n  so betweenness holds exactly when `(r−e)² ≤ (A−B)²` — and `r ≡ A`, `e ≡ B` (mod 2), so either\n  `r = e` (left side 0) or `r ≠ e`, forcing `A ≠ B` and `|A−B| ≥ 1`. **Excluded by parity, not\n  by magnitude.**\n- `exp_decay_convex`, `neg_exp_series_concave` — C2, above.\n- `between_of_product_nonpos`, `difference_between_of_parity`, `exchange_sum_eq`,\n  `midpoint_concave_add` — the assembly.\n\n### Direct check of the conclusion: 1876 non-trivial integer pairs, 0 violations\n\n[`rev_e_infinity_lnatural_concavity_probe.py`](computations/deltalambda/rev_e_infinity_lnatural_concavity_probe.py),\nnow 5/5. Tightest slack `+0.00709354725729` at `pe=0, T=8`. `H_G`'s off-diagonals (the\ncontinuous shadow of the difference coupling) are `≥ +0.00045` throughout.\n\n### 🛑 C4 passed VACUOUSLY twice before it tested anything, and I nearly reported the first one\n\nThe most reusable finding here.\n\n1. **13 pairs out of ~900, and the tightest was an identity.** Uniform-random integer vectors\n   almost all violate `G`'s pair constraint (`u_j − u_jp < b0(jp) − b0(j)`) and return `−inf`.\n   Worse, the reported \"tightest slack `0.0`\" was at `x = [1,1,1]`, `y = [0,0,0]`, where\n   `{floor mid, ceil mid} = {y, x}` — **the inequality is an identity, slack zero by\n   construction.** It printed `PASS`.\n2. **Non-decreasing vectors — correct reasoning, still vacuous.** Non-decreasing `u` does make\n   the pair constraint automatic (`u_j − u_jp ≤ 0 < g`). But the per-row ceiling\n   `bT − b0(j) − 1` **decreases** in `j`, so such a vector hits its own ceiling immediately:\n   **44 vectors out of 6000, every one trivial.** 0 tested.\n3. **Derive the admissible set instead of guessing a family.** It is a system of consecutive\n   difference constraints, and drawing **backwards** from row `T−1` works where drawing forwards\n   dies — the ceiling and the difference constraint bound the same end. **97 % of forward draws\n   failed; backwards essentially all succeed.** 1876 non-trivial pairs.\n\nTwo guards now in the probe so it cannot recur silently: trivial pairs are **excluded and\ncounted**, and C4 **fails below 100 non-trivial pairs** rather than passing on a handful. I kept\nthat threshold rather than lowering it to fit the 38 the second fix produced.\n\nThe derivation also exposed geometry that was not obvious: for `j < pe` the row gap is 1, so an\nadmissible integer `u` is **non-decreasing** there; for `j ≥ pe` the gap is 2, so it may fall by\nat most 1 per row.\n\n### Corpus-grep: the literature is NOT held, measured across all four library tiers\n\nMurota / L-natural / discrete convex analysis, over `library/INDEX.md`, `library/*/sections/`,\n**`library/*/ocr/`** (the fourth tier the documented path misses), `beans/`, `content/`,\n`folio/`, `computations/`, `docs/`: **one hit**, `s00453-026-01372-w` (Algorithmica 2026,\n*Concentration of Submodular Functions and Read-k Families Under Negative Dependence*) — a\ndifferent subject. The sibling's \"no hits\" is confirmed, including on the tier they are unlikely\nto have checked, so the sufficient condition genuinely had to be re-derived. **This is a\ncitation gap worth closing by ingesting Murota**, independently of this arc.\n\nPath 6 also returned `qou-pohg` (*\"the linear-minus-concave-deficit class cannot be excluded by\nthree points\"*, completed 2026-09-04, `QOU/MassTheory/ConcaveDeficitNonExclusion.lean`). **Read\nit: a different arc** — the aggregator-family exclusion in mass theory, not the `Xbot`\nobjective. Not a duplicate, but the nearest prior concave-structure work in the corpus.\n\n### What remains — exactly one thing, and what it would buy\n\n**The algorithmic half**: that a local optimum over `±χ_X` is global, and that steepest ascent\nterminates. Standard consequences of the form, equally not citable here. Cheap verification is\nan exhaustive enumeration at a small frame against a local-search result; the expensive one is a\nproof. **Until then nothing downstream may assume it.**\n\nIf it lands, A1 changes shape: the integer maximum per `(pe, T)` becomes directly computable and\nA1 needs neither the relaxation (gap `1.5636×`), the penalty family (excluded, floor `1.3235×`\nagainst `1.1873×` needed) nor support branching (no 27-branch reduction). **The `T`-free half of\nA1 is untouched by any of this** and still has to come from the coercivity / `Γ`-decay side —\nthat is what stops this being a complete answer.\n\n### 🛑 Where the residual softness actually is — read this before citing \"established\"\n\nThere is **no single Lean theorem saying \"`G` is L♮-concave\"**, because `G` is not formalized in\nLean: it is a Python producer. What is proved in Lean are the *engines*, stated over arbitrary\nreal functions and arbitrary non-negative coefficient families. The assembly against the real\n`G` rests on two non-Lean links:\n\n1. **C1 is a reading of the producer's source**, machine-asserted as five literal fragments.\n   That catches a reshape of `G`, and it does **not** catch a semantic change that preserves\n   those five lines.\n2. **C2b is a check over the producer's grid** (`pe ≤ 8`, `T ≤ 26`, `r ≤ 269`). The general\n   argument for positivity is given above and is airtight, but what is *machine-enforced* is the\n   grid, not the general statement.\n\nSo the honest tier is: **structural claim established, with the producer-to-Lean bridge carried\nby a source assertion and an exhaustive grid check rather than by a proof about `G` itself.**\nThat is strictly stronger than the sibling's \"credible lead\" and strictly weaker than\n\"sorry-free theorem about the objective\". Do not compress it to either.\n\n**Tally confirmed after the fact.** `3359e0e3169`'s message notes the 5/5 run was still in flight\nat commit time, with the figures taken from the confirmed 4/4 run plus C2b/C3 from the live one.\nIt has since completed: **5/5**, and C4 reproduced **identically** — 1876 non-trivial pairs, 1724\ntrivial excluded, 0 inadmissible, tightest slack `0.00709354725729` at `pe=0, T=8`. So every\nfigure in that commit and in the entry above is from a single self-consistent run of the\ncommitted bytes, and the caveat is discharged rather than left standing.\n\n## 2026-10-10 (afternoon) — integer hi_j floor, checkpoint, and the Murota lead CHECKED\n\n**Integer box (`hi_j` floor), scope (a) negative.** Rounding the per-row confinement box to\n`[ceil lo_j, floor U_j]` (sound: Xbot is an integer maximum) moves the all-T bound at `lam*`,\n`JPAD = 26` from `3.377121604817151150672` to `3.376047226439865682559` at `pe = 8`\n(gain 1.07e-3; pe 6/7 gain < 1e-12). Ratio 1.5636x -> 1.5631x; the cut stays 48. The boxes are\nwide (U 12..35) and the ascended rows carry gradient ~1e-12, so almost nothing is charged.\n\n**Checkpoint.** R1–R5 are keyed (sha256 of source-to-stage-end + evaluator + q0 + dps + env);\nrestore measured at 2.2 s, stdout and witness identical apart from timestamps. Commit f3556b276.\n\n**The L♮ (Murota) lead holds, and it is the route.** `G(u) = sum_j phi_j(u_j) +\nsum_{j<j'} psi_{jj'}(u_j' - u_j)` with every piece univariate concave and a domain cut out by\nbox and difference constraints — the L♮-concave form (Murota, *Discrete Convex Analysis*, 2003).\nFor such functions an integer point is a global maximum iff no move `u ± chi_S` improves it,\nand the best move is an s–t min cut (the gain is supermodular with pairwise structure).\n\nMeasured with a scratch script (not committed; `/tmp/claude-0/hj/lnat.py`):\n- split form of `G` equals the probe's `G` to 8e-25; zero-padding leaves `G` unchanged.\n- steepest ascent from `u = 0`, exact min-cut moves, converges in <= 2 steps in every frame.\n  Integer max per frame: pe 0: 1.0762795, 1: 1.7009977, 2: 2.0254822, and **pe = 3..20:\n  2.159802376118285961604** (N = 40 rows), the same profile shifted up by one row per frame.\n  This equals the BMAX=10/BUMAX=3 enumeration exactly — the enumeration cap was not binding.\n- brute force over every `S ⊆ 10 rows`, both signs, all 9 frames at the found optimum:\n  best gain **-0.000759** (pe = 2). No improving move exists, so the min cut is right there.\n- Frame identity, exact: frame `pe+1` with `u_0 = 0` IS frame `pe` shifted — the one-body term\n  `R(b) - R(b+u)` is precisely the pair interaction with the infinite sea of rows below.\n\n**What it would buy.** With `B_bot = 2.159802376118285961604` the G1-free cut is **25**\n(`xrun(25) = -1.96143 > threshold -1.97424 >= xrun(26) = -2.01360`), against 48 now and the\nenumerability limit 32. That would close this bean's goal.\n\n**Still open — do not quote 2.1598 as certified for all T and all pe until both land:**\n1. *Tail lemma (all T).* Rows above the support never help. Sketch: split `S = S1 ∪ S2` with S2\n   in the zero region; each maximal run in the gap-2 AP loses `sum_d mult(d)[delta(2d-1) -\n   delta(2d)] > 0` by reflection symmetry, plus `eps(b_j+1) - ln(q0)/2` per row, plus terms\n   `O(T2^{-2m})` from the support `m` rows below.\n2. *All pe.* Wall rows satisfy `u_j <= u_{j+1}` (gap 1) and pay `ln q0 (pe - j)` each, so deep\n   wall rows cost quadratically against bounded gains.\nAlso pending: the midpoint-concavity spot test (running).\n\n## 2026-10-10 (evening) — final checkpointed run recorded\n\n**Final full run** (witness `rev-e-infinity-xbot-relaxation.witness.json`, computedAt\n2026-10-10T18:15:06Z, two windows from the R1–R5 checkpoint): R1, R2, R3, R4, R5, R5b **pass**;\nR6 **fails by design**. R6 asserts the G1-free cut is enumerable (<= 32). With\n`B_bot = 3.37604722643986568255` (integer box, 1.563x the enumerated maximum 2.1598) the G1-free\ncut is **48**, against **27** via G1 (6,325,874 blocks). So the script exits 1; the red check is\nthis bean's open goal, not a defect. PR #7419 carries this run.\n\n**Midpoint-concavity spot test: result NOT recorded.** It was running in the previous session's\nscratch (`/tmp/claude-0/hj/`), and that container was reclaimed before its output was written\nanywhere durable. Absence of a recorded result is not a result; re-run it in the Murota follow-up.\nThe scratch `lnat.py` (steepest ascent / min-cut check) was lost the same way, so the follow-up\nre-implements it in-repo rather than porting it.\n\n**Next:** the Murota / L♮ certificate as a new PR (owner decision 2026-10-10: new PR after\n#7419), targeting R6 green at cut 25, with the tail lemma (all T) and the all-pe lemma still open.\n\n## 2026-10-10 (night) — L♮ certificate committed as a probe\n\n`computations/deltalambda/rev_e_infinity_xbot_lnatural_probe.py` (re-implements the lost scratch\n`lnat.py`): M1–M6 pass at `pe = 0..20`, `N = 40` rows, `ELLMAX = 3000`. Integer maximum\n**2.159802376118285961604** for every `pe >= 3` (pe 0/1/2: 1.0762795 / 1.7009977 / 2.0254822),\neach certified by min cut; the best NON-EMPTY move at any optimum loses >= 0.000759 (pe = 2).\nCut **25** (threshold -1.97424; xrun(25) = -1.96143, xrun(26) = -2.01360), limit 32.\n**Still conditional** on the tail lemma (T > 40) and the all-pe lemma (pe > 20); this bean stays open.\n\n## 2026-10-11 — CLOSED: both lemmas proved, e_inf join certified with no G1\n\n**Lemmas** (proofs in the `rev_e_infinity_xbot_lnatural_probe.py` docstring, \"The two lemmas\"):\n- *Tail (all T > N):* on the bi-infinite lattice the antisymmetric ψ terms cancel, so displacing\n  rows above N gains at most `eps(b_N + 1) + cbar_N`, which is below `ln q0 / 2` at every certified\n  frame (M7). The padded optimum at T = N + 4 and N + 12 has no improving ±χ_S move (M7b).\n- *All pe > 20:* `G_{pe+1}(0, u) = G_pe(u)` exactly (M8, 40 random points). Displacing the bottom\n  row of a deep wall costs at least `ln q0 · (pe + 1)` and gains at most `eps(1) = 1.66947`, and\n  `eps(1) / ln q0 = 16.0002 < 21` (M9).\n\nFull run (`pe = 0..20`, `N = 40`): **10/10**, witness `rev-e-infinity-xbot-lnatural.witness.json`,\n`open_gaps = []`. Cut **25**.\n\n**Join without G1** (`rev_e_infinity_xbot_join_probe.py`, 4/4, witness\n`rev-e-infinity-xbot-join.witness.json`). The per-sum bottom bound comes from a Lagrange multiplier:\n`Xbot(s) ≤ h(μ) + μ s`, with h(μ) certified by the same min-cut method for\nμ ∈ {0.4, …, 0}. With μ ≥ 0 the tail condition relaxes to `bracket < ln q0/2 + μ` and the wall\ncondition to `eps(1) − μ < ln q0 · (pe + 1)` (J2, J3). Over the window `s_t + s_b ≤ 25`, the\nmaximum of `Xblock(s_t) + xrun(s_t + s_b) + Xbot(s_b)` is **2.439296455120784027065** at\n(8, 8), equal to e_inf (J4). The bottom bound equals the top block at s = 1, 3, 6, 7, 8, 11..14.\n\n**Single external input:** Murota (2003), Ch. 7, which says the best ±χ_S move of an L♮-concave\nfunction is a min cut (`murota2003`). Everything else is computed at mp.dps 25/30 at the proton q0.\nNot Lean-formalised; that is a possible follow-up, not this bean's goal.\n\n## 2026-10-11 (post-close) — the arc closed on a theorem the corpus cannot check\n\nAppended **after** this bean was completed by `0bed489eb33`, and deliberately **not** reopening\nit: the close is correct. `e_inf` is certified without G1, the join probe is 4/4, and the L♮\nroute's M1-M9 are 10/10 with the cut at 25. The mathematics is settled *in the literature*.\nWhat follows is about what the corpus can and cannot verify of it, plus two of its sampled\nchecks that are now theorems.\n\n🛑 **My branch very nearly reopened this bean by accident.** Rebasing onto main, the\nbean-append merge took main's frontmatter *at the conflicting commit*, which predated the close,\nso my branch carried `status: in-progress` against main's `completed` — a silent reopen through\na merge artifact rather than a decision. `scripts/bean-append-merge.py` warns about exactly this\n(*\"took main's; the branch's own value for status is overwritten\"*) and the warning is easy to\nread as benign. **Check `status` against main after every bean-append resolution**, not just the\nbody.\n\n### The one remaining citation dependency, and it is load-bearing\n\n`rev_e_infinity_xbot_lnatural_probe.py` rests on two results from Murota, *Discrete Convex\nAnalysis* (SIAM 2003), cited by section:\n\n1. **§7.1 — the sufficient condition**: separable concave plus concave functions of pairwise\n   differences is L♮-concave.\n2. **Ch. 7 — the optimality criterion**: for L♮-concave `g`, a domain point is a global\n   maximiser iff no `±χ_S` move improves it.\n\n**Result 1 no longer needs the citation.**\n[`QOU/BraidKnot/LNaturalConcaveForm.lean`](folio/quantum-observable-universe/lean/QOU/BraidKnot/LNaturalConcaveForm.lean)\n(8 theorems, sorry-free, `lean`-direct exit 0 — re-verified after rebasing onto main at 335\ncommits) proves it: `concave_exchange_inward` for the separable part and `parity_spread` for the\ndifferences, where the one configuration that would break it — `(d_p, d_q) = (1, −1)` against\n`(d_x, d_y) = (0, 0)`, demanding `ψ(0) + ψ(0) ≤ ψ(1) + ψ(−1)` — is excluded **by parity**.\n\n**Result 2 still does, and nothing in the corpus proves it.** It is what turns the probe's M5\nsteepest-ascent fixed point into *the* integer maximum, so it is load-bearing for the cut of 25,\nfor `e_inf` certified without G1, and for this bean's close. Re-measured on current `main`:\n**Murota is absent from the library** — 0 hits for *Murota* / *discrete convex analysis* in\n`library/INDEX.md`, across **60,059** library files, after the 335 commits that landed since I\nfirst checked. Tracked as its own item rather than left implicit here.\n\n### Two of the probe's checks are now theorems rather than samples\n\n- **M3** (*\"every `phi_j` and `psi_{jj'}` is concave at the integers the ascent can visit\"* — its\n  own check message says *\"over the sampled pieces\"*) samples `pe` in steps of 4, `j < 12`,\n  `x ∈ 1..7`, `d ∈ −6..6`. It is now **proved for every `x`, `d`, `j`, `pe`**: with `t = q₀²`\n  and `L = ln t > 0`, each piece is *minus a non-negative combination of* `e^{−rLx}` — `epsx` by\n  Mercator, `R` as the code's own `_ER[r]·z**r`, `W` as `epsx + (D_r−1)/r` — and\n  `neg_exp_series_concave` proves such a combination concave, over a `Finset`, hence **uniform in\n  the truncation order `RSER`**.\n- **The premise that proof consumes** (every coefficient strictly positive) is checked\n  **exhaustively**: all **62,946** `W` coefficients over `pe = 0..8`, `T = 1..26`, `r = 1..269`\n  plus all 269 `R` coefficients, `min(D_r − 1) = 1.743778818e-49`,\n  `min t^{−r}/(1−t^{−r}) = 4.17585777776e-25`. The minimum sits **at the truncation edge\n  `r = RSER`** — exactly where a sample would miss it.\n\nIndependent of the probe, 1876 non-trivial admissible integer pairs satisfy discrete midpoint\nconcavity directly, tightest slack `+0.00709354725729`.\n\n### Why the relaxation route could not be rescued — kept because it justifies the pivot\n\nThe L♮ route replaced the concave relaxation. The relaxation's failure is recorded above but the\n*exclusion* is worth restating next to the close, so a later reader does not re-attempt it:\nevery bound the objective-penalty family can certify is at least `2.858510202 = 1.3235×` the\nenumerated maximum, against `1.1873×` required (`PenaltyFamilyCeiling.lean`, 12 theorems,\nsorry-free), and that floor is **charge-free** — it binds with the padded box charge set to\nzero, so the padding lead (worth 12.31 %) cannot rescue it either. The curvature budget that\nwould reopen it was measured at `1.2343× ln q₀/2` against the `2.1018×` needed. **Do not\nre-attempt a penalty on this objective.**"
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/qou-as81/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></span>
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">qou-as81</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-completed">completed</span>
+    <span class="bb-pill is-priority is-prio-high">priority: high</span>
+  </div>
+  <h1>A1 (live): certify an UPPER bound on Xbot so the e_inf join needs no G1</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-10-10T07:03:48Z">2026-10-10 07:03 UTC</time></span>
+      <span>Updated <time datetime="2026-10-11T08:00:00Z">2026-10-11 08:00 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-as81--a1-live-certify-an-upper-bound-on-xbot-so-the-e-in.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-as81--a1-live-certify-an-upper-bound-on-xbot-so-the-e-in.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>qou-as81</code></td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>high</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-3e6w/">EPIC: REV_n asymptotics — the upper bound on M_n (the deuteron-wall q-Borel gate)</a> <a href="../qou-3e6w/"><code>qou-3e6w</code></a></td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-10-10T07:03:48Z">2026-10-10 07:03 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-11T08:00:00Z">2026-10-11 08:00 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-jz80/">A6: land PR #7419 — the conflicts are TWO PATH MIGRATIONS, not a content conflict</a> <a href="../qou-jz80/"><code>qou-jz80</code></a></li></ul></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p><strong>The arc's live front.</strong>  Parent epic <a href="../qou-3e6w/"><code>qou-3e6w</code></a>.  Carries PR
+<a href="https://github.com/litlfred/qou/pull/7419">#7419</a> (open, 5 commits, <code>mergeable_state: dirty</code>).</p>
+<h2>Why an upper bound on <code>Xbot</code>, and not G1</h2>
+<p>The <code>e_∞</code> join (<a href="https://github.com/litlfred/qou/issues/7335">#7335</a>) substitutes <code>Xbot := Xblock</code>, which is licensed only by <strong>G1</strong>
+(<code>Xbot(s) ≤ Xblock(s)</code>, bean A2).  But the join does not <em>need</em> a pointwise inequality — it
+needs a <strong>finite window</strong>.  Separate certified caps <code>B_top</code> and <code>B_bot</code> give the same cut
+with G1 nowhere in the argument.  So this task <strong>bypasses</strong> G1 rather than proving it.</p>
+<h2>State as of 2026-09-15 (on the PR branch, not on <code>main</code>)</h2>
+<p><strong>The per-row coercivity transfers, and is 9.6× too loose.</strong>  0 violations over 17,534
+<code>(profile, pe)</code> pairs, tightest slack <code>0.4012</code>; uniform cap <strong>20.7758</strong> against an enumerated
+<code>Xbot</code> maximum of <strong>2.1598</strong>.  <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s top-edge analogue was 1.82× and <em>even that</em> gave an
+unenumerable cut.  (A bug of mine first summed caps across all nine <code>pe</code> frames for <strong>171.11</strong>;
+a block occupies exactly one frame, so the bound is the max over <code>pe</code> — <code>20.78</code> at <code>pe = 6</code>.
+3.9× inflation, caught before it was quoted.)</p>
+<p><strong>The concave relaxation reaches the bottom edge.</strong>  Four premises verified rather than assumed:</p>
+<ul>
+<li><strong>The real-<code>u</code> extension is EXACT at integers, not merely valid.</strong>  <code>delta_excess</code>'s one-body
+term <code>fi(β) − fi(b0)</code> is a partial sum with no canonical real extension.  The obvious integral
+extension <code>∫₀ᵘ eps(b0+t)dt</code> is concave <em>and</em> an upper bound — and <strong>not exact at integers</strong>, so
+it would carry avoidable slack at every one.  <code>R(b0) − R(b0+u)</code> with <code>R(x) = Σ_{j≥1} eps(x+j)</code>
+is both, because the constant <code>Σ_m eps(m)</code> cancels.  36 <code>(pe, block)</code> pairs, worst diff <strong>8.66e-25</strong>.</li>
+<li><strong>Concave:</strong> min gap <code>0.0057</code> over 300 random feasible triples.</li>
+<li><strong>Closed-form tails and the analytic gradient</strong> agree with direct sums to <code>6.2e-25</code> / <code>4.2e-16</code>.</li>
+<li><strong><code>Γ_j</code> is exactly block-length-free</strong> (<code>1.7e-23</code> across <code>T = 3, 7, 11</code>): the block rows above
+<code>j</code> and the undisplaced tail above the block are one sum split at an arbitrary place.  So a
+length-<code>T</code> program is the restriction of <strong>one</strong> program to its first <code>T</code> coordinates, and a
+certificate at a zero-padded ascent point bounds every length at once.</li>
+</ul>
+<p><strong>Result:</strong> 0 monotonicity violations, worst KKT residual <code>8.9e-14</code>, per-program certificate
+closing with slack <code>3.9e-12</code> at <strong>1.23×</strong> the enumerated maximum (<code>T ≤ 6</code> smoke range).
+Enumerated <code>Xbot</code> max (<code>BMAX=10, BUMAX=3</code>): <code>2.159802376118285961604</code> at <code>s = 14</code>,
+<code>bot [1,1,1,1,2,2,2,2,1,1]</code>, <code>pe = 3</code>.  The relaxed sup peaks at <strong><code>pe = 3</code></strong> (2.742) and declines
+(4: 2.672, 5: 2.414, 6: 1.978) — so the enumeration's <code>P_EXT_MAX = 8</code> is comfortably past the peak
+and the integer argmax frame matches the relaxed one.</p>
+<h2>🛑 The one structural obstruction, and it is about the CLASS not the analysis</h2>
+<p><strong><a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s block-length bound does NOT transfer.</strong>  Its blocks have every entry <code>≥ 1</code>, so a row
+whose tangent slope falls below <code>ln q₀/2</code> contributes a strictly <strong>negative</strong> cap and the
+cumulative cap eventually drops below the certified bound.  The bottom class permits <strong>zero</strong>
+entries (<code>bot_profiles</code> requires only the leading one positive), so <code>u ≥ 0</code>, every row cap is
+<code>≥ 0</code>, and the cumulative cap <strong>never falls</strong>.</p>
+<p>I wrote the transfer first and asserted padded rows are charged zero.  <strong>They are not</strong> — every
+<code>Γ_j</code> is strictly positive, in the pure AP exactly <code>Σ_{i odd ≥ 1} gx(b0_j + i)</code>, the odd gaps the
+one-body term reaches and the gap-2 ladder does not.  Measured padded charge <strong>2.4707</strong> at <code>pe = 2</code>.
+Caught by a guard that refused to return a truncated sum, not by reading the code: the termination
+test was written for <code>cap == 0</code>, which never fires.</p>
+<h2>The open step</h2>
+<p><strong>The plain relaxation is valid and measurably NOT tight</strong> — a real <code>u</code> collects a gain from an
+arbitrarily small displacement on arbitrarily many rows; no integer block can, since entries jump
+<code>0 → 1</code>.  At <code>pe = 2</code> the relaxed sup is still rising by <code>+0.2301</code> at <code>T = 6</code>.</p>
+<p>So the gap is an <strong>integrality gap</strong>, and the attack is a valid inequality rather than more compute:
+every integer <code>u_j ≥ 0</code> has <code>u_j² ≥ u_j</code>, hence</p>
+<pre><code>sup_integer G  ≤  sup_{real u ≥ 0} [ G(u) + λ Σ (u_j² − u_j) ]   for any λ ≥ 0,
+</code></pre>
+<p>and <code>+λΣu²</code> eats into <code>G</code>'s own <code>−(ln q₀/2)Σu²</code>, so the program stays <strong>concave</strong> for
+<code>λ &#x3C; ln q₀/2</code>.</p>
+<p><strong>Select <code>λ</code> on the CERTIFICATE, never on the T-free tangent sum</strong> — that proxy goes the <em>wrong</em>
+way (14.17 at <code>λ=0</code> rising to 251 near the concavity limit), because the cap is
+<code>Γ'²/(2(ln q₀ − 2λ))</code> and the denominator collapses faster than the numerator shrinks on the
+dominant row.  Selecting by it returns <code>λ = 0</code> and discards the whole tightening.</p>
+<p><strong>And the incumbent must be the INTEGER maximum.</strong>  <code>B_RELAX</code> (the <code>λ=0</code> ascent value) is <em>not</em>
+a lower bound on <code>sup G_λ</code>, because <code>G_λ(u) = G(u) + λΣu(u−1)</code> is smaller wherever coordinates sit
+below 1.  What survives the change of program is the integer maximum, where <code>Σu(u−1) ≥ 0</code>.</p>
+<h2>Two search bugs, both caught by invariants rather than inspection</h2>
+<ol>
+<li><strong>Cold start + value-based stopping.</strong>  <code>pe = 2</code> returned <code>1.8466</code> at <code>T = 6</code> against <code>2.0310</code>
+at <code>T = 5</code> — impossible, since padding the <code>T=5</code> optimum with a zero is feasible at <code>T=6</code>.
+From <code>u = 0</code> every barrier is at its tightest and coordinates unlock one sweep at a time; and
+<code>|G_k − G_{k−1}| &#x3C; 1e-16</code> was satisfied while the largest coordinate gradient was still <code>1.12</code>.
+<strong>Warm-start across <code>T</code>; stop on the projected gradient, not the value.</strong></li>
+<li><strong>The lower barrier is not 0.</strong>  A row <em>below</em> <code>i</code> displaced by more than the gap forces
+<code>u_i > u_j − (b0_i − b0_j) > 0</code>.  The search maximised over <code>[0, hi]</code> and evaluated the
+derivative at an infeasible <code>0</code>, where <code>gx</code> returns a <strong>plausible negative number</strong> rather than
+failing.  <code>gx</code> now <strong>refuses</strong> a non-positive argument and <code>_lo_for</code> keeps it from having to.</li>
+</ol>
+<h2>Also two apples-to-oranges comparisons of mine, fixed</h2>
+<p><code>B_BOT = max(B_CERT, B_ALLT)</code> (B_CERT covers only <code>T ≤ TMAX</code>), and <code>_TIGHTENS</code> comparing a
+max-over-<code>pe</code> figure at <code>λ*</code> against a single-frame figure at <code>λ=0</code>.  The λ gain must be reported
+like for like at the scan frame.</p>
+<h2>Artifacts</h2>
+<ul>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py"><code>computations/deltalambda/rev_e_infinity_xbot_relaxation_probe.py</code></a> (R1–R6) — on the PR branch.</li>
+<li><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_xbot_coercivity_probe.py"><code>computations/deltalambda/rev_e_infinity_xbot_coercivity_probe.py</code></a> (X1–X4, 4/4) + witness.</li>
+<li><code>folio/quantum-observable-universe/lean/QOU/BraidKnot/SupergradientCertificate.lean</code> — nine
+sorry-free declarations, <code>#print axioms</code> → <code>propext, Classical.choice, Quot.sound</code> only.</li>
+</ul>
+<h2>Next concrete step</h2>
+<p>Re-run the full probe (the final <code>B_allT</code>, the λ scan, <code>pe0</code> and the G1-free cut were only
+partially observed before a container restart), then land it via task A6.</p>
+<p><strong>Do not close on a partial run.</strong></p>
+<h2>2026-10-10 — R5 partial, the tightness number, and a BUDGET finding that blocks the PR</h2>
+<p>Full re-run attempted on <code>main</code> + <code>claude/xbot-upper-bound-2026-09-15</code> (<a href="https://github.com/litlfred/qou/issues/7419">#7419</a>). <strong>R1–R4
+complete and green; R5 reached 7 of 9 frames; R6 never ran.</strong> The corrections this forced
+to <a href="../qou-hok7/"><code>qou-hok7</code></a>'s recorded figures are on that bean, including one that is inverted rather
+than stale.</p>
+<h3>🛑 The probe does not fit in one run window, and that is the live blocker</h3>
+<p>Measured: <strong>~58 min to complete R1–R4, then ~30 min for 7 of R5's 9 frames</strong>, at which
+point the 90-minute background limit killed it. Remaining when killed: 2 frames, the <code>lam</code>
+scan (a grid of ascents at the worst frame), and R6. The script is <strong>straight-line with no
+<code>--only</code> / no resume</strong> — a restart re-runs R1–R4 from scratch before reaching R5, so a
+second attempt is a coin flip against the 2-hour maximum.</p>
+<p><strong>So <a href="https://github.com/litlfred/qou/issues/7419">#7419</a> cannot be merged on its own stated standard yet</strong>, and the obstruction is not
+mathematical. Three ways out, in the order I would try them:</p>
+<ol>
+<li><strong>Checkpoint R1–R4.</strong> They are cheap verifications whose results do not change between
+runs; caching them to a sidecar and skipping on a hash match recovers ~58 min, which is
+the whole shortfall. This is the fix I would make.</li>
+<li><strong>A <code>--only</code> selector.</strong> Smaller than (1) and makes the probe usable interactively, but
+it does not help an unattended full run.</li>
+<li>Narrow <code>TMAX</code>/<code>JPAD</code>. <strong>Rejected</strong> — that is fitting the test to the budget, and the
+<code>T &#x3C;= 12</code> sweep is exactly what corrected <a href="../qou-hok7/"><code>qou-hok7</code></a>'s <code>pe</code> profile.</li>
+</ol>
+<h3>R5 as far as it got — ascent at 26 rows, all-T bound over 32</h3>
+<table>
+<thead>
+<tr>
+<th><code>pe</code></th>
+<th>relaxed sup at the ascent point</th>
+<th>all-T bound</th>
+<th>KKT residual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.53872109027161153</td>
+<td>2.15980237611828596</td>
+<td>8.691e-14</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2.31171169398245923</td>
+<td>2.31171169400596190</td>
+<td>9.826e-14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.81390919493735196</td>
+<td>2.81390919496107597</td>
+<td>9.320e-14</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.10309806570584077</td>
+<td>3.10309806572697677</td>
+<td>7.974e-14</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.23776802870188959</td>
+<td>3.23776802872415138</td>
+<td>8.297e-14</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3.27638211927474961</td>
+<td>3.27638211929654931</td>
+<td>7.697e-14</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3.27708095409687544</td>
+<td>3.27708095412283411</td>
+<td>9.445e-14</td>
+</tr>
+</tbody>
+</table>
+<p>Three things worth keeping from that table, none of which needed the last two frames:</p>
+<ul>
+<li><strong>The all-T bound agrees with the ascent value to ~2.4e-11 at every frame.</strong> That is the
+T-freeness of <code>Gamma_j</code> doing its job: the certificate at a zero-padded point bounds every
+longer block, so one certificate covers all lengths and the 32-row evaluation adds
+essentially nothing over the 26-row ascent.</li>
+<li><strong><code>pe = 0</code>'s all-T bound is the enumerated maximum to 18 digits</strong> (<code>2.15980237611828596</code>
+vs <code>2.159802376118285961604</code>). Not a coincidence and not a bug: the certificate is
+reported against <code>max(integer incumbent, G_lam(w))</code>, and at <code>pe = 0</code> the relaxed value
+(1.5387) sits <em>below</em> the integer maximum, so the incumbent dominates.</li>
+<li><strong>Padded charge is exactly 0.0 at every frame</strong>, for the reason
+<code>box_charge_eq_zero_of_nonpos</code> names (<code>g &#x3C;= 0</code>, <code>lo = w = 0</code>). See the inverted claim on
+<a href="../qou-hok7/"><code>qou-hok7</code></a>.</li>
+</ul>
+<h3>The tightness number to watch — 1.517x, not 1.23x</h3>
+<p>Peak all-T bound so far is <strong>3.27708</strong> at <code>pe = 6</code>, against the enumerated <code>Xbot</code> maximum
+<strong>2.159802376118285961604</strong>: a ratio of <strong>1.517x</strong>. The <code>T &#x3C;= 6</code> smoke range suggested
+<strong>1.23x</strong>, so the gap widens with the window rather than closing, and <code>pe = 6</code> was still
+rising (3.27638 -> 3.27708, nearly flat) when the run died.</p>
+<p>Compare: <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s certified top edge closed at <strong>1.04x</strong> and even its 1.82x predecessor gave
+an unenumerable cut of 90. The coercivity route was <strong>9.62x</strong>. So 1.517x keeps the concave
+route clearly alive and clearly not yet a tool — <strong>and the honest statement of the result
+is "1.5x with the cut not yet computed", not "the certificate closes with slack 3.9e-12"</strong>,
+which is a statement about the <em>smoke range</em> and is how this would get over-reported.</p>
+<p>What is still unmeasured, and would decide it: the two remaining frames, the <code>lam</code> scan
+(which is the only thing that can pull 1.517x down, since the gap is an integrality gap),
+and R6's actual cut width.</p>
+<p><strong>Do not quote 1.23x. Do not merge <a href="https://github.com/litlfred/qou/issues/7419">#7419</a> until R5/R6 complete.</strong></p>
+<h2>2026-10-10 (later) — R5 COMPLETE and PASSED, and it refutes three claims I made an hour earlier</h2>
+<p>Second full re-run, killed at the <strong>2-hour maximum</strong> (the harness's longest window) with
+<strong>5 of 6 checks green</strong>: R1-R4 and <strong>R5 complete</strong>. R6 printed its banner and nothing else.
+So the arc now has a real <code>B_allT</code>, and it is not the number I was quoting.</p>
+<h3>The result</h3>
+<pre><code>B_allT = 3.37712160481715115067163  at pe = 8, lam = 0.010434072
+       = 1.56363x the enumerated Xbot maximum 2.159802376118285961604
+Gamma_max measured      = 1.418957192   (uniform bound 2*Rg(0) = 4.392059968)
+wall depth bound: pe0   = 66  for blocks of length &#x3C;= 26
+worst KKT residual over the 9 frames ~ 9.2e-14
+</code></pre>
+<p><code>lam* = 0.010434072</code> is <strong>non-zero</strong>, so the <code>u^2 >= u</code> tightening was selected and exercised
+rather than discarded — which is what the "select on the certificate, never on the tangent sum"
+rule was written for. 1.56363x is therefore the <strong>post-tightening</strong> figure.</p>
+<h3>The full R5 profile, and why I misread it</h3>
+<table>
+<thead>
+<tr>
+<th>pe</th>
+<th>ascent value</th>
+<th>all-T bound</th>
+<th>padded charge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.53872109027161153</td>
+<td>2.15980237611828596</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2.31171169398245923</td>
+<td>2.31171169400596190</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.81390919493735196</td>
+<td>2.81390919496107597</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.10309806570584077</td>
+<td>3.10309806572697677</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.23776802870188959</td>
+<td>3.23776802872415138</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3.27638211927474961</td>
+<td>3.27638211929654931</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3.27708095409687544</td>
+<td>3.27708095412283411</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>3.27708095409687544</td>
+<td>3.27708095412057675</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>3.27705877732425894</td>
+<td><strong>3.37712160481715115</strong></td>
+<td><strong>0.100063</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>🛑 Three claims of mine, all wrong, all from reading an incomplete run</h3>
+<ol>
+<li><strong>"The bound has saturated in <code>pe</code> — a plateau, not a climb."</strong> Wrong. <code>pe = 6</code> and <code>pe = 7</code>
+agreeing to 18 digits is a <strong>local flat</strong>, and <code>pe = 8</code> jumps <strong>+0.10004</strong>. The maximum sits
+on the <strong>last frame scanned</strong>.</li>
+<li><strong>"<code>PEMAX</code> is adequate for R5 on R5's own showing."</strong> Wrong, and backwards: a maximum at the
+boundary of the scanned range is precisely the "still rising at the edge" signature I had
+just claimed was retired. It is the same defect that made this bean's <code>T &#x3C;= 6</code> <code>pe</code> profile
+wrong, one check later. <strong><code>PEMAX = 8</code> is NOT self-justifying for R5</strong> — R4's turnover at
+<code>pe = 4</code> does not transfer, because R5 runs a different program (full padded length, <code>lam</code>
+tightening) and its profile is monotone where R4's turns over.</li>
+<li><strong>"Padded charge is 0.0 on every single frame, so <code>sum_charge_extend</code> is the operative lemma
+and <code>sum_charge_extend_le</code> is never exercised."</strong> Wrong at <code>pe = 8</code>: <strong>0.100063</strong>. The zero
+holds at <code>pe &#x3C;= 7</code> only.</li>
+</ol>
+<p>Note what 1 and 3 have in common: both were true of the <strong>8 frames that had run</strong> and false of
+the <strong>9th</strong>, and in both cases the 9th is the one that matters. Reading a monotone-looking
+prefix as a converged whole is the error, and it is the third time this session the same shape
+has bitten (the <code>T &#x3C;= 6</code> profile; the stale <code>.lake</code> tree; this).</p>
+<h3>What survives, and one conservative choice that paid off within the hour</h3>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/commit/fe54aa347ff"><code>fe54aa347ff</code></a> is still correct as Lean.</strong> <code>padded_tail_charge_eq_zero</code> is <em>conditional</em> on
+<code>Gamma J &#x3C;= lam</code>; at <code>pe = 8</code> that premise evidently fails for some row, so the theorem simply
+does not apply there. A conditional lemma is not refuted by its hypothesis failing.</li>
+<li><strong>Keeping <code>sum_charge_extend_le</code> was right, for exactly the reason given.</strong> Its retention note
+read: <em>"nothing yet proves the charge is zero at EVERY admissible ascent point rather than at
+the nine measured ones."</em> The counterexample arrived two frames later. The tail-bounded form
+is <strong>load-bearing at <code>pe = 8</code></strong> and must not be removed.</li>
+<li><code>tail 0.0</code> still holds at all nine frames — it is the <em>padded block</em>, not the geometric tail,
+that is non-zero at <code>pe = 8</code>.</li>
+</ul>
+<h3>🛑 The probe cannot complete in one harness window — the checkpoint is now REQUIRED</h3>
+<p>Run 1: killed at 90 min with R5 at 7/9. Run 2: killed at <strong>120 min, the maximum</strong>, with R5
+complete and R6 unstarted. Timings are reproducible: R1-R4 ~58 min both times, R5 ~55 min.
+R6 needs more than the ~2 min left. <strong>Do not simply restart it</strong> - the harness note is explicit
+that a job already at the longest window should not be re-run unchanged, and two data points say
+it does not fit.</p>
+<p>So the checkpoint is no longer a nice-to-have. Design constraints, measured:</p>
+<ul>
+<li>R5 needs <strong><code>_r4</code></strong> (the per-<code>(pe,T)</code> records, to pick the worst frame) and <strong><code>_ARG[(pe,T)]</code></strong>
+(the ascent point, as a warm start). A flag cannot skip R4; state must persist.</li>
+<li>The probe is <strong>deterministic</strong>: <code>pe = 2</code> returned <code>2.74201217067973621</code> byte-identically across
+both runs. So a checkpoint is sound in principle.</li>
+<li>Key it on a hash of <strong>both</strong> sources - this probe and the executed
+<code>rev_e_infinity_edge_limit_probe.py</code> - and make a key mismatch <strong>refuse to load</strong>, loudly, so
+no report can claim 6/6 fresh from a resumed run.</li>
+<li><strong>Do NOT</strong> pass the worst frame in as a hint. That turns R5's frame selection from a
+measurement into an input.</li>
+<li><strong>Do NOT</strong> narrow <code>TMAX</code>/<code>JPAD</code>/<code>PEMAX</code> to fit the budget. Correction 2 above makes that
+worse, not better: <code>PEMAX</code> may need to <strong>grow</strong>.</li>
+</ul>
+<h3>Consequences for the arc</h3>
+<ul>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7419">#7419</a> still cannot merge on its own standard.</strong> R6's cut is the one number its conclusion
+needs and it has never been computed.</li>
+<li><strong><code>PEMAX</code> must be re-measured</strong>, not inherited. If <code>B_allT</code> keeps rising past <code>pe = 8</code> the
+1.56363x is itself a lower bound and the G1-free cut is wider still.</li>
+<li><strong>Quote 1.56363x, not 1.23x and not 1.517x.</strong> Both earlier figures were partial-run artifacts
+of mine; 1.23x was the <code>T &#x3C;= 6</code> smoke range and 1.517x was the 8-frame prefix.</li>
+</ul>
+<h2>🛑 2026-10-10 — R6 EVALUATED, AND IT FAILS. Scope-(a) negative, with the target quantified</h2>
+<p>R6 never ran inside either killed run. Evaluated directly from R5's recorded <code>B_allT</code>, executing
+the probe's own prelude so <code>cut_for</code>, <code>xrun</code>, <code>E_INF_7335</code> and <code>B_TOP_CERT</code> are the <strong>committed</strong>
+definitions (nothing retyped), with <code>xrun</code> memoised across the two thresholds — which cannot
+change the answer, since the two <code>cut_for</code> calls differ only in <code>th</code>.</p>
+<pre><code>E_INF_7335  = 2.439296455120784027065
+B_TOP_CERT  = 2.253735567000904882966        (#7349, certified)
+B_allT      = 3.37712160481715115067163      (R5, pe = 8, lam = 0.010434072)
+
+cut via G1   (B_top, B_top)  = 27     ->  6,325,874 blocks   ENUMERABLE
+cut G1-FREE  (B_top, B_allT) = 48     ->  NOT enumerable (> 32)
+widening                     = 21
+
+R6 verdict (cut_free &#x3C;= 32):  FALSE
+</code></pre>
+<p><strong><code>cut via G1 = 27</code> reproduces <a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s cut exactly</strong>, which is the consistency check that makes
+the 48 credible rather than a harness artifact.</p>
+<h3>The verdict, scoped per AGENTS.md</h3>
+<p><strong>Scope (a), not (b).</strong> What is established: <em>the concave relaxation plus the <code>u^2 >= u</code>
+tightening, as assembled, gives a <code>B_bot</code> that is not tight enough to make the G1-free cut
+enumerable.</em> That constrains a <strong>magnitude</strong>, not an ingredient. Nothing here shows no <code>B_bot</code>
+can be tight enough — and the required tightness is now a number rather than a hope.</p>
+<h3>How tight <code>B_bot</code> has to be — the forward target</h3>
+<p><code>cut_for = max{ell : xrun(ell) > th}</code> with <code>th = E_INF - B_top - B_bot</code>, so
+<code>cut &#x3C;= K  iff  xrun(K+1) &#x3C;= th  iff  B_bot &#x3C;= E_INF - B_top - xrun(K+1)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>goal</th>
+<th><code>xrun(K+1)</code></th>
+<th><code>B_bot</code> must be &#x3C;=</th>
+<th>as a ratio of the enumerated max</th>
+<th>overshoot now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>cut &#x3C;= 32</strong> (enumerable at all)</td>
+<td><code>xrun(33) = -2.37879957477410162</code></td>
+<td><strong>2.5643604628939807681</strong></td>
+<td><strong>1.1873125x</strong></td>
+<td><strong>0.8127611419</strong></td>
+</tr>
+<tr>
+<td>cut &#x3C;= 27 (lose nothing vs G1)</td>
+<td><code>xrun(28) = -2.11794595238436931</code></td>
+<td>2.3035068405042484508</td>
+<td>1.0665359x</td>
+<td>1.073614764</td>
+</tr>
+</tbody>
+</table>
+<p>So the bypass needs <code>B_bot</code> tightened from <strong>1.5636x to 1.1873x</strong> — a <strong>24 % improvement</strong> — to
+be enumerable at all, and to <strong>1.0665x</strong> to cost nothing against the G1 route. For calibration,
+<a href="https://github.com/litlfred/qou/issues/7349">#7349</a>'s top edge reached <strong>1.04x</strong> by the same concave-relaxation route, so 1.1873x is not
+obviously out of reach. <strong>That is the number the next attempt is aiming at, and it was not
+available before this evaluation.</strong></p>
+<h3>Where the remaining looseness is, and what it is NOT</h3>
+<ul>
+<li><strong><code>lam</code> is already doing work</strong> — <code>lam* = 0.010434072</code> is non-zero, so the integrality-gap
+tightening is exercised, not discarded. The residual 1.5636x is what survives it.</li>
+<li><strong><code>PEMAX</code> is the open flank.</strong> <code>B_allT</code>'s maximum sits at <code>pe = 8</code>, the <strong>last frame scanned</strong>
+(<code>pe = 6 ≡ pe = 7</code> is a local flat; <code>pe = 8</code> jumps +0.10004). If the bound keeps rising,
+1.5636x is itself a lower bound and the cut of 48 is optimistic. <strong>Re-measure <code>PEMAX</code> before
+trusting 48 as the gap to close.</strong></li>
+<li>The padded charge at <code>pe = 8</code> is <strong>0.100063</strong> — the only frame where it is non-zero, and
+almost exactly the <code>pe = 7 -> 8</code> jump. Worth checking whether the <code>pe = 8</code> excess IS the
+padded charge: if so, a tighter padding argument at that one frame recovers most of it.</li>
+</ul>
+<h3>🛑 R6's real cost, and the probe's true total</h3>
+<p>Measured: <code>cut_for</code> is <code>max(ell for ell in range(1, 3000) if xrun(ell) > th)</code>, i.e. ~2,999 calls
+to the committed <code>_ap_value</code> on a length-<code>ell</code> word at 1e-40 scale. <strong>2610 s (43.5 min)</strong> for the
+first threshold; the second was <strong>0 s</strong> purely because of the memoisation. Un-memoised, as the
+probe runs it, <strong>R6 is ~87 min on its own.</strong></p>
+<p>So the probe's true total is <strong>R1-R4 ~58 min + R5 ~55 min + R6 ~87 min = ~200 min</strong> against a
+<strong>120-min</strong> harness ceiling. It does not fit, and no single-window restart can make it fit. This
+also corrects my own claims twice over: I called R6 "seconds of work", then "minutes". It is
+three quarters of an hour even memoised.</p>
+<p><strong>Two safe speedups, both verifiable, neither changing a result:</strong></p>
+<ol>
+<li><strong>Memoise <code>xrun</code>.</strong> The two <code>cut_for</code> calls share every value. Halves R6. Zero semantic change.</li>
+<li><strong>Early-break on monotonicity.</strong> <code>best</code> stops moving at <code>ell ~ 250</code> and <code>xrun</code> is antitone over
+the range (checked: <code>xrun(33) > xrun(49)</code>). Verify antitonicity over the scanned window and
+break once <code>xrun(ell) &#x3C;= th</code>, and R6 becomes near-instant — the scan to 3000 is ~12x wasteful.
+<strong>Verify, do not assume</strong>: the probe deliberately scans the full range, so the monotonicity
+has to be established rather than asserted.</li>
+</ol>
+<h3>Consequence for the arc and for <a href="https://github.com/litlfred/qou/issues/7419">#7419</a></h3>
+<ul>
+<li><strong>A1 does not close as assembled.</strong> The G1 bypass is live but not yet a tool, and that is now a
+measured statement with a target attached rather than a verdict.</li>
+<li><strong><a href="https://github.com/litlfred/qou/issues/7419">#7419</a>'s conclusion needs rewriting, not just its figures.</strong> Its body says the next step is
+"the same tightening rather than a new idea"; the tightening has now been applied and leaves
+1.5636x. The honest headline is: <em>the concave route transfers, the <code>u^2 >= u</code> tightening is
+exercised, and the resulting cut is 48 — unenumerable, 21 wider than the G1 route, needing a
+further 24 % on <code>B_bot</code>.</em></li>
+<li><strong>G1 itself is untouched</strong> (<a href="../qou-o7c0/"><code>qou-o7c0</code></a>): still neither proved nor refuted. It has not become
+more necessary — the bypass is a magnitude short, not wrong.</li>
+</ul>
+<h2>2026-10-10 — the <code>pe = 8</code> padding lead: CONFIRMED in mechanism, worth only 12.3 % of the gap</h2>
+<p>Cheap falsifiable check on the hypothesis recorded above, done in exact arithmetic (<code>Decimal</code>,
+prec 40) over R5's own committed figures — <strong>no probe run</strong>, so it costs nothing and is
+reproducible from this bean alone.</p>
+<table>
+<thead>
+<tr>
+<th align="right"><code>pe</code></th>
+<th>ascent <code>G_λ(w)</code></th>
+<th>all-<code>T</code> certified bound</th>
+<th>bound − ascent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">0</td>
+<td>1.53872109027161153</td>
+<td>2.15980237611828596</td>
+<td>0.62108128584667443</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>3.27708095409687544</td>
+<td>3.27708095412283411</td>
+<td>2.595867e-11</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>3.27708095409687544</td>
+<td>3.27708095412057675</td>
+<td>2.370131e-11</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>3.27705877732425894</td>
+<td>3.37712160481715115</td>
+<td><strong>0.10006282749289221</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>1. The hypothesis is CONFIRMED — the <code>pe = 8</code> excess IS the padded charge</h3>
+<p><code>bound − ascent</code> at <code>pe = 8</code> is <code>0.10006282749289221</code>, which matches the reported padded charge
+<code>0.100063</code> to every digit the report carries. So the <code>pe = 8</code> frame's bound is exactly its own
+ascent value plus the charge the padded tail contributes, and nothing else. The mechanism is
+settled: a tighter padding argument at that one frame would remove precisely that much.</p>
+<h3>2. 🛑 And it REFUTES my own claim that this would "recover most of the overshoot"</h3>
+<p>The sentence recorded above — <em>"a tighter padding argument at that one frame recovers most of
+it"</em> — is <strong>wrong</strong>, and this is the correction. Removing the padded charge entirely gives</p>
+<pre><code>B_allT - charge = 3.27705877732425894  =  1.5172957 x the enumerated Xbot max
+required for cut &#x3C;= 32                 =  1.1873125 x
+required for cut &#x3C;= 27 (G1 parity)     =  1.0665359 x
+</code></pre>
+<p>The overshoot against the <code>cut &#x3C;= 32</code> target is <code>0.81276114192317038</code>. The padded charge is
+<strong>12.31 %</strong> of it. Killing the charge outright still leaves <strong>0.71269831443027817</strong> short of
+<code>cut &#x3C;= 32</code>, and <code>0.97355193682001049</code> short of G1 parity. <strong>The padding is not the obstruction.</strong></p>
+<p><strong>The live obstruction is the relaxation's own integrality gap</strong>, after the <code>u_j^2 >= u_j</code>
+tightening at <code>lam = 0.010434072</code> has already been applied: <code>1.5173x</code> against a required
+<code>1.1873x</code>. That is where A1 has to find its 24 %, and it is a statement about the concave
+relaxation itself, not about the certificate's bookkeeping at the padded tail.</p>
+<h3>3. The <code>PEMAX</code> worry is WEAKENED, not confirmed</h3>
+<p>The note above says <em>"if the bound keeps rising, 1.5636x is itself a lower bound"</em> — read off the
+<strong>bound</strong> column, which does rise at <code>pe = 8</code>. Read off the <strong>ascent</strong> column instead and the
+picture inverts: <code>pe = 6</code> and <code>pe = 7</code> agree to 18 digits, and <code>pe = 8</code> is <em>marginally lower</em>
+(<code>3.27705877732425894</code> vs <code>3.27708095409687544</code>, down 2.22e-8). So the relaxed supremum has
+<strong>saturated</strong> by <code>pe ~ 6</code>; only the certificate's slack grows at <code>pe = 8</code>.</p>
+<p>That does not make <code>PEMAX</code> safe — a saturated ascent over three frames is not a proof of
+saturation, and the whole point of the <code>pe</code> scan is that the ascent is where the mathematics
+lives. But the specific reason for alarm I gave (a rising bound at the last scanned frame) is an
+artifact of the charge, and <code>PEMAX</code> drops below the integrality gap in priority.</p>
+<h3>4. Why <code>pe = 0</code>'s gap is large and uninteresting</h3>
+<p><code>0.62108</code> at <code>pe = 0</code> is <strong>not</strong> charge: it is the certificate reporting against
+<code>max(integer incumbent 2.1598, G_λ(w) = 1.5387)</code>, i.e. the incumbent dominating a weak ascent
+point. It says nothing about padding or about the relaxation's tightness.</p>
+<p><strong>Next on A1</strong>, re-ordered by this finding: the relaxation's integrality gap (the 24 %), not the
+padding and not <code>PEMAX</code>. The keyed checkpoint + <code>xrun</code> memoisation remain needed to run anything
+end-to-end, but they are infrastructure, not the front.</p>
+<h2>2026-10-10 — 🟥 THE OBJECTIVE-PENALTY ROUTE IS EXCLUDED, with a floor and a reopening condition</h2>
+<p>Formalize-first prune, done entirely from the recorded figures and the probe's own source — <strong>no
+probe run</strong>. This supersedes both leads the section above re-pointed to, because it bounds them
+simultaneously. Lean:
+<a href="folio/quantum-observable-universe/lean/QOU/BraidKnot/PenaltyFamilyCeiling.lean"><code>QOU/BraidKnot/PenaltyFamilyCeiling.lean</code></a>,
+10 theorems, <code>lean</code>-direct exit 0 with <code>-DautoImplicit=false -s 65536</code>, no warnings, all ten
+sorry-free (<code>#print axioms</code>: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only).</p>
+<h3>The argument</h3>
+<p>Three steps, none of them about <code>G</code>:</p>
+<ol>
+<li><strong>A bounded penalty buys at most its own depth.</strong> If a bound <code>B</code> is valid for <code>f + h</code> and
+<code>h >= -M</code>, then <code>f &#x3C;= B + M</code> everywhere (<code>drop_le_of_bounded_penalty</code>).</li>
+<li><strong>A separable penalty's depth is <code>J</code> times its per-row depth</strong> (<code>sum_penalty_ge</code>). A <em>padded</em>
+row sits at <code>u = 0</code>, where every penalty in the family vanishes — so the depth does <strong>not</strong>
+grow with block length. Same <code>T</code>-freeness as <code>Gamma_j</code>.</li>
+<li><strong>The deepest an admissible per-coordinate penalty can dip is <code>-lam/4</code></strong>
+(<code>unit_penalty_ge_neg_quarter</code>), and the depth is attained at the half-integer
+(<code>unit_penalty_eq_neg_quarter</code>), so the cap is the right number rather than vacuously loose.
+The inequality is <code>lam*(t - 1/2)^2 >= 0</code>, so it needs <strong>no</strong> <code>0 &#x3C;= t &#x3C;= 1</code> hypothesis — the
+first draft carried two and Lean's linter reported both unused. That matters: the depth is a
+property of the cell shape alone and transfers to every cell without a per-cell argument.</li>
+</ol>
+<h3>The result — a FLOOR, charge-free</h3>
+<p><code>certified_floor</code>: if the unpenalised objective reaches <code>S</code> somewhere and the penalty never dips
+below <code>-M</code>, <strong>every</strong> bound valid for the penalised objective is at least <code>S - M</code>.</p>
+<pre><code>sup_real G  >=  3.27708095409687544      (the lam = 0 ascent at pe = 6, KKT residual 9.4e-14)
+M           &#x3C;=  26 * lam_max / 4  =  0.339107341038438415      (lam_max = ln q0/2, J = JPAD = 26)
+------------------------------------------------------------------------------------
+floor       >=  2.937973613058437025  =  1.360297426 x the enumerated Xbot maximum
+cut &#x3C;= 32   requires 2.5643604628939807681  =  1.187312548 x
+</code></pre>
+<p><strong>The floor EXCEEDS the requirement by 0.373613150</strong>, so the family is <strong>excluded</strong>, not merely
+short (<code>floor_exceeds_cut32_requirement</code>). G1 parity is 0.634466773 out of reach.</p>
+<h3>🛑 And my own first arrangement of this was weaker and subtly wrong</h3>
+<p>I first compared the depth <code>0.3391</code> against the <em>certificate's</em> overshoot
+<code>B_allT - need32 = 0.8128</code> and reported "a factor 2.4 short" (commit <a href="https://github.com/litlfred/qou/commit/ee171422404"><code>ee171422404</code></a>). <code>B_allT</code>
+bundles the padded box charge <code>0.100063</code> in with the relaxation gap, so that arrangement
+(a) credits the penalty for work the padding lead would have to do, and (b) states the
+obstruction as a <em>shortfall</em>, which leaves open the reading that padding + penalty <strong>together</strong>
+might close it. The floor is charge-free — it binds with the charge set to zero — so it closes
+that reading. Corrected in <a href="https://github.com/litlfred/qou/commit/0a51d0cc5a2"><code>0a51d0cc5a2</code></a>; the honest budget figure is <strong>2.1x</strong>, not 2.397x.</p>
+<h3>What this does to the two leads of the previous section</h3>
+<ul>
+<li><strong>The padding lead (0.100063) cannot rescue the route.</strong> The floor already assumes it has been
+taken in full.</li>
+<li><strong>A finer <code>lam</code> grid cannot either</strong> — and the grid <em>is</em> coarse. Read from source,
+<code>_LAMS = [LAM_MAX * f / 20 for f in (0, 4, 10)]</code> is <strong>three points</strong>: <code>0</code>, <code>0.2 lam_max</code>,
+<code>0.5 lam_max</code>. Verified exactly: <code>0.2 * lam_max = 0.010434072032</code> against the reported
+<code>lam* = 0.010434072</code> (|diff| 3.2e-11). So <code>lam*</code> is the <strong>middle of a three-point grid</strong> —
+genuinely bracketed, resolution ±0.3 <code>lam_max</code>, and the top half of <code>[0, lam_max)</code> never
+sampled. Refining it is legitimate and is now known to be worth at most <code>0.339 - 0.068</code>.</li>
+<li><strong><code>lam* = 0.010434072 = ln q0 / 10</code> is a GRID ARTIFACT, not a derived constant.</strong> It is
+<code>(1/5) * (ln q0 / 2)</code>, and <code>ln q0 = 0.10434072...</code>, which is why the digits look like a
+one-place shift of <code>ln q0</code>. Do not "derive" it.</li>
+</ul>
+<h3>A second source-level defect, independent of the ceiling</h3>
+<p>Stage 1 scans <code>lam</code> at <strong>one</strong> frame, <code>_pe_scan</code>, chosen as the <code>pe</code> maximising R4's <strong>ascent</strong>;
+stage 2 then applies that fixed <code>lam*</code> to every frame, and the bound <strong>binds</strong> at the frame with
+the largest <strong>charge</strong>. Those are different frames, and that is provable from the recorded
+stage-2 column alone: <code>pe = 6</code>/<code>pe = 7</code> have ascent <code>3.27708095409687544</code> against <code>pe = 8</code>'s
+<code>3.27705877732425894</code>, yet <code>pe = 8</code> carries the largest bound. At the ascent-argmax frame the
+padded charge <code>lam</code> exists to kill is <code>2.4e-11</code>; at the binding frame it is <code>0.1</code>. So <code>lam</code> is
+selected where its advertised mechanism is inactive and applied where it is worth <code>0.1</code>.</p>
+<p>Worth fixing on general grounds — but by the ceiling it cannot close A1 either, so it is
+hygiene, not the front.</p>
+<h3>The free improvement that is also capped: the sawtooth</h3>
+<p>The pointwise-optimal admissible penalty is <strong>not</strong> <code>lam(u^2 - u)</code> but the sawtooth
+<code>lam * frac(u) * (frac(u) - 1)</code>, which vanishes at <strong>every</strong> non-negative integer instead of
+growing like <code>lam u^2</code>. Consequences, all verified:</p>
+<ul>
+<li><strong>Valid</strong> — it is <code>0</code> at every integer, so <code>sup_integer G</code> is unchanged.</li>
+<li><strong>Concavity-preserving at the same <code>lam</code></strong> — same curvature <code>2 lam</code> on each cell interior, and
+its derivative jumps <strong>down</strong> by <code>2 lam</code> at each integer, which is what concavity wants.</li>
+<li><strong>Pointwise no worse</strong> — the two coincide on <code>[0, 1]</code>, and for <code>u >= 1</code> the quadratic has gone
+non-negative (<code>quadratic_nonneg_of_one_le</code>) while the sawtooth stays non-positive
+(<code>sawtooth_le_quadratic_of_one_le</code>). Numerically checked over <code>u</code> in <code>[0, 6]</code>, 0 violations.</li>
+<li><strong>Capped by the same <code>-lam/4</code></strong>, so it is a cleaner formulation, not a way out.</li>
+</ul>
+<p>🛑 I briefly thought the sawtooth at <code>lam = lam_max</code> would cancel <code>G</code>'s curvature exactly and make
+the relaxation <strong>exact</strong>. <strong>It does not, and the reason is worth recording.</strong> That needs <code>G</code>'s
+per-coordinate curvature to be the constant <code>-ln q0</code>, which it is not: <code>dG_coord</code>'s <code>x</code>-dependence
+runs through <code>Rg(b+x)</code>, <code>Wg(h-x)</code> and a <code>gx(...)</code> term per pair, all nonlinear, so the
+<code>-(LNQ - 2 lam) x</code> term is only part of the curvature and <code>G</code> is not separable (the pair terms
+<code>epsx(g) - epsx(g + u_jp - u_j)</code> are genuine cross terms). Checked against the source before
+writing it down, which is the only reason it is in this paragraph rather than in a PR body.</p>
+<h3>What reopens the route — the one falsifiable condition</h3>
+<p><code>budget_needed_for_cut_32</code>: the per-row curvature budget would have to satisfy</p>
+<pre><code>lam  >=  4 * (3.27708095409687544 - 2.5643604628939807681) / 26  =  0.1096493063  =  2.102 x lam_max
+</code></pre>
+<p>and <code>0.1497806329 = 2.871 x lam_max</code> for G1 parity. <strong><code>lam_max = ln q0 / 2</code> is a SUFFICIENT
+concavity condition in the probe, not a measured budget</strong> — <code>G</code> carries extra negative curvature
+from exactly the <code>Rg</code> / <code>Wg</code> / <code>gx</code> terms above — so the true admissible budget may be larger and
+measuring it is a well-posed question. That measurement is now the only thing that reopens the
+penalty route, and it is cheap compared with a probe run: it is a Hessian bound on <code>G</code>, not a
+search.</p>
+<h3>Where the room actually is</h3>
+<p>The exclusion is <strong>scope (b) for the objective-penalty route, conditional on the budget</strong>. It says
+nothing against changing the <strong>feasible set</strong> rather than the objective — a disjunctive /
+support-branching relaxation, in which each coordinate is split <code>u_j = 0</code> against <code>u_j >= 1</code> and
+the box lower bound on the second branch becomes <code>1</code> rather than <code>0</code>. That removes exactly the
+mechanism the probe's own docstring names as the gap's source ("an arbitrarily small displacement
+on arbitrarily many rows"), and it is outside the family this prune covers. The obstacle there is
+branch count (<code>2^J</code> in general); whether the antitonicity of <code>Gamma_j</code> makes the optimal support an
+initial segment — which would cut it to <code>J + 1 = 27</code> branches — is <strong>not established</strong> and is the
+next question worth a Lean lemma rather than a probe.</p>
+<h3>Minor, noted not acted on</h3>
+<p><code>SupergradientCertificate.lean</code>, <code>SearchCoercivity.lean</code> and now <code>PenaltyFamilyCeiling.lean</code> are
+<strong>not imported by <code>QOU.lean</code></strong>, so <code>lake build QOU</code> does not check any of the arc's Lean —
+only <code>lean</code>-direct and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-library-sweep.py"><code>scripts/lean-library-sweep.py</code></a> do. That is precisely the "standalone
+library file escapes every per-block checker" hazard AGENTS.md names. Adding them would change
+what the root module gates on, so it is an owner call, not a tidy-up.</p>
+<h2>2026-10-10 — the reopening condition FIRED, then CLOSED on measurement. Three readings, in order.</h2>
+<p>I published the exclusion above as <strong>conditional</strong> on <code>lam_max = ln q0 / 2</code> being the real
+concavity budget, and wrote <code>budget_needed_for_cut_32</code> precisely so that the condition was a
+number someone could go and measure. It was measured within the hour, by me, and the sequence
+matters more than the answer.</p>
+<table>
+<thead>
+<tr>
+<th>reading</th>
+<th>method</th>
+<th>budget</th>
+<th>vs <code>lam_max</code></th>
+<th>needed <code>2.1018x</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. published</td>
+<td>assumed <code>ln q0 / 2</code></td>
+<td>0.0521703602</td>
+<td>1x</td>
+<td>not reached</td>
+</tr>
+<tr>
+<td>2. <strong>diagonal of <code>H_G</code></strong></td>
+<td><code>max_i H_ii</code></td>
+<td>0.4130496872</td>
+<td><strong>7.9173x</strong></td>
+<td><strong>REACHED — looked like a reopening</strong></td>
+</tr>
+<tr>
+<td>3. <strong>full <code>H_G</code></strong></td>
+<td><code>lam_max(H_G)</code></td>
+<td><strong>0.0643955003</strong></td>
+<td><strong>1.2343x</strong></td>
+<td>not reached — <strong>CLOSED</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Producer:
+<a href="computations/deltalambda/rev_e_infinity_hessian_budget_probe.py"><code>computations/deltalambda/rev_e_infinity_hessian_budget_probe.py</code></a>
+(committed; exits 0 on the measurement, and exits 0 with an explicit <strong>SKIP</strong> banner on a branch
+where the relaxation probe is absent, so it can never be read as a pass it did not make).</p>
+<h3>The answer</h3>
+<p><code>G + lam*sum(u^2 - u)</code> is concave <strong>iff</strong> <code>H_G + 2 lam I &#x3C;= 0</code>, i.e. <code>lam &#x3C;= -lam_max(H_G)/2</code>.
+Measured over the Hessian of the probe's own gradient <code>dG_coord</code>, at <code>mp.dps = 60</code> with the
+series caches cleared, at <code>pe in {0, 4, 8}</code>, <code>T in {4, 8, 12, 20, 26}</code> and three <code>u</code> levels:</p>
+<pre><code>tightest sampled   lam &#x3C;= 0.06439550031177121   at pe = 0, T = JPAD = 26, u ~ 0
+                        = 1.2343311 x ln q0 / 2
+floor at that budget    3.27708095409687544 - 26*0.0643955.../4  =  2.858510202070363
+                        = 1.323505444 x the enumerated maximum
+cut &#x3C;= 32 requires      2.564360462893981  =  1.187312548 x
+margin                  0.294149739176   (it was 0.373613150 at ln q0 / 2)
+</code></pre>
+<p>So the probe's <code>ln q0 / 2</code> is <strong>conservative by 23 %, not by the 110 % the route needs.</strong> Raising
+<code>lam</code> to its true limit deepens the penalty from <code>0.339107341</code> to <code>0.418570752</code> and moves the
+floor from <code>1.3603x</code> to <code>1.3235x</code>. <strong>The exclusion survives, and is no longer conditional on a
+sufficient bound</strong> — Lean <code>floor_at_measured_budget_exceeds_cut32</code> (11 theorems now, all
+sorry-free).</p>
+<h3>🛑 Reading 2 is the trap, and I would have published it</h3>
+<p><code>lam_max(H_G) >= max_i H_ii</code>, so the <strong>diagonal</strong> also bounds the budget from above — and
+loosely. At <code>T = 26</code> the diagonal reads <code>max_i H_ii = -0.8260994</code>, giving <code>lam &#x3C;= 0.4130497 = 7.9173x</code>, which clears the <code>2.1018x</code> requirement by nearly 4x and reads as a decisive
+<strong>reopening</strong> of the route I had just excluded. The cross terms — the pair gains
+<code>epsx(g) - epsx(g + u_jp - u_j)</code>, which are exactly what makes <code>G</code> non-separable — inflate that
+reading by <strong>6.41x</strong>.</p>
+<p>I ran the diagonal first <em>because</em> it is cheap (<code>3T</code> evaluations against <code>T^2</code>), wrote the
+caveat into the script before running it, and still had to re-read my own caveat to avoid
+reporting "the route reopens at 7.93x". <strong>Both numbers are printed by the committed probe</strong> so
+the gap is visible rather than inferred. This is the same shape as the padded-charge error two
+sections up: a quantity that bounds the right thing in the right direction, taken for the thing
+itself.</p>
+<h3>And a second trap, which cost a whole run</h3>
+<p>Second-differencing <code>G</code> at the probe's own <code>mp.dps = 25</code> with <code>h = 1e-18</code> returns</p>
+<pre><code>max_i H_ii ~ +9e11   (positive curvature, on a provably concave function)
+</code></pre>
+<p>— <code>(G(u+h) - 2G(u) + G(u-h))/h^2</code> loses ~36 digits. The committed probe central-differences the
+<strong>gradient</strong> instead (one order of difference, not two), at <code>dps = 60</code>, and reports the
+Hessian's own pre-symmetrisation <strong>asymmetry</strong> as a conditioning witness: measured <code>&#x3C; 2.4e-41</code>
+at every point, against entries of order 1. A symmetric matrix that comes back asymmetric is the
+cheapest available signal that the step or the precision is wrong, and it costs nothing.</p>
+<h3>What this does and does not settle</h3>
+<ul>
+<li><strong>Settles:</strong> the objective-penalty route cannot close A1, now including at the true curvature
+budget rather than at the probe's sufficient one. That is the last of the three leads this
+arc was carrying (padding charge <code>0.100063</code> = 12.31 %; a finer <code>lam</code> grid; a larger budget).</li>
+<li><strong>Does not settle:</strong> the measurement samples uniform <code>u</code> at three levels, <code>pe in {0,4,8}</code>, and
+<code>T &#x3C;= JPAD</code>. A sampled point is an <strong>upper</strong> bound on a budget that is an infimum over the
+domain, which is why a value <em>below</em> the requirement closes the route and a value above it
+would have proved nothing. Unmeasured: non-uniform <code>u</code>, points near the domain boundary, and
+<code>T > JPAD</code>. The budget also <strong>decreases</strong> with the row count throughout the sample (<code>T = 4</code>:
+5.05x, <code>8</code>: 2.67x, <code>12</code>: 1.90x, <code>20</code>: 1.38x, <code>26</code>: 1.235x) and is still decreasing at
+<code>T = JPAD</code>, so the relevant value is at most the one reported — the exclusion gets <em>stronger</em>
+with the row count, not weaker.</li>
+<li><strong>Unchanged:</strong> the room is in the <strong>feasible set</strong>, not the objective. Support branching
+(<code>u_j = 0</code> against <code>u_j >= 1</code>, so the box's lower bound on the second branch is <code>1</code>) is outside
+the family this prune covers, and whether <code>Gamma_j</code>'s antitonicity makes the optimal support an
+initial segment — <code>J + 1 = 27</code> branches instead of <code>2^26</code> — remains <strong>not established</strong> and is
+the next Lean lemma worth writing.</li>
+</ul>
+<h3>Two infra findings from verifying the above</h3>
+<ul>
+<li><strong>🛑 The module-const precision gate was red because of me, and all five LOSSY entries in the
+corpus were in my new probe.</strong> <code>SUP_G_LOWER</code>, <code>ENUM_XBOT</code>, <code>NEED_CUT32</code>, <code>NEED_CUT27</code> and
+<code>REQ_CUT32</code> were <code>mp.mpf('...')</code> at module scope, i.e. built at the default <code>mp.dps = 15</code> and
+already truncated when the first comparison read them. The substance is unaffected — the
+conclusion turns on the third digit, not the sixteenth — but <strong>the digits past 15 in the
+probe's own printed floor were not trustworthy</strong>, which is exactly the class
+<code>module_const_precision_audit.py</code> exists to catch. Fixed as it prescribes
+(<code>set_compute_dps()</code> above the constants); LOSSY <code>5 -> 0</code>, that gate exits 0, and the
+measurement reproduces byte-for-byte. Imported from the <strong>package</strong>
+(<code>qou_substrate.precision</code>) rather than the bare <code>_precision</code> shim, and both the measurement
+and SKIP paths re-verified under <code>env -u PYTHONPATH</code> — the <code>_path_bridge</code> ordering trap.</li>
+<li><strong>The library sweep's verdict is non-deterministic</strong> — <code>1 ok</code> on one run and
+<code>UNVERIFIED (missing olean &#x3C;pkg>, build order)</code> on later ones, naming <code>Qq</code> then
+<code>LeanSearchClient</code>, both of which are present on disk in <strong>both</strong> olean trees. Tracked as
+bean <a href="../qou-fo7l/"><code>qou-fo7l</code></a> with the per-run table; not chased here. Run 1's <code>Batteries.Data.Array.Merge</code>
+WAS a genuine gap and <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/lean-sync-olean-trees.sh"><code>scripts/lean-sync-olean-trees.sh</code></a> closed it (paper mathlib tree
+<code>2713 -> 3486</code> oleans), so the sync is worth knowing about on its own. The Lean's green rests
+on <code>lean -DautoImplicit=false -s 65536</code> exit 0 plus <code>#print axioms</code> clean on all 12
+declarations, and on the one clean sweep run.</li>
+</ul>
+<h2>2026-10-10 — support branching: antitonicity does NOT license the 27-branch reduction (Lean)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/claude/bring-surface-categorical-trace-wtrwtb/folio/quantum-observable-universe/lean/QOU/BraidKnot/SupportBranchingValidity.lean"><code>SupportBranchingValidity.lean</code></a>,
+7 theorems, <code>lean -DautoImplicit=false -s 65536</code> exit 0, <code>#print axioms</code> clean (no <code>sorryAx</code>).
+All statements are over arbitrary real functions; no probe number enters.</p>
+<ol>
+<li><strong>A fixed-<code>w</code> supergradient certificate is invariant under the support split</strong>
+(<code>affine_box_max_eq_split_max</code>, <code>certificate_split_eq</code>). Per coordinate, <code>max g(x-w)</code> over
+<code>{0} ∪ [1,U]</code> equals the max over <code>[0,U]</code> for <code>U >= 1</code>: both endpoints survive the split.
+So branching helps only if the ascent point is re-solved per branch — one concave solve per
+branch. This was the unverified "the architecture cannot exploit integrality" remark; it is
+now a theorem.</li>
+<li><strong>Antitone <code>Gamma_j</code> alone does not make an initial segment optimal</strong>
+(<code>antitone_slope_not_sufficient</code>): two concave rows, slopes 2 > 1 at the origin, curvatures
+3 and 1/10; on <code>u >= 1</code> row 1 reaches 5/2 while row 0 never exceeds -1. The slope at <code>u = 0</code>
+says nothing about the value on <code>u >= 1</code>, which is where a support branch lives.</li>
+<li><strong>What it does license</strong> (<code>sum_le_sum_initial_segment</code>, <code>separable_branch_max_le_initial</code>):
+for a SEPARABLE branch bound <code>sum_{j in S} c_j</code> with <code>c</code> antitone, initial segments dominate,
+so <code>2^J -> J+1</code>. But such a bound needs no branching at all
+(<code>separable_branch_le_positive_part</code>), and <code>G</code> is not separable (pair terms).</li>
+</ol>
+<p>Scope: (b) for the implication "antitone Gamma ⟹ initial-segment support suffices" (a proved
+counterexample shows it does not follow). Whether <code>G</code> itself has an initial-segment-optimal
+support is NOT settled — it would need an exchange property of <code>G</code>, unmeasured.</p>
+<p><strong>New lead, not yet checked against the literature in the library (corpus-grep for
+Murota / L-natural / discrete convex analysis: no hits).</strong> <code>G</code> has exactly the form
+<code>sum_j phi_j(u_j) + sum_{j&#x3C;jp} psi(u_jp - u_j)</code> with every univariate piece concave
+(one-body <code>-R</code>, tail <code>-W</code>, cost <code>-(ln q0/2) u^2</code>, linear wall cost, pair <code>-eps(g + d)</code>). On <code>Z^J</code>
+that is the textbook L♮-concave form (Murota, <em>Discrete Convex Analysis</em>, 2003), whose integer
+maximum is characterised by local optimality over <code>±χ_X</code> and found by steepest ascent without
+enumeration. If that holds here, the integer maximum per <code>(pe, T)</code> is certifiable directly, and
+the integrality gap the relaxation fights would not need branching. To verify before relying on.</p>
+<h2>2026-10-11 — the L♮ form is ESTABLISHED, not merely credible: the structural half is proved</h2>
+<p>Converging on the sibling's lead (<a href="https://github.com/litlfred/qou/commit/96c3c65e83e"><code>96c3c65e83e</code></a>) rather than re-deriving it, per the
+parallel-exploration rule. Their result 1 — <em>"a fixed-<code>w</code> supergradient certificate is invariant
+under the support split"</em> — is the remark I had left <strong>unverified</strong> at the end of my previous
+entry (<em>"the architecture may be structurally unable to exploit integrality"</em>). It is now their
+theorem, and I did not re-prove it.</p>
+<p>What they flagged <em>"to verify before relying on"</em> was the L♮-concave form. <strong>Both halves of the
+structural claim are now proved</strong>, and only the algorithmic half is left.</p>
+<h3>The chain, and where each link now stands</h3>
+<table>
+<thead>
+<tr>
+<th>link</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1</strong> <code>G = Σ_j φ_j(u_j) + Σ_{j&#x3C;k} ψ(u_k − u_j)</code></td>
+<td>read off the live source; 5/5 fragments asserted machine-side, so a reshape of <code>G</code> fails the probe instead of passing on a stale reading</td>
+</tr>
+<tr>
+<td><strong>C2</strong> every univariate piece concave</td>
+<td><strong>PROVED</strong> — <code>neg_exp_series_concave</code></td>
+</tr>
+<tr>
+<td><strong>C2b</strong> the premise that proof consumes (coefficients positive)</td>
+<td><strong>EXHAUSTIVE</strong> — all 62,946 of them</td>
+</tr>
+<tr>
+<td><strong>C1 + C2 ⟹ discrete midpoint concavity</strong></td>
+<td><strong>PROVED</strong> — <code>concave_exchange_inward</code> + <code>parity_spread</code></td>
+</tr>
+<tr>
+<td><strong>⟹ <code>G</code> is L♮-concave on <code>ℤ^J</code></strong></td>
+<td><strong>established</strong></td>
+</tr>
+<tr>
+<td>local optimum over <code>±χ_X</code> ⟹ global; steepest ascent terminates</td>
+<td><strong>OPEN — nothing downstream may assume it</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>C2 is a theorem, and the reason is one line of reading</h3>
+<p>With <code>t = q₀² > 1</code> and <code>L = ln t > 0</code>, every univariate piece of <code>G</code> is <strong>minus a non-negative
+combination of decaying exponentials</strong>, straight off the producer's own definitions:</p>
+<ul>
+<li><code>epsx x = −log(1 − t^{−x}) = Σ_{k≥1} (1/k)·e^{−kLx}</code> — Mercator, all coefficients <code>1/k > 0</code>;</li>
+<li><code>R x = Σ_{r≥1} c_r e^{−rLx}</code> with <code>c_r = t^{−r}/(r(1 − t^{−r})) > 0</code>, which is literally what
+the code accumulates as <code>_ER[r] * z**r</code>;</li>
+<li><code>W y = epsx y + Σ_{r≥1} ((D_r − 1)/r)·e^{−rLy}</code>, where the <code>− 1</code> is the producer's own
+splitting off of <code>δ = 0</code>, so <code>D_r − 1 = Σ_{δ∈Δ, δ≥1} t^{−rδ}</code>.</li>
+</ul>
+<p>A non-negative combination of <code>e^{−rLx}</code> is convex, hence <code>−R(b+u)</code>, <code>−W(c−u)</code> and <code>−epsx(g+d)</code>
+are concave. <code>neg_exp_series_concave</code> is that statement in the two-point form
+<code>concave_exchange_inward</code> consumes, over a <code>Finset</code> — so it is <strong>uniform in the truncation order
+<code>RSER</code></strong>: a partial sum of a non-negative combination is one too.</p>
+<p><strong>C2b, the premise, is verified exhaustively rather than sampled.</strong> All <strong>62,946</strong> <code>W</code>
+coefficients over <code>pe = 0..8</code>, <code>T = 1..26</code>, <code>r = 1..269</code>, plus all 269 <code>R</code> coefficients:
+<code>min(D_r − 1) = 1.743778818e-49</code> (at <code>pe=0, T=1, r=269</code>) and
+<code>min t^{−r}/(1−t^{−r}) = 4.17585777776e-25</code>. Both strictly positive. Note where the minimum
+sits — <strong>at the truncation edge <code>r = RSER</code></strong>, which is exactly where a sampled check would have
+missed it. Also provable in general: <code>1/(1−w) > 1</code> for <code>0 &#x3C; w &#x3C; 1</code> covers <code>m = 0</code>, and for
+<code>m ≥ 1</code> the head already contains the <code>δ = 0</code> term <code>= 1</code> plus a positive tail. Now wired into
+the probe as check C2b.</p>
+<h3>The implication, proved rather than cited</h3>
+<p><a href="folio/quantum-observable-universe/lean/QOU/BraidKnot/LNaturalConcaveForm.lean"><code>QOU/BraidKnot/LNaturalConcaveForm.lean</code></a>
+— <strong>8 theorems</strong>, <code>lean -DautoImplicit=false -s 65536</code> <strong>exit 0</strong>, <code>#print axioms</code> clean on all
+eight (no <code>sorryAx</code>), <code>scripts/lean-library-sweep.py --only-exact</code> <strong>1 ok / 0 RED</strong>.</p>
+<ul>
+<li>
+<p><strong><code>concave_exchange_inward</code></strong> — a concave <code>φ</code> cannot lose by an inward exchange preserving the
+sum. Parametrising the inward pair as <code>p = (1−t)x + ty</code>, <code>q = tx + (1−t)y</code> makes it one line,
+no division, no <code>ConcaveOn</code> instance. Handles the separable part outright, since
+<code>|p_j − q_j| ≤ 1</code>.</p>
+</li>
+<li>
+<p><strong><code>parity_spread</code></strong> — the DIFFERENCE part is where it could fail, and the obstruction is
+concrete: <code>(d_p, d_q) = (1, −1)</code> against <code>(d_x, d_y) = (0, 0)</code> would demand
+<code>ψ(0) + ψ(0) ≤ ψ(1) + ψ(−1)</code>, <strong>false</strong> for concave <code>ψ</code>. With <code>m = x_j+y_j = 2s+r</code>,
+<code>n = x_k+y_k = 2t+e</code>, <code>A = x_j−y_j</code>, <code>B = x_k−y_k</code>:</p>
+<pre><code>(d_p − d_x)(d_p − d_y)  =  ((r − e)² − (A − B)²)/4 ,
+</code></pre>
+<p>so betweenness holds exactly when <code>(r−e)² ≤ (A−B)²</code> — and <code>r ≡ A</code>, <code>e ≡ B</code> (mod 2), so either
+<code>r = e</code> (left side 0) or <code>r ≠ e</code>, forcing <code>A ≠ B</code> and <code>|A−B| ≥ 1</code>. <strong>Excluded by parity, not
+by magnitude.</strong></p>
+</li>
+<li>
+<p><code>exp_decay_convex</code>, <code>neg_exp_series_concave</code> — C2, above.</p>
+</li>
+<li>
+<p><code>between_of_product_nonpos</code>, <code>difference_between_of_parity</code>, <code>exchange_sum_eq</code>,
+<code>midpoint_concave_add</code> — the assembly.</p>
+</li>
+</ul>
+<h3>Direct check of the conclusion: 1876 non-trivial integer pairs, 0 violations</h3>
+<p><a href="computations/deltalambda/rev_e_infinity_lnatural_concavity_probe.py"><code>rev_e_infinity_lnatural_concavity_probe.py</code></a>,
+now 5/5. Tightest slack <code>+0.00709354725729</code> at <code>pe=0, T=8</code>. <code>H_G</code>'s off-diagonals (the
+continuous shadow of the difference coupling) are <code>≥ +0.00045</code> throughout.</p>
+<h3>🛑 C4 passed VACUOUSLY twice before it tested anything, and I nearly reported the first one</h3>
+<p>The most reusable finding here.</p>
+<ol>
+<li><strong>13 pairs out of ~900, and the tightest was an identity.</strong> Uniform-random integer vectors
+almost all violate <code>G</code>'s pair constraint (<code>u_j − u_jp &#x3C; b0(jp) − b0(j)</code>) and return <code>−inf</code>.
+Worse, the reported "tightest slack <code>0.0</code>" was at <code>x = [1,1,1]</code>, <code>y = [0,0,0]</code>, where
+<code>{floor mid, ceil mid} = {y, x}</code> — <strong>the inequality is an identity, slack zero by
+construction.</strong> It printed <code>PASS</code>.</li>
+<li><strong>Non-decreasing vectors — correct reasoning, still vacuous.</strong> Non-decreasing <code>u</code> does make
+the pair constraint automatic (<code>u_j − u_jp ≤ 0 &#x3C; g</code>). But the per-row ceiling
+<code>bT − b0(j) − 1</code> <strong>decreases</strong> in <code>j</code>, so such a vector hits its own ceiling immediately:
+<strong>44 vectors out of 6000, every one trivial.</strong> 0 tested.</li>
+<li><strong>Derive the admissible set instead of guessing a family.</strong> It is a system of consecutive
+difference constraints, and drawing <strong>backwards</strong> from row <code>T−1</code> works where drawing forwards
+dies — the ceiling and the difference constraint bound the same end. <strong>97 % of forward draws
+failed; backwards essentially all succeed.</strong> 1876 non-trivial pairs.</li>
+</ol>
+<p>Two guards now in the probe so it cannot recur silently: trivial pairs are <strong>excluded and
+counted</strong>, and C4 <strong>fails below 100 non-trivial pairs</strong> rather than passing on a handful. I kept
+that threshold rather than lowering it to fit the 38 the second fix produced.</p>
+<p>The derivation also exposed geometry that was not obvious: for <code>j &#x3C; pe</code> the row gap is 1, so an
+admissible integer <code>u</code> is <strong>non-decreasing</strong> there; for <code>j ≥ pe</code> the gap is 2, so it may fall by
+at most 1 per row.</p>
+<h3>Corpus-grep: the literature is NOT held, measured across all four library tiers</h3>
+<p>Murota / L-natural / discrete convex analysis, over <a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>, <code>library/*/sections/</code>,
+<strong><code>library/*/ocr/</code></strong> (the fourth tier the documented path misses), <code>beans/</code>, <code>content/</code>,
+<code>folio/</code>, <code>computations/</code>, <code>docs/</code>: <strong>one hit</strong>, <code>s00453-026-01372-w</code> (Algorithmica 2026,
+<em>Concentration of Submodular Functions and Read-k Families Under Negative Dependence</em>) — a
+different subject. The sibling's "no hits" is confirmed, including on the tier they are unlikely
+to have checked, so the sufficient condition genuinely had to be re-derived. <strong>This is a
+citation gap worth closing by ingesting Murota</strong>, independently of this arc.</p>
+<p>Path 6 also returned <a href="../qou-pohg/"><code>qou-pohg</code></a> (<em>"the linear-minus-concave-deficit class cannot be excluded by
+three points"</em>, completed 2026-09-04, <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/MassTheory/ConcaveDeficitNonExclusion.lean"><code>QOU/MassTheory/ConcaveDeficitNonExclusion.lean</code></a>). <strong>Read
+it: a different arc</strong> — the aggregator-family exclusion in mass theory, not the <code>Xbot</code>
+objective. Not a duplicate, but the nearest prior concave-structure work in the corpus.</p>
+<h3>What remains — exactly one thing, and what it would buy</h3>
+<p><strong>The algorithmic half</strong>: that a local optimum over <code>±χ_X</code> is global, and that steepest ascent
+terminates. Standard consequences of the form, equally not citable here. Cheap verification is
+an exhaustive enumeration at a small frame against a local-search result; the expensive one is a
+proof. <strong>Until then nothing downstream may assume it.</strong></p>
+<p>If it lands, A1 changes shape: the integer maximum per <code>(pe, T)</code> becomes directly computable and
+A1 needs neither the relaxation (gap <code>1.5636×</code>), the penalty family (excluded, floor <code>1.3235×</code>
+against <code>1.1873×</code> needed) nor support branching (no 27-branch reduction). <strong>The <code>T</code>-free half of
+A1 is untouched by any of this</strong> and still has to come from the coercivity / <code>Γ</code>-decay side —
+that is what stops this being a complete answer.</p>
+<h3>🛑 Where the residual softness actually is — read this before citing "established"</h3>
+<p>There is <strong>no single Lean theorem saying "<code>G</code> is L♮-concave"</strong>, because <code>G</code> is not formalized in
+Lean: it is a Python producer. What is proved in Lean are the <em>engines</em>, stated over arbitrary
+real functions and arbitrary non-negative coefficient families. The assembly against the real
+<code>G</code> rests on two non-Lean links:</p>
+<ol>
+<li><strong>C1 is a reading of the producer's source</strong>, machine-asserted as five literal fragments.
+That catches a reshape of <code>G</code>, and it does <strong>not</strong> catch a semantic change that preserves
+those five lines.</li>
+<li><strong>C2b is a check over the producer's grid</strong> (<code>pe ≤ 8</code>, <code>T ≤ 26</code>, <code>r ≤ 269</code>). The general
+argument for positivity is given above and is airtight, but what is <em>machine-enforced</em> is the
+grid, not the general statement.</li>
+</ol>
+<p>So the honest tier is: <strong>structural claim established, with the producer-to-Lean bridge carried
+by a source assertion and an exhaustive grid check rather than by a proof about <code>G</code> itself.</strong>
+That is strictly stronger than the sibling's "credible lead" and strictly weaker than
+"sorry-free theorem about the objective". Do not compress it to either.</p>
+<p><strong>Tally confirmed after the fact.</strong> <a href="https://github.com/litlfred/qou/commit/3359e0e3169"><code>3359e0e3169</code></a>'s message notes the 5/5 run was still in flight
+at commit time, with the figures taken from the confirmed 4/4 run plus C2b/C3 from the live one.
+It has since completed: <strong>5/5</strong>, and C4 reproduced <strong>identically</strong> — 1876 non-trivial pairs, 1724
+trivial excluded, 0 inadmissible, tightest slack <code>0.00709354725729</code> at <code>pe=0, T=8</code>. So every
+figure in that commit and in the entry above is from a single self-consistent run of the
+committed bytes, and the caveat is discharged rather than left standing.</p>
+<h2>2026-10-10 (afternoon) — integer hi_j floor, checkpoint, and the Murota lead CHECKED</h2>
+<p><strong>Integer box (<code>hi_j</code> floor), scope (a) negative.</strong> Rounding the per-row confinement box to
+<code>[ceil lo_j, floor U_j]</code> (sound: Xbot is an integer maximum) moves the all-T bound at <code>lam*</code>,
+<code>JPAD = 26</code> from <code>3.377121604817151150672</code> to <code>3.376047226439865682559</code> at <code>pe = 8</code>
+(gain 1.07e-3; pe 6/7 gain &#x3C; 1e-12). Ratio 1.5636x -> 1.5631x; the cut stays 48. The boxes are
+wide (U 12..35) and the ascended rows carry gradient ~1e-12, so almost nothing is charged.</p>
+<p><strong>Checkpoint.</strong> R1–R5 are keyed (sha256 of source-to-stage-end + evaluator + q0 + dps + env);
+restore measured at 2.2 s, stdout and witness identical apart from timestamps. Commit f3556b276.</p>
+<p><strong>The L♮ (Murota) lead holds, and it is the route.</strong> <code>G(u) = sum_j phi_j(u_j) + sum_{j&#x3C;j'} psi_{jj'}(u_j' - u_j)</code> with every piece univariate concave and a domain cut out by
+box and difference constraints — the L♮-concave form (Murota, <em>Discrete Convex Analysis</em>, 2003).
+For such functions an integer point is a global maximum iff no move <code>u ± chi_S</code> improves it,
+and the best move is an s–t min cut (the gain is supermodular with pairwise structure).</p>
+<p>Measured with a scratch script (not committed; <code>/tmp/claude-0/hj/lnat.py</code>):</p>
+<ul>
+<li>split form of <code>G</code> equals the probe's <code>G</code> to 8e-25; zero-padding leaves <code>G</code> unchanged.</li>
+<li>steepest ascent from <code>u = 0</code>, exact min-cut moves, converges in &#x3C;= 2 steps in every frame.
+Integer max per frame: pe 0: 1.0762795, 1: 1.7009977, 2: 2.0254822, and <strong>pe = 3..20:
+2.159802376118285961604</strong> (N = 40 rows), the same profile shifted up by one row per frame.
+This equals the BMAX=10/BUMAX=3 enumeration exactly — the enumeration cap was not binding.</li>
+<li>brute force over every <code>S ⊆ 10 rows</code>, both signs, all 9 frames at the found optimum:
+best gain <strong>-0.000759</strong> (pe = 2). No improving move exists, so the min cut is right there.</li>
+<li>Frame identity, exact: frame <code>pe+1</code> with <code>u_0 = 0</code> IS frame <code>pe</code> shifted — the one-body term
+<code>R(b) - R(b+u)</code> is precisely the pair interaction with the infinite sea of rows below.</li>
+</ul>
+<p><strong>What it would buy.</strong> With <code>B_bot = 2.159802376118285961604</code> the G1-free cut is <strong>25</strong>
+(<code>xrun(25) = -1.96143 > threshold -1.97424 >= xrun(26) = -2.01360</code>), against 48 now and the
+enumerability limit 32. That would close this bean's goal.</p>
+<p><strong>Still open — do not quote 2.1598 as certified for all T and all pe until both land:</strong></p>
+<ol>
+<li><em>Tail lemma (all T).</em> Rows above the support never help. Sketch: split <code>S = S1 ∪ S2</code> with S2
+in the zero region; each maximal run in the gap-2 AP loses <code>sum_d mult(d)[delta(2d-1) - delta(2d)] > 0</code> by reflection symmetry, plus <code>eps(b_j+1) - ln(q0)/2</code> per row, plus terms
+<code>O(T2^{-2m})</code> from the support <code>m</code> rows below.</li>
+<li><em>All pe.</em> Wall rows satisfy <code>u_j &#x3C;= u_{j+1}</code> (gap 1) and pay <code>ln q0 (pe - j)</code> each, so deep
+wall rows cost quadratically against bounded gains.
+Also pending: the midpoint-concavity spot test (running).</li>
+</ol>
+<h2>2026-10-10 (evening) — final checkpointed run recorded</h2>
+<p><strong>Final full run</strong> (witness <code>rev-e-infinity-xbot-relaxation.witness.json</code>, computedAt
+2026-10-10T18:15:06Z, two windows from the R1–R5 checkpoint): R1, R2, R3, R4, R5, R5b <strong>pass</strong>;
+R6 <strong>fails by design</strong>. R6 asserts the G1-free cut is enumerable (&#x3C;= 32). With
+<code>B_bot = 3.37604722643986568255</code> (integer box, 1.563x the enumerated maximum 2.1598) the G1-free
+cut is <strong>48</strong>, against <strong>27</strong> via G1 (6,325,874 blocks). So the script exits 1; the red check is
+this bean's open goal, not a defect. <a href="https://github.com/litlfred/qou/pull/7419">PR #7419</a> carries this run.</p>
+<p><strong>Midpoint-concavity spot test: result NOT recorded.</strong> It was running in the previous session's
+scratch (<code>/tmp/claude-0/hj/</code>), and that container was reclaimed before its output was written
+anywhere durable. Absence of a recorded result is not a result; re-run it in the Murota follow-up.
+The scratch <code>lnat.py</code> (steepest ascent / min-cut check) was lost the same way, so the follow-up
+re-implements it in-repo rather than porting it.</p>
+<p><strong>Next:</strong> the Murota / L♮ certificate as a new PR (owner decision 2026-10-10: new PR after
+<a href="https://github.com/litlfred/qou/issues/7419">#7419</a>), targeting R6 green at cut 25, with the tail lemma (all T) and the all-pe lemma still open.</p>
+<h2>2026-10-10 (night) — L♮ certificate committed as a probe</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/computations/deltalambda/rev_e_infinity_xbot_lnatural_probe.py"><code>computations/deltalambda/rev_e_infinity_xbot_lnatural_probe.py</code></a> (re-implements the lost scratch
+<code>lnat.py</code>): M1–M6 pass at <code>pe = 0..20</code>, <code>N = 40</code> rows, <code>ELLMAX = 3000</code>. Integer maximum
+<strong>2.159802376118285961604</strong> for every <code>pe >= 3</code> (pe 0/1/2: 1.0762795 / 1.7009977 / 2.0254822),
+each certified by min cut; the best NON-EMPTY move at any optimum loses >= 0.000759 (pe = 2).
+Cut <strong>25</strong> (threshold -1.97424; xrun(25) = -1.96143, xrun(26) = -2.01360), limit 32.
+<strong>Still conditional</strong> on the tail lemma (T > 40) and the all-pe lemma (pe > 20); this bean stays open.</p>
+<h2>2026-10-11 — CLOSED: both lemmas proved, e_inf join certified with no G1</h2>
+<p><strong>Lemmas</strong> (proofs in the <code>rev_e_infinity_xbot_lnatural_probe.py</code> docstring, "The two lemmas"):</p>
+<ul>
+<li><em>Tail (all T > N):</em> on the bi-infinite lattice the antisymmetric ψ terms cancel, so displacing
+rows above N gains at most <code>eps(b_N + 1) + cbar_N</code>, which is below <code>ln q0 / 2</code> at every certified
+frame (M7). The padded optimum at T = N + 4 and N + 12 has no improving ±χ_S move (M7b).</li>
+<li><em>All pe > 20:</em> <code>G_{pe+1}(0, u) = G_pe(u)</code> exactly (M8, 40 random points). Displacing the bottom
+row of a deep wall costs at least <code>ln q0 · (pe + 1)</code> and gains at most <code>eps(1) = 1.66947</code>, and
+<code>eps(1) / ln q0 = 16.0002 &#x3C; 21</code> (M9).</li>
+</ul>
+<p>Full run (<code>pe = 0..20</code>, <code>N = 40</code>): <strong>10/10</strong>, witness <code>rev-e-infinity-xbot-lnatural.witness.json</code>,
+<code>open_gaps = []</code>. Cut <strong>25</strong>.</p>
+<p><strong>Join without G1</strong> (<code>rev_e_infinity_xbot_join_probe.py</code>, 4/4, witness
+<code>rev-e-infinity-xbot-join.witness.json</code>). The per-sum bottom bound comes from a Lagrange multiplier:
+<code>Xbot(s) ≤ h(μ) + μ s</code>, with h(μ) certified by the same min-cut method for
+μ ∈ {0.4, …, 0}. With μ ≥ 0 the tail condition relaxes to <code>bracket &#x3C; ln q0/2 + μ</code> and the wall
+condition to <code>eps(1) − μ &#x3C; ln q0 · (pe + 1)</code> (J2, J3). Over the window <code>s_t + s_b ≤ 25</code>, the
+maximum of <code>Xblock(s_t) + xrun(s_t + s_b) + Xbot(s_b)</code> is <strong>2.439296455120784027065</strong> at
+(8, 8), equal to e_inf (J4). The bottom bound equals the top block at s = 1, 3, 6, 7, 8, 11..14.</p>
+<p><strong>Single external input:</strong> Murota (2003), Ch. 7, which says the best ±χ_S move of an L♮-concave
+function is a min cut (<code>murota2003</code>). Everything else is computed at mp.dps 25/30 at the proton q0.
+Not Lean-formalised; that is a possible follow-up, not this bean's goal.</p>
+<h2>2026-10-11 (post-close) — the arc closed on a theorem the corpus cannot check</h2>
+<p>Appended <strong>after</strong> this bean was completed by <a href="https://github.com/litlfred/qou/commit/0bed489eb33"><code>0bed489eb33</code></a>, and deliberately <strong>not</strong> reopening
+it: the close is correct. <code>e_inf</code> is certified without G1, the join probe is 4/4, and the L♮
+route's M1-M9 are 10/10 with the cut at 25. The mathematics is settled <em>in the literature</em>.
+What follows is about what the corpus can and cannot verify of it, plus two of its sampled
+checks that are now theorems.</p>
+<p>🛑 <strong>My branch very nearly reopened this bean by accident.</strong> Rebasing onto main, the
+bean-append merge took main's frontmatter <em>at the conflicting commit</em>, which predated the close,
+so my branch carried <code>status: in-progress</code> against main's <code>completed</code> — a silent reopen through
+a merge artifact rather than a decision. <a href="https://github.com/litlfred/qou/blob/HEAD/scripts/bean-append-merge.py"><code>scripts/bean-append-merge.py</code></a> warns about exactly this
+(<em>"took main's; the branch's own value for status is overwritten"</em>) and the warning is easy to
+read as benign. <strong>Check <code>status</code> against main after every bean-append resolution</strong>, not just the
+body.</p>
+<h3>The one remaining citation dependency, and it is load-bearing</h3>
+<p><code>rev_e_infinity_xbot_lnatural_probe.py</code> rests on two results from Murota, <em>Discrete Convex
+Analysis</em> (SIAM 2003), cited by section:</p>
+<ol>
+<li><strong>§7.1 — the sufficient condition</strong>: separable concave plus concave functions of pairwise
+differences is L♮-concave.</li>
+<li><strong>Ch. 7 — the optimality criterion</strong>: for L♮-concave <code>g</code>, a domain point is a global
+maximiser iff no <code>±χ_S</code> move improves it.</li>
+</ol>
+<p><strong>Result 1 no longer needs the citation.</strong>
+<a href="folio/quantum-observable-universe/lean/QOU/BraidKnot/LNaturalConcaveForm.lean"><code>QOU/BraidKnot/LNaturalConcaveForm.lean</code></a>
+(8 theorems, sorry-free, <code>lean</code>-direct exit 0 — re-verified after rebasing onto main at 335
+commits) proves it: <code>concave_exchange_inward</code> for the separable part and <code>parity_spread</code> for the
+differences, where the one configuration that would break it — <code>(d_p, d_q) = (1, −1)</code> against
+<code>(d_x, d_y) = (0, 0)</code>, demanding <code>ψ(0) + ψ(0) ≤ ψ(1) + ψ(−1)</code> — is excluded <strong>by parity</strong>.</p>
+<p><strong>Result 2 still does, and nothing in the corpus proves it.</strong> It is what turns the probe's M5
+steepest-ascent fixed point into <em>the</em> integer maximum, so it is load-bearing for the cut of 25,
+for <code>e_inf</code> certified without G1, and for this bean's close. Re-measured on current <code>main</code>:
+<strong>Murota is absent from the library</strong> — 0 hits for <em>Murota</em> / <em>discrete convex analysis</em> in
+<a href="https://github.com/litlfred/qou/blob/HEAD/library/INDEX.md"><code>library/INDEX.md</code></a>, across <strong>60,059</strong> library files, after the 335 commits that landed since I
+first checked. Tracked as its own item rather than left implicit here.</p>
+<h3>Two of the probe's checks are now theorems rather than samples</h3>
+<ul>
+<li><strong>M3</strong> (<em>"every <code>phi_j</code> and <code>psi_{jj'}</code> is concave at the integers the ascent can visit"</em> — its
+own check message says <em>"over the sampled pieces"</em>) samples <code>pe</code> in steps of 4, <code>j &#x3C; 12</code>,
+<code>x ∈ 1..7</code>, <code>d ∈ −6..6</code>. It is now <strong>proved for every <code>x</code>, <code>d</code>, <code>j</code>, <code>pe</code></strong>: with <code>t = q₀²</code>
+and <code>L = ln t > 0</code>, each piece is <em>minus a non-negative combination of</em> <code>e^{−rLx}</code> — <code>epsx</code> by
+Mercator, <code>R</code> as the code's own <code>_ER[r]·z**r</code>, <code>W</code> as <code>epsx + (D_r−1)/r</code> — and
+<code>neg_exp_series_concave</code> proves such a combination concave, over a <code>Finset</code>, hence <strong>uniform in
+the truncation order <code>RSER</code></strong>.</li>
+<li><strong>The premise that proof consumes</strong> (every coefficient strictly positive) is checked
+<strong>exhaustively</strong>: all <strong>62,946</strong> <code>W</code> coefficients over <code>pe = 0..8</code>, <code>T = 1..26</code>, <code>r = 1..269</code>
+plus all 269 <code>R</code> coefficients, <code>min(D_r − 1) = 1.743778818e-49</code>,
+<code>min t^{−r}/(1−t^{−r}) = 4.17585777776e-25</code>. The minimum sits <strong>at the truncation edge
+<code>r = RSER</code></strong> — exactly where a sample would miss it.</li>
+</ul>
+<p>Independent of the probe, 1876 non-trivial admissible integer pairs satisfy discrete midpoint
+concavity directly, tightest slack <code>+0.00709354725729</code>.</p>
+<h3>Why the relaxation route could not be rescued — kept because it justifies the pivot</h3>
+<p>The L♮ route replaced the concave relaxation. The relaxation's failure is recorded above but the
+<em>exclusion</em> is worth restating next to the close, so a later reader does not re-attempt it:
+every bound the objective-penalty family can certify is at least <code>2.858510202 = 1.3235×</code> the
+enumerated maximum, against <code>1.1873×</code> required (<code>PenaltyFamilyCeiling.lean</code>, 12 theorems,
+sorry-free), and that floor is <strong>charge-free</strong> — it binds with the padded box charge set to
+zero, so the padding lead (worth 12.31 %) cannot rescue it either. The curvature budget that
+would reopen it was measured at <code>1.2343× ln q₀/2</code> against the <code>2.1018×</code> needed. <strong>Do not
+re-attempt a penalty on this objective.</strong></p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

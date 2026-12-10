@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:mass-energy</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mass-energy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mass-energy",
+  "kind": "proof",
+  "title": "Proof of mass--energy equivalence from the causal-cone Legendre transform",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mass-energy",
+    "papers/quantum-observable-universe/blocks/prop-energy-momentum-relation"
+  ],
+  "text": "mass-energy-legendre-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-mass-energy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:mass-energy</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-mass-energy</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:mass-energy">en/quantum-observable-universe/#prf:mass-energy</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of mass--energy equivalence from the causal-cone Legendre transform.</strong> In the <a href="../../../../../en/quantum-observable-universe/#def:categorical-dirac-operator">categorical Dirac operator</a> <code class="language-math math-inline">\mathcal{D}_\nabla = q^{-1}\nabla + \hbar_q\,\iota_\xi\nabla</code> with <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>, the ratio of horizontal spatial weight to Reeb temporal weight for <code class="language-math math-inline">q > 1</code> is <code class="language-math math-inline">q^{-1}/(1 - q^{-1}) = 1/(q - 1) = c_q > 0</code>. For <code class="language-math math-inline">|v| &#x3C; c_q</code>, squaring gives <code class="language-math math-inline">v^2 &#x3C; c_q^2</code> so <code class="language-math math-inline">c_q^2 - v^2 > 0</code>. Differentiating <code class="language-math math-inline">g(v) = c_q^2 - v^2</code> yields <code class="language-math math-inline">g'(v) = -2v</code>, and applying the chain rule for the square root to <code class="language-math math-inline">L(v) = -m_{\mathrm{in}}\,c_q\sqrt{c_q^2 - v^2}</code> gives</p>
+<pre><code class="language-math math-display">  p(v)
+  = \frac{\partial L}{\partial v}
+  = (-m_{\mathrm{in}}\,c_q)\,\frac{-2v}{2\sqrt{c_q^2 - v^2}}
+  = \frac{m_{\mathrm{in}}\,c_q\,v}{\sqrt{c_q^2 - v^2}}.</code></pre>
+<p>Evaluating the Legendre transform (<a href="../../../../../en/quantum-observable-universe/#def:categorical-hamiltonian">categorical Hamiltonian</a>) over <code class="language-math math-inline">\mathbb{R}</code> by clearing the non-zero radical <code class="language-math math-inline">\sqrt{c_q^2 - v^2}</code> and using <code class="language-math math-inline">(\sqrt{c_q^2 - v^2})^2 = c_q^2 - v^2</code> gives</p>
+<pre><code class="language-math math-display">  E(v)
+  = p(v)\,v - L(v)
+  = \frac{m_{\mathrm{in}}\,c_q\,v^2 + m_{\mathrm{in}}\,c_q\,(c_q^2 - v^2)}{\sqrt{c_q^2 - v^2}}
+  = \frac{m_{\mathrm{in}}\,c_q^3}{\sqrt{c_q^2 - v^2}}
+  = \frac{m_{\mathrm{in}}\,c_q^2}{\sqrt{1 - v^2/c_q^2}}.</code></pre>
+<p>Setting <code class="language-math math-inline">v = 0</code> yields <code class="language-math math-inline">E(0) = m_{\mathrm{in}}\,c_q^2 = m_{\mathrm{in}}/(q - 1)^2</code>.</p>
+<p>For the mass shell, put <code class="language-math math-inline">\gamma = c_q/\sqrt{c_q^2 - v^2}</code>. The two formulas above read <code class="language-math math-inline">E(v) = \gamma\,m_{\mathrm{in}}\,c_q^2</code> and <code class="language-math math-inline">p(v) = \gamma\,m_{\mathrm{in}}\,v</code>, and <code class="language-math math-inline">\gamma^2(c_q^2 - v^2) = c_q^2</code> because the square of the radical is <code class="language-math math-inline">c_q^2 - v^2</code>. The square root has now done its only work: it produced a <code class="language-math math-inline">\gamma</code> satisfying the polynomial cone condition. The <a href="../../../../../en/quantum-observable-universe/#prop:energy-momentum-relation">energy--momentum relation</a>, which holds over any commutative ring, then gives</p>
+<pre><code class="language-math math-display">  E(v)^2 - p(v)^2\,c_q^2 = \bigl(m_{\mathrm{in}}\,c_q^2\bigr)^2.</code></pre>
+<p>Finally, for every <code class="language-math math-inline">\varepsilon > 0</code>, choosing <code class="language-math math-inline">\delta = \sqrt{\varepsilon} > 0</code> ensures that <code class="language-math math-inline">0 &#x3C; |q - 1| &#x3C; \delta</code> implies <code class="language-math math-inline">0 &#x3C; (q - 1)^2 &#x3C; \varepsilon</code>, whence <code class="language-math math-inline">c_q^2 = 1/(q - 1)^2 > 1/\varepsilon</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/models-of-qous/mass-energy-legendre-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/models-of-qous/mass-energy-legendre-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:mass-energy</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of mass--energy equivalence from the causal-cone Legendre transform</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mass-energy</li><li>papers/quantum-observable-universe/blocks/prop-energy-momentum-relation</li></ul></dd>
+<dt>text</dt><dd>mass-energy-legendre-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

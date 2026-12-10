@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["VOL_FIGURE_EIGHT"],"fn":["apply_crossing","atom_strands","compute_q0","content","cross_coeff","generate_syt_general","is_identity","main","partitions_of","q_dim","seminormal_entry_gen","swap_values"],"static":["MASS_RATIO_MU_E"],"struct":["SYT"]};

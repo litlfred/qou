@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ehgk",
+  "dcterms:title": "DESIGN: library folder naming, Dublin Core records, and remote bib assets",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-15T21:22:32Z",
+  "dcterms:modified": "2026-10-04T15:18:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ehgk--design-library-folder-naming-dublin-core-records-a.md"
+  },
+  "dcterms:description": "## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] f-a cat-harness/skills/library/library-core/filing-dublin-core.md + upload-naming.md landed; remote bib assets part unverified"
+}

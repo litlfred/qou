@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:beta-stability</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-beta-stability",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:beta-stability",
+  "kind": "proof",
+  "title": "Proof of the beta-stability line",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-beta-stability",
+    "papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian"
+  ],
+  "text": "beta-stability-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-beta-stability/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:beta-stability</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-beta-stability</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:beta-stability">en/quantum-observable-universe/#prf:beta-stability</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the beta-stability line.</strong> The statement is conditional. It assumes that, at fixed mass number, the part of the binding energy that depends on the proton number has the two-term Coulomb-plus-asymmetry shape of hypothesis (H). The <a href="../../../../../en/quantum-observable-universe/#def:skein-binding-lagrangian">canonical binding Lagrangian</a> supplies a Coulomb term but no asymmetry term, so (H) is an input taken from the semi-empirical mass formula, and the coefficient assignments for <code class="language-math math-inline">a_C</code> and <code class="language-math math-inline">a_A</code> are the <code class="language-math math-inline">q</code>-integer assignments of the statement, adopted as given. With (H) in place, the stability line is an exact consequence.</p>
+<p><strong>The idea.</strong> A <code class="language-math math-inline">\beta^\pm</code> decay trades a neutron for a proton or back and leaves <code class="language-math math-inline">A = Z + N</code> unchanged. So the decays move a nucleus along a line of fixed <code class="language-math math-inline">A</code>, and the stable member of that line is the one whose energy cannot be lowered by such a trade. Two effects compete along the line. Coulomb repulsion grows with <code class="language-math math-inline">Z</code> and pushes the stable point towards fewer protons. The asymmetry term penalises any imbalance <code class="language-math math-inline">N - Z</code> and pulls the stable point back towards <code class="language-math math-inline">Z = A/2</code>. The stability line is where the two forces balance.</p>
+<p><strong>(H) The energy along an isobar.</strong> At fixed <code class="language-math math-inline">A</code> we write the <code class="language-math math-inline">Z</code>-dependent part of the energy cost <code class="language-math math-inline">-\mathcal{L}_{\mathrm{bind}}</code> as</p>
+<pre><code class="language-math math-display">  E_A(Z) \;=\; a_C\,\frac{Z^2}{A^{1/3}} \;+\; a_A\,\frac{(A - 2Z)^2}{A},
+  \qquad a_C \ge 0,\; a_A > 0,</code></pre>
+<p>using <code class="language-math math-inline">N - Z = A - 2Z</code>. The first term is the Coulomb self-energy of <code class="language-math math-inline">Z</code> unit charges in a ball of radius proportional to <code class="language-math math-inline">A^{1/3}</code>, with the pair count <code class="language-math math-inline">Z(Z-1)</code> of the binding Lagrangian replaced by its large-<code class="language-math math-inline">Z</code> form <code class="language-math math-inline">Z^2</code>; keeping <code class="language-math math-inline">Z(Z-1)</code> adds a term linear in <code class="language-math math-inline">Z</code> and moves the line by a correction of relative order <code class="language-math math-inline">1/Z</code>. The second term is the asymmetry penalty.</p>
+<p><strong>Step 1: the critical point.</strong> Differentiating in <code class="language-math math-inline">Z</code> at fixed <code class="language-math math-inline">A</code>,</p>
+<pre><code class="language-math math-display">  E_A'(Z) \;=\; \frac{2a_C Z}{A^{1/3}} \;-\; \frac{4a_A (A - 2Z)}{A}.</code></pre>
+<p>Setting this to zero and multiplying by <code class="language-math math-inline">A/(4a_A)</code> gives <code class="language-math math-inline">\frac{a_C}{2a_A} A^{2/3} Z - A + 2Z = 0</code>, that is</p>
+<pre><code class="language-math math-display">  p^*(A) \;=\; \frac{A}{2 + a_C A^{2/3}/(2a_A)} .</code></pre>
+<p>This is the stated line. Read in terms of the neutron number it is the condition <code class="language-math math-inline">\partial\mathcal{L}_{\mathrm{bind}}/\partial n = 0</code> along the isobar, since at fixed <code class="language-math math-inline">A</code> a change of <code class="language-math math-inline">n</code> is a change of <code class="language-math math-inline">-Z</code>.</p>
+<p><strong>Step 2: it is a minimum.</strong> The second derivative is <code class="language-math math-inline">E_A''(Z) = 2a_C/A^{1/3} + 8a_A/A > 0</code>, so <code class="language-math math-inline">E_A</code> is strictly convex in <code class="language-math math-inline">Z</code> and the critical point is its unique minimiser. Stability against decay in either direction is exactly this minimality.</p>
+<p><strong>Step 3: the two limits.</strong> If <code class="language-math math-inline">a_C = 0</code> the denominator is <code class="language-math math-inline">2</code> and <code class="language-math math-inline">p^*(A) = A/2</code>: without Coulomb repulsion the asymmetry term alone selects equal numbers of protons and neutrons. If <code class="language-math math-inline">a_C > 0</code> and <code class="language-math math-inline">A > 0</code> the denominator exceeds <code class="language-math math-inline">2</code>, so <code class="language-math math-inline">p^*(A) &#x3C; A/2</code> and the stable nucleus carries a neutron excess that grows with <code class="language-math math-inline">A</code> through the factor <code class="language-math math-inline">A^{2/3}</code>.</p>
+<p><strong>Step 4: the fixed-point form.</strong> Rearranging the line as <code class="language-math math-inline">A = p\,\bigl(2 + \tfrac{a_C}{2a_A} A^{2/3}\bigr)</code> expresses the stable mass number for a given proton number <code class="language-math math-inline">p</code>. For <code class="language-math math-inline">p > 0</code> this equation has exactly one positive solution: the function <code class="language-math math-inline">g(A) = p\,(2 + c A^{2/3}) - A</code> with <code class="language-math math-inline">c = a_C/(2a_A) \ge 0</code> is concave on <code class="language-math math-inline">[0, \infty)</code>, equals <code class="language-math math-inline">2p > 0</code> at <code class="language-math math-inline">A = 0</code>, and tends to <code class="language-math math-inline">-\infty</code>, so it crosses zero once. Calling that root <code class="language-math math-inline">A^*(p)</code>, the stable neutron number is <code class="language-math math-inline">n^*(p) = A^*(p) - p</code>.</p>
+<p>The two coefficient values <code class="language-math math-inline">a_C = (q - q^{-1})[6]_q\,\mathfrak{m}_{\mathfrak{e}}</code> and <code class="language-math math-inline">a_A = 3[2]_q[7]_q\,\mathfrak{m}_{\mathfrak{e}}</code> enter only through the ratio <code class="language-math math-inline">a_C/(2a_A)</code>, in which the scale <code class="language-math math-inline">\mathfrak{m}_{\mathfrak{e}}</code> cancels. Steps 1 to 4 hold for any positive values of the two coefficients, so the shape of the line does not depend on that assignment; only the position of the line does.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/beta-stability-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/beta-stability-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:beta-stability</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the beta-stability line</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-beta-stability</li><li>papers/quantum-observable-universe/blocks/def-skein-binding-lagrangian</li></ul></dd>
+<dt>text</dt><dd>beta-stability-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

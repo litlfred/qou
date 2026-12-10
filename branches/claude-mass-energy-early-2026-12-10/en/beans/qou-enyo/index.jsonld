@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-enyo",
+  "dcterms:title": "Inspect the residual shadow stubs the mechanical drain cannot clear",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-09T00:12:11Z",
+  "dcterms:modified": "2026-11-28T21:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-enyo--inspect-the-residual-shadow-stubs-the-mechanical-d.md"
+  },
+  "dcterms:description": "## Residue after two drain passes\n\nOf the 13 shadow stubs remaining from the 2026-06-14 manifest's 147:\n**11 are now deleted** (7 in PR #4831, 4 in the follow-on). What is left\nneeds per-item judgement, not a sweep:\n\n- `mass-theory/reidemeister-mass-invariance.lean` — **must stay.** It\n  matched only on a shared decl name; it carries a real proof\n  (`obtain` / `refine` / `div_pos` over\n  `ReidemeisterMassInvarianceContext`). Recorded so a future sweep does\n  not delete it.\n- The remainder need the ref-leaf check plus a read of the sibling\n  before any action.\n\n## Standing rule this bean exists to enforce\n\n**\"A library twin exists\" is not sufficient grounds to delete a\nsibling.** The sibling must independently be verified vacuous by\nreading it. This is the same failure shape as the comment-stripping\ntrap: the cheap signal is directionally right and specifically wrong.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8403, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## Merge Resolution (2026-11-28)\n- Closed on `origin/main` via PR #10078 (`b8fff8553039b9438d0c9de479e72af5696a8b0c`)."
+}

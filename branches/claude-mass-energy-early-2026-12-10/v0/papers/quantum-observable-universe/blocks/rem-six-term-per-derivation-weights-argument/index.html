@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:six-term-per-derivation-weights-argument</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-six-term-per-derivation-weights-argument",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:six-term-per-derivation-weights-argument",
+  "kind": "remark",
+  "title": "Argument for the six-term per-derivation weights (not a proof)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-six-term-per-derivation-weights"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-six-term-per-derivation-weights",
+  "text": "six-term-per-derivation-weights-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-six-term-per-derivation-weights-argument/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:six-term-per-derivation-weights-argument</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-six-term-per-derivation-weights-argument</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:six-term-per-derivation-weights-argument">en/quantum-observable-universe/#rem:six-term-per-derivation-weights-argument</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Argument for the six-term per-derivation weights (not a proof).</strong> <em>Argument (not a proof).</em>
+The constituent baseline
+<code class="language-math math-inline">Z\,m_{\mathfrak{p}} + N\,m_{\mathfrak{n}} + Z\,m_e</code> is the
+free-particle sum.  The binding energy is the
+algebraic difference of the bound atom's mass formula and its
+free baseline.  Each of the six terms contributes additively to
+the categorical mass per
+<a href="../../../../../en/quantum-observable-universe/#def:six-term-mass-expression">unified six-term decomposition</a>;
+isolating the <strong>physical scale</strong> of each contribution is exactly
+the per-derivation reading above:</p>
+<ul>
+<li><em><code class="language-math math-inline">T_1</code> binding (descended Markov):</em> the categorical mass
+formula
+<code class="language-math math-inline">\mathfrak{m}(Z, N) = E_{0,\beta} \cdot \mathfrak{m}(\beta_{Z,N})</code>
+with <code class="language-math math-inline">E_{0,\beta}</code> the β-decay scale
+per <a href="../../../../../en/quantum-observable-universe/#prop:categorical-mass-markov">categorical mass, Markov</a>
+reads <code class="language-math math-inline">T_1</code> in cat units.  The binding contribution is the
+bound–free differential.</li>
+<li><em><code class="language-math math-inline">T_2 + T_3</code> binding (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> tower):</em> per
+the <em>atomic-braid mass formula</em> in the Particles chapter, the binding
+correction is <code class="language-math math-inline">\alpha \cdot \sum_i \ln\lvert \hat V_i \rvert</code>
+where <code class="language-math math-inline">\alpha = m_e \cdot 8G</code> is the
+<a href="../../../../../en/quantum-observable-universe/#conj:binding-scale-catalan">Borromean–Catalan binding scale</a> (itself a conjecture)
+and <code class="language-math math-inline">G \approx 0.9160</code> is Catalan's constant.  Per
+<a href="../../../../../en/quantum-observable-universe/#conj:mass-endomorphism-tower">the mass-endomorphism tower</a>,
+<code class="language-math math-inline">\alpha\,\ln\lvert V \rvert</code> is the leading-order expansion of
+<code class="language-math math-inline">-\alpha\,\mathrm{Li}_2^q(-\lvert V \rvert)</code>, so the same <code class="language-math math-inline">\alpha</code>
+scale governs both the leading-order and the corrected
+q-dilogarithm form.</li>
+<li><em><code class="language-math math-inline">T_4</code> binding (Frobenius co-Casimir):</em> the universal
+<a href="../../../../../en/quantum-observable-universe/#thm:frobenius-codim-universal">Frobenius co-Casimir</a>
+<code class="language-math math-inline">T_4 = m_e \cdot \sum_{\lambda \vdash 3A} 1/\dim_q(\lambda)</code>, a
+formal sum over all partitions, has <code class="language-math math-inline">m_e</code> baked into the formula.
+At <code class="language-math math-inline">z = q^3/(q^2+1)</code> this is not <code class="language-math math-inline">m_e \cdot \tau(C_{\dim_q})</code>, since
+<code class="language-math math-inline">\tau(p_\lambda) = 0</code> on every block with three or more rows.  Empirically the bound–free differential vanishes for
+the atomic-braid <code class="language-math math-inline">\tau</code>, so <code class="language-math math-inline">T_4</code> contributes no binding at
+this stage (open question — see remarks).</li>
+<li><em><code class="language-math math-inline">T_5</code> binding (chirality):</em> per
+<a href="../../../../../en/quantum-observable-universe/#prop:chirality-dual-space-derivation">chirality dual-space derivation</a>,
+<code class="language-math math-inline">T_5 = (a_K - 1) \cdot T_1</code> as a multiplicative correction on
+<code class="language-math math-inline">T_1</code>.  With <code class="language-math math-inline">T_1</code> in cat units and <code class="language-math math-inline">E_{0,\beta}</code> as <code class="language-math math-inline">T_1</code>'s MeV
+scale, the binding contribution is
+<code class="language-math math-inline">E_{0,\beta} \cdot (a_K - 1) \cdot T_1^{\rm atom}</code>.</li>
+<li><em><code class="language-math math-inline">T_6</code> binding (cyclotomic tail):</em> per
+<a href="../../../../../en/quantum-observable-universe/#prop:full-pole-structure-mass-trace">full pole structure</a>,
+<code class="language-math math-inline">T_6</code> comes pre-converted to MeV via the canonical Habiro
+residue evaluation.  No additional scaling needed.</li>
+</ul>
+<p>The total <code class="language-math math-inline">B(Z, N)</code> is the sum of these per-term contributions
+and is positive for bound systems.  The argument assumes the
+scale assignment of each term; it does not derive it, and the
+Catalan scale it uses is itself conjectural.</p>
+<p><strong>Comparison boundary.</strong> The measured inputs enter here and only here.</p>
+<p>The assembly is implemented in
+the formal derivation
+as <code>assemble_per_derivation_weights(Z, N)</code> with hardcoded
+constants <code class="language-math math-inline">E_{0,\beta} = 0.78233356</code> MeV (CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> β-decay <code class="language-math math-inline">Q</code>),
+<code class="language-math math-inline">\alpha = m_e \cdot 8G = 3.74446989</code> MeV, <code class="language-math math-inline">m_e = 0.510999\;\text{MeV}</code>.
+Across the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a>..<code class="language-math math-inline">{}^{9}</code>Be spectrum (12 atoms):</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:six-term-per-derivation-weights-table3-data">Table 3</a>.</p>
+<p><strong>Mean <code class="language-math math-inline">\lvert\delta\mathfrak{m}/\mathfrak{m}\rvert = 0.184\%</code>,
+max <code class="language-math math-inline">= 0.525\%</code> (<code class="language-math math-inline">{}^{4}</code>He).</strong></p>
+<p>These percentages are relative to the <strong>total atomic mass</strong>, whose
+constituent baseline <code class="language-math math-inline">Z\,m_{\mathfrak{p}} + N\,m_{\mathfrak{n}} + Z\,m_e</code>
+is taken from CODATA, so they measure the binding only weakly. Read
+from the same Table 3 as a <strong>binding</strong> energy
+<code class="language-math math-inline">B = Z\,m(^1\mathrm{H}) + N\,m_{\mathfrak{n}} - \mathfrak{m}</code>,
+the assembly gives <code class="language-math math-inline">B_{\mathrm{pred}}(\mathrm{D}) = 2.308</code> MeV
+(<code class="language-math math-inline">+3.7\%</code> against AME <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> <code class="language-math math-inline">2.225</code> MeV), but misses every heavier atom
+by <code class="language-math math-inline">-22\%</code> to <code class="language-math math-inline">-69\%</code>: <code class="language-math math-inline">{}^{3}</code>H <code class="language-math math-inline">4.160</code> vs <code class="language-math math-inline">8.482</code> (<code class="language-math math-inline">-50.9\%</code>),
+<code class="language-math math-inline">{}^{3}</code>He <code class="language-math math-inline">5.996</code> vs <code class="language-math math-inline">7.718</code> (<code class="language-math math-inline">-22.3\%</code>), <code class="language-math math-inline">{}^{4}</code>He <code class="language-math math-inline">8.716</code> vs
+<code class="language-math math-inline">28.296</code> (<code class="language-math math-inline">-69.2\%</code>), <code class="language-math math-inline">{}^{6}</code>Li <code class="language-math math-inline">18.790</code> vs <code class="language-math math-inline">31.994</code> (<code class="language-math math-inline">-41.3\%</code>),
+<code class="language-math math-inline">{}^{9}</code>Be <code class="language-math math-inline">38.835</code> vs <code class="language-math math-inline">60.210</code> (<code class="language-math math-inline">-35.5\%</code>) MeV. The comparison
+with the standalone atomic-braid formula (0.13–0.16% mean) and with
+the single-<code class="language-math math-inline">E_0</code> assembly (14.7% mean) is likewise a comparison on
+total mass, not on binding.</p>
+<p><strong>Open questions.</strong></p>
+<ol>
+<li><em><code class="language-math math-inline">T_4</code> binding contribution vanishes empirically.</em> The
+evaluation of <code class="language-math math-inline">T_4</code> gives the same value for
+bound and free configurations, so the differential
+<code class="language-math math-inline">T_4^{\rm atom} - T_4^{\rm free} = 0</code> identically.  Either
+<code class="language-math math-inline">T_4</code> is independent of inter-nucleon crossings by
+construction (in which case it cancels out of the binding
+formula and contributes only to the total mass via the
+<code class="language-math math-inline">Z\,m_{\mathfrak{p}}</code> baseline), or the implementation is
+missing a coupling.  Investigation pending.</li>
+<li><em><code class="language-math math-inline">T_6</code> Habiro residue witness coverage.</em> The
+<code>_load_canonical_t6_MeV</code> helper currently returns 0 for
+<code class="language-math math-inline">A \geq 5</code> atoms because the Habiro residue witness lacks
+data for them.  Once populated, <code class="language-math math-inline">T_6</code> will start
+contributing to the heavier-atom predictions; expect
+<code class="language-math math-inline">{\sim}\,</code>few-keV-level corrections per atom based on the
+<code class="language-math math-inline">A \leq 4</code> pattern.</li>
+<li><em><code class="language-math math-inline">{}^{4}</code>He outlier (0.525 %).</em> Largest residual in the spectrum.
+Worth a focused look — possibly a missing <code class="language-math math-inline">T_4</code> contribution
+that would manifest only at the doubly-magic <code class="language-math math-inline">{}^{4}</code>He
+configuration.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:six-term-per-derivation-weights-argument</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Argument for the six-term per-derivation weights (not a proof)</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-six-term-per-derivation-weights</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-six-term-per-derivation-weights</dd>
+<dt>text</dt><dd>six-term-per-derivation-weights-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

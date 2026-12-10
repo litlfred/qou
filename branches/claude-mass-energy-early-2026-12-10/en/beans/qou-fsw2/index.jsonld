@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fsw2",
+  "dcterms:title": "[LEANNODES L4] lean.ref ledger",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T16:35:48Z",
+  "dcterms:modified": "2026-11-21T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ahxm/",
+    "dcterms:identifier": "qou-ahxm",
+    "dcterms:title": "Migration: Lean as compiled content nodes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fsw2--leannodes-l4.md"
+  },
+  "dcterms:description": "From the LEANNODES migration analysis (2026-10-04), story L4. Full report: docs/audits/2026-10-04-workplan-and-migration/LEANNODES_report.md.\n\n| L4 | `lean.ref` ledger | 73 rows with candidate and verdict; only owner-approved edits applied; statement fields byte-identical | S | owner, L3 |\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n## 2026-11-21 — status check (bean drain wave 1, cat-harness-migr)\n\nSession: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked against `origin/main` `2ae54ab4010`. Status unchanged.\n\n- Not started. This story is owner-gated (AGENTS.md 'ask the owner before changing things') and needs work in a platform repo as well as qou, so it was not started in the wave-1 drain."
+}

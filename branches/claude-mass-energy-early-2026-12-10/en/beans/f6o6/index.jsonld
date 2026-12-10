@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "f6o6",
+  "dcterms:title": "Mature keystone: GBResidueSpectralSum.residue (GS residue at root existence)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T15:51:15Z",
+  "dcterms:modified": "2026-06-25T16:18:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../vqau/",
+    "dcterms:identifier": "vqau",
+    "dcterms:title": "Session: mature §3b categorical-keystone conjecture classes (14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/f6o6--mature-keystone-gbresiduespectralsumresidue-gs-res.md"
+  },
+  "dcterms:description": "Faithful §3b class for conj:gs-residue-at-root-existence. File: .../BraidKnot/GBResidueSpectralSum/residue.lean ; .md: gs-residue-at-root-existence.md.\n\nResolved 2026-06-25: SPURIOUS shadow of in-build faithful GBResidueSpectralSum member. Stub deleted; member ref grep-resolves to the faithful class. Not a maturation target."
+}

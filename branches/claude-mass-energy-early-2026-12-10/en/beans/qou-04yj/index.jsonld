@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-04yj",
+  "dcterms:title": "Speculative: discrete Moebius energy of edge-path knots on the Bring graph; golden ratio in the medial spectrum",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:deferred",
+  "dcterms:created": "2026-11-29T16:10:10Z",
+  "dcterms:modified": "2026-11-29T16:10:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tpzf/",
+    "dcterms:identifier": "qou-tpzf",
+    "dcterms:title": "Graph theory on the Bring map: missed connections (2026-11-29)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-04yj--speculative-discrete-moebius-energy-of-edge-path-k.md"
+  },
+  "dcterms:description": "From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Rank 10, speculative. Graph energy (52, 20+12 sqrt5, ~99.5) is unrelated to O'Hara/Moebius energy beyond the name. Discrete Moebius energy of polygonal knots (Kim-Kusner 1993; Rawdon-Simon 2006) restricted to edge paths is a finite minimisation; could fix the additive constant mobius-energy.md leaves open, as a normalisation choice, not a derivation. Medial spectrum has sqrt5-1 and -1-sqrt5."
+}

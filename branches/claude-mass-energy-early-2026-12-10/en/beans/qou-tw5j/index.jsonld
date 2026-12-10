@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tw5j",
+  "dcterms:title": "EPIC [Q-Drain-8]: Bring's Surface chi=-6 Chain, Yekutieli Gerbes & Surreal/MTC Infrastructure",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T20:55:49Z",
+  "dcterms:modified": "2026-11-24T03:25:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hksc/",
+    "dcterms:identifier": "qou-hksc",
+    "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-xip2/",
+      "dcterms:identifier": "qou-xip2",
+      "dcterms:title": "EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, & Open Issues #2472..#9158)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tw5j--epic-q-drain-8-brings-surface-chi-6-chain-yekutiel.md"
+  },
+  "dcterms:description": "**Theme:** Bring's Surface chi=-6 Chain, Yekutieli Gerbes & Surreal/MTC Infrastructure\n**Rationale:** Completes G-equivariant Riemann surface triangulation (chi=-6 chain), Kummer/Yekutieli gerbe extensions, Hyperreal SurrealField, and Hecke MTC.\n**Child Beans (13):** `qou-qhcr`, `qou-khmu`, `qou-w8es`, `qou-yslf`, `qou-m3tr`, `qou-2a2o`, `qou-n2aa`, `qou-skn4`, `qou-t1dx`, `qou-533l`, `qou-hypr`, `qou-hkmt`, `qou-rtep`\n\n### Prioritized Beans in This Batch\n- **`qou-qhcr`** (`high`, `in-progress`) — GAP: derive the branch-point count 6 from the five QOU axioms (the ONE missing step in the chi = -6 chain) *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-khmu`** (`high`, `todo`) — GAP G2: lift the A5/S5 action from the fibre CP1 to the base curve M0 (chi = -6 chain) *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-w8es`** (`high`, `todo`) — GAP G3: derive the irreducibility of H1(M0) = 2W as an A5-representation (chi = -6 chain) *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-yslf`** (`high`, `todo`) — GAP (Antigravity): G-equivariant triangulation of a compact Riemann surface (Rado), to supply the map in GenusFourFromEquivariantMap\n- **`qou-m3tr`** (`high`, `in-progress`) — Bring M3: G-equivariant cell structure of a compact Riemann surface, with chi = 2 - 2g (discharges hX/hY of genus_eq_four_of_cellular) *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-2a2o`** (`high`, `in-progress`) — Route Z/2: Bring lifting obstruction as w_2-type class (centre of SU(2))\n- **`qou-n2aa`** (`high`, `in-progress`) — Route Z: Bring lifting obstruction as integral Euler class; derive kappa_0 = e *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-skn4`** (`high`, `in-progress`) — T3: gerbes banded by an abelian sheaf; torsor gerbe; carry T2 residuals *(Rule 13a: 0-instance classes: `KummerSurfaceData`; Rule 13a `stays open`/conjecture guard)*\n- **`qou-t1dx`** (`high`, `in-progress`) — T3/D3: genuine stacks/gerbes, minimal faithful design + first milestone\n- **`qou-533l`** (`high`, `todo`) — Formalize Yekutieli central-extension-of-gerbes theorem for the brane tower (tiered) *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-hypr`** (`high`, `todo`) — Discharge conj:surreal-limit-transfer from Mathlib Hyperreal (ℝ* is a SurrealField) *(Rule 13a: 0-instance classes: `BirthdayFaithful, ClassicalLimitStpart, ConwaySimplicity, DiophantineBirthday, SurrealLimitTransfer`; Rule 13a `stays open`/conjecture guard)*\n- **`qou-hkmt`** (`high`, `in-progress`) — BWH-1: the Hecke category as a modular tensor category (S,T from Markov trace)\n- **`qou-rtep`** (`high`, `todo`) — Bwse full closure — RT ribbon-functor+Kirby calculus AND BW=Hecke MTC identification\n\n### Worker Protocol\n- Claim individual child beans via `beans update <bean-id> --status in-progress --body-append \"Claimed by <branch> (YYYY-MM-DD)\"`.\n- Never mark a bean `completed` while an uninstantiated conjecture `class` or explicit `stays open` item remains (AGENTS.md Rule 13a).\n- Enforce single-thread CPU caps (`LEAN_NUM_THREADS=1`, `nice -n 15`), zero float64 (`mpmath` >= 50-80 dps), and zero fitting.\n\nBatch 8 Q-Drain-8 complete on origin/claude/backlog-drain-batch8-20261123 (74473932759): DyadicBirthdayHyperreal rebase, HeckeRealVsRootOfUnityModularity, and BringThetaCharacteristicsSymplectic (correcting #8150 false S_5 orbit partition) staged."
+}

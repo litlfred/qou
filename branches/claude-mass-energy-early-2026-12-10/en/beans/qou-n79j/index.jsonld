@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n79j",
+  "dcterms:title": "Fix agreement (disagree): brings-is-qou (Bring's surface)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-07T23:43:56Z",
+  "dcterms:modified": "2026-12-07T23:43:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lfe3/",
+    "dcterms:identifier": "qou-lfe3",
+    "dcterms:title": "Drain Bring's surface result-completeness: agreement reviews (46 blocks)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n79j--fix-agreement-disagree-brings-is-qou-brings-surfac.md"
+  },
+  "dcterms:description": "Independent proof-narrative-lean-equiv review, 2026-12-07 (epic qou-lfe3), recorded in folio/quantum-observable-universe/brings-surface/brings-is-qou.qa.json.\n\nFinding: disagree: narrative concludes Sigma_4 determines a QOU for general q; brings-is-qou.lean:362-376 fixes q=1 ('qCasimir (1 : R) 1 0', :368), builds rank 3 into WoronowiczCotangent := Fin 3 -> R (:212) and takes Kummer as a hypothesis.\n\nFix per result-completeness: narrow the statement or restate/strengthen the Lean until they say the same thing (never weaken the Lean to pass); or restate unproved parts as a conjecture with a bean, or cite with provedIn. Math change: ask the owner on a card before the PR. Agreement verdict afterwards from a reviewer who did not write the fix."
+}

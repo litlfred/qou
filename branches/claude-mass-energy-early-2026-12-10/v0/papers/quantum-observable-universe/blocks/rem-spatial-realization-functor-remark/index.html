@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:spatial-realization-functor-remark</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-spatial-realization-functor-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:spatial-realization-functor-remark",
+  "kind": "remark",
+  "title": "The spatial realization as a contact manifold",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-spatial-realization-functor"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-spatial-realization-functor",
+  "text": "spatial-realization-functor-remark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-spatial-realization-functor-remark/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:spatial-realization-functor-remark</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-spatial-realization-functor-remark</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:spatial-realization-functor-remark">en/quantum-observable-universe/#rem:spatial-realization-functor-remark</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark I.3.29</span> <strong>The spatial realization as a contact manifold.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:spatial-realization-functor">spatial realization</a> realises the algebra <code class="language-math math-inline">A</code> as a contact manifold. It sends the Frobenius form to the global contact <code class="language-math math-inline">1</code>-form and the torus generator to the Reeb field. The target <code class="language-math math-inline">M</code> is an ordinary smooth manifold—the classical space whose function algebra <code class="language-math math-inline">C^\infty(M)</code> the fibre functor <code class="language-math math-inline">\tau</code> recovers from <code class="language-math math-inline">A</code>. Its structures are derived purely within <code class="language-math math-inline">\mathbf{C}</code>:</p>
+<ol>
+<li>
+<p><strong>Local germs.</strong> The augmentation ideal <code class="language-math math-inline">\mathfrak{m}_p</code> captures the functions vanishing at <code class="language-math math-inline">p</code>. The quotient <code class="language-math math-inline">\mathfrak{m}_p / \mathfrak{m}_p^2</code> is functorially dual to the tangent space <code class="language-math math-inline">T_p M</code>. This gives the first-order germ decomposition</p>
+<pre><code class="language-math math-display">  A / \mathfrak{m}_p^2
+   \cong 
+  \mathbf{1} \oplus \mathfrak{m}_p / \mathfrak{m}_p^2.</code></pre>
+</li>
+<li>
+<p><strong>Kähler differentials.</strong> The module <code class="language-math math-inline">\Omega^1(A)</code> of Kähler differentials exists in <code class="language-math math-inline">\mathbf{C}</code> by hypothesis. Under the fibre functor, <code class="language-math math-inline">\tau(\Omega^1(A))</code> maps to sections of the cotangent bundle <code class="language-math math-inline">\Gamma(T^* M)</code>.</p>
+</li>
+<li>
+<p><strong>The Reeb derivation.</strong> The generator <code class="language-math math-inline">\xi</code> satisfies the Cartan relations <code class="language-math math-inline">\iota_\xi \varTheta_A = \mathrm{id}_{\mathbf{1}}</code> and <code class="language-math math-inline">\iota_\xi d\varTheta_A = 0</code> within the non-commutative differential calculus.</p>
+</li>
+</ol>
+<div class="fa-tex"><a id="eq:spatial-realization-diagram"></a><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{equation}\label{eq:spatial-realization-diagram}
+\begin{tikzcd}[row sep=2.5em, column sep=3em]
+  A \ar[r, &quot;\tau&quot;] \ar[d, &quot;d&quot;']
+  &amp; C^{\infty}(M) \ar[d, &quot;d&quot;] \\
+  \Omega^1(A) \ar[r, &quot;\tau&quot;']
+  &amp; \Gamma(T^* M)
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[row sep=2.5em, column sep=3em]
+  \varTheta_A \ar[r, mapsto, &quot;\tau&quot;]
+  &amp; \varTheta \\
+  \xi \ar[r, mapsto, &quot;\tau&quot;']
+  &amp; \xi_{\mathrm{Reeb}}
+\end{tikzcd}
+\qquad\text{(spatial realisation)}
+\end{equation}</pre></details></div></div>
+<p>Under <code class="language-math math-inline">\tau</code>, these algebraic objects map to their geometric counterparts. <code class="language-math math-inline">\varTheta_A</code> becomes the global contact <code class="language-math math-inline">1</code>-form <code class="language-math math-inline">\varTheta</code>. <code class="language-math math-inline">\xi</code> becomes the Reeb vector field. Non-degeneracy of <code class="language-math math-inline">\int_A</code> guarantees that <code class="language-math math-inline">d\varTheta</code> is maximally non-degenerate on <code class="language-math math-inline">\ker\varTheta</code>, which defines a contact manifold.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/models-of-qous/spatial-realization-functor-remark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/models-of-qous/spatial-realization-functor-remark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:spatial-realization-functor-remark</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The spatial realization as a contact manifold</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-spatial-realization-functor</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-spatial-realization-functor</dd>
+<dt>text</dt><dd>spatial-realization-functor-remark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

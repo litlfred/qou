@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/swarm-sibling-launch.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/mass-energy-early-2026-12-10",
+    "sha": "6e909c26b43e72c2e2fdf565f3acb6c62035e6f8",
+    "pr": "claude/mass-energy-early-2026-12-10",
+    "run": "48569288783"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/swarm-sibling-launch",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "swarm-sibling-launch",
+      "title": "`/swarm-sibling-launch` — Mandatory Sibling & Merge-Steward Launch Briefing",
+      "description": "Mandatory pre-launch checklist and copy-paste prompt templates for any Swarm Manager / Coordinator spawning a Merge Steward or Coding / Proof / Prose / Compute Sibling on litlfred/qou. Ensures every launched sibling receives explicit pointers to .claude/skills/local/*.md, platform SDLC merge-queue / merge-train / merge-to-main processes, CPU throttling, one-voice external reader hygiene, two-step witness SHA stamping, qou-v0t8 contended-witness reversion, and branch / public-release safety fences from turn 0.",
+      "instructionsPath": "skills/local/swarm-sibling-launch.md",
+      "instructionLines": 154,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

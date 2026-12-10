@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-35z9",
+  "dcterms:title": "Lean: explicit Nagell map from the colour cubic h_3(X,z,w)=0 to Cremona 50a1",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-03T13:02:43Z",
+  "dcterms:modified": "2026-12-03T13:29:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-35z9--lean-explicit-nagell-map-from-the-colour-cubic-h-3.md"
+  },
+  "dcterms:description": "From the 2026-12-03 review of an external nine-gap discussion (thread 'Vet nine-gap closure proposals').\n\nGap: brings-surface/color-elliptic-proof.md line 11 says the birational equivalence of E_col with 50a1 is not established.\n\nChecked 2026-12-03 (exact, Fraction arithmetic, scratch script):\n- [X:z:w]=[-1:1:0] lies on E_col and is a smooth flex (Hessian vanishes there; gradient (2,2,1)).\n- Coordinates u=w, v=z, t=2X+2z+w (t=0 is the flex tangent) give 5u^3 + 3u^2 + 4uv - u + 8v^2 - 4v + 1 = 0 at t=1; F(u,v,0)=5u^3.\n- Scaling u=-10x, v=25y gives a Weierstrass model with (a1,a2,a3,a4,a6)=(-1/5,-3/50,-1/50,-1/500,-1/5000), j = -25/2 = j(50a1).\n- #E(F_p) agrees with 50a1 at p=3,7,11,13,17,19,23,29,31, so no quadratic twist separates them: isomorphic over Q.\n\nTask: compose to an explicit rational map E_col -> 50a1 and its inverse, prove both compositions are the identity on an affine patch by field_simp; ring over a generic field with char not 2, 5. Pure algebra, no empirical input. Then update the color-elliptic-proof.md sentence (owner approval needed for the content edit).\n\nRecorded in PR #10893 (audit + exact checks, 2026-12-03).\n\n2026-12-03: proved in Lean, PR #10912 (lean-direct exit 0, no sorry). Complete on merge.\n\nMerged in PR #10912 (2026-12-03)."
+}

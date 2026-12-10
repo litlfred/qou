@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:classical-shadow-of-the-aether</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-classical-shadow-of-the-aether",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:classical-shadow-of-the-aether",
+  "kind": "remark",
+  "title": "The classical shadow of the aether: what the obstruction space becomes at $q = 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
+    "papers/quantum-observable-universe/blocks/def-classical-limit-obstruction",
+    "papers/quantum-observable-universe/blocks/def-hochschild-homology",
+    "papers/quantum-observable-universe/blocks/rem-hkr-theorem"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/conj-wigner-axiom"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
+  "cites": [
+    "references/weibel1994",
+    "references/cartan1956",
+    "references/kontsevich-2003",
+    "references/nest-tsygan-1995",
+    "references/dolgushev-rubtsov-2005",
+    "references/feng-tsygan-1991",
+    "references/hadfield-krahmer-2005"
+  ],
+  "tags": [
+    "classical-limit",
+    "hochschild-cohomology",
+    "whitehead-lemma",
+    "formality",
+    "fibre-vs-observable",
+    "obstruction"
+  ],
+  "text": "classical-shadow-of-the-substrate.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-classical-shadow-of-the-aether/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:classical-shadow-of-the-aether</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-classical-shadow-of-the-aether</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:classical-shadow-of-the-aether">en/quantum-observable-universe/#rem:classical-shadow-of-the-aether</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>The classical shadow of the aether: what the obstruction space becomes at <code class="language-math math-inline">q = 1</code>.</strong> The <a href="../../../../../en/quantum-observable-universe/#def:classical-limit-functor">classical limit functor</a> <code class="language-math math-inline">\mathcal{L} \colon \mathbf{C}_q \to \mathbf{C}_1</code> sends the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> at parameter <code class="language-math math-inline">q</code> to its value at <code class="language-math math-inline">q = 1</code>. This remark asks what it does to the <a href="../../../../../en/quantum-observable-universe/#def:classical-limit-obstruction">classical limit obstruction</a>, the Hochschild cohomology <code class="language-math math-inline">HH^{2}(\mathcal{U}_q(\mathfrak{g}), \mathrm{Ad})</code>, and the answer is that the shadow is zero.</p>
+<p><strong>At the classical point.</strong> For <code class="language-math math-inline">q = 1</code> the aether algebra is the universal enveloping algebra <code class="language-math math-inline">\mathcal{U}(\mathfrak{g})</code> of the semisimple Lie algebra <code class="language-math math-inline">\mathfrak{g}</code> (or its dual, the coordinate ring of the group). Its Hochschild cohomology with coefficients in a bimodule <code class="language-math math-inline">M</code> is the Lie algebra cohomology of <code class="language-math math-inline">\mathfrak{g}</code> with coefficients in <code class="language-math math-inline">M</code> made into a <code class="language-math math-inline">\mathfrak{g}</code>-module by the adjoint action, <code class="language-math math-inline">HH^{n}(\mathcal{U}(\mathfrak{g}), M) \cong H^{n}(\mathfrak{g}, M^{\mathrm{ad}})</code> <span class="cite" data-keys="cartan1956">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cartan1956/">Cartan and Eilenberg 1956</a>]</span>. Whitehead's lemmas state that <code class="language-math math-inline">H^{1}(\mathfrak{g}, M) = H^{2}(\mathfrak{g}, M) = 0</code> for <code class="language-math math-inline">\mathfrak{g}</code> semisimple over a field of characteristic zero and <code class="language-math math-inline">M</code> finite-dimensional <span class="cite" data-keys="weibel1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/weibel1994/">Weibel 1994</a>]</span>; the adjoint bimodule <code class="language-math math-inline">\mathrm{Ad}(A)</code> is a direct sum of finite-dimensional modules, so the vanishing holds for it degree by degree. Hence</p>
+<pre><code class="language-math math-display">  \mathcal{L}\bigl(\mathrm{Obs}(\mathbf{C}, q \to 1)\bigr) \;=\; HH^{2}\bigl(\mathcal{U}(\mathfrak{g}), \mathrm{Ad}\bigr) \;=\; 0 :</code></pre>
+<p>the classical shadow of the obstruction space is the zero space. The only one-dimensional cohomology that <code class="language-math math-inline">\mathrm{SU}(2)</code> does have is <code class="language-math math-inline">H^{3}(\mathfrak{su}_2; k) = k</code>, the Cartan three-form, in degree three and with trivial coefficients; it is an invariant of the group, not a deformation obstruction.</p>
+<p><strong>In the formal neighbourhood.</strong> Expanding in <code class="language-math math-inline">\hbar = q - 1</code> rather than evaluating at a fixed <code class="language-math math-inline">q</code> places the aether in the setting of formal deformation theory, where the <a href="../../../../../en/quantum-observable-universe/#rem:hkr-theorem">Hochschild–Kostant–Rosenberg theorem</a> has a <code class="language-math math-inline">q</code>-side companion: Kontsevich's formality theorem identifies the Hochschild cohomology of a formal deformation of a smooth algebra with the Poisson cohomology of its classical limit <span class="cite" data-keys="kontsevich-2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kontsevich-2003/">Kontsevich 2003</a>]</span>, and for a symplectic classical limit that Poisson cohomology is de Rham cohomology <span class="cite" data-keys="nest-tsygan-1995 dolgushev-rubtsov-2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nest-tsygan-1995/">Nest and Tsygan 1995</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dolgushev-rubtsov-2005/">Dolgushev and Rubtsov 2005</a>]</span>. In that setting the <a href="../../../../../en/quantum-observable-universe/#def:hochschild-homology">Hochschild homology</a> and cohomology of the formal aether are computed from the classical shadow, and the shadow of the obstruction is still zero: a formal expansion around <code class="language-math math-inline">q = 1</code> sees no obstruction line.</p>
+<p><strong>At the physical point.</strong> At a fixed <code class="language-math math-inline">q \neq 1</code> neither theorem applies, and the groups have to be computed. What is known is that the untwisted Hochschild theory of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SL}_2)</code> has a dimension drop in top degree <span class="cite" data-keys="feng-tsygan-1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/feng-tsygan-1991/">Feng and Tsygan 1991</a>]</span>, and that the one-dimensional top group is recovered only in the theory twisted by the Nakayama automorphism <span class="cite" data-keys="hadfield-krahmer-2005">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/hadfield-krahmer-2005/">Hadfield and Krähmer 2005</a>]</span>. No computation in this paper evaluates <code class="language-math math-inline">HH^{2}(\mathcal{U}_q(\mathfrak{g}), \mathrm{Ad})</code> at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a>. A one-dimensional obstruction space at <code class="language-math math-inline">q \neq 1</code> would therefore be a phenomenon of the archimedean evaluation, invisible both at the classical point and in its formal neighbourhood; this is the fibre-versus-observable wall of the introduction, and it is why the one-dimensionality is stated as an axiom of the aether rather than derived from the axioms of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a>.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/classical-shadow-of-the-substrate.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/classical-shadow-of-the-substrate.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:classical-shadow-of-the-aether</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>The classical shadow of the aether: what the obstruction space becomes at $q = 1$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-classical-limit-functor</li><li>papers/quantum-observable-universe/blocks/def-classical-limit-obstruction</li><li>papers/quantum-observable-universe/blocks/def-hochschild-homology</li><li>papers/quantum-observable-universe/blocks/rem-hkr-theorem</li></ul></dd>
+<dt>foreshadows</dt><dd>papers/quantum-observable-universe/blocks/conj-wigner-axiom</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-classical-limit-functor</dd>
+<dt>cites</dt><dd><ul><li>references/weibel1994</li><li>references/cartan1956</li><li>references/kontsevich-2003</li><li>references/nest-tsygan-1995</li><li>references/dolgushev-rubtsov-2005</li><li>references/feng-tsygan-1991</li><li>references/hadfield-krahmer-2005</li></ul></dd>
+<dt>tags</dt><dd><ul><li>classical-limit</li><li>hochschild-cohomology</li><li>whitehead-lemma</li><li>formality</li><li>fibre-vs-observable</li><li>obstruction</li></ul></dd>
+<dt>text</dt><dd>classical-shadow-of-the-substrate.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

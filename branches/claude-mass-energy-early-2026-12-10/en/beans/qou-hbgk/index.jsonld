@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hbgk",
+  "dcterms:title": "OPTION (needs owner spec): photon 'trivial knot representation vs unknot' distinction — synonyms in standard knot theory; define intended operator-vs-curve distinction before any sweep-rename",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:24:55Z",
+  "dcterms:modified": "2026-08-01T15:37:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hbgk--option-needs-owner-spec-photon-trivial-knot-repres.md"
+  },
+  "dcterms:description": ""
+}

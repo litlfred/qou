@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tocm",
+  "dcterms:title": "Site contents card: disclosure triangle drawn over the theme's list counter (platform CSS, folio-assistant-core)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-30T23:55:00Z",
+  "dcterms:modified": "2026-12-05T10:22:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ufju/",
+    "dcterms:identifier": "qou-ufju",
+    "dcterms:title": "UI and site presentation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tocm--site-contents-card-disclosure-triangle-overlaid-by-theme-counter.md"
+  },
+  "dcterms:description": "Owner, 2026-11-30 (verbatim): \"on the card table of contents it shows both the\nopening closing triangles as well as a b and it's hard to see because they're\noverlaid on top of each other so it looks weird.\"\n\nReproduced (Playwright, live site en/quantum-observable-universe/index.html,\ncontents card): \"1▼ Vol 0 Front matter\", \"a▼ Introduction\", \"b▼ Authors' Note\".\n\nCause: the just-the-docs theme numbers every ordered-list item with\n`.main-content ol > li::before { position: absolute; left: -1.6em;\ncontent: counter(step-counter) }` (and lower-alpha for nested lists). The\ncontents card's expandable entries are `<li><details><summary>`, and the\nsummary's native disclosure marker is drawn at the same spot.\n\nFix (one rule, folio-assistant-core scripts/build-document-site.ts, the\ncontents-card CSS after `.fa-contents details.fa-contents-sub > summary`):\n\n    .fa-contents li:has(> details)::before { content: none; display: none; }\n\nVerified by injecting the rule into the live page: the triangles show alone,\nand leaf entries keep their a/b/c counters. Not pushed, because\nfolio-assistant-core is outside the qou session's GitHub scope. Platform PR\nneeded, then a re-pin of core in qou.\n\nReported by the front-matter sibling of the M_tower lead\n(session_01EucfRosd83tRSqn9uD9X2X); related qou PRs #10549 (introduction) and\n#10544 (abstract).\n\n\n## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nParent `(none)` -> `qou-5vkl`. It was an orphan; it is a platform CSS bug, under the platform tooling milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.\n\n\n## 2026-12-03 — moved to the UI milestone; platform PR open (session_0151ZZJy1AVkFZ7kVUxgipSw)\n\nParent `qou-5vkl` -> `qou-ufju` (\"UI and site presentation\"), the milestone the\nowner asked for to collect UI items. Fix opened as\nlitlfred/folio-assistant-core#929 (issue #923): in `CONTENTS_CARD_STYLE`,\n`.fa-contents ol > li::before { content: none; display: none; }` plus\n`counter-increment: none`, scoped under `.fa-doc` so it outranks the\njust-the-docs `step-counter` rule. Before/after screenshots in\n`/mnt/project-files/ui-milestone/` (before/after-contents-card.png). After\nmerge qou needs a re-pin of folio-assistant-core; not done here.\n\n\n\n## 2026-12-05 — closed (UI milestone thread, session_0151ZZJx)\n\nThe fix PR is merged and qou main's index.lock.json pins a commit that carries it (GitHub compare: pinned sha is ahead of the merge commit). gh-pages was rebuilt 2026-12-05 10:03Z. Closed under bean qou-ufju."
+}

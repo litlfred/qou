@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-atsd-t2",
+  "dcterms:title": "T2: reduction skeleton — compose [G<=Sp(V)]+[rank Sp(2m)=m]+[dim V=2] => Subsingleton S; wire to rankOne_of_chain_of_bridge; rank-Sp = single named residual (no instance)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T20:32:48Z",
+  "dcterms:modified": "2026-12-07T13:33:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-atsd-t2--reduction-skeleton-rank-sp-residual.md"
+  },
+  "dcterms:description": "## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-25 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Progress Note (2026-11-16)\n- Formalized T2 atomicity reduction skeleton (`dimV = 2*m`, `chooseTwo dimV = 1`, `rankG <= m`, `cardS <= rankG` => `dimV = 2, m = 1, rankG <= 1, cardS <= 1`) in `QOU/Eightfold/AtomicitySp2ElectroweakAndPartitionUnification.lean` (`atomicity_reduction_skeleton_certificate`) + 50-dps probe `atomicity_sp2_electroweak_and_partition_unification_probe.py` (PR `litlfred/qou#8172`, head `89a2a31a65a0d7dbf47567c813f9c48b755fae24`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-04 — wire-in done on [#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04` (S1)\n`QOU/Confinement/AtomicitySelfDualChain.lean`: `self_dual_gives_jetTowerChain` composes the skeleton `atomicity_subsingleton_of_self_dual` with `singleGenerator_forces_genTotal`, and `volume_form_gives_jetTowerChain` takes `C(dim V, 2) = 1` directly. The open inputs stay the named hypotheses `hEmbed` and `hRankSp` (T3), with no instance. Completes when the PR merges.\n\n## 2026-12-07 — closed on merge (thread \"Derive the Standard Model scope\", qou-0uga triage)\n\nPR #11307 merged 2026-12-05; `QOU/Confinement/AtomicitySelfDualChain.lean` on main. Completion condition (\"completes when the PR merges\") met. Open inputs stay the named hypotheses hEmbed and hRankSp (T3/T4/T6 beans)."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k5jb",
+  "dcterms:title": "DEC q-NS probe on the Bring {5,4} map (Mohamed-Hirani-Samtaney scheme)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-25T15:52:42Z",
+  "dcterms:modified": "2026-11-29T10:25:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qrrb/",
+    "dcterms:identifier": "qou-qrrb",
+    "dcterms:title": "Session: holography / q-NS essay review (PR #9428)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k5jb--dec-q-ns-probe-on-the-bring-54-map-mohamed-hirani.md"
+  },
+  "dcterms:description": "Linearised and nonlinear DEC Navier-Stokes on the exact Bring cochain complex (computations/probes/bring54_cochain_complex_probe.py). Exact or mpmath, no float64. Measure decay rates; expected: 8 harmonic velocity modes never decay (dim ker Delta_1 = 8), enstrophy decays at >= 5 - sqrt 5 under the linear part. Framed as a model computation; it says nothing about 3D regularity (2D NS is globally regular classically). Source library/arxiv-1508.01166v2.\n\n2026-11-25: Mohamed-Hirani-Samtaney's stream-function form U = *d*dPsi (arxiv-1508.01166v2 §3.3, pp. 10-16) makes every velocity coexact, so on genus 4 it drops the 8 harmonic 1-cochains. The probe must add the harmonic component explicitly. The scheme also assumes a pairwise-Delaunay simplicial mesh (§3.1, pp. 7-8), while the Bring map is pentagonal: either subdivide into the 240 (2,4,5) triangles or use unit-weight combinatorial stars, and say which.\n\n2026-11-25 handover. DONE: computations/probes/bring54_dec_qns_probe.py (shared builder bring54_map.py). Exact checks E1-E5 pass: div-free space 31 = 8 harmonic + 23 coexact; linear rates nu*{4^5,6^5,10,(5-sqrt5)^6,(5+sqrt5)^6} and harmonic 0^8; harmonic fields are exact steady states of the full Lamb-form model; dE/dt = -nu*enstrophy exactly. Numerics (mpmath dps 40, RK4, T=20, dt=1/40): pure harmonic data is stationary; pure coexact data at amp 1 transfers energy into the harmonic modes (0 -> 0.0014 of 0.5) while the rest decays. IN FLIGHT: amp-20 runs plus witness; then commit the witness. NEXT: report in the audit item 4; hand the data to the qou-0nqs child (session_01EucfRp1HyniH3qQb1YGVWb). BLOCKERS: none. ROUTE: the Lamb-form J is a modelling choice; a different advection discretisation changes N-numbers only, not E1-E5.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

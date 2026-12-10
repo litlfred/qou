@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-25zr",
+  "dcterms:title": "Session: binding-magnitude MeV map + moduli Vol + keystone NSC coord (post #4084/#4093)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:32:42Z",
+  "dcterms:modified": "2026-08-03T15:15:46Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-25zr--session-binding-magnitude-mev-map-moduli-vol-keyst.md"
+  },
+  "dcterms:description": "Scrapped: stale session milestone from dead session (bean-hygiene-drain 2026-08-03)"
+}

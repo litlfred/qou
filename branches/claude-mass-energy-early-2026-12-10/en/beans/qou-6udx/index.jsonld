@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6udx",
+  "dcterms:title": "Task-2 full f897ebc rebuild NOT viable in-container: lake build would delete 3128 oleans (mathlib remote=qou-proxy, URL-mismatch trap) + won't finish; needs dedicated cache-refresh job where cache-get works",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T21:09:47Z",
+  "dcterms:modified": "2026-07-14T01:34:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6udx--task-2-full-f897ebc-rebuild-not-viable-in-containe.md"
+  },
+  "dcterms:description": ""
+}

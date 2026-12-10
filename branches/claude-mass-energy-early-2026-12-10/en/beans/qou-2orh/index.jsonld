@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2orh",
+  "dcterms:title": "BOUNDARY: connect PNeqNPInQOU to real Mathlib complexity (TM/poly-time/Cook-Levin)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:deferred",
+  "dcterms:created": "2026-08-07T20:48:52Z",
+  "dcterms:modified": "2026-10-04T15:26:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2orh--boundary-connect-pneqnpinqou-to-real-mathlib-compl.md"
+  },
+  "dcterms:description": "The honest ceiling of the concretization: PNeqNPInQOU is now not-FamilyPolyBounded (the framework's OWN cost predicate), NOT literature P!=NP. Fully connecting to real complexity classes requires a Mathlib formalization of Turing machines + polynomial-time + P/NP/#P that DOES NOT EXIST (Mathlib.Computability has partial-recursive/TM basics but no poly-time classes). Building it is a multi-year infrastructure project, out of session scope, and axiomatizing it would launder (AGENTS.md). Deferred by the state of Mathlib, not by choice. Sibling to bean B (qou-151z, the non-algebraic leg)."
+}

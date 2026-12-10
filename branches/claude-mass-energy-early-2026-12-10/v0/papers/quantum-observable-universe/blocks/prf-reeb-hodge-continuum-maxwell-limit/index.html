@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:reeb-hodge-continuum-maxwell-limit</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-reeb-hodge-continuum-maxwell-limit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:reeb-hodge-continuum-maxwell-limit",
+  "kind": "proof",
+  "title": "Proof of the discrete exterior Maxwell and Reeb--Hodge continuum limit theorem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-reeb-hodge-continuum-maxwell-limit",
+    "papers/quantum-observable-universe/blocks/thm-qem-cartan-line-projection"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.reeb_hodge_anisotropy_and_continuum_wave_error",
+  "text": "reeb-hodge-continuum-maxwell-limit-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-reeb-hodge-continuum-maxwell-limit/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:reeb-hodge-continuum-maxwell-limit</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-reeb-hodge-continuum-maxwell-limit</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:reeb-hodge-continuum-maxwell-limit">en/quantum-observable-universe/#prf:reeb-hodge-continuum-maxwell-limit</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the discrete exterior Maxwell and Reeb--Hodge continuum limit theorem.</strong> <em>Item 1.</em> Associativity of matrix--vector multiplication gives <code class="language-math math-inline">d_2 B = (d_2 d_1)A = 0</code> and <code class="language-math math-inline">d_1 E_{\mathrm{field}} + \dot{B} = -(d_1 d_0)\varphi - d_1\dot{A} + d_1\dot{A} = 0</code>. Under the gauge shift, <code class="language-math math-inline">d_1(A + d_0\chi) = d_1 A + (d_1 d_0)\chi = B</code> and <code class="language-math math-inline">-d_0(\varphi - \dot{\chi}) - (\dot{A} + d_0\dot{\chi}) = -d_0\varphi + d_0\dot{\chi} - \dot{A} - d_0\dot{\chi} = E_{\mathrm{field}}</code>.</p>
+<p><em>Item 2.</em> Transposing <code class="language-math math-inline">d_1 d_0 = 0</code> gives <code class="language-math math-inline">d_0^{\mathsf{T}} d_1^{\mathsf{T}} = (d_1 d_0)^{\mathsf{T}} = 0</code>. Applying <code class="language-math math-inline">d_0^{\mathsf{T}}</code> to <code class="language-math math-inline">J = d_1^{\mathsf{T}}(\star_2 B) - \star_1\dot{E}_{\mathrm{field}}</code> therefore kills the curl term <code class="language-math math-inline">d_0^{\mathsf{T}} d_1^{\mathsf{T}}(\star_2 B) = 0</code> and leaves <code class="language-math math-inline">d_0^{\mathsf{T}} J = -\dot{\rho}</code>, so <code class="language-math math-inline">\dot{\rho} + d_0^{\mathsf{T}} J = 0</code>. By matrix transpose adjointness, <code class="language-math math-inline">\langle E_{\mathrm{field}}, d_1^{\mathsf{T}} H \rangle_E = \sum_{e,f} E_{\mathrm{field},e}\,(d_1)_{f,e}\,H_f = \langle d_1 E_{\mathrm{field}}, H \rangle_F</code>. Substituting <code class="language-math math-inline">\star_1\dot{E}_{\mathrm{field}} = d_1^{\mathsf{T}}(\star_2 B) - J</code>, <code class="language-math math-inline">\dot{B} = -d_1 E_{\mathrm{field}}</code>, and symmetry <code class="language-math math-inline">\star_2^{\mathsf{T}} = \star_2</code> gives</p>
+<pre><code class="language-math math-display">\langle E_{\mathrm{field}}, \star_1\dot{E}_{\mathrm{field}} \rangle_E + \langle B, \star_2\dot{B} \rangle_F = \langle E_{\mathrm{field}}, d_1^{\mathsf{T}}(\star_2 B) \rangle_E - \langle E_{\mathrm{field}}, J \rangle_E - \langle d_1 E_{\mathrm{field}}, \star_2 B \rangle_F = -\langle E_{\mathrm{field}}, J \rangle_E.</code></pre>
+<p><em>Item 3.</em> Expanding <code class="language-math math-inline">(x \pm a)^k</code> for <code class="language-math math-inline">0 \le k \le 4</code> cancels every odd power of <code class="language-math math-inline">a</code>: the <code class="language-math math-inline">k = 0, 1</code> terms cancel, <code class="language-math math-inline">(x+a)^2 - 2x^2 + (x-a)^2 = 2a^2</code>, <code class="language-math math-inline">(x+a)^3 - 2x^3 + (x-a)^3 = 6x a^2</code>, and <code class="language-math math-inline">(x+a)^4 - 2x^4 + (x-a)^4 = 12x^2 a^2 + 2a^4</code>, yielding <code class="language-math math-inline">a^2(2c_2 + 6c_3 x + 12c_4 x^2) + 2c_4 a^4</code>.</p>
+<p><em>Item 4.</em> Clearing nonzero denominators in <code class="language-math math-inline">K</code> gives <code class="language-math math-inline">\varepsilon_0 a^2/(a/q) = q\varepsilon_0 a</code> and <code class="language-math math-inline">\varepsilon_0(a^2/q)/a = q^{-1}\varepsilon_0 a</code>, whose quotient is <code class="language-math math-inline">q^2</code> (equal to <code class="language-math math-inline">1</code> at <code class="language-math math-inline">q = 1</code>). Likewise <code class="language-math math-inline">\star_{2,\parallel} = \mu_0^{-1}(a/q)/a^2 = q^{-1}(\mu_0 a)^{-1}</code> and <code class="language-math math-inline">\star_{2,\perp} = \mu_0^{-1} a/(a^2/q) = q(\mu_0 a)^{-1}</code>; substituting <code class="language-math math-inline">\mu_0\varepsilon_0 a^2 = \gamma^2</code> yields <code class="language-math math-inline">\star_{2,\parallel}/\star_{1,\perp} = (\mu_0\varepsilon_0 a^2)^{-1} = (a/\gamma)^2/a^2</code> and <code class="language-math math-inline">\star_{2,\perp}/\star_{1,\perp} = q^2(a/\gamma)^2/a^2</code>. Finally, on <code class="language-math math-inline">U(x,y,z) = P_x(x) + P_y(y) + P_z(z)</code>, the transverse terms vanish in <code class="language-math math-inline">\delta_z^2 U</code> and conversely, so applying item 3 in each coordinate and dividing by <code class="language-math math-inline">a^2 \ne 0</code> leaves <code class="language-math math-inline">2(c_{4,x} + c_{4,y} + q^2 c_{4,z})\,a^2</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:reeb-hodge-continuum-maxwell-limit</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the discrete exterior Maxwell and Reeb--Hodge continuum limit theorem</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-reeb-hodge-continuum-maxwell-limit</li><li>papers/quantum-observable-universe/blocks/thm-qem-cartan-line-projection</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.reeb_hodge_anisotropy_and_continuum_wave_error</dd>
+<dt>text</dt><dd>reeb-hodge-continuum-maxwell-limit-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "3v0v",
+  "dcterms:title": "Audit quoted-physics kets case-by-case (Feynman dictionary 9 files, q-game-of-life, berry-vortex, e-hartree, borromean-h4, VOA vacuum)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T17:08:03Z",
+  "dcterms:modified": "2026-07-06T17:20:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../t1uw/",
+    "dcterms:identifier": "t1uw",
+    "dcterms:title": "Session: ket-notation purge — remove particle-channel bra-ket notation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/3v0v--audit-quoted-physics-kets-case-by-case-feynman-dic.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:cottingham-np-split</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cottingham-np-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cottingham-np-split",
+  "kind": "proof",
+  "title": "Proof of the diquark squared-charge quadrupole $S_3$ cancellation, $\\mathrm{SU}(6)$ spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and $O(Q^{-11})$ dipole power counting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package",
+  "text": "cottingham-np-split-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-cottingham-np-split/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:cottingham-np-split</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cottingham-np-split</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cottingham-np-split">en/quantum-observable-universe/#prf:cottingham-np-split</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the diquark squared-charge quadrupole <code class="language-math math-inline">S_3</code> cancellation, <code class="language-math math-inline">\mathrm{SU}(6)</code> spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and <code class="language-math math-inline">O(Q^{-11})</code> dipole power counting.</strong> <em>Item 1.</em> Expanding <code class="language-math math-inline">Q_{\mathrm{iso}}^{\mathrm{cl}}(u_a, u_b, u_c) = u_a^2 + u_b^2 - 2u_c^2</code> over all six permutations of <code class="language-math math-inline">(u_1, u_2, u_3)</code> places each <code class="language-math math-inline">u_i^2</code> four times with coefficient <code class="language-math math-inline">+1</code> (in the first two slots) and twice with coefficient <code class="language-math math-inline">-2</code> (in the third slot). Collecting like squares over <code class="language-math math-inline">R</code> yields <code class="language-math math-inline">(4 - 4)(u_1^2 + u_2^2 + u_3^2) = 0</code>.</p>
+<p><em>Item 2.</em> Evaluating <code class="language-math math-inline">Q_{\mathrm{iso}}^{\mathrm{cl}}</code> on <code class="language-math math-inline">(u_u, u_d) = (2, -1) \in R^2</code> gives</p>
+<pre><code class="language-math math-display">Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, -1, 2) = 1 + 1 - 8 = -6, \qquad Q_{\mathrm{iso}}^{\mathrm{cl}}(2, 2, -1) = 4 + 4 - 2 = 6,</code></pre>
+<pre><code class="language-math math-display">Q_{\mathrm{iso}}^{\mathrm{cl}}(-1, 2, -1) = 1 + 4 - 2 = 3, \qquad Q_{\mathrm{iso}}^{\mathrm{cl}}(2, -1, 2) = 4 + 1 - 8 = -3.</code></pre>
+<p>Substituting these four evaluations into <code class="language-math math-inline">C_{S=1}</code> and <code class="language-math math-inline">C_{S=0}</code> gives <code class="language-math math-inline">C_{S=1} = 2(-6 - 6) + (3 - (-3)) = -24 + 6 = -18</code> and <code class="language-math math-inline">C_{S=0} = 3(3 - (-3)) = 18</code>, whence <code class="language-math math-inline">C_{S=1} - C_{S=0} = -36</code> and <code class="language-math math-inline">C_{S=1} + C_{S=0} = 0</code>. Moreover, whenever <code class="language-math math-inline">(u_i - 2)(u_i + 1) = 0</code> in <code class="language-math math-inline">R</code>, <code class="language-math math-inline">u_i^2 = u_i + 2</code>, so <code class="language-math math-inline">Q_{\mathrm{iso}}^{\mathrm{cl}}(u_1, u_2, u_3) = (u_1 + 2) + (u_2 + 2) - 2(u_3 + 2) = (u_1 + u_2) - 2u_3</code> coincides identically with the linear trace-free charge quadrupole.</p>
+<p><em>Item 3.</em> Expanding <code class="language-math math-inline">(\tau + 1)(1 + t^2) - (\tau + (\tau + 1)t^2) = \tau + 1 + (\tau + 1)t^2 - \tau - (\tau + 1)t^2 = 1</code> establishes the cleared angular partial-fraction identity. On the Pell hyperbola <code class="language-math math-inline">s^2 - r^2 = 1</code>, factoring <code class="language-math math-inline">(s + r)(s - r) = s^2 - r^2 = 1</code> gives the first identity, and <code class="language-math math-inline">1 - 2r(s - r) = (s^2 - r^2) - (2rs - 2r^2) + (1 - (s^2 - r^2)) = s^2 - 2rs + r^2 = (s - r)^2</code> gives the second. For the electric numerator, polynomial division by <code class="language-math math-inline">s^2 - r^2 - 1</code> over <code class="language-math math-inline">R</code> gives</p>
+<pre><code class="language-math math-display">2(s + r)^2(s^3 - r^3) - 3r(s + r)^2 - (2s + r) = (2s^3 + 4rs^2 + 4r^2 s + 2r^3 + 2s + r)(s^2 - r^2 - 1) = 0.</code></pre>
+<p>Similarly, subtracting the cleared once-subtracted Born expression from the cleared causal Born expression leaves</p>
+<pre><code class="language-math math-display">\bigl(3G_E^2(r^3 + 2r^2 s) + 3G_M^2 r(s^4 + 2rs^3 + 2r^2 s^2 + 2r^3 s + r^4)\bigr)(s^2 - r^2 - 1) + 3r^3(s + r)^2(G_E - G_M)^2 = 3r^3(s + r)^2(G_E - G_M)^2,</code></pre>
+<p>with all <code class="language-math math-inline">G_E G_M</code> cross-terms coming exclusively from expanding <code class="language-math math-inline">(G_E + r^2 G_M)^2</code> in the subtraction piece to form <code class="language-math math-inline">(G_E - G_M)^2</code>.</p>
+<p><em>Item 4.</em> Let <code class="language-math math-inline">d := s - r > 0</code>. Substituting <code class="language-math math-inline">s = d + r</code> over <code class="language-math math-inline">R</code> factors both ultraviolet differences into homogeneous polynomials in <code class="language-math math-inline">(d, r)</code> with strictly positive integer coefficients:</p>
+<pre><code class="language-math math-display">3s^2(s + r)^2 - 4r^3(2s + r) = d(3d^3 + 18d^2 r + 39dr^2 + 28r^3) > 0,</code></pre>
+<pre><code class="language-math math-display">3s^2(s + r)^2 - 2r^2\bigl(2s^2 + (s + r)^2\bigr) = d(3d^3 + 18d^2 r + 33dr^2 + 20r^3) > 0.</code></pre>
+<p>Likewise, <code class="language-math math-inline">(\Lambda_D^2 + Q^2)^4 - Q^8 = \Lambda_D^8 + 4\Lambda_D^6 Q^2 + 6\Lambda_D^4 Q^4 + 4\Lambda_D^2 Q^6 > 0</code> for <code class="language-math math-inline">0 &#x3C; Q</code> and <code class="language-math math-inline">0 &#x3C; \Lambda_D</code>. Multiplying <code class="language-math math-inline">4r^3(2s + r) &#x3C; 3s^2(s + r)^2</code> by <code class="language-math math-inline">Q^8 > 0</code> and applying <code class="language-math math-inline">Q^8 &#x3C; (\Lambda_D^2 + Q^2)^4</code> multiplied by <code class="language-math math-inline">3s^2(s + r)^2 > 0</code> yields <code class="language-math math-inline">4r^3(2s + r)Q^8 &#x3C; 3s^2(s + r)^2(\Lambda_D^2 + Q^2)^4</code> by transitivity.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:cottingham-np-split</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the diquark squared-charge quadrupole $S_3$ cancellation, $\mathrm{SU}(6)$ spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and $O(Q^{-11})$ dipole power counting</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-cottingham-np-split</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split</li><li>papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package</dd>
+<dt>text</dt><dd>cottingham-np-split-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

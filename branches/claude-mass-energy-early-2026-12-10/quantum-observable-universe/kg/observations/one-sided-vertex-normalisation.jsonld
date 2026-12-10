@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:one-sided-vertex-normalisation",
+  "kind": "conjecture",
+  "title": "A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-decay-energy-scale"
+  ],
+  "tags": [
+    "beta-decay",
+    "neutron-mass"
+  ],
+  "leanRef": "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided",
+  "text": "one-sided-vertex-normalisation.md",
+  "provenance": "authored"
+}

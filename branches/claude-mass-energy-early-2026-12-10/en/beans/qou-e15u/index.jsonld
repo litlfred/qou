@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e15u",
+  "dcterms:title": "main regression: theorem() with conj: label — motivic-perpetual-obstruction has not loaded since 1d3988bc31",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-22T20:53:15Z",
+  "dcterms:modified": "2026-08-23T07:43:11Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e15u--main-regression-theorem-with-conj-label-motivic-pe.md"
+  },
+  "dcterms:description": "## The defect\n\n`1d3988bc31` (\"docs(motivic): rewire 15 downstream blocks — conjecture → theorem\")\nchanged the builder on\n`content/quantum-observable-universe/lifting-and-descent/motivic-perpetual-obstruction.ts`:\n\n    -import { conjecture } from \"../../schema/builders\";\n    +import { theorem } from \"../../schema/builders\";\n    -export default conjecture({\n    +export default theorem({\n       label: \"conj:motivic-perpetual-obstruction\",\n\nand states, in its own commit message, *\"Label conj:motivic-perpetual-obstruction\npreserved for link stability.\"* The schema rejects exactly that pairing:\n\n    { \"code\": \"invalid_string\",\n      \"validation\": { \"startsWith\": \"thm:\" },\n      \"message\": \"Label for theorem must start with \\\"thm:\\\"\",\n      \"path\": [\"label\"] }\n\nSo the block has **thrown at import** — not merely failed a rule, *not loaded at\nall* — since that commit landed. The rationale failed on its own terms: keeping\nthe `conj:` label to preserve links is what broke every link to it.\n\n## Blast radius, measured\n\nQOU paper validate on `origin/main`: **5 issues → 21**.\n\n- 15 blocks: `Undefined cross-reference(s) in .md: conj:motivic-perpetual-obstruction`\n- `chi-minus-six-chain`, `perpetual-obstruction-depth-omega`: `Unresolved uses` (hard ✗)\n- `perpetual-obstruction-depth-omega`: `interprets` target not found (hard ✗)\n\n## Why nothing caught it\n\nSame shape as `qou-lwyo`: the commit's verification was the **Lean** build, and\nthe break is **content-pipeline**. Two verification surfaces; the failure landed\nin the one that was not run. CI is `workflow_dispatch`-only, so nothing else ran\neither.\n\n## Fix (on PR #5462, riding the active motivic branch)\n\nRename the label `conj:` → `thm:` — which is what the commit intended, since the\n`.md` has read **\"Theorem (motivic perpetual obstruction)\"** since the Route-A\nproof landed. 29 occurrences across 22 files: `.ts` labels / `uses` / `interprets`\n/ chapter manifests, `.md` cross-references, `foreshadows.json`, and the `.lean`\ndoc-comment `LaTeX label:` lines.\n\n**`.qa.json` sidecars deliberately not rewritten** (3 files, 3 occurrences). They\nrecord what a reviewer saw at a given content hash; editing the label inside a\nrecorded verdict would falsify the record. The `.md`/`.ts` edits stale their\n`field_hash` anyway, so the checkers re-run on their own."
+}
