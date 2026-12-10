@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>def:categorical-bra-ket</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/def-categorical-bra-ket",
+  "@type": [
+    "folio-assistant-sci:Definition",
+    "doco:Section"
+  ],
+  "label": "def:categorical-bra-ket",
+  "kind": "definition",
+  "title": "Categorical bra--ket notation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prose-intro-physics-notation-translation",
+    "papers/quantum-observable-universe/blocks/rem-glossary-monoidal-category",
+    "papers/quantum-observable-universe/blocks/rem-glossary-braided-monoidal-category",
+    "papers/quantum-observable-universe/blocks/rem-glossary-exact-pairing",
+    "papers/quantum-observable-universe/blocks/rem-glossary-pivotal-category",
+    "papers/quantum-observable-universe/blocks/rem-glossary-r-linear-category"
+  ],
+  "cites": [
+    "references/dirac1939",
+    "references/lawvere1964",
+    "references/penrose1971",
+    "references/kelly-laplaza1980",
+    "references/joyal-street1991",
+    "references/turaev1994",
+    "references/abramsky-coecke2004",
+    "references/baez2006",
+    "references/selinger2007",
+    "references/coecke2017"
+  ],
+  "tags": [
+    "glossary",
+    "category-theory",
+    "monoidal",
+    "bra-ket",
+    "dagger-category",
+    "notation"
+  ],
+  "defines": [
+    "categorical-bra-ket"
+  ],
+  "leanRef": "qou:QOU.Core.CategoricalBraKet.categorical_bra_ket_master",
+  "text": "glossary-categorical-bra-ket.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/def-categorical-bra-ket/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>def:categorical-bra-ket</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-categorical-bra-ket</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:categorical-bra-ket">en/quantum-observable-universe/#def:categorical-bra-ket</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Definition</span> <strong>Categorical bra--ket notation.</strong> <strong><dfn class="defterm" id="term-categorical-bra-ket">Categorical bra–ket notation</dfn>.</strong> Let <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbf{1}, \alpha, \lambda, \rho)</code> be a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-category">monoidal category</a> with endomorphism monoid (or commutative scalar ring when <code class="language-math math-inline">\mathbf{C}</code> is an <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-r-linear-category"><code class="language-math math-inline">R</code>-linear category</a>) <code class="language-math math-inline">R := \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code>. Following the generalized-element and string-diagram semantics of Lawvere <span class="cite" data-keys="lawvere1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lawvere1964/">Lawvere 1964</a>]</span>, Penrose <span class="cite" data-keys="penrose1971">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/penrose1971/">Penrose 1971</a>]</span>, Kelly and Laplaza <span class="cite" data-keys="kelly-laplaza1980">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kelly-laplaza1980/">Kelly and Laplaza 1980</a>]</span>, Joyal and Street <span class="cite" data-keys="joyal-street1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/joyal-street1991/">Joyal and Street 1991</a>]</span>, Turaev <span class="cite" data-keys="turaev1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/turaev1994/">Turaev 1994</a>]</span>, Abramsky and Coecke <span class="cite" data-keys="abramsky-coecke2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/abramsky-coecke2004/">Abramsky and Coecke 2004</a>]</span>, Baez <span class="cite" data-keys="baez2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baez2006/">Baez 2006</a>]</span>, Selinger <span class="cite" data-keys="selinger2007">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/selinger2007/">Selinger 2007</a>]</span>, and Coecke and Kissinger <span class="cite" data-keys="coecke2017">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/coecke2017/">Coecke and Kissinger 2017</a>]</span>, the bracket notation of Dirac <span class="cite" data-keys="dirac1939">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dirac1939/">Dirac 1939</a>]</span> is defined purely in terms of morphisms of <code class="language-math math-inline">\mathbf{C}</code>, with no complex field, inner-product topology, or Hilbert-space completion assumed:</p>
+<ol>
+<li>
+<p><strong>Kets (states) and bras (effects / costates).</strong> For any carrier object <code class="language-math math-inline">X \in \mathrm{Ob}(\mathbf{C})</code>, a <em>ket</em> on <code class="language-math math-inline">X</code> is a morphism out of the monoidal unit and a <em>bra</em> on <code class="language-math math-inline">X</code> is a morphism into the monoidal unit:</p>
+<pre><code class="language-math math-display">\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X), \qquad \langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1}).</code></pre>
+<p>Under any monoidal fibre functor <code class="language-math math-inline">\tau \colon \mathbf{C} \to \mathbf{Mod}_R</code> (<code class="language-math math-inline">\tau(\mathbf{1}) \cong R</code>), a ket <code class="language-math math-inline">\lvert\psi\rangle</code> transports to the module element <code class="language-math math-inline">\tau(\lvert\psi\rangle)(1_R) \in \tau(X)</code> and a bra <code class="language-math math-inline">\langle\phi\rvert</code> to the <code class="language-math math-inline">R</code>-linear functional <code class="language-math math-inline">\tau(\langle\phi\rvert) \in \operatorname{Hom}_R(\tau(X), R)</code>.</p>
+</li>
+<li>
+<p><strong>Operator actions, composite tensor kets, scalar brackets, and rank-one outer products.</strong> For morphisms <code class="language-math math-inline">f \in \operatorname{Hom}_{\mathbf{C}}(X, Y)</code>, kets <code class="language-math math-inline">\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)</code>, <code class="language-math math-inline">\lvert\chi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, Y)</code>, and bras <code class="language-math math-inline">\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(Y, \mathbf{1})</code>, <code class="language-math math-inline">\langle\eta\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})</code>, define:</p>
+<pre><code class="language-math math-display">f\,\lvert\psi\rangle := f \circ \lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, Y), \qquad \langle\phi\rvert\,f := \langle\phi\rvert \circ f \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1}),</code></pre>
+<pre><code class="language-math math-display">\lvert\psi\chi\rangle := (\lvert\psi\rangle \otimes \lvert\chi\rangle) \circ \lambda_{\mathbf{1}}^{-1} \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X \otimes Y), \qquad \langle\eta \mid \psi\rangle := \langle\eta\rvert \circ \lvert\psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}),</code></pre>
+<pre><code class="language-math math-display">\langle\phi \mid f \mid \psi\rangle := \langle\phi\rvert \circ f \circ \lvert\psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}), \qquad \lvert\psi\rangle\langle\phi\rvert := \lvert\psi\rangle \circ \langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(Y, X).</code></pre>
+<p>Associativity of composition in <code class="language-math math-inline">\mathbf{C}</code> immediately yields <code class="language-math math-inline">\langle\phi \mid f \mid \psi\rangle = \langle\phi \mid (f\,\lvert\psi\rangle)\rangle = \langle(\langle\phi\rvert\,f) \mid \psi\rangle</code> and <code class="language-math math-inline">(\lvert\psi\rangle\langle\phi\rvert)\,\lvert\chi\rangle = \lvert\psi\rangle \circ \langle\phi \mid \chi\rangle</code>. In any <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braided-monoidal-category">braided monoidal category</a> equipped with an <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exact-pairing">exact pairing</a> <code class="language-math math-inline">(\eta \colon \mathbf{1} \to Y \otimes X,\; \varepsilon \colon X \otimes Y \to \mathbf{1})</code> (and in particular any <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-pivotal-category">pivotal category</a>), the braided categorical trace of the rank-one outer product satisfies <code class="language-math math-inline">\operatorname{tr}_{\mathbf{C}}(\lvert\psi\rangle\langle\eta\rvert) = \langle\eta \mid \psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1})</code> <span class="cite" data-keys="turaev1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/turaev1994/">Turaev 1994</a>]</span>.</p>
+</li>
+<li>
+<p><strong>Curried slot operators and Frobenius comma-pairing equivalence.</strong> Partially applied slot expressions act as functorial Hom maps (<a href="../../../../../en/quantum-observable-universe/#prose:intro-physics-notation-translation">the physics-to-mathematics notation translation table</a>): <code class="language-math math-inline">\langle\phi \mid -\rangle = \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, \langle\phi\rvert)</code>, <code class="language-math math-inline">\langle - \mid \psi\rangle_{\mathrm{bra}} = \operatorname{Hom}_{\mathbf{C}}(\lvert\psi\rangle, \mathbf{1})</code>, <code class="language-math math-inline">\langle\phi \mid - \mid \psi\rangle(f) = \langle\phi\rvert \circ f \circ \lvert\psi\rangle</code>, and partial contraction <code class="language-math math-inline">(\langle\eta\rvert_X \otimes \mathrm{id}_Y)\,\lvert\psi\chi\rangle = \lvert\chi\rangle \circ \langle\eta \mid \psi\rangle</code> via <code class="language-math math-inline">\lambda_Y \circ (\langle\eta\rvert \otimes \mathrm{id}_Y) \colon X \otimes Y \to Y</code>. When <code class="language-math math-inline">\mathbf{C}</code> carries an identity-on-objects involutive contravariant dagger <code class="language-math math-inline">(-)^{\dagger}</code> <span class="cite" data-keys="abramsky-coecke2004 selinger2007">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/abramsky-coecke2004/">Abramsky and Coecke 2004</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/selinger2007/">Selinger 2007</a>]</span>, each ket induces <code class="language-math math-inline">\langle\psi\rvert := (\lvert\psi\rangle)^{\dagger}</code>, factoring the ket-typed left slot as <code class="language-math math-inline">\langle - \mid \psi\rangle_{\mathrm{ket}} = \langle - \mid \psi\rangle_{\mathrm{bra}} \circ (-)^{\dagger}</code>. Independently, for any bilinear pairing morphism <code class="language-math math-inline">p \colon X \otimes Y \to \mathbf{1}</code>, currying <code class="language-math math-inline">\lvert x\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)</code> produces the Frobenius costate <code class="language-math math-inline">\langle x\rvert_p := p \circ (\lvert x\rangle \otimes \mathrm{id}_Y) \circ \lambda_Y^{-1} \in \operatorname{Hom}_{\mathbf{C}}(Y, \mathbf{1})</code>, for which the comma-form pairing <code class="language-math math-inline">\langle x, f y \rangle_p := p \circ \lvert x\,(f y)\rangle</code> and the three-slot matrix element coincide identically in <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(\mathbf{1})</code>:</p>
+<pre><code class="language-math math-display">\langle x, f y \rangle_p = \langle x\rvert_p \circ f \circ \lvert y\rangle = \langle x \mid f \mid y \rangle_p.</code></pre>
+<p>In accordance with the monograph's notation priority rule, standard mathematical and comma-form notation (<code class="language-math math-inline">\langle x, f y \rangle_F</code>, <code class="language-math math-inline">v_T \in S_\lambda</code>) is favored by default across algebraic and categorical chapters, while categorical bra--ket notation is employed as a typed exception in physical register, spin--isospin, and vertex-operator contexts with the carrier object <code class="language-math math-inline">X</code> explicitly declared.</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-categorical-bra-ket.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-categorical-bra-ket.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>def:categorical-bra-ket</dd>
+<dt>kind</dt><dd>definition</dd>
+<dt>title</dt><dd>Categorical bra--ket notation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prose-intro-physics-notation-translation</li><li>papers/quantum-observable-universe/blocks/rem-glossary-monoidal-category</li><li>papers/quantum-observable-universe/blocks/rem-glossary-braided-monoidal-category</li><li>papers/quantum-observable-universe/blocks/rem-glossary-exact-pairing</li><li>papers/quantum-observable-universe/blocks/rem-glossary-pivotal-category</li><li>papers/quantum-observable-universe/blocks/rem-glossary-r-linear-category</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/dirac1939</li><li>references/lawvere1964</li><li>references/penrose1971</li><li>references/kelly-laplaza1980</li><li>references/joyal-street1991</li><li>references/turaev1994</li><li>references/abramsky-coecke2004</li><li>references/baez2006</li><li>references/selinger2007</li><li>references/coecke2017</li></ul></dd>
+<dt>tags</dt><dd><ul><li>glossary</li><li>category-theory</li><li>monoidal</li><li>bra-ket</li><li>dagger-category</li><li>notation</li></ul></dd>
+<dt>defines</dt><dd>categorical-bra-ket</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.CategoricalBraKet.categorical_bra_ket_master</dd>
+<dt>text</dt><dd>glossary-categorical-bra-ket.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

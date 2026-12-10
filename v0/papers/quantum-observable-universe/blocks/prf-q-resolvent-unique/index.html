@@ -65,10 +65,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>Existence.</em> By hypothesis <code class="language-math math-inline">s + \widehat{\Delta_q}</code> has a two-sided inverse, which is <code class="language-math math-inline">R_q(s)</code> by the definition of the <a href="../../../../../en/quantum-observable-universe/#def:q-resolvent"><code class="language-math math-inline">q</code>-resolvent</a>. In particular <code class="language-math math-inline">(s + \widehat{\Delta_q}) \circ R_q(s) = \mathrm{id}</code>, so <code class="language-math math-inline">R_q(s)</code> satisfies the condition.</p>
 <p><em>Uniqueness.</em> Let <code class="language-math math-inline">R</code> be any morphism with <code class="language-math math-inline">(s + \widehat{\Delta_q}) \circ R = \mathrm{id}</code>. Insert <code class="language-math math-inline">\mathrm{id} = R_q(s) \circ (s + \widehat{\Delta_q})</code>, the other half of two-sidedness, in front of <code class="language-math math-inline">R</code> and regroup:</p>
 <pre><code class="language-math math-display">  R = \bigl(R_q(s) \circ (s + \widehat{\Delta_q})\bigr) \circ R = R_q(s) \circ \bigl((s + \widehat{\Delta_q}) \circ R\bigr) = R_q(s).</code></pre>
-<p>The left inverse property of <code class="language-math math-inline">R_q(s)</code> is what makes this work; without invertibility of <code class="language-math math-inline">s + \widehat{\Delta_q}</code> a right inverse need not be unique.</p>
-<p>In Lean, <code>q_resolvent_unique</code> is the displayed computation and <code>q_resolvent_existsUnique</code> packages existence and uniqueness for a unit of a monoid. <code class="language-math math-inline">\square</code></p>
+<p>The left inverse property of <code class="language-math math-inline">R_q(s)</code> is what makes this work; without invertibility of <code class="language-math math-inline">s + \widehat{\Delta_q}</code> a right inverse need not be unique. <code class="language-math math-inline">\square</code></p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-theorem" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/q-resolvent-unique-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/q-resolvent-unique-proof.md</a>.</p>

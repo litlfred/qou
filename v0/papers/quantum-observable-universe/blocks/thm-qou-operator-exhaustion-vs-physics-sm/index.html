@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:qou-operator-exhaustion-vs-physics-sm</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:qou-operator-exhaustion-vs-physics-sm",
+  "kind": "theorem",
+  "title": "Set-theoretic comparison between the exhausted $\\Lambda^{\\mathrm{even}} K^5$ operator catalog $\\mathcal{O}_{\\mathrm{QOU}}$ and the $25$-term minimal and $27$-term massive-neutrino Physics Standard Model operator algebras",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qou-operator-exhaustion-vs-physics-sm"
+  ],
+  "cites": [
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/minkowski1977",
+    "references/babu-leung-pantaleone1993",
+    "references/amaldi-deboer-furstenau1991"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "operator-completeness",
+    "anomaly-cancellation",
+    "weinberg-operator",
+    "type-b-hecke",
+    "strong-cp"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package",
+  "text": "qou-operator-exhaustion-vs-physics-sm.md",
+  "leanSource": "qou-operator-exhaustion-vs-physics-sm.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:qou-operator-exhaustion-vs-physics-sm</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:qou-operator-exhaustion-vs-physics-sm">en/quantum-observable-universe/#thm:qou-operator-exhaustion-vs-physics-sm</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Set-theoretic comparison between the exhausted <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5</code> operator catalog <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code> and the <code class="language-math math-inline">25</code>-term minimal and <code class="language-math math-inline">27</code>-term massive-neutrino Physics Standard Model operator algebras.</strong> Let <code class="language-math math-inline">R</code> be a strictly linearly ordered commutative ring equipped with invertible <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> units <code class="language-math math-inline">q, q_{\mathrm{Inv}}, \xi \in R</code> satisfying <code class="language-math math-inline">1 &#x3C; q &#x3C; 2</code>, <code class="language-math math-inline">q \cdot q_{\mathrm{Inv}} = 1</code>, and <code class="language-math math-inline">(1 - q_{\mathrm{Inv}})\xi = 1</code>. On the five-strand handle module <code class="language-math math-inline">K^5</code> of a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> (<a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">Quantum Observable Universe</a>) with <a href="../../../../../en/quantum-observable-universe/#def:gauge-action-groupoid">categorical gauge action groupoid</a> and <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">sixteen-state exterior generation module</a>, let <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}</code> denote the <code class="language-math math-inline">35</code>-class active symmetry-admissible operator catalog (Rows 1--35), <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)} \subset \mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}</code> its flat-modulus, single-doublet, mass-dimension <code class="language-math math-inline">d \le 4</code> (<code class="language-math math-inline">2d \le 8</code>) filtration slice (Rows 1--27), <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(25)}</code> the <code class="language-math math-inline">25</code>-term minimal massless-neutrino Physics Standard Model operator set, and <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code> the <code class="language-math math-inline">27</code>-term massive-neutrino Physics Standard Model operator set (<a href="../../../../../en/quantum-observable-universe/#prop:qou-flat-d4-operator-exhaustion">flat <code class="language-math math-inline">d \le 4</code> operator exhaustion</a>; <a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>):</p>
+<ol>
+<li><em>Single-generation <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5</code> Weyl count and integer-cleared anomaly vanishing.</em> The even exterior algebra <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5 = \Lambda^0 K^5 \oplus \Lambda^2 K^5 \oplus \Lambda^4 K^5</code> has dimension <code class="language-math math-inline">\binom{5}{0} + \binom{5}{2} + \binom{5}{4} = 1 + 10 + 5 = 16</code>, partitioning into six left-handed Weyl multiplets <code class="language-math math-inline">(Q_L, u_R^c, d_R^c, L_L, e_R^c, \nu_R^c)</code> of dimensions <code class="language-math math-inline">d_m = (6, 3, 3, 2, 1, 1)</code> and integer-cleared hypercharges <code class="language-math math-inline">6 Y_m = (1, -4, 2, -3, 6, 0)</code> whose gravitational, <code class="language-math math-inline">\mathrm{SU}(3)^2\mathrm{U}(1)</code>, <code class="language-math math-inline">\mathrm{SU}(2)^2\mathrm{U}(1)</code>, and cubic <code class="language-math math-inline">\mathrm{U}(1)^3</code> sums vanish identically <span class="cite" data-keys="lohitsiri-tong2020-hypercharge-flt">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lohitsiri-tong2020-hypercharge-flt/">Lohitsiri and Tong 2020</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#prop:hypercharge-fermat-cubic">Fermat-cubic hypercharge cancellation</a>):</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_m d_m (6 Y_m) = 0, \qquad
+  2(6 Y_{Q_L}) + 6 Y_{u_R^c} + 6 Y_{d_R^c} = 0, \qquad
+  3(6 Y_{Q_L}) + 6 Y_{L_L} = 0, \qquad
+  \sum_m d_m (6 Y_m)^3 = 0.</code></pre>
+<ol start="2">
+<li><em>Flat single-doublet <code class="language-math math-inline">d \le 4</code> bijection with <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code>, two-operator incompleteness of <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(25)}</code>, eight-operator active complement, and <code class="language-math math-inline">d = 5</code> Weinberg uniqueness.</em> Across the <code class="language-math math-inline">35</code>-class active catalog <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}}</code>, <code class="language-math math-inline">\lvert\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)}\rvert = 27 = \lvert\mathcal{O}_{\mathrm{SM}}^{(27)}\rvert</code> with empty symmetric difference <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)} \triangle \mathcal{O}_{\mathrm{SM}}^{(27)} = \emptyset</code>, <code class="language-math math-inline">\lvert\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)}\rvert = 8</code> (Rows 28--35), and the <code class="language-math math-inline">25</code>-term minimal Physics Standard Model omits two <code class="language-math math-inline">d \le 4</code> classes from <code class="language-math math-inline">\Lambda^0 K^5</code>:</li>
+</ol>
+<pre><code class="language-math math-display">  \bigl\lvert \mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)} \setminus \mathcal{O}_{\mathrm{SM}}^{(25)} \bigr\rvert = 2
+  \qquad
+  \bigl(\text{right-handed }\nu_R\text{ kinetic term and Type-I }\nu_R\text{ Yukawa/Majorana seesaw pair}\bigr)</code></pre>
+<p><span class="cite" data-keys="minkowski1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minkowski1977/">Minkowski 1977</a>]</span>. Across all <code class="language-math math-inline">12 \times 36 = 432</code> unconjugated chiral matter--Higgs exponent tuples <code class="language-math math-inline">(b, n_H, n_{\tilde H})</code> without <code class="language-math math-inline">\nu_R</code> in <code class="language-math math-inline">2 \le 2d \le 10</code>, zero gauge-singlet operators carry <code class="language-math math-inline">\Delta L \neq 0</code> at <code class="language-math math-inline">2d \le 8</code>, and at <code class="language-math math-inline">2d = 10</code> (<code class="language-math math-inline">d = 5</code>) the <code class="language-math math-inline">\Delta L = +2</code> Weinberg operator <code class="language-math math-inline">(L_L H)^2</code> (<code class="language-math math-inline">(b, n_H, n_{\tilde H}) = (L_L L_L, 2, 0)</code>) is unique <span class="cite" data-keys="babu-leung-pantaleone1993">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/babu-leung-pantaleone1993/">Babu et al. 1993</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#thm:weinberg-dim5-rg-and-chiral-ckm-alpha">dimension-five Weinberg RG and chiral quark ratio</a>).</p>
+<ol start="3">
+<li>
+<p><em>Algebraic laws of all eight active beyond-Standard-Model QOU operator terms (Rows 28--35).</em> Over <code class="language-math math-inline">R</code>, the eight classes of <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)}</code> satisfy: (i) <code class="language-math math-inline">T(B(3, N_H)) - T(B(3, 1)) = -1320(N_H - 1)</code> with <code class="language-math math-inline">B(3, 1) = (123, -95, -210)</code>, <code class="language-math math-inline">B(3, 2) = (126, -90, -210)</code>, and <code class="language-math math-inline">1 - (-3) = 4</code> <span class="cite" data-keys="amaldi-deboer-furstenau1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/amaldi-deboer-furstenau1991/">Amaldi et al. 1991</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#thm:two-stage-weinberg-chiral-threshold-rg">two-stage Weinberg threshold RG</a>); (ii) Euler double-pole promotion <code class="language-math math-inline">(1 - q_{\mathrm{Inv}})^2 \xi^2 = 1</code> and <code class="language-math math-inline">(q - 1)\xi = q</code>; (iii) <code class="language-math math-inline">0 &#x3C; y_\nu^2 M_{4C}^2</code>, <code class="language-math math-inline">0 &#x3C; g_{4C}^2 M_R</code> (for <code class="language-math math-inline">0 &#x3C; M_R, M_{4C}</code> and <code class="language-math math-inline">y_\nu, g_{4C} \neq 0</code>), and <code class="language-math math-inline">(q^7)^2 = q^{14}</code>; (iv) two-pion <code class="language-math math-inline">G</code>-parity <code class="language-math math-inline">(-1)^2 = 1</code> and Miyazawa cross-difference <code class="language-math math-inline">\bigl(1 + 3(G_0 + \delta G)\bigr)(1 - 3 G_0) - (1 + 3 G_0)\bigl(1 - 3(G_0 + \delta G)\bigr) = 6\,\delta G</code>; (v) <code class="language-math math-inline">0 &#x3C; (q - 1)^2</code> and <code class="language-math math-inline">q^3 &#x3C; (2q - 1)^2</code>; (vi) <code class="language-math math-inline">0 &#x3C; q - q_{\mathrm{Inv}}</code>, <code class="language-math math-inline">2 &#x3C; q + q_{\mathrm{Inv}}</code>, and ribbon-twist weights <code class="language-math math-inline">(3, 5)</code> at <code class="language-math math-inline">l = (1, 2)</code>; and (vii) <code class="language-math math-inline">0 &#x3C; 1 - q_{\mathrm{Inv}}</code> and <code class="language-math math-inline">0 &#x3C; 2q - 1 &#x3C; q^3</code>.</p>
+</li>
+<li>
+<p><em>Algebraic exclusions of free Physics Standard Model degrees (<code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{\mathrm{free}} \setminus \mathcal{O}_{\mathrm{QOU}}</code>).</em> First, <code class="language-math math-inline">[9]_q - 3[3]_q = (q - q_{\mathrm{Inv}})^2 [3]_q^3 > 0</code>, opening the three-body fission threshold <code class="language-math math-inline">T(2,9) \to 3\,T(2,3)</code> that forbids <code class="language-math math-inline">N_g \ge 4</code>. Second, for any nearest-neighbour skew-Cayley chiral step pairs <code class="language-math math-inline">(w_{12}^L, w_{23}^L, w_{12}^R, w_{23}^R, z_{12}^L, z_{23}^L, z_{12}^R, z_{23}^R) \in (R \times R)^8</code> with <code class="language-math math-inline">z_{13} = (0, 0)</code> and any positive quark eigenvalues <code class="language-math math-inline">m_u, m_c, m_t, m_d, m_s, m_b > 0</code> in <code class="language-math math-inline">R</code>, <code class="language-math math-inline">D(a, b) := 1 + \lvert a\rvert^2 + \lvert b\rvert^2</code> satisfies <code class="language-math math-inline">\operatorname{Im}\det(I_3 + K(w_{12}^L, w_{23}^L, 0)) = \operatorname{Im}\det(I_3 + K(z_{12}^L, z_{23}^L, 0)) = 0</code> and <code class="language-math math-inline">0 &#x3C; D(w_{12}^L, w_{23}^L)^3 D(w_{12}^R, w_{23}^R)^3 D(z_{12}^L, z_{23}^L)^3 D(z_{12}^R, z_{23}^R)^3 (m_u m_c m_t m_d m_s m_b)</code>, excluding non-zero tree-level <code class="language-math math-inline">\bar\theta_{\mathrm{QCD}}</code> (<a href="../../../../../en/quantum-observable-universe/#thm:nearest-neighbor-complex-cayley-su3">nearest-neighbour complex skew-Cayley <code class="language-math math-inline">\mathrm{SU}(3)</code></a>).</p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:qou-operator-exhaustion-vs-physics-sm</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Set-theoretic comparison between the exhausted $\Lambda^{\mathrm{even}} K^5$ operator catalog $\mathcal{O}_{\mathrm{QOU}}$ and the $25$-term minimal and $27$-term massive-neutrino Physics Standard Model operator algebras</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion</li><li>papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-gauge-action-groupoid</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic</li><li>papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg</li><li>papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3</li><li>papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-qou-operator-exhaustion-vs-physics-sm</dd>
+<dt>cites</dt><dd><ul><li>references/lohitsiri-tong2020-hypercharge-flt</li><li>references/minkowski1977</li><li>references/babu-leung-pantaleone1993</li><li>references/amaldi-deboer-furstenau1991</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>operator-completeness</li><li>anomaly-cancellation</li><li>weinberg-operator</li><li>type-b-hecke</li><li>strong-cp</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package</dd>
+<dt>text</dt><dd>qou-operator-exhaustion-vs-physics-sm.md</dd>
+<dt>leanSource</dt><dd>qou-operator-exhaustion-vs-physics-sm.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

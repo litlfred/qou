@@ -97,17 +97,7 @@ missing. At <code class="language-math math-inline">N = 2</code> they are <code 
 2^3</code>: the alternating channel is the one that vanishes, since
 <code class="language-math math-inline">\binom{N}{3} = 0</code> exactly when <code class="language-math math-inline">N &#x3C; 3</code>. Conversely <code class="language-math math-inline">\binom{N+2}{3} = 10</code>
 has the unique positive solution <code class="language-math math-inline">N = 3</code>, and so does <code class="language-math math-inline">\binom{N}{3} = 1</code>.</p>
-<p>The arithmetic statements (the vanishing criterion, the two pinning
-statements, and both channel sums) are checked in Lean in
-<code>MathlibExt/RowCapObstruction.lean</code>, where <code class="language-math math-inline">\dim V_{(1^3)}</code> is defined as
-<code class="language-math math-inline">\binom{N}{3}</code>; the hook-content formula and the duality itself are cited
-inputs there as here. The <code class="language-math math-inline">\mathrm{Sym}^2</code>-gate sentence rests on
-<code>QOU.EightfoldWay.Sym2GateFSTrichotomy</code> and on the proof that the
-Günaydin--Gürsey triple is of complex type
-(<code>QOU.StandardModel.ColourTripletComplexType.colourTriple_not_selfConjugate</code>).
-The <code class="language-math math-inline">N = 2</code> facts about the Jimbo action are proved in
-<code>BraidKnotOctonion/JimboActionKernel.lean</code>. That a construction
-inside the framework supplies <code class="language-math math-inline">N = 3</code> is not proved, and the proposition does
+<p>The hook-content formula and Schur--Weyl duality enter as cited representation-theoretic inputs alongside the Frobenius--Schur <code class="language-math math-inline">\mathrm{Sym}^2</code> trichotomy and the complex type of the Günaydin--Gürsey colour triple. That an internal construction supplies <code class="language-math math-inline">N = 3</code> is not proved, and the proposition does
 not claim it. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">

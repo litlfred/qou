@@ -78,7 +78,7 @@ the excess of the second over the first:</p>
 writing <code class="language-math math-inline">q = \tfrac12(q + q^{-1}) + \tfrac12(q - q^{-1})</code> and
 <code class="language-math math-inline">q^{-1} = \tfrac12(q + q^{-1}) - \tfrac12(q - q^{-1})</code> splits each weight into
 the shared symmetric part and a signed antisymmetric part.</p>
-<p><em>Positivity.</em> For <code class="language-math math-inline">q > 1</code> we have <code class="language-math math-inline">0 &#x3C; q^{-1} &#x3C; 1 &#x3C; q</code>, so <code class="language-math math-inline">q - q^{-1} > 0</code> and
+<p><em>Positivity.</em> For <code class="language-math math-inline">q > 1</code>, <code class="language-math math-inline">0 &#x3C; q^{-1} &#x3C; 1 &#x3C; q</code>, so <code class="language-math math-inline">q - q^{-1} > 0</code> and
 <code class="language-math math-inline">\delta_{\mathrm{Coulomb}} > 0</code>: same-charge pairs cost more per crossing than
 the mixed baseline, which is the repulsive sign.</p>
 <p><em>The ratio.</em> Dividing the antisymmetric weight by the symmetric one (the
@@ -91,7 +91,7 @@ factors <code class="language-math math-inline">\tfrac12</code> cancel) gives <c
 <code class="language-math math-inline">q \to \infty</code>, <code class="language-math math-inline">q^{-1} \to 0</code>, so numerator and denominator of the ratio are
 both <code class="language-math math-inline">q + o(1)</code> and the ratio tends to <code class="language-math math-inline">1</code>; equivalently
 <code class="language-math math-inline">\tanh(\ln q) \to 1</code> as <code class="language-math math-inline">\ln q \to \infty</code>.</p>
-<p>The Lean declaration <code>QOU.Braiding.skein_crossing_asymmetry</code> checks, for real <code class="language-math math-inline">q > 1</code>, the weight asymmetry <code class="language-math math-inline">q^{-1} &#x3C; q</code>, the identity <code class="language-math math-inline">q - \tfrac12(q + q^{-1}) = \tfrac12(q - q^{-1})</code> and its positivity. The ratio is checked in <a href="../../../../../en/quantum-observable-universe/#prop:coulomb-strong-ratio-q-rational">the Coulomb–strong ratio</a> as <code>tanh_log_eq_qDiffOverSum</code>; the two limits are not formalised. The display of the skein relation in the statement is not used in this proof. <code class="language-math math-inline">\square</code></p>
+<p>For real <code class="language-math math-inline">q > 1</code>, the weight asymmetry <code class="language-math math-inline">q^{-1} &#x3C; q</code>, the identity <code class="language-math math-inline">q - \tfrac12(q + q^{-1}) = \tfrac12(q - q^{-1})</code>, and its positivity combine directly with <a href="../../../../../en/quantum-observable-universe/#prop:coulomb-strong-ratio-q-rational">the Coulomb–strong ratio</a>. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

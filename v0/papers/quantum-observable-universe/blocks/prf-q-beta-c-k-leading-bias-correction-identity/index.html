@@ -77,11 +77,12 @@ the corrected value:</p>
 <p>Expanding, the two terms <code class="language-math math-inline">\pm\,c_{k+1}^{\mathrm{alg}}\,u_0</code> cancel, which is
 the purpose of the correction, and what is left is</p>
 <pre><code class="language-math math-display">\hat c_k^{\mathrm{corr}} \;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}}\,u_0^2 .</code></pre>
-<p>The remainder is the bias of <code class="language-math math-inline">\hat c_{k+1}</code> carried along by the factor
-<code class="language-math math-inline">u_0</code>, so it is of order <code class="language-math math-inline">u_0^2</code>, and
-<code class="language-math math-inline">\hat c_k^{\mathrm{corr}} = c_k^{\mathrm{alg}} + O(u_0^2)</code>. Only ring
-operations are used, so the identity holds for any value of <code class="language-math math-inline">u_0</code> in any
-commutative ring; no extracted number enters the argument.
+<p>The remainder <code class="language-math math-inline">-c_{k+2}^{\mathrm{alg}}\,u_0^2</code> is the linear bias of
+<code class="language-math math-inline">\hat c_{k+1}</code> carried along by the factor <code class="language-math math-inline">u_0</code> (vanishing identically when
+the ladder terminates with <code class="language-math math-inline">c_{k+2}^{\mathrm{alg}} = 0</code>). Only commutative-ring
+operations are used, so the identity holds for any sequence
+<code class="language-math math-inline">c^{\mathrm{alg}} \colon \mathbb{N} \to R</code> and any <code class="language-math math-inline">u_0</code> in any commutative ring
+<code class="language-math math-inline">R</code>; no extracted number enters the argument.
 <code class="language-math math-inline">\blacksquare</code></p>
 </div>
 

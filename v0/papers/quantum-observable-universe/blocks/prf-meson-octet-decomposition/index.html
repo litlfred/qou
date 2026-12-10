@@ -83,13 +83,10 @@ complementary idempotents. Moreover <code class="language-math math-inline">p c 
 <code class="language-math math-inline">e(1-p) = 0</code>, so <code class="language-math math-inline">\operatorname{im}(1-p) \subseteq \ker e</code>; since <code class="language-math math-inline">e</code> is
 onto <code class="language-math math-inline">\mathbf{1}</code>, <code class="language-math math-inline">\dim \ker e = 9 - 1 = 8</code> and the inclusion is an
 equality. Hence <code class="language-math math-inline">V \otimes V^* = \operatorname{im} c \oplus \ker e</code>, of
-dimensions <code class="language-math math-inline">1 + 8 = 9</code>. The idempotent algebra holds in any <code class="language-math math-inline">k</code>-linear
-category and is checked in Lean (<code>meson_octet_splitting</code>, from
-<code>QOU.Eightfold.TraceSplitting</code>); the rank--nullity count
-<code class="language-math math-inline">\dim \ker e = 8</code> is the step just given and is not formalised. At <code class="language-math math-inline">q = 1</code>, <code class="language-math math-inline">V \otimes V^* = \operatorname{End}(V)</code>,
-<code class="language-math math-inline">c(1) = \mathrm{id}</code> and <code class="language-math math-inline">e = \operatorname{tr}</code>, so the splitting is
-<code class="language-math math-inline">X = \tfrac13 \operatorname{tr}(X)\,\mathrm{id} + (X - \tfrac13\operatorname{tr}(X)\,\mathrm{id})</code>,
-checked in <code>QOU.EightfoldWay.MesonOctetTracelessSplit</code>.</p>
+dimensions <code class="language-math math-inline">1 + 8 = 9</code>. The idempotent decomposition holds in any <code class="language-math math-inline">k</code>-linear
+category, while the rank--nullity count <code class="language-math math-inline">\dim \ker e = 8</code> uses the vector-space dimension just given. At <code class="language-math math-inline">q = 1</code>, <code class="language-math math-inline">V \otimes V^* = \operatorname{End}(V)</code>,
+<code class="language-math math-inline">c(1) = \mathrm{id}</code> and <code class="language-math math-inline">e = \operatorname{tr}</code>, so the splitting reduces to
+<code class="language-math math-inline">X = \tfrac13 \operatorname{tr}(X)\,\mathrm{id} + (X - \tfrac13\operatorname{tr}(X)\,\mathrm{id})</code>.</p>
 <p><em>Weights.</em> The weights of <code class="language-math math-inline">V</code> in the coordinates of
 <a href="../../../../../en/quantum-observable-universe/#prop:a2-from-three-strands">the <code class="language-math math-inline">A_2</code> proposition</a> are <code class="language-math math-inline">w_u = (1,0)</code>,
 <code class="language-math math-inline">w_d = (0,1)</code>, <code class="language-math math-inline">w_s = (-1,-1)</code>, and those of <code class="language-math math-inline">V^*</code> are their negatives. The

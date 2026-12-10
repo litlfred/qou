@@ -74,25 +74,22 @@ negative, is stable, and the smallest example is enough.</p>
 <p><em>The energy of an all-negative linking.</em> Summing the per-crossing weights over a
 braid word whose <code class="language-math math-inline">n_-</code> crossings are all negative gives
 <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = -n_-\,q^{-1}</code>; this is an identity in the
-Laurent ring and needs no ordering (formal check:
-<code>crossingEnergy_of_all_negative</code>, with <code class="language-math math-inline">q^{-1}</code> carried as a second parameter
+Laurent ring and needs no ordering (with <code class="language-math math-inline">q^{-1}</code> carried as a second parameter
 <code class="language-math math-inline">q'</code> satisfying <code class="language-math math-inline">q q' = 1</code>).</p>
 <p><em>Its sign.</em> If <code class="language-math math-inline">q > 0</code> then <code class="language-math math-inline">q^{-1} > 0</code>, since <code class="language-math math-inline">q \cdot q^{-1} = 1 > 0</code>; with
-<code class="language-math math-inline">n_- \geq 1</code> the energy <code class="language-math math-inline">-n_-\,q^{-1}</code> is negative (formal check:
-<code>crossingEnergy_neg_of_all_negative</code>).</p>
+<code class="language-math math-inline">n_- \geq 1</code> the energy <code class="language-math math-inline">-n_-\,q^{-1}</code> is negative.</p>
 <p><em>The witness.</em> Let <code class="language-math math-inline">\mathfrak{H}_p</code> be the composite of two left-handed trefoils
 <code class="language-math math-inline">K_1 = K_2 = 3_1^{*}</code>, each the closure of <code class="language-math math-inline">\sigma_1^{-3} \in B_2</code>, linked by the
 negative Hopf link, with linking braid word <code class="language-math math-inline">\beta = \sigma_1^{-2} \in B_2</code>, one
 strand for each constituent; the closure of <code class="language-math math-inline">\beta</code> has two components, one for
 each trefoil. The constituents are prime, as <a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a> requires: the
 trefoil has genus one, and genus is additive under connected sum, so it is not a
-sum of two nontrivial knots <span class="cite" data-keys="rolfsen">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span>; this cited fact is not formalised.
+sum of two nontrivial knots <span class="cite" data-keys="rolfsen">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span>.
 Both crossings of <code class="language-math math-inline">\beta</code> are negative, so</p>
 <pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) = -2\,q^{-1} &#x3C; 0,</code></pre>
 <p>and <code class="language-math math-inline">\mathfrak{H}_p</code> satisfies the stability condition. The constituents' words
 <code class="language-math math-inline">\sigma_1^{-3}</code> are all-negative as well, so the same two steps give each of them
-energy <code class="language-math math-inline">-3\,q^{-1} &#x3C; 0</code>: counting their crossings too would not change the sign
-(formal check: <code>hadron_exists_stable</code>). <code class="language-math math-inline">\square</code></p>
+energy <code class="language-math math-inline">-3\,q^{-1} &#x3C; 0</code>: counting their crossings too would not change the sign. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

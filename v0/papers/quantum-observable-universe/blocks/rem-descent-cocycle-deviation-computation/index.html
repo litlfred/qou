@@ -72,7 +72,6 @@ addEventListener("DOMContentLoaded", () => {
      \cdot g_{ijk}^{(n)},
 \end{align*}</code></pre>
 <p>where the last step only regroups factors, which is allowed because <code class="language-math math-inline">\mathcal{O}_M^{\times}</code> is commutative. The same computation goes through when the <code class="language-math math-inline">g_{ij}^{(n)}</code> take values in a nonabelian group and only the <code class="language-math math-inline">a_{ij}^{(n)}</code> are central. The prefactor <code class="language-math math-inline">a_{ij}^{(n)} a_{jk}^{(n)} (a_{ik}^{(n)})^{-1}</code> is the Čech coboundary of the <code class="language-math math-inline">1</code>-cochain <code class="language-math math-inline">a^{(n)}</code>, so the recursion changes the deviation by a coboundary and leaves its cohomology class unchanged; this is how the recursion is used in the <a href="../../../../../en/quantum-observable-universe/#prop:descent-condition">descent condition</a>.</p>
-<p>The Lean declaration <code>QOU.LiftingDescent.descent_cocycle_deviation</code> returns the field <code>twisted_condition</code> of the structure <code>TwistedTwoCocycle</code>, which records a relation of a different shape, <code class="language-math math-inline">\mathrm{coboundary}(p) = a(p)\, \mathrm{dev}(p)\, a(p)^{-1}</code> without Čech indices; it assumes rather than derives its content.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

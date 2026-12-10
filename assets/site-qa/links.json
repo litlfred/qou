@@ -1,23 +1,7 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 82030,
+ "pages": 82160,
  "unresolved": [
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
-  },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
@@ -2276,22 +2260,6 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
@@ -2321,22 +2289,6 @@
   {
    "page": "es/speculative-open-problems/index.html",
    "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -2376,22 +2328,6 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
@@ -2427,26 +2363,6 @@
    "href": "../photon-double-slit/"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/MassTheory/AlphaEmFormCConditionalContent.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/StandardModel/AlphaEmFormBFormCExclusive.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-alpha-preformation-unity/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NuclearBindingConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-alpha-preformation-unity/index.html",
-   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-baryon-number-superselection/index.html",
-   "href": "../../../../../en/lean/QOU/StandardModel/BaryonNumberSuperselection.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-binding-qbeta-complex-volume/index.html",
    "href": "../../../../../en/mass-theory/algebraic-geometric-dilog-equivalence.md"
   },
@@ -2456,27 +2372,11 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-share-is-contact-count/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-share-is-contact-count/index.html",
    "href": "../../../../../en/quantum-observable-universe/bond-uses-one-fundamental-port.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-share-is-contact-count/index.html",
    "href": "../../../../../en/quantum-observable-universe/three-strand-port-cap.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-uses-one-fundamental-port/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-uses-one-fundamental-port/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/BondPortNeutrality.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-uses-one-fundamental-port/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NuclearBindingConjectures.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element/index.html",
@@ -2535,18 +2435,6 @@
    "href": "../../../../../en/stochastic-mechanics/bar-involution-table4-data.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-colour-fidelity-bond-premise/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NuclearBindingConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-colour-fidelity-bond-premise/index.html",
-   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-coulomb-cell-fibre-steps/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/CoulombCellFibreSteps.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure/index.html",
    "href": "../../../../../en/quantum-observable-universe/p-from-braid-mirror.md"
   },
@@ -2555,68 +2443,16 @@
    "href": "../../../../../en/quantum-observable-universe/t-from-trace-cyclicity.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-decay-energy-scale/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-decay-energy-scale/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NucleonSplitScale.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion/index.html",
    "href": "../../../../../en/mass-endomorphism/categorical-neutrality-saturated-shells.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-edge-share-markov-power-uncapped/index.html",
-   "href": "../../../../../en/lean/QOU/Core/EdgeShareUncappedCapped.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-edge-share-markov-power-uncapped/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-edge-share-unknown-mechanism/index.html",
-   "href": "../../../../../en/lean/QOU/Core/BulkShareUnknownMechanism.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point/index.html",
-   "href": "../../../../../en/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-em-coupling-form-b-additive/index.html",
-   "href": "../../../../../en/lean/QOU/StandardModel/AlphaEmConditionalReduction.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-em-coupling-form-b-additive/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/StandardModel/AlphaEmFormBFormCExclusive.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-em-insertion-adds-to-qbeta/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/EMInsertionNeutronMass.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-em-insertion-adds-to-qbeta/index.html",
-   "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-fcc-discrete-poisson-coulomb/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-fcc-discrete-poisson-coulomb/index.html",
    "href": "../../../../../en/quantum-observable-universe/watson-fcc-thomson-blob-coulomb.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-folded-yukawa-shell-term/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/FoldedYukawaShellTerm.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-h2s-angle-s3-braid-holonomy/index.html",
    "href": "../../../../../en/brings-surface/bring-trefoil-cinquefoil-channel.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-hbar-derivative-reading/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-im-q-physical-role/index.html",
@@ -2695,18 +2531,6 @@
    "href": "../../../../../en/quantum-observable-universe/kashaev-volume-conjecture.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-layer-spacing-law/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/LayerSpacingConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-linear-spectral-measure/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/LinearSpectralMeasureReduction.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-linear-spectral-measure/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/ProductionBindingHypotheses.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-lusztig-canonical-basis-q-eq-1/index.html",
    "href": "../../../../../en/quantum-observable-universe/reverse-limit-q-to-infinity.md"
   },
@@ -2735,10 +2559,6 @@
    "href": "../../../../../en/mass-endomorphism/homological-shell-condensation.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-muon-lepton-relation/index.html",
-   "href": "../../../../../en/lean/QOU/MassTheory/MuonLeptonRelation.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-n-v-leading-order-derivation/index.html",
    "href": "../../../../../en/quantum-observable-universe/n-v-bring-action.md"
   },
@@ -2751,68 +2571,8 @@
    "href": "../../../../../en/quantum-observable-universe/n-v-tower-depth-ninety.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-neutron-lifetime-weak-bridge/index.html",
-   "href": "../../../../../en/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-neutron-outer-radiative-dressing/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-electron-anchor/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandC9LambdaAnchor.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-hopf-quantum/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-hopf-quantum/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-saddle-factorises/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-saddle-factorises/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-cell-edge-share-rule/index.html",
-   "href": "../../../../../en/lean/QOU/Core/OneCellEdgeShareRule.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-nuclear-density/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/OneDensityThreeReadings.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-nuclear-density/index.html",
-   "href": "../../../../../en/lean/QOU/Transcendental/Nuclear/FccPackingNotElevenSixteenths.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-one-nuclear-density/index.html",
    "href": "../../../../../en/quantum-observable-universe/site-packed-charge.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NeutronStaticReading.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
-   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
@@ -2835,20 +2595,8 @@
    "href": "../../../../../en/nuclear-interactions/t-from-trace-cyclicity.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/PauliLadderSymmetry.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-pentagon-uv-commutation/index.html",
    "href": "../../../../../en/lifting-and-descent/recursive-brane-tower.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-per-nucleon-port-budget/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NuclearBindingConjectures.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification/index.html",
@@ -2861,10 +2609,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-poincare-lefschetz-borromean/index.html",
    "href": "../../../../../en/quantum-observable-universe/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/ProtonBorromeanAssembly.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-proton-normaliser-kl-coordinate/index.html",
@@ -2935,32 +2679,8 @@
    "href": "../../../../../en/quantum-observable-universe/rho-k-graded-expansion.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-ruled-trace-deuteron-bond/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NuclearBindingConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-ruled-trace-deuteron-bond/index.html",
-   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-seifert-gram-jacobian/index.html",
-   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-site-packed-charge/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/CoulombSiteSum.lean"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-stokes-dt-bps-bridge/index.html",
    "href": "../../../../../en/quantum-observable-universe/kashaev-volume-conjecture.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-strong-charge-symmetric/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/MirrorPlacementSymmetry.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-t1-interface-pairing/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/T1InterfacePairing.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-t1-interface-pairing/index.html",
@@ -2973,42 +2693,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-t1-interface-pairing/index.html",
    "href": "../../../../../en/quantum-observable-universe/pauli-ladder-fermi-spacing.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-three-strand-port-cap/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/ProductionBindingHypotheses.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-three-strand-port-cap/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/ThreeStrandPortCapDerivation.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-tritium-mirror-coulomb-closure/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-tritium-mirror-coulomb-closure/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-uniform-sphere-fcc-charge/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NuclearBindingConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-uniform-sphere-fcc-charge/index.html",
-   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-watson-fcc-thomson-blob-coulomb/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-weak-axial-cabibbo-cayley/index.html",
-   "href": "../../../../../en/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-weyl-balanced-finite-qdilog-scale/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-whipple-rotation-intertwining/index.html",
@@ -3655,10 +3339,6 @@
    "href": "../../../../../en/nuclear-interactions/neutron-qvalue-symbolic.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-categorical-reeb-derivation-remark/index.html",
-   "href": "../../../../../en/quantum-observable-universe/reeb-charge-circle.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit/index.html",
    "href": "../../../../../en/mass-theory/q-gaussian-obstruction-at-q0.md"
   },
@@ -3995,10 +3675,6 @@
    "href": "../../../../../en/quantum-observable-universe/q-hecke-seminormal-character-closure.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-reeb-flow-bridge/index.html",
-   "href": "../../../../../en/quantum-observable-universe/reeb-charge-circle.md"
-  },
-  {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-three-calibration-discipline-discussion/index.html",
    "href": "../../../../../en/mass-theory/calibration-cohomology-alignment.md"
   },
@@ -4045,10 +3721,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/sec-aether-cohomology-calibration-story/index.html",
    "href": "../../../../../en/mass-endomorphism/binding-qbeta-complex-volume.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/sec-conditional-hypotheses-preamble/index.html",
-   "href": "../../../../../en/lean/QOU/Nuclear/FoldLevelLadder.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/sec-entropic-gravity-data/index.html",
@@ -4109,22 +3781,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table7-data/index.html",
    "href": "../../../../../en/quantum-observable-universe/notation-collisions.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../../docs/audits/2026-12-07-neutron-static-reading.md"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",

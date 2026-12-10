@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:operator-multipole-and-port-completeness-context</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-operator-multipole-and-port-completeness-context",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:operator-multipole-and-port-completeness-context",
+  "kind": "remark",
+  "title": "Exhaustion of effective operators, $S_d$-Haar three-port saturation, and absence of unmodeled terms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-operator-multipole-and-port-completeness"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-operator-multipole-and-port-completeness",
+  "cites": [
+    "references/humphreys1990",
+    "references/macdonald1995",
+    "references/stanley1999",
+    "references/wigner1937"
+  ],
+  "tags": [
+    "mass-theory",
+    "operator-completeness",
+    "port-cap",
+    "haar-averaging",
+    "comparison-boundary"
+  ],
+  "leanRef": "qou:QOU.Nuclear.S3HaarUniformThreePortPlacement.card_mul_occupancy_haarThreePortWeight_factorial",
+  "text": "operator-multipole-and-port-completeness-context.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-operator-multipole-and-port-completeness-context/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:operator-multipole-and-port-completeness-context</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-operator-multipole-and-port-completeness-context</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:operator-multipole-and-port-completeness-context">en/quantum-observable-universe/#rem:operator-multipole-and-port-completeness-context</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Exhaustion of effective operators, <code class="language-math math-inline">S_d</code>-Haar three-port saturation, and absence of unmodeled terms.</strong> <a href="../../../../../en/quantum-observable-universe/#thm:operator-multipole-and-port-completeness">The algebraic operator and multipole completeness theorem</a> explains why the many-body mass and binding expansion requires no phenomenological hints to ensure that every symmetry-allowed effective term is accounted for. In phenomenological nuclear models, effective operators --- quadrupole versus hexadecapole deformations, Wigner versus Majorana exchange forces, three-body cluster potentials, three-strand port caps, and atomic electronic-rearrangement corrections --- are assembled term by term from empirical systematics. Here, five finite algebraic closures partition their carrier spaces without remainder prior to any comparison with measurement:</p>
+<ol>
+<li>
+<p><strong>Tetrahedral <code class="language-math math-inline">W(A_3) \cong S_4</code> multipole exhaustion on the face-centered cubic root lattice.</strong> Coordinates on the <code class="language-math math-inline">A_3</code> root lattice <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> sit inside the trace-zero hyperplane <code class="language-math math-inline">e_1 = x_1 + x_2 + x_3 + x_4 = 0</code>. By Chevalley's reflection-group theorem <span class="cite" data-keys="humphreys1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/humphreys1990/">Humphreys 1990</a>]</span>, the ring of <code class="language-math math-inline">W(A_3)</code>-invariant polynomials on this three-dimensional hyperplane is generated freely by homogeneous invariants of the fundamental Coxeter degrees <code class="language-math math-inline">\{2, 3, 4\}</code>. Item 1 of <a href="../../../../../en/quantum-observable-universe/#thm:operator-multipole-and-port-completeness">the completeness theorem</a> exhibits the constructive Newton--Vieta mechanism behind that degree cap <span class="cite" data-keys="macdonald1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/macdonald1995/">Macdonald 1995</a>]</span>: <code class="language-math math-inline">p_4 = 2e_2^2 - 4e_4</code>, <code class="language-math math-inline">p_5 = -5e_2 e_3</code>, <code class="language-math math-inline">p_6 = -2e_2^3 + 3e_3^2 + 6e_2 e_4</code>, and every higher multipole power sum <code class="language-math math-inline">p_{k+4}</code> reduces algebraically to <code class="language-math math-inline">(e_2, e_3, e_4)</code>. Consequently, no independent <code class="language-math math-inline">W(A_3)</code>-symmetric lattice multipole generator exists at angular degree <code class="language-math math-inline">L \ge 5</code>; any higher-degree deformation is already an element of <code class="language-math math-inline">\mathbb{Z}[e_2, e_3, e_4]</code>.</p>
+</li>
+<li>
+<p><strong>Two-fermion spin--isospin centralizer exhaustion.</strong> For two spin-<code class="language-math math-inline">\tfrac{1}{2}</code>, isospin-<code class="language-math math-inline">\tfrac{1}{2}</code> fermions on the <code class="language-math math-inline">16</code>-dimensional tensor space <code class="language-math math-inline">(\mathbb{Z}^2 \otimes \mathbb{Z}^2)_{\sigma} \otimes (\mathbb{Z}^2 \otimes \mathbb{Z}^2)_{\tau}</code>, any operator invariant under simultaneous <code class="language-math math-inline">\mathrm{SU}(2)_\sigma \times \mathrm{SU}(2)_\tau</code> rotations commutes with both factor actions and therefore lies in the rank-<code class="language-math math-inline">4</code> commutant generated by the commuting involutions <code class="language-math math-inline">P_\sigma</code> and <code class="language-math math-inline">P_\tau</code> <span class="cite" data-keys="wigner1937">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wigner1937/">Wigner 1937</a>]</span>. Item 2 proves that the four supermultiplet projectors <code class="language-math math-inline">\Pi_{11}, \Pi_{10}, \Pi_{01}, \Pi_{00}</code> (of channel ranks <code class="language-math math-inline">9, 3, 3, 1</code> on the <code class="language-math math-inline">16</code>-state two-nucleon space, with Hadamard change-of-basis determinant <code class="language-math math-inline">|\det H_4| = 16</code> relative to the Wigner, Bartlett, Heisenberg, and Majorana operators <code class="language-math math-inline">\{1, P_\sigma, P_\tau, P_\sigma P_\tau\}</code>) span this centralizer linearly and orthogonally. No fifth scalar central two-body spin--isospin exchange operator exists.</p>
+</li>
+<li>
+<p><strong>Connected many-body exhaustion via Boolean Möbius inversion.</strong> Item 3 and <a href="../../../../../en/quantum-observable-universe/#prop:subset-cumulant-recursion">the subset-cumulant recursion</a> partition the total <code class="language-math math-inline">A</code>-nucleon logarithmic trace functional <code class="language-math math-inline">L(S)</code> over all <code class="language-math math-inline">2^A - 1</code> non-empty nucleon subsets <code class="language-math math-inline">S</code> into connected <code class="language-math math-inline">k</code>-body cumulants (<code class="language-math math-inline">1 \le k \le A</code>) <span class="cite" data-keys="stanley1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/stanley1999/">Stanley 1999</a>]</span>. Because <code class="language-math math-inline">\sum_{T \subseteq S} \mathrm{cum}(T) = L(S)</code> is an algebraic identity on the Boolean lattice and every mixed cumulant across a disconnected split vanishes identically, no intermediate <code class="language-math math-inline">k</code>-body cluster order can be double-counted or omitted when truncating at a controlled jet depth.</p>
+</li>
+<li>
+<p><strong>Isotropic <code class="language-math math-inline">S_d</code>-Haar three-port saturation at coordination degree <code class="language-math math-inline">d</code>.</strong> A three-strand nucleon link incident on <code class="language-math math-inline">d \ge 1</code> inter-nucleon bonds can saturate at most <code class="language-math math-inline">m := \min(3, d)</code> distinct bonds simultaneously. Averaging any single localized saturated configuration <code class="language-math math-inline">S_0 \subseteq \{1, \dots, d\}</code> (<code class="language-math math-inline">|S_0| = m</code>) over the full symmetric group <code class="language-math math-inline">S_d</code> of bond permutations assigns to each subset <code class="language-math math-inline">S</code> the division-free orbit weight <code class="language-math math-inline">w_{\mathrm{Haar}}(S) := \sum_{\sigma \in S_d} \mathbf{1}_{\sigma(S_0) = S} \in R</code>. That orbit sum is supported strictly on subsets of cardinality <code class="language-math math-inline">m</code>, is manifestly <code class="language-math math-inline">S_d</code>-invariant, has total weight <code class="language-math math-inline">\sum_S w_{\mathrm{Haar}}(S) = d!</code>, and satisfies the cleared double-counting law</p>
+<pre><code class="language-math math-display">  d \cdot \mathrm{occ}_i(w_{\mathrm{Haar}}) \;=\; \min(3, d) \cdot d!</code></pre>
+<p>for every bond <code class="language-math math-inline">i \in \{1, \dots, d\}</code>. Whenever <code class="language-math math-inline">d!</code> is invertible in an ordered ring <code class="language-math math-inline">R</code>, normalizing by <code class="language-math math-inline">(d!)^{-1}</code> yields the exact per-bond port share <code class="language-math math-inline">\min(1, 3/d)</code> without introducing an empirical saturation parameter: uniform bond sharing follows directly from rotational/combinatorial <code class="language-math math-inline">S_d</code>-equivariance of an isotropic three-strand nucleon.</p>
+</li>
+<li>
+<p><strong>Type-level separation of bare nuclear and neutral atomic comparison observables.</strong> Empirical mass tables tabulate neutral atomic masses <code class="language-math math-inline">M_{\mathrm{atom}}(A, Z)</code>, whereas braid-trace functionals evaluate bare nuclear energies <code class="language-math math-inline">E_{\mathrm{nuc}}(A, Z)</code>. Keeping <code class="language-math math-inline">\mathcal{E}_{\mathrm{nuc}}(R)</code> and <code class="language-math math-inline">\mathcal{E}_{\mathrm{atom}}(R)</code> as distinct nominal types linked exclusively through <code class="language-math math-inline">\mathcal{A}_Z(E_{\mathrm{nuc}}, m_e, B_{e,Z})</code> prevents bare-versus-neutral conflation by construction. By Item 4 of <a href="../../../../../en/quantum-observable-universe/#thm:operator-multipole-and-port-completeness">the completeness theorem</a>, whenever atomic electronic binding increases strictly with nuclear charge (<code class="language-math math-inline">B_{e,Z} &#x3C; B_{e,Z+1}</code>), the neutral-atom isobaric decay release <code class="language-math math-inline">Q_{\beta^-}^{\mathrm{atom}}</code> strictly exceeds the bare nuclear release <code class="language-math math-inline">Q_{\beta^-}^{\mathrm{nuc}}</code> by the exact electronic-shell rearrangement <code class="language-math math-inline">\Delta B_e(Z) := B_{e,Z+1} - B_{e,Z} > 0</code>.</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness-context.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/operator-multipole-and-port-completeness-context.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:operator-multipole-and-port-completeness-context</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Exhaustion of effective operators, $S_d$-Haar three-port saturation, and absence of unmodeled terms</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-operator-multipole-and-port-completeness</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-operator-multipole-and-port-completeness</dd>
+<dt>cites</dt><dd><ul><li>references/humphreys1990</li><li>references/macdonald1995</li><li>references/stanley1999</li><li>references/wigner1937</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mass-theory</li><li>operator-completeness</li><li>port-cap</li><li>haar-averaging</li><li>comparison-boundary</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.S3HaarUniformThreePortPlacement.card_mul_occupancy_haarThreePortWeight_factorial</dd>
+<dt>text</dt><dd>operator-multipole-and-port-completeness-context.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

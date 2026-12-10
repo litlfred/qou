@@ -24,9 +24,13 @@
   "kind": "remark",
   "title": "Algebraic setting and downstream consequences of the Bring-residue resolvent",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent"
+    "papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent",
+    "papers/quantum-observable-universe/blocks/thm-spectral-duality-and-cleared-clark-saddles"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent",
+  "cites": [
+    "references/cima-matheson-ross2006"
+  ],
   "tags": [
     "bring-surface",
     "residue",
@@ -108,6 +112,7 @@ surface.</li>
 <li><strong>Algebraic route:</strong> via the aether's Bloch-Suslin framework,
 identifying the contour integral with a specific Bloch-group
 class on Bring's surface.</li>
+<li><strong>Pre-Archimedean Cauchy--Clark jet route:</strong> before passing to a field, Item 2 of <a href="../../../../../en/quantum-observable-universe/#thm:spectral-duality-and-cleared-clark-saddles">the cleared Cauchy--Clark spectral duality theorem</a> defines the depth-<code class="language-math math-inline">M</code> Cauchy--Clark moment pairing <code class="language-math math-inline">\mathcal{C}_{\le M}[\delta_a](w) = \sum_{m=0}^M a^m w^m</code> <span class="cite" data-keys="cima-matheson-ross2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cima-matheson-ross2006/">Cima et al. 2006</a>]</span> over any commutative ring <code class="language-math math-inline">R</code> and proves <code class="language-math math-inline">(1 - h_q q^n)\,\mathcal{C}_{\le M}[\delta_{q^n}](h_q) = 1 - (h_q q^n)^{M+1}</code> without assuming invertibility of <code class="language-math math-inline">1 - h_q q^n</code>. Consequently, in the <code class="language-math math-inline">(h_q)</code>-adic projective tower <code class="language-math math-inline">\varprojlim_M R/(h_q^{M+1})</code>, evaluating the formal Cauchy--Clark operator on the <code class="language-math math-inline">n</code>-th spiral atom <code class="language-math math-inline">\delta_{q^n}</code> constructively produces <code class="language-math math-inline">(1 - h_q q^n)^{-1}</code> with no tautological inverse hypothesis.</li>
 </ol>
 <p>Both routes converge on the same closed form
 <code class="language-math math-inline">F_n(q) = 1 / (1 - h_q \cdot q^n)</code>.  Until the hypothesis is
@@ -153,8 +158,9 @@ conditional on the same hypothesis, which remains open.</p>
 <dt>label</dt><dd>rem:bring-residue-resolvent-context</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Algebraic setting and downstream consequences of the Bring-residue resolvent</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent</li><li>papers/quantum-observable-universe/blocks/thm-spectral-duality-and-cleared-clark-saddles</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent</dd>
+<dt>cites</dt><dd>references/cima-matheson-ross2006</dd>
 <dt>tags</dt><dd><ul><li>bring-surface</li><li>residue</li><li>resolvent</li><li>alpha-shift</li></ul></dd>
 <dt>text</dt><dd>bring-residue-resolvent-context.md</dd>
 <dt>provenance</dt><dd>authored</dd>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:organic-gb-confinement-toolbox-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-organic-gb-confinement-toolbox-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:organic-gb-confinement-toolbox-comparison",
+  "kind": "remark",
+  "title": "Zero-fit gas-phase thermochemical, conformational, spectroscopic, and Chinese-Remainder scaling evaluation across organic benchmark tracks B1--B8",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-organic-gb-confinement-toolbox",
+    "papers/quantum-observable-universe/blocks/conj-organic-gb-confinement-toolbox-hypothesis",
+    "papers/quantum-observable-universe/blocks/ex-benzene-ring"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-organic-gb-confinement-toolbox",
+  "cites": [
+    "references/codata2022",
+    "references/temperley-lieb1971",
+    "references/wenzl1987",
+    "references/slater1930",
+    "references/pauling1931",
+    "references/bent1961",
+    "references/cusachs1965",
+    "references/baeyer1885",
+    "references/huckel1931",
+    "references/woodward-hoffmann1969"
+  ],
+  "tags": [
+    "organic",
+    "comparison",
+    "thermochemistry",
+    "alkane",
+    "benzene",
+    "aromatic",
+    "woodward-hoffmann",
+    "comparison-boundary"
+  ],
+  "text": "organic-gb-confinement-toolbox-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-organic-gb-confinement-toolbox-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:organic-gb-confinement-toolbox-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-organic-gb-confinement-toolbox-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:organic-gb-confinement-toolbox-comparison">en/quantum-observable-universe/#rem:organic-gb-confinement-toolbox-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark III.4.24</span> <strong>Zero-fit gas-phase thermochemical, conformational, spectroscopic, and Chinese-Remainder scaling evaluation across organic benchmark tracks B1--B8.</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#thm:organic-gb-confinement-toolbox">the four-strand Catalan Temperley--Lieb and Gr"obner--Shirshov organic confinement theorem</a> and <a href="../../../../../en/quantum-observable-universe/#conj:organic-gb-confinement-toolbox-hypothesis">the parameter-free Hartree--Wedderburn organic bond-scale conjecture</a> at <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> (<code class="language-math math-inline">85</code> decimal places, zero fitted chemical parameters, no arm selected; calibrated solely to <code class="language-math math-inline">m_e</code> and <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>, fixing <code class="language-math math-inline">\hbar_{q_0} = 1 - q_0^{-1} = 0.09908172</code> with <code class="language-math math-inline">10\hbar_{q_0} = 0.99081716 &#x3C; 1</code>, <code class="language-math math-inline">h_{q_0} = q_0 - q_0^{-1} = 0.20906030</code>, <code class="language-math math-inline">[2]_{q_0} = 2.01089687</code>, <code class="language-math math-inline">[3]_{q_0} = 3.04370621</code>, <code class="language-math math-inline">\alpha_{\mathrm{EM}}^{-1}(q_0) = 137.03599927</code>, <code class="language-math math-inline">E_h(q_0) = 27.2113862\;\mathrm{eV} = 2625.4996\;\mathrm{kJ/mol}</code>, and <code class="language-math math-inline">a_0(q_0) = 0.52917721\;\text{\AA}</code>) tests eight gas-phase organic benchmark tracks against standard reference thermochemistry and spectroscopy:</p>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>System / observable</th>
+<th align="right">Zero-fit prediction</th>
+<th align="right">Gas-phase reference</th>
+<th>Residual / verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>Ethane, ethylene, acetylene <code class="language-math math-inline">D_0</code> (<code class="language-math math-inline">\mathrm{kJ/mol}</code>)</td>
+<td align="right"><code class="language-math math-inline">378.07,\;718.67,\;968.45</code></td>
+<td align="right"><code class="language-math math-inline">377,\;728,\;965</code></td>
+<td><code class="language-math math-inline">+0.28\%,\;-1.28\%,\;+0.36\%</code>; <code class="language-math math-inline">2 E(1) - E(2) = +37.46 > 0</code></td>
+</tr>
+<tr>
+<td>B1</td>
+<td><code class="language-math math-inline">\mathrm{C{-}C}</code>, <code class="language-math math-inline">\mathrm{C{=}C}</code>, <code class="language-math math-inline">\mathrm{C{\equiv}C}</code> equilibrium <code class="language-math math-inline">R_e</code> (<code class="language-math math-inline">\text{\AA}</code>)</td>
+<td align="right"><code class="language-math math-inline">1.5235,\;1.3800,\;1.2365</code></td>
+<td align="right"><code class="language-math math-inline">1.535,\;1.339,\;1.203</code></td>
+<td><code class="language-math math-inline">-0.75\%,\;+3.06\%,\;+2.79\%</code> (<code class="language-math math-inline">Z_{\mathrm{eff}} = 13/4</code>)</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Homologous <code class="language-math math-inline">n</code>-alkanes <code class="language-math math-inline">\mathrm{CH_4}\dots n\text{-}\mathrm{C_8H_{18}}</code> (<code class="language-math math-inline">\mathrm{kJ/mol}</code>)</td>
+<td align="right"><code class="language-math math-inline">\Delta_f H^\circ(\mathrm{CH_2}) = -20.49</code>; <code class="language-math math-inline">\max_{N\ge 5}\vert \Delta^2 E\vert  = 6.2 \times 10^{-4}</code></td>
+<td align="right"><code class="language-math math-inline">-20.6 \pm 0.3</code>; <code class="language-math math-inline">\vert \Delta^2 E\vert  &#x3C; 0.2</code></td>
+<td><code class="language-math math-inline">0</code> Chinese-Remainder difference across <code class="language-math math-inline">\mathrm{C_1}\dots\mathrm{C_{20}}</code></td>
+</tr>
+<tr>
+<td>B3</td>
+<td>Isodesmic <code class="language-math math-inline">\mathrm{C_4H_{10}}</code> and <code class="language-math math-inline">\mathrm{C_5H_{12}}</code> branching <code class="language-math math-inline">\Delta H_{\mathrm{iso}}</code> (<code class="language-math math-inline">\mathrm{kJ/mol}</code>)</td>
+<td align="right"><code class="language-math math-inline">-7.46</code> (iso-<code class="language-math math-inline">\mathrm{C_4}</code>), <code class="language-math math-inline">-6.72</code> (iso-<code class="language-math math-inline">\mathrm{C_5}</code>), <code class="language-math math-inline">-22.39</code> (neo-<code class="language-math math-inline">\mathrm{C_5}</code>)</td>
+<td align="right"><code class="language-math math-inline">-8.4,\;-8.0,\;-20.6</code></td>
+<td>Exact core cancellation; max residual <code class="language-math math-inline">1.79 &#x3C; 2.0\;\mathrm{kJ/mol}</code></td>
+</tr>
+<tr>
+<td>B4</td>
+<td>Cyclopropane, cyclobutane, chair cyclohexane strain (<code class="language-math math-inline">\mathrm{kJ/mol}</code>)</td>
+<td align="right"><code class="language-math math-inline">115.07</code> (<code class="language-math math-inline">133.19</code> unrelaxed), <code class="language-math math-inline">103.36</code>, <code class="language-math math-inline">0.000</code></td>
+<td align="right"><code class="language-math math-inline">115,\;110,\;0.0</code></td>
+<td>Chair <code class="language-math math-inline">\mathbb{Z}^3</code> angle defect <code class="language-math math-inline">= 0</code> and <code class="language-math math-inline">\cos^2\phi = 1/4</code> exact</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Benzene (<code class="language-math math-inline">6\pi</code>) aromatic stabilization (<code class="language-math math-inline">\mathrm{kJ/mol}</code>) &#x26; annulenes</td>
+<td align="right"><code class="language-math math-inline">+142.41</code> (<code class="language-math math-inline">\mathrm{C_6H_6}</code>, parity <code class="language-math math-inline">+1</code>); <code class="language-math math-inline">\mathrm{C_4H_4}, \mathrm{C_8H_8}</code> parity <code class="language-math math-inline">-1</code></td>
+<td align="right"><code class="language-math math-inline">140\text{--}150</code></td>
+<td><code class="language-math math-inline">\mathrm{C_4H_4}</code> <code class="language-math math-inline">D_{2h}</code> split <code class="language-math math-inline">> 0</code>; <code class="language-math math-inline">\mathrm{C_8H_8}</code> <code class="language-math math-inline">D_{2d}</code> tub stabilized by <code class="language-math math-inline">43.3\;\mathrm{kJ/mol}</code></td>
+</tr>
+<tr>
+<td>B5</td>
+<td>Linear polyenes <code class="language-math math-inline">\mathrm{C_{2N}H_{2N+2}}</code> (<code class="language-math math-inline">N = 1, 2, 3, 4</code>) <code class="language-math math-inline">\lambda_{\max}</code> (<code class="language-math math-inline">\mathrm{nm}</code>)</td>
+<td align="right"><code class="language-math math-inline">166.5,\;223.1,\;273.1,\;317.1</code></td>
+<td align="right"><code class="language-math math-inline">165,\;217,\;268,\;304</code></td>
+<td>Uniform Peierls gap floor <code class="language-math math-inline">2(t_1 - t_2) = 150.24\;\mathrm{kJ/mol} > 0</code></td>
+</tr>
+<tr>
+<td>B6</td>
+<td>Carbonyl <code class="language-math math-inline">D(\mathrm{C{=}O})</code>, <code class="language-math math-inline">n \to \pi^*</code> band, amide rotation barrier</td>
+<td align="right"><code class="language-math math-inline">753.57\;\mathrm{kJ/mol}</code>, <code class="language-math math-inline">297.1\;\mathrm{nm}</code>, <code class="language-math math-inline">76.55\;\mathrm{kJ/mol}</code></td>
+<td align="right"><code class="language-math math-inline">749\;\mathrm{kJ/mol}</code>, <code class="language-math math-inline">290\;\mathrm{nm}</code>, <code class="language-math math-inline">75\text{--}82\;\mathrm{kJ/mol}</code></td>
+<td><code class="language-math math-inline">D(\mathrm{C{=}O}) > D(\mathrm{C{=}C})</code>; sub-gap <code class="language-math math-inline">n \to \pi^*</code>; planar peptide lock</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>Woodward--Hoffmann <code class="language-math math-inline">[4+2]</code> Diels--Alder vs. <code class="language-math math-inline">[2+2]</code> thermal</td>
+<td align="right"><code class="language-math math-inline">[4+2]</code> parity <code class="language-math math-inline">+1</code> (<code class="language-math math-inline">\Delta H = -170.3\;\mathrm{kJ/mol}</code>); <code class="language-math math-inline">[2+2]</code> parity <code class="language-math math-inline">-1</code></td>
+<td align="right"><code class="language-math math-inline">[4+2]</code> allowed (<code class="language-math math-inline">-166\;\mathrm{kJ/mol}</code>); <code class="language-math math-inline">[2+2]</code> forbidden</td>
+<td>Exact <code class="language-math math-inline">(p + q) \bmod 2 = 1</code> mirror-plane conservation</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>Chinese-Remainder alkyl folding on <code class="language-math math-inline">n</code>-<code class="language-math math-inline">\mathrm{C_{20}H_{42}}</code> &#x26; <code class="language-math math-inline">\mathrm{C_{47}H_{51}NO_{14}}</code></td>
+<td align="right"><code class="language-math math-inline">0.055\;\mathrm{ms}</code> (<code class="language-math math-inline">\mathrm{C_{20}H_{42}}</code>); <code class="language-math math-inline">r = 4</code> cutoff <code class="language-math math-inline">\le 0.0194\;\mathrm{kcal/mol}</code></td>
+<td align="right"><code class="language-math math-inline">&#x3C; 1.0\;\mathrm{ms}</code>; <code class="language-math math-inline">&#x3C; 0.06\;\mathrm{kcal/mol}</code></td>
+<td>Exact <code class="language-math math-inline">0</code> residue difference modulo <code class="language-math math-inline">998244353 \cdot 1004535809 \cdot 469762049</code></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>
+<p><em>Four-strand Catalan basis, Chinese-Remainder subtree folding, and pre-Archimedean core cancellation.</em> On <code class="language-math math-inline">\mathcal{B}_4</code>, all Temperley--Lieb relations and the cleared Jones--Wenzl idempotent relations <code class="language-math math-inline">F_2^2 = d F_2</code> and <code class="language-math math-inline">F_3^2 = (d^2 - 1) F_3</code> hold to residual <code class="language-math math-inline">&#x3C; 10^{-93}</code> <span class="cite" data-keys="temperley-lieb1971 wenzl1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/temperley-lieb1971/">Temperley and Lieb 1971</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1987/">Wenzl 1988</a>]</span>, while analytical two-center Slater--Cusachs carbon overlaps (<code class="language-math math-inline">E_\sigma = 351.82\;\mathrm{kJ/mol}</code>, <code class="language-math math-inline">E_{\pi 1} = 281.47\;\mathrm{kJ/mol}</code>, <code class="language-math math-inline">E_{\pi 2} = 266.16\;\mathrm{kJ/mol}</code>) are recorded alongside the primary channel arm with no arm selected <span class="cite" data-keys="slater1930 pauling1931 bent1961 cusachs1965">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/slater1930/">Slater 1930</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pauling1931/">Pauling 1931</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bent1961/">Bent 1961</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/cusachs1965/">Cusachs 1965</a>]</span>. Over the three moduli <code class="language-math math-inline">\{998244353, 1004535809, 469762049\}</code> (<code class="language-math math-inline">M \approx 4.71 \times 10^{26}</code>), binary-exponentiated Markov subtree reduction of saturated alkyl subtrees agrees bit-for-bit (<code class="language-math math-inline">0</code> difference) with unpruned chain expansion from <code class="language-math math-inline">\mathrm{CH_4}</code> through <code class="language-math math-inline">n</code>-<code class="language-math math-inline">\mathrm{C_{20}H_{42}}</code> and on the <code class="language-math math-inline">62</code>-heavy-atom polycyclic <code class="language-math math-inline">\mathrm{C_{47}H_{51}NO_{14}}</code> taxane scaffold. In Track B3, cancelling shared <code class="language-math math-inline">1s^2</code> carbon cores and <code class="language-math math-inline">\mathrm{C{-}C}/\mathrm{C{-}H}</code> bond counts algebraically prior to numerical evaluation avoids subtracting <code class="language-math math-inline">5000\;\mathrm{kJ/mol}</code> total energies and recovers the neopentane <code class="language-math math-inline">></code> isopentane <code class="language-math math-inline">></code> <code class="language-math math-inline">n</code>-pentane ordering directly from <code class="language-math math-inline">w_{\mathrm{gem}}(q_0) = 7.4635\;\mathrm{kJ/mol} > w_{\mathrm{gauche}}(q_0) = 0.7395\;\mathrm{kJ/mol}</code> (Item 3) <span class="cite" data-keys="baeyer1885">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baeyer1885/">Baeyer 1885</a>]</span>.</p>
+</li>
+<li>
+<p><em>Cyclic fermion parity, heteroatom Jucys--Murphy polarization, and pericyclic selection.</em> In Track B5, the Jordan--Wigner cyclic sign <code class="language-math math-inline">(-1)^{N-1}</code> places benzene (<code class="language-math math-inline">6\pi</code>, <code class="language-math math-inline">N = 3</code>, <a href="../../../../../en/quantum-observable-universe/#ex:benzene-ring">the benzene Hopf ring example</a>) in a gapped closed-shell configuration with stabilization <code class="language-math math-inline">2|\beta_{\mathrm{therm}}(q_0)| = 142.41\;\mathrm{kJ/mol}</code>, whereas planar cyclobutadiene (<code class="language-math math-inline">4\pi</code>, <code class="language-math math-inline">N = 2</code>) and planar cyclooctatetraene (<code class="language-math math-inline">8\pi</code>, <code class="language-math math-inline">N = 4</code>) exhibit zero frontier gap at <code class="language-math math-inline">X^2 + 1 = 0</code> and relax via <code class="language-math math-inline">D_{2h}</code> bond alternation and <code class="language-math math-inline">D_{2d}</code> tub folding, respectively (Item 4) <span class="cite" data-keys="huckel1931">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/huckel1931/">Hückel 1931</a>]</span>. In Tracks B6--B7, the oxygen and nitrogen Jucys--Murphy shifts <code class="language-math math-inline">\delta_8 = 2 h_{q_0}</code> and <code class="language-math math-inline">\delta_7 = h_{q_0}</code> strengthen <code class="language-math math-inline">\mathrm{C{=}O}</code> over <code class="language-math math-inline">\mathrm{C{=}C}</code>, position the carbonyl <code class="language-math math-inline">n \to \pi^*</code> transition at <code class="language-math math-inline">297.1\;\mathrm{nm}</code>, lock the planar three-center four-electron amide bridge by <code class="language-math math-inline">76.55\;\mathrm{kJ/mol}</code> (closed-form Vieta cubic agreeing with symmetric diagonalization to <code class="language-math math-inline">&#x3C; 10^{-91}</code>), and separate concerted suprafacial <code class="language-math math-inline">[4+2]</code> Diels--Alder cycloaddition from forbidden thermal <code class="language-math math-inline">[2+2]</code> dimerization (Item 5) <span class="cite" data-keys="woodward-hoffmann1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woodward-hoffmann1969/">Woodward and Hoffmann 1969</a>]</span>. Because the Hartree--Wedderburn scale assignment remains conditional on <a href="../../../../../en/quantum-observable-universe/#conj:organic-gb-confinement-toolbox-hypothesis">the parameter-free Hartree--Wedderburn organic bond-scale conjecture</a>, all numerical comparisons are reported as conditional with no arm selected.</p>
+</li>
+</ol>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:organic-gb-confinement-toolbox-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Zero-fit gas-phase thermochemical, conformational, spectroscopic, and Chinese-Remainder scaling evaluation across organic benchmark tracks B1--B8</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-organic-gb-confinement-toolbox</li><li>papers/quantum-observable-universe/blocks/conj-organic-gb-confinement-toolbox-hypothesis</li><li>papers/quantum-observable-universe/blocks/ex-benzene-ring</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-organic-gb-confinement-toolbox</dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/temperley-lieb1971</li><li>references/wenzl1987</li><li>references/slater1930</li><li>references/pauling1931</li><li>references/bent1961</li><li>references/cusachs1965</li><li>references/baeyer1885</li><li>references/huckel1931</li><li>references/woodward-hoffmann1969</li></ul></dd>
+<dt>tags</dt><dd><ul><li>organic</li><li>comparison</li><li>thermochemistry</li><li>alkane</li><li>benzene</li><li>aromatic</li><li>woodward-hoffmann</li><li>comparison-boundary</li></ul></dd>
+<dt>text</dt><dd>organic-gb-confinement-toolbox-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

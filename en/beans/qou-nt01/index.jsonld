@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-nt01",
   "dcterms:title": "N-table A: Orientation — derive the Reeb root ζ (N29)",
   "schema:additionalType": "epic",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T16:00:00Z",
-  "dcterms:modified": "2026-12-04T16:00:00Z",
+  "dcterms:modified": "2026-12-09T14:24:21Z",
   "dcterms:isPartOf": {
     "@id": "../qou-nt00/",
     "dcterms:identifier": "qou-nt00",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nt01--epic-n-table-orientation-derive-the-reeb-root-zeta-n29.md"
   },
-  "dcterms:description": "N29: the root ζ, ζ^Ω = 1, of the Reeb step φ = ζⁿ. Grading, derivation and the sign of the weights are already derived (braiding orientation). Open: is ζ forced (e.g. primitive, or fixed by the q ↔ q⁻¹ bar involution / unitarity), or is the whole construction independent of which primitive root is taken (Galois orbit), so that the choice is a gauge? Either closes N29. N5 and N9 rest on N29."
+  "dcterms:description": "N29: the root ζ, ζ^Ω = 1, of the Reeb step φ = ζⁿ. Grading, derivation and the sign of the weights are already derived (braiding orientation). Open: is ζ forced (e.g. primitive, or fixed by the q ↔ q⁻¹ bar involution / unitarity), or is the whole construction independent of which primitive root is taken (Galois orbit), so that the choice is a gauge? Either closes N29. N5 and N9 rest on N29.\n\nClosed post-merge: landed on origin/main in PR #13315 (93cb3aafe6d)."
 }

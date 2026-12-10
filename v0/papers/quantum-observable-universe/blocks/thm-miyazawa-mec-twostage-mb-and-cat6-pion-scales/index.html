@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-miyazawa-mec-twostage-mb-and-cat6-pion-scales",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales",
+  "kind": "theorem",
+  "title": "Two-pion $G$-parity isovector magnetic-moment monotonicity, two-stage Higgs-doublet bottom--tau anomalous-dimension interpolation, and Borromean Tait-network pion-scale enclosures",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-miyazawa-mec-twostage-mb-and-cat6-pion-scales"
+  ],
+  "cites": [
+    "references/miyazawa1951",
+    "references/siegert1937",
+    "references/ericson-weise1988",
+    "references/pendleton-ross1981"
+  ],
+  "tags": [
+    "nucleon-magnetic-moments",
+    "meson-exchange-currents",
+    "bottom-quark-mass",
+    "renormalization-group",
+    "nucleon-scattering",
+    "proton-polarizability",
+    "deconfinement"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG.miyazawa_mec_and_twostage_bottom_rg_package",
+  "text": "miyazawa-mec-twostage-mb-and-cat6-pion-scales.md",
+  "leanSource": "miyazawa-mec-twostage-mb-and-cat6-pion-scales.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-miyazawa-mec-twostage-mb-and-cat6-pion-scales/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-miyazawa-mec-twostage-mb-and-cat6-pion-scales</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales">en/quantum-observable-universe/#thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Two-pion <code class="language-math math-inline">G</code>-parity isovector magnetic-moment monotonicity, two-stage Higgs-doublet bottom--tau anomalous-dimension interpolation, and Borromean Tait-network pion-scale enclosures.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. For cleared constituent-quark magnetic numerators <code class="language-math math-inline">M_p(S, G) = S + 3G</code> and <code class="language-math math-inline">M_n(S, G) = S - 3G</code>, axial coupling <code class="language-math math-inline">g_A(d, G) = G\,d</code>, and cleared grounded four-node <a href="../../../../../en/quantum-observable-universe/#def:borromean-baryon">Borromean baryon</a> Tait-network polynomials</p>
+<pre><code class="language-math math-display">\Delta(q) = q(q^2 + 1)(3q^2 + 1), \qquad R_{0,\mathrm{num}}(q) = q^6 + 6q^4 + 5q^2 + 1, \qquad D_{\infty,\mathrm{num}}(q) = (2q^2 + 1)^2,</code></pre>
+<p>at the <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q \in R</code>, the following algebraic identities and ordered-ring bounds hold.</p>
+<ol>
+<li><em>Two-pion <code class="language-math math-inline">G</code>-parity selection, isoscalar conservation, and cross-ratio monotonicity.</em> Under <code class="language-math math-inline">n</code>-pion <code class="language-math math-inline">G</code>-parity <code class="language-math math-inline">G(n\pi) = (-1)^n \in \mathbb{Z}</code> <span class="cite" data-keys="siegert1937 miyazawa1951">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/siegert1937/">Siegert 1937</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/miyazawa1951/">Miyazawa 1951</a>]</span>, every even-pion state satisfies <code class="language-math math-inline">G((2k)\pi) = +1 = G(J_\mu^{\mathrm{EM,IV}})</code> and <code class="language-math math-inline">G((2k)\pi) \neq -1 = G(A_\mu^{\mathrm{IV}})</code>. Replacing <code class="language-math math-inline">G</code> by <code class="language-math math-inline">G + \delta G</code> in <code class="language-math math-inline">(M_p, M_n)</code> while holding <code class="language-math math-inline">G_{\mathrm{ax}} = G</code> in <code class="language-math math-inline">g_A(d, G_{\mathrm{ax}})</code> preserves <code class="language-math math-inline">M_p(S, G + \delta G) + M_n(S, G + \delta G) = M_p(S, G) + M_n(S, G) = 2S</code> and satisfies
+<pre><code class="language-math math-display">M_p(1, G + \delta G)\,M_n(1, G) - M_p(1, G)\,M_n(1, G + \delta G) = 6\,\delta G .</code></pre>
+Over a strict linearly ordered commutative ring, <code class="language-math math-inline">1 &#x3C; 3G</code> and <code class="language-math math-inline">0 &#x3C; \delta G</code> imply <code class="language-math math-inline">M_n(1, G) &#x3C; 0</code>, <code class="language-math math-inline">M_n(1, G + \delta G) &#x3C; 0</code>, <code class="language-math math-inline">0 &#x3C; M_n(1, G)\,M_n(1, G + \delta G)</code>, and <code class="language-math math-inline">M_p(1, G)\,M_n(1, G + \delta G) &#x3C; M_p(1, G + \delta G)\,M_n(1, G)</code>.</li>
+<li><em>Higgs wave-function top-loop cancellation and two-stage threshold interpolation.</em> For cleared one-loop Yukawa anomalous-dimension numerators <span class="cite" data-keys="pendleton-ross1981">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pendleton-ross1981/">Pendleton and Ross 1981</a>]</span> in the single-doublet sector (<code class="language-math math-inline">20\,T_H = 60 y_t^2 + 60 y_b^2 + 20 y_\tau^2</code> shared by <code class="language-math math-inline">y_b</code> and <code class="language-math math-inline">y_\tau</code>, with charged-Goldstone vertex <code class="language-math math-inline">-40 y_t^2</code> and <code class="language-math math-inline">Q_L</code> wave-function <code class="language-math math-inline">+10 y_t^2</code> on <code class="language-math math-inline">y_b</code>) versus the Type-II two-doublet sector (<code class="language-math math-inline">20\,T_{H_d} = 60 y_b^2 + 20 y_\tau^2</code> with zero top loop on <code class="language-math math-inline">H_d</code> and zero crossed-Higgs vertex), the <code class="language-math math-inline">+60 y_t^2</code> Higgs trace and <code class="language-math math-inline">-45 g_2^2</code> weak-isospin term cancel identically in the bottom--tau difference:
+<pre><code class="language-math math-display">20\,\Delta\beta_{b/\tau}^{(1\mathrm{HDM})} = 10\bigl(-3 y_t^2 + 3(y_b^2 - y_\tau^2) - 16 g_3^2 + 4 g_1^2\bigr), \qquad 20\,\Delta\beta_{b/\tau}^{(2\mathrm{HDM})} = 10\bigl(y_t^2 + 3(y_b^2 - y_\tau^2) - 16 g_3^2 + 4 g_1^2\bigr) .</code></pre>
+For any decomposition <code class="language-math math-inline">I_{\mathrm{IR}} + I_{\mathrm{UV}} = I_t</code> of the integrated top-Yukawa weight across an intermediate decoupling threshold, the cleared downward exponent <code class="language-math math-inline">E_{2\mathrm{stage}}(I_{\mathrm{IR}}, I_{\mathrm{UV}}) = 3 I_{\mathrm{IR}} - I_{\mathrm{UV}}</code> equals <code class="language-math math-inline">4 I_{\mathrm{IR}} - I_t = 3 I_t - 4 I_{\mathrm{UV}}</code>, satisfies <code class="language-math math-inline">-I_t &#x3C; E_{2\mathrm{stage}}(I_{\mathrm{IR}}, I_{\mathrm{UV}}) &#x3C; 3 I_t</code> whenever <code class="language-math math-inline">0 &#x3C; I_{\mathrm{IR}}</code> and <code class="language-math math-inline">0 &#x3C; I_{\mathrm{UV}}</code>, and increases strictly by <code class="language-math math-inline">4(I_{\mathrm{IR},2} - I_{\mathrm{IR},1}) > 0</code> whenever <code class="language-math math-inline">I_{\mathrm{IR},1} &#x3C; I_{\mathrm{IR},2}</code>.</li>
+<li><em>Grounded Borromean Tait-Laplacian compliance excess, polarizability clearing, and deconfinement ordering.</em> The polynomial vectors <code class="language-math math-inline">u = (R_{0,\mathrm{num}}(q), (q^2+1)(3q^2+1), 5q^4+5q^2+1, (2q^2+1)(3q^2+1))</code> and <code class="language-math math-inline">v = (2q^2+1, q^2+1, 2q^2+1, 3q^2+1)</code> solve the cleared grounded four-node Tait Laplacian with <code class="language-math math-inline">R_{0,\mathrm{num}}(q) - D_{\infty,\mathrm{num}}(q) = q^2(q^2+1)^2</code> and
+<pre><code class="language-math math-display">E_D(1 + u) := D_{\infty,\mathrm{num}}(1 + u) - \Delta(1 + u) = 1 - 4u - 14u^2 - 18u^3 - 11u^4 - 3u^5 .</code></pre>
+Over a strict linearly ordered commutative ring:
+<ul>
+<li>for <code class="language-math math-inline">1 \le q</code> and <code class="language-math math-inline">9q \le 10</code>, one has <code class="language-math math-inline">0 &#x3C; \Delta(q)</code>, <code class="language-math math-inline">0 &#x3C; E_D(q)</code>, and <code class="language-math math-inline">D_{\infty,\mathrm{num}}(q) &#x3C; R_{0,\mathrm{num}}(q)</code>, while <code class="language-math math-inline">r_{\mathrm{core}} m_p = 2\hbar c</code> and <code class="language-math math-inline">\bar\lambda_\pi m_\pi = \hbar c</code> give <code class="language-math math-inline">m_p r_{\mathrm{core}} \bar\lambda_\pi m_\pi = 2(\hbar c)^2</code>;</li>
+<li>under the Goldberger--Treiman relation <code class="language-math math-inline">m_p g_A = 4\pi f_\pi</code> <span class="cite" data-keys="ericson-weise1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ericson-weise1988/">Ericson and Weise 1988</a>]</span> and <code class="language-math math-inline">96\pi f_\pi^2 m_\pi \alpha_E = 5\alpha_{\mathrm{EM}} g_A^2 (\hbar c)^3</code>, one has <code class="language-math math-inline">16\pi m_\pi f_\pi^2\bigl(6 m_p^2 \alpha_E - 5\pi\alpha_{\mathrm{EM}} m_\pi^2 \bar\lambda_\pi^3\bigr) = 0</code>, and for <code class="language-math math-inline">q q^{-1} = 1</code> with <code class="language-math math-inline">1 &#x3C; q</code>, <code class="language-math math-inline">0 &#x3C; (1 + q^{-1})^2 &#x3C; 4 &#x3C; (q + q^{-1})^2</code>, so <code class="language-math math-inline">4(q + q^{-1})^2 \beta_M = (1 + q^{-1})^2 \alpha_E</code> with <code class="language-math math-inline">0 &#x3C; \alpha_E</code> implies <code class="language-math math-inline">0 &#x3C; 4\beta_M &#x3C; \alpha_E</code>;</li>
+<li>for <code class="language-math math-inline">0 &#x3C; x_D</code> with <code class="language-math math-inline">(2x_D + 3)^2 = 19</code> and <code class="language-math math-inline">0 &#x3C; x_N</code> with <code class="language-math math-inline">(x_N + 1)^2 = 3</code>, one has <code class="language-math math-inline">1 &#x3C; 2x_D</code>, <code class="language-math math-inline">x_D &#x3C; x_N &#x3C; 1</code>, and for <code class="language-math math-inline">1 &#x3C; q_0 &#x3C; q_D &#x3C; q_N</code> with <code class="language-math math-inline">0 &#x3C; m_\pi</code>, <code class="language-math math-inline">(q_D + q_D^{-1}) m_\pi &#x3C; (q_N + q_N^{-1}) m_\pi</code>.</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Two-pion $G$-parity isovector magnetic-moment monotonicity, two-stage Higgs-doublet bottom--tau anomalous-dimension interpolation, and Borromean Tait-network pion-scale enclosures</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-miyazawa-mec-twostage-mb-and-cat6-pion-scales</dd>
+<dt>cites</dt><dd><ul><li>references/miyazawa1951</li><li>references/siegert1937</li><li>references/ericson-weise1988</li><li>references/pendleton-ross1981</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nucleon-magnetic-moments</li><li>meson-exchange-currents</li><li>bottom-quark-mass</li><li>renormalization-group</li><li>nucleon-scattering</li><li>proton-polarizability</li><li>deconfinement</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG.miyazawa_mec_and_twostage_bottom_rg_package</dd>
+<dt>text</dt><dd>miyazawa-mec-twostage-mb-and-cat6-pion-scales.md</dd>
+<dt>leanSource</dt><dd>miyazawa-mec-twostage-mb-and-cat6-pion-scales.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

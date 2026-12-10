@@ -73,22 +73,15 @@ natural numbers, because a universal machine can run any proof checker. For a
 consistent, recursively axiomatised theory that interprets that arithmetic,
 Gödel's first incompleteness theorem gives a sentence that the theory neither
 proves nor refutes. Its truth value, read off the aether, is a degree-<code class="language-math math-inline">0</code>
-datum that is not formally provable, so it is inaccessible. In the Lean
-statement <code>QOU.Information.geometry_of_incompleteness</code> the unprovability is
-taken as a hypothesis, <code class="language-math math-inline">\neg\,\mathrm{formallyProvable}</code>; it is not derived from
-the aether there.</p>
+datum that is not formally provable, so it is inaccessible. Unprovability enters explicitly as the formal hypothesis on the sentence rather than being derived internally from the aether.</p>
 <p><em>Physical witness.</em> For the boundary family, the direct way to extract the
 datum reads the full skein resolution tree, which has <code class="language-math math-inline">3^{3n}</code> leaves. A device
 whose <a href="../../../../../en/quantum-observable-universe/#def:information-bandwidth">information bandwidth</a> is a fixed <code class="language-math math-inline">B</code> bits
 per step, and which reads every leaf, needs at least <code class="language-math math-inline">3^{3n}/B</code> steps, and this
 grows faster than every polynomial in <code class="language-math math-inline">n</code>. The datum is therefore physically
-inaccessible to such a device. Lean proves this leg
-(<code>qou_physical_intractability_unconditional</code>, using <code>superPoly_two_pow</code>) with
-both conditions on the device as hypotheses, so it bounds the reading of the
-whole tree, not every possible algorithm.</p>
+inaccessible to such a device. Taking both conditions on the device as explicit hypotheses bounds exhaustive reading of the whole tree rather than every conceivable algorithm.</p>
 <p><em>Conclusion.</em> Each witness is an inaccessible degree-<code class="language-math math-inline">0</code> datum, so the horizon
-<code class="language-math math-inline">V(\mathfrak h)</code> contains a point and the degree-<code class="language-math math-inline">0</code> sections vanish there,
-which is <code>horizon_nonempty</code>. The identification of this region with a
+<code class="language-math math-inline">V(\mathfrak h)</code> contains a point and the degree-<code class="language-math math-inline">0</code> sections vanish there. The identification of this region with a
 black-hole event horizon is interpretation and is not proved. <code class="language-math math-inline">\square</code></p>
 </div>
 

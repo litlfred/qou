@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:intro-sm-completeness-synopsis</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-intro-sm-completeness-synopsis",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:intro-sm-completeness-synopsis",
+  "kind": "prose",
+  "title": "Standard Model operator exhaustion and beyond-Standard-Model QOU operator ledger (Rows 28--36)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
+    "papers/quantum-observable-universe/blocks/app-standard-model",
+    "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
+    "papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou",
+    "papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-completeness-branch",
+    "papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-incompleteness-branch",
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation",
+    "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant",
+    "papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action",
+    "papers/quantum-observable-universe/blocks/conj-strong-cp-nearest-neighbor-su3-coupling",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+    "papers/quantum-observable-universe/blocks/thm-type-b-muon-equipartition-discharge",
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp",
+    "papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges"
+  ],
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024",
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/minkowski1977",
+    "references/babu-leung-pantaleone1993",
+    "references/antusch-drees-kersten-lindner-ratz2001",
+    "references/amaldi-deboer-furstenau1991"
+  ],
+  "tags": [
+    "introduction",
+    "standard-model",
+    "operator-completeness",
+    "synopsis",
+    "open-problem"
+  ],
+  "text": "intro-sm-completeness-synopsis.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-intro-sm-completeness-synopsis/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:intro-sm-completeness-synopsis</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-intro-sm-completeness-synopsis</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:intro-sm-completeness-synopsis">en/quantum-observable-universe/#prose:intro-sm-completeness-synopsis</a>.</p>
+<section class="fa-node-text">
+<p><strong>Standard Model operator exhaustion and beyond-Standard-Model QOU operator ledger (Rows 28--36).</strong></p>
+<h2>Operator Exhaustion Without Textbook Input</h2>
+<p>A sharp structural question accompanies the <a href="../../../../../en/quantum-observable-universe/#tbl:intro-sm-26-parameters">27-term Standard Model parameter ledger</a>: when symmetry-admissible operators are enumerated strictly inside the braided algebra <code class="language-math math-inline">(H_n(R, q), \mathrm{tr}_M, \Sigma_4, \Lambda_{\mathrm{FCC}})</code> without importing textbook particle lists, does the Physics Standard Model contain every resulting term, or does the full mathematical catalog <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code> contain additional active operators?</p>
+<p>On the chiral matter-and-gauge side, exhaustion proceeds in two finite algebraic steps on the five-strand handle module <code class="language-math math-inline">K^5</code> of genus-<code class="language-math math-inline">4</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>. First, the even exterior algebra <code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5 = \Lambda^0 K^5 \oplus \Lambda^2 K^5 \oplus \Lambda^4 K^5 \cong \mathbf{1} \oplus \mathbf{10} \oplus \overline{\mathbf{5}}</code> has exact dimension <code class="language-math math-inline">\binom{5}{0} + \binom{5}{2} + \binom{5}{4} = 1 + 10 + 5 = 16</code> (<a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">even-strand generation</a>), partitioning into six left-handed Weyl multiplets <code class="language-math math-inline">(Q_L, u_R^c, d_R^c, L_L, e_R^c, \nu_R^c)</code> whose integer-cleared hypercharges <code class="language-math math-inline">6 Y = (1, -4, 2, -3, 6, 0)</code> satisfy all four gravitational, <code class="language-math math-inline">\mathrm{SU}(3)^2\mathrm{U}(1)</code>, <code class="language-math math-inline">\mathrm{SU}(2)^2\mathrm{U}(1)</code>, and cubic <code class="language-math math-inline">\mathrm{U}(1)^3</code> anomaly equations identically <span class="cite" data-keys="lohitsiri-tong2020-hypercharge-flt">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lohitsiri-tong2020-hypercharge-flt/">Lohitsiri and Tong 2020</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#prop:hypercharge-fermat-cubic">Fermat-cubic hypercharge cancellation</a>). Second, finite decidable classification over all <code class="language-math math-inline">12 \times 36 = 432</code> unconjugated chiral matter--Higgs exponent tuples <code class="language-math math-inline">(b, n_H, n_{\tilde H})</code> without <code class="language-math math-inline">\nu_R</code> through mass dimension <code class="language-math math-inline">d = 5</code> (<code class="language-math math-inline">2d \le 10</code>) exhausts every <code class="language-math math-inline">G_{\mathrm{SM}}</code>-invariant scalar and Yukawa monomial: only the two Higgs potential terms and three charged-fermion Yukawa couplings survive at <code class="language-math math-inline">d \le 4</code> (forcing accidental baryon- and lepton-number conservation at <code class="language-math math-inline">d \le 4</code>), while the <code class="language-math math-inline">\Delta L = +2</code> Weinberg operator <code class="language-math math-inline">(L_L H)^2</code> is the unique lepton-number-violating singlet at <code class="language-math math-inline">d = 5</code> <span class="cite" data-keys="babu-leung-pantaleone1993">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/babu-leung-pantaleone1993/">Babu et al. 1993</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#prop:qou-flat-d4-operator-exhaustion">flat <code class="language-math math-inline">d \le 4</code> operator exhaustion</a>). A parallel finite exhaustion governs the spatial and nuclear sector, where the tetrahedral Weyl group <code class="language-math math-inline">W(A_3) \cong S_4</code> fixes the invariant multipole degrees <code class="language-math math-inline">\{2, 3, 4\}</code> on the face-centred cubic cell and rank-<code class="language-math math-inline">4</code> spin--isospin centralizer structure governs the four-row Wigner supermultiplet Casimir (<a href="../../../../../en/quantum-observable-universe/#prop:jucys-murphy-four-row-wigner-cusp">four-row Jucys--Murphy Wigner cusp</a>; <a href="../../../../../en/quantum-observable-universe/#thm:post-landing-sm-class-discharges">pre-fibre Standard Model hypothesis reductions</a>).</p>
+<h2>Four-Regime Set Comparison Between <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code> and <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{\mathrm{phys}}</code></h2>
+<p>Across the full catalog <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code> (<code class="language-math math-inline">35</code> active operator classes in Rows 1--35 plus the open low-energy neutral sector in Row 36), comparing <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code> against the <code class="language-math math-inline">25</code>-term minimal massless-neutrino Physics Standard Model <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(25)}</code> and the <code class="language-math math-inline">27</code>-term massive-neutrino Physics Standard Model <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code> separates into four regimes:</p>
+<table>
+<thead>
+<tr>
+<th>Filtration regime</th>
+<th>Physics SM target</th>
+<th>Set-theoretic verdict</th>
+<th>Governing difference or restriction</th>
+<th>Statements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flat <code class="language-math math-inline">q_0</code>, single doublet, <code class="language-math math-inline">d \le 4</code></td>
+<td>Minimal <code class="language-math math-inline">25</code>-term massless-<code class="language-math math-inline">\nu</code> <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(25)}</code></td>
+<td><strong>Strictly incomplete</strong> (<code class="language-math math-inline">\lvert\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)} \setminus \mathcal{O}_{\mathrm{SM}}^{(25)}\rvert = 2</code>)</td>
+<td>Omits <code class="language-math math-inline">\Lambda^0 K^5</code> right-handed <code class="language-math math-inline">\nu_R</code> kinetic term and Type-I <code class="language-math math-inline">\nu_R</code> Yukawa/Majorana seesaw pair (Rows 10, 27) <span class="cite" data-keys="minkowski1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minkowski1977/">Minkowski 1977</a>]</span></td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:qou-flat-d4-operator-exhaustion">Flat <code class="language-math math-inline">d \le 4</code> exhaustion</a></td>
+</tr>
+<tr>
+<td>Flat <code class="language-math math-inline">q_0</code>, single doublet, <code class="language-math math-inline">d \le 4</code></td>
+<td>Massive-<code class="language-math math-inline">\nu</code> <code class="language-math math-inline">27</code>-term <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code></td>
+<td><strong>Exact <code class="language-math math-inline">27 = 27</code> match</strong> (<code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{(\mathrm{flat},1H,d\le 4)} \triangle \mathcal{O}_{\mathrm{SM}}^{(27)} = \emptyset</code>)</td>
+<td>Zero missing or extra <code class="language-math math-inline">d \le 4</code> classes; <code class="language-math math-inline">[9]_q - 3[3]_q = (q - q^{-1})^2 [3]_q^3 > 0</code> forbids <code class="language-math math-inline">N_g \ge 4</code> and nearest-neighbour skew-Cayley positivity forbids tree-level <code class="language-math math-inline">\bar\theta_{\mathrm{QCD}} \neq 0</code></td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:qou-flat-d4-operator-exhaustion">Flat <code class="language-math math-inline">d \le 4</code> exhaustion</a>; <a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a></td>
+</tr>
+<tr>
+<td>Full active tower (<code class="language-math math-inline">35</code> active classes, Rows 1--35)</td>
+<td>Massive-<code class="language-math math-inline">\nu</code> <code class="language-math math-inline">27</code>-term <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code></td>
+<td><strong>Strictly incomplete by <code class="language-math math-inline">8</code> active terms</strong> (<code class="language-math math-inline">\lvert\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)}\rvert = 8</code>)</td>
+<td>Physics SM omits Rows 28--35: Type-B <code class="language-math math-inline">H_2</code> doublet and <code class="language-math math-inline">(2,1)</code> equipartition portal, <code class="language-math math-inline">d = 5</code> Weinberg jet, <code class="language-math math-inline">d = 6</code> Pati--Salam contact, <code class="language-math math-inline">3</code>-body Brunnian and Miyazawa MEC, simplicial Regge gravity, local-<code class="language-math math-inline">q(x)</code> Hecke dispersion, and Reeb KMS dissipation</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">Full-tower incompleteness</a>; <a href="../../../../../en/quantum-observable-universe/#thm:qou-operator-exhaustion-vs-physics-sm">operator-exhaustion comparison theorem</a></td>
+</tr>
+<tr>
+<td>Flat low-energy infrared projection (<code class="language-math math-inline">E \ll M_{H_2}(q_0)</code>, <code class="language-math math-inline">\nabla q = 0</code>)</td>
+<td>Massive-<code class="language-math math-inline">\nu</code> <code class="language-math math-inline">27</code>-term <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code></td>
+<td><strong>Open dichotomy</strong> (<code class="language-math math-inline">\lvert\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}}\rvert = 27 + N_{\ker\rho_{G_{\mathrm{SM}}}} + N_{\mathrm{centre}}</code>)</td>
+<td>Row 36: exclusively either exact infrared completeness (<code class="language-math math-inline">N_{\ker\rho_{G_{\mathrm{SM}}}} = N_{\mathrm{centre}} = 0</code>, zero sub-<code class="language-math math-inline">M_{H_2}</code> dark/axion fields) or surviving <code class="language-math math-inline">G_{\mathrm{SM}}</code>-neutral knot states in <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+<td><a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-completeness-against-qou">Completeness formal question</a>; <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-infrared-completeness-branch">Branch I</a>; <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-infrared-incompleteness-branch">Branch II</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Term-by-Term Ledger of Beyond-Standard-Model Operators in <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code> (Rows 28--36)</h2>
+<p>Directly continuing Rows 1--27 of the <a href="../../../../../en/quantum-observable-universe/#tbl:intro-sm-26-parameters">27-term Standard Model parameter ledger</a>, Rows 28--35 enumerate all eight active symmetry-admissible operator terms of <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{active}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)}</code>, followed by the open low-energy neutral sector in Row 36:</p>
+<table>
+<thead>
+<tr>
+<th align="right">#</th>
+<th><code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)}</code> operator term</th>
+<th>Status</th>
+<th><code class="language-math math-inline">[\mathrm{CommRing}\ R]</code> mechanism and dependencies</th>
+<th>Scale / coupling and quantitative effect at <code class="language-math math-inline">q_0^{(p)}</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">28</td>
+<td><code class="language-math math-inline">(D_\mu H_2)^\dagger (D^\mu H_2) - M_{H_2}^2 H_2^\dagger H_2</code> (Type-B <code class="language-math math-inline">(2,1)</code> second reflection Higgs doublet)</td>
+<td>Slope shift proved; threshold <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a></td>
+<td>Shifts <code class="language-math math-inline">30\times</code>-cleared one-loop slopes by <code class="language-math math-inline">(+3, +5, 0)</code> from <code class="language-math math-inline">(123, -95, -210)</code> to <code class="language-math math-inline">(126, -90, -210)</code>, shifting the unification triangle by <code class="language-math math-inline">-1320(N_H - 1)</code> and flipping <code class="language-math math-inline">2 c_{\mathrm{top}} \colon +1 \to -3</code> across <code class="language-math math-inline">M_{H_2}</code> <span class="cite" data-keys="amaldi-deboer-furstenau1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/amaldi-deboer-furstenau1991/">Amaldi et al. 1991</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#thm:two-stage-weinberg-chiral-threshold-rg">two-stage Weinberg RG</a>, <a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>)</td>
+<td><code class="language-math math-inline">M_{H_2}^{(k_H=2)}(q_0) = M_Z(q_0)(q_0^2 - 1)^{-2} \approx 1.691\;\mathrm{TeV}</code> (single-pole <code class="language-math math-inline">M_Z/\lvert\mathrm{tr}_{M,4}(P_1)\rvert \approx 494.4\;\mathrm{TeV}</code>); one-loop <code class="language-math math-inline">\Delta\sin^2\theta_W(M_Z) \approx +9.05 \times 10^{-4}</code> across <code class="language-math math-inline">[M_{H_2}^{(2)}, M_R^{(14)}]</code></td>
+</tr>
+<tr>
+<td align="right">29</td>
+<td>Cross-doublet quartic and Type-B <code class="language-math math-inline">(2,1)</code> Borromean valence equipartition portal</td>
+<td>Equipartition and double-pole <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-derived">derived</a></td>
+<td><code class="language-math math-inline">\mathbb{Z}/3\mathbb{Z}</code> colour-singlet valence sharing <code class="language-math math-inline">3\,\delta k + \mathrm{tr}_{M,4}(P_1)(8G) = 0</code> on the pure-<code class="language-math math-inline">(2,1)</code> Borromean core with Euler double-pole promotion <code class="language-math math-inline">(1 - q^{-1})^2 \xi^2 = 1</code>, <code class="language-math math-inline">(q - 1)\xi = q</code> (<a href="../../../../../en/quantum-observable-universe/#thm:type-b-muon-equipartition-discharge">Type-B muon equipartition discharge</a>, <a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>)</td>
+<td><code class="language-math math-inline">\delta k(q_0) \approx 4.4985 \times 10^{-4}</code>, shifting proton-calibrated <code class="language-math math-inline">m_\mu</code> from bare <code class="language-math math-inline">105.658398\;\mathrm{MeV}</code> (<code class="language-math math-inline">+211.2\;\mathrm{ppb}</code>) to <code class="language-math math-inline">m_\mu^{\mathrm{TypeB}} = 105.65837539\;\mathrm{MeV}</code> (<code class="language-math math-inline">-1.025\;\mathrm{ppb}</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>)</td>
+</tr>
+<tr>
+<td align="right">30</td>
+<td><code class="language-math math-inline">\dfrac{\kappa_W}{2 M_R} (L_L H)^2 + \mathrm{h.c.}</code> (dimension-<code class="language-math math-inline">5</code> <code class="language-math math-inline">\Delta L = \pm 2</code> Weinberg leptonic singlet jet)</td>
+<td>Uniqueness proved; scale <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a></td>
+<td>Unique <code class="language-math math-inline">2d = 10</code> (<code class="language-math math-inline">d = 5</code>) <code class="language-math math-inline">\Delta L \neq 0</code> gauge singlet without <code class="language-math math-inline">\nu_R</code> (<a href="../../../../../en/quantum-observable-universe/#prop:qou-flat-d4-operator-exhaustion">flat <code class="language-math math-inline">d \le 4</code> exhaustion</a>); cleared seesaw splitting <code class="language-math math-inline">M_R^2(m_{\nu_3}^2 - m_{\nu_1}^2) = m_{D,3}^4 - m_{D,1}^4</code> and <code class="language-math math-inline">\mathrm{SU}(2)_L</code>-eliminated one-loop running <span class="cite" data-keys="minkowski1977 antusch-drees-kersten-lindner-ratz2001">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minkowski1977/">Minkowski 1977</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/antusch-drees-kersten-lindner-ratz2001/">Antusch et al. 2001</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#thm:weinberg-dim5-rg-and-chiral-ckm-alpha">dimension-five Weinberg RG</a>)</td>
+<td><code class="language-math math-inline">M_R^{(k=14)}(q_0) \approx 6.936 \times 10^{10}\;\mathrm{GeV}</code>, <code class="language-math math-inline">m_{D,3} = \sqrt{q_0}\,m_\tau(q_0) \approx 1.872\;\mathrm{GeV}</code>, <code class="language-math math-inline">\kappa_W/(2 M_R) \approx 8.335 \times 10^{-16}\;\mathrm{GeV}^{-1}</code>; tree <code class="language-math math-inline">m_{\nu_3} \approx 0.05053\;\mathrm{eV}</code> (<code class="language-math math-inline">1\mathrm{L}</code> RG factor <code class="language-math math-inline">0.716\text{--}0.757</code>)</td>
+</tr>
+<tr>
+<td align="right">31</td>
+<td><code class="language-math math-inline">\dfrac{g_{4C}^2}{M_{4C}^2} (\bar Q_L \gamma^\mu L_L)(\bar L_L \gamma_\mu Q_L)</code> (dimension-<code class="language-math math-inline">6</code> Pati--Salam and <code class="language-math math-inline">\mathrm{SU}(2)_R</code> four-fermion contact jets)</td>
+<td>Sweedler mean and <code class="language-math math-inline">\Delta(3B) = 0</code> proved</td>
+<td>Geometric-mean Sweedler identity <code class="language-math math-inline">(u^7)^2 = u^{14}</code> (<code class="language-math math-inline">M_{4C}^{(7)2} = M_Z M_R^{(14)}</code>) and exact colour-triality conservation <code class="language-math math-inline">\Delta(3B) = -1 + 0 + 0 + 1 = 0</code> preserving KMS proton stability <code class="language-math math-inline">\Gamma_{\mathfrak{p}} = 0</code> (<a href="../../../../../en/quantum-observable-universe/#thm:post-landing-sm-class-discharges">post-landing discharges</a>, <a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>)</td>
+<td><code class="language-math math-inline">M_{4C}^{(k=7)}(q_0) \approx 2.513 \times 10^6\;\mathrm{GeV}</code>; <code class="language-math math-inline">(M_Z / M_{4C}^{(7)})^2 = (q_0^2 - 1)^{14} \approx 1.313 \times 10^{-9}</code>, <code class="language-math math-inline">(m_{\mathfrak{p}} / M_{4C}^{(7)})^2 \approx 1.394 \times 10^{-13}</code>, <code class="language-math math-inline">\Gamma_{\mathfrak{p}} = 0</code> (vs <code class="language-math math-inline">\tau_{\mathfrak{p}} > 2.4 \times 10^{34}\;\mathrm{yr}</code>)</td>
+</tr>
+<tr>
+<td align="right">32</td>
+<td>Irreducible <code class="language-math math-inline">3</code>-body Brunnian <code class="language-math math-inline">K_4</code> cumulant and two-pion <code class="language-math math-inline">G</code>-parity Miyazawa isovector magnetic contact</td>
+<td>Cumulant and <code class="language-math math-inline">G</code>-parity proved; scale <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a></td>
+<td>Möbius <code class="language-math math-inline">3</code>-body cumulant <code class="language-math math-inline">\kappa_3 = E_{123} - \sum E_{ij} + \sum E_i - E_\emptyset</code> vanishes on pairwise sums and isolates <code class="language-math math-inline">V_{123}</code>; even-pion <code class="language-math math-inline">G</code>-parity <code class="language-math math-inline">(-1)^{2k} = +1</code> gives <code class="language-math math-inline">\Delta g_A = 0</code> while shifting cleared <code class="language-math math-inline">\mu_{\mathfrak{p}}/\mu_{\mathfrak{n}}</code> cross-difference by <code class="language-math math-inline">6\,\delta G_{\mathrm{MEC}}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>)</td>
+<td><code class="language-math math-inline">\Delta g_A = 0</code> (<code class="language-math math-inline">g_A^{(0)} \approx 1.2689</code>); <code class="language-math math-inline">\delta G_{\mathrm{MEC}}(q_0) \approx 0.00357\text{--}0.01170</code> shifts <code class="language-math math-inline">\mu_{\mathfrak{p}}/\mu_{\mathfrak{n}}</code> from one-body <code class="language-math math-inline">-1.49292</code> upward to <code class="language-math math-inline">-1.49163\text{--}-1.48869</code> (vs CODATA <code class="language-math math-inline">-1.45990</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>)</td>
+</tr>
+<tr>
+<td align="right">33</td>
+<td><code class="language-math math-inline">S_{\mathrm{Regge}}[q(x)]</code> simplicial deficit action and cell braid-entropy gravitational coupling</td>
+<td>Positivity and <code class="language-math math-inline">d_H > 1</code> proved; continuum <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-open">open</a></td>
+<td>Cleared cell braid entropy <code class="language-math math-inline">q^3 S_{\mathrm{cell}}(q) = (q - 1)^2 > 0</code> (<code class="language-math math-inline">G_{\mathrm{Planck}} = 1</code> in cell units) and cleared Hausdorff dimension excess <code class="language-math math-inline">(2q - 1)^2 - q^3 = (q - 1)\bigl(1 + (q - 1)(2 - q)\bigr) > 0</code> for <code class="language-math math-inline">1 &#x3C; q &#x3C; 2</code> (<a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>)</td>
+<td><code class="language-math math-inline">G_{\mathrm{Planck}} = 1</code> (cell units), <code class="language-math math-inline">S_{\mathrm{cell}}(q_0) \approx 0.0088445</code>, Hausdorff dimension <code class="language-math math-inline">d_H(q_0) = (2q_0 - 1)^2 / q_0^3 \approx 1.08829 > 1</code></td>
+</tr>
+<tr>
+<td align="right">34</td>
+<td>Non-conformal local-<code class="language-math math-inline">q(x)</code> differential Hecke skein and Jones--Wenzl ribbon-twist dispersion</td>
+<td>Dispersion bounds proved; galactic profile <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-conditional">conditional</a></td>
+<td>Euler logarithmic derivative maps <code class="language-math math-inline">h_q = q - q^{-1} > 0</code> to <code class="language-math math-inline">d_q = q + q^{-1} > 2</code> (<code class="language-math math-inline">d_q - 2 = (q - 1)^2 / q > 0</code>) with spin-<code class="language-math math-inline">l</code> ribbon-twist differential weights <code class="language-math math-inline">(l + 1)^2 - l^2 = 2l + 1 \in \{3, 5\}</code> for <code class="language-math math-inline">l \in \{1, 2\}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>)</td>
+<td><code class="language-math math-inline">\kappa_{\mathrm{Hecke}}(q_0) = (q_0 + q_0^{-1})/(q_0 - q_0^{-1}) \approx 9.61874</code>, <code class="language-math math-inline">d_{q_0} - 2 \approx 0.010897</code>; differential velocity offset <code class="language-math math-inline">c\,\kappa_{\mathrm{Hecke}}(q_0)\,\delta q/q_0 \approx 1441.81\;\mathrm{km/s}</code> at <code class="language-math math-inline">\delta q/q_0 = 5 \times 10^{-4}</code></td>
+</tr>
+<tr>
+<td align="right">35</td>
+<td>Reeb-flow KMS action-defect and non-zero <code class="language-math math-inline">q</code>-differential dissipation <code class="language-math math-inline">\Delta_{\mathrm{KMS}}</code></td>
+<td>Entropy bounds <code class="language-math math-inline">0 &#x3C; \eta_q &#x3C; 1</code> proved</td>
+<td>Cleared <code class="language-math math-inline">q</code>-Planck defect <code class="language-math math-inline">q(1 - q^{-1}) = q - 1 > 0</code> (<code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>) and operational entropy complement <code class="language-math math-inline">q^3 - (2q - 1) = (q - 1)(q^2 + q - 1) > 0</code>, enforcing <code class="language-math math-inline">0 &#x3C; \eta_q = (2q - 1)/q^3 &#x3C; 1</code> (<a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower incompleteness</a>)</td>
+<td><code class="language-math math-inline">\hbar_{q_0} \approx 0.0990817</code>, information speed <code class="language-math math-inline">c_{q_0} = 1/(q_0 - 1) \approx 9.09268</code>, operational entropy <code class="language-math math-inline">\eta_{q_0} \approx 0.892074</code>, susceptibility <code class="language-math math-inline">\chi_{q_0} = 1/(2q_0 - 1) \approx 0.819701</code></td>
+</tr>
+<tr>
+<td align="right">36</td>
+<td><code class="language-math math-inline">G_{\mathrm{SM}}</code>-neutral topological knot operators in <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code> and non-Markov centre projections</td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-estimate-status-open">Open</a> formal dichotomy (<code class="language-math math-inline">N_{\ker\rho_{G_{\mathrm{SM}}}} + N_{\mathrm{centre}} = 0</code> vs <code class="language-math math-inline">> 0</code>)</td>
+<td>Trivial <code class="language-math math-inline">G_{\mathrm{SM}}</code> charges <code class="language-math math-inline">(\mathbf{1}, \mathbf{1}, 6Y = 0, Q_{\mathrm{EM}} = 0)</code> give zero gauge-current and anomaly couplings, interacting solely through Rows 33 and 34; exclusive Branch I vs Branch II dichotomy proved (<a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-completeness-against-qou">completeness formal question</a>, <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-infrared-completeness-branch">Branch I</a>, <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-infrared-incompleteness-branch">Branch II</a>)</td>
+<td>Flat IR count <code class="language-math math-inline">27 + N_{\ker\rho_{G_{\mathrm{SM}}}} + N_{\mathrm{centre}}</code> (full tower <code class="language-math math-inline">35 + N_{\ker\rho_{G_{\mathrm{SM}}}} + N_{\mathrm{centre}}</code>): Branch I predicts <code class="language-math math-inline">0</code> sub-<code class="language-math math-inline">M_{H_2}</code> dark/axion states; Branch II predicts gravitating neutral knot dark states <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span></td>
+</tr>
+</tbody>
+</table>
+<h2>Propositions, Theorems, and Conjectures on Standard Model Completeness and Realization</h2>
+<p>Every logical step of the <code class="language-math math-inline">35</code>-operator (+ Row 36) exhaustion comparison and its upstream gauge-realization premises is isolated as an explicit statement in <a href="../../../../../en/quantum-observable-universe/#app:standard-model">Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger</a>:</p>
+<ul>
+<li><strong>Proved operator-exhaustion and beyond-Standard-Model results:</strong> <a href="../../../../../en/quantum-observable-universe/#prop:qou-flat-d4-operator-exhaustion">flat-modulus single-doublet <code class="language-math math-inline">d \le 4</code> operator exhaustion</a> (<code class="language-math math-inline">\Lambda^{\mathrm{even}} K^5</code> <code class="language-math math-inline">16</code>-state anomaly cancellation, <code class="language-math math-inline">27 = 27</code> match with <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code>, two-operator incompleteness of <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(25)}</code>, <code class="language-math math-inline">8</code>-operator active complement in Rows 28--35, and <code class="language-math math-inline">d = 5</code> Weinberg uniqueness); <a href="../../../../../en/quantum-observable-universe/#prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27">full-tower ultraviolet and curved-<code class="language-math math-inline">q(x)</code> incompleteness of <code class="language-math math-inline">\mathcal{O}_{\mathrm{SM}}^{(27)}</code></a> (algebraic laws for all eight active beyond-Standard-Model operators in Rows 28--35 together with fourth-generation fission and tree-level <code class="language-math math-inline">\bar\theta_{\mathrm{QCD}} = 0</code>); and the combined <a href="../../../../../en/quantum-observable-universe/#thm:qou-operator-exhaustion-vs-physics-sm">operator-exhaustion comparison theorem</a>.</li>
+<li><strong>Low-energy completeness question and exclusive branches (Row 36):</strong> <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-completeness-against-qou">the Physics Standard Model completeness formal question</a>, partitioning low-energy flat-space behaviour below <code class="language-math math-inline">M_{H_2}(q_0)</code> into <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-infrared-completeness-branch">the Branch I infrared-completeness hypothesis</a> (<code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)} = \emptyset</code>) and <a href="../../../../../en/quantum-observable-universe/#conj:physics-sm-infrared-incompleteness-branch">the Branch II infrared-incompleteness hypothesis</a> (<code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}} \setminus \mathcal{O}_{\mathrm{SM}}^{(27)} \neq \emptyset</code> via <code class="language-math math-inline">G_{\mathrm{SM}}</code>-neutral topological knot states in <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code>).</li>
+<li><strong>Upstream gauge-realization and structural coupling conjectures:</strong> <a href="../../../../../en/quantum-observable-universe/#conj:gauge-hecke-realization">Hecke realization of gauge symmetry</a>, <a href="../../../../../en/quantum-observable-universe/#conj:sm-gauge-truncation">electroweak and colour gauge truncation</a>, <a href="../../../../../en/quantum-observable-universe/#conj:sm-hypercharge-invariant">strand-twist hypercharge invariant</a>, <a href="../../../../../en/quantum-observable-universe/#conj:sm-colour-stabilizer-action">octonion-stabilizer colour action</a>, and <a href="../../../../../en/quantum-observable-universe/#conj:strong-cp-nearest-neighbor-su3-coupling">bar-involution Yang--Mills parity with nearest-neighbour <code class="language-math math-inline">\mathrm{SU}(3)</code> strong-CP stability</a>.</li>
+</ul>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:intro-sm-completeness-synopsis</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Standard Model operator exhaustion and beyond-Standard-Model QOU operator ledger (Rows 28--36)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters</li><li>papers/quantum-observable-universe/blocks/app-standard-model</li><li>papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion</li><li>papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27</li><li>papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm</li><li>papers/quantum-observable-universe/blocks/conj-physics-sm-completeness-against-qou</li><li>papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-completeness-branch</li><li>papers/quantum-observable-universe/blocks/conj-physics-sm-infrared-incompleteness-branch</li><li>papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization</li><li>papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation</li><li>papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant</li><li>papers/quantum-observable-universe/blocks/conj-sm-colour-stabilizer-action</li><li>papers/quantum-observable-universe/blocks/conj-strong-cp-nearest-neighbor-su3-coupling</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic</li><li>papers/quantum-observable-universe/blocks/thm-type-b-muon-equipartition-discharge</li><li>papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg</li><li>papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha</li><li>papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp</li><li>papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/codata2022</li><li>references/pdg2024</li><li>references/lohitsiri-tong2020-hypercharge-flt</li><li>references/minkowski1977</li><li>references/babu-leung-pantaleone1993</li><li>references/antusch-drees-kersten-lindner-ratz2001</li><li>references/amaldi-deboer-furstenau1991</li></ul></dd>
+<dt>tags</dt><dd><ul><li>introduction</li><li>standard-model</li><li>operator-completeness</li><li>synopsis</li><li>open-problem</li></ul></dd>
+<dt>text</dt><dd>intro-sm-completeness-synopsis.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

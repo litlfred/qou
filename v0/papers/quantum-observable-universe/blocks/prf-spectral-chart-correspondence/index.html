@@ -67,8 +67,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Concretely: <code class="language-math math-inline">(y^{-1}x^{-1})(xy) = 1</code>, so <code class="language-math math-inline">(y^{-1}x^{-1})(yx) = q^{-1}</code> after substituting <code class="language-math math-inline">xy = q\,yx</code> and multiplying by <code class="language-math math-inline">q^{-1}</code>; multiplying on the right by <code class="language-math math-inline">x^{-1}y^{-1}</code>, the inverse of <code class="language-math math-inline">yx</code>, gives the display.</p>
 <p><em>The transition.</em> Regroup <code class="language-math math-inline">zw</code> around the middle pair and apply the inverted relation:</p>
 <pre><code class="language-math math-display">  z\,w = x\,(y^{-1}x^{-1})\,y = q^{-1}\, x\,x^{-1}\,y^{-1}\,y = q^{-1} .</code></pre>
-<p><em>The commuting case.</em> When <code class="language-math math-inline">xy = yx</code>, the relation holds with <code class="language-math math-inline">q = 1</code>, and the same computation gives <code class="language-math math-inline">zw = 1</code>.</p>
-<p>In Lean, <code>spectral_chart_correspondence</code> is this computation, with the inverted relation as its intermediate step, and <code>spectral_chart_classical</code> is the specialisation to <code class="language-math math-inline">q = 1</code>. <code class="language-math math-inline">\square</code></p>
+<p><em>The commuting case.</em> When <code class="language-math math-inline">xy = yx</code>, the relation holds with <code class="language-math math-inline">q = 1</code>, and the same computation gives <code class="language-math math-inline">zw = 1</code>. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

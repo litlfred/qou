@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:organic-gb-confinement-toolbox</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-organic-gb-confinement-toolbox",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:organic-gb-confinement-toolbox",
+  "kind": "theorem",
+  "title": "Four-strand Catalan Temperley--Lieb valence algebra, Gr\\\"obner--Shirshov inductive attenuation, edge-gauche alkane branching and chair zero-strain geometry, H\\\"uckel $4m+2$ versus $4m$ cyclic parity dichotomy, and Woodward--Hoffmann cycloaddition parity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-molecular-hopf-chain",
+    "papers/quantum-observable-universe/blocks/def-molecular-hopf-ring",
+    "papers/quantum-observable-universe/blocks/rem-carbon-valence",
+    "papers/quantum-observable-universe/blocks/rem-organic-chain-taxonomy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-organic-gb-confinement-toolbox"
+  ],
+  "cites": [
+    "references/temperley-lieb1971",
+    "references/wenzl1987",
+    "references/pauling1931",
+    "references/bent1961",
+    "references/baeyer1885",
+    "references/huckel1931",
+    "references/woodward-hoffmann1969"
+  ],
+  "tags": [
+    "organic",
+    "temperley-lieb",
+    "groebner-shirshov",
+    "alkane",
+    "aromatic",
+    "huckel",
+    "woodward-hoffmann",
+    "bond-order"
+  ],
+  "leanRef": "qou:QOU.Molecular.OrganicConfinementAndToolbox.organic_confinement_and_toolbox_package",
+  "text": "organic-gb-confinement-toolbox.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-organic-gb-confinement-toolbox/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:organic-gb-confinement-toolbox</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-organic-gb-confinement-toolbox</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:organic-gb-confinement-toolbox">en/quantum-observable-universe/#thm:organic-gb-confinement-toolbox</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem III.4.22</span> <strong>Four-strand Catalan Temperley--Lieb valence algebra, Gr"obner--Shirshov inductive attenuation, edge-gauche alkane branching and chair zero-strain geometry, H"uckel <code class="language-math math-inline">4m+2</code> versus <code class="language-math math-inline">4m</code> cyclic parity dichotomy, and Woodward--Hoffmann cycloaddition parity.</strong> Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring equipped with invertible elements <code class="language-math math-inline">q, q_{\mathrm{inv}} \in R</code> satisfying <code class="language-math math-inline">q \cdot q_{\mathrm{inv}} = 1</code>, <code class="language-math math-inline">1 &#x3C; q</code>, <code class="language-math math-inline">0 &#x3C; q_{\mathrm{inv}}</code>, and <code class="language-math math-inline">10\hbar_q \le 1</code>, where <code class="language-math math-inline">\hbar_q := 1 - q_{\mathrm{inv}}</code>, <code class="language-math math-inline">h_q := q - q_{\mathrm{inv}}</code>, <code class="language-math math-inline">d := q + q_{\mathrm{inv}}</code>, and <code class="language-math math-inline">[3]_q := d^2 - 1</code> (<a href="../../../../../en/quantum-observable-universe/#def:molecular-hopf-chain">the molecular Hopf chain definition</a>, <a href="../../../../../en/quantum-observable-universe/#def:molecular-hopf-ring">the molecular Hopf ring definition</a>, <a href="../../../../../en/quantum-observable-universe/#rem:carbon-valence">the carbon valence remark</a>, <a href="../../../../../en/quantum-observable-universe/#rem:organic-chain-taxonomy">the organic chain taxonomy remark</a>). Let <code class="language-math math-inline">E_\sigma, E_\pi, w_{\mathrm{gem}}, w_{\mathrm{gauche}}, t_\pi \in R</code> satisfy <code class="language-math math-inline">0 &#x3C; E_\sigma</code>, <code class="language-math math-inline">\hbar_q^2 E_\sigma &#x3C; E_\pi &#x3C; E_\sigma</code>, <code class="language-math math-inline">0 &#x3C; w_{\mathrm{gauche}} &#x3C; w_{\mathrm{gem}}</code>, and <code class="language-math math-inline">t_\pi \neq 0</code>, and let <code class="language-math math-inline">(\delta_n)_{n \in \mathbb{N}}</code> be a sequence in <code class="language-math math-inline">R</code> satisfying <code class="language-math math-inline">\delta_{n+1} = \hbar_q \cdot 1 \cdot \delta_n</code> for every <code class="language-math math-inline">n \in \mathbb{N}</code>:</p>
+<ol>
+<li><em>Four-strand Catalan Temperley--Lieb valence basis and bond-multiplicity concavity.</em> The planar four-strand non-crossing pairing basis <code class="language-math math-inline">\mathcal{B}_4</code> has exact Catalan cardinality <code class="language-math math-inline">|\mathcal{B}_4| = 14 = C_4</code>, the balanced quantum integer <code class="language-math math-inline">[3]_q</code> expands as <code class="language-math math-inline">[3]_q = q^2 + 1 + q_{\mathrm{inv}}^2</code>, and each generator <code class="language-math math-inline">E_i</code> (<code class="language-math math-inline">i \in \{1, 2, 3\}</code>) acting on the free module <code class="language-math math-inline">R^{\mathcal{B}_4}</code> by loop evaluation <code class="language-math math-inline">d</code> satisfies the Temperley--Lieb relation <code class="language-math math-inline">E_i^2 = d\,E_i</code> <span class="cite" data-keys="temperley-lieb1971 wenzl1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/temperley-lieb1971/">Temperley and Lieb 1971</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1987/">Wenzl 1988</a>]</span>. Furthermore, the cumulative single-, double-, and triple-bond energies <code class="language-math math-inline">E_{\mathrm{bond}}(1) := E_\sigma</code>, <code class="language-math math-inline">E_{\mathrm{bond}}(2) := E_\sigma + E_\pi</code>, and <code class="language-math math-inline">E_{\mathrm{bond}}(3) := E_\sigma + E_\pi + \hbar_q^2 E_\sigma</code> satisfy strict alkene addition-polymerization exothermicity and strict bond-order concavity <span class="cite" data-keys="pauling1931 bent1961">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pauling1931/">Pauling 1931</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bent1961/">Bent 1961</a>]</span>:</li>
+</ol>
+<pre><code class="language-math math-display">0 &#x3C; 2\,E_{\mathrm{bond}}(1) - E_{\mathrm{bond}}(2),
+\qquad
+E_{\mathrm{bond}}(3) - E_{\mathrm{bond}}(2) &#x3C; E_{\mathrm{bond}}(2) - E_{\mathrm{bond}}(1).</code></pre>
+<ol start="2">
+<li><em>Inductive jet attenuation along saturated <code class="language-math math-inline">\sigma</code>-chains.</em> For every graph-distance order <code class="language-math math-inline">r \in \mathbb{N}</code>, the perturbation sequence <code class="language-math math-inline">(\delta_n)_{n \in \mathbb{N}}</code> obeys the geometric and decimal-digit decay bounds</li>
+</ol>
+<pre><code class="language-math math-display">|\delta_r| \le \hbar_q^r\,|\delta_0|,
+\qquad
+10^r\,|\delta_r| \le |\delta_0|.</code></pre>
+<ol start="3">
+<li><em>Edge-gauche branched-alkane stability ordering and <code class="language-math math-inline">\mathbb{Z}^3</code> chair cyclohexane zero tetrahedral defect.</em> For a saturated carbon skeleton with vertex carbon-carbon degrees <code class="language-math math-inline">(k_v)</code> and internal carbon-carbon edges <code class="language-math math-inline">(u, v)</code>, define the geminal pair count <code class="language-math math-inline">P_{\mathrm{gem}} := \sum_v \binom{k_v}{2}</code>, the staggered bond-edge gauche clash floor <code class="language-math math-inline">g_{\min}(k_u, k_v) := (k_u - 1)(k_v - 1) - \min(k_u - 1, k_v - 1)</code>, and the core-cancelled branching stabilization functional <code class="language-math math-inline">\mathcal{S}_{\mathrm{branch}} := w_{\mathrm{gem}} P_{\mathrm{gem}} - w_{\mathrm{gauche}} \sum_{(u,v)} g_{\min}(k_u, k_v)</code>. Across the three constitutional isomers of <code class="language-math math-inline">\mathrm{C_5H_{12}}</code> --- <code class="language-math math-inline">n</code>-pentane <code class="language-math math-inline">(P_{\mathrm{gem}}, G) = (3, 0)</code>, isopentane <code class="language-math math-inline">(4, 1)</code>, and neopentane <code class="language-math math-inline">(6, 0)</code> --- <code class="language-math math-inline">\mathcal{S}_{\mathrm{branch}}</code> strictly orders stability as</li>
+</ol>
+<pre><code class="language-math math-display">\mathcal{S}_{\mathrm{branch}}(n\text{-pentane}) &#x3C; \mathcal{S}_{\mathrm{branch}}(\text{isopentane}) &#x3C; \mathcal{S}_{\mathrm{branch}}(\text{neopentane}),</code></pre>
+<p>while on the integer lattice <code class="language-math math-inline">\mathbb{Z}^3</code> the cyclic six-vector chair cyclohexane family <code class="language-math math-inline">u_0 = (1, 1, 1)</code>, <code class="language-math math-inline">u_1 = (1, -1, 1)</code>, <code class="language-math math-inline">u_2 = (1, -1, -1)</code>, <code class="language-math math-inline">u_3 = (-1, -1, -1)</code>, <code class="language-math math-inline">u_4 = (-1, 1, -1)</code>, <code class="language-math math-inline">u_5 = (-1, 1, 1)</code> satisfies zero tetrahedral Gram angle defect at every vertex <code class="language-math math-inline">i \in \{0, \ldots, 5\}</code> <span class="cite" data-keys="baeyer1885">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/baeyer1885/">Baeyer 1885</a>]</span>:</p>
+<pre><code class="language-math math-display">3 + 3\,\langle -u_i,\,u_{(i+1) \bmod 6}\rangle = 0.</code></pre>
+<ol start="4">
+<li><em>Uniform polyene Peierls transfer gap and algebraic H"uckel <code class="language-math math-inline">4m + 2</code> versus <code class="language-math math-inline">4m</code> cyclic parity dichotomy.</em> Because <code class="language-math math-inline">1 &#x3C; q</code> implies <code class="language-math math-inline">h_q > 0</code>, the squared step gap satisfies <code class="language-math math-inline">0 &#x3C; h_q^2 E_\sigma</code>. Under single-site cyclic translation of <code class="language-math math-inline">N</code> fermions per spin sector, the Jordan--Wigner cyclic permutation parity <code class="language-math math-inline">\varepsilon_{\mathrm{JW}}(N) := (-1)^{N - 1}</code> satisfies <code class="language-math math-inline">\varepsilon_{\mathrm{JW}}(2m + 1) = +1</code> (<code class="language-math math-inline">2N = 4m + 2</code>) and <code class="language-math math-inline">\varepsilon_{\mathrm{JW}}(2(m + 1)) = -1</code> (<code class="language-math math-inline">2N = 4(m + 1)</code>). For every <code class="language-math math-inline">m \in \mathbb{N}</code> and <code class="language-math math-inline">X \in R</code>, defining <code class="language-math math-inline">Q_{4m}(X, m) := \sum_{j=0}^{2m+1}(-1)^{2m + 1 - j} X^{2j}</code> and <code class="language-math math-inline">Q_{4m+2}(X, m) := \sum_{j=0}^{2m}(-1)^{2m - j} X^{2j}</code>, the cyclic transfer polynomials factor identically in <code class="language-math math-inline">R</code> as <span class="cite" data-keys="huckel1931">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/huckel1931/">Hückel 1931</a>]</span></li>
+</ol>
+<pre><code class="language-math math-display">X^{4(m+1)} - 1 = (X^2 + 1)\,Q_{4m}(X, m),
+\qquad
+X^{4m+2} - 1 = (X^2 + 1)\,Q_{4m+2}(X, m) - 2.</code></pre>
+<ol start="5">
+<li><em>Carbonyl polarization discriminant widening and Woodward--Hoffmann cycloaddition parity.</em> For the two-port <code class="language-math math-inline">\pi</code>-secular quadratic <code class="language-math math-inline">X^2 - 2\delta X - t_\pi^2</code> with cleared discriminant <code class="language-math math-inline">\Delta_\pi(\delta, t_\pi) := 4\delta^2 + 4 t_\pi^2</code>, the oxygen Jucys--Murphy heteroatom shift <code class="language-math math-inline">\delta_8 := (8 - 6) h_q = 2 h_q > 0</code> strictly widens the bonding--antibonding discriminant <code class="language-math math-inline">\Delta_\pi(0, t_\pi) &#x3C; \Delta_\pi(\delta_8, t_\pi)</code>. For concerted suprafacial thermal cycloaddition of conjugated polyenes carrying <code class="language-math math-inline">p, q \in \mathbb{N}</code> double bonds across a bisecting mirror plane, reactant and product symmetric occupied orbital counts agree if and only if <code class="language-math math-inline">p + q</code> is odd <span class="cite" data-keys="woodward-hoffmann1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woodward-hoffmann1969/">Woodward and Hoffmann 1969</a>]</span>:</li>
+</ol>
+<pre><code class="language-math math-display">\left\lfloor \frac{p + 1}{2} \right\rfloor + \left\lfloor \frac{q + 1}{2} \right\rfloor
+=
+1 + \left\lfloor \frac{p}{2} \right\rfloor + \left\lfloor \frac{q}{2} \right\rfloor
+\;\Longleftrightarrow\;
+(p + q) \bmod 2 = 1.</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:organic-gb-confinement-toolbox</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Four-strand Catalan Temperley--Lieb valence algebra, Gr\&quot;obner--Shirshov inductive attenuation, edge-gauche alkane branching and chair zero-strain geometry, H\&quot;uckel $4m+2$ versus $4m$ cyclic parity dichotomy, and Woodward--Hoffmann cycloaddition parity</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-molecular-hopf-chain</li><li>papers/quantum-observable-universe/blocks/def-molecular-hopf-ring</li><li>papers/quantum-observable-universe/blocks/rem-carbon-valence</li><li>papers/quantum-observable-universe/blocks/rem-organic-chain-taxonomy</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-organic-gb-confinement-toolbox</dd>
+<dt>cites</dt><dd><ul><li>references/temperley-lieb1971</li><li>references/wenzl1987</li><li>references/pauling1931</li><li>references/bent1961</li><li>references/baeyer1885</li><li>references/huckel1931</li><li>references/woodward-hoffmann1969</li></ul></dd>
+<dt>tags</dt><dd><ul><li>organic</li><li>temperley-lieb</li><li>groebner-shirshov</li><li>alkane</li><li>aromatic</li><li>huckel</li><li>woodward-hoffmann</li><li>bond-order</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Molecular.OrganicConfinementAndToolbox.organic_confinement_and_toolbox_package</dd>
+<dt>text</dt><dd>organic-gb-confinement-toolbox.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -68,15 +68,24 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/cor-interface-never-realises-isospin-weight</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#cor:interface-never-realises-isospin-weight">en/quantum-observable-universe/#cor:interface-never-realises-isospin-weight</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Corollary</span> <strong>No admissible interface element realises either isospin weight: the two mechanisms compute on disjoint sets.</strong> <em>Under the hypotheses of the band separation, every admissible interface scalar
-<code class="language-math math-inline">\mu = z + d</code> with <code class="language-math math-inline">d \in [-h,\,0]</code> satisfies</em></p>
+<p><span class="fa-block-kind">Corollary</span> <strong>No admissible interface element realises either isospin weight: the two mechanisms compute on disjoint sets.</strong> <em>Under the hypotheses of <a href="../../../../../en/quantum-observable-universe/#prop:interface-band-between-isospin-weights">the band separation</a>
+(over a strictly linearly ordered field <code class="language-math math-inline">R</code>, with <code class="language-math math-inline">q + q^{-1} > 0</code>,
+<code class="language-math math-inline">q - z &#x3C; (z - h)(q + q^{-1})</code>, and <code class="language-math math-inline">z(q + q^{-1}) &#x3C; z + q^{-1}</code>), every admissible
+interface scalar <code class="language-math math-inline">\mu = z + d</code> with <code class="language-math math-inline">-h \le d \le 0</code> satisfies</em></p>
 <pre><code class="language-math math-display">  \mu \;\ne\; \mu_-
   \qquad\text{and}\qquad
-  \mu \;\ne\; \mu_+ .</code></pre>
-<p>Strict inequalities on both sides give the two non-equalities directly. Stated this
-way the result is the sharpest form of the obstruction: it is not that the interface
-reproduces an isospin weight badly, it is that the interface never reproduces one at
-all.</p>
+  \mu \;\ne\; \mu_+ ,</code></pre>
+<p><em>where <code class="language-math math-inline">\mu_- = (q - z)/(q + q^{-1})</code> and <code class="language-math math-inline">\mu_+ = (z + q^{-1})/(q + q^{-1})</code>.</em></p>
+<p><strong>Proof.</strong> Dividing the two reduced inequalities by <code class="language-math math-inline">q + q^{-1} > 0</code> yields
+<code class="language-math math-inline">\mu_- = (q - z)/(q + q^{-1}) &#x3C; z - h</code> and <code class="language-math math-inline">z &#x3C; (z + q^{-1})/(q + q^{-1}) = \mu_+</code>.
+Since <code class="language-math math-inline">-h \le d \le 0</code>, linear arithmetic gives <code class="language-math math-inline">z - h \le z + d \le z</code>, and combining
+with the two endpoint bounds produces the strict chain <code class="language-math math-inline">\mu_- &#x3C; z + d &#x3C; \mu_+</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:interface-band-between-isospin-weights">band separation</a>). Strict inequality in a
+linearly ordered ring implies non-equality on each side, giving <code class="language-math math-inline">z + d \ne \mu_-</code> and
+<code class="language-math math-inline">z + d \ne \mu_+</code>. <code class="language-math math-inline">\square</code></p>
+<p>Stated this way the result is the sharpest form of the obstruction: it is not that the
+interface reproduces an isospin weight badly, it is that the interface never reproduces
+one at all.</p>
 <h2>Two mechanisms, disjoint ranges</h2>
 <p>The isospin mechanism selects the bound channel and the interface mechanism produces
 the binding number, and it has never been shown that they are the same object. The

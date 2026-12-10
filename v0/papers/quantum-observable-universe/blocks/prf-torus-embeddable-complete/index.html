@@ -69,7 +69,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong><code class="language-math math-inline">m \ge 4</code>:</strong> then <code class="language-math math-inline">n \ge m + 1 \ge 5</code>, so <code class="language-math math-inline">(m-1)(n-1) \ge 3 \cdot 4 = 12 > 8</code>, and nothing survives.</li>
 </ul>
 <p><em>From the list to embedding.</em> Each of the six pairs has genus <code class="language-math math-inline">1, 2, 3, 4, 3, 4</code> respectively, all at most <code class="language-math math-inline">4</code>, so each of them embeds.</p>
-<p>The two directions together give the equivalence. Adding the unknot <code class="language-math math-inline">T_{1,0}</code>, which is not of the form <code class="language-math math-inline">1 &#x3C; m &#x3C; n</code>, completes the list of localized torus knots. In Lean the equivalence is <code>torus_embeddable_iff</code>, with <code>torusKnotEmbeddable</code> defined as the genus bound. The forward direction is a finite case check (<code>interval_cases</code>) over the box the product bound gives, and the reverse direction is a direct evaluation of the genus on the six pairs. <code class="language-math math-inline">\square</code></p>
+<p>The two directions together give the equivalence. Adding the unknot <code class="language-math math-inline">T_{1,0}</code>, which is not of the form <code class="language-math math-inline">1 &#x3C; m &#x3C; n</code>, completes the list of localized torus knots. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

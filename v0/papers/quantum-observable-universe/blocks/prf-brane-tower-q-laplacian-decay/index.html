@@ -71,7 +71,6 @@ addEventListener("DOMContentLoaded", () => {
   \Bigl|\frac{x}{1+x} - x\Bigr| \;\leq\; x^2 \;=\; \hbar_q^4\,(\lambda_k^{(q)})^2.</code></pre>
 <p>Squaring, summing over modes and applying Parseval gives <code class="language-math math-inline">\|T(\rho) - \hbar_q^2\Delta_q\rho\| \leq \hbar_q^4\|\Delta_q^2\rho\|</code>.</p>
 <p><strong>Step 4: The series.</strong> For <code class="language-math math-inline">0 \leq x &#x3C; 1</code> the geometric series gives <code class="language-math math-inline">\sum_{n \geq 1} (-1)^{n+1} x^n = x/(1+x)</code>. For <code class="language-math math-inline">x \geq 1</code> the terms <code class="language-math math-inline">x^n</code> do not tend to <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">\sum_{n\geq 1} x^n</code> diverges. <code class="language-math math-inline">\square</code></p>
-<p>The one-mode statements of Steps 2 to 4 are proved in Lean as <code>resolventMode_lt_one</code>, <code>resolventMode_sub_le</code>, <code>alternatingTower_hasSum</code> and <code>plusTower_not_summable</code> (<code>QOU.Observations.BraneTowerResolvent</code>).</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

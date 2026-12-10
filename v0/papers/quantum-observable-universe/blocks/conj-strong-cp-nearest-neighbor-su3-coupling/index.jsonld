@@ -31,6 +31,8 @@
     "su3",
     "ckm"
   ],
+  "leanRef": "qou:QOU.StandardModel.StrongCPNearestNeighborSU3.StrongCPNearestNeighborSU3Class",
   "text": "strong-cp-nearest-neighbor-su3-coupling.md",
+  "leanSource": "strong-cp-nearest-neighbor-su3-coupling.lean",
   "provenance": "authored"
 }

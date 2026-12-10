@@ -9195,7 +9195,7 @@
     {
       "id": "qou-0c19",
       "title": "Missing additive extensive term: is the inter-nucleon COLOR-TUBE channel (conj:inter-nucleon-channel-color-tube) its home? The arc-count diagnostic that motivated this is REFUTED — R²=0.83/0.26 are not in the cited witness (true 0.2653/0.0018, its own verdict \"weak\"), and arc count = A−1 so the fit is degenerate with A. W_{c1c2} now rests on the categorical argument alone. OPEN Q: does color-tube weighting saturate at A=4 giving ρ_4? Conditional on conj:s5-so3-fiber-action.",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-10v9",
@@ -9204,7 +9204,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-08-02T15:55:10Z",
-      "updatedAt": "2026-11-29T10:26:23Z",
+      "updatedAt": "2026-12-09T14:24:20Z",
       "preview": "---\n**Update 2026-08-30 (session arc-count-degeneracy, PR pending) — 🛑 THE TITLE'S\nEVIDENCE DOES NOT SURVIVE READING ITS OWN SOURCE. Re-scope before acting.**\n\nScope (a). Nothing refuted, nothing wired. This bean had a title and no body;\nthe title's diagnostic was its whole content, so this is most of it.\n\n**The citation does not match the witness.** The title asserts *\"per-isotope\nerror ∝ inter-",
       "file": "beans/defs/qou-0c19--localize-the-missing-additive-extensive-term-it-li.md",
       "page": "qou-0c19/"
@@ -14413,6 +14413,21 @@
       "page": "qou-2orh/"
     },
     {
+      "id": "qou-2pls",
+      "title": "2026-12-09 Swarm Quota Handover: Publishing, Wave-7B Accuracy Closures, Draft PRs #13318-#13324, Paper Detangle, & Chemistry Toolbox",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T16:38:56Z",
+      "updatedAt": "2026-12-09T16:44:55Z",
+      "preview": "## Context & Quota Pause (2026-12-09)\n\nWeekly quota reached the `<= 5%` reserve threshold after landing **80 merged PRs** across Waves 1–7 and the Paper PDF LaTeX hotfix onto `origin/main`. All subagents and background cron timers were cleanly terminated (`0` lost work), and all 7 in-flight worktree branches were committed, pushed to `origin`, and opened as Draft PRs (`#13318`–`#13324`).\n\n---\n\n## ",
+      "file": "beans/defs/qou-2pls--2026-12-09-swarm-quota-handover-publishing-wave-7b.md",
+      "page": "qou-2pls/"
+    },
+    {
       "id": "qou-2pnv",
       "title": "DERIVE-OR-RETRACT: B = -alpha*ln|tr_M| is posited - no derivation, nothing in Lean, only a notation-table row, and a dead citation",
       "status": "todo",
@@ -18964,14 +18979,14 @@
     {
       "id": "qou-4ljd",
       "title": "Remove local classical use (722 declarations whose own term is classical)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "epic",
       "priority": "medium",
       "parent": "qou-ifwe",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-12-09T13:39:09Z",
+      "updatedAt": "2026-12-09T14:24:20Z",
       "preview": "722 declarations name a classical constant in their own term: Classical.choose, Exists.choose, Classical.em, Classical.propDecidable (which the classical tactic and open Classical insert), Classical.byContradiction and byCases. Static counts on the same tree: 43 files with open Classical, 537 using the classical tactic, 17 using Classical.choose, Exists.choose or Classical.epsilon. Fix: supply Dec",
       "file": "beans/defs/qou-4ljd--remove-local-classical-use.md",
       "page": "qou-4ljd/"
@@ -23537,6 +23552,21 @@
       "preview": "## RESOLVED 2026-08-29 — refreshed to the proton pin and CODATA 2022\n\nOwner authorised the CODATA-vintage call (\"refresh on CODATA 2022 as needed\";\n\"2018 vintage/comparison, 2022 is current\"), which was the only thing gating\nthis.\n\nEvery cell recomputed from the canonical `alpha_em_inv_derived` at the proton\npin (the standing default) against CODATA 2022 = 137.035999177(21):\n\n  q^-1               ",
       "file": "beans/defs/qou-6dcc--alpha-em-table-cells-in-fine-structure-observation.md",
       "page": "qou-6dcc/"
+    },
+    {
+      "id": "qou-6dtd",
+      "title": "Q2-Rec-3: Draft lecturer-cadence story leads for 149 headless sections + run Milnor H1-H8 exposition-swarm-drain (DO-NOT-TOUCH-DERIVATIONS)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-aajn",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T16:44:57Z",
+      "updatedAt": "2026-12-09T16:44:57Z",
+      "preview": "Owner-approved Q2 Option 3 (2026-12-09): Add varied lecturer-cadence opening prose leads ('The previous section established X; the question this section settles is Y; the first move is Z') to all 149 sections missing opening prose plus chapter intro/outro bridges (detangler-integration-watcher.md Slot A/F), and upgrade Ch. 15 sec:jwst-aeon-initiations stubs alongside qou-lr2s. Follow with /exposit",
+      "file": "beans/defs/qou-6dtd--q2-rec-3-draft-lecturer-cadence-story-leads-for-14.md",
+      "page": "qou-6dtd/"
     },
     {
       "id": "qou-6dtu",
@@ -33430,6 +33460,21 @@
       "page": "qou-aabg/"
     },
     {
+      "id": "qou-aajn",
+      "title": "Stability Epic: Paper 5-Step / Archimedean-Wall Reorganization, Remark Purge, & Unwired-Lean Exposition Drain",
+      "status": "todo",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T16:44:56Z",
+      "updatedAt": "2026-12-09T16:44:56Z",
+      "preview": "## Measured Baseline (`8b27130bdf72`, 2026-12-09)\n\n- **Global Detangler Counts:** `31` chapters, `387` sections, `79` over-dense sections (`> 18` blocks, `H5`), `54` sparse sections (`< 3` blocks, `H4`), `149` sections missing opening lecturer-cadence `prose` leads (`missing-section-story`), `1,541` `remark` blocks vs `830` `thm/prop/lem/cor` blocks.\n- **Lean Reachability (`L6`):** `6,565` `QOU/*.",
+      "file": "beans/defs/qou-aajn--stability-epic-paper-5-step-archimedean-wall-reorg.md",
+      "page": "qou-aajn/"
+    },
+    {
       "id": "qou-aanp",
       "title": "A_ω route 2: pentagon/Faddeev–Volkov rigidity — two Φ_b faces forced to one datum (dup of #3813 authorized)",
       "status": "completed",
@@ -36936,14 +36981,14 @@
     {
       "id": "qou-b7w0",
       "title": "GAP: E0 energy scale underived, three sites call it derived",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:54Z",
-      "updatedAt": "2026-12-04T17:55:00Z",
+      "updatedAt": "2026-12-09T14:24:21Z",
       "preview": "E0 = m_e/(q(q-1)) and tower 1/(1-hbar_q^2) posited (owner 2026-11-22: candidate scale). Called derived in rem:energy-scale-planck, qbeta_e0_is_derived_probe.py, dashboard role (role fixed 3e607223c). Content blocks need owner consent. Related qou-y3bm. Report E.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (PR #11213, 37c64c239): Nega",
       "file": "beans/defs/qou-b7w0--gap-e0-energy-scale-underived-three-sites-call-it.md",
       "page": "qou-b7w0/"
@@ -52257,14 +52302,14 @@
     {
       "id": "qou-h1e0",
       "title": "GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:21Z",
-      "updatedAt": "2026-12-04T09:53:00Z",
+      "updatedAt": "2026-12-09T14:24:20Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-h1e0--gap-production-strong-part-is-short-once-the-coulo.md",
       "page": "qou-h1e0/"
@@ -56196,14 +56241,14 @@
     {
       "id": "qou-ihvf",
       "title": "Rank two of the fibre rests on a hypothesis in neither the axioms nor the N-table",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "critical",
       "parent": "qou-nt00",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T21:10:00Z",
-      "updatedAt": "2026-12-07T21:10:00Z",
+      "updatedAt": "2026-12-09T14:24:21Z",
       "preview": "Gap 1 (structural, undeclared). Axiom 5 gives Λ²V ≅ 1 but rank V = 2 needs rank Λ²V = C(n,2): `conj:fibre-rank-naturality`, equivalently the q→1 swap-specialisation hypothesis of `prop:transcription-fibre-rank-two`. Owner 2026-12-06: the axioms hold nothing fibre-level; the N-table still says \"Rank two is derived\". KG: 585 of 890 provable blocks sit downstream (via thm:su2-emergence); N9, N13, N16",
       "file": "beans/defs/qou-ihvf--rank-two-of-the-fibre-rests-on-a-hypothesis-in-n.md",
       "page": "qou-ihvf/"
@@ -64253,7 +64298,7 @@
       "page": "qou-lqh3/"
     },
     {
-      "id": "qou-lr2s--supra-planck-causal-cone-rebound-cores-and-jwst-li",
+      "id": "qou-lr2s",
       "title": "Supra-Planck causal-cone rebound cores and JWST Little Red Dots open-problem section (folio/speculative-open-problems/)",
       "status": "todo",
       "type": "task",
@@ -64265,7 +64310,7 @@
       "updatedAt": "2026-12-08T20:06:35Z",
       "preview": "Open coupled Fefferman-gravity + causal-cone `PolynomialQuantumStress` balance for supra-Planck rebound radius $R_{\\mathrm{rebound}}(M, q_0) \\gg \\ell_P$ (barriers at row truncation, $q = \\varphi$, and spiroid saddle $q = \\varphi^2$) + two falsifiable JWST LRD bridges ($z > 10$ heavy seeds from local-aeon/rebound cores; suppressed hard-X-ray corona & jetlessness from thermalization at $R_{\\mathrm{c",
       "file": "beans/defs/qou-lr2s--supra-planck-causal-cone-rebound-cores-and-jwst-li.md",
-      "page": "qou-lr2s--supra-planck-causal-cone-rebound-cores-and-jwst-li/"
+      "page": "qou-lr2s/"
     },
     {
       "id": "qou-lr57",
@@ -69997,15 +70042,15 @@
     {
       "id": "qou-nt01",
       "title": "N-table A: Orientation — derive the Reeb root ζ (N29)",
-      "status": "todo",
+      "status": "completed",
       "type": "epic",
       "priority": "high",
       "parent": "qou-nt00",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T16:00:00Z",
-      "updatedAt": "2026-12-04T16:00:00Z",
-      "preview": "N29: the root ζ, ζ^Ω = 1, of the Reeb step φ = ζⁿ. Grading, derivation and the sign of the weights are already derived (braiding orientation). Open: is ζ forced (e.g. primitive, or fixed by the q ↔ q⁻¹ bar involution / unitarity), or is the whole construction independent of which primitive root is taken (Galois orbit), so that the choice is a gauge? Either closes N29. N5 and N9 rest on N29.",
+      "updatedAt": "2026-12-09T14:24:21Z",
+      "preview": "N29: the root ζ, ζ^Ω = 1, of the Reeb step φ = ζⁿ. Grading, derivation and the sign of the weights are already derived (braiding orientation). Open: is ζ forced (e.g. primitive, or fixed by the q ↔ q⁻¹ bar involution / unitarity), or is the whole construction independent of which primitive root is taken (Galois orbit), so that the choice is a gauge? Either closes N29. N5 and N9 rest on N29.\n\nClose",
       "file": "beans/defs/qou-nt01--epic-n-table-orientation-derive-the-reeb-root-zeta-n29.md",
       "page": "qou-nt01/"
     },
@@ -80183,6 +80228,21 @@
       "page": "qou-r8hb/"
     },
     {
+      "id": "qou-r8nu",
+      "title": "Q1-Rec: 5-Step Arc + Archimedean-Wall Chapter Split (decompose 1074-block mass-theory into 12A/12B + Part III post-wall moves + split 79 dense sections)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-aajn",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T16:44:56Z",
+      "updatedAt": "2026-12-09T16:44:56Z",
+      "preview": "Owner-approved Q1 Option 1 (2026-12-09): Align Parts I-II strictly to pure T0..T4 [CommRing R] mathematics (Spine -> Zadachi -> Complements, zero numeric q0/CODATA leaks) and Part III to post-wall T5 R/CODATA/AME2020/PDG comparisons & chemistry. Split 1,074-block mass-theory (23 dense sections) into Pre-Archimedean Wedderburn/Transfer Spine (12A), Habiro/Plancherel-Wenzl/Crystal Tower (12B), and P",
+      "file": "beans/defs/qou-r8nu--q1-rec-5-step-arc-archimedean-wall-chapter-split-d.md",
+      "page": "qou-r8nu/"
+    },
+    {
       "id": "qou-r8s6",
       "title": "RC drain: knot-eigenbasis-complete (agreement stale)",
       "status": "todo",
@@ -87966,6 +88026,21 @@
       "preview": "## Why this bean\n\nAfter Route 11 (`qou-fivt`) **derived** the three numerators from the five-term\nrelation, the 5₂ sum rule's only remaining mathematical gap moved to **Route 8's\nanalytic transport** — and it is analytic, not arithmetic. This bean tracks\nclosing it.\n\nTwo sub-gaps were listed in `qou-8v3k`:\n\n1. the branch integer `k = 0` on `|x| = 1` — **now closed, see below**;\n2. the envelope the",
       "file": "beans/defs/qou-trns--make-route-8-transport-rigorous-branch-pinned-envelope-open.md",
       "page": "qou-trns/"
+    },
+    {
+      "id": "qou-trt3",
+      "title": "Q2-Rec-1: Triage & wire 2,008 unreached QOU/*.lean modules into paper exposition (L6 reachability ratchet)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-aajn",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T16:44:56Z",
+      "updatedAt": "2026-12-09T16:44:56Z",
+      "preview": "Owner-approved Q2 Option 1 (2026-12-09): Classify all 2,008 QOU/*.lean modules unreached from .ts lean.ref or chapter sibling .lean files (Transcendental 693, MassTheory 373, Nuclear 234, BraidsAndKnots 152, Core 126, StandardModel 86, BringsSurface 84, ...) into: (a) substantive theorems -> author thm+proof triples or attach lean.ref; (b) strangler helper splits -> wire parent imports; (c) supers",
+      "file": "beans/defs/qou-trt3--q2-rec-1-triage-wire-2008-unreached-qoulean-module.md",
+      "page": "qou-trt3/"
     },
     {
       "id": "qou-ts9e",
@@ -101059,6 +101134,21 @@
       "page": "qou-ylh9/"
     },
     {
+      "id": "qou-ylm8",
+      "title": "Q2-Rec-2: Retire construction-history & lab-log remarks to fsh-guts across 1,541 remark blocks (2026-12-07 one-voice rule)",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-aajn",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-09T16:44:57Z",
+      "updatedAt": "2026-12-09T16:44:57Z",
+      "preview": "Owner-approved Q2 Option 2 (2026-12-09): Sweep 1,541 remark blocks (led by mass-theory 296, quantum-observable-universes 115, predicted-spectra 112, observations 104, nuclear-interactions 94, brings-surface 91). Retire blocks/paragraphs recording only paper-construction history, superseded drafts, or status banners to fsh-guts (fsh-guts-recycle-bin.md), split multi-topic kitchen-sink remarks (bloc",
+      "file": "beans/defs/qou-ylm8--q2-rec-2-retire-construction-history-lab-log-remar.md",
+      "page": "qou-ylm8/"
+    },
+    {
       "id": "qou-ylma",
       "title": "dilog Part-B joint-route conditional closure: tendsto_partB_total_joint_of_no_resonance (W-P1 capstone + W-P2 tail → Li2 x - pi^2/3), sorry-free",
       "status": "todo",
@@ -110073,13 +110163,13 @@
         "status": "in-progress",
         "epics": 27,
         "total": 931,
-        "closed": 348,
-        "open": 583,
+        "closed": 349,
+        "open": 582,
         "inProgress": 27,
-        "todo": 556,
+        "todo": 555,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.37379162191192267,
+        "share": 0.3748657357679914,
         "page": "qou-10v9/"
       },
       {
@@ -110089,13 +110179,13 @@
         "status": "in-progress",
         "epics": 9,
         "total": 51,
-        "closed": 24,
-        "open": 27,
-        "inProgress": 11,
+        "closed": 25,
+        "open": 26,
+        "inProgress": 10,
         "todo": 16,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.47058823529411764,
+        "share": 0.49019607843137253,
         "page": "qou-ifwe/"
       },
       {
@@ -110185,13 +110275,13 @@
         "status": "todo",
         "epics": 7,
         "total": 13,
-        "closed": 0,
-        "open": 13,
+        "closed": 2,
+        "open": 11,
         "inProgress": 1,
-        "todo": 12,
+        "todo": 10,
         "draft": 0,
         "unclassified": 0,
-        "share": 0,
+        "share": 0.15384615384615385,
         "page": "qou-nt00/"
       },
       {
@@ -110279,15 +110369,15 @@
         "title": "Stability",
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
-        "epics": 39,
-        "total": 613,
+        "epics": 40,
+        "total": 619,
         "closed": 401,
-        "open": 212,
+        "open": 218,
         "inProgress": 40,
-        "todo": 170,
+        "todo": 176,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6541598694942904,
+        "share": 0.6478190630048465,
         "page": "qou-5vkl/"
       },
       {
@@ -110307,9 +110397,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 420,
+    "orphanOpen": 418,
     "openTotal": 2235,
-    "coveredOpen": 1802,
+    "coveredOpen": 1804,
     "duplicateIds": 0
   }
 }

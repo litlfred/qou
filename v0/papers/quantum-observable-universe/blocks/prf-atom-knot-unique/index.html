@@ -72,8 +72,7 @@ one-dimensional character.</p>
 <p><em>The Hecke image.</em> The generators <code class="language-math math-inline">\sigma_i</code> of <code class="language-math math-inline">H_n(q)</code> are units, with
 <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - (q - q^{-1})</code>, and they satisfy the braid and
 far-commutation relations, so <code class="language-math math-inline">\sigma_i \mapsto \sigma_i</code> defines a group
-homomorphism <code class="language-math math-inline">B_n \to H_n(q)^\times</code>, <code class="language-math math-inline">\beta \mapsto T_\beta</code> (formal check:
-<code>heckeRep</code>).</p>
+homomorphism <code class="language-math math-inline">B_n \to H_n(q)^\times</code>, <code class="language-math math-inline">\beta \mapsto T_\beta</code>.</p>
 <p><em>The trace term.</em> A Markov trace on the Hecke tower is a linear functional on
 each <code class="language-math math-inline">H_n(q)</code>, so <code class="language-math math-inline">T_{\beta_1} = T_{\beta_2}</code> gives
 <code class="language-math math-inline">\mathrm{tr}(T_{\beta_1}) = \mathrm{tr}(T_{\beta_2})</code>.</p>
@@ -81,14 +80,12 @@ each <code class="language-math math-inline">H_n(q)</code>, so <code class="lang
 relation, because <code class="language-math math-inline">q^2 = (q - q^{-1})\,q + 1</code>, and trivially respects the braid
 and commutation relations; it therefore extends to an algebra character
 <code class="language-math math-inline">\chi : H_n(q) \to R</code>. On a braid image it gives <code class="language-math math-inline">\chi(T_\beta) = q^{e(\beta)}</code>,
-since both sides are homomorphisms on <code class="language-math math-inline">B_n</code> that agree on the generators
-(formal check: <code>heckeChar_heckeRep</code>). Applying <code class="language-math math-inline">\chi</code> to
+since both sides are homomorphisms on <code class="language-math math-inline">B_n</code> that agree on the generators. Applying <code class="language-math math-inline">\chi</code> to
 <code class="language-math math-inline">T_{\beta_1} = T_{\beta_2}</code> gives <code class="language-math math-inline">q^{e(\beta_1) - e(\beta_2)} = 1</code>, and as <code class="language-math math-inline">q</code>
 is not a root of unity, <code class="language-math math-inline">e(\beta_1) = e(\beta_2)</code>.</p>
 <p><em>Conclusion.</em> Both the trace and the normalising factor agree, for every choice
 of the normalisation constants, so
-<code class="language-math math-inline">\mathrm{tr}_M(\hat\beta_1) = \mathrm{tr}_M(\hat\beta_2)</code> (formal check:
-<code>atom_knot_unique_markov</code>).</p>
+<code class="language-math math-inline">\mathrm{tr}_M(\hat\beta_1) = \mathrm{tr}_M(\hat\beta_2)</code>.</p>
 <p><strong>Scope.</strong>
 Concluding that the closures themselves are isotopic would treat the Hecke
 quadratic relation <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code> as a Reidemeister II

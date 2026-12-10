@@ -135,17 +135,14 @@ number theory. The framework specifies only the choice of the three knots <code 
 algebraic coincidence. The mass predictions
 and the categorical derivation live entirely over <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>. They function independently of whether the volumes are transcendental, algebraic, or
 rational.</p>
-<p><strong>Lean statement.</strong> For every complex root <code class="language-math math-inline">z</code> of <code class="language-math math-inline">z^3 - z^2 + 1</code> with
+<p><strong>Transcendence over <code class="language-math math-inline">\mathbb{Q}</code>.</strong> For every complex root <code class="language-math math-inline">z</code> of <code class="language-math math-inline">z^3 - z^2 + 1</code> with
 positive imaginary part, the three real numbers <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3)</code>,
-<code class="language-math math-inline">3\,D(z)</code> and <code class="language-math math-inline">8G</code> are algebraically independent over <code class="language-math math-inline">\mathbb{Q}</code>. Here
-<code class="language-math math-inline">\mathrm{Cl}_2</code> is the Clausen function, <code class="language-math math-inline">D</code> is the Bloch--Wigner function
-and <code class="language-math math-inline">G</code> is Catalan's constant, each defined in Lean as a series. These are
-<code class="language-math math-inline">\mathrm{Vol}(4_1)</code>, <code class="language-math math-inline">\mathrm{Vol}(5_2)</code> and <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3)</code> by
-classical hyperbolic geometry; that identification is not formalised. The
-Lean states independence over <code class="language-math math-inline">\mathbb{Q}</code>. Over <code class="language-math math-inline">\mathbb{Q}[q, q^{-1}]</code> with
+<code class="language-math math-inline">3\,D(z)</code> and <code class="language-math math-inline">8G</code> are conjectured to be algebraically independent over <code class="language-math math-inline">\mathbb{Q}</code>, where
+<code class="language-math math-inline">\mathrm{Cl}_2</code> is the Clausen function, <code class="language-math math-inline">D</code> is the Bloch--Wigner function,
+and <code class="language-math math-inline">G</code> is Catalan's constant, corresponding by classical hyperbolic geometry to
+<code class="language-math math-inline">\mathrm{Vol}(4_1)</code>, <code class="language-math math-inline">\mathrm{Vol}(5_2)</code>, and <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3)</code>. Over <code class="language-math math-inline">\mathbb{Q}[q, q^{-1}]</code> with
 <code class="language-math math-inline">q</code> a formal variable this is the same statement, since the three numbers are
-constants. The clause over <code class="language-math math-inline">\mathbb{Q}(q_0)</code> depends on the measured value
-<code class="language-math math-inline">q_0</code> and is not part of the Lean statement.</p>
+constants, whereas the stronger clause over <code class="language-math math-inline">\mathbb{Q}(q_0)</code> depends additionally on the calibrated value <code class="language-math math-inline">q_0</code>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 

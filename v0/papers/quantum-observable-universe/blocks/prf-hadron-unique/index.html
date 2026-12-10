@@ -71,17 +71,16 @@ algebra.</p>
 <p><em>The Hecke class of a hadron.</em> The generators <code class="language-math math-inline">\sigma_i</code> of <code class="language-math math-inline">H_n(R, q)</code> are units,
 with <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - (q - q^{-1})</code>, and satisfy the braid and
 far-commutation relations, so <code class="language-math math-inline">\sigma_i \mapsto \sigma_i</code> defines a homomorphism
-from the braid group to the units of <code class="language-math math-inline">H_n(R, q)</code> (formal check: <code>heckeRep</code>). The
+from the braid group to the units of <code class="language-math math-inline">H_n(R, q)</code>. The
 Hecke class <code class="language-math math-inline">T_\beta</code> of a hadron is the image of its linking braid <code class="language-math math-inline">\beta</code>.
 Isotopic linking braids are equal in the braid group and so have the same Hecke
-class (formal check: <code>heckeClass_eq_of_braid_eq</code>).</p>
+class.</p>
 <p><em>Equal normal forms give equal classes.</em> Write <code class="language-math math-inline">\mathrm{nf}(x)</code> for the
 <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hecke-normal-form">Hecke normal form</a> of <code class="language-math math-inline">x \in H_n(R, q)</code>; it is a
 word that evaluates to <code class="language-math math-inline">x</code>. If <code class="language-math math-inline">\mathrm{nf}(T_\beta) = \mathrm{nf}(T_{\beta'})</code>, evaluating both
 sides gives <code class="language-math math-inline">T_\beta = T_{\beta'}</code>.</p>
 <p><em>The invariants.</em> A linear functional on <code class="language-math math-inline">H_n(R, q)</code>, in particular a Markov
-trace on the Hecke tower, applied to equal elements gives equal values (formal
-check: <code>hadron_unique_hecke</code>, which bundles the isotopy step and this one). Only
+trace on the Hecke tower, applied to equal elements gives equal values. Only
 the Hecke class enters: the constituents and localisation points of the two
 hadrons play no part in the argument and are not compared.</p>
 <p>The converse, from equal Hecke classes back to isotopic braids, is not claimed:
