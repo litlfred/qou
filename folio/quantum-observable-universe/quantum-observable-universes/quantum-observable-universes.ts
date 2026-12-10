@@ -350,6 +350,7 @@ export default chapter({
       blocks: [
         "observation-observer-colimit-intro",
         "observation",
+        "observation-photon-probe",
         "observation-energy",
         "observation-energy-proof",
         "two-observer-parallelogram",
