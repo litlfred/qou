@@ -193,6 +193,9 @@
   },
   "crates/hecke-engine/src/kg.rs": {
    "float": "the KG-to-f64 boundary: parses KG decimal strings into exact BigRational, does all arithmetic exactly, and rounds to f64 once for the f64 bins; the only f64 here are the return types of that single rounding (API boundary to the deliberate f64 bins)"
+  },
+  "crates/qou-mesh-wasm/src/lib.rs": {
+   "truncation": "Vec::truncate shortens the potential vector after a Kron / star-mesh elimination; a length cut, not a series truncated at a fixed order"
   }
  }
 }
