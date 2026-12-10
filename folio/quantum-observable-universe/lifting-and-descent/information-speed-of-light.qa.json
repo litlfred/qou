@@ -3,9 +3,9 @@
   "label": "def:information-speed-of-light",
   "kind": "definition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/information-theory/information-speed-of-light.ts",
-    "md": "folio/quantum-observable-universe/information-theory/information-speed-of-light.md",
-    "lean": "folio/quantum-observable-universe/information-theory/information-speed-of-light.lean"
+    "ts": "folio/quantum-observable-universe/lifting-and-descent/information-speed-of-light.ts",
+    "md": "folio/quantum-observable-universe/lifting-and-descent/information-speed-of-light.md",
+    "lean": "folio/quantum-observable-universe/lifting-and-descent/information-speed-of-light.lean"
   },
   "source_hashes": {
     "md": "d967383cade0",
