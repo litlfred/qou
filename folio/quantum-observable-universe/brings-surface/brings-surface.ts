@@ -126,6 +126,16 @@ export default chapter({
         "descartes-elliptic-curve-proof",
         "complexified-cartan-modular-double-hitchin",
         "complexified-cartan-modular-double-hitchin-proof",
+        "q-reeb-flow-on-color-coords",
+        "six-canonical-knot-operators",
+        "six-canonical-knot-operators-table-data",
+        "six-canonical-knot-operators-proof",
+        "six-canonical-knot-operators-context",
+        "garside-as-compound-flow",
+        "ramified-disc-fusion",
+        "ramified-disc-fusion-proof",
+        "reeb-bundle-complement-equals-volume",
+        "torus-knot-zero-volume-via-reeb",
       ],
     }),
     section({
@@ -247,6 +257,7 @@ export default chapter({
         "levi-degeneracy-conjecture",
         "core-levi-interpretation",
         "townsend-biot-savart-strain",
+        "leray-profile",
       ],
     }),
     section({
@@ -344,6 +355,7 @@ export default chapter({
         "radial-projection",
         "four-colourability",
         "four-colour-theorem",
+        "ramified-disc-fusion-interpretation",
       ],
     }),
     section({

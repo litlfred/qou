@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `braid_action_tensor` builds the representation of $B_3$ on $V^{\\otimes 3}$ from the Yang–Baxter equation; the homomorphism $B_n \\to \\mathrm{Aut}(V^{\\otimes n})$ for general $n \\geq 2$ is not formalised." },
+    { kind: "note", date: "2026-12-10", body: "Formalised for every $n$ (owner card 2026-12-10, \"Formalise general n\"): `braid_action_tensor V m : BraidGroup m →* Aut (tensorPow V (m + 1))` out of the corpus Artin presentation, from `far_comm` and `braid_rel` (induction on $n$, generators indexed from 0) and `topGen_braid` (coherence plus `yang_baxter_braiding`). No ring, no `sorry`, no custom axiom; axioms propext, Classical.choice, Quot.sound. Compiled single-threaded 2026-12-10." },
   ],
   label: "prop:braid-action-tensor",
   lean: { ref: "qou:QOU.Braiding.braid_action_tensor",
