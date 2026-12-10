@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-09T16:38:56Z
-updated_at: 2026-12-09T16:44:55Z
+updated_at: 2026-12-10T00:32:21Z
 parent: qou-5vkl
 ---
 
@@ -104,3 +104,9 @@ Resume in order of highest immediate impact / completion percentage:
   - `Created qou-trt3 qou-trt3--q2-rec-1-triage-wire-2008-unreached-qoulean-module.md`
   - `Created qou-ylm8 qou-ylm8--q2-rec-2-retire-construction-history-lab-log-remar.md`
   - `Created qou-6dtd qou-6dtd--q2-rec-3-draft-lecturer-cadence-story-leads-for-14.md`
+
+
+### Priority C — Deferred Corpus-Wide Knuth Mathematical Writing QA & Voice Sweep (`qou-8gjf`, DO NOT RUN TODAY)
+- **Queued Epic Bean:** `qou-8gjf` (*Corpus-Wide Knuth Mathematical Writing QA, Voice Overlay, and Authoring Audit Sweep (post folio-assistant-sci#294)*).
+- **Upstream PR:** `litlfred/folio-assistant-sci#294` (`claude/knuth-mathematical-writing-voice-methodology-qa-20261209`, SHA `5f6cbb9`) — ingests Knuth–Larrabee–Roberts `STAN-CS-88-1193` (`109` JSON-LD KG nodes), `methodologies/knuth-mathematical-writing.{md,prov.jsonld}`, `skills/voices/knuth/` (`16` cited rules `K1`–`K16`), `pipeline/qa-checkers-knuth.ts` (`4` automated checkers), and `5` `authoring-math` skills + W3C PROV logs.
+- **Execution trigger (next quota window, NOT today):** After `folio-assistant-sci#294` merges and `qou` re-pins `folio-assistant-sci`, run `bun run folio-assistant-sci/pipeline/qa-checkers-knuth.ts folio/` and shard the chapter-by-chapter `voice-knuth` + Lamport structured-proof + subscript-economy audit across all existing `qou` content blocks.
