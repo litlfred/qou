@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2244,
+      "count": 2250,
       "unit": "open beans"
     }
   },
@@ -6101,6 +6101,21 @@
       "page": "k7ki/"
     },
     {
+      "id": "k8dj",
+      "title": "Bring S5 action on the quantum character variety: conjecture, statement only",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T18:49:54Z",
+      "updatedAt": "2026-12-10T18:49:54Z",
+      "preview": "Tracking bean for `conj:bring-factorization-homology-s5-action` (speculations paper, chapter q-geometric-langlands, section \"q-Local systems\"; branch `claude/bzbj-bring-s5-conjecture-2026-12-10`).\n\nOwner card 2026-12-10, verbatim option: \"C1 Bring S₅ action (statement only)\". The conjecture is stated only, with no computation.\n\nWhat is settled (stated in the block):\n- S5 is a subgroup of Mod(Σ4) a",
+      "file": "beans/defs/k8dj--bring-s5-action-on-quantum-character-variety-conj.md",
+      "page": "k8dj/"
+    },
+    {
       "id": "k9td",
       "title": "Koide tau-forcing derivation — is Q=2/3 a categorical constraint or a fit?",
       "status": "completed",
@@ -11174,6 +11189,21 @@
       "preview": "Claimed by project thread 'Drain mass-theory proofs, blocks q–z' (session https://claude.ai/code/session_01Qmmkt7HwryZ7QMPcdFsS6q), 2026-12-07. From scripts/result-completeness-ratchet.py on main a30b40654. Excludes blocks touched by open PRs #13189, #13059, #13027, #10305 and the 14 fail verdicts recorded by the Lean-backing thread (#13135), which await owner cards.\n\nDisagreements (fix needs an i",
       "file": "beans/defs/qou-165j--result-completeness-drain-mass-theory-qz-disagreem.md",
       "page": "qou-165j/"
+    },
+    {
+      "id": "qou-16nc",
+      "title": "Folding dictionary (a): match the QOU Hecke R-matrix with Kashaev's four-factor R-matrix through J_N = <K>_N",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T19:00:00Z",
+      "updatedAt": "2026-12-10T19:00:00Z",
+      "preview": "Tracks `conj:pachner-pentagon-borromean` (folding dictionary, owner card selection 2026-12-10 relayed: *\"C2 folding dictionary as beans\"* — beans only, no new block). Read first: the conjecture carries the M2 audit verdict INTENT-MISMATCH (Pachner invariance forces the difference between decompositions to 0, contradicting its −3/4 claim; `docs/audits/2026-11-28-conjecture-audit-M2.md`), so this wo",
+      "file": "beans/defs/qou-16nc--match-qou-hecke-r-matrix-to-kashaev-four-factor-r.md",
+      "page": "qou-16nc/"
     },
     {
       "id": "qou-16nw",
@@ -28160,7 +28190,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-06T19:24:56Z",
-      "updatedAt": "2026-12-07T00:45:00Z",
+      "updatedAt": "2026-12-10T19:30:00Z",
       "preview": "Single work item for the MISSING SYMMETRY (isospin / asymmetry) term in the binding model behind composite beta Q. Written 2026-12-06 by thread \"Trace origin of each binding term\". Scope (a) diagnostics throughout: nothing wired, nothing Derived, every score a Conditional comparison with a decoy null. Related beans: qou-r6r0 (pairing), qou-h1e0 (strong part short), qou-o16c (asymmetry about half),",
       "file": "beans/defs/qou-8d6i--gap-missing-isospin-symmetry-term-in-binding-full.md",
       "page": "qou-8d6i/"
@@ -50252,6 +50282,21 @@
       "page": "qou-g5sp/"
     },
     {
+      "id": "qou-g5ue",
+      "title": "Folding dictionary (c): which Pachner moves relate the octahedral triangulations across Reidemeister II and III",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T19:00:00Z",
+      "updatedAt": "2026-12-10T19:00:00Z",
+      "preview": "Tracks `conj:pachner-pentagon-borromean` (folding dictionary, owner card selection 2026-12-10 relayed: *\"C2 folding dictionary as beans\"* — beans only, no new block). Read first: the conjecture carries the M2 audit verdict INTENT-MISMATCH (Pachner invariance forces the difference between decompositions to 0, contradicting its −3/4 claim; `docs/audits/2026-11-28-conjecture-audit-M2.md`), so this wo",
+      "file": "beans/defs/qou-g5ue--count-pachner-and-0-2-moves-for-reidemeister-ii-iii.md",
+      "page": "qou-g5ue/"
+    },
+    {
       "id": "qou-g66h",
       "title": "Session: deltalambda per-pair bond scalar — graded-dim two-anchor no-go (PR #4300)",
       "status": "scrapped",
@@ -63032,6 +63077,21 @@
       "page": "qou-l6k7/"
     },
     {
+      "id": "qou-l71h",
+      "title": "Folding dictionary (b): Lean — one shaped 2↔3 move as an instance of the quantum-plane pentagon",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T19:00:00Z",
+      "updatedAt": "2026-12-10T19:00:00Z",
+      "preview": "Tracks `conj:pachner-pentagon-borromean` (folding dictionary, owner card selection 2026-12-10 relayed: *\"C2 folding dictionary as beans\"* — beans only, no new block). Read first: the conjecture carries the M2 audit verdict INTENT-MISMATCH (Pachner invariance forces the difference between decompositions to 0, contradicting its −3/4 claim; `docs/audits/2026-11-28-conjecture-audit-M2.md`), so this wo",
+      "file": "beans/defs/qou-l71h--lean-one-shaped-2-3-move-as-a-quantum-plane-pentagon.md",
+      "page": "qou-l71h/"
+    },
+    {
       "id": "qou-l790",
       "title": "Triage the 106 CRITICAL script-QA findings surfaced by the qou-z8x9 sweeper fix",
       "status": "completed",
@@ -73006,6 +73066,21 @@
       "preview": "Once registered, the bare-string citations in the probe and the witness's sources list should become the bib key, so validate-bib can see them and the Lean -- Ref: convention (§1) is satisfiable for the Tjon/4N-force claims.\n\n**From the source**\n- §II.B, eq. (2.8) and the discussion on p.13 — Weinberg power counting: two-, three-, and four-nucleon forces begin to contribute at orders nu = 0, 2 and",
       "file": "beans/defs/qou-otpa--cite-08111338v1pdf-at-computationsdeltalambdamu4-v.md",
       "page": "qou-otpa/"
+    },
+    {
+      "id": "qou-ou7a",
+      "title": "Ingest full text of the dilog-salvage sources into library/ (located, not fetched)",
+      "status": "todo",
+      "type": "task",
+      "priority": "low",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T19:20:00Z",
+      "updatedAt": "2026-12-10T19:20:00Z",
+      "preview": "Owner card selection (2026-12-10, relayed): *\"Ingest the cited sources\"*. Bibliographic nodes were created in PR #13377 from metadata checked through arxiv.org and the authors' publication list: `kashaev1996-heisenberg-double` (q-alg/9503005), `gangl2016-weight4` (arXiv 1609.05557), `chen-zhu-twist-knots-ii-2023` (arXiv 2307.13670), `ohtsuki2017-seven-crossings` (IJM 28 (2017) 1750096), and `ohtsu",
+      "file": "beans/defs/qou-ou7a--ingest-full-text-of-dilog-salvage-sources.md",
+      "page": "qou-ou7a/"
     },
     {
       "id": "qou-ougq",
@@ -108333,6 +108408,21 @@
       "page": "zine/"
     },
     {
+      "id": "ziqb",
+      "title": "Muon type-B block: T0 = diag(q^2, 1) is the Verma M(0) K-matrix value, not any finite-dimensional core",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T18:49:54Z",
+      "updatedAt": "2026-12-10T18:49:54Z",
+      "preview": "Owner card 2026-12-10, verbatim option: \"Yes, open an item (Recommended)\".\n\nBlock: `thm:type-b-muon-equipartition-discharge` (folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge.md, with -comparison.md). Lean: folio/quantum-observable-universe/lean/QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean, defs `typeBSpinorT0` = diag(q^2, 1) and `typeBReflectionDefectTra",
+      "file": "beans/defs/ziqb--muon-type-b-t0-diag-q2-1-is-verma-m0-convention.md",
+      "page": "ziqb/"
+    },
+    {
       "id": "zkdd",
       "title": "Opt2: Whipple involution vs rotation probe (7/7)",
       "status": "completed",
@@ -110532,8 +110622,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 419,
-    "openTotal": 2244,
+    "orphanOpen": 425,
+    "openTotal": 2250,
     "coveredOpen": 1812,
     "duplicateIds": 0
   }

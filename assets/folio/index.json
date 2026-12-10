@@ -54990,6 +54990,11 @@
           "size": "2.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/ProtonSecondFunctional.lean",
+          "bytes": 18868,
+          "size": "18.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/ProtonTowerBound.lean",
           "bytes": 5870,
           "size": "5.7 KB"
