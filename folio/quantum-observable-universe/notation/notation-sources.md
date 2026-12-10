@@ -3,13 +3,13 @@
 
 The symbol register above is the primary notation index. Notation that a chapter fixes for its own use is introduced where it is used. This list links all 22 of those places, grouped by volume, so the register and the chapters can be read together.
 
-### Volume 0: Prolegomena
+### Volume 0: Prologue
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Physics notation and partially applied slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | [Introduction](#chap:introduction) |
 
-### Volume I: Quantum Universes and their Models
+### Volume I: Braided Monoidal Foundations
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
@@ -20,42 +20,37 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Notation and special cases | [sec:notation-special-cases](#sec:notation-special-cases) | [Quantum Observable Universes](#chap:qou) |
 | Notation for the categorical action | [sec:categorical-action-notation](#sec:categorical-action-notation) | [Quantum Observable Universes](#chap:qou) |
 | Categorical-action notation for $\mathrm{SU}(2)$ | [ex:categorical-action-notation-su2](#ex:categorical-action-notation-su2) | [Quantum Observable Universes](#chap:qou) |
-| Tanaka–Webster inner product notation | [sec:webster-inner-product](#sec:webster-inner-product) | [Models of QOUs](#chap:models-qou) |
-| Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ | [rem:conway-normal-form](#rem:conway-normal-form) | [Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations](#app:surreals) |
 
-### Volume II: Braids, Hecke Algebras and the Mass Endomorphism
+### Volume II: Transcription
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
+| Tanaka–Webster inner product notation | [sec:webster-inner-product](#sec:webster-inner-product) | [Models of QOUs](#chap:models-qou) |
 | Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections | [def:bar-involution](#def:bar-involution) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Knot and link notation | [sec:knot-notation-convention](#sec:knot-notation-convention) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Three uses of Markov in this paper | [rem:markov-disambiguation](#rem:markov-disambiguation) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Bar-involution | [rem:bar-involution-properties](#rem:bar-involution-properties) | [Braids and Knots](#chap:path-integrals-braiding) |
 | Saturation, and notation for the full-twist and mass endomorphism | [rem:categorical-neutrality-saturated-shells-notation](#rem:categorical-neutrality-saturated-shells-notation) | [The Mass Endomorphism](#chap:mass-endomorphism) |
-
-### Volume III: Bring's Surface
-
-| Notation | Where | Chapter |
-|----------|-------|---------|
 | The three Euler characteristics, and the trace that is not one | [rem:three-euler-characteristics](#rem:three-euler-characteristics) | [Bring's Surface](#chap:brings-surface) |
 
-### Volume IV: Particles and Couplings
+### Volume IV: Particles, Matter and Dynamics
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Scope, Borromean corollary, chirality, and notation for the $H_3$ Wenzl weights | [rem:h3-markov-wenzl-weights-context](#rem:h3-markov-wenzl-weights-context) | [Mass Analysis](#chap:mass-theory) |
 | Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Mass Analysis](#chap:mass-theory) |
+| Surreal notation — quick cheat sheet (formal development in appendix) | [rem:surreal-notation-cheat-sheet](#rem:surreal-notation-cheat-sheet) | [Stochastic Mechanics](#chap:stochastic-mechanics) |
+
+### Volume V: Empirical Comparisons
+
+| Notation | Where | Chapter |
+|----------|-------|---------|
 | Topological knot formulas for fundamental and composite particles | [rem:knot-formula-table](#rem:knot-formula-table) | [Predicted Particle Spectra](#chap:predicted-spectra) |
 
-### Volume V: Nuclei, Atoms and Molecules
+### Appendices
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-knot-atlas-registry](#rem:recursive-atom-knot-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms) |
-
-### Volume VI: Dynamics, Information and Emergence
-
-| Notation | Where | Chapter |
-|----------|-------|---------|
-| Surreal notation — quick cheat sheet (formal development in appendix) | [rem:surreal-notation-cheat-sheet](#rem:surreal-notation-cheat-sheet) | [Stochastic Mechanics](#chap:stochastic-mechanics) |
+| Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$ | [rem:conway-normal-form](#rem:conway-normal-form) | [Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations](#app:surreals) |
