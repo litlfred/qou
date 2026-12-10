@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-chirality-avg-content",
       "title": "Produce chirality-avg-content.witness.json",
-      "description": "Run the computation `computations/chirality_avg_content.py`, which writes `computations/chirality-avg-content.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/chirality_avg_content.py`, which writes `computations/chirality-avg-content.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

@@ -32,8 +32,7 @@
     "references/wenzl1988",
     "references/yekutieli2015",
     "references/kimlee2018",
-    "references/webster-williamson-2014-markov",
-    "references/codata2022"
+    "references/webster-williamson-2014-markov"
   ],
   "tags": [
     "normalization",
@@ -149,38 +148,6 @@ steps:</p>
 <p>where the sum runs over <code class="language-math math-inline">\lambda \vdash n</code> with <code class="language-math math-inline">\ell(\lambda) \leq 2</code>, every other character being annihilated, and <code class="language-math math-inline">y_{(n-k,k)} = [\,n-2k+1\,]_q / [2]_q^{\,n}</code>. Equivalently <code class="language-math math-inline">\mathrm{tr}_M</code> factors through <code class="language-math math-inline">\mathrm{TL}_n(q)</code>, whose dimension is <code class="language-math math-inline">\mathrm{Catalan}(n)</code> <span class="cite" data-keys="kimlee2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kimlee2018/">Kim and Lee 2018</a>]</span>, and the surviving blocks carry <code class="language-math math-inline">\sum d_\lambda^2 = \mathrm{Catalan}(n)</code> of the <code class="language-math math-inline">n!</code> dimensions of <code class="language-math math-inline">H_n(q)</code>. For a geometric construction of a two-parameter trace on the Hecke algebra whose expansion in irreducible characters is given by Lusztig's Fourier transform and mixed Poincaré polynomials of character sheaves, see <span class="cite" data-keys="webster-williamson-2014-markov">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/webster-williamson-2014-markov/">Webster and Williamson 2014</a>]</span>, Cor. 13.</p>
 <h2>Discussion</h2>
 <p>This proposition is a structural theorem about the representation theory of the Hecke algebra. No fitting or empirical input enters, and no numerical <code class="language-math math-inline">q_0</code>: the selection is division-free over a generic commutative domain. What it is <strong>conditional</strong> on is one named categorical premise, which is open: that the mass-channel trace is the categorical trace of the fibre action on <code class="language-math math-inline">V^{\otimes n}</code>. Conditional-proved is not premise-established.</p>
-<h2>Computational consequence</h2>
-<p>The QOU production stack computes <code class="language-math math-inline">\mathrm{tr}_M</code> on the canonical atomic word (11 letters on 3 strands for the two <code class="language-math math-inline">A = 1</code> atoms, 23 on 6 strands for the deuteron) through two independent colour-weighted paths: the Gröbner-Shirshov reduction and the Frobenius combiner <code class="language-math math-inline">\sum_\lambda y_\lambda \chi^\lambda</code>. At the proton-anchored <code class="language-math math-inline">q_0</code>, for the SU(2)/Temperley–Lieb (Jones) Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code>:</p>
-<table>
-<thead>
-<tr>
-<th>atom</th>
-<th align="right"><code class="language-math math-inline">\mathrm{tr}_M(\beta_{\rm atom}, q_0)</code></th>
-<th align="right">peel vs combiner</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>proton</td>
-<td align="right"><code class="language-math math-inline">0.62932840220292192</code></td>
-<td align="right"><code class="language-math math-inline">1.02 \times 10^{-50}</code></td>
-</tr>
-<tr>
-<td>neutron</td>
-<td align="right"><code class="language-math math-inline">0.47513351715568221</code></td>
-<td align="right"><code class="language-math math-inline">3.12 \times 10^{-50}</code></td>
-</tr>
-<tr>
-<td>deuteron</td>
-<td align="right"><code class="language-math math-inline">0.15196833920423161</code></td>
-<td align="right"><code class="language-math math-inline">1.15 \times 10^{-51}</code></td>
-</tr>
-</tbody>
-</table>
-<p>The agreement column is the residual between those two paths at 50 dps, and it sits at the serialization floor rather than at any tolerance the computation imposes; the L1 target is <code class="language-math math-inline">1</code> ppQ (<code class="language-math math-inline">10^{-15}</code>), which it clears by 35 orders.</p>
-<blockquote>
-<p><strong>Two scope notes on the cross-check, both material.</strong> <em>(i)</em> Two <strong>further</strong> paths exist, Hoefsmit (Rust canonical-<code class="language-math math-inline">\chi</code>) and Habiro, and the four-way cross-check compares all four, but those two legs are <strong>colour-blind</strong>: they carry no <code class="language-math math-inline">\delta</code> colour split, so they diverge from the colour-weighted pair by up to <code class="language-math math-inline">3.24\times 10^{-9}</code> (measured on a fresh gate run, worst case the deuteron), which the gate reports as its <code>(cb≠)</code> status rather than as a failure. The <code class="language-math math-inline">1</code> ppQ certification therefore rests on the <strong>two</strong> colour-weighted paths tabulated above, and the four-way comparison does not enter it. <em>(ii)</em> That gate is <strong>muon-canonical</strong>: it refuses to run off the ideal CAL-2 pin, so it certifies at <code class="language-math math-inline">q_0^{(\mu)}</code>, while the table above is evaluated at the canonical proton pin. The two pins differ by <code class="language-math math-inline">11.6</code> ppb (measured against the CODATA-2022 <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> muon pin), which is the <code class="language-math math-inline">\mu</code>–p aether tension and is far above the agreement column; do not read the two as one measurement.</p>
-</blockquote>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -192,7 +159,7 @@ steps:</p>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Markov-trace selection on $H_3(R, q)$ — the row cap, not non-degeneracy</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-feynman-eigenbasis-decomposition</li><li>papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/wenzl1988</li><li>references/yekutieli2015</li><li>references/kimlee2018</li><li>references/webster-williamson-2014-markov</li><li>references/codata2022</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jones1987</li><li>references/wenzl1988</li><li>references/yekutieli2015</li><li>references/kimlee2018</li><li>references/webster-williamson-2014-markov</li></ul></dd>
 <dt>tags</dt><dd><ul><li>normalization</li><li>frobenius</li><li>no-fitting</li><li>uniqueness</li><li>trace-convention</li><li>conditional</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.markovWeights_eq_jones_of_fibre_categorical</dd>
 <dt>text</dt><dd>markov-trace-frobenius-selection.md</dd>

@@ -1094,8 +1094,8 @@
    "provenance": {
     "file": "computations/alpha-em-no-pi-correction-probe.witness.json",
     "path": "data.correction_alpha_over_4pi",
-    "commitSha": "270001581355b2de6e54f384f45619282299bc4a",
-    "scriptHash": "6989ea2ec9c1"
+    "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+    "scriptHash": "bdb0c8bc49d5"
    }
   },
   {
@@ -1103,7 +1103,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.md"
    ],
    "formatted": "1.02 \\times 10^{-50}",
    "value": "1.02371883227503704128644329164112556577855375311207562610910e-50",
@@ -1135,7 +1135,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.md"
    ],
    "formatted": "0.62932840220292192",
    "value": "0.629328402202921918165345746778485927600219400634359762811677",
@@ -1151,7 +1151,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.md"
    ],
    "formatted": "3.12 \\times 10^{-50}",
    "value": "3.12312688574894958093596046014538048120031960154654856933347e-50",
@@ -1183,7 +1183,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.md"
    ],
    "formatted": "0.47513351715568221",
    "value": "0.475133517155682212506090232675005799558407634708751231268857",
@@ -1199,7 +1199,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.md"
    ],
    "formatted": "1.15 \\times 10^{-51}",
    "value": "1.15131030079840486004321710082635326902003457787551290121462e-51",
@@ -1231,7 +1231,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.md"
    ],
    "formatted": "0.15196833920423161",
    "value": "0.151968339204231607592665697751066141271240964655261151310301",
@@ -1322,8 +1322,8 @@
    "provenance": {
     "file": "computations/codata-masses.witness.json",
     "path": "data.m_n_MeV",
-    "commitSha": "d9481767a920abe26924edf74d797812567da13c",
-    "scriptHash": "66c7f3ba56e1"
+    "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+    "scriptHash": "1385509af386"
    }
   },
   {
@@ -1334,12 +1334,12 @@
     "folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.md"
    ],
    "formatted": "0.04371",
-   "value": "0.043706208532521989402019335677388309768213960713506",
+   "value": "0.0437062085325219894020193356773883097682139607135059387335512",
    "provenance": {
     "file": "computations/hbond-categorical-action.witness.json",
     "path": "data.h_squared_hbond_ratio",
-    "commitSha": "8fc423a79a855b1728b7f6ee83414756a3163a61",
-    "scriptHash": "337ddb516dc3"
+    "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+    "scriptHash": "c6a6e3d6f2b9"
    }
   },
   {
@@ -1350,12 +1350,12 @@
     "folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.md"
    ],
    "formatted": "-1",
-   "value": "-1.1074474915882104705060022300584060597524558089922",
+   "value": "-1.10744749158821047050600223005840605975245580899112771829433",
    "provenance": {
     "file": "computations/hbond-categorical-action.witness.json",
     "path": "data.H2O_err_pct",
-    "commitSha": "8fc423a79a855b1728b7f6ee83414756a3163a61",
-    "scriptHash": "337ddb516dc3"
+    "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+    "scriptHash": "c6a6e3d6f2b9"
    }
   },
   {
@@ -1366,12 +1366,12 @@
     "folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.md"
    ],
    "formatted": "40",
-   "value": "40.209711849920230249857788823197244986756843856425",
+   "value": "40.2097118499202302498577888231972449867568438564254863533671",
    "provenance": {
     "file": "computations/hbond-categorical-action.witness.json",
     "path": "data.H2O_L_pred_kJmol",
-    "commitSha": "8fc423a79a855b1728b7f6ee83414756a3163a61",
-    "scriptHash": "337ddb516dc3"
+    "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+    "scriptHash": "c6a6e3d6f2b9"
    }
   },
   {

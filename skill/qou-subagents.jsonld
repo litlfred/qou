@@ -10,7 +10,7 @@
       "title": "QOU subagents with persistent memory",
       "description": "\"The five subagents under .claude/agents/ with project memory, what each remembers, and how a session hands them context.\"",
       "instructionsPath": "skills/local/qou-subagents.md",
-      "instructionLines": 137,
+      "instructionLines": 148,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,

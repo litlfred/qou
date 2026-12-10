@@ -3652,7 +3652,7 @@
       "post": {
         "operationId": "produce-chirality-avg-content",
         "summary": "Produce chirality-avg-content.witness.json",
-        "description": "Run the computation `computations/chirality_avg_content.py`, which writes `computations/chirality-avg-content.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/chirality_avg_content.py`, which writes `computations/chirality-avg-content.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -4628,7 +4628,7 @@
       "post": {
         "operationId": "produce-embeddable-knot-operator",
         "summary": "Produce embeddable-knot-operator.witness.json",
-        "description": "Run the computation `computations/embeddable_knot_operator.py`, which writes `computations/embeddable-knot-operator.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/embeddable-knot-operator.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/embeddable_knot_operator.py`, which writes `computations/embeddable-knot-operator.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9784,7 +9784,7 @@
       "post": {
         "operationId": "produce-probes-piece-a-corner-removal-probe",
         "summary": "Produce piece-a-corner-removal.witness.json",
-        "description": "Run the computation `computations/probes/piece_a_corner_removal_probe.py`, which writes `computations/probes/piece-a-corner-removal.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/piece-a-corner-removal-obligation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/piece_a_corner_removal_probe.py`, which writes `computations/probes/piece-a-corner-removal.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/piece-a-corner-removal-obligation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],

@@ -11587,7 +11587,7 @@
       ],
       "skos:notation": "discretely-self-similar",
       "skos:scopeNote": "Defined at def:leray-profile (definition) in \"Fluid Dynamics of the Brane\", section \"Approaches and open problems\"; Lean: qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile.",
-      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/leray-profile.md#def:leray-profile"
+      "dcterms:source": "folio/quantum-observable-universe/brings-surface/leray-profile.md#def:leray-profile"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/discretely-self-similar#label-ar",
@@ -12478,7 +12478,7 @@
       ],
       "skos:notation": "embeddable-knot-operator",
       "skos:scopeNote": "Defined at def:embeddable-knot-operator (definition) in \"Molecular Construction from Nucleon Braids\", section \"Carbon monoxide: heteronuclear bonding\"; Lean: qou:QOU.Molecular.embeddableBinding.",
-      "dcterms:source": "folio/quantum-observable-universe/molecular-construction/embeddable-knot-operator.md#def:embeddable-knot-operator"
+      "dcterms:source": "folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.md#def:embeddable-knot-operator"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/embeddable-knot-operator#label-ar",
@@ -13865,7 +13865,7 @@
       ],
       "skos:notation": "frobenius-self-pairing-chirality",
       "skos:scopeNote": "Defined at def:frobenius-self-pairing-chirality (definition) in \"Mass Analysis\", section \"Spectral Sequence, Chirality, and Confinement Normal-Form Structure\"; Lean: qou:QOU.BraidsAndKnots.BraidKnot.chiralityFactor.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality"
+      "dcterms:source": "folio/quantum-observable-universe/mass-endomorphism/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/frobenius-self-pairing-chirality#label-ar",

@@ -22,7 +22,7 @@
   ],
   "label": "prf:bond-order-le-three",
   "kind": "proof",
-  "title": "Proof of Bond order bounded by spatial dimension",
+  "title": "Proof that the channel count is bounded by spatial dimension",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bond-order-le-three",
     "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator"
@@ -62,21 +62,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bond-order-le-three</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bond-order-le-three">en/quantum-observable-universe/#prf:bond-order-le-three</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Bond order bounded by spatial dimension.</strong> Mutually perpendicular directions can never conspire to cancel: a vector perpendicular to all the others cannot be built from them. So perpendicular nonzero vectors are linearly independent, and space has room for at most as many independent directions as its dimension.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the channel count is bounded by spatial dimension.</strong> Mutually perpendicular directions can never conspire to cancel: a vector perpendicular to all the others cannot be built from them. So perpendicular nonzero vectors are linearly independent, and space has room for at most as many independent directions as its dimension.</p>
 <p><strong>Orthogonal implies independent.</strong> Let <code class="language-math math-inline">v_1, \ldots, v_k \in \mathbb{R}^3</code> be nonzero with <code class="language-math math-inline">v_i \cdot v_j = 0</code> for <code class="language-math math-inline">i \neq j</code>, and suppose <code class="language-math math-inline">\sum_i a_i v_i = 0</code>. Taking the dot product with <code class="language-math math-inline">v_j</code> kills every term except one and leaves <code class="language-math math-inline">a_j\,(v_j \cdot v_j) = 0</code>. The squared length <code class="language-math math-inline">v_j\cdot v_j</code> is positive because <code class="language-math math-inline">v_j \neq 0</code>, so <code class="language-math math-inline">a_j = 0</code>. This holds for every <code class="language-math math-inline">j</code>, so the family is linearly independent.</p>
 <p><strong>Independent families are bounded by the dimension.</strong> A linearly independent family in <code class="language-math math-inline">\mathbb{R}^3</code> extends to a basis, and every basis of <code class="language-math math-inline">\mathbb{R}^3</code> has three elements. Hence <code class="language-math math-inline">k \le 3</code>.</p>
-<p><strong>Application to bonds.</strong> By the <a href="../../../../../en/quantum-observable-universe/#def:embeddable-knot-operator">embeddable knot operator</a> model, each bond channel is embedded with a direction in ambient space, and distinct channels of one bond occupy mutually orthogonal directions. Taking one nonzero vector along each channel, the previous steps give at most three channels. The bound is attained: one axial direction for <code class="language-math math-inline">\sigma</code> and the two transverse directions perpendicular to it and to each other for <code class="language-math math-inline">\pi_x</code> and <code class="language-math math-inline">\pi_y</code>. The bond order is the number of occupied channels, so it is at most <code class="language-math math-inline">3</code>.</p>
-<p>The positivity of <code class="language-math math-inline">v_j \cdot v_j</code> is the step that uses the geometry of real space. The physical input is the modelling hypothesis that distinct channels are mutually orthogonal directions; given it, the bound on the bond order is the dimension count above. <code class="language-math math-inline">\qquad\blacksquare</code></p>
+<p><strong>Application to embedded channels.</strong> By the <a href="../../../../../en/quantum-observable-universe/#def:embeddable-knot-operator">embeddable knot operator</a> model, each channel is embedded with a direction in ambient space, and distinct channels of one composite occupy mutually orthogonal directions. Taking one nonzero vector along each channel, the previous steps give at most three channels. The bound is attained: one axial direction and the two transverse directions perpendicular to it and to each other. So the number of occupied channels is at most <code class="language-math math-inline">3</code>.</p>
+<p>The positivity of <code class="language-math math-inline">v_j \cdot v_j</code> is the step that uses the geometry of real space. The physical input is the modelling hypothesis that distinct channels are mutually orthogonal directions; given it, the bound on the number of channels is the dimension count above. <code class="language-math math-inline">\qquad\blacksquare</code></p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
 
 </section>
-<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/bond-order-le-three-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/bond-order-le-three-proof.md</a>.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/bond-order-le-three-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/bond-order-le-three-proof.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prf:bond-order-le-three</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of Bond order bounded by spatial dimension</dd>
+<dt>title</dt><dd>Proof that the channel count is bounded by spatial dimension</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bond-order-le-three</li><li>papers/quantum-observable-universe/blocks/def-embeddable-knot-operator</li></ul></dd>
 <dt>text</dt><dd>bond-order-le-three-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

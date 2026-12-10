@@ -12,7 +12,7 @@
   ],
   "label": "prop:bond-order-le-three",
   "kind": "proposition",
-  "title": "Bond order bounded by spatial dimension",
+  "title": "Channel count bounded by spatial dimension",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator"
   ],

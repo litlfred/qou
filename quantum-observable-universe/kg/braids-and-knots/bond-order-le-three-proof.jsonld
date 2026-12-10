@@ -12,7 +12,7 @@
   ],
   "label": "prf:bond-order-le-three",
   "kind": "proof",
-  "title": "Proof of Bond order bounded by spatial dimension",
+  "title": "Proof that the channel count is bounded by spatial dimension",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bond-order-le-three",
     "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator"

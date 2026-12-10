@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/78e34a18232e9f9e551e76158c577dd5af292529",
-  "sourceCommitSha": "78e34a18232e9f9e551e76158c577dd5af292529",
-  "sourceTree": "e1ff608170e74b3ad9be66c8ba1b35b9eba6f73f",
-  "sourceCommitAt": "2026-12-10T21:11:47+01:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/b29734203dbb7f92b69f93ab264b1f5f0dc5c96b",
+  "sourceCommitSha": "b29734203dbb7f92b69f93ab264b1f5f0dc5c96b",
+  "sourceTree": "7fde676ec35cd8bd5c1b82ed89e18560178a912e",
+  "sourceCommitAt": "2026-12-10T21:49:20+01:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -544,7 +544,7 @@
       "title": "QOU subagents with persistent memory",
       "description": "\"The five subagents under .claude/agents/ with project memory, what each remembers, and how a session hands them context.\"",
       "instructionsPath": "skills/local/qou-subagents.md",
-      "instructionLines": 137,
+      "instructionLines": 148,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
@@ -1360,7 +1360,7 @@
       "title": "`/swarm-sibling-launch` — Mandatory Sibling & Merge-Steward Launch Briefing",
       "description": "Mandatory pre-launch checklist and copy-paste prompt templates for any Swarm Manager / Coordinator spawning a Merge Steward or Coding / Proof / Prose / Compute Sibling on litlfred/qou. Ensures every launched sibling receives explicit pointers to .claude/skills/local/*.md, platform SDLC merge-queue / merge-train / merge-to-main processes, CPU throttling, one-voice external reader hygiene, two-step witness SHA stamping, qou-v0t8 contended-witness reversion, and branch / public-release safety fences from turn 0.",
       "instructionsPath": "skills/local/swarm-sibling-launch.md",
-      "instructionLines": 154,
+      "instructionLines": 164,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
@@ -15830,7 +15830,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 31737,
+      "fileCount": 31740,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -18963,7 +18963,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-chirality-avg-content",
       "title": "Produce chirality-avg-content.witness.json",
-      "description": "Run the computation `computations/chirality_avg_content.py`, which writes `computations/chirality-avg-content.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/chirality_avg_content.py`, which writes `computations/chirality-avg-content.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -19623,7 +19623,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-embeddable-knot-operator",
       "title": "Produce embeddable-knot-operator.witness.json",
-      "description": "Run the computation `computations/embeddable_knot_operator.py`, which writes `computations/embeddable-knot-operator.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/molecular-construction/embeddable-knot-operator.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/embeddable_knot_operator.py`, which writes `computations/embeddable-knot-operator.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -23099,7 +23099,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-piece-a-corner-removal-probe",
       "title": "Produce piece-a-corner-removal.witness.json",
-      "description": "Run the computation `computations/probes/piece_a_corner_removal_probe.py`, which writes `computations/probes/piece-a-corner-removal.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/piece-a-corner-removal-obligation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/piece_a_corner_removal_probe.py`, which writes `computations/probes/piece-a-corner-removal.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/piece-a-corner-removal-obligation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
