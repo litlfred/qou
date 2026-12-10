@@ -32,7 +32,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-10",
-      body: "Restates the A9 premise (`UqSU4CasimirOfYoungShape`, vacuous as stated: `QContentPowerSum.uqSU4_instance_twice_jm`) as the class `UqSU4CasimirOfFullTwist`, which ties the Casimir to the full-twist operator. Instance and uniqueness are proved in `QOU/Nuclear/UqSU4CasimirFromFullTwist.lean` (0 `sorry`, standard axioms, no `classical` tactic). Owner card 2026-12-10 \"D1 Wigner from full twist (Recommended)\"; bean qou-8d6i. The statement change awaits the owner's approval on the draft PR.",
+      body: "Restates the A9 premise (`UqSU4CasimirOfYoungShape`, vacuous as stated: `QContentPowerSum.uqSU4_instance_twice_jm`) as the class `UqSU4CasimirOfFullTwist`, which ties the Casimir to the full-twist operator. Instance and uniqueness are proved over a commutative ring with `q` a unit in `QOU/Nuclear/UqSU4CasimirFromFullTwist.lean` (0 `sorry`, standard axioms, no `classical` tactic, no field binder). The operator half (the full-twist eigenvalue and its uniqueness on every seminormal block) is `seminormalRep_gamma_pow` and `seminormalRep_gamma_pow_exponent_unique` in `BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean`, under that file's existing field binder. Owner card 2026-12-10 \"D1 Wigner from full twist (Recommended)\"; bean qou-8d6i. The statement change awaits the owner's approval on the draft PR.",
     },
   ],
 });
