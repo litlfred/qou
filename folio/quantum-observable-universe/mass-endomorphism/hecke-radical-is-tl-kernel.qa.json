@@ -36,8 +36,25 @@
         "reviewed_at": "2026-12-07T20:15:43.997Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "hecke_radical_is_tl_kernel over a CharZero field with q not a root of unity: pi(sigma_i) = e_i - q^{-1}, ker pi = theta(rad), theta involution, proj kills exactly rad, H_n/rad = TL_{n+1}(q+q^{-1}) sending sigma_i to q - e_i, and ker pi not in rad at n = 2."
+      },
+      {
+        "field_hash": {
+          "md": "db75d0d105f1",
+          "ts": "dc3270a15185",
+          "lean": "67806e36e6c8",
+          "lean_statement": "3e571103f4e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T19:04:47.345Z",
+        "reviewed_sha": "73dc78b893424ec92e7d94c411735d0a09072c3a",
+        "notes": "Independent review (reviewer did not author). Statement md unchanged; the proof now cites prop:convention-d-kills-antisymmetriser plus Wenzl's formula (wenzl1988) for y_lambda = 0 at three or more rows, which is the right source for general n (convention-d alone is n = 3). hecke_radical_is_tl_kernel (CharZero field, q != 0 not a root of unity): pi(sigma_i) = e_i - q^-1 (equivalently pi(q sigma_i + 1) = q e_i), y in ker pi iff theta y in rad with theta involutive (ker pi = theta(rad)), H_n/rad = TL_{n+1}(q + q^-1) with sigma_i + rad -> q - e_i, and the n = 2 failure of ker pi in rad: matches the statement item by item. Not compiled (Lean unchanged by this PR); read carefully."
       }
     ]
   },
-  "updated_at": "2026-12-07T20:15:43.997Z"
+  "updated_at": "2026-12-10T19:04:47.345Z"
 }
