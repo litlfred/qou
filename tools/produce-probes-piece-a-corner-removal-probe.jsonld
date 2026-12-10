@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-piece-a-corner-removal-probe",
       "title": "Produce piece-a-corner-removal.witness.json",
-      "description": "Run the computation `computations/probes/piece_a_corner_removal_probe.py`, which writes `computations/probes/piece-a-corner-removal.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/piece-a-corner-removal-obligation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/piece_a_corner_removal_probe.py`, which writes `computations/probes/piece-a-corner-removal.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/piece-a-corner-removal-obligation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

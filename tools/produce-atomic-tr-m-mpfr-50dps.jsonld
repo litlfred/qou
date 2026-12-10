@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-atomic-tr-m-mpfr-50dps",
       "title": "Produce atomic-tr-m-mpfr-50dps-proton.witness.json",
-      "description": "Run the computation `computations/atomic_tr_m_mpfr_50dps.py`, which writes `computations/atomic-tr-m-mpfr-50dps-proton.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/atomic_tr_m_mpfr_50dps.py`, which writes `computations/atomic-tr-m-mpfr-50dps-proton.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

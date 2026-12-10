@@ -96,7 +96,7 @@
       ],
       "skos:notation": "adelic-base-ring",
       "skos:scopeNote": "Defined at def:adelic-base-ring (definition) in \"Mass Analysis\", section \"Bi-filtration and the adelic base ring\"; Lean: qou:QOU.BringsSurface.AdelicBaseRing.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/adelic-substrate.md#def:adelic-base-ring"
+      "dcterms:source": "folio/quantum-observable-universe/lifting-and-descent/adelic-substrate.md#def:adelic-base-ring"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/adelic-base-ring#label-ar",
@@ -615,7 +615,7 @@
       ],
       "skos:notation": "aether-line-bundle",
       "skos:scopeNote": "Defined at def:aether-line-bundle (definition) in \"Fluid Dynamics of the Brane\", section \"NS obstruction: statement and observability\"; Lean: qou:QOU.FluidDynamics.SubstrateLineBundle.",
-      "dcterms:source": "folio/quantum-observable-universe/fluid-dynamics/substrate-line-bundle.md#def:aether-line-bundle"
+      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/substrate-line-bundle.md#def:aether-line-bundle"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/aether-line-bundle#label-ar",
@@ -1111,7 +1111,7 @@
       ],
       "skos:notation": "algebraic-quantum-volume",
       "skos:scopeNote": "Defined at def:algebraic-quantum-volume (definition) in \"Mass Analysis\", section \"Transfer Matrix and Topological Mass\"; Lean: qou:QOU.BraidsAndKnots.BraidKnot.AlgebraicQuantumVolume.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/algebraic-quantum-volume.md#def:algebraic-quantum-volume"
+      "dcterms:source": "folio/quantum-observable-universe/mass-endomorphism/algebraic-quantum-volume.md#def:algebraic-quantum-volume"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/algebraic-quantum-volume#label-ar",
@@ -7899,7 +7899,7 @@
       ],
       "skos:notation": "classical-limit-functor",
       "skos:scopeNote": "Defined at def:classical-limit-functor (definition) in \"Stochastic Mechanics\", section \"Classical limit: construction\"; Lean: qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitFunctor.",
-      "dcterms:source": "folio/quantum-observable-universe/stochastic-mechanics/classical-limit-functor.md#def:classical-limit-functor"
+      "dcterms:source": "folio/quantum-observable-universe/lifting-and-descent/classical-limit-functor.md#def:classical-limit-functor"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/classical-limit-functor#label-ar",
@@ -8023,7 +8023,7 @@
       ],
       "skos:notation": "classical-limit-obstruction",
       "skos:scopeNote": "Defined at def:classical-limit-obstruction (definition) in \"Stochastic Mechanics\", section \"Classical limit: construction\"; Lean: qou:QOU.Core.AlgebraicSubstrate.ClassicalLimitObstruction.",
-      "dcterms:source": "folio/quantum-observable-universe/stochastic-mechanics/classical-limit-obstruction.md#def:classical-limit-obstruction"
+      "dcterms:source": "folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction.md#def:classical-limit-obstruction"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/classical-limit-obstruction#label-ar",
@@ -10774,7 +10774,7 @@
       ],
       "skos:notation": "curvature-rank",
       "skos:scopeNote": "Defined at def:curvature-rank (definition) in \"Mass Analysis\", section \"Bi-filtration and the adelic base ring\"; Lean: qou:QOU.WedderburnMass.curvatureRank.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/curvature-rank.md#def:curvature-rank"
+      "dcterms:source": "folio/quantum-observable-universe/braids-and-knots/curvature-rank.md#def:curvature-rank"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/curvature-rank#label-ar",
@@ -11587,7 +11587,7 @@
       ],
       "skos:notation": "discretely-self-similar",
       "skos:scopeNote": "Defined at def:leray-profile (definition) in \"Fluid Dynamics of the Brane\", section \"Approaches and open problems\"; Lean: qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile.",
-      "dcterms:source": "folio/quantum-observable-universe/fluid-dynamics/leray-profile.md#def:leray-profile"
+      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/leray-profile.md#def:leray-profile"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/discretely-self-similar#label-ar",
@@ -13493,7 +13493,7 @@
       ],
       "skos:notation": "frobenius-dual-h3",
       "skos:scopeNote": "Defined at def:frobenius-dual-h3 (definition) in \"Mass Analysis\", section \"Markov corrections, the Temperley–Lieb radical, and the Gram matrix\"; Lean: qou:QOU.MassTheory.Archimedean.frobeniusDual.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/frobenius-dual-h3.md#def:frobenius-dual-h3"
+      "dcterms:source": "folio/quantum-observable-universe/mass-endomorphism/frobenius-dual-h3.md#def:frobenius-dual-h3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/frobenius-dual-h3#label-ar",
@@ -14237,7 +14237,7 @@
       ],
       "skos:notation": "gauge-action-groupoid",
       "skos:scopeNote": "Defined at def:gauge-action-groupoid (definition) in \"Standard Model Parameter and Categorical Gauge Ledger\", section \"Scope and categorical gauge symmetry\"; Lean: qou:QOU.StandardModel.GaugeActionGroupoid.",
-      "dcterms:source": "folio/quantum-observable-universe/appendix-standard-model/gauge-action-groupoid.md#def:gauge-action-groupoid"
+      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/gauge-action-groupoid.md#def:gauge-action-groupoid"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/gauge-action-groupoid#label-ar",
@@ -14981,7 +14981,7 @@
       ],
       "skos:notation": "habiro-ring",
       "skos:scopeNote": "Defined at def:habiro-ring (definition) in \"Mass Analysis\", section \"Hoefsmit Convergence and the $z$-Habiro Completion\"; Lean: qou:QOU.HabiroRing.HabiroElement.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/habiro-ring.md#def:habiro-ring"
+      "dcterms:source": "folio/quantum-observable-universe/mass-endomorphism/habiro-ring.md#def:habiro-ring"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/habiro-ring#label-ar",
@@ -15353,7 +15353,7 @@
       ],
       "skos:notation": "hecke-curvature-2-cocycle",
       "skos:scopeNote": "Defined at def:hecke-curvature-2-cocycle (definition) in \"Mass Analysis\", section \"Bi-filtration and the adelic base ring\"; Lean: qou:QOU.WedderburnMass.heckeResidue.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/hecke-curvature-2-cocycle.md#def:hecke-curvature-2-cocycle"
+      "dcterms:source": "folio/quantum-observable-universe/braids-and-knots/hecke-curvature-2-cocycle.md#def:hecke-curvature-2-cocycle"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/hecke-curvature-2-cocycle#label-ar",
@@ -22683,7 +22683,7 @@
       ],
       "skos:notation": "phi-q-piece",
       "skos:scopeNote": "Defined at def:phi-q-piece (definition) in \"Mass Analysis\", section \"Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume\"; Lean: qou:MathlibExt.PhiQPiece.subLink.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/phi-q-piece.md#def:phi-q-piece"
+      "dcterms:source": "folio/quantum-observable-universe/mass-endomorphism/phi-q-piece.md#def:phi-q-piece"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/phi-q-piece#label-ar",
@@ -24860,7 +24860,7 @@
       ],
       "skos:notation": "q-from-epsilon",
       "skos:scopeNote": "Defined at def:q-from-epsilon (definition) in \"Stochastic Mechanics\", section \"Classical limit: construction\"; Lean: qou:QOU.BringsSurface.QFromEpsilon.",
-      "dcterms:source": "folio/quantum-observable-universe/stochastic-mechanics/q-from-epsilon.md#def:q-from-epsilon"
+      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/q-from-epsilon.md#def:q-from-epsilon"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/q-from-epsilon#label-ar",
@@ -26472,7 +26472,7 @@
       ],
       "skos:notation": "q-reeb-flow-on-color-coords",
       "skos:scopeNote": "Defined at def:q-reeb-flow-on-color-coords (definition) in \"Mass Analysis\", section \"Exceptional Divisor, Reeb Bundle, and Vertex Operators\"; Lean: qou:QOU.Core.QReebFlowOnColorCoords.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/q-reeb-flow-on-color-coords.md#def:q-reeb-flow-on-color-coords"
+      "dcterms:source": "folio/quantum-observable-universe/brings-surface/q-reeb-flow-on-color-coords.md#def:q-reeb-flow-on-color-coords"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/q-reeb-flow-on-color-coords#label-ar",
@@ -27216,7 +27216,7 @@
       ],
       "skos:notation": "quantum-bloch-group",
       "skos:scopeNote": "Defined at def:quantum-bloch-group (definition) in \"Mass Analysis\", section \"Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm\"; Lean: qou:QOU.QuantumBlochGroup.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/quantum-bloch-group.md#def:quantum-bloch-group"
+      "dcterms:source": "folio/quantum-observable-universe/mass-endomorphism/quantum-bloch-group.md#def:quantum-bloch-group"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/quantum-bloch-group#label-ar",
@@ -29347,7 +29347,7 @@
       ],
       "skos:notation": "reeb-bundle",
       "skos:scopeNote": "Defined at def:reeb-bundle (definition) in \"Mass Analysis\", section \"Exceptional Divisor, Reeb Bundle, and Vertex Operators\"; Lean: qou:QOU.ReebBundle.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/reeb-bundle.md#def:reeb-bundle"
+      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-bundle.md#def:reeb-bundle"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/reeb-bundle#label-ar",
@@ -29471,7 +29471,7 @@
       ],
       "skos:notation": "reeb-epsilon",
       "skos:scopeNote": "Defined at def:reeb-epsilon (definition) in \"Stochastic Mechanics\", section \"Classical limit: construction\"; Lean: qou:QOU.BringsSurface.ReebEpsilon.",
-      "dcterms:source": "folio/quantum-observable-universe/stochastic-mechanics/reeb-epsilon.md#def:reeb-epsilon"
+      "dcterms:source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-epsilon.md#def:reeb-epsilon"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/reeb-epsilon#label-ar",
@@ -33926,7 +33926,7 @@
       ],
       "skos:notation": "vertex-operator",
       "skos:scopeNote": "Defined at def:vertex-operator (definition) in \"Mass Analysis\", section \"Exceptional Divisor, Reeb Bundle, and Vertex Operators\"; Lean: qou:QOU.VertexOperator.",
-      "dcterms:source": "folio/quantum-observable-universe/mass-theory/vertex-operator.md#def:vertex-operator"
+      "dcterms:source": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.md#def:vertex-operator"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/vertex-operator#label-ar",
@@ -34050,7 +34050,7 @@
       ],
       "skos:notation": "virtual-subword",
       "skos:scopeNote": "Defined at def:virtual-subword (definition) in \"Physical Observations\", section \"Complexity and Interpretation\"; Lean: qou:QOU.VirtualSubword.IsVirtual.",
-      "dcterms:source": "folio/quantum-observable-universe/observations/virtual-subword.md#def:virtual-subword"
+      "dcterms:source": "folio/quantum-observable-universe/braids-and-knots/virtual-subword.md#def:virtual-subword"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/ns/glossary/paper-quantum-observable-universe/virtual-subword#label-ar",

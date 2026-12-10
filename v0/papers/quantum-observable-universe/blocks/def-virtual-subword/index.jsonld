@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "Virtual subword, entanglement across a cut, and connected parts",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-virtual-particles-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "cites": [

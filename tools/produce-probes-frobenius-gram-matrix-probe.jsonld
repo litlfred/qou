@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-frobenius-gram-matrix-probe",
       "title": "Produce frobenius-gram-matrix-probe.witness.json",
-      "description": "Run the computation `computations/probes/frobenius_gram_matrix_probe.py`, which writes `computations/probes/frobenius-gram-matrix-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/frobenius-gram-matrix.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/frobenius_gram_matrix_probe.py`, which writes `computations/probes/frobenius-gram-matrix-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

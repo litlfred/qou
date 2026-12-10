@@ -1103,7 +1103,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
    ],
    "formatted": "1.02 \\times 10^{-50}",
    "value": "1.02371883227503704128644329164112556577855375311207562610910e-50",
@@ -1135,7 +1135,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
    ],
    "formatted": "0.62932840220292192",
    "value": "0.629328402202921918165345746778485927600219400634359762811677",
@@ -1151,7 +1151,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
    ],
    "formatted": "3.12 \\times 10^{-50}",
    "value": "3.12312688574894958093596046014538048120031960154654856933347e-50",
@@ -1183,7 +1183,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
    ],
    "formatted": "0.47513351715568221",
    "value": "0.475133517155682212506090232675005799558407634708751231268857",
@@ -1199,7 +1199,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
    ],
    "formatted": "1.15 \\times 10^{-51}",
    "value": "1.15131030079840486004321710082635326902003457787551290121462e-51",
@@ -1231,7 +1231,7 @@
    "reference": "qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps | precision: 17",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.md"
+    "folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.md"
    ],
    "formatted": "0.15196833920423161",
    "value": "0.151968339204231607592665697751066141271240964655261151310301",

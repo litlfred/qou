@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-borromean-markov-trace-h-expansion-50dps",
       "title": "Produce borromean-markov-trace-h-expansion-50dps.witness.json",
-      "description": "Run the computation `computations/borromean_markov_trace_h_expansion_50dps.py`, which writes `computations/borromean-markov-trace-h-expansion-50dps.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/borromean-markov-trace-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/borromean_markov_trace_h_expansion_50dps.py`, which writes `computations/borromean-markov-trace-h-expansion-50dps.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

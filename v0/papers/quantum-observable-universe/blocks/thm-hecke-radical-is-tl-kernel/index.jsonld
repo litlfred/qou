@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "The trace radical of the Hecke algebra is the Temperley--Lieb kernel, up to the involution $\\sigma_i \\mapsto -\\sigma_i^{-1}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-hecke-radical-is-temperley-lieb"
+    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-hecke-radical-is-tl-kernel"

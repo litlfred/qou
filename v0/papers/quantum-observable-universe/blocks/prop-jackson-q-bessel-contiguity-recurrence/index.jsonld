@@ -13,9 +13,6 @@
   "label": "prop:jackson-q-bessel-contiguity-recurrence",
   "kind": "proposition",
   "title": "First-order contiguity recurrence for the Jackson first- and second-kind $q$-Bessel coefficients (fibre-level)",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/rem-brings-curve"
-  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-jackson-q-bessel-contiguity"
   ],

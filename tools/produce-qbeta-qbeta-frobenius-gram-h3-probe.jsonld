@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbeta-frobenius-gram-h3-probe",
       "title": "Produce qbeta-frobenius-gram-h3.witness.json",
-      "description": "Run the computation `computations/qbeta/qbeta_frobenius_gram_h3_probe.py`, which writes `computations/qbeta/qbeta-frobenius-gram-h3.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/twisted-star-gram-radical-quotient.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/qbeta_frobenius_gram_h3_probe.py`, which writes `computations/qbeta/qbeta-frobenius-gram-h3.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/twisted-star-gram-radical-quotient.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

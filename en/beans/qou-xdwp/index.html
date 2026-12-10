@@ -1239,7 +1239,7 @@ itself, three lines up. Now <code>-q_inv_param</code>.</li>
 </ol>
 <h2>Still open — architectural, one each</h2>
 <p><strong><code>vertex-operator.lean</code>, 1 error: <code>ReebBundle</code> is not in scope.</strong>
-It is declared in <a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/mass-theory/reeb-bundle.lean"><code>mass-theory/reeb-bundle.lean</code></a> — ANOTHER CONTENT-BLOCK
+It is declared in <code>mass-theory/reeb-bundle.lean</code> — ANOTHER CONTENT-BLOCK
 SIBLING, which this file structurally cannot import: siblings live outside
 the Lake globs (<code>globs = ["QOU", "QOU.+"]</code>, <code>srcDir = "."</code>), so there is no
 module path to them. Options: promote <code>ReebBundle</code> into the Lake library

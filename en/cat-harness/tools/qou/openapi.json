@@ -2574,7 +2574,7 @@
       "post": {
         "operationId": "produce-atomic-tr-m-mpfr-50dps",
         "summary": "Produce atomic-tr-m-mpfr-50dps-proton.witness.json",
-        "description": "Run the computation `computations/atomic_tr_m_mpfr_50dps.py`, which writes `computations/atomic-tr-m-mpfr-50dps-proton.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/atomic_tr_m_mpfr_50dps.py`, which writes `computations/atomic-tr-m-mpfr-50dps-proton.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/markov-trace-frobenius-selection.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -3006,7 +3006,7 @@
       "post": {
         "operationId": "produce-borromean-markov-trace-h-expansion-50dps",
         "summary": "Produce borromean-markov-trace-h-expansion-50dps.witness.json",
-        "description": "Run the computation `computations/borromean_markov_trace_h_expansion_50dps.py`, which writes `computations/borromean-markov-trace-h-expansion-50dps.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/borromean-markov-trace-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/borromean_markov_trace_h_expansion_50dps.py`, which writes `computations/borromean-markov-trace-h-expansion-50dps.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -8668,7 +8668,7 @@
       "post": {
         "operationId": "produce-probes-frobenius-gram-matrix-probe",
         "summary": "Produce frobenius-gram-matrix-probe.witness.json",
-        "description": "Run the computation `computations/probes/frobenius_gram_matrix_probe.py`, which writes `computations/probes/frobenius-gram-matrix-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/frobenius-gram-matrix.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/frobenius_gram_matrix_probe.py`, which writes `computations/probes/frobenius-gram-matrix-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9252,7 +9252,7 @@
       "post": {
         "operationId": "produce-probes-hoefsmit-seminormal-form-probe",
         "summary": "Produce hoefsmit-seminormal-form-probe.witness.json",
-        "description": "Run the computation `computations/probes/hoefsmit_seminormal_form_probe.py`, which writes `computations/probes/hoefsmit-seminormal-form-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/hoefsmit-seminormal-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/hoefsmit_seminormal_form_probe.py`, which writes `computations/probes/hoefsmit-seminormal-form-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9784,7 +9784,7 @@
       "post": {
         "operationId": "produce-probes-piece-a-corner-removal-probe",
         "summary": "Produce piece-a-corner-removal.witness.json",
-        "description": "Run the computation `computations/probes/piece_a_corner_removal_probe.py`, which writes `computations/probes/piece-a-corner-removal.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/piece-a-corner-removal-obligation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/piece_a_corner_removal_probe.py`, which writes `computations/probes/piece-a-corner-removal.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/piece-a-corner-removal-obligation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -11552,7 +11552,7 @@
       "post": {
         "operationId": "produce-qbeta-qbessel-jackson-contiguity",
         "summary": "Produce qbessel-jackson-contiguity.witness.json",
-        "description": "Run the computation `computations/qbeta/qbessel_jackson_contiguity.py`, which writes `computations/qbeta/qbessel-jackson-contiguity.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/jackson-q-bessel-contiguity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/qbeta/qbessel_jackson_contiguity.py`, which writes `computations/qbeta/qbessel-jackson-contiguity.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -11984,7 +11984,7 @@
       "post": {
         "operationId": "produce-qbeta-qbeta-frobenius-gram-h3-probe",
         "summary": "Produce qbeta-frobenius-gram-h3.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_frobenius_gram_h3_probe.py`, which writes `computations/qbeta/qbeta-frobenius-gram-h3.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/twisted-star-gram-radical-quotient.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/qbeta/qbeta_frobenius_gram_h3_probe.py`, which writes `computations/qbeta/qbeta-frobenius-gram-h3.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/twisted-star-gram-radical-quotient.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -12080,7 +12080,7 @@
       "post": {
         "operationId": "produce-qbeta-qbeta-markov-trace-norm-probe",
         "summary": "Produce qbeta-markov-trace-norm-probe.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_markov_trace_norm_probe.py`, which writes `computations/qbeta/qbeta-markov-trace-norm-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/qbeta/qbeta_markov_trace_norm_probe.py`, which writes `computations/qbeta/qbeta-markov-trace-norm-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -12616,7 +12616,7 @@
       "post": {
         "operationId": "produce-reeb-flow-garside-closed-form-verification",
         "summary": "Produce reeb-flow-garside-closed-form-verification.witness.json",
-        "description": "Run the computation `computations/reeb_flow_garside_closed_form_verification.py`, which writes `computations/reeb-flow-garside-closed-form-verification.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/six-canonical-knot-operators.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/reeb_flow_garside_closed_form_verification.py`, which writes `computations/reeb-flow-garside-closed-form-verification.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/brings-surface/six-canonical-knot-operators.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],

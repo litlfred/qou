@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-reeb-flow-garside-closed-form-verification",
       "title": "Produce reeb-flow-garside-closed-form-verification.witness.json",
-      "description": "Run the computation `computations/reeb_flow_garside_closed_form_verification.py`, which writes `computations/reeb-flow-garside-closed-form-verification.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/six-canonical-knot-operators.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/reeb_flow_garside_closed_form_verification.py`, which writes `computations/reeb-flow-garside-closed-form-verification.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/brings-surface/six-canonical-knot-operators.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

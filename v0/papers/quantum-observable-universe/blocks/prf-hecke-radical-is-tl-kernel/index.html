@@ -25,11 +25,12 @@
   "title": "Proof that the Hecke trace radical is the Temperley--Lieb kernel up to $\\theta$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel",
-    "papers/quantum-observable-universe/blocks/rem-hecke-radical-is-temperley-lieb"
+    "papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser"
   ],
   "cites": [
     "references/jimbo1986",
-    "references/jones1987"
+    "references/jones1987",
+    "references/wenzl1988"
   ],
   "text": "hecke-radical-is-tl-kernel-proof.md",
   "provenance": "authored"
@@ -112,7 +113,9 @@ semisimple with blocks <code class="language-math math-inline">\mathrm{End}(V_\l
 is nondegenerate. So an element lies in <code class="language-math math-inline">\mathrm{rad}</code> exactly when its components
 vanish in every block with <code class="language-math math-inline">y_\lambda \ne 0</code>, and
 <code class="language-math math-inline">H_n(q)/\mathrm{rad} \cong \bigoplus_{y_\lambda \ne 0}\mathrm{End}(V_\lambda)</code>. By
-<a href="../../../../../en/quantum-observable-universe/#rem:hecke-radical-is-temperley-lieb">the two-row survival of the Markov weights</a>,
+<a href="../../../../../en/quantum-observable-universe/#prop:convention-d-kills-antisymmetriser">the vanishing of the antisymmetriser weight</a>
+and Wenzl's formula for the Markov weights <span class="cite" data-keys="wenzl1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>]</span> (the two-row survival
+is worked out in the Temperley--Lieb remark of the chapter <em>Mass Analysis</em>),
 <code class="language-math math-inline">y_\lambda</code> vanishes identically for three or more rows. It equals
 <code class="language-math math-inline">[n-2k+2]_q/[2]_q^{\,n+1}</code> for <code class="language-math math-inline">\lambda = (n+1-k, k)</code>, which is nonzero because <code class="language-math math-inline">q</code> is
 not a root of unity. The squared dimensions of the two-row shapes sum to <code class="language-math math-inline">C_{n+1}</code>. A
@@ -142,16 +145,17 @@ of <code class="language-math math-inline">r</code> on the one-row block <code c
 most two rows, so it survives in the trace quotient, and the skein relator does not
 vanish on it. ∎</p>
 </div>
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
-<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hecke-radical-is-tl-kernel-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hecke-radical-is-tl-kernel-proof.md</a>.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-tl-kernel-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/hecke-radical-is-tl-kernel-proof.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prf:hecke-radical-is-tl-kernel</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that the Hecke trace radical is the Temperley--Lieb kernel up to $\theta$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel</li><li>papers/quantum-observable-universe/blocks/rem-hecke-radical-is-temperley-lieb</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/jones1987</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel</li><li>papers/quantum-observable-universe/blocks/prop-convention-d-kills-antisymmetriser</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jimbo1986</li><li>references/jones1987</li><li>references/wenzl1988</li></ul></dd>
 <dt>text</dt><dd>hecke-radical-is-tl-kernel-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

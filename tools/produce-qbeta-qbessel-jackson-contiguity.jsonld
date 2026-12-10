@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-qbeta-qbessel-jackson-contiguity",
       "title": "Produce qbessel-jackson-contiguity.witness.json",
-      "description": "Run the computation `computations/qbeta/qbessel_jackson_contiguity.py`, which writes `computations/qbeta/qbessel-jackson-contiguity.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/jackson-q-bessel-contiguity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/qbeta/qbessel_jackson_contiguity.py`, which writes `computations/qbeta/qbessel-jackson-contiguity.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

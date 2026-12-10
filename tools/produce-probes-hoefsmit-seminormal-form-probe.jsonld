@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-hoefsmit-seminormal-form-probe",
       "title": "Produce hoefsmit-seminormal-form-probe.witness.json",
-      "description": "Run the computation `computations/probes/hoefsmit_seminormal_form_probe.py`, which writes `computations/probes/hoefsmit-seminormal-form-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/hoefsmit-seminormal-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/hoefsmit_seminormal_form_probe.py`, which writes `computations/probes/hoefsmit-seminormal-form-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

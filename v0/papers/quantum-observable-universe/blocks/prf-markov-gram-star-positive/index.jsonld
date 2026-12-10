@@ -17,8 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive",
     "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
     "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
-    "papers/quantum-observable-universe/blocks/rem-markov-z-reconciliation"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "text": "markov-gram-star-positive-proof.md",
   "provenance": "authored"
