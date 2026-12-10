@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-09T13:21:08.684849+00:00",
-  "commitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-10T23:38:58.849588+00:00",
+  "commitSha": "18812715cf1d26f5d11e4185f7e6ca890910fdc6",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 13,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "01b964478dea",
-  "scriptCommitSha": "f85f247ea109e357be6f6daa428b8fca1ce6dab2",
+  "scriptHash": "fc1b1a49de51",
+  "scriptCommitSha": "18812715cf1d26f5d11e4185f7e6ca890910fdc6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -2110,8 +2110,8 @@
         },
         "A9": {
           "item": "`UqSU4CasimirOfYoungShape`: Casimir difference = 2 × JM content difference",
-          "where": "`QOU/Nuclear/UqSU4CasimirOfYoungShape.lean`",
-          "status": "Open. Open PR #12786 shows the class is vacuous as stated (`uqSU4_instance_twice_jm`); not yet restated."
+          "where": "`QOU/Nuclear/UqSU4CasimirOfYoungShape.lean`; restatement `QOU/Nuclear/UqSU4CasimirFromFullTwist.lean`",
+          "status": "Open. The class is vacuous as stated (`uqSU4_instance_twice_jm`). Draft PR #13400 restates it as `UqSU4CasimirOfFullTwist` (Casimir pinned to the full-twist eigenvalue on every Hecke block): ⟨λ, λ+2ρ⟩ is proved to be its only instance. Identifying the Hecke full twist with the U_q(gl₄) ribbon twist is cited (Jimbo; Drinfeld). Awaiting the owner's approval of the restatement."
         },
         "A10": {
           "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
