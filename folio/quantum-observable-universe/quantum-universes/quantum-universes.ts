@@ -41,6 +41,8 @@ export default chapter({
         "categorical-trace",
         "categorical-trace-properties",
         "categorical-trace-properties-proof",
+        "pivotal-structures-torsor",
+        "pivotal-structures-torsor-proof",
       ],
     }),
 
