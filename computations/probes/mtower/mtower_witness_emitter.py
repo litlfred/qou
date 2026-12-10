@@ -38,6 +38,12 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent.parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Arguments each probe was run with when its committed .out.txt was written.
+PROBE_ARGS: dict[str, list[str]] = {
+    "f6b_colour_tower_probe": ["6"],  # KMAX = 6 (colours 1..6)
+    "f3c_framed_colour_tower_probe": ["5", str(HERE)],  # KMAX = 5, F6B_DIR = this directory (F6b cross-check)
+}
+
 RESIDUAL = re.compile(r"(?<![\w.])(\d\.\d+e-(\d+))(?![\w.])")
 
 # probe stem -> (content block label, residual tolerance, description, extra readings)
@@ -88,7 +94,8 @@ def main() -> int:
     wb = WitnessBuilder(stem.replace("_", "-"), engine="mpmath", output_dir=HERE, _script_path=probe)
     buf = io.StringIO()
     saved_argv = sys.argv
-    sys.argv = [str(probe)]
+    args = PROBE_ARGS.get(stem, [])
+    sys.argv = [str(probe), *args]
     try:
         with contextlib.redirect_stdout(buf):
             runpy.run_path(str(probe), run_name="__main__")
@@ -114,6 +121,7 @@ def main() -> int:
     wb.set_content_block(label)
     wb.add_parameter("probe", f"computations/probes/mtower/{stem}.py")
     wb.add_parameter("residual_tolerance", tol)
+    wb.add_parameter("probe_argv", args)
     wb.add_parameter("status", "exploratory (no preregistration before the first run)")
     wb.add_data("report_lines", lines)
     wb.add_data("report_sha256", hashlib.sha256(out.encode("utf-8")).hexdigest())
