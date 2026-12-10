@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "65b453921ce4",
+          "ts": "3f4e58324491",
+          "lean": "861914e4cf07",
+          "lean_statement": "443a382cb3fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01EucfRpNM1Dk25meq51giGy",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T15:58:49.815Z",
+        "reviewed_sha": "c1e895c4191e7ec5131bc2ea34fa6beb5d61cdea",
+        "evidence": "Author review (not independent). Lean QOU.FaddeevKashaevPentagon.faddeev_kashaev_pentagon_corpus_normalisation proves e_p(pa)e_p(pb)=e_p(pb)e_p(-(pb)(pa))e_p(pa) in the completed quantum plane with ab=p·ba over a CommRing, hypothesis IsUnit(1-p^(i+1)) for all i (= narrative's 1-p^i invertible, i>=1). With a=v, b=u, p=q^{-1}: -(pu)(pv) = -p^2 uv = p·(-vu), so it is the narrative's Phi_q(v)Phi_q(u)=Phi_q(u)Phi_q(-vu)Phi_q(v). The step Phi_q(z)=e_p(pz) is the formal expansion of the product (narrative proof step 2, module docstring), not a separate Lean lemma. Narrative proof follows the Lean's three steps (gradeScale_qmul, gradeScale_eSeries, pentagon_rescaled at c=p). Axioms: propext, Classical.choice, Quot.sound only.",
+        "notes": "Exact numerical cross-check (Fractions, degree<=7) of the corpus-normalised identity in coord/dilog-scripts/check_corpus_phi.py."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T15:58:49.815Z"
+}

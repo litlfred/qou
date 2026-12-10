@@ -577,6 +577,8 @@ export default chapter({
         "qz-bicompletion",
         "q-pochhammer-partial-product",
         "quantum-bloch-group",
+        "faddeev-kashaev-pentagon-quantum-plane",
+        "faddeev-kashaev-pentagon-quantum-plane-proof",
         "quantum-bloch-group-framework-connection",
         "q-rogers-pentagon-archimedean",
         "q-rogers-pentagon-archimedean-proof",
