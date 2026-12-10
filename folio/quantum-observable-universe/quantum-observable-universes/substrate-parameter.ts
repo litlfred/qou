@@ -7,7 +7,7 @@ export default definition({
   cites: ["lusztig1993"],
   title: "Aether parameter",
   tags: ["substrate", "deformation", "fibre-coordinate"],
-  lean: { ref: "qou:QOU.AetherParameter",
+  lean: { ref: "qou:QOU.AetherParameterRing.aether_parameter_ring",
     validation: "leanok",
   },
   uses: ["def:rigid-monoidal-category"],

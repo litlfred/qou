@@ -30,7 +30,7 @@
   "defines": [
     "aether-parameter"
   ],
-  "leanRef": "qou:QOU.AetherParameter",
+  "leanRef": "qou:QOU.AetherParameterRing.aether_parameter_ring",
   "text": "substrate-parameter.md",
   "leanSource": "substrate-parameter.lean",
   "provenance": "authored"
