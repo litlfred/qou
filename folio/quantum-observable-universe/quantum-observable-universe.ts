@@ -119,6 +119,11 @@ export default paper({
     }),                                                       // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
     chapterRef({ dir: "quantum-networks-and-entanglement" }),  // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
     chapterRef({ dir: "brings-surface" }),                     // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
+    chapterRef({ dir: "sm-crossings-gauge" }),                 // MEQOU Vol. IV.1: crossing data and Hecke realisation of the gauge groupoid
+    chapterRef({ dir: "sm-strands-chirality" }),               // MEQOU Vol. IV.2: exchange channels, generations from strand counts
+    chapterRef({ dir: "sm-hypercharge-orientation" }),         // MEQOU Vol. IV.3: hypercharge sign as the orientation of Bring's surface
+    chapterRef({ dir: "sm-flavour-generations" }),             // MEQOU Vol. IV.4: flavour multiplets and generations
+    chapterRef({ dir: "sm-couplings-mixing" }),                // MEQOU Vol. IV.5: couplings and mixing as algebraic structure
     chapterRef({ dir: "knots-particles-confinement" }),         // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }),                      // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
     chapterRef({ dir: "mass-endomorphism" }),                   // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms

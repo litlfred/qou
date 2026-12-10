@@ -39,7 +39,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 |----------|-------|---------|
 | The three Euler characteristics, and the trace that is not one | [rem:three-euler-characteristics](#rem:three-euler-characteristics) | [Bring's Surface](#chap:brings-surface) |
 
-### Volume IV: Particles and Couplings
+### Volume V: Particles and Couplings
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
@@ -47,14 +47,14 @@ The symbol register above is the primary notation index. Notation that a chapter
 | Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | [Mass Analysis](#chap:mass-theory) |
 | Topological knot formulas for fundamental and composite particles | [rem:knot-formula-table](#rem:knot-formula-table) | [Predicted Particle Spectra](#chap:predicted-spectra) |
 
-### Volume V: Nuclei, Atoms and Molecules
+### Volume VI: Nuclei, Atoms and Molecules
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-knot-atlas-registry](#rem:recursive-atom-knot-atlas-registry) | [Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas](#app:knot-periodic-table) |
 | Notation and conventions | [tm-notation](#tm-notation) | [Computational, Dual-Certificate, and Transfer-Matrix Algorithms](#app:mass-binding-algorithms) |
 
-### Volume VI: Dynamics, Information and Emergence
+### Volume VII: Dynamics, Information and Emergence
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
