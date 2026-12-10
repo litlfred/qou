@@ -29,7 +29,10 @@ THE RULE. Every result block is exactly one of
 
 A result that fits none of them is a violation. The two tiers are separate
 lists in one baseline (docs/audits/result-completeness-baseline.json, keys
-`structural|<ts path>` and `agreement|<ts path>`) that only shrinks.
+`structural|<paper>|<label>` and `agreement|<paper>|<label>`) that only
+shrinks. Keys name the block by its label, not its file path, so a block
+moved to another chapter (a git rename) keeps its baseline entry; findings
+are still printed with the block's current .ts path.
 
 Built on the existing machinery, not beside it: registered `strict` in
 scripts/lean-qa.py, so scripts/strangler-ratchet-diff.py blocks a NEW violation
@@ -241,12 +244,18 @@ def classify(ts: Path, kind: str, label: str, t: str, prf: dict, lean: LeanIndex
     return "a", [], (agreement(ts) if collect else None)
 
 
+def bkey(tier: str, ts: Path, label: str) -> str:
+    """Baseline key: tier, paper (first folder under folio/) and block label."""
+    return f"{tier}|{ts.relative_to(FOLIO).parts[0]}|{label}"
+
+
 def scan(only: set[str] | None = None, tiers=("structural", "agreement")):
+    """Findings keyed by bkey, the case per .ts path, and bkey -> .ts path."""
     bl = blocks()
     prf = {lab: ts for ts, k, lab, _ in bl if k == "proof"}
     lean = LeanIndex()
     collect = "agreement" in tiers
-    found, cases = {}, {}
+    found, cases, where = {}, {}, {}
     for ts, kind, label, t in bl:
         if kind == "proof":
             continue
@@ -255,23 +264,38 @@ def scan(only: set[str] | None = None, tiers=("structural", "agreement")):
             continue
         case, miss, agr = classify(ts, kind, label, t, prf, lean, collect)
         cases[r] = (label, case)
+        for tier in ("structural", "agreement"):
+            where[bkey(tier, ts, label)] = r
         if miss:
-            found[f"structural|{r}"] = ",".join(miss)
+            found[bkey("structural", ts, label)] = ",".join(miss)
         if agr:
-            found[f"agreement|{r}"] = agr
-    return found, cases
+            found[bkey("agreement", ts, label)] = agr
+    return found, cases, where
 
 
 # ── baseline ─────────────────────────────────────────────────────────────────
 
 def read_base() -> dict:
-    return json.loads(BASE.read_text())["baseline"] if BASE.exists() else {}
+    """The baseline, with any old path key (<tier>|<.ts path>) read as its label key
+    when that file still exists (a key whose file is gone stays as it is and drains)."""
+    if not BASE.exists():
+        return {}
+    out = {}
+    for k, v in json.loads(BASE.read_text())["baseline"].items():
+        tier, rest = k.split("|", 1)
+        if rest.endswith(".ts") and "|" not in rest:
+            f = ROOT / rest
+            lab = LABEL_RE.search(f.read_text(errors="ignore")) if f.exists() else None
+            if lab:
+                k = bkey(tier, f, lab.group(1))
+        out[k] = v
+    return out
 
 
 def write_base(entries: dict):
     doc = {
         "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). "
-                    "Keys are <tier>|<block .ts path>; values the reason when recorded. "
+                    "Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. "
                     "Shrink with --update; never hand-add an entry.",
         "counts": {t: sum(1 for k in entries if k.startswith(t + "|")) for t in ("structural", "agreement")},
         "baseline": dict(sorted(entries.items())),
@@ -284,6 +308,8 @@ def selftest() -> int:
     assert PROVED_IN_RE.search('provedIn: { cite: "kassel1995", locator: "Thm X.2.3" },')
     assert PROVED_IN_RE.search('provedIn: "kassel1995",')
     assert not PROVED_IN_RE.search("provedIn: {},")
+    assert bkey("agreement", FOLIO / "p/ch/x.ts", "prop:x") == "agreement|p|prop:x"
+    assert bkey("agreement", FOLIO / "p/other/x.ts", "prop:x") == bkey("agreement", FOLIO / "p/ch/x.ts", "prop:x")
     assert INLINE_PROOF.search("text\n\n**Proof.** Since ...")
     assert DECL_RE.findall("@[simp] theorem foo.bar : True := trivial\nnoncomputable def baz := 1") == ["foo.bar", "baz"]
     li = LeanIndex.__new__(LeanIndex)
@@ -322,7 +348,7 @@ def main() -> int:
             s = re.sub(r"\.(qa\.json|md|lean|ts)$", "", q.as_posix())
             only.add(Path(s + ".ts").relative_to(ROOT).as_posix())
     tiers = ("structural",) if a.structural_only else ("structural", "agreement")
-    found, cases = scan(only, tiers)
+    found, cases, where = scan(only, tiers)
     base = read_base()
 
     if a.json:
@@ -346,10 +372,10 @@ def main() -> int:
         for (tier, r), k in sorted(c.items()):
             print(f"  {tier:10s} {r:24s} {k}")
         print(f"baseline {len(base)}, current {len(found)}, new {len(new)}, "
-              f"drained {sum(1 for k in base if k not in found and (only is None or k.split('|',1)[1] in only))}")
+              f"drained {sum(1 for k in base if k not in found and (only is None or k in where))}")
     for k, v in sorted(new.items()):
-        tier, path = k.split("|", 1)
-        print(f"NEW {path} {tier}:{v}")
+        tier = k.split("|", 1)[0]
+        print(f"NEW {where[k]} {tier}:{v}")
     if new and a.check:
         print(f"\n{len(new)} result block(s) are not complete and consistent. Each must be "
               "(a) statement + narrative proof + resolving lean.ref with a current agreeing QA verdict, "

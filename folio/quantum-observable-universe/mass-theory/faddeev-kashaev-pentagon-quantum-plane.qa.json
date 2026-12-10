@@ -19,8 +19,44 @@
         "reviewed_sha": "c1e895c4191e7ec5131bc2ea34fa6beb5d61cdea",
         "evidence": "Author review (not independent). Lean QOU.FaddeevKashaevPentagon.faddeev_kashaev_pentagon_corpus_normalisation proves e_p(pa)e_p(pb)=e_p(pb)e_p(-(pb)(pa))e_p(pa) in the completed quantum plane with ab=p·ba over a CommRing, hypothesis IsUnit(1-p^(i+1)) for all i (= narrative's 1-p^i invertible, i>=1). With a=v, b=u, p=q^{-1}: -(pu)(pv) = -p^2 uv = p·(-vu), so it is the narrative's Phi_q(v)Phi_q(u)=Phi_q(u)Phi_q(-vu)Phi_q(v). The step Phi_q(z)=e_p(pz) is the formal expansion of the product (narrative proof step 2, module docstring), not a separate Lean lemma. Narrative proof follows the Lean's three steps (gradeScale_qmul, gradeScale_eSeries, pentagon_rescaled at c=p). Axioms: propext, Classical.choice, Quot.sound only.",
         "notes": "Exact numerical cross-check (Fractions, degree<=7) of the corpus-normalised identity in coord/dilog-scripts/check_corpus_phi.py."
+      },
+      {
+        "field_hash": {
+          "md": "65b453921ce4",
+          "ts": "3f4e58324491",
+          "lean": "861914e4cf07",
+          "lean_statement": "443a382cb3fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T20:45:44.122Z",
+        "reviewed_sha": "e67b0b00a2d1c9a1ccb1701a6040bfef2f1b4221",
+        "notes": "Independent review 2026-12-10. Narrative: Phi_q(v)Phi_q(u)=Phi_q(u)Phi_q(-vu)Phi_q(v), uv=q vu, Phi_q(z)=prod(1-q^{-k}z)^{-1} as series in p=q^{-1}, 1-p^i invertible. Lean faddeev_kashaev_pentagon_corpus_normalisation: CommRing K, hp: all i IsUnit(1-p^(i+1)), pentagon_rescaled at c=p (a=v,b=u, ab=p ba); middle term -(pu)(pv)=-p^2 uv = p(-vu) matches Phi_q(-vu)=e_p(p(-vu)). Compiled single-threaded on Lean v4.24.0 against cached Mathlib, no errors; #print axioms: standard only, no sorry. Identity independently re-checked exactly (Fractions, q=3 and 5/2, total degree <=6): -vu form holds, uv / vu forms and the old display fail."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "65b453921ce4",
+          "ts": "3f4e58324491",
+          "lean": "861914e4cf07",
+          "lean_statement": "443a382cb3fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T20:45:44.147Z",
+        "reviewed_sha": "e67b0b00a2d1c9a1ccb1701a6040bfef2f1b4221",
+        "notes": "Lean proves a genuine coefficientwise identity in the completed quantum plane by a multiplicative graded rescaling of kirillov_theorem_I (itself sorry-free); no True/trivial/axiom."
       }
     ]
   },
-  "updated_at": "2026-12-10T15:58:49.815Z"
+  "updated_at": "2026-12-10T20:45:44.147Z"
 }
