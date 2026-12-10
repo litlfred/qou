@@ -1,0 +1,3 @@
+Combining strand count $n$ with Gröbner-Shirshov depth $d$ equips the family of Hecke traces with a double filtration $\mathcal{H}_q^{(n,d)}$ compatible with iterated-integral weight. Within this bi-filtered lattice, roots of unity such as $\zeta_5$ generate depth-three trilogarithmic witnesses under the joint action of the braid group and the cyclotomic Galois group.
+
+Assembling these local cyclotomic evaluations across all non-Archimedean primes alongside the real continuum motivates the adelic base ring $\mathbb{A}$. A single realization functor $\mathcal{R}_{\mathrm{arch}}$ then projects global adelic trace invariants onto real laboratory observables.

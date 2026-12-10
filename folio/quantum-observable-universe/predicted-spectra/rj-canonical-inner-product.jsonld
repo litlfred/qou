@@ -17,7 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding"
   ],
   "cites": [
-    "references/rosso-jones1993"
+    "references/rosso-jones1993",
+    "references/wenzl1988",
+    "references/jones1987"
   ],
   "tags": [
     "rosso-jones",
@@ -28,7 +30,7 @@
     "markov-trace",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.MassTheory.rj_canonical_inner_product",
+  "leanRef": "qou:QOU.Archimedean.rj_canonical_inner_product",
   "text": "rj-canonical-inner-product.md",
   "provenance": "authored"
 }

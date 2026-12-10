@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bent1961",
+  "type": "article-journal",
+  "title": "An Appraisal of Valence-bond Structures and Hybridization in Compounds of the First-row elements.",
+  "author": [
+    {
+      "family": "Bent",
+      "given": "Henry A."
+    }
+  ],
+  "container-title": "Chemical Reviews",
+  "volume": "61",
+  "issue": "3",
+  "page": "275-311",
+  "issued": {
+    "date-parts": [
+      [
+        1961
+      ]
+    ]
+  },
+  "DOI": "10.1021/cr60211a005"
+}

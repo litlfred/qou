@@ -16,7 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-phi-b-bar-parity-decomposition"
   ],
-  "leanRef": "qou:QOU.QBeta.IsSigmaUnitary.sq_eq_one_of_bar_even",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-phi-b-unitary-bar-odd"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.PhiBUnitaryBarOdd.phi_b_unitary_bar_odd",
   "text": "phi-b-unitary-bar-odd.md",
   "meta": {
     "is_mathematics": true

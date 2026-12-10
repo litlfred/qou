@@ -1702,8 +1702,46 @@
         "reviewed_at": "2026-09-03T04:54:39.669Z",
         "reviewed_sha": "8bf3340a211d5449070e80735e9f92df06716f78"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e3a2aa16166b",
+          "ts": "c06b0e1b8797",
+          "lean": "e2fdc78b940d",
+          "lean_statement": "0d5d18738b02"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:32.709Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] Statement (.md:1-3) claims 'H_3(q) has Coxeter type A_2, and the associated weight lattice supplies the (I_3, Y) coordinates', plus item 2 (Cartan from a_ij = -2cos(pi/m_ij)), item 3 root angles 60/120 deg, the weight-lattice paragraph (3 = triangle, 8 = hexagon with multiplicity 2 at origin). Lean a2_from_three_strands (.lean:76) proves only: a 6x6 matrix model L1,L2 satisfying the factored Hecke relation and braid relation (a representation, not a presentation/Coxeter-type statement); 'cartan 0 0 = 2 ∧ ... cartan 1 0 = -1' by `decide` on the literal 'def cartan := !![2, -1; -1, 2]' (.lean:41, answer baked into the def); norm-2 integer vectors = six roots; the two q-integer identities. Docstring itself says 'Readings of angles through cos(pi/m) are not formalised'; the (I_3,Y) weight paragraph and 3/8 weight diagrams are not formalised at all. The narrative proof also cites the wrong Lean: a2-from-three-strands-proof.md:53 '(`cartanMatrix_A2`, `cartan_A2_offdiag`, `serre_exponent_A2`, `root_angle_ratio_A2`)' (WeylInvarianceQDeformation) instead of the ref'd hecke_braid_model / roots_A2 / quantum_killing_A2, and derives the roots by Weyl-orbit while Lean characterises them as Cartan-norm-2 lattice vectors (step not tied). No sorry/axiom in cone (BorromeanNormalForm L1_hecke/L_braid clean). Exposition is a real explanation.",
+        "notes": "Proposed fix: Narrow the statement (or a scope line) to what is proved: the Hecke+braid relations have a 6x6 model, Cartan entries, roots = norm-2 vectors, q-Killing entries; mark item 2 cosines/angles and the (I_3,Y) weight paragraph as unformalised. Repoint the proof's Lean citations to hecke_braid_model, roots_A2, quantum_killing_A2. Missing Lean to make it pass: the weight-coordinate map (1,0),(0,1),(-1,-1) -> (I_3,Y) and the 3⊗3̄ weight multiset (six roots + 0 thrice)."
+      },
+      {
+        "field_hash": {
+          "md": "c54426a5a464",
+          "ts": "e963ed13532f",
+          "lean": "e2fdc78b940d",
+          "lean_statement": "0d5d18738b02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:02:59.779Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. Both earlier findings are fixed in d492e6a3e. (1) .md scope now says 'The Cartan matrix of item 2 enters the Lean as a definition, so its derivation from m_12 = 3 is part of the cosine input', which matches 'def cartan : Matrix (Fin 2) (Fin 2) ℤ := !![2, -1; -1, 2]' (.lean:41) and 'by decide' (.lean:88). (2) The weight paragraph now uses 'the quark-count coordinates (λ1, λ2) = (n_u - n_s, n_d - n_s)'. Checked in exact rationals: u, d, s map to (1/2, 1/3), (-1/2, 1/3), (0, -2/3); the 3⊗3̄ differences are six roots plus 0 three times. The 'What is machine-checked' paragraph matches the Lean. hec"
+      }
     ]
   },
-  "updated_at": "2026-09-03T04:54:39.669Z",
+  "updated_at": "2026-12-08T00:02:59.779Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

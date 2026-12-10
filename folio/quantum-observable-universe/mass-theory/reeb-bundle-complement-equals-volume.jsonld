@@ -14,11 +14,7 @@
   "kind": "conjecture",
   "title": "Reeb-bundle complement is the JSJ-graded volume sum (Reeb-bundle face of mass-volume)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-six-canonical-knot-operators",
-    "papers/quantum-observable-universe/blocks/conj-mass-volume-factorization"
-  ],
-  "foreshadows": [
-    "papers/quantum-observable-universe/blocks/conj-mass-volume-factorization"
+    "papers/quantum-observable-universe/blocks/prop-six-canonical-knot-operators"
   ],
   "tags": [
     "knot-complement",

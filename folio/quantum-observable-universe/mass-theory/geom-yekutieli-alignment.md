@@ -133,11 +133,11 @@ are both real algebraic expressions in $q$:
 $1 - h^2 = 4 - [3]_q$ and $h[2]_q = q^2 - q^{-2}$.
 
 **Connection to transcendence.**
-The non-vanishing obstruction classes $\kappa_n \neq 0$
-at every level of the :refterm[brane]{#brane} tower — the content of the
+If the obstruction classes satisfy $\kappa_n \neq 0$
+at every Kummer level $n \nmid \chi(A)$ of the :refterm[brane]{#brane} tower, as the
 [motivic perpetual obstruction conjecture, Euler form](#conj:motivic-perpetual-obstruction-euler)
-applied to the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#motivic-galois-character} at every
-finite place — ensure that the evaluation $\mathrm{Geom}(K)$ for
+predicts from the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#motivic-galois-character} at every
+finite place $p \nmid \chi(A)$, they ensure that the evaluation $\mathrm{Geom}(K)$ for
 distinct hyperbolic knots produces algebraically independent
 values. A polynomial relation among the
 $\mathrm{Vol}(K_i)/\hbar_q^2$ would force the tower to collapse

@@ -282,4 +282,42 @@ theorem yekutieli_obstruction_ne_zero [IsDomain R]
   rw [obstructionCoord_eq_kappaRaw]
   exact yekutieliObstructionData_kappaRaw_ne_zero d hq_ne
 
+/-! ### The statement as written: Stokes expansion assumed, no normalisation -/
+
+/-- The statement's one assumption: the non-abelian Stokes expansion
+    `genusPoly = C κ_raw · p_{(p−1)/2}`, without the normalisation `κ_raw = 1`
+    that `YekutieliStokesNormalisation` also carries. -/
+-- Ref: [leitner2026] brings-surface/yekutieli-leading-coefficient.md
+class YekutieliStokesExpansion (R : Type*) [CommRing R]
+    (d : YekutieliObstructionData R) (p : ℕ) where
+  /-- The genus generating polynomial of the obstruction class. -/
+  genusPoly : R[X]
+  /-- Non-abelian Stokes expansion (assumed in the statement). -/
+  stokes_expansion :
+    genusPoly = Polynomial.C d.kappaRaw * monicCheb R ((p - 1) / 2)
+
+/-- The genus coordinate: the leading coefficient of the genus generating polynomial. -/
+-- Ref: [leitner2026] brings-surface/yekutieli-leading-coefficient.md
+noncomputable def genusCoord (d : YekutieliObstructionData R) (p : ℕ)
+    [e : YekutieliStokesExpansion R d p] : R :=
+  e.genusPoly.leadingCoeff
+
+/-- **Yekutieli leading coefficient** ([`lem:yekutieli-leading-coefficient`]),
+    as stated: under the Stokes expansion alone, (1) the genus coordinate is
+    `κ_raw` and is nonzero for `q ≠ 1`; (2) if moreover `κ_raw = 1`, it equals
+    the leading Chebyshev coefficient `1`. Unlike `yekutieli_leading_coefficient`,
+    item (1) does not assume the normalisation. -/
+-- Ref: [leitner2026] brings-surface/yekutieli-leading-coefficient.md
+theorem yekutieli_leading_coefficient_of_stokes [IsDomain R]
+    (d : YekutieliObstructionData R) (p : ℕ) (hq : d.q ≠ 1)
+    [e : YekutieliStokesExpansion R d p] :
+    (genusCoord d p = d.kappaRaw ∧ genusCoord d p ≠ 0) ∧
+    (d.kappaRaw = 1 → genusCoord d p = leadingChebyshev R p ∧ genusCoord d p = 1) := by
+  have hκ : genusCoord d p = d.kappaRaw := by
+    unfold genusCoord
+    rw [e.stokes_expansion, leadingCoeff_C_mul_monicCheb]
+  refine ⟨⟨hκ, hκ ▸ yekutieliObstructionData_kappaRaw_ne_zero d hq⟩, fun h1 => ?_⟩
+  have : genusCoord d p = 1 := hκ.trans h1
+  exact ⟨this.trans (leadingChebyshev_eq_one R p).symm, this⟩
+
 end QOU.MassTheory

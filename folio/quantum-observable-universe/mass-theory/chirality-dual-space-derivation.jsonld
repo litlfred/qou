@@ -12,9 +12,12 @@
   ],
   "label": "prop:chirality-dual-space-derivation",
   "kind": "proposition",
-  "title": "Chirality $a_K = \\prod_{pn} (1 + \\mathrm{sign}\\cdot h)$ from symmetric-channel trace duality",
+  "title": "Per-crossing chirality factor $\\prod_{pn} (1 + \\mathrm{sign}\\cdot h)$ from symmetric-channel trace duality",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chirality-dual-space-derivation"
   ],
   "tags": [
     "chirality",
@@ -25,7 +28,7 @@
     "term-5",
     "derivation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.chirality_dual_space_derivation",
+  "leanRef": "qou:QOU.MassTheory.Backing.ChiralityDualSpaceDerivation.chirality_dual_space_derivation",
   "text": "chirality-dual-space-derivation.md",
   "leanSource": "chirality-dual-space-derivation.lean",
   "provenance": "authored"

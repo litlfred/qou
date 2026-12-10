@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:s5-equivariant-torus-knots",
-  lean: { ref: "qou:QOU.s5_has_order_iff", validation: "not_checked" },
+  lean: { ref: "qou:QOU.s5_torus_knot_tests", validation: "not_checked" },
   title: "$S_5$-equivariant torus-knot embeddings: the $\\mathbb{Z}_s$ and monodromy tests",
   tags: ["torus-knot", "symmetry", "s5", "equivariant", "leptons"],
   uses: [

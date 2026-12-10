@@ -12,10 +12,16 @@
   ],
   "label": "prop:box-braid-irreducibility",
   "kind": "proposition",
-  "title": "The $\\gamma\\gamma \\to \\nu\\nu^{\\sigma}$ box braid is irreducible",
+  "title": "The $T_{3,5}$ box braid is minimal: crossing number $10$ and braid index $3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-virtual-particles-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/ex-photon-wavefront"
+  ],
+  "cites": [
+    "references/murasugi1996",
+    "references/lickorish1997",
+    "references/franks1987",
+    "references/morton1986"
   ],
   "tags": [
     "neutrino",

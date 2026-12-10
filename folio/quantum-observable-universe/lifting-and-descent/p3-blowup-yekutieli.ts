@@ -4,6 +4,11 @@ export default definition({
   label: "def:blowup-yekutieli",
   authorNotes: [
     {
+      kind: "refined-framing",
+      date: "2026-12-07",
+      body: "Reclassified from proposition `prop:blowup-yekutieli` to definition (owner: \"Fix all as proposed\", 2026-12-07): the block defines smoothness through the tower and the obstruction level; it proves nothing beyond them. The gerbe hypothesis of prop:yekutieli-lifting is now stated. The Sobolev-regularity section (\"Blowup as cohomological obstruction\") moved, in its original wording, to the remark rem:blowup-yekutieli-sobolev. Previous title: \"Blowup mechanism as Yekutieli lifting obstruction in the brane tower\". The first section previously read: \"The recursive brane tower with jet prolongations produces a sequence of central extensions of gerbes [...] A velocity field $v$ on the state bundle is **smooth** if and only if it lifts through the entire tower. It admits a compatible representative at every level $A_n$.\"",
+    },
+    {
       kind: "note",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`, `qou-88nf`): `2026-08-30-conditional-classes-still-vacuous-after-bundle-removal.lean` records replacing the vacuous blow-up rate existential on `QOU.AlgebraicSubstrate.BlowupYekutieli` with this proposition's obstruction-vanishing equivalence.",

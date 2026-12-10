@@ -1699,5 +1699,111 @@ end ConwayLaurent
 
 end SurrealConwayAlignment
 
+/-! ## Bundled statement of `thm:homogeneous-lawvere-eudoxus-surreal-cuts` -/
+
+section HomogeneousLawvereEudoxusSurrealBundle
+
+/-- **`thm:homogeneous-lawvere-eudoxus-surreal-cuts`, items 1–3**, over every strict ordered
+commutative ring `R`:
+1. ratio cuts are invariant under positive rescaling (`C(ka : kb) = C(a : b)`), `C(a, b) = C(c, d)`
+   iff `a d = c b`, the Farey mediant lies strictly between, and over `ℤ` the homogeneous
+   Stern–Brocot limit cut pushes forward to the located Stern–Brocot cut over `ℚ`;
+2. Fekete's cross-multiplied bound, the `2D` stage gap of `E(f)`, the defects of `f + g`, `-f`,
+   `c f`, the containment `(a₁ b₂ + a₂ b₁, b₁ b₂) ∈ E(s_{a₁,b₁} + s_{a₂,b₂})`, the `1/3 + 1/3`
+   resolution, the Beatty dichotomy over any floor ring, and the located Beatty cut over `ℚ`;
+3. `R[ω, ω⁻¹]` is a strict ordered commutative ring with `ord_ω` additive and leading coefficients
+   multiplicative, `0 < ε < r < ω`, exact lexicographic comparison of three-grade jets,
+   `E(n ↦ n x) = C(x, 1)`, and separation of `x` from `x + ε` by unquotiented cuts while the
+   `O(1)` Eudoxus quotient collapses `ε`. -/
+theorem homogeneous_lawvere_eudoxus_surreal_cuts
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] :
+    -- Item 1
+    ((∀ (a b k : R) (hb : 0 < b) (hk : 0 < k),
+        HomogeneousCut.ofRingRatio (k * a) (k * b) (mul_pos hk hb) =
+          HomogeneousCut.ofRingRatio a b hb) ∧
+      (∀ (a c : R) (b d : ℕ+),
+        HomogeneousCut.ofRatio a b = HomogeneousCut.ofRatio c d ↔
+          a * ((d : ℕ) : R) = c * ((b : ℕ) : R)) ∧
+      (∀ {a c : R} {b d : ℕ+}, a * ((d : ℕ) : R) < c * ((b : ℕ) : R) →
+        a * (((b + d : ℕ+) : ℕ) : R) < (a + c) * ((b : ℕ) : R) ∧
+          (a + c) * ((d : ℕ) : R) < c * (((b + d : ℕ+) : ℕ) : R)) ∧
+      (∀ w : ℕ → Bool, (HomogeneousCut.sternBrocotLimitHomogeneousCut w).intToCutRat =
+        SternBrocotCut.limitCut w)) ∧
+    -- Item 2
+    ((∀ (f : EudoxusSlope R) {q s : ℕ}, 1 ≤ q → 1 ≤ s →
+        |(s : R) * f q - (q : R) * f s| ≤ ((q + s - 2 : ℕ) : R) * f.defect) ∧
+      (∀ (f : EudoxusSlope R) (N : ℕ+),
+        (EudoxusSlope.eudoxusToHomogeneousCut f).WithinScale N (2 * f.defect)) ∧
+      (∀ f g : EudoxusSlope R, (f.add g).defect = f.defect + g.defect ∧
+        (∀ n, (f.add g) n = f n + g n)) ∧
+      (∀ f : EudoxusSlope R, f.neg.defect = f.defect ∧ ∀ n, f.neg n = -f n) ∧
+      (∀ (c : R) (f : EudoxusSlope R), (f.smul c).defect = |c| * f.defect ∧
+        ∀ n, (f.smul c) n = c * f n) ∧
+      (∀ (g : EudoxusSlope R) (f : EudoxusSlope ℤ) (n : ℕ), (g.comp f) n = g.oddExt (f n)) ∧
+      (∀ (a₁ a₂ : ℤ) (b₁ b₂ : ℕ+),
+        (EudoxusSlope.eudoxusToHomogeneousCut
+            ((EudoxusSlope.divSlope a₁ b₁).add (EudoxusSlope.divSlope a₂ b₂))).ContainsRatio
+          (a₁ * ((b₂ : ℕ) : ℤ) + a₂ * ((b₁ : ℕ) : ℤ)) (b₁ * b₂)) ∧
+      (let s₁₃ := EudoxusSlope.divSlope 1 3
+        let c := EudoxusSlope.eudoxusToHomogeneousCut (s₁₃.add s₁₃)
+        c.ContainsRatio 2 3 ∧ c.lower (8, 15) ∧ ¬ c.ContainsRatio 1 2) ∧
+      (∀ {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [FloorRing K]
+          (α : K) (m n : ℕ),
+        (EudoxusSlope.beattySlope α (m + n) - EudoxusSlope.beattySlope α m -
+              EudoxusSlope.beattySlope α n = 0 ∨
+            EudoxusSlope.beattySlope α (m + n) - EudoxusSlope.beattySlope α m -
+              EudoxusSlope.beattySlope α n = 1) ∧
+          (EudoxusSlope.beattySlope α (n + 1) - EudoxusSlope.beattySlope α n = ⌊α⌋ ∨
+            EudoxusSlope.beattySlope α (n + 1) - EudoxusSlope.beattySlope α n = ⌊α⌋ + 1)) ∧
+      (∀ α : ℚ,
+        (EudoxusSlope.eudoxusToHomogeneousCut (EudoxusSlope.beattySlope α)).intToCutRat.Contains α ∧
+          (EudoxusSlope.eudoxusToHomogeneousCut
+            (EudoxusSlope.beattySlope α)).intToCutRat.Located)) ∧
+    -- Item 3
+    (IsStrictOrderedRing (ConwayLaurent R) ∧
+      (∀ {f g : ConwayLaurent R}, f ≠ 0 → g ≠ 0 →
+        ConwayLaurent.ordw (f * g) = ConwayLaurent.ordw f + ConwayLaurent.ordw g ∧
+          ConwayLaurent.leadCoeff (f * g) =
+            ConwayLaurent.leadCoeff f * ConwayLaurent.leadCoeff g) ∧
+      (0 : ConwayLaurent R) < ConwayLaurent.eps ∧
+      (∀ {r : R}, 0 < r → (ConwayLaurent.eps : ConwayLaurent R) < ConwayLaurent.const r) ∧
+      (∀ r : R, ConwayLaurent.const r < (ConwayLaurent.omega : ConwayLaurent R)) ∧
+      (∀ a₁ a₀ am1 b₁ b₀ bm1 : R,
+        ConwayLaurent.surrealJet3 a₁ a₀ am1 < ConwayLaurent.surrealJet3 b₁ b₀ bm1 ↔
+          a₁ < b₁ ∨ (a₁ = b₁ ∧ a₀ < b₀) ∨ (a₁ = b₁ ∧ a₀ = b₀ ∧ am1 < bm1)) ∧
+      (∀ x : ConwayLaurent R,
+        EudoxusSlope.eudoxusToHomogeneousCut (EudoxusSlope.linear x) =
+          HomogeneousCut.ofPoint x) ∧
+      (∀ x : ConwayLaurent R,
+        (HomogeneousCut.ofPoint (x + ConwayLaurent.eps)).lower (x + ConwayLaurent.eps, 1) ∧
+          ¬ (HomogeneousCut.ofPoint x).lower (x + ConwayLaurent.eps, 1) ∧
+          HomogeneousCut.ofPoint x ≠ HomogeneousCut.ofPoint (x + ConwayLaurent.eps) ∧
+          EudoxusSlope.eudoxusToHomogeneousCut (EudoxusSlope.linear x) ≠
+            EudoxusSlope.eudoxusToHomogeneousCut
+              (EudoxusSlope.linear (x + ConwayLaurent.eps)) ∧
+          ConwayLaurent.EudoxusO1Equiv (EudoxusSlope.linear (x + ConwayLaurent.eps))
+            (EudoxusSlope.linear x) ∧
+          ConwayLaurent.EudoxusO1Equiv
+            (EudoxusSlope.linear (ConwayLaurent.eps : ConwayLaurent R))
+            (EudoxusSlope.linear (0 : ConwayLaurent R)))) :=
+  ⟨⟨HomogeneousCut.ofRingRatio_mul_left, HomogeneousCut.ofRatio_eq_iff,
+      fun h => HomogeneousCut.farey_mediant_strict_between h,
+      HomogeneousCut.sternBrocotLimitHomogeneousCut_intToCutRat⟩,
+    ⟨fun f _ _ hq hs => f.fekete_cross_sub_le hq hs,
+      EudoxusSlope.eudoxusToHomogeneousCut_withinScale,
+      fun _ _ => ⟨rfl, fun _ => rfl⟩, fun _ => ⟨rfl, fun _ => rfl⟩,
+      fun _ _ => ⟨rfl, fun _ => rfl⟩, fun _ _ _ => rfl,
+      EudoxusSlope.divSlope_add_containsRatio,
+      EudoxusSlope.eudoxus_resolves_sternBrocot_one_third_sum,
+      fun α m n => EudoxusSlope.beattySlope_superadditive_dichotomy α m n,
+      EudoxusSlope.beattySlope_rat_located⟩,
+    ⟨inferInstance, fun hf hg => ConwayLaurent.ordw_mul_and_leadCoeff_mul hf hg,
+      ConwayLaurent.eps_pos, fun hr => ConwayLaurent.eps_lt_const hr,
+      ConwayLaurent.const_lt_omega, ConwayLaurent.surrealJet3_lt_iff,
+      EudoxusSlope.eudoxusToHomogeneousCut_linear,
+      ConwayLaurent.surreal_cut_separates_while_o1_quotient_collapses⟩⟩
+
+end HomogeneousLawvereEudoxusSurrealBundle
+
 end HomogeneousLawvereEudoxusSurreal
 end QOU.Core

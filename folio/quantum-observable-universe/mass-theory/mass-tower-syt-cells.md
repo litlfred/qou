@@ -104,7 +104,7 @@ factorization theorem.
 1. **All pairs automatic.** $[L_i, L_j] = 0$ gives a symmetric
  pair sum with no adjacent/far distinction — consistent with the
  empirical $\beta(d) = 1$.
-2. **:refterm[Descent]{#descent} structure visible.** The :refterm[descent]{#descent} involution acts on
+2. **:refterm[Descent]{#descent} structure visible.** The :refterm[descent projection]{#descent-involution} acts on
  SYT shapes by box-removal: a jet-$(n+1)$ transient supported
  on a shape $\lambda \vdash n+1$ descends to jet-$n$ when the
  shape's removable corner is vacated. This is the formal
@@ -147,7 +147,7 @@ the per-SYT content structure missing from a scalar factorization.
 ## Open question
 
 Does the SYT-cell form reproduce the generator-indexed form at
-each $n$, or only up to a :refterm[descent]{#descent} involution? Naively the two
+each $n$, or only up to a :refterm[descent projection]{#descent-involution}? Naively the two
 should agree at the per-irrep level (change of basis within each
 $V_\lambda$), but the *pair-count* and *independence-claim*
 structure may differ, since JM pairs are always commuting and

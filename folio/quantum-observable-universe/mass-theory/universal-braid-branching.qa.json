@@ -1144,6 +1144,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: ref is sibling-only. `universal_braid_branching` (lean:287-300) proves only the combinatorial unrolling of a recursion. The representation-theoretic content, the restriction ρ_λ↓H_{k−1} = ⊕ over one-cell removals, is the extra hypothesis `h_rec : ∀ lam, lam.sum > 3 → chi lam = ((oneCellRemovals lam).map chi).sum` (lean:291-292), with base values as hypothesis `h_base` (lean:294). `chi : List ℕ → ℝ` is an arbitrary function with no braid K, no Hecke algebra and no character, so \"for any braid K on 3 strands\" (md:1) is not represented. The base-character table (md:12-16) is not formalised. `convergence_bound_envelope_nonneg` is only positivity, as its own docstring says (lean:377-386). ℝ is gratuitous for an identity over [CommRing R] (md:18 says so). S↔P: the branching argument (prf:2-12) is the standard restriction rule and is correct. The table checks exactly (sympy, a balanced Hoefsmit (2,1) rep with T1 = diag(q, −q⁻¹), α = −1/(q³+q), braid relation verified): χ_std(4₁) = 2 − [3]_q, tr(T1T2⁻¹) = 2 − [3]_q, and χ_std(B_3) = (2−[3])([3]²−4[3]+1), all differences 0. The prf also appends unproved, data-anchored claims outside the statement: \"MAE(k) ≤ C_0 × [2]_q^{−2(k−3)} where C_0 ≈ 0.035 % is the mass MAE at k = 3\" (prf:64-68), and \"ultimate precision floor … δq ≈ 1.4×10⁻⁹ (from CODATA m_μ/m_e)\" (prf:72-75). Those are empirical claims inside a proof.",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "9f20e6d22f62",
+          "ts": "78304b5a6840",
+          "lean": "a9e6c434dd23",
+          "lean_statement": "b7dc802e8fff"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:58:12.635Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Lean proves the Young-lattice induction but takes the branching rule chi(lambda) = sum over one-cell removals as hypothesis h_rec, i.e. the Hecke restriction theorem the proof uses; the base-character table from the Hoefsmit seminormal form is not derived (only tr M^3 = t^3-3t from an assumed SL2 Cayley-Hamilton)."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1947,6 +1965,42 @@
         "severity": "major",
         "evidence": "The block ends on a dangling \"**Archimedean specialisation.**\" banner: \"The character values chi^sym, chi^alt and skew-SYT counts are stated as real numbers, forming the archimedean evaluations of the generic Chebyshev/sl_2 branching over $[\\mathrm{CommRing}\\ R]$.\" This is the documented sweep-damage banner class, and here it is also wrong on its own terms - chi^sym = chi^alt = 1 and the skew-SYT counts are integers, which need no archimedean specialisation and live in any commutative ring. \"forming\" stands where \"are\" belongs (the verb-family substitution), and a Lean instance binder [CommRing R] has been typeset into display math. The same content is already carried correctly in the .ts authorNotes, where AGENTS 4d puts it.",
         "notes": "Structural; not edited. Proposed: delete the paragraph - the .ts authorNotes note already says this, correctly and in the right place."
+      },
+      {
+        "field_hash": {
+          "md": "9f20e6d22f62",
+          "ts": "c3f9d118bf0b",
+          "lean": "a9e6c434dd23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:45:36.000Z",
+        "reviewed_sha": "46a8d7f9e8fc667474cfd1a2386dcea46cc4605d",
+        "evidence": "The dangling Archimedean-specialisation banner is removed; its content already sits in the .ts authorNotes."
+      },
+      {
+        "field_hash": {
+          "md": "9f20e6d22f62",
+          "ts": "78304b5a6840",
+          "lean": "a9e6c434dd23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:52.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-meta-commentary": [
@@ -2085,6 +2139,42 @@
         "severity": "major",
         "evidence": "The Borromean row is right and the figure-eight row is for the wrong braid. VERIFIED: chi^std(B_3) = (2-[3])([3]^2-4[3]+1) is correct - I built the 2-dimensional H_3(q) rep independently, and (T_1 T_2^-1)^3 gives 1.99418581298 at the proton pin, matching t^3-3t with t = 2-[3], and matching the corpus's own closed form 2 - 3h^4 - h^6 exactly; symbolically t^3 - 3t = -(1+h^2)^3 + 3(1+h^2) = 2 - 3h^4 - h^6, so the two forms are identical. The unknot row (chi^std = 2) is right. WRONG: the 4_1 row gives chi^std = 2 - [3]_q, which is the character of the word the proof block names, T_1 T_2^-1 T_1^-1 T_2 - and that word is not the figure-eight. I computed its closure's Alexander polynomial from the reduced Burau representation: it is 1, the UNKNOT. The figure-eight is the closure of (T_1 T_2^-1)^2, whose Alexander polynomial computes to t - 3 + t^-1 as it should, and whose standard character is t^2 - 2 = [3]^2 - 4[3] + 2 = -0.910677 at the proton pin, not 2 - [3] = -1.043706. The rest of the corpus agrees with me and not with this block: braids-and-knots/winding-parity-sign-transport.md, pion-half-figure-eight-formalization-note.md and appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md all give 4_1 = (sigma_1 sigma_2^-1)^2.",
         "notes": "Reported, not edited (mathematical). Route: recompute the 4_1 row for (T_1 T_2^-1)^2 - the value is [3]^2 - 4[3] + 2 - and correct the word in the proof block. NOTE: 2 - [3] is still a real and useful quantity here; it is the trace of the half-word w = T_1 T_2^-1, which is what the Borromean Chebyshev step actually uses."
+      },
+      {
+        "field_hash": {
+          "md": "9f20e6d22f62",
+          "ts": "c3f9d118bf0b",
+          "lean": "a9e6c434dd23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:45:35.000Z",
+        "reviewed_sha": "46a8d7f9e8fc667474cfd1a2386dcea46cc4605d",
+        "evidence": "Owner-approved fix: figure-eight row now (2-[3]_q)^2-2, the standard character of (T1T2^-1)^2; the statement names the braid words for each row. Borromean and unknot rows verified (sympy, exact)."
+      },
+      {
+        "field_hash": {
+          "md": "9f20e6d22f62",
+          "ts": "78304b5a6840",
+          "lean": "a9e6c434dd23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:52.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-nonspeakable": [
@@ -2142,6 +2232,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:57:28.151Z",
+  "updated_at": "2026-12-07T18:58:12.635Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

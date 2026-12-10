@@ -12,9 +12,15 @@
   ],
   "label": "prop:three-parameters-wedderburn",
   "kind": "proposition",
-  "title": "Three calibration parameters from Wedderburn-Artin decomposition of $H_3(q)$",
+  "title": "Wedderburn-Artin decomposition of $H_3(q)$ behind the three calibration parameters",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-three-parameters-wedderburn"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000"
   ],
   "tags": [
     "wedderburn",

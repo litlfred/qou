@@ -167,6 +167,40 @@
         "reviewed_at": "2026-11-21T08:16:53.455Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: dropped a pointer to the ordw Big-O catalog from one sentence. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: S↔L: ref is sibling-only. `universal_braid_branching` (lean:287-300) proves only the combinatorial unrolling of a recursion. The representation-theoretic content, the restriction ρ_λ↓H_{k−1} = ⊕ over one-cell removals, is the extra hypothesis `h_rec : ∀ lam, lam.sum > 3 → chi lam = ((oneCellRemovals lam).map chi).sum` (lean:291-292), with base values as hypothesis `h_base` (lean:294). `chi : List ℕ → ℝ` is an arbitrary function with no braid K, no Hecke algebra and no character, so \"for any braid K on 3 strands\" (md:1) is not represented. The base-character table (md:12-16) is not formalised. `convergence_bound_envelope_nonneg` is only positivity, as its own docstring says (lean:377-386). ℝ is gratuitous for an identity over [CommRing R] (md:18 says so). S↔P: the branching argument (prf:2-12) is the standard restriction rule and is correct. The table checks exactly (sympy, a balanced Hoefsmit (2,1) rep with T1 = diag(q, −q⁻¹), α = −1/(q³+q), braid relation verified): χ_std(4₁) = 2 − [3]_q, tr(T1T2⁻¹) = 2 − [3]_q, and χ_std(B_3) = (2−[3])([3]²−4[3]+1), all differences 0. The prf also appends unproved, data-anchored claims outside the statement: \"MAE(k) ≤ C_0 × [2]_q^{−2(k−3)} where C_0 ≈ 0.035 % is the mass MAE at k = 3\" (prf:64-68), and \"ultimate precision floor … δq ≈ 1.4×10⁻⁹ (from CODATA m_μ/m_e)\" (prf:72-75). Those are empirical claims inside a proof."
+      },
+      {
+        "field_hash": {
+          "md": "c787904369a3",
+          "ts": "3c6b513441b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:45:35.000Z",
+        "reviewed_sha": "46a8d7f9e8fc667474cfd1a2386dcea46cc4605d",
+        "evidence": "Each step now has its reason: restriction one box at a time (Hoefsmit branching) gives the skew-SYT multiplicities; additivity of trace gives the formula; 1-d channels give 1 because T1, T2 act by the same scalar; standard channel via T2^-1 = T2 - h, det M = 1, Cayley-Hamilton recurrence. No measured values remain."
+      },
+      {
+        "field_hash": {
+          "md": "c787904369a3",
+          "ts": "9d0e4c7e7944"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:52.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -976,7 +1010,7 @@
           "in_degree": 0,
           "cone_size": 95,
           "depth": 24,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1483,6 +1517,57 @@
         "severity": "major",
         "evidence": "Most of this proof checks out exactly; one braid word does not, and it contradicts the block's own next paragraph. VERIFIED CORRECT, all recomputed at 30 dps against an independently built 2-dimensional H_3(q) representation: the Hoefsmit entries alpha = -1/(q^3+q) and gamma = q^3/(q^2+1) satisfy alpha + gamma = h and alpha*gamma = -1/([3]+1) to 32 digits, exactly as claimed; the arithmetic -alpha*gamma(1+[3]) - ([3]-1) = 1 - [3] + 1 = 2 - [3] is right; tr(T_1 T_2^-1) = 2 - [3]_q = -1.043706209; the Chebyshev step tr(M^3) = t^3 - 3t is right and gives 1.99418581298 at the proton pin, matching the block's \"approximately 1.994\" and the corpus's independent closed form 2 - 3h^4 - h^6; [2]_q^2 = 4.043706209, matching \"approximately 4.04\"; and the precision floor delta_q = 1.4e-9 reproduces - differentiating m_mu/m_e = Vol(4_1)/hbar_q^2 gives dR/dq = -3387.6, and CODATA's 22 ppb on the ratio gives delta_q = 1.343e-9. WRONG: \"4_1 = T_1 T_2^-1 T_1^-1 T_2 is the commutator [T_1, T_2^-1]\". That word's closure is the UNKNOT - I computed its Alexander polynomial from the reduced Burau representation and got 1, against t - 3 + t^-1 for (T_1 T_2^-1)^2, which is the figure-eight. The block contradicts itself two paragraphs later, where the Borromean argument calls T_1 T_2^-1 \"the first factor of 4_1\" - true only if 4_1 = (T_1 T_2^-1)^2, which is what the rest of the corpus says. So the figure-eight computation is a correct computation of the wrong word, and its result propagates into the statement block's table.",
         "notes": "Reported, not edited. Route: replace the word with (T_1 T_2^-1)^2 and recompute - the answer is the Chebyshev t^2 - 2 = [3]^2 - 4[3] + 2, one line, since the block already has t = 2 - [3]. SEPARATE NOTES: the precision floor is derived from the MUON anchor's 22 ppb, whereas the 2026-08-07 directive makes the proton pin (0.017 ppb) the compute default, so the quoted floor is anchor-dependent and should say which anchor it assumes; the concentration claim \"peaks at ~10 dominant partitions regardless of k\" has no witness behind it (the .ts carries no computation field); and the Hoefsmit entry gamma = q^3/(q^2+1) is numerically identical to the canonical convention-D Markov parameter z = 0.612688037, which is worth a cross-reference rather than a coincidence."
+      },
+      {
+        "field_hash": {
+          "md": "997c898d8ddb",
+          "ts": "3c6b513441b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:28:27.000Z",
+        "reviewed_sha": "39f69a49a1e5b336179a0872107664ad5bc2680c",
+        "evidence": "No superlatives in the prose. The recorded objection was mathematical: the word T1 T2^-1 T1^-1 T2 is not the figure-eight. The proof now computes tr(T1 T2^-1) = 2 - [3] directly (tr(T1T2) = -1 via the quadratic relation), derives the figure-eight character as tr(M^2) = (2-[3])^2 - 2 by the Chebyshev recurrence, and says the value 2 - [3] belongs to the commutator word (checked numerically at q = 1.3: commutator -1.2817 = 2-[3]; M^2 -0.3572). Statement change needed: the 4_1 row of the statement table."
+      },
+      {
+        "field_hash": {
+          "md": "c787904369a3",
+          "ts": "3c6b513441b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:45:35.000Z",
+        "reviewed_sha": "46a8d7f9e8fc667474cfd1a2386dcea46cc4605d",
+        "evidence": "Owner-approved statement fix applied: the 4_1 row is now the character of (T1 T2^-1)^2, (2-[3])^2-2. The proof computes t = tr(T1 T2^-1) = 2-[3] from tr(T1T2) = -1 and the quadratic relation, then tr(M^2) = t^2-2 and tr(M^3) = t(t^2-3) by Cayley-Hamilton (det M = 1). Checked symbolically with sympy against a Hoefsmit rep satisfying the braid relation. The commutator-word detour and the unrelated ordw paragraph are gone."
+      },
+      {
+        "field_hash": {
+          "md": "c787904369a3",
+          "ts": "9d0e4c7e7944"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:52.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-nonspeakable": [

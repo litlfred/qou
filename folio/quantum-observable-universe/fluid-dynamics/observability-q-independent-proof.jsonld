@@ -5,17 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-observability-q-independent",
+  "@id": "papers/quantum-observable-universe/blocks/rem-observability-q-independent-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:observability-q-independent",
-  "kind": "proof",
-  "title": "Proof of Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
+  "label": "rem:observability-q-independent-sketch",
+  "kind": "remark",
+  "title": "Argument sketch for the section-independence of observability",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-observability-q-independent"
+    "papers/quantum-observable-universe/blocks/conj-observability-q-independent"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-observability-q-independent",
   "text": "observability-q-independent-proof.md",
   "provenance": "authored"
 }

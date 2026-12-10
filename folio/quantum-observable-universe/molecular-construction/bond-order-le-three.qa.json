@@ -91,6 +91,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d82b31835f32",
+          "ts": "bcbcb6f10f58",
+          "lean": "76ef584e7c7e",
+          "lean_statement": "89c87137e78f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-drain-molecular-binding-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:43:14.554Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "Lean orthogonal_channels_le_dim: pairwise inner-orthogonal nonzero family in EuclideanSpace R (Fin 3) has card <= 3, which is the mathematical content of the statement and of the proof's first two steps. The bond reading (channels = orthogonal directions) is the modelling hypothesis, named as such in the proof. R is load-bearing (positive definiteness), recorded in author notes. Axioms standard."
       }
     ],
     "proof-statement-integrity": [
@@ -1844,7 +1861,7 @@
           "in_degree": 0,
           "cone_size": 1,
           "depth": 1,
-          "pagerank": 7.9e-05,
+          "pagerank": 0.000079,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -2510,6 +2527,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-22T05:24:10.937Z",
+  "updated_at": "2026-12-07T23:43:14.554Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

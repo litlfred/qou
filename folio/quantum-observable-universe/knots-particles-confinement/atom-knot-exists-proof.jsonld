@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-atom-knot-exists"
   ],
+  "leanRef": "qou:QOU.BraidKnot.AtomKnotExists.atom_knot_exists_borromean",
   "text": "atom-knot-exists-proof.md",
   "provenance": "authored"
 }

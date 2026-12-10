@@ -1,4 +1,4 @@
-*The hyperbolic volume of any knot $K$ decomposes exactly into tower-level Chern-Simons integrals:*
+*The hyperbolic volume of any hyperbolic knot $K$ decomposes exactly into tower-level Chern-Simons integrals:*
 
 $$
   \mathrm{Vol}(K)

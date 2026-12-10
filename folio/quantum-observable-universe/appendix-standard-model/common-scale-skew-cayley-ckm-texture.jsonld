@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-common-scale-skew-cayley-ckm-texture",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:common-scale-skew-cayley-ckm-texture",
+  "kind": "conjecture",
+  "title": "Common-scale two-sector complex skew-Cayley realization of the three-generation CKM flavor basis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prose-sm-params-ckm"
+  ],
+  "cites": [
+    "references/kobayashi-maskawa1973",
+    "references/wolfenstein1983",
+    "references/fritzsch-xing1995",
+    "references/fritzsch-xing2000"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "ckm",
+    "cp-violation",
+    "conditional",
+    "flavor"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComplexSkewCayleyJarlskog.ComplexSkewCayleyJarlskogClass",
+  "text": "common-scale-skew-cayley-ckm-texture.md",
+  "provenance": "authored"
+}

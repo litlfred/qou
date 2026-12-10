@@ -26,7 +26,7 @@
     "yang-baxter",
     "adjacent-generators"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.corrected_markov_trace",
+  "leanRef": "qou:QOU.ParticleInteractions.corrected_markov_trace",
   "text": "corrected-markov-trace.md",
   "provenance": "authored"
 }

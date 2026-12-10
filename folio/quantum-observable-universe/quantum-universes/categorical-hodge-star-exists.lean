@@ -1,4 +1,7 @@
 import QOU.Core.Structures
+import Mathlib.RingTheory.Kaehler.Basic
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.LinearAlgebra.Dual.Defs
 
 
 /-!
@@ -39,5 +42,16 @@ theorem CategoricalHodgeStar.exists
   -- Ref: [kock2004] Ch 2
   ⟨{ star := 𝟙 X
      star_sq := by simp }⟩
+
+/-- **Existence of the Hodge star** ([`prop:categorical-hodge-star-exists`]), module
+    model: if the wedge pairing identifies `Ω^{n−k}` with the dual of `Ω^k`
+    (hypotheses 1–2), every pairing `g` on `Ω^k` is represented by a
+    morphism `⋆` with `ε(α, ⋆β) = g(α, β)` (the mate of `g`). -/
+-- Ref: [leitner2026] quantum-universes/categorical-hodge-star-exists-proof.md
+theorem CategoricalHodgeStar.exists_of_duality {R X Y : Type*} [CommRing R]
+    [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y]
+    (e : Y ≃ₗ[R] Module.Dual R X) (g : X →ₗ[R] X →ₗ[R] R) :
+    ∃ star : X →ₗ[R] Y, ∀ α β : X, e (star β) α = g α β :=
+  ⟨e.symm.toLinearMap ∘ₗ g.flip, fun α β => by simp⟩
 
 end QOU

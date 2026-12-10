@@ -1,3 +1,5 @@
+The closed form comes from rewriting the Jones polynomial in the symmetric variable $u = q^2 + q^{-2}$ and dividing by the closure normalisation $[2]_q^2 = u + 2$; substituting $u = h^2 + 2$ then makes the evenness in $h$ and the vanishing $h^2$ term visible. The second half explains that vanishing through the Frobenius decomposition of the trace.
+
 The Jones polynomial of the Borromean rings is
 \cite{murasugi1996}:
 
@@ -52,9 +54,8 @@ follow a geometric tail from the remainder term $16/(h^2 + 4)$.
 
 ## The $h^2$ coefficient is exactly zero
 
-The vanishing of the $h^2$ term is a **non-trivial cancellation**:
-the numerator HAS an $h^2$ coefficient ($+1$), but the denominator's
-$h^2$ coefficient ($+1$) cancels it exactly:
+The numerator has an $h^2$ coefficient $+1$, and the denominator's
+$h^2$ coefficient, also $+1$, cancels it exactly:
 
 $$
   \frac{4 + h^2 - 3h^4 - h^6}{4 + h^2}
@@ -63,39 +64,17 @@ $$
 $$
 
 The first non-trivial correction appears at $h^4$ with coefficient
-$-3/4$: the **first topological invariant** of the Borromean linking
-structure — the part of the Jones polynomial that distinguishes
-$\mathcal{B}_3$ from the trivial 3-component unlink.
+$-3/4$. This is the lowest-order term in which the trace of
+$\mathcal{B}_3$ differs from that of the 3-component unlink, whose trace is $1$.
 
 ## Per-representation decomposition and exact $h^2$ budget
 
 The three irreps of $S_3$ / $H_3(q)$ contribute distinctly to the
 Frobenius expansion $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda$.
 
-> **Convention note.** Two distinct
-> Markov-trace normalisations are in use for $H_3(q)$, and
-> they have **different** Wenzl weights and different per-partition
-> budgets:
->
-> 1. the **Jones-closure** normalisation
->    $\mathrm{tr}_M = V_{\mathrm{Jones}} / [2]_q^{\,c-1}$ — the
->    convention of *the closed form above* — with weights
->    $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$,
->    $y_{(1^3)} = 0$ identically
->    ([Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](h3-markov-wenzl-weights.md));
-> 2. the **Wenzl-bridge / Ocneanu** normalisation (used by
->    the formal derivation), whose
->    weights are all non-zero and whose trace value on
->    $\beta_{\mathrm{Bor}}$ **differs** from the closed form above
->    (e.g. $0.91926$ vs $0.93917$ at $q = 1.3$).
->
-> The bridge-convention budget $(5/128, -20/128, 15/128)$ decomposes the
-> *bridge* trace, **not** the closed form above. Both budgets sum to zero (each
-> trace separately has $h^2 = 0$), so the two conventions differ only in their
-> per-partition breakdown.
+The decomposition depends on the normalisation of the trace. Here it is the Jones-closure normalisation $\mathrm{tr}_M = V_{\mathrm{Jones}}/[2]_q^{\,c-1}$ of the closed form above, whose weights are $y_{(3)} = [4]_q/[2]_q^3$, $y_{(2,1)} = 1/[2]_q^2$ and $y_{(1^3)} = 0$ ([Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](#prop:h3-markov-wenzl-weights)). The Wenzl-bridge (Ocneanu) normalisation has non-zero weights on all three partitions and gives a different trace value on $\beta_{\mathrm{Bor}}$, so its per-partition numbers do not apply to the closed form.
 
-In the **Jones-closure convention used here**, the per-partition
-decomposition is:
+In this convention the per-partition decomposition is:
 
 - **$\lambda = (3)$ [trivial, dim 1]:** $\chi^{(3)}(\beta_{\mathrm{Bor}}) = 1$
   exactly for all $q$ (writhe-zero braid, trivial eigenvalue $q^0 = 1$);
@@ -104,12 +83,11 @@ decomposition is:
 
 - **$\lambda = (1^3)$ [sign, dim 1]:** $\chi^{(1^3)}(\beta_{\mathrm{Bor}}) = 1$
   exactly (writhe-zero, sign eigenvalue $(-q^{-1})^0 = 1$); weight
-  $y_{(1^3)} = 0$ **identically** — the Jones polynomial factors
-  through Temperley–Lieb, which annihilates the 3-row partition.
+  $y_{(1^3)} = 0$ identically, because the Jones polynomial factors
+  through the Temperley–Lieb quotient, which annihilates the 3-row partition.
   Per-partition $h^2$ coefficient: $\;0$.
 
-- **$\lambda = (2,1)$ [standard, dim 2]:** The **only non-abelian
-  irrep**, with exact rational character
+- **$\lambda = (2,1)$ [standard, dim 2]:** The one irreducible of dimension greater than one, with exact rational character
 
   $$
     \chi^{(2,1)}(\beta_{\mathrm{Bor}})
@@ -117,9 +95,8 @@ decomposition is:
     \;=\; 2 - 3h^4 - h^6;
   $$
 
-  weight $y_{(2,1)} = 1/[2]_q^2$. ALL correction terms
-  ($h^4, h^6, \ldots$) of $\mathrm{tr}_M$ originate from this
-  partition alone.
+  weight $y_{(2,1)} = 1/[2]_q^2$. Since the other two contributions are
+  $y_{(3)}$ and $0$, every correction term beyond those of $y_{(3)}$ comes from this partition.
   Per-partition $h^2$ coefficient of $y_{(2,1)} \cdot \chi^{(2,1)}$: $\;-1/8$.
 
 The $h^2$ budget is exact:
@@ -131,24 +108,19 @@ $$
   \;=\; 0.
 $$
 
-(For the record, the bridge-convention budget is
-$(5/128, -20/128, 15/128)$, also summing to zero — but it decomposes
-the bridge-normalised trace, a different functional.)
-
 ## Vanishing of $h^2$: universal identity + Borromean symmetry
 
-The cancellation follows from two independent facts:
+The cancellation follows from one universal fact and two facts about this braid:
 
 **Fact 1 (universal).** The Markov trace normalization
 $\sum_\lambda y_\lambda(q) \cdot d_\lambda = 1$ holds identically
-in $q$. Differentiating twice in $h$ at $h = 0$:
+in $q$ (it is $\mathrm{tr}_M(1) = 1$). Differentiating twice in $h$ at $h = 0$:
 
 $$
   \sum_\lambda \bigl[h^2\text{-coeff of } y_\lambda\bigr] \cdot d_\lambda = 0.
 $$
 
-This is a **knot-independent** identity — it constrains the Wenzl
-weights regardless of which braid is traced.
+This identity is independent of the braid: it constrains the weights alone.
 
 **Fact 2 (Borromean-specific).** The braid $\beta_{\mathrm{Bor}} =
 (\sigma_1^{-1}\sigma_2)^3$ maps under $\pi\colon B_3 \to S_3$ to

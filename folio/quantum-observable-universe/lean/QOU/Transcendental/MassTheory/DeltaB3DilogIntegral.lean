@@ -1,14 +1,14 @@
+import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral.LiTwoDivEqTsum
+
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 
-Archimedean step: T3 `deltaB3_eq_integral_LiTwo` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
--/
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
-import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
+The earlier steps of this file are a chain of modules under `DeltaB3DilogIntegral/`, one
+archimedean step each (issue #12834).
 
+Archimedean step: T3 deltaB3_eq_integral_LiTwo
+-/
 /-!
 # The Form C defect is a scale-invariant integral of the dilogarithm (bean `qou-aemx`)
 
@@ -40,26 +40,6 @@ namespace DeltaB3DilogIntegral
 open _root_.QPochhammer (LiTwo)
 open QOU.Archimedean.AlphaEmFormCConditionalContent (deltaB3)
 open MeasureTheory intervalIntegral
-
-/-- **Termwise identity.** `(1 − x^(k+1))/(k+1)³ = ∫_x^1 t^k/(k+1)² dt`. -/
-theorem term_eq_integral (x : ℝ) (k : ℕ) :
-    (1 - x ^ (k + 1)) / ((k + 1 : ℕ) : ℝ) ^ 3 =
-      ∫ t in x..1, t ^ k / ((k : ℝ) + 1) ^ 2 := by
-  rw [intervalIntegral.integral_div, integral_pow]
-  push_cast
-  have hk : ((k : ℝ) + 1) ≠ 0 := by positivity
-  field_simp
-  ring
-
-/-- `Li₂(t)/t` as a series, for `t ≠ 0`. -/
-theorem LiTwo_div_eq_tsum {t : ℝ} (ht : t ≠ 0) :
-    LiTwo t / t = ∑' k : ℕ, t ^ k / ((k : ℝ) + 1) ^ 2 := by
-  unfold LiTwo
-  rw [← tsum_div_const]
-  congr 1
-  funext k
-  rw [pow_succ]
-  field_simp
 
 /-- **The defect as an integral of the dilogarithm.** For `1 ≤ q`,
 `Δ_{B₃}(q) = ∫_{q⁻²}^{1} Li₂(t)/t dt`. -/

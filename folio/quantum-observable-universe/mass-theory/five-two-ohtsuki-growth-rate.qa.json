@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "356ae966c9d4",
+          "ts": "0c4b5c6cf3ff",
+          "lean": "ad3e5b608582",
+          "lean_statement": "c4792a280651"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:26.062Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement is explicitly conditional: assuming (1) the asymptotic expansion K_N/(e^{Nζ}N^{3/2}ω) → 1 and (2) V = 3D(ȳ⁻¹), then (2π/N)log|K_N| → V. Lean volume_conjecture_five_two_cLiTwoExt [OhtsukiAsymptotic kashaev y ζ ω] [FiveTwoTriangulation (conj(1/y)) vol] (hζ : ζ = ohtsukiSum cLiTwoExt y/(2πi)) concludes the same limit; the two classes are inputs (1) and (2). Inline proof (logs of the expansion, then 2π Re ζ = Im S(y) = 3D(y) by Kummer's identity and the w³ = w − 1 bookkeeping) is the bridge the module carries. The file states it has no sorry.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:26.062Z"
+}

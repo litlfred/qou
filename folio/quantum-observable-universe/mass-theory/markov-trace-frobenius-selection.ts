@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:markov-trace-frobenius-selection",
-  title: "Markov-trace selection on $H_n(R, q)$ — the row cap, not non-degeneracy",
+  title: "Markov-trace selection on $H_3(R, q)$ — the row cap, not non-degeneracy",
   cites: ["jones1987", "wenzl1988", "yekutieli2015", "kimlee2018", "webster-williamson-2014-markov", "codata2022"],
   uses: [
     "lem:feynman-eigenbasis-decomposition",
@@ -35,11 +35,7 @@ export default proposition({
       date: "2026-12-03",
       body: "The open antecedent `MassTraceIsFibreCategorical` now has an instance: `QOU.BraidsAndKnots.FibreQuantumDimension.fibreQuantumDimensionTrace` (lean/BraidKnotOctonion/FibreQuantumDimensionTrace.lean, sorry-free, axioms propext/Classical.choice/Quot.sound) builds it from the quantum dimensions [dim V_λ]_q/[2]_q^3, checks the three Markov equations at z = q^3/(q^2+1), and composes with the forcing theorem. What remains assumed: the mass channel is read on the closed-diagram layer (named choice N13), and closure = quantum trace is cited (Turaev), not formalised.",
     },
-    {
-      kind: "caveat",
-      date: "2026-11-29",
-      body: "The Lean declaration markovWeights_eq_jones_of_fibre_categorical proves, at $n = 3$, that three Markov moment equations with no three-row weight force $[2]_q^2\\,y_{\\mathrm{mixed}} = 1$ and $z[2]_q = q^2$; the uniqueness of the Markov trace at fixed $z$ in part (i) and the general-$n$ selection are not formalised.",
-    },
+    { kind: "status", date: "2026-12-08", body: "Narrowed to the level-3 selection that Lean `markovWeights_eq_jones_of_fibre_categorical` proves (row cap and faithfulness from the two-dimensional fibre, with M1 and M3, force $[2]_q^2 y_{(2,1)} = 1$, $y_{(3)} = 1 - 2y_{(2,1)}$, $z[2]_q = q^2$). Uniqueness at fixed $z$, the general-$n$ weights and the Temperley–Lieb radical are now cited context, not claims; their formalisation is tracked by bean qou-ryeb. Owner card answer \"Apply all 9\" (2026-12-08)." },
     {
       kind: "note",
       date: "2026-11-21",

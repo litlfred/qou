@@ -90,5 +90,7 @@
   "P1_J1_spread_lt_25": false,
   "P2_J1_spread_lt_J0": false,
   "P3_J1_abs_fall_lt_15": true
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

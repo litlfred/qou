@@ -1619,6 +1619,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "0b6254225f47",
+          "ts": "29a57521d7ef",
+          "lean": "309ae81bccf7",
+          "lean_statement": "49e5c2023b19"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:31:35.254Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Old ref markov_star_nonneg is only 0 <= y1 t1 + y2 t2 (positivity). Partial Backing/MarkovGramStarPositive.lean proves the Wedderburn block step (weighted sum of tr(A A^T) >= 0, zero iff blocks with y>0 vanish); the H_3(q) orthogonal matrix model (star = transpose) and the Gram matrix of the named basis are not formalised."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2251,5 +2269,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z"
+  "updated_at": "2026-12-07T19:31:35.254Z"
 }

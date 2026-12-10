@@ -4,7 +4,7 @@ $$
   \beta_\mathcal{K}^* \;=\; w\,\beta_\mathcal{K}\, w^{-1}.
 $$
 
-*The knot factor is therefore a sum of squares weighted by Plancherel weights, each summand non-negative when $R = \mathbb{R}$ and $q > 0$:*
+*The knot factor is therefore a sum of squares weighted by Plancherel weights $w_\lambda = \tau(e_\lambda)$. Assume further that $R = \mathbb{R}$, $q > 0$, and $w_\lambda \ge 0$ for every $\lambda \vdash n$; then each summand is non-negative:*
 
 $$
   a_\mathcal{K} \;=\;

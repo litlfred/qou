@@ -815,5 +815,30 @@ theorem hoefsmit_is_surreal_construction (n : ℕ) :
    hoefsmitGonshor_oneRow_pos,
    hoefsmitSurrealSignSeq_not_surjective⟩
 
-end QOU.AppendixSurreals
+/-- **`prop:hoefsmit-is-surreal-construction`, items 1–2 and the injective embedding.**
+For every `n`: the sign-sequence map and its dyadic evaluation into `ℚ` are injective, sequences
+have length `n - 1`, the size-`0` and size-`1` tableaux evaluate to `0`, the one-row tableau to
+`n - 1` (positive for `n ≥ 2`), a row-1 / row-2 box addition appends `+` / `-`, and for `n ≥ 3`
+some length-`(n - 1)` word is missed. Item 3's birthday bound is not stated here: it rests on
+Gonshor's sign-expansion theorem. -/
+theorem hoefsmit_is_surreal_construction_full (n : ℕ) :
+    Function.Injective (hoefsmitSurrealSignSeq n) ∧
+    Function.Injective (hoefsmitGonshor n) ∧
+    (∀ t : StandardTwoRowTableau n, (hoefsmitSurrealSignSeq n t).length = n - 1) ∧
+    (∀ t : StandardTwoRowTableau 0, hoefsmitGonshor 0 t = 0) ∧
+    (∀ t : StandardTwoRowTableau 1, hoefsmitGonshor 1 t = 0) ∧
+    hoefsmitGonshor n (StandardTwoRowTableau.oneRow n) = ((n - 1 : ℕ) : ℚ) ∧
+    (2 ≤ n → 0 < hoefsmitGonshor n (StandardTwoRowTableau.oneRow n)) ∧
+    (∀ t : StandardTwoRowTableau (n + 1),
+      hoefsmitSurrealSignSeq (n + 2) t.extendRow1 = hoefsmitSurrealSignSeq (n + 1) t ++ [Sign.plus]) ∧
+    (∀ (t : StandardTwoRowTableau (n + 1)) (h : countMinus t.steps < countPlus t.steps + 1),
+      hoefsmitSurrealSignSeq (n + 2) (t.extendRow2 h) =
+        hoefsmitSurrealSignSeq (n + 1) t ++ [Sign.minus]) ∧
+    (3 ≤ n → ∃ s : List Sign, s.length = n - 1 ∧
+      ∀ t : StandardTwoRowTableau n, hoefsmitSurrealSignSeq n t ≠ s) :=
+  ⟨hoefsmitSurrealSignSeq_injective n, hoefsmitGonshor_injective n, fun t => t.length_eq,
+    hoefsmitGonshor_zero, hoefsmitGonshor_one, hoefsmitGonshor_oneRow n,
+    hoefsmitGonshor_oneRow_pos, hoefsmitSurrealSignSeq_extendRow1,
+    hoefsmitSurrealSignSeq_extendRow2, hoefsmitSurrealSignSeq_not_surjective⟩
 
+end QOU.AppendixSurreals

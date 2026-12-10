@@ -2,12 +2,12 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
+    { kind: "caveat", body: "The proved statement is the two-row tableau count (`pawLei_dim`, a statement about natural numbers). The identification of that count with $\\dim\\mathrm{Hom}_{\\mathrm{SU}(2)}(V_j, V_{1/2}^{\\otimes n})$ and the PawLei basis itself sit in the Remark, resting on the Clebsch--Gordan rule cited from kassel1995." },
   ],
   label: "prop:pawlowski-leitner-basis",
-  title: "Pawlowski--Leitner basis for $\\mathrm{Hom}(V_j, V_{1/2}^{\\otimes n})$",
+  title: "Pawlowski--Leitner tableau count",
   proofs: ["prf:pawlowski-leitner-basis"],
-  lean: { ref: "qou:QOU.PawLeiBasis",
+  lean: { ref: "qou:QOU.PawLeiBasis.pawLei_dim",
     validation: "not_checked",
   },
   uses: [

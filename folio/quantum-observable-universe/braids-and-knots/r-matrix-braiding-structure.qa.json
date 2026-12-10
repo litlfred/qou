@@ -1131,6 +1131,24 @@
         },
         "reviewed_at": "2026-11-24T10:05:15.436Z",
         "reviewed_tree": "b3ab725b5a6d6393be5ecef6fc4de085d51b3408"
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "30cde05bef39",
+          "lean": "c2f4ac4d0faa",
+          "lean_statement": "31b86f380aef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:31.264Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref BraidKnotOctonion.r_matrix_braiding_structure is an empty module; the sibling declaration r_matrix_braiding_structure (braids-and-knots/r-matrix-braiding-structure.lean:98) is a def returning Prop over arbitrary (comp, R12, R13, R23, Rcheck1, Rcheck2), never proved for any R-matrix. Nothing substantive is proved about the universal R-matrix of U_q(su(2)).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ],
     "proof-no-conj-propagation-violation": [
@@ -1342,6 +1360,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "r-matrix-braiding-structure.lean:91 r_matrix_braiding_structure is a def ... : Prop over an arbitrary system; its own docstring says \"Stated here as a named proposition over an arbitrary system, not asserted.\" The md asserts that the universal R-matrix satisfies YBE and that R-check furnishes a braid-group representation."
+      },
+      {
+        "field_hash": {
+          "md": "eba52a989485",
+          "ts": "30cde05bef39",
+          "lean": "c2f4ac4d0faa",
+          "lean_statement": "31b86f380aef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:31.240Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref BraidKnotOctonion.r_matrix_braiding_structure resolves to lean/BraidKnotOctonion/r_matrix_braiding_structure.lean, which is 'intentionally empty' (no declarations); the sibling braids-and-knots/r-matrix-braiding-structure.lean:98 has 'def r_matrix_braiding_structure ... : Prop := YangBaxterHolds comp R12 R13 R23 ∧ BraidRelationHolds comp Rcheck1 Rcheck2' over caller-supplied arbitrary data -- a named proposition, not a theorem; its docstring says 'Stated here as a named proposition over an arbitrary system, not asserted'. No universal R-matrix is constructed, Yang-Baxter and the braid-group representation are never proved; RMatrixEigenData/su2_fundamental_r_matrix only records q + (-q^-1) and q*(-q^-1) = -1. The .md's YBE and braid-representation claims have no Lean proof: vacuous.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2904,6 +2940,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:05:15.436Z",
+  "updated_at": "2026-12-07T23:52:31.264Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

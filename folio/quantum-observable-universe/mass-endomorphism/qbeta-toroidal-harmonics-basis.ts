@@ -28,6 +28,6 @@ export default proposition({
   title: "Toroidal harmonics global basis",
   tags: ["qbeta", "toroidal-harmonics", "habiro", "continuum-limit"],
   uses: [
-    "prop:q-beta-categorical-precision-ladder",
+    "rem:q-beta-categorical-precision-ladder",
   ],
 });

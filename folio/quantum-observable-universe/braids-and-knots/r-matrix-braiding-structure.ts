@@ -2,7 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:r-matrix-braiding-structure",
+  proofs: ["prf:r-matrix-braiding-structure"],
   title: "Yang--Baxter equation and braid operator from the $R$-matrix",
+  provedIn: { cite: "kassel1995", locator: "§VIII.2 (Yang–Baxter equation for a universal R-matrix, braid-group action on tensor products); Ch. XVII (universal R-matrix of U_h(sl2))" },
+  cites: ["kassel1995"],
   tags: ["r-matrix", "yang-baxter", "quantum-group", "braiding"],
   lean: { ref: "qou:BraidKnotOctonion.r_matrix_braiding_structure",
     validation: "not_checked",

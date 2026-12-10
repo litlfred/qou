@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Per-proton and per-neutron generator-count increments and normal-form pole shifts",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
+    "papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity"
   ],
   "tags": [
     "extracted-table"

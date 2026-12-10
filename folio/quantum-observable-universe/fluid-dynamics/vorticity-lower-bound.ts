@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "Vorticity lower bound for anti-parallel filament collision as $q \\to 1$",
   uses: [
-    "thm:q-bkm",
+    "conj:q-bkm",
     "conj:q-aubin-lions",
   ],
   tags: [
@@ -18,6 +18,7 @@ export default conjecture({
     "last-gap",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Open; tracked by bean qou-ivc4 (prove or refute)." },
     {
       kind: "status",
       date: "2026-11-15",

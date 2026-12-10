@@ -4,10 +4,11 @@ export default proposition({
   label: "prop:gram-degeneracy-blocks-connes",
   title: "A Lipschitz seminorm with nonzero kernel has no finite Connes sup",
   lean: {
-    ref: "qou:QOU.QBeta.GramSignature.lip_kernel_forces_unbounded",
+    ref: "qou:QOU.MassTheory.Backing.GramDegeneracyBlocksConnes.connes_sup_unbounded",
     validation: "not_checked",
   },
   uses: ["prop:markov-gram-star-positive"],
+  proofs: ["prf:gram-degeneracy-blocks-connes"],
   cites: [
     "kantorovich1942",
     "rubinstein1957",

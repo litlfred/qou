@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:compound-beta-shell-calibration",
+    "rem:compound-beta-shell-calibration",
     "prop:rho-k-h3a-refinement",
   ],
   cites: ["wenzl1988", "kassel1995", "ame2020"],

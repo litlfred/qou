@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-qbeta-c4-from-c3-c8-product-identity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:qbeta-c4-from-c3-c8-product-identity",
+  "kind": "proof",
+  "title": "Proof of the product identity $c_3 \\cdot c_4 = c_8$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qbeta-c4-from-c3-c8-product-identity",
+    "papers/quantum-observable-universe/blocks/prop-qbeta-c8-c10-silver-rationals",
+    "papers/quantum-observable-universe/blocks/conj-qbeta-c-k-closed-forms"
+  ],
+  "text": "qbeta-c4-from-c3-c8-product-identity-proof.md",
+  "provenance": "authored"
+}

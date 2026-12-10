@@ -12,9 +12,10 @@
   ],
   "label": "prf:box-braid-irreducibility",
   "kind": "proof",
-  "title": "Proof of the $\\gamma\\gamma \\to \\nu\\nu^{\\sigma}$ box braid is irreducible",
+  "title": "Proof that the $T_{3,5}$ box braid is minimal",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-box-braid-irreducibility"
+    "papers/quantum-observable-universe/blocks/prop-box-braid-irreducibility",
+    "papers/quantum-observable-universe/blocks/rem-unmapped-torus-knots"
   ],
   "text": "box-braid-irreducibility-proof.md",
   "provenance": "authored"

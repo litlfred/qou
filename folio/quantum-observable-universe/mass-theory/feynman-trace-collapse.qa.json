@@ -1820,6 +1820,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7dbd6849d3ef",
+          "ts": "797c5c80a29b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:51:46.000Z",
+        "reviewed_sha": "6630b7aebd0c23017c6d5ccb039b6e943af4f30b",
+        "evidence": "Reclassified to a definition (owner-approved). The old objection (missing sibling Lean) was a resolution error: lean.ref resolves to lean/QOU/StandardModel/FeynmanPathIntegrals.lean trace_collapse. The block now defines the eigenbasis amplitude and claims only finiteness, which that declaration proves as a partition-count bound."
+      },
+      {
+        "field_hash": {
+          "md": "7dbd6849d3ef",
+          "ts": "f021c49180b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:51.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1854,6 +1888,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7dbd6849d3ef",
+          "ts": "797c5c80a29b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:51:46.000Z",
+        "reviewed_sha": "6630b7aebd0c23017c6d5ccb039b6e943af4f30b",
+        "evidence": "As a definition the block's only claim is finiteness (at most floor(n/2)+1 two-row summands), which trace_collapse proves; the path-integral collapse is no longer asserted. The Lean docstring still calls it a lemma (noted in .ts)."
+      },
+      {
+        "field_hash": {
+          "md": "7dbd6849d3ef",
+          "ts": "f021c49180b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:51.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "milnor-amalgamated-flow": [

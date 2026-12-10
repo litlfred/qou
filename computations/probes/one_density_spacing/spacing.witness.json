@@ -13,5 +13,7 @@
   "rms": "2*sqrt(3)*a",
   "median_equation_in_x=r/a": "(-x**2/2 - x + exp(x) - 1)*exp(-x) = 1/2"
  },
- "verdict": "reduction"
+ "verdict": "reduction",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy tests of the site spacing d = 3a in symbols; no q pin is read"
 }

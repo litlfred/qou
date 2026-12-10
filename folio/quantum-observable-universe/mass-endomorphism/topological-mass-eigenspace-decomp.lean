@@ -6,7 +6,7 @@ import Mathlib.Analysis.Normed.Group.Basic
 # QOU.LiftingDescent.tm_eigenspace_decomp
 
 The mass-identity integrand `α = (∇_A q, L ∧ F⁺)` decomposes under
-the descent involution `τ̂ₙ` into descended and transient parts:
+the descent projection `τ̂ₙ` into descended and transient parts:
 
   α = descendedPart(α) + transientPart(α),
 
@@ -34,7 +34,7 @@ LaTeX label: `lem:topological-mass-eigenspace-decomp`
 namespace QOU.LiftingDescent
 
 open QOU.LiftingDescent.JetChain in
-/-- **Eigenspace decomposition under the descent involution.**
+/-- **Eigenspace decomposition under the descent projection.**
 
     For any `JetChain` with carriers `EndAlg n`, every element `x ∈
     EndAlg (n+1)` decomposes as the sum of its descended part

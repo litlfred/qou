@@ -28,7 +28,7 @@
     "canonical-derivation",
     "z-parameter"
   ],
-  "leanRef": "qou:QOU.BraidKnot.interface_knot_markov_z",
+  "leanRef": "qou:QOU.MassTheory.Backing.InterfaceKnotMarkovZ.interface_knot_markov_z",
   "text": "interface-knot-markov-z.md",
   "leanSource": "interface-knot-markov-z.lean",
   "provenance": "authored"

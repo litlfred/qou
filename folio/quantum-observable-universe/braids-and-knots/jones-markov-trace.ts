@@ -2,10 +2,12 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:jones-markov-trace",
+  proofs: ["prf:jones-markov-trace"],
   lean: { ref: "qou:QOU.Braiding.jonesMarkov_H3_conventionD",
     validation: "external",
   },
   title: "Existence and non-degeneracy of the Markov trace (Jones, 1987)",
+  provedIn: { cite: "jones1987", locator: "Thm 5.1 (Ocneanu trace: existence and uniqueness); (5.4) (weights on irreducibles); §11 (Temperley–Lieb quotient and the V polynomial)" },
   tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof"],
   cites: [
     "jones1987",

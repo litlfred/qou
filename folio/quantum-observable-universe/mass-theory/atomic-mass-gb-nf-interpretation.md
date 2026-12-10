@@ -49,7 +49,7 @@ The (GB-NF) form makes the algebraic structure manifest: $\mathcal{B}_K$
 reduces to a unique normal form $\mathrm{NF}_{\mathrm{GS}}(\mathcal{B}_K)$ in
 $H_n(q_0)$, and its Markov trace is computable directly from braid
 data alone. The categorical-density derivation lives in
-[graded ρ_K expansion](#prop:rho-k-graded-expansion):
+[graded ρ_K expansion](#rem:rho-k-graded-expansion):
 
 $$
   m_e \cdot |\!\mathrm{tr}_M(\mathcal{B}_K)| \cdot \rho_K
@@ -60,7 +60,7 @@ $$
   \;+\; \dots
 $$
 
-**The LO piece is no longer an ansatz.** It constitutes the categorical
+**The LO piece is not an ansatz.** It constitutes the categorical
 consequence of \[Wenzl 1988] Markov multiplicativity for disjoint
 braids ($\mathrm{tr}_M(\mathcal{B}_p \otimes \mathcal{B}_n) = \mathrm{tr}_M(\mathcal{B}_p) \mathrm{tr}_M(\mathcal{B}_n)$,
 verified numerically to $3.2 \times 10^{-14}$)
@@ -80,7 +80,7 @@ with $\alpha = m_e \cdot 8G$ ([binding scale](#conj:binding-scale-catalan))
 takes $\rho_K$ to $0.18\%$ mean accuracy across $Z = 1..20$
 ([atomic braid mass](#sec:atomic-braid-mass-foundations)). The pair-gen and
 higher pieces require the proper Wedderburn-coupling structure
-(open work; see [graded ρ_K expansion](#prop:rho-k-graded-expansion)).
+(open work; see [graded ρ_K expansion](#rem:rho-k-graded-expansion)).
 
 **Mirror-pair check** (T and ${}^3\mathrm{He}$, both $A=3$, $n=9$
 strands): the categorical density factors $\rho_K(T) / \rho_K({}^3\mathrm{He}) = 1.9853$

@@ -7,6 +7,7 @@ Checks, symbolically in q (sympy, exact) then at q0 (mpf):
 import sympy as sp, itertools, json, sys
 from pathlib import Path
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import mpmath as mp
 set_compute_dps(60)
 q=sp.symbols('q'); d=q+1/q; Q=d**2
@@ -48,4 +49,4 @@ rep=dict(q0=mp.nstr(q0,25),zD=mp.nstr(zD,25),W=mp.nstr(W0,25),
          W_times_zD=mp.nstr(W0*zD,25),q0_again=mp.nstr(-W0*zD,25),
          delta=mp.nstr(d0,25),zD_times_delta_over_q=mp.nstr(zD*d0/q0,25))
 print(rep); out['q0']=rep
-json.dump(out,open(Path(__file__).parent/"yd-exact.witness.json","w"),indent=1)
+_awj(Path(__file__).parent/"yd-exact.witness.json", q0_stamped(out, "proton"), indent=1)

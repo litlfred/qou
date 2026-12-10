@@ -3,7 +3,8 @@ $\mathcal{A} \in H_{A+Z}(q)$
 ([atomic braid](#def:atomic-braid)).
 For each generator $i$ of the braid, let $M_i$ denote the
 $2 \times 2$ :refterm[transfer matrix]{#transfer-matrix-operator} obtained by chaining the crossing
-matrices of all strands $j > i$.  Then the atomic mass is*
+matrices of all strands $j > i$.  The **three-invariant atomic mass** is
+defined as*
 
 $$
   \mathfrak{m}(Z, N)
@@ -35,8 +36,17 @@ $$
   \right\rvert.
 $$
 
-*The three invariants correspond to the three Wedderburn blocks of
-$H_n(R, q)$:*
+*The formula rests on two named inputs, which the theorem does not derive:*
+
+- *(W) the weights $-2[3]_q$ of $\Phi_2$ and $h_{\mathrm{A}}^2$ of $\Phi_3$
+  are choices, fixed by a pair count and by the smallest even power of
+  $h_{\mathrm{A}}$ that vanishes in the commutative limit, not consequences of
+  a mass functional;*
+- *(C) the scale $\alpha = m_e \times 8G$ is conditional on the
+  [binding-scale conjecture](#conj:binding-scale-catalan).*
+
+*What the theorem proves is that the three invariants are the readouts of
+the three extremal Wedderburn blocks of $H_n(R, q)$:*
 
 | Invariant | Wedderburn block | Matrix quantity |
 |:----------|:-----------------|:----------------|
@@ -44,15 +54,14 @@ $H_n(R, q)$:*
 | $\Phi_2$ | sym $\times$ alt | determinant (product of eigenvalues) |
 | $\Phi_3$ | sym $/$ alt | ratio of eigenvalues (chirality) |
 
-*The three invariants correspond to the three **extremal** Wedderburn
-blocks of $H_n(R, q)$ (those associated with the symmetric $[n]$, standard
-$[n{-}1,1]$, and alternating $[1^n]$ representations).  These three
+*The three blocks are the **extremal** ones, associated with the symmetric $[n]$, standard
+$[n{-}1,1]$, and alternating $[1^n]$ representations.  These three
 extremal blocks exhaust the partition lattice if and only if $n \le 3$
 ($p(1)=1$, $p(2)=2$, $p(3)=3$); already at $n = 4$ ($p(4)=5$), two
 non-extremal blocks $[2,2]$ and $[2,1,1]$ enter, and for $A \ge 3$ nucleons the
 adjacent-chain bridge count $A - 1$ grows strictly slower than the
 all-pairs count $A(A-1)/2$.
-The partition-by-partition computation (the formal derivation) computes
+The partition-by-partition computation evaluates
 all partitions exactly via Young's seminormal form in polynomial time.
 The mass functional uses the three extremal invariants as the
 leading-order formula; the full partition sum gives the exact Markov
@@ -67,5 +76,5 @@ trace.*
   $2\beta_3 + \beta_2 + 6 = 0$ where $\beta_2 = -2[3]_q$ and
   $\beta_3 = h_{\mathrm{A}}^2$.*
 
-*All quantities are derived from $q_0$ and $m_e$.  The formula has
-zero fitted parameters.*
+*Given (W) and (C), all quantities are fixed by $q_0$ and $m_e$, and
+the formula has no fitted parameter.*

@@ -253,6 +253,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "proof:1-3 'Brunnian-ness decouples the Hecke pairings … χ_λ(β_Bor_k) = ∏ χ_λ(β_{4_1}^{(i)})' (unsupported; statement md:1 keeps decoupling as a hypothesis; Borromean components are unknots); proof:5-8 'applying the amphicheiral corollary componentwise gives (1−h²)^k' contradicts md:15 'derives … a_K = 1 − w_alt(1+h²) rather than the displayed 1 − h²'; proof:10-11 '⁴He … a derived value'",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "1a0ee6c42db9",
+          "ts": "aee381257f06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:31.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "Objection no longer applies: the statement now keeps both decoupling and the per-component value 1-h^2 as hypotheses (and explains the difference from cor:knot-factor-amphicheiral), and the proof uses only those two hypotheses: product of k equal factors. No Brunnian decoupling claim, no componentwise amphicheiral import, no 4He claim remain. Opening sentence now states that the corollary is arithmetic once the hypotheses are separated. Lean sibling knot_factor_borromean has no sorry."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1156,7 +1173,7 @@
           "in_degree": 0,
           "cone_size": 230,
           "depth": 53,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

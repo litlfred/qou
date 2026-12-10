@@ -1,21 +1,24 @@
-The paper works over a commutative ring $R$ and not over the real
-numbers. The reason given here is mathematical and holds independently
-of any physical reading; the observational reason is in
-[observation as a cut](#prose:intro-observation-as-cut).
+Beyond the ontological and observational reasons for transcribing
+through $\tau$ into a commutative counting ring $R$
+([Philosophical Ramblings](#prose:intro-philosophical-ramblings);
+[observation as a cut](#prose:intro-observation-as-cut)), working over
+$R$ rather than $\mathbb{R}$ serves two strictly mathematical purposes.
+It exposes exact invertibility hypotheses, and it preserves algebraic
+error terms.
 
-**The mathematical reason.** Every construction in the paper is
-algebraic: braids, Hecke algebras, Markov traces, Frobenius pairings
-and characters are all defined by finitely many polynomial identities.
-Identities of this kind hold over every commutative ring at once, so a
-proof carried out over a general $R$ proves the statement over
-$\mathbb{Z}[q, q^{-1}]$, over $\mathbb{Q}(q)$, over a finite field,
-over the $h$-adic power series and over $\mathbb{R}$ or $\mathbb{C}$,
-all at the same time ([base-field independence](#rem:base-field-independence);
-[generic ground ring](#rem:q-generic-ground-ring)). Specialising to
-$\mathbb{R}$ early would add nothing to such a proof and would hide
-which hypotheses it actually uses. Where a hypothesis on $R$ is needed,
-for example that $q^2 - 1$ be invertible, the ring makes it visible as
-an explicit unit condition rather than leaving it implicit in "$q \neq 1$".
+**Explicit unit hypotheses.** Braids, Iwahori–Hecke algebras, Markov
+traces, and Frobenius pairings are defined by finite polynomial
+identities, so a proof over $R$ transfers intact along every ring
+homomorphism $R \to R'$
+([base-field independence](#rem:base-field-independence);
+[generic ground ring](#rem:q-generic-ground-ring)). Working over a
+field such as $\mathbb{R}$ silently turns every non-zero expression
+into an invertible denominator and hides which divisors a theorem
+actually needs. Over $R$, each division must be declared as an explicit
+unit hypothesis, such as $q \in R^\times$, $q^2 - 1 \in R^\times$, or
+$[n]_q \in R^\times$. That declaration separates identities holding
+universally in $\mathbb{Z}[q, q^{-1}]$ from constructions that
+degenerate at cyclotomic roots of unity where $[n]_q$ vanishes.
 
 **Why the surreal numbers.** The usual $\varepsilon$–$\delta$ analysis
 treats an error as a small real number and forgets where it came from.

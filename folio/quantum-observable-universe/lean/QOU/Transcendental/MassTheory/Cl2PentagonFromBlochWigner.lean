@@ -1,7 +1,4 @@
-import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
-import QOU.Transcendental.MassTheory.ThreeSubstantiveMathlibFillersReal
-import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
-import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
+import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner.Cl2TwoPiMul
 
 /-!
 # The Cl₂ pentagon, from the Bloch–Wigner five-term relation
@@ -20,40 +17,16 @@ these give a genuine instance of `SubstantiveFillers.Cl_2_PentagonHolds`
 
 -- Ref: [zagier1986] DOI 10.1007/BFb0084581
 -- Ref: [bloch2000]
+
+The earlier steps of this file are a chain of modules under `Cl2PentagonFromBlochWigner/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 blochD_exp
 -/
 
 namespace QOU.Archimedean.Cl2PentagonFromBlochWigner
 
 open Complex QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Archimedean.FiveTermProof
-
-/-- **`Im Li₂(e^{iθ}) = Cl₂(θ)`** for every real `θ` (series argument). -/
-theorem cLiTwo_exp_im (θ : ℝ) : (cLiTwo (exp (θ * I))).im = Cl_2 θ := by
-  have hcast : ∀ k : ℕ, ((k : ℂ) + 1) ^ 2 = (((((k : ℝ) + 1) ^ 2 : ℝ)) : ℂ) := by
-    intro k; push_cast; ring
-  have hs : Summable (fun k : ℕ => exp (θ * I) ^ (k + 1) / ((k : ℂ) + 1) ^ 2) := by
-    refine Summable.of_norm_bounded
-      (ClausenDoubleAngleSeries.summable_bounded_div_sq (fun _ => 1) (fun _ => by simp))
-      (fun k => ?_)
-    rw [hcast, norm_div, norm_pow, norm_exp_ofReal_mul_I, one_pow,
-      Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
-  unfold cLiTwo
-  rw [Complex.im_tsum hs]
-  unfold Cl_2
-  refine tsum_congr (fun k => ?_)
-  rw [hcast, Complex.div_ofReal_im, ← Complex.exp_nat_mul,
-    show ((k + 1 : ℕ) : ℂ) * (θ * I) = (((((k : ℝ) + 1) * θ : ℝ)) : ℂ) * I by
-      push_cast; ring,
-    exp_ofReal_mul_I_im]
-
-/-- `Cl₂` vanishes at every multiple of `2π`. -/
-theorem Cl_2_two_pi_mul (n : ℤ) : Cl_2 (2 * Real.pi * n) = 0 := by
-  unfold Cl_2
-  have h : ∀ k : ℕ, Real.sin (((k : ℝ) + 1) * (2 * Real.pi * n)) / ((k : ℝ) + 1) ^ 2 = 0 := by
-    intro k
-    have hc : ((k : ℝ) + 1) * (2 * Real.pi * n) = (((2 * (k + 1) * n : ℤ)) : ℝ) * Real.pi := by
-      push_cast; ring
-    rw [hc, Real.sin_int_mul_pi, zero_div]
-  simp only [h, tsum_zero]
 
 /-- **The Bloch–Wigner function on the unit circle is the Clausen function**:
     `D(e^{iθ}) = Cl₂(θ)` for every real `θ`. -/

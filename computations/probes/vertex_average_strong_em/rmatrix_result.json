@@ -1,1 +1,8 @@
-{"null": "0.2", "hits": {"Q_beta": 1, "np2": 0, "half": 0}}
+{
+  "null": "0.2",
+  "hits": {
+    "Q_beta": 1,
+    "np2": 0,
+    "half": 0
+  }
+}

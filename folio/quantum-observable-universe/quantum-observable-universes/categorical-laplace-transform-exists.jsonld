@@ -24,7 +24,7 @@
     "laplace",
     "monoidal-functor"
   ],
-  "leanRef": "qou:QOU.CategoricalLaplace.exists",
+  "leanRef": "qou:QOU.CategoricalLaplaceExists.categorical_laplace_exists",
   "text": "categorical-laplace-transform-exists.md",
   "leanSource": "categorical-laplace-transform-exists.lean",
   "provenance": "authored"

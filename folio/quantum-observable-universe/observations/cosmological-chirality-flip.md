@@ -1,4 +1,4 @@
-The [time reversal barrier](#rem:time-reversal-energy-barrier) dictates infinite energy for chirality reversal in the observable sector. The [cosmological limits](#ex:cosmological-limits) specify two regimes lacking this topological protection.
+The [chirality barrier](#rem:time-reversal-energy-barrier) dictates infinite energy for chirality reversal in the observable sector. The [cosmological limits](#ex:cosmological-limits) specify two regimes lacking this topological protection.
 
 **At the Big Bang ($q \to \infty$).**
 

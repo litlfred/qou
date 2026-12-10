@@ -1,56 +1,40 @@
-The braid $K$ lives in $H_3(R, q)$ (generators $T_1, T_2$).  The
+The formula is a restriction argument: an irreducible representation of a larger Hecke algebra, restricted to the copy of $H_3$ on the first three strands, splits into the three irreducibles of $H_3$ with multiplicities given by skew tableau counts, and characters add over direct sums. The base characters are then explicit $2 \times 2$ computations in the seminormal form, all reduced to the trace of the single matrix $T_1 T_2^{-1}$.
+
+**Restriction.** The braid $K$ lives in $H_3(R, q)$ (generators $T_1, T_2$). The
 representation $\rho_\lambda$ of $H_k(R, q)$ restricts to $H_3(R, q)$
 via the standard inclusion $H_3(R, q) \hookrightarrow H_k(R, q)$
-(using the first two generators).  The branching rule gives:
+on the first two generators. Restricting one step at a time, from $H_j$ to $H_{j-1}$, removes one box of the diagram in every possible way (the Hoefsmit branching rule), so after $k-3$ steps the copies of $\rho_\mu$, $\mu \vdash 3$, are counted by the saturated chains from $\mu$ to $\lambda$ in Young's lattice:
 
 $$
   \rho_\lambda \!\downarrow_{H_3}
-  = \bigoplus_{\mu\,\vdash\,3} f^{\lambda/\mu} \cdot \rho_\mu
+  = \bigoplus_{\mu\,\vdash\,3} f^{\lambda/\mu} \cdot \rho_\mu .
 $$
 
-Taking characters and using additivity yields the formula.
+The trace of $K$ on a direct sum is the sum of its traces on the summands, which is the displayed formula.
 
-**Base characters (symbolic proofs).**
+**Base characters.** In the two one-dimensional channels $T_1$ and $T_2$ act by the same scalar, $q$ in $[3]$ and $-q^{-1}$ in $[1^3]$, so $T_1 T_2^{-1}$ acts by $1$, and so does any word of total exponent sum zero, in particular every power of $T_1 T_2^{-1}$. This gives $\chi^{\mathrm{sym}} = \chi^{\mathrm{alt}} = 1$ for all three rows, and the identity braid has standard character $\dim \rho_{[2,1]} = 2$.
 
-*Figure-eight.*
-$4_1 = T_1 T_2^{-1} T_1^{-1} T_2$ is the commutator $[T_1, T_2^{-1}]$.
-In the symmetric and alternating channels ($\dim = 1$), the eigenvalue
-products are $q \cdot q^{-1} \cdot q^{-1} \cdot q = 1$ and
-$(-q^{-1})(-q)(-q)(-q^{-1}) = 1$ respectively.
-
-In the standard channel $[2{,}1]$ ($\dim = 2$), the Hoefsmit matrices
-give $T_1 = \mathrm{diag}(q, -q^{-1})$ and $T_2$ with entries
-$\alpha = -1/(q^3{+}q)$, $\gamma = q^3/(q^2{+}1)$.  Direct computation:
+In the standard channel $[2{,}1]$ the Hoefsmit matrices are $T_1 = \mathrm{diag}(q, -q^{-1})$ and $T_2$ with diagonal entries $\alpha = -1/(q^3{+}q)$ and $\gamma = q^3/(q^2{+}1)$. Put $M = T_1 T_2^{-1}$ and $h = q - q^{-1}$. The quadratic relation $T_2^2 = h T_2 + 1$ gives $T_2^{-1} = T_2 - h$, hence
 
 $$
-  \mathrm{tr}(T_1 T_2^{-1} T_1^{-1} T_2)
-  = \alpha^2 - h\alpha + \gamma^2 - h\gamma
-    - (q^2 + q^{-2})(\alpha\gamma + 1)
+  \mathrm{tr}(M) = \mathrm{tr}(T_1 T_2) - h\,\mathrm{tr}(T_1).
 $$
 
-From the Hoefsmit entries,
-$\alpha + \gamma = \dfrac{q^4 - 1}{q(q^2+1)} = q - q^{-1} = h$ and
-$\alpha\gamma = -\dfrac{q^2}{(q^2+1)^2} = -\dfrac{1}{[3]+1}$, since
-$[3] + 1 = q^2 + 2 + q^{-2} = (q^2+1)^2/q^2$. With these, the trace simplifies to:
+With $T_1$ diagonal only the diagonal of $T_2$ enters: $\mathrm{tr}(T_1 T_2) = q\alpha - q^{-1}\gamma = -\frac{1}{q^2+1} - \frac{q^2}{q^2+1} = -1$, and $\mathrm{tr}(T_1) = q - q^{-1} = h$. So $t := \mathrm{tr}(M) = -1 - h^2 = 2 - [3]_q$, using $[3]_q = q^2 + 1 + q^{-2} = h^2 + 3$.
+
+Both $T_1$ and $T_2$ have eigenvalues $q$ and $-q^{-1}$, so each has determinant $-1$ and $\det M = 1$. The Cayley–Hamilton relation $M^2 = tM - 1$ then gives the Chebyshev recurrence $\mathrm{tr}(M^{j+1}) = t\,\mathrm{tr}(M^j) - \mathrm{tr}(M^{j-1})$, starting from $\mathrm{tr}(M^0) = 2$ and $\mathrm{tr}(M) = t$.
+
+*Figure-eight.* $4_1$ is the closure of $M^2 = (T_1 T_2^{-1})^2$, so its standard character is
 
 $$
-  = -\alpha\gamma(1 + [3]) - ([3] - 1)
-  = \frac{1+[3]}{[3]+1} - [3] + 1
-  = 2 - [3]_q
-  \qquad\square
+  \mathrm{tr}(M^2) = t^2 - 2 = (2 - [3]_q)^2 - 2 .
 $$
 
-*Borromean.*
-$B_3 = (T_1 T_2^{-1})^3$.  Since $T_1 T_2^{-1} \in \mathrm{SL}(2)$
-with trace $t = 2 - [3]_q$ (same computation as the first factor of
-$4_1$), the Chebyshev recurrence gives:
+*Borromean rings.* $B_3$ is the closure of $M^3 = (T_1 T_2^{-1})^3$, and one more step of the recurrence gives
 
 $$
-  \mathrm{tr}(M^3) = t^3 - 3t
-  = (2 - [3])^3 - 3(2 - [3])
-  = -([ 3] - 2)([3]^2 - 4[3] + 1)
+  \mathrm{tr}(M^3) = t\,(t^2 - 2) - t = t\,(t^2 - 3)
+  = (2 - [3])\,([3]^2 - 4[3] + 1),
 $$
 
-*Formal asymptotic content. The per-level q-deformed Wedderburn
-weight has $\ordw(\text{per-level weight}) = -2\,\ordw([2]_q)$ in the surreal
-valuation.* $\square$
+since $t^2 - 3 = [3]^2 - 4[3] + 1$. These are the entries of the table. $\square$

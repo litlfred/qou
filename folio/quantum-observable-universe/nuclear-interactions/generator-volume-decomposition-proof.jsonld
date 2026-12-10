@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition"
+    "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
   ],
   "text": "generator-volume-decomposition-proof.md",
   "provenance": "authored"

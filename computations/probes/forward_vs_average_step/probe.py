@@ -4,10 +4,13 @@ import mpmath as mp
 from qou_substrate.constants import q_at
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
+import os, sys  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "substrate"))
+from codata_constants import M_E_MEV, M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 q = q_at(); lam = mp.log(q); o = mp.tanh(lam)
 P = json.load(open("computations/m-p-substrate-identity-50dps.witness.json"))["data"]["predictions"]
 mp_, mn_, Q, D, M = (mp.mpf(P[k]) for k in ("m_p_MeV", "m_n_MeV", "Q_beta_MeV", "Delta_m_pn_MeV", "M_N_MeV"))
-me = mp.mpf("0.51099895069"); mpo = mp.mpf("938.27208943"); mno = mp.mpf("939.56542052")  # CODATA 2022 comparison values
+me, mpo, mno = M_E_MEV, M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # CODATA 2022 comparison values (m_n was previously typed as its CODATA 2018 value)
 Qexp = mno - mpo - me
 Freq = Qexp / Q
 print("q0", mp.nstr(q, 15), "lambda", mp.nstr(lam, 8), "o", mp.nstr(o, 8), "F_req", mp.nstr(Freq, 8))

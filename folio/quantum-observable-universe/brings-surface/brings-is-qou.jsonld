@@ -21,7 +21,7 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-brings-is-qou"
   ],
-  "leanRef": "qou:BraidKnotOctonion.brings_is_qou",
+  "leanRef": "qou:QOU.Brings.brings_is_qou",
   "text": "brings-is-qou.md",
   "leanSource": "brings-is-qou.lean",
   "provenance": "authored"

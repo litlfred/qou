@@ -27,5 +27,5 @@
   "publisher": "Loughborough University",
   "genre": "PhD thesis",
   "URL": "https://arxiv.org/abs/2108.11825",
-  "note": "PDF library/210811825v1/ — surfaced by resolvent / eigenvalue / involution overlap. Distinct from cook1971, already registered. Appendix E (Bring's surface: presentation of the order-240 symmetry group C2 x S5, GAP character table, and FreeFEM++ Table E.1 of the first positive eigenvalues with numerical multiplicities) deep-ingested 2026-12-07: library/210811825v1/appendix-e-bring.json, page snapshots library/210811825v1/snapshots/page-144..150.png. The eigenvalues are numerical, not certified."
+  "note": "PDF library/210811825v1/ — surfaced by resolvent / eigenvalue / involution overlap. Distinct from cook1971, already registered. Appendix E (Bring's surface: presentation of the order-240 symmetry group C2 x S5, GAP character table, and FreeFEM++ Table E.1 of the first positive eigenvalues with numerical multiplicities) deep-ingested 2026-12-07: library/210811825v1/ocr/appendix-e-bring.json, page snapshots library/210811825v1/ocr/page-144..150.png. The eigenvalues are numerical, not certified."
 }

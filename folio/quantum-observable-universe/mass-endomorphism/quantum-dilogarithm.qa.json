@@ -2462,6 +2462,42 @@
         "severity": "minor",
         "evidence": "Corollary statement: 'identically evaluates to the quantum dilogarithm' and 'the exact spectral coordinate' — unearned intensifiers in a statement block (original register was likely 'is precisely' / 'the spectral coordinate').",
         "notes": "proposed: 'evaluates to' (or 'is') and 'the spectral coordinate'"
+      },
+      {
+        "field_hash": {
+          "md": "a165212f299d",
+          "ts": "7e1cc49a5106",
+          "lean": "dce6aa3b98cb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:07:05.000Z",
+        "reviewed_sha": "2cb27b538ce5c0ee38f6aa72db271c4a7b41871e",
+        "evidence": "'exact spectral coordinate' is now 'the spectral coordinate'; the 'identically evaluates' phrasing is gone; block reclassified to conjecture."
+      },
+      {
+        "field_hash": {
+          "md": "a165212f299d",
+          "ts": "8d3c4d81762d",
+          "lean": "dce6aa3b98cb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-nonspeakable": [

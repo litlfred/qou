@@ -10,7 +10,7 @@ import Mathlib.Order.Basic
 The defining boundary ∂Aₙ has four structural properties:
 1. Codimension ≥ 2 in archimedean realisation
 2. Exceptional object: ker(rₙ|_S) ≅ simple object (≅ P¹(ℂ) ≅ S²)
-3. Involution symmetry: descent involution restricts to ∂Aₙ
+3. Descent projection: the descent projection restricts to ∂Aₙ
 4. Chirality interface: at n=1, separates spacetime from gauge fibre
 
 LaTeX label: `prop:brane-boundary`
@@ -53,7 +53,7 @@ structure BraneBoundaryStructure (R : Type*) [CommRing R] where
       object (P¹(ℂ) in archimedean realisation). -/
   exceptional_simple : ∃ (S : Submodule R M_n),
     S ≤ boundary ∧ S ≠ ⊥
-  /-- (3) Involution symmetry: the descent involution τ restricts
+  /-- (3) Descent projection: the descent projection τ restricts
       to an endomorphism of ∂Aₙ. -/
   tau : M_n →ₗ[R] M_n
   tau_idem : tau ∘ₗ tau = tau

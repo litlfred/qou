@@ -16,12 +16,15 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gram-degeneracy-blocks-connes"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-finite-connes-forces-trivial-kernel"
+  ],
   "tags": [
     "connes-distance",
     "radical-quotient",
     "temperley-lieb"
   ],
-  "leanRef": "qou:QOU.QBeta.GramSignature.finite_distance_forces_trivial_kernel",
+  "leanRef": "qou:QOU.MassTheory.Backing.FiniteConnesForcesTrivialKernel.finite_connes_forces_trivial_kernel",
   "text": "finite-connes-forces-trivial-kernel.md",
   "provenance": "authored"
 }

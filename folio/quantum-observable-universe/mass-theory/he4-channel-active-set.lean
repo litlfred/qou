@@ -1,7 +1,7 @@
 /-
 He-4 operator-selection LP active set.
 
-LaTeX label:        prop:he4-channel-active-set
+LaTeX label:        rem:he4-channel-active-set
 Computational ref:  computations/probe_he4_sdp_compositional.py
 Witness:            computations/he4-sdp-compositional-probe.witness.json
 Audit:              docs/audits/2026-05-15-three-pr-integration.md §F1 ⁴He
@@ -150,9 +150,13 @@ instance : HasHe4ChannelActiveSet where
 The following theorems are PROVED from the class instance above
 (no further `sorry` / empirical input).  They demonstrate that the
 LP solution encoded in the class implies the structural claims of
-`prop:he4-channel-active-set`. -/
+`rem:he4-channel-active-set`. -/
 
-/-- Strong duality at the witnessed values: primal_obj = dual_obj. -/
+/-- Strong duality at the witnessed values: primal_obj = dual_obj.
+
+    Not derived here: this returns the class field
+    `HasHe4ChannelActiveSet.strong_duality` as it is, so the content is
+    carried by that hypothesis. A derivation is pending (§3b placeholder). -/
 theorem he4_strong_duality_value
     [h : HasHe4ChannelActiveSet] :
     h.tDD * h.xDD + h.tTp * h.xTp + h.tHe3n * h.xHe3n =

@@ -11,8 +11,8 @@ export default proposition({
     "information-theory",
   ],
   lean: {
-    ref: "qou:QOU.Information.energy",
-    validation: "validated",
+    ref: "qou:QOU.Information.mass_energy_equivalence",
+    validation: "not_checked",
   },
   proofs: ["prf:mass-energy"],
   uses: [
@@ -22,6 +22,7 @@ export default proposition({
     "conj:braid-boost-inertial-equivalence",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Lean ref moved from the definition energy to the theorem QOU.Information.mass_energy_equivalence, which states both parts: part 1 unconditionally (momentum, Legendre energy, mass shell, rest energy) and part 2 under the class BraidBoostInertialEquivalence, which carries conj:braid-boost-inertial-equivalence (§3b-cond). The block stays conditional on that conjecture." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration energy is the definition $\\mathfrak{E}(q,m) = m/(q-1)^2$; part 1 is proved by worldline_legendre_energy, worldline_rest_eq_energy and worldline_mass_shell, and part 2 by braidRestEnergy_eq_energy_of_boost_equiv only under the class BraidBoostInertialEquivalence, which carries the conjecture." },
     {
       kind: "refined-framing",

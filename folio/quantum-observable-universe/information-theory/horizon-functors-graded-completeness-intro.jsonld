@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-horizon-functors-graded-completeness-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:horizon-functors-graded-completeness-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aeon-adjacency"
+  ],
+  "cites": [
+    "references/penrose2010"
+  ],
+  "text": "horizon-functors-graded-completeness-intro.md",
+  "provenance": "authored"
+}

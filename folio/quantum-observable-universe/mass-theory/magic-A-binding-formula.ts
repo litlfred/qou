@@ -15,7 +15,7 @@ export default conjecture({
     // `prune-transitive-deps.ts`.
     "conj:magic-numbers-bring",
     "conj:gravity-spectral-prefactor",
-    "prop:binding-alpha-shift-extension",
+    "rem:binding-alpha-shift-extension",
     "conj:diagrammatic-double-magic-lr-fusion",
     "rem:strutinsky-from-graded-trace",
   ],

@@ -13,7 +13,7 @@ export default remark({
       kind: "status",
       date: "2026-12-07",
       body:
-        "Source deep-ingested: Cook, arXiv:2108.11825, Appendix E (`library/210811825v1/appendix-e-bring.json`, page snapshots 144 to 150). Lean, standard axioms only, in `QOU/BringsSurface/BringSymmetryCharacterTable.lean`: `relations_hold`, `card_G`, `perm_closure_r_s`, `char_table_row_orthogonality`, `irrep_dims`. Not proved in Lean: that the presented group has order exactly 240 (GAP coset enumeration, cited). Cook's multiplicities are numerical (FreeFEM) and are compared, not proved. PR #12788.",
+        "Source deep-ingested: Cook, arXiv:2108.11825, Appendix E (`library/210811825v1/ocr/appendix-e-bring.json`, page snapshots 144 to 150). Lean, standard axioms only, in `QOU/BringsSurface/BringSymmetryCharacterTable.lean`: `relations_hold`, `card_G`, `perm_closure_r_s`, `char_table_row_orthogonality`, `irrep_dims`. Not proved in Lean: that the presented group has order exactly 240 (GAP coset enumeration, cited). Cook's multiplicities are numerical (FreeFEM) and are compared, not proved. PR #12788.",
     },
   ],
 });

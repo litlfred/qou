@@ -10,6 +10,7 @@ export default proposition({
   },
   uses: [
   ],
+  proofs: ["prf:explicit-alpha-k-h4"],
   tags: [
     "alpha-k",
     "h4",

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gram-degeneracy-blocks-connes"
+  ],
   "cites": [
     "references/kantorovich1942",
     "references/rubinstein1957",
@@ -47,7 +50,7 @@
     "convention-d",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.QBeta.GramSignature.lip_kernel_forces_unbounded",
+  "leanRef": "qou:QOU.MassTheory.Backing.GramDegeneracyBlocksConnes.connes_sup_unbounded",
   "text": "gram-degeneracy-blocks-connes.md",
   "provenance": "authored"
 }

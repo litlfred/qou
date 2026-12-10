@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-markov-trace"
+  ],
   "cites": [
     "references/jones1987",
     "references/kimlee2018",

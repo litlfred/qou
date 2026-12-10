@@ -14,6 +14,7 @@ export default conjecture({
     "spectral-sequence",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Open conjecture, tracked by bean qou-reya (result-completeness case (b))." },
     {
       kind: "note",
       date: "2026-11-28",

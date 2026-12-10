@@ -194,8 +194,14 @@ def _qbeta_base_mev_at(m_e: mpf, q: mpf) -> mpf:
     )
     eps_flavour: mpf = abs((q2 - mpf(1)) * poly / (q ** 4 * (q2 + mpf(1)) ** 3))
     per_state: mpf = (q2 + mpf(1)) ** 3 / (mpf(3) * q ** 3)
-    e0_tower: mpf = qbeta_e0.canonical(q=q, m_e=m_e)
-    return per_state * eps_flavour * e0_tower
+    # Unit: covariant n–p unit (owner 2026-12-07: premise H 20:15Z; "Wire K2, quantum [2]^2" 21:02Z),
+    # m_e*[2]^2/m_rw*tower. Same as derived_masses.q_beta_scored_mev (default unit "covariant").
+    e0_tower: mpf = qbeta_e0.covariant_np_unit(q=q, m_e=m_e)
+    # Reading R2 (owner card 2026-12-07 17:10Z, "R2: it is m_n - m_p"): the N33 functional
+    # is a sector-mass difference, so |eps|*Lambda is m_n - m_p and Q_beta = |eps|*Lambda - m_e.
+    # Audit docs/audits/2026-12-07-weak-amplitude-e0-narrowing.md. Same as
+    # derived_masses.q_beta_scored_mev (default reading "R2").
+    return per_state * eps_flavour * e0_tower - m_e
 
 
 def _tm_log_abs_skein(z_p: int, n_n: int, q: mpf) -> mpf:

@@ -41,6 +41,57 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6e1129d87f59",
+          "ts": "9a8c3e4bbe8f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:39.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "The content-sum / hook / magic-number Bethe-Weizsäcker mapping is no longer in the proof; it is kept in the .ts authorNotes as an underived reading."
+      },
+      {
+        "field_hash": {
+          "md": "b795a6353493",
+          "ts": "0563b13532b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:47:13.000Z",
+        "reviewed_sha": "d2278d78ba163f891ab39fa9d4b8d8d356b97649",
+        "evidence": "The Bethe-Weizsacker reading of partition features is no longer in the proof (moved to an authorNote marked not derived); the proof is pure Hecke-algebra representation theory."
+      },
+      {
+        "field_hash": {
+          "md": "b795a6353493",
+          "ts": "048955d0a947"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:47:30.000Z",
+        "reviewed_sha": "550d0e07796e6fab127bb5e06ebb48b61b075104",
+        "evidence": "Re-stamped after removing construction-history notes from the block's authorNotes; the mathematics and prose are unchanged, so the verdict stands. The Bethe-Weizsaecker reading of partition features is in neither the proof nor its notes (kept in the fsh-guts bin)."
       }
     ],
     "bib-cite-resolves": [
@@ -285,6 +336,57 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "md:3 '4_1 = σ₀σ₁⁻¹σ₀⁻¹σ₁' is not the figure-eight: sympy Markov trace (conv. D) of this word = q²/(q²+1)² = tr(σ₀σ₁⁻¹) (unknot), vs (q⁸−q⁶+q⁴−q²+1)/(q²(q²+1)²) for σ₀σ₁⁻¹σ₀σ₁⁻¹; proof:42-58 BW/nuclear claims ('shell effects via the nuclear magic numbers') untouched by the proof",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "6e1129d87f59",
+          "ts": "9a8c3e4bbe8f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:39.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Proof rewritten: restriction via seminormal tableaux grouped by the shape of entries 1-3, the three H_3 characters derived (one-dim reps by scalars; [2,1] by conjugating to σ0^{-1}σ1, Hecke inverse, seminormal diagonal giving χ(σ0σ1) = -1), assembly, sign of b_λ. Every step now follows. Remaining gap is in the statement: the word σ0σ1⁻¹σ0⁻¹σ1 is conjugate by σ1 to σ0⁻¹σ1 (closure = unknot), not the figure-eight (σ0σ1⁻¹)², whose [2,1] character is h⁴+2h²-1 (sympy-checked). Needs an owner statement change (rename or replace the word). BW interpretation moved to authorNotes."
+      },
+      {
+        "field_hash": {
+          "md": "b795a6353493",
+          "ts": "0563b13532b9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:47:13.000Z",
+        "reviewed_sha": "d2278d78ba163f891ab39fa9d4b8d8d356b97649",
+        "evidence": "Statement restated (owner-approved) to the figure-eight word (σ0σ1^{-1})^2. Proof: restriction to H_3 via seminormal tableaux grouped by the shape of entries 1-3; one-dim characters by scalar cancellation; [2,1] character from tr(x^2) = (tr x)^2 - 2 det x with det x = 1 and tr x = tr(σ0σ1) - h tr σ0 = -1 - h^2, giving h^4+2h^2-1; assembly and sign of b_λ. Each step follows; formula checked numerically for all 191 partitions k=3..11."
+      },
+      {
+        "field_hash": {
+          "md": "b795a6353493",
+          "ts": "048955d0a947"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:47:30.000Z",
+        "reviewed_sha": "550d0e07796e6fab127bb5e06ebb48b61b075104",
+        "evidence": "Re-stamped after removing construction-history notes from the block's authorNotes; the mathematics and prose are unchanged, so the verdict stands."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1160,7 +1262,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

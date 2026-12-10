@@ -48,6 +48,7 @@ export default proposition({
   uses: [
     // conj:b1-hyperbolic-rows-theorem removed (qou-tm3c): the .md is about the DGLZ / van der Veen saddle point and never cites the depth correspondence.
   ],
+  proofs: ["prf:one-loop-prefactor-provenance"],
   cites: [
     "dimofte-gukov-lenells-zagier-2009",
     "gukov-murakami-2008",

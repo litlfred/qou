@@ -1408,6 +1408,61 @@
         "reviewed_at": "2026-06-24T12:30:00.000Z",
         "reviewed_sha": "03b119a9208ce37fec25a817d3a2f75d75507443",
         "notes": "Resolved Lean decl is source sorry-free (folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean); stale agent flag refreshed (sorry discharged after prior review)."
+      },
+      {
+        "field_hash": {
+          "md": "de55b5953372",
+          "ts": "39524be768bf",
+          "lean": "62a768823d37",
+          "lean_statement": "711267b2b8a4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:42.371Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref spectrahedral_phase_collapse (sibling .lean:20, same in lean/QOU/MassTheory/spectrahedral_phase_collapse.lean:20) proves only: u>0 and u^3+u-1=0 imply det(gramMatrix u)=0. The statement (md:4-16) claims that on u>0 the form degenerates at EXACTLY two points, u=1/psi and u=1, with multiplicities 5 and 1. The Lean has neither the converse (det=0 -> u in {1/psi,1}), nor the zero at u=1, nor multiplicities. The narrative proof (spectrahedral-phase-collapse-proof.md) does prove the full iff from the factorisation (gramMatrix_det_eq_factorization, GramMatrixH3Symbolic.lean:514, sorry-free) and positivity of the other factors, so narrative and Lean argue different-strength results. Also outside the Lean: u0 = sqrt(q0) ~ 1.0536 (md:18) is a calibrated value, and the convention-D identical vanishing (md:30) is a different declaration (gramMatrixD_det_eq_zero). Both files compile sorry-free.",
+        "notes": "Add theorem: for u>0, det(gramMatrix u)=0 <-> u=1 or u^3+u-1=0 (from gramMatrix_det_eq_factorization; the factor-positivity steps already exist in hadronic_melt_at_supergolden), plus the multiplicity statement as a factorisation with (u^3+u-1)^5 and (u-1)^1 and nonvanishing cofactor at each root; point lean.ref at it. Move the u0 decimal to a remark."
+      },
+      {
+        "field_hash": {
+          "md": "de55b5953372",
+          "ts": "90e9fa2900a2",
+          "lean": "9f128a360ffd",
+          "lean_statement": "2bb2a525e0cd"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:49.448Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "severity": "minor",
+        "evidence": "lean.ref spectrahedral_phase_collapse_statement (spectrahedral-phase-collapse.lean, final theorem), lean-verify exit 0 sorry-free, axioms clean. Now states: u^10(u^2+1)^12 det G(u) = -(u-1)(u^3+u-1)^5 C(u) with C>0 on u>0; simplicity of both roots and that neither is a root of the other factor (so multiplicities 5 and 1); unique u0>0, u0!=1, with det G(u)=0 iff u=1 or u=u0 on u>0; u*psi=1 -> (u^3+u-1=0 iff psi^3-psi^2-1=0); nonzero kernel vector at each zero; det G != 0 for u>1; canonical G_D has the antisymmetriser in its kernel and det G_D=0 for all q. This captures the whole italic proposition except its last sentence. Not in the Lean: the Scope claims that S1,S2 have no real roots and that (u^3+u^2+1) has its sole real root at -psi (Lean proves only positivity of the cofactor on u>0; the narrative proof proves the all-R claims), and the PSD-face sentence (collapse onto a strictly lower-dimensional face of the spectrahedron where G is PSD). Base ring R is justified (positivity). u0=sqrt(q0)~1.0536 is a calibrated anchor kept out of the formal claim, correctly.",
+        "notes": "No statement change: add S1(u)>0 and S2(u)>0 for all real u (SOS already in the proof) and 'u^3+u^2+1=0 -> u=-psi given psi^3-psi^2-1=0, unique real root'; optionally the face claim as: G PSD and singular -> G lies in a proper face {X PSD : X v=0}. Statement change (owner) if preferred instead: move the Scope root facts and the PSD-face sentence to a remark, and the u0~1.0536 anchor sentence to a remark."
+      },
+      {
+        "field_hash": {
+          "md": "b8e76cf33b75",
+          "ts": "90e9fa2900a2",
+          "lean": "554c18c29b89",
+          "lean_statement": "065a7d0cde29"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:27:22.646Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Extended QOU.Archimedean.spectrahedral_phase_collapse_statement (spectrahedral-phase-collapse.lean, verified exit 0, sorry-free) with global real SOS positivity of detFactor5 (S1) and detFactor6 (S2) on all of R and unique negative real root u = -psi of u^3 + u^2 + 1 = 0 given psi^3 - psi^2 - 1 = 0, completing the positive-zero, multiplicity-(5,1), kernel, u > 1 non-singularity, and canonical-Gram scope clauses."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2946,6 +3001,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:18:23.015Z",
+  "updated_at": "2026-12-09T23:27:22.646Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

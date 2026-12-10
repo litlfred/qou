@@ -9,6 +9,7 @@ export default remark({
   tags: ["cocycle", "yekutieli-triple", "central-extension", "cech-cohomology"],
   uses: ["def:yekutieli-triple"],
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-07", body: "Reclassified from lemma `lem:descent-cocycle-deviation` to remark (owner: \"Fix all as proposed\", 2026-12-07): as a lemma it asserted its own hypothesis. Its former proof block is now the remark `rem:descent-cocycle-deviation-computation`, which shows when the recursion holds. The previous statement read: \"Under the central extension $\\mathfrak{G}_{n+1} \\to \\mathfrak{G}_n$ with local lift data $a_{ij}^{(n)} \\in \\mathcal{O}_M^{\\times}$, assume the cocycle deviation at level $n+1$ is given by the recursion [...]. Then the recursion holds at every level $n$ and for every triple $(i, j, k)$.\"" },
     {
       kind: "caveat",
       date: "2026-11-22",

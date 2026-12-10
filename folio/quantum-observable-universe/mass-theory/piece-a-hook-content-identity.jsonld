@@ -13,6 +13,9 @@
   "label": "lem:piece-a-hook-content-identity",
   "kind": "lemma",
   "title": "The hook–content identity $\\sum_{\\square} h(\\square)^2 = \\sum_{\\square} c(\\square)^2 + n^2$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-piece-a-hook-content-identity"
+  ],
   "cites": [
     "references/macdonald1995",
     "references/stanley1999"

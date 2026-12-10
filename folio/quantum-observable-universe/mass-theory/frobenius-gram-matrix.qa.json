@@ -74,6 +74,24 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "ea050c5ad8a0",
+          "ts": "85d4ca7501f2",
+          "lean": "5ee7e2178e67",
+          "lean_statement": "c7240e09eb0d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:50:39.015Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref does not resolve; actual decl QOU.Archimedean.frobenius_gram_matrix proves only G[0,0]=1 of a literal matrix (lookup table). Partial Lean Backing.FrobeniusGramMatrix.frobenius_gram_partial derives every Gram entry from the H3 product and Markov trace, symmetry, and det G = 0 at z = q^3/(q^2+1) via an explicit kernel vector; the det closed form, 5x5 minor, characteristic polynomials and spectra/signatures are not formalised."
       }
     ],
     "proof-statement-integrity": [
@@ -2683,6 +2701,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:06:11.012Z",
+  "updated_at": "2026-12-07T18:50:39.015Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

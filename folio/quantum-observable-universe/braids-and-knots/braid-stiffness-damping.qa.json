@@ -1,0 +1,62 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8cd943052078",
+          "ts": "fb25b91ff2c5",
+          "lean": "2d7525359521",
+          "lean_statement": "1f54fbb023ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:51:46.312Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Module QOU/BraidsAndKnots/BraidMechanics.lean proves every item sorry-free: item 1 fusion_stiffness (:61), sigmaSq_stiffness (:73), jm_second_difference (:80), fusion_stiffness_sqrt (:67); item 2 hecke_char_damped (:89), hecke_char_bar (:95), critical_damping_sq (:102); item 3 tlOneFlip_zero_mode (:114, incl. ends), tlOneFlip_plane_wave (:132, interior); item 4 gap_pos, no_resonance (c<=1), response_le, resolvent_dissipation, qHermite_spring_neg/_pos_bar over R. Hypotheses match (Field R, q!=0; q>0,q!=1 on R). Caveat: lean.ref names only fusion_stiffness, which covers one equality of item 1; recommend repointing lean.ref at the module or a bundling theorem.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "8cd943052078",
+          "ts": "fb25b91ff2c5",
+          "lean": "2d7525359521",
+          "lean_statement": "1f54fbb023ce"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:00.290Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "lean.ref names only QOU fusion_stiffness (BraidMechanics.lean), which states one equality of item 1; items 2-4 are proved by sibling theorems in the same module that the ref does not name. Consistency with this review's rule: the referenced declaration must state every conclusion.",
+        "notes": "Supersedes this reviewer's earlier pass (same session). Fix: point lean.ref at a theorem bundling items 1-4, or at the module. Thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "8cd943052078",
+          "ts": "3067a7d4c77e",
+          "lean": "8819a4005071",
+          "lean_statement": "a59fc396a5c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:19:59.750Z",
+        "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
+        "evidence": "QOU.BraidsAndKnots.BraidMechanics.braid_stiffness_damping (lean/QOU/BraidsAndKnots/BraidMechanics.lean:203): Field R, q!=0: fusion 2-[2] = -q(1-q^-1)^2, 2-(q^2+q^-2) = -V(q), x^2+x^-2-2 = V(x), t^2(1-t^-2)^2 = V(t) [item 1]; Hecke (s-q)(s+q^-1) = s^2-hs-1 and bar image, gamma_c^2 = 4V [item 2]; tlOneFlip (bond matrix rows (q,-1),(-1,q^-1)) kills q^j and has interior eigenvalue [2]-(w+w^-1) [item 3]; over R: gap>0, c<=1 bound and response bound, dissipation fraction in [0,1), q-Hermite signs [item 4]. Sorry-free, Mathlib-only.",
+        "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:19:59.750Z"
+}

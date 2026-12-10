@@ -1,33 +1,11 @@
-(1) Assume $\forall q > a,\, P(q)$. Let $0 < q < a^{-1}$. Then $q^{-1} > a$, so $P(q^{-1})$ holds, and bar-invariance gives $P(q)$. Conversely, assume $P(q)$ for all $0 < q < a^{-1}$, and let $q > a$. Then $0 < q^{-1} < a^{-1}$, so $P(q^{-1})$ holds, and bar-invariance gives $P(q)$.
+The bar involution $q \mapsto q^{-1}$ exchanges the two half-lines $q > a$ and $0 < q < a^{-1}$. A bar-invariant property cannot tell $q$ from $q^{-1}$, so whatever it does on one half-line it does on the mirror half-line. Parts (1) and (3) are this observation and its negation. Part (2) shows that an interval symmetric about $q = 1$ does not propagate outward by symmetry alone, and identifies the condition under which it does.
 
-(3) Apply (1) with $a^{-1}$ in place of $a$: $(\forall q > a^{-1},\, P(q)) \iff (\forall q,\ 0 < q < a \Rightarrow P(q))$. Negating both sides gives $(\exists q > a^{-1},\, \neg P(q)) \iff (\exists q,\ 0 < q < a \land \neg P(q))$, which is (3).
+**(1) Lower bound transfer.** Assume $P(q)$ for all $q > a$, and let $0 < q < a^{-1}$. Then $q^{-1} > a$, so $P(q^{-1})$ holds, and bar-invariance gives $P(q)$. Conversely, assume $P(q)$ for all $0 < q < a^{-1}$, and let $q > a$. Then $0 < q^{-1} < a^{-1}$, so $P(q^{-1})$ holds, and bar-invariance again gives $P(q)$.
 
-(2) For the first clause, let $a < 1$ and $P(q) := \bigl(q \in (a, a^{-1})\bigr)$. The interval is non-empty and invariant under $q \mapsto q^{-1}$, so $P$ is bar-invariant on $\mathbb{R}_{>0}$, holds on $(a, a^{-1})$, and fails at every $q \notin [a, a^{-1}]$; so the extension does not follow. For the second clause, call a predicate $P$ on $\mathbb{R}_{>0}$ continuous when its indicator $\mathbb{R}_{>0} \to \{0, 1\}$ is continuous for the discrete topology on $\{0,1\}$, equivalently when $\{q : P(q)\}$ is open and closed. Since $\mathbb{R}_{>0}$ is connected, a continuous $P$ is constant. It holds on the non-empty interval $(a, a^{-1})$, hence everywhere on $\mathbb{R}_{>0}$, which is the symmetric extension across both endpoints. $\square$
+**(3) Negation transfer.** Apply (1) with $a^{-1}$ in place of $a$. This gives $(\forall q > a^{-1},\ P(q)) \iff (\forall q,\ 0 < q < a \Rightarrow P(q))$. Negating both sides turns each universal statement into an existential one about $\neg P$, which is exactly (3): a counterexample below $a$ exists if and only if one exists above $a^{-1}$.
 
-*Applications.* The bar-transfer principle establishes that a one-sided :refterm[aether]{#aether} bound for a bar-invariant property yields the bar-conjugate bound. If one proves 
+**(2) Two-sided extension.** Symmetry alone does not carry a property beyond a symmetric interval. Take $a < 1$ and let $P(q)$ be the statement $q \in (a, a^{-1})$. The interval is non-empty and mapped to itself by $q \mapsto q^{-1}$, so $P$ is bar-invariant. It holds on $(a, a^{-1})$ and fails at every point outside $[a, a^{-1}]$, so the extension does not follow in general.
 
-$$
-  q_0 > 1/\varphi^2 \quad\Rightarrow\quad
-  \mathcal{E}_{q_0}\text{ is non-degenerate}
-$$
+For the second clause we need a meaning for continuity of a property. Call $P$ continuous when its indicator function $\mathbb{R}_{>0} \to \{0, 1\}$ is continuous for the discrete topology on $\{0, 1\}$, that is, when the set where $P$ holds is both open and closed. Since $\mathbb{R}_{>0}$ is connected, such a set is empty or everything, so a continuous $P$ is constant. It holds on the non-empty interval $(a, a^{-1})$, hence on all of $\mathbb{R}_{>0}$. Under this reading the extension holds. The argument uses only connectedness, and it says that a continuous property is either always true or always false. A weaker notion of continuity, such as an open set where $P$ holds, would not give the extension, as the example above shows.
 
-then bar-applying yields
-
-$$
-  q_0 < \varphi^2 \quad\Rightarrow\quad
-  \mathcal{E}_{1/q_0}\text{ is non-degenerate}
-$$
-
-The property holds on the super-classical wing $(1, \varphi^2)$ exactly as established on the sub-classical wing $(1/\varphi^2, 1)$. Both derivations fold into a single statement on the bar-self-dual band $\mathcal{B} = (1/\varphi^2, \varphi^2)$.
-
-Every two-sided stability statement of the form
-
-$$
-  q \in (a, a^{-1}) \Longleftrightarrow \text{stable}
-$$
-
-with a bar-invariant stability condition requires proving only one inequality. The companion inequality is automatic. Apply this to the following eligible bar-invariant predicates:
-- $\Delta(\mathcal{E}_q) < 0$ (single real component), via bar T-duality.
-- Slater-strict feasibility of the confinement SDP formulated $\iota$-equivariantly in $q$.
-- Markov-trace positivity on the Hecke algebra ($\sigma_i \leftrightarrow \sigma_i^{-1}$).
-- $j$-invariant finiteness of the Descartes elliptic curve.
+**Use.** To apply the principle to a property, its bar-invariance has to be established first. For the Descartes curve, the sign of the discriminant is such a property: [bar T-duality](#prop:bar-t-duality-aether) identifies the fibre over $q$ with the fibre over $q^{-1}$ after the reflection of the spacetime ratio, and in fact $\Delta(\mathcal{E}_q) < 0$ holds for every $q > 0$. A bound proved on the sub-classical wing $(1/\varphi^2, 1)$ for a bar-invariant property then holds on the super-classical wing $(1, \varphi^2)$ without further work, so a two-sided statement on the band $(1/\varphi^2, \varphi^2)$ needs only one of its two inequalities. Other candidate properties, such as Markov-trace positivity under $\sigma_i \mapsto \sigma_i^{-1}$ or Slater-strict feasibility of an $\iota$-equivariant semidefinite program, are eligible once their bar-invariance is established. $\square$

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Data.List.Perm.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
 # QOU.Interactions.nucleon_ordering_factorization
@@ -85,6 +86,10 @@ proved **from** — which is what `trace_ordering_independent` below does.
 * `scalar_channel_ordering_independent` — sub-claim (i), sorry-free: a
   product of commuting scalars is permutation-invariant, so the symmetric
   and alternating channel values do not depend on the nucleon ordering.
+* `nucleon_ordering_factorization_of_wedderburn` — the decomposition with
+  the trace of the ordered `2 × 2` product, **derived** from the channel
+  decomposition of the trace and multiplicativity of the channels (the
+  `lean.ref` target of the block).
 * `trace_ordering_independent` — **derived**: two orderings related by a
   permutation, agreeing on the standard channel, give the same Markov
   trace.  This is the manuscript's ordering-independence conclusion, and it
@@ -130,8 +135,66 @@ theorem scalar_channel_ordering_independent {α : Type*} {M : Type*} [CommMonoid
     (ds.map f).prod = (ds'.map f).prod :=
   (hperm.map f).prod_eq
 
-/-- **The claim of `prop:nucleon-ordering-factorization`**, as a proposition
-over caller-supplied data:
+/-- **The decomposition of `prop:nucleon-ordering-factorization`**, as a
+proposition over caller-supplied data:
+
+  `tr_M(𝒩) = W_sym · S(π) + W_std · trace (Ts.prod) + W_alt · A(π)`,
+
+where `Ts` is the ordered list of `2 × 2` standard-channel matrices of the
+factors of `𝒩(π)`. Derived (not assumed) by
+`nucleon_ordering_factorization_of_wedderburn`. -/
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization.md
+def nucleon_ordering_factorization {R : Type*} [CommRing R]
+    (trM_N W_sym W_std W_alt S_pi A_pi : R) (Ts : List (Matrix (Fin 2) (Fin 2) R)) : Prop :=
+  trM_N = W_sym * S_pi + W_std * Matrix.trace Ts.prod + W_alt * A_pi
+
+/-- **Proposition `prop:nucleon-ordering-factorization` (derived).**
+    Let `A` be a monoid (the nuclear braid words; for `H₃(q)` its
+    multiplicative monoid), `ρ_sym, ρ_alt : A →* R` the one-dimensional
+    channels and `ρ_std : A →* M₂(R)` the standard channel, and let the trace
+    decompose by channel:
+    `tr x = W_sym ρ_sym(x) + W_std · trace ρ_std(x) + W_alt ρ_alt(x)`
+    (hypothesis `hdecomp`: every trace on a semisimple algebra is a
+    combination of irreducible characters). Then for every ordered list of
+    factors `ts` (nucleon and crossing factors),
+    `tr (ts.prod) = W_sym ∏ ρ_sym(tₖ) + W_std · trace (∏ ρ_std(tₖ)) + W_alt ∏ ρ_alt(tₖ)`,
+    the last product being the ordered `2 × 2` matrix product. -/
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization-proof.md
+theorem nucleon_ordering_factorization_of_wedderburn {A : Type*} {R : Type*}
+    [Monoid A] [CommRing R] (trM : A → R) (W_sym W_std W_alt : R)
+    (ρ_sym ρ_alt : A →* R) (ρ_std : A →* Matrix (Fin 2) (Fin 2) R)
+    (hdecomp : ∀ x, trM x = W_sym * ρ_sym x + W_std * Matrix.trace (ρ_std x)
+      + W_alt * ρ_alt x)
+    (ts : List A) :
+    nucleon_ordering_factorization (trM ts.prod) W_sym W_std W_alt
+      (ts.map ρ_sym).prod (ts.map ρ_alt).prod (ts.map ρ_std) := by
+  unfold nucleon_ordering_factorization
+  rw [hdecomp, map_list_prod, map_list_prod, map_list_prod]
+
+/-- **Ordering independence of the Markov trace** — derived from the
+decomposition. Two orderings related by a permutation, whose symmetric and
+alternating channels are the scalar products `∏ₖ fS(d_k)`, `∏ₖ fA(d_k)` of
+sub-claim (i), and whose ordered standard-channel products have the same
+trace, give the same Markov trace. The standard channel is a `2 × 2` matrix
+product and is *not* ordering-independent in general, which is why its
+agreement is a hypothesis. -/
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization-proof.md
+theorem trace_ordering_independent {α : Type*} {R : Type*} [CommRing R]
+    (fS fA : α → R) {ds ds' : List α} (hperm : ds.Perm ds')
+    {trM trM' W_sym W_std W_alt : R} {Ts Ts' : List (Matrix (Fin 2) (Fin 2) R)}
+    (h : nucleon_ordering_factorization trM W_sym W_std W_alt
+          (ds.map fS).prod (ds.map fA).prod Ts)
+    (h' : nucleon_ordering_factorization trM' W_sym W_std W_alt
+          (ds'.map fS).prod (ds'.map fA).prod Ts')
+    (hstd : Matrix.trace Ts.prod = Matrix.trace Ts'.prod) :
+    trM = trM' := by
+  simp only [nucleon_ordering_factorization] at h h'
+  rw [h, h', scalar_channel_ordering_independent fS ds ds' hperm,
+    scalar_channel_ordering_independent fA ds ds' hperm, hstd]
+
+/-- **Superseded closed form** (formerly `nucleon_ordering_factorization`):
+the standard term written as `z · a_π + b_π`, which the statement no longer
+claims. Kept for `H3WedderburnMarkovModel`:
 
   `tr_M(𝒩) = W_sym · S(π) + W_std · (z · a_π + b_π) + W_alt · A(π)`.
 
@@ -139,12 +202,12 @@ over caller-supplied data:
 projection nor a `sorry` is the honest form, and for what the master
 factorisation would need in order to be derived. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization.md
-def nucleon_ordering_factorization {R : Type*} [CommRing R]
+def nucleon_ordering_factorization_closedForm {R : Type*} [CommRing R]
     (trM_N W_sym W_std W_alt S_pi a_pi b_pi z A_pi : R) : Prop :=
   trM_N = W_sym * S_pi + W_std * (z * a_pi + b_pi) + W_alt * A_pi
 
-/-- **Ordering independence of the Markov trace** — the proposition's actual
-conclusion, *derived* from the decomposition rather than assumed.
+/-- **Superseded** (formerly `trace_ordering_independent`): ordering
+independence from the closed-form decomposition.
 
 Two nucleon orderings related by a permutation, whose symmetric and
 alternating channels are the scalar products `∏ₖ fS(d_k)` and `∏ₖ fA(d_k)`
@@ -156,29 +219,30 @@ is proved **from**.  The standard channel is a `2 × 2` matrix product and is
 *not* ordering-independent in general, which is exactly why its agreement
 appears here as a hypothesis rather than as a lemma. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization-proof.md
-theorem trace_ordering_independent {α : Type*} {R : Type*} [CommRing R]
+theorem trace_ordering_independent_closedForm {α : Type*} {R : Type*} [CommRing R]
     (fS fA : α → R) {ds ds' : List α} (hperm : ds.Perm ds')
     {trM trM' W_sym W_std W_alt a_pi b_pi a_pi' b_pi' z : R}
-    (h : nucleon_ordering_factorization trM W_sym W_std W_alt
+    (h : nucleon_ordering_factorization_closedForm trM W_sym W_std W_alt
           (ds.map fS).prod a_pi b_pi z (ds.map fA).prod)
-    (h' : nucleon_ordering_factorization trM' W_sym W_std W_alt
+    (h' : nucleon_ordering_factorization_closedForm trM' W_sym W_std W_alt
           (ds'.map fS).prod a_pi' b_pi' z (ds'.map fA).prod)
     (hstd : z * a_pi + b_pi = z * a_pi' + b_pi') :
     trM = trM' := by
-  simp only [nucleon_ordering_factorization] at h h'
+  simp only [nucleon_ordering_factorization_closedForm] at h h'
   rw [h, h', scalar_channel_ordering_independent fS ds ds' hperm,
     scalar_channel_ordering_independent fA ds ds' hperm, hstd]
 
 /-- **The decomposition is refutable at freely-chosen data**, which is why it
 is named rather than carried as a `sorry`.
 
-At `tr_M = 1` with every channel quantity zero it reads `1 = 0`.  Recorded
+At `tr_M = 1` with every channel weight and scalar zero (and `Ts = []`) it
+reads `1 = 0`.  Recorded
 as a theorem so a later attempt to "finish" this file by adding a `sorry`
 over free data fails against a standing counterexample — and so the
 2026-08-08 → `b67ee924e84` round trip cannot be repeated silently. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization.md
 theorem not_nucleonOrderingFactorization_of_free_data :
-    ¬ nucleon_ordering_factorization (1 : ℤ) 0 0 0 0 0 0 0 0 := by
+    ¬ nucleon_ordering_factorization (1 : ℤ) 0 0 0 0 0 [] := by
   simp [nucleon_ordering_factorization]
 
 /-! ### 3-Channel Wedderburn–Markov model (`H₃(q) ≅ M₁(R) ⊕ M₂(R) ⊕ M₁(R)`)
@@ -187,8 +251,8 @@ To close the context-hypothesis gap recorded in bean
 `nucleon_ordering_factorization` (`qou-uot9`), we axiomatize the three-block
 Wedderburn decomposition of the 3-strand Iwahori–Hecke algebra `H₃(q)` into its
 symmetric (`[3]`, dim 1), standard (`[2,1]`, dim 2), and alternating
-(`[1,1,1]`, dim 1) blocks, and **derive** both `nucleon_ordering_factorization`
-and full permutation invariance of the nuclear Markov trace from the block
+(`[1,1,1]`, dim 1) blocks, and **derive** both the superseded closed form
+`nucleon_ordering_factorization_closedForm` and full permutation invariance of the nuclear Markov trace from the block
 character properties. -/
 
 /-- **Three-channel Wedderburn–Markov decomposition** of `H₃(q)` evaluated on
@@ -245,28 +309,29 @@ structure H3WedderburnMarkovModel (α : Type*) (R : Type*) [CommRing R] where
     ∀ {ds ds' : List α}, ds.Perm ds' →
       z * a_std ds + b_std ds = z * a_std ds' + b_std ds'
 
-/-- **Wedderburn decomposition implies `nucleon_ordering_factorization`.**
+/-- **Wedderburn decomposition implies `nucleon_ordering_factorization_closedForm`**
+    (the superseded closed form).
     Derives the master three-channel factorisation identity from the
     Wedderburn trace sum and the per-block character identities. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/nucleon-ordering-factorization.md
 theorem wedderburn_implies_nucleon_ordering_factorization
     {α : Type*} {R : Type*} [CommRing R]
     (M : H3WedderburnMarkovModel α R) (ds : List α) :
-    nucleon_ordering_factorization (M.trM ds) M.W_sym M.W_std M.W_alt
+    nucleon_ordering_factorization_closedForm (M.trM ds) M.W_sym M.W_std M.W_alt
       (ds.map M.fS).prod (M.a_std ds) (M.b_std ds) M.z (ds.map M.fA).prod := by
-  unfold nucleon_ordering_factorization
+  unfold nucleon_ordering_factorization_closedForm
   rw [M.wedderburn_trace_decomp ds, M.sym_one_dim_hom ds,
       M.std_central_idempotent_trace ds, M.alt_one_dim_hom ds]
 
 /-- **Full permutation invariance of the nuclear Markov trace** in any
     `H3WedderburnMarkovModel`, derived by combining
     `wedderburn_implies_nucleon_ordering_factorization` with
-    `trace_ordering_independent`. -/
+    `trace_ordering_independent_closedForm`. -/
 theorem wedderburn_markov_trace_perm_invariant
     {α : Type*} {R : Type*} [CommRing R]
     (M : H3WedderburnMarkovModel α R) {ds ds' : List α} (hperm : ds.Perm ds') :
     M.trM ds = M.trM ds' :=
-  trace_ordering_independent M.fS M.fA hperm
+  trace_ordering_independent_closedForm M.fS M.fA hperm
     (wedderburn_implies_nucleon_ordering_factorization M ds)
     (wedderburn_implies_nucleon_ordering_factorization M ds')
     (M.std_central_perm_invariant hperm)

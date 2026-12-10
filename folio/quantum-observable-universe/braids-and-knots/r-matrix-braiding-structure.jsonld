@@ -17,9 +17,15 @@
     "papers/quantum-observable-universe/blocks/def-quantum-su2",
     "papers/quantum-observable-universe/blocks/def-braid-twist-flip"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-r-matrix-braiding-structure"
+  ],
   "examples": [
     "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",
     "papers/quantum-observable-universe/blocks/rem-skein-crossing-asymmetry"
+  ],
+  "cites": [
+    "references/kassel1995"
   ],
   "tags": [
     "r-matrix",

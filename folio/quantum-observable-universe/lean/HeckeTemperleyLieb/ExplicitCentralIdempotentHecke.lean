@@ -76,13 +76,13 @@ theorem pair_mul (hqi : q * qi = 1) (α β γ δ : K) :
 
 /-- Spectra of the Murphy elements of `H_2(q)`: `L_0 = 1`, and `L_1 = σ₀²` with eigenvalues
     `q²` (on the trivial block, `σ₀ = q`) and `qi²` (on the sign block, `σ₀ = −qi`). -/
-noncomputable def specTwo (q qi : K) : ℕ → Finset K := fun k => if k = 0 then {1} else {q ^ 2, qi ^ 2}
+def specTwo (q qi : K) : ℕ → Finset K := fun k => if k = 0 then {1} else {q ^ 2, qi ^ 2}
 
 /-- Joint eigenvalue vector of the tableau of shape `(2)`. -/
-noncomputable def tTriv (q : K) : ℕ → K := fun k => if k = 0 then 1 else q ^ 2
+def tTriv (q : K) : ℕ → K := fun k => if k = 0 then 1 else q ^ 2
 
 /-- Joint eigenvalue vector of the tableau of shape `(1,1)`. -/
-noncomputable def tSign (qi : K) : ℕ → K := fun k => if k = 0 then 1 else qi ^ 2
+def tSign (qi : K) : ℕ → K := fun k => if k = 0 then 1 else qi ^ 2
 
 omit [DecidableEq K] in
 theorem qJM_one_two (hqi : q * qi = 1) :

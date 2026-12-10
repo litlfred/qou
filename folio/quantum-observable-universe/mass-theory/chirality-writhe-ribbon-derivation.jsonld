@@ -12,7 +12,15 @@
   ],
   "label": "prop:chirality-writhe-ribbon-derivation",
   "kind": "proposition",
-  "title": "Chirality factor $1 + w \\cdot h$ from ribbon-twist framing (writhe $w$)",
+  "title": "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chirality-writhe-ribbon-derivation"
+  ],
+  "cites": [
+    "references/mathas1999",
+    "references/kassel1995",
+    "references/jones1987"
+  ],
   "tags": [
     "chirality",
     "writhe",

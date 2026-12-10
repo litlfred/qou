@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
     "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-gram-star-positive"
+  ],
   "tags": [
     "markov-trace",
     "gram-matrix",

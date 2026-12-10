@@ -17,12 +17,15 @@ export default conjecture({
     "mass-volume",
     "markov-trace",
   ],
-  foreshadows: ["conj:mass-volume-factorization"],
   uses: [
     "prop:six-canonical-knot-operators",
-    "conj:mass-volume-factorization",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "`conj:mass-volume-factorization`, which this block was conditional on, was retired to the Recycle Bin (fsh-guts, `retired-blocks/mass-theory/2026-12-07/`) on the owner's card of 2026-12-07 15:40Z (\"Retire it to fsh-guts\"; bean `qou-z4ti`), because it rests on the superseded scalar density. The link is replaced by a plain-text statement of the condition; the statement of this block is unchanged.",
+    },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:mass-volume-factorization` (owner: propagation runs both ways). The statement is conditional on it and is not proved; the Lean `ReebBundleComplementEqualsVolume` is the identity as a predicate, not a theorem taking `MassVolumeFactorization` as a hypothesis. Flip back when `conj:mass-volume-factorization` is proved." },
     {
       kind: "note",

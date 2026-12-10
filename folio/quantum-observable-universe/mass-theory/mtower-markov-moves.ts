@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:mtower-markov-moves",
   title: "Markov moves on the slot ratios, the two-slot cumulant and the Ursell regrouping",
-  lean: { ref: "qou:QOU.SchurWeyl.MTowerF6.ratio_pos", validation: "validated" },
+  lean: { ref: "qou:QOU.MassTheory.Backing.MtowerMarkovMoves.mtower_markov_moves", validation: "validated" },
   uses: ["def:mtower-slot-ratio"],
   tags: ["mass-tower", "markov-trace"],
   authorNotes: [

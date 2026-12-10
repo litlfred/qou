@@ -22,5 +22,11 @@ export default proposition({
         "Omega_5^{Spin-Z4} = Z/16 cited (arXiv 1808.00009, 1805.02772, 1808.02881), not " +
         "formalised. Named choices: B-L, content 1+10+5bar. Bean qou-h0zz, epic qou-n24q.",
     },
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Sign-blindness sentence restated as the tautology it is: nu_sign_blind proves 5*bl + 4*(-hyp) = 4k+1, which is X itself, so flipping Y and the sign in X' cancel by construction. The statement and proof now say so, and nu_sign_blind is not presented as an independent result. A substantive version would need an independently fixed Z/4 generator for -Y. Review sm3 (disagree).",
+    },
   ],
 });

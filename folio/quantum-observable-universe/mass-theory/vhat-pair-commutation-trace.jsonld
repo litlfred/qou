@@ -30,7 +30,7 @@
     "jet-tower",
     "narrative-replacement"
   ],
-  "leanRef": "qou:QOU.BraidKnot.VhatPairCommutationTrace",
+  "leanRef": "qou:QOU.MassTheory.Backing.VhatPairCommutationTrace.vhat_pair_commutation_trace",
   "text": "vhat-pair-commutation-trace.md",
   "leanSource": "vhat-pair-commutation-trace.lean",
   "provenance": "authored"

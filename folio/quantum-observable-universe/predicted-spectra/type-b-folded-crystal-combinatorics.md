@@ -21,7 +21,7 @@ $$
        {\sum_\lambda w_\lambda \chi^\lambda(\beta)}.
 $$
 
-Under Type-B folding, the partition summation $\sum_\lambda$ reorganizes into pairs $\{\lambda, \lambda^T\}$. The cancellation theorem forces $c(\lambda) + c(\lambda^T) = 0$ for every pair. The coefficient $\langle c \rangle_\beta$ isolates the character imbalance $\chi^\lambda(\beta) - \chi^{\lambda^T}(\beta)$ between paired cells:
+Under Type-B folding, the partition summation $\sum_\lambda$ reorganizes into pairs $\{\lambda, \lambda^T\}$. The cancellation theorem forces $c(\lambda) + c(\lambda^T) = 0$ for every pair. When the Wedderburn weights are transpose-invariant, $w_\lambda = w_{\lambda^T}$, the coefficient $\langle c \rangle_\beta$ isolates the character imbalance $\chi^\lambda(\beta) - \chi^{\lambda^T}(\beta)$ between paired cells:
 
 $$
   \langle c \rangle_\beta = \frac{\sum_{\lambda < \lambda^T} w_\lambda c(\lambda)

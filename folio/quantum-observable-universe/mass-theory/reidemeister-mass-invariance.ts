@@ -16,7 +16,7 @@ export default conjecture({
   lean: { ref: "qou:identity_preserved_by_shell_transition",
     validation: "not_checked",
   },
-  uses: ["conj:borromean-quark"],
+  uses: ["def:borromean-quark"],
   authorNotes: [
     {
       kind: "note",
@@ -50,11 +50,11 @@ export default conjecture({
         "R-II/R-III) follow from the hyperbolic-volume invariant and the " +
         "embedding structure. The block is kept `conjecture` (not promoted to " +
         "a §3b-cond proposition) because (i) it is downstream of " +
-        "`conj:borromean-quark` — now made explicit in `uses[]`, previously a " +
+        "`def:borromean-quark` — now made explicit in `uses[]`, previously a " +
         "manifest gap — and (ii) the shell-transition R-I reading is " +
         "genuinely conjectural. Promotion to a §3b-cond conditional " +
         "proposition is pending a Lean class-hypothesis wiring of " +
-        "`conj:borromean-quark`. (Conjecture-triage 2026-06-07.)",
+        "`def:borromean-quark`. (Conjecture-triage 2026-06-07.)",
       see: "docs/audits/2026-06-07-conjecture-triage.md",
     },
   ],

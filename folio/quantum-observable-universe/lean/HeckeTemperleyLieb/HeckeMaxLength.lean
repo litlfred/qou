@@ -49,7 +49,6 @@ of "the longest element of `S_λ`"; uniqueness is a separate, genuinely harder s
 claimed. -/
 theorem exists_maxLength (S : Finset (Equiv.Perm (Fin (n + 1)))) (hS : S.Nonempty) :
     ∃ w ∈ S, ∀ v ∈ S, len n v ≤ len n w := by
-  classical
   obtain ⟨w, hwS, hw⟩ := S.exists_max_image (len n) hS
   exact ⟨w, hwS, hw⟩
 

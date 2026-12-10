@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-cs-evaluation-faithfulness",
+  "@id": "papers/quantum-observable-universe/blocks/conj-cs-evaluation-faithfulness",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:cs-evaluation-faithfulness",
-  "kind": "proposition",
+  "label": "conj:cs-evaluation-faithfulness",
+  "kind": "conjecture",
   "title": "Faithfulness of the Chern--Simons evaluation on the brane tower",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-volume-tower-decomposition",

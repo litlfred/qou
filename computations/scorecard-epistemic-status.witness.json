@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T13:22:02.232621+00:00",
-  "commitSha": "69f31ae259fb7dbddf6b147714cbb17b34653b1e",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-09T13:21:08.684849+00:00",
+  "commitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "bd8871f51b9f",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptHash": "01b964478dea",
+  "scriptCommitSha": "f85f247ea109e357be6f6daa428b8fca1ce6dab2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -148,6 +151,31 @@
         ],
         "name": "muon mass"
       },
+      "m_mu_type_b": {
+        "status": "Derived",
+        "derivation_status": "derived",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean",
+        "basis_excerpt": "theorem type_b_muon_equipartition_discharge_package",
+        "gloss": "derived via TypeBMuonEquipartitionDischarge (#13299): pure-(2,1) Borromean core localization in H_3(R, h), four-strand Type-B reflection defect factorization, Z/3Z color-singlet valence equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)",
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "the Type-B pole-corrected proton calibration fixes q0^TypeB"
+          },
+          {
+            "row": "m_e",
+            "verified": true,
+            "note": "electron mass sets the overall MeV scale"
+          }
+        ],
+        "rests_on": [
+          "D6",
+          "D7"
+        ],
+        "name": "muon mass with Type-B boundary pole"
+      },
       "m_tau_over_m_e": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -210,8 +238,8 @@
           {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
+            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+            "title": "C3: the nucleon mass-split scale"
           }
         ],
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
@@ -251,8 +279,8 @@
           {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
+            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+            "title": "C3: the nucleon mass-split scale"
           }
         ],
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
@@ -269,6 +297,92 @@
           "D5"
         ],
         "name": "neutron-proton mass difference"
+      },
+      "delta_m_np_strong_type_b": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/TypeBHiggsPoleSplit.lean",
+        "basis_excerpt": "class TypeBHiggsPoleSplitClass",
+        "gloss": "conditional on TypeBHiggsPoleSplitClass: strong n-p isospin splitting |chi_{(3,1)}((V^3 - 1)(D_1 - 1))| m_p = (q_0^2 - 1)^4 m_p = +2.72065 MeV vs continuum lattice QCD +2.52 +- 0.17(stat) +- 0.24(syst) MeV (Borsanyi et al. 2015)",
+        "conjectures": [
+          {
+            "label": "conj:type-b-higgs-pole-split",
+            "md": "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass",
+            "title": "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "proton mass multiplies the fourth-order (3,1) pole character"
+          }
+        ],
+        "rests_on": [
+          "D7"
+        ],
+        "name": "strong neutron-proton mass split, Type-B boundary pole"
+      },
+      "m_n_borromean_quadrupole": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean",
+        "basis_excerpt": "class BorromeanDiquarkQuadrupoleSplitClass",
+        "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: neutron mass m_p + q_0^(-1/2) R_Bor^(4)(q_0) m_p = 939.573486 MeV (+8.58 ppm vs CODATA 2022, zero free parameters; cuts -18.35 ppm scored residual by 2.14x)",
+        "conjectures": [
+          {
+            "label": "conj:borromean-diquark-quadrupole-split",
+            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
+            "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "neutron mass is proton mass plus the Borromean diquark-quadrupole split"
+          },
+          {
+            "row": "delta_m_np_borromean_quadrupole",
+            "verified": true,
+            "note": "adds the Borromean diquark-quadrupole nucleon mass split"
+          }
+        ],
+        "rests_on": [
+          "D7"
+        ],
+        "name": "neutron mass, Borromean diquark-quadrupole split"
+      },
+      "delta_m_np_borromean_quadrupole": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean",
+        "basis_excerpt": "class BorromeanDiquarkQuadrupoleSplitClass",
+        "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: pre-fibre H_3(q) Borromean diquark polarization (+1.37109 MeV) plus trace-free quark charge quadrupole R-framing contraction (-0.06970 MeV), net Delta m_np = q_0^(-1/2) R_Bor^(4)(q_0) m_p = 1.30140 MeV (+0.6235% vs CODATA 2022, cutting -1.333% by 2.14x)",
+        "conjectures": [
+          {
+            "label": "conj:borromean-diquark-quadrupole-split",
+            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
+            "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "proton calibration fixes q0 and sets the hadronic rest-mass scale"
+          }
+        ],
+        "rests_on": [
+          "D7"
+        ],
+        "name": "neutron-proton mass difference, Borromean diquark-quadrupole split"
       },
       "ka_rows": {
         "status": "Selected",
@@ -598,6 +712,51 @@
           "A12"
         ],
         "name": "beta-decay Q-values with Pauli ladder and pairing"
+      },
+      "rank_two_fermi_hop_qbeta": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+        "basis_excerpt": "theorem rank_two_fermi_hop_sylvester",
+        "gloss": "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
+        "conjectures": [
+          {
+            "label": "conj:annular-blob-coulomb-and-sylvester-decay",
+            "md": "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
+            "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
+            "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
+          },
+          {
+            "label": "conj:fcc-discrete-poisson-coulomb",
+            "md": "folio/quantum-observable-universe/observations/fcc-discrete-poisson-coulomb.md",
+            "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
+            "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
+          }
+        ],
+        "conjecture_missing": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)"
+      },
+      "sylvester_blob_qbeta_qalpha": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
+        "basis_excerpt": "class SylvesterBoundaryDecayClass",
+        "gloss": "no fitted parameter, conditional on SylvesterBoundaryDecayClass, Jackson 0s wavepacket overlap f_s(q_0) q_0^{-2} E_C^(bare), Wigner (Z/2Z)^2 sublattice hypergeometric homogenization, and odd-nucleon singlet surface pairing, with B(1,0) = 0 electromagnetic self-energy subtraction",
+        "conjectures": [
+          {
+            "label": "conj:annular-blob-coulomb-and-sylvester-decay",
+            "md": "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
+            "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
+            "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
+          },
+          {
+            "label": "conj:watson-fcc-thomson-blob-coulomb",
+            "md": "folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.md",
+            "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
+            "title": "Watson–FCC Thomson ground state with the annular blob"
+          }
+        ]
       },
       "binding_w6_fundamental_port": {
         "status": "Unclassified",
@@ -1112,6 +1271,45 @@
           "A5"
         ]
       },
+      "binding_one_density_octahedral_tf_ladder": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean",
+        "basis_excerpt": "class FermiSpacing",
+        "gloss": "conditional on FermiSpacing (Pauli-ladder spacing at the FCC core density, Yukawa-folded; no instance) and on the TF row's classes; ladder energy proved, spacing assumed",
+        "conjectures": [
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          },
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          }
+        ],
+        "conjecture_missing": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
+        "rests_on": [
+          "A1",
+          "A2",
+          "A4",
+          "A13",
+          "A6",
+          "A7",
+          "A5",
+          "A11"
+        ]
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1148,12 +1346,20 @@
         "gloss": "fixed 90 degrees with no q: the pure-p base is chosen per molecule (s-channel excluded for the third row) while H2O uses the q-weighted AX2E2 model; where the sp3/pure-p switch sits is open (computations/hybridization_sp_gap_braid.py, STILL OPEN)"
       },
       "beta_tm_rows": {
-        "status": "Unclassified",
-        "derivation_status": "unclassified",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
-        "basis": "computations/spectral_decomposition_qvalue_d.py",
-        "basis_excerpt": "This producer evaluates the PUBLISHED formula",
-        "gloss": "zero-fit proxy; not yet classified. Form (a) |log_q(P_dau/P_par)| hbar_q m_e/3 is the one scored; form (b) |ln(P_dau/P_par)| m_e/3 is the deprecated normalisation; form (c), the q-weighted channel model of qvalue-derivation-chain.md, is a separate unadopted model. The scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+        "basis_excerpt": "class BetaTransferMatrixPerQuarkScaleClass",
+        "gloss": "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the three-valence-quark Habiro step scale 3 c = (1 - q^-1) m_e (BetaTransferMatrixPerQuarkScaleClass, no instance)",
+        "conjectures": [
+          {
+            "label": "conj:beta-transfer-matrix-per-quark-scale",
+            "md": "folio/quantum-observable-universe/observations/beta-transfer-matrix-per-quark-scale.md",
+            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.BetaTransferMatrixPerQuarkScaleClass",
+            "title": "Per-quark Habiro step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift"
+          }
+        ]
       },
       "q_beta_free_neutron": {
         "status": "Conditional",
@@ -1166,8 +1372,8 @@
           {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
+            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+            "title": "C3: the nucleon mass-split scale"
           }
         ],
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
@@ -1177,6 +1383,38 @@
           "D5"
         ],
         "name": "neutron beta-decay Q-value"
+      },
+      "q_beta_borromean_quadrupole": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean",
+        "basis_excerpt": "class BorromeanDiquarkQuadrupoleSplitClass",
+        "gloss": "conditional on BorromeanDiquarkQuadrupoleSplitClass: free-neutron beta-decay Q-value Delta m_np - m_e = q_0^(-1/2) R_Bor^(4)(q_0) m_p - m_e = 0.790397 MeV (+1.0307% vs CODATA 2022, zero free parameters; instantiates NucleonSplitScale conditionally at Lambda = m_p, cutting -2.204% by 2.14x)",
+        "conjectures": [
+          {
+            "label": "conj:borromean-diquark-quadrupole-split",
+            "md": "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.md",
+            "lean_ref": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.BorromeanDiquarkQuadrupoleSplitClass",
+            "title": "Pre-fibre $H_3(q)$ Borromean diquark polarization and $q^{-1/2}$ trace-free charge-quadrupole framing scale for the nucleon mass split"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "delta_m_np_borromean_quadrupole",
+            "verified": true,
+            "note": "free-neutron Q-value is the Borromean diquark-quadrupole split minus the electron mass"
+          },
+          {
+            "row": "m_e",
+            "verified": true,
+            "note": "subtracts the electron rest mass"
+          }
+        ],
+        "rests_on": [
+          "D7"
+        ],
+        "name": "neutron beta-decay Q-value, Borromean diquark-quadrupole split"
       },
       "m_n_em_insertion": {
         "status": "Conditional",
@@ -1189,8 +1427,8 @@
           {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
+            "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
+            "title": "C3: the nucleon mass-split scale"
           },
           {
             "label": "conj:em-insertion-adds-to-qbeta",
@@ -1202,32 +1440,6 @@
         "rests_on": [
           "D1",
           "D4"
-        ]
-      },
-      "m_n_one_sided_vertex": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
-        "basis_excerpt": "class OneSidedVertexNormalised",
-        "gloss": "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived",
-        "conjectures": [
-          {
-            "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
-            "title": "C3: the β-decay energy scale"
-          },
-          {
-            "label": "conj:one-sided-vertex-normalisation",
-            "md": "folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md",
-            "lean_ref": "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided",
-            "title": "A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$"
-          }
-        ],
-        "rests_on": [
-          "D1",
-          "D3"
         ]
       },
       "q_beta_nine_strand": {
@@ -1554,6 +1766,146 @@
         ],
         "name": "neutron lifetime with outer correction"
       },
+      "ft_00_superallowed": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+        "basis_excerpt": "class FccGamowTellerSelectionClass",
+        "gloss": "superallowed 0+ -> 0+ comparative half-life Ft = K_beta / (2 |V_ud(q_0)|^2) with |M_F|^2 = 2, |M_GT|^2 = 0 (3113.46 s vs Hardy-Towner 3072.27 +/- 0.72 s, +1.34%); zero fitted parameter, conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass (inner radiative correction Delta_R^V not included)",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:weak-axial-cabibbo-cayley",
+            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          },
+          {
+            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
+            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          }
+        ]
+      },
+      "t_half_3h_mirror": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+        "basis_excerpt": "class FccGamowTellerSelectionClass",
+        "gloss": "triton K_3 mirror-doublet half-life t_{1/2}(3H -> 3He) with proved 64-state Slater matrix elements |M_F|^2 = 1, |M_GT|^2 = 3 (B_eff = 1 + 3 g_A^(0)(q_0)^2 = 5.72134) and Dirac-Coulomb phase space at measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:weak-axial-cabibbo-cayley",
+            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          },
+          {
+            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
+            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "axial coupling at the base point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          },
+          {
+            "row": "alpha_form_b",
+            "verified": false,
+            "note": "Dirac-Coulomb phase space uses the one-loop Form B alpha"
+          }
+        ]
+      },
+      "t_half_137cs_1u": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
+        "basis_excerpt": "class FccGamowTellerSelectionClass",
+        "gloss": "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 2d_{3/2}, proved Mayer-Jensen S_MJ = 1/48, Behrens-Buhring 1u shape factor at ENSDF endpoint: 1.0391e9 s vs 9.490e8 s, +9.49%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
+        "conjectures": [
+          {
+            "label": "conj:electroweak-vev-fixed-point",
+            "md": "folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md",
+            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
+            "title": "The electroweak scale is the Bring–Schwinger fixed point"
+          },
+          {
+            "label": "conj:weak-axial-cabibbo-cayley",
+            "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
+            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
+            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          },
+          {
+            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "md": "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-selection.md",
+            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
+            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "axial coupling at the base point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          },
+          {
+            "row": "alpha_form_b",
+            "verified": false,
+            "note": "Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha"
+          }
+        ]
+      },
       "bbn_mass5_gap": {
         "status": "Derived",
         "derivation_status": "derived",
@@ -1707,10 +2059,10 @@
     },
     "counts": {
       "Calibration": 3,
-      "Derived": 13,
+      "Derived": 14,
       "Selected": 5,
-      "Conditional": 45,
-      "Unclassified": 9
+      "Conditional": 55,
+      "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
     "mass_binding_inventory": {
@@ -1837,8 +2189,8 @@
           "status": "Open; shares A13's site spacing (PR #12799, merged)."
         },
         "D1": {
-          "item": "C3 `DecayEnergyScale`: Q_β = |ε|·E₀",
-          "where": "`QOU/Nuclear/DecayConjectures.lean`",
+          "item": "C3 `NucleonSplitScale` (reading R2, owner 2026-12-07): m_n − m_p = |ε|·Λ, so Q_β = |ε|·Λ − m_e",
+          "where": "`QOU/Nuclear/NucleonSplitScale.lean`",
           "status": "Open."
         },
         "D2": {
@@ -1880,11 +2232,15 @@
       "rows": [
         "m_p",
         "m_mu",
+        "m_mu_type_b",
         "m_n",
         "delta_m_np",
+        "delta_m_np_strong_type_b",
+        "m_n_borromean_quadrupole",
+        "delta_m_np_borromean_quadrupole",
+        "q_beta_borromean_quadrupole",
         "q_beta_free_neutron",
         "m_n_em_insertion",
-        "m_n_one_sided_vertex",
         "kashaev_hbar_readout",
         "deuteron_counit_skein",
         "ruled_trace_2h",
@@ -1901,6 +2257,7 @@
         "binding_one_density",
         "binding_one_density_octahedral",
         "binding_one_density_octahedral_tf",
+        "binding_one_density_octahedral_tf_ladder",
         "coulomb_3h_3he_watson_fcc",
         "coulomb_3h_3he_fcc_poisson",
         "mirror_coulomb_cell_q0sq",

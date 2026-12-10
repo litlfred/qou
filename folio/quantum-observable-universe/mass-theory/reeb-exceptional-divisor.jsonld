@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/ex-q-reeb-flow",
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness",
     "papers/quantum-observable-universe/blocks/rem-heisenberg-commutator",
-    "papers/quantum-observable-universe/blocks/prop-vertex-is-exceptional-divisor"
+    "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-exceptional-divisor",
   "text": "reeb-exceptional-divisor.md",
