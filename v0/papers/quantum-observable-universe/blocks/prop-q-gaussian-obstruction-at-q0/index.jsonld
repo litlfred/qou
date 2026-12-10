@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Bożejko–Speicher $q$-Gaussian obstruction at the aether $q_0 > 1$",
   "cites": [
-    "references/bozejko-speicher1991"
+    "references/bozejko-speicher1991",
+    "references/simon1998"
   ],
   "tags": [
     "q-gaussian",

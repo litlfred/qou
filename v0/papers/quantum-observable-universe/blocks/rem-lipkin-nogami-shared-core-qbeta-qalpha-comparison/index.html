@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-lipkin-nogami-shared-core-qbeta-qalpha-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison",
+  "kind": "remark",
+  "title": "Proton-anchored zero-parameter evaluation of Lipkin--Nogami number projection, shared-core isobaric shape relaxation with Hartree--TFSD atomic rearrangement, and Pauli pair-core blocking across $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and six trans-lead WKB half-lives",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
+    "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
+  "cites": [
+    "references/ame2020",
+    "references/nubase2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/bardeen-cooper-schrieffer1957",
+    "references/bohr-mottelson-pines1958",
+    "references/gallagher-moszkowski1958",
+    "references/nilsson1955",
+    "references/strutinsky1967",
+    "references/mayer1955",
+    "references/thomas1927",
+    "references/nolen-schiffer1969",
+    "references/davies-nix1976",
+    "references/froman1957"
+  ],
+  "tags": [
+    "lipkin-nogami",
+    "pairing",
+    "pauli-blocking",
+    "beta-decay",
+    "alpha-decay",
+    "comparison-boundary"
+  ],
+  "text": "lipkin-nogami-shared-core-qbeta-qalpha-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-lipkin-nogami-shared-core-qbeta-qalpha-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-lipkin-nogami-shared-core-qbeta-qalpha-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison">en/quantum-observable-universe/#rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Proton-anchored zero-parameter evaluation of Lipkin--Nogami number projection, shared-core isobaric shape relaxation with Hartree--TFSD atomic rearrangement, and Pauli pair-core blocking across <code class="language-math math-inline">1{,}013</code> <code class="language-math math-inline">Q_{\beta^-}</code> transitions, <code class="language-math math-inline">1{,}051</code> <code class="language-math math-inline">Q_\alpha</code> emitters, and six trans-lead WKB half-lives.</strong> <em>Archimedean comparison boundary.</em> Evaluating <a href="../../../../../en/quantum-observable-universe/#thm:lipkin-nogami-shared-core-qbeta-qalpha">the Lipkin--Nogami number-projection, shared-core shape-relaxation, and Pauli pair-core blocking theorem</a> and <a href="../../../../../en/quantum-observable-universe/#conj:lipkin-nogami-shared-core-qbeta-qalpha">its conditional Mayer--Jensen, Hartree--TFSD, and Pauli blocking scale realization</a> at <code class="language-math math-inline">q_0 = 1.10997858275\dots</code>, Form-B fine-structure root <code class="language-math math-inline">\alpha_{\mathrm{EM}}(q_0) = 137.035999127\dots^{-1}</code> (<code class="language-math math-inline">E_h(q_0) = m_e \alpha_{\mathrm{EM}}(q_0)^2 = 27.211386259\;\mathrm{eV}</code>), electron mass <code class="language-math math-inline">m_e</code> <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span>, and charged-pion mass <code class="language-math math-inline">m_{\pi^\pm}</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span> tests six zero-parameter arms (with zero fitted parameters and no selected arm) against all <code class="language-math math-inline">2{,}548</code> non-estimated <code class="language-math math-inline">A \ge 2</code> bindings, <code class="language-math math-inline">1{,}013</code> unified (<code class="language-math math-inline">1{,}009</code> canonical) composite <code class="language-math math-inline">Q_{\beta^-}</code> transitions, <code class="language-math math-inline">1{,}051</code> <code class="language-math math-inline">Q_\alpha > 0.5\;\mathrm{MeV}</code> emitters, and six trans-lead and actinide <code class="language-math math-inline">\alpha</code>-decay half-lives of AME2020 <span class="cite" data-keys="ame2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> and NUBASE2020 <span class="cite" data-keys="nubase2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nubase2020/">Kondev et al. 2021</a>]</span>:</p>
+<ol>
+<li>
+<p><em>Sub-critical Lipkin--Nogami pairing stabilization across spherical magic and subshell gaps.</em> On the <code class="language-math math-inline">(1, C_K(q_0), \tfrac{11}{500})</code> Kramers spectrum (<a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-belt-scale">Jones--Wenzl ribbon spin--orbit and equatorial belt proposition</a>, <a href="../../../../../en/quantum-observable-universe/#thm:nilsson-deformed-shell-and-oddodd-pairing">Nilsson deformed-shell and odd--odd pairing theorem</a>) <span class="cite" data-keys="nilsson1955 strutinsky1967">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nilsson1955/">Nilsson 1955</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/strutinsky1967/">Strutinsky 1967</a>]</span>, second-order number projection maintains strictly positive multipliers <code class="language-math math-inline">\lambda_2 > 0</code> and number variances <code class="language-math math-inline">(\Delta N)^2 > 0</code> across every spherical closure without sharp BCS collapse <span class="cite" data-keys="bardeen-cooper-schrieffer1957 bohr-mottelson-pines1958">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bardeen-cooper-schrieffer1957/">Bardeen et al. 1957</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohr-mottelson-pines1958/">Bohr et al. 1958</a>]</span>: <code class="language-math math-inline">(\Delta_{\mathrm{LN}}, \lambda_2, (\Delta N)^2)</code> evaluates to <code class="language-math math-inline">(0.3650\;\mathrm{MeV}, 0.0594\;\mathrm{MeV}, 0.3363)</code> at magic <code class="language-math math-inline">Z = 50</code> (<code class="language-math math-inline">A = 120</code>, versus unquenched <code class="language-math math-inline">\bar\Delta = 0.9292\;\mathrm{MeV}</code>), <code class="language-math math-inline">(0.1615\;\mathrm{MeV}, 0.0375\;\mathrm{MeV}, 0.0773)</code> at magic <code class="language-math math-inline">Z = 82</code> (<code class="language-math math-inline">A = 208</code>, versus <code class="language-math math-inline">0.7058\;\mathrm{MeV}</code>), and <code class="language-math math-inline">(0.1805\;\mathrm{MeV}, 0.0334\;\mathrm{MeV}, 0.1697)</code> at magic <code class="language-math math-inline">N = 126</code> (<code class="language-math math-inline">A = 208</code>), while restoring <code class="language-math math-inline">(0.9197\;\mathrm{MeV}, 0.0456\;\mathrm{MeV}, 9.9744)</code> at mid-shell <code class="language-math math-inline">Z = 66</code> (<code class="language-math math-inline">A = 162</code>) and <code class="language-math math-inline">(0.8583\;\mathrm{MeV}, 0.0364\;\mathrm{MeV}, 15.193)</code> at mid-shell <code class="language-math math-inline">N = 104</code> (<code class="language-math math-inline">A = 186</code>).</p>
+</li>
+<li>
+<p><em>Direct shared-<code class="language-math math-inline">A</code>-core isobaric difference and composite <code class="language-math math-inline">Q_{\beta^-}</code> accuracy across <code class="language-math math-inline">1{,}013</code> and <code class="language-math math-inline">1{,}009</code> transitions.</em> Along <code class="language-math math-inline">(Z, N) \to (Z + 1, N - 1)</code>, replacing independent parent--daughter two-mass subtraction (<code class="language-math math-inline">11.682\%</code> median, <code class="language-math math-inline">523.71\;\mathrm{keV}</code> across <code class="language-math math-inline">1{,}013</code> transitions) by the shared-core midpoint operator with quadratic shape relaxation, Nilsson-damped <code class="language-math math-inline">2 \times 2</code> octupole step, and zero-parameter Hartree--TFSD atomic electron rearrangement <span class="cite" data-keys="thomas1927">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/thomas1927/">Thomas 1927</a>]</span> lowers <code class="language-math math-inline">1{,}013</code>-transition error to <strong><code class="language-math math-inline">9.6858\%</code></strong> (<code class="language-math math-inline">441.38\;\mathrm{keV}</code> median, <code class="language-math math-inline">622.36\;\mathrm{keV}</code> mean) and <code class="language-math math-inline">1{,}009</code>-transition canonical error from <code class="language-math math-inline">9.7090\%</code> to <strong><code class="language-math math-inline">9.6652\%</code></strong> (<strong><code class="language-math math-inline">9.9433\%</code></strong> near magic closures). Activating Lipkin--Nogami gap quenching lowers <code class="language-math math-inline">1{,}013</code>-transition error to <strong><code class="language-math math-inline">9.6089\%</code></strong> and <code class="language-math math-inline">1{,}009</code>-transition canonical error to <strong><code class="language-math math-inline">9.5946\%</code></strong> (<strong><code class="language-math math-inline">9.7052\%</code></strong> unified and <strong><code class="language-math math-inline">9.6309\%</code></strong> canonical in the full combined arms, lowering odd-<code class="language-math math-inline">A</code> error from <code class="language-math math-inline">10.161\%</code> to <strong><code class="language-math math-inline">10.009\%</code></strong>, <code class="language-math math-inline">\mathrm{ee}\to\mathrm{oo}</code> error from <code class="language-math math-inline">11.714\%</code> to <strong><code class="language-math math-inline">11.304\%</code></strong> <span class="cite" data-keys="gallagher-moszkowski1958">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gallagher-moszkowski1958/">Gallagher and Moszkowski 1958</a>]</span>, and near-magic error from <code class="language-math math-inline">10.142\%</code> to <strong><code class="language-math math-inline">10.038\%</code></strong>).</p>
+</li>
+<li>
+<p><em>Pauli four-nucleon particle-core and open-shell pair blocking across <code class="language-math math-inline">1{,}051</code> <code class="language-math math-inline">Q_\alpha</code> emitters and six trans-lead WKB half-lives.</em> Combining exterior pair-core blocking above <code class="language-math math-inline">M_c \in \{50, 82, 126\}</code> with particle-hole symmetric open-shell pair blocking <span class="cite" data-keys="mayer1955">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mayer1955/">Mayer and Jensen 1955</a>]</span> improves unified <code class="language-math math-inline">2{,}548</code>-nuclide single-Yukawa <span class="cite" data-keys="nolen-schiffer1969">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nolen-schiffer1969/">Nolen and Schiffer 1969</a>]</span> binding error from <code class="language-math math-inline">0.5604\%</code> to <strong><code class="language-math math-inline">0.5561\%</code></strong> (<code class="language-math math-inline">0.5559\%</code> with Pauli blocking alone), lowers <code class="language-math math-inline">1{,}051</code>-emitter single-Yukawa <code class="language-math math-inline">Q_\alpha</code> median error from <code class="language-math math-inline">18.965\%</code> to <strong><code class="language-math math-inline">18.436\%</code></strong> (<strong><code class="language-math math-inline">18.378\%</code></strong> Pauli-only; <code class="language-math math-inline">A \ge 150</code> from <code class="language-math math-inline">17.269\%</code> to <strong><code class="language-math math-inline">16.401\%</code></strong>, <code class="language-math math-inline">150 \le A \le 209</code> from <code class="language-math math-inline">25.548\%</code> to <strong><code class="language-math math-inline">24.169\%</code></strong>), lowers double-Yukawa <span class="cite" data-keys="davies-nix1976">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/davies-nix1976/">Davies and Nix 1976</a>]</span> <code class="language-math math-inline">1{,}051</code>-emitter <code class="language-math math-inline">Q_\alpha</code> median error to <strong><code class="language-math math-inline">22.473\%</code></strong> (<strong><code class="language-math math-inline">19.790\%</code></strong> on <code class="language-math math-inline">A \ge 150</code>), and preserves doubly-magic <code class="language-math math-inline">\alpha</code>-stability <code class="language-math math-inline">Q_\alpha({}^{208}\mathrm{Pb}) &#x3C; 0</code> (<code class="language-math math-inline">-0.1642\;\mathrm{MeV}</code> single-Yukawa, <code class="language-math math-inline">-0.3955\;\mathrm{MeV}</code> double-Yukawa). Across the six canonical trans-lead and actinide benchmarks spanning <code class="language-math math-inline">24</code> orders of magnitude in half-life (<code class="language-math math-inline">2.944 \times 10^{-7}\;\mathrm{s}</code> in <code class="language-math math-inline">{}^{212}\mathrm{Po}</code> to <code class="language-math math-inline">1.410 \times 10^{17}\;\mathrm{s}</code> in <code class="language-math math-inline">{}^{238}\mathrm{U}</code>), prolate Fr"oman plus BCS WKB half-life error <span class="cite" data-keys="froman1957">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/froman1957/">Fröman 1957</a>]</span> drops from <code class="language-math math-inline">1.9375\;\mathrm{dex}</code> to <strong><code class="language-math math-inline">1.0035\;\mathrm{dex}</code></strong> on single-Yukawa and from <code class="language-math math-inline">0.7892\;\mathrm{dex}</code> to <strong><code class="language-math math-inline">0.3588\;\mathrm{dex}</code> median / <code class="language-math math-inline">0.6945\;\mathrm{dex}</code> mean</strong> on double-Yukawa (<code class="language-math math-inline">{}^{210}\mathrm{Po}</code>: <code class="language-math math-inline">5.087\;\mathrm{MeV}</code>, <code class="language-math math-inline">+1.845\;\mathrm{dex}</code>; <code class="language-math math-inline">{}^{212}\mathrm{Po}</code>: <code class="language-math math-inline">8.860\;\mathrm{MeV}</code>, <strong><code class="language-math math-inline">+0.358\;\mathrm{dex}</code></strong>; <code class="language-math math-inline">{}^{214}\mathrm{Po}</code>: <code class="language-math math-inline">7.810\;\mathrm{MeV}</code>, <strong><code class="language-math math-inline">+0.178\;\mathrm{dex}</code></strong>; <code class="language-math math-inline">{}^{222}\mathrm{Rn}</code>: <code class="language-math math-inline">5.685\;\mathrm{MeV}</code>, <strong><code class="language-math math-inline">-0.333\;\mathrm{dex}</code></strong>; <code class="language-math math-inline">{}^{226}\mathrm{Ra}</code>: <code class="language-math math-inline">5.032\;\mathrm{MeV}</code>, <code class="language-math math-inline">-1.093\;\mathrm{dex}</code>; <code class="language-math math-inline">{}^{238}\mathrm{U}</code>: <code class="language-math math-inline">4.315\;\mathrm{MeV}</code>, <strong><code class="language-math math-inline">-0.359\;\mathrm{dex}</code></strong>):</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Zero-parameter unified arm (no arm selected)</th>
+<th align="right"><code class="language-math math-inline">2{,}548</code> <code class="language-math math-inline">B</code> med <code class="language-math math-inline">\%</code></th>
+<th align="right"><code class="language-math math-inline">1{,}051</code> <code class="language-math math-inline">Q_\alpha</code> med <code class="language-math math-inline">\%</code> (<code class="language-math math-inline">A \ge 150</code>)</th>
+<th align="right"><code class="language-math math-inline">150 \le A \le 209</code> <code class="language-math math-inline">Q_\alpha</code> med <code class="language-math math-inline">\%</code></th>
+<th align="right"><code class="language-math math-inline">6</code>-emitter WKB med / mean <code class="language-math math-inline">\vert \mathrm{dex}\vert </code></th>
+<th align="right"><code class="language-math math-inline">1{,}013</code> <code class="language-math math-inline">Q_{\beta^-}</code> med <code class="language-math math-inline">\%</code> (two-mass <code class="language-math math-inline">\%</code>)</th>
+<th align="right"><code class="language-math math-inline">1{,}009</code> <code class="language-math math-inline">Q_{\beta^-}</code> med <code class="language-math math-inline">\%</code> (odd-<code class="language-math math-inline">A</code> / <code class="language-math math-inline">\mathrm{ee}\to\mathrm{oo}</code>)</th>
+<th align="right"><code class="language-math math-inline">Q_\alpha({}^{208}\mathrm{Pb})</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unquenched shared-step + Hartree--TFSD (single-Yukawa)</td>
+<td align="right"><code class="language-math math-inline">0.5604\%</code></td>
+<td align="right"><code class="language-math math-inline">18.965\%</code> (<code class="language-math math-inline">17.269\%</code>)</td>
+<td align="right"><code class="language-math math-inline">25.548\%</code></td>
+<td align="right"><code class="language-math math-inline">1.9375</code> / <code class="language-math math-inline">1.6505</code></td>
+<td align="right"><code class="language-math math-inline">9.7258\%</code> (<code class="language-math math-inline">11.682\%</code>)</td>
+<td align="right"><code class="language-math math-inline">9.7090\%</code> (<code class="language-math math-inline">10.161\%</code> / <code class="language-math math-inline">11.714\%</code>)</td>
+<td align="right"><code class="language-math math-inline">-0.1037</code></td>
+</tr>
+<tr>
+<td>Lipkin--Nogami number projection only (single-Yukawa)</td>
+<td align="right"><code class="language-math math-inline">0.5606\%</code></td>
+<td align="right"><code class="language-math math-inline">19.032\%</code> (<code class="language-math math-inline">17.488\%</code>)</td>
+<td align="right"><code class="language-math math-inline">25.567\%</code></td>
+<td align="right"><code class="language-math math-inline">1.9197</code> / <code class="language-math math-inline">1.6424</code></td>
+<td align="right"><strong><code class="language-math math-inline">9.6089\%</code></strong> (<code class="language-math math-inline">11.870\%</code>)</td>
+<td align="right"><strong><code class="language-math math-inline">9.5946\%</code></strong> (<code class="language-math math-inline">10.038\%</code> / <strong><code class="language-math math-inline">11.302\%</code></strong>)</td>
+<td align="right"><code class="language-math math-inline">-0.1642</code></td>
+</tr>
+<tr>
+<td>Shared-core shape relaxation + damped octupole (single-Yukawa)</td>
+<td align="right"><code class="language-math math-inline">0.5604\%</code></td>
+<td align="right"><code class="language-math math-inline">18.965\%</code> (<code class="language-math math-inline">17.269\%</code>)</td>
+<td align="right"><code class="language-math math-inline">25.548\%</code></td>
+<td align="right"><code class="language-math math-inline">1.9375</code> / <code class="language-math math-inline">1.6505</code></td>
+<td align="right"><code class="language-math math-inline">9.6858\%</code> (<code class="language-math math-inline">11.682\%</code>)</td>
+<td align="right"><code class="language-math math-inline">9.6652\%</code> (<code class="language-math math-inline">10.121\%</code> / <code class="language-math math-inline">11.623\%</code>)</td>
+<td align="right"><code class="language-math math-inline">-0.1037</code></td>
+</tr>
+<tr>
+<td>Pauli <code class="language-math math-inline">4\mathrm{N}</code> core + open-shell pair blocking only (single-Yukawa)</td>
+<td align="right"><strong><code class="language-math math-inline">0.5559\%</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">18.378\%</code></strong> (<strong><code class="language-math math-inline">16.328\%</code></strong>)</td>
+<td align="right"><strong><code class="language-math math-inline">23.466\%</code></strong></td>
+<td align="right"><code class="language-math math-inline">1.0826</code> / <code class="language-math math-inline">1.2471</code></td>
+<td align="right"><code class="language-math math-inline">9.7258\%</code> (<code class="language-math math-inline">11.682\%</code>)</td>
+<td align="right"><code class="language-math math-inline">9.7090\%</code> (<code class="language-math math-inline">10.161\%</code> / <code class="language-math math-inline">11.714\%</code>)</td>
+<td align="right"><code class="language-math math-inline">-0.1037</code></td>
+</tr>
+<tr>
+<td>Combined LN + shared-core HF + Pauli blocking (single-Yukawa)</td>
+<td align="right"><strong><code class="language-math math-inline">0.5561\%</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">18.436\%</code></strong> (<strong><code class="language-math math-inline">16.401\%</code></strong>)</td>
+<td align="right"><strong><code class="language-math math-inline">24.169\%</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">1.0035</code></strong> / <strong><code class="language-math math-inline">1.2459</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">9.7052\%</code></strong> (<code class="language-math math-inline">11.846\%</code>)</td>
+<td align="right"><strong><code class="language-math math-inline">9.6309\%</code></strong> (<strong><code class="language-math math-inline">10.009\%</code></strong> / <strong><code class="language-math math-inline">11.304\%</code></strong>)</td>
+<td align="right"><strong><code class="language-math math-inline">-0.1642</code></strong></td>
+</tr>
+<tr>
+<td>Combined LN + shared-core HF + Pauli blocking (double-Yukawa)</td>
+<td align="right"><code class="language-math math-inline">1.1731\%</code></td>
+<td align="right"><strong><code class="language-math math-inline">22.473\%</code></strong> (<strong><code class="language-math math-inline">19.790\%</code></strong>)</td>
+<td align="right"><code class="language-math math-inline">29.758\%</code></td>
+<td align="right"><strong><code class="language-math math-inline">0.3588</code></strong> / <strong><code class="language-math math-inline">0.6945</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">9.7052\%</code></strong> (<code class="language-math math-inline">11.002\%</code>)</td>
+<td align="right"><strong><code class="language-math math-inline">9.6309\%</code></strong> (<strong><code class="language-math math-inline">10.009\%</code></strong> / <strong><code class="language-math math-inline">11.304\%</code></strong>)</td>
+<td align="right"><strong><code class="language-math math-inline">-0.3955</code></strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Proton-anchored zero-parameter evaluation of Lipkin--Nogami number projection, shared-core isobaric shape relaxation with Hartree--TFSD atomic rearrangement, and Pauli pair-core blocking across $1{,}013$ $Q_{\beta^-}$ transitions, $1{,}051$ $Q_\alpha$ emitters, and six trans-lead WKB half-lives</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-lipkin-nogami-shared-core-qbeta-qalpha</li><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale</li><li>papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing</li><li>papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade</li><li>papers/quantum-observable-universe/blocks/prop-cottingham-np-split</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha</dd>
+<dt>cites</dt><dd><ul><li>references/ame2020</li><li>references/nubase2020</li><li>references/codata2022</li><li>references/pdg2024</li><li>references/bardeen-cooper-schrieffer1957</li><li>references/bohr-mottelson-pines1958</li><li>references/gallagher-moszkowski1958</li><li>references/nilsson1955</li><li>references/strutinsky1967</li><li>references/mayer1955</li><li>references/thomas1927</li><li>references/nolen-schiffer1969</li><li>references/davies-nix1976</li><li>references/froman1957</li></ul></dd>
+<dt>tags</dt><dd><ul><li>lipkin-nogami</li><li>pairing</li><li>pauli-blocking</li><li>beta-decay</li><li>alpha-decay</li><li>comparison-boundary</li></ul></dd>
+<dt>text</dt><dd>lipkin-nogami-shared-core-qbeta-qalpha-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

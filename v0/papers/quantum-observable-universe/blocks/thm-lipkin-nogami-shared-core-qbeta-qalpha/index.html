@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:lipkin-nogami-shared-core-qbeta-qalpha</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:lipkin-nogami-shared-core-qbeta-qalpha",
+  "kind": "theorem",
+  "title": "BCS particle-number variance positivity, single-shell Racah--Lipkin--Nogami seniority-zero exactness, sub-critical pairing stabilization, species-resolved four-parity steps, shared-$A$-core quadratic shape relaxation, and Pauli pair-core $Q_\\alpha$ blocking",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
+    "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lipkin-nogami-shared-core-qbeta-qalpha"
+  ],
+  "cites": [
+    "references/bardeen-cooper-schrieffer1957",
+    "references/bohr-mottelson-pines1958",
+    "references/gallagher-moszkowski1958",
+    "references/nilsson1955",
+    "references/strutinsky1967",
+    "references/bohr-wheeler1939",
+    "references/mayer1955"
+  ],
+  "tags": [
+    "pairing",
+    "lipkin-nogami",
+    "beta-decay",
+    "alpha-decay",
+    "nilsson-model",
+    "pauli-blocking",
+    "q-value"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.lipkin_nogami_isobaric_and_alpha_package",
+  "text": "lipkin-nogami-shared-core-qbeta-qalpha.md",
+  "leanSource": "lipkin-nogami-shared-core-qbeta-qalpha.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:lipkin-nogami-shared-core-qbeta-qalpha</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:lipkin-nogami-shared-core-qbeta-qalpha">en/quantum-observable-universe/#thm:lipkin-nogami-shared-core-qbeta-qalpha</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>BCS particle-number variance positivity, single-shell Racah--Lipkin--Nogami seniority-zero exactness, sub-critical pairing stabilization, species-resolved four-parity steps, shared-<code class="language-math math-inline">A</code>-core quadratic shape relaxation, and Pauli pair-core <code class="language-math math-inline">Q_\alpha</code> blocking.</strong> Let <code class="language-math math-inline">R</code> be a strict linearly ordered commutative ring, let <code class="language-math math-inline">k \in \mathbb{N}</code> and <code class="language-math math-inline">\Omega, u, v : \{0, \dots, k - 1\} \to R</code> satisfy <code class="language-math math-inline">0 \le \Omega(i)</code> for every <code class="language-math math-inline">i</code> together with <code class="language-math math-inline">0 &#x3C; \Omega(i_0)</code>, <code class="language-math math-inline">u(i_0) \neq 0</code>, and <code class="language-math math-inline">v(i_0) \neq 0</code> at some index <code class="language-math math-inline">i_0</code>, let <code class="language-math math-inline">G, \Omega_{\mathrm{sh}}, n_{\mathrm{sh}}, u_{\mathrm{sh}}, v_{\mathrm{sh}} \in R</code> be arbitrary, let <code class="language-math math-inline">E_{\mathrm{HF}}, E_{\mathrm{BCS}}, \lambda_2, (\Delta N)^2 \in R</code> satisfy <code class="language-math math-inline">0 &#x3C; \lambda_2</code>, <code class="language-math math-inline">0 &#x3C; (\Delta N)^2</code>, and <code class="language-math math-inline">E_{\mathrm{BCS}} - E_{\mathrm{HF}} &#x3C; \lambda_2 (\Delta N)^2</code>, let <code class="language-math math-inline">\Delta_p, \Delta_n, \delta_{\mathrm{GM}} \in R</code> be arbitrary, let <code class="language-math math-inline">E_{\mathrm{smooth}} : \mathbb{N} \to R \to R</code> and <code class="language-math math-inline">B_{\mathrm{res}} : \mathbb{N} \to \mathbb{N} \to R</code> be arbitrary maps with <code class="language-math math-inline">Z, N \in \mathbb{N}</code> satisfying <code class="language-math math-inline">1 \le N</code>, let <code class="language-math math-inline">\bar\beta, c_0, c_1, c_2, \beta_i, \beta_f, C_i, C_f \in R</code> be arbitrary, and let <code class="language-math math-inline">B_\alpha, B_{\mathrm{dau}}, B_{\mathrm{par}}, \delta E_{\mathrm{block}}, Q_{\mathrm{core}} \in R</code> satisfy <code class="language-math math-inline">0 &#x3C; \delta E_{\mathrm{block}}</code> and <code class="language-math math-inline">Q_{\mathrm{core}} &#x3C; 0</code> (<a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-belt-scale">Jones--Wenzl ribbon spin--orbit and equatorial belt proposition</a>, <a href="../../../../../en/quantum-observable-universe/#thm:nilsson-deformed-shell-and-oddodd-pairing">Nilsson deformed-shell and odd--odd pairing theorem</a>, <a href="../../../../../en/quantum-observable-universe/#thm:composite-beta-shape-and-benchmark-upgrade">composite <code class="language-math math-inline">\beta</code>-decay shape and benchmark theorem</a>, <a href="../../../../../en/quantum-observable-universe/#prop:cottingham-np-split">Euclidean Cottingham neutron--proton splitting proposition</a>):</p>
+<ol>
+<li>
+<p><em>Strict positivity of BCS particle-number variance, single-shell Pradhan--Nogami--Law seniority-zero recovery, and sub-critical Lipkin--Nogami stabilization.</em> Define the Kramers particle-number variance <code class="language-math math-inline">\mathcal{V}(\Omega, u, v) := \sum_{i=0}^{k-1} 4\Omega(i) u(i)^2 v(i)^2 \in R</code> and the second-order number-projected energy <code class="language-math math-inline">E_{\mathrm{LN}}(E_{\mathrm{BCS}}, \lambda_2, (\Delta N)^2) := E_{\mathrm{BCS}} - \lambda_2 (\Delta N)^2 \in R</code> <span class="cite" data-keys="bardeen-cooper-schrieffer1957 bohr-mottelson-pines1958">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bardeen-cooper-schrieffer1957/">Bardeen et al. 1957</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohr-mottelson-pines1958/">Bohr et al. 1958</a>]</span>. Then <code class="language-math math-inline">\mathcal{V}(\Omega, u, v)</code> is strictly positive; on any single degenerate shell of Kramers pair capacity <code class="language-math math-inline">\Omega_{\mathrm{sh}}</code> and pair occupancy <code class="language-math math-inline">n_{\mathrm{sh}}</code>, the moments <code class="language-math math-inline">S_1 := \Omega_{\mathrm{sh}} u_{\mathrm{sh}}^3 v_{\mathrm{sh}}</code>, <code class="language-math math-inline">S_2 := \Omega_{\mathrm{sh}} u_{\mathrm{sh}}^2 v_{\mathrm{sh}}^2</code>, <code class="language-math math-inline">S_3 := \Omega_{\mathrm{sh}} u_{\mathrm{sh}} v_{\mathrm{sh}}^3</code>, and <code class="language-math math-inline">S_4 := \Omega_{\mathrm{sh}} u_{\mathrm{sh}}^4 v_{\mathrm{sh}}^4</code> satisfy <code class="language-math math-inline">S_1 S_3 - S_4 = S_2^2 - S_4 = \Omega_{\mathrm{sh}}(\Omega_{\mathrm{sh}} - 1) u_{\mathrm{sh}}^4 v_{\mathrm{sh}}^4</code> (fixing <code class="language-math math-inline">4\lambda_2 = G</code>) while subtracting <code class="language-math math-inline">\Omega_{\mathrm{sh}}</code>-cleared <code class="language-math math-inline">\lambda_2(\Delta N)^2</code> from <code class="language-math math-inline">\Omega_{\mathrm{sh}}</code>-cleared BCS energy recovers Racah's seniority-zero eigenvalue <code class="language-math math-inline">-\Omega_{\mathrm{sh}}\bigl(G n_{\mathrm{sh}}(\Omega_{\mathrm{sh}} - n_{\mathrm{sh}} + 1)\bigr)</code> <span class="cite" data-keys="mayer1955">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mayer1955/">Mayer and Jensen 1955</a>]</span>; and <code class="language-math math-inline">E_{\mathrm{LN}}</code> stabilizes pairing strictly below both <code class="language-math math-inline">E_{\mathrm{BCS}}</code> and <code class="language-math math-inline">E_{\mathrm{HF}}</code> even in the sub-critical regime <code class="language-math math-inline">0 \le E_{\mathrm{BCS}} - E_{\mathrm{HF}} &#x3C; \lambda_2 (\Delta N)^2</code>:</p>
+<pre><code class="language-math math-display">  0 &#x3C; \sum_{i=0}^{k-1} 4\Omega(i) u(i)^2 v(i)^2, \qquad
+  \bigl(-G(\Omega_{\mathrm{sh}} n_{\mathrm{sh}}(\Omega_{\mathrm{sh}} - n_{\mathrm{sh}}) + n_{\mathrm{sh}}^2)\bigr) - G n_{\mathrm{sh}}(\Omega_{\mathrm{sh}} - n_{\mathrm{sh}}) = -\Omega_{\mathrm{sh}}\bigl(G n_{\mathrm{sh}}(\Omega_{\mathrm{sh}} - n_{\mathrm{sh}} + 1)\bigr),</code></pre>
+<pre><code class="language-math math-display">  E_{\mathrm{LN}}\bigl(E_{\mathrm{BCS}}, \lambda_2, (\Delta N)^2\bigr) &#x3C; E_{\mathrm{BCS}} \qquad\text{and}\qquad
+  E_{\mathrm{LN}}\bigl(E_{\mathrm{BCS}}, \lambda_2, (\Delta N)^2\bigr) &#x3C; E_{\mathrm{HF}}.</code></pre>
+</li>
+<li>
+<p><em>Species-resolved four-parity pairing steps across odd-<code class="language-math math-inline">A</code> and even-<code class="language-math math-inline">A</code> isobaric transitions.</em> Define the twice-cleared species-resolved four-parity pairing map <code class="language-math math-inline">P_2^{\mathrm{sp}}(\Delta_p, \Delta_n, \delta_{\mathrm{GM}}; \epsilon_Z, \epsilon_N) \in R</code> equal to <code class="language-math math-inline">\Delta_p + \Delta_n</code> on <code class="language-math math-inline">(\mathrm{true}, \mathrm{true})</code>, <code class="language-math math-inline">\Delta_p - \Delta_n</code> on <code class="language-math math-inline">(\mathrm{true}, \mathrm{false})</code>, <code class="language-math math-inline">\Delta_n - \Delta_p</code> on <code class="language-math math-inline">(\mathrm{false}, \mathrm{true})</code>, and <code class="language-math math-inline">-(\Delta_p + \Delta_n) + 2\delta_{\mathrm{GM}}</code> on <code class="language-math math-inline">(\mathrm{false}, \mathrm{false})</code> <span class="cite" data-keys="bohr-mottelson-pines1958 gallagher-moszkowski1958">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohr-mottelson-pines1958/">Bohr et al. 1958</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/gallagher-moszkowski1958/">Gallagher and Moszkowski 1958</a>]</span>. Then odd-<code class="language-math math-inline">A</code> and even-<code class="language-math math-inline">A</code> <code class="language-math math-inline">\beta^-</code> parity transitions satisfy:</p>
+<pre><code class="language-math math-display">  P_2^{\mathrm{sp}}(\Delta_p, \Delta_n, \delta_{\mathrm{GM}}; \mathrm{false}, \mathrm{true}) - P_2^{\mathrm{sp}}(\Delta_p, \Delta_n, \delta_{\mathrm{GM}}; \mathrm{true}, \mathrm{false}) = 2(\Delta_n - \Delta_p),</code></pre>
+<pre><code class="language-math math-display">  P_2^{\mathrm{sp}}(\Delta_p, \Delta_n, \delta_{\mathrm{GM}}; \mathrm{false}, \mathrm{false}) - P_2^{\mathrm{sp}}(\Delta_p, \Delta_n, \delta_{\mathrm{GM}}; \mathrm{true}, \mathrm{true}) = -2(\Delta_p + \Delta_n - \delta_{\mathrm{GM}}).</code></pre>
+</li>
+<li>
+<p><em>Shared-<code class="language-math math-inline">A</code>-core smooth bulk cancellation and division-free quadratic shape-relaxation identities.</em> Along <code class="language-math math-inline">(Z, N) \to (Z + 1, N - 1)</code> with <code class="language-math math-inline">1 \le N</code>, any shared-core smooth functional <code class="language-math math-inline">E_{\mathrm{smooth}}(A, \bar\beta)</code> cancels identically in <code class="language-math math-inline">R</code>, every quadratic deformation potential <code class="language-math math-inline">E_q(\beta) := c_0 + c_1 \beta + c_2 \beta^2 \in R</code> obeys the division-free midpoint derivative law, and variable-stiffness virial stabilization <code class="language-math math-inline">C_f \beta_f^2 - C_i \beta_i^2</code> decomposes in four-times-cleared form <span class="cite" data-keys="bohr-wheeler1939 nilsson1955 strutinsky1967">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bohr-wheeler1939/">Bohr and Wheeler 1939</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/nilsson1955/">Nilsson 1955</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/strutinsky1967/">Strutinsky 1967</a>]</span>:</p>
+<pre><code class="language-math math-display">  \bigl(E_{\mathrm{smooth}}((Z + 1) + (N - 1), \bar\beta) + B_{\mathrm{res}}(Z + 1, N - 1)\bigr) - \bigl(E_{\mathrm{smooth}}(Z + N, \bar\beta) + B_{\mathrm{res}}(Z, N)\bigr) = B_{\mathrm{res}}(Z + 1, N - 1) - B_{\mathrm{res}}(Z, N),</code></pre>
+<pre><code class="language-math math-display">  E_q(\beta_f) - E_q(\beta_i) = \bigl(c_1 + c_2(\beta_i + \beta_f)\bigr)(\beta_f - \beta_i),</code></pre>
+<pre><code class="language-math math-display">  4\bigl(C_f \beta_f^2 - C_i \beta_i^2\bigr) = (C_f - C_i)(\beta_i + \beta_f)^2 + 2(C_i + C_f)(\beta_i + \beta_f)(\beta_f - \beta_i) + (C_f - C_i)(\beta_f - \beta_i)^2.</code></pre>
+</li>
+<li>
+<p><em>Pauli four-nucleon particle-core blocking lift on <code class="language-math math-inline">Q_\alpha</code> with closed-core stability preservation.</em> When an exterior seniority-zero parent pair incurs Pauli blocking repulsion <code class="language-math math-inline">0 &#x3C; \delta E_{\mathrm{block}}</code> while the closed-core daughter and doubly-magic core (<code class="language-math math-inline">Q_{\mathrm{core}} &#x3C; 0</code>) carry zero exterior blocking <span class="cite" data-keys="mayer1955">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mayer1955/">Mayer and Jensen 1955</a>]</span>, four-nucleon <code class="language-math math-inline">\alpha</code>-release increases strictly by <code class="language-math math-inline">\delta E_{\mathrm{block}}</code> while closed-core <code class="language-math math-inline">\alpha</code>-stability is preserved:</p>
+<pre><code class="language-math math-display">  \bigl(B_\alpha + B_{\mathrm{dau}} - (B_{\mathrm{par}} - \delta E_{\mathrm{block}})\bigr) - \bigl(B_\alpha + B_{\mathrm{dau}} - B_{\mathrm{par}}\bigr) = \delta E_{\mathrm{block}} > 0 \qquad\text{and}\qquad Q_{\mathrm{core}} + 0 &#x3C; 0.</code></pre>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:lipkin-nogami-shared-core-qbeta-qalpha</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>BCS particle-number variance positivity, single-shell Racah--Lipkin--Nogami seniority-zero exactness, sub-critical pairing stabilization, species-resolved four-parity steps, shared-$A$-core quadratic shape relaxation, and Pauli pair-core $Q_\alpha$ blocking</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale</li><li>papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing</li><li>papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade</li><li>papers/quantum-observable-universe/blocks/prop-cottingham-np-split</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-lipkin-nogami-shared-core-qbeta-qalpha</dd>
+<dt>cites</dt><dd><ul><li>references/bardeen-cooper-schrieffer1957</li><li>references/bohr-mottelson-pines1958</li><li>references/gallagher-moszkowski1958</li><li>references/nilsson1955</li><li>references/strutinsky1967</li><li>references/bohr-wheeler1939</li><li>references/mayer1955</li></ul></dd>
+<dt>tags</dt><dd><ul><li>pairing</li><li>lipkin-nogami</li><li>beta-decay</li><li>alpha-decay</li><li>nilsson-model</li><li>pauli-blocking</li><li>q-value</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.lipkin_nogami_isobaric_and_alpha_package</dd>
+<dt>text</dt><dd>lipkin-nogami-shared-core-qbeta-qalpha.md</dd>
+<dt>leanSource</dt><dd>lipkin-nogami-shared-core-qbeta-qalpha.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -19,6 +19,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-feynman-eigenbasis-decomposition"
   ],
+  "cites": [
+    "references/jimbo1986"
+  ],
   "tags": [
     "schur-weyl",
     "eigenbasis",

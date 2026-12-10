@@ -61,15 +61,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-zero-complex-extension</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-zero-complex-extension">en/quantum-observable-universe/#prf:q-zero-complex-extension</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pre-Archimedean aether is polymorphic in its base ring.</strong> Each <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> identity is stated in the cited literature
-(Wenzl 1988; Jones 1987) over a commutative ring with <code class="language-math math-inline">q</code> a unit;
-the aether identities used here (the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hq-bi-filtration">bi-filtration</a> of <code class="language-math math-inline">H_q</code>, the
-explicit central idempotent, the categorical <code class="language-math math-inline">q</code>-Lie bracket and the bar
-involution) are likewise stated over a commutative ring <code class="language-math math-inline">R</code> (or a stronger
-structure) with <code class="language-math math-inline">q \in R</code> and without any ordering predicate on <code class="language-math math-inline">q</code>.</p>
-<p>The condition <code class="language-math math-inline">\lvert q \rvert > 1</code> on <code class="language-math math-inline">\mathbb{C}</code> is sufficient to
-make <code class="language-math math-inline">q</code> a unit (since <code class="language-math math-inline">\lvert q \rvert > 0</code> implies <code class="language-math math-inline">q \neq 0</code>), so
-the existing polymorphic identities specialize. <code class="language-math math-inline">\quad\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the pre-Archimedean aether is polymorphic in its base ring.</strong> Each <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> identity—the Hecke quadratic
+<code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a>
+sending <code class="language-math math-inline">q \mapsto q^{-1}</code> and <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1} = \sigma_i - (q - q^{-1})</code>,
+the symmetric <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a>
+<code class="language-math math-inline">\langle x, y\rangle_F = \mathrm{tr}_M(xy)</code>, and the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code>
+with tower stabilisation <code class="language-math math-inline">\mathrm{tr}_M \circ \iota = \mathrm{tr}_M</code>—is constructed
+over an arbitrary commutative ring <code class="language-math math-inline">R</code> with a unit parameter <code class="language-math math-inline">q \in R^\times</code> (and,
+at the convention-D Markov parameter <code class="language-math math-inline">z = q^3/(q^2 + 1)</code>, invertibility of <code class="language-math math-inline">q^2 + 1</code>),
+without any ordering predicate on <code class="language-math math-inline">R</code> <span class="cite" data-keys="wenzl1988 jones1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span>.</p>
+<p>For <code class="language-math math-inline">q \in \mathbb{C}</code> with <code class="language-math math-inline">\lvert q \rvert > 1</code>, one has <code class="language-math math-inline">\lvert q \rvert > 0</code> so
+<code class="language-math math-inline">q \in \mathbb{C}^\times</code> is a unit, and <code class="language-math math-inline">\lvert q^2 + 1 \rvert \ge \lvert q \rvert^2 - 1 > 0</code>
+so <code class="language-math math-inline">q^2 + 1 \in \mathbb{C}^\times</code> is also invertible. Instantiating the polymorphic
+commutative-ring constructions at <code class="language-math math-inline">R = \mathbb{C}</code> therefore transfers the Hecke
+quadratic, the bar involution, the Frobenius pairing, and the Markov trace verbatim. <code class="language-math math-inline">\quad\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

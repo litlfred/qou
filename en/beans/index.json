@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2235,
+      "count": 2236,
       "unit": "open beans"
     }
   },
@@ -14422,7 +14422,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-09T16:38:56Z",
-      "updatedAt": "2026-12-09T16:44:55Z",
+      "updatedAt": "2026-12-10T00:32:21Z",
       "preview": "## Context & Quota Pause (2026-12-09)\n\nWeekly quota reached the `<= 5%` reserve threshold after landing **80 merged PRs** across Waves 1–7 and the Paper PDF LaTeX hotfix onto `origin/main`. All subagents and background cron timers were cleanly terminated (`0` lost work), and all 7 in-flight worktree branches were committed, pushed to `origin`, and opened as Draft PRs (`#13318`–`#13324`).\n\n---\n\n## ",
       "file": "beans/defs/qou-2pls--2026-12-09-swarm-quota-handover-publishing-wave-7b.md",
       "page": "qou-2pls/"
@@ -28389,6 +28389,21 @@
       "preview": "Both documents seeded as faddeev_kashaev1994 are by a different author, so no local copy of the work that key names exists and its 9 citation sites are unverified. Also reconcile the DOI carried at QOU/LiftingDescent/tm_dilogarithm_evaluation.lean:71 and :84 against the registered one.\n\nSource: `library/1172-4/1172-4.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment,",
       "file": "beans/defs/qou-8gi4--cross-check-1172-4pdf-at-propdilog-pentagon-is-ass.md",
       "page": "qou-8gi4/"
+    },
+    {
+      "id": "qou-8gjf",
+      "title": "Corpus-Wide Knuth Mathematical Writing QA, Voice Overlay, and Authoring Audit Sweep (post folio-assistant-sci#294)",
+      "status": "todo",
+      "type": "epic",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T00:31:49Z",
+      "updatedAt": "2026-12-10T00:31:49Z",
+      "preview": "## Deferred Queue Item (DO NOT RUN TODAY — Queued per Owner Directive 2026-12-09)\n\nRun the full Knuth–Larrabee–Roberts (`STAN-CS-88-1193`) mathematical writing QA audit, `knuth` voice overlay (`voice-overlay-knuth`), and structured exposition cleanup across **all existing `qou` content blocks** (`folio/quantum-observable-universe/` and companion papers) once `litlfred/folio-assistant-sci#294` merg",
+      "file": "beans/defs/qou-8gjf--corpus-wide-knuth-mathematical-writing-qa-voice-ov.md",
+      "page": "qou-8gjf/"
     },
     {
       "id": "qou-8gjx",
@@ -110369,15 +110384,15 @@
         "title": "Stability",
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
-        "epics": 40,
-        "total": 619,
+        "epics": 41,
+        "total": 620,
         "closed": 401,
-        "open": 218,
+        "open": 219,
         "inProgress": 40,
-        "todo": 176,
+        "todo": 177,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6478190630048465,
+        "share": 0.646774193548387,
         "page": "qou-5vkl/"
       },
       {
@@ -110398,8 +110413,8 @@
       }
     ],
     "orphanOpen": 418,
-    "openTotal": 2235,
-    "coveredOpen": 1804,
+    "openTotal": 2236,
+    "coveredOpen": 1805,
     "duplicateIds": 0
   }
 }
