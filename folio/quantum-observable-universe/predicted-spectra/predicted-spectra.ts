@@ -450,8 +450,6 @@ export default chapter({
         "knot-formula-table-table3-data",
         "knot-formula-table-table4-data",
         "knot-formula-table-table5-data",
-        "cs-evaluation-faithfulness",
-        "cs-evaluation-faithfulness-corollaries",
         "single-volume-irrationality",
         "borel-zagier-qou-volumes",
         "three-knot-jet-order-independence",
