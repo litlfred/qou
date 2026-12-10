@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Branching coherence of the Markov trace reduces to $[m+2]_q + [m]_q = [2]_q\\,[m+1]_q$",
   lean: {
-    ref: "qou:QOU.QBeta.TemperleyLiebTower.markov_branching_general",
+    ref: "qou:QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term",
     validation: "not_checked",
   },
   uses: ["prop:convention-d-kills-antisymmetriser"],

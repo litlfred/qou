@@ -30,7 +30,7 @@
     "classical-limit",
     "millennium-problem"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.surreal_rate_calculus_conditional",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.surreal_rate_asymptotic_calculus",
   "text": "surreal-rate-calculus.md",
   "provenance": "authored"
 }

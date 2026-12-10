@@ -1,0 +1,3 @@
+Filtering the multi-strand knot factor by jet order produces a sequence of algebraic character ratios whose $q \to 1$ classical limit recovers topological linking invariants on light baryonic composites. On self-conjugate $N = Z$ isotopes, the two-row Young diagram $(2, 2)$ isolates an additional $T = 0$ proton-neutron pairing energy absent from polarized chains.
+
+Combining the free-baryon baseline with the derived two-row Wedderburn trace defines a zero-fit reference mass formula across the lightest isotopes. Comparing its parameter-free binding predictions against experimental tabulations exposes a systematic intra-shell deficit that motivates higher-body Frobenius and exchange terms.

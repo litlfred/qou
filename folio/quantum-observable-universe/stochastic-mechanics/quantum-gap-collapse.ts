@@ -13,6 +13,7 @@ export default theorem({
     "def:classical-limit-functor",
     "def:categorical-reeb-derivation",
   ],
+  cites: ["hartshorne-1977", "edge1978", "goto-watanabe-1978"],
   tags: [
     "quantum-gap",
     "classical-limit",

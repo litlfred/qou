@@ -16,6 +16,11 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-chirality-writhe-ribbon-derivation"
   ],
+  "cites": [
+    "references/mathas1999",
+    "references/kassel1995",
+    "references/jones1987"
+  ],
   "tags": [
     "chirality",
     "writhe",

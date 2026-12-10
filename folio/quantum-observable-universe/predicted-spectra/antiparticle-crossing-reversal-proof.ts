@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:antiparticle-crossing-reversal",
-  title: "Proof of crossing reversal, time reversal and the antiparticle",
+  title: "Proof of crossing reversal, braid inversion and the antiparticle",
   uses: [
     "prop:antiparticle-crossing-reversal",
     "def:crossing-energy",

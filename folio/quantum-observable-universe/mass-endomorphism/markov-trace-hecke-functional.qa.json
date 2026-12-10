@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "68ac9bf39a6a",
+          "ts": "b5529ac88267",
+          "lean": "5ae7e0c0ff7e",
+          "lean_statement": "f30467aee13d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-hecke-markov-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:38.834Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "notes": "lean.ref markov_trace_hecke_functional states rules (1)-(5) and agreement with trWord on positive words over any CommRing; markov_trace_hecke_functional_finite states the H_n(q) part (algebra map σ_i ↦ s σ_i, normalised cyclic trace, tr σ_i = s z, central κ with tr = τ(· κ) for every splitting, q ≠ 0 over a field). Matches the statement item by item; narrative proof steps match the Lean (towerTr from phiF on the free algebra, span induction for (2),(3), Markov+disjoint for (4),(5), knotFactor). Sorry-free, axioms propext/Classical.choice/Quot.sound (lean-direct, fresh cone)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:13:38.834Z"
+}

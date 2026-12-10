@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:figure-eight-stokes-leading",
   lean: {
-    ref: "qou:QCalculus.FigureEightStokesQSeries.stokesPlus_zero",
+    ref: "qou:QCalculus.FigureEightStokesQSeries.figureEight_stokes_leading",
     validation: "not_checked",
   },
   title:
@@ -25,7 +25,8 @@ export default proposition({
         "**Proved sorry-free** (bean `qou-s5qs`, PR #10142). Lean file " +
         "`QCalculus/FigureEightStokesQSeries.lean`, namespace " +
         "`QCalculus.FigureEightStokesQSeries`: `constantCoeff_W`, `det_W_zero`, " +
-        "`stokesPlus_zero` (the block's `lean.ref`) and `stokesMinus_zero`, " +
+        "`stokesPlus_zero` and `stokesMinus_zero`, bundled with the halved form " +
+        "as `figureEight_stokes_leading` (the block's `lean.ref`), " +
         "over an arbitrary commutative ring. Higher coefficients through $q^6$ " +
         "are checked by the exact-integer probe " +
         "`computations/probes/figure_eight_stokes_q_series_probe.py` (8/8), " +

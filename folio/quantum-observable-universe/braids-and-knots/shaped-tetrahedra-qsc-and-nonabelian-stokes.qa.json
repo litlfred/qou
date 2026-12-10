@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "48cd5be82a12",
+          "ts": "be70e1569d9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:finish-13320-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T17:14:00.000Z",
+        "reviewed_sha": "249d24bbdfb0cbf033d65728187d4fd1e4d0881e",
+        "notes": "Verified 1-to-1 clause-by-clause correspondence between all 4 items of thm:shaped-tetrahedra-qsc-and-nonabelian-stokes / prf:shaped-tetrahedra-qsc-and-nonabelian-stokes and shaped_tetrahedra_qsc_and_nonabelian_stokes (plus ThurstonShapeTriple.lift_across_sqZero, klv_shaped_bipyramid_stokes_flat, and u4_class4_trivial) in QOU/BraidsAndKnots/ShapedTetrahedraScAndNonAbelianStokes.lean (Stage T1/T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field], 0 Matrix)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T17:14:00.000Z"
+}

@@ -68,6 +68,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: the statement (md:1-11) is a table of exact ℚ(q) coefficients for all five λ ⊢ 4. The Lean encodes one numeric row as ℝ literals (lean:39-44, `.e => -0.30555901` …), and α₃ is a literal (`def alpha_3_H4 : ℝ := 0.0034625204`, l.54). The \"orthogonality\" predicate is only |Σ coefficients| ≤ 1 (l.67-70), not χ_λ(r₃) = 0. The value bound is tautological over that literal (l.109-116). The header still uses the convention-C z = 1/(q^{1/2}+q^{-1/2}) (l.5). S↔P: the prf solves M·c = 0 *numerically at q₀* for one representative (prf:52-53, (−0.3056, 1.4541, −0.6127, −1.5593, 1)). That matches the md (1⁴) row at q₀ (checked by hand: −q⁹/Φ₍₄₎ = −0.30557, −q³/(q²+1) = −0.6127). It never derives the exact rational functions or the other four rows. The full-row-rank claim at generic q (prf:29-30) is asserted, and \"both sides agree to canonical precision\" is numerical.",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "3ed0fd2d2de8",
+          "ts": "d6e107664e07",
+          "lean": "08681e95f2d7",
+          "lean_statement": "e893e6732e8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:52:09.020Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Lean explicit_alpha_k_h4 proves over any CommRing that the denominator-cleared table (checked entry by entry against the md) pairs with the H4 character table as delta*K_lambda; charTableH4_derived derives that table from five explicit reps checked against Hecke/braid relations, kappa_factor gives the cyclotomic factorisation, markov_pairing_rep gives tr(r_lambda)=y_lambda*kappa_lambda. Sorry-free."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2474,6 +2492,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:15:16.758Z",
+  "updated_at": "2026-12-07T18:52:09.020Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

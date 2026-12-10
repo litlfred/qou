@@ -16,7 +16,7 @@ export default proposition({
     "categorical",
   ],
   proofs: ["prf:braiding-eigenvalue-extraction"],
-  lean: { ref: "qou:QOU.braiding_eigenvalue_extraction",
+  lean: { ref: "qou:QOU.BraidingHecke.braiding_hecke_extraction",
     validation: "not_checked",
   },
   uses: ["thm:su2-emergence"],

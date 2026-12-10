@@ -28,7 +28,7 @@ export default conjecture({
         "`rem:hyperbolic-overlap-saturation`, `rem:observability-fluid-context`, " +
         "`rem:q-metric-contact-deformation`, " +
         "`rem:observability-independent-motivation` (+ its table), " +
-        "`prop:ns-obstruction-tower` (proof step (d) withdrawn) and " +
+        "`conj:ns-obstruction-tower` (proof step (d) withdrawn) and " +
         "`rem:ns-obstruction-tower-summary`. In Lean, " +
         "`levi_growth_trichotomy.lean` now carries `GrowthExponent` (no Levi " +
         "reading, no branch fields) and `levi_pair_channel_branch_b.lean` keeps " +
@@ -81,7 +81,7 @@ export default conjecture({
         "old statement (not edited here): `rem:core-levi-interpretation` and " +
         "`rem:hyperbolic-overlap-saturation` (both assert branch (A)), " +
         "`rem:observability-fluid-context`, `rem:q-metric-contact-deformation`, " +
-        "`rem:observability-independent-motivation`, `prop:ns-obstruction-tower` " +
+        "`rem:observability-independent-motivation`, `conj:ns-obstruction-tower` " +
         "and `rem:ns-obstruction-tower-summary` (Levi eigenvalues / condition " +
         "number). " +
         "The conjecture is NOT resolved. Audits: " +

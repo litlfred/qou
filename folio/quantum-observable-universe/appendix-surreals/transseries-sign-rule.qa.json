@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1fdeddc15ef4",
+          "ts": "f70fd323a91b",
+          "lean": "2f0660497a0f",
+          "lean_statement": "2bd385b5fd32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:43.511Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "notes": "transseries_sign_rule bundles pos_iff_leadingCoeff (sign = sign of leading coefficient), pos_add_iff_of_orderTop_lt (x.orderTop < e.orderTop => sign of x+e = sign of x) and leadingCoeff_mul over a ring without zero divisors. Matches items 1-3 (item 2's 'every exponent of e after the leading exponent of x' is orderTop x < orderTop e); narrative route identical. Sorry-free, standard axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:55:43.511Z"
+}

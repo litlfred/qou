@@ -50,7 +50,7 @@
     "convention-d",
     "trace-convention"
   ],
-  "leanRef": "qou:QOU.QBeta.GramSignature.lip_kernel_forces_unbounded",
+  "leanRef": "qou:QOU.MassTheory.Backing.GramDegeneracyBlocksConnes.connes_sup_unbounded",
   "text": "gram-degeneracy-blocks-connes.md",
   "provenance": "authored"
 }

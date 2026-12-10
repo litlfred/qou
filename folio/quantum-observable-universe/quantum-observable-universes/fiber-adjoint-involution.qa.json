@@ -1272,6 +1272,80 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[full review 2026-11-21; Lean changed] fiber_adjoint_involution_exists no longer projects a context-class field equal to its own conclusion. It now states the existence claim and closes it with a sorry citing [lusztig1993] (bean qou-6qbv), so the Lean is now honest: stated, not proved. The md is unchanged, so the mismatch noted before stands. sigma: P(V) -> Ad(A) is an embedding, not an involution (the proof's involution is 2 sigma(rho) in End V), and the diagram's int_A: Ad(A) = A^vee does not typecheck. The Lean structure bundles an abstract tau_Ad with tau_Ad o tau_Ad = id, which is not the statement's object."
+      },
+      {
+        "field_hash": {
+          "md": "2ba3ed7dd8d4",
+          "ts": "cba0c40f7d9e",
+          "lean": "ef51eeb99fb3",
+          "lean_statement": "d76b44c83c6b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:52:38.031Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "fiber-adjoint-involution.md:1 'P(V) embeds into the adjoint object Ad(A) as the coadjoint orbit of a highest-weight vector ... If the gauge group G acts irreducibly on Ad(A) ... by Schur's lemma ... Hom(1, Ad(A)) = 0' vs fiber-adjoint-involution.lean:58-61 'theorem fiber_adjoint_involution ... (ρ : Matrix (Fin 2) (Fin 2) K) (hρ : ρ * ρ = ρ) (htr : ρ.trace = 1) : (2 * ρ - 1) * (2 * ρ - 1) = 1 ∧ (ρ - ⅟(2 : K) • 1).trace = 0 ∧ (ρ - ⅟(2 : K) • 1) + ⅟(2 : K) • 1 = ρ'",
+        "notes": "Class B: lean.ref proves only that 2ρ−1 is an involution and ρ−½ is traceless and recovers ρ (plus selfDual = Mathlib toDual). The headline claims — image of σ is a single coadjoint/conjugation orbit identified with G/T, and the general Schur vanishing for any irreducible G — are not in the Lean; step (3) is cited to exists_axiom_2_observability only for sl2 over a domain, not for an arbitrary irreducibly-acting G. Narrative proof is explanatory and honest about the split. Note: Lean uses ⅟2 (fraction) and .md calls 2σ(ρ) 'the traceless part' where σ(ρ) is."
+      },
+      {
+        "field_hash": {
+          "md": "a4592b268320",
+          "ts": "cba0c40f7d9e",
+          "lean": "ef51eeb99fb3",
+          "lean_statement": "d76b44c83c6b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:54.907Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "severity": "major",
+        "evidence": "lean.ref fiber-adjoint-involution.lean:58 'theorem fiber_adjoint_involution' proves only item 2, and its injectivity clause is fiber-adjoint-involution.lean:49 'refine ⟨?_, sub_add_cancel _ _⟩'; items 1 and 3 are selfDual (a wrap of LinearMap.BilinForm.toDual) and exists_axiom_2_observability (another block's lemma)",
+        "notes": "The .md bundles three facts; the ref'd theorem captures only (2), whose 'σ is injective' content is the definitional ρ - ½ + ½ = ρ; no map σ on P(V) or into A^∨ (the displayed diagram) exists in Lean. Item 3 matches exists_axiom_2_observability (domain, 2≠0) and item 1 matches selfDual. The caveat authorNote is stale and contradicts the current Lean. Fix: add one theorem conjoining Function.Bijective of a ↦ λ(a·-), fiber_adjoint_involution and exists_axiom_2_observability and repoint lean.ref; drop or formalise the P(V) ↪ Ad(A) ↪ A^∨ diagram claim; consider demoting the near-definitional item 2 to a remark."
+      },
+      {
+        "field_hash": {
+          "md": "08863616c4ab",
+          "ts": "551b1f77a0a0",
+          "lean": "3de41f3a07a6",
+          "lean_statement": "628c463e6043"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:53.640Z",
+        "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
+        "severity": "minor",
+        "evidence": "fiber-adjoint-involution.md item 2: 'is a bijection ... with inverse X ↦ ½(X + 1) ... the map σ is injective on these projectors ... and its image is exactly the set of traceless X with (2X)^2 = 1' vs fiber-adjoint-involution.lean fiber_adjoint_involution second conjunct: 'Set.BijOn (fun ρ => 2 * ρ - 1) {ρ | ρ * ρ = ρ ∧ ρ.trace = 1} {X | X * X = 1 ∧ X.trace = 0}' — the inverse formula (used only inside double_bijOn's proof via Set.InvOn) and the σ-image statement appear in docstrings, not in the theorem.",
+        "notes": "Items 1 (Function.Bijective (pairing lam) for non-degenerate pairing) and 3 (maxTrivSubmodule of sl2 = ⊥ over a domain with 2≠0) match exactly; the BijOn of item 2 is substantive and the narrative proof explains it well. Gap: two stated clauses of item 2 (inverse X ↦ t(X+1); σ = ρ - t•1 is a bijection onto {X | (2X)(2X)=1 ∧ tr X = 0}) are not in the Lean conclusion. Fix: add Set.InvOn (fun X => t • (X + 1)) (fun ρ => 2*ρ - 1) s t' and the σ BijOn as conjuncts (both one-liners from double_bijOn), or narrow .md item 2 to the 2ρ-1 bijection."
+      },
+      {
+        "field_hash": {
+          "md": "178dcdad1c16",
+          "ts": "551b1f77a0a0",
+          "lean": "1fd228534799",
+          "lean_statement": "b3ed62087dc5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:35.967Z",
+        "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
+        "notes": "Compared .md items 1-3 with fiber_adjoint_involution (fiber-adjoint-involution.lean:155-171): (1) Function.Bijective (pairing lam) under (pairing lam).Nondegenerate over a field, fin-dim = 'a ↦ ∫μ(a⊗-) is a bijection'; (2) Set.BijOn (2ρ-1) {ρ*ρ=ρ ∧ tr ρ=1} → {X*X=1 ∧ tr X=0} plus Set.InvOn with t•(X+1), 2t=1 (= '2 a unit'), and Set.BijOn (ρ - t•1) onto {(2X)*(2X)=1 ∧ tr X=0} = the σ claim; (3) maxTrivSubmodule of sl2 over a domain with 2≠0 = ⊥ via exists_axiom_2_observability (no sorry). No laundering, no sorry in the file; narrative proof explains each step (trace trade, idempotent/involution as one equation, σ as scaling∘f). Minor (class D): the closing diagram paragraph (fibre identified with A, composite P(V)→Ad(A)→A^∨) and 'rank-1' vs trace-1 are informal and not formalised, as the authorNote caveat states. Not compiled here: Mathlib oleans absent in this checkout."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2441,6 +2515,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:07:44.706Z",
+  "updated_at": "2026-12-08T01:25:35.967Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

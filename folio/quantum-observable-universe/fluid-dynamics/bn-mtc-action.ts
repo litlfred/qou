@@ -6,8 +6,18 @@ export default proposition({
   title: "Braid group action on $\\mathbf{V}^{\\otimes n}$ does not factor through $S_n$",
   tags: ["braid-group", "mtc", "anyons", "fractional-statistics"],
   uses: ["def:observable-mtc"],
-  cites: ["kitaev2006"],
+  cites: ["kitaev2006", "kassel1995"],
+  provedIn: {
+    cite: "kassel1995",
+    locator:
+      "Ch. XIII, §XIII.2, Prop. XIII.2.2 (braid-group representation on V^{⊗n} in a braided monoidal category; factors through S_n iff c_{V,V}² = id)",
+  },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "The general-$n$ categorical braid representation on $\\mathbf{V}^{\\otimes n}$ in a braided monoidal category and its symmetry criterion $c_{\\mathbf{V},\\mathbf{V}}^2 = \\mathrm{id}$ are cited (`provedIn`) to Kassel Ch. XIII (§XIII.2); the Lean sibling `bnAction` verifies the group-theoretic non-factorisation step at $n = 2$.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

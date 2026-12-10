@@ -1,47 +1,35 @@
-import QOU.Core.CategoricalFoundations
-
+import Mathlib.CategoryTheory.Functor.Basic
+import Mathlib.CategoryTheory.Iso
 
 /-!
-# QOU.QuantumObservableUniverse.exists_axiom_3_chern
+# Axiom 3: categorical Chern classes are the classical ones
 
-Axiom 3 of a quantum observable universe (categorical Chern-class
-vanishing for the adjoint bundle): `Hom_C(𝟙, Ad(A))` is trivial,
-ruling out non-trivial invariant adjoint morphisms.
-
-The Lake module
-[`lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean`](../../lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean)
-encodes this directly as the `adjoint_vanishing` field of the
-`QuantumObservableUniverse R` structure.  This sibling extracts
-that field as the named lemma matching the URI's expected decl.
-
-LaTeX label: `lem:qou-exists-axiom-3`
-
-## References
-
-- [leitner2026] §1 Quantum Observable Universe, Axiom 3
+Content block `lem:qou-exists-axiom-3`. Categorical Chern classes are defined
+through the fibre functor, `c_i(X) := c_i(τ X)`, where `c_i` on bundles
+depends only on the isomorphism class (cited: pull-back from the classifying
+space). So `τ(Ad A) ≅ Ad P` gives `c_i(Ad A) = c_i(Ad P)`, and each
+categorical class vanishes exactly when the classical one does. The vanishing
+itself is axiom (3), not a consequence.
 -/
 
--- `QuantumObservableUniverse` is universe-carrying (AGENTS.md §7d U2);
--- both levels must be named before `.{u, v}` can be applied to it.
-universe u v
+namespace QOU.QuantumObservableUniverse.Axiom3
 
-open scoped CategoryTheory CategoryTheory.MonoidalCategory
+open CategoryTheory
 
-namespace QOU.QuantumObservableUniverse
+variable {C D H : Type*} [Category C] [Category D] [Zero H]
 
-/-- **Axiom 3 — Chern-class vanishing (categorical form).**
+/-- Categorical Chern class through the fibre functor. -/
+def catChern (τ : C ⥤ D) (c : D → H) (X : C) : H := c (τ.obj X)
 
-    Any `QuantumObservableUniverse R` carries the `adjoint_vanishing`
-    field, asserting that all morphisms `𝟙 → Ad(A)` in `C` agree —
-    the `Subsingleton` form of "no non-trivial invariant adjoint
-    morphisms".  This is the categorical analogue of vanishing
-    Chern classes for the adjoint bundle. -/
--- Ref: [leitner2026] §1 Quantum Observable Universe, Axiom 3
-theorem exists_axiom_3_chern
-    {R : Type*} [CommRing R] (Q : QOU.QuantumObservableUniverse.{u, v} R) :
-    letI := Q.catInst
-    letI := Q.monInst
-    Subsingleton ((𝟙_ Q.C) ⟶ Q.adjointObj) :=
-  Q.adjoint_vanishing
+/-- **Axiom 3.** If `c` is an isomorphism invariant of bundles and
+`τ(Ad A) ≅ Ad P`, then `c(Ad A) = c(Ad P)`, and the categorical class vanishes
+iff the classical one does. -/
+theorem exists_axiom_3_chern (τ : C ⥤ D) (c : D → H)
+    (hc : ∀ {X Y : D}, (X ≅ Y) → c X = c Y) (AdA : C) (AdP : D) (e : τ.obj AdA ≅ AdP) :
+    catChern τ c AdA = c AdP ∧ (catChern τ c AdA = 0 ↔ c AdP = 0) := by
+  have h : catChern τ c AdA = c AdP := hc e
+  exact ⟨h, by rw [h]⟩
 
-end QOU.QuantumObservableUniverse
+
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-3.ts
+end QOU.QuantumObservableUniverse.Axiom3

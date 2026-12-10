@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:tower-geometric-lower-bound",
   title: "Brane-tower growth above the containment threshold (GAP-A-3)",
   lean: {
-    ref: "qou:QOU.Mass.WStd.wStd_geometric_from_three_of_sq_le",
+    ref: "qou:QOU.MassTheory.Backing.TowerGeometricLowerBound.tower_geometric_lower_bound",
     validation: "not_checked",
   },
   proofs: ["prf:tower-geometric-lower-bound"],

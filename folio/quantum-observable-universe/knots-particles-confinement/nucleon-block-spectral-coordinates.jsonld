@@ -27,7 +27,8 @@
   "defines": [
     "nucleon-spectral-coordinate"
   ],
-  "leanRef": "qou:QOU.Nuclear.NucleonSpectralVariety.blockTrace_eq_chebP",
+  "leanRef": "qou:QOU.Confinement.nucleon_block_spectral_coordinates",
   "text": "nucleon-block-spectral-coordinates.md",
+  "leanSource": "nucleon-block-spectral-coordinates.lean",
   "provenance": "authored"
 }

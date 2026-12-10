@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+  "cites": [
+    "references/frohlich-grandjean-recknagel1998"
+  ],
   "tags": [
     "dirac",
     "connection",

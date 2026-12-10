@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "georgi-quinn-weinberg1974",
+  "type": "article-journal",
+  "title": "Hierarchy of Interactions in Unified Gauge Theories",
+  "author": [
+    {
+      "family": "Georgi",
+      "given": "H."
+    },
+    {
+      "family": "Quinn",
+      "given": "H. R."
+    },
+    {
+      "family": "Weinberg",
+      "given": "S."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1974,
+        8,
+        12
+      ]
+    ]
+  },
+  "volume": "33",
+  "issue": "7",
+  "page": "451-454",
+  "DOI": "10.1103/PhysRevLett.33.451",
+  "URL": "https://doi.org/10.1103/PhysRevLett.33.451"
+}

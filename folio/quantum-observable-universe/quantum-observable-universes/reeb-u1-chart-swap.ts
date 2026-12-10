@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration eqReeb rewrites with two fields of its input structure, which assert that each subgroup equals $T_q$; the equalities of the chart-swap and Reeb-flow subgroups with the image of the maximal torus are not derived." },
+    { kind: "caveat", date: "2026-12-08", body: "The statement is conditional on (H1) and (H2), which the Lean takes as the fields `chartSwap_eq_torus` and `reebFlow_eq_torus` of `ChartSwapReebData`. Deriving them for $\\mathrm{SU}_q(2)$ needs the quantum group, its projective quotient and the automorphism group, none of which is formalised; the argument for them is in the remark." },
   ],
   label: "prop:reeb-u1-chart-swap",
   title:
@@ -19,16 +19,13 @@ export default proposition({
   uses: [
     "def:contact-affine-chart",
     "rem:affine-chart-origin-of-i-and-q",
-    "thm:categorical-reeb-exists",
+    "conj:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
     "ex:reeb-su2",
     "def:frobenius-hopf-aether",
     "rem:i-as-braiding-orientation",
     "def:projective-line-object",
     "def:quantum-observable-universe",
-    // conj:os-reflection-positivity-from-reeb removed (2026-06-08 §3b sweep):
-    // the chart-swap U(1) = Reeb U(1) identity is proved unconditionally; OS
-    // positivity is one downstream application, not a hypothesis. Prose keeps the ref.
   ],
   lean: {
     ref: "qou:QOU.ChartSwap.eqReeb",

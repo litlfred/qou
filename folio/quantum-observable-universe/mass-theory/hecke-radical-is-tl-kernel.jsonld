@@ -31,7 +31,7 @@
     "trace-convention",
     "hecke"
   ],
-  "leanRef": "qou:QOU.IwahoriHecke.TLKernelEquality.mem_tlKernelPulled_iff",
+  "leanRef": "qou:QOU.MassTheory.Backing.HeckeRadicalIsTlKernel.hecke_radical_is_tl_kernel",
   "text": "hecke-radical-is-tl-kernel.md",
   "provenance": "authored"
 }

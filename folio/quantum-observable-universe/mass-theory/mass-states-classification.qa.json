@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ac4eae4a4399",
+          "ts": "7870b5876031",
+          "lean": "f169ee2285ef",
+          "lean_statement": "dd251c9d662b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-i-p-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:39:05.497Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "Item 1 multiplicative_state_forced (strong induction on Clebsch-Gordan), item 2 qdim_bridge / markovState_eq_qdim with markovState_not_multiplicative in SuqStatesReal, item 3 classical_dim, item 4 frobenius_h2_iff, item 5 q_one_states_differ (ChebyshevStates.lean, SuqStates.lean). All five items formalised as stated; narrative is the same induction and substitutions."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:39:05.497Z"
+}

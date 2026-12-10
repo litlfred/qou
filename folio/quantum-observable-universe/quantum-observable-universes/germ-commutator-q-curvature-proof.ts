@@ -7,5 +7,6 @@ export default proof({
     "prop:germ-commutator-q-curvature",
     "rem:two-observer-parallelogram",
     "def:observation",
+    "def:q-flat-connection",
   ],
 });

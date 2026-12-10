@@ -85,6 +85,23 @@
         "reviewed_at": "2026-11-21T07:43:54.451Z",
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "evidence": "[full review 2026-11-21] The md and Lean were both rewritten since the 2026-11-15 fail, which named a vacuous dim_partition := 1 and an EWIdempotentsIdentified : Prop := True. The new md states four items over a commutative ring with q and [2]_q invertible, for three commuting elements satisfying sigma^2 = (q - q^-1)sigma + 1. hoefsmit_ew_cell_content proves all four, sorry-free, using joint_* from QOU/Conjectures/WeakSpectralCompleteness.lean. (1) Strand pairs {1,2}, {3,4}, {5,6} are disjoint with union Icc 1 6. (2) The eight E(e1,e2,e3) are idempotent, pairwise orthogonal and sum to 1. (3) The six-pattern sum equals 1 - E(sss) - E(aaa). (4) For k = 2, 3, 4, sigma^(2k) in B_2 closes to 2 components with writhe 2k. Checked by hand that e^s = (sigma+q^-1)/[2] and e^a = (q-sigma)/[2] are complementary and multiply to zero under the Hecke relation. The tableau multiplicities (4,2,1,3,3,1,2,4; 20 of the 76 SYT of size 6) are stored in the Lean as recorded data, and the md says plainly that they are computed, not derived. The W/Z/H naming now lives in a separate remark."
+      },
+      {
+        "field_hash": {
+          "md": "6ee21db81e47",
+          "ts": "202a2ff9baa1",
+          "lean": "28bd4850c96e",
+          "lean_statement": "2d62b55e8a75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:kpc-review-D",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:50.880Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "hoefsmit-ew-cell-content.lean:299 hoefsmit_ew_cell_content conjoins exactly items 1-4: carrier_strand_pairs_disjoint (disjoint pairs, union = Finset.Icc 1 6), PatternsPairwiseOrthogonal (idempotent, pairwise orthogonal for p≠p', sum of eight = 1), EWPhysicalProjectorsDecompose (six = 1 - E(sss) - E(aaa)), and components = 2, writhe = 2k for k∈{2,3,4}. Hypotheses: CommRing R, commutative R-algebra A, HeckeScalars (q*qi=1, d*(q+qi)=1) and IsHeckeGen s*s = (q-qi)s+1 for each of s1,s3,s5 (WeakSpectralCompleteness.lean:93-112); perCarrier true/false = d(s+qi), d(q-s) match e^s, e^a. No sorry/axiom. Multiplicities and T(2,2k) identification are explicitly excluded from the statement. Narrative proof explains the commuting-idempotent mechanism and matches."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2583,6 +2600,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:09:46.790Z",
+  "updated_at": "2026-12-07T23:45:50.880Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -30,6 +30,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:jucys-murphy-central-elements-qou",
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "While commutation and symmetric-polynomial centrality of the multiplicative Jucys–Murphy elements in $H_n(q)$ are proved in Lean (`jm_elements_commute_hecke`, `jm_esymm_central_hecke`), their closed-form content spectrum $e_\\ell(\\{q^{2c(\\square)} : \\square \\in \\lambda\\})$ on each Specht/Wedderburn block is cited (`provedIn`) to Mathas Ch. 3, Thm. 3.20 and Cor. 3.29 (after Murphy 1992).",
+    },
     { kind: "caveat", date: "2026-12-07", body: "Commutation of the Jucys–Murphy elements and centrality of their elementary symmetric polynomials are derived from the Hecke relations of H_{n+1}(q) over any commutative ring with q·q⁻¹ = 1 (jm_elements_commute_hecke, jm_esymm_central_hecke; multiplicative J_{k+1} = σ_k J_k σ_k). The spectrum on each Wedderburn block (Murphy 1992) is still a field of HeckeJMSpectrum, not derived." },
   ],
   title:
@@ -40,6 +45,11 @@ export default proposition({
   },
   uses: ["prop:frobenius-self-duality-forces-lp-dual-extraction", "rem:hecke-algebra-from-braiding"],
   cites: ["murphy1992", "jucys1974", "kassel1995", "mathas1999"],
+  provedIn: {
+    cite: "mathas1999",
+    locator:
+      "Ch. 3, Prop. 3.26, Thm. 3.20 and Cor. 3.29 (commutation and symmetric-polynomial centrality of Jucys–Murphy elements in H_n(q) and their q^{2c(□)} content spectrum on Specht modules; after murphy1992)",
+  },
   tags: [
     "jucys-murphy",
     "central-element",

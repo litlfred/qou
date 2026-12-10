@@ -17,7 +17,11 @@
     "papers/quantum-observable-universe/blocks/def-braid-group",
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
-  "leanRef": "qou:QOU.Eightfold.WeylInvarianceQDeformation.cartanMatrix_A2",
+  "cites": [
+    "references/humphreys1990"
+  ],
+  "leanRef": "qou:QOU.Eightfold.A2.a2_from_three_strands",
   "text": "a2-from-three-strands.md",
+  "leanSource": "a2-from-three-strands.lean",
   "provenance": "authored"
 }

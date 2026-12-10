@@ -45,7 +45,7 @@ in the $\omega$-realisation (§6.2 of the same reference).
 The classical Mikusiński operational calculus on $C[0,\infty)$ takes
 $f * g \mapsto \tilde f \cdot \tilde g$ under Laplace, turning ODEs
 into algebra. The categorical analog already in this paper —
-[Uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique),
+[Uniqueness of the categorical Laplace transform](#conj:categorical-laplace-unique) (conjectured),
 [`q-resolvent`](#def:q-resolvent) — does exactly this for $\mathcal{H}_q$.
 What it does *not* yet pin down is **which algebraic relations on
 $\mathcal{H}_q$ survive $\tau_{\mathrm{arch}}$ and which do not**. The
@@ -95,8 +95,8 @@ period theory:
 1. **Inclusion $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$:**
    reduces to showing $\tau_{\mathrm{arch}}$ commutes with iterated
    integration; for the categorical Laplace transform this is the
-   monoidality result already proved
-   ([Uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique)).
+   [monoidality conjecture](#conj:categorical-laplace-monoidal)
+   (with the [uniqueness conjecture](#conj:categorical-laplace-unique)).
 2. **Sharpness ($\mathcal{P}_n / \mathcal{P}_{n-1}$ non-trivial in
    image):** depth-2 case is the Bloch–Wigner regulator
    \cite{bloch2000,suslin1991} realised by hyperbolic 3-manifolds.

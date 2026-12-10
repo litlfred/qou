@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f840fab426f5",
+          "ts": "2e4f0d576e76",
+          "lean": "2b0ace783af8",
+          "lean_statement": "e1670f00f857"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:00:43.053Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:cottingham-np-split (and prf:cottingham-np-split) and the four conjuncts of QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package over [CommRing R] / [IsStrictOrderedRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T06:00:43.053Z"
+}

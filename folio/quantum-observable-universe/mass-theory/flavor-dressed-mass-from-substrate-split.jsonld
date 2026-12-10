@@ -29,7 +29,7 @@
     "substrate-derived",
     "no-fit"
   ],
-  "leanRef": "qou:QOU.FlavorDressing.dressed_mass_from_substrate_split",
+  "leanRef": "qou:QOU.MassTheory.Backing.FlavorDressedMassFromSubstrateSplit.flavor_dressed_mass_from_substrate_split",
   "text": "flavor-dressed-mass-from-substrate-split.md",
   "provenance": "authored"
 }

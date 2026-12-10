@@ -23,7 +23,7 @@
     "gap-a-3",
     "plancherel"
   ],
-  "leanRef": "qou:QOU.Mass.WStd.wStd_geometric_from_three_of_sq_le",
+  "leanRef": "qou:QOU.MassTheory.Backing.TowerGeometricLowerBound.tower_geometric_lower_bound",
   "text": "tower-geometric-lower-bound.md",
   "provenance": "authored"
 }

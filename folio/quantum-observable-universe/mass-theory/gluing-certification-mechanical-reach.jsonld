@@ -32,7 +32,7 @@
     "codegen",
     "certificates"
   ],
-  "leanRef": "qou:QOU.Knot.GeneratedCertifiedHigh.Cert10100.satisfiesEdgeEquations",
+  "leanRef": "qou:QOU.MassTheory.Backing.GluingCertificationMechanicalReach.gluing_certification_mechanical_reach",
   "text": "gluing-certification-mechanical-reach.md",
   "provenance": "authored"
 }

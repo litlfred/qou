@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "49d80fee0e0f",
+          "ts": "25689da91c21",
+          "lean": "74c086330937",
+          "lean_statement": "fb1c8624b03b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:25:39.036Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Core.FunctorialModels.tannakian_gauge_and_baseChange_naturality (FunctorialQOUModelsAndNaturality.lean:1160 and co-located sibling .lean:36, sorry-free over [CommRing R] [CommRing S]): clauses (1)-(4) covering observable quotient factorization & symmetric-braided involutive no-go, Tannakian end/coend comparison & dinaturality, unit gauge invariance & altVolume2 SL2 determinant iff, and counting-ring base-change naturality."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T23:25:39.036Z"
+}

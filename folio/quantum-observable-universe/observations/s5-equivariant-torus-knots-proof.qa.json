@@ -265,6 +265,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] Lean defines `s5OddOrdersGe3 : Set ℕ := {3, 5}` and proves `s ∈ {3,5} ↔ s = 3 ∨ s = 5`: a tautology. Neither embeddings, ℤ_s actions nor S₅ appear. \"Equivariant embedding of a knot into a Riemann surface\" is not defined (a knot lives in a 3-manifold; Σ is 2-dimensional). prf proves only the necessary direction (an element of order s must exist in S₅; element orders {1,…,6} computed correctly). Sufficiency (s ∈ {3,5} ⇒ an equivariant embedding exists) is not argued."
+      },
+      {
+        "field_hash": {
+          "md": "2f21246ef5a9",
+          "ts": "0bd46312df3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:28:09Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objection no longer applies: the statement no longer speaks of equivariant embeddings of a knot into a Riemann surface; it states two group-theoretic tests (S5 has an element of order s; of order 2s). The proof covers both directions of each: the cycle-type table gives every element order of S5 as exactly {1,...,6} (existence and exhaustiveness), so odd s >= 3 occurs iff s in {3,5}, and 2s occurs iff s = 3 (transposition times disjoint 3-cycle). Lean ref is now the genuine s5_has_order_iff, not the old tautology."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1168,7 +1183,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1716,8 +1731,25 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2f21246ef5a9",
+          "ts": "0bd46312df3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:28:09Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Item 1 matches QOU.s5_has_order_iff and item 2 matches QOU.s5_has_order_two_mul_iff in observations/s5-equivariant-torus-knots.lean (verified exit 0, sorry-free); both are proved from cycle types (orders divide 60, 5 | order forces a 5-cycle), the same finite argument as the table. The leftover tautology s5_equivariant_classification in the same file is unused by the block."
+      }
     ]
   },
-  "updated_at": "2026-11-15T22:00:14.292Z",
+  "updated_at": "2026-12-07T18:28:09Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

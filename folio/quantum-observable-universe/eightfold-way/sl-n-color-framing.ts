@@ -33,6 +33,7 @@ export default proposition({
   cites: ["kassel1995", "jimbo1986"],
   lean: { ref: "qou:QOU.Braiding.SlNFraming.forced_framing_eq_inv" },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): the statement read items 1, 2 and 4 as facts about the Jimbo braiding operator, but the Lean proves only the exponent identities (slExp_sym_eq, slExp_anti_eq, glExp_*_eq, sl_ratio_eq_two_iff) and, for item 4, `forced_framing_eq_inv` with the monodromy $q^2$ as hypothesis shape. Added a Scope note: the eigenvalue reading is the cited ribbon formula (kassel1995), the monodromy $q^2$ is the cited content formula (checked numerically only in the probe), and what is proved is the arithmetic. The proof now shows the $C_2 - 2C_F$ cancellation for items 1 and 2." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration forced_framing_eq_inv proves item 4 in the form that c^{2N}(x^N)² = 1 with c, x > 0 forces c = x⁻¹; items 1–3 appear in the same file only as exponent identities (slExp_sym_eq, slExp_anti_eq, sl_ratio_eq_two_iff), and their reading as eigenvalues of the Jimbo braiding on Sym²V and Λ²V is not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The arithmetic of items 1--4 is machine-checked." },
   ],

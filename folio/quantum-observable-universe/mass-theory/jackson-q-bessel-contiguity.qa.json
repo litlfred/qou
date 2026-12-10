@@ -942,7 +942,7 @@
         },
         "reviewed_at": "2026-11-15T21:57:31.507Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "jackson-q-bessel-contiguity.md:1 'closed forms are proved in QBesselContiguityRecurrence.lean' — but lean/QOU/QBeta/QBesselContiguityRecurrence.lean:123-127 takes `hrec` (the recurrence) as hypothesis and derives the product (converse); the claimed fact that Jackson coefficients satisfy it is not argued; 'recurrences in ν' should be in k. (Census lists this file under label prf:q-bessel-c-k-recurrence-cfinite.)",
+        "evidence": "jackson-q-bessel-contiguity.md:1 'closed forms are proved in QBesselContiguityRecurrence.lean' — but lean/QOU/QBeta/QBesselContiguityRecurrence.lean:123-127 takes `hrec` (the recurrence) as hypothesis and derives the product (converse); the claimed fact that Jackson coefficients satisfy it is not argued; 'recurrences in ν' should be in k. (Census lists this file under label rem:q-bessel-c-k-recurrence-cfinite.)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
       },
       {
@@ -960,7 +960,7 @@
         },
         "reviewed_at": "2026-11-21T08:17:59.553Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
-        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the Lean filename removed from 'closed forms are proved in ...'; the proof content and the earlier finding are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: jackson-q-bessel-contiguity.md:1 'closed forms are proved in QBesselContiguityRecurrence.lean' — but lean/QOU/QBeta/QBesselContiguityRecurrence.lean:123-127 takes `hrec` (the recurrence) as hypothesis and derives the product (converse); the claimed fact that Jackson coefficients satisfy it is not argued; 'recurrences in ν' should be in k. (Census lists this file under label prf:q-bessel-c-k-recurrence-cfinite.)"
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the Lean filename removed from 'closed forms are proved in ...'; the proof content and the earlier finding are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: jackson-q-bessel-contiguity.md:1 'closed forms are proved in QBesselContiguityRecurrence.lean' — but lean/QOU/QBeta/QBesselContiguityRecurrence.lean:123-127 takes `hrec` (the recurrence) as hypothesis and derives the product (converse); the claimed fact that Jackson coefficients satisfy it is not argued; 'recurrences in ν' should be in k. (Census lists this file under label rem:q-bessel-c-k-recurrence-cfinite.)"
       },
       {
         "field_hash": {

@@ -607,7 +607,7 @@
           "in_degree": 0,
           "cone_size": 15,
           "depth": 9,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 3,
           "edge_span_mean": 3,
           "worst_target": ""
@@ -1164,6 +1164,21 @@
         "reviewed_at": "2026-08-15T10:31:01.442Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
+      },
+      {
+        "field_hash": {
+          "md": "e24a3c351920",
+          "ts": "ef188010c462"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "'the strongest form the claim admits' is gone; the inequality is stated as holding over any ordered field with q>0."
       }
     ],
     "trap-nonspeakable": [
@@ -1681,7 +1696,24 @@
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "unchanged since origin/main"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e24a3c351920",
+          "ts": "ef188010c462"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:30:08Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "mu_singlet_lt_mu_triplet (ordered field, z = q^3/(q^2+1)) proves exactly the statement via h_lt_two_z_conventionD (2z-h = (q^4+1)/(q(q^2+1))); mu_sum_eq_one and singlet_binds_more (OrderedLogComparison, alpha>0) match the opening and the transport paragraph."
+      }
     ]
   },
-  "updated_at": "2026-11-24T09:17:42.955Z"
+  "updated_at": "2026-12-07T18:30:08Z"
 }

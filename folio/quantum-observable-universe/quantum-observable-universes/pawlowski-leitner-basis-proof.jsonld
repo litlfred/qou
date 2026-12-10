@@ -14,10 +14,7 @@
   "kind": "proof",
   "title": "Proof of the Pawlowski--Leitner basis",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis",
-    "papers/quantum-observable-universe/blocks/rem-spin-half-representation",
-    "papers/unital-groebner-bases/blocks/cor-pbw",
-    "papers/quantum-observable-universe/blocks/rem-pawlowski-leitner-basis-construction"
+    "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis"
   ],
   "text": "pawlowski-leitner-basis-proof.md",
   "provenance": "authored"

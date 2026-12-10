@@ -23,9 +23,10 @@ $$
 \hat c_k^{\mathrm{corr}} \;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}}\,u_0^2 .
 $$
 
-The remainder is the bias of $\hat c_{k+1}$ carried along by the factor
-$u_0$, so it is of order $u_0^2$, and
-$\hat c_k^{\mathrm{corr}} = c_k^{\mathrm{alg}} + O(u_0^2)$. Only ring
-operations are used, so the identity holds for any value of $u_0$ in any
-commutative ring; no extracted number enters the argument.
+The remainder $-c_{k+2}^{\mathrm{alg}}\,u_0^2$ is the linear bias of
+$\hat c_{k+1}$ carried along by the factor $u_0$ (vanishing identically when
+the ladder terminates with $c_{k+2}^{\mathrm{alg}} = 0$). Only commutative-ring
+operations are used, so the identity holds for any sequence
+$c^{\mathrm{alg}} \colon \mathbb{N} \to R$ and any $u_0$ in any commutative ring
+$R$; no extracted number enters the argument.
 $\blacksquare$

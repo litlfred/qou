@@ -1,6 +1,17 @@
 *The tensor product of the fundamental triplet and its conjugate
-decomposes as $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8}
-\oplus \mathbf{1}$, yielding the :refterm[meson]{#categorical-meson} octet and the flavor singlet.*
+splits canonically as $V \otimes V^* = \operatorname{im} c \oplus \ker e$,
+the image of coevaluation and the kernel of evaluation, of dimensions $1$
+and $8$: the flavor singlet and the :refterm[meson]{#categorical-meson} octet.
+That the octet is irreducible, so that the splitting is
+$\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$
+into irreducibles, is the classical decomposition of $\mathrm{SU}(3)$
+representation theory \cite{fulton-harris1991}, cited and not proved here.*
+
+> **Scope.** The machine-checked part is the idempotent algebra of the
+> splitting, valid in any $k$-linear category, together with $[3]_q \neq 0$
+> for real $q \neq 0$ and the count $9 = 8 + 1$. The dimension
+> $\dim \ker e = 8$ (by rank--nullity, since $e$ is onto) and the weight
+> table below are the narrative argument of the proof, not formalised.
 
 A meson is a quark--antiquark bound state.  In the flavor
 $\mathrm{SU}(3)_{\mathrm{f}}$ classification, a quark transforms in the fundamental
@@ -66,8 +77,7 @@ $U_q(\mathfrak{sl}_3)$ is not constructed.
 
 **Conditional on $N = 3$.**
 This decomposition requires a three-dimensional fundamental
-($N = 3$): the rank-three object $W$, read as the colour triple since the
-2026-12-05 owner ruling, or the derived approximate flavour triple.  The $N = 3$ question is
+($N = 3$): the rank-three object $W$, read as the colour triple, or the derived approximate flavour triple.  The $N = 3$ question is
 the chapter's central open problem.  The tensor decomposition itself
 is a theorem of $\mathrm{SU}(3)$ representation theory; its applicability
 to QOU depends on resolving how the three-dimensional flavor space

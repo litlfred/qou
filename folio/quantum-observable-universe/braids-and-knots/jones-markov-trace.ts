@@ -6,7 +6,8 @@ export default theorem({
   lean: { ref: "qou:QOU.Braiding.jonesMarkov_H3_conventionD",
     validation: "external",
   },
-  title: "Existence and non-degeneracy of the Markov trace (Jones, 1987)",
+  title: "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
+  provedIn: { cite: "jones1987", locator: "Thm 5.1 (Ocneanu trace: existence and uniqueness); (5.4) (weights on irreducibles); §11 (Temperley–Lieb quotient and the V polynomial)" },
   tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof"],
   cites: [
     "jones1987",
@@ -17,8 +18,18 @@ export default theorem({
     "jimbo1986",
     "temperley-lieb1971",
   ],
-  uses: ["prop:braid-action-tensor", "prop:braiding-eigenvalue-extraction"],
+  uses: [
+    "thm:markov-trace-ring-level",
+    "prop:braid-action-tensor",
+    "prop:braiding-eigenvalue-extraction",
+  ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-10",
+      body:
+        "Split (owner card 2026-12-10 \"Split Jones–Markov (Recommended)\"): existence of the Markov trace for every n over any commutative ring is thm:markov-trace-ring-level (Lean HeckeTemperleyLieb.MarkovTraceRingLevel.markov_trace_ring_level, all n). This block keeps the transcribed statement over C (uniqueness, weights, Schur–Weyl vanishing, TL quotient), proved in jones1987; its n = 3 Lean check is unchanged.",
+    },
     {
       kind: "caveat",
       date: "2026-11-24",
