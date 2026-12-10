@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:uqsu4-casimir-from-full-twist",
+  "kind": "proposition",
+  "title": "The full twist pins the $U_q(\\mathfrak{su}_4)$ Casimir of a Young shape",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-uqsu4-casimir-from-full-twist"
+  ],
+  "cites": [
+    "references/wigner1937",
+    "references/ram1997",
+    "references/jimbo1986",
+    "references/drinfeld1990",
+    "references/reshetikhin-turaev1990"
+  ],
+  "tags": [
+    "jucys-murphy",
+    "full-twist",
+    "wigner-su4",
+    "casimir",
+    "hecke-algebra",
+    "seminormal-form"
+  ],
+  "leanRef": "qou:QOU.Nuclear.UqSU4CasimirFromFullTwist.uqSU4_casimir_from_full_twist",
+  "text": "uqsu4-casimir-from-full-twist.md",
+  "leanSource": "uqsu4-casimir-from-full-twist.lean",
+  "provenance": "authored"
+}
