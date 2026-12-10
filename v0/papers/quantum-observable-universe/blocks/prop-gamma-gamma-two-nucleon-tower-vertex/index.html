@@ -48,7 +48,7 @@
     "two-nucleon",
     "chiral-vertex"
   ],
-  "leanRef": "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.two_nucleon_H12_to_H6_descent",
+  "leanRef": "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.gamma_gamma_two_nucleon_tower_vertex_complete",
   "text": "gamma-gamma-two-nucleon-tower-vertex.md",
   "leanSource": "gamma-gamma-two-nucleon-tower-vertex.lean",
   "provenance": "authored"
@@ -107,7 +107,7 @@ V_i \;=\; \sigma_i\sigma_{i+1}^{-1}
 <li>
 <p><strong>Iterated <code class="language-math math-inline">H_{12} \to H_6 \to H_3</code> two-nucleon Ocneanu factorisation.</strong> Let <code class="language-math math-inline">B_3 \subseteq B_6 \subseteq B_9 \subseteq A</code> be <code class="language-math math-inline">R</code>-subalgebras representing the three-, six-, nine-, and twelve-strand tower levels, equipped with shifted three-strand generator pairs <code class="language-math math-inline">(s_3, s_4)</code> (strands <code class="language-math math-inline">3..5</code>, inside <code class="language-math math-inline">B_6</code>), <code class="language-math math-inline">(s_6, s_7)</code> (strands <code class="language-math math-inline">6..8</code>, inside <code class="language-math math-inline">B_9</code>), and <code class="language-math math-inline">(s_9, s_{10})</code> (strands <code class="language-math math-inline">9..11</code>, inside <code class="language-math math-inline">A</code>) satisfying <code class="language-math math-inline">s_3^2 = h\,s_3 + \mathbf{1}</code>, <code class="language-math math-inline">s_6^2 = h\,s_6 + \mathbf{1}</code>, <code class="language-math math-inline">s_9^2 = h\,s_9 + \mathbf{1}</code>, together with two-step <code class="language-math math-inline">R</code>-linear Ocneanu conditional expectations <code class="language-math math-inline">\mathcal{P}_{12 \to 9}, \mathcal{P}_{9 \to 6}, \mathcal{P}_{6 \to 3} : A \to A</code> at Markov parameter <code class="language-math math-inline">z \in R</code>. Then for every six-strand two-nucleon element <code class="language-math math-inline">w_{12} \in B_6</code> (including two <a href="../../../../../en/quantum-observable-universe/#prop:borromean-two-photon-factorisation">Borromean photon-factorised cores</a> dressed by arbitrary quark-parity tails and an internucleon chiral vertex word on strands <code class="language-math math-inline">0..5</code>) and every pair of shifted three-strand elements <code class="language-math math-inline">y^{(3)} \in \mathrm{span}_R(\mathrm{word}(s_6, s_7)) \subseteq B_9</code>, <code class="language-math math-inline">y^{(4)} \in \mathrm{span}_R(\mathrm{word}(s_9, s_{10}))</code>,</p>
 <pre><code class="language-math math-display">\mathcal{P}_{9 \to 6}\!\bigl(\mathcal{P}_{12 \to 9}(w_{12}\,y^{(3)}\,y^{(4)})\bigr) \;=\; \bigl(\mathrm{tr}_{H_3}(y^{(3)})\,\mathrm{tr}_{H_3}(y^{(4)})\bigr)\,w_{12} \;\in\; B_6.</code></pre>
-<p>When <code class="language-math math-inline">w_{12} = x_1\,y^{(2)}</code> factors into <code class="language-math math-inline">x_1 \in B_3</code> and a disjoint second-block element <code class="language-math math-inline">y^{(2)} \in \mathrm{span}_R(\mathrm{word}(s_3, s_4)) \subseteq B_6</code> under <a href="../../../../../en/quantum-observable-universe/#prop:h3-markov-wenzl-weights">two-row Markov weights</a> and <a href="../../../../../en/quantum-observable-universe/#conj:symmetric-crystal-pair-production">symmetric-crystal pairing</a>, full descent to <code class="language-math math-inline">B_3</code> yields</p>
+<p>When <code class="language-math math-inline">w_{12} = x_1\,y^{(2)}</code> factors into <code class="language-math math-inline">x_1 \in B_3</code> and a disjoint second-block element <code class="language-math math-inline">y^{(2)} \in \mathrm{span}_R(\mathrm{word}(s_3, s_4)) \subseteq B_6</code> under <a href="../../../../../en/quantum-observable-universe/#prop:h3-markov-wenzl-weights">two-row Markov weights</a>, full descent to <code class="language-math math-inline">B_3</code> yields</p>
 <pre><code class="language-math math-display">\mathcal{P}_{6 \to 3}\!\bigl(\mathcal{P}_{9 \to 6}(\mathcal{P}_{12 \to 9}(x_1\,y^{(2)}\,y^{(3)}\,y^{(4)}))\bigr) \;=\; \bigl(\mathrm{tr}_{H_3}(y^{(2)})\,\mathrm{tr}_{H_3}(y^{(3)})\,\mathrm{tr}_{H_3}(y^{(4)})\bigr)\,x_1 \;\in\; B_3.</code></pre>
 </li>
 </ol>
@@ -125,7 +125,7 @@ V_i \;=\; \sigma_i\sigma_{i+1}^{-1}
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-gamma-gamma-two-nucleon-tower-vertex</dd>
 <dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/jones1987</li><li>references/wenzl1988</li><li>references/hoefsmit1974</li></ul></dd>
 <dt>tags</dt><dd><ul><li>pair-production</li><li>two-photon</li><li>hecke-tower</li><li>ocneanu-trace</li><li>two-nucleon</li><li>chiral-vertex</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.two_nucleon_H12_to_H6_descent</dd>
+<dt>leanRef</dt><dd>qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.gamma_gamma_two_nucleon_tower_vertex_complete</dd>
 <dt>text</dt><dd>gamma-gamma-two-nucleon-tower-vertex.md</dd>
 <dt>leanSource</dt><dd>gamma-gamma-two-nucleon-tower-vertex.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

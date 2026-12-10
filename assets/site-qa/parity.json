@@ -64,12 +64,12 @@
   ]
  },
  "candidate": {
-  "pages": 82163,
+  "pages": 82160,
   "counts": {
    "siteNav": 0,
-   "search": 74097,
-   "navbarRow": 74097,
-   "rail": 76784,
+   "search": 74094,
+   "navbarRow": 74094,
+   "rail": 76781,
    "translationMeta": 2817
   },
   "dirs": [

@@ -28392,7 +28392,7 @@
     },
     {
       "id": "qou-8gjf",
-      "title": "Corpus-Wide Knuth Mathematical Writing QA, Voice Overlay, and Authoring Audit Sweep (post folio-assistant-sci#294)",
+      "title": "Corpus-Wide Knuth & Trent Mathematical Writing QA, Voice Overlay (K1-K20), and Authoring Audit Sweep (post folio-assistant-sci#294)",
       "status": "todo",
       "type": "epic",
       "priority": "normal",
@@ -28400,8 +28400,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-10T00:31:49Z",
-      "updatedAt": "2026-12-10T00:31:49Z",
-      "preview": "## Deferred Queue Item (DO NOT RUN TODAY — Queued per Owner Directive 2026-12-09)\n\nRun the full Knuth–Larrabee–Roberts (`STAN-CS-88-1193`) mathematical writing QA audit, `knuth` voice overlay (`voice-overlay-knuth`), and structured exposition cleanup across **all existing `qou` content blocks** (`folio/quantum-observable-universe/` and companion papers) once `litlfred/folio-assistant-sci#294` merg",
+      "updatedAt": "2026-12-10T06:06:00Z",
+      "preview": "## Deferred Queue Item (DO NOT RUN TODAY — Queued per Owner Directive 2026-12-09)\n\nRun the full Knuth–Larrabee–Roberts (`STAN-CS-88-1193`, `knuth-mathematical-writing`) and companion Trent University (`Trent_University_How_To_Write.pdf`, `trent-mathematical-writing`) mathematical writing QA audit, `knuth` voice overlay (`voice-overlay-knuth`, 20 cited rules `K1`–`K20`), and structured exposition c",
       "file": "beans/defs/qou-8gjf--corpus-wide-knuth-mathematical-writing-qa-voice-ov.md",
       "page": "qou-8gjf/"
     },

@@ -17,7 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-cohomological-embedding"
   ],
   "cites": [
-    "references/rosso-jones1993"
+    "references/rosso-jones1993",
+    "references/wenzl1988",
+    "references/jones1987"
   ],
   "tags": [
     "rosso-jones",

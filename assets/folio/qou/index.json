@@ -29249,8 +29249,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.md",
-          "bytes": 34369,
-          "size": "33.6 KB"
+          "bytes": 35320,
+          "size": "34.5 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.ts",
@@ -111739,13 +111739,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-stability.jsonld",
-          "bytes": 892,
-          "size": "892 B"
+          "bytes": 922,
+          "size": "922 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-stability.lean",
-          "bytes": 2530,
-          "size": "2.5 KB"
+          "bytes": 12673,
+          "size": "12.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-stability.md",
@@ -111754,12 +111754,12 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-stability.qa.json",
-          "bytes": 95224,
-          "size": "93.0 KB"
+          "bytes": 97000,
+          "size": "94.7 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/beta-stability.ts",
-          "bytes": 1715,
+          "bytes": 1744,
           "size": "1.7 KB"
         },
         {
@@ -111894,8 +111894,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/box-braid-irreducibility.jsonld",
-          "bytes": 1017,
-          "size": "1017 B"
+          "bytes": 1155,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/box-braid-irreducibility.lean",
@@ -111914,8 +111914,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/box-braid-irreducibility.ts",
-          "bytes": 1715,
-          "size": "1.7 KB"
+          "bytes": 2501,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/branching-identity-isospin-weights.jsonld",
@@ -113769,27 +113769,27 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.jsonld",
-          "bytes": 1636,
+          "bytes": 1652,
           "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.lean",
-          "bytes": 18743,
-          "size": "18.3 KB"
+          "bytes": 34574,
+          "size": "33.8 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.md",
-          "bytes": 4618,
-          "size": "4.5 KB"
+          "bytes": 4545,
+          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.qa.json",
-          "bytes": 48805,
-          "size": "47.7 KB"
+          "bytes": 50766,
+          "size": "49.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gamma-gamma-two-nucleon-tower-vertex.ts",
-          "bytes": 1694,
+          "bytes": 1710,
           "size": "1.7 KB"
         },
         {
@@ -113864,13 +113864,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/generator-volume-decomposition.jsonld",
-          "bytes": 939,
-          "size": "939 B"
+          "bytes": 1042,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/generator-volume-decomposition.lean",
-          "bytes": 11171,
-          "size": "10.9 KB"
+          "bytes": 16162,
+          "size": "15.8 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/generator-volume-decomposition.md",
@@ -113879,13 +113879,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/generator-volume-decomposition.qa.json",
-          "bytes": 96497,
-          "size": "94.2 KB"
+          "bytes": 97476,
+          "size": "95.2 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/generator-volume-decomposition.ts",
-          "bytes": 1120,
-          "size": "1.1 KB"
+          "bytes": 1417,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/geom-universality.jsonld",
@@ -113929,8 +113929,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.jsonld",
-          "bytes": 1206,
+          "bytes": 1276,
           "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.lean",
+          "bytes": 10612,
+          "size": "10.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.md",
@@ -113939,12 +113944,12 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.qa.json",
-          "bytes": 112860,
-          "size": "110.2 KB"
+          "bytes": 113849,
+          "size": "111.2 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts",
-          "bytes": 8346,
+          "bytes": 8366,
           "size": "8.2 KB"
         },
         {
@@ -114239,8 +114244,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/hyperelliptic-z5-classification.ts",
-          "bytes": 763,
-          "size": "763 B"
+          "bytes": 1433,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/inductive-gb-reduction-proof.jsonld",
@@ -114719,8 +114724,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-proof.md",
-          "bytes": 2083,
-          "size": "2.0 KB"
+          "bytes": 2741,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-proof.ts",
@@ -114729,13 +114734,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.jsonld",
-          "bytes": 1391,
+          "bytes": 1392,
           "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.lean",
-          "bytes": 954,
-          "size": "954 B"
+          "bytes": 12861,
+          "size": "12.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.md",
@@ -114744,12 +114749,12 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.qa.json",
-          "bytes": 1997,
-          "size": "2.0 KB"
+          "bytes": 2945,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.ts",
-          "bytes": 1553,
+          "bytes": 1554,
           "size": "1.5 KB"
         },
         {
@@ -115299,8 +115304,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/mirror-baseline-cancellation.jsonld",
-          "bytes": 898,
-          "size": "898 B"
+          "bytes": 965,
+          "size": "965 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/mirror-baseline-cancellation.lean",
+          "bytes": 5315,
+          "size": "5.2 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/mirror-baseline-cancellation.md",
@@ -115309,12 +115319,12 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/mirror-baseline-cancellation.qa.json",
-          "bytes": 1252,
-          "size": "1.2 KB"
+          "bytes": 2204,
+          "size": "2.2 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/mirror-baseline-cancellation.ts",
-          "bytes": 1632,
+          "bytes": 1646,
           "size": "1.6 KB"
         },
         {
@@ -116414,13 +116424,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.jsonld",
-          "bytes": 1357,
+          "bytes": 1358,
           "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.lean",
-          "bytes": 783,
-          "size": "783 B"
+          "bytes": 15794,
+          "size": "15.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.md",
@@ -116429,12 +116439,12 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.qa.json",
-          "bytes": 1305,
-          "size": "1.3 KB"
+          "bytes": 2330,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.ts",
-          "bytes": 1496,
+          "bytes": 1497,
           "size": "1.5 KB"
         },
         {
@@ -116814,13 +116824,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.jsonld",
-          "bytes": 1264,
+          "bytes": 1263,
           "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.lean",
-          "bytes": 4807,
-          "size": "4.7 KB"
+          "bytes": 14651,
+          "size": "14.3 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.md",
@@ -116829,12 +116839,12 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.qa.json",
-          "bytes": 121228,
-          "size": "118.4 KB"
+          "bytes": 122208,
+          "size": "119.3 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/silver-ratio-beta-decay-null.ts",
-          "bytes": 2756,
+          "bytes": 2753,
           "size": "2.7 KB"
         },
         {
@@ -117114,13 +117124,13 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/tetrahedron-edge-q-weyl-bridge.jsonld",
-          "bytes": 1635,
+          "bytes": 1636,
           "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/tetrahedron-edge-q-weyl-bridge.lean",
-          "bytes": 785,
-          "size": "785 B"
+          "bytes": 12357,
+          "size": "12.1 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/tetrahedron-edge-q-weyl-bridge.md",
@@ -117129,12 +117139,12 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/tetrahedron-edge-q-weyl-bridge.qa.json",
-          "bytes": 1188,
-          "size": "1.2 KB"
+          "bytes": 2197,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/tetrahedron-edge-q-weyl-bridge.ts",
-          "bytes": 1849,
+          "bytes": 1879,
           "size": "1.8 KB"
         },
         {
@@ -127379,8 +127389,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/golden-skew-dual-node.lean",
-          "bytes": 3580,
-          "size": "3.5 KB"
+          "bytes": 13439,
+          "size": "13.1 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/golden-skew-dual-node.md",
@@ -127389,13 +127399,13 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/golden-skew-dual-node.qa.json",
-          "bytes": 79484,
-          "size": "77.6 KB"
+          "bytes": 80379,
+          "size": "78.5 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/golden-skew-dual-node.ts",
-          "bytes": 764,
-          "size": "764 B"
+          "bytes": 1207,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/gram-determinant-plancherel-ratio.jsonld",
@@ -129014,13 +129024,13 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/nuclear-spin-parity.jsonld",
-          "bytes": 957,
-          "size": "957 B"
+          "bytes": 963,
+          "size": "963 B"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/nuclear-spin-parity.lean",
-          "bytes": 4015,
-          "size": "3.9 KB"
+          "bytes": 7283,
+          "size": "7.1 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/nuclear-spin-parity.md",
@@ -129029,13 +129039,13 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/nuclear-spin-parity.qa.json",
-          "bytes": 76407,
-          "size": "74.6 KB"
+          "bytes": 77214,
+          "size": "75.4 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/nuclear-spin-parity.ts",
-          "bytes": 832,
-          "size": "832 B"
+          "bytes": 1121,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/nuclear-stability-decay-hadron-half-life-intro.jsonld",
@@ -129569,8 +129579,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/rj-canonical-inner-product.jsonld",
-          "bytes": 909,
-          "size": "909 B"
+          "bytes": 965,
+          "size": "965 B"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/rj-canonical-inner-product.md",
@@ -129584,8 +129594,8 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/rj-canonical-inner-product.ts",
-          "bytes": 4372,
-          "size": "4.3 KB"
+          "bytes": 5407,
+          "size": "5.3 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/rj-inner-product-interpretation.jsonld",
@@ -131369,8 +131379,13 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.jsonld",
-          "bytes": 1819,
-          "size": "1.8 KB"
+          "bytes": 1904,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.lean",
+          "bytes": 10301,
+          "size": "10.1 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.md",
@@ -131379,13 +131394,13 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.qa.json",
-          "bytes": 3376,
-          "size": "3.3 KB"
+          "bytes": 5171,
+          "size": "5.0 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.ts",
-          "bytes": 2536,
-          "size": "2.5 KB"
+          "bytes": 2636,
+          "size": "2.6 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/type-b-folded-crystal-combinatorics-proof.jsonld",
