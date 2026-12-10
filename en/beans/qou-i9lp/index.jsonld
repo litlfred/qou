@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i9lp",
+  "dcterms:title": "Intent as LP-face tie-breaking: no precise qou statement yet",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-10T19:33:05Z",
+  "dcterms:modified": "2026-12-10T19:33:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i9lp--intent-as-lp-face-tie-breaking.md"
+  },
+  "dcterms:description": "Owner card 2026-12-10: \"Intent as LP tie-breaking\" plus \"add tracking beans... see if provable or resoanable conjecture. if so add to main paper.\" VERDICT 2026-12-10 (category-foundations sibling): bean only, no paper text. The optimisation fact is classical and true: at a degenerate optimal face of an LP, an infinitesimal generic tilt of the objective selects a single vertex of that face at zero first-order cost (lexicographic / perturbation rule; Dantzig, Charnes). Calling that selection 'intent' would be a model axiom, not a theorem, and the ILP over crossing integers that note 3d4ee20c refers to (with H_can, 'Prop 13.5.1') does not exist on main (analyst 2026-12-10, foundations-analysis.md note 7.3, 7.7, 7.10). To turn this into a conjecture or proposition: (1) define the LP/ILP whose optimal face is meant (which polytope, which objective, which integrality); (2) then the tie-break statement is a cited proposition and the identification with def:observation's intent is a stated model axiom with energy conserved. Do not ingest 7.5 (pressure tilt / pair production)."
+}

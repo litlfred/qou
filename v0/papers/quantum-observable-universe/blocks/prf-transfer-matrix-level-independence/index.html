@@ -26,7 +26,7 @@
     "papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence",
     "papers/quantum-observable-universe/blocks/lem-tmli-constituent-composite-agreement",
     "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product"
   ],
   "text": "transfer-matrix-level-independence-proof.md",
@@ -68,7 +68,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>(1) Constituent-composite agreement.</strong> Under the generator-monotone hypothesis (or a cyclic rotation of it), <a href="../../../../../en/quantum-observable-universe/#lem:tmli-constituent-composite-agreement">constituent-composite agreement</a> gives <code class="language-math math-inline">\prod \hat{V}_i^{\mathrm{const}} = \mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) = P_{K_{\mathfrak{H}}}(q)</code> as exact elements of the coefficient ring. A cyclic rotation is a conjugation, which does not change the trace, so the rotated case reduces to the monotone one.</p>
 <p><strong>(2) Path independence on <code class="language-math math-inline">\mathcal{S}_p</code>.</strong> All braiding takes place within the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a> (<a href="../../../../../en/quantum-observable-universe/#conj:vertex-is-exceptional-divisor">vertex operators factor through <code class="language-math math-inline">\mathcal{S}_p</code></a>, a conjecture, so this step is conditional on it), so a braiding operation is recorded by the braid word it produces. If <code class="language-math math-inline">T_1</code> and <code class="language-math math-inline">T_2</code> give isotopy-equivalent configurations, their words <code class="language-math math-inline">\beta_1, \beta_2</code> have ambient-isotopic closures, and by Markov's theorem they are related by a finite sequence of conjugations and stabilisations. It suffices to check that <code class="language-math math-inline">\widehat{\mathrm{tr}}_M</code> is unchanged by each move.</p>
 <ul>
-<li>Conjugation leaves <code class="language-math math-inline">\mathrm{tr}_M</code> unchanged (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones--Markov trace</a>), and it changes neither <code class="language-math math-inline">N</code> nor the exponent sum <code class="language-math math-inline">e</code>, so the normalising factor is unchanged too.</li>
+<li>Conjugation leaves <code class="language-math math-inline">\mathrm{tr}_M</code> unchanged (<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-ring-level">Jones--Markov trace</a>), and it changes neither <code class="language-math math-inline">N</code> nor the exponent sum <code class="language-math math-inline">e</code>, so the normalising factor is unchanged too.</li>
 <li>A positive stabilisation <code class="language-math math-inline">\beta \mapsto \beta\sigma_N</code> multiplies <code class="language-math math-inline">\mathrm{tr}_M</code> by <code class="language-math math-inline">z</code> and raises both <code class="language-math math-inline">N</code> and <code class="language-math math-inline">e</code> by one, which multiplies the normalising factor by <code class="language-math math-inline">(z z_-)^{-1/2}(z/z_-)^{-1/2} = z^{-1}</code>.</li>
 <li>A negative stabilisation <code class="language-math math-inline">\beta \mapsto \beta\sigma_N^{-1}</code> multiplies <code class="language-math math-inline">\mathrm{tr}_M</code> by <code class="language-math math-inline">z_-</code>, raises <code class="language-math math-inline">N</code> by one and lowers <code class="language-math math-inline">e</code> by one, which multiplies the normalising factor by <code class="language-math math-inline">(z z_-)^{-1/2}(z/z_-)^{1/2} = z_-^{-1}</code>.</li>
 </ul>
@@ -83,7 +83,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prf:transfer-matrix-level-independence</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence</li><li>papers/quantum-observable-universe/blocks/lem-tmli-constituent-composite-agreement</li><li>papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-product</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence</li><li>papers/quantum-observable-universe/blocks/lem-tmli-constituent-composite-agreement</li><li>papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-product</li></ul></dd>
 <dt>text</dt><dd>transfer-matrix-level-independence-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

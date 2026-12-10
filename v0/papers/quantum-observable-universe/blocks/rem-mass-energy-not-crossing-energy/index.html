@@ -24,11 +24,11 @@
   "kind": "remark",
   "title": "Energy is not crossing energy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-energy",
+    "papers/quantum-observable-universe/blocks/cor-braid-rest-energy",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-mass-energy",
+  "interprets": "papers/quantum-observable-universe/blocks/cor-braid-rest-energy",
   "cites": [
     "references/reshetikhin1991"
   ],
@@ -67,7 +67,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-mass-energy-not-crossing-energy</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:mass-energy-not-crossing-energy">en/quantum-observable-universe/#rem:mass-energy-not-crossing-energy</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark</span> <strong>Energy is not crossing energy.</strong> The rest energy <code class="language-math math-inline">\mathfrak{E} = \mathfrak{m} \cdot c_q^2</code> (<a href="../../../../../en/quantum-observable-universe/#prop:mass-energy">mass--energy equivalence</a>) and the crossing energy <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}}</code> (<a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">crossing energy</a>) are distinct quantities. No identity <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = \mathfrak{E}</code> holds across all braids.</p>
+<p><span class="fa-block-kind">Remark</span> <strong>Energy is not crossing energy.</strong> The rest energy <code class="language-math math-inline">\mathfrak{E} = \mathfrak{m} \cdot c_q^2</code> (<a href="../../../../../en/quantum-observable-universe/#cor:braid-rest-energy">rest energy of a braid class</a>) and the crossing energy <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}}</code> (<a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">crossing energy</a>) are distinct quantities. No identity <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = \mathfrak{E}</code> holds across all braids.</p>
 <p><strong>Counterexample.</strong> The mass of a braid class is the framing-corrected trace <code class="language-math math-inline">(1+q^2)^n q^{-n-2w(\beta)} \int_A \rho(\beta)</code> (<a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a>). Take the trivial braid on <code class="language-math math-inline">n</code> strands and a normalised Markov trace, <code class="language-math math-inline">\int_A \rho(1) = 1</code>. Then <code class="language-math math-inline">\mathfrak{E}_{\mathrm{cross}} = 0</code> because there are no crossings, whereas <code class="language-math math-inline">\mathfrak{m} = (1+q^2)^n q^{-n} \neq 0</code>, so the Legendre rest energy <code class="language-math math-inline">\mathfrak{E} = \mathfrak{m}\,c_q^2</code> is nonzero.</p>
 <p><strong>Why the two differ.</strong> The crossing energy sums <code class="language-math math-inline">q</code> or <code class="language-math math-inline">-q^{-1}</code> additively over individual crossings prior to tracing. By contrast, <code class="language-math math-inline">\mathfrak{E}</code> arises from the Legendre transform (<a href="../../../../../en/quantum-observable-universe/#def:categorical-hamiltonian">categorical Hamiltonian</a>) applied to a traced holonomy observable, and the quantum trace <span class="cite" data-keys="reshetikhin1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/reshetikhin1991/">Reshetikhin and Turaev 1991</a>]</span> is not additive over crossings. On two strands of the fundamental representation of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code>, with <code class="language-math math-inline">K = \mathrm{diag}(q, q^{-1})</code> and the braiding <code class="language-math math-inline">\check{R}</code> normalised to eigenvalue <code class="language-math math-inline">q</code> on the symmetric square, <code class="language-math math-inline">\mathrm{Tr}((K \otimes K)\check{R}) = q(q^2+1)</code> and <code class="language-math math-inline">\mathrm{Tr}((K \otimes K)\check{R}^2) = (q^2+1)(q^4+1)/q^2</code>.</p>
 <p>Whether some auxiliary functional is simultaneously additive over crossings and determined by the framed trace remains open; one candidate is the logarithm of the framed trace, whose framing factor contributes the crossing-additive term <code class="language-math math-inline">-2w(\beta)\log q</code>.</p>
@@ -81,8 +81,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:mass-energy-not-crossing-energy</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Energy is not crossing energy</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-mass-energy</li><li>papers/quantum-observable-universe/blocks/def-crossing-energy</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li></ul></dd>
-<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-mass-energy</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/cor-braid-rest-energy</li><li>papers/quantum-observable-universe/blocks/def-crossing-energy</li><li>papers/quantum-observable-universe/blocks/def-mass-identity</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/cor-braid-rest-energy</dd>
 <dt>cites</dt><dd>references/reshetikhin1991</dd>
 <dt>text</dt><dd>mass-energy-equivalence-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

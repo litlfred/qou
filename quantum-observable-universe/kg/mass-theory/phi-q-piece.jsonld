@@ -15,7 +15,7 @@
   "title": "Φ$_q$-piece sub-link $K_S$ of a braid closure",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-bloch-group",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "cites": [
     "references/kauffman1991",

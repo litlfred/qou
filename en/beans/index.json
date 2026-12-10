@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2250,
+      "count": 2259,
       "unit": "open beans"
     }
   },
@@ -16689,6 +16689,21 @@
       "page": "qou-3l2l/"
     },
     {
+      "id": "qou-3l5n",
+      "title": "Paper-only numbers with no production producer: Q_beta prose tables, ft/log ft, colour and bond literals",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T20:00:00Z",
+      "updatedAt": "2026-12-10T20:00:00Z",
+      "preview": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Unwitnessed (",
+      "file": "beans/defs/qou-3l5n--unwitnessed-paper-numbers-no-producer.md",
+      "page": "qou-3l5n/"
+    },
+    {
       "id": "qou-3lsb",
       "title": "GAP-4: cluster/halo deviations below max-contact (⁶Li α+d, ⁹Be)",
       "status": "todo",
@@ -18823,6 +18838,21 @@
       "preview": "The document is directly on two active fronts (Hahn-Exton q-Bessel identification, q-Borel/q-Laplace confluence) and has no ref() entry. Create one before anything cites it; the ledger row must carry id null until then so the false join to the monograph key is not propagated.\n\nSource: `library/arxiv-1105.1998v3/1105.1998v3.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent asses",
       "file": "beans/defs/qou-4hdw--add-reference-for-11051998v3pdf-at-contentschemare.md",
       "page": "qou-4hdw/"
+    },
+    {
+      "id": "qou-4hp0",
+      "title": "Witness the 4 literals of conj:inter-nucleon-channel-color-tube from color-tube-qdim-ah-mix (owner check on the q-dim assumption)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T20:00:00Z",
+      "updatedAt": "2026-12-10T20:00:00Z",
+      "preview": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `bring",
+      "file": "beans/defs/qou-4hp0--witness-colour-tube-w-literals.md",
+      "page": "qou-4hp0/"
     },
     {
       "id": "qou-4hq0",
@@ -36797,6 +36827,21 @@
       "preview": "## Round 85 Progress (`litlfred/qou#8312`)\n- **Lean 4.24.0 Module**: `folio/quantum-observable-universe/lean/QOU/QBeta/SurrealGradeSqueezeAndBarChainTorsionBrick.lean` (`0` `sorry`, `0` `axiom`, `0` warnings; `0` CRITICAL, `0` major, `0` advisory across all 7 static audits).\n- **80-dps Probe & Witness**: `computations/probes/surreal_grade_squeeze_and_bar_chain_torsion_brick_probe.py` & `computatio",
       "file": "beans/defs/qou-b55d--gap-normalizationorder-map-between-integer-ρ-fν.md",
       "page": "qou-b55d/"
+    },
+    {
+      "id": "qou-b5bb",
+      "title": "Witness schrodinger-color-falsifiability table4 literals (9) from schrodinger-color-bujack-q0",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T20:00:00Z",
+      "updatedAt": "2026-12-10T20:00:00Z",
+      "preview": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `predi",
+      "file": "beans/defs/qou-b5bb--witness-schrodinger-colour-table4.md",
+      "page": "qou-b5bb/"
     },
     {
       "id": "qou-b5gu",
@@ -55650,6 +55695,21 @@
       "page": "qou-i9iz/"
     },
     {
+      "id": "qou-i9lp",
+      "title": "Intent as LP-face tie-breaking: no precise qou statement yet",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T19:33:05Z",
+      "updatedAt": "2026-12-10T19:33:05Z",
+      "preview": "Owner card 2026-12-10: \"Intent as LP tie-breaking\" plus \"add tracking beans... see if provable or resoanable conjecture. if so add to main paper.\" VERDICT 2026-12-10 (category-foundations sibling): bean only, no paper text. The optimisation fact is classical and true: at a degenerate optimal face of an LP, an infinitesimal generic tilt of the objective selects a single vertex of that face at zero ",
+      "file": "beans/defs/qou-i9lp--intent-as-lp-face-tie-breaking.md",
+      "page": "qou-i9lp/"
+    },
+    {
       "id": "qou-i9q6",
       "title": "EPIC [Q-Drain-7]: Eightfold Way, Ribbon Hypercharge T2 & Math-Only QFT / Standard Model Cores",
       "status": "in-progress",
@@ -60527,6 +60587,21 @@
       "preview": "## Progress Note (2026-11-16)\n- Formalized G2-opt2 T(2,9) 3-colour-tube harmonic structure (crossing number 9 = 3*3, Seifert genus 4 = Bring genus, 3-tube Casimir sum 3*(4/3) = 4) in `QOU/Eightfold/T29FluxTubeLatticeAndColourDisc.lean` (`t29_three_colour_tube_and_bring_genus_certificate`) + 50-dps probe `t29_flux_tube_lattice_and_colour_disc_probe.py` (PR `litlfred/qou#8168`, head `bca84d0884fa3fb",
       "file": "beans/defs/qou-k4l2--g2-opt2-flux-tube-qou-qpj9-gluon-flux-tube-explici.md",
       "page": "qou-k4l2/"
+    },
+    {
+      "id": "qou-k4lp",
+      "title": "Loop-parameter lift: q lifts d to first order iff d^2-4 is a unit; no lift through a branch point",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T19:33:05Z",
+      "updatedAt": "2026-12-10T19:33:05Z",
+      "preview": "Tracking bean for prop:loop-parameter-lift (Vol I, quantum-observable-universes, after rem:q-generic-ground-ring). PROVED at stage T2: QOU.PreTranscription.T2LoopParameterLift.loop_parameter_lift (any commutative ring, dual numbers, no division). Owner card 2026-12-10: \"q(x) lift of d(x) as proposition\". Gives the algebraic reason for qou-v1jg (q-gradient interface forced through q = 1): at d = -2",
+      "file": "beans/defs/qou-k4lp--loop-parameter-lift.md",
+      "page": "qou-k4lp/"
     },
     {
       "id": "qou-k4oq",
@@ -70550,6 +70625,21 @@
       "page": "qou-nwhg/"
     },
     {
+      "id": "qou-nxh8",
+      "title": "Witness the spectral-decomposition-qvalue-* literals (26) from spectral_decomposition_qvalue_d.py",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T20:00:00Z",
+      "updatedAt": "2026-12-10T20:00:00Z",
+      "preview": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `predi",
+      "file": "beans/defs/qou-nxh8--witness-spectral-decomposition-qvalue-literals.md",
+      "page": "qou-nxh8/"
+    },
+    {
       "id": "qou-nxhw",
       "title": "RSK bridge: close branching_two_one + sum_dimSYT_eq_involution",
       "status": "completed",
@@ -71045,6 +71135,21 @@
       "preview": "**File:** `QOU/BraidsAndKnots/YoungDiagramKernel.lean` (QOU)  ·  1 cited sorry(s)\n**GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/content/quantum-observable-universe/lean/QOU/BraidsAndKnots/YoungDiagramKernel.lean\n\n### `covariance_kernel_conjecture`  —  line 295  ·  tier **B** (infra-blocked / open-conjecture)\n- **Proposition:** `theorem covaria",
       "file": "beans/defs/qou-o29t--provelean-covariance-kernel-conjecture-theorem-cov.md",
       "page": "qou-o29t/"
+    },
+    {
+      "id": "qou-o2cr",
+      "title": "Observation-closure reading (remark beside def:observation)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T19:33:05Z",
+      "updatedAt": "2026-12-10T19:33:05Z",
+      "preview": "Tracking bean for rem:observation-closure-reading. Owner card 2026-12-10: \"Observation-closure reading as remark\". Interpretation only: an observation's readout is a closed diagram, blind to the probe's conjugation (trace cyclicity, thm:categorical-trace-properties) and transcription-independent (prop:closed-diagram-observer-independence). Close when the PR merges.",
+      "file": "beans/defs/qou-o2cr--observation-closure-reading.md",
+      "page": "qou-o2cr/"
     },
     {
       "id": "qou-o2dk",
@@ -81671,6 +81776,21 @@
       "page": "qou-rmlj/"
     },
     {
+      "id": "qou-rmn7",
+      "title": "Witness the recomputed-low-isotope-mass-table table2/3 literals (20) from the tr-m-q-hecke-seminormal producer",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T20:00:00Z",
+      "updatedAt": "2026-12-10T20:00:00Z",
+      "preview": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `mass-",
+      "file": "beans/defs/qou-rmn7--witness-low-isotope-mass-table-literals.md",
+      "page": "qou-rmn7/"
+    },
+    {
       "id": "qou-rn0v",
       "title": "GAP: q-Gaussian Lean variance is halved (qGaussianVariance should be 2nt/q²)",
       "status": "todo",
@@ -86265,6 +86385,21 @@
       "preview": "aganagic2018 is held (Trans Moscow Math Soc 79 1-83, authors Aganagic, Frenkel, Okounkov) but no .md block cites it; Aganagic named once. The q-Geometric Langlands conjecture and q-opers blocks should cite it and say how QOU's statement relates (same correspondence, a special case, or different). Math positioning - ask owner before PR.\n\n2026-11-23 (Worker 24): DOI-verified bibliography entries and",
       "file": "beans/defs/qou-t7de--prior-art-positioning-q-langlands-aganagic-frenkel.md",
       "page": "qou-t7de/"
+    },
+    {
+      "id": "qou-t7mn",
+      "title": "Trace-monoid remark on braid words (cited)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T19:33:05Z",
+      "updatedAt": "2026-12-10T19:33:05Z",
+      "preview": "Tracking bean for rem:trace-monoid-braid-words (Vol I, quantum-universes, after def:quantum-universe), branch claude/category-speculations-followup-2026-12-10. Owner card 2026-12-10, verbatim option: \"Trace-monoid remark, cited\". Cited background (Cartier-Foata 1969, Mazurkiewicz 1977, Diekert-Rozenberg 1995, Garside 1969, El-Rifai-Morton 1994; four bib entries added, marked unverified: verify DOI",
+      "file": "beans/defs/qou-t7mn--trace-monoid-remark-on-braid-words.md",
+      "page": "qou-t7mn/"
     },
     {
       "id": "qou-t7mt",
@@ -110387,14 +110522,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 27,
-        "total": 937,
+        "total": 942,
         "closed": 349,
-        "open": 588,
+        "open": 593,
         "inProgress": 27,
-        "todo": 561,
+        "todo": 566,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.37246531483457845,
+        "share": 0.37048832271762205,
         "page": "qou-10v9/"
       },
       {
@@ -110622,9 +110757,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 425,
-    "openTotal": 2250,
-    "coveredOpen": 1812,
+    "orphanOpen": 429,
+    "openTotal": 2259,
+    "coveredOpen": 1817,
     "duplicateIds": 0
   }
 }

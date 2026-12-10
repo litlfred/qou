@@ -26,7 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
     "papers/quantum-observable-universe/blocks/prop-graded-markov-trace-from-gs-filtration",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "tags": [
     "tier:keystone",
@@ -77,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Conjecture</span> <strong>Existence of the graded Markov trace on the GS filtration (categorical existence).</strong> <strong>Theorem (existence of the graded Markov trace).</strong>
 <em>Let <code class="language-math math-inline">H_n(R, q)</code> carry the Gröbner–Shirshov confinement filtration <code class="language-math math-inline">J^\bullet(q)</code> (<a href="../../../../../en/quantum-observable-universe/#def:confinement-level">confinement level</a>). For every filtration level <code class="language-math math-inline">\ell \in \{0, 1, \ldots, \ell(K, q)\}</code>, there exists a well-defined real-valued functional</em></p>
 <pre><code class="language-math math-display">  \mathrm{tr}_{M, \ell} \colon J^\ell(q) / J^{\ell+1}(q) \;\longrightarrow\; \mathbb{R}</code></pre>
-<p><em>obtained as the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> of the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a>) along the projection <code class="language-math math-inline">J^\ell(q) \twoheadrightarrow J^\ell(q) / J^{\ell+1}(q)</code>. The sequence <code class="language-math math-inline">\ell \mapsto \mathrm{tr}_{M, \ell}(T_w)</code> depends only on the GS-normal form of <code class="language-math math-inline">T_w</code>.</em></p>
+<p><em>obtained as the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> of the Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> (<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-ring-level">Jones–Markov trace</a>) along the projection <code class="language-math math-inline">J^\ell(q) \twoheadrightarrow J^\ell(q) / J^{\ell+1}(q)</code>. The sequence <code class="language-math math-inline">\ell \mapsto \mathrm{tr}_{M, \ell}(T_w)</code> depends only on the GS-normal form of <code class="language-math math-inline">T_w</code>.</em></p>
 <p><strong>Categorical statement.</strong> The Markov trace acts as a cyclic 0-cocycle on the Hochschild complex. It preserves the filtration, inducing a sequence of functionals on the associated graded pieces.</p>
 <p><strong>Conjectural status.</strong> The claim is rigorous over any commutative ring <code class="language-math math-inline">R</code> where <code class="language-math math-inline">\mathrm{tr}_M</code> and <code class="language-math math-inline">J^\bullet(q)</code> exist. Proving it requires a precise definition of the confinement level, constructing <code class="language-math math-inline">\mathrm{gr}^\ell H_n(R, q)</code>, and proving that <code class="language-math math-inline">\mathrm{tr}_M</code> preserves the filtration.</p>
 <p><strong>Empirical witness.</strong> The formal derivation emits exact algebraic values for the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a>, <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>, and deuteron atoms. These agree with the Habiro-side values to a relative tolerance of <code class="language-math math-inline">10^{-9}</code>.</p>
@@ -91,7 +91,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:gs-graded-markov-trace-existence</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Existence of the graded Markov trace on the GS filtration (categorical existence)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence</li><li>papers/quantum-observable-universe/blocks/prop-graded-markov-trace-from-gs-filtration</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence</li><li>papers/quantum-observable-universe/blocks/prop-graded-markov-trace-from-gs-filtration</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:keystone</li><li>gs-filtration</li><li>spectral-sequence</li><li>graded-trace</li><li>markov-trace</li><li>noncomputable-opaque</li><li>closure-tier-b</li><li>phase-2-sprint-4-discharge</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence</dd>
 <dt>text</dt><dd>gs-graded-markov-trace-existence.md</dd>

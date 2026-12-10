@@ -2229,6 +2229,15 @@
 <td style="text-align:right">—</td>
 <td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md"><code>conj:lipkin-nogami-shared-core-qbeta-qalpha</code></a> (<code>2,542</code>-nuclide subset: <code>5.7 × 10⁻³ %</code> median)</td>
 </tr>
+<tr>
+<td style="text-align:left">Colour-tube arm: inter-nucleon colour tube (four-hinge octahedral channel) on \(T_d\) radial stars, rest mass, all measured (\(A \ge 2\); <a href="https://github.com/litlfred/qou/blob/main/computations/probes/color-tube-extensive-channel-binding-mass.witness.json">witness</a>)</td>
+<td style="text-align:right"><code>2542</code></td>
+<td style="text-align:right"><code>1.89 × 10⁻² %</code></td>
+<td style="text-align:right"><strong><code>1.58 × 10⁻² %</code></strong></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Selected</a></strong>: the cavity weight \(w_{\mathrm{tube}} = 4 w_{\mathrm{hinge}}\) (four-hinge polar triangulation) is one of two channels the probe evaluates (the other, balanced shelling \(b_{\mathrm{pair}}\rho_{q_1}^4\), gives <code>1.73 × 10⁻² %</code>); no proved result fixes it (the Lean class <code>InterNucleonColorTubeExtensiveChannel</code> leaves \(w_{\mathrm{tube}}\) free) and no preregistration names it, so the better-scoring channel is reported (owner card 2026-12-10, agent check); rests on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md"><code>conj:inter-nucleon-channel-color-tube</code></a> (<a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight.md"><code>thm:color-tube-extensive-channel-and-spectral-pair-weight</code></a>; binding <code>1.80 %</code> median; \(O_h\) stars <code>1.52 × 10⁻² %</code>)</td>
+</tr>
 </tbody></table></div>
 <p><strong>How a binding error reaches the rest mass.</strong> The scored table obeys \(M_{\mathrm{nuc}}^{\mathrm{pred}} = Z m_p^{\mathrm{pred}} + N m_n^{\mathrm{pred}} - B^{\mathrm{pred}}\), so \(M^{\mathrm{pred}} - M^{\mathrm{exp}} = N\,\delta_n + Z\,\delta_p - (B^{\mathrm{pred}} - B_{\mathrm{AME}})\) with the constituent neutron offset \(\delta_n = -0.0172\;\mathrm{MeV}\). Binding is on average <code>0.866%</code> of the mass, so the mean binding error of <code>5.84%</code> contributes <code>0.0504%</code> to the mass error, and a <code>1%</code> change in \(B\) moves \(M\) by about <code>0.866%</code> of itself. The neutron offset alone leaves a floor of <code>0.0011%</code> that no binding change reaches; the two terms add in <code>117</code> of <code>2,542</code> nuclides. The \(\sigma\)-pull columns are set by keV-level \(B_{\mathrm{AME}}\) and nucleon-mass uncertainties, so they move only when binding is accurate to about a keV. Diagnostic: <a href="https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-06-binding-to-mass-propagation.md"><code>docs/audits/2026-12-06-binding-to-mass-propagation.md</code></a>.</p>
 <h4 id="table-3-1c-representative-nuclide-mass-binding-benchmarks-a-2-to-238">Table 3.1c: Representative Nuclide Mass &amp; Binding Benchmarks (\(A = 2 \to 238\))</h4>
@@ -5478,6 +5487,12 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 <td style="text-align:right"><code>2ed2b9d5a1bb</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, &amp; K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, &amp; A &gt;= 210 Q_alpha 7.476% med, conditional)</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/probes/color-tube-extensive-channel-binding-mass.witness.json"><code>computations/probes/color-tube-extensive-channel-binding-mass.witness.json</code></a></td>
+<td style="text-align:right"><code>66b4aa661e4f</code></td>
+<td style="text-align:left"><code>allPassed: true</code></td>
+<td style="text-align:left">§3.1b (inter-nucleon colour tube, four-hinge channel, on T_d radial stars: 2,542-nuclide rest mass 0.0158 % median, selected channel)</td>
 </tr>
 </tbody></table></div>
 </main>

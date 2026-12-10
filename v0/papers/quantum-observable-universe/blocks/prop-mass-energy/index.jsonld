@@ -12,12 +12,11 @@
   ],
   "label": "prop:mass-energy",
   "kind": "proposition",
-  "title": "Mass--energy equivalence from the causal-cone Legendre transform ($\\mathfrak{E} = \\mathfrak{m} \\cdot c_q^2$)",
+  "title": "Mass--energy equivalence from the causal-cone Legendre transform ($E = m\\,c_q^2$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-hamiltonian",
     "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
-    "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/conj-braid-boost-inertial-equivalence"
+    "papers/quantum-observable-universe/blocks/prop-energy-momentum-relation"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-mass-energy"

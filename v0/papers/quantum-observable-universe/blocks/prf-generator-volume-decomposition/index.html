@@ -25,7 +25,7 @@
   "title": "Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
   ],
   "text": "generator-volume-decomposition-proof.md",
@@ -63,7 +63,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-generator-volume-decomposition</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:generator-volume-decomposition">en/quantum-observable-universe/#prf:generator-volume-decomposition</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence.</strong> The decomposition has two ingredients of different strength. The first is local and exact: everything that happens at one generator <code class="language-math math-inline">\sigma_i</code> collapses, by the Hecke relation, to a linear expression <code class="language-math math-inline">a_i\sigma_i + b_i</code>, whose coefficients a <code class="language-math math-inline">2\times 2</code> transfer matrix computes. The second is global: the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Markov trace</a> of the whole word has to split into one factor per generator, so that its logarithm becomes a sum of generator volumes. The Markov property delivers that splitting for words in which the generators appear in increasing order, each in one contiguous block. The proof derives the local step in full, derives the splitting for words of that ordered form, and names the ordering as the hypothesis on which the decomposition of the nuclear word rests.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence.</strong> The decomposition has two ingredients of different strength. The first is local and exact: everything that happens at one generator <code class="language-math math-inline">\sigma_i</code> collapses, by the Hecke relation, to a linear expression <code class="language-math math-inline">a_i\sigma_i + b_i</code>, whose coefficients a <code class="language-math math-inline">2\times 2</code> transfer matrix computes. The second is global: the <a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-ring-level">Markov trace</a> of the whole word has to split into one factor per generator, so that its logarithm becomes a sum of generator volumes. The Markov property delivers that splitting for words in which the generators appear in increasing order, each in one contiguous block. The proof derives the local step in full, derives the splitting for words of that ordered form, and names the ordering as the hypothesis on which the decomposition of the nuclear word rests.</p>
 <p><strong>1. Exact reduction at each generator.</strong> At <code class="language-math math-inline">\sigma_i</code>, nucleon <code class="language-math math-inline">i</code> crosses each later nucleon <code class="language-math math-inline">j</code>, contributing a factor <code class="language-math math-inline">C_{ij}(\sigma_i) = c_j\sigma_i + d_j</code>. Multiply these in turn, starting from <code class="language-math math-inline">1 = 0\cdot\sigma_i + 1</code>. If the running product is <code class="language-math math-inline">a\sigma_i + b</code>, the next factor gives</p>
 <pre><code class="language-math math-display">  (a\sigma_i + b)(c_j\sigma_i + d_j)
   = a c_j\,\sigma_i^2 + (a d_j + b c_j)\,\sigma_i + b d_j
@@ -88,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:generator-volume-decomposition</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Nuclear energy as a sum of generator volumes via Chebyshev recurrence</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-generator-volume-decomposition</li><li>papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction</li></ul></dd>
 <dt>text</dt><dd>generator-volume-decomposition-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
