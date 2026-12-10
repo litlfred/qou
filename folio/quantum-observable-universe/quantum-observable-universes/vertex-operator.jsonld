@@ -38,8 +38,7 @@
   "defines": [
     "vertex-operator"
   ],
-  "leanRef": "qou:QOU.VertexOperator",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorModes.mode",
   "text": "vertex-operator.md",
-  "leanSource": "vertex-operator.lean",
   "provenance": "authored"
 }

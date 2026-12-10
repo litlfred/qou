@@ -3,9 +3,9 @@
   "label": "def:vertex-operator",
   "kind": "definition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts",
-    "md": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.md",
-    "lean": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.lean"
+    "ts": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts",
+    "md": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.md",
+    "lean": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.lean"
   },
   "source_hashes": {
     "md": "ce36c089b483",
@@ -975,7 +975,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "The Lean theorem statement matches the mathematical statement in the markdown file.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.lean:1 — Lean file exists",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.lean:1 — Lean file exists",
         "severity": "minor"
       }
     ],
@@ -996,7 +996,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "No issues found for da-false-claim.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts:1",
         "severity": "minor"
       },
       {
@@ -1063,7 +1063,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "No issues found for da-circular.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts:1",
         "severity": "minor"
       },
       {
@@ -1130,7 +1130,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "No issues found for da-hidden-dof.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts:1",
         "severity": "minor"
       },
       {
@@ -1164,7 +1164,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "No issues found for da-non-sequitur.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts:1",
         "severity": "minor"
       },
       {
@@ -1232,7 +1232,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "No issues found for da-citation-misuse.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts:1",
         "severity": "minor"
       },
       {
@@ -1266,7 +1266,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "No issues found for da-definitional-ambiguity.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts:1",
         "severity": "minor"
       },
       {
@@ -1300,7 +1300,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "No issues found for da-empirical-fragility.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts:1",
         "severity": "minor"
       },
       {
@@ -1334,7 +1334,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "No issues found for da-physical-implausibility.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.ts:1",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.ts:1",
         "severity": "minor"
       },
       {
@@ -1368,7 +1368,7 @@
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
         "notes": "The Lean sibling fails compilation, indicating a reproducibility failure.",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/vertex-operator.lean:1 — folio/quantum-observable-universe/braids-and-knots/vertex-operator.lean:23:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/Basic.olean' of module Mathlib.Topology.FiberBundle.Basic does not exist",
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.lean:1 — folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.lean:23:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/Basic.olean' of module Mathlib.Topology.FiberBundle.Basic does not exist",
         "severity": "minor"
       },
       {
@@ -1401,11 +1401,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.747274Z",
         "reviewed_sha": "6b830a632a24a3ca20da3b2105c9f5ac53f99748",
-        "notes": "Referee verdict: open-objection. Objection: The Lean sibling contains compilation errors: folio/quantum-observable-universe/braids-and-knots/vertex-operator.lean:23:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/Basic.olean' of module Mathlib.Topology.FiberBundle.Basic does not exist",
+        "notes": "Referee verdict: open-objection. Objection: The Lean sibling contains compilation errors: folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.lean:23:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/Basic.olean' of module Mathlib.Topology.FiberBundle.Basic does not exist",
         "severity": "critical",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling contains compilation errors: folio/quantum-observable-universe/braids-and-knots/vertex-operator.lean:23:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/Basic.olean' of module Mathlib.Topology.FiberBundle.Basic does not exist",
-        "evidence": "Referee verdict: open-objection. Objection: The Lean sibling contains compilation errors: folio/quantum-observable-universe/braids-and-knots/vertex-operator.lean:23:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/Basic.olean' of module Mathlib.Topology.FiberBundle.Basic does not exist"
+        "referee_argument": "The Lean sibling contains compilation errors: folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.lean:23:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/Basic.olean' of module Mathlib.Topology.FiberBundle.Basic does not exist",
+        "evidence": "Referee verdict: open-objection. Objection: The Lean sibling contains compilation errors: folio/quantum-observable-universe/quantum-observable-universes/vertex-operator.lean:23:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/Basic.olean' of module Mathlib.Topology.FiberBundle.Basic does not exist"
       },
       {
         "result": "pass",
@@ -1455,6 +1455,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a3c6ca53efc5",
+          "ts": "0f13cfb36251",
+          "lean": "2b6384699277",
+          "lean_statement": "f7b2759c0810"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T18:47:19.606Z",
+        "reviewed_sha": "c2d7484bedfb0441ba078662fcf81067f61f6880",
+        "notes": "Independent agreement review of the re-typed modes (reviewer did not author). Lean VertexOperatorModes.mode is exactly a_m(x) = E_n(a sigma_n^m iota(x)); the narrative's derived claims match: right H_n-module map (mode_mul_right, from the bimodule hypothesis), a_{m+2} = h a_{m+1} + a_m (mode_recurrence), every mode a combination of a_0, a_1 (mode_eq_comb), tr_M(a sigma^m) = tr_n(a_m(1)) (trace_mode_one, given tr_{n+1} = tr_n o E_n). Scope caveat: Lean has m : Nat; the narrative's m in Z rests on sigma_n^{-1} = sigma_n - h, stated in the narrative and the author note, not formalised. E_n is a hypothesis-carrying input (existence for the Hecke tower not proved), as the note says. The VOA wrapper (V = (+) J^n(A_0), vacuum, L_0, T) is not in the Lean and is not claimed to be. Compiled with lean-direct-cone -j 1 as part of the #13375 cone; no sorry; axioms at most propext, Quot.sound."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2199,6 +2216,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-22T06:38:29.735Z",
+  "updated_at": "2026-12-10T18:47:19.606Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

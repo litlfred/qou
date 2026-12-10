@@ -3,9 +3,9 @@
   "label": "thm:jones-markov-trace",
   "kind": "theorem",
   "paths": {
-    "ts": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts",
-    "md": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.md",
-    "lean": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean"
+    "ts": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts",
+    "md": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.md",
+    "lean": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean"
   },
   "source_hashes": {
     "md": "5ae936de042c",
@@ -195,7 +195,7 @@
         "reviewed_at": "2026-11-24T08:46:54.965Z",
         "reviewed_tree": "f7831fc66d8715f3ffecd5f3d3c9b33ac7daec6c",
         "severity": "major",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean:82: We encode this as a structure whose fields are the properties"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:82: We encode this as a structure whose fields are the properties"
       }
     ],
     "voice-title-scholarly": [
@@ -1484,7 +1484,7 @@
         },
         "reviewed_at": "2026-06-24T12:30:00.000Z",
         "reviewed_sha": "03b119a9208ce37fec25a817d3a2f75d75507443",
-        "notes": "Resolved Lean decl is source sorry-free (folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean); stale agent flag refreshed (sorry discharged after prior review)."
+        "notes": "Resolved Lean decl is source sorry-free (folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean); stale agent flag refreshed (sorry discharged after prior review)."
       },
       {
         "field_hash": {
@@ -1667,7 +1667,7 @@
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
         "notes": "Checked mathematical consistency of the claim '**(Jones, 1987, Theorem 5.1 and Corollary 5.3.)**' and found no counterexamples under the stated conditions.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts:1"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       },
       {
         "result": "pass",
@@ -1735,7 +1735,7 @@
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
         "notes": "Traced dependencies ['prop:braid-action-tensor', 'prop:braiding-eigenvalue-extraction'] for 'thm:jones-markov-trace' and confirmed no circular definitions or justifications.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts:1"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       },
       {
         "result": "pass",
@@ -1802,7 +1802,7 @@
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
         "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts:1"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       },
       {
         "result": "pass",
@@ -1836,7 +1836,7 @@
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
         "notes": "Logical transitions in the derivation of '**(Jones, 1987, Theorem 5.1 and Corollary 5.3.)**' are sound; no non-sequiturs detected.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts:1"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       },
       {
         "result": "pass",
@@ -1904,7 +1904,7 @@
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
         "notes": "All references and uses ['prop:braid-action-tensor', 'prop:braiding-eigenvalue-extraction'] cited in 'thm:jones-markov-trace' are used in accordance with their established mathematical definitions.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts:1"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       },
       {
         "result": "pass",
@@ -1938,7 +1938,7 @@
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
         "notes": "All terms and algebraic structures in 'thm:jones-markov-trace' are uniquely defined or standard.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts:1"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       },
       {
         "result": "pass",
@@ -1972,7 +1972,7 @@
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
         "notes": "The algebraic statements in 'thm:jones-markov-trace' do not rely on fragile empirical fits or numerical thresholds.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts:1"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       },
       {
         "result": "pass",
@@ -2006,7 +2006,7 @@
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
         "notes": "Physical dimensions and units in 'thm:jones-markov-trace' are consistent with quantum observable universe models.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.ts:1"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.ts:1"
       },
       {
         "result": "pass",
@@ -2038,9 +2038,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.366453Z",
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
-        "notes": "The Lean sibling fails compilation, indicating a reproducibility failure: folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'.",
+        "notes": "The Lean sibling fails compilation, indicating a reproducibility failure: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean:1 — folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'"
+        "evidence": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:1 — folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'"
       },
       {
         "result": "pass",
@@ -2072,11 +2072,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:55.366453Z",
         "reviewed_sha": "cadbc030d3d70a18393385c351e18f20ee5bc89a",
-        "notes": "Referee verdict: open-objection. Objection: Lean sibling fails compilation: folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'",
+        "notes": "Referee verdict: open-objection. Objection: Lean sibling fails compilation: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'",
         "severity": "critical",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling fails compilation with error: folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'",
-        "evidence": "Referee verdict: open-objection. Objection: Lean sibling fails compilation: folio/quantum-observable-universe/braids-and-knots/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'"
+        "referee_argument": "The Lean sibling fails compilation with error: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'",
+        "evidence": "Referee verdict: open-objection. Objection: Lean sibling fails compilation: folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.lean:38:13: error: unexpected token 'section'; expected 'lemma'"
       },
       {
         "result": "pass",
