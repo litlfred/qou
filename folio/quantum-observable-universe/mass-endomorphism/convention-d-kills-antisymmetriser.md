@@ -58,7 +58,7 @@ nowhere else.
 At $z = q$ the whole trace collapses. Substituting the root back into the linear system
 gives $y_{(2,1)} = 0$ alongside $y_{(1^3)} = 0$, hence $y_{(3)} = 1$: the trace is the
 one-dimensional character. Such a trace carries no mixed-symmetry block, so the two
-isospin weights degenerate to $1$ and $0$ and no nucleon-pair structure survives. It is
+isospin weights degenerate to $1$ and $0$ and no mixed-symmetry $(2,1)$ block survives. It is
 a Markov trace only in the empty sense, which is what "non-trivial" excludes in the
 statement above.
 

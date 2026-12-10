@@ -47,7 +47,7 @@ Two consequences make the exclusion structural rather than aesthetic. The
 mixed-symmetry block carries the entire two-dimensional irrep of $H_3(q)$, so a trace
 with $y_{(2,1)} = 0$ sees none of it; and the isospin weights, being branch sums over
 the Bratteli diagram, degenerate to $\mu_+ = 1$ and $\mu_- = 0$. A trace that assigns
-weight zero to one of the two nucleon-pair channels cannot separate them, so the whole
+weight zero to one of the two isospin channels cannot separate them, so the whole
 selection question it was meant to answer disappears with it.
 
 What remains is the single root $z(q^{2}+1) = q^{3}$, i.e. $z = q^{3}/(q^{2}+1)$.
