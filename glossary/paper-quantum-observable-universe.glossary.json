@@ -1064,7 +1064,7 @@
       "definition": "*Let $G_{ij} = \\mathrm{tr}_M(b_i \\cdot b_j)$ be the Gram matrix of the Frobenius pairing on the NF basis $\\{b_i\\}$ of $H_3(q)$ ([Frobenius Gram matrix](#prop:frobenius-gram-matrix)), read at $z = q^3/(q^2+1)$ on the quotient $H_3/\\mathrm{rad}\\,\\mathrm{tr}_M \\cong \\mathrm{TL}_3$, where the induced pairing is non-degenerate. For a state $K = \\sum_i c_i b_i$ in NF, the **Frobenius dual** is the unique element $K^\\vee \\in H_3(q)$ satisfying $\\langle K^\\vee, b_j \\rangle_F = c_j$ for all $j$. Explicitly:*",
       "notation": "frobenius-dual-h3",
       "scopeNote": "Defined at def:frobenius-dual-h3 (definition) in \"Mass Analysis\", section \"Markov corrections, the Temperley–Lieb radical, and the Gram matrix\"; Lean: qou:QOU.MassTheory.Archimedean.frobeniusDual.",
-      "source": "folio/quantum-observable-universe/mass-theory/frobenius-dual-h3.md#def:frobenius-dual-h3",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/frobenius-dual-h3.md#def:frobenius-dual-h3",
       "status": "authored"
     },
     {
@@ -2072,7 +2072,7 @@
       "definition": "Let $\\mathfrak{r}(\\phi,\\psi), \\mathfrak{g}(\\phi,\\psi), \\mathfrak{b}(\\phi,\\psi)$ be the color-sector parametrisation on the Reeb bundle $\\mathcal{R}_p$. The **$q$-Reeb flow** $\\phi^q_t$, $t \\in [0,\\pi]$, acts on the red sector by",
       "notation": "q-reeb-flow-on-color-coords",
       "scopeNote": "Defined at def:q-reeb-flow-on-color-coords (definition) in \"Mass Analysis\", section \"Exceptional Divisor, Reeb Bundle, and Vertex Operators\"; Lean: qou:QOU.Core.QReebFlowOnColorCoords.",
-      "source": "folio/quantum-observable-universe/mass-theory/q-reeb-flow-on-color-coords.md#def:q-reeb-flow-on-color-coords",
+      "source": "folio/quantum-observable-universe/brings-surface/q-reeb-flow-on-color-coords.md#def:q-reeb-flow-on-color-coords",
       "status": "authored"
     },
     {
@@ -2666,7 +2666,7 @@
       "definition": "Fix a set $\\mathcal{O}$ of observables. A subword $x$ placed between $u$ and $v$ is **virtual** for $\\mathcal{O}$ if",
       "notation": "virtual-subword",
       "scopeNote": "Defined at def:virtual-subword (definition) in \"Physical Observations\", section \"Complexity and Interpretation\"; Lean: qou:QOU.VirtualSubword.IsVirtual.",
-      "source": "folio/quantum-observable-universe/observations/virtual-subword.md#def:virtual-subword",
+      "source": "folio/quantum-observable-universe/braids-and-knots/virtual-subword.md#def:virtual-subword",
       "status": "authored"
     },
     {
