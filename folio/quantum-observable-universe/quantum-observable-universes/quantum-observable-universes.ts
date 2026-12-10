@@ -651,6 +651,7 @@ export default chapter({
         "archimedean-realisations",
         "categorical-dirac-operator-remark",
         "braiding-dirac-transcription-remark",
+        "dirac-operator-origin-remark",
         "categorical-lagrangian-remark",
         "categorical-action-remark",
         "dirac-power-expansion-action-terms",
