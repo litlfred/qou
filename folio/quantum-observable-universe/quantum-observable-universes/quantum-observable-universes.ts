@@ -283,6 +283,8 @@ export default chapter({
         "categorical-dirac-operator",
         "categorical-dirac-operator-exists",
         "categorical-dirac-operator-exists-proof",
+        "dirac-square-varying-parameter",
+        "dirac-square-varying-parameter-proof",
         "categorical-dirac-operator-unique",
         "rieffel-metric-quotient-faithfulness",
       ],

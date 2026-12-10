@@ -1,0 +1,11 @@
+**Proof.** All five items are identities in the ring $E$, which is not commutative. The only thing to keep track of is the order of factors: whenever $q^{-1}$ has to move past $N$ or $P$, the move costs a commutator, and the proposition records exactly where those commutators end up.
+
+**The square.** Write $\mathcal{D} = P + q^{-1}M$, which is the defining formula rearranged. Expanding gives $P^2 + P q^{-1} M + q^{-1} M P + q^{-1} M q^{-1} M$. In the second term, move $q^{-1}$ to the front: $P q^{-1} = q^{-1}P + [P, q^{-1}]$. In the last term, move the inner $q^{-1}$ to the left past $M$: $M q^{-1} = q^{-1}M + [M, q^{-1}]$. What remains in the right order is $P^2 + q^{-1}(PM + MP) + q^{-2}M^2$, the expression the square would have if $q$ were a scalar. The two commutators that were split off combine into $([P, q^{-1}] + q^{-1}[M, q^{-1}])\,M$, and the bracket is $[\mathcal{D}, q^{-1}]$: commuting $q^{-1}$ past $\mathcal{D} = P + q^{-1}M$ costs $[P, q^{-1}]$ from the first summand and $q^{-1}[M, q^{-1}]$ from the second, since $q^{-1}$ commutes with itself. That is item 1.
+
+**The commutator.** The map $X \mapsto [X, q^{-1}]$ is additive, and $[q^{-1}X, q^{-1}] = q^{-1}[X, q^{-1}]$. Applying it to $\mathcal{D} = q^{-1}N + (1 - q^{-1})P$ gives item 2. So the commutator of the Dirac operator with the parameter carries the same weights $q^{-1}$ and $1 - q^{-1}$ as the operator itself.
+
+**No division.** Since $q$ and $q^{-1}$ are inverse to each other, $X q^{-1} = q^{-1}q X q^{-1}$ and $q^{-1}X = q^{-1}X q q^{-1}$. Subtracting gives $[X, q^{-1}] = q^{-1}(qX - Xq)q^{-1} = -q^{-1}[X, q]q^{-1}$, which is item 3. It expresses the derivative of $q^{-1}$ through the derivative of $q$, as the classical formula $d(q^{-1}) = -q^{-1}(dq)q^{-1}$ does.
+
+**The derivatives of $q$.** By item 3 applied to $\mathcal{D}$, the correction of item 1 is $-q^{-1}[\mathcal{D}, q]q^{-1}M$. Computing $[\mathcal{D}, q]$ from $\mathcal{D} = P + q^{-1}M$ gives $[P, q] + q^{-1}[M, q]$, because $[q^{-1}M, q] = q^{-1}Mq - q q^{-1}M = q^{-1}(Mq - qM)$, using $q q^{-1} = q^{-1}q$. With $\beta_V = [P, q]$ and $\beta_H = [M, q]$ this is item 4.
+
+**Constant parameter.** If $q^{-1}$ commutes with $N$ and $P$, both commutators in item 2 vanish, so $[\mathcal{D}, q^{-1}] = 0$, and item 1 loses its last term. That is item 5. $\square$

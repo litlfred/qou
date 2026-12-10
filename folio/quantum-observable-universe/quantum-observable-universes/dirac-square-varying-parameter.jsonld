@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:dirac-square-varying-parameter",
+  "kind": "proposition",
+  "title": "The square of the Dirac operator with a varying parameter",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dirac-square-varying-parameter"
+  ],
+  "cites": [
+    "references/connes1994"
+  ],
+  "tags": [
+    "dirac",
+    "laplacian",
+    "varying-parameter",
+    "ring-level",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter",
+  "text": "dirac-square-varying-parameter.md",
+  "provenance": "authored"
+}
