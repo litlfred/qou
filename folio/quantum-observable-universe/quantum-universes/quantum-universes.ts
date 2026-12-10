@@ -34,6 +34,7 @@ export default chapter({
       title: "Closed diagrams, traces and observers",
       label: "sec:closed-diagrams",
       blocks: [
+        "closed-diagrams-intro",
         "vacuum-monoid",
         "vacuum-monoid-proof",
         "vacuum-ring",
@@ -43,6 +44,8 @@ export default chapter({
         "categorical-trace-properties-proof",
         "pivotal-structures-torsor",
         "pivotal-structures-torsor-proof",
+        "closed-diagram-observer-independence",
+        "closed-diagram-observer-independence-proof",
       ],
     }),
 
@@ -94,6 +97,8 @@ export default chapter({
         "positive-definite-dagger-proof",
         "transcription-naturality-and-tannakian-comparison",
         "transcription-naturality-and-tannakian-comparison-proof",
+        "transcription-closed-readout",
+        "transcription-closed-readout-proof",
       ],
     }),
 

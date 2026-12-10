@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-transcription-closed-readout",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:transcription-closed-readout",
+  "kind": "corollary",
+  "title": "Two transcriptions agree on closed diagrams",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-closed-diagram-observer-independence",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-tannaka-dual"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-transcription-closed-readout"
+  ],
+  "cites": [
+    "references/deligne1990",
+    "references/egno2015"
+  ],
+  "tags": [
+    "category-theory",
+    "transcription-functor",
+    "tannaka-krein",
+    "gauge"
+  ],
+  "leanRef": "qou:QOU.Core.TranscriptionClosedReadout.transcription_closed_readout",
+  "text": "transcription-closed-readout.md",
+  "provenance": "authored"
+}
