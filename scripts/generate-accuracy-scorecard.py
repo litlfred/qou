@@ -153,6 +153,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json", "§3.3a, §3.4b, §3.5b, §4 (coupled 3-stage M_H2 + M_4C + M_R RG sin^2 theta_W = 0.230992, m_b = 4.17581 GeV, sqrt(Delta m^2_31) = 51.25 meV, & zero-fit Hartree-TFS neutral-atomic Q_beta 9.721%, heavy-actinide Q_alpha 6.236%, 6-emitter WKB 0.789 dex, 238U +0.428% / -0.137 dex, conditional)"),
     ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection, shared-A-core quadratic shape relaxation, & Pauli 4N-core blocking: 2,548 binding 0.5559% med, 1,009 Q_beta 9.595% med / 1,013 Q_beta 9.609% med, & 6-emitter derived-Q_alpha WKB 0.3588 dex med, conditional)"),
     ("computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json", "§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, & K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, & A >= 210 Q_alpha 7.476% med, conditional)"),
+    ("computations/probes/color-tube-extensive-channel-binding-mass.witness.json", "§3.1b (zero-fit inter-nucleon colour tube on T_d radial stars: 2,542-nuclide rest mass 0.0158 % median, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1155,6 +1156,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     smco = loaded["computations/standard_model/sm-completeness-and-obstructions.witness.json"]["data"]
     cbsp = loaded["computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json"]["data"]
     lnsc = loaded["computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json"]["data"]
+    ctx = loaded["computations/probes/color-tube-extensive-channel-binding-mass.witness.json"]["data"]["zero_fit_2542_nuclide_arms"]
     ssaq = loaded["computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json"]["data"]
 
     def _status(rid: str) -> str:
@@ -1397,6 +1399,21 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** on "
         f"[`conj:lipkin-nogami-shared-core-qbeta-qalpha`](folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md) "
         f"(`2,542`-nuclide subset: `{_fmt_fixed(_m(_prod_arm_m['rest_mass_2542_subset_median_pct']), 4)}%` median) |"
+    )
+    # Colour-tube rest mass (owner card 2026-12-10, "Colour-tube rest mass row + Kenyon witnesses"): the
+    # T_d radial-star + four-hinge colour-tube arm that thm:color-tube-extensive-channel-and-spectral-pair-weight
+    # and its comparison remark report; the O_h-star arm is shown beside it. The probe selects no arm, and T_d is
+    # the #13272 radial-star baseline, not a pick by score (O_h is lower on the scored t3 median).
+    _ct_td = ctx["td_radial_star_plus_four_hinge_color_tube_oct"]
+    _ct_oh = ctx["oh_radial_star_plus_four_hinge_color_tube_oct"]
+    mass_band_rows.append(
+        f"| Colour-tube arm: zero-fit inter-nucleon colour tube (four-hinge octahedral) on $T_d$ radial stars, rest mass, all measured ($A \\ge 2$; [witness](computations/probes/color-tube-extensive-channel-binding-mass.witness.json)) | `{int(_ct_td['n_binding_nuclides'])}` | "
+        f"`{_fmt_fixed(_m(_ct_td['rest_mass_t3_mean_pct']), 4)}%` | **`{_fmt_fixed(_m(_ct_td['rest_mass_t3_median_pct']), 4)}%`** | "
+        f"`{_fmt_ppq(_m(_ct_td['rest_mass_t3_median_pct']) / HUNDRED)}` | — | — | "
+        f"**[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** on "
+        f"[`conj:inter-nucleon-channel-color-tube`](folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md) "
+        f"([`thm:color-tube-extensive-channel-and-spectral-pair-weight`](folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight.md); "
+        f"binding `{_fmt_fixed(_m(_ct_td['binding_median_pct']), 2)}%` median; $O_h$ stars `{_fmt_fixed(_m(_ct_oh['rest_mass_t3_median_pct']), 4)}%`) |"
     )
 
     cond_ledger_rows: list[str] = []
