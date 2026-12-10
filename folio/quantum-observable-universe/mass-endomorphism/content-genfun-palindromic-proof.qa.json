@@ -3,8 +3,8 @@
   "label": "prf:content-genfun-palindromic",
   "kind": "proof",
   "paths": {
-    "ts": "folio/quantum-observable-universe/quantum-observable-universes/content-genfun-palindromic-proof.ts",
-    "md": "folio/quantum-observable-universe/quantum-observable-universes/content-genfun-palindromic-proof.md"
+    "ts": "folio/quantum-observable-universe/mass-endomorphism/content-genfun-palindromic-proof.ts",
+    "md": "folio/quantum-observable-universe/mass-endomorphism/content-genfun-palindromic-proof.md"
   },
   "criteria": {
     "voice-branch-jargon": [

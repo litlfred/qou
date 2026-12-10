@@ -257,6 +257,7 @@ export default chapter({
         "levi-degeneracy-conjecture",
         "core-levi-interpretation",
         "townsend-biot-savart-strain",
+        "leray-profile",
       ],
     }),
     section({

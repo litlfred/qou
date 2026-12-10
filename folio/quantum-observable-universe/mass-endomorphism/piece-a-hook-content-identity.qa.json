@@ -3,8 +3,8 @@
   "label": "lem:piece-a-hook-content-identity",
   "kind": "lemma",
   "paths": {
-    "ts": "folio/quantum-observable-universe/quantum-observable-universes/piece-a-hook-content-identity.ts",
-    "md": "folio/quantum-observable-universe/quantum-observable-universes/piece-a-hook-content-identity.md",
+    "ts": "folio/quantum-observable-universe/mass-endomorphism/piece-a-hook-content-identity.ts",
+    "md": "folio/quantum-observable-universe/mass-endomorphism/piece-a-hook-content-identity.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/BraidKnot/PieceAGeneral.lean"
   },
   "source_hashes": {

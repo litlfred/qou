@@ -911,7 +911,7 @@
       "definition": "**Definition (discretely self-similar Leray profile).** Fix a point $x_0 \\in \\mathbb{R}^3$ and a time $T^*$. Leray's similarity variables are $$ y = \\frac{x - x_0}{\\sqrt{T^* - t}}, \\qquad s = -\\log(T^* - t), \\qquad t < T^* . $$ A **Leray profile** is a vector field $V(y, s)$ on $\\mathbb{R}^3 \\times \\mathbb{R}$, and the velocity field it defines is $$ v(x, t) = (T^* - t)^{-1/2}\\, V\\bigl(y, s\\bigr). $$ The profile is **discretely self-similar** with period $P > 0$ if $V(y, s + P) = V(y, s)$ for all $y$ and $s$. It is **steady** if $V$ does not depend on $s$.",
       "notation": "discretely-self-similar",
       "scopeNote": "Defined at def:leray-profile (definition) in \"Fluid Dynamics of the Brane\", section \"Approaches and open problems\"; Lean: qou:QOU.FluidDynamics.LerayProfile.DSSLerayProfile.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/leray-profile.md#def:leray-profile",
+      "source": "folio/quantum-observable-universe/brings-surface/leray-profile.md#def:leray-profile",
       "status": "authored"
     },
     {
@@ -983,7 +983,7 @@
       "definition": "An **embeddable knot operator** is a knot operator $K$ together with an embedding of its braid into the ambient $3$-manifold, carrying an **overlap weight** $w \\in (0, 1]$ determined by the embedding direction relative to the bond axis. Its **binding contribution** is",
       "notation": "embeddable-knot-operator",
       "scopeNote": "Defined at def:embeddable-knot-operator (definition) in \"Molecular Construction from Nucleon Braids\", section \"Carbon monoxide: heteronuclear bonding\"; Lean: qou:QOU.Molecular.embeddableBinding.",
-      "source": "folio/quantum-observable-universe/molecular-construction/embeddable-knot-operator.md#def:embeddable-knot-operator",
+      "source": "folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.md#def:embeddable-knot-operator",
       "status": "authored"
     },
     {
@@ -1091,7 +1091,7 @@
       "definition": "*Let $(A, \\tau)$ be a self-dual Frobenius algebra and $\\beta \\in A$ a braid word. Let $\\beta^*$ denote the image of $\\beta$ under the algebra antipode. The **chirality factor** of $\\beta$ is the normalized Frobenius norm:*",
       "notation": "frobenius-self-pairing-chirality",
       "scopeNote": "Defined at def:frobenius-self-pairing-chirality (definition) in \"Mass Analysis\", section \"Spectral Sequence, Chirality, and Confinement Normal-Form Structure\"; Lean: qou:QOU.BraidsAndKnots.BraidKnot.chiralityFactor.",
-      "source": "folio/quantum-observable-universe/mass-theory/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality",
+      "source": "folio/quantum-observable-universe/mass-endomorphism/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality",
       "status": "authored"
     },
     {

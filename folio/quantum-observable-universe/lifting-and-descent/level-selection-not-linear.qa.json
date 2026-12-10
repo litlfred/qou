@@ -3,8 +3,8 @@
   "label": "prop:level-selection-not-linear",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/quantum-observable-universes/level-selection-not-linear.ts",
-    "md": "folio/quantum-observable-universe/quantum-observable-universes/level-selection-not-linear.md",
+    "ts": "folio/quantum-observable-universe/lifting-and-descent/level-selection-not-linear.ts",
+    "md": "folio/quantum-observable-universe/lifting-and-descent/level-selection-not-linear.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/Mass/LevelSelectionLogarithmic.lean"
   },
   "criteria": {

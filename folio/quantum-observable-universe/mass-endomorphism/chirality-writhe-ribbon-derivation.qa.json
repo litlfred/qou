@@ -3,8 +3,8 @@
   "label": "prop:chirality-writhe-ribbon-derivation",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.ts",
-    "md": "folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.md",
+    "ts": "folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts",
+    "md": "folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/BraidKnot/ChiralityWritheRibbon.lean"
   },
   "source_hashes": {
@@ -643,7 +643,7 @@
         "reviewed_at": "2026-08-09T13:01:04.690Z",
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.md:9: This rigorously locks the first-order Hecke deformation factor strictly to the topological writhe, cleanly bridging the pure algebraic sequence mapping directly to observed ribbon dynamics."
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.md:9: This rigorously locks the first-order Hecke deformation factor strictly to the topological writhe, cleanly bridging the pure algebraic sequence mapping directly to observed ribbon dynamics."
       }
     ],
     "voice-scholarly-default": [

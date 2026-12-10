@@ -3,8 +3,8 @@
   "label": "prop:bond-order-le-three",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/molecular-construction/bond-order-le-three.ts",
-    "md": "folio/quantum-observable-universe/molecular-construction/bond-order-le-three.md",
+    "ts": "folio/quantum-observable-universe/braids-and-knots/bond-order-le-three.ts",
+    "md": "folio/quantum-observable-universe/braids-and-knots/bond-order-le-three.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/Molecular/EmbeddableKnotOperator.lean"
   },
   "source_hashes": {
