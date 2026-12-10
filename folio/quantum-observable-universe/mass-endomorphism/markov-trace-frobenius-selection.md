@@ -88,17 +88,3 @@ where the sum runs over $\lambda \vdash n$ with $\ell(\lambda) \leq 2$, every ot
 ## Discussion
 
 This proposition is a structural theorem about the representation theory of the Hecke algebra. No fitting or empirical input enters, and no numerical $q_0$: the selection is division-free over a generic commutative domain. What it is **conditional** on is one named categorical premise, which is open: that the mass-channel trace is the categorical trace of the fibre action on $V^{\otimes n}$. Conditional-proved is not premise-established.
-
-## Computational consequence
-
-The QOU production stack computes $\mathrm{tr}_M$ on the canonical atomic word (11 letters on 3 strands for the two $A = 1$ atoms, 23 on 6 strands for the deuteron) through two independent colour-weighted paths: the Gröbner-Shirshov reduction and the Frobenius combiner $\sum_\lambda y_\lambda \chi^\lambda$. At the proton-anchored $q_0$, for the SU(2)/Temperley–Lieb (Jones) Markov trace at $z = q^3/(q^2+1)$:
-
-| atom | $\mathrm{tr}_M(\beta_{\rm atom}, q_0)$ | peel vs combiner |
-|---|---:|---:|
-| proton | ${{ qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps | precision: 17 }}$ | ${{ qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific }}$ |
-| neutron | ${{ qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps | precision: 17 }}$ | ${{ qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific }}$ |
-| deuteron | ${{ qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.tr_M_at_q0_50dps | precision: 17 }}$ | ${{ qou.computations.atomic-tr-m-mpfr-50dps-proton.results.2.peel_cross_check.abs_diff_vs_bridge | precision: 3 | scientific }}$ |
-
-The agreement column is the residual between those two paths at 50 dps, and it sits at the serialization floor rather than at any tolerance the computation imposes; the L1 target is $1$ ppQ ($10^{-15}$), which it clears by 35 orders.
-
-> **Two scope notes on the cross-check, both material.** *(i)* Two **further** paths exist, Hoefsmit (Rust canonical-$\chi$) and Habiro, and the four-way cross-check compares all four, but those two legs are **colour-blind**: they carry no $\delta$ colour split, so they diverge from the colour-weighted pair by up to $3.24\times 10^{-9}$ (measured on a fresh gate run, worst case the deuteron), which the gate reports as its `(cb≠)` status rather than as a failure. The $1$ ppQ certification therefore rests on the **two** colour-weighted paths tabulated above, and the four-way comparison does not enter it. *(ii)* That gate is **muon-canonical**: it refuses to run off the ideal CAL-2 pin, so it certifies at $q_0^{(\mu)}$, while the table above is evaluated at the canonical proton pin. The two pins differ by $11.6$ ppb (measured against the CODATA-2022 \cite{codata2022} muon pin), which is the $\mu$–p aether tension and is far above the agreement column; do not read the two as one measurement.

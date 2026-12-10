@@ -3,8 +3,8 @@
   "label": "prop:type-b-folded-crystal-combinatorics",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/predicted-spectra/type-b-folded-crystal-combinatorics.ts",
-    "md": "folio/quantum-observable-universe/predicted-spectra/type-b-folded-crystal-combinatorics.md",
+    "ts": "folio/quantum-observable-universe/mass-endomorphism/type-b-folded-crystal-combinatorics.ts",
+    "md": "folio/quantum-observable-universe/mass-endomorphism/type-b-folded-crystal-combinatorics.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/Archimedean/TypeBFoldedCrystalCombinatorics.lean"
   },
   "source_hashes": {

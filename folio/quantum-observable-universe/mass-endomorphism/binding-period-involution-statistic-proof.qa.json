@@ -1,29 +1,21 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prf:content-genfun-palindromic",
+  "label": "prf:binding-period-involution-statistic",
   "kind": "proof",
   "paths": {
-    "ts": "folio/quantum-observable-universe/quantum-observable-universes/content-genfun-palindromic-proof.ts",
-    "md": "folio/quantum-observable-universe/quantum-observable-universes/content-genfun-palindromic-proof.md"
+    "ts": "folio/quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic-proof.ts",
+    "md": "folio/quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic-proof.md"
+  },
+  "source_hashes": {
+    "md": "adb7c7a887eb",
+    "ts": "623aa0812f26"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
-        "reviewed_at": "2026-08-08T08:19:18Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-sweep",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
     "voice-status-leak": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -37,65 +29,11 @@
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
-    "voice-probe-narrative": [
-      {
-        "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "c43b7731faf9",
-          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
-        },
-        "reviewed_at": "2026-08-09T11:33:08.299Z",
-        "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
-      }
-    ],
-    "cite-named-theorem": [
-      {
-        "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "c43b7731faf9",
-          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
-        },
-        "reviewed_at": "2026-08-09T11:33:08.299Z",
-        "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
-      }
-    ],
-    "voice-agent-speak": [
-      {
-        "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "c43b7731faf9",
-          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
-        },
-        "reviewed_at": "2026-08-09T11:33:08.299Z",
-        "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
-      }
-    ],
     "voice-emoji-content": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -112,8 +50,8 @@
     "voice-first-person-work": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -130,8 +68,8 @@
     "voice-time-stamped-notes": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -148,8 +86,8 @@
     "voice-unicode-crash": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -166,8 +104,8 @@
     "voice-editorializing": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -184,26 +122,41 @@
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/qa-checkers-voice.ts",
           "version": "v1",
-          "script_hash": "7e311e463351",
-          "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
+          "script_hash": "d57f31bc95cf",
+          "script_commit_sha": "3157bb0064d2a3a253ef3ae7bea19b5bbe12e591"
         },
-        "reviewed_at": "2026-08-09T13:01:04.690Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
+        "reviewed_at": "2026-07-13T00:59:15.685Z",
+        "reviewed_sha": "8cf9825cc277fc1d21a85adeb8a9ee1b543c8554"
+      },
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
       }
     ],
     "voice-title-scholarly": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -220,26 +173,41 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/qa-checkers-voice.ts",
           "version": "v1",
-          "script_hash": "20fe4199458f",
-          "script_commit_sha": "d6d1ee85e6b33f01016fb2fd5941ff7ae3a3527e"
+          "script_hash": "d57f31bc95cf",
+          "script_commit_sha": "3157bb0064d2a3a253ef3ae7bea19b5bbe12e591"
         },
-        "reviewed_at": "2026-08-09T13:01:04.690Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
+        "reviewed_at": "2026-07-13T00:59:15.685Z",
+        "reviewed_sha": "8cf9825cc277fc1d21a85adeb8a9ee1b543c8554"
+      },
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
       }
     ],
     "voice-author-notes-pollution": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -256,8 +224,8 @@
     "voice-status-section": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -274,8 +242,8 @@
     "framework-canonical": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -292,8 +260,8 @@
     "wall-side-correct": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -308,11 +276,124 @@
         "notes": "block has no .lean sibling"
       }
     ],
+    "q-usage-regime-detected": [
+      {
+        "field_hash": {
+          "ts": "623aa0812f26",
+          "md": "adb7c7a887eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "q-usage-audit",
+          "script_hash": "7d97addec5f5"
+        },
+        "reviewed_at": "2026-08-09T16:53:02.544Z",
+        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93",
+        "notes": "{\"regimes\":[\"symbolic\"],\"chapter\":\"mass-theory\",\"expected\":[\"fixed-q0\",\"generic-R\",\"na\",\"real-gt-1\",\"real-positive\",\"symbolic\"]}"
+      }
+    ],
+    "q-usage-fixed-q0-leak": [
+      {
+        "field_hash": {
+          "ts": "623aa0812f26",
+          "md": "adb7c7a887eb"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "q-usage-audit",
+          "script_hash": "7d97addec5f5"
+        },
+        "reviewed_at": "2026-08-09T16:53:02.544Z",
+        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
+      }
+    ],
+    "q-usage-archimedean-in-categorical-chapter": [
+      {
+        "field_hash": {
+          "ts": "623aa0812f26",
+          "md": "adb7c7a887eb"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "q-usage-audit",
+          "script_hash": "7d97addec5f5"
+        },
+        "reviewed_at": "2026-08-09T16:53:02.544Z",
+        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
+      }
+    ],
+    "q-usage-positivity-implicit": [
+      {
+        "field_hash": {
+          "ts": "623aa0812f26",
+          "md": "adb7c7a887eb"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "q-usage-audit",
+          "script_hash": "7d97addec5f5"
+        },
+        "reviewed_at": "2026-08-09T16:53:02.544Z",
+        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
+      }
+    ],
+    "q-usage-modulus-vs-real-mismatch": [
+      {
+        "field_hash": {
+          "ts": "623aa0812f26",
+          "md": "adb7c7a887eb"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "q-usage-audit",
+          "script_hash": "7d97addec5f5"
+        },
+        "reviewed_at": "2026-08-09T16:53:02.544Z",
+        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
+      }
+    ],
+    "q-usage-root-of-unity-undeclared": [
+      {
+        "field_hash": {
+          "ts": "623aa0812f26",
+          "md": "adb7c7a887eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "q-usage-audit",
+          "script_hash": "7d97addec5f5"
+        },
+        "reviewed_at": "2026-08-09T16:53:02.544Z",
+        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
+      }
+    ],
+    "q-usage-narrative-chapter-mismatch": [
+      {
+        "field_hash": {
+          "ts": "623aa0812f26",
+          "md": "adb7c7a887eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "q-usage-audit",
+          "script_hash": "7d97addec5f5"
+        },
+        "reviewed_at": "2026-08-09T16:53:02.544Z",
+        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
+      }
+    ],
     "proof-no-trivial-skeleton": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -331,8 +412,8 @@
     "canonical-calibration-count": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -349,8 +430,8 @@
     "canonical-witness-pinned": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -367,8 +448,8 @@
     "canonical-script-not-deprecated": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -385,8 +466,8 @@
     "canonical-dilogarithm-context": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -403,8 +484,8 @@
     "canonical-no-hardcoded-observable": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -421,8 +502,8 @@
     "compute-witness-exists": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -439,8 +520,8 @@
     "compute-lp-dual-present": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -457,8 +538,8 @@
     "detangler-no-forward-ref": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -475,8 +556,8 @@
     "detangler-section-band": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -493,8 +574,8 @@
     "detangler-no-xchapter-fwd": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -511,8 +592,8 @@
     "detangler-archimedean-wall": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -530,8 +611,8 @@
     "detangler-block-tanglement": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -549,9 +630,9 @@
           "tanglement_score": 0,
           "out_degree": 1,
           "in_degree": 0,
-          "cone_size": 2,
-          "depth": 2,
-          "pagerank": 0.000074,
+          "cone_size": 1,
+          "depth": 1,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -561,8 +642,8 @@
     "detangler-graph-energy": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -584,8 +665,8 @@
     "detangler-topic-coherence": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -602,8 +683,8 @@
     "detangler-no-dependency-cycle": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -617,11 +698,157 @@
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
+    "bib-cite-resolves": [
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "9b284af269a5",
+          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
+          "deps_hash": "c6456bf489a8"
+        },
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
+        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
+        "notes": "block has no .lean sibling"
+      }
+    ],
+    "bib-cited-ref-has-url": [
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "a730f195e37d",
+          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
+          "deps_hash": "c6456bf489a8"
+        },
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
+        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
+        "notes": "block has no .lean sibling"
+      }
+    ],
+    "bib-cited-ref-metadata-ok": [
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "b7cc0ee7d062",
+          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
+          "deps_hash": "c6456bf489a8"
+        },
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
+        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
+        "notes": "block has no .lean sibling"
+      }
+    ],
+    "bib-cited-ref-has-screenshot": [
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "d3202b194d13",
+          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
+          "deps_hash": "c6456bf489a8"
+        },
+        "reviewed_at": "2026-08-09T13:01:04.690Z",
+        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
+        "notes": "block has no .lean sibling"
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-probe-narrative": [
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "c43b7731faf9",
+          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
+        },
+        "reviewed_at": "2026-08-09T11:33:08.299Z",
+        "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
+      }
+    ],
+    "cite-named-theorem": [
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "c43b7731faf9",
+          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
+        },
+        "reviewed_at": "2026-08-09T11:33:08.299Z",
+        "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
+      }
+    ],
+    "voice-agent-speak": [
+      {
+        "field_hash": {
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "c43b7731faf9",
+          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860"
+        },
+        "reviewed_at": "2026-08-09T11:33:08.299Z",
+        "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf"
+      }
+    ],
     "uses-editorial-hygiene": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -644,8 +871,8 @@
     "uses-formal-coverage": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -664,8 +891,8 @@
     "lean-ref-owns-decl": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -680,204 +907,11 @@
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c"
       }
     ],
-    "bib-cite-resolves": [
-      {
-        "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "9b284af269a5",
-          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
-          "deps_hash": "c6456bf489a8"
-        },
-        "reviewed_at": "2026-08-09T13:01:04.690Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
-        "notes": "block has no .lean sibling"
-      }
-    ],
-    "bib-cited-ref-has-url": [
-      {
-        "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "a730f195e37d",
-          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
-          "deps_hash": "c6456bf489a8"
-        },
-        "reviewed_at": "2026-08-09T13:01:04.690Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
-        "notes": "block has no .lean sibling"
-      }
-    ],
-    "bib-cited-ref-metadata-ok": [
-      {
-        "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "b7cc0ee7d062",
-          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
-          "deps_hash": "c6456bf489a8"
-        },
-        "reviewed_at": "2026-08-09T13:01:04.690Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
-        "notes": "block has no .lean sibling"
-      }
-    ],
-    "bib-cited-ref-has-screenshot": [
-      {
-        "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "d3202b194d13",
-          "script_commit_sha": "de8ddf9de2fbbeb19e14aaf3d513d0c344ea3860",
-          "deps_hash": "c6456bf489a8"
-        },
-        "reviewed_at": "2026-08-09T13:01:04.690Z",
-        "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
-        "notes": "block has no .lean sibling"
-      }
-    ],
-    "q-usage-regime-detected": [
-      {
-        "field_hash": {
-          "ts": "f396c188b5e9",
-          "md": "bc9414bc836d"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "q-usage-audit",
-          "script_hash": "7d97addec5f5"
-        },
-        "reviewed_at": "2026-08-09T16:53:02.544Z",
-        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93",
-        "notes": "{\"regimes\":[\"symbolic\"],\"chapter\":\"mass-theory\",\"expected\":[\"fixed-q0\",\"generic-R\",\"na\",\"real-gt-1\",\"real-positive\",\"symbolic\"]}"
-      }
-    ],
-    "q-usage-fixed-q0-leak": [
-      {
-        "field_hash": {
-          "ts": "f396c188b5e9",
-          "md": "bc9414bc836d"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "q-usage-audit",
-          "script_hash": "7d97addec5f5"
-        },
-        "reviewed_at": "2026-08-09T16:53:02.544Z",
-        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
-      }
-    ],
-    "q-usage-archimedean-in-categorical-chapter": [
-      {
-        "field_hash": {
-          "ts": "f396c188b5e9",
-          "md": "bc9414bc836d"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "q-usage-audit",
-          "script_hash": "7d97addec5f5"
-        },
-        "reviewed_at": "2026-08-09T16:53:02.544Z",
-        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
-      }
-    ],
-    "q-usage-positivity-implicit": [
-      {
-        "field_hash": {
-          "ts": "f396c188b5e9",
-          "md": "bc9414bc836d"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "q-usage-audit",
-          "script_hash": "7d97addec5f5"
-        },
-        "reviewed_at": "2026-08-09T16:53:02.544Z",
-        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
-      }
-    ],
-    "q-usage-modulus-vs-real-mismatch": [
-      {
-        "field_hash": {
-          "ts": "f396c188b5e9",
-          "md": "bc9414bc836d"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "q-usage-audit",
-          "script_hash": "7d97addec5f5"
-        },
-        "reviewed_at": "2026-08-09T16:53:02.544Z",
-        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
-      }
-    ],
-    "q-usage-root-of-unity-undeclared": [
-      {
-        "field_hash": {
-          "ts": "f396c188b5e9",
-          "md": "bc9414bc836d"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "q-usage-audit",
-          "script_hash": "7d97addec5f5"
-        },
-        "reviewed_at": "2026-08-09T16:53:02.544Z",
-        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
-      }
-    ],
-    "q-usage-narrative-chapter-mismatch": [
-      {
-        "field_hash": {
-          "ts": "f396c188b5e9",
-          "md": "bc9414bc836d"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "q-usage-audit",
-          "script_hash": "7d97addec5f5"
-        },
-        "reviewed_at": "2026-08-09T16:53:02.544Z",
-        "reviewed_sha": "83d90e018373bca7f19849f7c3e29104ca4d7b93"
-      }
-    ],
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -887,31 +921,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no negation-contrast constructions"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.650Z",
+        "reviewed_at": "2026-08-21T15:01:29.167Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. no assert-by-denying-the-opposite construction."
+        "severity": "major",
+        "evidence": "Full read of the 289-word proof (balanced twist, q-hook-maj, RSK descent preservation); every algebraic step recomputed."
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -921,31 +956,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.685Z",
+        "reviewed_at": "2026-08-21T15:01:29.201Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. no setup-then-reframe pivot."
+        "severity": "major",
+        "evidence": "Full read of the 289-word proof (balanced twist, q-hook-maj, RSK descent preservation); every algebraic step recomputed."
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -955,31 +991,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "dash density acceptable (2 in 182 words)"
+        "evidence": "dash density acceptable (0 in 160 words)"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.718Z",
+        "reviewed_at": "2026-08-21T15:01:29.236Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "One dash pair, a true parenthetical listing the two structural steps."
+        "severity": "minor",
+        "evidence": "No spaced dashes at all."
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -989,31 +1026,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "triple density acceptable (1 in 182 words)"
+        "evidence": "triple density acceptable (0 in 160 words)"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.751Z",
+        "reviewed_at": "2026-08-21T15:01:29.270Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. no reflex three-item list; enumerations are substantive."
+        "severity": "minor",
+        "evidence": "Full read of the 289-word proof (balanced twist, q-hook-maj, RSK descent preservation); every algebraic step recomputed."
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -1023,31 +1061,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.785Z",
+        "reviewed_at": "2026-08-21T15:01:29.305Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. final line is technical/cross-reference, not a quotable closer."
+        "severity": "major",
+        "evidence": "Full read of the 289-word proof (balanced twist, q-hook-maj, RSK descent preservation); every algebraic step recomputed."
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -1057,31 +1096,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.818Z",
+        "reviewed_at": "2026-08-21T15:01:29.343Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. no narrating of own emphasis."
+        "severity": "major",
+        "evidence": "Full read of the 289-word proof (balanced twist, q-hook-maj, RSK descent preservation); every algebraic step recomputed."
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -1091,31 +1131,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.852Z",
+        "reviewed_at": "2026-08-21T15:01:29.380Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. no block-final restatement of what the text established."
+        "severity": "major",
+        "evidence": "Full read of the 289-word proof (balanced twist, q-hook-maj, RSK descent preservation); every algebraic step recomputed."
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -1125,31 +1166,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.885Z",
+        "reviewed_at": "2026-08-21T15:01:29.418Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. institutional register; no personal warmth vocabulary."
+        "severity": "minor",
+        "evidence": "Full read of the 289-word proof (balanced twist, q-hook-maj, RSK descent preservation); every algebraic step recomputed."
       }
     ],
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -1159,31 +1201,32 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.919Z",
+        "reviewed_at": "2026-08-21T15:01:29.455Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. claims are qualified; no maximum-strength inflation."
+        "severity": "minor",
+        "evidence": "Full read of the 289-word proof (balanced twist, q-hook-maj, RSK descent preservation); every algebraic step recomputed."
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
@@ -1193,31 +1236,33 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.762Z",
+        "reviewed_at": "2026-08-15T10:31:00.388Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
       },
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:r04",
+          "id": "agent:r03",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T14:57:56.952Z",
+        "reviewed_at": "2026-08-21T15:01:29.492Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
-        "evidence": "Full read of the proof (conjugation anti-involution, palindromy by reindexing, vanishing first moment) plus the machine-verification paragraph. prose parses aloud; noun chains stay within technical necessity."
+        "severity": "minor",
+        "evidence": "Standard combinatorial proof prose.",
+        "notes": "RIGOR (not a trap): VERIFIED -- [k]=q^{-(k-1)}[k]_{q^2}; sum_c h(c)=b+b'+n; Step-1 exponent b+b'-n(n-1)/2 matches q^{content}*ftilde(q^2); I(8)=764 involutions (quoted 764) correct. Step 3's Schuetzenberger descent-preservation and the q=1 SYT specialisation both check out."
       }
     ],
     "wall-base-ring-minimal": [
       {
         "field_hash": {
-          "md": "bc9414bc836d",
-          "ts": "f396c188b5e9"
+          "md": "adb7c7a887eb",
+          "ts": "623aa0812f26"
         },
         "result": "n/a",
         "reviewer": {
@@ -1235,41 +1280,71 @@
     "da-non-sequitur": [
       {
         "field_hash": {
-          "md": "ecd763eb7850",
-          "ts": "f396c188b5e9"
+          "md": "72c8ede00749",
+          "ts": "623aa0812f26"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "agent:sidecar-review-2026-11-15",
           "version": "v1"
         },
-        "reviewed_at": "2026-11-15T21:57:28.741Z",
+        "reviewed_at": "2026-11-15T21:57:26.171Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "proof.md:9-24 conjugation reindexing gives palindromy and zero first moment; C_n(1)=Σf^λ=I(n) via RSK; n=4 data checked by hand",
-        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
+        "evidence": "S↔L: .ts ref `binding_period_involution_statistic_four` (lean:151) is the n=4 instance only (n=3,5 siblings exist); md:3 says \"For n ≥ 1\"; lean:29-35 admits general n \"is NOT restated here\". Degree/H_min claims (md:26-43) unencoded. S↔P: proof (Steps 1-3) is correct (checked by hand: [k]=q^{-(k-1)}[k]_{q²}, Σh=b+b'+n, content=b'−b), but the statement's degree n²−H_min(n), the H_min closed form, its (2√2/3)n^{3/2} asymptotic and staircase attainment (md:26-43) are not proved anywhere in the prf. (I checked them exactly for n ≤ 8: deg 0,1,4,8,14,22,31,42 = n²−H_min, closed form matches, so they look true.)",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: exposition"
       },
       {
         "field_hash": {
-          "md": "5beff077e59e",
-          "ts": "ca66c16ffc42"
+          "md": "e80d4355626a",
+          "ts": "e421ae87cca2"
         },
-        "result": "pass",
+        "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "agent:sidecar-review-2026-11-21",
           "version": "v1"
         },
-        "reviewed_at": "2026-11-21T08:15:56.080Z",
+        "reviewed_at": "2026-11-21T08:15:55.362Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
-        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean declaration names removed, 'Machine verification' renamed 'Verification'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: proof.md:9-24 conjugation reindexing gives palindromy and zero first moment; C_n(1)=Σf^λ=I(n) via RSK; n=4 data checked by hand"
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'Machine verification' paragraph reworded to 'Verification', Lean mention dropped. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: S↔L: .ts ref `binding_period_involution_statistic_four` (lean:151) is the n=4 instance only (n=3,5 siblings exist); md:3 says \"For n ≥ 1\"; lean:29-35 admits general n \"is NOT restated here\". Degree/H_min claims (md:26-43) unencoded. S↔P: proof (Steps 1-3) is correct (checked by hand: [k]=q^{-(k-1)}[k]_{q²}, Σh=b+b'+n, content=b'−b), but the statement's degree n²−H_min(n), the H_min closed form, its (2√2/3)n^{3/2} asymptotic and staircase attainment (md:26-43) are not proved anywhere in the prf. (I checked them exactly for n ≤ 8: deg 0,1,4,8,14,22,31,42 = n²−H_min, closed form matches, so they look true.)"
+      },
+      {
+        "field_hash": {
+          "md": "31699d3d6f64",
+          "ts": "e421ae87cca2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:00.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Objection (degree n^2-H_min, H_min closed form, asymptotic, staircase attainment unproved) no longer applies: Step 4 derives lowest/highest exponents per shape from the fake degree and non-negativity rules out cancellation, giving n^2-H_min; Step 5 proves H_min by the level-counting bound with an explicit Young-diagram minimiser, the staircase value k(k+1)(2k+1)/6 and the 2sqrt2/3 n^{3/2} asymptotic. Added an opening paragraph naming the key idea and made the Step 1 exponent bookkeeping explicit. Lean sibling is sorry-free but covers n=3,4,5 only; the general-n argument is the narrative's (statement .ts caveat records this)."
+      },
+      {
+        "field_hash": {
+          "md": "31699d3d6f64",
+          "ts": "04f249d9864c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:46:51.000Z",
+        "reviewed_sha": "2f4b88be8b2ac6cd3535ca191d5c6353c142746d",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ]
   },
-  "source_hashes": {
-    "md": "bc9414bc836d",
-    "ts": "f396c188b5e9"
-  },
-  "updated_at": "2026-11-21T08:15:56.080Z",
+  "updated_at": "2026-11-21T08:15:55.362Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

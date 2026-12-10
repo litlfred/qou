@@ -3,9 +3,9 @@
   "label": "prop:chirality-dual-space-derivation",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/mass-theory/chirality-dual-space-derivation.ts",
-    "md": "folio/quantum-observable-universe/mass-theory/chirality-dual-space-derivation.md",
-    "lean": "folio/quantum-observable-universe/mass-theory/chirality-dual-space-derivation.lean"
+    "ts": "folio/quantum-observable-universe/mass-endomorphism/chirality-dual-space-derivation.ts",
+    "md": "folio/quantum-observable-universe/mass-endomorphism/chirality-dual-space-derivation.md",
+    "lean": "folio/quantum-observable-universe/mass-endomorphism/chirality-dual-space-derivation.lean"
   },
   "source_hashes": {
     "md": "7870814a9c4e",
@@ -84,6 +84,23 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Backing theorem over any CommRing with q a unit: Hecke generator satisfies sigma*(sigma-h)=1 (sigma - sigma^-1 = h), symmetric-channel difference q - q^-1 = h gives factor 1+s*h, a(beta) multiplicative under concatenation, a=1 at q=1, and a(beta) = 1 + w_pn*h + h^2*r. Old ref was rfl."
+      },
+      {
+        "field_hash": {
+          "md": "5243e0099eea",
+          "ts": "a1f7d610f334",
+          "lean": "60d8af485faf",
+          "lean_statement": "89a2dcc914e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T19:05:17.179Z",
+        "reviewed_sha": "8f796e9c2af6ef19e8db66415a183c67130afcf3",
+        "notes": "Independent re-review after the rewording (reviewer did not author). 'pn crossings' -> 'marked crossings' throughout; the Lean already models a braid as the list of signs of the counted crossings. chirality_dual_space_derivation (CommRing, q a unit): per-crossing identity 1 + s h = 1 + s[tau_sym(sigma) - tau_sym(sigma^-1)], multiplicativity under concatenation, a = 1 at q = 1, a = 1 + w h + h^2 r: matches the statement; hecke_sub_inv gives sigma - sigma^-1 = h in the algebra. The six-pattern table claim points to the Mass Analysis table and is an input, as the proof says. Narrative proof explains. Not compiled (Lean unchanged); read carefully."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2355,6 +2372,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:59:48.307Z",
+  "updated_at": "2026-12-10T19:05:17.179Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

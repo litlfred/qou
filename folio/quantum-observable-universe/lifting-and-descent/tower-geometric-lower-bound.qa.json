@@ -1,21 +1,21 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:level-selection-not-linear",
+  "label": "prop:tower-geometric-lower-bound",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/quantum-observable-universes/level-selection-not-linear.ts",
-    "md": "folio/quantum-observable-universe/quantum-observable-universes/level-selection-not-linear.md",
-    "lean": "folio/quantum-observable-universe/lean/QOU/Mass/LevelSelectionLogarithmic.lean"
+    "ts": "folio/quantum-observable-universe/lifting-and-descent/tower-geometric-lower-bound.ts",
+    "md": "folio/quantum-observable-universe/lifting-and-descent/tower-geometric-lower-bound.md",
+    "lean": "folio/quantum-observable-universe/lean/QOU/Mass/WStdSuperExponential.lean"
   },
   "criteria": {
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the AGENTS.md section labels (§7c / §3b-cond and friends) no longer appear in the published prose or title; what is left resolves to objects the paper itself defines.",
-        "reviewed_at": "2026-08-08T12:00:00Z",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
         "reviewer": {
           "kind": "agent",
-          "id": "local/branch-jargon-rereview",
+          "id": "local/branch-jargon-sweep",
           "agent_skill": "local/one-voice-audit"
         }
       }
@@ -23,10 +23,10 @@
     "voice-status-leak": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -36,17 +36,17 @@
           "script_hash": "bbc03dd9670f",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-probe-narrative": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -56,17 +56,17 @@
           "script_hash": "fa8b78406bbb",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "cite-named-theorem": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -76,17 +76,17 @@
           "script_hash": "fa8b78406bbb",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-agent-speak": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -96,17 +96,17 @@
           "script_hash": "fa8b78406bbb",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-emoji-content": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -116,17 +116,17 @@
           "script_hash": "d3230d986a2b",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-first-person-work": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -136,17 +136,17 @@
           "script_hash": "6d35011108e2",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-time-stamped-notes": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -156,17 +156,17 @@
           "script_hash": "4dc9ee1f7d79",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-unicode-crash": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -176,17 +176,17 @@
           "script_hash": "c35d809edf9a",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-editorializing": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -196,17 +196,17 @@
           "script_hash": "5a542b9ddb77",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -216,17 +216,17 @@
           "script_hash": "7e311e463351",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-title-scholarly": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -243,10 +243,10 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -256,17 +256,17 @@
           "script_hash": "20fe4199458f",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-author-notes-pollution": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -276,17 +276,17 @@
           "script_hash": "fa8b78406bbb",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "voice-status-section": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -296,17 +296,17 @@
           "script_hash": "fa8b78406bbb",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "framework-canonical": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -316,17 +316,17 @@
           "script_hash": "cf3d4ea0ab0a",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "wall-side-correct": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -336,17 +336,17 @@
           "script_hash": "37b3fa59a3bc",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "proof-no-bare-sorries": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -360,94 +360,13 @@
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
-    "proof-no-axiom-growth": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "e5bf3e1d32ef",
-          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
-    "proof-build-green": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "492c533d3fbe",
-          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
-    "proof-substantive": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "a5244d874f38",
-          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
-    "proof-no-conj-propagation-violation": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "5ad4256cd7b2",
-          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
-          "deps_hash": "22292b18c779"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
     "proof-no-trivial-skeleton": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -462,34 +381,13 @@
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
-    "proof-conditional-class-banner": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "5857d128ab93",
-          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
-          "deps_hash": "8285870ddd65"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
     "proof-lean-compiles": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "n/a",
         "reviewer": {
@@ -500,86 +398,17 @@
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
           "deps_hash": "16d8c7a8984e"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
-    "proof-not-machine-trivial": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-triviality.ts",
-          "version": "v1",
-          "script_hash": "81d5de6b388d",
-          "script_commit_sha": "96eaa7c2abe8b647e398d37b47af88b9bb730ebb",
-          "deps_hash": "458b1a3606a3"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464",
-        "metrics": {
-          "oracle": "lean-tactic-ladder(trivial|rfl|simp|decide|omega|aesop)",
-          "oracle_closed": 0
-        }
-      }
-    ],
-    "proof-compile-cost": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-cost.ts",
-          "version": "v1",
-          "script_hash": "3eb5d65c22b2",
-          "script_commit_sha": "6f3cf6a0c1d29dd9e8c3da3f6073a776ad58c456",
-          "deps_hash": "4df6f652b039"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464",
-        "notes": "no docs/audits/lean-profile.json"
-      }
-    ],
-    "proof-no-cost-regression": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "n/a",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-cost.ts",
-          "version": "v1",
-          "script_hash": "96b9bdc29ac9",
-          "script_commit_sha": "6f3cf6a0c1d29dd9e8c3da3f6073a776ad58c456",
-          "deps_hash": "4df6f652b039"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464",
-        "notes": "no docs/audits/lean-profile.json"
       }
     ],
     "canonical-calibration-count": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -589,17 +418,17 @@
           "script_hash": "c58bf6bca27b",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "canonical-no-numerology": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -609,17 +438,17 @@
           "script_hash": "49e4352f8aa9",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "canonical-witness-pinned": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -629,17 +458,17 @@
           "script_hash": "3050ae1775d6",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "canonical-script-not-deprecated": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -656,10 +485,10 @@
     "canonical-dilogarithm-context": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -669,17 +498,17 @@
           "script_hash": "a065b3633f0f",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "canonical-no-hardcoded-observable": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -689,17 +518,17 @@
           "script_hash": "96a346415fd2",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "canonical-cal4-acknowledged": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -709,17 +538,17 @@
           "script_hash": "2ca3d3131a21",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "canonical-ck-tiered-not-binary": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -729,77 +558,17 @@
           "script_hash": "5fb9d70acf54",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
-    "canonical-no-negative-result-in-paper": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "5c2b3e6cb87e",
-          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
-    "compute-prop-has-probe": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "2db4e9696dc0",
-          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
-      }
-    ],
-    "compute-prop-has-consumer": [
-      {
-        "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "script",
-          "id": "content/pipeline/qa-checkers-extended.ts",
-          "version": "v1",
-          "script_hash": "209764615ecb",
-          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
-        },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "compute-witness-exists": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -816,10 +585,10 @@
     "compute-lp-dual-present": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -836,10 +605,10 @@
     "detangler-no-forward-ref": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "pass",
@@ -857,10 +626,10 @@
     "detangler-section-band": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "n/a",
@@ -871,17 +640,17 @@
           "script_hash": "696ee4c80040",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "detangler-no-xchapter-fwd": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "n/a",
@@ -892,17 +661,17 @@
           "script_hash": "b01f61430d2a",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "detangler-archimedean-wall": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "n/a",
@@ -913,17 +682,17 @@
           "script_hash": "3edb7220507a",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "detangler-block-tanglement": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "pass",
@@ -940,13 +709,13 @@
           "fwd_emitted": 0,
           "fwd_received": 0,
           "tanglement_score": 0,
-          "out_degree": 1,
-          "in_degree": 0,
-          "cone_size": 1,
-          "depth": 1,
-          "pagerank": 0.000075,
-          "edge_span_max": 1,
-          "edge_span_mean": 1,
+          "out_degree": 0,
+          "in_degree": 1,
+          "cone_size": 0,
+          "depth": 0,
+          "pagerank": 0.000139,
+          "edge_span_max": 0,
+          "edge_span_mean": 0,
           "worst_target": ""
         }
       }
@@ -954,10 +723,10 @@
     "detangler-graph-energy": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "pass",
@@ -980,10 +749,10 @@
     "detangler-topic-coherence": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "n/a",
@@ -994,17 +763,17 @@
           "script_hash": "280aea9a61d8",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "detangler-no-dependency-cycle": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "pass",
@@ -1022,10 +791,10 @@
     "uses-editorial-hygiene": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1037,21 +806,16 @@
           "deps_hash": "a86dfebb515f"
         },
         "reviewed_at": "2026-09-02T22:00:35.885Z",
-        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464",
-        "metrics": {
-          "uses_count": 1,
-          "broken_edges": 0,
-          "redundant_edges": 0
-        }
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "uses-formal-coverage": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1066,17 +830,17 @@
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464",
         "metrics": {
           "formal_only_count": 0,
-          "editorial_only_count": 1
+          "editorial_only_count": 0
         }
       }
     ],
     "lean-ref-owns-decl": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1097,10 +861,10 @@
     "bib-cite-resolves": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1111,17 +875,17 @@
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
           "deps_hash": "1dc9d96a4428"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "bib-cited-ref-has-url": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1132,17 +896,17 @@
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
           "deps_hash": "1dc9d96a4428"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "bib-cited-ref-metadata-ok": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1153,17 +917,17 @@
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
           "deps_hash": "1dc9d96a4428"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "bib-cited-ref-has-screenshot": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1174,15 +938,15 @@
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
           "deps_hash": "1dc9d96a4428"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "q-usage-regime-detected": [
       {
         "field_hash": {
-          "ts": "f2477c03fea1",
-          "md": "e0c00b323499",
+          "ts": "bd435dc16537",
+          "md": "c977a40e9a2c",
           "lean": "94c0b926724f"
         },
         "result": "pass",
@@ -1199,8 +963,8 @@
     "q-usage-fixed-q0-leak": [
       {
         "field_hash": {
-          "ts": "f2477c03fea1",
-          "md": "e0c00b323499",
+          "ts": "bd435dc16537",
+          "md": "c977a40e9a2c",
           "lean": "94c0b926724f"
         },
         "result": "n/a",
@@ -1216,8 +980,8 @@
     "q-usage-archimedean-in-categorical-chapter": [
       {
         "field_hash": {
-          "ts": "f2477c03fea1",
-          "md": "e0c00b323499",
+          "ts": "bd435dc16537",
+          "md": "c977a40e9a2c",
           "lean": "94c0b926724f"
         },
         "result": "n/a",
@@ -1233,8 +997,8 @@
     "q-usage-positivity-implicit": [
       {
         "field_hash": {
-          "ts": "f2477c03fea1",
-          "md": "e0c00b323499",
+          "ts": "bd435dc16537",
+          "md": "c977a40e9a2c",
           "lean": "94c0b926724f"
         },
         "result": "pass",
@@ -1250,8 +1014,8 @@
     "q-usage-modulus-vs-real-mismatch": [
       {
         "field_hash": {
-          "ts": "f2477c03fea1",
-          "md": "e0c00b323499",
+          "ts": "bd435dc16537",
+          "md": "c977a40e9a2c",
           "lean": "94c0b926724f"
         },
         "result": "n/a",
@@ -1267,8 +1031,8 @@
     "q-usage-root-of-unity-undeclared": [
       {
         "field_hash": {
-          "ts": "f2477c03fea1",
-          "md": "e0c00b323499",
+          "ts": "bd435dc16537",
+          "md": "c977a40e9a2c",
           "lean": "94c0b926724f"
         },
         "result": "pass",
@@ -1284,8 +1048,8 @@
     "q-usage-narrative-chapter-mismatch": [
       {
         "field_hash": {
-          "ts": "f2477c03fea1",
-          "md": "e0c00b323499",
+          "ts": "bd435dc16537",
+          "md": "c977a40e9a2c",
           "lean": "94c0b926724f"
         },
         "result": "pass",
@@ -1301,8 +1065,8 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1312,31 +1076,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no negation-contrast constructions"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.068Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.433Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1346,33 +1110,33 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no rhetorical pivots"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.124Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.475Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
       }
     ],
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
-        "result": "fail",
+        "result": "pass",
         "reviewer": {
           "kind": "script",
           "id": "content/pipeline/language-trap-audit.ts",
@@ -1380,32 +1144,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "severity": "minor",
-        "evidence": "5 stylistic spaced dashes in 219 words (2.28/100w) — restructure into sentences"
+        "evidence": "dash density acceptable (2 in 72 words)"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.181Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.516Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "One spaced em-dash pair in 700 chars, a true parenthetical carrying the measured ratios."
       }
     ],
     "trap-triples": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1415,31 +1178,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
-        "evidence": "triple density acceptable (0 in 219 words)"
+        "evidence": "triple density acceptable (0 in 72 words)"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.243Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.557Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "No triples."
       }
     ],
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1449,31 +1212,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "closer is content, not aphorism"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.292Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.600Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "Ends on a technical scope statement about the carried parameters r and c."
       }
     ],
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1483,31 +1246,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no meta-commentary on the block's own rhetoric"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.361Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.642Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
       }
     ],
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1517,31 +1280,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "no thesis restatement"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.421Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.684Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
       }
     ],
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1551,31 +1314,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "register is institutional"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.476Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.724Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "None."
       }
     ],
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1585,31 +1348,31 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "superlative density acceptable (0)"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.533Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Proposition read in full. It is a model §3b-cond citizen: the conditional banner names conj:tower-geometric-lower-bound, uses[] lists it, and the Lean sibling takes it as the class hypothesis [TowerGeometricLowerBound w r c]. Growth argument re-derived: c r^{k(A)} <= w(k(A)) <= M A gives k(A) <= log_r((M/c)A), matching the stated logarithmic bound, and the A >= 1 restriction is correctly justified. All ten categories clean."
+        "reviewed_at": "2026-08-22T05:07:58.766Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "\"super-exponential\" is hedged as \"observed\" and the numbers reproduce. I reimplemented w_std(k) = E_Planch[f^{lambda/(2,1)}] independently in pure Python (the corpus probe would not run here - no numpy) and got ratios 1.375, 1.855, 2.265, 2.281, 2.414, 2.620, 2.875 for k = 4..10, strictly increasing, so the block's \"(1.38 -> 2.88)\" is exact to the printed precision and the strictly-increasing claim holds over the checked range. The block is also correctly scoped as a conjecture with no fabricated Lean instance (authorNotes record k <= 10 verification only)."
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
@@ -1619,34 +1382,33 @@
           "script_hash": "86b27c0abb9a",
           "script_commit_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d"
         },
-        "reviewed_at": "2026-08-15T10:31:00.534Z",
+        "reviewed_at": "2026-08-15T10:31:00.714Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
       },
       {
         "field_hash": {
-          "md": "e0c00b323499",
-          "ts": "f2477c03fea1"
+          "md": "c977a40e9a2c",
+          "ts": "bd435dc16537"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:v01",
+          "id": "agent:n02",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-21T21:12:57.601Z",
-        "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
-        "evidence": "Prose is direct throughout.",
-        "notes": "note for the sweep-damage axis, not a trap: the Proof idea writes 'formally $(A) = o(r^{A})$ as $A \\to \\infty$', where '$(A)$' is a stripped '$(A : \\mathbb{R})$' — the Lean-structure section three paragraphs later has the intact form '$(A:\\mathbb{R}) = o[\\mathrm{atTop}]\\, r^{A}$'. Math, so not fixed inline; proposed: restore '$(A : \\mathbb{R})$'."
+        "reviewed_at": "2026-08-22T05:07:58.806Z",
+        "reviewed_sha": "24741788314fe0d2c9a9682abffd89ad2873442b",
+        "evidence": "Reads aloud cleanly."
       }
     ],
     "wall-base-ring-minimal": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1663,10 +1425,10 @@
     "render-math-mode-envelope": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1"
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
         },
         "result": "pass",
         "reviewer": {
@@ -1676,17 +1438,245 @@
           "script_hash": "cd29c8f7fc72",
           "script_commit_sha": "ca4c19048e3d242854735c23bb25c43938d035e7"
         },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
+      }
+    ],
+    "proof-no-axiom-growth": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "e5bf3e1d32ef",
+          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
+      }
+    ],
+    "proof-build-green": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "492c533d3fbe",
+          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "a5244d874f38",
+          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
+        },
         "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
+      }
+    ],
+    "proof-no-conj-propagation-violation": [
+      {
+        "field_hash": {
+          "md": "f61d66e949d1",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "5ad4256cd7b2",
+          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
+          "deps_hash": "22292b18c779"
+        },
+        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
+      }
+    ],
+    "proof-conditional-class-banner": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "5857d128ab93",
+          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710",
+          "deps_hash": "8285870ddd65"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
+      }
+    ],
+    "proof-not-machine-trivial": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-triviality.ts",
+          "version": "v1",
+          "script_hash": "81d5de6b388d",
+          "script_commit_sha": "96eaa7c2abe8b647e398d37b47af88b9bb730ebb",
+          "deps_hash": "458b1a3606a3"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464",
+        "notes": "no oracle run for QOU.Mass.WStd.wStd_geometric_from_three"
+      }
+    ],
+    "proof-compile-cost": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-cost.ts",
+          "version": "v1",
+          "script_hash": "3eb5d65c22b2",
+          "script_commit_sha": "6f3cf6a0c1d29dd9e8c3da3f6073a776ad58c456",
+          "deps_hash": "4df6f652b039"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464",
+        "notes": "no docs/audits/lean-profile.json"
+      }
+    ],
+    "proof-no-cost-regression": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-cost.ts",
+          "version": "v1",
+          "script_hash": "96b9bdc29ac9",
+          "script_commit_sha": "6f3cf6a0c1d29dd9e8c3da3f6073a776ad58c456",
+          "deps_hash": "4df6f652b039"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464",
+        "notes": "no docs/audits/lean-profile.json"
+      }
+    ],
+    "canonical-no-negative-result-in-paper": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "5c2b3e6cb87e",
+          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
+      }
+    ],
+    "compute-prop-has-probe": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "2db4e9696dc0",
+          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
+        "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
+      }
+    ],
+    "compute-prop-has-consumer": [
+      {
+        "field_hash": {
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "script",
+          "id": "content/pipeline/qa-checkers-extended.ts",
+          "version": "v1",
+          "script_hash": "209764615ecb",
+          "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
+        },
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "foreshadows-point-forward": [
       {
         "field_hash": {
-          "md": "fb2faf7f9427",
-          "ts": "104fbaba81cf",
-          "lean": "19bc2e747e4d",
-          "lean_statement": "5d52b0449ef1",
+          "md": "8c96af36314f",
+          "ts": "f0ac429a81c4",
+          "lean": "aedd17bbd1fc",
+          "lean_statement": "35a94cdb21b3",
           "graph": "8c09adcf2838"
         },
         "result": "n/a",
@@ -1697,17 +1687,17 @@
           "script_hash": "782f89f534a5",
           "script_commit_sha": "7ada7b4e23dc58e4c396761812b0b2231849c710"
         },
-        "reviewed_at": "2026-09-02T22:00:35.885Z",
+        "reviewed_at": "2026-09-02T22:05:38.364Z",
         "reviewed_sha": "d4e00888793043313fa4299dbe03b595bff00464"
       }
     ],
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "b4b0650e9bcb",
-          "ts": "ba7535f2a01b",
-          "lean": "2372f706726a",
-          "lean_statement": "25787e60d4be"
+          "md": "d70422b98474",
+          "ts": "f44c5efaf076",
+          "lean": "0908d5c37c3f",
+          "lean_statement": "364816fab46e"
         },
         "result": "pass",
         "reviewer": {
@@ -1715,19 +1705,36 @@
           "id": "agent:lean-backing-mass-theory",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T19:17:54.554Z",
+        "reviewed_at": "2026-12-07T19:39:26.489Z",
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
-        "evidence": "New Backing theorem: for any w with (1/30) sqrt2^k <= w k for k >= 3 (the statement's hypothesis, proved for w_std in the tower-geometric-lower-bound block), extensive binding for A >= 1 is contradictory, the bond-count rule likewise, and any selected level k >= 3 with w k <= M A has k <= log_sqrt2((M/c) A). Old ref took the tower bound as a Prop class."
+        "evidence": "QOU.MassTheory.Backing.TowerGeometricLowerBound.tower_geometric_lower_bound proves wStd k = 0 for k<3, (1/30)(sqrt 2)^k <= wStd k for k>=3 and k!/(81 2^k) <= wStd k^2, with wStd = (sum_lambda (f^lambda)^2 f^{lambda/(2,1)})/k! built from genuine SYT and skew-SYT counts; sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "d70422b98474",
+          "ts": "f44c5efaf076",
+          "lean": "f19ab7dceb21",
+          "lean_statement": "aaf90de00037"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:10:27.839Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "tower_geometric_lower_bound: wStd k = 0 for k < 3; for every real r ≥ 0 with r² ≤ 2 and k ≥ 3, r^k ≤ 30·wStd k (r = √2 gives the block's (1/30)(√2)^k ≤ w_std(k) without forming Real.sqrt); and k!/(81·2^k) ≤ wStd k²."
       }
     ]
   },
   "source_hashes": {
-    "md": "fb2faf7f9427",
-    "ts": "104fbaba81cf",
-    "lean": "19bc2e747e4d",
-    "lean_statement": "5d52b0449ef1"
+    "md": "8c96af36314f",
+    "ts": "f0ac429a81c4",
+    "lean": "aedd17bbd1fc",
+    "lean_statement": "35a94cdb21b3"
   },
-  "updated_at": "2026-12-07T19:17:54.554Z",
+  "updated_at": "2026-12-07T20:10:27.839Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

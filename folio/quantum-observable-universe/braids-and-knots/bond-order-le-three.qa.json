@@ -3,8 +3,8 @@
   "label": "prop:bond-order-le-three",
   "kind": "proposition",
   "paths": {
-    "ts": "folio/quantum-observable-universe/molecular-construction/bond-order-le-three.ts",
-    "md": "folio/quantum-observable-universe/molecular-construction/bond-order-le-three.md",
+    "ts": "folio/quantum-observable-universe/braids-and-knots/bond-order-le-three.ts",
+    "md": "folio/quantum-observable-universe/braids-and-knots/bond-order-le-three.md",
     "lean": "folio/quantum-observable-universe/lean/QOU/Molecular/EmbeddableKnotOperator.lean"
   },
   "source_hashes": {
@@ -108,6 +108,23 @@
         "reviewed_at": "2026-12-07T23:43:14.554Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Lean orthogonal_channels_le_dim: pairwise inner-orthogonal nonzero family in EuclideanSpace R (Fin 3) has card <= 3, which is the mathematical content of the statement and of the proof's first two steps. The bond reading (channels = orthogonal directions) is the modelling hypothesis, named as such in the proof. R is load-bearing (positive definiteness), recorded in author notes. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "e75d00e20f42",
+          "ts": "9a915abde30b",
+          "lean": "76ef584e7c7e",
+          "lean_statement": "89c87137e78f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T19:05:17.140Z",
+        "reviewed_sha": "8f796e9c2af6ef19e8db66415a183c67130afcf3",
+        "notes": "Independent re-review after the rewording (reviewer did not author). The statement now speaks of channels of embeddable knot operators instead of sigma/pi bonds and drops 'no p-block bond exceeds order three'. QOU.Molecular.orthogonal_channels_le_dim: a pairwise inner-orthogonal, nowhere-zero family in EuclideanSpace R (Fin 3) has card <= 3: exactly the mathematical content. The premise that channels embed as mutually orthogonal directions is the modelling input of def:embeddable-knot-operator, and the proof says so; attainment (one axial, two transverse) is the standard basis, not formalised. Narrative proof explains (dot product kills cross terms; positivity is where real geometry enters). Leftover, not blocking: the .ts doc comment still says 'no p-block bond exceeds order three'. Not compiled; read carefully."
       }
     ],
     "proof-statement-integrity": [
@@ -2527,6 +2544,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T23:43:14.554Z",
+  "updated_at": "2026-12-10T19:05:17.140Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

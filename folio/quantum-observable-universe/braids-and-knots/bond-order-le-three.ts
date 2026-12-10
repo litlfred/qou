@@ -48,7 +48,7 @@ export default proposition({
     },
   ],
   label: "prop:bond-order-le-three",
-  title: "Bond order bounded by spatial dimension",
+  title: "Channel count bounded by spatial dimension",
   lean: {
     ref: "qou:QOU.Molecular.orthogonal_channels_le_dim",
     validation: "not_checked",
