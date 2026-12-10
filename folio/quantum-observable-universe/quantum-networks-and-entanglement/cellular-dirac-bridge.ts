@@ -6,7 +6,7 @@ export default proposition({
   tags: ["dirac", "laplacian", "hodge", "cell-complex", "graph", "electrical-network", "ring-level"],
   cites: ["eckmann1944", "lim2020", "kenyon2002"],
   lean: {
-    ref: "qou:QOU.Electromagnetism.CellDiracBridge.cell_dirac_bridge",
+    ref: "qou:MathlibExt.Electrical.CellDiracBridge.cell_dirac_bridge",
     validation: "leanok",
   },
   uses: [
@@ -20,7 +20,7 @@ export default proposition({
       kind: "note",
       date: "2026-12-10",
       body:
-        "Specialises the stage-T2 theorem (QOU/PreTranscription/T2OddDirac.lean) in Mathlib's matrix category Mat R and identifies the result with MathlibExt/Electrical/CellDiracDuality.lean (diracB, dirac_even_sq, dirac_odd_sq). Lean: QOU/Electromagnetism/CellDiracBridge.lean, sorry-free; axioms propext, Quot.sound and Classical.choice, the last from Mathlib's category instance on Mat R only.",
+        "Specialises the odd-Dirac theorem (MathlibExt/CategoryTheory/OddDirac.lean, re-exported at stage T2 by QOU/PreTranscription/T2OddDirac.lean) in Mathlib's matrix category Mat R and identifies the result with MathlibExt/Electrical/CellDiracDuality.lean (diracB, dirac_even_sq, dirac_odd_sq). Lean: MathlibExt/Electrical/CellDiracBridge.lean, sorry-free; axioms propext, Quot.sound and Classical.choice, the last from Mathlib's category instance on Mat R only.",
     },
   ],
 });

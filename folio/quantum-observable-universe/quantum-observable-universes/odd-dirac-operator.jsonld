@@ -30,7 +30,7 @@
     "odd-dirac-operator",
     "odd-pair"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T2OddDirac.oddDirac",
+  "leanRef": "qou:MathlibExt.OddDirac.oddDirac",
   "text": "odd-dirac-operator.md",
   "leanSource": "odd-dirac-operator.lean",
   "provenance": "authored"

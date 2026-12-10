@@ -6,7 +6,7 @@ export default definition({
   tags: ["dirac", "laplacian", "pre-transcription", "ring-level", "biproduct"],
   cites: ["connes1994"],
   lean: {
-    ref: "qou:QOU.PreTranscription.T2OddDirac.oddDirac",
+    ref: "qou:MathlibExt.OddDirac.oddDirac",
     validation: "leanok",
   },
   uses: ["def:rigid-monoidal-category"],
@@ -16,7 +16,7 @@ export default definition({
       kind: "note",
       date: "2026-12-10",
       body:
-        "Owner ruling 2026-12-10 (\"fix categorical durac issues\"; rings at the categorical level; no natural pullback of G = Aut(τ) to A). Stage-T2 Lean: QOU/PreTranscription/T2OddDirac.lean (Preadditive only, bicone passed explicitly, no choice). The biproduct Dirac square of thm:pre-transcription-functor-boundary-spine item 3 is the same operator for HasBinaryBiproducts.",
+        "Owner ruling 2026-12-10 (\"fix categorical durac issues\"; rings at the categorical level; no natural pullback of G = Aut(τ) to A). Lean: MathlibExt/CategoryTheory/OddDirac.lean (Preadditive only, bicone passed explicitly, no choice), re-exported at stage T2 by QOU/PreTranscription/T2OddDirac.lean. The biproduct Dirac square of thm:pre-transcription-functor-boundary-spine item 3 is the same operator for HasBinaryBiproducts.",
     },
   ],
 });

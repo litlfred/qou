@@ -35,7 +35,7 @@
     "electrical-network",
     "ring-level"
   ],
-  "leanRef": "qou:QOU.Electromagnetism.CellDiracBridge.cell_dirac_bridge",
+  "leanRef": "qou:MathlibExt.Electrical.CellDiracBridge.cell_dirac_bridge",
   "text": "cellular-dirac-bridge.md",
   "provenance": "authored"
 }

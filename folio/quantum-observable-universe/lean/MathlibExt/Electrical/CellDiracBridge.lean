@@ -1,12 +1,12 @@
 import MathlibExt.Electrical.CellDiracDuality
 import Mathlib.CategoryTheory.Preadditive.Mat
-import QOU.PreTranscription.T2OddDirac
+import MathlibExt.CategoryTheory.OddDirac
 
 /-!
 # The ring-level odd Dirac operator on a cell complex is the cellular Dirac operator
 
-Bridge from the stage-`T2` odd Dirac operator (`QOU.PreTranscription.T2OddDirac`, any preadditive
-category, no dagger) to the cellular Dirac operator of a 2-dimensional cell complex
+Bridge from the odd Dirac operator of a pair (`MathlibExt.OddDirac`, any
+preadditive category, no dagger) to the cellular Dirac operator of a 2-dimensional cell complex
 (`MathlibExt.Electrical.CellDiracDuality`). The ambient category is Mathlib's category `Mat R` of
 matrices over a commutative ring `R`: objects are finite types, a morphism `X ⟶ Y` is a matrix
 `Matrix X Y R`, and composition `f ≫ g` is the product `f * g` (row-vector convention).
@@ -21,7 +21,7 @@ matrices over a commutative ring `R`: objects are finite types, a morphism `X �
   operation on incidence matrices, not a dagger.
 * `hodgePlus_block`, `hodgeMinus_block`: the Hodge pair is `(B, Bᵀ)` with `B = diracB d₀ d₁`.
 * `oddDirac_block`: the odd Dirac operator is the block matrix `[[0, B], [Bᵀ, 0]]`.
-* `cellDirac_hodge_sq`: the stage-`T2` Hodge theorem (`oddDirac_hodge_sq`) specialises to
+* `cellDirac_hodge_sq`: the general Hodge theorem (`oddDirac_hodge_sq`) specialises to
   `D² = diag(d₀ᵀ d₀, d₁ d₁ᵀ) ⊕ (d₀ d₀ᵀ + d₁ᵀ d₁)` (vertex ⊕ face Laplacian on the even part, edge
   Laplacian on the odd part), and its two blocks are `dirac_even_sq` and `dirac_odd_sq` of
   `CellDiracDuality`. For a graph take `F` empty.
@@ -35,11 +35,11 @@ matrices over a commutative ring `R`: objects are finite types, a morphism `X �
 
 set_option autoImplicit false
 
-namespace QOU.Electromagnetism.CellDiracBridge
+namespace MathlibExt.Electrical.CellDiracBridge
 
 open CategoryTheory CategoryTheory.Limits Matrix
 open MathlibExt.Electrical.CellDirac
-open QOU.PreTranscription.T2OddDirac
+open MathlibExt.OddDirac
 
 variable {R : Type} [CommRing R]
 
@@ -288,4 +288,4 @@ theorem cell_dirac_bridge (d0 : Matrix E V R) (d1 : Matrix F E R) (h : d1 * d0 =
   ⟨blockBicone_total _ _, hodgePlus_block d0 d1, hodgeMinus_block d0 d1, oddDirac_block d0 d1,
     cellDirac_hodge_sq d0 d1 h⟩
 
-end QOU.Electromagnetism.CellDiracBridge
+end MathlibExt.Electrical.CellDiracBridge

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "090dff69368c",
+          "ts": "546bd83935cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:dirac-sibling-author-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T14:22:08.628Z",
+        "reviewed_sha": "8fcab99138668b38112b082fe71e6474d84f4710",
+        "notes": "Author review (not independent), 2026-12-10: every numbered item of the statement matched to a conjunct of the bundled Lean theorem (same hypotheses; Lean is over a preadditive category, which contains the R-linear case); composition order and biproduct legs checked (D = i1 x+ p0 + i0 x- p1 is fst>>x+>>inr + snd>>x->>inl); Lean compiled with lean-direct, axioms propext/Quot.sound (+Classical.choice only via Mathlib Mat R in the cellular bridge). Independent re-review requested in the PR."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T14:22:08.628Z"
+}
