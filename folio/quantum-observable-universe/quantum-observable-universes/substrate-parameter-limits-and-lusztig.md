@@ -1,4 +1,4 @@
-The family $d_q$ of [the aether parameter](#def:aether-parameter), with its two limits:
+In [the aether parameter](#def:aether-parameter), the vertical splitting is free ring-level data. A quantum observable universe supplies a canonical one on the non-commutative de Rham complex $\Omega^\bullet(A)$: the contact projection $\pi_V = \varTheta_A \wedge \iota_\xi$ of the [Reeb generator](#def:categorical-reeb) $\xi$. The Reeb generator is defined through the maximal torus of the transcribed gauge group, so this realisation of the aether parameter belongs to the transcription level, and its numerical value $q_0$ to the archimedean specialisation $\mathbb{Z}[q, q^{-1}] \to \mathbb{R}$, $q \mapsto q_0$. With the contact splitting, the family $d_q$ has two limits:
 
 ```tex
 \begin{equation}\label{eq:substrate-family-diagram}

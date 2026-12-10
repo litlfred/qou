@@ -14,7 +14,7 @@
   "kind": "definition",
   "title": "Aether parameter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
+    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2"
