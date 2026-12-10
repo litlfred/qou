@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Closed form for the canonical Markov trace of $\\sigma_1^2$ (positive Hopf braid)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "tags": [
     "hecke-algebra",
