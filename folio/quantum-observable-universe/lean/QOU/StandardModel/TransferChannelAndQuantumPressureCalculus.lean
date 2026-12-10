@@ -4,7 +4,7 @@ Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import Mathlib.Algebra.Group.Hom.Instances
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -175,15 +175,21 @@ theorem sweedler_geometric_mean_unique
 
 open LaurentPolynomial
 
-/-- The Euler operator `q ∂_q` on Laurent polynomials: `T n ↦ n • T n`, extended linearly. -/
-noncomputable def euler (R : Type*) [CommRing R] : R[T;T⁻¹] →ₗ[R] R[T;T⁻¹] :=
-  Finsupp.linearCombination R (fun n : ℤ => ((n : R)) • (T n : R[T;T⁻¹]))
+/-- The Euler operator `q ∂_q` on Laurent polynomials, defined on coefficients: the monomial
+`a T n` goes to `(n a) T n`, extended additively. It is a ring-level additive map (`→+`), not a
+module map: `R`-linearity is the special case `euler_C_mul` of the Leibniz rule. -/
+noncomputable def euler (R : Type*) [CommRing R] : R[T;T⁻¹] →+ R[T;T⁻¹] :=
+  Finsupp.liftAddHom fun n : ℤ =>
+    (AddMonoidHom.mulRight (T n : R[T;T⁻¹])).comp
+      ((C : R →+* R[T;T⁻¹]).toAddMonoidHom.comp (AddMonoidHom.mulLeft (n : R)))
 
 theorem euler_C_mul_T (a : R) (n : ℤ) :
     euler R (C a * T n) = (n : R) • (C a * T n) := by
   rw [← single_eq_C_mul_T]
-  erw [euler, Finsupp.linearCombination_single]
-  rw [smul_comm, single_eq_C_mul_T, ← smul_eq_C_mul]
+  erw [euler, Finsupp.liftAddHom_apply_single]
+  simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft,
+    RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, AddMonoidHom.coe_mulRight, map_mul]
+  rw [single_eq_C_mul_T, smul_eq_C_mul, mul_assoc]
 
 theorem euler_T (n : ℤ) : euler R (T n) = (n : R) • T n := by
   have h := euler_C_mul_T (R := R) 1 n
@@ -204,6 +210,16 @@ theorem euler_leibniz (f g : R[T;T⁻¹]) :
         hmul, ← add_smul]
       push_cast
       ring_nf
+
+/-- `q ∂_q` kills constants. -/
+theorem euler_C (a : R) : euler R (C a) = 0 := by
+  have h := euler_C_mul_T (R := R) a 0
+  rw [T_zero, mul_one] at h
+  rw [h]; simp
+
+/-- `q ∂_q` is `R`-linear: `E(a f) = a E(f)` for a constant `a`, from the Leibniz rule. -/
+theorem euler_C_mul (a : R) (f : R[T;T⁻¹]) : euler R (C a * f) = C a * euler R f := by
+  rw [euler_leibniz, euler_C, zero_mul, zero_add]
 
 /-- The quantum-pressure factors as Laurent polynomials in `q = T 1`. -/
 noncomputable def qPressureBulkL (R : Type*) [CommRing R] : R[T;T⁻¹] := 2 - (T 1 + T (-1))

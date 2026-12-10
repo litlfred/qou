@@ -11,5 +11,6 @@ set_option autoImplicit false
 #check @QOU.StandardModel.TransferChannelCalculus.unimodular_uniaxial_cometric
 #check @QOU.StandardModel.TransferChannelCalculus.sweedler_geometric_mean_unique
 #check @QOU.StandardModel.TransferChannelCalculus.euler_leibniz
+#check @QOU.StandardModel.TransferChannelCalculus.euler_C_mul
 #check @QOU.StandardModel.TransferChannelCalculus.euler_quantum_pressure_identities
 #check @QOU.StandardModel.TransferChannelCalculus.tetrahedral_sweedler_euler_package
