@@ -91,6 +91,7 @@ export default chapter({
         "commutative-chirality-vanishes-proof",
         "transfer-matrix-operator",
         "wedderburn-mass-formula-proof",
+        "wedderburn-functional-atomic-reading",
       ],
     }),
     section({

@@ -12,12 +12,10 @@
   ],
   "label": "thm:wedderburn-mass-formula",
   "kind": "theorem",
-  "title": "Three-invariant atomic mass formula",
+  "title": "Three-invariant Wedderburn functional of a transfer chain",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-three-parameters-wedderburn",
-    "papers/quantum-observable-universe/blocks/def-atomic-mass-gb-nf",
-    "papers/quantum-observable-universe/blocks/def-atomic-braid",
-    "papers/quantum-observable-universe/blocks/conj-binding-scale-catalan"
+    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "leanRef": "qou:QOU.WedderburnMass.atomicMass",
   "text": "wedderburn-mass-formula.md",
