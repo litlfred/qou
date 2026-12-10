@@ -15,6 +15,7 @@ export default proposition({
     "prop:kron-reduction",
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "thm:nearest-neighbor-complex-cayley-su3",
+    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
   ],
   cites: [
     "amaldi-deboer-furstenau1991",
