@@ -14,11 +14,7 @@ export default definition({
   lean: { ref: "qou:QOU.Information.speedOfLight",
     validation: "not_checked",
   },
-  uses: ["def:q-step", 
-    "ex:q-connection",
-    "def:operational-entropy",
-    "rem:light-cone-affine",
-  ],
+  uses: ["def:q-step", "ex:q-connection"],
   authorNotes: [
     {
       kind: "caveat",

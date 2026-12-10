@@ -15,9 +15,7 @@
   "title": "Speed of light as Lieb--Robinson velocity",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-step",
-    "papers/quantum-observable-universe/blocks/ex-q-connection",
-    "papers/quantum-observable-universe/blocks/def-operational-entropy",
-    "papers/quantum-observable-universe/blocks/rem-light-cone-affine"
+    "papers/quantum-observable-universe/blocks/ex-q-connection"
   ],
   "tags": [
     "speed-of-light",

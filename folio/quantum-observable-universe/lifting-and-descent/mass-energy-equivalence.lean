@@ -1,4 +1,6 @@
 import QOU.Core.CategoricalHamiltonianLegendre
+import QOU.Core.EnergyMomentumRelation
+import QOU.Transcendental.Core.CategoricalHamiltonianLegendreReal
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -8,19 +10,20 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
 /-!
-# QOU.Information.energy — Mass–Energy Equivalence via the Causal-Cone Legendre Transform
+# Mass–Energy Equivalence via the Causal-Cone Legendre Transform
 
-Derives `prop:mass-energy` (`𝔈 = 𝔪 · c_q² = 𝔪 / (q - 1)²`) from `def:categorical-hamiltonian`
-(`QOU.Core.CategoricalHamiltonianLegendre`):
-1. Unconditionally over `ℝ` (`1 < q`, `|v| < c_q`), the relativistic worldline Lagrangian
+Derives `prop:mass-energy` (`E(0) = m c_q² = m / (q - 1)²`) from `def:categorical-hamiltonian`
+(`QOU.Core.CategoricalHamiltonianLegendre`) over `ℝ` (`1 < q`, `|v| < c_q`):
+1. The relativistic worldline Lagrangian
    `L(v) = -m_in c_q √(c_q² - v²)` on the `𝒟_∇` causal cone `c_q = 1 / (q - 1)` has calculus
    conjugate momentum `p(v) = ∂L/∂v` (`worldline_momentum_hasDerivAt`), Legendre energy
    `E(v) = m_in c_q² / √(1 - v² / c_q²)` (`worldline_legendre_energy`), rest value
    `E(0) = m_in c_q² = energy q m_in` (`worldline_rest_eq_energy`), and mass-shell relation
    `E(v)² - p(v)² c_q² = (energy q m_in)²` (`worldline_mass_shell`).
-2. Conditional on `[BraidBoostInertialEquivalence]` equating boosted kinematic inertia `m_in(β)`
-   with static Frobenius–Hopf holonomy mass `𝔪(β)` (`def:mass-identity`), `braidRestEnergy`
-   evaluates to `energy q (holonomyMass β) = 𝔪(β) / (q - 1)²` (`braidRestEnergy_eq_energy_of_boost_equiv`).
+2. The Legendre energy and momentum are `γ m c_q²` and `γ m v` for the Lorentz factor
+   `γ = c_q / √(c_q² - v²)`, which satisfies `γ² (c_q² - v²) = c_q²` (`lorentzFactor_cone`), so the
+   mass shell is the ring-level identity `QOU.Core.EnergyMomentumRelation.energy_momentum_relation`
+   (`prop:energy-momentum-relation`) at that `γ` (`worldline_mass_shell_of_ring`).
 3. As `q → 1`, `speedOfLightSq q = 1 / (q - 1)² → ∞` (`massEnergy_classical_limit`).
 
 LaTeX label: `prop:mass-energy`
@@ -29,7 +32,7 @@ LaTeX label: `prop:mass-energy`
 and the `ε`-`δ` limit as `q → 1`).
 
 ## References
-- [leitner2026] Ch. 2 (`def:categorical-hamiltonian`) & Ch. 20 (`prop:mass-energy`)
+- [leitner2026] `def:categorical-hamiltonian`, `prop:energy-momentum-relation`, `prop:mass-energy`
 -/
 
 set_option autoImplicit false
@@ -88,20 +91,44 @@ theorem worldline_mass_shell (m_in q v : ℝ)
   unfold energy
   rw [speedOfLightSq_eq_lightconeSpeed_sq]
 
-/-- **Conditional Braid Mass–Energy Equivalence (`§3b-cond` via `BraidBoostInertialEquivalence`):**
-Assuming `[BraidBoostInertialEquivalence]` equating boosted kinematic inertia `inertialMass β`
-with static holonomy mass `holonomyMass β` (`def:mass-identity`), the rest-frame Legendre energy
-of `β` equals `energy q (holonomyMass β) = holonomyMass β / (q - 1)²`. -/
-theorem braidRestEnergy_eq_energy_of_boost_equiv
-    {BraidClass : Type*} {inertialMass holonomyMass : BraidClass → ℝ}
-    [BraidBoostInertialEquivalence BraidClass inertialMass holonomyMass]
-    (q : ℝ) (hq : 1 < q) (β : BraidClass) :
-    braidRestEnergy inertialMass q β = energy q (holonomyMass β) ∧
-      braidRestEnergy inertialMass q β = holonomyMass β / (q - 1) ^ 2 := by
-  obtain ⟨h1, h2⟩ := braidRestEnergy_eq_holonomyMass_div_sq_of_boost_equiv
-    (inertialMass := inertialMass) (holonomyMass := holonomyMass) q hq β
-  refine ⟨?_, h2⟩
-  rw [h1]
+/-- Lorentz factor `γ(v) = c_q / √(c_q² - v²)` on the causal cone. -/
+noncomputable def lorentzFactor (q v : ℝ) : ℝ :=
+  lightconeSpeed q / Real.sqrt (lightconeSpeed q ^ 2 - v ^ 2)
+
+/-- The Lorentz factor satisfies the ring-level cone condition `γ² (c_q² - v²) = c_q²`. -/
+theorem lorentzFactor_cone (q v : ℝ) (hq : 1 < q) (hv : |v| < lightconeSpeed q) :
+    lorentzFactor q v ^ 2 * (lightconeSpeed q ^ 2 - v ^ 2) = lightconeSpeed q ^ 2 := by
+  have hcone : 0 < lightconeSpeed q ^ 2 - v ^ 2 := lightcone_cone_interior_pos hq hv
+  have hsq : Real.sqrt (lightconeSpeed q ^ 2 - v ^ 2) ^ 2 = lightconeSpeed q ^ 2 - v ^ 2 :=
+    Real.sq_sqrt (le_of_lt hcone)
+  unfold lorentzFactor
+  rw [div_pow, hsq]
+  field_simp [ne_of_gt hcone]
+
+/-- The Legendre energy is the ring-level energy `γ m c_q²` at the Lorentz factor. -/
+theorem worldlineEnergy_eq_ring (m_in q v : ℝ) (hq : 1 < q) (hv : |v| < lightconeSpeed q) :
+    worldlineEnergy m_in q v =
+      QOU.Core.EnergyMomentumRelation.energy (lorentzFactor q v) m_in (lightconeSpeed q) := by
+  rw [worldlineEnergy_eq m_in q v hq hv]
+  unfold QOU.Core.EnergyMomentumRelation.energy lorentzFactor
+  ring
+
+/-- The conjugate momentum is the ring-level momentum `γ m v` at the Lorentz factor. -/
+theorem worldlineMomentum_eq_ring (m_in q v : ℝ) :
+    worldlineMomentum m_in q v =
+      QOU.Core.EnergyMomentumRelation.momentum (lorentzFactor q v) m_in v := by
+  unfold worldlineMomentum QOU.Core.EnergyMomentumRelation.momentum lorentzFactor
+  ring
+
+/-- **Mass shell as the realisation of `prop:energy-momentum-relation`:** the ring-level identity
+`E² - p² c² = (m c²)²` at `γ = c_q / √(c_q² - v²)` gives the worldline mass shell. -/
+theorem worldline_mass_shell_of_ring (m_in q v : ℝ)
+    (hq : 1 < q) (hv : |v| < lightconeSpeed q) :
+    (worldlineEnergy m_in q v) ^ 2 - (worldlineMomentum m_in q v) ^ 2 * lightconeSpeed q ^ 2 =
+      (energy q m_in) ^ 2 := by
+  rw [worldlineEnergy_eq_ring m_in q v hq hv, worldlineMomentum_eq_ring m_in q v,
+    QOU.Core.EnergyMomentumRelation.energy_momentum_relation (lightconeSpeed q) v
+      (lorentzFactor q v) m_in (lorentzFactor_cone q v hq hv)]
   unfold energy
   rw [speedOfLightSq_eq_lightconeSpeed_sq]
 
@@ -127,32 +154,26 @@ theorem massEnergy_classical_limit :
       _ = ε := Real.sq_sqrt (le_of_lt hε)
   exact one_div_lt_one_div_of_lt h_sq_pos hlt
 
-/-- **Mass–energy equivalence** (`prop:mass-energy`), both parts.
+/-- **Mass–energy equivalence** (`prop:mass-energy`).
 
-Part 1, unconditional: for `1 < q` and `|v| < c_q`, the worldline Lagrangian has conjugate momentum
-`p = ∂L/∂v`, Legendre energy `E(v) = m_in c_q²/√(1 − v²/c_q²)`, mass shell
-`E² − p² c_q² = (m_in c_q²)²`, and rest energy `E(0) = m_in c_q² = m_in/(q − 1)²`.
-
-Part 2, conditional on the conjecture `conj:braid-boost-inertial-equivalence`, carried as the class
-`BraidBoostInertialEquivalence` (§3b-cond): the rest energy of a braid class is
-`𝔪(β) c_q² = 𝔪(β)/(q − 1)²`. -/
+For `1 < q` and `|v| < c_q`, the worldline Lagrangian has conjugate momentum `p = ∂L/∂v`, Legendre
+energy `E(v) = m_in c_q²/√(1 − v²/c_q²)`, mass shell `E² − p² c_q² = (m_in c_q²)²` (the ring-level
+`prop:energy-momentum-relation` at `γ = c_q/√(c_q² − v²)`), and rest energy
+`E(0) = m_in c_q² = m_in/(q − 1)²`; and `c_q² → ∞` as `q → 1` (classical limit). -/
 theorem mass_energy_equivalence (m_in q v : ℝ) (hq : 1 < q) (hv : |v| < lightconeSpeed q) :
-    (HasDerivAt (worldlineLagrangian m_in q) (worldlineMomentum m_in q v) v ∧
+    HasDerivAt (worldlineLagrangian m_in q) (worldlineMomentum m_in q v) v ∧
       worldlineEnergy m_in q v =
         m_in * lightconeSpeed q ^ 2 / Real.sqrt (1 - v ^ 2 / lightconeSpeed q ^ 2) ∧
       (worldlineEnergy m_in q v) ^ 2 - (worldlineMomentum m_in q v) ^ 2 * lightconeSpeed q ^ 2 =
         (energy q m_in) ^ 2 ∧
       worldlineEnergy m_in q 0 = energy q m_in ∧
-      energy q m_in = m_in / (q - 1) ^ 2) ∧
-    (∀ (BraidClass : Type) (inertialMass holonomyMass : BraidClass → ℝ)
-        [BraidBoostInertialEquivalence BraidClass inertialMass holonomyMass] (β : BraidClass),
-      braidRestEnergy inertialMass q β = energy q (holonomyMass β) ∧
-        braidRestEnergy inertialMass q β = holonomyMass β / (q - 1) ^ 2) :=
-  ⟨⟨worldline_momentum_hasDerivAt m_in q v hq hv,
+      energy q m_in = m_in / (q - 1) ^ 2 ∧
+      (∀ ε > 0, ∃ δ > 0, ∀ q' : ℝ, 0 < |q' - 1| → |q' - 1| < δ → 1 / ε < speedOfLightSq q') :=
+  ⟨worldline_momentum_hasDerivAt m_in q v hq hv,
     worldline_legendre_energy m_in q v hq hv,
-    worldline_mass_shell m_in q v hq hv,
+    worldline_mass_shell_of_ring m_in q v hq hv,
     (worldline_rest_eq_energy m_in q hq).1,
-    (worldline_rest_eq_energy m_in q hq).2⟩,
-   fun _ _ _ _ β => braidRestEnergy_eq_energy_of_boost_equiv q hq β⟩
+    (worldline_rest_eq_energy m_in q hq).2,
+    massEnergy_classical_limit⟩
 
 end QOU.Information

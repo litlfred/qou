@@ -6,7 +6,7 @@ export default definition({
   title: "Virtual subword, entanglement across a cut, and connected parts",
   lean: { ref: "qou:QOU.VirtualSubword.IsVirtual", validation: "not_checked" },
   uses: [
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
   cites: ["jones1985"],
   tags: [

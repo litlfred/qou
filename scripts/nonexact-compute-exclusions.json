@@ -170,6 +170,9 @@
   },
   "computations/probes/saddle_offset_enclosure_probe.py": {
    "*": "preregistered numerical check (mpmath 100 dps) of the 5_2 offset signs at the cut ends; the signs and the zero are proved exactly in Lean (FiveTwoOffset.Signs offset_pos_lo/offset_neg_hi, Transcendental FiveTwoOffset.Zero offset_zero_in_cut) with the truncation tails bounded by eSum_facts and tower_facts"
+  },
+  "computations/audits/truncating_open_import_audit.py": {
+   "*": "QA tool that audits truncating open() calls; names the pattern, computes nothing"
   }
  },
  "rust": {
@@ -193,6 +196,9 @@
   },
   "crates/hecke-engine/src/kg.rs": {
    "float": "the KG-to-f64 boundary: parses KG decimal strings into exact BigRational, does all arithmetic exactly, and rounds to f64 once for the f64 bins; the only f64 here are the return types of that single rounding (API boundary to the deliberate f64 bins)"
+  },
+  "crates/qou-mesh-wasm/src/lib.rs": {
+   "truncation": "Vec::truncate shortens the potential vector after a Kron / star-mesh elimination; a length cut, not a series truncated at a fixed order"
   }
  }
 }
