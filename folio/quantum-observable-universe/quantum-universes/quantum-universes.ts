@@ -53,6 +53,8 @@ export default chapter({
         "universal-temperley-lieb-vacuum-ring",
         "self-dual-loop-sign",
         "self-dual-loop-sign-proof",
+        "full-twist-twists",
+        "full-twist-twists-proof",
       ],
     }),
 
