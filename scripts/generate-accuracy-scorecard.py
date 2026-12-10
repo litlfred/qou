@@ -4611,8 +4611,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_ref('conditional', 'conditional')} on [isobaric-qbeta-wigner-tfs](#conj:isobaric-qbeta-wigner-tfs), [shared-cluster-octupole-alpha-and-gm-qbeta](#conj:shared-cluster-octupole-alpha-and-gm-qbeta) | {_ref('not compared', 'not-compared')} |"
         ),
         (
-            f"| Lipkin--Nogami number projection, shared-$A$-core shape relaxation & Pauli $4N$-core blocking | $2{{,}}548$ $B$, $1{{,}}009$ $Q_{{\\beta^-}}$, $6$ WKB | "
-            f"AME2020{_src('ame2020')} | $B$ med ${_fmt_fixed(_m(ln_a3['binding_2548_median_pct']), 3)}\\%$; $Q_{{\\beta^-}}$ med ${_fmt_fixed(_m(ln_a1['qbeta_1009_canonical_median_pct']), 2)}\\%$; $6$-emitter WKB ${_fmt_fixed(_m(ln_a5['wkb_6_emitter_median_abs_dex']), 3)}\\;\\mathrm{{dex}}$ | "
+            # Owner card 2026-12-10 ("Read arm_4 only (Recommended)", "Add Qα 18.44% column"): every
+            # number in this row reads the production arm PRODUCTION_NUCLEAR_ARM (#13354 arm_4). It used to
+            # take B from arm_3, Q_beta- from arm_1 and WKB from arm_5 (the best arm per metric).
+            f"| Lipkin--Nogami number projection, shared-$A$-core shape relaxation & Pauli $4N$-core blocking (production arm, `arm_4`) | $2{{,}}548$ $B$, $1{{,}}009$ $Q_{{\\beta^-}}$, $1{{,}}051$ $Q_\\alpha$, $6$ WKB | "
+            f"AME2020{_src('ame2020')} | $B$ med ${_fmt_fixed(_m(prod_arm['binding_2548_median_pct']), 3)}\\%$; $Q_{{\\beta^-}}$ med ${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 2)}\\%$; $Q_\\alpha$ med ${_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}\\%$; $6$-emitter WKB ${_fmt_fixed(_m(prod_arm['wkb_6_emitter_median_abs_dex']), 3)}\\;\\mathrm{{dex}}$ | "
             f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
         ),
         (
