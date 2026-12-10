@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2236,
+      "count": 2244,
       "unit": "open beans"
     }
   },
@@ -32095,6 +32095,21 @@
       "page": "qou-9sj3/"
     },
     {
+      "id": "qou-9t44",
+      "title": "Q_alpha mid-mass: hexadecapole beta_4 < 0 and oblate/triaxial gamma shape evolution for 180 <= A <= 209",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-10T15:00:00Z",
+      "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
+      "file": "beans/defs/qou-9t44--q-alpha-mid-mass-hexadecapole-beta-4-0-and-oblate.md",
+      "page": "qou-9t44/"
+    },
+    {
       "id": "qou-9ta3",
       "title": "15 live witnesses have no producer that can recompute them",
       "status": "scrapped",
@@ -42584,6 +42599,21 @@
       "preview": "folio/quantum-observable-universe/appendix-surreals/depth-2-identification-bloch-suslin.ts was demoted from prop: to conj: on 2026-12-08 (owner card 2026-12-08). Its Lean (QOU.AppendixSurreals.Depth2IdentificationBlochSuslin.depth_2_identification) projects mutually-inverse maps out of an uninstantiated context structure.\n\nExternal inputs: the Bloch group and the Bloch--Wigner dilogarithm D satisf",
       "file": "beans/defs/qou-d61q--conj-depth-2-identification-bloch-suslin.md",
       "page": "qou-d61q/"
+    },
+    {
+      "id": "qou-d69e",
+      "title": "sin^2 theta_W: electroweak network RG running from sin^2 theta_W(0) = 3/8 to M_Z (ACCURACY Table 3.7c row still Open)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-20sx",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-10T15:00:00Z",
+      "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
+      "file": "beans/defs/qou-d69e--sin-2-theta-w-electroweak-network-rg-running-from.md",
+      "page": "qou-d69e/"
     },
     {
       "id": "qou-d6gl",
@@ -56462,6 +56492,21 @@
       "preview": "The corpus's Stokes/DT conjecture is phrased entirely in resurgence vocabulary while registering only papers that apply resurgence, none that defines it.\n\n**From the source**\n- Abstract and keyword list (alien derivation, Borel--Laplace summation, mould calculus) — Systematic development of resurgent functions, alien derivations measuring the singularities of the Borel transform, and mould calculu",
       "file": "beans/defs/qou-ik0i--add-reference-for-resur-and-mld-calc-d-sauzin-halp.md",
       "page": "qou-ik0i/"
+    },
+    {
+      "id": "qou-ik28",
+      "title": "Q_beta-: odd-A / odd-odd Nilsson spin-blocking state selection (target < 200 keV median |dQ|)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-10T15:00:00Z",
+      "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
+      "file": "beans/defs/qou-ik28--q-beta-odd-a-odd-odd-nilsson-spin-blocking-state-s.md",
+      "page": "qou-ik28/"
     },
     {
       "id": "qou-ik5e",
@@ -73625,6 +73670,21 @@
       "page": "qou-p3ay/"
     },
     {
+      "id": "qou-p3gv",
+      "title": "Light-nuclear operator bridge: bare 6/9/12-strand V^3 Markov trace (U-1 chart, about -99.7 %) to the spectral-current q_0 M_1(q_0^-1) scale",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-10T15:00:00Z",
+      "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
+      "file": "beans/defs/qou-p3gv--light-nuclear-operator-bridge-bare-6-9-12-strand-v.md",
+      "page": "qou-p3gv/"
+    },
+    {
       "id": "qou-p3lm",
       "title": "Drain a–h mass-theory: 5 cited results lacking provedIn, proof or Lean",
       "status": "in-progress",
@@ -74872,6 +74932,21 @@
       "preview": "",
       "file": "beans/defs/qou-piy8--session-derive-ca-boost-rapidity-enhancement-qou-i.md",
       "page": "qou-piy8/"
+    },
+    {
+      "id": "qou-pj0t",
+      "title": "Unified Fock-Slater exchange + un-diffused Coulomb + zero-fit charge-symmetry breaking (resolve the Y1 vs Davies-Nix Coulomb split)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-10T15:00:00Z",
+      "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
+      "file": "beans/defs/qou-pj0t--unified-fock-slater-exchange-un-diffused-coulomb-z.md",
+      "page": "qou-pj0t/"
     },
     {
       "id": "qou-pj82",
@@ -83795,6 +83870,21 @@
       "preview": "## The observation\n\nIn the `chi-*-at-q0-50dps-matrix-m` family, proton and neutron carry the\n**identical** `tr_M(q₀)`, to every stored digit. Same for tritium and\nhelium-3:\n\n    OLD (convention C, as committed)      NEW (convention D, regenerated)\n      proton  : 1.6331535900562524882…     proton  : 1.8843194672549750250…\n      neutron : 1.6331535900562524882…     neutron : 1.8843194672549750250…\n",
       "file": "beans/defs/qou-sgv5--chi-matrix-m-family-does-not-distinguish-proton-fr.md",
       "page": "qou-sgv5/"
+    },
+    {
+      "id": "qou-sgx8",
+      "title": "Extend the Otsuka spin-isospin tensor monopole (#13335) from A <= 56 to heavy closures Z = 64, N = 82 and N = 126",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-10T15:00:00Z",
+      "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
+      "file": "beans/defs/qou-sgx8--extend-the-otsuka-spin-isospin-tensor-monopole-133.md",
+      "page": "qou-sgx8/"
     },
     {
       "id": "qou-sh62",
@@ -93425,6 +93515,21 @@
       "page": "qou-vtau/"
     },
     {
+      "id": "qou-vtg1",
+      "title": "Prove conj:vertex-operator-tower-graph for general n (Bratteli star = Kron reduction for commuting new-strand pivots)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T16:30:00Z",
+      "updatedAt": "2026-12-10T16:30:00Z",
+      "preview": "Opened 2026-12-10 by the vertex-operator thread (branch `claude/vertex-operator-tower-graph-2026-12-10`) from the owner's card answers *\"Join A and B by a conjecture\"*, *\"B: Kron tower with defect\"*, *\"A: Bratteli path action\"*.\n\n**Statement.** `conj:vertex-operator-tower-graph` (quantum-networks-and-entanglement): for J in H_{n+1} commuting with H_n and acting by kappa_{mu lambda} on Bratteli edg",
+      "file": "beans/defs/qou-vtg1--prove-vertex-operator-tower-graph-conjecture-general-n.md",
+      "page": "qou-vtg1/"
+    },
+    {
       "id": "qou-vtlj",
       "title": "Delta is not a two-way fork: the corpus carries FOUR net values, and the \"13 crossings\" sentence contradicts its own block",
       "status": "todo",
@@ -99789,6 +99894,21 @@
       "preview": "## Why this exists\n\n`vred` (\"Content validation is RED on main — 32 issues\") sat at\n`status: todo`, `priority: high`, `type: bug` while its own body carried a\n`## 2026-08-08 — RESOLVED` section. An agent picking the backlog by\npriority reads it as the highest-value open bug in the repo and re-does\nfinished work. This one cost ~10 minutes before the body was read.\n\nVerified on `origin/main` @ 21ac8",
       "file": "beans/defs/qou-y48h--triage-beans-whose-status-field-lags-their-own-rec.md",
       "page": "qou-y48h/"
+    },
+    {
+      "id": "qou-y4ay",
+      "title": "Stage-T2 discharge of the conditional premises under the sub-ppb rows: FormCPinned (alpha_EM Form C) and the Cottingham n-p split class",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-10v9",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-10T15:00:00Z",
+      "preview": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arm",
+      "file": "beans/defs/qou-y4ay--stage-t2-discharge-of-the-conditional-premises-und.md",
+      "page": "qou-y4ay/"
     },
     {
       "id": "qou-y4c6",
@@ -110177,14 +110297,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 27,
-        "total": 931,
+        "total": 937,
         "closed": 349,
-        "open": 582,
+        "open": 588,
         "inProgress": 27,
-        "todo": 555,
+        "todo": 561,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3748657357679914,
+        "share": 0.37246531483457845,
         "page": "qou-10v9/"
       },
       {
@@ -110337,14 +110457,14 @@
         "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
         "status": "in-progress",
         "epics": 11,
-        "total": 298,
+        "total": 299,
         "closed": 125,
-        "open": 173,
+        "open": 174,
         "inProgress": 7,
-        "todo": 166,
+        "todo": 167,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.41946308724832215,
+        "share": 0.4180602006688963,
         "page": "qou-0uga/"
       },
       {
@@ -110412,9 +110532,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 418,
-    "openTotal": 2236,
-    "coveredOpen": 1805,
+    "orphanOpen": 419,
+    "openTotal": 2244,
+    "coveredOpen": 1812,
     "duplicateIds": 0
   }
 }

@@ -39610,9 +39610,24 @@
           "size": "4.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/KaroubiTLDecomp.lean",
+          "bytes": 23934,
+          "size": "23.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/KaroubiTLFusion.lean",
+          "bytes": 14475,
+          "size": "14.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/KaroubiTLJW.lean",
           "bytes": 24034,
           "size": "23.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/KaroubiTLSemisimple.lean",
+          "bytes": 10654,
+          "size": "10.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/KazhdanLusztigBasis.lean",
@@ -40868,6 +40883,31 @@
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/TLQuotientTensor.lean",
           "bytes": 22837,
           "size": "22.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/TLRectAddStrand.lean",
+          "bytes": 27662,
+          "size": "27.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/TLRectBridge.lean",
+          "bytes": 14312,
+          "size": "14.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/TLRectCategory.lean",
+          "bytes": 13428,
+          "size": "13.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/TLRectDiagrams.lean",
+          "bytes": 36601,
+          "size": "35.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/TLRectGenerators.lean",
+          "bytes": 49990,
+          "size": "48.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/TLRectangularHom.lean",
