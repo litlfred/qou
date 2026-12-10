@@ -15,6 +15,7 @@
   "title": "Proof of existence, uniqueness and the block weights of the Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure"
   ],
   "cites": [

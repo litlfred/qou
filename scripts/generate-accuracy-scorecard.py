@@ -153,6 +153,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json", "§3.3a, §3.4b, §3.5b, §4 (coupled 3-stage M_H2 + M_4C + M_R RG sin^2 theta_W = 0.230992, m_b = 4.17581 GeV, sqrt(Delta m^2_31) = 51.25 meV, & zero-fit Hartree-TFS neutral-atomic Q_beta 9.721%, heavy-actinide Q_alpha 6.236%, 6-emitter WKB 0.789 dex, 238U +0.428% / -0.137 dex, conditional)"),
     ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection, shared-A-core quadratic shape relaxation, & Pauli 4N-core blocking: 2,548 binding 0.5559% med, 1,009 Q_beta 9.595% med / 1,013 Q_beta 9.609% med, & 6-emitter derived-Q_alpha WKB 0.3588 dex med, conditional)"),
     ("computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json", "§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, & K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, & A >= 210 Q_alpha 7.476% med, conditional)"),
+    ("computations/probes/color-tube-extensive-channel-binding-mass.witness.json", "§3.1b (inter-nucleon colour tube, four-hinge channel, on T_d radial stars: 2,542-nuclide rest mass 0.0158 % median, selected channel)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1155,6 +1156,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     smco = loaded["computations/standard_model/sm-completeness-and-obstructions.witness.json"]["data"]
     cbsp = loaded["computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json"]["data"]
     lnsc = loaded["computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json"]["data"]
+    ctx = loaded["computations/probes/color-tube-extensive-channel-binding-mass.witness.json"]["data"]["zero_fit_2542_nuclide_arms"]
     ssaq = loaded["computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json"]["data"]
 
     def _status(rid: str) -> str:
@@ -1397,6 +1399,26 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** on "
         f"[`conj:lipkin-nogami-shared-core-qbeta-qalpha`](folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md) "
         f"(`2,542`-nuclide subset: `{_fmt_fixed(_m(_prod_arm_m['rest_mass_2542_subset_median_pct']), 4)}%` median) |"
+    )
+    # Colour-tube rest mass (owner card 2026-12-10, "Colour-tube rest mass row + Kenyon witnesses"): the
+    # T_d radial-star + four-hinge colour-tube arm that thm:color-tube-extensive-channel-and-spectral-pair-weight
+    # and its comparison remark report; the O_h-star arm is shown beside it. Status Selected (owner card
+    # 2026-12-10, "have agent check if derived or not"): w_tube = 4 w_hinge vs the shelling channel b rho^4 is
+    # not fixed by any proved block (the Lean class leaves w_tube free) and the better-scoring channel is shown.
+    _ct_td = ctx["td_radial_star_plus_four_hinge_color_tube_oct"]
+    _ct_oh = ctx["oh_radial_star_plus_four_hinge_color_tube_oct"]
+    mass_band_rows.append(
+        f"| Colour-tube arm: inter-nucleon colour tube (four-hinge octahedral channel) on $T_d$ radial stars, rest mass, all measured ($A \\ge 2$; [witness](computations/probes/color-tube-extensive-channel-binding-mass.witness.json)) | `{int(_ct_td['n_binding_nuclides'])}` | "
+        f"`{_fmt_fixed(_m(_ct_td['rest_mass_t3_mean_pct']), 4)}%` | **`{_fmt_fixed(_m(_ct_td['rest_mass_t3_median_pct']), 4)}%`** | "
+        f"`{_fmt_ppq(_m(_ct_td['rest_mass_t3_median_pct']) / HUNDRED)}` | — | — | "
+        f"**[Selected](folio/quantum-observable-universe/notation/glossary-estimate-status.md)**: the cavity weight "
+        f"$w_{{\\mathrm{{tube}}}} = 4 w_{{\\mathrm{{hinge}}}}$ (four-hinge polar triangulation) is one of two channels the probe evaluates "
+        f"(the other, balanced shelling $b_{{\\mathrm{{pair}}}}\\rho_{{q_1}}^4$, gives `{_fmt_fixed(_m(ctx['td_radial_star_plus_balanced_shelling_oct']['rest_mass_t3_median_pct']), 4)}%`); "
+        f"no proved result fixes it (the Lean class `InterNucleonColorTubeExtensiveChannel` leaves $w_{{\\mathrm{{tube}}}}$ free) and no preregistration names it, "
+        f"so the better-scoring channel is reported (owner card 2026-12-10, agent check); rests on "
+        f"[`conj:inter-nucleon-channel-color-tube`](folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md) "
+        f"([`thm:color-tube-extensive-channel-and-spectral-pair-weight`](folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight.md); "
+        f"binding `{_fmt_fixed(_m(_ct_td['binding_median_pct']), 2)}%` median; $O_h$ stars `{_fmt_fixed(_m(_ct_oh['rest_mass_t3_median_pct']), 4)}%`) |"
     )
 
     cond_ledger_rows: list[str] = []
@@ -2983,6 +3005,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ew_tn_pred = _m(ew_tn["tau_n_pred_s"])
     ew_tn_rel = _m(ew_tn["rel_pct"]) / HUNDRED
     ew_tn_pull = _m(ew_tn["pull_exp_sigma"])
+    # Owner card 2026-12-10 ("Keep 2×2, add |V_us*| as Selected (Recommended)"; "Also fixes the triangle
+    # row's label"): the 3x3 skew-Cayley entries use the kaon-pion contrast R_K/pi = [3]_q[4]_q, the pair
+    # (3,4) that the kaon-to-pion row records as Selected; one selected ingredient makes the whole estimate
+    # Selected (glossary-estimate-status). The 2x2 Cayley row stays the scored |V_ud|, |V_us| row.
+    ew_vus_pred = _m(ewut["skew_cayley_3x3_ckm_unitarity"]["V_us_star_85dps"])
+    ew_vus_sp = _m(ewut["skew_cayley_3x3_ckm_unitarity"]["V_us_star_sigma_pred"])
+    ew_vus_rel = (ew_vus_pred - vus_exp) / vus_exp
+    ew_vus_pull = (ew_vus_pred - vus_exp) / vus_unc
+    ew_sel = (
+        f"**[Selected]({gl_rel})**: rests on the kaon–pion contrast $R_{{K/\\pi}} = [3]_q[4]_q$, the pair $(3,4)$ selected in the "
+        f"kaon-to-pion row (one selected ingredient makes the estimate selected); also on "
+        f"[`conj:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md)"
+    )
     ck_un = ckm3["candidate_arms"]["arms"][1]
     ck_fr = ckm3["candidate_arms"]["arms"][2]
     vub_p = _m(ck_fr["pdg_2024_comparisons"]["V_ub"]["model"])
@@ -3016,16 +3051,23 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$K_\\beta / (2\\,\\lvert V_{{ud}}^\\star\\rvert^2 (1 + \\Delta_R^V))$, $\\lvert V_{{ud}}^\\star\\rvert = {_fmt_fixed(_m(ew_ft['V_ud_used']), 6)}$ | "
             f"`{_fmt_fixed(ew_ft_pred, 2)} s` | `{_fmt_fixed(ew_ft_exp, 2)} ± {_fmt_fixed(ew_ft_unc, 2)} s` | "
             f"**`{_fmt_rel_human(ew_ft_rel)}`** | `{_fmt_ppq(ew_ft_rel)}` | **`{_fmt_fixed(ew_ft_pull, 2, signed=True)}σ`** | "
-            f"**[Conditional]({gl_rel})** on [`conj:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md), "
+            f"{ew_sel}, "
             f"[`conj:inner-gamma-w-radiative-box-beta-shift`](folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
             f"`166.7x` error reduction over tree-level `+1.34%` (Hardy–Towner 2020); agreement {_ag(None, ew_ft_pull)} |"
+        ),
+        (
+            f"| Cabibbo element $\\lvert V_{{us}}^\\star\\rvert$ ($3\\times 3$ skew-Cayley; not scored, the $2\\times 2$ Cayley row is) | "
+            f"$\\lvert V^\\star_{{12}}\\rvert$ of the rational skew-Cayley matrix with $\\varepsilon_F$ from $R_{{K/\\pi}} = [3]_q[4]_q$ | "
+            f"`{_fmt_fixed(ew_vus_pred, 6)} ± {_fmt_sci(ew_vus_sp, 2)}` | `{_fmt_fixed(vus_exp, 5)} ± {_fmt_fixed(vus_unc, 5)}` | "
+            f"`{_fmt_rel_human(ew_vus_rel)}` | `{_fmt_ppq(ew_vus_rel)}` | `{_fmt_fixed(ew_vus_pull, 2, signed=True)}σ` | "
+            f"{ew_sel}: a fit, whatever its agreement; agreement {_ag(None, ew_vus_pull)} |"
         ),
         (
             f"| Correlated free-neutron lifetime $\\tau_n^\\star$ (bottle-vs-beam window) | "
             f"Simultaneous $G_F^2\\lvert V_{{ud}}^\\star\\rvert^2(1+\\Delta_R^V)$ lock with $\\mathcal{{F}}t^\\star$ ($\\lambda^\\star = {_fmt_fixed(_m(ew_tn['lambda_used']), 5)}$) | "
             f"`{_fmt_fixed(ew_tn_pred, 2)} s` | `878.4 ± 0.5 s` (`887.7 ± 2.2 s` beam) | "
             f"`{_fmt_rel_human(ew_tn_rel)}` | `{_fmt_ppq(ew_tn_rel)}` | `{_fmt_fixed(ew_tn_pull, 1, signed=True)}σ` | "
-            f"**[Conditional]({gl_rel})** on [`conj:electroweak-unitarity-triangle-and-weinberg-rg`](folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.md), "
+            f"{ew_sel}, "
             f"[`conj:inner-gamma-w-radiative-box-beta-shift`](folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
             f"sits strictly between bottle (`878.4 s`) and beam (`887.7 s`), `-0.40 s` from the `883.05 s` midpoint |"
         ),

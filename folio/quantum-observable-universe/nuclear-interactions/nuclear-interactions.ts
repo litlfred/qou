@@ -366,7 +366,6 @@ export default chapter({
         "q-holonomy-locality-derivation",
         "cpt-orbit-closure-density",
         "cpt-d6-d7-d8-closure",
-        "t-from-trace-cyclicity",
         "p-from-braid-mirror",
         "type-b-folding-cpt",
         "bar-involution-invariance",
@@ -518,8 +517,6 @@ export default chapter({
       label: "sec:varying-euler-mirror",
       blocks: [
         "varying-euler-intro",
-        "hyperelliptic-z5-classification",
-        "hyperelliptic-z5-classification-proof",
         "hyperelliptic-z5-classification-interpretation",
         "bring-z5-descent",
         "x5-bring-prym-jacobian",

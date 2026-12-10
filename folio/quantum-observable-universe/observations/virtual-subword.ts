@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.VirtualSubword.IsVirtual", validation: "not_checked" },
   uses: [
     "rem:virtual-particles-exceptional-divisor",
-    "thm:jones-markov-trace",
+    "thm:markov-trace-ring-level",
   ],
   cites: ["jones1985"],
   tags: [
