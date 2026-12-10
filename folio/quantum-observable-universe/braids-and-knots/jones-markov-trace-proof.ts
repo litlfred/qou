@@ -4,7 +4,7 @@ export default proof({
   label: "prf:jones-markov-trace",
   of: "thm:jones-markov-trace",
   title: "Proof of existence, uniqueness and the block weights of the Markov trace",
-  uses: ["thm:jones-markov-trace", "prop:r-matrix-braiding-structure"],
+  uses: ["thm:jones-markov-trace", "thm:markov-trace-ring-level", "prop:r-matrix-braiding-structure"],
   cites: ["jones1987", "jimbo1986", "temperley-lieb1971"],
   lean: { ref: "qou:QOU.Braiding.jonesMarkov_H3_conventionD" },
 });

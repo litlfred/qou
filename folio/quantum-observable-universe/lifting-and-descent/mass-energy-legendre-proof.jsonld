@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of mass--energy equivalence from the causal-cone Legendre transform",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-energy"
+    "papers/quantum-observable-universe/blocks/prop-mass-energy",
+    "papers/quantum-observable-universe/blocks/prop-energy-momentum-relation"
   ],
   "text": "mass-energy-legendre-proof.md",
   "provenance": "authored"

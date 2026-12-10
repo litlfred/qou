@@ -25,7 +25,6 @@ polynomial in r.  Then factor over Q to identify Φ_d(r) factors.
 This gives the cleanest possible compact form.
 """
 from __future__ import annotations
-import json
 import sys
 from pathlib import Path
 
@@ -176,33 +175,39 @@ for n in [2, 3, 4]:
 
 # Save witness
 out_path = Path(__file__).parent / "y-lambda-cyclotomic-factor.witness.json"
-with open(out_path, "w") as fp:
-    # Provenance stamp (bean qou-f1rs): the witness dict was built
-    # INLINE at the write below, so there was nothing to stamp. It
-    # is bound to a name here so this producer records which script
-    # wrote it -- a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-    import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
-    _prov_payload = {
-        "computation": "y-lambda-cyclotomic-factor",
-        "description": (
-            "Factor y_λ closed forms over Q in r = q^{1/2} to identify "
-            "cyclotomic Φ_d(r) factors. Substitution Q = q² = r⁴ makes "
-            "all expressions Laurent polynomial in r; sympy `factor` "
-            "then exposes Schur-element-style cyclotomic structure."
-        ),
-        "X_in_r": str(X_factored),
-        "results": results,
-        "precision": "symbolic_q",
-        # String, not 0.0: this computation is exact and symbolic in q, so
-        # there is no truncation at all.  Emitting it as a float put the
-        # only raw float64 in the witness — an exact zero that nonetheless
-        # tripped the raw-float64 ratchet.
-        "truncation_eps": "0",
-    }
-    _prov_payload.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        _prov_payload, script_path=__file__, engine=None, q0_anchor=None)
-    json.dump(_prov_payload, fp, indent=2, default=str)
+# Provenance stamp (bean qou-f1rs): the witness dict was built
+# INLINE at the write below, so there was nothing to stamp. It
+# is bound to a name here so this producer records which script
+# wrote it -- a re-run of an unstamped producer DELETES the
+# scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+import os as _os  # noqa: E402 -- provenance stamp
+from qou_substrate.witness import WitnessBuilder as _WB
+_prov_payload = {
+    "computation": "y-lambda-cyclotomic-factor",
+    "description": (
+        "Factor y_λ closed forms over Q in r = q^{1/2} to identify "
+        "cyclotomic Φ_d(r) factors. Substitution Q = q² = r⁴ makes "
+        "all expressions Laurent polynomial in r; sympy `factor` "
+        "then exposes Schur-element-style cyclotomic structure."
+    ),
+    "X_in_r": str(X_factored),
+    "results": results,
+    "precision": "symbolic_q",
+    # String, not 0.0: this computation is exact and symbolic in q, so
+    # there is no truncation at all.  Emitting it as a float put the
+    # only raw float64 in the witness — an exact zero that nonetheless
+    # tripped the raw-float64 ratchet.
+    "truncation_eps": "0",
+}
+_prov_payload.setdefault("scriptFile", _os.path.basename(__file__))
+_WB.stamp_staleness_metadata(
+    _prov_payload, script_path=__file__, engine=None, q0_anchor=None)
+from qou_substrate.witness import atomic_write_json as _atomic_write_json
+_atomic_write_json(
+    out_path,
+    _prov_payload,
+    indent=2,
+    ensure_ascii=True,
+    default=str,
+)
 print(f"Witness: {out_path}")

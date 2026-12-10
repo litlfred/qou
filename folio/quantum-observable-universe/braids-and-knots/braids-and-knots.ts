@@ -53,6 +53,8 @@ export default chapter({
           blocks: [
             "hecke-quotient-markov-bar-intro",
             "markov-axioms-primitive",
+            "markov-trace-ring-level",
+            "markov-trace-ring-level-proof",
             "jones-markov-trace",
             "jones-markov-trace-proof",
             "trace-locality-meets-gs-nonlocality",
