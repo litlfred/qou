@@ -1,4 +1,4 @@
-Let $q \in \mathbb{C}^{\times}$ not be a root of unity. The Iwahori--Hecke algebra $H_n(\mathbb{C}, q)$ admits a unique $\mathbb{C}$-linear functional $\mathrm{tr}_M$ satisfying:
+Let $q \in \mathbb{C}^{\times}$ not be a root of unity. The Iwahori--Hecke algebra $H_n(\mathbb{C}, q)$ admits a unique $\mathbb{C}$-linear functional $\mathrm{tr}_M$ satisfying the following three properties; it is [the ring-level Markov trace](#thm:markov-trace-ring-level) taken at $R = \mathbb{C}$:
 1. Normalisation: $\mathrm{tr}_M(1) = 1$.
 2. Trace property: $\mathrm{tr}_M(ab) = \mathrm{tr}_M(ba)$.
 3. Markov property, for $x \in H_n(\mathbb{C}, q)$:

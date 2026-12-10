@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Markov trace of $\\sigma_0\\sigma_1\\sigma_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "cites": [
     "references/jones1987"

@@ -4,7 +4,7 @@
 
 **(2) Path independence on $\mathcal{S}_p$.** All braiding takes place within the :refterm[exceptional divisor]{#exceptional-divisor} ([vertex operators factor through $\mathcal{S}_p$](#conj:vertex-is-exceptional-divisor), a conjecture, so this step is conditional on it), so a braiding operation is recorded by the braid word it produces. If $T_1$ and $T_2$ give isotopy-equivalent configurations, their words $\beta_1, \beta_2$ have ambient-isotopic closures, and by Markov's theorem they are related by a finite sequence of conjugations and stabilisations. It suffices to check that $\widehat{\mathrm{tr}}_M$ is unchanged by each move.
 
-- Conjugation leaves $\mathrm{tr}_M$ unchanged ([Jones--Markov trace](#thm:jones-markov-trace)), and it changes neither $N$ nor the exponent sum $e$, so the normalising factor is unchanged too.
+- Conjugation leaves $\mathrm{tr}_M$ unchanged ([Jones--Markov trace](#thm:markov-trace-ring-level)), and it changes neither $N$ nor the exponent sum $e$, so the normalising factor is unchanged too.
 - A positive stabilisation $\beta \mapsto \beta\sigma_N$ multiplies $\mathrm{tr}_M$ by $z$ and raises both $N$ and $e$ by one, which multiplies the normalising factor by $(z z_-)^{-1/2}(z/z_-)^{-1/2} = z^{-1}$.
 - A negative stabilisation $\beta \mapsto \beta\sigma_N^{-1}$ multiplies $\mathrm{tr}_M$ by $z_-$, raises $N$ by one and lowers $e$ by one, which multiplies the normalising factor by $(z z_-)^{-1/2}(z/z_-)^{1/2} = z_-^{-1}$.
 

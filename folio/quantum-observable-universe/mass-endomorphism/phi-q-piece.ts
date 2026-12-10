@@ -8,7 +8,7 @@ export default definition({
     ref: "qou:PhiQPiece.subLink",
     validation: "not_checked",
   },
-  uses: ["def:quantum-bloch-group", "thm:jones-markov-trace"],
+  uses: ["def:quantum-bloch-group", "thm:markov-trace-ring-level"],
   cites: ["kauffman1991", "faddeev1994"],
   tags: [
     "phi-q",

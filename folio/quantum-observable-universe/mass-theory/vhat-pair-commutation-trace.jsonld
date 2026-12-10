@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
     "papers/quantum-observable-universe/blocks/def-algebraic-quantum-volume",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
   "cites": [
     "references/kassel1995",
