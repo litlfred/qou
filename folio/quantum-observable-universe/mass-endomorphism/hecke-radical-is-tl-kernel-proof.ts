@@ -5,7 +5,7 @@ export default proof({
   title: "Proof that the Hecke trace radical is the Temperley--Lieb kernel up to $\\theta$",
   uses: [
     "thm:hecke-radical-is-tl-kernel",
-    "rem:hecke-radical-is-temperley-lieb",
+    "prop:convention-d-kills-antisymmetriser",
   ],
-  cites: ["jimbo1986", "jones1987"],
+  cites: ["jimbo1986", "jones1987", "wenzl1988"],
 });

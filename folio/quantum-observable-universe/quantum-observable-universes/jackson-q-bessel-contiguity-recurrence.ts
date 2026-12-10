@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QBesselContiguityRecurrence.qbessel_first_kind_coeff_closed_form",
     validation: "validated",
   },
-  uses: ["rem:brings-curve"],
+  uses: [],
   proofs: ["prf:jackson-q-bessel-contiguity"],
   cites: ["jackson1905"],
   tags: ["q-bessel", "su-q-1-1", "contiguity-recurrence", "fibre-level"],

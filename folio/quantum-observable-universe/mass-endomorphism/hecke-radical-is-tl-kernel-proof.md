@@ -49,7 +49,9 @@ $\mathrm{tr} = \sum_\lambda y_\lambda\chi_\lambda$. The trace form of each matri
 is nondegenerate. So an element lies in $\mathrm{rad}$ exactly when its components
 vanish in every block with $y_\lambda \ne 0$, and
 $H_n(q)/\mathrm{rad} \cong \bigoplus_{y_\lambda \ne 0}\mathrm{End}(V_\lambda)$. By
-[the two-row survival of the Markov weights](#rem:hecke-radical-is-temperley-lieb),
+[the vanishing of the antisymmetriser weight](#prop:convention-d-kills-antisymmetriser)
+and Wenzl's formula for the Markov weights \cite{wenzl1988} (the two-row survival
+is worked out in the Temperley--Lieb remark of the chapter *Mass Analysis*),
 $y_\lambda$ vanishes identically for three or more rows. It equals
 $[n-2k+2]_q/[2]_q^{\,n+1}$ for $\lambda = (n+1-k, k)$, which is nonzero because $q$ is
 not a root of unity. The squared dimensions of the two-row shapes sum to $C_{n+1}$. A

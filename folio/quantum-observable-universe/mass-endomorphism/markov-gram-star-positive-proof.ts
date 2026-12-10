@@ -8,6 +8,5 @@ export default proof({
     "prop:frobenius-gram-matrix",
     "prop:h3-markov-wenzl-weights",
     "prop:hoefsmit-seminormal-form",
-    "rem:markov-z-reconciliation",
   ],
 });
