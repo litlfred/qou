@@ -606,8 +606,11 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "Open. Open PR #12786: the bond reading is exact at first order in every isospin sector and fails at full "
            "order (`sector_cut_defect`); G5 stays open (owner card 2026-12-07 07:34Z)."),
     "A9": ("`UqSU4CasimirOfYoungShape`: Casimir difference = 2 × JM content difference",
-           "`QOU/Nuclear/UqSU4CasimirOfYoungShape.lean`",
-           "Open. Open PR #12786 shows the class is vacuous as stated (`uqSU4_instance_twice_jm`); not yet restated."),
+           "`QOU/Nuclear/UqSU4CasimirOfYoungShape.lean`; restatement `QOU/Nuclear/UqSU4CasimirFromFullTwist.lean`",
+           "Open. The class is vacuous as stated (`uqSU4_instance_twice_jm`). Draft PR #13400 restates it as "
+           "`UqSU4CasimirOfFullTwist` (Casimir pinned to the full-twist eigenvalue on every Hecke block): "
+           "⟨λ, λ+2ρ⟩ is proved to be its only instance. Identifying the Hecke full twist with the U_q(gl₄) ribbon twist "
+           "is cited (Jimbo; Drinfeld). Awaiting the owner's approval of the restatement."),
     "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
             "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
             "Ruled a Conditional row 2026-12-05 (PR #11776). Dropped from production by commit 284522f70e; restoration "
