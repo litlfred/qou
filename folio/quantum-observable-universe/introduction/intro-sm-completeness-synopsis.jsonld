@@ -62,6 +62,26 @@
     "synopsis",
     "open-problem"
   ],
+  "defines": [
+    "gqou-operator-multi-index",
+    "gqou-index-ym",
+    "gqou-index-psi",
+    "gqou-index-j",
+    "gqou-index-h",
+    "gqou-index-y",
+    "gqou-index-k",
+    "gqou-index-d",
+    "gqou-index-z",
+    "chiral-torsion-energy",
+    "chiral-torsion-coupling",
+    "neutral-kron-schur-coupling",
+    "colour-weak-kron-schur-coupling",
+    "quantum-star-mesh-coupling",
+    "q-tetrahedral-packing-energy",
+    "quantum-pressure-gradient",
+    "chiral-quantum-pressure",
+    "balanced-writhe-knot-energy"
+  ],
   "text": "intro-sm-completeness-synopsis.md",
   "provenance": "authored"
 }

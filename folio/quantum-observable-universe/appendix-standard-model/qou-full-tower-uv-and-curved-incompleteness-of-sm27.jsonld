@@ -12,7 +12,7 @@
   ],
   "label": "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
   "kind": "proposition",
-  "title": "Full-tower incompleteness of the $27$-term Physics Standard Model across Type-B two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, and algebraic exclusion of fourth-generation and tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$ freedoms",
+  "title": "Full-tower incompleteness of the $27$-term Physics Standard Model across $(2,1)$-hook two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, and algebraic exclusion of fourth-generation and tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$ freedoms",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",

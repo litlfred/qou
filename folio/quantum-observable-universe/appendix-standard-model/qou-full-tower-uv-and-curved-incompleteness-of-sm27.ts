@@ -7,7 +7,7 @@ export default proposition({
     validation: "leanok",
   },
   title:
-    "Full-tower incompleteness of the $27$-term Physics Standard Model across Type-B two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, and algebraic exclusion of fourth-generation and tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$ freedoms",
+    "Full-tower incompleteness of the $27$-term Physics Standard Model across $(2,1)$-hook two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, and algebraic exclusion of fourth-generation and tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$ freedoms",
   uses: [
     "prop:qou-flat-d4-operator-exhaustion",
     "def:aether-parameter",
