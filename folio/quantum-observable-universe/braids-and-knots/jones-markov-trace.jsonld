@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Existence and non-degeneracy of the Markov trace (Jones, 1987)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
     "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
   ],

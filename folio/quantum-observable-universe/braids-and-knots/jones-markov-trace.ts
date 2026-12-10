@@ -18,7 +18,7 @@ export default theorem({
     "jimbo1986",
     "temperley-lieb1971",
   ],
-  uses: ["prop:braid-action-tensor", "prop:braiding-eigenvalue-extraction"],
+  uses: ["thm:markov-moves-trace-identities", "prop:braid-action-tensor", "prop:braiding-eigenvalue-extraction"],
   authorNotes: [
     {
       kind: "caveat",
