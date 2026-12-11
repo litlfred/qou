@@ -132,6 +132,7 @@ export default chapter({
         "descartes-elliptic-curve-proof",
         "complexified-cartan-modular-double-hitchin",
         "complexified-cartan-modular-double-hitchin-proof",
+        "complexified-cartan-hitchin-context",
         "q-reeb-flow-on-color-coords",
         "six-canonical-knot-operators",
         "six-canonical-knot-operators-table-data",
