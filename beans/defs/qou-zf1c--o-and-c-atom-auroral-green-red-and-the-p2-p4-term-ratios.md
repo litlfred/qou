@@ -1,0 +1,21 @@
+---
+# qou-zf1c
+$schema: bean/1.0.0
+title: 'O and C atom: auroral green/red and the p2/p4 term ratios'
+status: todo
+type: task
+priority: high
+tags:
+    - zero-fit-benchmarks
+created_at: 2026-12-11T19:20:00Z
+updated_at: 2026-12-11T19:20:00Z
+parent: qou-zfe1
+---
+
+Blocked on multi-electron Coulomb matrix elements (Slater integrals) in the Hecke/braid model. Observables:
+R = (E(1S) - E(1D)) / (E(1D) - E(3P)) for C (2p2) and O (2p4): one-configuration theory gives 3/2 for both; NIST ASD gives about
+1.12 (C) and 1.13 (O). O lines: 557.7 nm green (1S0 -> 1D2), 630.0 / 636.4 nm red (1D2 -> 3P). Also the 3P fine-structure
+ordering (normal for C, inverted for O: a sign bit) and interval ratio (Lande 2). Predictable structurally now: p2 <-> p4
+particle-hole symmetry, test R(C)/R(O) = 1 at one-configuration level.
+
+Preregistration rule: see milestone qou-zfm0.
