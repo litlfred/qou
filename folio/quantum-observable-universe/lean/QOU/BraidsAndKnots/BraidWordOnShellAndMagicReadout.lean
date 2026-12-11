@@ -1225,7 +1225,7 @@ private lemma mahonianCosetStep_palindrome (k : ℕ) (h : List ℕ) (_hlen : 1 �
       · dsimp only; omega
     · intro j hj
       simp only [Finset.mem_range] at hj
-      dsimp only
+      try dsimp only
       by_cases hcond : j ≤ L + k - 1 - i ∧ L + k - 1 - i < j + L
       · have hcond' : k - j ≤ i ∧ i < (k - j) + L := by omega
         rw [dif_pos hcond, dif_pos hcond']

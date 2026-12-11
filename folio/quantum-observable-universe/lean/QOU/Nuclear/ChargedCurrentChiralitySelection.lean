@@ -409,7 +409,7 @@ factorization `plainRatioBareNeg q - 1 = -q²(q - 1)(q + 1) * (...)` whose `q = 
 theorem plainRatioBareNeg_one (h3 : (3 : F) ≠ 0) : plainRatioBareNeg (1 : F) = 1 := by
   unfold plainRatioBareNeg
   norm_num
-  field_simp [h3]
+  exact h3
 
 theorem plainRatioBareNeg_sub_one_factor (q : F)
     (hden : q ^ 14 - 3 * q ^ 12 + 5 * q ^ 10 - 8 * q ^ 8 + 4 * q ^ 6 - q ^ 4 - 2 * q ^ 2 + 1 ≠ 0) :
