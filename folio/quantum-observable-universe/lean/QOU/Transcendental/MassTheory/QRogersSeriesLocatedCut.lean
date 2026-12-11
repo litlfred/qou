@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.QRogersPentagonEstimate
-import QOU.Transcendental.Core.GeometricSeriesLocatedCut
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
 
 /-!
 # The `q`-dilogarithm and the `q`-logarithm as located cuts
