@@ -33,7 +33,7 @@ $$
   \mathfrak{E}_{\mathrm{cross}}(\beta_{\mathrm{Bor}}) = 3q - 3q^{-1} = 3(q - q^{-1}),
 $$
 
-which is positive for $q > 1$. The binding is topological instead. The Brunnian property of $\mathcal{L}_{\mathrm{Bor}}$ ([topological confinement](#rem:borromean-topological-confinement)) holds the three constituents together, and the mass of the proton is read from the Jones–Markov trace of the braid class of $\beta_{\mathrm{Bor}}$ through the [mass identity](#def:mass-identity), in the normalisation of the [Borromean observable](#def:f-bor-borromean-observable).
+which is positive for $q > 1$. The binding is topological instead. The Brunnian property of $\mathcal{L}_{\mathrm{Bor}}$ ([topological confinement](#rem:borromean-topological-confinement)) holds the three constituents together, and the mass of the proton is read from the Jones–Markov trace of the braid class of $\beta_{\mathrm{Bor}}$ in the normalisation of the [Borromean observable](#def:f-bor-borromean-observable).
 
 **Stability of the proton.**
 The proton is the lightest baryon and cannot decay. Topologically, the Borromean link of three unknots is the simplest non-trivial three-component link carrying the correct charge and color quantum numbers. No sequence of Reidemeister moves or Markov stabilizations simplifies it further while preserving the baryon number.

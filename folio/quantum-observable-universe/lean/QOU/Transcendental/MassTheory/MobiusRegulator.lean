@@ -1,7 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Order.Filter.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic.Linarith
+import QOU.Transcendental.MassTheory.MobiusRegulator.BfhwRegulatorSubMsRegulatorEqNegFour
 
 /-!
 # QOU.MobiusRegulator — the classical "4" is a regulator-scheme datum
@@ -43,56 +40,17 @@ equivalent to fixing the finite part of the regulator, not a consequence of
 the energy density.  No axiom or class field is introduced here.
 
 -- Ref: [bryson-freedman-he-wang1993]
+
+The earlier steps of this file are a chain of modules under `MobiusRegulator/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T2 regulator_shift
 -/
 
 open Filter Topology intervalIntegral
-
 namespace QOU.MobiusRegulator
 
-/-! ## (a) The Bryson–Freedman–He–Wang elementary integral -/
-
-/-- Inner integral: `∫_ε^{b} v⁻² dv = 1/ε − 1/b` for `0 < ε`, `0 < b`. -/
-theorem integral_inv_sq_of_pos {ε b : ℝ} (hε : 0 < ε) (hb : 0 < b) :
-    ∫ v in ε..b, (v ^ 2)⁻¹ = 1 / ε - 1 / b := by
-  have h0 : (0 : ℝ) ∉ Set.uIcc ε b := by
-    intro h
-    rcases Set.mem_uIcc.mp h with h | h
-    · linarith [h.1]
-    · linarith [h.1]
-  have hfun : (fun v : ℝ => (v ^ 2)⁻¹) = fun v : ℝ => v ^ (-2 : ℤ) := by
-    funext v
-    rw [zpow_neg]
-    norm_cast
-  rw [hfun, integral_zpow (Or.inr ⟨by norm_num, h0⟩)]
-  have hε0 : ε ≠ 0 := hε.ne'
-  have hb0 : b ≠ 0 := hb.ne'
-  push_cast
-  norm_num
-  field_simp
-  ring
-
-/-- **BFHW eq. (3), the integral as printed.**  For a closed curve of
-arclength `l > 0` and cutoff `ε > 0`,
-`∫₀^l [2 ∫_ε^{l/2} v⁻² dv] du = 2l/ε − 4`.  (BFHW work with `ε < l/2`; the
-oriented interval integral makes the identity hold for every `ε > 0`, so that
-hypothesis is not needed and is not assumed.) -/
-theorem bfhw_regularization_integral (l ε : ℝ) (hl : 0 < l) (hε : 0 < ε) :
-    ∫ _u in (0 : ℝ)..l, 2 * ∫ v in ε..l / 2, (v ^ 2)⁻¹ = 2 * l / ε - 4 := by
-  rw [integral_inv_sq_of_pos hε (by linarith), intervalIntegral.integral_const,
-    smul_eq_mul]
-  have hε0 : ε ≠ 0 := hε.ne'
-  have hl0 : l ≠ 0 := hl.ne'
-  field_simp
-  ring
-
-/-- **BFHW eq. (3), the signed term.**  The arc-distance term enters
-`E_ε(γ)` (eq. (1)) with a minus sign; its contribution is `4 − 2l/ε`. -/
-theorem bfhw_regularization_term (l ε : ℝ) (hl : 0 < l) (hε : 0 < ε) :
-    -(∫ _u in (0 : ℝ)..l, 2 * ∫ v in ε..l / 2, (v ^ 2)⁻¹) = 4 - 2 * l / ε := by
-  rw [bfhw_regularization_integral l ε hl hε]
-  ring
-
-/-! ## (b) Regulator universality -/
+/-! ## The regularized energy `regEnergy` and its regulator universality -/
 
 variable {Γ : Type*}
 
@@ -101,25 +59,6 @@ variable {Γ : Type*}
 noncomputable def regEnergy (A : Γ → ℝ → ℝ) (L : Γ → ℝ) (R : ℝ → ℝ → ℝ)
     (γ : Γ) : ℝ :=
   limUnder (𝓝[>] (0 : ℝ)) fun ε => A γ ε - R ε (L γ)
-
-/-- **Regulator universality, limit form.**  If `A_ε(γ) − R₁(ε,L) → E₁`,
-`A_ε(γ) − R₂(ε,L) → E₂`, and `R₁(ε,L) − R₂(ε,L) → c` as `ε → 0⁺`, then
-`E₁ − E₂ = −c`. -/
-theorem regulator_difference (A : ℝ → ℝ) (ℓ : ℝ) (R₁ R₂ : ℝ → ℝ → ℝ)
-    (c E₁ E₂ : ℝ)
-    (hR : Tendsto (fun ε => R₁ ε ℓ - R₂ ε ℓ) (𝓝[>] 0) (𝓝 c))
-    (h₁ : Tendsto (fun ε => A ε - R₁ ε ℓ) (𝓝[>] 0) (𝓝 E₁))
-    (h₂ : Tendsto (fun ε => A ε - R₂ ε ℓ) (𝓝[>] 0) (𝓝 E₂)) :
-    E₁ - E₂ = -c := by
-  have hdiff : Tendsto (fun ε => (A ε - R₁ ε ℓ) - (A ε - R₂ ε ℓ)) (𝓝[>] 0)
-      (𝓝 (E₁ - E₂)) := h₁.sub h₂
-  have hneg : Tendsto (fun ε => (A ε - R₁ ε ℓ) - (A ε - R₂ ε ℓ)) (𝓝[>] 0)
-      (𝓝 (-c)) := by
-    have := hR.neg
-    refine this.congr ?_
-    intro ε
-    ring
-  exact tendsto_nhds_unique hdiff hneg
 
 /-- **Regulator universality for `regEnergy`.**  For a curve `γ` on which both
 regularized limits exist, `E_{R₁}(γ) − E_{R₂}(γ) = −c` where
@@ -150,25 +89,6 @@ theorem regEnergy_sub_indep (A : Γ → ℝ → ℝ) (L : Γ → ℝ) (R₁ R₂
       = regEnergy A L R₁ γ' - regEnergy A L R₂ γ' := by
   rw [regEnergy_sub A L R₁ R₂ c γ (hR _) h₁ h₂,
     regEnergy_sub A L R₁ R₂ c γ' (hR _) h₁' h₂']
-
-/-! ## Corollaries: the BFHW "4" and the freedom to move it -/
-
-/-- The BFHW regulator: the arc-distance integral of eq. (3). -/
-noncomputable def bfhwRegulator (ε l : ℝ) : ℝ :=
-  ∫ _u in (0 : ℝ)..l, 2 * ∫ v in ε..l / 2, (v ^ 2)⁻¹
-
-/-- The bare pole subtraction ("minimal subtraction"): `2l/ε`. -/
-noncomputable def msRegulator (ε l : ℝ) : ℝ := 2 * l / ε
-
-/-- For `l > 0`, `R_BFHW(ε,l) − R_ms(ε,l) → −4` as `ε → 0⁺` (it equals `−4`
-for every `ε > 0`, by (a)). -/
-theorem bfhw_sub_ms_tendsto (l : ℝ) (hl : 0 < l) :
-    Tendsto (fun ε => bfhwRegulator ε l - msRegulator ε l) (𝓝[>] 0) (𝓝 (-4)) := by
-  refine tendsto_const_nhds.congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
-  unfold bfhwRegulator msRegulator
-  rw [bfhw_regularization_integral l ε hl hε]
-  ring
 
 /-- **The classical "4" is the finite part of the BFHW regulator.**  For every
 curve of positive length on which both regularized limits exist,
@@ -205,14 +125,5 @@ theorem regulator_shift (A : Γ → ℝ → ℝ) (L : Γ → ℝ) (R : ℝ → �
       ring
     unfold regEnergy
     rw [hE.limUnder_eq, hE'.limUnder_eq]
-
-/-- **Pointwise BFHW-minus-MS regulator identity at every positive cutoff (`qou-uh5f`).**
-For any curve length `l > 0` and cutoff `ε > 0`, `bfhwRegulator ε l - msRegulator ε l = -4`
-identically before taking `ε → 0⁺`. -/
-theorem bfhwRegulator_sub_msRegulator_eq_neg_four (l ε : ℝ) (hl : 0 < l) (hε : 0 < ε) :
-    bfhwRegulator ε l - msRegulator ε l = -4 := by
-  unfold bfhwRegulator msRegulator
-  rw [bfhw_regularization_integral l ε hl hε]
-  ring
 
 end QOU.MobiusRegulator

@@ -49,7 +49,8 @@ theorem spectral_loop_current_scale_bridge :
       (∑ k ∈ Finset.Icc 1 N,
           x ^ (k - 1) * ((lam0 + (k : K) * Δ) - lam0) ^ 2 * Γ0⁻¹) =
         (Δ ^ 2 / Γ0) * casimirGeneratingTrunc x N) ∧
-    -- Item 3: cubic spectral-pole identity, closed forms, rational enclosures.
+    -- Item 3: cubic spectral-pole identity and closed forms (symbolic in q; the values at the
+    -- input q₀ are an evaluation recorded in the block's remark, owner card 2026-12-07).
     ((∀ {R : Type*} [CommRing R] (x : R) (N : ℕ),
       (1 - x) ^ 3 * casimirGeneratingTrunc x N =
         (1 + x) -
@@ -62,13 +63,7 @@ theorem spectral_loop_current_scale_bridge :
         q * spectralMultiplierM1 q⁻¹ = (1 + q) / (1 - q⁻¹) ^ 3 ∧
         spectralMultiplierM1 (q ^ 2)⁻¹ = (1 + (q ^ 2)⁻¹) / (1 - (q ^ 2)⁻¹) ^ 3 ∧
         spectralMultiplierM1 q⁻¹ / spectralMultiplierM1 (q ^ 2)⁻¹ =
-          (1 + q⁻¹) ^ 4 / (1 + (q ^ 2)⁻¹)) ∧
-      (∀ {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K},
-        (110997 / 100000 : K) ≤ q → q ≤ (110998 / 100000 : K) →
-        (1954 : K) < spectralMultiplierM1 q⁻¹ ∧ spectralMultiplierM1 q⁻¹ < (1955 : K) ∧
-        (2169 : K) < q * spectralMultiplierM1 q⁻¹ ∧ q * spectralMultiplierM1 q⁻¹ < (2170 : K) ∧
-        (271 : K) < spectralMultiplierM1 (q ^ 2)⁻¹ ∧
-        spectralMultiplierM1 (q ^ 2)⁻¹ < (272 : K))) ∧
+          (1 + q⁻¹) ^ 4 / (1 + (q ^ 2)⁻¹))) ∧
     -- Item 4: invariance of dimensionless rerouting ratios.
     (∀ {K : Type*} [Field K] {I0 M_spec R_sepA R_joinA R_sep2 R_join2 : K},
       I0 ≠ 0 → M_spec ≠ 0 → R_sep2 - R_join2 ≠ 0 →
@@ -77,7 +72,7 @@ theorem spectral_loop_current_scale_bridge :
         (R_sepA - R_joinA) / (R_sep2 - R_join2)) := by
   refine ⟨⟨fun Dp Dm D0 u ui z hu Gu Gui hGu hGui =>
       flux_twisted_resolvent_deriv_eq_current Dp Dm D0 u ui z hu Gu Gui hGu hGui,
-    fun G1 J => trace_resolvent_current_sq G1 J⟩, ?_, ⟨cubic_casimir_generating_series, ?_, ?_, ?_⟩, ?_⟩
+    fun G1 J => trace_resolvent_current_sq G1 J⟩, ?_, ⟨cubic_casimir_generating_series, ?_, ?_⟩, ?_⟩
   · intro K _ w lam z x lam0 Δ Γ0 N
     have h := activated_spectral_q_average w lam z x lam0 Δ Γ0 N
     simp only [fullSpectralSum, activatedSpectralResolvent, Ring.inverse_eq_inv'] at h
@@ -95,15 +90,6 @@ theorem spectral_loop_current_scale_bridge :
     refine ⟨by rw [h.1, div_eq_mul_inv], by rw [h.2.1, div_eq_mul_inv], ?_, ?_⟩
     · simp only [spectralMultiplierM1, Ring.inverse_eq_inv', div_eq_mul_inv]
     · rw [div_eq_mul_inv, div_eq_mul_inv]; exact h.2.2
-  · intro K _ _ _ q hlo hhi
-    have hq1 : (1 : K) < q := lt_of_lt_of_le (by norm_num) hlo
-    have hlo' : (110997 : K) ≤ 100000 * q := by linarith
-    have hhi' : 100000 * q ≤ (110998 : K) := by linarith
-    have hb := spectral_pole_enhances_k1_by_inv_hbar_cubed.2.2 hlo' hhi'
-      (ne_of_gt (by linarith : (0 : K) < q)).isUnit
-      (ne_of_gt (by linarith : (0 : K) < q - 1)).isUnit
-      (ne_of_gt (by linarith : (0 : K) < q + 1)).isUnit
-    simpa only [Ring.inverse_eq_inv'] using hb
   · intro K _ I0 M R_sA R_jA R_s2 R_j2 hI hM hR
     have h := spectral_current_rerouting_binding.2.1 (R_sepA := R_sA) (R_joinA := R_jA)
       hI.isUnit hM.isUnit hR.isUnit

@@ -18,7 +18,7 @@ export default proposition({
   proofs: ["prf:q-laplacian-spectral-tower"],
   lean: {
     ref:
-      "qou:QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower",
+      "qou:QOU.QLaplacianSpectralTower.q_laplacian_spectral_tower_statement",
   },
   tags: [
     "q-laplacian",
@@ -31,6 +31,12 @@ export default proposition({
     "unifying",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-08",
+      body:
+        "The Lean reference q_laplacian_spectral_tower_statement concludes, for a primitive 2r-th root of unity q in an integral domain (r ≥ 2): the monomial eigenvalue (q − q⁻¹)[k]_q of σ − τ and its square; [r]_q = 0; truncation of every [k]_q² to some [j]_q² with j < r; [k]_q ≠ 0 for 0 < k < r (qint_ne_zero_of_primitive); and the set equality of the nonzero tower values with {[1]_q², …, [r−1]_q²}. Kazhdan–Lusztig and the cyclotomic-field remark remain cited.",
+    },
     {
       kind: "note",
       date: "2026-08-07",

@@ -38,6 +38,7 @@ Establishing the pole non-vanishing hypothesis at order $n$ requires either:
 2. **Algebraic route:** via the aether's Bloch-Suslin framework,
    identifying the contour integral with a specific Bloch-group
    class on Bring's surface.
+3. **Pre-Archimedean Cauchy--Clark jet route:** before passing to a field, Item 2 of [the cleared Cauchy--Clark spectral duality theorem](#thm:spectral-duality-and-cleared-clark-saddles) defines the depth-$M$ Cauchy--Clark moment pairing $\mathcal{C}_{\le M}[\delta_a](w) = \sum_{m=0}^M a^m w^m$ \cite{cima-matheson-ross2006} over any commutative ring $R$ and proves $(1 - h_q q^n)\,\mathcal{C}_{\le M}[\delta_{q^n}](h_q) = 1 - (h_q q^n)^{M+1}$ without assuming invertibility of $1 - h_q q^n$. Consequently, in the $(h_q)$-adic projective tower $\varprojlim_M R/(h_q^{M+1})$, evaluating the formal Cauchy--Clark operator on the $n$-th spiral atom $\delta_{q^n}$ constructively produces $(1 - h_q q^n)^{-1}$ with no tautological inverse hypothesis.
 
 Both routes converge on the same closed form
 $F_n(q) = 1 / (1 - h_q \cdot q^n)$.  Until the hypothesis is

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-sm-params-strong-coupling",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-params-strong-coupling",
+  "kind": "prose",
+  "title": "Strong coupling upward confinement flow",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "cites": [
+    "references/caswell1974",
+    "references/chetyrkin-kniehl-steinhauser1997"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "parameters",
+    "gauge-couplings",
+    "strong-coupling"
+  ],
+  "text": "sm-params-strong-coupling.md",
+  "provenance": "authored"
+}

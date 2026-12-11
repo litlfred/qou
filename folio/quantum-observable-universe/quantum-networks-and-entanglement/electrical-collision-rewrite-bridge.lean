@@ -37,6 +37,8 @@ theorem electrical_collision_rewrite_bridge :
       writhe (p ++ [⟨i, true⟩, ⟨i, false⟩] ++ s) = writhe (p ++ s) ∧
         writhe (p ++ [⟨i, b⟩, ⟨j, b⟩, ⟨i, b⟩] ++ s) =
           writhe (p ++ [⟨j, b⟩, ⟨i, b⟩, ⟨j, b⟩] ++ s) ∧
+        writhe (p ++ [⟨i, b⟩] ++ s) = writhe (p ++ s) + crossingSign ⟨i, b⟩ ∧
+        (crossingSign ⟨i, b⟩ = 1 ∨ crossingSign ⟨i, b⟩ = -1) ∧
         writhe (p ++ [⟨i, b⟩] ++ s) ≠ writhe (p ++ s)) ∧
     (∀ {V : Type*} [Fintype V] [DecidableEq V]
        {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -119,7 +121,11 @@ theorem electrical_collision_rewrite_bridge :
     exact conjugation_preserves_trace.2 u W
   · intro p s i j b
     have hw := writhe_invariant_r2_r3 p s i j b
-    exact ⟨hw.1, hw.2.2.1, hw.2.2.2⟩
+    refine ⟨hw.1, hw.2.2.1, ?_, ?_, hw.2.2.2⟩
+    · rw [writhe_append, writhe_append, writhe_append]
+      simp [writhe]
+      ring
+    · cases b <;> simp [crossingSign]
   · intro V _ _ K _ _ _ N u v huv dc φ
     have h1 := dirichlet_rank_one_edge_perturbation_ring N huv dc φ
     linear_combination (1 / 2 : K) * h1

@@ -12,7 +12,7 @@
   ],
   "label": "prop:co-lp-dual-binding",
   "kind": "proposition",
-  "title": "LP dual for $CO$: covalent active-set $2$ ($+$ dative $=$ triple)",
+  "title": "LP dual for $CO$: the covalent active set has size $2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-q-integer-mass-formula",
     "papers/quantum-observable-universe/blocks/def-co-molecular-braid",

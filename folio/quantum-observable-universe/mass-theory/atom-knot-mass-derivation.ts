@@ -38,6 +38,7 @@ export default conjecture({
     status: "not_run",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-twjt holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "refined-framing",
       date: "2026-12-07",

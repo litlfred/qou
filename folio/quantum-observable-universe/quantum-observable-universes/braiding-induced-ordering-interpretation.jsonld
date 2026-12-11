@@ -22,8 +22,13 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
   "cites": [
+    "references/bombelli-lee-meyer-sorkin1987",
+    "references/finster2021",
+    "references/finster2024",
+    "references/frohlich2019",
     "references/garside1969",
-    "references/kassel2008"
+    "references/kassel2008",
+    "references/piron1976"
   ],
   "tags": [
     "braiding",

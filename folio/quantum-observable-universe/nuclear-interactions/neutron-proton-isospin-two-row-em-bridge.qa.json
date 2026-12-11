@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ceed60aff70",
+          "ts": "17f3de5ca57e",
+          "lean": "fe33c2b5bfa6",
+          "lean_statement": "6e6485fcc3b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:39.403Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "Items 1-4 of md:3-35 are proved in lean/QOU/Nuclear/NeutronProtonIsospinTwoRowBridge.lean: package (lean.ref) plus isospin_restoration_at_h_zero, universal_leading_slope_h_factorization, chi21H_mulNF_comm, four_q_mul_chi3_/four_q_pow5_mul_chi111_nuc11_diff, c1_v3_flavour_cap_three_quarters_orderedRing, spectator_twoRow_cancels_in_kms_log_ratio, quarkPair_neutron_minus_proton_cleared, pion_compton_em_cancels_hc, fcc_vs_pion_compton_sixth_power_cleared; nucleon coordinate vectors are tied to word folds of nfStepRing (:356-418), not hand-asserted. Same CommRing generality, no sorry. Minor: the lean.ref package bundles only a subset of the items; the rest sit in the same module / proof sibling.",
+        "notes": "Optional: widen the package to all four items so lean.ref alone covers the statement."
+      },
+      {
+        "field_hash": {
+          "md": "3ceed60aff70",
+          "ts": "a3918a9008f9",
+          "lean": "fe33c2b5bfa6",
+          "lean_statement": "6e6485fcc3b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.877Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "NeutronProtonIsospinTwoRowBridge.lean:1218-1292 states md items 1-4 at the same generality (h=0 vanishing of all nine/eleven-crossing differences, h-factorisation with explicit slope witnesses lean:636, chi21 cyclic, Convention-D and GPMT identities, eleven-crossing factorisations, V^3 = -P(q), 3/4 bound, spectator cancellation, charge splits, hbar-c and FCC identities)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:52:04.877Z",
+  "source_hashes": null
+}

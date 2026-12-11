@@ -33,4 +33,4 @@ $$
 
 The entries have denominator $6$, so the computation lives over $\mathbb{Q}$, and the sign comes out negative. $\blacksquare$
 
-**Scope.** The proof covers the $q^{0}$ coefficients. At the next orders the inversion relation says that the coefficient of $q^{k}$ in $S^{+}(q)^{\mathsf T} S^{-}(q)$ vanishes for $k \geq 1$; for each fixed $k$ that is again a finite integer computation on the higher coefficient matrices of the sandwich, which we do not reproduce here. The all-orders identity $\det S^{\pm}(q) = 1$ and the identification of these matrices with the Stokes data of the resummed series are not proved here.
+**Scope.** The proof covers the $q^{0}$ coefficients. At the next orders the inversion relation says that the coefficient of $q^{k}$ in $S^{+}(q)^{\mathsf T} S^{-}(q)$ vanishes for $k \geq 1$; for each fixed $k$ that is again a finite integer computation on the higher coefficient matrices of the sandwich, which is omitted here. The all-orders identity $\det S^{\pm}(q) = 1$ and the identification of these matrices with the Stokes data of the resummed series are not proved here.

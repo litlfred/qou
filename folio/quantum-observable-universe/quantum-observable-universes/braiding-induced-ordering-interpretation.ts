@@ -11,7 +11,15 @@ export default remark({
     "prop:t-from-trace-cyclicity",
     "def:antiparticle",
   ],
-  cites: ["garside1969", "kassel2008"],
+  cites: [
+    "bombelli-lee-meyer-sorkin1987",
+    "finster2021",
+    "finster2024",
+    "frohlich2019",
+    "garside1969",
+    "kassel2008",
+    "piron1976",
+  ],
   tags: ["braiding", "arrow-of-time", "temporal", "reeb", "cpt"],
   authorNotes: [
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, every chapter strict): , which mirrors all crossings ([crossing reversal](#prop:antiparticle-crossing-reversal))," },

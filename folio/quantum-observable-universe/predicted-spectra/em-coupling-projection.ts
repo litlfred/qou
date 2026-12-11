@@ -17,7 +17,7 @@ export default proposition({
     "descent-decomposition",
     "exceptional-divisor",
   ],
-  lean: { ref: "qou:QOU.Archimedean.isEmCoupling_iff",
+  lean: { ref: "qou:QOU.Archimedean.EmCouplingProjectionStatement.em_coupling_projection_statement",
     validation: "not_checked",
   },
   uses: ["thm:em-spectral-completeness", "prop:force-carrier-bring-uniqueness"],

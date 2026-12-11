@@ -37,11 +37,5 @@ simple $B$ with vanishing fake curvature for the given $A$. So quantum
 flatness is a consequence of the instanton axiom, and under simplicity the
 two conditions are equivalent.
 
-The Lean theorems prove Steps 3 and 4 over any ring, with the curvature
-and the $2$-form field in a module split by the anti-self-dual projection:
-`instanton_of_flat_simple` is Step 3 for any crossed module whose
-differential commutes with the projections,
-`existsUnique_flat_simple` is Step 4 with uniqueness when the differential
-is a linear isomorphism, and `emergence_to_quantum_flat` is the
-equivalence for $\partial = \mathrm{id}$. Steps 1 and 2 rest on
+Steps 1 and 2 rest on
 [$\mathrm{SU}(2)$ emergence](#thm:su2-emergence) and are not re-proved here. $\square$
