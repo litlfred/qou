@@ -1277,6 +1277,23 @@
         "reviewed_sha": "c2d7484bedfb0441ba078662fcf81067f61f6880",
         "severity": "major",
         "evidence": "Independent re-check after the move (md 5df3230e072f, lean fff5ba2ea46c: unchanged from the 2026-12-07 fail, so the move did not invalidate that verdict; the ratchet's NEW flag is the path rename). Narrative: 'For each object V ... and each n >= 2, there is a group homomorphism rho_n: B_n -> Aut_C(V^{otimes n})'. Lean QOU.Braiding.braid_action_tensor (braid-action-tensor.lean:231) builds only BraidRepB3: gen1, gen2 on (V(x)V)(x)V and the single braid relation (yang_baxter_braiding). That is n = 3, with no far-commutativity, no invertibility packaged as Aut, and no homomorphism out of a presented B_n. Fix: narrow the statement to n = 3 (or cite Kassel XIII.1.3 via provedIn), or formalise general n."
+      },
+      {
+        "field_hash": {
+          "md": "5df3230e072f",
+          "ts": "87e5670f1e75",
+          "lean": "8710600e2bfd",
+          "lean_statement": "0ec0e42369fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-oth3-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:27:05.680Z",
+        "reviewed_sha": "69e4eb55b277abb6fe33906b203b1e50659f1255",
+        "evidence": "Line-by-line: statement braid-action-tensor.md:1-21 (rho_n: B_n -> Aut(V^{⊗n}) for every n>=2, rho_n(sigma_i)= id^{i-1}⊗c⊗id^{n-i-1}) matches braid-action-tensor.lean:403 braid_action_tensor V m : BraidGroup m →* Aut (tensorPow V (m+1)) (BraidGroup m = Artin presentation on m+1 strands, HeckeTemperleyLieb/BraidGroup.lean:59-68) with braid_action_tensor_σ (:408) sending σ_i to gen V (m+1) i, the braiding on factors i,i+1 (0-based, gen :273, topGen :269). Relators: far_comm (:345) and braid_rel (:366) discharge both relator families (gen_relators :385). YBE sentence: braid_rel reduces via topGen_braid (:328, conj1/conj2 associator iso) to yang_baxter_braiding (:196), which is the braid relation at n=3, as the proof (braid-action-tensor-proof.md) explains in its 'Braid relation' paragraph. Proof narrative is explanatory (Artin presentation -> three checks, recursion, hexagon + naturality). Compiled lean-direct single-threaded 2026-12-11: no sorry; axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2497,6 +2514,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-10T18:47:19.807Z",
+  "updated_at": "2026-12-11T19:27:05.680Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
