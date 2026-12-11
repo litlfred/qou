@@ -10,7 +10,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:habiro-residue-sum-equivalence",
+    "conj:habiro-residue-sum-equivalence",
     "def:archimedean-realization-functor",
     "conj:gs-spectral-decomposition-existence",
   ],

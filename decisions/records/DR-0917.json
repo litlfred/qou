@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0917",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Held-back structural-move groups: move all four",
+  "decides": "Structural-move groups held back for your call. Which should move?",
+  "statement": "Held-back structural-move groups: move all four. G09 moves after rewording, its light-isotope table staying behind; G28 moves to braids without chemistry terms; the Frobenius-selection witness table becomes a remark in mass-theory; the five results in QOU physical elaborations each go to their own topic.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L23",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L23",
+      "quote": "G09 chirality self-pairing … Move after rewording; its light-isotope table stays behind as a remark … G28 bond order ≤ 3 … Move to braids, reworded without chemistry terms … Split Frobenius-selection table … Its proton/neutron/deuteron witness table becomes a remark that stays in mass-theory … Re-home physical-elaborations … Its 5 unrelated results each go to their own topic"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "branch `claude/structural-moves-d-2026-12-10`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 23"
+    }
+  ],
+  "summary": "Held-back structural-move groups: move all four",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L23",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -142,7 +142,8 @@ having already been used to write `E` on both sides: the criterion of
 `pnWeighted_barEven_iff` selects nothing within this class. -/
 theorem weightForm_barOdd (q δ E : K) (hq : q ≠ 0) :
     q⁻¹ * (-(q ^ 2) * δ) * E / 4 = -(q * δ * E / 4) := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*δ*E*4⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- **Every member of the class with `E` regular at `q = 1` vanishes to third
 order there**, because `δ` does.
@@ -277,7 +278,9 @@ theorem geomMean_pole_residue (q : K) (hq1 : q - 1 ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0
     (q - 1) ^ 2 * (-(6 * q ^ 3) / ((q - 1) ^ 2 * (q ^ 2 + 1) ^ 2))
       = -(6 * q ^ 3) / (q ^ 2 + 1) ^ 2 := by
   have h1 : (q - 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq1
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-6*q^3*(q ^ 2 + 1)⁻¹^2*(q*(q - 1)⁻¹ - (q - 1)⁻¹
+      + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) h1))
 
 /-- The residue at the classical point is `-3/2`, hence nonzero: the pole is
 genuine and of order exactly two. -/

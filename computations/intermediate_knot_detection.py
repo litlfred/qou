@@ -24,10 +24,47 @@ from hecke_core import (
     hm, check_frobenius, G, z, h, q0, qi, NF_NAMES,
     W_SYM, W_STD, W_ALT,
 )
-from q_parameter import Q, Q_INV, HA
+from q_parameter import Q, Q_INV, HA, Q_50_DIGIT_STR
 from witness_base import WitnessBuilder
+from fractions import Fraction
 
-h_val = h
+from mpmath import iv
+
+# Certified arithmetic (bean qou-j2lh): every NF here is built in interval
+# arithmetic (mpmath iv, IV_DPS digits) around the pin's exact decimal q
+# (Q_50_DIGIT_STR), with the H_3 structure constants of pyhecke.gram
+# (`_hm_mp`). Exact rationals were tried first: their size explodes over the
+# ~10³ multiplications of ⁴⁰Ca. The knot label is the argmax of the cosine
+# similarity, and it is CERTIFIED: the interval of (best − runner-up) in
+# signed squared cosine must exclude 0, else the run stops. The margin's lower
+# bound is recorded. Frobenius / Gram diagnostics below are float64 views of
+# the NF (display only).
+IV_DPS = 400
+iv.dps = IV_DPS
+_Q_FR = Fraction(Q_50_DIGIT_STR)
+Q_IV = iv.mpf(_Q_FR.numerator) / _Q_FR.denominator
+h_val = Q_IV - 1 / Q_IV
+_ZERO, _ONE = iv.mpf(0), iv.mpf(1)
+
+_HM_TABLES = {
+    0: [(0, [(1, 'c'), (0, 'd')]), (1, [(1, 'ch'), (0, 'c'), (1, 'd')]),
+        (2, [(3, 'c'), (2, 'd')]), (3, [(3, 'ch'), (2, 'c'), (3, 'd')]),
+        (4, [(5, 'c'), (4, 'd')]), (5, [(5, 'ch'), (4, 'c'), (5, 'd')])],
+    1: [(0, [(2, 'c'), (0, 'd')]), (1, [(4, 'c'), (1, 'd')]),
+        (2, [(2, 'ch'), (0, 'c'), (2, 'd')]), (3, [(5, 'c'), (3, 'd')]),
+        (4, [(4, 'ch'), (1, 'c'), (4, 'd')]), (5, [(5, 'ch'), (3, 'c'), (5, 'd')])],
+}
+
+
+def hm(nf, c, d, gen):
+    """NF × (c·σ_gen + d·1) in interval arithmetic (pyhecke.gram tables)."""
+    c, d = iv.mpf(c), iv.mpf(d)
+    co = {'c': c, 'd': d, 'ch': c * h_val}
+    out = [_ZERO] * 6
+    for src, tgts in _HM_TABLES[gen]:
+        for tgt, key in tgts:
+            out[tgt] += nf[src] * co[key]
+    return out
 # 6th weight is the Ocneanu value on the longest element:
 # tr(T_{s1s2s1}) = z*tr(T_{s1}^2) = z(h z + 1) = h z^2 + z, from the
 # defining Markov property tr(x T_n y) = z tr(xy) plus T^2 = h T + 1.
@@ -37,7 +74,7 @@ tr_basis = np.array([1, z, z, z**2, z**2, HA * z**2 + z])
 
 
 def ref_knot_nf(name):
-    nf = [1.0, 0, 0, 0, 0, 0]
+    nf = [_ONE] + [_ZERO] * 5
     if name == 'unknot':
         pass
     elif name == 'trefoil':
@@ -58,28 +95,44 @@ def ref_knot_nf(name):
     elif name == 'hopf':
         nf = hm(nf, 1, 0, 0)
         nf = hm(nf, 1, 0, 0)
-    return np.array(nf)
+    return nf
 
 
 REFS = {n: ref_knot_nf(n) for n in
         ['unknot', 'trefoil', 'inv_trefoil', 'figure_eight', 'B3', 'hopf']}
 
 
-def cosine_similarity(a, b):
-    na, nb = np.linalg.norm(a), np.linalg.norm(b)
-    if na < 1e-15 or nb < 1e-15:
-        return 0
-    return float(a @ b / (na * nb))
+def _dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def _signed_cos2(a, b):
+    """Interval for sign(a·b)·cos²(a, b); the sign of a·b must be certified."""
+    ab, aa, bb = _dot(a, b), _dot(a, a), _dot(b, b)
+    if not (aa.a > 0 and bb.a > 0):
+        raise ValueError("zero (or uncertified) NF norm")
+    c2 = ab * ab / (aa * bb)
+    if ab.a > 0:
+        return c2
+    if ab.b < 0:
+        return -c2
+    raise ValueError("sign of the inner product is not certified")
 
 
 def best_knot_match(nf_test):
-    nf_arr = np.array(nf_test)
-    best, best_sim = 'unknown', -2
-    for kname, nf_ref in REFS.items():
-        sim = cosine_similarity(nf_arr, nf_ref)
-        if sim > best_sim:
-            best, best_sim = kname, sim
-    return best, best_sim
+    """Certified argmax of the cosine similarity over REFS. Returns (name,
+    cos as float for display, lower bound of the signed-cos² margin to the
+    runner-up). Stops if the intervals do not separate the winner."""
+    scored = sorted(((_signed_cos2(nf_test, ref), name)
+                     for name, ref in REFS.items()),
+                    key=lambda t: t[0].mid, reverse=True)
+    (top, best), (second, _) = scored[0], scored[1]
+    margin = top - second
+    if not margin.a > 0:
+        raise ValueError(f"best knot match not certified: margin {margin}")
+    t = float(top.mid)
+    cos = (abs(t) ** 0.5) * (1 if t >= 0 else -1)
+    return best, cos, margin.a
 
 
 def detect_intermediates(Z, N):
@@ -94,7 +147,7 @@ def detect_intermediates(Z, N):
             ordering.append('n')
             nc += 1
 
-    nf = [1.0, 0, 0, 0, 0, 0]
+    nf = [_ONE] + [_ZERO] * 5
     steps = []
 
     for k in range(A):
@@ -129,8 +182,8 @@ def detect_intermediates(Z, N):
 
         Z_k = sum(1 for x in ordering[:k + 1] if x == 'p')
         N_k = k + 1 - Z_k
-        knot_match, cos_sim = best_knot_match(nf)
-        x = np.array(nf)
+        knot_match, cos_sim, margin = best_knot_match(nf)
+        x = np.array([float(v.mid) for v in nf])
         Gx = G @ x
         frob = float(x @ Gx)
         min_gx = float(min(Gx))
@@ -141,6 +194,7 @@ def detect_intermediates(Z, N):
         steps.append({
             'A': k + 1, 'Z': Z_k, 'N': N_k, 'nuc': nuc,
             'knot': knot_match, 'cos_sim': round(cos_sim, 4),
+            'match_margin_signed_cos2': f"{float(margin):.6e}",
             'frob': round(frob, 4), 'min_Gx': round(min_gx, 4),
             'tight': NF_NAMES[tight_idx], 'tr_M': round(tr_m, 6),
             'stable': stable,
@@ -150,12 +204,13 @@ def detect_intermediates(Z, N):
     for _ in range(Z):
         nf = hm(nf, 1, -h_val, 1)
 
-    knot_f, cos_f = best_knot_match(nf)
-    x = np.array(nf)
+    knot_f, cos_f, margin_f = best_knot_match(nf)
+    x = np.array([float(v.mid) for v in nf])
     Gx = G @ x
     steps.append({
         'A': A, 'Z': Z, 'N': N, 'nuc': 'e⁻',
         'knot': knot_f, 'cos_sim': round(cos_f, 4),
+        'match_margin_signed_cos2': f"{float(margin_f):.6e}",
         'frob': round(float(x @ Gx), 4),
         'min_Gx': round(float(min(Gx)), 4),
         'tight': NF_NAMES[int(np.argmin(Gx))],

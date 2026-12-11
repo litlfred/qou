@@ -113,7 +113,7 @@ $$
        {\lambda_+ - \lambda_-}
 $$
 
-where $z = q^{3}/(q^{2}+1)$ is the Markov parameter.
+where $z = q^{3}/(q^{2}+1)$ is the Markov parameter. This is the first-row readout of $T^n$. Because $T$ is symmetric and its second row is $(1, 0)$, it equals the [second-row Markov readout](#prop:skein-polynomial-transfer-matrix) of $T^{n+1}$: $z\,(T^n)_{11} + (T^n)_{21} = z\,(T^{n+1})_{21} + (T^{n+1})_{22}$. So $\hat{V}(n, q)$ is the traced volume of a chain of $n+1$ crossings of type $\mathfrak{p}\mathfrak{p}$.
 
 Define:
 
@@ -129,6 +129,8 @@ $$
   \frac{\alpha \cdot \lambda_+^n - \beta \cdot \lambda_-^n}
        {\lambda_+ - \lambda_-}
 $$
+
+In terms of the number of crossings $m = n + 1$, the same closed form reads $\bigl(\alpha\,\lambda_+^{m-1} - \beta\,\lambda_-^{m-1}\bigr)/(\lambda_+ - \lambda_-)$.
 
 Since $|\lambda_+| > 1 > |\lambda_-|$, the dominant term for large $n$ becomes:
 
@@ -154,4 +156,4 @@ $$
   }
 $$
 
-The initial conditions are $\hat{V}(0, q) = z$ (no crossings, $T^0 = \mathbb{I}$) and $\hat{V}(1, q) = z(q - q^{-1}) + 1$ (one crossing).
+The initial conditions are $\hat{V}(0, q) = z$ (from $T^0 = \mathbb{I}$; the traced volume of one crossing) and $\hat{V}(1, q) = z(q - q^{-1}) + 1$ (from $T^1$; the traced volume of two crossings).

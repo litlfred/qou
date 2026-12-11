@@ -83,9 +83,44 @@
       },
       {
         "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "563bbe7b42e0",
+          "lean": "3af83391a0a6",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.229Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "em-coupling-fixed-point.lean:171 alpha_em_is_fixed_point_root: from class AlphaEmFixedPointNormalization (:151, fields alpha_pos and b3_normalization = fixed-point equation; the cubic is not a field) derives alphaCubic q alpha = 0 via fixedPoint_iff_cubic (:112). Statement unchanged; it names the normalisation hypothesis. The demoted conj:photon-ir-zero-mode-bring / conj:em-coupling-bring-zero-mode only motivate the constant T, which the statement writes out; caveat note added. Nit: Lean docstring :163 still calls 2/(3pi) 'the proved zero-mode'. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "af1a1dfafb3d",
+          "ts": "563bbe7b42e0",
+          "lean": "acfb94c1eabf",
+          "lean_statement": "fbb40d2888a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:26:52.303Z",
+        "reviewed_sha": "bab89a6701476f1c2df5e7379eae61d03b76262e",
+        "evidence": "Round 2: em-coupling-fixed-point.lean diff vs 01f39351f is docstrings/Ref comments only (2/(3pi) now called a constant whose zero-mode identification is conj:photon-ir-zero-mode-bring). Recompiled; alpha_em_is_fixed_point_root : [AlphaEmFixedPointNormalization q a] -> alphaCubic q a = 0, axioms propext, Classical.choice, Quot.sound. Statement/proof unchanged and still consistent."
+      },
+      {
+        "field_hash": {
           "md": "cbff62de79f3",
-          "ts": "cc799ad1e217",
-          "lean": "3af83391a0a6"
+          "ts": "563bbe7b42e0",
+          "lean": "acfb94c1eabf",
+          "lean_statement": "fbb40d2888a1"
         },
         "result": "pass",
         "reviewer": {
@@ -93,10 +128,10 @@
           "id": "agent:claude-opus-5-5:rename-review",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-11T18:31:18.195Z",
-        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
-        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
-        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
+        "reviewed_at": "2026-12-11T20:55:58.676Z",
+        "reviewed_sha": "3dad5575725fb4da17d6754d055c049d0e4dec20",
+        "evidence": "Word diff of .md/.ts against main 1bbac9deee is only the label rename 'aether parameter' -> 'aether deformation parameter'; statement, narrative proof and Lean unchanged since main's verdict.",
+        "notes": "Rename-only re-review after merging main into PR #13530."
       }
     ],
     "milnor-amalgamated-flow": [],
@@ -2017,6 +2052,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T18:31:18.195Z",
+  "updated_at": "2026-12-11T20:55:58.676Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

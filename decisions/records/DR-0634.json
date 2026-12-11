@@ -1,0 +1,118 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0634",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Mass-tower register: N16 (one-row colour tower) and N19 (cluster decomposition) retired as derived; N21 (binding unit Q_β(n)) merged into the ruled energy unit U-1 = m_e/f; N17…",
+  "decides": "Apply the three mass-tower register changes from the ledger?",
+  "statement": "Mass-tower register: N16 (one-row colour tower) and N19 (cluster decomposition) retired as derived; N21 (binding unit Q_β(n)) merged into the ruled energy unit U-1 = m_e/f; N17 reworded as slot-level additivity.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "named-choices",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Apply all three",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L771",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L771",
+      "quote": "Apply all three"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11327",
+      "url": "https://github.com/litlfred/qou/pull/11327"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11328",
+      "url": "https://github.com/litlfred/qou/pull/11328"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 771"
+    }
+  ],
+  "summary": "Mass-tower register: N16 (one-row colour tower) and N19 (cluster decomposition) retired as derived; N21 (binding unit Q_β(n)) merged into the ruled energy unit U-1 = m_e/f; N17…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L771",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11327",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11328",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

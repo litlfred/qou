@@ -16,13 +16,13 @@ $$
 1. *the **polynomial-ring** value
    $\sum_m a_m(u_0)\,(u_0;u_0)_m / D(u_0)$, computed from the cyclotomic
    expansion $\widetilde N = \sum_m a_m(u)\,(u;u)_m$ of the
-   [Habiro completion](#prop:full-pole-structure-mass-trace), and*
+   [Habiro completion](#conj:full-pole-structure-mass-trace), and*
 
 2. *the **residue spectral sum** in its Mittag-Leffler form: the value at
    $u_0$ of the partial-fraction decomposition of $f_w$ into its entire part,
    its principal part at $u = 0$, and its principal parts at the roots of
    $u^4 + 1$, the cyclotomic-root residues of the
-   [Gröbner--Shirshov residue spectral sum](#prop:gb-residue-spectral-sum).*
+   [Gröbner--Shirshov residue spectral sum](#conj:gb-residue-spectral-sum).*
 
 *Both values equal $f_w(u_0)$.*
 

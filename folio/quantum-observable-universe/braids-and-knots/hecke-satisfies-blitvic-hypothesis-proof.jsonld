@@ -19,7 +19,7 @@
   "cites": [
     "references/blitvic2012-clt"
   ],
-  "leanRef": "qou:QOU.Observations.centred_sq_pos_conventionD",
+  "leanRef": "qou:QOU.Observations.hecke_satisfies_blitvic_hypothesis",
   "text": "hecke-satisfies-blitvic-hypothesis-proof.md",
   "provenance": "authored"
 }

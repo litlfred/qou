@@ -1,27 +1,25 @@
-The categorical defining equation $D_q\, \exp_q = \exp_q$, joined with the boundary condition $\exp_q(0) = 1$, determines a unique formal power series $\exp_q(x) = \sum_{n\ge 0} a_n x^n$ in $R[\![x]\!]$. The Jackson derivative acts on monomials via $D_q(x^n) = [n]_q\, x^{n-1}$. One substitutes this into the equation:
+The idea is to read the defining equation $D_q \exp_q = \exp_q$ one coefficient at a time. The Jackson derivative lowers degree by one and multiplies by a $q$-integer, so the equation says each coefficient is the next one times a $q$-integer. Starting from $a_0 = 1$, the coefficients are then forced to be the inverses of the Jackson factorials. Convergence is a separate, archimedean question, and the answer depends on the size of $q$.
 
+**Step 1. The equation on coefficients.** Write $\exp_q(x) = \sum_{n \ge 0} a_n x^n$ in $R[\![x]\!]$. The Jackson derivative acts on monomials by $D_q(x^n) = [n]_q\, x^{n-1}$, where $[n]_q = 1 + q + \dots + q^{n-1}$, so
 $$
-  D_q\,\sum_n a_n x^n
-  \;=\; \sum_{n \ge 0} a_n [n]_q x^{n-1}
-  \;=\; \sum_{m \ge 0} a_{m+1} [m+1]_q x^m.
+  D_q \sum_{n} a_n x^n \;=\; \sum_{m \ge 0} [m+1]_q\, a_{m+1}\, x^m .
 $$
+Comparing the coefficient of $x^m$ with that of $\exp_q$ itself, the equation $D_q \exp_q = \exp_q$ is the list of identities $[m+1]_q\, a_{m+1} = a_m$ for $m \ge 0$, and the boundary condition is $a_0 = 1$.
 
-Equating this to $\sum_m a_m x^m$ forces the recursion $a_{m+1} = a_m / [m+1]_q$. With $a_0 = 1$, one obtains:
-
+**Step 2. Solving the recursion.** Induction on $n$ gives $[n]_q!\, a_n = 1$: it holds at $n = 0$, and if $[m]_q!\, a_m = 1$ then $[m+1]_q!\, a_{m+1} = [m]_q!\,\bigl([m+1]_q a_{m+1}\bigr) = [m]_q!\, a_m = 1$. Since every $[n]_q!$ is invertible in $R$, $a_n = 1/[n]_q!$. Conversely these coefficients satisfy Step 1, so
 $$
-  a_n \;=\; \prod_{k=1}^{n} \frac{1}{[k]_q} \;=\; \frac{1}{[n]_q!}.
+  \exp_q(x) = \sum_{n \ge 0} \frac{x^n}{[n]_q!},
 $$
+and it is the only power series that does. Without the invertibility of the factorials there would be no solution at all, since $[n]_q!\, a_n = 1$ makes $[n]_q!$ a unit.
 
-This verifies the claimed coefficient. For the archimedean realisation, the radius of convergence is $\rho = \liminf_n |[n]_q!|^{1/n}$. When $|q| > 1$, $|[k]_q| \geq (|q|^k - 1)/|q - 1|$ grows geometrically, so $[n]_q!$ grows faster than geometrically and $\rho = \infty$. When $|q| < 1$, $[k]_q \to 1/(1-q)$, so $|[n]_q!|^{1/n} \to |1 - q|^{-1}$ and $\rho = |1 - q|^{-1}$, finite but positive. When $|q| = 1$, write $q = e^{2\pi i\theta}$ with $\theta$ irrational; then $|[n]_q!| = \prod_{k=1}^n |2\sin(\pi k\theta)| / |1-q|^n$. For Diophantine $\theta$ the geometric mean of $|2\sin(\pi k\theta)|$ tends to $\exp\int_0^1 \log|2\sin \pi x|\,dx = 1$, so $\rho = |1-q|^{-1} > 0$; for suitable Liouville $\theta$ the factors $|2\sin(\pi k\theta)|$ can be small enough that $\rho = 0$, and no neighbourhood of convergence is asserted. This series provides the archimedean realisation of the universal grouplike. Its existence over $\mathbb{C}$ forms a theorem about the $\mathbb{C}$-fibre of the moduli of grouplikes over $\mathbb{Z}[q, q^{-1}]$, not a redefinition of $\exp_q$.
+**Step 3. Convergence for real $q > 1$.** Each $q$-integer factors as $[k]_q = q^{k-1}[k]_{q^{-1}}$, so $[n]_q! = q^{\binom{n}{2}}\,[n]_{q^{-1}}!$. For $q > 1$ every $[k]_{q^{-1}}$ lies between $1$ and $1/(1 - q^{-1})$, so $[n]_q! \ge q^{\binom n2}$. The terms then satisfy $|x|^n/[n]_q! \le |x|^n q^{-\binom n2}$, whose $n$-th root tends to $0$. The series converges for every complex $x$. $\square$
 
-**Special values.**
+**Other regimes.** At $q = 1$ the series is $e^x$. For $0 < q < 1$, $[k]_q$ increases to $1/(1-q)$, so $[n]_q!^{1/n} \to 1/(1-q)$ and the radius of convergence is $1/(1-q)$: finite and positive. No convergence claim is made here for $|q| = 1$.
 
-| Regime | $[n]_q!$ asymptotic | $\exp_q(x)$ behaviour |
-|--------|---------------------|---------------------|
-| $q = 1$ | $n!$ (classical) | $\exp_q(x) = e^x$ (ordinary exponential) |
-| $0 < q < 1$ | $(q;q)_\infty\,(1 - q)^{-n}\,(1 + O(q^n))$ | radius $1/(1-q)$ |
+| Regime | $[n]_q!$ | $\exp_q(x)$ |
+|--------|----------|-------------|
+| $q = 1$ | $n!$ | $e^x$ |
+| $0 < q < 1$ | between $1$ and $(1-q)^{-n}$, with $n$-th root $\to (1-q)^{-1}$ | radius $1/(1-q)$ |
 | $q > 1$ | $q^{\binom{n}{2}}\,[n]_{q^{-1}}!$ | entire |
-| $q \to \infty$ | $q^{\binom{n}{2}}$ | entire, of order $0$ |
 
-**Convergence for real $q > 1$.**
-For every real $q > 1$, $[n]_q! = q^{\binom{n}{2}}\, [n]_{q^{-1}}!$ grows super-exponentially, so the series **converges for all $x \in \mathbb{C}$**. $\square$
+Steps 1 and 2 are `jacksonDeriv_eq_self_iff`, `jacksonDeriv_eq_self_unique` and `exists_jacksonDeriv_eq_self_iff` in `QOU.Core.QExponentialCoefficients`, over any commutative ring, with $[n]_q$ the polynomial $q$-integer. Step 3 is `QOU.qExponentialTaylor`, the summability of $\sum x^n/[n]_q!$ for real $q > 1$.

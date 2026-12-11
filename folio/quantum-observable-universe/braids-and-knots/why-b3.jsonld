@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "$B_3$ in the Descartes universe: rationale",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor"
+    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
   "tags": [

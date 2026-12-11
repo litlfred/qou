@@ -45,6 +45,7 @@
 -/
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
+import QOU.Core.EisensteinShape
 
 namespace QOU.Knot.FigureEightTri
 
@@ -68,29 +69,16 @@ theorem w_im_pos : 0 < w.im := by
     Complex.I_re, Complex.I_im, mul_zero, zero_add, mul_one, add_zero]
   exact Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
 
-/-- `w + 1 ≠ 0`.  Note `w = −1` *does* satisfy `w³ = −1`, so the cube alone does
-not rule it out — the imaginary part does. -/
-theorem w_add_one_ne_zero : w + 1 ≠ 0 := by
-  intro h
-  have him : (w + 1).im = 0 := by rw [h]; simp
-  simp only [Complex.add_im, Complex.one_im, add_zero] at him
-  exact absurd him (ne_of_gt w_im_pos)
+/-- **The minimal polynomial**: `w² − w + 1 = 0`, so the shape field is `ℚ(√−3)`.
 
-/-- **The minimal polynomial**: `w² − w + 1 = 0`, so the shape field is `ℚ(√−3)`. -/
-theorem w_sq_sub : w ^ 2 - w + 1 = 0 := by
-  have hfac : (w + 1) * (w ^ 2 - w + 1) = 0 := by
-    have hr : (w + 1) * (w ^ 2 - w + 1) = w ^ 3 + 1 := by ring
-    rw [hr, w_cube]; ring
-  exact (mul_eq_zero.mp hfac).resolve_left w_add_one_ne_zero
-
-/-- `w ≠ 0`, because `w³ = −1`. -/
-theorem w_ne_zero : w ≠ 0 := fun h => by
-  have h3 := w_cube
-  rw [h] at h3
-  norm_num at h3
-
-theorem one_sub_w_ne_zero : (1 : ℂ) - w ≠ 0 :=
-  QOU.Knot.IdealTet.one_sub_ne_zero w_im_pos
+`w³ = −1` alone does not give it, since `w = −1` also cubes to `−1`; the positive
+imaginary part excludes that root. Everything downstream of this relation (the units
+`w`, `1 − w`, and both edge equations) is ring algebra, in `QOU.Core.EisensteinShape`. -/
+theorem w_sq_sub : w ^ 2 - w + 1 = 0 :=
+  QOU.Core.EisensteinShape.sq_sub_of_cube w_cube fun h => by
+    have him : (w + 1).im = 0 := by rw [h]; simp
+    simp only [Complex.add_im, Complex.one_im, add_zero] at him
+    exact absurd him (ne_of_gt w_im_pos)
 
 /-! ### The triangulation -/
 
@@ -127,20 +115,16 @@ theorem figureEightTriangulation_volume :
 SnapPy's two 4₁ **edge** equations are `[2,1,0, 2,1,0]` and `[0,1,2, 0,1,2]`.
 With both shapes `w` and parameters `(w, 1/(1−w), 1 − 1/w)`, they read
 `w⁴/(1−w)² = 1` and `((1−w)/w²)² = 1`, and **both reduce to `w² − w + 1 = 0`** —
-the shape's minimal polynomial, exactly as 5₂'s reduce to its cubic. -/
+the shape's minimal polynomial, exactly as 5₂'s reduce to its cubic.
 
-/-- **Edge 0**: `w⁴ · (1/(1−w))² = 1`. -/
-theorem edge_zero : w ^ 4 * (1 / (1 - w)) ^ 2 = 1 := by
-  have h := one_sub_w_ne_zero
-  field_simp
-  linear_combination (norm := ring_nf) (w ^ 2 + w - 1) * w_sq_sub
+They hold for every root of `w² − w + 1` in every commutative ring:
+`QOU.Core.EisensteinShape.edge_zero` and `edge_one`, with inverses by `Ring.inverse`.
+For the complex shape `e^{iπ/3}` they read, with `1/x` for `x⁻¹`: -/
 
-/-- **Edge 1**: `(1/(1−w)) · (1 − 1/w)² ` squared `= 1`. -/
-theorem edge_one : ((1 / (1 - w)) * (1 - 1 / w) ^ 2) ^ 2 = 1 := by
-  have h := one_sub_w_ne_zero
-  have h0 := w_ne_zero
-  field_simp
-  linear_combination (norm := ring_nf)
-    (-w ^ 4 + w ^ 3 + 2 * w ^ 2 - 3 * w + 1) * w_sq_sub
+example : w ^ 4 * (1 / (1 - w)) ^ 2 = 1 := by
+  simpa only [Ring.inverse_eq_inv, one_div] using QOU.Core.EisensteinShape.edge_zero w_sq_sub
+
+example : ((1 / (1 - w)) * (1 - 1 / w) ^ 2) ^ 2 = 1 := by
+  simpa only [Ring.inverse_eq_inv, one_div] using QOU.Core.EisensteinShape.edge_one w_sq_sub
 
 end QOU.Knot.FigureEightTri

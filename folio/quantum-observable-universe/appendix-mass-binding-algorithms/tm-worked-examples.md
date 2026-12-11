@@ -23,7 +23,7 @@ $$
 Taking the Markov trace against $z$ gives the traced volume:
 
 $$
-  \hat{V}_0(q) = z \cdot (M_0)_{11} + (M_0)_{21} = z \cdot \frac{q - q^{-1}}{2} + 1
+  \hat{V}_0(q) = z \cdot (M_0)_{21} + (M_0)_{22} = z - \frac{q - q^{-1}}{2}
 $$
 
 The nuclear Skein polynomial is this single factor:
@@ -32,7 +32,7 @@ $$
   P_{{}^2\mathrm{H}}(q) = \hat{V}_0(q)
 $$
 
-This rational function in $\mathbb{Q}(q)$ requires $\binom{2}{2} = 1$ matrix evaluation.
+This is the single-crossing trace $z + d$ with $d = -\tfrac12(q - q^{-1})$. This rational function in $\mathbb{Q}(q)$ requires $\binom{2}{2} = 1$ matrix evaluation.
 
 ## Example 3: Helium-3 ($A = 3$, $Z = 2$, $N = 1$)
 
@@ -44,7 +44,7 @@ $$
   M_0(q) = T_{pp}(q) \cdot T_{\mathrm{mix}}(q)
 $$
 
-The traced volume is $\hat{V}_0(q) = z \cdot (M_0)_{11} + (M_0)_{21}$.
+The traced volume is $\hat{V}_0(q) = z \cdot (M_0)_{21} + (M_0)_{22}$.
 
 At generator $\sigma_1$, there is one crossing: $(1, 2)$. See [Table 2](#tbl:tm-worked-examples-table2-data).
 
@@ -52,7 +52,7 @@ $$
   M_1(q) = T_{\mathrm{mix}}(q)
 $$
 
-The traced volume is $\hat{V}_1(q) = z \cdot (T_{\mathrm{mix}})_{11} + (T_{\mathrm{mix}})_{21}$.
+The traced volume is $\hat{V}_1(q) = z \cdot (T_{\mathrm{mix}})_{21} + (T_{\mathrm{mix}})_{22} = z - \frac{q - q^{-1}}{2}$.
 
 The nuclear Skein polynomial is:
 

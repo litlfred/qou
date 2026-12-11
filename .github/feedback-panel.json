@@ -1,0 +1,9 @@
+[
+  {
+    "form": "math-citation.yml",
+    "heading": "📚 Pinpoint citation",
+    "explain": "A published result that contradicts this section, already proves it, or is missing, with its exact theorem and page.",
+    "word": "Citation",
+    "order": 26
+  }
+]

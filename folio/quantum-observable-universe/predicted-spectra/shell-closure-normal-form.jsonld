@@ -12,9 +12,13 @@
   ],
   "label": "prop:shell-closure-normal-form",
   "kind": "proposition",
-  "title": "Hecke normal form of the sequential nuclear build, with a palindromic histogram at A = 4, 6",
+  "title": "Hecke normal form of the sequential nuclear build",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix"
+  ],
+  "cites": [
+    "references/kangleeleeoh2002",
+    "references/bokut2001"
   ],
   "tags": [
     "shell-closure",
@@ -26,7 +30,6 @@
     "nuclear-structure",
     "groebner-basis"
   ],
-  "leanRef": "qou:QOU.Archimedean.sequential_build_always_normal_form",
   "text": "shell-closure-normal-form.md",
   "leanSource": "shell-closure-normal-form.lean",
   "provenance": "authored"

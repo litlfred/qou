@@ -37,35 +37,31 @@ export default paper({
     "see the Authors' Note for the contribution policy, the open problems, and " +
     "a summary of how the model's mass, charge, $\\beta$-decay and binding values " +
     "compare with experiment.\n\n" +
-    "This monograph develops the mathematical framework of the Quantum Observable " +
-    "Universe (QOU): a rigid braided monoidal category $\\mathbf{C}$ equipped with a " +
-    "Frobenius--Hopf object $A \\in \\mathbf{C}$ and a fibre functor " +
-    "$\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ whose differential " +
-    "geometry is governed by a substrate parameter $q$.  The dynamics is carried by one " +
+    "This monograph asks whether matter and its interactions can be rebuilt from how " +
+    "processes fit together, one after another and side by side, once ordinary symmetry " +
+    "is bent by a single number, the aether deformation parameter $q$.  A quantum observable universe " +
+    "is a rigid braided monoidal category $\\mathbf{C}$ of processes, a Frobenius--Hopf " +
+    "object $A \\in \\mathbf{C}$ (the aether, shared by every observer), and a " +
+    "transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ that " +
+    "writes processes down over any commutative ring $R$.  The dynamics is one " +
     "endomorphism of $A$, the categorical Lagrangian " +
     "$\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, " +
     "built from the categorical Dirac operator " +
     "$\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ " +
     "and a state $\\psi \\colon \\mathbf{1} \\to A$; the action is its trace " +
-    "$\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q) \\in \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$.  " +
-    "Every observable passes through a five-step categorical trace pipeline: from " +
-    "$\\mathfrak{S}_q$, to the Iwahori--Hecke quotient " +
-    "$H_n(q)$ and its Jones--Markov trace, to hyperbolic knot complements embedded " +
-    "in the genus-four Bring surface $\\Sigma_4$ ($\\chi = -6$), to Archimedean " +
-    "period evaluations at the substrate parameter $q_0$, and finally to " +
-    "dimensionless mass ratios, binding energies, and couplings.  " +
-    "Part~I establishes the categorical axioms, the five-step framing arc across " +
-    "Archimedean and non-Archimedean models, and the quantum lifting and descent " +
-    "tower.  Part~II develops the structural mechanics: braid and Hecke " +
-    "representations, the geometry of Bring's surface, the knot--particle and " +
-    "confinement hierarchy, the Eightfold Way flavour and octonionic colour " +
-    "structure, the categorical mass endomorphism and $q$-hyperbolic kinematics, " +
-    "the elementary-particle and nuclear mass pipeline, many-body Gröbner--Shirshov " +
-    "binding, and the emergence of contact-geometric gravity.  Part~III compares " +
-    "the resulting spectra against experimental data and extends the braid " +
-    "formalism to molecular and organic chemistry.  Part~IV treats brane fluid " +
-    "dynamics, Markov-trace stochastic mechanics, information-theoretic complexity, " +
-    "and internalised measurement.",
+    "$\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$.  " +
+    "Particles are braids on the genus-four Bring surface, and a mass is the " +
+    "Jones--Markov trace of a braid in the Iwahori--Hecke algebra $H_n(q)$, computed " +
+    "exactly over $\\mathbb{Q}(q)$ and set beside experiment only at the end.  " +
+    "The shape of the Standard Model follows from five strands: colour on three and the " +
+    "weak force on two, one generation as the sixteen even states, hypercharges forced by " +
+    "anomaly cancellation, and $27$ interaction terms matching the Standard Model with " +
+    "massive neutrinos; the inputs these steps rest on are named in the text.  " +
+    "With three measured calibrations and no fitted constants, the tau-to-electron mass " +
+    "ratio is derived within its experimental error bar; the fine-structure constant, the " +
+    "electroweak scale and nuclear binding energies across the chart of nuclides follow " +
+    "conditionally on named premises.  Every agreement and every gap is reported as " +
+    "calculated, and the results are formalised in Lean 4 alongside the text.",
   macros: {
     // NOTE: `\pp` is intentionally NOT defined here. The shared preamble
     // (latex/preamble.tex) defines `\pp` = `p` (the p-adic / finite-field

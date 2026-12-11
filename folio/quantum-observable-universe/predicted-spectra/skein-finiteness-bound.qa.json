@@ -135,9 +135,61 @@
       },
       {
         "field_hash": {
-          "md": "498bcd4b27fa",
-          "ts": "095f10fecb49",
-          "lean": "a8259d1f35c5"
+          "md": "613e689b06cc",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:29:57.537Z",
+        "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
+        "evidence": "Only change: readout md:20 now z M21+M22, consistent with prop:skein-polynomial-transfer-matrix. Lean skein_finiteness_bound_statement (skein-finiteness-bound.lean:255) = P=prod V, all V>0 => P>0, [A-1]_q! > [2]_q^(A-1) iff A>=5; does not depend on the readout. Compiled, standard axioms. Notes (pre-existing, not blocking): Table 1 nn eigenvalues q^3,-q^-1 do not match T_nn=[[0,1],[1,-h]] (eigenvalues q^-1,-q); Table 2 sign data predate the readout change; c+ lambda+^k + c- lambda-^k form needs equal T_j."
+      },
+      {
+        "field_hash": {
+          "md": "613e689b06cc",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:03:45.597Z",
+        "reviewed_sha": "2427dddc14dca24948c9add79a7ae402ebbf7094",
+        "evidence": "Lean skein_finiteness_bound_statement (.lean:255) = P=prod V_i, all V_i>0 => P>0, boxed inequality iff A>=5; matches statement and proof. Recomputed (sympy, exact): Table 1 T_pp eigen q,-1/q; T_nn=[[0,1],[1,-h]] eigen 1/q,-q ratio q^-2; T_mix eigen +-(q+1/q)/2 ratio 1. Table 2: second-row readout, filling p,n,p,n,... A=1..6: every V_i has numerator and denominator with nonneg coefficients in q-1, so V_i>0 for q>1 and P>0; A=2 V_0=(q^4+1)/(2q(q^2+1)) as in proof. Compiled, axioms propext Classical.choice Quot.sound. Note: with neutron-first filling V_0 at A=6 is -(q^2+1)(q^6-q^4-q^2-1)/(8q^5), negative for large q; table should say proton first."
+      },
+      {
+        "field_hash": {
+          "md": "0852122f0c00",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r4-vol3left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:26:58.068Z",
+        "reviewed_sha": "a6bcf15db406a966307d53340be9ac4df40af402",
+        "evidence": "Lean skein_finiteness_bound_statement (skein-finiteness-bound.lean:255-259) compiled, axioms propext/Classical.choice/Quot.sound: P=prod V_i, all V_i>0 -> P>0, boxed [A-1]_q! > [2]_q^(A-1) iff A>=5 for q>1; matches .md:3-29. Fix round 3 only restricts the two-eigenvalue form c+ l+^k + c- l-^k to one-crossing-type chains (M^(i)=T^k_i) and states positivity as V_i>0; correct (mixed chains are products of different T, no such form), not in the Lean and not claimed by it. det T<0 for d in {0,-h,-h/2} rechecked. Proof (-proof.md:7) says proton-first alternating filling, consistent with Table 2. Table 2 .ts title had \\mathfrak/\\dots single-escaped (rendered 'mathfrak'); fixed by reviewer in tbl block only."
+      },
+      {
+        "field_hash": {
+          "md": "371dd52a8496",
+          "ts": "2e09db8aa680",
+          "lean": "a8259d1f35c5",
+          "lean_statement": "679671f6aaae"
         },
         "result": "pass",
         "reviewer": {
@@ -145,10 +197,10 @@
           "id": "agent:claude-opus-5-5:rename-review",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-11T18:31:18.305Z",
-        "reviewed_sha": "11159475817a85df904517cd5ba07a951880842b",
-        "evidence": "Diff of the .md against main 08df7223c5 is only the label rename 'aether parameter' -> 'aether deformation parameter' (checked character by character); statement, narrative proof and Lean are unchanged, so the earlier fresh agreement verdict still holds.",
-        "notes": "Rename-only re-review for PR #13530 (redo of #10305)."
+        "reviewed_at": "2026-12-11T20:55:58.743Z",
+        "reviewed_sha": "3dad5575725fb4da17d6754d055c049d0e4dec20",
+        "evidence": "Word diff of .md/.ts against main 1bbac9deee is only the label rename 'aether parameter' -> 'aether deformation parameter'; statement, narrative proof and Lean unchanged since main's verdict.",
+        "notes": "Rename-only re-review after merging main into PR #13530."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2415,6 +2467,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-11T18:31:18.305Z",
+  "updated_at": "2026-12-11T20:55:58.743Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
