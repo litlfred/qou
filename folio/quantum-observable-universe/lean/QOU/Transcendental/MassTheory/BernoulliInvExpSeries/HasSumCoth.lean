@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import QOU.Core.IntegerComplementIm
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import Mathlib.NumberTheory.ZetaValues
@@ -24,7 +25,7 @@ theorem hasSum_coth (y : ℝ) (hy : 0 < y) :
       (π * Real.cosh (π * y) / Real.sinh (π * y) - 1 / y) := by
   set z : ℂ := (y : ℂ) * I with hz
   have hzc : z ∈ integerComplement := mem_integerComplement_of_im z (by simp [hz]; exact hy.ne')
-  have hs := (Summable_cotTerm hzc).hasSum
+  have hs := (summable_cotTerm hzc).hasSum
   rw [← cot_series_rep' hzc] at hs
   -- each term
   have hterm : ∀ n : ℕ, (1 / (z - ((n : ℂ) + 1)) + 1 / (z + ((n : ℂ) + 1))) =

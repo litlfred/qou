@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import QOU.Transcendental.MassTheory.FiveTwoOffset.ESum
 
 /-!

@@ -63,7 +63,7 @@ theorem deltaB3_eq_integral_LiTwo {q : ℝ} (hq : 1 ≤ q) :
     · refine Filter.Eventually.of_forall (fun t _ => ?_)
       have := (summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2 (by norm_num : 1 < 2))
       simpa [Nat.cast_add, Nat.cast_one] using this
-    · exact intervalIntegral.intervalIntegrable_const
+    · exact intervalIntegrable_const
     · refine Filter.Eventually.of_forall (fun t ht => ?_)
       rw [Set.uIoc_of_le hx1] at ht
       have ht0 : 0 ≤ t := le_trans hx0.le ht.1.le

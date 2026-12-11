@@ -13,6 +13,7 @@ open Equiv Finset
 namespace KZHolonomy
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
+set_option synthInstance.maxHeartbeats 100000 in
 lemma continuousOn_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (a b : Fin n) :
     ContinuousOn
       (fun z : Fin n → ℂ => (kzCoeff' κ z a b • pairDiff a b).smulRight (kzL ρ c a b))
@@ -35,7 +36,12 @@ lemma continuousOn_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (a b : F
         (kzCoeff' κ z a b).im • (Complex.I • pairDiff a b).smulRight (kzL ρ c a b) :=
     funext fun z => smulRight_smul_eq _ _ _
   rw [hfun]
-  exact ((Complex.continuous_re.comp_continuousOn hg).smul continuousOn_const).add
-    ((Complex.continuous_im.comp_continuousOn hg).smul continuousOn_const)
+  have hc1 : ContinuousOn (fun _ : Fin n → ℂ => (pairDiff a b).smulRight (kzL ρ c a b))
+      (confSet n) := continuousOn_const
+  have hc2 : ContinuousOn
+      (fun _ : Fin n → ℂ => (Complex.I • pairDiff a b).smulRight (kzL ρ c a b))
+      (confSet n) := continuousOn_const
+  exact ((Complex.continuous_re.comp_continuousOn hg).smul hc1).add
+    ((Complex.continuous_im.comp_continuousOn hg).smul hc2)
 
 end KZHolonomy

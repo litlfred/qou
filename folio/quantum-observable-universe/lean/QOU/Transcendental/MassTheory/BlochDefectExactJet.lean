@@ -68,7 +68,8 @@ theorem deltaB3_jet_cut (ħ : ℝ) [h : BlochDefectJetExpansion ħ] (M : ℕ) :
   have hgeo : HasSum (fun m : ℕ => C * r ^ (m + M + 1)) (C * r ^ (M + 1) / (1 - r)) := by
     have := (hasSum_geometric_of_lt_one hr0 hr1).mul_left (C * r ^ (M + 1))
     convert this using 1
-    funext m; ring
+    · funext m; ring
+    · rw [div_eq_mul_inv]
   have hb : ∀ m, |evenTerm x (m + M)| ≤ C * r ^ (m + M + 1) := fun m => abs_evenTerm_le x (m + M)
   have hup := hasSum_le (fun m => (abs_le.mp (hb m)).2) htail hgeo
   have hlo := hasSum_le (fun m => (abs_le.mp (hb m)).1) hgeo.neg htail

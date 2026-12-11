@@ -41,7 +41,7 @@ theorem not_archimedeanLimit_of_lt_neg_one {x : ℝ} (hx : x < -1) :
       have : x * q ^ k < 0 := mul_neg_of_neg_of_pos hx (pow_pos hq0 k)
       exact ne_of_gt (by linarith)
     unfold partialProductLocal
-    rw [Real.log_inv, denomPolyLocal_eq_prod, Real.log_prod _ _ hfac]
+    rw [Real.log_inv, denomPolyLocal_eq_prod, Real.log_prod hfac]
   /- For `|x| > 1` the dilogarithm series is not summable, so `LiTwo x = 0`. -/
   have LiTwo_eq_zero_of_one_lt_abs {x : ℝ} (hx : 1 < |x|) : LiTwo x = 0 := by
     unfold LiTwo

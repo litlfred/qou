@@ -43,7 +43,8 @@ def permRepN : Equiv.Perm (Fin k) →* Matrix (Fin k → Fin d) (Fin k → Fin d
     ext a b
     simp only [Matrix.of_apply, Matrix.mul_apply, Equiv.Perm.coe_mul, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_eq_single (a ∘ σ)]
-    · simp [Function.comp_assoc]
+    · simp only [Function.comp_assoc, if_true]
+      split_ifs with h <;> simp [h]
     · intro c _ hc; simp [hc]
     · simp
 

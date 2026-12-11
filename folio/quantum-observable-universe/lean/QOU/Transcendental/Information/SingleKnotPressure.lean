@@ -25,8 +25,7 @@ theorem singleKnot_freeEnergy_hasDerivAt {T w V : ℝ} (hw : 0 < w) (hV : 0 < V)
     simpa using (hasDerivAt_id V).mul_const w
   have hlog := (Real.hasDerivAt_log (ne_of_gt (mul_pos hV hw))).comp V hlin
   have := hlog.const_mul (-T)
-  convert this using 1
-  field_simp
+  exact this.congr_deriv (by field_simp)
 
 /-- **Single-knot pressure.** `P = -dF/dV = T/V`, so `P V = T`; with `T = ℏ_q`, `P_q V_q = ℏ_q`. -/
 theorem singleKnot_pressure {T w V : ℝ} (hw : 0 < w) (hV : 0 < V) :

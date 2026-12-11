@@ -15,7 +15,8 @@ open scoped Real
 section Poles
 
 lemma analyticAt_div_const (c x : ℂ) : AnalyticAt ℂ (fun z : ℂ => z / c) x := by
-  simpa [div_eq_mul_inv] using (analyticAt_id (𝕜 := ℂ) (z := x)).mul (analyticAt_const (v := c⁻¹))
+  simp only [div_eq_mul_inv]
+  exact (analyticAt_id (𝕜 := ℂ) (z := x)).mul (analyticAt_const (v := c⁻¹))
 
 end Poles
 end QOU.Mass.AndersenMistegard

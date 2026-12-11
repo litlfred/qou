@@ -34,6 +34,7 @@ No measured value enters.
 -/
 import QOU.Observations.ElectronMassChartWeight
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
@@ -88,13 +89,13 @@ theorem electron_energy_reading (q : ℝ) (hq : 0 < q) :
     have hden : HasDerivAt (fun x : ℝ => (x ^ 2 + 1) ^ 2) (2 * (q ^ 2 + 1) * (2 * q)) q := by
       have h2 : HasDerivAt (fun x : ℝ => x ^ 2 + 1) (2 * q) q := by
         simpa using (hasDerivAt_pow 2 q).add_const 1
-      have := h2.pow 2
-      simpa [mul_comm, mul_assoc, mul_left_comm] using this
+      exact (h2.pow 2).congr_deriv (by norm_num)
     have hd : (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
     have := hnum.div hden hd
     unfold tauE dTauE
     simp only [Ring.inverse_eq_inv]
-    convert this using 1
+    refine this.congr_deriv ?_
+    symm
     field_simp
   rw [(hasDerivAt_tauE q).deriv, q_mul_dTauE q (by positivity) (by positivity)]
   have := (tauE_pos q hq).ne'
