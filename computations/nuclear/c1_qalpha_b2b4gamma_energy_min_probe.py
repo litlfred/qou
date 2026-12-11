@@ -1353,7 +1353,7 @@ def main() -> int:
         # arm still yields a valid witness (production-vs-exploratory-discipline Step 6).
         "truncation_above_1_keV_refutation_iii_fired": bool(trunc_max_kev_at_a180 >= one),
     })
-    out_path = wb.save()
+    out_path = wb.save({"q0Anchor": "proton"})
     print(f"witness -> {out_path} ({duration_ms} ms)")
     for nm, d in (("arm4", arm4_out), ("c1a", c1a_out), ("c1b", c1b_out)):
         print(
