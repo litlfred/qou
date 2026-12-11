@@ -1,6 +1,6 @@
 {
   "$schema": "cat-harness-mount-lock/v1",
-  "pinnedAt": "2026-12-11T20:15:47Z",
+  "pinnedAt": "2026-12-11T20:24:48Z",
   "mounts": [
     {
       "harness": "folio-assistant-sci",
@@ -15,12 +15,12 @@
     {
       "harness": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "ref": "3d8e753de971e459adb51cbb9bd88cebf836214d"
+      "ref": "212d8268faf029083d2b960b2b0696aadcbd99dc"
     },
     {
       "harness": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "ref": "025cf9b62c5c46329caa0abab738ddd635dfa114"
+      "ref": "581b09996ae8e55a802f3248e97e64cea38bacae"
     },
     {
       "harness": "bootstrap",
@@ -95,7 +95,7 @@
     {
       "instance": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "sha": "3d8e753de971e459adb51cbb9bd88cebf836214d",
+      "sha": "212d8268faf029083d2b960b2b0696aadcbd99dc",
       "upstreamRoot": "",
       "path": "cat-harness",
       "via": "cat-harness",
@@ -109,7 +109,7 @@
           "id": "*",
           "path": "cat-harness",
           "upstreamPath": ".",
-          "treeDigest": "fcda319aaf6fa68ee217bbd9ee4e8e63912719838f56305eb68fc37177bd2881",
+          "treeDigest": "35ea6e0cf21a34c34506f19c6fb73d5a6017dd0f5527b8618f7d0b7974dd05ef",
           "files": 2732,
           "except": [
             "docs/proposals",
@@ -129,14 +129,14 @@
         "basis": "consent",
         "by": "litlfred",
         "on": "2026-12-11",
-        "ref": "3d8e753de971e459adb51cbb9bd88cebf836214d",
+        "ref": "212d8268faf029083d2b960b2b0696aadcbd99dc",
         "approver": "declared"
       }
     },
     {
       "instance": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "sha": "025cf9b62c5c46329caa0abab738ddd635dfa114",
+      "sha": "581b09996ae8e55a802f3248e97e64cea38bacae",
       "upstreamRoot": "",
       "path": "cat-harness-tools",
       "via": "cat-harness-tools",
@@ -150,7 +150,7 @@
           "id": "*",
           "path": "cat-harness-tools",
           "upstreamPath": ".",
-          "treeDigest": "d0765146e9a9aeda04a3257e4b396bdcc3756711997aab5450a827f409f892ae",
+          "treeDigest": "413db27df906bd48191cff8f24d19c2e28eed2e61f4aa576e72231a7be29bd74",
           "files": 5139
         }
       ],
@@ -158,7 +158,7 @@
         "basis": "consent",
         "by": "litlfred",
         "on": "2026-12-11",
-        "ref": "025cf9b62c5c46329caa0abab738ddd635dfa114",
+        "ref": "581b09996ae8e55a802f3248e97e64cea38bacae",
         "approver": "declared"
       }
     },
