@@ -1753,6 +1753,21 @@
   "QOU/FieldWithOneElement/ProjectiveCount.lean": {
    "stage": 4
   },
+  "QOU/FluidDynamics/AetherTLCellMarkov.lean": {
+   "stage": 4
+  },
+  "QOU/FluidDynamics/AetherTLCellMarkovJW.lean": {
+   "stage": 4
+  },
+  "QOU/FluidDynamics/AetherTLCellMarkovTower.lean": {
+   "stage": 3
+  },
+  "QOU/FluidDynamics/AetherTLCellModule.lean": {
+   "stage": 4
+  },
+  "QOU/FluidDynamics/AetherTLCellTower.lean": {
+   "stage": 4
+  },
   "QOU/FluidDynamics/BringTessellationNonAbelianStokes.lean": {
    "stage": 4
   },
