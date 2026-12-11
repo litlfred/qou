@@ -339,3 +339,131 @@ def shell_corrections(levels: np.ndarray, m_parts: list[int], gs: float = 1.0, o
     if np.max(np.abs(n - tgt) / np.maximum(1.0, tgt)) > 1e-12:
         raise ValueError("Fermi level not solved")
     return {int(m): float(v) for m, v in zip(ms, e_sharp - et)}
+
+
+# ── dn2m stage 4: Lipkin-Nogami pairing correction on the deformed levels (production arm_4 rule) ──
+# Every step below copies the spherical LN table of lipkin_nogami_shared_core_qbeta_qalpha_probe.py /
+# dn2m_stage3prime_full_range_certified_probe.py (`ln_unit_even_tbl`), batched over B problems in binary64.
+
+_LN_MW = 10
+_LN_TOL_DEN = 1e-65
+
+
+def ln_strength(eps_all: np.ndarray, ef_mid: np.ndarray, width: float, dbar: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(G, d_tilde): order-0 Gaussian doublet density at ef_mid (width `width`), G = 1/sum_m 1/sqrt(((m-1/2)d)^2+dbar^2)."""
+    x = (ef_mid[:, None] - eps_all[None, :]) / width
+    g_t = np.exp(-x * x).sum(axis=1) / (np.sqrt(np.pi) * width)
+    d_t = 1.0 / g_t
+    m = np.arange(1, _LN_MW + 1) - 0.5
+    inv_g = (1.0 / np.sqrt((m[None, :] * d_t[:, None]) ** 2 + dbar[:, None] ** 2)).sum(axis=1)
+    return 1.0 / inv_g, d_t
+
+
+def ln_discrete(eps_w: np.ndarray, n_occ: int, ef_mid: np.ndarray, g: np.ndarray, dbar: np.ndarray) -> dict[str, np.ndarray]:
+    """Production's discrete-window LN (10 damped outer steps, 24 bisections at step 0, 4 Newton steps)."""
+    b, k = eps_w.shape
+    floor = dbar * 1e-6
+    delta = dbar.copy()
+    lam2 = g / 8.0
+    v2 = np.zeros((b, k))
+    v2[:, :n_occ] = 1.0
+    lam1 = ef_mid.copy()
+    target = 2.0 * n_occ
+    for outer in range(10):
+        te = eps_w + 4.0 * lam2[:, None] * v2
+        if outer == 0:
+            lo = te[:, 0] - 30.0 * dbar
+            hi = te[:, -1] + 30.0 * dbar
+            for _ in range(24):
+                mid = 0.5 * (lo + hi)
+                d_e = te - mid[:, None]
+                n_sum = (1.0 - d_e / np.sqrt(d_e ** 2 + delta[:, None] ** 2)).sum(axis=1)
+                below = n_sum < target
+                lo = np.where(below, mid, lo)
+                hi = np.where(below, hi, mid)
+            lam1 = 0.5 * (lo + hi)
+        for _ in range(4):
+            d_e = te - lam1[:, None]
+            d2 = delta[:, None] ** 2
+            ek = np.sqrt(d_e ** 2 + d2)
+            n_sum = (1.0 - d_e / ek).sum(axis=1)
+            dn = (d2 / ek ** 3).sum(axis=1)
+            ok = dn > _LN_TOL_DEN
+            step = np.clip((target - n_sum) / np.where(ok, dn, 1.0), -4.0 * dbar, 4.0 * dbar)
+            lam1 = lam1 + np.where(ok, step, 0.0)
+        d_e = te - lam1[:, None]
+        ek = np.sqrt(d_e ** 2 + delta[:, None] ** 2)
+        v2 = 0.5 * (1.0 - d_e / ek)
+        u2 = 0.5 * (1.0 + d_e / ek)
+        uv = delta[:, None] / (2.0 * ek)
+        u2v2 = u2 * v2
+        uv_sum = uv.sum(axis=1)
+        s2 = u2v2.sum(axis=1)
+        s4 = (u2v2 * u2v2).sum(axis=1)
+        s1 = (u2 * uv).sum(axis=1)
+        s3 = (v2 * uv).sum(axis=1)
+        den = s2 ** 2 - s4
+        okd = den > _LN_TOL_DEN
+        lam2_new = np.where(okd, np.clip((g / 4.0) * (s1 * s3 - s4) / np.where(okd, den, 1.0), 0.0, g / 4.0), 0.0)
+        delta_new = np.maximum(floor, g * uv_sum)
+        resid = np.abs(delta_new - delta) / dbar
+        delta = 0.5 * (delta + delta_new)
+        lam2 = 0.5 * (lam2 + lam2_new)
+    e_hf = 2.0 * eps_w[:, :n_occ].sum(axis=1)
+    e_bcs = (2.0 * eps_w * v2).sum(axis=1) - delta ** 2 / g
+    e_ln = e_bcs - lam2 * 4.0 * s2
+    return {"e_corr": np.maximum(0.0, e_hf - e_ln), "delta": delta, "lam2": lam2, "resid": resid}
+
+
+def ln_uniform(d_t: np.ndarray, k: int, n_occ: int, g: np.ndarray, dbar: np.ndarray) -> dict[str, np.ndarray]:
+    """Production's uniform Strutinsky ladder LN (8 damped steps) at spacing d_t; adds its correlation energy."""
+    b = d_t.shape[0]
+    eps = (np.arange(k) - n_occ + 0.5)[None, :] * d_t[:, None]
+    dc = dbar.copy()
+    l2 = g / 8.0
+    v2 = np.zeros((b, k))
+    v2[:, :n_occ] = 1.0
+    for _ in range(8):
+        te = eps + 4.0 * l2[:, None] * v2
+        l1 = 0.5 * (te[:, n_occ - 1] + te[:, n_occ])
+        d_e = te - l1[:, None]
+        ek = np.sqrt(d_e ** 2 + dc[:, None] ** 2)
+        v2 = 0.5 * (1.0 - d_e / ek)
+        u2 = 0.5 * (1.0 + d_e / ek)
+        uv = dc[:, None] / (2.0 * ek)
+        u2v2 = u2 * v2
+        uvs = uv.sum(axis=1)
+        s2 = u2v2.sum(axis=1)
+        s4 = (u2v2 * u2v2).sum(axis=1)
+        s1 = (u2 * uv).sum(axis=1)
+        s3 = (v2 * uv).sum(axis=1)
+        den = s2 ** 2 - s4
+        okd = den > _LN_TOL_DEN
+        l2n = np.where(okd, np.clip((g / 4.0) * (s1 * s3 - s4) / np.where(okd, den, 1.0), 0.0, g / 4.0), 0.0)
+        l2 = 0.5 * (l2 + l2n)
+        dc = 0.5 * (dc + g * uvs)
+    e_hf = 2.0 * eps[:, :n_occ].sum(axis=1)
+    e_bcs = (2.0 * eps * v2).sum(axis=1) - dc ** 2 / g
+    e_ln = e_bcs - l2 * 4.0 * s2
+    return {"e_corr": np.maximum(0.0, e_hf - e_ln), "deff": dc + 2.0 * l2}
+
+
+def ln_window(levels_sorted: np.ndarray, m_even: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
+    """Production's +-10 doublet window around jf = M/2 (requires M >= 20 and enough levels above)."""
+    jf = m_even // 2
+    lo = jf - _LN_MW
+    idx = lo[:, None] + np.arange(2 * _LN_MW)[None, :]
+    eps_w = levels_sorted[idx]
+    ef_mid = 0.5 * (levels_sorted[jf - 1] + levels_sorted[jf])
+    return eps_w, ef_mid, _LN_MW
+
+
+def pairing_corrections(levels: np.ndarray, m_even: np.ndarray, dbar: np.ndarray, width: float = 1.0) -> dict[str, np.ndarray]:
+    """delta P = -(E_corr(discrete) - E_corr(uniform ladder)) per (M even, dbar), levels/dbar in hw0 units."""
+    e = np.sort(levels)
+    eps_w, ef_mid, n_occ = ln_window(e, m_even)
+    g, d_t = ln_strength(e, ef_mid, width, dbar)
+    dis = ln_discrete(eps_w, n_occ, ef_mid, g, dbar)
+    uni = ln_uniform(d_t, eps_w.shape[1], n_occ, g, dbar)
+    return {"dP": -(dis["e_corr"] - uni["e_corr"]), "e_corr": dis["e_corr"], "e_corr_unif": uni["e_corr"],
+            "resid": dis["resid"], "delta": dis["delta"], "G": g}

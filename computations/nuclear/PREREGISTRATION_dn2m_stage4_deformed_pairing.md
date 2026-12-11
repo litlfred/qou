@@ -29,7 +29,7 @@ For each nuclide `(Z, N)` in `S_full`, each grid point `g` and each species with
 7. **Smooth reference:** the same LN on production's uniform ladder `(i − jf + ½)·d̃`, with the same window and G. It gives `Ẽ_corr`.
 8. **Pairing shell correction:** `δP = −(E_corr − Ẽ_corr)`, in ħω₀ units. This is the standard Strutinsky pairing correction (Brack et al., Rev. Mod. Phys. 44 (1972) 320; Möller–Nix), with production's own G and reference ladder.
 9. **Odd M:** `δP(M) = ½[δP(M−1) + δP(M+1)]` at the same nuclide's Δ̄. This is production's odd-M rule in `get_ln_sph`.
-10. **Arithmetic:** binary64. This is the same declared deviation as `δe`. LN is converged to a residual below 1e-12 in Δ, which is reported. Values enter the 95-dps pipeline as exact decimal strings.
+10. **Arithmetic:** binary64. This is the same declared deviation as `δe`. Production's step counts are a fixed rule and are kept: 10 damped outer steps on the discrete window, 8 on the ladder. The final gap residual `|G·Σu_kv_k − Δ|/Δ̄` is reported (max and median); it is not iterated further. Values enter the 95-dps pipeline as exact decimal strings. *(Amendment A0, before any run: the earlier draft of this item asked for convergence to 1e-12, which conflicts with copying production's fixed iteration. Production's rule wins.)*
 
 ## 2. Arms
 
@@ -54,6 +54,6 @@ For each nuclide `(Z, N)` in `S_full`, each grid point `g` and each species with
 - **(i)** The c1bP `Q_α` 1,051 median is above arm_4's 18.44 %.
 - **(ii)** The c1bP binding 2,548 median is above arm_4's 0.556 %.
 - **(iii)** More than half the deformed nuclides sit on a grid boundary.
-- **(iv)** u_P fails, or LN does not converge for some (nuclide, grid point). That voids the run rather than refuting it.
+- **(iv)** u_P fails, or an LN solve returns a non-finite value. That voids the run rather than refuting it.
 
 Medians are reported for every band of stage 3′. The comparison with c1b (Q_α 21.46 %, binding 0.524 %) is reported, not used to select. No parameter is tuned. If c1bP is refuted, nothing changes; if it survives, it goes to the owner on a card.
