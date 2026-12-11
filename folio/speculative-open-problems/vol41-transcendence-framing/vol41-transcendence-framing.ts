@@ -10,6 +10,7 @@ export default chapter({
       blocks: [
         "vol41-transcendence-framing-intro",
         "vol41-weight-two-requirements",
+        "vol41-perturbative-tower-no-transcendence",
         "vol41-linear-form-gap",
         "vol41-function-field-analogue",
         "vol41-qdifference-hypertranscendence-note",
