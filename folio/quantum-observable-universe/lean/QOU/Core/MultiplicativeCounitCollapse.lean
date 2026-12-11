@@ -60,7 +60,6 @@ theorem contract_mul_one_tmul (counit : A →ₗ[R] R) (t : A ⊗[R] A) (x : A) 
       t = ∑ p ∈ s, p.1 ⊗ₜ[R] p.2 ∧
       TensorProduct.rid R A (counit.lTensor A (t * (1 ⊗ₜ[R] x))) =
         ∑ p ∈ s, counit (p.2 * x) • p.1 := by
-  classical
   obtain ⟨s, hs⟩ := TensorProduct.exists_finset (R := R) t
   refine ⟨s, hs, ?_⟩
   subst hs
@@ -74,7 +73,6 @@ theorem eq_counit_smul_one
     (counit_law : ∀ x : A, TensorProduct.rid R A (counit.lTensor A (comul x)) = x)
     (mul_counit : ∀ x y : A, counit (x * y) = counit x * counit y)
     (x : A) : x = counit x • (1 : A) := by
-  classical
   have hx : comul x = comul 1 * (1 ⊗ₜ[R] x) := by
     simpa using frob 1 x
   have h1 : comul 1 = comul 1 * (1 ⊗ₜ[R] (1 : A)) := by

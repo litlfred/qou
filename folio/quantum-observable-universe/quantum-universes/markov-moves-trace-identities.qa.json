@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "37fc83488c28",
+          "ts": "9d946abdd4fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:19:49.459Z",
+        "reviewed_sha": "a322c42ef32e7e2f393863703b6e9bb6148dd0ba",
+        "notes": "Items 1-5 match markov_moves_trace_identities [BraidedCategory] conjunct by conjunct: closure class function (braidClosure ρ (gβg⁻¹)); tr g = tr (ptrRight g); tr(stabilise β c^{±1}) = tr(β ≫ X◁ptr c^{±1}) with stabilise = (β▷V) ≫ α ≫ X◁c ≫ α⁻¹ = narrative β·c; scalar curl ptr c = λ⁻¹(s▷V)λ ⇒ tr(stabilise β c) = s ≫ tr β; tr(β▷V) = tr β ≫ d_V. The open form ptr_V(β·c) = (id⊗ptr c)∘β is ptrRight_stabilise in the same module. Compiled v4.24.0; axioms propext/Classical.choice/Quot.sound."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "37fc83488c28",
+          "ts": "9d946abdd4fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:19:51.740Z",
+        "reviewed_sha": "a322c42ef32e7e2f393863703b6e9bb6148dd0ba",
+        "notes": "Genuine trace identities via partial-trace naturality and coherence; no True/sorry/axiom."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T00:19:51.740Z"
+}

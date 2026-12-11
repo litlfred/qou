@@ -3,7 +3,7 @@
   squeeze of the saddle program, milestone qou-cpfn).
 
   Assembles, sorry-free:
-    E1   (log Σ ≈ max log-term, ± log N)          [FigureEightVolumeSaddle]
+    E1   (log sup ≤ log Σ ≤ log N + log sup)       [FigureEightVolumeSaddle]
     E5a  (log kashaevProd = 2·Riemann sum)        [FigureEightVolumeSaddle]
     E5c  (all-k uniform deviation ≤ E(N) → 0)     [Clausen: abs_deviation_le,
                                                     tendsto_master_error]

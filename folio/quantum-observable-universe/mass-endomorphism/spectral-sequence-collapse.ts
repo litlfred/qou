@@ -4,7 +4,18 @@ export default proposition({
   label: "prop:spectral-sequence-collapse",
   title: "Limit page of the GB spectral sequence for semisimple $H_n(R, q)$",
   uses: ["prop:gb-spectral-sequence"],
+  cites: ["weibel1994"],
+  provedIn: {
+    cite: "weibel1994",
+    locator:
+      "§9.2 (HH^k(A, M) = 0 for k >= 1 on separable algebras), §9.1 (HH^0(A, A) = Z(A)), and §5.5 (bounded-filtration spectral-sequence limit page)",
+  },
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-09",
+      body: "provedIn (result-completeness case c): for a separable R-algebra A = H_n(R, q) over a field R, Hochschild's theorem gives HH^k(A, A) = 0 for k >= 1 (weibel1994, §9.2) and HH^0(A, A) = Z(A) (weibel1994, §9.1), so any bounded filtration spectral sequence abutting to HH^*(A, A) (weibel1994, §5.5) has E_infty concentrated in total degree 0.",
+    },
     {
       kind: "note",
       date: "2026-11-21",

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "quillen1985",
+  "type": "article-journal",
+  "title": "Superconnections and the Chern character",
+  "author": [
+    {
+      "family": "Quillen",
+      "given": "Daniel"
+    }
+  ],
+  "container-title": "Topology",
+  "volume": "24",
+  "issue": "1",
+  "page": "89-95",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "DOI": "10.1016/0040-9383(85)90047-3",
+  "URL": "https://doi.org/10.1016/0040-9383(85)90047-3"
+}

@@ -10,7 +10,7 @@ The idea is that both factors are rigid. The Hecke factor is a character value, 
 $$
   \chi^{(2,1)}(\sigma_1^n) = q^n + (-q^{-1})^n .
 $$
-For odd $n$ we have $(-q^{-1})^n = -q^{-n}$. At $n = 7$ this gives $\chi^{(2,1)}(\sigma_1^7) = q^7 - q^{-7}$. Factoring out $q - q^{-1}$ leaves the balanced sum $q^6 + q^4 + \cdots + q^{-6} = [7]_q$, so the character is $h\,[7]_q$.
+For odd $n$, $(-q^{-1})^n = -q^{-n}$. At $n = 7$ this gives $\chi^{(2,1)}(\sigma_1^7) = q^7 - q^{-7}$. Factoring out $q - q^{-1}$ leaves the balanced sum $q^6 + q^4 + \cdots + q^{-6} = [7]_q$, so the character is $h\,[7]_q$.
 
 **The Seifert factor.** The complement of $T(2,n)$ is Seifert fibred with two exceptional fibres, of orders $2$ and $n$. Its Euler number is $e(n) = 1 - \tfrac12 - \tfrac1n = \tfrac{n-2}{2n}$. So $e(3) = \tfrac16$ and $e(7) = \tfrac{5}{14}$, and
 $$

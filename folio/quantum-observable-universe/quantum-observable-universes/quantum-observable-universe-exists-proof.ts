@@ -18,4 +18,7 @@ export default proof({
     "kassel1995",
     "chari1994guide",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): This witness is checked in Lean with every step proved; `QuantumObservableUniverse.exists_instance` takes the hypotheses of the statement and obtains the model from this construction (`nonempty_qFaithfulQOU`)." },
+  ],
 });

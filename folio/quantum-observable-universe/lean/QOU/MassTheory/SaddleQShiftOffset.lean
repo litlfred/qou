@@ -30,9 +30,12 @@ the true dependence is linear, not hyperbolic. (At the fibre level `q` may be
 complex, giving a non-radial offset; at the archimedean substrate `Im q₀ = 0`,
 so the offset is radial.)
 
-Numerically at the muon-anchored `q₀ ≈ 1.10998` (`ℏ_q ≈ 0.09908`), the three
-saddle magnitudes `|z*| ∈ {0.9431, 1.0000, 1.0603}` give
-`r ∈ {0.0934, 0.0991, 0.1051}`.
+Exact saddle locus (`BraidKnotOctonion.ColourCubicDiscriminant`): on the colour
+sextic `z³ · (125/4) · (u³ − u + 2/5) = 0` (`z + z⁻¹ = (5/4)u − 1/2`), the real
+root `u ∈ (−2, −1)` of `5u³ − 5u + 2 = 0` forces a unit-circle conjugate saddle
+pair with `‖w‖ = 1` (where `‖v(q, w)‖ = ‖ℏ_q‖` identically, proved below in
+`saddle_offset_norm_unit_circle`), while the complex conjugate roots of
+`5u³ − 5u + 2 = 0` give reciprocal magnitudes `‖w‖` and `‖w‖⁻¹`.
 
 §7c: the offset identity is stated over a generic `Field`; the magnitude over a
 `NormedField`. Derived, not fitted — a one-line `field_simp; ring`.
@@ -68,5 +71,13 @@ At the symmetric point `q = 1`, `w / (1 : K) - w = -(hbarQ (1 : K)) * w`. -/
 theorem saddle_offset_at_one {K : Type*} [Field K] (w : K) :
     w / (1 : K) - w = -(hbarQ (1 : K)) * w :=
   saddle_offset_eq (1 : K) w one_ne_zero
+
+/-- **Exact unit-circle saddle offset (`qou-sdx0`).**
+On any unit-modulus colour-sextic saddle `‖w‖ = 1` (`norm_eq_one_of_sq_eq`),
+the `q`-shift offset norm equals `‖ℏ_q‖` identically. -/
+theorem saddle_offset_norm_unit_circle {K : Type*} [NormedField K] (q w : K)
+    (hq : q ≠ 0) (hw : ‖w‖ = 1) :
+    ‖w / q - w‖ = ‖hbarQ q‖ := by
+  rw [saddle_offset_norm q w hq, hw, one_mul]
 
 end QOU.Mass

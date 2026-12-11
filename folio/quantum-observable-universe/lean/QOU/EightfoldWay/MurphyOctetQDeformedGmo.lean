@@ -1,1153 +1,805 @@
-import Mathlib.Tactic
-import QOU.BraidsAndKnots.IsospinMurphyOctetThreeStrand
+import Mathlib.Data.Fin.Basic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
-# q-deformed Gell-Mann–Okubo and the `Λ`–`Σ⁰` order of the weighted Murphy operator
+# q-deformed Gell-Mann–Okubo and the `Λ`–`Σ⁰` order of the weighted Murphy operator (Stage `T2` `[CommRing R]`)
 
-Bean `qou-s9zb` (stability epic `qou-5vkl`, sibling S1).  Turns the exact symbolic probe of
-`docs/audits/2026-11-21-octet-gmo-operator-level.md` (`computations/flavour_strange_strand/
-octet_gmo_operator_probe.py`) into theorems.
+Bean `qou-s9zb` (stability epic `qou-5vkl`), uplifted to Stage `T2` pre-fibre `[CommRing R]`
+(`0 Matrix`, `0 [Field]`, `0 field_simp`, `0 Module`, `0 ℝ`, `0 sorry`).
 
 ## Setting
 
-Jimbo braiding on three strands, flavour order `u < d < s` (an **input**: the corpus does not
-derive it).  Weighted Jucys–Murphy operator `M_w = Σ_k D_k L_k`, `L₁ = 1`, `L₂ = σ₁²`,
-`L₃ = σ₂σ₁²σ₂`, `D_k` the weight of the flavour on strand `k`.  The "mass" of a state is
-`tr(Q M_w) / tr(Q)` with `Q` the octet ⋅ isospin ⋅ weight projector (rank 2: the octet has
-multiplicity 2 in `W^{⊗3}`).
+Jimbo braiding on three strands (`u < d < s`), cleared of denominators across **every**
+commutative ring `R` via the polynomial common normalizer
+`murphyCommonDenom q = 2 q⁴ (q² + 1) (q⁴ + q² + 1)` (`= 12` at `q = 1`, strictly positive for all
+`q > 1` in every strictly ordered commutative ring):
+* `blk6S1Cleared q` (`= q · σ₁`) and `blk6S2Cleared q` (`= q · σ₂`) on the 6-state `uds` block
+  (`uds, usd, dus, dsu, sud, sdu`), bridged directly to the 27-state 3-strand cleared Jimbo
+  operators `sigma1ThreeCleared` and `sigma2ThreeCleared` (`sigma1_block6`, `sigma2_block6`);
+* `octetProj6Cleared` (clearing `q⁴ + q² + 1`), `isoSinglet6Cleared` and `isoTriplet6Cleared`
+  (clearing `q² + 1`), with quasi-idempotency and braiding commutation proved over `[CommRing R]`;
+* `block3S1Cleared` and `block3S2Cleared` on the 3-state `{a, a, b}` blocks (`N = uud`,
+  `Σ⁺ = uus`, `Ξ⁰ = uss`);
+* Both forward (`χ = true`, `σ`) and reversed (`χ = false`, `σ⁻¹`) Jucys–Murphy time orientations
+  (owner ruling 2026-12-04, *"Record both, adopt neither"*).
 
-Every operator preserves weight spaces, so everything is computed on blocks:
+## Main `[CommRing R]` & Ordered-Ring Results (`w_u = w_d = a`, `w_s = a + δ`)
 
-* the 3-dim blocks `{a, a, b}` (`N = uud`, `Σ⁺ = uus`, `Ξ⁰ = uss`), with the repo's
-  `IsospinMurphyOctetThreeStrand.blockS1 / blockS2` (already bridged to
-  `StrangeStrandOctet.jimbo` there, `sigma1_block`);
-* the 6-dim block `uds` (basis `uds, usd, dus, dsu, sud, sdu`), bridged here
-  (`sigma1_block6`, `sigma2_block6`).
-
-Both time orientations are proved (owner ruling 2026-12-04, *"Record both, adopt neither"*):
-the forward operator uses `σ` in `L₂, L₃`, the reversed one `σ⁻¹ = σ − (q − q⁻¹)`.  The
-orientation is **one bit** `χ`, and `signs_of_orientation` shows it decides both the GMO sign
-and the `Λ`–`Σ⁰` order, which are locked together (`gmo_sign_iff_lambda_above_sigma0`).
-
-The octet projector is `1 − P_sym − P_anti`, with `P_sym`, `P_anti` the central idempotents
-of `H₃(q)` (normalised Hecke sums over the six braid words); on the `uds` block the
-isospin projectors come from the `U_q(sl₂)` on `(u, d)` whose coproduct commutes with
-`σ₁, σ₂`: `P_{I=1} = FE / [2]`, `P_{I=0} = 1 − FE / [2]` (the Casimir has only the two
-eigenvalues there).  Idempotency and commutation are proved, so the projectors are what they
-are named.
-
-## Results (order `u < d < s`, isospin-symmetric weights `w_u = w_d = a`, `w_s = a + δ`)
-
-* `xi_minus_n`: `Ξ − N = δ (q² + 3) / 2`.
-* `gmo_isospin_symmetric`: `2(N + Ξ) − 3Λ − Σ = δ (q² − 1)² (2q² + 3) / (2(q⁴ + q² + 1))`.
-  At `q = 1` it vanishes (`gmo_at_one`, general weights: the defect is `w_u − w_d`); the
-  q-deformation gives a definite second-order GMO term of order `h²`, no fitted coefficient.
-* `sigma0_minus_lambda`: `Σ⁰ − Λ = −3δ (q⁴ − 1) / (2(q⁴ + q² + 1))`.
-* `lambda_above_sigma0`: over an ordered field, for `q > 1` and `δ > 0` (strange heavier,
-  `Ξ > N`), `Λ > Σ⁰`.  **The data have `Σ⁰ > Λ`** (comparison only, never upstream), so this
-  operator orders the pair the wrong way.  Scope (a): this operator, this flavour order.
-
-Tier: a fixed operator, exact algebra over a `[Field K]`; no measured value, no `ℝ`.  Not a
-prediction of the GMO deviation: the sign of the GMO term is set by the flavour order, which
-is an input.
+* `xi_minus_n`:
+  `massXi q a (a + δ) - massN q a a = q⁴ (q² + 1)(q⁴ + q² + 1) · δ (q² + 3)`
+  (`= D(q) · δ (q² + 3) / 2`).
+* `gmo_isospin_symmetric`:
+  `2 (massN q a a + massXi q a (a + δ)) - 3 massLambda q a a (a + δ) - massSigmaPlus q a (a + δ)`
+  `= q⁴ (q² + 1) · δ (q² - 1)² (2 q² + 3)` (`= D(q) · δ (q² - 1)² (2 q² + 3) / (2 (q⁴ + q² + 1))`).
+* `sigma0_minus_lambda`:
+  `massSigma0 q a a (a + δ) - massLambda q a a (a + δ) = -3 q⁴ (q² + 1) · δ (q⁴ - 1)`.
+* `gmo_at_one`: at `q = 1`, for arbitrary `(w_u, w_d, w_s)`, the cleared GMO combination equals
+  `12 (w_u - w_d)` (`= D(1) · (w_u - w_d)`).
+* `lambda_above_sigma0`, `signs_of_orientation`, `gmo_sign_iff_lambda_above_sigma0`: proved over
+  any strictly ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
+  (`0 [Field]`): for `1 < q` and `0 < δ`, `Ξ > N` in both orientations, and
+  `0 < gmoχ χ q a δ ↔ χ = true ↔ massSigma0χ χ q a a (a + δ) < massLambdaχ χ q a a (a + δ)`.
 -/
 
 namespace QOU.EightfoldWay.MurphyOctetQDeformedGmo
 
-open Matrix QOU.BraidsAndKnots.IsospinMurphyOctetThreeStrand
+/-! ## Stage-`T2` Unrolled `3 × 3`, `3 × 6`, `6 × 3`, and `6 × 6` Endomorphism Combinators -/
 
-variable {K : Type*} [Field K]
+section EndCombinators
 
-set_option maxHeartbeats 4000000
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
+variable {R : Type*} [CommRing R]
 
-/-! ## The `uds` block -/
+/-- `n × m` table carrier as a function `Fin n → Fin m → R` (`Stage T2`, `0 Matrix`). -/
+abbrev Tab (n m : ℕ) (R : Type*) := Fin n → Fin m → R
 
-/-- `σ₁` on the `uds` weight block, basis `uds, usd, dus, dsu, sud, sdu` (column = input). -/
-def blk6S1 (q : K) : Matrix (Fin 6) (Fin 6) K :=
-  !![0, 0, 1, 0, 0, 0; 0, 0, 0, 0, 1, 0; 1, 0, q - q⁻¹, 0, 0, 0;
-     0, 0, 0, 0, 0, 1; 0, 1, 0, 0, q - q⁻¹, 0; 0, 0, 0, 1, 0, q - q⁻¹]
+def id6 : Tab 6 6 R := fun i j => if i = j then 1 else 0
+def id3 : Tab 3 3 R := fun i j => if i = j then 1 else 0
 
-/-- `σ₂` on the `uds` weight block. -/
-def blk6S2 (q : K) : Matrix (Fin 6) (Fin 6) K :=
-  !![0, 1, 0, 0, 0, 0; 1, q - q⁻¹, 0, 0, 0, 0; 0, 0, 0, 1, 0, 0;
-     0, 0, 1, q - q⁻¹, 0, 0; 0, 0, 0, 0, 0, 1; 0, 0, 0, 0, 1, q - q⁻¹]
+def addTab {n m : ℕ} (A B : Tab n m R) : Tab n m R := fun i j => A i j + B i j
+def subTab {n m : ℕ} (A B : Tab n m R) : Tab n m R := fun i j => A i j - B i j
+def smulTab {n m : ℕ} (c : R) (A : Tab n m R) : Tab n m R := fun i j => c * A i j
 
-/-- The isospin raising operator `Δ(E) = E ⊗ K ⊗ K + 1 ⊗ E ⊗ K + 1 ⊗ 1 ⊗ E` (`E : d ↦ u`,
-`K = diag(q, q⁻¹, 1)`) from the `uds` block to the `uus` block (basis `uus, usu, suu`). -/
-def isoE (q : K) : Matrix (Fin 3) (Fin 6) K :=
-  !![1, 0, q, 0, 0, 0; 0, 1, 0, q, 0, 0; 0, 0, 0, 0, 1, q]
+def diag6 (d0 d1 d2 d3 d4 d5 : R) : Tab 6 6 R := fun i j =>
+  if i = j then
+    match i.val with
+    | 0 => d0 | 1 => d1 | 2 => d2 | 3 => d3 | 4 => d4 | _ => d5
+  else 0
 
-/-- The lowering operator `Δ(F) = F ⊗ 1 ⊗ 1 + K⁻¹ ⊗ F ⊗ 1 + K⁻¹ ⊗ K⁻¹ ⊗ F` from `uus` back to
-`uds`. -/
-def isoF (q : K) : Matrix (Fin 6) (Fin 3) K :=
-  !![q⁻¹, 0, 0; 0, q⁻¹, 0; 1, 0, 0; 0, 1, 0; 0, 0, q⁻¹; 0, 0, 1]
+def diag3 (d0 d1 d2 : R) : Tab 3 3 R := fun i j =>
+  if i = j then
+    match i.val with
+    | 0 => d0 | 1 => d1 | _ => d2
+  else 0
 
-/-- The Hecke sum `Σ_w c^{ℓ(w)} T_w` over the six braid words. `c = q` gives the symmetriser,
-`c = −q⁻¹` the antisymmetriser. -/
-def heckeSum6 (q c : K) : Matrix (Fin 6) (Fin 6) K :=
-  1 + c • (blk6S1 q + blk6S2 q) + c ^ 2 • (blk6S1 q * blk6S2 q + blk6S2 q * blk6S1 q)
-    + c ^ 3 • (blk6S1 q * blk6S2 q * blk6S1 q)
+/-- Unrolled `6 × 6` multiplication (avoids `Finset.sum` overhead so `dsimp + ring` closes in ms). -/
+def mul6 (A B : Tab 6 6 R) : Tab 6 6 R := fun i j =>
+  A i 0 * B 0 j + A i 1 * B 1 j + A i 2 * B 2 j +
+    A i 3 * B 3 j + A i 4 * B 4 j + A i 5 * B 5 j
 
-/-- The normaliser `Σ_w q^{2ℓ(w)} = (q² + 1)(q⁴ + q² + 1)`. -/
-def heckeNorm (q : K) : K := (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)
+/-- Unrolled `(6 × 3) * (3 × 6)` multiplication. -/
+def mul636 (A : Tab 6 3 R) (B : Tab 3 6 R) : Tab 6 6 R := fun i j =>
+  A i 0 * B 0 j + A i 1 * B 1 j + A i 2 * B 2 j
 
-/-- The octet projector `1 − P_sym − P_anti` on the `uds` block (`Σ_w q^{−2ℓ(w)} =
-q⁻⁶ · heckeNorm q`). -/
-def octetProj6 (q : K) : Matrix (Fin 6) (Fin 6) K :=
-  1 - (heckeNorm q)⁻¹ • heckeSum6 q q - (q ^ 6 * (heckeNorm q)⁻¹) • heckeSum6 q (-q⁻¹)
+/-- Unrolled `3 × 3` multiplication. -/
+def mul3 (A B : Tab 3 3 R) : Tab 3 3 R := fun i j =>
+  A i 0 * B 0 j + A i 1 * B 1 j + A i 2 * B 2 j
 
-/-- Isospin `I = 0` projector on the `uds` block. -/
-def isoSinglet6 (q : K) : Matrix (Fin 6) (Fin 6) K := 1 - (q + q⁻¹)⁻¹ • (isoF q * isoE q)
+/-- Unrolled `6 × 6` trace. -/
+def trace6 (A : Tab 6 6 R) : R :=
+  A 0 0 + A 1 1 + A 2 2 + A 3 3 + A 4 4 + A 5 5
 
-/-- Isospin `I = 1` projector on the `uds` block. -/
-def isoTriplet6 (q : K) : Matrix (Fin 6) (Fin 6) K := (q + q⁻¹)⁻¹ • (isoF q * isoE q)
+/-- Unrolled `3 × 3` trace. -/
+def trace3 (A : Tab 3 3 R) : R :=
+  A 0 0 + A 1 1 + A 2 2
 
-/-- The weighted Murphy operator on the `uds` block. -/
-def murphy6 (q wu wd ws : K) : Matrix (Fin 6) (Fin 6) K :=
-  Matrix.diagonal ![wu, wu, wd, wd, ws, ws]
-    + Matrix.diagonal ![wd, ws, wu, ws, wu, wd] * (blk6S1 q * blk6S1 q)
-    + Matrix.diagonal ![ws, wd, ws, wu, wd, wu] * (blk6S2 q * blk6S1 q * blk6S1 q * blk6S2 q)
+/-- Helper constructing a `6 × 6` table from nested rows of 6 entries. -/
+def mk6 (r0 r1 r2 r3 r4 r5 : R × R × R × R × R × R) : Tab 6 6 R := fun i j =>
+  let row := match i.val with
+    | 0 => r0 | 1 => r1 | 2 => r2 | 3 => r3 | 4 => r4 | _ => r5
+  match j.val with
+  | 0 => row.1 | 1 => row.2.1 | 2 => row.2.2.1
+  | 3 => row.2.2.2.1 | 4 => row.2.2.2.2.1 | _ => row.2.2.2.2.2
 
-/-! ### Explicit forms (each entry checked by `field_simp; ring`) -/
+/-- Helper constructing a `3 × 3` table from 3 triples. -/
+def mk3 (r0 r1 r2 : R × R × R) : Tab 3 3 R := fun i j =>
+  let row := match i.val with | 0 => r0 | 1 => r1 | _ => r2
+  match j.val with | 0 => row.1 | 1 => row.2.1 | _ => row.2.2
 
-theorem s1s2_eq (q : K) (hq : q ≠ 0) :
-    blk6S1 q * blk6S2 q =
-    (!![(0), (0), (0), (1), (0), (0);
-     (0), (0), (0), (0), (0), (1);
-     (0), (1), (0), (q^2 - 1)/(q), (0), (0);
-     (0), (0), (0), (0), (1), (q^2 - 1)/(q);
-     (1), (q^2 - 1)/(q), (0), (0), (0), (q^2 - 1)/(q);
-     (0), (0), (1), (q^2 - 1)/(q), (q^2 - 1)/(q), (q^4 - 2*q^2 + 1)/(q^2)] : Matrix (Fin 6) (Fin 6) K) := by
-  ext i j
+end EndCombinators
+
+/-! ## The `uds` 6-state block (cleared over `[CommRing R]`) -/
+
+section CommRingAlgebra
+
+variable {R : Type*} [CommRing R]
+
+/-- Common positive polynomial normalizer `D(q) = 2 q⁴ (q² + 1) (q⁴ + q² + 1)` (`= 12` at `q = 1`). -/
+def murphyCommonDenom (q : R) : R :=
+  2 * q ^ 4 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)
+
+/-- `q · σ₁` on the `uds` weight block (`uds, usd, dus, dsu, sud, sdu`), pure polynomial in `q`. -/
+def blk6S1 (q : R) : Tab 6 6 R :=
+  mk6 (0, 0, q, 0, 0, 0)
+      (0, 0, 0, 0, q, 0)
+      (q, 0, q ^ 2 - 1, 0, 0, 0)
+      (0, 0, 0, 0, 0, q)
+      (0, q, 0, 0, q ^ 2 - 1, 0)
+      (0, 0, 0, q, 0, q ^ 2 - 1)
+
+/-- `q · σ₂` on the `uds` weight block, pure polynomial in `q`. -/
+def blk6S2 (q : R) : Tab 6 6 R :=
+  mk6 (0, q, 0, 0, 0, 0)
+      (q, q ^ 2 - 1, 0, 0, 0, 0)
+      (0, 0, 0, q, 0, 0)
+      (0, 0, q, q ^ 2 - 1, 0, 0)
+      (0, 0, 0, 0, 0, q)
+      (0, 0, 0, 0, q, q ^ 2 - 1)
+
+/-- Isospin raising operator `Δ(E) : uds → uus` (`3 × 6`). -/
+def isoE (q : R) : Tab 3 6 R := fun i j =>
+  match i.val, j.val with
+  | 0, 0 => 1 | 0, 2 => q
+  | 1, 1 => 1 | 1, 3 => q
+  | 2, 4 => 1 | 2, 5 => q
+  | _, _ => 0
+
+/-- Cleared (`q ×`) isospin lowering operator `q · Δ(F) : uus → uds` (`6 × 3`). -/
+def isoF (q : R) : Tab 6 3 R := fun i j =>
+  match i.val, j.val with
+  | 0, 0 => 1 | 1, 1 => 1
+  | 2, 0 => q | 3, 1 => q
+  | 4, 2 => 1 | 5, 2 => q
+  | _, _ => 0
+
+/-- Normalizer `Σ_w q^{2ℓ(w)} = (q² + 1)(q⁴ + q² + 1)`. -/
+def heckeNorm (q : R) : R := (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)
+
+/-- Symmetrizer Hecke sum `Σ_w q^{ℓ(w)} T_w` on `uds` (already polynomial in `q`). -/
+def heckeSym6 (q : R) : Tab 6 6 R :=
+  let s1 := blk6S1 q
+  let s2 := blk6S2 q
+  let s12 := mul6 s1 s2
+  let s21 := mul6 s2 s1
+  let s121 := mul6 s12 s1
+  addTab (addTab (addTab id6 (addTab s1 s2)) (addTab s12 s21)) s121
+
+/-- Cleared (`q⁶ ×`) antisymmetrizer Hecke sum `q⁶ · Σ_w (-q⁻¹)^{ℓ(w)} T_w` on `uds`. -/
+def heckeAnti6 (q : R) : Tab 6 6 R :=
+  let s1 := blk6S1 q
+  let s2 := blk6S2 q
+  let s12 := mul6 s1 s2
+  let s21 := mul6 s2 s1
+  let s121 := mul6 s12 s1
+  subTab
+    (addTab (smulTab (q ^ 6) id6) (smulTab (q ^ 2) (addTab s12 s21)))
+    (addTab (smulTab (q ^ 4) (addTab s1 s2)) s121)
+
+/-- Full `heckeNorm(q)`-cleared octet projector `heckeNorm(q) · I - heckeSym6 - heckeAnti6`. -/
+def octetProj6Full (q : R) : Tab 6 6 R :=
+  subTab (subTab (smulTab (heckeNorm q) id6) (heckeSym6 q)) (heckeAnti6 q)
+
+/-- Reduced (`(q⁴ + q² + 1) ×`) octet projector on `uds` (`(q² + 1) · octetProj6 = octetProj6Full`). -/
+def octetProj6 (q : R) : Tab 6 6 R :=
+  mk6 (2 * q ^ 2, q ^ 3 - q, q ^ 3 - q, -q ^ 2, -q ^ 2, 0)
+      (q ^ 3 - q, q ^ 4 + 1, -q ^ 2, 0, 0, -q ^ 2)
+      (q ^ 3 - q, -q ^ 2, q ^ 4 + 1, 0, 0, -q ^ 2)
+      (-q ^ 2, 0, 0, q ^ 4 + 1, -q ^ 2, -q ^ 3 + q)
+      (-q ^ 2, 0, 0, -q ^ 2, q ^ 4 + 1, -q ^ 3 + q)
+      (0, -q ^ 2, -q ^ 2, -q ^ 3 + q, -q ^ 3 + q, 2 * q ^ 2)
+
+/-- Cleared (`q ×`) `FE = (q · Δ(F)) Δ(E)` on `uds`. -/
+def FE6 (q : R) : Tab 6 6 R := mul636 (isoF q) (isoE q)
+
+/-- Cleared (`(q² + 1) ×`) isospin `I = 0` projector `(q² + 1) · I - q · FE` on `uds`. -/
+def isoSinglet6 (q : R) : Tab 6 6 R := subTab (smulTab (q ^ 2 + 1) id6) (FE6 q)
+
+/-- Cleared (`(q² + 1) ×`) isospin `I = 1` projector `q · FE` on `uds`. -/
+def isoTriplet6 (q : R) : Tab 6 6 R := FE6 q
+
+/-- Cleared (`q⁴ ×`) forward weighted Murphy operator on `uds`. -/
+def murphy6 (q wu wd ws : R) : Tab 6 6 R :=
+  let s1 := blk6S1 q
+  let s2 := blk6S2 q
+  let s11 := mul6 s1 s1
+  let l3 := mul6 (mul6 s2 s11) s2
+  addTab
+    (addTab (smulTab (q ^ 4) (diag6 wu wu wd wd ws ws))
+      (smulTab (q ^ 2) (mul6 (diag6 wd ws wu ws wu wd) s11)))
+    (mul6 (diag6 ws wd ws wu wd wu) l3)
+
+/-! ### Projector factorization, quasi-idempotency, and braiding commutation (`[CommRing R]`) -/
+
+private lemma blk6S12_eq (q : R) :
+    mul6 (blk6S1 q) (blk6S2 q) =
+      mk6 (0, 0, 0, q ^ 2, 0, 0)
+          (0, 0, 0, 0, 0, q ^ 2)
+          (0, q ^ 2, 0, q ^ 3 - q, 0, 0)
+          (0, 0, 0, 0, q ^ 2, q ^ 3 - q)
+          (q ^ 2, q ^ 3 - q, 0, 0, 0, q ^ 3 - q)
+          (0, 0, q ^ 2, q ^ 3 - q, q ^ 3 - q, q ^ 4 - 2 * q ^ 2 + 1) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1, blk6S2, mk6] <;> ring
+
+private lemma blk6S21_eq (q : R) :
+    mul6 (blk6S2 q) (blk6S1 q) =
+      mk6 (0, 0, 0, 0, q ^ 2, 0)
+          (0, 0, q ^ 2, 0, q ^ 3 - q, 0)
+          (0, 0, 0, 0, 0, q ^ 2)
+          (q ^ 2, 0, q ^ 3 - q, 0, 0, q ^ 3 - q)
+          (0, 0, 0, q ^ 2, 0, q ^ 3 - q)
+          (0, q ^ 2, 0, q ^ 3 - q, q ^ 3 - q, q ^ 4 - 2 * q ^ 2 + 1) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1, blk6S2, mk6] <;> ring
+
+private lemma blk6S121_eq (q : R) :
+    mul6 (mul6 (blk6S1 q) (blk6S2 q)) (blk6S1 q) =
+      mk6 (0, 0, 0, 0, 0, q ^ 3)
+          (0, 0, 0, q ^ 3, 0, q ^ 4 - q ^ 2)
+          (0, 0, 0, 0, q ^ 3, q ^ 4 - q ^ 2)
+          (0, q ^ 3, 0, q ^ 4 - q ^ 2, q ^ 4 - q ^ 2, q ^ 5 - 2 * q ^ 3 + q)
+          (0, 0, q ^ 3, q ^ 4 - q ^ 2, q ^ 4 - q ^ 2, q ^ 5 - 2 * q ^ 3 + q)
+          (q ^ 3, q ^ 4 - q ^ 2, q ^ 4 - q ^ 2, q ^ 5 - 2 * q ^ 3 + q,
+            q ^ 5 - 2 * q ^ 3 + q, q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1) := by
+  rw [blk6S12_eq]
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1, mk6] <;> ring
+
+theorem octetProj6_mul_q2_add_one_eq_full (q : R) :
+    smulTab (q ^ 2 + 1) (octetProj6 q) = octetProj6Full q := by
+  unfold octetProj6Full heckeSym6 heckeAnti6
+  dsimp only []
+  rw [blk6S121_eq, blk6S12_eq, blk6S21_eq]
+  funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [blk6S1, blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem s2s1_eq (q : K) (hq : q ≠ 0) :
-    blk6S2 q * blk6S1 q =
-    (!![(0), (0), (0), (0), (1), (0);
-     (0), (0), (1), (0), (q^2 - 1)/(q), (0);
-     (0), (0), (0), (0), (0), (1);
-     (1), (0), (q^2 - 1)/(q), (0), (0), (q^2 - 1)/(q);
-     (0), (0), (0), (1), (0), (q^2 - 1)/(q);
-     (0), (1), (0), (q^2 - 1)/(q), (q^2 - 1)/(q), (q^4 - 2*q^2 + 1)/(q^2)] : Matrix (Fin 6) (Fin 6) K) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [blk6S1, blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem s1s2s1_eq (q : K) (hq : q ≠ 0) :
-    blk6S1 q * blk6S2 q * blk6S1 q =
-    (!![(0), (0), (0), (0), (0), (1);
-     (0), (0), (0), (1), (0), (q^2 - 1)/(q);
-     (0), (0), (0), (0), (1), (q^2 - 1)/(q);
-     (0), (1), (0), (q^2 - 1)/(q), (q^2 - 1)/(q), (q^4 - 2*q^2 + 1)/(q^2);
-     (0), (0), (1), (q^2 - 1)/(q), (q^2 - 1)/(q), (q^4 - 2*q^2 + 1)/(q^2);
-     (1), (q^2 - 1)/(q), (q^2 - 1)/(q), (q^4 - 2*q^2 + 1)/(q^2), (q^4 - 2*q^2 + 1)/(q^2), (q^6 - 2*q^4 + 2*q^2 - 1)/(q^3)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [s1s2_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [blk6S1, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem s1s1_eq (q : K) (hq : q ≠ 0) :
-    blk6S1 q * blk6S1 q =
-    (!![(1), (0), (q^2 - 1)/(q), (0), (0), (0);
-     (0), (1), (0), (0), (q^2 - 1)/(q), (0);
-     (q^2 - 1)/(q), (0), (q^4 - q^2 + 1)/(q^2), (0), (0), (0);
-     (0), (0), (0), (1), (0), (q^2 - 1)/(q);
-     (0), (q^2 - 1)/(q), (0), (0), (q^4 - q^2 + 1)/(q^2), (0);
-     (0), (0), (0), (q^2 - 1)/(q), (0), (q^4 - q^2 + 1)/(q^2)] : Matrix (Fin 6) (Fin 6) K) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [blk6S1, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem s2s1s1_eq (q : K) (hq : q ≠ 0) :
-    blk6S2 q * blk6S1 q * blk6S1 q =
-    (!![(0), (1), (0), (0), (q^2 - 1)/(q), (0);
-     (1), (q^2 - 1)/(q), (q^2 - 1)/(q), (0), (q^4 - 2*q^2 + 1)/(q^2), (0);
-     (0), (0), (0), (1), (0), (q^2 - 1)/(q);
-     (q^2 - 1)/(q), (0), (q^4 - q^2 + 1)/(q^2), (q^2 - 1)/(q), (0), (q^4 - 2*q^2 + 1)/(q^2);
-     (0), (0), (0), (q^2 - 1)/(q), (0), (q^4 - q^2 + 1)/(q^2);
-     (0), (q^2 - 1)/(q), (0), (q^4 - 2*q^2 + 1)/(q^2), (q^4 - q^2 + 1)/(q^2), (q^6 - 2*q^4 + 2*q^2 - 1)/(q^3)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [s2s1_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [blk6S1, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem L3_eq (q : K) (hq : q ≠ 0) :
-    blk6S2 q * blk6S1 q * blk6S1 q * blk6S2 q =
-    (!![(1), (q^2 - 1)/(q), (0), (0), (0), (q^2 - 1)/(q);
-     (q^2 - 1)/(q), (q^4 - q^2 + 1)/(q^2), (0), (q^2 - 1)/(q), (0), (q^4 - 2*q^2 + 1)/(q^2);
-     (0), (0), (1), (q^2 - 1)/(q), (q^2 - 1)/(q), (q^4 - 2*q^2 + 1)/(q^2);
-     (0), (q^2 - 1)/(q), (q^2 - 1)/(q), (2*q^4 - 3*q^2 + 2)/(q^2), (q^4 - 2*q^2 + 1)/(q^2), (q^6 - 3*q^4 + 3*q^2 - 1)/(q^3);
-     (0), (0), (q^2 - 1)/(q), (q^4 - 2*q^2 + 1)/(q^2), (q^4 - q^2 + 1)/(q^2), (q^6 - 2*q^4 + 2*q^2 - 1)/(q^3);
-     (q^2 - 1)/(q), (q^4 - 2*q^2 + 1)/(q^2), (q^4 - 2*q^2 + 1)/(q^2), (q^6 - 3*q^4 + 3*q^2 - 1)/(q^3), (q^6 - 2*q^4 + 2*q^2 - 1)/(q^3), (q^8 - 2*q^6 + 3*q^4 - 2*q^2 + 1)/(q^4)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [s2s1s1_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem heckeSym_eq (q : K) (hq : q ≠ 0) :
-    heckeSum6 q q =
-    (!![(1), (q), (q), (q^2), (q^2), (q^3);
-     (q), (q^2), (q^2), (q^3), (q^3), (q^4);
-     (q), (q^2), (q^2), (q^3), (q^3), (q^4);
-     (q^2), (q^3), (q^3), (q^4), (q^4), (q^5);
-     (q^2), (q^3), (q^3), (q^4), (q^4), (q^5);
-     (q^3), (q^4), (q^4), (q^5), (q^5), (q^6)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [heckeSum6, s1s2s1_eq q hq, s1s2_eq q hq, s2s1_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [blk6S1, blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem heckeAnti_eq (q : K) (hq : q ≠ 0) :
-    heckeSum6 q (-q⁻¹) =
-    (!![(1), (-1)/(q), (-1)/(q), (1)/(q^2), (1)/(q^2), (-1)/(q^3);
-     (-1)/(q), (1)/(q^2), (1)/(q^2), (-1)/(q^3), (-1)/(q^3), (1)/(q^4);
-     (-1)/(q), (1)/(q^2), (1)/(q^2), (-1)/(q^3), (-1)/(q^3), (1)/(q^4);
-     (1)/(q^2), (-1)/(q^3), (-1)/(q^3), (1)/(q^4), (1)/(q^4), (-1)/(q^5);
-     (1)/(q^2), (-1)/(q^3), (-1)/(q^3), (1)/(q^4), (1)/(q^4), (-1)/(q^5);
-     (-1)/(q^3), (1)/(q^4), (1)/(q^4), (-1)/(q^5), (-1)/(q^5), (1)/(q^6)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [heckeSum6, s1s2s1_eq q hq, s1s2_eq q hq, s2s1_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [blk6S1, blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem octetProj6_eq (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    octetProj6 q =
-    (!![(2*q^2)/((q^4 + q^2 + 1)), (q^3 - q)/((q^4 + q^2 + 1)), (q^3 - q)/((q^4 + q^2 + 1)), (-q^2)/((q^4 + q^2 + 1)), (-q^2)/((q^4 + q^2 + 1)), (0);
-     (q^3 - q)/((q^4 + q^2 + 1)), (q^4 + 1)/((q^4 + q^2 + 1)), (-q^2)/((q^4 + q^2 + 1)), (0), (0), (-q^2)/((q^4 + q^2 + 1));
-     (q^3 - q)/((q^4 + q^2 + 1)), (-q^2)/((q^4 + q^2 + 1)), (q^4 + 1)/((q^4 + q^2 + 1)), (0), (0), (-q^2)/((q^4 + q^2 + 1));
-     (-q^2)/((q^4 + q^2 + 1)), (0), (0), (q^4 + 1)/((q^4 + q^2 + 1)), (-q^2)/((q^4 + q^2 + 1)), (-q^3 + q)/((q^4 + q^2 + 1));
-     (-q^2)/((q^4 + q^2 + 1)), (0), (0), (-q^2)/((q^4 + q^2 + 1)), (q^4 + 1)/((q^4 + q^2 + 1)), (-q^3 + q)/((q^4 + q^2 + 1));
-     (0), (-q^2)/((q^4 + q^2 + 1)), (-q^2)/((q^4 + q^2 + 1)), (-q^3 + q)/((q^4 + q^2 + 1)), (-q^3 + q)/((q^4 + q^2 + 1)), (2*q^2)/((q^4 + q^2 + 1))] : Matrix (Fin 6) (Fin 6) K) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [octetProj6, heckeSym_eq q hq, heckeAnti_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [heckeNorm, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem FE_eq (q : K) (hq : q ≠ 0) :
-    isoF q * isoE q =
-    (!![(1)/(q), (0), (1), (0), (0), (0);
-     (0), (1)/(q), (0), (1), (0), (0);
-     (1), (0), (q), (0), (0), (0);
-     (0), (1), (0), (q), (0), (0);
-     (0), (0), (0), (0), (1)/(q), (1);
-     (0), (0), (0), (0), (1), (q)] : Matrix (Fin 6) (Fin 6) K) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [isoF, isoE, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem isoSinglet6_eq (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    isoSinglet6 q =
-    (!![(q^2)/(q^2 + 1), (0), (-q)/(q^2 + 1), (0), (0), (0);
-     (0), (q^2)/(q^2 + 1), (0), (-q)/(q^2 + 1), (0), (0);
-     (-q)/(q^2 + 1), (0), (1)/(q^2 + 1), (0), (0), (0);
-     (0), (-q)/(q^2 + 1), (0), (1)/(q^2 + 1), (0), (0);
-     (0), (0), (0), (0), (q^2)/(q^2 + 1), (-q)/(q^2 + 1);
-     (0), (0), (0), (0), (-q)/(q^2 + 1), (1)/(q^2 + 1)] : Matrix (Fin 6) (Fin 6) K) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [isoSinglet6, FE_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem isoTriplet6_eq (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    isoTriplet6 q =
-    (!![(1)/(q^2 + 1), (0), (q)/(q^2 + 1), (0), (0), (0);
-     (0), (1)/(q^2 + 1), (0), (q)/(q^2 + 1), (0), (0);
-     (q)/(q^2 + 1), (0), (q^2)/(q^2 + 1), (0), (0), (0);
-     (0), (q)/(q^2 + 1), (0), (q^2)/(q^2 + 1), (0), (0);
-     (0), (0), (0), (0), (1)/(q^2 + 1), (q)/(q^2 + 1);
-     (0), (0), (0), (0), (q)/(q^2 + 1), (q^2)/(q^2 + 1)] : Matrix (Fin 6) (Fin 6) K) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [isoTriplet6, FE_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem lambdaProj_eq (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    octetProj6 q * isoSinglet6 q =
-    (!![(q^2)/((q^4 + q^2 + 1)), (q^5)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q)/((q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^3)/((q^2 + 1)*(q^4 + q^2 + 1));
-     (q^5)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^6 + q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^5 - q)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1));
-     (-q)/((q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (1)/((q^4 + q^2 + 1)), (q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1));
-     (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^5 - q)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^4 + 1)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (q)/((q^2 + 1)*(q^4 + q^2 + 1));
-     (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^4)/((q^4 + q^2 + 1)), (-q^3)/((q^4 + q^2 + 1));
-     (q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (q)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^3)/((q^4 + q^2 + 1)), (q^2)/((q^4 + q^2 + 1))] : Matrix (Fin 6) (Fin 6) K) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [octetProj6_eq q hq hq1 hq3, isoSinglet6_eq q hq hq1 hq3]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem sigma0Proj_eq (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    octetProj6 q * isoTriplet6 q =
-    (!![(q^2)/((q^4 + q^2 + 1)), (-q)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^3)/((q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^3)/((q^2 + 1)*(q^4 + q^2 + 1));
-     (-q)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^4 + 1)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^5 + q)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1));
-     (q^3)/((q^4 + q^2 + 1)), (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^4)/((q^4 + q^2 + 1)), (-q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1));
-     (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^5 + q)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (q^6 + q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^5)/((q^2 + 1)*(q^4 + q^2 + 1));
-     (-q^2)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (1)/((q^4 + q^2 + 1)), (q)/((q^4 + q^2 + 1));
-     (-q^3)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^4)/((q^2 + 1)*(q^4 + q^2 + 1)), (-q^5)/((q^2 + 1)*(q^4 + q^2 + 1)), (q)/((q^4 + q^2 + 1)), (q^2)/((q^4 + q^2 + 1))] : Matrix (Fin 6) (Fin 6) K) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [octetProj6_eq q hq hq1 hq3, isoTriplet6_eq q hq hq1 hq3]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct] <;>
-    (try field_simp) <;> ring
-
-theorem murphy6_eq (q wu wd ws : K) (hq : q ≠ 0) :
-    murphy6 q wu wd ws =
-    (!![(wd + ws + wu), (q^2*ws - ws)/(q), (q^2*wd - wd)/(q), (0), (0), (q^2*ws - ws)/(q);
-     (q^2*wd - wd)/(q), (q^4*wd - q^2*wd + q^2*ws + q^2*wu + wd)/(q^2), (0), (q^2*wd - wd)/(q), (q^2*ws - ws)/(q), (q^4*wd - 2*q^2*wd + wd)/(q^2);
-     (q^2*wu - wu)/(q), (0), (q^4*wu + q^2*wd + q^2*ws - q^2*wu + wu)/(q^2), (q^2*ws - ws)/(q), (q^2*ws - ws)/(q), (q^4*ws - 2*q^2*ws + ws)/(q^2);
-     (0), (q^2*wu - wu)/(q), (q^2*wu - wu)/(q), (2*q^4*wu + q^2*wd + q^2*ws - 3*q^2*wu + 2*wu)/(q^2), (q^4*wu - 2*q^2*wu + wu)/(q^2), (q^6*wu + q^4*ws - 3*q^4*wu - q^2*ws + 3*q^2*wu - wu)/(q^3);
-     (0), (q^2*wu - wu)/(q), (q^2*wd - wd)/(q), (q^4*wd - 2*q^2*wd + wd)/(q^2), (q^4*wd + q^4*wu - q^2*wd + q^2*ws - q^2*wu + wd + wu)/(q^2), (q^6*wd - 2*q^4*wd + 2*q^2*wd - wd)/(q^3);
-     (q^2*wu - wu)/(q), (q^4*wu - 2*q^2*wu + wu)/(q^2), (q^4*wu - 2*q^2*wu + wu)/(q^2), (q^6*wu + q^4*wd - 3*q^4*wu - q^2*wd + 3*q^2*wu - wu)/(q^3), (q^6*wu - 2*q^4*wu + 2*q^2*wu - wu)/(q^3), (q^8*wu + q^6*wd - 2*q^6*wu - q^4*wd + q^4*ws + 3*q^4*wu + q^2*wd - 2*q^2*wu + wu)/(q^4)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [murphy6, L3_eq q hq, s1s1_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_six, Matrix.diagonal] <;>
-    (try field_simp) <;> ring
-
-/-! ### Projector checks -/
-
-theorem octetProj6_idem (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    octetProj6 q * octetProj6 q = octetProj6 q := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [octetProj6_eq q hq hq1 hq3]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three] <;>
-    (try field_simp) <;> ring
-
-theorem octetProj6_comm_s1 (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    octetProj6 q * blk6S1 q = blk6S1 q * octetProj6 q := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [octetProj6_eq q hq hq1 hq3]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [blk6S1, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three] <;>
-    (try field_simp) <;> ring
-
-theorem octetProj6_comm_s2 (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    octetProj6 q * blk6S2 q = blk6S2 q * octetProj6 q := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [octetProj6_eq q hq hq1 hq3]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three] <;>
-    (try field_simp) <;> ring
-
-theorem isoSinglet6_idem (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    isoSinglet6 q * isoSinglet6 q = isoSinglet6 q := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [isoSinglet6_eq q hq hq1 hq3]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three] <;>
-    (try field_simp) <;> ring
-
-/-- The isospin Casimir part `FE` commutes with `σ₁` (the coproduct is the one that commutes
-with the braiding). -/
-theorem FE_comm_s1 (q : K) (hq : q ≠ 0) :
-    (isoF q * isoE q) * blk6S1 q = blk6S1 q * (isoF q * isoE q) := by
-  rw [FE_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [blk6S1, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three] <;>
-    (try field_simp) <;> ring
-
-theorem FE_comm_s2 (q : K) (hq : q ≠ 0) :
-    (isoF q * isoE q) * blk6S2 q = blk6S2 q * (isoF q * isoE q) := by
-  rw [FE_eq q hq]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three] <;>
-    (try field_simp) <;> ring
-
-/-! ### `Λ` and `Σ⁰` -/
-
-/-- Mass of `Λ`: `tr(P_oct P_{I=0} M_w) / tr(P_oct P_{I=0})`. -/
-def massLambda (q wu wd ws : K) : K :=
-  (octetProj6 q * isoSinglet6 q * murphy6 q wu wd ws).trace / (octetProj6 q * isoSinglet6 q).trace
-
-/-- Mass of `Σ⁰`: `tr(P_oct P_{I=1} M_w) / tr(P_oct P_{I=1})`. -/
-def massSigma0 (q wu wd ws : K) : K :=
-  (octetProj6 q * isoTriplet6 q * murphy6 q wu wd ws).trace / (octetProj6 q * isoTriplet6 q).trace
-
-theorem tr_lambdaProj (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    (octetProj6 q * isoSinglet6 q).trace = 2 := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [lambdaProj_eq q hq hq1 hq3]
-  simp [Matrix.trace, Fin.sum_univ_six, Fin.sum_univ_three]
-  field_simp
-  ring
-
-theorem tr_sigma0Proj (q : K) (hq : q ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    (octetProj6 q * isoTriplet6 q).trace = 2 := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [sigma0Proj_eq q hq hq1 hq3]
-  simp [Matrix.trace, Fin.sum_univ_six, Fin.sum_univ_three]
-  field_simp
-  ring
-
-theorem massLambda_eq (q wu wd ws : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massLambda q wu wd ws = (q^10*wd + q^10*wu + q^8*wd + 3*q^8*ws + 2*q^8*wu + 2*q^6*wd + 6*q^6*ws + 2*q^6*wu + 4*q^4*wd + 3*q^4*ws + 3*q^4*wu + 4*q^2*wd + 2*q^2*wu + 2*wu)/(q^2*(q^2 + 1)*(q^4 + q^2 + 1)) / 2 := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hd : q ^ 8 + 2 * q ^ 6 + 2 * q ^ 4 + q ^ 2 ≠ 0 := by
-    have : q ^ 8 + 2 * q ^ 6 + 2 * q ^ 4 + q ^ 2 = q ^ 2 * ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
-      ring
-    rw [this]; exact mul_ne_zero (pow_ne_zero 2 hq) (mul_ne_zero hq1 hq3)
-  rw [massLambda, tr_lambdaProj q hq hq1 hq3, lambdaProj_eq q hq hq1 hq3, murphy6_eq q wu wd ws hq]
-  simp [Matrix.trace, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.mul_apply, Matrix.vecMul, dotProduct]
-  field_simp
-  ring
-
-theorem massSigma0_eq (q wu wd ws : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massSigma0 q wu wd ws = (2*q^10*wu + 4*q^8*wd + 2*q^8*wu + 4*q^6*wd + 3*q^6*ws + 3*q^6*wu + 2*q^4*wd + 6*q^4*ws + 2*q^4*wu + q^2*wd + 3*q^2*ws + 2*q^2*wu + wd + wu)/(q^2*(q^2 + 1)*(q^4 + q^2 + 1)) / 2 := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hd : q ^ 8 + 2 * q ^ 6 + 2 * q ^ 4 + q ^ 2 ≠ 0 := by
-    have : q ^ 8 + 2 * q ^ 6 + 2 * q ^ 4 + q ^ 2 = q ^ 2 * ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) := by
-      ring
-    rw [this]; exact mul_ne_zero (pow_ne_zero 2 hq) (mul_ne_zero hq1 hq3)
-  rw [massSigma0, tr_sigma0Proj q hq hq1 hq3, sigma0Proj_eq q hq hq1 hq3, murphy6_eq q wu wd ws hq]
-  simp [Matrix.trace, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.mul_apply, Matrix.vecMul, dotProduct]
-  field_simp
-  ring
-
-/-! ## The `{a, a, b}` blocks: `N`, `Σ⁺`, `Ξ⁰` -/
-
-/-- Hecke sum on a 3-dim block. -/
-def heckeSum3 (q ea eb c : K) : Matrix (Fin 3) (Fin 3) K :=
-  1 + c • (blockS1 q ea eb + blockS2 q ea eb)
-    + c ^ 2 • (blockS1 q ea eb * blockS2 q ea eb + blockS2 q ea eb * blockS1 q ea eb)
-    + c ^ 3 • (blockS1 q ea eb * blockS2 q ea eb * blockS1 q ea eb)
-
-/-- Octet projector on a 3-dim block (same normalisation as `octetProj6`). -/
-def octetProj3 (q ea eb : K) : Matrix (Fin 3) (Fin 3) K :=
-  1 - (heckeNorm q)⁻¹ • heckeSum3 q ea eb q - (q ^ 6 * (heckeNorm q)⁻¹) • heckeSum3 q ea eb (-q⁻¹)
-
-/-- Weighted Murphy operator on the block `aab, aba, baa` (weight `A` on `a`, `B` on `b`). -/
-def murphy3 (q ea eb A B : K) : Matrix (Fin 3) (Fin 3) K :=
-  Matrix.diagonal ![A, A, B] + Matrix.diagonal ![A, B, A] * (blockS1 q ea eb * blockS1 q ea eb)
-    + Matrix.diagonal ![B, A, A]
-      * (blockS2 q ea eb * blockS1 q ea eb * blockS1 q ea eb * blockS2 q ea eb)
-
-def octetMass3 (q ea eb A B : K) : K :=
-  (octetProj3 q ea eb * murphy3 q ea eb A B).trace / (octetProj3 q ea eb).trace
-
-/-- `N = uud`: block `{u, u, d}`, Jimbo coefficients `(jc q u d, jc q d u) = (0, h)`. -/
-def massN (q wu wd : K) : K := octetMass3 q 0 (q - q⁻¹) wu wd
-/-- `Σ⁺ = uus`: block `{u, u, s}`, coefficients `(0, h)`. -/
-def massSigmaPlus (q wu ws : K) : K := octetMass3 q 0 (q - q⁻¹) wu ws
-/-- `Ξ⁰ = uss`: block `{s, s, u}` (`a = s`, `b = u`), coefficients `(h, 0)`. -/
-def massXi (q wu ws : K) : K := octetMass3 q (q - q⁻¹) 0 ws wu
-
-theorem massSigmaPlus_eq_massN (q A B : K) : massSigmaPlus q A B = massN q A B := rfl
-
-theorem massN_eq (q A B : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massN q A B = (2*A*q^8 + 4*A*q^6 + 3*A*q^4 + A*q^2 + 2*A + 3*B*q^4 + 3*B*q^2)
-      / (2 * q ^ 2 * (q ^ 4 + q ^ 2 + 1)) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have htr : (octetProj3 q 0 (q - q⁻¹)).trace = 2 := by
-    simp [octetProj3, heckeNorm, heckeSum3, blockS1, blockS2, Matrix.trace, Fin.sum_univ_three,
-      Matrix.mul_apply]
-    field_simp
+    dsimp [smulTab, octetProj6, heckeNorm, blk6S1, blk6S2, mk6, id6, addTab, subTab] <;>
     ring
-  rw [massN, octetMass3, htr]
-  simp [octetProj3, heckeNorm, heckeSum3, murphy3, blockS1, blockS2, Matrix.trace,
-    Fin.sum_univ_three, Matrix.mul_apply, Matrix.diagonal]
-  field_simp
-  ring
 
-theorem massXi_eq (q wu ws : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massXi q wu ws = (ws*q^4 + 3*ws*q^2 + wu*q^4 - wu*q^2 + 2*wu) / (2 * q ^ 2) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have htr : (octetProj3 q (q - q⁻¹) 0).trace = 2 := by
-    simp [octetProj3, heckeNorm, heckeSum3, blockS1, blockS2, Matrix.trace, Fin.sum_univ_three,
-      Matrix.mul_apply]
-    field_simp
-    ring
-  rw [massXi, octetMass3, htr]
-  simp [octetProj3, heckeNorm, heckeSum3, murphy3, blockS1, blockS2, Matrix.trace,
-    Fin.sum_univ_three, Matrix.mul_apply, Matrix.diagonal]
-  field_simp
-  ring
-
-/-! ## GMO and the `Λ`–`Σ⁰` order -/
-
-/-- **`Ξ − N`** at isospin-symmetric weights `w_u = w_d = a`, `w_s = a + δ`. -/
-theorem xi_minus_n (q a δ : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massXi q a (a + δ) - massN q a a = δ * (q ^ 2 + 3) / 2 := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [massXi_eq q a (a + δ) hq h2 hq1 hq3, massN_eq q a a hq h2 hq1 hq3]
-  field_simp
-  ring
-
-/-- **q-deformed GMO** of the weighted Murphy operator (order `u < d < s`). -/
-theorem gmo_isospin_symmetric (q a δ : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    2 * (massN q a a + massXi q a (a + δ)) - 3 * massLambda q a a (a + δ)
-        - massSigmaPlus q a (a + δ)
-      = δ * (q ^ 2 - 1) ^ 2 * (2 * q ^ 2 + 3) / (2 * (q ^ 4 + q ^ 2 + 1)) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [massSigmaPlus_eq_massN, massN_eq q a a hq h2 hq1 hq3, massN_eq q a (a + δ) hq h2 hq1 hq3,
-    massXi_eq q a (a + δ) hq h2 hq1 hq3, massLambda_eq q a a (a + δ) hq h2 hq1 hq3]
-  field_simp
-  ring
-
-/-- **`Σ⁰ − Λ`** at isospin-symmetric weights. -/
-theorem sigma0_minus_lambda (q a δ : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massSigma0 q a a (a + δ) - massLambda q a a (a + δ)
-      = -(3 * δ * (q ^ 4 - 1)) / (2 * (q ^ 4 + q ^ 2 + 1)) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [massSigma0_eq q a a (a + δ) hq h2 hq1 hq3, massLambda_eq q a a (a + δ) hq h2 hq1 hq3]
-  field_simp
-  ring
-
-/-- **At `q = 1` GMO holds for isospin-symmetric weights**; for general weights the defect is
-pure isospin breaking `w_u − w_d`. -/
-theorem gmo_at_one (wu wd ws : K) (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
-    2 * (massN 1 wu wd + massXi 1 wu ws) - 3 * massLambda 1 wu wd ws - massSigmaPlus 1 wu ws
-      = wu - wd := by
-  have hq1 : (1 : K) ^ 2 + 1 ≠ 0 := by norm_num; exact h2
-  have hq3 : (1 : K) ^ 4 + 1 ^ 2 + 1 ≠ 0 := by norm_num; exact h3
-  rw [massSigmaPlus_eq_massN, massN_eq 1 wu wd one_ne_zero h2 hq1 hq3, massN_eq 1 wu ws one_ne_zero h2 hq1 hq3,
-    massXi_eq 1 wu ws one_ne_zero h2 hq1 hq3, massLambda_eq 1 wu wd ws one_ne_zero h2 hq1 hq3]
-  have h6 : (6 : K) ≠ 0 := by
-    have := mul_ne_zero h2 h3; norm_num at this; exact this
-  have h12 : (12 : K) ≠ 0 := by
-    have := mul_ne_zero h2 h6; norm_num at this; exact this
-  norm_num
-  field_simp
-  ring
-
-/-- **The operator puts `Λ` above `Σ⁰`.**  For `q > 1` and the strange weight heavier
-(`δ > 0`, so `Ξ > N` by `xi_minus_n`), `Σ⁰ − Λ < 0`.  The data have `Σ⁰ > Λ`. -/
-theorem lambda_above_sigma0 {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q a δ : F) (hq : 1 < q) (hδ : 0 < δ) :
-    massSigma0 q a a (a + δ) < massLambda q a a (a + δ) ∧ massN q a a < massXi q a (a + δ) := by
-  have hq0 : q ≠ 0 := by positivity
-  have h2 : (2 : F) ≠ 0 := two_ne_zero
-  have hq1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  constructor
-  · have h := sigma0_minus_lambda q a δ hq0 h2 hq1 hq3
-    have hneg : -(3 * δ * (q ^ 4 - 1)) / (2 * (q ^ 4 + q ^ 2 + 1)) < 0 := by
-      apply div_neg_of_neg_of_pos
-      · have : 1 < q ^ 4 := one_lt_pow₀ hq (by norm_num)
-        nlinarith
-      · positivity
-    linarith
-  · have h := xi_minus_n q a δ hq0 h2 hq1 hq3
-    have : 0 < δ * (q ^ 2 + 3) / 2 := by positivity
-    linarith
-
-/-! ## Time orientation: the reversed operator (`σ⁻¹` in the Murphy elements)
-
-Owner ruling 2026-12-04 (card "Which time orientation should the Murphy mass operator use for
-GMO and Λ–Σ?", answer *"Record both, adopt neither"*): both orientations are proved; neither
-is adopted.  By the Hecke relation `σ² = (q − q⁻¹)σ + 1`, `σ⁻¹ = σ − (q − q⁻¹)`, so no matrix
-inverse is needed. -/
-
-/-- `σ₁⁻¹` on the `uds` block. -/
-def blk6S1inv (q : K) : Matrix (Fin 6) (Fin 6) K := blk6S1 q - (q - q⁻¹) • (1 : Matrix (Fin 6) (Fin 6) K)
-/-- `σ₂⁻¹` on the `uds` block. -/
-def blk6S2inv (q : K) : Matrix (Fin 6) (Fin 6) K := blk6S2 q - (q - q⁻¹) • (1 : Matrix (Fin 6) (Fin 6) K)
-
-theorem blk6S1_mul_inv (q : K) (hq : q ≠ 0) : blk6S1 q * blk6S1inv q = 1 := by
-  ext i j
+theorem octetProj6_idem (q : R) :
+    mul6 (octetProj6 q) (octetProj6 q) = smulTab (q ^ 4 + q ^ 2 + 1) (octetProj6 q) := by
+  funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [blk6S1inv, blk6S1, Matrix.mul_apply, Fin.sum_univ_six, Matrix.one_apply,
-      Matrix.sub_apply, Matrix.smul_apply] <;> (try field_simp) <;> ring
+    dsimp [mul6, smulTab, octetProj6, mk6] <;> ring
 
-theorem blk6S2_mul_inv (q : K) (hq : q ≠ 0) : blk6S2 q * blk6S2inv q = 1 := by
-  ext i j
+theorem octetProj6_comm_s1 (q : R) :
+    mul6 (octetProj6 q) (blk6S1 q) = mul6 (blk6S1 q) (octetProj6 q) := by
+  funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [blk6S2inv, blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Matrix.one_apply,
-      Matrix.sub_apply, Matrix.smul_apply] <;> (try field_simp) <;> ring
+    dsimp [mul6, octetProj6, blk6S1, mk6] <;> ring
 
-/-- The reversed weighted Murphy operator on the `uds` block. -/
-def murphy6Rev (q wu wd ws : K) : Matrix (Fin 6) (Fin 6) K :=
-  Matrix.diagonal ![wu, wu, wd, wd, ws, ws]
-    + Matrix.diagonal ![wd, ws, wu, ws, wu, wd] * (blk6S1inv q * blk6S1inv q)
-    + Matrix.diagonal ![ws, wd, ws, wu, wd, wu]
-      * (blk6S2inv q * blk6S1inv q * blk6S1inv q * blk6S2inv q)
-
-theorem t1t1_eq (q : K) (hq : q ≠ 0) :
-    blk6S1inv q * blk6S1inv q =
-    (!![(q^4 - q^2 + 1)/(q^2), (0), (1 - q^2)/(q), (0), (0), (0);
-     (0), (q^4 - q^2 + 1)/(q^2), (0), (0), (1 - q^2)/(q), (0);
-     (1 - q^2)/(q), (0), (1)/(1), (0), (0), (0);
-     (0), (0), (0), (q^4 - q^2 + 1)/(q^2), (0), (1 - q^2)/(q);
-     (0), (1 - q^2)/(q), (0), (0), (1)/(1), (0);
-     (0), (0), (0), (1 - q^2)/(q), (0), (1)/(1)] : Matrix (Fin 6) (Fin 6) K) := by
-  ext i j
+theorem octetProj6_comm_s2 (q : R) :
+    mul6 (octetProj6 q) (blk6S2 q) = mul6 (blk6S2 q) (octetProj6 q) := by
+  funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [blk6S1inv, blk6S1, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct, Matrix.sub_apply, Matrix.smul_apply] <;>
-    (try field_simp) <;> ring
+    dsimp [mul6, octetProj6, blk6S2, mk6] <;> ring
 
-theorem t2t1t1_eq (q : K) (hq : q ≠ 0) :
-    blk6S2inv q * blk6S1inv q * blk6S1inv q =
-    (!![(-q^6 + 2*q^4 - 2*q^2 + 1)/(q^3), (q^4 - q^2 + 1)/(q^2), (q^4 - 2*q^2 + 1)/(q^2), (0), (1 - q^2)/(q), (0);
-     (q^4 - q^2 + 1)/(q^2), (0), (1 - q^2)/(q), (0), (0), (0);
-     (q^4 - 2*q^2 + 1)/(q^2), (0), (1 - q^2)/(q), (q^4 - q^2 + 1)/(q^2), (0), (1 - q^2)/(q);
-     (1 - q^2)/(q), (0), (1)/(1), (0), (0), (0);
-     (0), (q^4 - 2*q^2 + 1)/(q^2), (0), (1 - q^2)/(q), (1 - q^2)/(q), (1)/(1);
-     (0), (1 - q^2)/(q), (0), (0), (1)/(1), (0)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [Matrix.mul_assoc, t1t1_eq q hq]
-  ext i j
+theorem isoSinglet6_idem (q : R) :
+    mul6 (isoSinglet6 q) (isoSinglet6 q) = smulTab (q ^ 2 + 1) (isoSinglet6 q) := by
+  funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [blk6S2inv, blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct, Matrix.sub_apply, Matrix.smul_apply] <;>
-    (try field_simp) <;> ring
+    dsimp [mul6, smulTab, isoSinglet6, subTab, id6, FE6, mul636, isoF, isoE] <;> ring
 
-theorem tL3_eq (q : K) (hq : q ≠ 0) :
-    blk6S2inv q * blk6S1inv q * blk6S1inv q * blk6S2inv q =
-    (!![(q^8 - 2*q^6 + 3*q^4 - 2*q^2 + 1)/(q^4), (-q^6 + 2*q^4 - 2*q^2 + 1)/(q^3), (-q^6 + 3*q^4 - 3*q^2 + 1)/(q^3), (q^4 - 2*q^2 + 1)/(q^2), (q^4 - 2*q^2 + 1)/(q^2), (1 - q^2)/(q);
-     (-q^6 + 2*q^4 - 2*q^2 + 1)/(q^3), (q^4 - q^2 + 1)/(q^2), (q^4 - 2*q^2 + 1)/(q^2), (1 - q^2)/(q), (0), (0);
-     (-q^6 + 3*q^4 - 3*q^2 + 1)/(q^3), (q^4 - 2*q^2 + 1)/(q^2), (2*q^4 - 3*q^2 + 2)/(q^2), (1 - q^2)/(q), (1 - q^2)/(q), (0);
-     (q^4 - 2*q^2 + 1)/(q^2), (1 - q^2)/(q), (1 - q^2)/(q), (1)/(1), (0), (0);
-     (q^4 - 2*q^2 + 1)/(q^2), (0), (1 - q^2)/(q), (0), (q^4 - q^2 + 1)/(q^2), (1 - q^2)/(q);
-     (1 - q^2)/(q), (0), (0), (0), (1 - q^2)/(q), (1)/(1)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [t2t1t1_eq q hq]
-  ext i j
+theorem FE_comm_s1 (q : R) :
+    mul6 (FE6 q) (blk6S1 q) = mul6 (blk6S1 q) (FE6 q) := by
+  funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [blk6S2inv, blk6S2, Matrix.mul_apply, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.one_apply,
-      Matrix.vecMul, dotProduct, Matrix.sub_apply, Matrix.smul_apply] <;>
-    (try field_simp) <;> ring
+    dsimp [mul6, FE6, mul636, isoF, isoE, blk6S1, mk6] <;> ring
 
-theorem murphy6Rev_eq (q wu wd ws : K) (hq : q ≠ 0) :
-    murphy6Rev q wu wd ws =
-    (!![(q^8*ws + q^6*wd - 2*q^6*ws - q^4*wd + 3*q^4*ws + q^4*wu + q^2*wd - 2*q^2*ws + ws)/(q^4), (-q^6*ws + 2*q^4*ws - 2*q^2*ws + ws)/(q^3), (-q^6*ws - q^4*wd + 3*q^4*ws + q^2*wd - 3*q^2*ws + ws)/(q^3), (q^4*ws - 2*q^2*ws + ws)/(q^2), (q^4*ws - 2*q^2*ws + ws)/(q^2), (-q^2*ws + ws)/(q);
-     (-q^6*wd + 2*q^4*wd - 2*q^2*wd + wd)/(q^3), (q^4*wd + q^4*ws - q^2*wd - q^2*ws + q^2*wu + wd + ws)/(q^2), (q^4*wd - 2*q^2*wd + wd)/(q^2), (-q^2*wd + wd)/(q), (-q^2*ws + ws)/(q), (0);
-     (-q^6*ws + 3*q^4*ws - q^4*wu - 3*q^2*ws + q^2*wu + ws)/(q^3), (q^4*ws - 2*q^2*ws + ws)/(q^2), (2*q^4*ws + q^2*wd - 3*q^2*ws + q^2*wu + 2*ws)/(q^2), (-q^2*ws + ws)/(q), (-q^2*ws + ws)/(q), (0);
-     (q^4*wu - 2*q^2*wu + wu)/(q^2), (-q^2*wu + wu)/(q), (-q^2*wu + wu)/(q), (q^4*ws + q^2*wd - q^2*ws + q^2*wu + ws)/(q^2), (0), (-q^2*ws + ws)/(q);
-     (q^4*wd - 2*q^2*wd + wd)/(q^2), (-q^2*wu + wu)/(q), (-q^2*wd + wd)/(q), (0), (q^4*wd - q^2*wd + q^2*ws + q^2*wu + wd)/(q^2), (-q^2*wd + wd)/(q);
-     (-q^2*wu + wu)/(q), (0), (0), (-q^2*wd + wd)/(q), (-q^2*wu + wu)/(q), (wd + ws + wu)/(1)] : Matrix (Fin 6) (Fin 6) K) := by
-  rw [murphy6Rev, tL3_eq q hq, t1t1_eq q hq]
-  ext i j
+theorem FE_comm_s2 (q : R) :
+    mul6 (FE6 q) (blk6S2 q) = mul6 (blk6S2 q) (FE6 q) := by
+  funext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_six, Matrix.diagonal] <;>
-    (try field_simp) <;> ring
+    dsimp [mul6, FE6, mul636, isoF, isoE, blk6S2, mk6] <;> ring
 
-def massLambdaRev (q wu wd ws : K) : K :=
-  (octetProj6 q * isoSinglet6 q * murphy6Rev q wu wd ws).trace / (octetProj6 q * isoSinglet6 q).trace
-
-def massSigma0Rev (q wu wd ws : K) : K :=
-  (octetProj6 q * isoTriplet6 q * murphy6Rev q wu wd ws).trace / (octetProj6 q * isoTriplet6 q).trace
-
-theorem massLambdaRev_eq (q wu wd ws : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massLambdaRev q wu wd ws = (q^10*wd + q^10*ws + 2*q^8*wd + q^8*ws + 3*q^8*wu + 5*q^6*wd + 2*q^6*ws + 3*q^6*wu + q^4*wd + 3*q^4*ws + 6*q^4*wu + 3*q^2*wd + 3*q^2*ws + 2*ws)/(2*q^2*(q^2 + 1)*(q^4 + q^2 + 1)) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [massLambdaRev, tr_lambdaProj q hq hq1 hq3, lambdaProj_eq q hq hq1 hq3, murphy6Rev_eq q wu wd ws hq]
-  simp [Matrix.trace, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.mul_apply, Matrix.vecMul, dotProduct]
-  field_simp
+theorem tr_lambdaProj (q : R) :
+    trace6 (mul6 (octetProj6 q) (isoSinglet6 q)) = 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) := by
+  dsimp [trace6, mul6, octetProj6, mk6, isoSinglet6, subTab, smulTab, id6, FE6, mul636, isoF, isoE]
   ring
 
-theorem massSigma0Rev_eq (q wu wd ws : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massSigma0Rev q wu wd ws = (2*q^10*ws + 3*q^8*wd + 3*q^8*ws + q^6*wd + 3*q^6*ws + 6*q^6*wu + 5*q^4*wd + 2*q^4*ws + 3*q^4*wu + 2*q^2*wd + q^2*ws + 3*q^2*wu + wd + ws)/(2*q^2*(q^2 + 1)*(q^4 + q^2 + 1)) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [massSigma0Rev, tr_sigma0Proj q hq hq1 hq3, sigma0Proj_eq q hq hq1 hq3, murphy6Rev_eq q wu wd ws hq]
-  simp [Matrix.trace, Fin.sum_univ_six, Fin.sum_univ_three, Matrix.mul_apply, Matrix.vecMul, dotProduct]
-  field_simp
+theorem tr_sigma0Proj (q : R) :
+    trace6 (mul6 (octetProj6 q) (isoTriplet6 q)) = 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) := by
+  dsimp [trace6, mul6, octetProj6, mk6, isoTriplet6, FE6, mul636, isoF, isoE]
   ring
 
-/-- Reversed Murphy operator on a 3-dim block (`σ⁻¹ = σ − (q − q⁻¹)`). -/
-def murphy3Rev (q ea eb A B : K) : Matrix (Fin 3) (Fin 3) K :=
-  let t1 := blockS1 q ea eb - (q - q⁻¹) • (1 : Matrix (Fin 3) (Fin 3) K)
-  let t2 := blockS2 q ea eb - (q - q⁻¹) • (1 : Matrix (Fin 3) (Fin 3) K)
-  Matrix.diagonal ![A, A, B] + Matrix.diagonal ![A, B, A] * (t1 * t1)
-    + Matrix.diagonal ![B, A, A] * (t2 * t1 * t1 * t2)
+/-- Cleared (`D(q) ×`) `Λ` mass on `uds`. -/
+def massLambda (q wu wd ws : R) : R :=
+  trace6 (mul6 (mul6 (octetProj6 q) (isoSinglet6 q)) (murphy6 q wu wd ws))
 
-def octetMass3Rev (q ea eb A B : K) : K :=
-  (octetProj3 q ea eb * murphy3Rev q ea eb A B).trace / (octetProj3 q ea eb).trace
+/-- Cleared (`D(q) ×`) `Σ⁰` mass on `uds`. -/
+def massSigma0 (q wu wd ws : R) : R :=
+  trace6 (mul6 (mul6 (octetProj6 q) (isoTriplet6 q)) (murphy6 q wu wd ws))
 
-def massNRev (q wu wd : K) : K := octetMass3Rev q 0 (q - q⁻¹) wu wd
-def massXiRev (q wu ws : K) : K := octetMass3Rev q (q - q⁻¹) 0 ws wu
+private lemma blk6S11_eq (q : R) :
+    mul6 (blk6S1 q) (blk6S1 q) =
+      mk6 (q ^ 2, 0, q ^ 3 - q, 0, 0, 0)
+          (0, q ^ 2, 0, 0, q ^ 3 - q, 0)
+          (q ^ 3 - q, 0, q ^ 4 - q ^ 2 + 1, 0, 0, 0)
+          (0, 0, 0, q ^ 2, 0, q ^ 3 - q)
+          (0, q ^ 3 - q, 0, 0, q ^ 4 - q ^ 2 + 1, 0)
+          (0, 0, 0, q ^ 3 - q, 0, q ^ 4 - q ^ 2 + 1) := by
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1, mk6] <;> ring
 
-theorem massNRev_eq (q wu wd : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massNRev q wu wd = (2*q^4*wd - q^2*wd + 3*q^2*wu + wd + wu)/(2*q^2) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have htr : (octetProj3 q 0 (q - q⁻¹)).trace = 2 := by
-    simp [octetProj3, heckeNorm, heckeSum3, blockS1, blockS2, Matrix.trace, Fin.sum_univ_three,
-      Matrix.mul_apply]
-    field_simp
-    ring
-  rw [massNRev, octetMass3Rev, htr]
-  simp [octetProj3, heckeNorm, heckeSum3, murphy3Rev, blockS1, blockS2, Matrix.trace,
-    Fin.sum_univ_three, Matrix.mul_apply, Matrix.diagonal, Matrix.sub_apply, Matrix.one_apply]
-  field_simp
+private lemma blk6S2S11_eq (q : R) :
+    mul6 (blk6S2 q) (mul6 (blk6S1 q) (blk6S1 q)) =
+      mk6 (0, q ^ 3, 0, 0, q ^ 4 - q ^ 2, 0)
+          (q ^ 3, q ^ 4 - q ^ 2, q ^ 4 - q ^ 2, 0, q ^ 5 - 2 * q ^ 3 + q, 0)
+          (0, 0, 0, q ^ 3, 0, q ^ 4 - q ^ 2)
+          (q ^ 4 - q ^ 2, 0, q ^ 5 - q ^ 3 + q, q ^ 4 - q ^ 2, 0, q ^ 5 - 2 * q ^ 3 + q)
+          (0, 0, 0, q ^ 4 - q ^ 2, 0, q ^ 5 - q ^ 3 + q)
+          (0, q ^ 4 - q ^ 2, 0, q ^ 5 - 2 * q ^ 3 + q, q ^ 5 - q ^ 3 + q,
+            q ^ 6 - 2 * q ^ 4 + 2 * q ^ 2 - 1) := by
+  rw [blk6S11_eq]
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S2, mk6] <;> ring
+
+private lemma blk6L3_eq (q : R) :
+    mul6 (mul6 (blk6S2 q) (mul6 (blk6S1 q) (blk6S1 q))) (blk6S2 q) =
+      mk6 (q ^ 4, q ^ 5 - q ^ 3, 0, 0, 0, q ^ 5 - q ^ 3)
+          (q ^ 5 - q ^ 3, q ^ 6 - q ^ 4 + q ^ 2, 0, q ^ 5 - q ^ 3, 0, q ^ 6 - 2 * q ^ 4 + q ^ 2)
+          (0, 0, q ^ 4, q ^ 5 - q ^ 3, q ^ 5 - q ^ 3, q ^ 6 - 2 * q ^ 4 + q ^ 2)
+          (0, q ^ 5 - q ^ 3, q ^ 5 - q ^ 3, 2 * q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2,
+            q ^ 6 - 2 * q ^ 4 + q ^ 2, q ^ 7 - 3 * q ^ 5 + 3 * q ^ 3 - q)
+          (0, 0, q ^ 5 - q ^ 3, q ^ 6 - 2 * q ^ 4 + q ^ 2, q ^ 6 - q ^ 4 + q ^ 2,
+            q ^ 7 - 2 * q ^ 5 + 2 * q ^ 3 - q)
+          (q ^ 5 - q ^ 3, q ^ 6 - 2 * q ^ 4 + q ^ 2, q ^ 6 - 2 * q ^ 4 + q ^ 2,
+            q ^ 7 - 3 * q ^ 5 + 3 * q ^ 3 - q, q ^ 7 - 2 * q ^ 5 + 2 * q ^ 3 - q,
+            q ^ 8 - 2 * q ^ 6 + 3 * q ^ 4 - 2 * q ^ 2 + 1) := by
+  rw [blk6S2S11_eq]
+  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S2, mk6] <;> ring
+
+private lemma octetSing6_eq (q : R) :
+    mul6 (octetProj6 q) (isoSinglet6 q) =
+      mk6 (q ^ 4 + q ^ 2, q ^ 5, -q ^ 3 - q, -q ^ 4, -q ^ 4, q ^ 3)
+          (q ^ 5, q ^ 6 + q ^ 2, -q ^ 4, -q ^ 5 - q, q ^ 3, -q ^ 2)
+          (-q ^ 3 - q, -q ^ 4, q ^ 2 + 1, q ^ 3, q ^ 3, -q ^ 2)
+          (-q ^ 4, -q ^ 5 - q, q ^ 3, q ^ 4 + 1, -q ^ 2, q)
+          (-q ^ 4, q ^ 3, q ^ 3, -q ^ 2, q ^ 6 + q ^ 4, -q ^ 5 - q ^ 3)
+          (q ^ 3, -q ^ 2, -q ^ 2, q, -q ^ 5 - q ^ 3, q ^ 4 + q ^ 2) := by
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [mul6, octetProj6, mk6, isoSinglet6, subTab, smulTab, id6, FE6, mul636, isoF, isoE] <;> ring
+
+private lemma octetTrip6_eq (q : R) :
+    mul6 (octetProj6 q) (isoTriplet6 q) =
+      mk6 (q ^ 4 + q ^ 2, -q, q ^ 5 + q ^ 3, -q ^ 2, -q ^ 2, -q ^ 3)
+          (-q, q ^ 4 + 1, -q ^ 2, q ^ 5 + q, -q ^ 3, -q ^ 4)
+          (q ^ 5 + q ^ 3, -q ^ 2, q ^ 6 + q ^ 4, -q ^ 3, -q ^ 3, -q ^ 4)
+          (-q ^ 2, q ^ 5 + q, -q ^ 3, q ^ 6 + q ^ 2, -q ^ 4, -q ^ 5)
+          (-q ^ 2, -q ^ 3, -q ^ 3, -q ^ 4, q ^ 2 + 1, q ^ 3 + q)
+          (-q ^ 3, -q ^ 4, -q ^ 4, -q ^ 5, q ^ 3 + q, q ^ 4 + q ^ 2) := by
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [mul6, octetProj6, mk6, isoTriplet6, FE6, mul636, isoF, isoE] <;> ring
+
+theorem massLambda_eq (q wu wd ws : R) :
+    massLambda q wu wd ws =
+      q ^ 2 * (q ^ 10 * wd + q ^ 10 * wu + q ^ 8 * wd + 3 * q ^ 8 * ws + 2 * q ^ 8 * wu +
+        2 * q ^ 6 * wd + 6 * q ^ 6 * ws + 2 * q ^ 6 * wu + 4 * q ^ 4 * wd + 3 * q ^ 4 * ws +
+        3 * q ^ 4 * wu + 4 * q ^ 2 * wd + 2 * q ^ 2 * wu + 2 * wu) := by
+  unfold massLambda murphy6
+  dsimp only []
+  rw [octetSing6_eq, blk6L3_eq, blk6S11_eq]
+  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
-theorem massXiRev_eq (q wu ws : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massXiRev q wu ws = (2*q^8*ws + q^6*ws + 3*q^6*wu + 3*q^4*ws + 3*q^4*wu + 4*q^2*ws + 2*ws)/(2*q^2*(q^4 + q^2 + 1)) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have htr : (octetProj3 q (q - q⁻¹) 0).trace = 2 := by
-    simp [octetProj3, heckeNorm, heckeSum3, blockS1, blockS2, Matrix.trace, Fin.sum_univ_three,
-      Matrix.mul_apply]
-    field_simp
-    ring
-  rw [massXiRev, octetMass3Rev, htr]
-  simp [octetProj3, heckeNorm, heckeSum3, murphy3Rev, blockS1, blockS2, Matrix.trace,
-    Fin.sum_univ_three, Matrix.mul_apply, Matrix.diagonal, Matrix.sub_apply, Matrix.one_apply]
-  field_simp
+theorem massSigma0_eq (q wu wd ws : R) :
+    massSigma0 q wu wd ws =
+      q ^ 2 * (2 * q ^ 10 * wu + 4 * q ^ 8 * wd + 2 * q ^ 8 * wu + 4 * q ^ 6 * wd +
+        3 * q ^ 6 * ws + 3 * q ^ 6 * wu + 2 * q ^ 4 * wd + 6 * q ^ 4 * ws + 2 * q ^ 4 * wu +
+        q ^ 2 * wd + 3 * q ^ 2 * ws + 2 * q ^ 2 * wu + wd + wu) := by
+  unfold massSigma0 murphy6
+  dsimp only []
+  rw [octetTrip6_eq, blk6L3_eq, blk6S11_eq]
+  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
-theorem xi_minus_n_rev (q a δ : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) (hq1 : q ^ 2 + 1 ≠ 0)
-    (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massXiRev q a (a + δ) - massNRev q a a
-      = δ * (2 * q ^ 8 + q ^ 6 + 3 * q ^ 4 + 4 * q ^ 2 + 2) / (2 * q ^ 2 * (q ^ 4 + q ^ 2 + 1)) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [massXiRev_eq q a (a + δ) hq h2 hq1 hq3, massNRev_eq q a a hq h2 hq1 hq3]
-  field_simp
+/-! ## The `{a, a, b}` 3-state blocks: `N`, `Σ⁺`, `Ξ⁰` (`[CommRing R]`) -/
+
+/-- Cleared (`q ×`) `σ₁` on `{a, a, b}` (`aab, aba, baa`) with cleared braiding entries `eac, ebc`. -/
+def block3S1 (q eac ebc : R) : Tab 3 3 R :=
+  mk3 (q ^ 2, 0, 0) (0, eac, q) (0, q, ebc)
+
+/-- Cleared (`q ×`) `σ₂` on `{a, a, b}` (`aab, aba, baa`). -/
+def block3S2 (q eac ebc : R) : Tab 3 3 R :=
+  mk3 (eac, q, 0) (q, ebc, 0) (0, 0, q ^ 2)
+
+/-- Symmetrizer Hecke sum on `{a, a, b}`. -/
+def heckeSym3 (q eac ebc : R) : Tab 3 3 R :=
+  let b1 := block3S1 q eac ebc
+  let b2 := block3S2 q eac ebc
+  let b12 := mul3 b1 b2
+  let b21 := mul3 b2 b1
+  let b121 := mul3 b12 b1
+  addTab (addTab (addTab id3 (addTab b1 b2)) (addTab b12 b21)) b121
+
+/-- Cleared (`q⁶ ×`) antisymmetrizer Hecke sum on `{a, a, b}`. -/
+def heckeAnti3 (q eac ebc : R) : Tab 3 3 R :=
+  let b1 := block3S1 q eac ebc
+  let b2 := block3S2 q eac ebc
+  let b12 := mul3 b1 b2
+  let b21 := mul3 b2 b1
+  let b121 := mul3 b12 b1
+  subTab
+    (addTab (smulTab (q ^ 6) id3) (smulTab (q ^ 2) (addTab b12 b21)))
+    (addTab (smulTab (q ^ 4) (addTab b1 b2)) b121)
+
+/-- Full `heckeNorm(q)`-cleared octet projector on `{a, a, b}`. -/
+def octetProj3Full (q eac ebc : R) : Tab 3 3 R :=
+  subTab (subTab (smulTab (heckeNorm q) id3) (heckeSym3 q eac ebc)) (heckeAnti3 q eac ebc)
+
+/-- Reduced (`(q⁴ + q² + 1) ×`) octet projector on `{u, u, d}` / `{u, u, s}` (`(eac, ebc) = (0, q² - 1)`). -/
+def octetProj3N (q : R) : Tab 3 3 R :=
+  mk3 (q ^ 4 + q ^ 2, -q, -q ^ 2)
+      (-q, q ^ 4 + 1, -q ^ 3)
+      (-q ^ 2, -q ^ 3, q ^ 2 + 1)
+
+/-- Reduced (`(q⁴ + q² + 1) ×`) octet projector on `{s, s, u}` (`(eac, ebc) = (q² - 1, 0)`). -/
+def octetProj3Xi (q : R) : Tab 3 3 R :=
+  mk3 (q ^ 2 + 1, -q ^ 3, -q ^ 2)
+      (-q ^ 3, q ^ 4 + 1, -q)
+      (-q ^ 2, -q, q ^ 4 + q ^ 2)
+
+theorem octetProj3N_mul_q2_add_one (q : R) :
+    smulTab (q ^ 2 + 1) (octetProj3N q) = octetProj3Full q 0 (q ^ 2 - 1) := by
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    dsimp [smulTab, octetProj3N, octetProj3Full, heckeNorm, heckeSym3, heckeAnti3,
+      block3S1, block3S2, mk3, id3, addTab, subTab, mul3] <;> ring
+
+theorem octetProj3Xi_mul_q2_add_one (q : R) :
+    smulTab (q ^ 2 + 1) (octetProj3Xi q) = octetProj3Full q (q ^ 2 - 1) 0 := by
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    dsimp [smulTab, octetProj3Xi, octetProj3Full, heckeNorm, heckeSym3, heckeAnti3,
+      block3S1, block3S2, mk3, id3, addTab, subTab, mul3] <;> ring
+
+/-- Cleared (`q⁴ ×`) forward Murphy operator on `{a, a, b}`. -/
+def murphy3 (q eac ebc A B : R) : Tab 3 3 R :=
+  let b1 := block3S1 q eac ebc
+  let b2 := block3S2 q eac ebc
+  let b11 := mul3 b1 b1
+  let l3 := mul3 (mul3 b2 b11) b2
+  addTab
+    (addTab (smulTab (q ^ 4) (diag3 A A B))
+      (smulTab (q ^ 2) (mul3 (diag3 A B A) b11)))
+    (mul3 (diag3 B A A) l3)
+
+/-- Cleared (`D(q) ×`) `N = uud` mass. -/
+def massN (q wu wd : R) : R :=
+  (q ^ 2 + 1) * trace3 (mul3 (octetProj3N q) (murphy3 q 0 (q ^ 2 - 1) wu wd))
+
+/-- Cleared (`D(q) ×`) `Σ⁺ = uus` mass. -/
+def massSigmaPlus (q wu ws : R) : R := massN q wu ws
+
+/-- Cleared (`D(q) ×`) `Ξ⁰ = uss` mass. -/
+def massXi (q wu ws : R) : R :=
+  (q ^ 2 + 1) * trace3 (mul3 (octetProj3Xi q) (murphy3 q (q ^ 2 - 1) 0 ws wu))
+
+theorem massSigmaPlus_eq_massN (q A B : R) : massSigmaPlus q A B = massN q A B := rfl
+
+theorem massN_eq (q A B : R) :
+    massN q A B =
+      q ^ 2 * (q ^ 2 + 1) *
+        (2 * A * q ^ 8 + 4 * A * q ^ 6 + 3 * A * q ^ 4 + A * q ^ 2 + 2 * A +
+          3 * B * q ^ 4 + 3 * B * q ^ 2) := by
+  dsimp [massN, trace3, mul3, octetProj3N, murphy3, block3S1, block3S2, mk3,
+    addTab, smulTab, diag3]
   ring
 
-/-- **q-deformed GMO, reversed orientation.** -/
-theorem gmo_isospin_symmetric_rev (q a δ : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0)
-    (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    2 * (massNRev q a a + massXiRev q a (a + δ)) - 3 * massLambdaRev q a a (a + δ)
-        - massNRev q a (a + δ)
-      = -(δ * (q ^ 2 - 1) ^ 2 * (q ^ 4 + q ^ 2 + 3)) / (2 * q ^ 2 * (q ^ 4 + q ^ 2 + 1)) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [massNRev_eq q a a hq h2 hq1 hq3, massNRev_eq q a (a + δ) hq h2 hq1 hq3,
-    massXiRev_eq q a (a + δ) hq h2 hq1 hq3, massLambdaRev_eq q a a (a + δ) hq h2 hq1 hq3]
-  field_simp
+theorem massXi_eq (q wu ws : R) :
+    massXi q wu ws =
+      q ^ 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) *
+        (ws * q ^ 4 + 3 * ws * q ^ 2 + wu * q ^ 4 - wu * q ^ 2 + 2 * wu) := by
+  dsimp [massXi, trace3, mul3, octetProj3Xi, murphy3, block3S1, block3S2, mk3,
+    addTab, smulTab, diag3]
   ring
 
-/-- **`Σ⁰ − Λ`, reversed orientation.** -/
-theorem sigma0_minus_lambda_rev (q a δ : K) (hq : q ≠ 0) (h2 : (2 : K) ≠ 0)
-    (hq1 : q ^ 2 + 1 ≠ 0) (hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    massSigma0Rev q a a (a + δ) - massLambdaRev q a a (a + δ)
-      = δ * (q ^ 4 - 1) / (2 * q ^ 2) := by
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq1' : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  have hq3' : 1 + q ^ 2 + q ^ 4 ≠ 0 := by
-    have e : 1 + q ^ 2 + q ^ 4 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3'' : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := by
-    have e : q ^ 2 * (q ^ 2 + 1) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  have hq3''' : q ^ 2 * (1 + q ^ 2) + 1 ≠ 0 := by
-    have e : q ^ 2 * (1 + q ^ 2) + 1 = q ^ 4 + q ^ 2 + 1 := by ring
-    rwa [e]
-  rw [massSigma0Rev_eq q a a (a + δ) hq h2 hq1 hq3, massLambdaRev_eq q a a (a + δ) hq h2 hq1 hq3]
-  field_simp
+/-! ## GMO and the `Λ`–`Σ⁰` order (`[CommRing R]`) -/
+
+/-- **`Ξ − N`** cleared by `D(q) = 2 q⁴ (q² + 1)(q⁴ + q² + 1)` at `w_u = w_d = a`, `w_s = a + δ`. -/
+theorem xi_minus_n (q a δ : R) :
+    massXi q a (a + δ) - massN q a a =
+      q ^ 4 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * δ * (q ^ 2 + 3) := by
+  rw [massXi_eq, massN_eq]; ring
+
+/-- **q-deformed GMO** cleared by `D(q)` (order `u < d < s`). -/
+theorem gmo_isospin_symmetric (q a δ : R) :
+    2 * (massN q a a + massXi q a (a + δ)) - 3 * massLambda q a a (a + δ) -
+        massSigmaPlus q a (a + δ) =
+      q ^ 4 * (q ^ 2 + 1) * δ * (q ^ 2 - 1) ^ 2 * (2 * q ^ 2 + 3) := by
+  rw [massSigmaPlus_eq_massN, massN_eq, massN_eq, massXi_eq, massLambda_eq]; ring
+
+/-- **`Σ⁰ − Λ`** cleared by `D(q)` at isospin-symmetric weights. -/
+theorem sigma0_minus_lambda (q a δ : R) :
+    massSigma0 q a a (a + δ) - massLambda q a a (a + δ) =
+      -(3 * q ^ 4 * (q ^ 2 + 1) * δ * (q ^ 4 - 1)) := by
+  rw [massSigma0_eq, massLambda_eq]; ring
+
+/-- **At `q = 1` (`D(1) = 12`) GMO holds for isospin-symmetric weights**; for general weights the
+cleared defect is pure isospin breaking `12 · (w_u − w_d)`. -/
+theorem gmo_at_one (wu wd ws : R) :
+    murphyCommonDenom (1 : R) = 12 ∧
+      2 * (massN 1 wu wd + massXi 1 wu ws) - 3 * massLambda 1 wu wd ws -
+        massSigmaPlus 1 wu ws = 12 * (wu - wd) := by
+  refine ⟨by unfold murphyCommonDenom; ring, ?_⟩
+  rw [massSigmaPlus_eq_massN, massN_eq, massN_eq, massXi_eq, massLambda_eq]; ring
+
+/-! ## Reversed Time Orientation (`q · σ⁻¹ = q · σ − (q² − 1) · I`, `[CommRing R]`) -/
+
+/-- Cleared (`q ×`) `σ₁⁻¹` on `uds`. -/
+def blk6S1inv (q : R) : Tab 6 6 R := subTab (blk6S1 q) (smulTab (q ^ 2 - 1) id6)
+
+/-- Cleared (`q ×`) `σ₂⁻¹` on `uds`. -/
+def blk6S2inv (q : R) : Tab 6 6 R := subTab (blk6S2 q) (smulTab (q ^ 2 - 1) id6)
+
+theorem blk6S1_mul_inv (q : R) : mul6 (blk6S1 q) (blk6S1inv q) = smulTab (q ^ 2) id6 := by
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    dsimp [mul6, blk6S1inv, blk6S1, mk6, subTab, smulTab, id6] <;> ring
+
+theorem blk6S2_mul_inv (q : R) : mul6 (blk6S2 q) (blk6S2inv q) = smulTab (q ^ 2) id6 := by
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    dsimp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6] <;> ring
+
+/-- Cleared (`q⁴ ×`) reversed weighted Murphy operator on `uds`. -/
+def murphy6Rev (q wu wd ws : R) : Tab 6 6 R :=
+  let t1 := blk6S1inv q
+  let t2 := blk6S2inv q
+  let t11 := mul6 t1 t1
+  let tl3 := mul6 (mul6 t2 t11) t2
+  addTab
+    (addTab (smulTab (q ^ 4) (diag6 wu wu wd wd ws ws))
+      (smulTab (q ^ 2) (mul6 (diag6 wd ws wu ws wu wd) t11)))
+    (mul6 (diag6 ws wd ws wu wd wu) tl3)
+
+def massLambdaRev (q wu wd ws : R) : R :=
+  trace6 (mul6 (mul6 (octetProj6 q) (isoSinglet6 q)) (murphy6Rev q wu wd ws))
+
+def massSigma0Rev (q wu wd ws : R) : R :=
+  trace6 (mul6 (mul6 (octetProj6 q) (isoTriplet6 q)) (murphy6Rev q wu wd ws))
+
+private lemma blk6T11_eq (q : R) :
+    mul6 (blk6S1inv q) (blk6S1inv q) =
+      mk6 (q ^ 4 - q ^ 2 + 1, 0, -q ^ 3 + q, 0, 0, 0)
+          (0, q ^ 4 - q ^ 2 + 1, 0, 0, -q ^ 3 + q, 0)
+          (-q ^ 3 + q, 0, q ^ 2, 0, 0, 0)
+          (0, 0, 0, q ^ 4 - q ^ 2 + 1, 0, -q ^ 3 + q)
+          (0, -q ^ 3 + q, 0, 0, q ^ 2, 0)
+          (0, 0, 0, -q ^ 3 + q, 0, q ^ 2) := by
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [mul6, blk6S1inv, blk6S1, mk6, subTab, smulTab, id6] <;> ring
+
+private lemma blk6T2T11_eq (q : R) :
+    mul6 (blk6S2inv q) (mul6 (blk6S1inv q) (blk6S1inv q)) =
+      mk6 (-q ^ 6 + 2 * q ^ 4 - 2 * q ^ 2 + 1, q ^ 5 - q ^ 3 + q, q ^ 5 - 2 * q ^ 3 + q,
+            0, -q ^ 4 + q ^ 2, 0)
+          (q ^ 5 - q ^ 3 + q, 0, -q ^ 4 + q ^ 2, 0, 0, 0)
+          (q ^ 5 - 2 * q ^ 3 + q, 0, -q ^ 4 + q ^ 2, q ^ 5 - q ^ 3 + q, 0, -q ^ 4 + q ^ 2)
+          (-q ^ 4 + q ^ 2, 0, q ^ 3, 0, 0, 0)
+          (0, q ^ 5 - 2 * q ^ 3 + q, 0, -q ^ 4 + q ^ 2, -q ^ 4 + q ^ 2, q ^ 3)
+          (0, -q ^ 4 + q ^ 2, 0, 0, q ^ 3, 0) := by
+  rw [blk6T11_eq]
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6] <;> ring
+
+private lemma blk6TL3_eq (q : R) :
+    mul6 (mul6 (blk6S2inv q) (mul6 (blk6S1inv q) (blk6S1inv q))) (blk6S2inv q) =
+      mk6 (q ^ 8 - 2 * q ^ 6 + 3 * q ^ 4 - 2 * q ^ 2 + 1, -q ^ 7 + 2 * q ^ 5 - 2 * q ^ 3 + q,
+            -q ^ 7 + 3 * q ^ 5 - 3 * q ^ 3 + q, q ^ 6 - 2 * q ^ 4 + q ^ 2,
+            q ^ 6 - 2 * q ^ 4 + q ^ 2, -q ^ 5 + q ^ 3)
+          (-q ^ 7 + 2 * q ^ 5 - 2 * q ^ 3 + q, q ^ 6 - q ^ 4 + q ^ 2,
+            q ^ 6 - 2 * q ^ 4 + q ^ 2, -q ^ 5 + q ^ 3, 0, 0)
+          (-q ^ 7 + 3 * q ^ 5 - 3 * q ^ 3 + q, q ^ 6 - 2 * q ^ 4 + q ^ 2,
+            2 * q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2, -q ^ 5 + q ^ 3, -q ^ 5 + q ^ 3, 0)
+          (q ^ 6 - 2 * q ^ 4 + q ^ 2, -q ^ 5 + q ^ 3, -q ^ 5 + q ^ 3, q ^ 4, 0, 0)
+          (q ^ 6 - 2 * q ^ 4 + q ^ 2, 0, -q ^ 5 + q ^ 3, 0, q ^ 6 - q ^ 4 + q ^ 2, -q ^ 5 + q ^ 3)
+          (-q ^ 5 + q ^ 3, 0, 0, 0, -q ^ 5 + q ^ 3, q ^ 4) := by
+  rw [blk6T2T11_eq]
+  funext i j; fin_cases i <;> fin_cases j <;>
+    dsimp [mul6, blk6S2inv, blk6S2, mk6, subTab, smulTab, id6] <;> ring
+
+theorem massLambdaRev_eq (q wu wd ws : R) :
+    massLambdaRev q wu wd ws =
+      q ^ 2 * (q ^ 10 * wd + q ^ 10 * ws + 2 * q ^ 8 * wd + q ^ 8 * ws + 3 * q ^ 8 * wu +
+        5 * q ^ 6 * wd + 2 * q ^ 6 * ws + 3 * q ^ 6 * wu + q ^ 4 * wd + 3 * q ^ 4 * ws +
+        6 * q ^ 4 * wu + 3 * q ^ 2 * wd + 3 * q ^ 2 * ws + 2 * ws) := by
+  unfold massLambdaRev murphy6Rev
+  dsimp only []
+  rw [octetSing6_eq, blk6TL3_eq, blk6T11_eq]
+  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
-/-! ## One bit: the time orientation decides both signs
+theorem massSigma0Rev_eq (q wu wd ws : R) :
+    massSigma0Rev q wu wd ws =
+      q ^ 2 * (2 * q ^ 10 * ws + 3 * q ^ 8 * wd + 3 * q ^ 8 * ws + q ^ 6 * wd + 3 * q ^ 6 * ws +
+        6 * q ^ 6 * wu + 5 * q ^ 4 * wd + 2 * q ^ 4 * ws + 3 * q ^ 4 * wu + 2 * q ^ 2 * wd +
+        q ^ 2 * ws + 3 * q ^ 2 * wu + wd + ws) := by
+  unfold massSigma0Rev murphy6Rev
+  dsimp only []
+  rw [octetTrip6_eq, blk6TL3_eq, blk6T11_eq]
+  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  ring
 
-`χ = true` is the forward operator (`σ`), `χ = false` the reversed one (`σ⁻¹`).  The flavour
-order is the deg-lex order `u < d < s` throughout.  With `q > 1` and `δ > 0` (so `Ξ > N` in
-both orientations), the GMO sign and the `Λ`–`Σ⁰` order are **both functions of `χ`**, and
-they are locked together: `GMO > 0 ↔ Λ > Σ⁰`.  So the two sign choices reduce to one. -/
+/-- Cleared (`q⁴ ×`) reversed Murphy operator on `{a, a, b}`. -/
+def murphy3Rev (q eac ebc A B : R) : Tab 3 3 R :=
+  let t1 := subTab (block3S1 q eac ebc) (smulTab (q ^ 2 - 1) id3)
+  let t2 := subTab (block3S2 q eac ebc) (smulTab (q ^ 2 - 1) id3)
+  let t11 := mul3 t1 t1
+  let tl3 := mul3 (mul3 t2 t11) t2
+  addTab
+    (addTab (smulTab (q ^ 4) (diag3 A A B))
+      (smulTab (q ^ 2) (mul3 (diag3 A B A) t11)))
+    (mul3 (diag3 B A A) tl3)
 
-/-- The four octet masses, as a function of the orientation bit. -/
-def massNχ (χ : Bool) (q wu wd : K) : K := if χ then massN q wu wd else massNRev q wu wd
-def massXiχ (χ : Bool) (q wu ws : K) : K := if χ then massXi q wu ws else massXiRev q wu ws
-def massLambdaχ (χ : Bool) (q wu wd ws : K) : K :=
+def massNRev (q wu wd : R) : R :=
+  (q ^ 2 + 1) * trace3 (mul3 (octetProj3N q) (murphy3Rev q 0 (q ^ 2 - 1) wu wd))
+
+def massXiRev (q wu ws : R) : R :=
+  (q ^ 2 + 1) * trace3 (mul3 (octetProj3Xi q) (murphy3Rev q (q ^ 2 - 1) 0 ws wu))
+
+theorem massNRev_eq (q wu wd : R) :
+    massNRev q wu wd =
+      q ^ 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) *
+        (2 * q ^ 4 * wd - q ^ 2 * wd + 3 * q ^ 2 * wu + wd + wu) := by
+  dsimp [massNRev, trace3, mul3, octetProj3N, murphy3Rev, block3S1, block3S2, mk3,
+    addTab, subTab, smulTab, id3, diag3]
+  ring
+
+theorem massXiRev_eq (q wu ws : R) :
+    massXiRev q wu ws =
+      q ^ 2 * (q ^ 2 + 1) *
+        (2 * q ^ 8 * ws + q ^ 6 * ws + 3 * q ^ 6 * wu + 3 * q ^ 4 * ws + 3 * q ^ 4 * wu +
+          4 * q ^ 2 * ws + 2 * ws) := by
+  dsimp [massXiRev, trace3, mul3, octetProj3Xi, murphy3Rev, block3S1, block3S2, mk3,
+    addTab, subTab, smulTab, id3, diag3]
+  ring
+
+theorem xi_minus_n_rev (q a δ : R) :
+    massXiRev q a (a + δ) - massNRev q a a =
+      q ^ 2 * (q ^ 2 + 1) * δ * (2 * q ^ 8 + q ^ 6 + 3 * q ^ 4 + 4 * q ^ 2 + 2) := by
+  rw [massXiRev_eq, massNRev_eq]; ring
+
+/-- **q-deformed GMO, reversed orientation (`[CommRing R]`, cleared by `D(q)`).** -/
+theorem gmo_isospin_symmetric_rev (q a δ : R) :
+    2 * (massNRev q a a + massXiRev q a (a + δ)) - 3 * massLambdaRev q a a (a + δ) -
+        massNRev q a (a + δ) =
+      -(q ^ 2 * (q ^ 2 + 1) * δ * (q ^ 2 - 1) ^ 2 * (q ^ 4 + q ^ 2 + 3)) := by
+  rw [massNRev_eq, massNRev_eq, massXiRev_eq, massLambdaRev_eq]; ring
+
+/-- **`Σ⁰ − Λ`, reversed orientation (`[CommRing R]`, cleared by `D(q)`).** -/
+theorem sigma0_minus_lambda_rev (q a δ : R) :
+    massSigma0Rev q a a (a + δ) - massLambdaRev q a a (a + δ) =
+      q ^ 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * δ * (q ^ 4 - 1) := by
+  rw [massSigma0Rev_eq, massLambdaRev_eq]; ring
+
+/-- Orientation-indexed cleared octet masses (`χ = true` forward, `χ = false` reversed). -/
+def massNχ (χ : Bool) (q wu wd : R) : R := if χ then massN q wu wd else massNRev q wu wd
+def massXiχ (χ : Bool) (q wu ws : R) : R := if χ then massXi q wu ws else massXiRev q wu ws
+def massLambdaχ (χ : Bool) (q wu wd ws : R) : R :=
   if χ then massLambda q wu wd ws else massLambdaRev q wu wd ws
-def massSigma0χ (χ : Bool) (q wu wd ws : K) : K :=
+def massSigma0χ (χ : Bool) (q wu wd ws : R) : R :=
   if χ then massSigma0 q wu wd ws else massSigma0Rev q wu wd ws
 
-/-- The GMO combination `2(N + Ξ) − 3Λ − Σ`, isospin-symmetric weights. -/
-def gmoχ (χ : Bool) (q a δ : K) : K :=
-  2 * (massNχ χ q a a + massXiχ χ q a (a + δ)) - 3 * massLambdaχ χ q a a (a + δ)
-    - massNχ χ q a (a + δ)
+/-- Cleared (`D(q) ×`) GMO combination `2(N + Ξ) − 3Λ − Σ` at isospin-symmetric weights. -/
+def gmoχ (χ : Bool) (q a δ : R) : R :=
+  2 * (massNχ χ q a a + massXiχ χ q a (a + δ)) - 3 * massLambdaχ χ q a a (a + δ) -
+    massNχ χ q a (a + δ)
 
-/-- **One bit decides both signs.**  For `q > 1`, `δ > 0`: `Ξ > N` in both orientations;
-GMO is positive iff `χ = true`; `Λ > Σ⁰` iff `χ = true`. -/
-theorem signs_of_orientation {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (χ : Bool) (q a δ : F) (hq : 1 < q) (hδ : 0 < δ) :
-    massNχ χ q a a < massXiχ χ q a (a + δ) ∧
-    (0 < gmoχ χ q a δ ↔ χ = true) ∧
-    (massSigma0χ χ q a a (a + δ) < massLambdaχ χ q a a (a + δ) ↔ χ = true) := by
-  have hq0 : q ≠ 0 := by positivity
-  have h2 : (2 : F) ≠ 0 := two_ne_zero
-  have hq1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have hq3 : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
-  have hsq : 0 < (q ^ 2 - 1) ^ 2 := by
-    have : 1 < q ^ 2 := one_lt_pow₀ hq (by norm_num)
-    have h' : 0 < q ^ 2 - 1 := by linarith
-    positivity
-  have hq4 : 0 < q ^ 4 - 1 := by
-    have : 1 < q ^ 4 := one_lt_pow₀ hq (by norm_num)
+end CommRingAlgebra
+
+/-! ## Strict Ordering Theorems over Ordered Commutative Rings (`0 [Field]`) -/
+
+section OrderedCommRing
+
+/-- **The forward operator puts `Λ` above `Σ⁰`** over any strictly ordered commutative ring:
+for `1 < q` and `0 < δ`, `0 < murphyCommonDenom q`, `massSigma0 < massLambda`, and `massN < massXi`. -/
+theorem lambda_above_sigma0 {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q a δ : R) (hq : 1 < q) (hδ : 0 < δ) :
+    0 < murphyCommonDenom q ∧
+      massSigma0 q a a (a + δ) < massLambda q a a (a + δ) ∧
+      massN q a a < massXi q a (a + δ) := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hq4_gt1 : 1 < q ^ 4 := one_lt_pow₀ hq (by norm_num)
+  have hq4m1 : 0 < q ^ 4 - 1 := sub_pos.mpr hq4_gt1
+  have hden : 0 < murphyCommonDenom q := by
+    unfold murphyCommonDenom; positivity
+  refine ⟨hden, ?_, ?_⟩
+  · have h := sigma0_minus_lambda q a δ
+    have hpos : 0 < 3 * q ^ 4 * (q ^ 2 + 1) * δ * (q ^ 4 - 1) := by positivity
     linarith
+  · have h := xi_minus_n q a δ
+    have hpos : 0 < q ^ 4 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * δ * (q ^ 2 + 3) := by positivity
+    linarith
+
+/-- **One bit decides both signs** over any strictly ordered commutative ring (`0 [Field]`):
+for `1 < q`, `0 < δ`, `Ξ > N` in both orientations, `0 < gmoχ χ q a δ ↔ χ = true`, and
+`massSigma0χ < massLambdaχ ↔ χ = true`. -/
+theorem signs_of_orientation {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (χ : Bool) (q a δ : R) (hq : 1 < q) (hδ : 0 < δ) :
+    massNχ χ q a a < massXiχ χ q a (a + δ) ∧
+      (0 < gmoχ χ q a δ ↔ χ = true) ∧
+      (massSigma0χ χ q a a (a + δ) < massLambdaχ χ q a a (a + δ) ↔ χ = true) := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hq2_gt1 : 1 < q ^ 2 := one_lt_pow₀ hq (by norm_num)
+  have hsq : 0 < (q ^ 2 - 1) ^ 2 := pow_pos (sub_pos.mpr hq2_gt1) 2
+  have hq4m1 : 0 < q ^ 4 - 1 := sub_pos.mpr (one_lt_pow₀ hq (by norm_num))
   cases χ
   · simp only [massNχ, massXiχ, massLambdaχ, massSigma0χ, gmoχ, Bool.false_eq_true, if_false]
     refine ⟨?_, ?_, ?_⟩
-    · have h := xi_minus_n_rev q a δ hq0 h2 hq1 hq3
-      have : 0 < δ * (2 * q ^ 8 + q ^ 6 + 3 * q ^ 4 + 4 * q ^ 2 + 2)
-          / (2 * q ^ 2 * (q ^ 4 + q ^ 2 + 1)) := by positivity
+    · have h := xi_minus_n_rev q a δ
+      have hp : 0 < q ^ 2 * (q ^ 2 + 1) * δ *
+          (2 * q ^ 8 + q ^ 6 + 3 * q ^ 4 + 4 * q ^ 2 + 2) := by positivity
       linarith
-    · rw [gmo_isospin_symmetric_rev q a δ hq0 h2 hq1 hq3]
+    · rw [gmo_isospin_symmetric_rev q a δ]
       simp only [iff_false, not_lt]
-      apply div_nonpos_of_nonpos_of_nonneg
-      · have : 0 ≤ δ * (q ^ 2 - 1) ^ 2 * (q ^ 4 + q ^ 2 + 3) := by positivity
-        linarith
-      · positivity
+      have hp : 0 ≤ q ^ 2 * (q ^ 2 + 1) * δ * (q ^ 2 - 1) ^ 2 * (q ^ 4 + q ^ 2 + 3) := by
+        positivity
+      linarith
     · simp only [iff_false, not_lt]
-      have h := sigma0_minus_lambda_rev q a δ hq0 h2 hq1 hq3
-      have : 0 < δ * (q ^ 4 - 1) / (2 * q ^ 2) := by positivity
+      have h := sigma0_minus_lambda_rev q a δ
+      have hp : 0 < q ^ 2 * (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) * δ * (q ^ 4 - 1) := by positivity
       linarith
   · simp only [massNχ, massXiχ, massLambdaχ, massSigma0χ, gmoχ, if_true]
-    refine ⟨?_, ?_, ?_⟩
-    · exact (lambda_above_sigma0 q a δ hq hδ).2
+    refine ⟨(lambda_above_sigma0 q a δ hq hδ).2.2, ?_, ?_⟩
     · simp only [iff_true]
-      have hg := gmo_isospin_symmetric q a δ hq0 h2 hq1 hq3
+      have hg := gmo_isospin_symmetric q a δ
       rw [massSigmaPlus_eq_massN] at hg
       rw [hg]
-      apply div_pos
-      · exact mul_pos (mul_pos hδ hsq) (by positivity)
-      · positivity
+      positivity
     · simp only [iff_true]
-      exact (lambda_above_sigma0 q a δ hq hδ).1
+      exact (lambda_above_sigma0 q a δ hq hδ).2.1
 
-/-- **The two signs are locked**: whatever the orientation, `GMO > 0 ↔ Λ > Σ⁰`. -/
-theorem gmo_sign_iff_lambda_above_sigma0 {F : Type*} [Field F] [LinearOrder F]
-    [IsStrictOrderedRing F] (χ : Bool) (q a δ : F) (hq : 1 < q) (hδ : 0 < δ) :
+/-- **The two signs are locked**: whatever the orientation `χ`, `0 < gmoχ ↔ Σ⁰ < Λ`. -/
+theorem gmo_sign_iff_lambda_above_sigma0 {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (χ : Bool) (q a δ : R) (hq : 1 < q) (hδ : 0 < δ) :
     0 < gmoχ χ q a δ ↔ massSigma0χ χ q a a (a + δ) < massLambdaχ χ q a a (a + δ) := by
   obtain ⟨-, h1, h2⟩ := signs_of_orientation χ q a δ hq hδ
   rw [h1, h2]
 
-/-! ## Bridge: the `uds` block is the repo's Jimbo braiding on three strands -/
+end OrderedCommRing
+
+/-! ## Bridge: `blk6S1` and `blk6S2` are the `uds` restriction of the 27-state 3-strand Jimbo braiding (`[CommRing R]`) -/
 
 section Bridge
 
-open QOU.BraidsAndKnots.StrangeStrandOctet
+variable {R : Type*} [CommRing R]
 
-/-- The six words of the `uds` weight space (`u = 0`, `d = 1`, `s = 2`, order `u < d < s`). -/
-def udsEmb : Fin 6 → Word 3 := ![(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
+/-- Three-strand flavour word `(f₁, f₂, f₃) ∈ Fin 3 × Fin 3 × Fin 3`. -/
+abbrev Word3 := Fin 3 × Fin 3 × Fin 3
 
-/-- **`σ₁` on the `uds` weight space is `blk6S1`**, for the repo's `StrangeStrandOctet.jimbo`. -/
-theorem sigma1_block6 (q : K) : (sigma1 3 q).submatrix udsEmb udsEmb = blk6S1 q := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [sigma1, udsEmb, jimbo, blk6S1]
+/-- Cleared (`q ×`) level-3 two-strand Jimbo braiding `q · Ř` on `Fin 3 × Fin 3` over `[CommRing R]`. -/
+def jimbo3Cleared (q : R) (x y : Fin 3 × Fin 3) : R :=
+  if y.1 = y.2 then (if x = y then q ^ 2 else 0)
+  else (if x = (y.2, y.1) then q else 0) + (if y.2 < y.1 ∧ x = y then q ^ 2 - 1 else 0)
 
-/-- **`σ₂` on the `uds` weight space is `blk6S2`.** -/
-theorem sigma2_block6 (q : K) : (sigma2 3 q).submatrix udsEmb udsEmb = blk6S2 q := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [sigma2, udsEmb, jimbo, blk6S2]
+/-- Cleared (`q ×`) `σ₁ = (q · Ř) ⊗ 1` on the 27-state space `Word3`. -/
+def sigma1ThreeCleared (q : R) (wOut wIn : Word3) : R :=
+  if wOut.2.2 = wIn.2.2 then jimbo3Cleared q (wOut.1, wOut.2.1) (wIn.1, wIn.2.1) else 0
+
+/-- Cleared (`q ×`) `σ₂ = 1 ⊗ (q · Ř)` on the 27-state space `Word3`. -/
+def sigma2ThreeCleared (q : R) (wOut wIn : Word3) : R :=
+  if wOut.1 = wIn.1 then jimbo3Cleared q (wOut.2.1, wOut.2.2) (wIn.2.1, wIn.2.2) else 0
+
+/-- The six words of the `uds` weight space (`u = 0, d = 1, s = 2`, order `u < d < s`). -/
+def udsEmb : Fin 6 → Word3
+  | ⟨0, _⟩ => (0, 1, 2)
+  | ⟨1, _⟩ => (0, 2, 1)
+  | ⟨2, _⟩ => (1, 0, 2)
+  | ⟨3, _⟩ => (1, 2, 0)
+  | ⟨4, _⟩ => (2, 0, 1)
+  | ⟨5, _⟩ => (2, 1, 0)
+
+/-- **`q · σ₁` restricted to `udsEmb` equals `blk6S1 q`** over every `[CommRing R]`. -/
+theorem sigma1_block6 (q : R) :
+    (fun i j : Fin 6 => sigma1ThreeCleared q (udsEmb i) (udsEmb j)) = blk6S1 q := by
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [sigma1ThreeCleared, jimbo3Cleared, udsEmb, blk6S1, mk6]
+
+/-- **`q · σ₂` restricted to `udsEmb` equals `blk6S2 q`** over every `[CommRing R]`. -/
+theorem sigma2_block6 (q : R) :
+    (fun i j : Fin 6 => sigma2ThreeCleared q (udsEmb i) (udsEmb j)) = blk6S2 q := by
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [sigma2ThreeCleared, jimbo3Cleared, udsEmb, blk6S2, mk6]
 
 end Bridge
 

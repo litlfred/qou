@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pati-salam1974",
+  "type": "article-journal",
+  "title": "Lepton number as the fourth ``color''",
+  "author": [
+    {
+      "family": "Pati",
+      "given": "Jogesh C."
+    },
+    {
+      "family": "Salam",
+      "given": "Abdus"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "volume": "10",
+  "issue": "1",
+  "page": "275-289",
+  "DOI": "10.1103/PhysRevD.10.275",
+  "URL": "https://doi.org/10.1103/PhysRevD.10.275"
+}

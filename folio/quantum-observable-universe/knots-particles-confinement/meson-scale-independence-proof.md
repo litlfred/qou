@@ -1,28 +1,7 @@
-**Proof.** The proposition makes two negative claims, and each follows from a
-property of the invariant involved rather than from a computation. The volume
-normalisation gives nothing on the meson because the Hopf link is not
-hyperbolic. The Hecke characters give nothing absolute because they enter only
-as ratios, and a ratio does not change when every mass is multiplied by the
-same factor.
+**Proof.** A ratio does not change when numerator and denominator are multiplied by the same factor. So any condition that speaks only of ratios is blind to a common rescaling of all the masses, and rescaling moves $m_\pi$.
 
-*Volume.* The baryon mass scale is normalised by
-$\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$, where $\mathrm{Vol}(\mathcal{B}_3) = 8G > 0$
-is the hyperbolic volume of the Borromean complement ($G$ is Catalan's
-constant). The meson's binding topology is the Hopf link $L_+$. Its complement
-is $T^2 \times I$: each component is a core circle of one of the two solid
-tori that make up $S^3$, so removing both leaves a thickened torus. This
-manifold is Seifert fibred and carries no hyperbolic structure, so its
-simplicial volume, and with it the hyperbolic volume in the sense used by the
-normalisation, is $0$. The normalisation is therefore zero on the meson, and it
-assigns no meson scale.
+*Ratio conditions without division.* A condition $m_i/m_j = a/b$ is the same as the relation $b\, m_i = a\, m_j$, which needs no division and makes sense over any commutative ring.
 
-*Character ratios.* Adding crossings to the meson word changes the Hecke
-character values $\chi^\lambda$ by factors that depend on $q$ alone. These
-factors fix ratios such as $m_K/m_\pi$. If every meson mass is multiplied by a
-common constant $c > 0$, every such ratio is unchanged, so no set of ratios can
-determine $m_\pi$ itself.
+*Rescaling.* Multiply every mass by the same $c$. Both sides of $b\, m_i = a\, m_j$ are multiplied by $c$, so the relation still holds. If $c > 0$ and every mass is positive, every rescaled mass $c\, m_i$ is positive too.
 
-The proposition does not claim that no invariant fixes $m_\pi$ from
-$(m_\mathfrak{e}, q_0)$, and the proof does not show it. The volume statement
-uses the standard fact that a Seifert-fibred complement has zero simplicial
-volume; it is not formalised in Lean. $\square$
+*A different pion mass.* Take $c = 2$. The rescaled assignment satisfies every ratio condition that $m$ satisfies and has pion mass $2 m_\pi$. If $2 m_\pi = m_\pi$, then $m_\pi = 0$, which is impossible for a positive mass. So two positive assignments satisfy the same ratio conditions and differ in $m_\pi$, and the conditions do not determine it. $\square$

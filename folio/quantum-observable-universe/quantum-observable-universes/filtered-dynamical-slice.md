@@ -1,0 +1,8 @@
+Let $R_N$ be the truncated [ontological transcription counting ring](#thm:ontological-transcription-counting-ring) at depth $N \ge 0$, let $(\mathcal{P}, \le)$ be a causal preorder of braided crossing events, let $\mathcal{G}$ be a carrier of [categorical points](#def:categorical-point), and let $\mathcal{U}$ be a set of [observation](#def:observation) probes. A **:defterm[filtered dynamical slice]{#filtered-dynamical-slice}** over $R_N$ is a tuple $\Sigma = (m, \gamma, \Lambda, k, \langle -, \Sigma \rangle_{R_N})$ consisting of:
+
+1. a finite active germ count $m \in \mathbb{N}$ and an indexed family $\gamma \colon \{0, \dots, m - 1\} \to \mathcal{G}$ of active categorical points;
+2. a downward-closed causal prefix $\Lambda \subseteq \mathcal{P}$ satisfying $y \le x$ and $x \in \Lambda \implies y \in \Lambda$;
+3. an integer scale-tower rung $k \in \mathbb{Z}$, with counting-ring step unit $\hbar_q^r = (1 - q^{-1})^r \in R_N$ ($r \in \mathbb{N}$) measured via the [quantum Planck constant](#def:quantum-planck-constant) of the [aether parameter](#def:aether-parameter) $q$; and
+4. a trace-completion pairing $\langle -, \Sigma \rangle_{R_N} \colon \mathcal{U} \to R_N$ recording the counting-ring readout of each probe on $\Sigma$.
+
+No external continuous clock coordinate enters $\Sigma$: dynamical evolution is the causal prefix inclusion preorder $\Sigma_1 \preceq \Sigma_2 \iff \Lambda_1 \subseteq \Lambda_2$, modulo the $R_N$-observational equivalence relation $\Sigma_1 \sim_{R_N} \Sigma_2 \iff \forall u \in \mathcal{U},\, \langle u, \Sigma_1 \rangle_{R_N} = \langle u, \Sigma_2 \rangle_{R_N}$, which projects compatibly along every counting-ring tower morphism $\pi_N \colon R_{N+1} \to R_N$.

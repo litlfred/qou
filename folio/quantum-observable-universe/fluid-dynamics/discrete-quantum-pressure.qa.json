@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5bb79f623501",
+          "ts": "25a14216d1b0",
+          "lean": "15aaf19e160a",
+          "lean_statement": "140d78124305"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-A-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:05.900Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean.ref = two_mul_sum_sq_qp (DiscreteQuantumPressure.lean:105) proves only part (c) '2 * ∑ A, a A ^ 2 * qp κ a A = ∑ A, ∑ B, κ A B * (a A - a B) ^ 2'. Parts (a),(b),(d),(e),(g) exist as separate sorry-free lemmas (qp_smul, qp_boxProd, qp_eq_of_stationary, qp_fusion, qp_starMesh) and (f) only the bulk value (qp_chain_bulk, two_sub_qtwo), not Q_0 = 1-[2]_q nor 'gradient nonzero only at V_0'. Referenced declaration proves strictly less than the 7-part proposition. Narrative proof is explanatory and agrees per part.",
+        "notes": "Add a bundled theorem conjoining the seven parts (plus a V_0 boundary lemma for (f)) and point lean.ref at it; or narrow lean.ref claim per part."
+      },
+      {
+        "field_hash": {
+          "md": "6909f899dac4",
+          "ts": "2b80a2dbd0f1",
+          "lean": "4dbb538da2b9",
+          "lean_statement": "38135f4541de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R1-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:27:47.026Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "QOU/FluidDynamics/DiscreteQuantumPressure.lean:371 discrete_quantum_pressure bundles (a)-(g) one-to-one: qp_smul (a), qp_boxProd (b), two_mul_sum_sq_qp (c, 'hsym : ∀ A B, κ A B = κ B A'), qp_eq_of_stationary (d), qp_fusion (e, 'qp N d A = (∑ B, N A B) - dX'), chainQp_profile + two_sub_qtwo (f; Clebsch-Gordan recursion 'd n + d (n+2) = t * d (n+1)' is a hypothesis, as the .md says it is an input), qp_starMesh (g, hvv, IsUnit D_v, 'lap κ a v = 0'). CommRing+IsUnit generalises the .md field hypothesis. Sorry-free, lean-verify exit 0. Narrative proof explains each part (linearity, neighbour split, symmetrisation, double count, star-mesh). No measured values."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:42:58.000Z"
+}

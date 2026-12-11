@@ -16,6 +16,13 @@ export default conjecture({
     "conj:hyperbolic-volume-transcendence",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): QOU.Transcendental.Volumes.{BorromeanVolumeIrrational,FigureEightVolumeIrrational,FiveTwoVolumeIrrational,QOUVolumesIrrational,volFiveTwoBloch}" },
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`borromeanVolumeIrrational_iff`)" },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Open conjecture, tracked by bean qou-jvt1 (prove, cite as proved elsewhere, refute, or retire with the owner's consent).",
+    },
     {
       kind: "note",
       date: "2026-12-04",

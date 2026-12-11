@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f1c6ac9b2da8",
+          "ts": "baab205306f0",
+          "lean": "c2f673837506",
+          "lean_statement": "bd5d5b9bea89"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:24.420Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.BringsSurface.KirillovOstrikADE.kirillovOstrik_icosahedral_level (KirillovOstrikADE.lean:390) proves items 1-4 by decide; classification itself cited.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:35:24.420Z"
+}

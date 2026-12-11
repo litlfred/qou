@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "heitler-london1927",
+  "type": "article-journal",
+  "title": "Wechselwirkung neutraler Atome und homöopolare Bindung nach der Quantenmechanik",
+  "author": [
+    {
+      "family": "Heitler",
+      "given": "W."
+    },
+    {
+      "family": "London",
+      "given": "F."
+    }
+  ],
+  "container-title": "Zeitschrift für Physik",
+  "volume": "44",
+  "issue": "6-7",
+  "page": "455-472",
+  "issued": {
+    "date-parts": [
+      [
+        1927,
+        6
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01397394",
+  "URL": "https://doi.org/10.1007/BF01397394"
+}

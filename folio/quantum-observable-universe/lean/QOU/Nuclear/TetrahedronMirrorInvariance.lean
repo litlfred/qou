@@ -120,4 +120,23 @@ theorem twistRatio_ne_mirror {F : Type*} [CommRing F] [LinearOrder F] [IsStrictO
   rw [h] at e
   nlinarith
 
+/-- **Package for `prop:tetrahedron-mirror-invariance`.** Over a commutative ring `K` with `q` a
+unit: (1) `[n]_{q⁻¹} = [n]_q` and `[n]_{q⁻¹}! = [n]_q!` (`qint_inv`, `qfact_inv`); (2) the squared
+triangle coefficients, the q-Racah sum and the squared `6j` symbol are mirror invariant
+(`triSq_inv`, `racahSum_inv`, `sixjSq_inv`); (3) the twist ratio is `q⁴` (`twistRatio_eq`), is
+inverted by the mirror (`twistRatio_mirror`), and over an ordered ring `F` with `q > 1` differs
+from its mirror (`twistRatio_ne_mirror`). -/
+theorem tetrahedron_mirror_invariance_package (F : Type*) [CommRing F] [LinearOrder F]
+    [IsStrictOrderedRing F] (q : Kˣ) :
+    (∀ n : ℕ, qint q⁻¹ n = qint q n) ∧ (∀ n : ℕ, qfact q⁻¹ n = qfact q n) ∧
+    (∀ x y z t : ℕ, triSq q⁻¹ x y z t = triSq q x y z t) ∧
+    (∀ (a : Fin 4 → ℕ) (b : Fin 3 → ℕ) (lo hi : ℕ),
+      racahSum q⁻¹ a b lo hi = racahSum q a b lo hi) ∧
+    (∀ (t : Fin 4 → ℕ × ℕ × ℕ × ℕ) (a : Fin 4 → ℕ) (b : Fin 3 → ℕ) (lo hi : ℕ),
+      sixjSq q⁻¹ t a b lo hi = sixjSq q t a b lo hi) ∧
+    twistRatio q = (q : K) ^ 4 ∧ twistRatio q⁻¹ = inv (twistRatio q) ∧
+    (∀ p : Fˣ, 1 < (p : F) → twistRatio p⁻¹ ≠ twistRatio p) :=
+  ⟨qint_inv q, qfact_inv q, triSq_inv q, racahSum_inv q, sixjSq_inv q, twistRatio_eq q,
+    twistRatio_mirror q, fun p hp => twistRatio_ne_mirror p hp⟩
+
 end QOU.Nuclear.TetrahedronMirrorInvariance
