@@ -39,11 +39,13 @@ By variational stationarity $\partial E_{\mathrm{def}} / \partial\beta_2 |_{\bet
 $$\Delta_{\beta^-}^{\mathrm{HF}} B_{\mathrm{sh}}(Z, N) = \bigl(S_0(Z + 1, N - 1) - S_0(Z, N)\bigr)\,e^{-\bar{\theta}_{\mathrm{eff}}^2} + \frac{\eta_{\mathrm{BW}}}{8}\bigl(C_2^{\mathrm{BW}}(Z + 1, A) - C_2^{\mathrm{BW}}(Z, A)\bigr)(\Delta\beta_2)^2$$
 (with $\eta_{\mathrm{BW}} = 1$ unnormalized or $\eta_{\mathrm{BW}} = \frac{5}{2\pi}$ for spherical-harmonic $Y_{20}$ stiffness $\frac{5}{4\pi} C_2^{\mathrm{BW}} \beta_2^2$).
 
-### M5. Wigner `SU(4)` Supermultiplet Symmetry Kink `|N - Z|(|N - Z| + 4)` vs `(N - Z)²` & Lipkin–Nogami Deformed Gap Smoothing
-1. **Wigner `SU(4)` Casimir ablation (`I = N - Z ↦ I - 2`):**
+### M5. Linear Symmetry Kink `|N - Z|(|N - Z| + 4) = 4T(T+2)` vs `(N - Z)²` & Lipkin–Nogami Deformed Gap Smoothing
+
+> **Relabel (owner card 2026-12-11, "Relabel now + preregistered T(T+4) arm (Recommended)").** The term `|N - Z|(|N - Z| + 4)` below is `4T(T+2)` with `T = |N - Z|/2`. It is not the Wigner `SU(4)` Casimir of the supermultiplet `(T, 0, 0)`, which is `T(T+4) = |N - Z|(|N - Z| + 8)/4`. The arms, their arithmetic and their results are unchanged; only the name changes. Arm identifiers containing `su4` are kept as identifiers.
+1. **Linear-kink ablation (`I = N - Z ↦ I - 2`):**
    - Pure parabola control: $C_{\mathrm{par}}(I) = I^2$ (step $4(|I| - 1)$ for $I \ge 2$; `0` at $I = 1$).
-   - Virial kinetic parabola + Wigner `SU(4)` Majorana interaction: $\frac{1}{2}\bigl(I^2 + |I|(|I| + 4)\bigr) = |I|(|I| + 2)$ (step $4|I| = 4(|I| - 1) + 4$ for $I \ge 2$).
-   - Full Wigner `SU(4)` supermultiplet Casimir $4 T(T + 2)$: $C_{\mathrm{SU}(4)}(I) = |I|(|I| + 4) = I^2 + 4|I|$ (step $4(|I| + 1) = 4(|I| - 1) + 8$ for $I \ge 2$; `0` at $I = 1$; invariant under $\Delta Z = -2, \Delta N = -2$ $\alpha$-decay!).
+   - Virial kinetic parabola + linear-kink interaction half: $\frac{1}{2}\bigl(I^2 + |I|(|I| + 4)\bigr) = |I|(|I| + 2)$ (step $4|I| = 4(|I| - 1) + 4$ for $I \ge 2$).
+   - Full linear-kink form $4 T(T + 2)$ (not the `SU(4)` Casimir $T(T+4)$): $C_{\mathrm{kink}}(I) = |I|(|I| + 4) = I^2 + 4|I|$ (step $4(|I| + 1) = 4(|I| - 1) + 8$ for $I \ge 2$; `0` at $I = 1$; invariant under $\Delta Z = -2, \Delta N = -2$ $\alpha$-decay!).
 2. **Lipkin–Nogami deformed gap smoothing (`k = 12` FCC coordination $\implies \Omega = 6$ Kramers pairs):**
    Particle-number projection ($\lambda_2 = G/4$, Lipkin 1960; Nogami 1964) lifts the spherical $\Omega = 6$ pairing gap from mean-field BCS $\frac{\Omega}{2} G = 3\frac{w_{\mathrm{tet}}(q_0)}{\sqrt{A}}$ to the exact Racah seniority three-point gap $\frac{\Omega + 1}{2} G = \frac{7}{2}\frac{w_{\mathrm{tet}}(q_0)}{\sqrt{A}}$, while Nilsson level spreading $\bar{\theta}_{\mathrm{eff}}^2 \in [0, 1)$ smoothly quenches the $+2\lambda_2 (1 - \bar{\theta}_{\mathrm{eff}}^2)$ degeneracy boost:
    $$\Delta_{\mathrm{LN}}(A, \bar{\theta}_{\mathrm{eff}}) = \frac{7 - \bar{\theta}_{\mathrm{eff}}^2}{2}\,\frac{w_{\mathrm{tet}}(q_0)}{\sqrt{A}}, \qquad \delta_{np}(A) = \frac{6\,w_{\mathrm{tet}}(q_0)}{A}.$$
