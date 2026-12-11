@@ -2277,10 +2277,6 @@
    "field-class": 2,
    "field-tactic": 4
   },
-  "QOU/Confinement/IsospinRaisingRoundTrip.lean": {
-   "field-class": 1,
-   "field-tactic": 35
-  },
   "QOU/Confinement/LeftLineDefinition.lean": {
    "field-class": 1
   },
@@ -2318,17 +2314,9 @@
    "field-class": 2,
    "field-tactic": 11
   },
-  "QOU/Confinement/RightHandedSingletChannel.lean": {
-   "field-class": 1,
-   "field-tactic": 14
-  },
   "QOU/Confinement/RightLineTraceObstruction.lean": {
    "field-class": 2,
    "field-tactic": 28
-  },
-  "QOU/Confinement/T35WeakVertexTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 3
   },
   "QOU/Confinement/TLIsXXZChain.lean": {
    "field-class": 1,
@@ -2365,14 +2353,6 @@
   "QOU/Confinement/WritheIndexCharacterH2.lean": {
    "field-class": 1,
    "field-tactic": 4
-  },
-  "QOU/Confinement/YukawaStrandOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 16
-  },
-  "QOU/Confinement/YukawaTypeStrength.lean": {
-   "field-class": 1,
-   "field-tactic": 5
   },
   "QOU/Confinement/YukawaVacuumPairing.lean": {
    "field-class": 2
@@ -3508,10 +3488,6 @@
    "field-class": 4,
    "field-tactic": 1
   },
-  "QOU/Nuclear/BetaRoutesTwoTerm.lean": {
-   "field-class": 1,
-   "field-tactic": 14
-  },
   "QOU/Nuclear/BirkhoffAmplitudeE.lean": {
    "field-class": 11,
    "field-tactic": 1
@@ -3561,10 +3537,6 @@
   },
   "QOU/Nuclear/CoefficientPurity.lean": {
    "field-class": 1
-  },
-  "QOU/Nuclear/ColourFactorDeligne.lean": {
-   "field-class": 1,
-   "field-tactic": 18
   },
   "QOU/Nuclear/ColourReconnectionStokesAssembly.lean": {
    "field-class": 4,
@@ -3755,7 +3727,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/InterfaceScalar.lean": {
-   "field-class": 13,
+   "field-class": 8,
    "field-tactic": 9
   },
   "QOU/Nuclear/K2TensorSquareGGMGauge.lean": {
