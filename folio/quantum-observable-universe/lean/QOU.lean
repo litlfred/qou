@@ -1310,6 +1310,7 @@ import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
 import QOU.EightfoldWay.KaonChannelRangeFromStrands
 import QOU.EightfoldWay.PionOffsetFusionRules
 import QOU.EightfoldWay.MesonCableAverageReadings
+import QOU.EightfoldWay.NonTraceMesonMassCandidates
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
