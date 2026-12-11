@@ -63,11 +63,6 @@
    "pr": "front-C kappa-family (stacked on #11624)",
    "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
   },
-  "BraidKnotOctonion/MarkovQuotientCounit.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: the Hecke section is about SeminormalRep.wtrace (the Ocneanu trace through the seminormal two-row blocks), its radical and TraceQuot, all built over a field (Hoefsmit denominators, semisimplicity at generic q); no field_simp."
-  },
   "BraidKnotOctonion/MarkovTraceEveryStrandCount.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -250,11 +245,6 @@
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (7 errors; first: failed to synthesize HPow K ℤ ?m.12). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "HeckeTemperleyLieb/QHeatKernelRate.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: cellBracketSqSum uses integer powers q^c over cell contents c (zpow, needs a group with zero) and heatRate_block is the block eigenvalue of QJucysMurphyEigen.barSymJMSum_block_eigenvalue_of_pos, which is built on the seminormal (Hoefsmit) blocks over a field. The one field_simp was replaced by a unit certificate."
   },
   "HeckeTemperleyLieb/QHeatKernelRecursion.lean": {
    "field-class": 1,
@@ -757,11 +747,6 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (5 errors; first: failed to synthesize NoZeroDivisors K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/BringsSurface/GlobalSymmetrizer.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: one file-level binder; phi, pairW and gsym are built from seminormalParam (HeckeTemperleyLieb.SeminormalRep), the Hoefsmit seminormal coefficient, which is defined over a field because it divides by quantum integers."
-  },
   "QOU/BringsSurface/TorusEvaluationBlockRank.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -823,16 +808,6 @@
    "field-class": 1,
    "pr": "#11549",
    "reason": "Hermite–Hadamard telescoping bounds over a strictly ordered field, with step L/N and midpoint/trapezoid weights 1/2 inside the inequalities. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
-  },
-  "QOU/Core/CoordinationBulkCriterion.lean": {
-   "field-class": 4,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: HasBulk is the surface fraction Asurf A / A vanishing at top, a division by an arbitrary positive A, and the dominance proofs pick thresholds B^q/c and eps/2; this needs every positive element invertible, i.e. an ordered field (same reason as KIndependenceNearOne). VanishesAtTop is now over CommRing; the field_simp is replaced by a certificate."
-  },
-  "QOU/Core/CoordinationSurfaceDeficit.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: the binder is perNucleon_rationalSurface_plateau_dominance over an ordered field: it divides by arbitrary positive A and builds the threshold delta/(C+1), so it needs every positive element invertible. Both field_simp calls are replaced by certificates."
   },
   "QOU/Core/CutApply.lean": {
    "field-class": 1,
@@ -1215,31 +1190,6 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv F F F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/MassTheory/Backing/HeckeRadicalIsTlKernel.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: one file-level [Field K] [CharZero K] binder. Every item is about wtrace (the seminormal Ocneanu trace at z = q^3/(q^2+1)) and its radical, read through seminormalRep_skeinRelator_oneRow; the Hoefsmit seminormal matrices have entries 1/[c]_q, which exist only over a field. The TL side (skeinToTL) is already over a ring upstream."
-  },
-  "QOU/MassTheory/Backing/KnotFactorSpectralDerivation.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: the spectral identity (first half) is already over any CommRing with Ring.inverse; the one [Field K] binder is the two-row survival section, which uses eq_wtrace_of_markov and seminormalRep traces (entries 1/[c]_q, field-only upstream) to expand every Markov trace in seminormal characters."
-  },
-  "QOU/MassTheory/Backing/WenzlQmnSynergy.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: one [Field K] binder: the statement is the character expansion of every Markov trace in SeminormalRep.seminormalRep traces (ocneanuMarkovTraceEveryZ, Hoefsmit seminormal form with 1/[c]_q entries), defined over a field upstream."
-  },
-  "QOU/MassTheory/Backing/Wigner2Coefficient.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: one [Field K] binder: the trace is of the Hoefsmit seminormal representation (SeminormalRep.seminormalGen, seminormalParam a_rho with 1/[rho]_q and zpow q^(2 rho)), defined over a field upstream; the a_rho + a_{-rho} step uses GenericParameter.zpow_ne_one."
-  },
-  "QOU/MassTheory/Backing/YLambdaClosedFormWenzlBridge.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: one [Field K] binder: the closed form expands every Markov trace in seminormal characters (SeminormalRep.seminormalRep, field-only upstream) with weights wenzlWeight r (q^2), and the level-uniqueness step divides by 1 - Q^r."
-  },
   "QOU/MassTheory/ColouredJonesResidue.lean": {
    "field-class": 1,
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
@@ -1440,11 +1390,6 @@
    "field-class": 1,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize HDiv ℕ ℕ R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: one FieldBridge section binder. Its theorems compare dMod2_3333 (now a CommRing def) with the field quantum integers qInt2/qInt3 (MassTheory.GPMTThreeRowCumulantBridge) and qInt4/dMod211_eq_neg_qInt3_div/dMod1111_eq_inv_qInts (MassTheory.H4GPMTModifiedDimensionCumulants, field section). The identities also use 0⁻¹ = 0 when [3],[5],[6] vanish (hypotheses only q, q²+1, q⁴+1 ≠ 0), so they have no ring form with the same hypotheses. All 13 field_simp were replaced by unit certificates; dMod2_3333_neg_of_pos is now over an ordered comm ring."
   },
   "QOU/Nuclear/StokesIndexCount52.lean": {
    "field-class": 1,
