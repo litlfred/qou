@@ -27,8 +27,7 @@ $$
 
 The two octets are one flavour irrep counted with the multiplicity
 $\dim S^{(2,1)} = 2$ of its Hecke partner, not two different multiplets.  The
-decuplet is treated in [the preceding
-proposition](#prop:borromean-decuplet); the octet is the subject here.
+octet is the subject here.
 
 ## The eight states
 
