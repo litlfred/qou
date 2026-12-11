@@ -127,17 +127,6 @@
     "limit-existence"
    ]
   },
-  "MassTheory/MTower/ColourFidelityReal.lean": {
-   "towerMass": [
-    "limit-existence"
-   ],
-   "towerMassD": [
-    "limit-existence"
-   ],
-   "towerMassS": [
-    "limit-existence"
-   ]
-  },
   "MassTheory/MTower/SuqHaarReal.lean": {
    "IsWoronowiczHaarSpectral": [
     "limit-existence"
