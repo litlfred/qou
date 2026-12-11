@@ -2,7 +2,7 @@
 # qou-gg5r
 $schema: bean/1.0.0
 title: 'Base ring: restate GammaGammaEndpointSelection over a commutative ring with q : Kˣ'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
@@ -10,7 +10,7 @@ tags:
     - 7c
     - base-ring
 created_at: 2026-12-04T22:40:00Z
-updated_at: 2026-12-04T23:59:00Z
+updated_at: 2026-12-11T14:55:00Z
 parent: qou-s028
 ---
 
@@ -25,3 +25,5 @@ Pure algebra; no measured value enters.
 ## Progress (2026-12-04, BR-5)
 
 Five stacked PRs, merge in order: #11586 (HopfMesonField) → #11588 (H2Confinement, `q : Kˣ`, `IsUnit (q²+1)`) → #11590 (H3Definitions over CommRing) → #11592 (VertexChain algebra) → #11596 (TwistLeptonHopf algebra + exception entry). Markers 43/13 → 17/3. Remainder (23/20 sign table, positivity/boundary lemmas, ElectronNotTwoPhoton-bound neutral pair, master theorem) stays ordered-field as a shrink-only exception. Close when #11596 merges.
+
+Done 2026-12-05: 11586, 11588 merged; 3/5–5/5 landed via merge train #11812.
