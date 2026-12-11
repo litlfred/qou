@@ -81,6 +81,7 @@ body.showq .q{display:block}
 <select id="topic" aria-label="Topic"><option value="">Any topic</option></select>
 <select id="auth" aria-label="Authority"><option value="">Any authority</option></select>
 <select id="stat" aria-label="Status"><option value="">Any status</option></select>
+<select id="mile" aria-label="Milestone"><option value="">Any milestone</option></select>
 </div>
 <label class="toggle"><input type="checkbox" id="showq"> Show original words where kept</label>
 <p class="count" id="count">Loading…</p>
@@ -90,7 +91,7 @@ body.showq .q{display:block}
 <script>
 {
 const OPEN=new Set(["raised","triaged","recommended"]);
-const KIND={ruling:"Ruling","working-instruction":"Working instruction","standing-rule":"Standing rule",editorial:"Editorial","research-direction":"Research direction",scope:"Scope",adjudication:"Adjudication",gate:"Gate","agent-choice":"Agent choice","public-comment":"Public comment","change-set":"Change-set (PR)"};
+const KIND={ruling:"Ruling","working-instruction":"Working instruction","standing-rule":"Standing rule",editorial:"Editorial","research-direction":"Research direction",scope:"Scope",adjudication:"Adjudication",gate:"Gate","agent-choice":"Agent choice","public-comment":"Public comment","change-set":"Change-set (PR)","named-choice":"Named choice"};
 const AUTH={"own-tap":"Own tap","own-words":"Own words","standing-rule":"Standing rule",delegated:"Delegated",gate:"Gate",unrecorded:"Anchor not recorded"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -106,10 +107,11 @@ function init(data){
   opt("topic",Object.keys(tc).sort((a,b)=>tc[b]-tc[a]));
   opt("auth",[...new Set(D.map(r=>r.authority).filter(Boolean))],AUTH);
   opt("stat",[...new Set(D.map(r=>r.status))]);
+  opt("mile",[...new Set(D.map(r=>r.milestone).filter(Boolean))],{"qou-nt00":"N-table to zero (qou-nt00)"});
   $("legend").innerHTML=kinds.map(k=>`<span><i style="background:${color(k)}"></i>${esc(KIND[k]||k)}</span>`).join("");
   $("n-open").textContent=D.filter(r=>OPEN.has(r.status)).length;
   $("n-closed").textContent=D.filter(r=>!OPEN.has(r.status)).length;
-  const h=location.hash.slice(1);if(["open","closed","all"].includes(h))view=h;else if(byId[h]){view="all";open.add(h)}
+  const h=location.hash.slice(1);if(h==="ntable"){view="all";$("mile").value="qou-nt00"}else if(["open","closed","all"].includes(h))view=h;else if(byId[h]){view="all";open.add(h)}
   drawStrip();render();
   if(byId[h])setTimeout(()=>document.getElementById("r-"+h)?.scrollIntoView({block:"center"}),50);
 }
@@ -123,8 +125,8 @@ function drawStrip(){
   $("ticks").innerHTML=`<span>${all[0]}</span><span>${week?"Week of "+week+" · click again to clear":"Click a week to filter"}</span><span>${all.at(-1)}</span>`;
 }
 function rows(){
-  const q=$("q").value.trim().toLowerCase(),k=$("kind").value,t=$("topic").value,a=$("auth").value,s=$("stat").value;
-  return D.filter(r=>(view==="all"||(view==="open")===OPEN.has(r.status))&&(!k||r.kind===k)&&(!t||(r.topics||[]).includes(t))&&(!a||r.authority===a)&&(!s||r.status===s)
+  const m=$("mile").value,q=$("q").value.trim().toLowerCase(),k=$("kind").value,t=$("topic").value,a=$("auth").value,s=$("stat").value;
+  return D.filter(r=>(view==="all"||(view==="open")===OPEN.has(r.status))&&(!k||r.kind===k)&&(!t||(r.topics||[]).includes(t))&&(!a||r.authority===a)&&(!s||r.status===s)&&(!m||r.milestone===m)
     &&(!week||wkOf((r.decidedAt||r.raisedAt||"").slice(0,10))===week)
     &&(!q||JSON.stringify([r.id,r.title,r.statement,r.decides,r.options,r.sources,r.effects,r.topics]).toLowerCase().includes(q)));
 }
@@ -139,6 +141,8 @@ function detail(r){
   if(r.options?.length)parts.push(`<h3>Options considered</h3><ul class="opts">${r.options.map(o=>`<li class="${o.chosen?"c":"n"}">${esc(o.label)}${o.recommended?' <span class="badge">recommended</span>':""}${o.does?` — ${esc(o.does)}`:""}</li>`).join("")}</ul>`);
   if(r.debate?.length)parts.push(`<h3>Debate</h3><ul>${r.debate.map(x=>`<li><b>${esc(x.by)}</b>: ${esc(x.position)}${x.source?" · "+refLink(x.source):""}</li>`).join("")}</ul>`);
   parts.push(`<h3>Who took part</h3><div class="chips">${r.participants.map(p=>`<span class="chip">${esc(p.name||p.id)} · ${esc(p.role)}</span>`).join("")}</div>`);
+  if(r.milestone)parts.push(`<h3>Milestone</h3><p>${esc(r.milestone)}</p>`);
+  if(r.outcome)parts.push(`<h3>Outcome</h3><p>${esc(r.outcome)}</p>`);
   parts.push(`<h3>Authority</h3><p>${esc(AUTH[r.authority]||r.authority||"—")}</p>`);
   const sup=[];if(r.supersededBy)sup.push(`Superseded by ${jump(r.supersededBy)}`);if(r.supersedes?.length)sup.push(`Supersedes ${r.supersedes.map(jump).join(", ")}`);if(r.duplicateOf)sup.push(`Duplicate of ${jump(r.duplicateOf)}`);
   if(sup.length)parts.push(`<p>${sup.join(" · ")}</p>`);
@@ -157,12 +161,12 @@ function render(){
   $("more").hidden=R.length<=shown;
 }
 document.addEventListener("click",e=>{
-  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const id=j.dataset.jump;view="all";open.add(id);for(const s of["q","kind","topic","auth","stat"])$(s).value="";week=null;const R=rows();shown=Math.max(shown,R.findIndex(r=>r.id===id)+20);drawStrip();render();location.hash=id;document.getElementById("r-"+id)?.scrollIntoView({block:"center"});return}
+  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const id=j.dataset.jump;view="all";open.add(id);for(const s of["q","kind","topic","auth","stat","mile"])$(s).value="";week=null;const R=rows();shown=Math.max(shown,R.findIndex(r=>r.id===id)+20);drawStrip();render();location.hash=id;document.getElementById("r-"+id)?.scrollIntoView({block:"center"});return}
   const b=e.target.closest("li.r>button");if(b){const id=b.dataset.id;open.has(id)?open.delete(id):open.add(id);render();document.getElementById("r-"+id)?.querySelector("button").focus();return}
   const w=e.target.closest(".wk");if(w){week=week===w.dataset.w?null:w.dataset.w;shown=100;drawStrip();render();return}
   const t=e.target.closest(".tabs button");if(t){view=t.id.slice(2);shown=100;location.hash=view;render()}
 });
-for(const s of["q","kind","topic","auth","stat"])$(s).addEventListener("input",()=>{shown=100;render()});
+for(const s of["q","kind","topic","auth","stat","mile"])$(s).addEventListener("input",()=>{shown=100;render()});
 $("more").addEventListener("click",()=>{shown+=100;render()});
 $("showq").addEventListener("change",e=>document.body.classList.toggle("showq",e.target.checked));
 if(window.DECISIONS)init(window.DECISIONS);

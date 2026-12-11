@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1142",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N38: Derived: the four slot charges are distinct, so the Georgi–Glashow slot assignment is the unique map reproducing the quark charges (slot from even shape)",
+  "decides": "Can named choice N38 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N38: Derived: the four slot charges are distinct, so the Georgi–Glashow slot assignment is the unique map reproducing the quark charges (slot from even shape).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L47",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L47"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 43"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 42,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N38]{#named-choice-n38}",
+    "statementCell": "Derived: the four slot charges are distinct, so the Georgi–Glashow slot assignment is the unique map reproducing the quark charges ([slot from even shape](#prop:slot-from-even-shape)).",
+    "restsOnCell": ":refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}, :refterm[N37]{#named-choice-n37}",
+    "ids": [
+      "N38"
+    ],
+    "counted": false
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N26, N34, N37."
+}

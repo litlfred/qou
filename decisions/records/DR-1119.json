@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1119",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N4: Derived: with the quark charges $\\tfrac23$ and $-\\tfrac13$ fixed by N26, N37 and N12, a three-strand baryon of charge $+1$ has two up strands and one down strand, and one of…",
+  "decides": "Can named choice N4 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N4: Derived: with the quark charges $\\tfrac23$ and $-\\tfrac13$ fixed by N26, N37 and N12, a three-strand baryon of charge $+1$ has two up strands and one down strand, and one of charge $0$ has one up and two down.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L24",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L24"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 20"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 19,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N4]{#named-choice-n4}",
+    "statementCell": "Derived: with the quark charges $\\tfrac23$ and $-\\tfrac13$ fixed by :refterm[N26]{#named-choice-n26}, :refterm[N37]{#named-choice-n37} and :refterm[N12]{#named-choice-n12}, a three-strand baryon of charge $+1$ has two up strands and one down strand, and one of charge $0$ has one up and two down.",
+    "restsOnCell": ":refterm[N12]{#named-choice-n12}, :refterm[N26]{#named-choice-n26}, :refterm[N37]{#named-choice-n37}",
+    "ids": [
+      "N4"
+    ],
+    "counted": false
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N12, N26, N37."
+}

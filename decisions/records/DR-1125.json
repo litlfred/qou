@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1125",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N13: Moved to a cited premise (the Ocneanu–Jones ribbon trace on the Temperley–Lieb tower, listed under cited premises below) together with N46: on the pre-transcription centraliser…",
+  "decides": "Can named choice N13 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N13: Moved to a cited premise (the Ocneanu–Jones ribbon trace on the Temperley–Lieb tower, listed under cited premises below) together with N46: on the pre-transcription centraliser tower $\\mathrm{TL}_n([2]_q)$, planar loop contraction $[2]_q\\,\\tau_{n+1}(x\\,e_n) = \\tau_n(x)$ under $\\sigma_n = q - e_n$ forces $[2]_q^2 b = 1$, zero level-three Markov defect, and $[2]_q\\,\\tau_{n+1}(x\\,\\sigma_n) = q^2\\tau_n(x)$ ($z = q^3/(q^2+1)$, Markov trace selection), whereas on any full finite sector or post-transcription unit algebra $\\mathrm{End}(W_s)$, cyclicity forbids any non-constant diagonal twist and uniquely forces the equal-weight trace $1/\\dim W_s$ (retiring N33 and N14).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L30",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L30"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 26"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 25,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N13]{#named-choice-n13}",
+    "statementCell": "Moved to a cited premise (the Ocneanu–Jones ribbon trace on the Temperley–Lieb tower, listed under cited premises below) together with :refterm[N46]{#named-choice-n46}: on the pre-transcription centraliser tower $\\mathrm{TL}_n([2]_q)$, planar loop contraction $[2]_q\\,\\tau_{n+1}(x\\,e_n) = \\tau_n(x)$ under $\\sigma_n = q - e_n$ forces $[2]_q^2 b = 1$, zero level-three Markov defect, and $[2]_q\\,\\tau_{n+1}(x\\,\\sigma_n) = q^2\\tau_n(x)$ ($z = q^3/(q^2+1)$, [Markov trace selection](#prop:markov-trace-frobenius-selection)), whereas on any full finite sector or post-transcription unit algebra $\\mathrm{End}(W_s)$, cyclicity forbids any non-constant diagonal twist and uniquely forces the equal-weight trace $1/\\dim W_s$ (retiring :refterm[N33]{#named-choice-n33} and :refterm[N14]{#named-choice-n14}).",
+    "restsOnCell": ":refterm[N46]{#named-choice-n46}",
+    "ids": [
+      "N13"
+    ],
+    "counted": false
+  },
+  "outcome": "cited-premise",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N14, N33, N46."
+}

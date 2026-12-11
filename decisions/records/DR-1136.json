@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1136",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N29: Retired as a gauge: for every primitive $\\Omega$-th root $\\zeta$ the charge-neutral elements of the Reeb step $\\varphi = \\zeta^n$ are those of weight divisible by $\\Omega$…",
+  "decides": "Can named choice N29 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N29: Retired as a gauge: for every primitive $\\Omega$-th root $\\zeta$ the charge-neutral elements of the Reeb step $\\varphi = \\zeta^n$ are those of weight divisible by $\\Omega$, independent of the choice of primitive root, and taking the positive crossing as forward time is a convention (braiding orientation).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L41",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L41"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 37"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 36,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N29]{#named-choice-n29}",
+    "statementCell": "Retired as a gauge: for every primitive $\\Omega$-th root $\\zeta$ the charge-neutral elements of the Reeb step $\\varphi = \\zeta^n$ are those of weight divisible by $\\Omega$, independent of the choice of primitive root, and taking the positive crossing as forward time is a convention ([braiding orientation](#rem:i-as-braiding-orientation)).",
+    "restsOnCell": "—",
+    "ids": [
+      "N29"
+    ],
+    "counted": false
+  },
+  "outcome": "retired",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11"
+}

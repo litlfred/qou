@@ -1,0 +1,60 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1131",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N21: Merged into the energy unit: binding energies are expressed in the unit $U = m_e/f$ with $f = q^2(q^2-1)/(q^4+1)$, while $Q_\\beta(n)$ is a comparison value only",
+  "decides": "Can named choice N21 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N21: Merged into the energy unit: binding energies are expressed in the unit $U = m_e/f$ with $f = q^2(q^2-1)/(q^4+1)$, while $Q_\\beta(n)$ is a comparison value only.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L36",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L36"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 32"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 31,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N21]{#named-choice-n21}",
+    "statementCell": "Merged into the energy unit: binding energies are expressed in the unit $U = m_e/f$ with $f = q^2(q^2-1)/(q^4+1)$, while $Q_\\beta(n)$ is a comparison value only.",
+    "restsOnCell": "—",
+    "ids": [
+      "N21"
+    ],
+    "counted": false
+  },
+  "outcome": "merged",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11"
+}

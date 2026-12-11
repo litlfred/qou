@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1150",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N49: Merged into N47: once N47 sets the touching-nucleon diameter $d = \\tfrac32\\bar\\lambda_\\pi$ ($d^2 = 2$ in $D_3$ units), the Vietoris–Rips contact flag complex $d^2 \\le 2$ includes…",
+  "decides": "Can named choice N49 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N49: Merged into N47: once N47 sets the touching-nucleon diameter $d = \\tfrac32\\bar\\lambda_\\pi$ ($d^2 = 2$ in $D_3$ units), the Vietoris–Rips contact flag complex $d^2 \\le 2$ includes all six edges of every $K_4$ $\\alpha$-tetrahedron and excludes octahedral Delaunay cross-diagonals at $d^2 = 4 > 2$ without an independent cutoff choice.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L55",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L55"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 51"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 50,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N49]{#named-choice-n49}",
+    "statementCell": "Merged into :refterm[N47]{#named-choice-n47}: once :refterm[N47]{#named-choice-n47} sets the touching-nucleon diameter $d = \\tfrac32\\bar\\lambda_\\pi$ ($d^2 = 2$ in $D_3$ units), the Vietoris–Rips contact flag complex $d^2 \\le 2$ includes all six edges of every $K_4$ $\\alpha$-tetrahedron and excludes octahedral Delaunay cross-diagonals at $d^2 = 4 > 2$ without an independent cutoff choice.",
+    "restsOnCell": ":refterm[N47]{#named-choice-n47}",
+    "ids": [
+      "N49"
+    ],
+    "counted": false
+  },
+  "outcome": "merged",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N47."
+}
