@@ -2269,8 +2269,7 @@
    "field-class": 1
   },
   "QOU/Confinement/HyperchargeGradingNoGo.lean": {
-   "field-class": 2,
-   "field-tactic": 4
+   "field-class": 1
   },
   "QOU/Confinement/LeftLineDefinition.lean": {
    "field-class": 1
@@ -3494,10 +3493,6 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/Nuclear/BorromeanFlavourPivotalUnification.lean": {
-   "field-class": 2,
-   "field-tactic": 15
-  },
   "QOU/Nuclear/BringLatticeRanks.lean": {
    "field-class": 2
   },
@@ -3551,10 +3546,6 @@
   "QOU/Nuclear/DFrameClosedFormExponents.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QOU/Nuclear/DFrameEigenphaseBarOdd.lean": {
-   "field-class": 2,
-   "field-tactic": 4
   },
   "QOU/Nuclear/DFrameRungOnePhase.lean": {
    "field-class": 1,
@@ -3856,7 +3847,7 @@
    "field-tactic": 2
   },
   "QOU/Nuclear/QPochhammerPoles.lean": {
-   "field-class": 6
+   "field-class": 3
   },
   "QOU/Nuclear/QuantumTraceFamilyCoth.lean": {
    "field-class": 1,
