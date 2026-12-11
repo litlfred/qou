@@ -113,59 +113,67 @@ theorem corpus_q_sq (hP : P * P = P) (hD : D = P * D * (1 - P) + (1 - P) * D * P
 
 end Abstract
 
-/-! ## On Podleś spinors -/
+/-! ## On Podleś spinors
+
+Stated pointwise on `Spinor q = A × A`, as maps of the underlying pairs: `qchir`, `proj1` and the
+corpus operator `qDirac` are written by their action, so no endomorphism-module structure is used
+here. The abstract identities above are the algebra form of the same computation. -/
 
 /-- The `q`-chirality on `A ⊕ A`: `diag(1, −q²)`, the `q`-Reeb field on `F 1 ⊕ F (−1)`
 (`qreeb_plus`, `qreeb_minus`, after dividing by `1 − q⁻²`). -/
-noncomputable def qchir : Module.End R (Spinor q) :=
-  LinearMap.prodMap LinearMap.id (-((q : R) * q) • LinearMap.id)
+def qchir (p : Spinor q) : Spinor q := (p.1, -((q : R) * q) • p.2)
 
 @[simp] theorem qchir_apply (p : Spinor q) : qchir q p = (p.1, -((q : R) * q) • p.2) := rfl
 
 /-- The projection onto the first summand. -/
-noncomputable def proj1 : Module.End R (Spinor q) :=
-  LinearMap.prodMap LinearMap.id 0
+def proj1 (p : Spinor q) : Spinor q := (p.1, 0)
 
-theorem qchir_eq : qchir q = qChirality (proj1 q) ((q : R) * q) := by
-  ext p <;> simp [qChirality, proj1]
-  exact neg_smul ((q : R) * q) p
+@[simp] theorem proj1_apply (p : Spinor q) : proj1 q p = (p.1, 0) := rfl
 
-theorem proj1_idem : proj1 q * proj1 q = proj1 q := by ext p <;> simp [proj1]
+/-- `qchir` is the `q`-chirality `Γ_t = P − t(1 − P)` of `proj1` at `t = q²`, pointwise. -/
+theorem qchir_eq (p : Spinor q) : qchir q p = proj1 q p - ((q : R) * q) • (p - proj1 q p) := by
+  ext
+  · simp
+  · simp only [qchir_apply, proj1_apply, Prod.snd_sub, Prod.smul_snd, sub_zero]
+    rw [zero_sub]; exact neg_smul ((q : R) * q) p.2
 
-theorem dirac_split :
-    dirac q = proj1 q * dirac q * (1 - proj1 q) + (1 - proj1 q) * dirac q * proj1 q := by
-  ext p <;> simp [proj1]
+theorem proj1_idem (p : Spinor q) : proj1 q (proj1 q p) = proj1 q p := rfl
+
+/-- The corpus operator `𝒟 = q⁻¹ D + b Γ_q` on spinors, written by its action. -/
+noncomputable def qDirac (qinv b : R) (p : Spinor q) : Spinor q :=
+  qinv • dirac q p + b • qchir q p
 
 /-- **The corpus operator with the `q`-Reeb lift on Podleś spinors.**
-`(q⁻¹D + bΓ_q)² = q⁻²D² + q⁻¹b(1 − q²)D + b²(P + q⁴(1 − P))`. -/
-theorem podles_corpus_q_sq (qinv b : R) :
-    corpusDirac qinv b (dirac q) (qchir q) * corpusDirac qinv b (dirac q) (qchir q) =
-      (qinv * qinv) • (dirac q * dirac q) + (qinv * b * (1 - (q : R) * q)) • dirac q +
-        (b * b) • (proj1 q + ((q : R) * q * ((q : R) * q)) • (1 - proj1 q)) := by
-  rw [qchir_eq]; exact corpus_q_sq (proj1_idem q) (dirac_split q) qinv b _
+`(q⁻¹D + bΓ_q)² = q⁻²D² + q⁻¹b(1 − q²)D + b²(P + q⁴(1 − P))`, pointwise. -/
+theorem podles_corpus_q_sq (qinv b : R) (p : Spinor q) :
+    qDirac q qinv b (qDirac q qinv b p) =
+      (qinv * qinv) • dirac q (dirac q p) + (qinv * b * (1 - (q : R) * q)) • dirac q p +
+        (b * b) • (proj1 q p + ((q : R) * q * ((q : R) * q)) • (p - proj1 q p)) := by
+  simp only [qDirac, dirac_apply, qchir_apply, proj1_apply, map_add, map_smul,
+    Prod.smul_mk, Prod.mk_add_mk, Prod.snd_sub, Prod.mk_sub_mk, smul_zero,
+    sub_zero, sub_self]
+  ext <;> simp <;> module
 
 /-- **Lowest level.** On `(α, 0)` the corpus operator `𝒟 = q⁻¹D + bΓ_q` satisfies
 `𝒟² = b(1 − q²)𝒟 + (q⁻² + q²b²)`: on the lowest Podleś spinors its eigenvalues are the roots
 of `λ² − b(1 − q²)λ − (q⁻² + q²b²)`. -/
 theorem lowest_charpoly_alpha (qinv b : R) :
-    let 𝒟 := corpusDirac qinv b (dirac q) (qchir q)
-    𝒟 (𝒟 (α q, 0)) = (b * (1 - (q : R) * q)) • 𝒟 (α q, 0) +
+    qDirac q qinv b (qDirac q qinv b (α q, 0)) =
+      (b * (1 - (q : R) * q)) • qDirac q qinv b (α q, 0) +
       (qinv * qinv + (q : R) * q * (b * b)) • ((α q, 0) : Spinor q) := by
-  intro 𝒟
-  simp only [𝒟, corpusDirac, LinearMap.add_apply, LinearMap.smul_apply, dirac_apply, qchir_apply,
-    map_smul, map_zero, field_alpha, field_beta, Prod.smul_mk, Prod.mk_add_mk, smul_zero,
-    zero_smul, add_zero, zero_add, smul_add, one_smul]
+  simp only [qDirac, dirac_apply, qchir_apply, map_add, map_smul, map_zero, field_alpha,
+    field_beta, Prod.smul_mk, Prod.mk_add_mk, smul_zero, zero_smul, add_zero, zero_add, smul_add,
+    one_smul]
   ext <;> simp <;> module
 
 /-- The same on `(0, β)`. -/
 theorem lowest_charpoly_beta (qinv b : R) :
-    let 𝒟 := corpusDirac qinv b (dirac q) (qchir q)
-    𝒟 (𝒟 (0, β q)) = (b * (1 - (q : R) * q)) • 𝒟 (0, β q) +
+    qDirac q qinv b (qDirac q qinv b (0, β q)) =
+      (b * (1 - (q : R) * q)) • qDirac q qinv b (0, β q) +
       (qinv * qinv + (q : R) * q * (b * b)) • ((0, β q) : Spinor q) := by
-  intro 𝒟
-  simp only [𝒟, corpusDirac, LinearMap.add_apply, LinearMap.smul_apply, dirac_apply, qchir_apply,
-    map_add, map_smul, map_zero, field_alpha, field_beta, Prod.smul_mk, Prod.mk_add_mk, smul_zero,
-    zero_smul, add_zero, zero_add, smul_add, one_smul, neg_smul]
+  simp only [qDirac, dirac_apply, qchir_apply, map_add, map_smul, map_zero, field_alpha,
+    field_beta, Prod.smul_mk, Prod.mk_add_mk, smul_zero, zero_smul, add_zero, zero_add, smul_add,
+    one_smul, neg_smul]
   ext <;> simp <;> module
 
 /-! ## The Levi-Civita lift factor from the Beggs–Majid connection (audit §9)
