@@ -3,6 +3,7 @@ import Mathlib.Algebra.Algebra.Hom
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import Mathlib.Data.Matrix.Basis
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.BigOperators
@@ -26,6 +27,9 @@ summing to `1`). A pivot `α` commutes with `ι e` and with every `f λ`, and ac
   big algebra is sent to the centre of the small one).
 * `blockCentreScalar_of_matrixUnits`: `BlockCentreScalar` holds for a central idempotent whose
   corner is spanned by a system of matrix units (the Wedderburn form of a split simple block).
+* `blockCentreScalar_of_endBlock`: if the block is the image of `End_k(V_μ)` on the path module
+  (a multiplicative linear map from matrices onto the corner), the matrix units exist, so
+  `BlockCentreScalar` holds.
 * `edge_weight_exists` (under `BlockCentreScalar`): `E (ι e · f λ) = w λ • e` for a scalar `w λ`.
 * `pivot_on_block`: a pivot `a + b J`, with `J` commuting with the small algebra and acting on
   the block by `κ`, commutes with the block and acts on it by `Δ = a + b κ`.
@@ -115,6 +119,42 @@ theorem blockCentreScalar_of_matrixUnits {m : ℕ} (u : Fin (m+1) → Fin (m+1) 
     _ = ∑ b, c 0 0 • u b b := by
         refine Finset.sum_congr rfl fun b _ => ?_; rw [hdiag, hconst]
     _ = c 0 0 • e := by rw [he, Finset.smul_sum]
+
+/-- **The block is `End(V_μ)`: matrix units come for free.** Suppose the `μ`-block is the image
+of the endomorphism algebra of the path module `V_μ = k^(m+1)`, written as matrices (`Matrix.toLin'`
+identifies `Matrix (Fin d) (Fin d) k` with `End_k(k^d)`): a `k`-linear, multiplicative map `φ`
+with `φ 1 = e` whose image is the corner `e B e`. Then `BlockCentreScalar` holds: the matrix units
+are the images of the elementary endomorphisms `E_ij`. -/
+theorem blockCentreScalar_of_endBlock {m : ℕ}
+    (φ : Matrix (Fin (m+1)) (Fin (m+1)) k →ₗ[k] B) (hφmul : ∀ M N, φ (M * N) = φ M * φ N)
+    (e : B) (he1 : φ 1 = e) (heid : e * e = e) (hecent : ∀ x : B, x * e = e * x)
+    (hsurj : ∀ y : B, ∃ M, e * y * e = φ M) : BlockCentreScalar (k := k) B e := by
+  have hsingle : ∀ (i j : Fin (m+1)) (c : k), φ (Matrix.single i j c) =
+      c • φ (Matrix.single i j 1) := by
+    intro i j c
+    rw [← map_smul, Matrix.smul_single, smul_eq_mul, mul_one]
+  have hexp : ∀ M : Matrix (Fin (m+1)) (Fin (m+1)) k,
+      φ M = ∑ i, ∑ j, M i j • φ (Matrix.single i j 1) := by
+    intro M
+    conv_lhs => rw [Matrix.matrix_eq_sum_single M]
+    simp only [map_sum]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => hsingle i j _
+  refine blockCentreScalar_of_matrixUnits (fun i j => φ (Matrix.single i j 1)) ?_ e ?_ heid
+    hecent ?_
+  · intro i j l n
+    rw [← hφmul]
+    by_cases hjl : j = l
+    · subst hjl; rw [Matrix.single_mul_single_same, mul_one, if_pos rfl]
+    · rw [Matrix.single_mul_single_of_ne (h := hjl), map_zero, if_neg hjl]
+  · rw [← he1, hexp]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j _ hji; simp [Matrix.one_apply_ne' hji]
+    · simp
+  · intro y
+    obtain ⟨M, hM⟩ := hsurj y
+    exact ⟨M, by rw [hM, hexp]⟩
 
 variable (ι : B →ₐ[k] A) (E : A →ₗ[k] B)
 

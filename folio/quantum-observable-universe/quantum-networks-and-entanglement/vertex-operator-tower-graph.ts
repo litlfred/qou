@@ -1,11 +1,12 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:vertex-operator-tower-graph",
-  title: "The vertex operator acts on the tower graph: the Bratteli path action and the Kron tower agree on commuting new-strand pivots",
+export default proposition({
+  label: "prop:vertex-operator-tower-graph",
+  lean: { ref: "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerStar.star_formula" },
+  title: "The vertex operator acts on the tower graph: given matrix units on each block, the Bratteli path action and the Kron tower agree on commuting new-strand pivots",
+  proofs: ["prf:vertex-operator-tower-graph"],
   uses: ["prop:vertex-operator-path-action", "prop:vertex-operator-kron-tower", "thm:jones-markov-trace"],
   cites: ["goodman-delaharpe-jones1989", "wenzl1988", "jones1983"],
-  tracking: ["qou-vtg1"],
   tags: ["vertex-operator", "tower-graph", "bratteli-graph", "kron-reduction", "quantum-dimension"],
   authorNotes: [
     {
@@ -30,6 +31,14 @@ export default conjecture({
         "edge_weight_mul_markov gives w y_mu = y_lambda from trace-compatible Markov values. Promotion to a " +
         "conditional proposition waits for the owner's card. blockCentreScalar_of_matrixUnits derives the " +
         "hypothesis from a matrix-unit system on the block. Audit section Dec 11.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Owner card 2026-12-11 (cmsg_01CLiYvjTLE97k3bqmy2GDQMSBYrAJkRjdZNVfrtQpKdTf): \"Promote, conditional on " +
+        "matrix units\". Promoted from conj:vertex-operator-tower-graph. The hypothesis can be read in End(V_mu): " +
+        "blockCentreScalar_of_endBlock. Bean qou-vtg1 closes with this.",
     },
   ],
 });
