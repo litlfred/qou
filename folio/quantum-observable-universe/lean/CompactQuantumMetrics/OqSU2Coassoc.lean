@@ -42,7 +42,7 @@ theorem coprod_coassoc :
       (Algebra.TensorProduct.map (AlgHom.id R A) (coprod q)).comp (coprod q) := by
   refine algHom_ext (B := A ⊗[R] (A ⊗[R] A)) (q := q) ?_ ?_ ?_ ?_ <;>
     simp only [AlgHom.comp_apply, coprod_alpha, coprod_beta, coprod_gamma, coprod_delta,
-      map_add, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgEquiv.toAlgHom_eq_coe,
+      map_add, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgEquiv.toAlgHom_apply,
       AlgHom.coe_coe, add_tmul, tmul_add, Algebra.TensorProduct.assoc_tmul] <;>
     abel
 
@@ -51,7 +51,7 @@ theorem coprod_coassoc_apply (x : A) :
     TensorProduct.assoc R A A A ((coprod q).toLinearMap.rTensor A (coprod q x)) =
       (coprod q).toLinearMap.lTensor A (coprod q x) := by
   have h := AlgHom.congr_fun (coprod_coassoc q) x
-  simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
+  simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_apply] at h
   have e1 : ∀ t : A ⊗[R] A, (Algebra.TensorProduct.assoc R R R A A A)
       (Algebra.TensorProduct.map (coprod q) (AlgHom.id R A) t) =
       TensorProduct.assoc R A A A ((coprod q).toLinearMap.rTensor A t) := by
@@ -181,7 +181,7 @@ theorem coprod_transpose :
   refine algHom_ext (B := A ⊗[R] A) (q := q) ?_ ?_ ?_ ?_ <;>
     simp only [AlgHom.comp_apply, transpose_alpha, transpose_beta, transpose_gamma,
       transpose_delta, coprod_alpha, coprod_beta, coprod_gamma, coprod_delta, map_add,
-      Algebra.TensorProduct.map_tmul, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+      Algebra.TensorProduct.map_tmul, AlgEquiv.toAlgHom_apply,
       Algebra.TensorProduct.comm_tmul]
 
 /-- Linear form of `coprod_transpose`. -/
@@ -190,7 +190,7 @@ theorem coprod_transpose_apply (x : A) :
       TensorProduct.comm R A A
         (TensorProduct.map (transpose q).toLinearMap (transpose q).toLinearMap (coprod q x)) := by
   have h := AlgHom.congr_fun (coprod_transpose q) x
-  simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
+  simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_apply] at h
   rw [h]
   induction coprod q x using TensorProduct.induction_on with
   | zero => simp

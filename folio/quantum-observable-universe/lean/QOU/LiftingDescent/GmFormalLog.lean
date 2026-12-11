@@ -43,6 +43,9 @@ theorem noZeroSMulDivisors_nat : NoZeroSMulDivisors ℕ K :=
 
 attribute [local instance] noZeroSMulDivisors_nat
 
+/-- A `ℚ`-algebra has unique division by positive integers. -/
+local instance hasUniqueDiv_of_rat : HasUniqueDiv K := HasUniqueDiv.of_module_rat K
+
 /-- Every positive integer is a unit of a `ℚ`-algebra. -/
 theorem isUnit_natCast_succ (n : ℕ) : IsUnit ((n + 1 : ℕ) : K) := by
   rw [← map_natCast (algebraMap ℚ K)]

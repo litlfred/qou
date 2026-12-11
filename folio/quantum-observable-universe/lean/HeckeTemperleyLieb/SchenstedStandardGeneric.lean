@@ -40,7 +40,7 @@ noncomputable def listStandardYT {T : List (List ℕ)} {n : ℕ}
     have hmap : (ofRowLens (tableauShape T) (tableauShape_sorted hcol)).cells.val.map
         (fun c : ℕ × ℕ => (T.getD c.1 []).getD c.2 0)
         = (↑(List.range n) : Multiset ℕ).map (· + 1) := by
-      rw [content_eq_cells_map, hcontent]
+      rw [content_eq_cells_map T (tableauShape_sorted hcol).pairwise, hcontent]
     have hcard : (ofRowLens (tableauShape T) (tableauShape_sorted hcol)).cells.card = n := by
       have h := congrArg Multiset.card hmap
       simpa [Multiset.card_map] using h

@@ -74,7 +74,7 @@ theorem polytabloid_diag_one {R : Type} [CommRing R] (μ : YoungDiagram) (t : Ta
     rw [Mtab.of, Finsupp.single_apply]
     have hmk : (Tabloid.mk ((π : Equiv.Perm (Fin (nOf μ))) • t) = Tabloid.mk t)
         ↔ (π : Equiv.Perm (Fin (nOf μ))) ∈ rowStab t := by
-      rw [Tabloid.mk, Tabloid.mk, Quotient.eq, rowEquiv_iff, rowPattern_smul, mem_rowStab]
+      rw [Tabloid.mk, Tabloid.mk]; erw [Quotient.eq]; rw [rowEquiv_iff, rowPattern_smul, mem_rowStab]
     by_cases h : (π : Equiv.Perm (Fin (nOf μ))) ∈ rowStab t
     · rw [if_pos (hmk.2 h), if_pos h]
     · rw [if_neg (fun heq => h (hmk.1 heq)), if_neg h]

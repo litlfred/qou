@@ -75,7 +75,7 @@ theorem singleRow_mem_partsOf (k : ℕ) (hk : 1 ≤ k) : [k] ∈ partsOf k := by
   · intro x hx
     simp only [List.mem_singleton] at hx
     omega
-  · exact List.pairwise_singleton k
+  · exact List.pairwise_singleton _ k
   · simpa using hk
 
 

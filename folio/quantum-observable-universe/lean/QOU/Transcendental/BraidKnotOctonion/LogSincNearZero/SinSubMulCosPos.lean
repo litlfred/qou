@@ -22,8 +22,8 @@ theorem sin_sub_mul_cos_pos {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
     intro y
     have h := (Real.hasDerivAt_sin y).sub
       ((hasDerivAt_id y).mul (Real.hasDerivAt_cos y))
-    convert h using 1
-    simp only [id_eq]
+    refine h.congr_deriv ?_
+    simp only [id]
     ring
   have hmono : StrictMonoOn (fun z : ℝ => Real.sin z - z * Real.cos z)
       (Set.Icc 0 1) := by

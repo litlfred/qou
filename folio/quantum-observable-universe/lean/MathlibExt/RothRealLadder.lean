@@ -26,6 +26,7 @@ ruling 2026-11-27, bean `qou-dk7p`).
 ⚠ Not Mathlib-only: imports `QOU/Mathlib/RothVariableSplit.lean`.
 -/
 import MathlibExt.RothVariableSplit
+import Mathlib.Data.Rat.Cast.Lemmas
 
 namespace MvPolynomial
 
