@@ -3,26 +3,22 @@
  "outcome": "published-with-shortfall",
  "shortfall": [
   "directories the current root serves and the candidate does not: lean/",
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, folio-assistant-core/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "folio-assistant-core/",
-   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
   }
  ],
  "current": {
-  "pages": 82214,
+  "pages": 81263,
   "counts": {
    "siteNav": 0,
-   "search": 74148,
-   "navbarRow": 74148,
-   "rail": 76835,
-   "translationMeta": 2823
+   "search": 73520,
+   "navbarRow": 73520,
+   "rail": 76207,
+   "translationMeta": 2495
   },
   "dirs": [
    "about",
@@ -38,7 +34,6 @@
    "en",
    "es",
    "figure-provenance",
-   "folio-assistant-core",
    "folio-assistant-sci",
    "fothleitner2003-quaternionic-flags",
    "fr",
@@ -68,12 +63,12 @@
   ]
  },
  "candidate": {
-  "pages": 81254,
+  "pages": 81269,
   "counts": {
    "siteNav": 0,
-   "search": 73511,
-   "navbarRow": 73511,
-   "rail": 76198,
+   "search": 73526,
+   "navbarRow": 73526,
+   "rail": 76213,
    "translationMeta": 2489
   },
   "dirs": [

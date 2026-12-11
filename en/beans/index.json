@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2261,
+      "count": 2268,
       "unit": "open beans"
     }
   },
@@ -34801,6 +34801,21 @@
       "preview": "Source: Braden & Disney-Hogg, \"Bring's curve: old and new\" (2024)\n\nBring's curve (genus 4) has EXACTLY g³-g = 60 Weierstrass points.\nS₅ acts TRANSITIVELY on all 60 (each has weight 1, not maximal weight 6\nas would give only 10 points). 60 = 120/2, so the stabilizer of each\nWeierstrass point has order 2 (a single involution fixes each point).\n\nNOT 10 fermion slots. The 10-fermion numerology is dead",
       "file": "beans/defs/qou-ak28--weierstrass-points-60-not-10-vs-sm-fermion-spectru.md",
       "page": "qou-ak28/"
+    },
+    {
+      "id": "qou-ak2j",
+      "title": "Prove (H1) and (H2) of conj:reeb-u1-chart-swap for SU_q(2)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T00:56:48Z",
+      "updatedAt": "2026-12-11T00:56:48Z",
+      "preview": "Owner card 2026-12-11 (verbatim): \"Yes, full conjectures (Recommended)\". prop:reeb-u1-chart-swap was the transitivity of its hypotheses (H1) (chart-swap subgroup = T_q) and (H2) (Reeb-flow subgroup = T_q). It is now conj:reeb-u1-chart-swap, which asserts (H1) and (H2).\n\n## Task\n\nFormalise SU_q(2), its projective quotient G_q/T_q and the image of T_q in Aut(P(V)), and derive (H1) and (H2). The heur",
+      "file": "beans/defs/qou-ak2j--prove-h1-and-h2-for-su-q-2-chart-swap-and-reeb-to.md",
+      "page": "qou-ak2j/"
     },
     {
       "id": "qou-ak8b",
@@ -79605,6 +79620,21 @@
       "page": "qou-qw7w/"
     },
     {
+      "id": "qou-qwls",
+      "title": "Prove the explicit colour swap is Lusztig's quantum Weyl element (conj:quantum-weyl-colour-swap-is-lusztig)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T01:30:57Z",
+      "updatedAt": "2026-12-11T01:30:57Z",
+      "preview": "Owner standing rule 2026-12-11 (verbatim: \"Yes, standing rule (Recommended)\"): no real proof → conjecture + tracking bean.\n\nconj:quantum-weyl-colour-swap-is-lusztig (folio/quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap-is-lusztig.ts) claims that the map T of prop:quantum-weyl-colour-swap, entered by hand as a 27-entry table in BraidKnotOctonion/QuantumWeylColourSwap.lean, is",
+      "file": "beans/defs/qou-qwls--prove-the-explicit-colour-swap-is-lusztigs-quantum-w.md",
+      "page": "qou-qwls/"
+    },
+    {
       "id": "qou-qwsj",
       "title": "hecke-engine v8 write_lean_witness APPENDS — a re-run duplicates Lean decls into a non-compiling witness",
       "status": "completed",
@@ -83264,6 +83294,21 @@
       "preview": "Finding `conjecture-untracked` for `folio/quantum-observable-universe/lifting-and-descent/brane-boundary-exceptional-object.ts` in the result-completeness baseline. Claimed by claude/project-thread-l94mr9 on 2026-12-07. Done when scripts/result-completeness-ratchet.py --paths folio/quantum-observable-universe/lifting-and-descent/brane-boundary-exceptional-object.ts reports no finding.",
       "file": "beans/defs/qou-s8po--result-completeness-conjbrane-boundary-exceptional.md",
       "page": "qou-s8po/"
+    },
+    {
+      "id": "qou-s8r4",
+      "title": "Redefine β* in def:frobenius-self-pairing-chirality as the mirror and test a(4_1) = 1 − h²",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T00:56:48Z",
+      "updatedAt": "2026-12-11T00:56:48Z",
+      "preview": "Owner card 2026-12-11 (verbatim): \"Whole prop → conjecture; bean to fix def via mirror (Recommended)\".\n\ndef:frobenius-self-pairing-chirality sets a_K(β) = τ(β·β*)/τ(1) with β* the antipode image. If the antipode inverts a braid word, β·β* = 1, so a_K ≡ 1 for every braid and the stated figure-eight value 1 − h² cannot follow. conj:chirality-from-frobenius-self-pairing (formerly prop:) is therefore ",
+      "file": "beans/defs/qou-s8r4--redefine-beta-star-as-the-mirror-and-test-the-figu.md",
+      "page": "qou-s8r4/"
     },
     {
       "id": "qou-s9ap",
@@ -87017,6 +87062,21 @@
       "page": "qou-tdp0/"
     },
     {
+      "id": "qou-tdp8",
+      "title": "Prove or refute the toroidal-harmonics basis conjecture (conj:qbeta-toroidal-harmonics-basis)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T00:26:34Z",
+      "updatedAt": "2026-12-11T00:26:34Z",
+      "preview": "Owner card 2026-12-11 (Q1, verbatim): \"Yes (Recommended)\": qbeta-toroidal-harmonics-basis becomes a conjecture with a tracking bean.\n\nconj:qbeta-toroidal-harmonics-basis (folio/quantum-observable-universe/mass-endomorphism/qbeta-toroidal-harmonics-basis.ts) claims that the continuum limit of the multiblock Habiro knot trace on the trefoil is governed by toroidal harmonics of half-integer degree, t",
+      "file": "beans/defs/qou-tdp8--prove-or-refute-the-toroidal-harmonics-basis-conjectu.md",
+      "page": "qou-tdp8/"
+    },
+    {
       "id": "qou-tdrd",
       "title": "Derive the weak-isospin T3 grading: an up/down-type invariant orthogonal to the T(2,n) generation winding. Sources: writhe->I3 map (G2 #4561), the weak generator T(3,5)/force-knot-identification, GMN Q=I3+Y/2. Formalize-first (Lean structure). Root of the convergence.",
       "status": "completed",
@@ -87660,6 +87720,21 @@
       "preview": "Follow-ups to the split of `thm:topological-mass` into `conj:topological-mass` and `prop:topological-mass-upper-bound` (owner \"Y\", 2026-11-20; bean qou-27ys; PR on branch `claude/topological-mass-split-2026-11-20`).\n\n## 1. Conjecture-propagation (AGENTS.md §3b): owner decision, not done\nThree provable blocks now visibly depend on the open equality. It was always conjectural; the `theorem` label hi",
       "file": "beans/defs/qou-tm3c--follow-ups-of-the-topological-mass-split-conjecture-prop.md",
       "page": "qou-tm3c/"
+    },
+    {
+      "id": "qou-tmdb",
+      "title": "Prove or refute that the descended mass integrand is the base-level integrand (conj:topological-mass-cat-descended-base)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T01:30:57Z",
+      "updatedAt": "2026-12-11T01:30:57Z",
+      "preview": "Owner standing rule 2026-12-11 (verbatim: \"Yes, standing rule (Recommended)\"): partly broken → narrow + conjecture the rest.\n\nconj:topological-mass-cat-descended-base (folio/quantum-observable-universe/mass-endomorphism/topological-mass-cat-descended-base.ts): 𝔡_{n+1}(α) = r_n ∘ α ∘ ℓ_n equals the mass integrand α₀ of the base-level descent ϱ₀. Needs a definition of ϱ₀ for which compression by r_",
+      "file": "beans/defs/qou-tmdb--descended-mass-integrand-equals-base-level-integrand.md",
+      "page": "qou-tmdb/"
     },
     {
       "id": "qou-tmeq",
@@ -92761,6 +92836,21 @@
       "page": "qou-vexw/"
     },
     {
+      "id": "qou-veym",
+      "title": "Derive the Einstein and general Yang-Mills equations of the categorical action (conj:variational-einstein-yang-mills)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T01:30:57Z",
+      "updatedAt": "2026-12-11T01:30:57Z",
+      "preview": "Owner standing rule 2026-12-11 (verbatim: \"Yes, standing rule (Recommended)\"): partly broken → narrow + conjecture the rest.\n\nconj:variational-einstein-yang-mills (folio/quantum-observable-universe/quantum-observable-universes/variational-einstein-yang-mills.ts): item 1, varying ∫_A gives R_∫ − ½ tr(R_∫) id = T_q (was a hypothesis inside prop:variational-equations; the −½ is derived only via the P",
+      "file": "beans/defs/qou-veym--einstein-and-yang-mills-equations-of-the-categorical-a.md",
+      "page": "qou-veym/"
+    },
+    {
       "id": "qou-vf7d",
       "title": "qou-mass vendor sync: 128 drifted _internal files (sync-qou-mass-vendor.py --apply, own PR)",
       "status": "in-progress",
@@ -94370,6 +94460,21 @@
       "preview": "",
       "file": "beans/defs/qou-w1bi--add-filtration-completeness-to-domination-so-infin.md",
       "page": "qou-w1bi/"
+    },
+    {
+      "id": "qou-w1dk",
+      "title": "Derive the linear-in-|D| isovector piece of the symmetry term (now labelled Reading (virial))",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-8d6i",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-11T01:22:14Z",
+      "updatedAt": "2026-12-11T01:22:14Z",
+      "preview": "Owner card 2026-12-11 (verbatim): \"Label \\\"Reading (virial)\\\" now + bean for a route (Recommended)\"; owner emphasis \"derive.  not fit\".\n\n**What is open.** Production's symmetry term is a_kin/(1+κA^(-1/3))·[D² + D(D+4)]/A, D = |N − Z|.\n- D² half: derived. Kinetic a_kin = ε_F/3 = 11.6732 MeV at r₀^FCC (#13387). Pauli filling gives exactly D² with no |D|-linear term (QOU/Nuclear/PauliKineticSymmetryS",
+      "file": "beans/defs/qou-w1dk--derive-the-linear-in-d-isovector-piece-of-the-symmetry-term.md",
+      "page": "qou-w1dk/"
     },
     {
       "id": "qou-w1g8",
@@ -110552,14 +110657,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 27,
-        "total": 942,
+        "total": 943,
         "closed": 349,
-        "open": 593,
+        "open": 594,
         "inProgress": 27,
-        "todo": 566,
+        "todo": 567,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.37048832271762205,
+        "share": 0.37009544008483564,
         "page": "qou-10v9/"
       },
       {
@@ -110787,9 +110892,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 430,
-    "openTotal": 2261,
-    "coveredOpen": 1818,
+    "orphanOpen": 436,
+    "openTotal": 2268,
+    "coveredOpen": 1819,
     "duplicateIds": 0
   }
 }

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:odd-dirac-square-laplacian",
+  "kind": "theorem",
+  "title": "The square of the odd Dirac operator is the Laplacian",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-odd-dirac-operator"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-odd-dirac-square-laplacian"
+  ],
+  "cites": [
+    "references/eckmann1944",
+    "references/lim2020"
+  ],
+  "tags": [
+    "dirac",
+    "laplacian",
+    "hodge",
+    "pre-transcription",
+    "ring-level"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2OddDirac.odd_dirac_square_laplacian",
+  "text": "odd-dirac-square-laplacian.md",
+  "provenance": "authored"
+}

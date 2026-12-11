@@ -41728,6 +41728,11 @@
           "size": "92.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/MathlibExt/CategoryTheory/OddDirac.lean",
+          "bytes": 6779,
+          "size": "6.6 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/MathlibExt/CauchyBinet.lean",
           "bytes": 22238,
           "size": "21.7 KB"
@@ -41956,6 +41961,11 @@
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CartanMaxwellContinuumLimit.lean",
           "bytes": 29837,
           "size": "29.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CellDiracBridge.lean",
+          "bytes": 15464,
+          "size": "15.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/CellDiracDuality.lean",
@@ -50054,8 +50064,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/QDifferentialGeometry.lean",
-          "bytes": 5853,
-          "size": "5.7 KB"
+          "bytes": 6887,
+          "size": "6.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/QExpAtlas.lean",
@@ -60606,6 +60616,11 @@
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2BraidedPreFibre.lean",
           "bytes": 26081,
           "size": "25.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2OddDirac.lean",
+          "bytes": 9275,
+          "size": "9.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Probes/DopplerBranching.lean",
@@ -108614,8 +108629,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 428593,
-          "size": "418.5 KB"
+          "bytes": 428623,
+          "size": "418.6 KB"
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.qa.json",
@@ -110999,8 +111014,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.md",
-          "bytes": 28316,
-          "size": "27.7 KB"
+          "bytes": 28609,
+          "size": "27.9 KB"
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.ts",
@@ -131293,6 +131308,41 @@
           "size": "796 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge-proof.jsonld",
+          "bytes": 676,
+          "size": "676 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge-proof.md",
+          "bytes": 2183,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge-proof.ts",
+          "bytes": 336,
+          "size": "336 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge.jsonld",
+          "bytes": 1138,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge.md",
+          "bytes": 2210,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge.qa.json",
+          "bytes": 2170,
+          "size": "2.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge.ts",
+          "bytes": 1161,
+          "size": "1.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge-proof.jsonld",
           "bytes": 898,
           "size": "898 B"
@@ -131929,7 +131979,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts",
-          "bytes": 4378,
+          "bytes": 4450,
           "size": "4.3 KB"
         },
         {
@@ -132778,6 +132828,56 @@
           "size": "115 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-transcription-remark.jsonld",
+          "bytes": 1218,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-transcription-remark.md",
+          "bytes": 2060,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-transcription-remark.ts",
+          "bytes": 614,
+          "size": "614 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-twist-defect-proof.jsonld",
+          "bytes": 704,
+          "size": "704 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-twist-defect-proof.md",
+          "bytes": 1869,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-twist-defect-proof.ts",
+          "bytes": 358,
+          "size": "358 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-twist-defect.jsonld",
+          "bytes": 1210,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-twist-defect.md",
+          "bytes": 1960,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-twist-defect.qa.json",
+          "bytes": 2236,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-dirac-twist-defect.ts",
+          "bytes": 636,
+          "size": "636 B"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-conjecture.jsonld",
           "bytes": 944,
           "size": "944 B"
@@ -133314,8 +133414,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists-proof.md",
-          "bytes": 2624,
-          "size": "2.6 KB"
+          "bytes": 3322,
+          "size": "3.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists-proof.qa.json",
@@ -133329,28 +133429,28 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists.jsonld",
-          "bytes": 892,
-          "size": "892 B"
+          "bytes": 1044,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists.lean",
-          "bytes": 4956,
-          "size": "4.8 KB"
+          "bytes": 8376,
+          "size": "8.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists.md",
-          "bytes": 1166,
-          "size": "1.1 KB"
+          "bytes": 1393,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists.qa.json",
-          "bytes": 83628,
-          "size": "81.7 KB"
+          "bytes": 85491,
+          "size": "83.5 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists.ts",
-          "bytes": 418,
-          "size": "418 B"
+          "bytes": 495,
+          "size": "495 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-intro.jsonld",
@@ -133359,8 +133459,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-intro.md",
-          "bytes": 976,
-          "size": "976 B"
+          "bytes": 1373,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-intro.qa.json",
@@ -133374,18 +133474,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-remark.jsonld",
-          "bytes": 837,
-          "size": "837 B"
+          "bytes": 1055,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-remark.md",
-          "bytes": 869,
-          "size": "869 B"
+          "bytes": 1615,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-remark.ts",
-          "bytes": 366,
-          "size": "366 B"
+          "bytes": 467,
+          "size": "467 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.jsonld",
@@ -133414,28 +133514,28 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.jsonld",
-          "bytes": 946,
-          "size": "946 B"
+          "bytes": 885,
+          "size": "885 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.lean",
-          "bytes": 2821,
-          "size": "2.8 KB"
+          "bytes": 3904,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.md",
-          "bytes": 793,
-          "size": "793 B"
+          "bytes": 1370,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.qa.json",
-          "bytes": 71598,
-          "size": "69.9 KB"
+          "bytes": 73154,
+          "size": "71.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator.ts",
-          "bytes": 457,
-          "size": "457 B"
+          "bytes": 999,
+          "size": "999 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-curvature.jsonld",
@@ -135033,6 +135133,26 @@
           "size": "2.6 KB"
         },
         {
+          "path": "quantum-observable-universe/quantum-observable-universes/dirac-operator-origin-remark.jsonld",
+          "bytes": 1078,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/dirac-operator-origin-remark.md",
+          "bytes": 4180,
+          "size": "4.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/dirac-operator-origin-remark.qa.json",
+          "bytes": 1649,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/dirac-operator-origin-remark.ts",
+          "bytes": 1274,
+          "size": "1.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universes/dirac-power-expansion-action-terms.jsonld",
           "bytes": 1054,
           "size": "1.0 KB"
@@ -136611,6 +136731,66 @@
           "path": "quantum-observable-universe/quantum-observable-universes/observer-relational-place-theophrastus-remark.ts",
           "bytes": 407,
           "size": "407 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.jsonld",
+          "bytes": 864,
+          "size": "864 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.lean",
+          "bytes": 847,
+          "size": "847 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.md",
+          "bytes": 1404,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.qa.json",
+          "bytes": 1057,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-operator.ts",
+          "bytes": 973,
+          "size": "973 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian-proof.jsonld",
+          "bytes": 690,
+          "size": "690 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian-proof.md",
+          "bytes": 2418,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian-proof.ts",
+          "bytes": 344,
+          "size": "344 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian.jsonld",
+          "bytes": 949,
+          "size": "949 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian.md",
+          "bytes": 1651,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian.qa.json",
+          "bytes": 2243,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian.ts",
+          "bytes": 499,
+          "size": "499 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring-proof.jsonld",
@@ -139069,8 +139249,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 28595,
-          "size": "27.9 KB"
+          "bytes": 28878,
+          "size": "28.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-planck-constant.jsonld",
@@ -145473,6 +145653,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/beggs-majid2020.json",
+          "bytes": 751,
+          "size": "751 B"
+        },
+        {
           "path": "references/behrens-buhring1971.json",
           "bytes": 552,
           "size": "552 B"
@@ -149708,6 +149893,11 @@
           "size": "443 B"
         },
         {
+          "path": "references/heckenberger-kolb2003.json",
+          "bytes": 656,
+          "size": "656 B"
+        },
+        {
           "path": "references/heckman-opdam1987.json",
           "bytes": 865,
           "size": "865 B"
@@ -150988,6 +151178,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/kraehmer2004.json",
+          "bytes": 935,
+          "size": "935 B"
+        },
+        {
           "path": "references/kraemer-dissertation.json",
           "bytes": 609,
           "size": "609 B"
@@ -151066,6 +151261,11 @@
           "path": "references/kuperberg1996spiders.json",
           "bytes": 990,
           "size": "990 B"
+        },
+        {
+          "path": "references/kustermans-murphy-tuset2001.json",
+          "bytes": 721,
+          "size": "721 B"
         },
         {
           "path": "references/kutzelnigg1984.json",
@@ -151496,6 +151696,11 @@
           "path": "references/lickorish1999-simplicial-moves.json",
           "bytes": 573,
           "size": "573 B"
+        },
+        {
+          "path": "references/lim2020.json",
+          "bytes": 711,
+          "size": "711 B"
         },
         {
           "path": "references/lin-wang1999.json",
@@ -155559,8 +155764,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 164313,
-          "size": "160.5 KB"
+          "bytes": 164547,
+          "size": "160.7 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

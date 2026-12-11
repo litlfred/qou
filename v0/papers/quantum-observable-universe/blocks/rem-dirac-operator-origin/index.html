@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:dirac-operator-origin</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-dirac-operator-origin",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:dirac-operator-origin",
+  "kind": "remark",
+  "title": "Where the Dirac operator comes from",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-categorical-connection",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+  "cites": [
+    "references/woronowicz1989",
+    "references/beggs-majid2020"
+  ],
+  "tags": [
+    "dirac",
+    "coaction",
+    "connection",
+    "first-order-calculus",
+    "heuristic"
+  ],
+  "text": "dirac-operator-origin-remark.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-dirac-operator-origin/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:dirac-operator-origin</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-dirac-operator-origin</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:dirac-operator-origin">en/quantum-observable-universe/#rem:dirac-operator-origin</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Where the Dirac operator comes from.</strong> In <a href="../../../../../en/quantum-observable-universe/#def:categorical-dirac-operator">the categorical Dirac operator</a>, the connection <code class="language-math math-inline">\nabla</code>, the parameter <code class="language-math math-inline">q</code> and the interior product <code class="language-math math-inline">\iota</code> enter as separate data. Each of them has a source in the structure of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a>.</p>
+<p><strong>The connection is the first-order part of the frame coaction.</strong> Every object <code class="language-math math-inline">X</code> carries a frame coaction <code class="language-math math-inline">\delta_X \colon X \to A \otimes X</code>, and the counit axiom <code class="language-math math-inline">(\varepsilon \otimes \mathrm{id}_X) \circ \delta_X = \mathrm{id}_X</code> says that its zeroth-order part is <code class="language-math math-inline">X</code> itself. The difference <code class="language-math math-inline">\delta_X - \eta \otimes \mathrm{id}_X</code> is therefore killed by <code class="language-math math-inline">\varepsilon \otimes \mathrm{id}_X</code>, so it lands in <code class="language-math math-inline">A^+ \otimes X</code>, with <code class="language-math math-inline">A^+ = \ker \varepsilon</code>. A first-order calculus on <code class="language-math math-inline">A</code> that is invariant under left translation is a quotient <code class="language-math math-inline">\Lambda^1 = A^+/I</code> by a right ideal <code class="language-math math-inline">I</code> (Woronowicz <span class="cite" data-keys="woronowicz1989">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1989/">Woronowicz 1989</a>]</span>). The universal calculus takes <code class="language-math math-inline">I = 0</code>, and the classical cotangent space takes <code class="language-math math-inline">I = (A^+)^2</code>. Composing with the quotient map gives <code class="language-math math-inline">X \to \Lambda^1 \otimes X</code>, the first-order jet of the coaction. On the aether itself, with <code class="language-math math-inline">\delta_A = \Delta</code>, this is the left-invariant Maurer–Cartan form, from which the differential of the calculus is recovered (Beggs and Majid <span class="cite" data-keys="beggs-majid2020">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/beggs-majid2020/">Beggs and Majid 2020</a>]</span>, on calculi over Hopf algebras). A <a href="../../../../../en/quantum-observable-universe/#def:categorical-connection">categorical connection</a> is any morphism with the Leibniz rule; the coaction supplies a canonical one on modules that are free over <code class="language-math math-inline">A</code>.</p>
+<p><strong>The aether parameter splits horizontal from vertical.</strong> For a vertical splitting <code class="language-math math-inline">\pi_V</code> of the forms, with <code class="language-math math-inline">\pi_H = \mathrm{id} - \pi_V</code>, the <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> acts after the differential:</p>
+<pre><code class="language-math math-display">  d_q = T_q \circ d, \qquad T_q = q^{-1}\,\mathrm{id} + (1 - q^{-1})\,\pi_V = q^{-1}\pi_H + \pi_V .</code></pre>
+<p>The operator <code class="language-math math-inline">T_q</code> transports the horizontal part with weight <code class="language-math math-inline">q^{-1}</code> and leaves the vertical part unchanged. It is invertible, with inverse <code class="language-math math-inline">q\,\pi_H + \pi_V</code>. Its two weights <code class="language-math math-inline">q^{-1}</code> and <code class="language-math math-inline">1 - q^{-1}</code> sum to <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">T_q</code> is an affine combination of the projections <code class="language-math math-inline">\mathrm{id}</code> and <code class="language-math math-inline">\pi_V</code>. When <code class="language-math math-inline">R</code> is ordered and <code class="language-math math-inline">q \ge 1</code>, both weights lie in <code class="language-math math-inline">[0, 1]</code> and the combination is convex; over a general ring it is only affine. The vertical weight <code class="language-math math-inline">1 - q^{-1}</code> is the backward <code class="language-math math-inline">q</code>-step. It vanishes exactly when <code class="language-math math-inline">q = 1</code>, which is why the mixture appears only for <code class="language-math math-inline">q \ne 1</code>: at <code class="language-math math-inline">q = 1</code>, <code class="language-math math-inline">T_q</code> is the identity and <code class="language-math math-inline">d_q = d</code>. Along a fibre coordinate <code class="language-math math-inline">z</code> the same step is the Jackson dilation, <code class="language-math math-inline">f(qz) - f(z) = (q - 1)\,z\,D_q f</code>, where <code class="language-math math-inline">D_q f(z) = (f(qz) - f(z))/((q - 1)z)</code>. The finite step is <code class="language-math math-inline">q - 1</code> times the <code class="language-math math-inline">q</code>-Euler operator <code class="language-math math-inline">z D_q</code>, matching the term <code class="language-math math-inline">(q - 1)\,\pi_V \circ d</code> in <code class="language-math math-inline">q\,d_q = d + (q - 1)\,\pi_V \circ d</code>.</p>
+<p><strong>From forms back to the algebra.</strong> The splitting <code class="language-math math-inline">\pi_V</code> maps forms of each degree to forms of the same degree, while the interior product <code class="language-math math-inline">\iota</code> lowers the degree by one. They are different operators: <code class="language-math math-inline">\pi_V = \varTheta \wedge \iota</code> when a contact form <code class="language-math math-inline">\varTheta</code> with <code class="language-math math-inline">\iota(\varTheta) = 1</code> is available. The operator <code class="language-math math-inline">d_q</code> raises degree by one in both of its terms. The Dirac operator is its degree-zero counterpart: contracting the connection with <code class="language-math math-inline">\iota</code> returns to <code class="language-math math-inline">A</code> and gives the Reeb term <code class="language-math math-inline">P = \mu \circ (1_A \otimes \iota) \circ \nabla</code>, and <code class="language-math math-inline">\mathcal{D}_\nabla = q^{-1}N + (1 - q^{-1})P</code> is an endomorphism of <code class="language-math math-inline">A</code> in both terms. Neither operator mixes degrees.</p>
+<p><strong>A varying parameter (heuristic).</strong> One may let the parameter vary as a morphism <code class="language-math math-inline">\hat q \colon \mathbf{1} \to A</code> and measure its failure to be coinvariant by <code class="language-math math-inline">\Delta \circ \hat q - \eta \otimes \hat q</code>. By the counit axiom this vanishes exactly when <code class="language-math math-inline">\hat q = \eta \circ c</code> for a scalar <code class="language-math math-inline">c \in \mathrm{End}(\mathbf{1})</code>: applying <code class="language-math math-inline">\mathrm{id} \otimes \varepsilon</code> to <code class="language-math math-inline">\Delta \circ \hat q = \eta \otimes \hat q</code> gives <code class="language-math math-inline">\hat q = \eta \circ \varepsilon \circ \hat q</code>. A genuinely varying parameter is therefore never coinvariant, and it is a unit of a commutative ring only when it is central and invertible in <code class="language-math math-inline">A</code>. The resulting failure of naturality of the Dirac operator, sometimes read as a back-reaction of the aether, is a heuristic picture and is not used in this paper.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/dirac-operator-origin-remark.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/dirac-operator-origin-remark.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:dirac-operator-origin</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Where the Dirac operator comes from</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-dirac-operator</li><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li><li>papers/quantum-observable-universe/blocks/def-categorical-connection</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-categorical-dirac-operator</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1989</li><li>references/beggs-majid2020</li></ul></dd>
+<dt>tags</dt><dd><ul><li>dirac</li><li>coaction</li><li>connection</li><li>first-order-calculus</li><li>heuristic</li></ul></dd>
+<dt>text</dt><dd>dirac-operator-origin-remark.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
