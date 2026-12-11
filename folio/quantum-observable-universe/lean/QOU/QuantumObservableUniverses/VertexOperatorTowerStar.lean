@@ -2,6 +2,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Algebra.Hom
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Module
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.BigOperators
@@ -31,6 +32,10 @@ summing to `1`). A pivot `α` commutes with `ι e` and with every `f λ`, and ac
 * `block_pivot_inverse`: on each block `ι e · f λ · p = Δ λ⁻¹ • ι e · f λ`.
 * `star_formula`: `E (ι e · p) = (∑ λ, Δ λ⁻¹ · w λ) • e`, the traced inverse of the pivot on the
   `μ`-block is the Kron reduction of the star at `μ` with leaf pivots `Δ λ` and conductances `w λ`.
+* `newStrand_pivot_inverse`, `newStrand_traced_inverse`, `newStrand_star_defect`: for the
+  new-strand pivot `a + b σ_n`, which does not commute with the small algebra, the traced inverse
+  is block-independent, and it differs from the star value by `N⁻¹ b ((q + q⁻¹) w₊ − (z + q⁻¹))`:
+  the star formula holds on a block exactly when its edge weight is the level-one weight.
 * `edge_weight_trace`: for traces with `τ_B ∘ E = τ_A`, `w λ · τ_B e = τ_A (ι e · f λ)`.
 * `edge_weight_mul_markov`: with the Markov values `τ_B e = d · y_μ` and
   `τ_A (ι e · f λ) = d · y_λ` (multiplicity-free branching), `w λ · y_μ = y_λ`.
@@ -161,6 +166,40 @@ theorem pivot_on_block (J c : A) (e : B) (a b κ : k) (hJ : ∀ x : B, J * ι x 
   · rw [mul_add, add_mul, mul_smul_comm, mul_smul_comm, smul_mul_assoc, smul_mul_assoc, hcomm,
       mul_one, one_mul]
   · rw [add_mul, smul_mul_assoc, smul_mul_assoc, one_mul, hκ, smul_smul, add_smul]
+
+/-- **The new-strand pivot `a + b σ` has an explicit inverse.** With the Hecke relation
+`σ² = h σ + 1` and `N = a² + a b h − b²` a unit, `(a + b σ)⁻¹ = N⁻¹ ((a + b h) − b σ)`. -/
+theorem newStrand_pivot_inverse (σ : A) (h a b Ninv : k) (hσ : σ * σ = h • σ + 1)
+    (hN : (a ^ 2 + a * b * h - b ^ 2) * Ninv = 1) :
+    (a • (1 : A) + b • σ) * (Ninv • ((a + b * h) • (1 : A) - b • σ)) = 1 := by
+  have key : (a • (1 : A) + b • σ) * ((a + b * h) • (1 : A) - b • σ) =
+      (a ^ 2 + a * b * h - b ^ 2) • (1 : A) := by
+    simp only [add_mul, mul_sub, smul_mul_smul_comm, one_mul, mul_one, hσ, smul_add, smul_smul]
+    simp only [sub_smul, add_smul]
+    module
+  rw [mul_smul_comm, key, smul_smul, mul_comm, hN, one_smul]
+
+/-- **The traced inverse of a new-strand pivot is block-independent.** If `E (ι x) = x` and
+`E (ι x · σ) = z • x` (the Markov property of the new strand), then
+`E (ι x · (a + b σ)⁻¹) = N⁻¹ (a + b h − b z) • x` for every `x` of the small algebra. -/
+theorem newStrand_traced_inverse (ι : B →ₐ[k] A) (E : A →ₗ[k] B) (σ : A) (h a b z Ninv : k)
+    (hret : ∀ x, E (ι x) = x) (hmk : ∀ x, E (ι x * σ) = z • x) (x : B) :
+    E (ι x * (Ninv • ((a + b * h) • (1 : A) - b • σ))) = (Ninv * (a + b * h - b * z)) • x := by
+  rw [mul_smul_comm, map_smul, mul_sub, mul_smul_comm, mul_smul_comm, mul_one, map_sub, map_smul,
+    map_smul, hret, hmk, smul_smul, ← sub_smul, smul_smul]
+
+/-- **The star formula for a new-strand pivot holds exactly when the edge weight is the level-one
+weight.** Leaf pivots `Δ₊ = a + b q`, `Δ₋ = a − b q⁻¹` (the eigenvalues `q`, `−q⁻¹` of `σ`),
+`N = Δ₊ Δ₋`, edge weights `w₊ + w₋ = 1`: the block-independent traced inverse
+`N⁻¹ (a + b h − b z)` (with `h = q − q⁻¹`) minus the star value `w₊ Δ₊⁻¹ + w₋ Δ₋⁻¹` is
+`N⁻¹ b ((q + q⁻¹) w₊ − (z + q⁻¹))`. So the defect vanishes (for `b`, `N` regular) iff
+`(q + q⁻¹) w₊ = z + q⁻¹`, the level-one edge weight of `bratteli_edge_weights`. -/
+theorem newStrand_star_defect (q qi a b z wp wm Ninv : k) (hw : wp + wm = 1) :
+    Ninv * (a + b * (q - qi) - b * z) - (wp * ((a - b * qi) * Ninv) + wm * ((a + b * q) * Ninv)) =
+      Ninv * b * ((q + qi) * wp - (z + qi)) := by
+  have hm : wm = 1 - wp := by linear_combination hw
+  subst hm
+  ring
 
 /-- **The star formula (joining statement at level `n`).** Blocks `f λ` summing to `1`, a pivot
 `α` with inverse `p` commuting with each `ι e · f λ` and acting on it by the unit `Δ λ`, and edge

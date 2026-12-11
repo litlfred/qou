@@ -113,3 +113,16 @@ coefficients agree, so `X = c_{00} e`. The proof uses no field and no linear ind
 remains assumed for the joining statement at generic `q` is the existence of the Wedderburn matrix
 units on each block (Wenzl 1988, the path idempotents), the trace-compatible expectation, and the
 Markov values on blocks.
+
+### New-strand pivots σ_n (n ≥ 2): the defect in closed form
+
+The Hecke relation `σ² = hσ + 1` gives `(a + bσ)⁻¹ = N⁻¹((a + bh) − bσ)` with
+`N = a² + abh − b² = (a + bq)(a − bq⁻¹)` (`newStrand_pivot_inverse`). With the Markov property
+`E_n(xσ_n) = z x`, the traced inverse is `N⁻¹(a + bh − bz)` times `x`, the same on every block
+(`newStrand_traced_inverse`). The star value on block μ, with leaf pivots `Δ₊ = a + bq`,
+`Δ₋ = a − bq⁻¹` and edge weights `w₊ + w₋ = 1`, differs from it by exactly
+`N⁻¹ b ((q + q⁻¹) w₊ − (z + q⁻¹))` (`newStrand_star_defect`, a polynomial identity). So the star
+formula holds for σ_n on a block iff `(q + q⁻¹) w_{μ,+} = z + q⁻¹`. At the Jones–Ocneanu value
+this says `w_{μ,+} = [3]/[2]²`, the level-one weight. Since `w_{μ,+} = [d+1]/([2][d])` on the
+two-row block with `d − 1` the difference of row lengths, this holds only at `d = 2`. That is the
+obstruction of the section above, now with the exact size of the defect on every block.
