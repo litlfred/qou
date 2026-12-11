@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1123",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N10: Merged into the quark strand label of N26: the down quark is the second weight of $V$",
+  "decides": "Can named choice N10 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N10: Merged into the quark strand label of N26: the down quark is the second weight of $V$.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L28",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L28"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 24"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 23,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N10]{#named-choice-n10}",
+    "statementCell": "Merged into the quark strand label of :refterm[N26]{#named-choice-n26}: the down quark is the second weight of $V$.",
+    "restsOnCell": ":refterm[N26]{#named-choice-n26}",
+    "ids": [
+      "N10"
+    ],
+    "counted": false
+  },
+  "outcome": "merged",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N26."
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1100",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N1: The four-term photon",
+  "decides": "Can named choice N1 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N1: The four-term photon. Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former N2).",
+  "topics": [
+    "named-choices",
+    "neutral-words"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L5",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L5"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 1"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 0,
+    "groupCell": "Neutral words",
+    "group": "Neutral words",
+    "idCell": ":defterm[N1]{#named-choice-n1}",
+    "statementCell": "The four-term [photon](#def:photon). Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former :refterm[N2]{#named-choice-n2}).",
+    "restsOnCell": "—",
+    "ids": [
+      "N1"
+    ],
+    "counted": true
+  },
+  "context": "Rests on or refers to N2."
+}

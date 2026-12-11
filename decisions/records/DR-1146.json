@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1146",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N42: Merged into N12, N34, and N46: chiral Yukawa gauge invariance on $\\Lambda^{\\mathrm{even}}\\mathbf 5$ places any colour-singlet Higgs scalar in the rank-two weak doublet $V \\subset…",
+  "decides": "Can named choice N42 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N42: Merged into N12, N34, and N46: chiral Yukawa gauge invariance on $\\Lambda^{\\mathrm{even}}\\mathbf 5$ places any colour-singlet Higgs scalar in the rank-two weak doublet $V \\subset \\mathbf 5 = W \\oplus V$ with $y_H = 3y_Q = -y_L$, and for a doublet vacuum $(0, v_0)$ with $v_0$ regular the unbroken photon stabilizer $T_3 + Y/2 = 0$ gives a neutral line in $V$, which together with determinant tracelessness $2y_V + 3y_W = 0$ forces $6y_Q = \\pm 1$ ($Y = \\tfrac13$ with N37).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L51",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L51"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 47"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 46,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N42]{#named-choice-n42}",
+    "statementCell": "Merged into :refterm[N12]{#named-choice-n12}, :refterm[N34]{#named-choice-n34}, and :refterm[N46]{#named-choice-n46}: chiral Yukawa gauge invariance on $\\Lambda^{\\mathrm{even}}\\mathbf 5$ places any colour-singlet Higgs scalar in the rank-two weak doublet $V \\subset \\mathbf 5 = W \\oplus V$ with $y_H = 3y_Q = -y_L$, and for a doublet vacuum $(0, v_0)$ with $v_0$ regular the unbroken photon stabilizer $T_3 + Y/2 = 0$ gives a neutral line in $V$, which together with determinant tracelessness $2y_V + 3y_W = 0$ forces $6y_Q = \\pm 1$ ($Y = \\tfrac13$ with :refterm[N37]{#named-choice-n37}).",
+    "restsOnCell": ":refterm[N12]{#named-choice-n12}, :refterm[N34]{#named-choice-n34}, :refterm[N46]{#named-choice-n46}",
+    "ids": [
+      "N42"
+    ],
+    "counted": false
+  },
+  "outcome": "merged",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N12, N34, N37, N46."
+}

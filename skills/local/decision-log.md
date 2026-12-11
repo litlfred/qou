@@ -42,6 +42,10 @@ record for now; each ledger row has one record, and a new ruling gets both, in
 the same turn. Re-running the back-fill adds records for new rows and keeps
 hand-cleaned ones (those whose history has a `clean` entry).
 
+## The N-table is a milestone of open questions
+
+Each row of the named-choices register (`intro-named-choices.md`) is a record of kind `named-choice` under milestone `qou-nt00` ("N-table to zero"): active rows are open questions (can it be derived, merged or retired?), conventions and retired rows are closed. `scripts/decision-log/import_named_choices.py` reads the register; `render_named_choices.py --check` proves the table regenerates from the records, in the format `named-choices-ratchet.py` parses. Ownership: the named-choices thread owns row content; this skill owns the records, generator and viewer (open `decisions/index.html#ntable`). When the register switches to generated, edit records and run `render_named_choices.py --write`.
+
 ## Pull requests are open questions
 
 Every qou PR is a change-set record (`kind: change-set`): draft = raised, ready for review = recommended, merged = enacted, closed unmerged = withdrawn. The ones that never landed stay in the closed list as provenance of what was tried. A PR body's `Decisions: DR-…` line becomes a `decision` source on its record.

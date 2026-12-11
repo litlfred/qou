@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1110",
+  "status": "decided",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N45: Sign and normalisation conventions linking a ribbon or Markov quantity to the Hecke variable: (a) the ribbon-element character torsor $(-1)^{2\\rho^\\vee(\\lambda)}$ relating the…",
+  "decides": "Can named choice N45 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N45: Sign and normalisation conventions linking a ribbon or Markov quantity to the Hecke variable: (a) the ribbon-element character torsor $(-1)^{2\\rho^\\vee(\\lambda)}$ relating the Snyder–Tingley sign to the positive-quantum-dimension convention; (b) the Markov-family dictionary $t = -q^3$, $T = -q\\,\\sigma^{-1}$ with $Q = q^2$, under which the trace parameter is $z = -1/(1+Q)$; and (c) the sign of $\\mathrm{Tr}(\\sigma^{-1} a)$ in the Markov trace. A different convention renames quantities without changing the masses or $q_0$, and is counted like N37 only if shown to alter a compared value.",
+  "topics": [
+    "named-choices",
+    "nuclear-length-and-conventions"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L15",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L15"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 11"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 10,
+    "groupCell": "Nuclear length and conventions",
+    "group": "Nuclear length and conventions",
+    "idCell": ":defterm[N45]{#named-choice-n45} (convention)",
+    "statementCell": "Sign and normalisation conventions linking a ribbon or Markov quantity to the Hecke variable: (a) the ribbon-element character torsor $(-1)^{2\\rho^\\vee(\\lambda)}$ relating the Snyder–Tingley sign to the positive-quantum-dimension convention; (b) the Markov-family dictionary $t = -q^3$, $T = -q\\,\\sigma^{-1}$ with $Q = q^2$, under which the trace parameter is $z = -1/(1+Q)$; and (c) the sign of $\\mathrm{Tr}(\\sigma^{-1} a)$ in the Markov trace. A different convention renames quantities without changing the masses or $q_0$, and is counted like :refterm[N37]{#named-choice-n37} only if shown to alter a compared value.",
+    "restsOnCell": ":refterm[N37]{#named-choice-n37}; the Ocneanu–Jones ribbon trace (cited premise, former :refterm[N13]{#named-choice-n13})",
+    "ids": [
+      "N45"
+    ],
+    "counted": false
+  },
+  "outcome": "convention",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N13, N37."
+}

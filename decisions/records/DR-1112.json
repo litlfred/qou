@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1112",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the Lipkin–Nogami shared-core conjecture",
+  "decides": "Can named choice N50 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the Lipkin–Nogami shared-core conjecture. It is one point of an interval, not a derived value: at the spin–orbit coupling $C_K(q_0)$ every $D$ in about $(0.02014, 0.02556)$ lies in both the Mayer–Jensen intruder cone and the zero-false-positive magic chamber (framing spin–orbit belt scale), and that chamber is cut out by the seven magic numbers. Across the interval the compared medians move by under one per cent of their values (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, binding unchanged to four digits); the six-emitter α half-life spread moves from $0.906$ to $1.044$ dex.",
+  "topics": [
+    "named-choices",
+    "production-nuclear-arm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L17"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 13"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 12,
+    "groupCell": "Production nuclear arm (selected constants)",
+    "group": "Production nuclear arm (selected constants)",
+    "idCell": ":defterm[N50]{#named-choice-n50}",
+    "statementCell": "The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the [Lipkin–Nogami shared-core conjecture](#conj:lipkin-nogami-shared-core-qbeta-qalpha). It is one point of an interval, not a derived value: at the spin–orbit coupling $C_K(q_0)$ every $D$ in about $(0.02014, 0.02556)$ lies in both the Mayer–Jensen intruder cone and the zero-false-positive magic chamber ([framing spin–orbit belt scale](#prop:framing-spin-orbit-belt-scale)), and that chamber is cut out by the seven magic numbers. Across the interval the compared medians move by under one per cent of their values (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, binding unchanged to four digits); the six-emitter α half-life spread moves from $0.906$ to $1.044$ dex.",
+    "restsOnCell": ":refterm[N47]{#named-choice-n47}",
+    "ids": [
+      "N50"
+    ],
+    "counted": true
+  },
+  "context": "Rests on or refers to N47."
+}

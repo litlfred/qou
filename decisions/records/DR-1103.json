@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1103",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N34: The colour fundamental $W$ has a volume form in degree three, $\\Lambda^3 W \\cong \\mathbf 1$, and is not self-dual (the $\\mathrm{SU}(3)$ datum), an axiom datum of the flavoured…",
+  "decides": "Can named choice N34 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N34: The colour fundamental $W$ has a volume form in degree three, $\\Lambda^3 W \\cong \\mathbf 1$, and is not self-dual (the $\\mathrm{SU}(3)$ datum), an axiom datum of the flavoured universe. The volume form fixes the rank of $W$ at three, since $\\binom k3 = 1$ exactly when $k = 3$, and forces the multiplicative colour-singlet hadron factors of the labelled mass (absorbs former N30). Together with $\\Lambda^2 V \\cong \\mathbf 1$ at rank two, the generating object $\\mathbf 5 = W \\oplus V$ (Fermi pair wedge) and its count follow (absorbs former N35): for $n \\ge 2$ strands of which two are weak, the colour block has a degree-three volume form exactly when $n = 5$, which is also the least chiral strand count free of the $\\mathbb Z/16$ anomaly, and on Bring's genus-four $S_5$ surface $\\Sigma_4$ the holomorphic differential representation splits as $4 = 3 + 1$ into three indecomposable generation modes and one composite fission mode. The count $5$ is meant in the $\\oplus$ reading, where a strand is either a colour strand or an isospin strand; in the $\\boxtimes$ reading of the labelled mass a strand has dimension $\\mathrm{rank}\\,W \\cdot \\mathrm{rank}\\,V$, which is even, and the count $5$ does not arise. Whether the colour strand is $W$ or $\\overline W$ is a convention, like N37. Flavour is not a second object: the triple $u, d, s$ is the two weights of $V$ and the generation-two down strand, so flavour $\\mathrm{SU}(3)$ is approximate, and one object $W$ serves both as the colour fundamental and as the light-flavour weight carrier. Inside the aether, the Levi sum $V \\oplus \\det^{-1}$ carries Kuperberg's $A_2$ webs faithfully, yet the aether braiding is Hecke on it only at $q^2 = 1$, so the $\\mathfrak{gl}_3$ braiding is part of this datum.",
+  "topics": [
+    "named-choices",
+    "colour-flavour-and-generations"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L8",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L8"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 4"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 3,
+    "groupCell": "Colour, flavour and generations",
+    "group": "Colour, flavour and generations",
+    "idCell": ":defterm[N34]{#named-choice-n34}",
+    "statementCell": "The colour fundamental $W$ has a volume form in degree three, $\\Lambda^3 W \\cong \\mathbf 1$, and is not self-dual (the $\\mathrm{SU}(3)$ datum), an axiom datum of the [flavoured universe](#def:flavoured-quantum-observable-universe). The volume form fixes the rank of $W$ at three, since $\\binom k3 = 1$ exactly when $k = 3$, and forces the multiplicative colour-singlet hadron factors of the [labelled mass](#def:labelled-mass-trace) (absorbs former :refterm[N30]{#named-choice-n30}). Together with $\\Lambda^2 V \\cong \\mathbf 1$ at [rank two](#prop:transcription-fibre-rank-two), the generating object $\\mathbf 5 = W \\oplus V$ ([Fermi pair wedge](#prop:fermi-pair-wedge)) and its count follow (absorbs former :refterm[N35]{#named-choice-n35}): for $n \\ge 2$ strands of which two are weak, the colour block has a degree-three volume form exactly when $n = 5$, which is also the least chiral strand count free of the $\\mathbb Z/16$ anomaly, and on Bring's genus-four $S_5$ surface $\\Sigma_4$ the holomorphic differential representation splits as $4 = 3 + 1$ into three indecomposable generation modes and one composite fission mode. The count $5$ is meant in the $\\oplus$ reading, where a strand is either a colour strand or an isospin strand; in the $\\boxtimes$ reading of the [labelled mass](#def:labelled-mass-trace) a strand has dimension $\\mathrm{rank}\\,W \\cdot \\mathrm{rank}\\,V$, which is even, and the count $5$ does not arise. Whether the colour strand is $W$ or $\\overline W$ is a convention, like :refterm[N37]{#named-choice-n37}. Flavour is not a second object: the triple $u, d, s$ is the two weights of $V$ and the generation-two down strand, so flavour $\\mathrm{SU}(3)$ is approximate, and one object $W$ serves both as the colour fundamental and as the light-flavour weight carrier. Inside the aether, the Levi sum $V \\oplus \\det^{-1}$ carries Kuperberg's $A_2$ webs faithfully, yet the aether braiding is Hecke on it only at $q^2 = 1$, so the $\\mathfrak{gl}_3$ braiding is part of this datum.",
+    "restsOnCell": ":refterm[N46]{#named-choice-n46}",
+    "ids": [
+      "N34"
+    ],
+    "counted": true
+  },
+  "context": "Rests on or refers to N30, N35, N37, N46."
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1147",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N43: Retired into N46 and N47: on three-dimensional $\\mathrm{SU}_q(2)$ requiring vanishing off-diagonal horizontal–vertical chiral drift fixes the Reeb spinor lift $\\beta_+ = -2q^2$…",
+  "decides": "Can named choice N43 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N43: Retired into N46 and N47: on three-dimensional $\\mathrm{SU}_q(2)$ requiring vanishing off-diagonal horizontal–vertical chiral drift fixes the Reeb spinor lift $\\beta_+ = -2q^2$, $\\beta_- = 2q^{-2}$ without a free multiplier; unit horizontal kinetic rescaling sets $(qq^{-1})^2 = 1$ and cross weight $q - 1$; N47 supplies the single shared pion-Compton length scale ($\\mu\\bar\\lambda_\\pi = 2$, $\\mu d = 3$) of the division-free framing Thomas–Dirac carrier $2m_N^2\\bar\\lambda_\\pi^2\\eta_{\\mathrm{TD}} = (q - q^{-1})^2 m_\\pi^2\\bar\\lambda_\\pi^2$ \\cite{mayer1949}; and the cleared Landé multiplet trace vanishes on every closed oscillator shell while the Otsuka $(2j+1)$-weighted monopole tensor order parameter governs spin-unsaturated $(A,\\ell)$ shell evolution \\cite{otsuka2005} (rows testing the Thomas–Dirac carrier carry their explicit conditional class; $q_0$ is unchanged).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L52",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L52"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 48"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 47,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N43]{#named-choice-n43}",
+    "statementCell": "Retired into :refterm[N46]{#named-choice-n46} and :refterm[N47]{#named-choice-n47}: on three-dimensional $\\mathrm{SU}_q(2)$ requiring vanishing off-diagonal horizontal–vertical chiral drift fixes the Reeb spinor lift $\\beta_+ = -2q^2$, $\\beta_- = 2q^{-2}$ without a free multiplier; unit horizontal kinetic rescaling sets $(qq^{-1})^2 = 1$ and cross weight $q - 1$; :refterm[N47]{#named-choice-n47} supplies the single shared pion-Compton length scale ($\\mu\\bar\\lambda_\\pi = 2$, $\\mu d = 3$) of the division-free framing Thomas–Dirac carrier $2m_N^2\\bar\\lambda_\\pi^2\\eta_{\\mathrm{TD}} = (q - q^{-1})^2 m_\\pi^2\\bar\\lambda_\\pi^2$ \\cite{mayer1949}; and the cleared Landé multiplet trace vanishes on every closed oscillator shell while the Otsuka $(2j+1)$-weighted monopole tensor order parameter governs spin-unsaturated $(A,\\ell)$ shell evolution \\cite{otsuka2005} (rows testing the Thomas–Dirac carrier carry their explicit conditional class; $q_0$ is unchanged).",
+    "restsOnCell": ":refterm[N46]{#named-choice-n46}, :refterm[N47]{#named-choice-n47}",
+    "ids": [
+      "N43"
+    ],
+    "counted": false
+  },
+  "outcome": "retired",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N46, N47."
+}

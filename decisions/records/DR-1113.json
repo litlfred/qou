@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1113",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N51: The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons, $2g_{9/2}$–$1i_{11/2}$) above ²⁰⁸Pb…",
+  "decides": "Can named choice N51 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N51: The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons, $2g_{9/2}$–$1i_{11/2}$) above ²⁰⁸Pb, read at the chamber point $(\\omega, C, D) = (400, 26, 10)$; the point $(400, 27, 10)$ lies in the same chamber (framing spin–orbit shell) and is not used. This point has $D/\\omega = \\tfrac{1}{40}$, not N50. It moves no compared median; the α half-life spread moves from $1.003$ to $0.991$ dex.",
+  "topics": [
+    "named-choices",
+    "production-nuclear-arm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L18",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L18"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 14"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 13,
+    "groupCell": "",
+    "group": "Production nuclear arm (selected constants)",
+    "idCell": ":defterm[N51]{#named-choice-n51}",
+    "statementCell": "The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons, $2g_{9/2}$–$1i_{11/2}$) above ²⁰⁸Pb, read at the chamber point $(\\omega, C, D) = (400, 26, 10)$; the point $(400, 27, 10)$ lies in the same chamber ([framing spin–orbit shell](#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb)) and is not used. This point has $D/\\omega = \\tfrac{1}{40}$, not :refterm[N50]{#named-choice-n50}. It moves no compared median; the α half-life spread moves from $1.003$ to $0.991$ dex.",
+    "restsOnCell": ":refterm[N50]{#named-choice-n50}",
+    "ids": [
+      "N51"
+    ],
+    "counted": true
+  },
+  "context": "Rests on or refers to N50."
+}

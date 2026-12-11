@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1132",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N22: Derived: the stretch criterion follows from N18, N24, and former N25 (colour–fidelity chart)",
+  "decides": "Can named choice N22 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N22: Derived: the stretch criterion follows from N18, N24, and former N25 (colour–fidelity chart).",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L37",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L37"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 33"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 32,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N22]{#named-choice-n22}",
+    "statementCell": "Derived: the stretch criterion follows from :refterm[N18]{#named-choice-n18}, :refterm[N24]{#named-choice-n24}, and former :refterm[N25]{#named-choice-n25} ([colour–fidelity chart](#def:mass-tower-colour-fidelity)).",
+    "restsOnCell": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}, :refterm[N24]{#named-choice-n24}",
+    "ids": [
+      "N22"
+    ],
+    "counted": false
+  },
+  "outcome": "derived",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N18, N20, N24, N25."
+}

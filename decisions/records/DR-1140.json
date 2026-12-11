@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1140",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N35: Merged into N34: the generating object $\\mathbf 5 = W \\oplus V$ and its count follow from the volume forms of $W$ and $V$ in the $\\oplus$ reading",
+  "decides": "Can named choice N35 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N35: Merged into N34: the generating object $\\mathbf 5 = W \\oplus V$ and its count follow from the volume forms of $W$ and $V$ in the $\\oplus$ reading.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L45",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L45"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 41"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 40,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N35]{#named-choice-n35}",
+    "statementCell": "Merged into :refterm[N34]{#named-choice-n34}: the generating object $\\mathbf 5 = W \\oplus V$ and its count follow from the volume forms of $W$ and $V$ in the $\\oplus$ reading.",
+    "restsOnCell": ":refterm[N34]{#named-choice-n34}",
+    "ids": [
+      "N35"
+    ],
+    "counted": false
+  },
+  "outcome": "merged",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N34."
+}

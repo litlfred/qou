@@ -1,0 +1,61 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1104",
+  "status": "decided",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N37: Matter is the even part $\\Lambda^{\\mathrm{even}}\\mathbf 5 = \\mathbf 1 \\oplus \\Lambda^2\\mathbf 5 \\oplus \\mathbf{\\bar 5}$ (even-strand generation)",
+  "decides": "Can named choice N37 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N37: Matter is the even part $\\Lambda^{\\mathrm{even}}\\mathbf 5 = \\mathbf 1 \\oplus \\Lambda^2\\mathbf 5 \\oplus \\mathbf{\\bar 5}$ (even-strand generation). Complementation $S \\mapsto S^c$ is a bijection onto the odd part with every charge negated, so the odd part is the charge conjugate; what is chosen is which of the two halves is matter, the helicity sign. Equivalently it is the sign of electric charge: the electron, $\\sigma_0\\sigma_1\\sigma_0$ with the primal weights, has charge $-1$ and its antiparticle, with the dual weights, has $+1$. The volume forms of $V$ and $W$ together with one neutral lepton fix $-6\\bar Q\\,Q_e = 1$ and every other relative sign, giving quark-doublet hypercharge $Y = \\tfrac13$ ($Q = T_3 + Y/2$). This binary sign is a convention, not counted among the choices, because the two signs give isomorphic theories with the names electron and positron exchanged.",
+  "topics": [
+    "named-choices",
+    "colour-flavour-and-generations"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L9",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L9"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 5"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 4,
+    "groupCell": "",
+    "group": "Colour, flavour and generations",
+    "idCell": ":defterm[N37]{#named-choice-n37} (convention)",
+    "statementCell": "Matter is the even part $\\Lambda^{\\mathrm{even}}\\mathbf 5 = \\mathbf 1 \\oplus \\Lambda^2\\mathbf 5 \\oplus \\mathbf{\\bar 5}$ ([even-strand generation](#prop:even-strand-generation)). Complementation $S \\mapsto S^c$ is a bijection onto the odd part with every charge negated, so the odd part is the charge conjugate; what is chosen is which of the two halves is matter, the helicity sign. Equivalently it is the sign of electric charge: the [electron](#def:electron-knot), $\\sigma_0\\sigma_1\\sigma_0$ with the primal weights, has charge $-1$ and its [antiparticle](#def:antiparticle), with the dual weights, has $+1$. The volume forms of $V$ and $W$ together with one neutral lepton fix $-6\\bar Q\\,Q_e = 1$ and every other relative sign, giving quark-doublet hypercharge $Y = \\tfrac13$ ($Q = T_3 + Y/2$). This binary sign is a convention, not counted among the choices, because the two signs give isomorphic theories with the names electron and positron exchanged.",
+    "restsOnCell": ":refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}; the exclusion principle (cited premise, former :refterm[N36]{#named-choice-n36})",
+    "ids": [
+      "N37"
+    ],
+    "counted": false
+  },
+  "outcome": "convention",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N26, N34, N36."
+}

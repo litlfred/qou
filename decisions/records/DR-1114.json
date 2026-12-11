@@ -1,0 +1,58 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1114",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in the Lipkin–Nogami shared-core conjecture",
+  "decides": "Can named choice N52 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N52: The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in the Lipkin–Nogami shared-core conjecture. From $100$ to $200$ the compared medians move by under $0.3\\,\\%$ of their values.",
+  "topics": [
+    "named-choices",
+    "production-nuclear-arm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L19",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L19"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 15"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 14,
+    "groupCell": "",
+    "group": "Production nuclear arm (selected constants)",
+    "idCell": ":defterm[N52]{#named-choice-n52}",
+    "statementCell": "The reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table in the [Lipkin–Nogami shared-core conjecture](#conj:lipkin-nogami-shared-core-qbeta-qalpha). From $100$ to $200$ the compared medians move by under $0.3\\,\\%$ of their values.",
+    "restsOnCell": ":refterm[N50]{#named-choice-n50}",
+    "ids": [
+      "N52"
+    ],
+    "counted": true
+  },
+  "context": "Rests on or refers to N50."
+}
