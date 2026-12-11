@@ -1,0 +1,50 @@
+{
+  "bean": "qou-zf3d",
+  "preregistration": "computations/benchmarks/PREREGISTRATION_normal_modes_zf3d.md",
+  "rows": [
+    {
+      "obs": "A1_H2O_nu3_over_nu1",
+      "blind": false,
+      "pred": "1.0150538",
+      "target": "1.0271122",
+      "rel": "-0.01174",
+      "passed": null
+    },
+    {
+      "obs": "A2_CO2_nu3_over_nu1",
+      "blind": false,
+      "pred": "1.9148542",
+      "target": "1.7621905",
+      "rel": "0.08663",
+      "passed": null
+    },
+    {
+      "obs": "B1_nu3_D2O_over_H2O",
+      "blind": true,
+      "pred": "0.73221522",
+      "target": "0.74233384",
+      "rel": "-0.01363",
+      "passed": true
+    },
+    {
+      "obs": "B2_nu1_D2O_over_H2O",
+      "blind": true,
+      "pred": "0.7225429",
+      "target": "0.7305758",
+      "rel": "-0.011",
+      "passed": true
+    },
+    {
+      "obs": "B3_nu3_13CO2_over_12CO2",
+      "blind": true,
+      "pred": "0.97161459",
+      "target": null,
+      "rel": null,
+      "passed": null
+    }
+  ],
+  "extra": {
+    "theta_h2o_deg": "104.71946"
+  },
+  "blind_all_pass": true
+}
