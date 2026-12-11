@@ -2356,6 +2356,9 @@
   "QOU/MassTheory/BranchLocusStabiliserFull.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/BridgeAAssemblyModel.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/BridgeADeligneGauge.lean": {
    "stage": 4
   },
