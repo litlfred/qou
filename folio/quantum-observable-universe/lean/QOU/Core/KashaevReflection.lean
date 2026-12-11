@@ -121,7 +121,7 @@ theorem kashaev_ge_sq_add_sq {n : ℕ} (hn : 1 ≤ n) {q : F} (hμ : IsPrimitive
     rw [this]; exact sub_nonneg.2 hle
   have hc : star ((2 : F)⁻¹) = (2 : F)⁻¹ := by simp
   have hhalf : 0 ≤ star ((2 : F)⁻¹) * (2 * (S - (N ^ 2 + (n : F) ^ 2))) * (2 : F)⁻¹ :=
-    conjugate_nonneg hdiff _
+    star_left_conjugate_nonneg hdiff _
   have h2 : (2 : F) ≠ 0 := two_ne_zero
   have hq4 : star ((2 : F)⁻¹) * (2 * (S - (N ^ 2 + (n : F) ^ 2))) * (2 : F)⁻¹
       = (S - (N ^ 2 + (n : F) ^ 2)) * (2 : F)⁻¹ := by

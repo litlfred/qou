@@ -49,7 +49,7 @@ formula `#SYT(λ) = n!/∏_c h_c`.  Composition of the counting bridge
 theorem dimSYT_eq_dimHLF {n : ℕ} (p : Nat.Partition n) :
     dimSYT p = dimHLF (p.parts.sort (· ≥ ·)) :=
   (SYTEnum.dimSYT_eq_numSYTenum p).trans
-    (SYTEnum.numSYTenum_eq_dimHLF _ (Multiset.sort_sorted _ _)
+    (SYTEnum.numSYTenum_eq_dimHLF _ (Multiset.pairwise_sort _ _)
       fun _a ha => p.parts_pos (by rwa [← Multiset.mem_coe, Multiset.sort_eq] at ha))
 
 /-- The RSK/Burnside sum over the genuine SYT counts equals the same sum over the computable

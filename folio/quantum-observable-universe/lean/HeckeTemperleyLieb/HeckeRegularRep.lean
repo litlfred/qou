@@ -44,6 +44,9 @@ namespace HeckeCoset
 
 open Hecke Equiv Finsupp
 
+private theorem perm_inv_apply_self' {α : Type*} (σ : Equiv.Perm α) (x : α) : σ⁻¹ (σ x) = x :=
+  σ.symm_apply_apply x
+
 variable {K : Type*} [CommRing K] (q qi : K)
 
 /-- The free module on `S_{m+1}`. -/
@@ -126,21 +129,21 @@ theorem Lop_comm_Rop (m : ℕ) (i j : Fin m) :
     rcases hs with ⟨e1, e2⟩ | ⟨e1, e2⟩
     · have hR : w j.castSucc < w j.succ := by rw [e1, e2]; exact Fin.castSucc_lt_succ (i := i)
       have hL : w⁻¹ i.castSucc < w⁻¹ i.succ := by
-        rw [← e1, ← e2, Perm.inv_apply_self, Perm.inv_apply_self]; exact Fin.castSucc_lt_succ (i := j)
+        rw [← e1, ← e2, perm_inv_apply_self', perm_inv_apply_self']; exact Fin.castSucc_lt_succ (i := j)
       have hR' : ¬ (adjT i * w) j.castSucc < (adjT i * w) j.succ := by
         rw [he, Perm.mul_apply, Perm.mul_apply]
         simp only [adjT, swap_apply_left, swap_apply_right, e1, e2, not_lt]
         exact (Fin.castSucc_lt_succ (i := i)).le
       have hL' : ¬ (w * adjT j)⁻¹ i.castSucc < (w * adjT j)⁻¹ i.succ := by
         rw [mul_inv_rev, adjT_inv, Perm.mul_apply, Perm.mul_apply, ← e1, ← e2,
-          Perm.inv_apply_self, Perm.inv_apply_self]
+          perm_inv_apply_self', perm_inv_apply_self']
         simp only [adjT, swap_apply_left, swap_apply_right, not_lt]
         exact (Fin.castSucc_lt_succ (i := j)).le
       simp only [hR, hL, hR', hL', if_true, if_false, Lop_single, Rop_single, hw, hw']
       simp only [he]
     · have hR : ¬ w j.castSucc < w j.succ := by rw [e1, e2, not_lt]; exact (Fin.castSucc_lt_succ (i := i)).le
       have hL : ¬ w⁻¹ i.castSucc < w⁻¹ i.succ := by
-        rw [← e1, ← e2, Perm.inv_apply_self, Perm.inv_apply_self, not_lt]
+        rw [← e1, ← e2, perm_inv_apply_self', perm_inv_apply_self', not_lt]
         exact (Fin.castSucc_lt_succ (i := j)).le
       have hR' : (adjT i * w) j.castSucc < (adjT i * w) j.succ := by
         rw [he, Perm.mul_apply, Perm.mul_apply]
@@ -148,7 +151,7 @@ theorem Lop_comm_Rop (m : ℕ) (i j : Fin m) :
         exact Fin.castSucc_lt_succ (i := i)
       have hL' : (w * adjT j)⁻¹ i.castSucc < (w * adjT j)⁻¹ i.succ := by
         rw [mul_inv_rev, adjT_inv, Perm.mul_apply, Perm.mul_apply, ← e1, ← e2,
-          Perm.inv_apply_self, Perm.inv_apply_self]
+          perm_inv_apply_self', perm_inv_apply_self']
         simp only [adjT, swap_apply_left, swap_apply_right]
         exact Fin.castSucc_lt_succ (i := j)
       simp only [hR, hL, hR', hL', if_true, if_false, map_add, map_smul, Lop_single, Rop_single,

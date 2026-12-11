@@ -637,7 +637,7 @@ def trivialHeckeModel (q : Rˣ) : HeckeRingGen R R ((q : R) - ((q⁻¹ : Rˣ) : 
   far := fun _ _ _ => by ring
   hecke := fun _ => by
     have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv q
-    simp only [Algebra.id.smul_eq_mul]
+    simp only [smul_eq_mul]
     calc (q : R) * (q : R)
         = ((q : R) - ((q⁻¹ : Rˣ) : R)) * (q : R) + (q : R) * ((q⁻¹ : Rˣ) : R) := by ring
       _ = ((q : R) - ((q⁻¹ : Rˣ) : R)) * (q : R) + 1 := by rw [hq]
@@ -650,7 +650,7 @@ def signHeckeModel (q : Rˣ) : HeckeRingGen R R ((q : R) - ((q⁻¹ : Rˣ) : R))
   far := fun _ _ _ => by ring
   hecke := fun _ => by
     have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := Units.mul_inv q
-    simp only [Algebra.id.smul_eq_mul]
+    simp only [smul_eq_mul]
     calc (-((q⁻¹ : Rˣ) : R)) * (-((q⁻¹ : Rˣ) : R))
         = ((q : R) - ((q⁻¹ : Rˣ) : R)) * (-((q⁻¹ : Rˣ) : R)) +
             (q : R) * ((q⁻¹ : Rˣ) : R) := by ring
@@ -698,6 +698,8 @@ def toHeckeRingGen (H : HeckeGenerators K A q) : HeckeRingGen K A (q - q⁻¹) w
   braid := H.braid
   far := H.far
   hecke := fun i => by rw [H.hecke i, Algebra.smul_def]
+
+@[simp] theorem toHeckeRingGen_σ (H : HeckeGenerators K A q) : (toHeckeRingGen H).σ = H.σ := rfl
 
 @[simp] theorem jmRing_toHeckeRingGen_eq_jmRaw (H : HeckeGenerators K A q) (k : ℕ) :
     jmRing (toHeckeRingGen H) k = jmRaw H k := by
