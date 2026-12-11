@@ -227,3 +227,27 @@ Carl tapped "A-dependent l·s and l² strengths" (card cmsg_01CLiYvjTLE97k3bqmy2
 - **l·s: both corpus spin-orbit forms are A-independent in ħω units.** These are C_K = ρ(q₀−1)/2 in the oscillator and C = −(q₀−1) in the well (`RadialSpinOrbitReductionHypothesis`). They differ by the factor ρ. An A-dependent l·s would need a new hypothesis, such as a Thomas term from the well's gradient, and that has no corpus normalisation yet.
 
 **Conclusion.** Neither strength gets an A-dependence from the corpus as it stands. The blocker is the well depth: until the depth is derived, the Fermi-shell l² strength is not defined. No scored stage was run, because the chamber theorem already says D ≈ 0.044 breaks the magic numbers.
+
+## Stage 6: the well depth from one radius
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6_well_depth.md`. **Probe:** `dn2m_stage6_well_depth_probe.py`. **Result:** `dn2m-stage6-well-depth.result.json`. Carl's tap: card cmsg_01CLiYvjTLE97k3bqmy2GDQM4ArqZeqp5Du2tw2zFiZjMZ.
+
+**What changed.** The well now uses the oscillator's own radius, `r0_fcc = 0.829 λ̄_π` = 1.172 fm. That raises E_F from 24.09 to 35.05 MeV. With production's B_pre/A of 7.5–8.0 MeV, V₀ comes to 42.6–43.0 MeV, against the textbook ≈ 50 (information only).
+
+| nuclide | Fermi shell (Z / N) | D_F (Z / N) | top level of the Fermi shell, MeV (Z / N) |
+|---|---|---|---|
+| ⁴⁸Ca | 2 / 3 | 0.0258 / −0.0053 | −7.9 / +1.5 |
+| ⁶⁰Ni | 3 / 3 | 0.0126 / 0.0126 | −1.1 / −1.1 |
+| ¹²⁰Sn | 4 / 4 | **0.0239 / 0.0239** | −1.9 / −1.9 |
+| ¹⁷⁰Yb | 4 / 5 | 0.0327 / **0.0204** | −7.0 / +0.2 |
+| ²⁰⁸Pb | 5 / 6 | 0.0277 / 0.0078 | −2.2 / +3.3 |
+| ²³⁸U | 5 / 6 | 0.0306 / 0.0171 | −4.4 / +1.4 |
+
+Bold marks values inside the chamber (0.020137, 0.025560).
+
+- **W1 fails.** The neutron Fermi shells of ⁴⁸Ca, ¹⁷⁰Yb, ²⁰⁸Pb and ²³⁸U are still at or above threshold.
+- **W2 fails overall.** D_F is inside the chamber only for ¹²⁰Sn and ¹⁷⁰Yb N.
+- **But the bound Fermi shells give D_F ≈ 0.024–0.033.** That is the chamber's scale, not stage 5's 0.044. The l² strength falls with shell number: in ²⁰⁸Pb, D_N = 0.043, 0.040, 0.035, 0.028 for N = 2..5. This is the A- and N-dependence the bean asked for, read from the corpus.
+- **Why neutrons fail.** The corpus well uses the symmetric E_F, so a neutron-rich nucleus gets no extra neutron Fermi energy. A species-resolved `E_F,n = E_F·(2N/A)^{2/3}` would deepen the neutron well by about 4.8 MeV at ²⁰⁸Pb. It would also make the proton well shallower, and the corpus well has no Coulomb term to compensate. That would be a new preregistered step, not done here.
+
+Nothing is scored or adopted.
