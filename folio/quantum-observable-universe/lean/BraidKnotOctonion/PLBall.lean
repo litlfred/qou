@@ -55,18 +55,16 @@ variable {τ : Finset E} (hτ : AffineIndependent 𝕜 ((↑) : τ → E))
 /-- The complex of the nonempty subsets of `τ`. -/
 def simplexComplex : SimplicialComplex 𝕜 E where
   faces := {s | s.Nonempty ∧ s ⊆ τ}
-  empty_notMem h := Finset.not_nonempty_empty h.1
+  isRelLowerSet_faces _ hs := ⟨hs.1, fun _ hts ht => ⟨ht, hts.trans hs.2⟩⟩
   indep h := hτ.mono (Finset.coe_subset.mpr h.2)
-  down_closed hs hts ht := ⟨Finset.nonempty_iff_ne_empty.mpr ht, hts.trans hs.2⟩
   inter_subset_convexHull hs ht :=
     (hτ.convexHull_inter (Finset.coe_subset.mpr hs.2) (Finset.coe_subset.mpr ht.2)).ge
 
 /-- The complex of the nonempty proper subsets of `τ`. -/
 def simplexBoundary : SimplicialComplex 𝕜 E where
   faces := {s | s.Nonempty ∧ s ⊂ τ}
-  empty_notMem h := Finset.not_nonempty_empty h.1
+  isRelLowerSet_faces _ hs := ⟨hs.1, fun _ hts ht => ⟨ht, hts.trans_ssubset hs.2⟩⟩
   indep h := hτ.mono (Finset.coe_subset.mpr h.2.subset)
-  down_closed hs hts ht := ⟨Finset.nonempty_iff_ne_empty.mpr ht, hts.trans_ssubset hs.2⟩
   inter_subset_convexHull hs ht :=
     (hτ.convexHull_inter (Finset.coe_subset.mpr hs.2.subset)
       (Finset.coe_subset.mpr ht.2.subset)).ge

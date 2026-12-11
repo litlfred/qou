@@ -679,6 +679,7 @@ def H3.heckeAlgebra {R : Type u} [Field R] (q : R) :
     -- Vacuous at `n = 3`: `i + 2 ≤ j < 2` is unsatisfiable.
     exact absurd hij (by have := j.isLt; omega)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The `H_3` model is non-degenerate**: its first generator is not its unit.
 
 This is the discriminator that separates it from `triv_hecke`, and it is the
@@ -693,7 +694,8 @@ nontrivial ring, and pinning it removes the hypothesis rather than carrying
 one. -/
 theorem H3.heckeAlgebra_nondegenerate (q : ℚ) :
     (H3.heckeAlgebra q).sigma ⟨0, by norm_num⟩ ≠ (H3.heckeAlgebra q).one := by
-  simp [H3.heckeAlgebra, H3.sigmaFamily, H3.sigma1, H3.one]
+  show H3.sigmaFamily ℚ ⟨0, by norm_num⟩ ≠ H3.one ℚ
+  simp [H3.sigmaFamily, H3.sigma1, H3.one]
 
 /-! ### H_3 Wedderburn block decomposition (3 blocks)
 
@@ -1406,6 +1408,7 @@ noncomputable def HasGeneratorAction.signRep (n : ℕ) (q : ℝ) (hq : q ≠ 0) 
   braid _ _ _ x := by ext k; simp only [Pi.smul_apply, smul_eq_mul]
   far_commute _ _ _ x := by ext k; simp only [Pi.smul_apply, smul_eq_mul]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The two representations are genuinely different — the class separates them,
     which a `Prop`-field version could not have done.
 
@@ -1420,7 +1423,8 @@ theorem HasGeneratorAction.reps_differ :
   intro h
   have := congrFun (congrFun (congrFun h ⟨0, by norm_num⟩) (fun _ => 1))
     ⟨0, by norm_num⟩
-  norm_num [HasGeneratorAction.indexRep, HasGeneratorAction.signRep] at this
+  change (2 : ℝ) * 1 = (-(2 : ℝ)⁻¹) * 1 at this
+  norm_num at this
 
 /-! ### Concrete `MarkovTraceRecursion` instances (item #2)
 
@@ -2305,7 +2309,7 @@ theorem H3.blockSym3_blockAlt3_orthogonal (q : ℝ) (hq : q ≠ 0) :
     `H3.blockSym3_blockAlt3_orthogonal`), each verified
     component-by-component via `field_simp; ring` against the
     Poincaré normalizers.  Only `q ≠ 0` is required. -/
-noncomputable instance H3WedderburnIdempotency_canonical (q : ℝ)
+noncomputable def H3WedderburnIdempotency_canonical (q : ℝ)
     (hq : q ≠ 0) :
     H3WedderburnIdempotency q where
   sym3_idempotent := H3.blockSym3_sq q hq

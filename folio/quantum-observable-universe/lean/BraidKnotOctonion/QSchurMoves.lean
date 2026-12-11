@@ -100,8 +100,8 @@ theorem hq_succ (a b : R) (r : ℕ) : hq a b (r + 1) = a ^ r + b * hq a b r := b
 theorem sum_pow_card_lt_gt (a b : R) (S : Finset (Fin n)) :
     ∑ s ∈ S, a ^ (S.filter (· < s)).card * b ^ (S.filter (s < ·)).card = hq a b S.card := by
   induction S using Finset.induction_on_max with
-  | h0 => simp [hq]
-  | step m T hlt ih =>
+  | empty => simp [hq]
+  | insert m T hlt ih =>
     have hmT : m ∉ T := fun h => lt_irrefl m (hlt m h)
     rw [sum_insert hmT, card_insert_of_notMem hmT, hq_succ]
     have h1 : ((insert m T).filter (· < m)).card = T.card := by
@@ -233,6 +233,7 @@ theorem sum_powersetCard_sum_sdiff {M : Type*} [AddCommMonoid M] (I : Finset (Fi
     simp only [mem_sigma, mem_sdiff] at h
     simp [erase_insert h.2.2]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Closed form for `M^k e_c`.** -/
 theorem move_pow_mulVec (x y : Fin d) (hxy : x ≠ y) (w : Fin d → R) (c : Fin n → Fin d)
     (k : ℕ) :
@@ -253,7 +254,7 @@ theorem move_pow_mulVec (x y : Fin d) (hxy : x ≠ y) (w : Fin d → R) (c : Fin
         univ.filter (fun s => updS y c S s = x) = sitesOf c x \ S := by
       intro S hS
       ext s
-      simp only [mem_filter, mem_univ, true_and, mem_sdiff, sitesOf, updS]
+      simp only [mem_filter, mem_univ, true_and, mem_sdiff, sitesOf, updS, mem_filter_univ]
       by_cases hs : s ∈ S
       · simp [hs, Ne.symm hxy]
       · simp [hs]

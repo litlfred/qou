@@ -66,7 +66,7 @@ theorem trm_hopf_sigma1_sq_markov_invariant
 
 /-- Canonical concrete instance of `TrMHopfSigma1SqClosedForm q`, with the same
     value `(q⁴ + 1)/(q² + 1)` as the canonical `MarkovTraceTower` instance. -/
-instance trMHopfSigma1SqClosedForm_canonical {K : Type*} [Field K] (q : K)
+def trMHopfSigma1SqClosedForm_canonical {K : Type*} [Field K] (q : K)
     (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : TrMHopfSigma1SqClosedForm q where
   q_ne_zero := hq
   q_sq_add_one_ne_zero := hq2

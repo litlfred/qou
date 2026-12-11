@@ -112,8 +112,8 @@ theorem abacus_injOn {B : Finset ℕ} {d : ℕ} (hd : 0 < d) :
 theorem card_mul_pred_le_two_mul_sum (S : Finset ℕ) :
     S.card * (S.card - 1) ≤ 2 * ∑ x ∈ S, x := by
   induction S using Finset.induction_on_max with
-  | h0 => simp
-  | step a S ha ih =>
+  | empty => simp
+  | insert a S ha ih =>
     have haS : a ∉ S := fun h => lt_irrefl a (ha a h)
     have hcard : S.card ≤ a := by
       have : S ⊆ range a := fun x hx => mem_range.mpr (ha x hx)

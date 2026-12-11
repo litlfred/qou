@@ -110,12 +110,13 @@ theorem s5_not_two_generated_abelian (a b : Equiv.Perm (Fin 5)) (hab : a * b = b
     intro x hx y hy
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
     rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> first | rfl | exact hab | exact hab.symm
-  letI := Subgroup.closureCommGroupOfComm hcomm
+  have hc := Subgroup.isMulCommutative_closure (k := ({a, b} : Set (Equiv.Perm (Fin 5))))
+    (fun x hx y hy _ => hcomm x hx y hy)
   let s : Equiv.Perm (Fin 5) := Equiv.swap 0 1
   let t : Equiv.Perm (Fin 5) := Equiv.swap 1 2
   have hs : s ∈ Subgroup.closure ({a, b} : Set (Equiv.Perm (Fin 5))) := htop ▸ Subgroup.mem_top s
   have ht : t ∈ Subgroup.closure ({a, b} : Set (Equiv.Perm (Fin 5))) := htop ▸ Subgroup.mem_top t
-  have key := congrArg Subtype.val (mul_comm (⟨s, hs⟩ : Subgroup.closure _) ⟨t, ht⟩)
+  have key := congrArg Subtype.val (hc.is_comm.comm (⟨s, hs⟩ : Subgroup.closure _) ⟨t, ht⟩)
   have hne : s * t ≠ t * s := by decide
   exact hne key
 
