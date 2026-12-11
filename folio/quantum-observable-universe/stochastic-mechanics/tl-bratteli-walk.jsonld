@@ -25,7 +25,7 @@
     "markov-trace",
     "random-walk"
   ],
-  "leanRef": "qou:QOU.Core.QStepIdentities.p_down_rate",
+  "leanRef": "qou:QOU.Core.QStepIdentities.tl_bratteli_walk",
   "text": "tl-bratteli-walk.md",
   "provenance": "authored"
 }

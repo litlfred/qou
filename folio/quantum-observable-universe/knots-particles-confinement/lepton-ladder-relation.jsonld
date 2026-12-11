@@ -31,7 +31,7 @@
     "groebner-shirshov",
     "s-polynomial"
   ],
-  "leanRef": "qou:QOU.ParticleSPolyRelations.lepton_ladder_relation",
+  "leanRef": "qou:QOU.ParticleSPolyRelations.lepton_ladder",
   "text": "lepton-ladder-relation.md",
   "provenance": "authored"
 }

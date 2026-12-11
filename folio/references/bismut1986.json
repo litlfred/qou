@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bismut1986",
+  "type": "article-journal",
+  "title": "The Atiyah-Singer index theorem for families of Dirac operators: Two heat equation proofs",
+  "author": [
+    {
+      "family": "Bismut",
+      "given": "Jean-Michel"
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "83",
+  "issue": "1",
+  "page": "91-151",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01388755",
+  "URL": "https://doi.org/10.1007/BF01388755"
+}

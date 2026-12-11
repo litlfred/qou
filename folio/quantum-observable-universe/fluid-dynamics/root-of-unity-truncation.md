@@ -26,7 +26,7 @@ The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa
 **Three regimes of $\mathrm{SU}_q(2)$ representations.**
 
 1. **Generic $q > 1$ (QOU regime).**
- Contains infinitely many simple objects $V_j$, $j = 0, 1/2, 1, \ldots$, with quantum dimensions $[2j+1]_q > 0$ and $q$-Laplacian tower values $[k]_q^2 \sim q^{2k}$ growing exponentially. Conditional [global regularity](#thm:q-ns-wellposedness) models smooth evolution in this regime.
+ Contains infinitely many simple objects $V_j$, $j = 0, 1/2, 1, \ldots$, with quantum dimensions $[2j+1]_q > 0$ and $q$-Laplacian tower values $[k]_q^2 \sim q^{2k}$ growing exponentially. Conditional [global regularity](#conj:q-ns-wellposedness) models smooth evolution in this regime.
 2. **Root of unity $q = e^{i\pi/\kappa}$, bounded $\kappa \in \mathbb{Z}_{\geq 2}$.**
  Contains **finitely many** simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/2$, since $[2j+1]_q = 0$ at $j = (\kappa-1)/2$. The Verlinde formula governs fusion:
 

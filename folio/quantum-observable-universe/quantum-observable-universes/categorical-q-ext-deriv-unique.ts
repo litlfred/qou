@@ -2,11 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-12-07", body: "The Lean declaration `QOU.CategoricalQExtDeriv.unique_universal` proves, for every bundled CategoricalQExtDeriv (with $\\pi_V$ idempotent, a field of the structure), that $d_q$ is the unique morphism satisfying conditions (1) and (2), which prescribe the horizontal and vertical parts of its output; `QOU.CategoricalQExtDeriv.universal_iff` gives the iff form. The morphisms $d$ and $\\pi_V$ remain parameters: $\\pi_V = \\Theta_A \\wedge \\iota_\\xi$ and the graded pieces $\\Omega^k(A)$ are not constructed, so $d$ and $d_q$ are formalised as endomorphisms of one object." },
+    { kind: "caveat", date: "2026-12-08", body: "The Lean declaration QOU.QExtDeriv.existsUnique_dq proves, in any $R$-linear preadditive category over a commutative ring, for $d : X \\to Y$ and an idempotent $\\pi_V : Y \\to Y$, that $d_q$ is the unique morphism $D$ with $\\pi_H \\circ D = q^{-1}\\pi_H \\circ d$ and $\\pi_V \\circ D = \\pi_V \\circ d$ (the scalar `qinv` is arbitrary in the Lean). That $\\pi_V = \\Theta_A \\wedge \\iota_\\xi$, that it is idempotent, and that the objects are the graded pieces $\\Omega^k(A)$ are not formalised: they are parameters and a hypothesis." },
   ],
   label: "prop:categorical-q-ext-deriv-unique",
   title: "Uniqueness of the categorical $q$-exterior derivative",
-  lean: { ref: "qou:QOU.CategoricalQExtDeriv.unique_universal",
+  lean: { ref: "qou:QOU.QExtDeriv.existsUnique_dq",
     validation: "not_checked",
   },
   uses: ["prop:categorical-q-ext-deriv-exists", "def:categorical-q-ext-deriv", "def:categorical-reeb"],

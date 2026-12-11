@@ -1,68 +1,182 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Algebra.Algebra.Hom
+import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
-/-!
-# The q-Laplacian spectral tower and its root-of-unity truncation
+namespace QOU.QLaplacianSpectralTower
 
-The q-Laplacian `Δ_q = d_q δ_q + δ_q d_q`
-([`def:q-harmonic-form`](q-harmonic-form.md)) has eigenvalues given by
-the **q-integer tower** `[k]_q²`, where
-`[k]_q = (q^k − q^{−k})/(q − q^{−1})`. This single tower is the shared
-spectral engine of the q-heat equation (`∂_t u = −Δ_q u`, mode decay
-`e^{−[k]_q² t}`), the q-Navier–Stokes system, and the Wenzl / Gram-
-matrix block dimensions.
+/-! Ring-first q-integer tower: `u = q`, `v = q⁻¹`, `u * v = 1`, no fractions. -/
 
-This file formalises the **root-of-unity truncation**: at the primitive
-root of unity `q = exp(iπ/r)`, the q-integer `[r]_q` vanishes. By the
-Verlinde / Reshetikhin–Turaev mechanism this truncates the
-representation category — and hence the q-Laplacian spectrum — to the
-finite set `{[1]_q², …, [r−1]_q²}`, exact in the cyclotomic field.
+section Tower
+variable {R : Type*} [CommRing R]
 
-This is a **fibre-level** statement: `q` is a formal/complex variable
-with `Im(q)` unconstrained (the operative structure is the root of
-unity / bar involution, not a reality assumption — cf. AGENTS.md
-"Im(q) at fibre vs observable level"). It is stated over `ℂ` because
-the root of unity `exp(iπ/r)` is genuinely complex.
+/-- Numerator `q^k - q^{-k}` of the q-integer. -/
+def qnum (u v : R) (k : ℕ) : R := u ^ k - v ^ k
 
-The vanishing `[r]_q = 0` is the numerator identity
-`q^r − q^{−r} = 0`, i.e. `q^{2r} = 1`: at `q = exp(iπ/r)` we have
-`q^r = exp(iπ) = −1`, so `q^{2r} = 1` and the numerator
-`q^r − q^{−r} = (−1) − (−1) = 0`.
+/-- Symmetric q-integer `[k]_q = q^{k-1} + q^{k-3} + ⋯ + q^{1-k}`, by recursion. -/
+def qint (u v : R) : ℕ → R
+  | 0 => 0
+  | k + 1 => u ^ k + v * qint u v k
 
--- Ref: [verlinde1988] https://doi.org/10.1016/0550-3213(88)90603-7
--- Ref: [reshetikhin1991] https://doi.org/10.1007/BF01239527
--/
+/-- `q^k - q^{-k} = (q - q⁻¹)[k]_q`. -/
+theorem qnum_eq (u v : R) (k : ℕ) : qnum u v k = (u - v) * qint u v k := by
+  induction k with
+  | zero => simp [qnum, qint]
+  | succ k ih =>
+    simp only [qnum, qint] at *
+    linear_combination v * ih
 
+theorem pow_inv_pow (u v : R) (huv : u * v = 1) (k : ℕ) : u ^ k * v ^ k = 1 := by
+  rw [← mul_pow, huv, one_pow]
 
-namespace QOU.QuantumObservableUniverses
+/-- At a root of unity `q^{2r} = 1`: `q^{-r} = q^r`. -/
+theorem inv_pow_eq (u v : R) (huv : u * v = 1) (r : ℕ) (hr : u ^ (2 * r) = 1) :
+    v ^ r = u ^ r := by
+  have h1 := pow_inv_pow u v huv r
+  have h2 : u ^ r * u ^ r = 1 := by rw [← pow_add, ← two_mul, hr]
+  calc v ^ r = (u ^ r * u ^ r) * v ^ r := by rw [h2, one_mul]
+    _ = u ^ r * (u ^ r * v ^ r) := by ring
+    _ = u ^ r := by rw [h1, mul_one]
 
-open Complex
+theorem qnum_root (u v : R) (huv : u * v = 1) (r : ℕ) (hr : u ^ (2 * r) = 1) :
+    qnum u v r = 0 := by
+  simp [qnum, inv_pow_eq u v huv r hr]
 
-/-- The primitive root of unity `ζ_r = exp(iπ/r)` at which the
-representation category truncates at level `r`. -/
-noncomputable def truncRoot (r : ℕ) : ℂ := Complex.exp (Real.pi * I / r)
+/-- Periodicity: `[k+r]` numerator is `q^r` times the `[k]` numerator. -/
+theorem qnum_add (u v : R) (huv : u * v = 1) (r : ℕ) (hr : u ^ (2 * r) = 1) (k : ℕ) :
+    qnum u v (k + r) = u ^ r * qnum u v k := by
+  simp only [qnum, pow_add, inv_pow_eq u v huv r hr]; ring
 
-/-- `ζ_r ^ r = −1` (so `ζ_r ^ (2r) = 1`): the r-th power of the
-truncation root is `exp(iπ) = −1`. -/
-theorem truncRoot_pow (r : ℕ) (hr : r ≠ 0) :
-    (truncRoot r) ^ r = -1 := by
-  unfold truncRoot
-  rw [← Complex.exp_nat_mul]
-  have hr_ne : (r : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hr
-  have : (r : ℂ) * (Real.pi * I / r) = Real.pi * I := by
-    field_simp
-  rw [this, Complex.exp_pi_mul_I]
+/-- Reflection: `[r-k]` numerator is `-q^r` times the `[k]` numerator. -/
+theorem qnum_reflect (u v : R) (huv : u * v = 1) (r : ℕ) (hr : u ^ (2 * r) = 1) (k : ℕ)
+    (hk : k ≤ r) : qnum u v (r - k) = -(u ^ r * qnum u v k) := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
+  have hv := inv_pow_eq u v huv (k + m) hr
+  have h1 := pow_inv_pow u v huv k
+  simp only [Nat.add_sub_cancel_left, qnum]
+  rw [pow_add] at hv
+  rw [pow_add]
+  linear_combination (-(u ^ k)) * hv + (v ^ m - u ^ m) * h1
+end Tower
 
-/-- **Root-of-unity truncation.** The unnormalised q-integer numerator
-`q^r − q^{−r}` vanishes at `q = ζ_r = exp(iπ/r)`. Since
-`ζ_r ^ r = −1` and `ζ_r ^ {−r} = (−1)^{−1} = −1`, the numerator is
-`(−1) − (−1) = 0`. This is the level-`r` Verlinde / WRT truncation that
-collapses the infinite q-Laplacian spectrum to a finite, exact set. -/
-theorem qIntegerNumerator_vanishes_at_truncRoot (r : ℕ) (hr : r ≠ 0) :
-    (truncRoot r) ^ r - (truncRoot r)⁻¹ ^ r = 0 := by
-  have hpow : (truncRoot r) ^ r = -1 := truncRoot_pow r hr
-  have hinv : (truncRoot r)⁻¹ ^ r = -1 := by
-    rw [inv_pow, hpow]; norm_num
-  rw [hpow, hinv]; ring
+section Domain
+variable {R : Type*} [CommRing R] [IsDomain R]
 
-end QOU.QuantumObservableUniverses
+/-- With `q ≠ q⁻¹` and `q^{2r} = 1`: `[r]_q = 0`. -/
+theorem qint_root (u v : R) (huv : u * v = 1) (hne : u ≠ v) (r : ℕ) (hr : u ^ (2 * r) = 1) :
+    qint u v r = 0 := by
+  have h := qnum_root u v huv r hr
+  rw [qnum_eq] at h
+  exact (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hne)
+
+theorem qint_sq_add (u v : R) (huv : u * v = 1) (hne : u ≠ v) (r : ℕ) (hr : u ^ (2 * r) = 1)
+    (k : ℕ) : qint u v (k + r) ^ 2 = qint u v k ^ 2 := by
+  have h := qnum_add u v huv r hr k
+  rw [qnum_eq, qnum_eq] at h
+  have h2 : (u - v) ^ 2 * (qint u v (k + r) ^ 2 - qint u v k ^ 2) = 0 := by
+    linear_combination ((u - v) * qint u v (k + r) + u ^ r * ((u - v) * qint u v k)) * h
+      + ((u - v) * qint u v k) ^ 2 * hr
+  have := (mul_eq_zero.mp h2).resolve_left (pow_ne_zero 2 (sub_ne_zero.mpr hne))
+  exact sub_eq_zero.mp this
+
+/-- **Truncation of the spectral tower.** At `q^{2r} = 1` with `q ≠ q⁻¹`, every value
+`[k]_q²` already occurs among `[0]_q², …, [r-1]_q²`. (The vanishing `[r]_q = 0` is `qint_root`.) -/
+theorem q_laplacian_spectral_tower (u v : R) (huv : u * v = 1) (hne : u ≠ v) (r : ℕ)
+    (hr0 : 0 < r) (hr : u ^ (2 * r) = 1) (k : ℕ) :
+    ∃ j < r, qint u v k ^ 2 = qint u v j ^ 2 := by
+  refine ⟨k % r, Nat.mod_lt _ hr0, ?_⟩
+  conv_lhs => rw [← Nat.mod_add_div k r]
+  induction k / r with
+  | zero => simp
+  | succ n ih => rw [Nat.mul_succ, ← add_assoc, qint_sq_add u v huv hne r hr, ih]
+end Domain
+
+section Realisation
+variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+
+/-- **Monomial realisation.** If `σ z = q z` and `τ z = q⁻¹ z`, then on `z^k`
+the operator `T = σ - τ` (that is, `(q - q⁻¹) z D_q`) acts by `q^k - q^{-k}`,
+so `T²`, which is `-(q - q⁻¹)² Δ_q`, acts by `(q^k - q^{-k})²`:
+`Δ_q z^k = -[k]_q² z^k`. -/
+theorem monomial_eigen (σ τ : S →ₐ[R] S) (u v : R) (z : S)
+    (hσ : σ z = u • z) (hτ : τ z = v • z) (k : ℕ) :
+    σ (z ^ k) - τ (z ^ k) = qnum u v k • z ^ k ∧
+      σ (σ (z ^ k) - τ (z ^ k)) - τ (σ (z ^ k) - τ (z ^ k)) = qnum u v k ^ 2 • z ^ k := by
+  have e1 : σ (z ^ k) = u ^ k • z ^ k := by rw [map_pow, hσ, smul_pow]
+  have e2 : τ (z ^ k) = v ^ k • z ^ k := by rw [map_pow, hτ, smul_pow]
+  have e3 : σ (z ^ k) - τ (z ^ k) = qnum u v k • z ^ k := by rw [e1, e2, qnum, sub_smul]
+  refine ⟨e3, ?_⟩
+  rw [e3, map_smul, map_smul, e1, e2, smul_smul, smul_smul, ← sub_smul, qnum]
+  congr 1; ring
+end Realisation
+
+section Statement
+variable {R : Type*} [CommRing R] [IsDomain R]
+
+omit [IsDomain R] in
+/-- At a primitive `2r`-th root of unity `q`, the `q`-integers `[1]_q, …, [r-1]_q` are nonzero:
+`[k]_q = 0` would give `q^k = q^{-k}`, hence `q^{2k} = 1`, which the order `2r` of `q` forbids
+for `0 < k < r`. -/
+theorem qint_ne_zero_of_primitive (u v : R) (huv : u * v = 1) (r : ℕ)
+    (hprim : IsPrimitiveRoot u (2 * r)) (k : ℕ) (hk0 : 0 < k) (hkr : k < r) :
+    qint u v k ≠ 0 := by
+  intro h
+  have hnum : qnum u v k = 0 := by rw [qnum_eq, h, mul_zero]
+  have hvk : v ^ k = u ^ k := (sub_eq_zero.mp hnum).symm
+  have h2k : u ^ (2 * k) = 1 := by
+    rw [two_mul, pow_add]
+    nth_rewrite 2 [← hvk]
+    exact pow_inv_pow u v huv k
+  have hdvd := hprim.dvd_of_pow_eq_one _ h2k
+  have hle := Nat.le_of_dvd (by omega) hdvd
+  omega
+
+omit [IsDomain R] in
+/-- A primitive `2r`-th root of unity with `r ≥ 2` satisfies `q ≠ q⁻¹`. -/
+theorem ne_inv_of_primitive (u v : R) (huv : u * v = 1) (r : ℕ) (hr2 : 2 ≤ r)
+    (hprim : IsPrimitiveRoot u (2 * r)) : u ≠ v := by
+  intro h
+  have h2 : u ^ 2 = 1 := by rw [sq]; nth_rewrite 2 [h]; exact huv
+  have hdvd := hprim.dvd_of_pow_eq_one _ h2
+  have := Nat.le_of_dvd (by norm_num) hdvd
+  omega
+
+/-- **Bundled statement of `prop:q-laplacian-spectral-tower`.** With `q = u`, `q⁻¹ = v`:
+the operator `σ − τ` (that is `(q − q⁻¹) z D_q`) acts on `z^k` by `q^k − q^{-k} = (q − q⁻¹)[k]_q`
+and its square by the square of that; and if `q` is a primitive `2r`-th root of unity in an
+integral domain, `r ≥ 2`, then `[r]_q = 0`, every `[k]_q²` equals some `[j]_q²` with `j < r`,
+`[1]_q, …, [r-1]_q` are nonzero, and the nonzero values of the tower are exactly
+`[1]_q², …, [r-1]_q²`. -/
+theorem q_laplacian_spectral_tower_statement (u v : R) (huv : u * v = 1) (r : ℕ) (hr2 : 2 ≤ r)
+    (hprim : IsPrimitiveRoot u (2 * r)) :
+    (∀ {S : Type*} [CommRing S] [Algebra R S] (σ τ : S →ₐ[R] S) (z : S),
+      σ z = u • z → τ z = v • z → ∀ k : ℕ,
+        σ (z ^ k) - τ (z ^ k) = ((u - v) * qint u v k) • z ^ k ∧
+        σ (σ (z ^ k) - τ (z ^ k)) - τ (σ (z ^ k) - τ (z ^ k))
+          = ((u - v) * qint u v k) ^ 2 • z ^ k) ∧
+    qint u v r = 0 ∧
+    (∀ k : ℕ, ∃ j < r, qint u v k ^ 2 = qint u v j ^ 2) ∧
+    (∀ k : ℕ, 0 < k → k < r → qint u v k ≠ 0) ∧
+    {x : R | ∃ k : ℕ, x = qint u v k ^ 2 ∧ x ≠ 0} =
+      {x : R | ∃ j : ℕ, 0 < j ∧ j < r ∧ x = qint u v j ^ 2} := by
+  have hne := ne_inv_of_primitive u v huv r hr2 hprim
+  have hr : u ^ (2 * r) = 1 := hprim.pow_eq_one
+  have hr0 : 0 < r := by omega
+  have hnz := qint_ne_zero_of_primitive u v huv r hprim
+  refine ⟨fun σ τ z hσ hτ k => ?_, qint_root u v huv hne r hr,
+    q_laplacian_spectral_tower u v huv hne r hr0 hr, hnz, ?_⟩
+  · rw [← qnum_eq]
+    exact monomial_eigen σ τ u v z hσ hτ k
+  · ext x
+    constructor
+    · rintro ⟨k, rfl, hx⟩
+      obtain ⟨j, hj, hkj⟩ := q_laplacian_spectral_tower u v huv hne r hr0 hr k
+      refine ⟨j, Nat.pos_of_ne_zero fun hj0 => hx ?_, hj, hkj⟩
+      rw [hkj, hj0]
+      simp [qint]
+    · rintro ⟨j, hj0, hjr, rfl⟩
+      exact ⟨j, rfl, pow_ne_zero 2 (hnz j hj0 hjr)⟩
+end Statement
+
+end QOU.QLaplacianSpectralTower

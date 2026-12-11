@@ -11,6 +11,18 @@ $$
 bar-odd ($\sigma$-negated). The emitted (bar-odd, $\sinh$) channel is the
 bar-skew sector $P_{\mathrm{skew}}$; it vanishes iff $E$ is purely retained.*
 
+*Proof.* The decomposition is the eigenspace splitting of an operator whose square is
+the identity. Since $\sigma$ is a ring endomorphism it fixes $2$, and so it fixes $\tfrac12$: the
+inverse of a fixed unit is fixed. Adding the two parts gives
+$\tfrac12(E+\sigma E) + \tfrac12(E-\sigma E) = \tfrac12\cdot 2E = E$, so $E$ is recovered.
+Applying $\sigma$ to the retained part and using $\sigma^2 = \mathrm{id}$ swaps $E$ and
+$\sigma E$ inside the sum, which leaves $\tfrac12(E+\sigma E)$ unchanged; the same swap
+inside the difference changes its sign, so the emitted part is negated. Finally,
+$\tfrac12(E-\sigma E) = 0$ holds exactly when $E - \sigma E = 0$, because multiplying by the
+unit $2$ undoes the halving; that is, the emitted part vanishes iff $\sigma E = E$. Only the
+invertibility of $2$ is used, so the argument works over any commutative ring in which $2$ is
+a unit, and in particular over any field of characteristic $\neq 2$. $\square$
+
 ## The bar-skew reinterpretation of $E_{\text{unit}}$
 
 This is the energy-level form of the complex-volume split

@@ -1,5 +1,3 @@
 *For every $n \ge 2$, the :refterm[photon]{#photon} stopping depth of [the bounds proposition](#prop:photon-filtration-depth-bounds) attains its upper bound: $L(n) = \lfloor n^2/4 \rfloor$.*
 
 The upper bound is attained for $n = 3, 4, 5, 6$, where $L(n) = 2, 4, 6, 9$. The lower bound $\lceil n(n-1)/4 \rceil$ is not attained for any $n$ between 4 and 6. A proof would need a lower bound sharper than the one from Coxeter length.
-
-**Lean statement.** `QOU.StandardModel.PhotonStoppingDepthConjecture.PhotonStoppingDepthConj K q m` says: let $K$ be a field, $q \in K$ a unit, and $H$ the Hecke algebra over $K$ with generators $\sigma_0, \dots, \sigma_{m-1}$ (so $H = H_{m+1}(q)$), quadratic relation $\sigma_i^2 = (q-1)\sigma_i + q$ and the braid relations. Let $F_1 \subseteq H$ be the $K$-span of $1$, the $\sigma_i$ and the vertices $\sigma_i \sigma_{i+1}^{-1}$. If $q^r \neq 1$ for every $r > 0$, then the least $k$ with $F_1^{\,k} = H$ is $\lfloor (m+1)^2/4 \rfloor$. Rescaling the generators to the symmetric normalisation changes no span, so the statement is normalisation-independent. It is a named proposition with no instance.

@@ -29,7 +29,7 @@
     "decomposition",
     "hyperbolic"
   ],
-  "leanRef": "qou:QOU.Braiding.crossingEnergy_split",
+  "leanRef": "qou:QOU.Braiding.crossing_energy_decomposition",
   "text": "crossing-energy-decomposition.md",
   "leanSource": "crossing-energy-decomposition.lean",
   "provenance": "authored"

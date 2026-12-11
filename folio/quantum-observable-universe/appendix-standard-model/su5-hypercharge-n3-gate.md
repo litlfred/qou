@@ -1,4 +1,4 @@
-**$\mathrm{SU}(5)$ is not derived here, and nothing below should be read as
+**$\mathrm{SU}(5)$ is not derived in this paper, and nothing below should be read as
 deriving it.**  What the framework possesses is a *family of levels among
 which $\mathrm{SU}(5)$ is one*, together with a proved statement about what
 occupying that level would force.  It does not possess anything occupying it.

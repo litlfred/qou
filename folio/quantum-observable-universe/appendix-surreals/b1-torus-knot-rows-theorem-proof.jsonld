@@ -12,10 +12,10 @@
   ],
   "label": "prf:b1-torus-knot-rows-theorem",
   "kind": "proof",
-  "title": "Proof of the depth correspondence at the torus-knot rows",
+  "title": "Argument for the depth correspondence at the torus-knot rows",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem",
-    "papers/quantum-observable-universe/blocks/prop-b1-figure-8-row-theorem"
+    "papers/quantum-observable-universe/blocks/conj-b1-torus-knot-rows-theorem",
+    "papers/quantum-observable-universe/blocks/conj-b1-figure-8-row-theorem"
   ],
   "text": "b1-torus-knot-rows-theorem-proof.md",
   "provenance": "authored"

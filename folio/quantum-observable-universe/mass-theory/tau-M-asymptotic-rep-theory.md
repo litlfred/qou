@@ -1,6 +1,6 @@
 **$\mathrm{tr}_M$ ladder — representation-theoretic structure.**
 
-**Conjecture ("$\mathrm{tr}_M$ ladder"; the rung coefficients rest on the open recursion kernel of [$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](#prop:q-beta-c-k-recursion-from-habiro-q-difference)).**
+**Conjecture ("$\mathrm{tr}_M$ ladder"; the rung coefficients rest on the open recursion kernel of [$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](#conj:q-beta-c-k-recursion-from-habiro-q-difference)).**
 
 For a typed braid $\beta$ and a Hecke irreducible representation $V_\lambda$ of $H_n(q)$, the Markov-traced character at single wrap admits a canonical factorisation in the :refterm[aether]{#aether} ladder variable $u_\lambda = b_\lambda\,\hbar_q^2$ (where $\hbar_q = (q-1)/q$):
 
@@ -23,7 +23,7 @@ This matches the canonical $\mathfrak{Q}_\beta$ precision ladder ([$\mathfrak{Q}
 
 The factorisation defines the correction factor $F_\lambda := \mathrm{tr}_M^{V_\lambda}(\beta) / \mathrm{Tr}\,\rho_\lambda(\beta)$, which is valid wherever $\mathrm{Tr}\,\rho_\lambda(\beta) \neq 0$. The right-hand side depends on $\hbar_q$ only through $\hbar_q^2$, so the factorisation is even in $\hbar_q$ by construction. This evenness is a property of the ansatz, not a consequence of the :refterm[bar involution]{#bar-involution}: under $q \mapsto q^{-1}$ one has $\hbar_q \mapsto 1 - q = -q\,\hbar_q$, not $-\hbar_q$.
 
-The rung coefficients are conjectured to be determined by the proved second-order $q$-difference (Hahn–Exton $q$-Bessel) recursion of [$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](#prop:q-beta-c-k-recursion-from-habiro-q-difference). The product is the Taylor expansion of the finite Habiro sum ([Precision-ladder coefficients are Habiro integer evaluations](#prop:habiro-precision-ladder-equivalence)).
+The rung coefficients are conjectured to be determined by the proved second-order $q$-difference (Hahn–Exton $q$-Bessel) recursion of [$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation](#conj:q-beta-c-k-recursion-from-habiro-q-difference). The product is the Taylor expansion of the finite Habiro sum ([Precision-ladder coefficients are Habiro integer evaluations](#prop:habiro-precision-ladder-equivalence)).
 
 *Evidence.* Three parts of the table hold without the open inputs. At $q = 1$ one has $\hbar_q = 0$ and $\rho_\lambda(\sigma_i)$ becomes the permutation matrix of the symmetric group, so the Markov-traced and bare characters agree and $F_\lambda = 1$, granted $\cos\alpha_\lambda = 1$ there. For the one-dimensional representations $V_{(n)}$ and $V_{(1^n)}$ each $\rho_\lambda(\sigma_i)$ is a scalar, the off-diagonal coupling $b_\lambda$ is $0$, so $u_\lambda = 0$ and $F_\lambda \equiv 1$. Writing the $N=2$ factor $(1 - b^2\hbar_q^4)$ as $1 + c_2 u^2$ with $u = b\hbar_q^2$ reads off $c_2 = -1$. The open parts are the eigenphase shift $-b\hbar_q^2/2$ from the Hoefsmit $\tilde f_1$ matrix element and its resummation into the cosine, and the derivation of the $N=2$ factor itself.
 

@@ -1,0 +1,62 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d5f0244efe08",
+          "ts": "f96f7a9df114",
+          "lean": "d51085fe6bf6",
+          "lean_statement": "e2594352c8d3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-observations-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:57:35.831Z",
+        "reviewed_sha": "590d8293eba90fc9bf27dd6d95c8fdce86d280b5",
+        "severity": "major",
+        "evidence": "Parts 1-4 agree with fold_level_ladder_scaling (three_mul_foldClosure, closure values, closure_mul_spacing in division-free form, sd_affine, sd_quadratic, sd_classicalCasimir, flavour_logLinear), sorry-free. Part 5 does not. (a) The md says the step-one second difference of x^m + x^-m (m = 2T+1, y = x^2) is y^(T-1)(y-1)^2 plus its mirror; the correct value is x*y^(T-1)(y-1)^2 + x^-1*y^(-T-1)(y-1)^2 (the narrative proof itself notes the missing factor x). (b) 'Consecutive values differ by the factor y' holds only for the pure power: the mirror term scales by y^-1, so the sum is not geometric. (c) 'For y > 1 it grows strictly with T' is false for real x < -1 (both terms negative and the first decreasing); for x > 0 it holds, since S(T+1) - S(T) = (y-1)^3 x^-1 y^(-T-2)(y^(2T+2) - 1)/(y-1)... > 0 for T >= 0. Lean proves only the pure-power facts (sd_exp, sd_exp_succ, sd_exp_strictMono for y^T), not the statement about x^m + x^-m. Fix: restate part 5 for the pure power y^T (what Lean proves) or add x > 0 and the factor x and prove the sum's monotonicity; a statement change needs the owner's card."
+      },
+      {
+        "field_hash": {
+          "md": "d5f0244efe08",
+          "ts": "f96f7a9df114",
+          "lean": "d51085fe6bf6",
+          "lean_statement": "e2594352c8d3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-observations-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:57:45.441Z",
+        "reviewed_sha": "590d8293eba90fc9bf27dd6d95c8fdce86d280b5",
+        "severity": "major",
+        "evidence": "Parts 1-4 agree with fold_level_ladder_scaling (three_mul_foldClosure, closure values, closure_mul_spacing in division-free form, sd_affine, sd_quadratic, sd_classicalCasimir, flavour_logLinear), sorry-free. Part 5 does not. With m = 2T+1, y = x^2 and S(T) the step-one second difference of x^m + x^-m: (a) S(T) = (y-1)^2 (x y^(T-1) + x^-1 y^(-T-1)); the md drops the factors x and x^-1 (the narrative proof notes the missing x). (b) 'Consecutive values differ by the factor y' holds for the pure power only: the mirror term scales by y^-1, so S is not geometric. (c) S(T+1) - S(T) = (y-1)^3 (x y^(T-1) - x^-1 y^(-T-2)); for x > 0 and T >= 0 this is positive (x^2 y^(2T+1) = y^(2T+2) > 1), but for real x < -1 it is negative, so 'for y > 1 it grows strictly with T' is false as stated. Lean proves only the pure-power facts sd_exp, sd_exp_succ, sd_exp_strictMono for y^T, not the claim about x^m + x^-m. Fix: restate part 5 for y^T (what Lean proves), or add x > 0 with the factors and prove S strictly increasing; either is a statement change for the owner's card.",
+        "notes": "Supersedes the entry a minute earlier from the same reviewer, whose part (c) formula was garbled."
+      },
+      {
+        "field_hash": {
+          "md": "cc27a8dfdf4f",
+          "ts": "f96f7a9df114",
+          "lean": "d51085fe6bf6",
+          "lean_statement": "e2594352c8d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-observations-drain-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:26:29.909Z",
+        "reviewed_sha": "985f7afd110853c1fc1c02a661eb351df8387411",
+        "notes": "Independent reviewer (did not write the part-5 restatement; owner card 2026-12-08 00:20Z). lean-verify exit 0, no sorry/axiom/admit/native_decide. Bundle fold_level_ladder_scaling matches parts 1-5 one to one (part 2 in division-free form 3(cl n d) = 2(n+2) omega under d n(n+1) = omega, equivalent for n >= 1). Part 5: sd_exp, sd_exp_succ, sd_exp_pos / sd_exp_strictMono (strict ordered ring, more general than stated), qCasimir_linkage / qCasimir_bar. Narrative algebra correct. Remarks, not mismatches: UniformLayerSpacing is never used as a hypothesis and its field does not express uniformity; the proof's lemma list omits closure_mul_spacing_flat and foldClosure_five."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:26:29.909Z"
+}

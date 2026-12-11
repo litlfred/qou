@@ -39,7 +39,7 @@ Let $R$ be a commutative ring, let $q \in R^\times$ be a unit with balanced two-
    and the **Herman Feshbach** \cite{feshbach1958} open-channel decay set $\{i : E_i < E_0\}$ is empty, forcing exact vanishing of the proton decay width $\Gamma_p = \sum_{E_i < E_0} \gamma_i = 0$ for arbitrary partial channel weights $\gamma_i$.
 
 4. **Conditional free-neutron Fermi inverse-lifetime bridge.**
-   Over a strict ordered field $K$ equipped with period symbol $p > 0$, deformation unit $q > 0$, Bring--Schwinger electroweak ratio $\alpha_v = m_p / v > 0$ solving $1/\alpha_v = T_{\mathrm{EW}}(p, q) - \alpha_v H(p, q)(1 - \hbar_q^2 \alpha_v)$, positive mass and action scales $(m_e, m_p, \hbar)$, and relativistic phase-space integral $f > 0$ ([hadron half-life](#prop:hadron-half-life)), the cleared Fermi rate relation $\Gamma_n (4p^3 \hbar m_p^4) = \alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f$ and $\tau_n \Gamma_n = 1$ imply $\Gamma_n > 0$, $\tau_n > 0$, and
+   Over a strict ordered field $K$ equipped with period symbol $p > 0$, deformation unit $q > 0$, Bring--Schwinger electroweak ratio $\alpha_v = m_p / v > 0$ solving $1/\alpha_v = T_{\mathrm{EW}}(p, q) - \alpha_v H(p, q)(1 - \hbar_q^2 \alpha_v)$, positive mass and action scales $(m_e, m_p, \hbar)$, and relativistic phase-space integral $f > 0$ ([hadron half-life](#def:hadron-half-life)), the cleared Fermi rate relation $\Gamma_n (4p^3 \hbar m_p^4) = \alpha_v^4 m_e^5 V_{ud}(q)^2 (1 + 3g_A^{(0)}(q)^2) f$ and $\tau_n \Gamma_n = 1$ imply $\Gamma_n > 0$, $\tau_n > 0$, and
 
    $$
      \tau_n\,\alpha_v^4\,m_e^5\,V_{ud}(q)^2\bigl(1 + 3g_A^{(0)}(q)^2\bigr)\,f

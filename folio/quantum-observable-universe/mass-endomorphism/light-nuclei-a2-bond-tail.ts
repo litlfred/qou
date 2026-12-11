@@ -26,7 +26,7 @@ export default proposition({
     requires: ["sympy", "python-flint"],
   },
   lean: {
-    ref: "qou:QOU.LightNucleiBond.bond_into_proton",
+    ref: "qou:QOU.LightNucleiBond.light_nuclei_a2_bond_tail",
     validation: "not_checked",
   },
   tags: ["markov-trace", "light-nuclei", "gamma-gamma-bond", "binding"],

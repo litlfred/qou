@@ -58,7 +58,7 @@ $$
   [k]_q^2 \cdot \frac{\hbar_q}{L_q^2}.
 $$
 
-This precisely matches the formula declared in the [discrete vortex spectrum](#prop:discrete-vortex-spectrum).
+This precisely matches the formula declared in the [discrete vortex spectrum](#conj:discrete-vortex-spectrum).
 
 **Dispersion relation.**
 Inserting $\eta(s,t) = f_k(s)e^{-i\omega t}$ into the linearised equation and applying $\Delta_q f_k = -[k]_q^2 f_k / L_q^2$ yields

@@ -11,4 +11,4 @@ Numerical columns are evaluated at $q_0^{(p)} = 1.1099785827513808\ldots$, fixed
 | Electron | $\sigma_0\sigma_1\sigma_0 \in B_3$, closing to the positive Hopf link ([electron](#def:electron-knot)) | — | $m_e$ :refterm[calibration]{#estimate-status-calibration} (scale) | Named choice ([N5](#sec:introduction-named-choices)) |
 | Muon and tau | the words of the [lepton word ledger](#rem:lepton-word-gauge-ledger); the tau is the $T(2,6)$ link class | — | — | Named choice ([N5](#sec:introduction-named-choices), lepton ladder) |
 | Neutrino | the unknot ([neutrino](#def:neutrino-knot)) | — | — | Named choice ([N8](#sec:introduction-named-choices)) |
-| Up and down quarks | unknot strands of the Borromean word ([up quark](#def:up-quark); [down quark](#def:down-quark)) | — | — | Named choice ([N9](#sec:introduction-named-choices), quark strand) |
+| Up and down quarks | unknot strands of the Borromean word ([up quark](#def:up-quark); [down quark](#def:down-quark)) | — | — | Named choice ([N26](#sec:introduction-named-choices), one strand per constituent); the weight is the strand label of the [labelled mass](#def:labelled-mass-trace) |

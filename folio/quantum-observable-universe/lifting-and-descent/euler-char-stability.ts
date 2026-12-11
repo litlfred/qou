@@ -4,13 +4,14 @@ export default proposition({
   label: "prop:euler-char-stability",
   title: "Stability of the categorical trace and of the base Euler characteristic",
   tags: ["euler-characteristic", "brane-tower", "frobenius-trace"],
-  lean: { ref: "qou:QOU.Torsion.euler_char_constant",
+  lean: { ref: "qou:QOU.Torsion.trace_id_tower",
     validation: "not_checked",
   },
   uses: ["def:quantum-characteristic-classes"],
   foreshadows: ["rem:three-euler-characteristics"],
   proofs: ["prf:euler-char-stability", "prf:euler-char-stability-C"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Lean now backs item 1 in the category of finite free $R$-modules: `QOU.Torsion.trace_id_tower` proves $\\mathrm{tr}(\\mathrm{id}_{A_{n+1}}) = \\mathrm{tr}(\\mathrm{id}_{A_n}) + \\mathrm{tr}(\\mathrm{id}_{C_n})$ from a splitting $A_{n+1} \\cong A_n \\oplus C_n$, and constancy when every complement has trace $0$. The pivotal-category trace and the fibration doubling of $\\chi_{\\mathrm{eu}}(\\mathcal{S}_n)$ are not formalised. The 2026-11-29 caveat refers to the previous target `euler_char_constant`, which is kept." },
     {
       kind: "caveat",
       date: "2026-11-29",

@@ -83,6 +83,24 @@
         "reviewed_at": "2026-11-21T08:18:22.640Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'We state/We compute' -> 'The/Compute'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: q-beta-bar-even-kernel-invariant.lean:66-69 `(1 : R) - b^2 * hbar^4 = 1 - (b * hbar^2)^2 := by ring`; md:7 'if and only if R is bar-even' not encoded"
+      },
+      {
+        "field_hash": {
+          "md": "eddeb44a0a64",
+          "ts": "2d2f316fbf65",
+          "lean": "1cda3e1d56cf",
+          "lean_statement": "b68b3607f4c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:58:12.234Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Backing/QBetaBarEvenKernelInvariant.q_beta_bar_even_kernel_invariant proves over a field (q != 0): H(1/q)=H(q); f(1/q)-f(q) = -b^2 hbar^4 (q^4-1) and nonzero for q^4 != 1, [3]_q != 0; and at q=1+t explicit expansions hbar^4 = t^4-4t^5+t^6 E, f = 1-(3/4)t^4+3t^5+t^6 G with remainders regular at t=0."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2159,6 +2177,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:18:22.640Z",
+  "updated_at": "2026-12-07T18:58:12.234Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

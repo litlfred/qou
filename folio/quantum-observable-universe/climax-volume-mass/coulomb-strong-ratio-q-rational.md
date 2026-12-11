@@ -19,3 +19,5 @@ $$
   \;=\; \frac{q^2 - 1}{q^2 + 1}
   \quad\text{(multiply numerator and denominator by $q$).}
 $$
+
+The second sentence of the proposition follows from the split of the crossing energy in [the Coulomb charge](#def:coulomb-charge): its antisymmetric part is $\tfrac{1}{2}(n_+ + n_-)(q - q^{-1})$ and its symmetric part is $\tfrac{1}{2}(n_+ - n_-)(q + q^{-1})$. On a positive braid closure $n_- = 0$ and $n_+ \geq 1$, so both parts carry the same factor $\tfrac{1}{2} n_+$, which cancels, and the ratio is $(q - q^{-1})/(q + q^{-1})$. By the identity above this is $(q_0^2 - 1)/(q_0^2 + 1)$ at the anchor. Lean checks the identity as `QOU.Braiding.coulomb_strong_ratio_q_rational` for every real $q > 0$, and the cancellation, in the form cleared of denominators $n(q - q^{-1})(q^2 + 1) = n(q + q^{-1})(q^2 - 1)$, as `coulomb_strong_ratio_positive_closure` over any commutative ring with $q\,q^{-1} = 1$.

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "841d05bbb303",
+          "ts": "8b47d4d7ff7e",
+          "lean": "8b37640e6682",
+          "lean_statement": "944f2767320e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:58.679Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class B (Lean and proof weaker than statement): lean.ref NuclearChamberGS.lean:129 gPhys_strict_cost_decrease_of_chamber proves only that the 11 binomials strictly decrease cost on C_phys. .md item 1 (28 Graver, 17 circuits, 27 UGB, 73 chambers) and item 2's 'minimal reduced Gröbner basis G_phys' are unproved in both Lean and narrative: proof.md:1 'Two parts of the statement are not argued below: the enumeration in part 1 ... and the fact that the eleven binomials ... form the reduced Gröbner basis'. Items 3-4 are in sibling decls (:210,:221,:249,:278,:287) outside the ref."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T00:18:58.679Z"
+}

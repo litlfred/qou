@@ -1,5 +1,5 @@
 Setting $I = \mathbf{1}$ in
-[Hecke branching trace decomposition](../mass-endomorphism/hecke-branching-trace-decomposition.md)
+[Hecke branching trace decomposition](#prop:hecke-branching-trace-decomposition)
 collapses the operator-valued coefficient $A^\lambda_{\mu,\nu}(\mathbf{1})$
 to the identity on $V_\mu \otimes V_\nu$, so the trace splits across
 the tensor factors and the scalar prefactor reduces to the

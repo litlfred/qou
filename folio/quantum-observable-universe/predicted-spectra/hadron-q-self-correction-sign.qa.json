@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c2ed9c51cef5",
+          "ts": "ff2e17e0e9eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:57:29.240Z",
+        "reviewed_sha": "2a113c26045f6777a98a6070332327108b90b729",
+        "notes": "Every clause of the statement is a theorem in hadron-q-self-correction.lean: the closed form of l_net (two_mul_netSignedCrossing; A = 1 gives 0), the sign for A >= 2 (netSignedCrossing_neg, qEff_sign with q0 != 1), and the beta- step (netSignedCrossing_beta_step, deltaDeltaQ_eq_differentialShift). No sorry, no axiom; lean-verify exit 0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:57:29.240Z"
+}

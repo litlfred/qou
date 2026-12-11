@@ -222,4 +222,17 @@ instance (priority := 100) SurrealField.toConwaySimplicity (K : Type u) [Surreal
     ConwaySimplicity K :=
   ⟨SurrealField.simplicity⟩
 
+/-- **`thm:birthday-axioms-do-not-pin-the-birthday`, bundled.**
+1. A model of the six birthday axioms exists on `ℝ*` whose birthday is everywhere `≤ 1` (so no
+   unbounded lower bound `birthday x ≥ f x` follows from the axioms) and which fails
+   `birthday n = n` (so `BirthdayFaithful` is not derivable);
+2. in every model, `birthday (n : K) ≤ n`. -/
+theorem birthday_axioms_do_not_pin_the_birthday :
+    (∃ S : BirthdayField.{0, 0} ℝ*, (∀ x : ℝ*, S.birthday x ≤ 1) ∧
+      ¬ (∀ n : ℕ, S.birthday ((n : ℕ) : ℝ*) = (n : Ordinal))) ∧
+    (∀ (K : Type) [BirthdayField K] (n : ℕ), birthday ((n : ℕ) : K) ≤ (n : Ordinal)) :=
+  ⟨⟨HyperrealTransfer.surrealFieldHyperreal, HyperrealTransfer.flatBirthday_le_one,
+      flatBirthday_not_faithful⟩,
+    fun _ _ n => birthday_natCast_le n⟩
+
 end QOU.AppendixSurreals

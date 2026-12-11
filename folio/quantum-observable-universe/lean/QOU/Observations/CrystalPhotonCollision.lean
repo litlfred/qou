@@ -353,4 +353,45 @@ theorem vertex_not_commute_translation :
     Matrix.head_cons] at this
   exact absurd this (by decide)
 
+/-- **`prop:crystal-photon-collision-invariant`, parts 1–5.** Over a commutative
+ring with `q * qi = 1`:
+1. every photon has the zero mode `v = (1, q, q²)` as an eigenvector with
+   eigenvalue `c(γ)`;
+2. every elastic collision `ψ ↦ γ ψ γ⁻¹` preserves `𝓘 = tr(N ψ)`;
+3. on diagonal states `𝓘 − tr ψ = h (q n₁ + q(1 + q²) n₂)`, and if `q² ≠ 1`
+   two states with equal trace have different `𝓘`;
+4. a photon with `c(γ) = 0` has no left inverse (when `R` is nontrivial), and
+   if `h^M = 0` every photon with couplings in `hR` is a unit;
+5. `T v = q² v`, `(T − q²)(T² + T + 1) = 0`, `q²` is a root of `t² + t + 1`
+   iff `1 + q² + q⁴ = 0`, and then `N² = 0`. -/
+theorem crystal_photon_collision_invariant [Nontrivial R] (hq : q * qi = 1) :
+    (∀ φ₀ φ₁ φ₀₁ : R,
+      photon q qi φ₀ φ₁ φ₀₁ *ᵥ zeroMode q = character q φ₀ φ₁ φ₀₁ • zeroMode q) ∧
+    (∀ (φ₀ φ₁ φ₀₁ : R) (γinv ψ : Matrix (Fin 3) (Fin 3) R),
+      γinv * photon q qi φ₀ φ₁ φ₀₁ = 1 →
+        hidden q (photon q qi φ₀ φ₁ φ₀₁ * ψ * γinv) = hidden q ψ) ∧
+    ((∀ n : Fin 3 → R, hidden q (diagonal n) - observable (diagonal n) =
+        (q - qi) * (q * n 1 + q * (1 + q ^ 2) * n 2)) ∧
+      (q ^ 2 ≠ 1 →
+        observable (diagonal (![1, 0, 0] : Fin 3 → R)) =
+            observable (diagonal (![0, 1, 0] : Fin 3 → R)) ∧
+          hidden q (diagonal (![1, 0, 0] : Fin 3 → R)) ≠
+            hidden q (diagonal (![0, 1, 0] : Fin 3 → R)))) ∧
+    ((∀ φ₀ φ₁ φ₀₁ : R, character q φ₀ φ₁ φ₀₁ = 0 →
+        ¬ ∃ γinv : Matrix (Fin 3) (Fin 3) R, γinv * photon q qi φ₀ φ₁ φ₀₁ = 1) ∧
+      (∀ (M : ℕ), (q - qi) ^ M = 0 → ∀ c₀ c₁ c₀₁ : R,
+        IsUnit (photon q qi ((q - qi) * c₀) ((q - qi) * c₁) ((q - qi) * c₀₁)))) ∧
+    (translation q qi *ᵥ zeroMode q = q ^ 2 • zeroMode q ∧
+      (translation q qi - q ^ 2 • 1) *
+        (translation q qi * translation q qi + translation q qi + 1) = 0 ∧
+      ((q ^ 2) ^ 2 + q ^ 2 + 1 = 0 ↔ disc q = 0) ∧
+      (disc q = 0 → N q * N q = 0)) :=
+  ⟨photon_mulVec_zeroMode hq,
+   fun φ₀ φ₁ φ₀₁ γinv ψ hγ => hidden_collision_invariant hq φ₀ φ₁ φ₀₁ γinv ψ hγ,
+   ⟨hidden_sub_observable_diagonal hq, hidden_not_observable⟩,
+   ⟨fun _ _ _ h0 => no_elastic_collision_of_character_zero hq h0,
+    fun M hM c₀ c₁ c₀₁ => photon_isUnit_of_small M hM c₀ c₁ c₀₁⟩,
+   translation_mulVec_zeroMode hq, translation_minpoly hq, resonance_iff,
+   N_sq_eq_zero_of_resonance⟩
+
 end QOU.Observations.CrystalPhotonCollision

@@ -1046,7 +1046,11 @@ instance convergenceBound_refl (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 
   have : ((k : ℝ) - 3) ≥ 0 := by linarith
   positivity
 
-/-- Per-instance form. -/
+/-- Per-instance form.
+
+    Not derived here: this returns the class field
+    `ConvergenceBound.bound` as it is, so the content is carried by that
+    hypothesis. A derivation is pending (§3b placeholder). -/
 theorem convergence_bound (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 0)
     (f_k f_inf : ℝ)
     [hi : ConvergenceBound k hk C_q hC f_k f_inf] :

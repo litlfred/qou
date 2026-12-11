@@ -23,7 +23,7 @@
     "exact",
     "branching"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.branching_qvalue_factorization",
+  "leanRef": "qou:QOU.ParticleInteractions.branching_qvalue_factorization",
   "text": "branching-qvalue-factorization.md",
   "provenance": "authored"
 }

@@ -28,7 +28,7 @@
     "fine-structure-constant",
     "hecke"
   ],
-  "leanRef": "qou:QOU.AlphaBasisKnot.deltaQ_eq_h_qbracket",
+  "leanRef": "qou:QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ.alpha_basis_knot_delta_q",
   "text": "alpha-basis-knot-delta-q.md",
   "leanSource": "alpha-basis-knot-delta-q.lean",
   "provenance": "authored"

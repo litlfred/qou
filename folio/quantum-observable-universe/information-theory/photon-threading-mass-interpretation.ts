@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "prop:photon-threading-mass",
     "ex:mass-identity-su2",
-    "prop:mass-energy",
+    "cor:braid-rest-energy",
     "thm:groebner-shirshov-energy",
     "ex:photon-wavefront",
   ],

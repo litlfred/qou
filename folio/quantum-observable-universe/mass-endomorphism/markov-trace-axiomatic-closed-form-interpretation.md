@@ -1,12 +1,19 @@
 ## Methodology generalisation
 
-The proof transcribes verbatim to any closed braid $K \in B_n$ whose word factors as $\sigma_{i_1}^{k_1} \sigma_{i_2}^{k_2} \cdots$ with disjoint or commuting generator clusters. Each generator power $\sigma_i^{k}$ reduces via the recurrence $(a_k, b_k)$. One then reads the resulting linear combination off the $H_n(q)$ basis. For non-disjoint clusters (e.g., neutron $\sigma_1^6 \sigma_2^4 \sigma_1^{-1}$ with mixed signatures), the same recurrence applies after using $\sigma_i^{-1} = \sigma_i - h$ from the Hecke quadratic.
+The same reduction applies to a closed braid $K \in B_n$ whose word factors as $\sigma_{i_1}^{k_1} \sigma_{i_2}^{k_2} \cdots$ with disjoint or commuting generator clusters. Each generator power $\sigma_i^{k}$ reduces via the recurrence $(a_k, b_k)$. One then reads the resulting linear combination off the $H_n(q)$ basis. For non-disjoint clusters (e.g., neutron $\sigma_1^6 \sigma_2^4 \sigma_1^{-1}$ with mixed signatures), the recurrence applies after the extra step $\sigma_i^{-1} = \sigma_i - h$ from the Hecke quadratic.
 
 ## Categorical interpretation
 
 This proposition provides the direct categorical-mass anchor for the proton. The formula $\mathrm{tr}_M(\sigma_1^7\sigma_2^4)(q)$ evaluates the Frobenius integral on $H_3(q)$ applied to the canonical atomic-braid representative of the proton's GB-filtration normal form ([Atomic mass as Markov trace of the Gröbner–Shirshov normal form](#def:atomic-mass-gb-nf)). The axiomatic derivation makes the construction independent of any representation-theoretic parameterisation.
 
-The contrast with the q-Plancherel-measure trace closed form is strict. The q-Plancherel-measure trace behaves anti-self-reciprocally under $q \leftrightarrow 1/q$ ([Antipode-induced polynomial symmetry $q^{20} p(1/q) = -p(q)$ of the proton Markov trace closed form](#prop:markov-trace-antipode-polynomial-symmetry)). This Markov-trace closed form does not. The two traces constitute genuinely different categorical objects. Both expand as finite linear combinations of irreducible characters, but they carry different weights ($w_\lambda$ Plancherel vs $y_\lambda$ Jones-Markov).
+The closed form is a different rational function from the polynomial of [Anti-self-reciprocity $q^{20} p(1/q) = -p(q)$ of the proton closed-form numerator](#prop:markov-trace-antipode-polynomial-symmetry). That proposition is the polynomial identity $q^{20} p(1/q) = -p(q)$ for $p(q) = q^{20} + q^{18} + 2q^{12} - 2q^{8} - q^{2} - 1$, and makes no claim about any trace. Rationalised, the present trace is
+
+$$
+  \mathrm{tr}_M(\sigma_1^7 \sigma_2^4)(q)
+   \;=\; \frac{(q^{8} + q^{4} - q^{2} + 1)(q^{14} + q^{10} - q^{8} + q^{6} - q^{4} + q^{2} - 1)}{q^{7}(q^{2}+1)^{2}},
+$$
+
+whose denominator is not $12 q^{10}$, so it is not $p(q)/(12 q^{10})$. Nor is it self- or anti-self-reciprocal: $\mathrm{tr}_M(\sigma_1^7 \sigma_2^4)(1/q) \neq \pm\, \mathrm{tr}_M(\sigma_1^7 \sigma_2^4)(q)$, as direct substitution of $1/q$ into the factored form shows. The polynomial symmetry therefore transfers to no statement about this trace. Both the Markov trace and a Plancherel-weighted trace expand as finite linear combinations of irreducible characters, with different weights ($y_\lambda$ Jones–Markov against $w_\lambda$ Plancherel), so they are different linear functionals on $H_3(q)$.
 
 ## Evaluation at $q_0$ and the comparison with measurement
 

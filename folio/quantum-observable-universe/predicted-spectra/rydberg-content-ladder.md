@@ -35,4 +35,4 @@ and the identity follows by expanding both sides. For the one-row diagram $(n-1)
 
 The exponent $2c$ is an integer, so the square $n^2$ carries no $q$-deformation. Here $n$ is the dimension of the $\mathfrak{sl}_2$ irreducible of highest weight $(a-b)/2$, and $C$ is its Casimir $j(j+1)$ with $j = (a-b)/2$. No identification between $n$ and the diagram is chosen. The two copies that the $\mathrm{SO}(4)$ reading of hydrogen needs are the self-square of one irreducible, as in [the shell-capacity self-square](#prop:shell-capacity-self-square).
 
-**What this gives, and what it does not.** If a level energy satisfies the Pauli relation $E\,(4C+1) = -\kappa$, then $E_n = -\kappa/n^2$ and $E_n/E_1 = 1/n^2$ for every $n \ge 1$. That implication is proved. The Pauli relation itself is not derived here, so the Rydberg ladder is conditional on it.
+**What this gives, and what it does not.** If a level energy satisfies the Pauli relation $E\,(4C+1) = -\kappa$, then $E_n = -\kappa/n^2$ and $E_n/E_1 = 1/n^2$ for every $n \ge 1$. That implication is proved. The Pauli relation itself is pending, so the Rydberg ladder is conditional on it.

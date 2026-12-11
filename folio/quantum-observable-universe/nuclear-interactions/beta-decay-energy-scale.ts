@@ -18,6 +18,14 @@ export default remark({
   uses: [
     "rem:nucleon-nf-observability",
     "prop:beta-decay-transfer-matrix",
+    "rem:energy-scale-planck",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "Reconciled epistemic status for bean `qou-b7w0`: aligned `E_0^{(N=0)}` and `E_0^{full}` with `rem:energy-scale-planck` (`QOU.Transcendental.Observations.E0ScaleChart`, `QOU.Observations.E0BraidClassUnit`, and Stage-T2 `QOU.BraidsAndKnots.FibreRankTwoAndE0Closure`) as candidate backup scales under Convention U-1 (`m_e / f`) built from `(m_e, q_0)` with zero fourth calibration input, removing the stale 'Derived energy scale' headings.",
+    },
   ],
   computation: {
     engine: "sympy",

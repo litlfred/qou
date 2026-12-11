@@ -1,4 +1,4 @@
-For [the beta-decay half-life](#prop:hadron-half-life), with the non-$q$-integer factors collapsed onto $(q - q^{-1})^5$, the sensitivity of the decay rate to $q$ is
+For [the beta-decay half-life](#def:hadron-half-life), with the non-$q$-integer factors collapsed onto $(q - q^{-1})^5$, the sensitivity of the decay rate to $q$ is
 
 $$
   \frac{\partial \ln \Gamma_\beta}{\partial \ln q}

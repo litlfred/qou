@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "772aac16809a",
+          "ts": "352d4827b8bd",
+          "lean": "6815130e6538"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T00:34:40.287Z",
+        "reviewed_sha": "690e213467017300730bdbf5bb4a613e83736163",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:bar-involution-cosymmetry-folding (and prf:bar-involution-cosymmetry-folding) and QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_cosymmetry_folding_package (Stage T2, 0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat/LinearMap, 0 [Field], 0 R)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T00:34:40.287Z"
+}
