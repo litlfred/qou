@@ -568,7 +568,7 @@
   "QOU/Transcendental/Nuclear/PhiBSArgumentIdentificationReal.lean": 9,
   "QOU/Transcendental/Nuclear/PressureRadiusGrowth.lean": 9,
   "QOU/Transcendental/Nuclear/PretzelRemainderFromPtolemy.lean": 3,
-  "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean": 38,
+  "QOU/Transcendental/Nuclear/QHankelOrthogonalityAndInversionReal.lean": 32,
   "QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm.lean": 5,
   "QOU/Transcendental/Nuclear/Qsqrt3SaddleArithmetic.lean": 12,
   "QOU/Transcendental/Nuclear/SilverRatioCounitExclusionReal.lean": 8,

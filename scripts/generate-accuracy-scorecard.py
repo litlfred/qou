@@ -86,6 +86,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/binding-qhamiltonian-rotational-scale.witness.json", "§3.2a (deuteron on the counit skein, conditional)"),
     ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
+    ("computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json", "§3.7c (sin²θ_W candidate RG periods)"),
     ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
     ("computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json", "§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1"),
     ("computations/probes/extensive_term_contact/w6-reading.witness.json", "§3.2c (W6 row, backup)"),
@@ -3957,6 +3958,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     s2w_mz = _m(ewc["sin2_theta_W_MZ_PDG2024"])
     s2w_unc = _m(ewc["sin2_theta_W_MZ_unc"])
     s2w_shift = _m(ewc["rg_running_shift_to_MZ"])
+    # sin²θ_W(M_Z) from 3/8 under one-loop GQW running, one value per candidate
+    # log-period ln(M_U/M_Z)/(2π). None of the four is derived as THE threshold
+    # (owner card 2026-12-10: "Keep open; list 4 candidates, none selected"), so
+    # the row lists all four and selects none.
+    _wrg = loaded["computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json"]["data"]
+    _wrg_traj = _wrg["proton_anchor_evaluation"]["georgi_quinn_weinberg_1loop_trajectories_side_by_side"]
+    s2w_candidates = [
+        (lbl, _m(_wrg_traj[key]["baryonic_mp_q0"]["sin2_thetaW_MZ"]))
+        for key, lbl in (
+            ("sweedler_4hop_inv_q2_sub_1_pow4", "Sweedler 4-hop $(q_0^2-1)^{-4}$"),
+            ("bring_bare_genus_g4_ln_8pi", "Bring genus $g = 4$"),
+            ("bring_fibre_dressed_genus_qInt2_sq", "fibre-dressed genus $[2]^2$"),
+            ("bring_quantum_genus_qInt4", "quantum genus $[4]$"),
+        )
+    ]
+    s2w_cand_txt = "; ".join(f"{lbl} `{_fmt_fixed(v, 4)}`" for lbl, v in s2w_candidates)
 
     k3_g_over = next(
         r for r in k4w["slot_and_tower_results"]
@@ -4000,7 +4017,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$\\sin^2\\theta_W(0) = 3/8 = {_fmt_fixed(s2w_0, 5)}$ on post-$\\tau$ module trace $\\operatorname{{tr}}_R$ | "
             f"$\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}} = {_fmt_fixed(s2w_mz, 5)} ± {_fmt_fixed(s2w_unc, 5)}$ (PDG 2024) | "
             f"Unification boundary `0.375` vs $M_Z$ `0.23122` (RG shift $-{_fmt_fixed(s2w_shift, 5)}$) | "
-            f"{_st('ew_cartan_sin2tw_boundary')} ($\\sin^2\\theta_W(0)=3/8$ boundary), continuous pull {_ag('ew_cartan_sin2tw_boundary', None)}; **Potential Prediction (Open network RG running to $M_Z$)** |"
+            f"{_st('ew_cartan_sin2tw_boundary')} ($\\sin^2\\theta_W(0)=3/8$ boundary), continuous pull {_ag('ew_cartan_sin2tw_boundary', None)}; **Potential Prediction (Open: the threshold $M_R$/$M_U$ is not derived)**. One-loop running from $3/8$ at each candidate period gives $\\sin^2\\theta_W(M_Z)$: {s2w_cand_txt}; `selected = none` |"
         ),
     ]
     jw_p = jlrd["proton_anchor_evaluation"]
