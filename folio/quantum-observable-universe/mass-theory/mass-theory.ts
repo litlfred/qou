@@ -950,6 +950,8 @@ export default chapter({
         "milnor-total-curvature-bridge",
         "canonical-closure-torus-chain",
         "canonical-closure-torus-chain-proof",
+        "torus-knot-seifert-alexander",
+        "torus-knot-seifert-alexander-proof",
       ],
     }),
     section({
