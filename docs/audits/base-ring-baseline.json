@@ -1894,8 +1894,7 @@
    "field-tactic": 5
   },
   "QOU/BraidsAndKnots/BorromeanRingColouredTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 16
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/CapturePlacement.lean": {
    "field-class": 1,
@@ -2014,10 +2013,6 @@
   "QOU/BraidsAndKnots/MuPFullHeckeWeights.lean": {
    "field-tactic": 2
   },
-  "QOU/BraidsAndKnots/MuonFigureEightFBorPoincareIdentities.lean": {
-   "field-class": 1,
-   "field-tactic": 14
-  },
   "QOU/BraidsAndKnots/NonResonantInt.lean": {
    "field-tactic": 1
   },
@@ -2104,8 +2099,7 @@
    "field-tactic": 2
   },
   "QOU/BraidsAndKnots/WeakVertexT35TraceClosedForm.lean": {
-   "field-class": 1,
-   "field-tactic": 13
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean": {
    "field-class": 2
