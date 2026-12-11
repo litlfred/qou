@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cd3c54d99b9d",
+          "ts": "ef86e65c007b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R4-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:59:14.663Z",
+        "reviewed_sha": "48548fdf7fa3a6b15cace26a38455bbb070204d4",
+        "evidence": "Conjecture narrowed to the four counts (28 Graver, 17 circuits, 27 universal GB, 73 fan chambers); tracking qou-tduc exists in beans; text says no proof is given and what a proof needs; reduced-GB and confluence clauses moved to prop items 4-5 and the conj text says so. No Lean claimed."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T20:59:14.663Z"
+}

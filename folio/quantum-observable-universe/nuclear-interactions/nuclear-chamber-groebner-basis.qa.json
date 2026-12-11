@@ -51,8 +51,42 @@
         "reviewed_at": "2026-12-11T20:48:37.371Z",
         "reviewed_sha": "f3b983cde8d165403b4642ff6603cfffb2f86ea1",
         "evidence": "Merge f3b983cde8 review. lean.ref QOU.Nuclear.NuclearChamberGroebnerBasis.nuclear_chamber_groebner_basis (nuclear-chamber-groebner-basis.lean:33) compiles, axioms standard. Item 1: gPhys_in_kernel_A0 + gPhys_strict_cost_decrease_of_chamber under inPhysicalChamber (NuclearChamberGS.lean:112 = the five facet inequalities). Item 2: reduceGPhysSteps (:196, first applicable rule in List.finRange 11 order = 'order listed') and isIrreducibleGPhys for 5He, 12C, 14N, 9Be, 9B; proof's 5He path (pn->d twice, nd->t, dt->n alpha) checked against gPhys rows 0,2,6. Item 3: Hoyle kernel + cost drops, scanl magic closures, u+w=C>=1 -> u>0 or w>0. The kept 'never blocked by a shell both empty and full' clause is the contrapositive of the last conjunct, not the confluence claim (which is in conj:nuclear-chamber-graver-enumeration). Proof explains each check."
+      },
+      {
+        "field_hash": {
+          "md": "52d3ccb250b1",
+          "ts": "4f77cc9ff33a",
+          "lean": "d4d79a3c27ed",
+          "lean_statement": "ed19e087891f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R4-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:59:14.642Z",
+        "reviewed_sha": "48548fdf7fa3a6b15cace26a38455bbb070204d4",
+        "evidence": "Reviewer R4 edited this block (re-review needed). Lean ToricConicOpt/NuclearChamberReducedGB.lean nuclear_chamber_groebner_basis_full_statement compiles, standard axioms. Fixes: (1) rebase conflict: the drain branch dropped nuclear_chamber_groebner_basis_statement, so items 1-3 are now built inline from the NuclearChamberGS lemmas; (2) item 5 claims one normal form per total occupation (bottom-up filling) but the bundle exposed only confluence: added the proved shellNormal_unique as a conjunct of nuclear_chamber_reduced_gb_statement and the full statement; (3) item 4 is in fiber form in Lean; the proof's passage from the fiber form to the polynomial initial ideal in_c(I_A0) was not flagged as unformalised: added a sentence saying it is the standard toric fact (sturmfels-thomas1997), argued not formalised (cites added to the prf .ts). Reviewer judges the argued step acceptable (elementary, cited). Everything else agrees."
+      },
+      {
+        "field_hash": {
+          "md": "52d3ccb250b1",
+          "ts": "4f77cc9ff33a",
+          "lean": "d4d79a3c27ed",
+          "lean_statement": "ed19e087891f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R6-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:59:27.568Z",
+        "reviewed_sha": "a90cd5ce0473e03a0471b46abc7d8d6304229a4a",
+        "evidence": "ToricConicOpt/NuclearChamberReducedGB.lean:390 nuclear_chamber_groebner_basis_full_statement: items 1-3 = NuclearChamberGS lemmas; item 4 (fiber form) = existsUnique_standard, standard_strict_min_of_chamber, gPhys_lead_iff_not_fiber_min, gPhys_reduced; item 5 = shell_promotion_confluent + R4's shellNormal_unique conjunct (one normal form per total; existence of a normal form is exists_shellNormal_reduct :283, in the file though not in the bundle). R4's proof sentence is accurate: the fiber-form -> initial-ideal step (fiberwise coefficient sums vanish, so the top term is non-minimal) is argued and cited sturmfels-thomas1997 (folio/references/sturmfels-thomas1997.json exists; in prf .ts cites), not formalised. Compiled with private overlay (SymmetryReducedDualCertificate, NuclearChamberGS rebuilt), axioms propext/Classical.choice/Quot.sound"
       }
     ]
   },
-  "updated_at": "2026-12-11T20:48:37.371Z"
+  "updated_at": "2026-12-11T21:59:27.568Z"
 }

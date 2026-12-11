@@ -12,6 +12,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Algebra.Defs
+import Mathlib.Order.Bounds.Defs
 
 /-!
 # QOU.BraidKnot.sorting_color_energy — Hecke eigendecomposition, sorting projectors, and inversion-count crossing energy
@@ -30,6 +31,9 @@ import Mathlib.Algebra.Algebra.Defs
 4. *(Total sorting energy)* For a sequence `w` with inversion count `inv(w)`,
    `E_colour(w) = inv(w) · (q + q⁻¹)`, and swapping an adjacent disordered pair
    `a > b` reduces `inv` by `1` and deposits `q + q⁻¹`.
+5. *(Minimality, Björner–Brenti Prop. 1.5.2)* `inv(w)` is the least number of adjacent
+   transpositions that sorts `w` (`inversionCount_isLeast_adjSwaps`); the whole proposition is
+   `sorting_color_energy_full_statement`.
 
 **Base ring (§7c).** Everything is stated over a generic `[CommRing R]` (ordered results over
 `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`), with `q⁻¹ := Ring.inverse q` and unit
@@ -303,6 +307,150 @@ theorem three_socks_inversion_table :
     inversionCount [3, 2, 1] = 3 := by
   decide
 
+
+/-! ## Item (3), minimality: `inv(w)` is the least number of adjacent swaps that sorts `w`
+
+Björner–Brenti, *Combinatorics of Coxeter Groups*, Proposition 1.5.2 (Coxeter length in `Sₙ`
+equals the inversion number), proved here for arbitrary finite sequences of naturals.  A
+permutation `π ∈ Sₙ` is the sequence `[π 0, …, π (n−1)]`; sorting it is realising `π⁻¹`. -/
+
+/-- The adjacent transposition `sᵢ` acting on positions `i, i+1` of a sequence; it is the
+    identity when `i + 1` is not a position. -/
+def adjSwap : List ℕ → ℕ → List ℕ
+  | a :: b :: xs, 0 => b :: a :: xs
+  | a :: xs, n + 1 => a :: adjSwap xs n
+  | l, _ => l
+
+/-- Apply the adjacent transpositions `s_{i₁}, s_{i₂}, …` in order. -/
+def applySwaps (w : List ℕ) (is : List ℕ) : List ℕ :=
+  is.foldl adjSwap w
+
+theorem adjSwap_cons_succ (a : ℕ) (xs : List ℕ) (n : ℕ) :
+    adjSwap (a :: xs) (n + 1) = a :: adjSwap xs n := by
+  cases xs <;> rfl
+
+theorem adjSwap_perm : ∀ (l : List ℕ) (i : ℕ), (adjSwap l i).Perm l
+  | a :: b :: xs, 0 => List.Perm.swap a b xs
+  | [], _ => List.Perm.refl _
+  | [_], 0 => List.Perm.refl _
+  | a :: xs, n + 1 => by rw [adjSwap_cons_succ]; exact (adjSwap_perm xs n).cons a
+
+theorem countInversionsWith_adjSwap (x : ℕ) (l : List ℕ) (i : ℕ) :
+    countInversionsWith x (adjSwap l i) = countInversionsWith x l := by
+  unfold countInversionsWith
+  exact ((adjSwap_perm l i).filter _).length_eq
+
+theorem countInversionsWith_eq_zero_iff (x : ℕ) (l : List ℕ) :
+    countInversionsWith x l = 0 ↔ ∀ y ∈ l, x ≤ y := by
+  induction l with
+  | nil => simp [countInversionsWith]
+  | cons y ys ih =>
+    rw [countInversionsWith_cons, List.forall_mem_cons, ← ih]
+    by_cases h : y < x
+    · simp [h]
+    · simp [h]; omega
+
+/-- `inv(w) = 0` exactly when `w` is sorted. -/
+theorem inversionCount_eq_zero_iff (w : List ℕ) :
+    inversionCount w = 0 ↔ w.Pairwise (· ≤ ·) := by
+  induction w with
+  | nil => simp [inversionCount]
+  | cons a xs ih =>
+    rw [List.pairwise_cons, ← ih, ← countInversionsWith_eq_zero_iff, inversionCount]
+    omega
+
+/-- **One adjacent swap changes `inv` by at most one** (any sequence, any position). -/
+theorem inversionCount_le_adjSwap_add_one : ∀ (w : List ℕ) (i : ℕ),
+    inversionCount w ≤ inversionCount (adjSwap w i) + 1 ∧
+      inversionCount (adjSwap w i) ≤ inversionCount w + 1
+  | a :: b :: xs, 0 => by
+    simp only [adjSwap, inversionCount, countInversionsWith_cons]
+    split_ifs <;> omega
+  | [], _ => by simp [adjSwap]
+  | [_], 0 => by simp [adjSwap]
+  | a :: xs, n + 1 => by
+    have ih := inversionCount_le_adjSwap_add_one xs n
+    simp only [adjSwap, inversionCount, countInversionsWith_adjSwap]
+    omega
+
+/-- **For distinct entries, every adjacent swap changes `inv` by exactly one.** -/
+theorem inversionCount_adjSwap_of_nodup : ∀ (w : List ℕ) (i : ℕ), w.Nodup → i + 1 < w.length →
+    inversionCount (adjSwap w i) + 1 = inversionCount w ∨
+      inversionCount (adjSwap w i) = inversionCount w + 1
+  | a :: b :: xs, 0, hnd, _ => by
+    have hab : a ≠ b := by
+      intro h; subst h; exact (List.nodup_cons.mp hnd).1 (List.mem_cons_self ..)
+    simp only [adjSwap, inversionCount, countInversionsWith_cons]
+    split_ifs <;> omega
+  | [], _, _, h => by simp at h
+  | [_], 0, _, h => by simp at h
+  | a :: xs, n + 1, hnd, h => by
+    have ih := inversionCount_adjSwap_of_nodup xs n (List.nodup_cons.mp hnd).2
+      (by simpa using h)
+    simp only [adjSwap, inversionCount, countInversionsWith_adjSwap]
+    omega
+
+/-- **A sequence with `inv(w) > 0` has an adjacent disordered pair**, whose swap lowers `inv`
+    by exactly one. -/
+theorem exists_adjSwap_of_inversionCount_ne_zero : ∀ (w : List ℕ), inversionCount w ≠ 0 →
+    ∃ i, inversionCount w = inversionCount (adjSwap w i) + 1
+  | [], h => by simp [inversionCount] at h
+  | a :: xs, h => by
+    by_cases hxs : inversionCount xs = 0
+    · cases xs with
+      | nil => simp [inversionCount, countInversionsWith] at h
+      | cons b ys =>
+        by_cases hba : b < a
+        · exact ⟨0, by simp only [adjSwap]; exact inversionCount_swap_adj hba ys⟩
+        · exfalso
+          have hsorted := (inversionCount_eq_zero_iff _).mp hxs
+          rw [List.pairwise_cons] at hsorted
+          have h0 : countInversionsWith a (b :: ys) = 0 := by
+            rw [countInversionsWith_eq_zero_iff]
+            intro y hy
+            rcases List.mem_cons.mp hy with rfl | hy
+            · omega
+            · have := hsorted.1 y hy; omega
+          have hdef : inversionCount (a :: b :: ys) =
+              countInversionsWith a (b :: ys) + inversionCount (b :: ys) := rfl
+          omega
+    · obtain ⟨n, hn⟩ := exists_adjSwap_of_inversionCount_ne_zero xs hxs
+      refine ⟨n + 1, ?_⟩
+      simp only [adjSwap, inversionCount, countInversionsWith_adjSwap]
+      omega
+
+/-- Each swap lowers `inv` by at most one, so `k` swaps leave at least `inv(w) − k`. -/
+theorem inversionCount_le_applySwaps_add_length (w : List ℕ) (is : List ℕ) :
+    inversionCount w ≤ inversionCount (applySwaps w is) + is.length := by
+  induction is generalizing w with
+  | nil => simp [applySwaps]
+  | cons i is ih =>
+    have h1 := (inversionCount_le_adjSwap_add_one w i).1
+    have h2 := ih (adjSwap w i)
+    simp only [applySwaps, List.foldl_cons, List.length_cons] at h2 ⊢
+    omega
+
+/-- Bubble sort: `inv(w)` adjacent swaps suffice to sort `w`. -/
+theorem exists_applySwaps_sorted (w : List ℕ) :
+    ∃ is : List ℕ, is.length = inversionCount w ∧ (applySwaps w is).Pairwise (· ≤ ·) := by
+  induction hk : inversionCount w generalizing w with
+  | zero => exact ⟨[], rfl, (inversionCount_eq_zero_iff w).mp hk⟩
+  | succ k ih =>
+    obtain ⟨i, hi⟩ := exists_adjSwap_of_inversionCount_ne_zero w (by omega)
+    obtain ⟨is, hlen, hsort⟩ := ih (adjSwap w i) (by omega)
+    exact ⟨i :: is, by simp [hlen], by simpa [applySwaps] using hsort⟩
+
+/-- **Item (3), minimality (Björner–Brenti Prop. 1.5.2).**  The inversion count `inv(w)` is the
+    least number of adjacent transpositions whose successive application sorts `w`. -/
+theorem inversionCount_isLeast_adjSwaps (w : List ℕ) :
+    IsLeast {k | ∃ is : List ℕ, is.length = k ∧ (applySwaps w is).Pairwise (· ≤ ·)}
+      (inversionCount w) := by
+  refine ⟨exists_applySwaps_sorted w, ?_⟩
+  rintro k ⟨is, rfl, hsort⟩
+  have h := inversionCount_le_applySwaps_add_length w is
+  rw [(inversionCount_eq_zero_iff _).mpr hsort] at h
+  omega
+
 end InversionSortingEnergy
 
 
@@ -348,5 +496,31 @@ theorem sorting_color_energy_statement {R A : Type*} [CommRing R] [CommRing A] [
     linear_combination (-(a * a) * (algebraMap R A x + algebraMap R A y * σ)) * hroot
 
 end OperatorSpectralIdempotents
+
+/-- **`prop:sorting-color-energy`, items 1–3.**  Items 1–2 are `sorting_color_energy_statement`
+    (spectral idempotents of the Hecke generator).  Item 3: for every sequence `w` (a permutation
+    `π ∈ Sₙ` written as `[π 0, …, π (n−1)]`), `inv(w)` is the least number of adjacent
+    transpositions that sorts `w` (Björner–Brenti Prop. 1.5.2), and every sort of that minimal
+    length deposits `(#swaps)·(q + q⁻¹) = sortingColorEnergyTotal q w`. -/
+theorem sorting_color_energy_full_statement {R A : Type*} [CommRing R] [CommRing A]
+    [Algebra R A] (q s : Rˣ) (hs : (s : R) = q + ((q⁻¹ : Rˣ) : R)) (σ : A)
+    (hσ : σ * σ = algebraMap R A ((q : R) - ((q⁻¹ : Rˣ) : R)) * σ + 1) :
+    (let ep := algebraMap R A ((s⁻¹ : Rˣ) : R) * (σ + algebraMap R A ((q⁻¹ : Rˣ) : R))
+     let em := algebraMap R A ((s⁻¹ : Rˣ) : R) * (algebraMap R A (q : R) - σ)
+     ep + em = 1 ∧ ep * em = 0 ∧ ep * ep = ep ∧ em * em = em ∧
+      σ * ep = algebraMap R A (q : R) * ep ∧
+      σ * em = -(algebraMap R A ((q⁻¹ : Rˣ) : R)) * em ∧
+      ∀ x y : R, ep * (algebraMap R A x + algebraMap R A y * σ) * em = 0) ∧
+    ∀ w : List ℕ,
+      IsLeast {k | ∃ is : List ℕ, is.length = k ∧ (applySwaps w is).Pairwise (· ≤ ·)}
+        (inversionCount w) ∧
+      ∀ is : List ℕ, (applySwaps w is).Pairwise (· ≤ ·) →
+        is.length ≤ inversionCount w →
+          sortingColorEnergyTotal q w = (is.length : R) * ((q : R) + ((q⁻¹ : Rˣ) : R)) := by
+  refine ⟨sorting_color_energy_statement q s hs σ hσ, fun w => ⟨inversionCount_isLeast_adjSwaps w,
+    fun is hsort hle => ?_⟩⟩
+  have hge := (inversionCount_isLeast_adjSwaps w).2 ⟨is, rfl, hsort⟩
+  have heq : is.length = inversionCount w := le_antisymm hle hge
+  rw [sortingColorEnergyTotal, heq]
 
 end QOU.BraidKnot

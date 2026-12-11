@@ -30,7 +30,7 @@
     "antisymmetric",
     "observation"
   ],
-  "leanRef": "qou:QOU.BraidKnot.sorting_color_energy_statement",
+  "leanRef": "qou:QOU.BraidKnot.sorting_color_energy_full_statement",
   "text": "sorting-color-energy.md",
   "provenance": "authored"
 }

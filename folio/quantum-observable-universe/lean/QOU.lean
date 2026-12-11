@@ -3376,6 +3376,7 @@ import QOU.Transcendental.Observations.QVolumeCarrier
 import QOU.Transcendental.Observations.collatz_three_forms
 import QOU.Transcendental.Observations.collatz_three_forms_bridge
 import QOU.Transcendental.Observations.h2_lp_dual_bindingReal
+import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Transcendental.QCalculus.BraidKnot.TowerRatioSign
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth

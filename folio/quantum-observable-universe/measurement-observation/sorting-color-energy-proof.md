@@ -35,9 +35,14 @@ no element of that algebra maps $\bigwedge^2(V)$ onto $\mathrm{Sym}^2(V)$.
 corresponds to one braid crossing $\sigma_i$.  The minimum number of adjacent
 transpositions to realise $\pi$, that is, the Coxeter length of $\pi$ in $S_n$, equals $\mathrm{inv}(\pi)$ \cite[Proposition 1.5.2]{bjorner-brenti2005},
 the number of pairs $(i, j)$ with $i < j$ and
-$\pi(i) > \pi(j)$: each adjacent transposition changes the
-inversion count by exactly one, so at least $\mathrm{inv}(\pi)$ are needed,
-and bubble sort uses exactly that many.  By the definition of the
+$\pi(i) > \pi(j)$.  Write $\pi$ as the sequence $\pi(1), \dots, \pi(n)$.  An adjacent
+transposition at positions $k, k+1$ leaves every pair other than the swapped one in the same
+relative order, and it reverses the order of that one pair, so it changes the inversion count by
+exactly one (the entries are distinct).  Hence after $m$ swaps at least $\mathrm{inv}(\pi) - m$
+inversions remain, and a sorted sequence, which has none, needs $m \ge \mathrm{inv}(\pi)$.
+Conversely, a sequence with an inversion has two adjacent entries out of order: otherwise each
+entry is at most the next, and the sequence is sorted.  Swapping such a pair removes exactly one
+inversion, so repeating it (bubble sort) sorts $\pi$ in exactly $\mathrm{inv}(\pi)$ swaps.  By the definition of the
 [sorting energy](#def:sorting-color-energy-gap), each
 crossing deposits $q + q^{-1}$, and the total is $\mathrm{inv}(\pi)(q + q^{-1})$.
 
