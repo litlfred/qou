@@ -4206,6 +4206,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "landau1975" },
   // 2026-12-11: Lucas-type probable-prime tests, cited by rem:braid-prime-tests-interpretation.
   { id: "bailliewagstaff1980" },
+  // 2026-12-11: Euler number of the tangent bundle = Euler characteristic (Cor. 11.12), cited by lem:unit-tangent-euler-number.
+  { id: "milnor-stasheff1974" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
