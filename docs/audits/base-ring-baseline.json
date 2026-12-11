@@ -2369,8 +2369,7 @@
    "field-class": 2
   },
   "QOU/Core/CategoricalHamiltonianLegendre.lean": {
-   "field-class": 25,
-   "field-tactic": 8
+   "field-class": 9
   },
   "QOU/Core/CategoricalHiggsIdempotent.lean": {
    "field-tactic": 1
@@ -3982,8 +3981,7 @@
    "field-tactic": 2
   },
   "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
-   "field-class": 23,
-   "field-tactic": 28
+   "field-class": 2
   },
   "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
    "field-class": 8,
@@ -4075,8 +4073,7 @@
    "field-tactic": 3
   },
   "QOU/StandardModel/S3CirculantKoideTraceIdentity.lean": {
-   "field-class": 16,
-   "field-tactic": 20
+   "field-class": 2
   },
   "QOU/StandardModel/SixStrandClusterChargeGellMannNishijima.lean": {
    "field-class": 2
