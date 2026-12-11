@@ -19,8 +19,9 @@ trace with `τ 1 = 1` and loop value `τ(e)·[2] = 1`:
 
 So "one Markov step per closing triangle" and "one crossing per closing triangle" are the same
 statement. The disc reading at framing 0 is the cap, whose connected part in the `{1, σ}` basis
-is `−σ`. Which letter a closing cell carries (a crossing or a cap) is the premise the trace does
-not fix. Ring-first: `q⁻¹` enters as `qi` with `q·qi = 1`, and nothing is divided.
+is `−σ`. The trace does not fix which letter a closing cell carries. The ruled bond word
+(owner ruling 2026-12-07) is the cap `e = q − σ`, so under that ruling a closing cell carries caps
+and the per-triangle `z_D` is the crossing reading, off by exactly `q²`. Ring-first: `q⁻¹` enters as `qi` with `q·qi = 1`, and nothing is divided.
 -/
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Module.LinearMap.Defs
