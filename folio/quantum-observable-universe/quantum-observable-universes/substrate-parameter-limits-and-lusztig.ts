@@ -4,8 +4,16 @@ export default remark({
   label: "rem:aether-parameter-limits-and-lusztig",
   renamedFrom: ["rem:substrate-parameter-limits-and-lusztig"],
   interprets: "def:aether-parameter",
-  cites: ["lusztig1993"],
+  cites: [
+    "habiro2002",
+    "habiro2004",
+    "kashiwara1990",
+    "kashiwara1991",
+    "lakshmibai-seshadri1991",
+    "littelmann1995",
+    "lusztig1993",
+  ],
   title: "Limits of the aether parameter and the Lusztig integral form",
   tags: ["substrate", "deformation", "fibre-coordinate"],
-  uses: ["def:aether-parameter"],
+  uses: ["def:aether-parameter", "def:categorical-reeb"],
 });

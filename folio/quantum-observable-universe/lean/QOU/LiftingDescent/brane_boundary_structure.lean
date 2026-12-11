@@ -143,6 +143,27 @@ theorem descent_projection_fixed_iff (ℓ : N →ₗ[R] M) (d : M →ₗ[R] N)
 theorem real_codim_ge_two (c : ℕ) (hc : 1 ≤ c) : 2 ≤ 2 * c := by
   exact Nat.le_mul_of_pos_right 2 hc
 
+/-- **`prop:brane-boundary`, the three items together.** For a split pair
+    `r ∘ ℓ = id` (the restriction and the ascent of the jet prolongation):
+    (1) every element is `ℓ (r x)` plus an element of `ker r`, the two summands
+    meet only in `0`, and `ker r ≠ ⊥` exactly when `ℓ` is not onto; (2) a
+    complex codimension `c ≥ 1` is a real codimension `2c ≥ 2`; (3) for any
+    `𝔡` with `𝔡 ∘ ℓ = id`, the descent projection `ℓ ∘ 𝔡` is idempotent and its
+    fixed points are its image. -/
+-- Ref: [leitner2026] lifting-and-descent/brane-boundary-structure-proof.md
+theorem brane_boundary_structure_of_splitting (ℓ : N →ₗ[R] M) (r : M →ₗ[R] N)
+    (h : r ∘ₗ ℓ = LinearMap.id) :
+    ((∀ x : M, ℓ (r x) ∈ LinearMap.range ℓ ∧ x - ℓ (r x) ∈ LinearMap.ker r) ∧
+      LinearMap.range ℓ ⊓ LinearMap.ker r = ⊥ ∧
+      (LinearMap.ker r ≠ ⊥ ↔ ¬ Function.Surjective ℓ)) ∧
+    (∀ c : ℕ, 1 ≤ c → 2 ≤ 2 * c) ∧
+    (∀ d : M →ₗ[R] N, d ∘ₗ ℓ = LinearMap.id →
+      (ℓ ∘ₗ d) ∘ₗ (ℓ ∘ₗ d) = ℓ ∘ₗ d ∧
+      ∀ x : M, (ℓ ∘ₗ d) x = x ↔ x ∈ LinearMap.range ℓ) :=
+  ⟨⟨split_decomposition ℓ r h, range_inf_ker ℓ r h, ker_ne_bot_iff ℓ r h⟩,
+    real_codim_ge_two,
+    fun d hd => ⟨descent_projection_idem ℓ d hd, descent_projection_fixed_iff ℓ d hd⟩⟩
+
 end BraneBoundary
 
 end QOU.Torsion

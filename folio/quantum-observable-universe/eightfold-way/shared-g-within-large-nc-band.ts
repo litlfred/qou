@@ -11,4 +11,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand" },
   uses: ["conj:shared-spin-isospin-element", "def:constituent-magnetic-moment"],
   tags: ["magnetic-moment", "axial-coupling", "nucleon", "large-nc"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Tracked by bean qou-wk5c (open work on this conjecture)." },
+  ],
 });

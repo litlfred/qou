@@ -91,6 +91,44 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07T23:33:29.067070+00:00"
         }
+      },
+      {
+        "field_hash": {
+          "md": "569bdddc11af",
+          "ts": "75359030d51b",
+          "lean": "e82fb1282a13",
+          "lean_statement": "407c7aef7fd7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:06.911Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "lean.ref QOU.Archimedean.force_carrier_bring_uniqueness (lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean:32) proves only one direction: for K : TorusKnot (2≤m≤n, gcd=1) with genus (m-1)(n-1)/2 = 4, (m,n)=(2,9) ∨ (3,5) (via torus_knot_genus_four_unique, interval_cases + decide; sorry-free, exit 0). The md says the saturating torus knots are 'exactly' T_{2,9} and T_{3,5} (title: 'the unique pair'), which also needs the converse that both are genus-4 torus knots; that half is not in the Lean. The selection rule g(K)=4 is a definition (IsBringSaturating) in both, consistent. Crossing numbers 9, 10 (proof block) are in the sibling corollary force_carrier_categorical_complexity, not the ref.",
+        "notes": "Strengthen the ref theorem to an iff: IsBringSaturating K ↔ (K.m = 2 ∧ K.n = 9) ∨ (K.m = 3 ∧ K.n = 5) (converse by subst + decide on genus), optionally conjoining the crossing-number corollary."
+      },
+      {
+        "field_hash": {
+          "md": "569bdddc11af",
+          "ts": "2c53acf2b78b",
+          "lean": "4f5077789678",
+          "lean_statement": "19c216af5342"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:19.450Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "severity": "minor",
+        "evidence": "force_carrier_bring_uniqueness_statement (lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean:53; lean-verify exit 0, sorry-free; axioms propext/Classical.choice/Quot.sound) states: for every TorusKnot K (2<=m<=n, gcd 1), IsBringSaturating K (genus = 4) iff (m,n)=(2,9) or (3,5) -- now the 'exactly' of the md, both directions; both T_{2,9} and T_{3,5} exist as torus knots; a saturating knot has 2g(K)=8, the rank of H_1(Sigma_4,Z)=Z^8. The selection rule g(K)=g(Sigma_4)=4 is a definition in both md and Lean, as the proof block says. The Seifert-homology rank 2g is encoded as the arithmetic 2*genus=8 (standard fact, not formalised as homology). 'Force-carrier sector of any QOU on Sigma_4' is the definitional naming, not a further claim. Proof block solves (m-1)(n-1)=8 as the Lean does; its crossing-number paragraph goes beyond the statement (sibling corollary force_carrier_categorical_complexity).",
+        "notes": "The library olean for BraidKnotOctonion.ForceCarrierBringUniqueness is stale: importing the module does not yet expose the _statement decl (checked by compiling the source directly). Rebuild/contribute the cache so lean.ref resolves for importers. .ts still has validation: not_checked."
       }
     ],
     "proof-statement-integrity": [
@@ -2484,6 +2522,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-22T01:33:00.709Z",
+  "updated_at": "2026-12-08T00:17:19.450Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

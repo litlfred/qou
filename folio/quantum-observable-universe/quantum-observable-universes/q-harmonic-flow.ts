@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:q-harmonic-flow",
+  tracking: ["qou-d5fo"],
   title:
     "The aether field $q(p)$ evolves by the $q$-harmonic-map heat flow $\\partial_t q = -\\Delta_q q$",
   uses: [

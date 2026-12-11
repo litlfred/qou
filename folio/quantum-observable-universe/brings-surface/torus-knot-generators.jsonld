@@ -28,7 +28,7 @@
     "genus",
     "finiteness"
   ],
-  "leanRef": "qou:QOU.Torsion.torus_knot_generators_finite",
+  "leanRef": "qou:QOU.Torsion.torus_knot_generators",
   "text": "torus-knot-generators.md",
   "leanSource": "torus-knot-generators.lean",
   "provenance": "authored"

@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:electron-higgs-conjugation",
   title: "The electron word conjugates the Higgs words",
-  lean: { ref: "qou:QOU.ParticleSPolyRelations.electron_figEight" },
+  lean: { ref: "qou:QOU.ParticleSPolyRelations.electron_higgs_conjugation" },
   uses: ["def:electron-knot", "def:higgs-boson", "def:photon", "prop:lepton-ladder-relation"],
   cites: ["kassel2008"],
   tags: ["electron", "higgs", "figure-eight", "hecke-algebra", "wedderburn"],
@@ -11,7 +11,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-04",
-      body: "Lean, sorry-free: `QOU.ParticleSPolyRelations.electron_vtx`, `electron_figEight`, `electron_higgs`, `electron_figEight_commutator` (any commutative ring, any $h$), and `QOU.ElectronTwoOneInvolution.electron_sq`, `electron_trace` (the $(2,1)$ block, any field). Following the 2026-11-29 ruling, $4_1$ is read as the Higgs field and $\\sigma_0^8$ as the Higgs boson; these readings are ansätze.",
+      body: "Lean, sorry-free: the whole statement is `QOU.ParticleSPolyRelations.electron_higgs_conjugation`, in conjugation form $e X e^{-1} = Y$, from `electron_vtx`, `electron_figEight`, `electron_borromean`, `electron_higgs`, `electron_figEight_commutator` (any commutative ring, any $h$) and `QOU.ElectronTwoOneInvolution.s0_hecke`, `s1_hecke`, `braid`, `electron_sq`, `electron_trace` (the two-dimensional representation, any commutative ring with $q$, $q^2 + 1$ units). Following the 2026-11-29 ruling, $4_1$ is read as the Higgs field and $\\sigma_0^8$ as the Higgs boson; these readings are ansätze.",
     },
   ],
 });

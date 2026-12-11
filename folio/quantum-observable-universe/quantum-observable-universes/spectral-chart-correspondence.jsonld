@@ -12,7 +12,10 @@
   ],
   "label": "prop:spectral-chart-correspondence",
   "kind": "proposition",
-  "title": "Spectral--chart correspondence: Hecke eigenspaces realise the chart-glue of $\\mathbb{P}_q(V)$",
+  "title": "Spectral--chart correspondence: the chart transition of $\\mathbb{P}_q(V)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-spectral-chart-correspondence"
   ],

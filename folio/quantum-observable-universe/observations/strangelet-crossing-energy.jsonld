@@ -25,7 +25,7 @@
     "electromagnetic-neutrality",
     "witten"
   ],
-  "leanRef": "qou:QOU.Observations.strangelet_crossing_energy",
+  "leanRef": "qou:QOU.Observations.strangelet_crossing_energy_unit",
   "text": "strangelet-crossing-energy.md",
   "provenance": "authored"
 }

@@ -27,7 +27,7 @@
     "scale-balance",
     "self-square"
   ],
-  "leanRef": "qou:QOU.Observations.RydbergContentLadder.rydberg_of_scale_balance",
+  "leanRef": "qou:QOU.Observations.RydbergContentLadder.rydberg_scale_balance_statement",
   "text": "rydberg-scale-balance.md",
   "provenance": "authored"
 }

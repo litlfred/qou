@@ -179,6 +179,24 @@
         "reviewed_at": "2026-11-21T21:10:00.000Z",
         "reviewed_sha": "10cde9ff4e98930b24cf5f88d4ef90ad6a0dfe00",
         "evidence": "lean.ref QOU.FlavorDressing.flavor_mass_splitting_bound. Fixed since 2895422c26: the banner says the closed form is derived from the conjecture and the nucleon pair Skein relation with M_N=(m_p+m_n)/2, matching the Lean, which takes [FlavorSplitSubstrateMass m_p m_n q] and PairSkeinNucleonSplit and calls dressed_mass_from_substrate_split. Conclusion 0 < dmu < (m_p+m_n)/2 * ((q-1)/q)^2 (q-q^-1)(q+q^-1) is the displayed bound. lean-direct exit 0; axioms standard three."
+      },
+      {
+        "field_hash": {
+          "md": "0038d86c6a5f",
+          "ts": "1de43a925e27",
+          "lean": "d51a5bb6789c",
+          "lean_statement": "0195f542b188"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:41.847Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement, conditional on conj:flavor-split-aether-mass and the pair-skein nucleon form: for q > 1, 0 < μ_d − μ_u ≤ ⅓M_N ħ_q² h_q [2]_q < M_N ħ_q² h_q [2]_q with M_N = (m_p+m_n)/2, ħ_q = (q−1)/q. Lean flavor_mass_splitting_bound [FlavorSplitSubstrateMass m_p m_n q] (h_skein : PairSkeinNucleonSplit F m_p m_n q) proves the same three inequalities with ((q−1)/q)²(q − q⁻¹)(q + q⁻¹); the class and hypothesis are the two named conditions. No measured value enters.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -5371,6 +5389,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T21:10:00.000Z",
+  "updated_at": "2026-12-07T23:38:41.847Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

@@ -71,7 +71,7 @@ free-neutron beta-decay endpoint `Q_β(n) = Δm_np - m_e` (`qou-cds1`, `qou-15sj
      `Δm_strong = Δm_np + (1 / 3) * k_em`, and `Δm_np < Δm_strong` whenever `0 < k_em`.
 
 ## References
-- [leitner2026] `prop:neutron-proton-mass-splitting`, `def:categorical-lagrangian`
+- [leitner2026] `def:neutron-proton-mass-splitting`, `def:categorical-lagrangian`
 - [cottingham1963] W. N. Cottingham, *Ann. Phys.* 25 (1963), 424–432
 -/
 
@@ -360,7 +360,7 @@ Coulomb channel satisfies `dm_em = -(1 / 3) * k_em` (`Σ_{i<j} Q_i Q_j(n - p) = 
 free-neutron beta decay satisfies `q_beta = dm_np - m_e`. No instance is registered; concrete
 spatial-kernel selection for `k_em` and `dm_strong` remains open (`qou-37y0`).
 -- Ref: [cottingham1963] W. N. Cottingham, Ann. Phys. 25 (1963), 424-432
--- Ref: [leitner2026] prop:neutron-proton-mass-splitting -/
+-- Ref: [leitner2026] def:neutron-proton-mass-splitting -/
 class TwoChannelNucleonSplittingHypothesis (K : Type*) [Field K]
     (dm_np dm_strong dm_em k_em m_e q_beta : K) : Prop where
   /-- Two-channel additive decomposition `Δm_np = Δm_strong + Δm_em`. -/

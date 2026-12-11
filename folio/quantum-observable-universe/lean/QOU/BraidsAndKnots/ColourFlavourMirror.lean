@@ -117,4 +117,17 @@ theorem inv_sq_ne_neg_one (q : K) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) : q⁻¹ 
   rw [H] at this
   linear_combination -this
 
+/-- **`prop:colour-singlet-exterior-flavour-symmetric`, items 1–2.** The colour singlet
+`ε_q ⊗ f` is `q`-exterior exactly when `f` is a `q`-eigenvector of both `B₁` and `B₂`; and if
+`B₁ f = −q⁻¹ f`, then `X₁` scales `ε_q ⊗ f` by `q⁻²`, which differs from `−1` when
+`q² + 1 ≠ 0`. -/
+theorem colour_singlet_exterior_flavour_symmetric (q : K) (hq : q ≠ 0) (B₁ B₂ : M →ₗ[K] M)
+    (f : M) :
+    ((X12 q B₁ (pure (eps q) f) = -pure (eps q) f ∧ X23 q B₂ (pure (eps q) f) = -pure (eps q) f)
+      ↔ (B₁ f = q • f ∧ B₂ f = q • f)) ∧
+    (B₁ f = (-q⁻¹) • f → X12 q B₁ (pure (eps q) f) = pure (eps q) ((q⁻¹ ^ 2) • f)) ∧
+    (q ^ 2 + 1 ≠ 0 → q⁻¹ ^ 2 ≠ -1) :=
+  ⟨singlet_exterior_iff q hq B₁ B₂ f, singlet_antisym_eigen q hq B₁ f,
+    inv_sq_ne_neg_one q hq⟩
+
 end QOU.Braiding.ColourFlavourMirror

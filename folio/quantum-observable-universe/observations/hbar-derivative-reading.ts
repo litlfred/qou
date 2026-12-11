@@ -12,4 +12,12 @@ export default conjecture({
   lean: { ref: "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier" },
   uses: ["conj:muon-lepton-relation"],
   tags: ["mass-theory", "kashaev"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `HbarDerivativeCarrier` and theorems `hbarReading_normLog`, `hbarReading_withPrefactor_ne`, `hbarReading_normLog_lt` under [`HbarCarrier`](../lean/QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean)." },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-ifhs: what proves, refutes or supersedes this conjecture.",
+    },
+  ],
 });

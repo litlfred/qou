@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/rem-borromean-baryon-interpretation",
     "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse"
   ],
+  "cites": [
+    "references/fulton-harris1991"
+  ],
   "leanRef": "qou:QOU.MassTheory.exterior_square_borromean",
   "text": "exterior-square-borromean.md",
   "leanSource": "exterior-square-borromean.lean",

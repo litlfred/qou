@@ -12,7 +12,7 @@
   ],
   "label": "prop:fermion-boson-knot-link",
   "kind": "proposition",
-  "title": "Fermions are knots, bosons are links",
+  "title": "The closure of $\\sigma_0^n \\in B_2$ is a knot for odd $n$ and a two-component link for even $n$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],

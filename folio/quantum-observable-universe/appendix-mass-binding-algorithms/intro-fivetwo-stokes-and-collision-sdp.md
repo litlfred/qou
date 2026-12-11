@@ -1,0 +1,3 @@
+Across Borel rays of the $5_2$ and $4_1$ asymptotic expansions, lateral resummation jumps are governed by integer Stokes matrices whose unimodularity and transpose-inverse duality reflect exact median-resummation cancellation. At cyclotomic level seven, reflected five-term dilogarithm ladders recover the real subfield $\mathbb{Q}(\zeta_7)^+$ numerators while transporting the envelope action smoothly past root-branch collisions on the unit circle.
+
+Complementing these exact resurgent identities, factored word-basis relaxations and rational dual cuts certify rigorous lower bounds on matrix-test collision heights.

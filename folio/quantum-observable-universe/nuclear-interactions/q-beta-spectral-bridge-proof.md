@@ -2,7 +2,6 @@
 
 > **Scope of the asymptotic expansion.** Under the one-site reading stated in the Form B step below ($L_i = R_i = \mathbb{I}$), $V_{\mathrm{pp}}/V_{\mathrm{nn}} = 1 + zh$ holds identically, giving the $h^2$ coefficient $-z^2/2$. That reading sets the left and right products $L_i$, $R_i$ to the identity as a model choice rather than constructing them independently for the free :refterm[neutron]{#categorical-neutron}; the alternative reading of two independent sites gives $-z^2/4$ and a different first-order term. Second, the exponential remainder rests on the conjectured exponential decay of the archimedean truncation remainder, so the remainder bound is conditional. Form A evaluates the $z = 1$ coordinate-sum cell $|h(2-h)/2|$ rather than the Markov-trace base $|h^2/2 - h z|$ at $z = q^3/(q^2+1)$. The $+1.31$ keV residual and the CODATA \cite{codata2022} $7\%$ agreement are empirical comparisons, not proof steps.
 
-
 *Form A side.* The normal form counit reads $\lvert\Delta(\mathrm{net})\rvert = h(2 - h)/2 = h - h^2/2 + O(h^3)$, obtained via direct expansion of the single-wrap symbolic closed form ([the symbolic free-neutron $Q$-value](#prop:neutron-qvalue-symbolic)).
 
 *Form B side.* The Hecke perturbation carries the half-factor $\Delta_\beta(q) = \tfrac{1}{2}(q - q^{-1})\,\mathbb{I} = \tfrac{h}{2}\,\mathbb{I}$ ([the $\beta$-decay transfer-matrix perturbation](#prop:beta-decay-transfer-matrix)). The change in Markov-traced volume per generator incorporates this factor:

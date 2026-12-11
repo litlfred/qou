@@ -1,0 +1,59 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "50df12dafd30",
+          "ts": "d423dd7901da",
+          "lean": "dd3c7e5ed2a0",
+          "lean_statement": "a5c80c21dbe3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot11-w4d5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:47:55.674Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Verified 1-to-1 equivalence between all 4 items of prop:deuteron-and-hall-post-three-body / prf:deuteron-and-hall-post-three-body and Stage-T2 package deuteron_and_hall_post_three_body_package in QOU/Nuclear/DeuteronAndHallPostThreeBody.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 field_simp, 0 classical, 0 R/C)."
+      },
+      {
+        "field_hash": {
+          "md": "f30ffc858a07",
+          "ts": "d423dd7901da",
+          "lean": "dd3c7e5ed2a0",
+          "lean_statement": "a5c80c21dbe3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot11-w4d5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:54:20.449Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Verified 1-to-1 equivalence between all 4 items of prop:deuteron-and-hall-post-three-body / prf:deuteron-and-hall-post-three-body and Stage-T2 package deuteron_and_hall_post_three_body_package in QOU/Nuclear/DeuteronAndHallPostThreeBody.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 field_simp, 0 classical, 0 R/C)."
+      },
+      {
+        "field_hash": {
+          "md": "f30ffc858a07",
+          "ts": "d423dd7901da",
+          "lean": "dd3c7e5ed2a0",
+          "lean_statement": "a5c80c21dbe3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot11-w4d5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:34:31.695Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Verified 1-to-1 equivalence between all 4 items of prop:deuteron-and-hall-post-three-body / prf:deuteron-and-hall-post-three-body and Stage-T2 package deuteron_and_hall_post_three_body_package in QOU/Nuclear/DeuteronAndHallPostThreeBody.lean (VERDICT: GREEN, 0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 field_simp, 0 classical, 0 R/C)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T06:34:31.695Z"
+}

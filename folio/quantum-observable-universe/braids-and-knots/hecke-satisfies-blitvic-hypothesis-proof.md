@@ -1,3 +1,5 @@
+The idea is that a single Hecke generator lives in a two-dimensional algebra. The quadratic relation lets every polynomial in $\sigma$ be reduced to the form $a\sigma + b$, whose trace is $az + b$, so every moment of $\tilde\sigma = \sigma - z$ is a polynomial in $h$ and $z$. The variance then turns out positive for the Jones--Markov value of $z$, and that alone violates Blitvić's first hypothesis. The braid relation between neighbouring generators violates the second, independently.
+
 Write $X$ for a polynomial variable and $p(X) = X^{2} - hX - 1$. The quadratic relation $\sigma^{2} = h\sigma + 1$ says $p(\sigma) = 0$, so any polynomial in $\sigma$ can be reduced modulo $p$ before the trace is taken. By linearity, $\mathrm{tr}(aX + b)|_{X=\sigma} = a z + b$.
 
 **Variance.** In $K[X]$,

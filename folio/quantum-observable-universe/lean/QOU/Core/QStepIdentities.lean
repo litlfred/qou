@@ -286,6 +286,62 @@ theorem p_down_rate {q : K} (hq : 1 < q) (n : ℕ) (hn : 1 ≤ n) :
     calc T * u * (1 - v ^ 2) ≤ T * u * (u * T * (a * q - u * v)) := this
       _ = u ^ 2 * (T * (T * (a * q - u * v))) := by ring
 
+/-- For `q > 1` the balanced integers are nonnegative, and positive from `n = 1` on: by the
+closed form, `(q − q⁻¹) B(n) = qⁿ − q⁻ⁿ` with `q − q⁻¹ > 0` and `q⁻ⁿ ≤ 1 ≤ qⁿ`. -/
+theorem bal_pos_of_one_lt {q : K} (hq : 1 < q) (n : ℕ) (hn : 1 ≤ n) : 0 < bal (q + q⁻¹) n := by
+  have hq0 : 0 < q := by linarith
+  have hqv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+  have hv1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hv0 : 0 < q⁻¹ := inv_pos.mpr hq0
+  have hh : 0 < q - q⁻¹ := by linarith
+  have hc := bal_closed hqv n
+  have hqn : 1 < q ^ n := one_lt_pow₀ hq (by omega)
+  have hvn : q⁻¹ ^ n < 1 := pow_lt_one₀ hv0.le hv1 (by omega)
+  have : 0 < (q - q⁻¹) * bal (q + q⁻¹) n := by rw [hc]; linarith
+  exact pos_of_mul_pos_right this hh.le
+
+/-- **Uniform lower bound on the down probability (item 4, deterministic part).** For `q > 1`
+and every `n ≥ 1`, `p_down(n) = B(n)/([2] B(n+1)) ≥ 1/[2]² = p_down(1) > 0`. Indeed
+`[2] B(n) − B(n+1) = B(n−1) ≥ 0`. The bound holds over any ordered field (no Archimedean
+hypothesis), and it is the input the second Borel–Cantelli lemma needs for the almost-sure
+recurrence of down steps. -/
+theorem p_down_ge {q : K} (hq : 1 < q) (n : ℕ) :
+    1 / (q + q⁻¹) ^ 2 ≤
+      bal (q + q⁻¹) (n + 1) / ((q + q⁻¹) * bal (q + q⁻¹) (n + 2)) := by
+  have hq0 : 0 < q := by linarith
+  set T := q + q⁻¹ with hT
+  have hT0 : 0 < T := by rw [hT]; positivity
+  have hb1 : 0 < bal T (n + 1) := bal_pos_of_one_lt hq (n + 1) (by omega)
+  have hb2 : 0 < bal T (n + 2) := bal_pos_of_one_lt hq (n + 2) (by omega)
+  have hb0 : 0 ≤ bal T n := by
+    rcases Nat.eq_zero_or_pos n with h | h
+    · subst h; simp [bal]
+    · exact (bal_pos_of_one_lt hq n h).le
+  have hrec : bal T (n + 2) = T * bal T (n + 1) - bal T n := by simp only [bal]
+  rw [div_le_div_iff₀ (by positivity) (by positivity), hrec]
+  nlinarith [mul_nonneg hT0.le hb0]
+
+/-- **The Temperley–Lieb Bratteli walk (`prop:tl-bratteli-walk`), items 1–5 as formalised.**
+(1) `B(n+2) + B(n) = [2] B(n+1)`; (2) `B 2 = [2]`, `B 3 = [2]² − 1`; closed form
+`(q − q⁻¹) B(n) = qⁿ − q⁻ⁿ`; (3) for `q > 1`, `n ≥ 1`, `0 ≤ 1/(1+q²) − p_down(n) ≤ q^{−2n}`;
+(4) `p_down(n) ≥ 1/[2]² > 0` for every `n ≥ 1` (the almost-sure recurrence is the second
+Borel–Cantelli lemma applied to this bound, cited, not formalised here); (5) `1² + 2² = C₃`. -/
+theorem tl_bratteli_walk {q : K} (hq : 1 < q) :
+    (∀ n, bal (q + q⁻¹) (n + 2) + bal (q + q⁻¹) n = (q + q⁻¹) * bal (q + q⁻¹) (n + 1)) ∧
+    (bal (q + q⁻¹) 2 = q + q⁻¹ ∧ bal (q + q⁻¹) 3 = (q + q⁻¹) ^ 2 - 1) ∧
+    (∀ n, (q - q⁻¹) * bal (q + q⁻¹) n = q ^ n - q⁻¹ ^ n) ∧
+    (∀ n, 1 ≤ n →
+      0 ≤ 1 / (1 + q ^ 2) - bal (q + q⁻¹) n / ((q + q⁻¹) * bal (q + q⁻¹) (n + 1)) ∧
+      1 / (1 + q ^ 2) - bal (q + q⁻¹) n / ((q + q⁻¹) * bal (q + q⁻¹) (n + 1)) ≤
+        ((q ^ n)⁻¹) ^ 2) ∧
+    (∀ n, 1 / (q + q⁻¹) ^ 2 ≤
+      bal (q + q⁻¹) (n + 1) / ((q + q⁻¹) * bal (q + q⁻¹) (n + 2))) ∧
+    1 ^ 2 + 2 ^ 2 = catalan 3 := by
+  have hqv : q * q⁻¹ = 1 := mul_inv_cancel₀ (by positivity : (0 : K) < q).ne'
+  obtain ⟨h2, h3, -⟩ := walk_one (q + q⁻¹)
+  exact ⟨walk_sum _, ⟨h2, h3⟩, bal_closed hqv, fun n hn => p_down_rate hq n hn,
+    p_down_ge hq, by rw [catalan_three]; norm_num⟩
+
 end WalkOrder
 
 /-! ## TL₃ has no spin-2 block (G1) -/

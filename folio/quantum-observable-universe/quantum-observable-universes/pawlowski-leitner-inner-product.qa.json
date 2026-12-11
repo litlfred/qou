@@ -1197,6 +1197,42 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'we' removed and one sentence about the archimedean limit deleted; the type mismatch and the field-carried positivity are unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The ref is a structure with `normSq_pos` as a field; orthogonality is never encoded. The statement has a type mismatch (φ†∘ψ ⊗ id lands in A⊗V^∨) and carries physical claims."
+      },
+      {
+        "field_hash": {
+          "md": "aa71005ea501",
+          "ts": "329145ab64cf",
+          "lean": "30720c62e044",
+          "lean_statement": "6c02267fd4bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:13:47.066Z",
+        "reviewed_sha": "24f603e0ea6b9e761dba24f36be9fede5b1d7fe2",
+        "notes": "Statement items 1-2 match pawLei_pos_def (conj-symmetry, nonneg + definiteness, Gram delta*(2j+1) under the orthogonality hypothesis) over star-ordered rings without zero divisors; Gelfand-Tsetlin claims sit in a marked Remark. Proof explains the reduction to tr(phi^H psi) and each step; no sorry/axiom; maths checked."
+      },
+      {
+        "field_hash": {
+          "md": "60f72c11265b",
+          "ts": "5e0887201eab",
+          "lean": "30720c62e044",
+          "lean_statement": "6c02267fd4bc"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:03.228Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "pawlowski-leitner-inner-product.lean:52-53: theorem pawLei_pos_def ... (hT : ∀ a b, (T a)ᴴ * T b = if a = b then 1 else 0) — orthogonality of T_λ is a hypothesis, not derived; md item 2 asserts it for the Gelfand-Tsetlin basis.",
+        "notes": "Part 1 (positive-definite Hermitian form) matches QOU.PawLeiInnerProduct.pawLei_pos_def conjuncts 1-2 (pl_conj, pl_nonneg, pl_eq_zero_iff on all matrices, hence on intertwiners). Part 2 is only conditional: pl_gt assumes hT (T_a† T_b = δ·1), which is the Schur/isometric-inclusion content of the narrative; the GT maps themselves (spin paths, SU(2)-equivariance) are not constructed. Proposed fix: either restate item 2 as 'any family of isometric intertwiners with orthogonal images has Gram matrix δ(2j+1)' or formalise T_λ and derive hT; the proof narrative already says so in its last paragraph."
       }
     ],
     "proof-statement-integrity": [
@@ -2206,6 +2242,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-21T08:07:26.853Z",
+  "updated_at": "2026-12-08T00:13:47.066Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
