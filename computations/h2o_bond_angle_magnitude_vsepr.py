@@ -50,7 +50,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -62,6 +61,7 @@ for _p in (str(_HERE),
         sys.path.insert(0, _p)
 
 import _path_bridge  # noqa: F401
+from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — exact first-order condition
 from pyhecke.gram import z, nf_of_word, nf_tr
 from q_parameter import HA as h  # h = q − q⁻¹
 from witness_base import WitnessBuilder
@@ -83,10 +83,10 @@ def _energy(x, wH, wL, n=1.0):
 
 
 def _minimise(wH, wL, n=1.0):
-    r = minimize(_energy, [np.radians(_NI.TETRAHEDRAL_ANGLE_DEG_2DP), np.radians(_NI.TETRAHEDRAL_ANGLE_DEG_2DP)],
-                 args=(wH, wL, n), method="Nelder-Mead",
-                 options={"xatol": 1e-7, "fatol": 1e-12})
-    return float(np.degrees(r.x[0])), float(np.degrees(r.x[1]))
+    """(θ_HOH, φ_LL) in degrees at the minimum of `_energy`: the exact
+    stationary point (vsepr_c2v_stationary), was scipy Nelder–Mead."""
+    th, ph = c2v_vsepr_stationary(wH, wL, n)
+    return float(th), float(ph)  # float64-ok: this probe reports float64 degrees
 
 
 def main() -> None:
