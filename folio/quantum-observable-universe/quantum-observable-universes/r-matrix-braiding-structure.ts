@@ -7,7 +7,7 @@ export default proposition({
   provedIn: { cite: "kassel1995", locator: "§VIII.2 (Yang–Baxter equation for a universal R-matrix, braid-group action on tensor products); Ch. XVII (universal R-matrix of U_h(sl2))" },
   cites: ["kassel1995"],
   tags: ["r-matrix", "yang-baxter", "quantum-group", "braiding"],
-  lean: { ref: "qou:BraidKnotOctonion.r_matrix_braiding_structure",
+  lean: { ref: "qou:QOU.Braiding.r_matrix_braiding_structure",
     validation: "not_checked",
   },
   uses: [

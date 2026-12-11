@@ -31,7 +31,7 @@
     "bar-involution",
     "open-problem"
   ],
-  "leanRef": "qou:BraidKnotOctonion.GradedBaerStarHq",
+  "leanRef": "qou:QOU.BraidKnot.GradedBaerStarHq",
   "text": "graded-baer-star-Hq.md",
   "provenance": "authored"
 }

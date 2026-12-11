@@ -24,7 +24,7 @@
     "mass-volume",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.ReebBundleComplementEqualsVolume",
+  "leanRef": "qou:QOU.BraidsKnots.ReebBundleComplementEqualsVolume",
   "text": "reeb-bundle-complement-equals-volume.md",
   "provenance": "authored"
 }

@@ -26,7 +26,7 @@
     "phase-transition",
     "color-superconductivity"
   ],
-  "leanRef": "qou:QOU.MassTheory.borromean_hopf_energy_crossover",
+  "leanRef": "qou:QOU.Archimedean.borromean_hopf_energy_crossover",
   "text": "borromean-hopf-energy-crossover.md",
   "provenance": "authored"
 }
