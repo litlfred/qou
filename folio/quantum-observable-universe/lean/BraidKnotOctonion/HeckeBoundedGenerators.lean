@@ -140,12 +140,13 @@ noncomputable def stdTwoBelow3 (q : K) (hq : q ≠ 0) :
 theorem stdTwoBelow3_jmRaw_one (q : K) (hq : q ≠ 0) :
     jmRawB (stdTwoBelow3 q hq) 1 = stdTwo0 q * stdTwo0 q := by
   rw [jmRawB_succ, jmRawB_zero]
-  simp [stdTwoBelow3]
+  simp only [mul_one, one_mul]
+  rfl
 
 theorem stdTwoBelow3_jmRaw_two (q : K) (hq : q ≠ 0) :
     jmRawB (stdTwoBelow3 q hq) 2 = stdTwo1 q * (stdTwo0 q * stdTwo0 q) * stdTwo1 q := by
   rw [jmRawB_succ, stdTwoBelow3_jmRaw_one]
-  simp [stdTwoBelow3]
+  rfl
 
 /-! ## §4  The seminormal vector and its content spectrum -/
 

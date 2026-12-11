@@ -162,7 +162,7 @@ theorem sorted_parts_pos (n : ℕ) (p : Nat.Partition n) :
   p.parts_pos (by rwa [Multiset.mem_sort] at hx)
 
 /-- `YoungDiagram.ofRowLens` depends only on the underlying list, not the sortedness proof. -/
-theorem ofRowLens_congr {w₁ w₂ : List ℕ} {h₁ : w₁.Pairwise (· ≥ ·)} {h₂ : w₂.Pairwise (· ≥ ·)}
+theorem ofRowLens_congr {w₁ w₂ : List ℕ} {h₁ : w₁.SortedGE} {h₂ : w₂.SortedGE}
     (hw : w₁ = w₂) : YoungDiagram.ofRowLens w₁ h₁ = YoungDiagram.ofRowLens w₂ h₂ := by
   subst hw; rfl
 
@@ -177,7 +177,7 @@ noncomputable def partitionEquivYoungIndex (n : ℕ) :
   toFun p :=
     -- Ref: [sagan2001] (a partition λ ⊢ n is the same data as a Young diagram with
     -- n cells, via its row lengths)
-    ⟨YoungDiagram.ofRowLens (p.parts.sort (· ≥ ·)) (Multiset.sort_sorted _ _), by
+    ⟨YoungDiagram.ofRowLens (p.parts.sort (· ≥ ·)) (Multiset.pairwise_sort _ _).sortedGE, by
       show (YoungDiagram.ofRowLens _ _).card = n
       rw [card_eq_rowLens_sum, YoungDiagram.rowLens_ofRowLens_eq_self (sorted_parts_pos n p),
         ← Multiset.sum_coe, Multiset.sort_eq, p.parts_sum]⟩
@@ -194,7 +194,7 @@ noncomputable def partitionEquivYoungIndex (n : ℕ) :
     apply Subtype.ext
     dsimp only
     have hsort : ((μ.val.rowLens : Multiset ℕ).sort (· ≥ ·)) = μ.val.rowLens := by
-      rw [Multiset.coe_sort, List.mergeSort_eq_self]; exact μ.val.rowLens_sorted
+      rw [Multiset.coe_sort, List.mergeSort_eq_self]; exact μ.val.rowLens_sorted.pairwise
     rw [ofRowLens_congr (h₂ := μ.val.rowLens_sorted) hsort]
     exact YoungDiagram.ofRowLens_to_rowLens_eq_self
 
@@ -337,8 +337,8 @@ For Specht modules of *different* shapes the carriers `S^μ` and `S^ν` sit in
 different ambient modules, and the *same* abstract group `Perm (Fin n)` acts on
 both (here `n = μ.card = ν.card`), so this is exactly the statement that compares
 them. -/
-structure IsRepIso {G V V' : Type} [Monoid G] [AddCommGroup V] [Module k V]
-    [AddCommGroup V'] [Module k V'] (ρ : Representation k G V) (ρ' : Representation k G V') :
+structure IsRepIso {G V V' : Type} [Monoid G] [AddCommMonoid V] [Module k V]
+    [AddCommMonoid V'] [Module k V'] (ρ : Representation k G V) (ρ' : Representation k G V') :
     Prop where
   /-- There exists a `k`-linear equiv intertwining the two actions. -/
   exists_intertwiner :
@@ -506,7 +506,7 @@ theorem dom_of_kapCross {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf �
           = θ ((Equiv.Perm.sign (π : Perm (Fin (Specht.nOf μ))) : ℤ) •
               spechtRep (k := k) μ (π : Perm (Fin (Specht.nOf μ))) y) := by
       intro π
-      rw [map_zsmul, hθ]
+      rw [← hθ]; exact (map_zsmul θ _ _).symm
     rw [Finset.sum_congr rfl (fun π _ => hterm π), ← map_sum, hsum, map_nsmul]
   -- `|C_t| ≠ 0` in char 0, so `κ_t` does not kill `θ y`
   have hne : SpechtCrossKappa.kapCross (k := k) h t (θ y) ≠ 0 := by
@@ -807,8 +807,7 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
     exact hnt
   obtain ⟨w, hw⟩ := exists_ne (0 : W)
   -- … and finite-dimensional: it is a quotient of the group algebra
-  haveI hAfin : Module.Finite k (MonoidAlgebra k (Perm (Fin n))) := by
-    unfold MonoidAlgebra; infer_instance
+  haveI hAfin : Module.Finite k (MonoidAlgebra k (Perm (Fin n))) := inferInstance
   haveI hWfin : Module.Finite k W := by
     refine Module.Finite.of_surjective
       ((LinearMap.applyₗ w).comp ρ.asAlgebraHom.toLinearMap) ?_
@@ -830,7 +829,8 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
   -- the characters of the Specht modules together with that of `ρ`
   set χ : Option (PartitionIndex n) → (Perm (Fin n) → k) := fun o =>
     Option.rec (RepresentationCharacter.charOf ρ)
-      (fun i => RepresentationCharacter.charOf (spechtRepAt (k := k) i.property)) o with hχ
+      (fun i => RepresentationCharacter.charOf (V := Specht.SpechtSubmodule (k := k) i.diagram)
+        (spechtRepAt (k := k) (μ := i.diagram) i.property)) o with hχ
   -- simplicity, in the stable-subspace form Schur wants
   have hsimpW : ∀ p : Submodule k W, (∀ g v, v ∈ p → ρ g v ∈ p) → p = ⊥ ∨ p = ⊤ :=
     RepresentationCharacter.stable_eq_bot_or_top ρ

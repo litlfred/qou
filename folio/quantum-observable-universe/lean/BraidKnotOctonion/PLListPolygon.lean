@@ -98,6 +98,7 @@ theorem ofList_ofFn (P : Polygon ℝ E) :
   simp only [ofList_v, List.getElem_ofFn]
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Inserting a vertex on the closing edge appends it to the list.** -/
 theorem ofList_subdivideLast (l : List E) (h : 3 ≤ l.length) (c : E) :
     (ofList l h).subdivideLast c = ofList (l ++ [c]) (by simp; omega) := by
@@ -113,6 +114,7 @@ theorem ofList_subdivideLast (l : List E) (h : 3 ≤ l.length) (c : E) :
     simp only [this, List.getElem_append_right (le_refl _), Nat.sub_self,
       List.getElem_cons_zero]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Re-indexing rotates the list.** -/
 theorem ofList_rotateBy (l : List E) (h : 3 ≤ l.length) (r : ℕ) :
     (ofList l h).rotateBy r = ofList (l.rotate r) (by simp; exact h) := by
@@ -124,6 +126,7 @@ theorem ofList_rotateBy (l : List E) (h : 3 ≤ l.length) (r : ℕ) :
   congr 1
   omega
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The point set of a list polygon**: consecutive segments and the closing segment. -/
 theorem carrier_ofList (l : List E) (h : 3 ≤ l.length) :
     (ofList l h).carrier =
