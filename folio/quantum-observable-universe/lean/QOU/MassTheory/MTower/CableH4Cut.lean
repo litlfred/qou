@@ -82,7 +82,8 @@ theorem ev_RaT (h t : R) (haa : a * a = h • a + t • (1 : A)) (v : V6 R) :
   simp only [ev, RaT, add_mul, smul_mul_assoc, one_mul, haa, e1, e2, e3]
   module
 
-theorem ev_RbT (h t : R) (haa : a * a = h • a + t • (1 : A)) (hbb : b * b = h • b + t • (1 : A))
+theorem ev_RbT (h t : R) (haa : a * a = h • a + t • (1 : A))
+    (hbb : b * b = h • b + t • (1 : A))
     (hbab : b * (a * b) = a * (b * a)) (v : V6 R) : ev a b v * b = ev a b (RbT h t v) := by
   have f1 : a * b * b = h • (a * b) + t • a := by
     rw [mul_assoc, hbb, mul_add, mul_smul_comm, mul_smul_comm, mul_one]
@@ -332,12 +333,15 @@ theorem window_eq_ev24 [BraidedTower T] (n : ℕ) (q qi : R) (hq : q * qi = 1)
   set a := q • T.g n
   set b := q • T.g (n + 1)
   set c := q • T.g (n + 2)
-  have hgen : ∀ (u : A), u = qi • (q • u) := fun u => by rw [smul_smul, mul_comm, hq, one_smul]
+  have hgen : ∀ (u : A), u = qi • (q • u) := fun u => by
+    rw [smul_smul, mul_comm, hq, one_smul]
   have hgn : T.g n = ev24 a b c (⟨⟨0, qi, 0, 0, 0, 0⟩, zerov, zerov, zerov⟩ : V24 R) := by
     rw [hgen (T.g n)]; simp [ev24, ev, zerov, a, smul_comm qi q]
-  have hgn1 : T.g (n + 1) = ev24 a b c (⟨⟨0, 0, qi, 0, 0, 0⟩, zerov, zerov, zerov⟩ : V24 R) := by
+  have hgn1 :
+      T.g (n + 1) = ev24 a b c (⟨⟨0, 0, qi, 0, 0, 0⟩, zerov, zerov, zerov⟩ : V24 R) := by
     rw [hgen (T.g (n + 1))]; simp [ev24, ev, zerov, b, smul_comm qi q]
-  have hgn2 : T.g (n + 2) = ev24 a b c (⟨zerov, ⟨qi, 0, 0, 0, 0, 0⟩, zerov, zerov⟩ : V24 R) := by
+  have hgn2 :
+      T.g (n + 2) = ev24 a b c (⟨zerov, ⟨qi, 0, 0, 0, 0, 0⟩, zerov, zerov⟩ : V24 R) := by
     rw [hgen (T.g (n + 2))]; simp [ev24, ev, zerov, c, smul_comm qi q]
   have hone : (1 : A) = ev24 a b c (one24 : V24 R) := by simp [ev24, ev, zerov, one24]
   have hsub : ∀ (u : A) (X : V24 R) (r : R), u = ev24 a b c X →
