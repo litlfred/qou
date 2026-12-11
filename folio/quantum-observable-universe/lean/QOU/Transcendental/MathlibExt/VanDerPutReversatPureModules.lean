@@ -111,20 +111,20 @@ def twistHom (q : ℂ) (hq : q ≠ 0) : Khat →+* Khat where
     ext m
     simp only [twistFun_coeff, coeff_mul, Finset.mul_sum]
     have hs : ∀ x, (twistFun q x).support = x.support := twistFun_support hq
-    have hA : Finset.addAntidiagonal (twistFun q f).isPWO_support
+    have hA : Finset.antidiagonal (twistFun q f).isPWO_support
         (twistFun q g).isPWO_support m =
-        Finset.addAntidiagonal f.isPWO_support g.isPWO_support m := by
-      ext ij; simp only [Finset.mem_addAntidiagonal, hs]
+        Finset.antidiagonal f.isPWO_support g.isPWO_support m := by
+      ext ij; simp only [Finset.mem_antidiagonal, hs]
     rw [hA]
     refine Finset.sum_congr rfl fun ij hij => ?_
-    rw [Finset.mem_addAntidiagonal] at hij
+    rw [Finset.mem_antidiagonal] at hij
     rw [← hij.2.2, zpow_add₀ hq]; ring
   map_zero' := by ext; simp
   map_add' f g := by ext; simp [mul_add]
 
 /-- **The difference automorphism** `φ` of `K̂ = ℂ((z))`, `φ f(z) = f(qz)`, for `q ≠ 0`. -/
 def phi (q : ℂ) (hq : q ≠ 0) : Khat ≃+* Khat :=
-  RingEquiv.ofHomInv (twistHom q hq) (twistHom q⁻¹ (inv_ne_zero hq))
+  RingEquiv.ofRingHom (twistHom q hq) (twistHom q⁻¹ (inv_ne_zero hq))
     (by ext f m; simp [twistHom, ← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero m hq)])
     (by ext f m; simp [twistHom, ← mul_assoc, mul_inv_cancel₀ (zpow_ne_zero m hq)])
 

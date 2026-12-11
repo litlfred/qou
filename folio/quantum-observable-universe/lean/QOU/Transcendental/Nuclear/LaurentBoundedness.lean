@@ -23,7 +23,7 @@ polynomial `P` and some `m : ℕ`.  Boundedness kills the two ends separately:
 
 * **`degree_le_of_bounded_div_pow`** — the `q → ∞` end.  If `P(x)/x^m` is
   bounded near `+∞` then `deg P ≤ m`.  Mathlib's
-  `Polynomial.abs_div_tendsto_atTop_of_degree_gt` does the work: were
+  `Polynomial.abs_div_tendsto_atTop_atTop_of_degree_gt` does the work: were
   `deg (X^m) < deg P`, the quotient would tend to `+∞` in absolute value, which
   a bound forbids.
 * **`laurent_reflect`** — the `q → 0⁺` end, and the step that makes the whole
@@ -103,7 +103,7 @@ theorem degree_le_of_bounded_div_pow (P : ℝ[X]) (m : ℕ) (M : ℝ)
   have hQ : (X ^ m : ℝ[X]) ≠ 0 := pow_ne_zero _ X_ne_zero
   have hdegX : (X ^ m : ℝ[X]).degree = (m : ℕ) := degree_X_pow m
   have hdeg : (X ^ m : ℝ[X]).degree < P.degree := by rw [hdegX]; exact hcon
-  have ht := Polynomial.abs_div_tendsto_atTop_of_degree_gt P (X ^ m) hdeg hQ
+  have ht := Polynomial.abs_div_tendsto_atTop_atTop_of_degree_gt P (X ^ m) hdeg hQ
   simp only [eval_pow, eval_X] at ht
   exact not_isBoundedUnder_of_tendsto_atTop ht ⟨M, h⟩
 

@@ -166,6 +166,7 @@ def homotopyGroupHom (f : C(X, Y)) (hf : f x = y) :
       | _ b =>
         simp only [HomotopyGroup.mul_spec (i := Classical.arbitrary N), homotopyGroupMap_mk,
           genLoopMap_transAt]
+        (try rfl)
 
 @[simp] theorem homotopyGroupHom_apply (f : C(X, Y)) (hf : f x = y) (q : HomotopyGroup N X x) :
     homotopyGroupHom f hf q = homotopyGroupMap f hf q :=
@@ -177,7 +178,8 @@ def homotopyGroupHom (f : C(X, Y)) (hf : f x = y) :
 theorem homotopyGroupHom_const :
     homotopyGroupHom (N := N) (x := x) (ContinuousMap.const X y) rfl = 1 := by
   ext q
-  simpa using (one_eq_const_mk (N := N) (x := y)).symm
+  rw [homotopyGroupHom_apply, homotopyGroupMap_const, MonoidHom.one_apply,
+    one_eq_const_mk (N := N) (x := y)]
 
 end Group
 

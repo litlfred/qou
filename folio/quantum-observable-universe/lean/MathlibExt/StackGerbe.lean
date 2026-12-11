@@ -63,7 +63,7 @@ variable {A P Q : Cᵒᵖ ⥤ Type w}
 
 /-- The subpresheaf of `presheafHom P Q` of `A`-equivariant morphisms over `C/X`. -/
 def equivariantHom (αP : PresheafAction A P) (αQ : PresheafAction A Q) :
-    Subpresheaf (presheafHom P Q) where
+    Subfunctor (presheafHom P Q) where
   obj X := {φ | ∀ (Y : (Over X.unop)ᵒᵖ) (a : A.obj (op Y.unop.left))
       (p : P.obj (op Y.unop.left)),
       φ.app Y (αP.smul _ a p) = αQ.smul _ a (φ.app Y p)}
@@ -73,20 +73,20 @@ def equivariantHom (αP : PresheafAction A P) (αQ : PresheafAction A Q) :
 `A`-equivariant morphisms `P|_{C/X} ⟶ Q|_{C/X}` is a sheaf, for every presheaf `P`. -/
 theorem isSheaf_equivariantHom (J : GrothendieckTopology C)
     (αP : PresheafAction A P) (αQ : PresheafAction A Q) (hQ : Presheaf.IsSheaf J Q) :
-    Presieve.IsSheaf J (equivariantHom αP αQ).toPresheaf := by
+    Presieve.IsSheaf J (equivariantHom αP αQ).toFunctor := by
   have hQ' : Presieve.IsSheaf J Q := (isSheaf_iff_isSheaf_of_type J Q).mp hQ
   have hH : Presieve.IsSheaf J (presheafHom P Q) :=
     (isSheaf_iff_isSheaf_of_type J _).mp (Presheaf.IsSheaf.hom P Q hQ)
-  rw [Subpresheaf.isSheaf_iff _ hH]
+  rw [Subfunctor.isSheaf_iff _ hH]
   intro X φ hφ Y a p
   obtain ⟨Y⟩ := Y
   have hcov := J.pullback_stable Y.hom hφ
   refine (hQ' _ hcov).isSeparatedFor.ext ?_
   intro Z k hk
   have heq := hk (op (Over.mk (𝟙 Z))) (A.map k.op a) (P.map k.op p)
-  rw [presheafHom_map_app_op_mk_id] at heq
+  erw [presheafHom_map_app_op_mk_id] at heq
   have nat := fun (x : P.obj (op Y.left)) =>
-    congr_fun (φ.naturality (Over.homMk k : Over.mk (k ≫ Y.hom) ⟶ Y).op) x
+    ConcreteCategory.congr_hom (φ.naturality (Over.homMk k : Over.mk (k ≫ Y.hom) ⟶ Y).op) x
   simp only [types_comp_apply] at nat
   calc Q.map k.op (φ.app (op Y) (αP.smul _ a p))
       = φ.app (op (Over.mk (k ≫ Y.hom))) (P.map k.op (αP.smul _ a p)) := (nat _).symm
@@ -195,23 +195,23 @@ theorem equivariantHom_surjective (J : GrothendieckTopology C)
     have hw₂ : g₂ ≫ (Over.mk (f₂ ≫ Y.hom)).hom = (Over.mk ((g₁ ≫ f₁) ≫ Y.hom)).hom := by
       change g₂ ≫ f₂ ≫ Y.hom = (g₁ ≫ f₁) ≫ Y.hom
       rw [← Category.assoc, hgf]
-    have nat₁ := congr_fun (φ.1.naturality
+    have nat₁ := ConcreteCategory.congr_hom (φ.1.naturality
       (Over.homMk g₁ hw₁ : Over.mk ((g₁ ≫ f₁) ≫ Y.hom) ⟶ Over.mk (f₁ ≫ Y.hom)).op) (fam f₁ hf₁)
-    have nat₂ := congr_fun (φ.1.naturality
+    have nat₂ := ConcreteCategory.congr_hom (φ.1.naturality
       (Over.homMk g₂ hw₂ : Over.mk ((g₁ ≫ f₁) ≫ Y.hom) ⟶ Over.mk (f₂ ≫ Y.hom)).op) (fam f₂ hf₂)
     change φ.1.app (op (Over.mk ((g₁ ≫ f₁) ≫ Y.hom))) (P.map g₁.op (fam f₁ hf₁)) =
       Q.map g₁.op (φ.1.app (op (Over.mk (f₁ ≫ Y.hom))) (fam f₁ hf₁)) at nat₁
     change φ.1.app (op (Over.mk ((g₁ ≫ f₁) ≫ Y.hom))) (P.map g₂.op (fam f₂ hf₂)) =
       Q.map g₂.op (φ.1.app (op (Over.mk (f₂ ≫ Y.hom))) (fam f₂ hf₂)) at nat₂
-    rw [nat₁, hfam_spec f₁ hf₁, nat₂, hfam_spec f₂ hf₂, ← FunctorToTypes.map_comp_apply,
-      ← FunctorToTypes.map_comp_apply, ← op_comp, ← op_comp, hgf]
+    rw [nat₁, hfam_spec f₁ hf₁, nat₂, hfam_spec f₂ hf₂, ← types_comp_apply, ← Functor.map_comp,
+      ← types_comp_apply, ← Functor.map_comp, ← op_comp, ← op_comp, hgf]
   let p : P.obj (op Y.left) := (hP' S hS).amalgamate fam hcomp
   have hp_amalg : ∀ ⦃Z : C⦄ (f : Z ⟶ Y.left) (hf : S.arrows f), P.map f.op p = fam f hf :=
     fun Z f hf => (hP' S hS).valid_glue hcomp f hf
   refine ⟨p, ?_⟩
   refine (hQ' S hS).isSeparatedFor.ext ?_
   intro Z f hf
-  have nat := congr_fun (φ.1.naturality
+  have nat := ConcreteCategory.congr_hom (φ.1.naturality
     (Over.homMk f : Over.mk (f ≫ Y.hom) ⟶ Y).op) p
   change φ.1.app (op (Over.mk (f ≫ Y.hom))) (P.map f.op p) =
     Q.map f.op (φ.1.app (op Y) p) at nat
@@ -257,11 +257,11 @@ theorem inv_mem_equivariantHom {αP : PresheafAction A P} {αQ : PresheafAction 
     {X : Cᵒᵖ} (φ : (equivariantHom αP αQ).obj X) [IsIso φ.1] :
     inv φ.1 ∈ (equivariantHom αQ αP).obj X := by
   intro Y a q
-  apply (isIso_iff_bijective (φ.1.app Y)).mp inferInstance |>.1
+  apply (isIso_iff_bijective (φ.1.app Y)).mp (NatIso.isIso_app_of_isIso φ.1 Y) |>.1
   have h1 : φ.1.app Y ((inv φ.1).app Y (αQ.smul (op Y.unop.left) a q)) =
       αQ.smul (op Y.unop.left) a q := by
     change (inv φ.1 ≫ φ.1).app Y (αQ.smul (op Y.unop.left) a q) = _
-    simp
+    erw [IsIso.inv_hom_id]; rfl
   have h2 : φ.1.app Y (αP.smul (op Y.unop.left) a ((inv φ.1).app Y q)) =
       αQ.smul (op Y.unop.left) a q := by
     have hφ := φ.2 Y a ((inv φ.1).app Y q)
@@ -270,7 +270,7 @@ theorem inv_mem_equivariantHom {αP : PresheafAction A P} {αQ : PresheafAction 
     rw [hφ]
     congr 1
     change (inv φ.1 ≫ φ.1).app Y q = q
-    simp
+    erw [IsIso.inv_hom_id]; rfl
   exact h1.trans h2.symm
 
 /-! ### Milestone 3: Band isomorphism and `Tors(A)` gerbe axioms -/
@@ -342,7 +342,7 @@ def trivialTorsorEndEquiv (A : Cᵒᵖ ⥤ Type w) [∀ U : Cᵒᵖ, Group (A.ob
     (equivariantHom (regularAction A hA) (regularAction A hA)).obj (op X) ≃ A.obj (op X) where
   toFun φ := φ.1.app (op (Over.mk (𝟙 X))) (1 : A.obj (op X))
   invFun g :=
-    ⟨{ app := fun Y p =>
+    ⟨{ app := fun Y => ↾fun p =>
          (regularAction A hA).smul (op Y.unop.left) p (A.map Y.unop.hom.op g)
        naturality := fun Y₁ Y₂ k => by
          ext (p : A.obj (op Y₁.unop.left))
@@ -350,7 +350,7 @@ def trivialTorsorEndEquiv (A : Cᵒᵖ ⥤ Type w) [∀ U : Cᵒᵖ, Group (A.ob
              (A.map Y₂.unop.hom.op g) =
            A.map k.unop.left.op
              ((regularAction A hA).smul (op Y₁.unop.left) p (A.map Y₁.unop.hom.op g))
-         rw [(regularAction A hA).map_smul, ← FunctorToTypes.map_comp_apply, ← op_comp,
+         rw [(regularAction A hA).map_smul, ← types_comp_apply, ← Functor.map_comp, ← op_comp,
            Over.w k.unop] },
      fun Y a p => by
        change (regularAction A hA).smul (op Y.unop.left)
@@ -361,9 +361,10 @@ def trivialTorsorEndEquiv (A : Cᵒᵖ ⥤ Type w) [∀ U : Cᵒᵖ, Group (A.ob
   left_inv φ := by
     apply Subtype.ext
     apply NatTrans.ext
-    funext ⟨Y⟩ (p : A.obj (op Y.left))
+    funext ⟨Y⟩
+    ext (p : A.obj (op Y.left))
     have hw : (Y.hom : Y.left ⟶ X) ≫ (Over.mk (𝟙 X)).hom = Y.hom := Category.comp_id Y.hom
-    have nat := congr_fun (φ.1.naturality
+    have nat := ConcreteCategory.congr_hom (φ.1.naturality
       (Over.homMk Y.hom hw : Y ⟶ Over.mk (𝟙 X)).op) (1 : A.obj (op X))
     change (φ.1.app (op Y) (A.map Y.hom.op (1 : A.obj (op X))) : A.obj (op Y.left)) =
       A.map Y.hom.op (φ.1.app (op (Over.mk (𝟙 X))) (1 : A.obj (op X))) at nat
@@ -389,14 +390,15 @@ noncomputable def equivariantHom_of_sections [∀ U : Cᵒᵖ, Group (A.obj U)]
     (hP : αP.IsPseudoTorsor) (hPm : αP.IsMulAction) (hQm : αQ.IsMulAction)
     {V : C} (p₀ : P.obj (op V)) (q₀ : Q.obj (op V)) :
     (equivariantHom αP αQ).obj (op V) :=
-  ⟨{ app := fun Y p =>
+  ⟨{ app := fun Y => ↾fun p =>
        αQ.smul (op Y.unop.left)
          (hP (op Y.unop.left) (P.map Y.unop.hom.op p₀) p).choose
          (Q.map Y.unop.hom.op q₀)
      naturality := fun Y₁ Y₂ k => by
        ext p
        simp only [Functor.comp_obj, Opposite.unop_op, Functor.op_obj, Over.forget_obj,
-         Functor.comp_map, Functor.op_map, Over.forget_map, types_comp_apply]
+         Functor.comp_map, Functor.op_map, Over.forget_map, TypeCat.Fun.toFun_apply,
+         types_comp_apply, TypeCat.ofHom_apply]
        set a := (hP (op Y₁.unop.left) (P.map Y₁.unop.hom.op p₀) p).choose
        have ha : αP.smul (op Y₁.unop.left) a (P.map Y₁.unop.hom.op p₀) = p :=
          (hP (op Y₁.unop.left) (P.map Y₁.unop.hom.op p₀) p).choose_spec.1
@@ -405,12 +407,12 @@ noncomputable def equivariantHom_of_sections [∀ U : Cᵒᵖ, Group (A.obj U)]
        have ha_map : αP.smul (op Y₂.unop.left) (A.map k.unop.left.op a)
            (P.map Y₂.unop.hom.op p₀) = P.map k.unop.left.op p := by
          have h1 := (αP.map_smul k.unop.left.op a (P.map Y₁.unop.hom.op p₀)).symm
-         rw [ha, ← FunctorToTypes.map_comp_apply, ← op_comp, Over.w k.unop] at h1
+         rw [ha, ← types_comp_apply, ← Functor.map_comp, ← op_comp, Over.w k.unop] at h1
          exact h1
        have hchoose_eq : (hP (op Y₂.unop.left) (P.map Y₂.unop.hom.op p₀)
            (P.map k.unop.left.op p)).choose = A.map k.unop.left.op a :=
          (huniq (A.map k.unop.left.op a) ha_map).symm
-       rw [hchoose_eq, αQ.map_smul, ← FunctorToTypes.map_comp_apply, ← op_comp, Over.w k.unop] },
+       rw [hchoose_eq, αQ.map_smul, ← types_comp_apply, ← Functor.map_comp, ← op_comp, Over.w k.unop] },
    fun Y b p => by
      set a := (hP (op Y.unop.left) (P.map Y.unop.hom.op p₀) p).choose
      have ha : αP.smul (op Y.unop.left) a (P.map Y.unop.hom.op p₀) = p :=
@@ -434,11 +436,11 @@ noncomputable def equivariantHom_of_sections [∀ U : Cᵒᵖ, Group (A.obj U)]
 def localIsoSieve (αP : PresheafAction A P) (αQ : PresheafAction A Q) (U : C) : Sieve U where
   arrows V _ := ∃ φ : (equivariantHom αP αQ).obj (op V), IsIso φ.1
   downward_closed := fun {V W f} ⟨φ, hφ⟩ g => by
-    refine ⟨(equivariantHom αP αQ).toPresheaf.map g.op φ, ?_⟩
+    refine ⟨(equivariantHom αP αQ).toFunctor.map g.op φ, ?_⟩
     change IsIso ((presheafHom P Q).map g.op φ.1)
     haveI : ∀ Y : (Over W)ᵒᵖ, IsIso (((presheafHom P Q).map g.op φ.1).app Y) := fun Y => by
       change IsIso (φ.1.app (op ((Over.map g).obj Y.unop)))
-      infer_instance
+      exact NatIso.isIso_app_of_isIso φ.1 _
     exact NatIso.isIso_of_isIso_app _
 
 /-- **Local connectedness of `Tors(A)` (Milestone 3).** For any two multiplicative
@@ -506,7 +508,7 @@ def torsorPullback (J : GrothendieckTopology C) (A : Cᵒᵖ ⥤ Type w)
     [∀ U : Cᵒᵖ, Group (A.obj U)] {X Y : C} (f : X ⟶ Y) :
     TorsorFibre J A Y ⥤ TorsorFibre J A X where
   obj T := T
-  map {T₁ T₂} φ := (equivariantHom T₁.torsor.action T₂.torsor.action).toPresheaf.map f.op φ
+  map {T₁ T₂} φ := (equivariantHom T₁.torsor.action T₂.torsor.action).toFunctor.map f.op φ
   map_id _ := rfl
   map_comp _ _ := rfl
 
@@ -516,8 +518,8 @@ theorem torsorPullback_id (J : GrothendieckTopology C) (A : Cᵒᵖ ⥤ Type w)
     torsorPullback J A (𝟙 X) = 𝟭 (TorsorFibre J A X) := by
   refine CategoryTheory.Functor.ext (fun _ => rfl) (fun T₁ T₂ φ => ?_)
   simp only [Functor.id_map]
-  exact congr_fun
-    ((equivariantHom T₁.torsor.action T₂.torsor.action).toPresheaf.map_id (op X)) φ
+  exact ConcreteCategory.congr_hom
+    ((equivariantHom T₁.torsor.action T₂.torsor.action).toFunctor.map_id (op X)) φ
 
 /-- Base-change along a composite `f ≫ g` equals the composite of the base-change functors. -/
 theorem torsorPullback_comp (J : GrothendieckTopology C) (A : Cᵒᵖ ⥤ Type w)
@@ -525,8 +527,8 @@ theorem torsorPullback_comp (J : GrothendieckTopology C) (A : Cᵒᵖ ⥤ Type w
     torsorPullback J A (f ≫ g) = torsorPullback J A g ⋙ torsorPullback J A f := by
   refine CategoryTheory.Functor.ext (fun _ => rfl) (fun T₁ T₂ φ => ?_)
   simp only [Functor.comp_map]
-  exact congr_fun
-    ((equivariantHom T₁.torsor.action T₂.torsor.action).toPresheaf.map_comp g.op f.op) φ
+  exact ConcreteCategory.congr_hom
+    ((equivariantHom T₁.torsor.action T₂.torsor.action).toFunctor.map_comp g.op f.op) φ
 
 /-- Genuine Grothendieck-topology **gerbe data** (`SiteGerbeData J A`) banded by a
 sheaf of groups `A` on a site `(C, J)`, capturing the four defining properties of
@@ -551,7 +553,7 @@ structure SiteGerbeData (J : GrothendieckTopology C) (A : Cᵒᵖ ⥤ Type w) wh
   neutral : Obj
   /-- (1) Descent of morphisms: `equivariantHom` between any two objects is a `J`-sheaf. -/
   hom_isSheaf : ∀ T₁ T₂ : Obj,
-    Presieve.IsSheaf J (equivariantHom (actionOf T₁) (actionOf T₂)).toPresheaf
+    Presieve.IsSheaf J (equivariantHom (actionOf T₁) (actionOf T₂)).toFunctor
   /-- (2) Groupoid fibres: every `A`-equivariant morphism between objects is an isomorphism. -/
   hom_isIso : ∀ (T₁ T₂ : Obj) {X : Cᵒᵖ}
     (φ : (equivariantHom (actionOf T₁) (actionOf T₂)).obj X), IsIso φ.1

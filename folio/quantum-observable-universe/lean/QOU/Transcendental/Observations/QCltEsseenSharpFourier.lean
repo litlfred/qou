@@ -145,7 +145,7 @@ theorem integral_D_mul_exp [IsProbabilityMeasure μ] (hμ : Integrable id μ) {s
     rw [this, norm_exp_ofReal_mul_I]
   rw [integral_div, integral_neg, integral_sub hi (integrable_const _), integral_const,
     ← charFun_apply_real]
-  simp only [measureReal_univ_eq_one, one_smul]
+  simp only [probReal_univ, one_smul]
   ring
 
 end QOU.Observations.QCltEsseenSharpFourier

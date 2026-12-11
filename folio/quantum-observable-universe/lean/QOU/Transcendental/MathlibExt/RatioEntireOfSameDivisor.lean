@@ -55,7 +55,7 @@ theorem entire_toMeromorphicNFOn_div_of_same_order
     have hΨm := hΨ z (Set.mem_univ z)
     have hΦm := hΦ z (Set.mem_univ z)
     rw [div_eq_mul_inv, meromorphicOrderAt_mul hΨm hΦm.inv, meromorphicOrderAt_inv, hsame z]
-    exact LinearOrderedAddCommGroupWithTop.add_neg_cancel _ (hΦ0 z)
+    exact LinearOrderedAddCommGroupWithTop.add_neg_cancel_of_ne_top _ (hΦ0 z)
   refine ⟨fun z => ?_, fun z => hq.toMeromorphicNFOn_eq_self_on_nhdsNE (Set.mem_univ z)⟩
   exact ((hrNF (Set.mem_univ z)).meromorphicOrderAt_nonneg_iff_analyticAt.1
     (le_of_eq (hord z).symm)).differentiableAt

@@ -198,7 +198,7 @@ theorem integrable_kern (hT : 0 < T) : Integrable (kern T) := by
 theorem integral_kern (hT : 0 < T) : ∫ y, kern T y = 1 := by
   set f : ℝ → ℂ := fun t => (tri T t : ℂ)
   have hF : ∀ w, 𝓕 f w = ((2 * π * kern T (-2 * π * w) : ℝ) : ℂ) := fun w => by
-    rw [fourierIntegral_real_eq_integral_exp_smul, ← integral_exp_tri hT]
+    rw [fourier_real_eq_integral_exp_smul, ← integral_exp_tri hT]
     refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
     simp only [f, smul_eq_mul]
     push_cast; ring_nf

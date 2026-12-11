@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Meromorphic.Order
 import QOU.Transcendental.Nuclear.C1ConnectionPoles
 

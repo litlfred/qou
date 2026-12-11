@@ -75,7 +75,7 @@ theorem gaussianPDFReal_eq_fourier (y x : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
 theorem gaussianReal_Iic_sub (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {a b : ℝ} (hab : a ≤ b) :
     (gaussianReal m v).real (Iic b) - (gaussianReal m v).real (Iic a)
       = ∫ x in Ioc a b, gaussianPDFReal m v x := by
-  rw [← measureReal_diff (Iic_subset_Iic.2 hab) measurableSet_Iic, Iic_diff_Iic,
+  rw [← measureReal_diff (Iic_subset_Iic.2 hab) measurableSet_Iic, Iic_sdiff_Iic,
     measureReal_def, gaussianReal_apply_eq_integral _ hv,
     ENNReal.toReal_ofReal (setIntegral_nonneg measurableSet_Ioc
       fun x _ => gaussianPDFReal_nonneg m v x)]
@@ -417,7 +417,7 @@ theorem gauss_Iic_ge (y a : ℝ) (v : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) :
       simp only [mem_setOf_eq]; rw [abs_of_nonneg (by linarith)]; linarith
     have ht := (measureReal_mono hsub).trans (gaussianReal_tail y v hδ)
     have hc := measureReal_compl (μ := gaussianReal y v) (measurableSet_Iic (a := a))
-    rw [compl_Iic, measureReal_univ_eq_one] at hc
+    rw [compl_Iic, probReal_univ] at hc
     linarith
   · linarith [measureReal_nonneg (μ := gaussianReal y v) (s := Iic a)]
 
@@ -507,7 +507,7 @@ theorem one_sub_Phi_le {c : ℝ} (hc : 0 < c) : 1 - Phi c ≤ 1 / c ^ 2 := by
     simp only [mem_setOf_eq, sub_zero]; rw [abs_of_nonneg (by linarith)]; linarith
   have ht := (measureReal_mono hsub).trans (gaussianReal_tail 0 1 hc)
   have hc' := measureReal_compl (μ := gaussianReal 0 1) (measurableSet_Iic (a := c))
-  rw [compl_Iic, measureReal_univ_eq_one] at hc'
+  rw [compl_Iic, probReal_univ] at hc'
   rw [Phi]; simp only [NNReal.coe_one] at ht; linarith
 
 theorem Fs_nonneg (hw : ∀ l ∈ Λ, 0 ≤ w l) (v : ℝ≥0) (a : ℝ) : 0 ≤ Fs Λ w σ v a :=
