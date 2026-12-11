@@ -160,7 +160,7 @@ theorem u_inverse {a : F} (ha : IsUnit a) : u (Ring.inverse a) = - u a := by
 /-- `u (a / b) = u a − u b` (division is `Ring.inverse`). -/
 theorem u_mul_inverse {a b : F} (ha : IsUnit a) (hb : IsUnit b) :
     u (a * Ring.inverse b) = u a - u b := by
-  rw [u_mul ha hb.ring_inverse, u_inverse hb, sub_eq_add_neg]
+  rw [u_mul ha hb.ringInverse, u_inverse hb, sub_eq_add_neg]
 
 /-- `u z = u n − u d` from `z · d = n` with `n`, `d` units. -/
 theorem u_of_mul_eq {z n d : F} (hn : IsUnit n) (hd : IsUnit d) (h : z * d = n) :
@@ -369,6 +369,11 @@ theorem phi6_of_isPrimitiveRoot [IsDomain F] {ζ : F} (hζ : IsPrimitiveRoot ζ 
   · rcases mul_eq_zero.1 h with h | h
     · exact absurd h hm
     · exact h
+
+-- Lean 4.35 port: instance search no longer finds Mathlib's
+-- `CyclotomicField.isCyclotomicExtension` for a numeral `n`; supply it by name.
+instance : IsCyclotomicExtension {6} ℚ (CyclotomicField 6 ℚ) :=
+  CyclotomicField.isCyclotomicExtension 6 ℚ
 
 /-- **`2[ζ₆] ∈ B(ℚ(ζ₆))`**, sorry-free, for the distinguished primitive sixth root in
 `CyclotomicField 6 ℚ = ℚ(√−3)`. -/

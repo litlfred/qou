@@ -64,6 +64,7 @@ theorem detWitness_idTriple : detWitness 3 idTriple = 1 := by
       if ((idTriple i : Fin 3) : ℕ) = (j : ℕ) then (1 : ℚ) else 0) = 1 := by
     ext i j
     simp [idTriple, Matrix.one_apply, Fin.ext_iff]
+    congr
   simp [detWitness, this]
 
 /-- **The colour-singlet channel at `N_c = 3` is one-dimensional**: every alternating colour

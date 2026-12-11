@@ -68,7 +68,7 @@ theorem prefix_values (init : List A) (p : List Step) : init <+: values init p :
 
 theorem Computes.mono {init : List A} {f : A} {s t : ℕ} (h : Computes init f s) (hst : s ≤ t) :
     Computes init f t :=
-  let ⟨p, hp, hf⟩ := h; ⟨p, le_trans hp hst, hf⟩
+  let ⟨p, hp, hf⟩ := h; ⟨p, Nat.le_trans hp hst, hf⟩
 
 theorem Computes.of_mem {init : List A} {f : A} (h : f ∈ init) (s : ℕ) : Computes init f s :=
   ⟨[], Nat.zero_le _, by simpa [values] using h⟩

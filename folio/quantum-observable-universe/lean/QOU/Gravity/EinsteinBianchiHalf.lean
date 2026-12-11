@@ -73,7 +73,7 @@ theorem c_eq_neg_half [NoZeroSMulDivisors R Fld] (nabla : ι → Fld →ₗ[R] F
     (hCons : ∀ b, div nabla T b = 0) {b : ι} (hb : dScal b ≠ 0) :
     c = -(⅟(2 : R) : R) := by
   have h := half_add_c_smul nabla Ric gScal T dScal c κ hField hBianchi hMetric hCons b
-  rcases smul_eq_zero.mp h with h' | h'
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h with h' | h'
   · linear_combination h'
   · exact absurd h' hb
 
@@ -104,7 +104,10 @@ theorem categorical_half_add_c [NoZeroSMulDivisors K E] [Nontrivial E] (δ : E �
   rw [map_add, hScalar, hBianchi, hCons, hd, ← add_smul] at h
   have h1 : (((⅟(2 : K) : K) + c) * d (tr Rint)) • (1 : E) = (0 : K) • (1 : E) := by
     rw [zero_smul, ← h]; congr 1; ring
-  exact (smul_left_injective K one_ne_zero h1)
+  rw [← sub_eq_zero, ← sub_smul] at h1
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h1 with h2 | h2
+  · exact sub_eq_zero.mp h2
+  · exact absurd h2 one_ne_zero
 
 end Categorical
 

@@ -23,6 +23,10 @@ namespace QOU.Information.JonesTractable
 roots of unity. -/
 abbrev C12 : Type := CyclotomicField 12 ℚ
 
+-- Lean 4.35 port: instance search no longer finds Mathlib's
+-- `CyclotomicField.isCyclotomicExtension` for a numeral `n`; supply it by name.
+instance : IsCyclotomicExtension {12} ℚ C12 := CyclotomicField.isCyclotomicExtension 12 ℚ
+
 /-- Canonical primitive 12th root of unity `ζ₁₂ ∈ ℚ(ζ₁₂)`. -/
 noncomputable def zeta12 : C12 := IsCyclotomicExtension.zeta 12 ℚ C12
 

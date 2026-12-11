@@ -42,7 +42,11 @@ open Matrix
 
 /-- The six elements of `S₃`. `a = (0 1)`, `b = (1 2)`, `c = (0 2)`, `r: 0↦1↦2↦0`, `r2 = r⁻¹`. -/
 inductive S3 | e | a | b | c | r | r2
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+-- Lean 4.35 port: the derived `Fintype` instance no longer elaborates; list the six elements.
+instance : Fintype S3 :=
+  ⟨{.e, .a, .b, .c, .r, .r2}, fun x => by cases x <;> decide⟩
 
 namespace S3
 
