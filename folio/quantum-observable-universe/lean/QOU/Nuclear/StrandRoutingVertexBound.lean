@@ -109,7 +109,8 @@ theorem card_le_card_join_add_one [Finite α] (σ : Perm α) (a b : α) :
     simp only [f] at hq
     split_ifs at hq with h1 h2 h2
     · rw [h1, h2]
-    · rw [Quotient.map'_mk'', Quotient.map'_mk'', Option.some.injEq, Quotient.eq] at hq
+    · replace hq := Quotient.exact (Option.some.inj hq :
+        (Quotient.mk _ x : Quotient (joinSetoid σ a b)) = Quotient.mk _ y)
       have hx : ¬ SameCycle σ x b := fun h => h1 (Quotient.sound h)
       have hy : ¬ SameCycle σ y b := fun h => h2 (Quotient.sound h)
       rcases hq with h | ⟨_, h⟩ | ⟨h, _⟩

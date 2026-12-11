@@ -39,6 +39,9 @@ namespace QOU.StandardModel
 
 open QOU.IwahoriHecke.TensorEmbedGL QOU.IwahoriHecke.JimboClassicalLimit Matrix
 
+/- Mathlib now makes the commutator Lie ring of an associative ring a local instance. -/
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 /-- **Conjecture (colour bridge, strengthened).** Over a field `K` (intended: `ℚ(i)`, carrying the
 octonion complex structure `±L_e`), the colour Lie algebra `g` (intended: `su3 e ⊗ ℚ(i)`) maps
 injectively and bracket-preservingly into `gl₃(K)`, and every image matrix, acting by the primitive

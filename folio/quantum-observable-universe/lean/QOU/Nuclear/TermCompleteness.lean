@@ -78,7 +78,10 @@ inductive Channel
   | flavour
   /-- Two-body charge–charge operator `Σ_{i<j} Q_i Q_j`. -/
   | em
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+instance : Fintype Channel :=
+  ⟨{.braid, .flavour, .em}, fun x => by cases x <;> decide⟩
 
 /-- The largest tensor rank a channel can carry (`b`-body ⟹ rank `≤ b`). -/
 def Channel.maxRank : Channel → ℕ
@@ -156,7 +159,7 @@ does not have, whatever the coefficients are. -/
 theorem residual_eq_missing (L : Ledger n) (c : Entry → R) :
     full n c - covSum L c = ∑ e ∈ L.missing, c e := by
   unfold full covSum Ledger.missing
-  rw [← sum_inter_add_sum_diff (index n) L.covered c]
+  rw [← sum_inter_add_sum_sdiff (index n) L.covered c]
   abel
 
 end Residual

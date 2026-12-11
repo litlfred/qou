@@ -163,6 +163,7 @@ def helion : Nucleus := ⟨2, 1⟩
 /-- **Alpha particle**: two protons, two neutrons. -/
 def alphaParticle : Nucleus := ⟨2, 2⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The free deuteron word is two Borromean blocks: twelve crossings, writhe 0, six components. -/
 theorem deuteron_freeWord :
     deuteron.freeWord.length = 12 ∧ BraidWord.writhe deuteron.freeWord = 0 ∧
@@ -171,7 +172,7 @@ theorem deuteron_freeWord :
   refine ⟨by decide, by decide, ?_⟩
   unfold components
   rw [h]
-  simp [deuteron, Nucleus.A]
+  simp [deuteron, Nucleus.A, Equiv.Perm.cycleType_one, Equiv.Perm.support_one]
 
 /-- The triton and the helion have the same free word and opposite weights. -/
 theorem triton_helion_mirror :

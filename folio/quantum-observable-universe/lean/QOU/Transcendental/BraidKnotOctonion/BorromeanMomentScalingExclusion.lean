@@ -93,7 +93,8 @@ theorem clusterOrd_tendsto_zero {r κ : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
   have h : Filter.Tendsto (fun k : ℕ => r ^ k) Filter.atTop (nhds 0) :=
     tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1
   have := h.const_mul κ
-  simpa [clusterOrd, mul_comm] using this
+  rw [mul_zero] at this
+  exact this
 
 /-- **Strict positivity of the Brunnian cluster magnitude at every level `k` (`bean qou-f1wk`).** -/
 theorem clusterOrd_pos {r κ : ℝ} (hr0 : 0 < r) (hκ : 0 < κ) (k : ℕ) :

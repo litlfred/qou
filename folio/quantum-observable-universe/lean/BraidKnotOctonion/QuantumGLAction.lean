@@ -66,10 +66,9 @@ theorem embedPair_commute_factorOp {i j : Fin n} (hij : i ≠ j)
   ext a b
   rw [Matrix.mul_apply, Matrix.mul_apply]
   rw [sum_collapse hij a (fun c => embedPair i j M a c * factorOp i j G Z c b)
-    (fun c hc => by dsimp only; rw [embedPair_apply, if_neg hc, zero_mul])]
+    (fun c hc => by rw [embedPair_apply, if_neg hc, zero_mul])]
   rw [sum_collapse hij b (fun c => factorOp i j G Z a c * embedPair i j M c b)
     (fun c hc => by
-      dsimp only
       rw [embedPair_apply, if_neg (fun h => hc fun k hki hkj => (h k hki hkj).symm), mul_zero])]
   have hL : ∀ x : Fin d × Fin d,
       embedPair i j M a (Function.update (Function.update a i x.1) j x.2)

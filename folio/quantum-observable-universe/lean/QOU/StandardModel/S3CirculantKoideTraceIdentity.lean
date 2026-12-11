@@ -555,7 +555,6 @@ theorem bring_projGen3_ambient_metric_stretch {F : Type*} [Field F]
   refine ⟨?_, ?_, ?_, ?_⟩
   · unfold inBringStd embedGen3
     simp
-    ring
   · ext i
     fin_cases i <;> simp [projGen3, embedGen3, singletVec4]
   · simp only [normSq5, normSq3, projDoublet2, projDem1, embedGen3, demVec3, doubletProj3, demProj3]

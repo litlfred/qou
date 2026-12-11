@@ -668,8 +668,9 @@ theorem sm_twoLoop_matrix_three_gen :
     smTwoLoopBeta (3 : K) 1 2 2 = -26 := by
   dsimp only [smTwoLoopBeta, smTwoLoopTerm, smC2Adjoint, smKron, smQL, smURc, smDRc, smLL, smERc,
     smHiggs, multipletS2, multipletC2, s2U1, s2SU2, s2SU3, c2U1]
-  refine ⟨by ring, by ring, by ring, by ring, by ring, by ring, by ring, by ring, ?_⟩
-  ring
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, ?_⟩
+  norm_num
 
 end FieldCharZero
 

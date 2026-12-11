@@ -50,11 +50,10 @@ theorem prod_Icc_reflect {R : Type*} [CommMonoid R] (f : ℕ → R) {M k : ℕ} 
     ?_ ?_ ?_ ?_ ?_
   · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
   · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
-  · intro j hj; simp only [Finset.mem_Icc] at hj; dsimp only; omega
-  · intro j hj; simp only [Finset.mem_Icc] at hj; dsimp only; omega
+  · intro j hj; simp only [Finset.mem_Icc] at hj; omega
+  · intro j hj; simp only [Finset.mem_Icc] at hj; omega
   · intro j hj
     simp only [Finset.mem_Icc] at hj
-    dsimp only
     exact (hf j (by omega)).symm
 
 /-- **The symmetric split.**  For a positive reflection-symmetric sequence `S` on `0..M` with

@@ -174,7 +174,10 @@ def eSurvivorTwist : Fin 3 → ℤ := ![-1, -1, -1]
 /-- The 8 first-generation chiral states (`u_L, d_L, u_R, d_R, ν_L, e_L, ν_R, e_R`). -/
 inductive ChiralGenState where
   | uL | dL | uR | dR | nuL | eL | nuR | eR
-  deriving DecidableEq, Fintype, Repr
+  deriving DecidableEq, Repr
+
+instance : Fintype ChiralGenState :=
+  ⟨{.uL, .dL, .uR, .dR, .nuL, .eL, .nuR, .eR}, fun x => by cases x <;> decide⟩
 
 /-- Survivor framing twist `Fin 3 → ℤ` attached to each first-generation chiral state. -/
 def stateTwistVec : ChiralGenState → (Fin 3 → ℤ)
