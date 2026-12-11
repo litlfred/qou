@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-vertex-algebra-relations-catalogue",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vertex-algebra-relations-catalogue",
+  "kind": "remark",
+  "title": "The QU and QUO axioms as relations on Hecke generators",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-frobenius-relation",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
+    "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",
+    "papers/quantum-observable-universe/blocks/prop-cohomological-embedding",
+    "papers/quantum-observable-universe/blocks/rem-instanton-on-shell"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987",
+    "references/yekutieli2010"
+  ],
+  "tags": [
+    "vertex-operator",
+    "hecke-algebra",
+    "knot-coordinates",
+    "relations",
+    "catalogue"
+  ],
+  "text": "vertex-algebra-relations-catalogue.md",
+  "provenance": "authored"
+}
