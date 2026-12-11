@@ -144,3 +144,39 @@ Carl chose to derive the range. `StrangeFusionPairSelectionAndDashenShift` on ma
 The corpus words satisfy this, so S3 implies S1 and S2. The range [2] to [6] is therefore derived from the strand definitions (`kaon_pion_range`).
 
 The step from fusion to mass is not derived. Read m_X²/m_π² as the fused dimension [h_π][h_X]. Applied to the pion itself, this gives [3]² rather than 1, which is 9 at q = 1. The predecessor reading has the same defect and gives [2][3], which is 6 at q = 1. Normalising the first reading by its pion value gives [4]/[3], and that is not [3][4]: cleared at q = 1 it reads 4 = 36. So the value [3][4] needs a fusion-to-mass rule that is not normalised at the pion, and that rule is now the whole of the selection. The row stays **Selected**.
+
+## 11. Search for a pion offset (2026-12-11)
+
+§10 showed that reading m_X²/m_π² as the fused product [h_π][h_X] gives [3]² for the pion itself. Any rule m_X²/m_π² = F(h_π, h_X) has to satisfy F(h, h) = 1. Five canonical U_q(sl₂) fusion rules satisfy that condition by construction, because each is a Clebsch–Gordan quantity divided by its own value at b = a. They were preregistered before evaluation (`computations/eightfold_way/PREREGISTRATION_pion_offset_fusion_rules.md`, commit a68c8ce2ede):
+
+1. the total dimension, normalised, [b]/[a];
+2. the lowest channel, [b − a + 1];
+3. the highest channel, normalised, [a + b − 1]/[2a − 1];
+4. lowest times highest, normalised;
+5. the channel count, normalised.
+
+`PionOffsetFusionRules.lean` evaluates each rule at (3,4). At q = 1 the five rules give 4/3, 2, 6/5, 12/5 and 1, and none of these is 12. So no derived pion offset makes the fusion reading return [3][4]. Choosing a weight per channel to reach [3][4] would be a fit, and that is excluded. Scope (a): the row stays **Selected**. The value [3][4] comes only from the unnormalised product [h_π][h_K], and that product fails at the pion.
+
+## 12. Cabling, relabelling average, cups and caps (2026-12-11)
+
+Carl asked at 15:34Z about strand cabling, averaging and cups and caps. The readings were preregistered before evaluation in `computations/eightfold_way/PREREGISTRATION_meson_cable_and_average.md` (commit 1a153cf3fec), and `MesonCableAverageReadings.lean` evaluates them.
+
+**Cable chain.** `ColourCableChart` (PR 13461) shows that gluing along an n-strand cable multiplies the chart by [n+1] per interface. Read a meson as a quark piece and an antiquark piece glued along a cable of width set by its half-sum: interface [3] for the pion and [4] for the kaon. The kaon chart is then [3][4] times the pion chart if and only if the strange piece is [3]² times the down piece (`cable_ratio_iff`). The cable supplies only [4]/[3], and the remaining [3]² is again an independent strange input. This is the same shape as the γγ and GMOR equivalences.
+
+**Relabelling average.** This is the corpus technique of bean qou-3q7t, used in PR 13472. On three strands the trace mass at q = 1 is 2^c with 1 ≤ c ≤ 3, so it lies in [2, 8] (`three_strand_mass_at_one_bounds`). Any average with non-negative weights summing to 1 stays in [2, 8] (`average_mem_two_eight`). Two such averages are never in ratio 12, the value of [3][4] at q = 1 (`average_ratio_ne_twelve`).
+
+**Cups and caps.** On the two-row representation σ = q − e, so both readings are already cup–cap evaluations.
+
+Scope (a): the row stays **Selected**.
+
+## 13. Non-trace mass candidates, explored and none adopted (2026-12-11)
+
+Carl tapped "Explore it, adopt nothing", so `def:mass-identity` is unchanged. Five parameter-free functionals of the clasp words π = β(3,3) and K = β(3,5) were preregistered in `computations/eightfold_way/PREREGISTRATION_nontrace_meson_masses.md`. That file discloses which values were seen while scouting. The fixed target is [3][4], which is 12 at q = 1.
+
+1. **Monodromy trace.** The SL₂(ℤ) image has trace 2n₁n₂ + n₁ + n₂ + 3, which is 27 for π and 41 for K. The ratio is 41/27, and the squared ratio is about 2.31 (`trace_ratio_ne`).
+2. **Dilatation.** A dilatation λ ≥ 1 lies in (τ − 1, τ], so λ_K < 12λ_π and λ_K² < 12λ_π² (`dilatation_ratio_ne`). This holds over any strict ordered ring.
+3. **Link determinant.** det(I − M) = 2 − tr M, which gives 25 and 39, a ratio of 39/25 (`determinant_ratio_ne`).
+4. **Alexander polynomial.** Both closures have Δ(1) = 1, so under any substitution t = q^m the ratio is 1 at q = 1 (probe `computations/probes/meson_nontrace_mass_candidates_probe.py`).
+5. **Burau determinant.** It is the monomial (−t)^{writhe}, whose ratio t⁻² is 1 at t = 1 (same probe).
+
+None of the five gives [3][4], so nothing is put forward for adoption. The Lean is in `NonTraceMesonMassCandidates.lean`. Scope (a): the row stays **Selected**.

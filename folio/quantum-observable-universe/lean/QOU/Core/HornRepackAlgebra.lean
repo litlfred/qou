@@ -58,11 +58,13 @@ theorem prod_sub_inv_pow_eq_area_mul_volume {K : Type*} [CommRing K] [Algebra �
   rw [QOU.Core.HornAlgebraicRepack.prod_sub_inv_pow_eq q q' hq, prod_mul_distrib]
   linear_combination (-(q - q') ^ k * ∏ i ∈ range k, qsym q q' i) * h1
 
-/-- **Slot coefficient = area × volume.** In a field, with `p = q⁻¹`, `h = q − p`:
-`e_n = p^{n²} / (p²;p²)_n = p^{n² − Σ_{j≤n} j} / (hⁿ ∏_{j≤n} ⟨j⟩)`. -/
-theorem slotCoeff_eq_area_volume {K : Type*} [Field K] (q p : K) (hq : q * p = 1) (n : ℕ) :
+/-- **Slot coefficient = area × volume.** In a commutative ring, with `q p = 1`, `h = q − p`:
+`e_n = p^{n²} / (p²;p²)_n = p^{n² − Σ_{j≤n} j} / (hⁿ ∏_{j≤n} ⟨j⟩)`, the division being
+multiplication by `Ring.inverse` (over a field, `/`). -/
+theorem slotCoeff_eq_area_volume {K : Type*} [CommRing K] (q p : K) (hq : q * p = 1) (n : ℕ) :
     QOU.Core.QPochhammerHornSplit.slotCoeff p n =
-      p ^ (n ^ 2) / (p ^ (∑ i ∈ range n, (i + 1)) * ((q - p) ^ n * ∏ i ∈ range n, qsym q p i)) := by
+      p ^ (n ^ 2) * Ring.inverse
+        (p ^ (∑ i ∈ range n, (i + 1)) * ((q - p) ^ n * ∏ i ∈ range n, qsym q p i)) := by
   unfold QOU.Core.QPochhammerHornSplit.slotCoeff
   rw [QOU.Core.HornAlgebraicRepack.qPochSelf_sq_eq q p hq]
 
