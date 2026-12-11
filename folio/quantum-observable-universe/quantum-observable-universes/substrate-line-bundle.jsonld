@@ -14,7 +14,9 @@
   "kind": "definition",
   "title": "The aether line bundle and the $\\mathbb{G}_m$-family of differentials",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb",
+    "papers/quantum-observable-universe/blocks/def-weight-decomposition"
   ],
   "tags": [
     "line-bundle",
