@@ -1513,17 +1513,10 @@
 "precision": 1
 },
 "computations/h2o_angle_activeset_gb.py": {
-"fit": 2,
 "literal": 1
-},
-"computations/h2o_angle_gb_truncation_inverse.py": {
-"fit": 2
 },
 "computations/h2o_angle_knot_correction.py": {
 "literal": 1
-},
-"computations/h2o_bond_angle_magnitude_vsepr.py": {
-"fit": 2
 },
 "computations/h4_residual_higher_precision_pslq.py": {
 "identify": 2
@@ -2194,9 +2187,6 @@
 },
 "computations/per_braid_tower.py": {
 "precision": 1
-},
-"computations/per_nucleon_shift_derivation.py": {
-"fit": 1
 },
 "computations/per_observable_100x_status.py": {
 "truncation": 2

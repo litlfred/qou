@@ -82,10 +82,8 @@ from pyhecke.gram import (  # noqa: E402
 import mpmath as _mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()  # the LP gap certificate below was evaluated at mpmath's default 15
-from lp_dual_solver import (  # noqa: E402
-    provenance,
-    solve_operator_selection_lp,
-)
+import sympy as _sp  # noqa: E402
+import exact_gram_h3 as _egh  # noqa: E402  exact H_3 Gram over Q(q) (qou-vhbw)
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
 # Upstream hash records captured before the WitnessBuilder exists;
@@ -117,6 +115,20 @@ GRAM_INV = np.array(_gram_data["gram_quotient_inverse"], dtype=float)
 assert GRAM.shape == (6, 6), f"Gram matrix shape mismatch: {GRAM.shape}"
 assert GRAM_INV.shape == (6, 6), f"Gram quotient-inverse shape mismatch: {GRAM_INV.shape}"
 
+# Exact over Q(q) (bean qou-wqm3, epic qou-n72n): the same Gram and the same
+# Moore-Penrose inverse as rational functions of q, from exact_gram_h3. The
+# upstream witness floats above are kept only as a consistency check and for
+# the float-valued gate fields; every number below is computed from these.
+_Qs = _egh.Q
+G_EX = _egh.gram()
+GINV_EX = _egh.quotient_inverse()
+V_RAD = _egh.radical()
+with _mp.workdps(40):
+    _drift = max(abs(_egh.at_pin(G_EX[i, j], 30) - _mp.mpf(GRAM[i, j]))
+                 / max(1, abs(_egh.at_pin(G_EX[i, j], 30)))
+                 for i in range(6) for j in range(6))
+assert _drift < 1e-12, f"upstream Gram witness drifted from the exact Gram: {_drift}"
+
 
 # ── Step 2. Solve the operator-selection LP for the proton ───────
 #
@@ -128,53 +140,72 @@ assert GRAM_INV.shape == (6, 6), f"Gram quotient-inverse shape mismatch: {GRAM_I
 
 T_NF = TR_M.copy()  # Markov-trace vector on NF basis
 N_TARGET = 1.0       # proton confinement net (normalised categorical mass)
+N_TARGET_EX = _sp.Integer(1)
+M_BOX = _sp.Integer(10) ** 6  # the solver's box x_i >= -M (M_bound default)
 
-# Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
-# whether the Rust binary happens to be built, so the same script
-# yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
-# makes a missing binary an error rather than a changed answer.
-# Bean `qou/ftuv`.
-lp = solve_operator_selection_lp(T_NF, GRAM, N_TARGET, backend="clarabel")
-if not lp.feasible:
-    raise RuntimeError(
-        "Operator-selection LP for proton bound state was infeasible. "
-        "Cannot instantiate the master formula. Check the Gram matrix "
-        "and Markov-trace inputs."
-    )
+# The LP (prop:operator-selection-lp)
+#     min t.x  s.t.  1.x = n,  G x >= 0,  x_i >= -M
+# is solved EXACTLY here by a certificate, not by a solver (bean qou-wqm3).
+#
+# Why the optimum is 0.  t_i = tr_M(b_i) = tr_M(b_i b_0) = G_{i0}, since
+# b_0 = 1: the cost vector IS the first column of the Gram.  For any feasible
+# x, t.x = e_0^T G x = (Gx)_0 >= 0.  So the dual point y = e_0, y_0 = 0,
+# w = 0 is feasible (y_0 1 + G y + w = G e_0 = t) with value 0.
+#
+# Primal.  The radical v_w = (-1/q)^{len w} has G v = 0, so x = n v/(1.v)
+# is feasible whenever 1.v != 0 and |x_i| <= M, with value t.x = e_0^T G x
+# = 0.  Equal values: zero duality gap, exactly, at every q where those two
+# side conditions hold (both checked below at the pin, exactly).
+#
+# Uniqueness of the dual (so the active set is not a choice).  x has every
+# coordinate strictly inside the box, so complementary slackness forces
+# w = 0 at every dual optimum; then G(y - e_0) = -y_0 1, and pairing with v
+# (v^T G = 0) gives y_0 (1.v) = 0, so y_0 = 0 and y = e_0 + c v.  v has
+# entries of both signs off index 0 (v_1 = -1/q, v_3 = 1/q^2), so y >= 0
+# forces c = 0.  Hence y* = e_0 is THE dual optimum and A* = {0}: the old
+# solver's active set was this exactly, up to its 1e-46 noise.  Its primal
+# x* (~2.6e5) was one point of a large optimal face; the radical point
+# below is the canonical one.
+T_EX = [G_EX[i, 0] for i in range(6)]
+for _i in range(6):
+    if _sp.cancel(T_EX[_i] - _egh.TR_M[_i]) != 0:
+        raise AssertionError(f"t_{_i} != G_(i,0): the certificate's premise fails")
+with _mp.workdps(60):
+    if max(abs(_mp.mpf(T_NF[i]) - _egh.at_pin(T_EX[i], 40)) for i in range(6)) > 1e-12:
+        raise AssertionError("TR_M (pyhecke) disagrees with the exact Markov traces")
 
-x_star = np.asarray(lp.x_star, dtype=float)
-y_star = np.asarray(lp.y_star, dtype=float)
-y0_star = float(lp.y0_star)
+_ONE_V = _sp.cancel(sum(V_RAD))          # 1.v = (1-1/q)(1-1/q+1/q^2)
+X_EX = [_sp.cancel(N_TARGET_EX * V_RAD[i] / _ONE_V) for i in range(6)]
+Y_EX = [_sp.Integer(1)] + [_sp.Integer(0)] * 5
+Y0_EX = _sp.Integer(0)
+
+# Exact checks of the certificate, identically in q where possible and at the
+# pin's exact rational q otherwise (the box and 1.v != 0 are sign conditions).
+_GX = G_EX * _sp.Matrix(X_EX)
+assert all(_sp.cancel(e) == 0 for e in _GX), "G x != 0"
+assert _sp.cancel(sum(X_EX) - N_TARGET_EX) == 0, "1.x != n"
+_GY = G_EX * _sp.Matrix(Y_EX)
+assert all(_sp.cancel(Y0_EX + _GY[j] - T_EX[j]) == 0 for j in range(6)), "dual infeasible"
+PRIMAL_EX = _sp.cancel(sum(T_EX[i] * X_EX[i] for i in range(6)))
+DUAL_EX = N_TARGET_EX * Y0_EX
+assert PRIMAL_EX == 0 and DUAL_EX == 0, (PRIMAL_EX, DUAL_EX)
+from q_parameter import Q_50_DIGIT_STR as _Q_STR  # noqa: E402
+_QR = _sp.Rational(_Q_STR)
+assert _ONE_V.subs(_Qs, _QR) != 0, "1.v = 0 at the pin: radical point undefined"
+assert all(abs(xi.subs(_Qs, _QR)) < M_BOX for xi in X_EX), "radical point leaves the box"
+
+with _mp.workdps(60):
+    x_star = np.array([float(_egh.at_pin(e, 40)) for e in X_EX], dtype=float)
+y_star = np.array([float(e) for e in Y_EX], dtype=float)
+y0_star = 0.0
 
 # Active set: indices where the Frobenius positivity constraint is
 # tight (shadow price > 0).  Per prop:mass-coefficient-shadow-price
 # these are the "most receptive sub-braids on the shell".
-ACTIVE_TOL = 1e-9
-# Threshold below which a denominator pairing is treated as numerically
-# zero (g_A would then be undefined).  Same scale as ACTIVE_TOL — a
-# pairing of magnitude ≤ 1e-15 is in float-roundoff territory.
-ZERO_PAIRING_TOL = 1e-15
-# `y > tol`, NOT `abs(y) > tol`. A shadow price is non-negative for an
-# inequality constraint; y > 0 means TIGHT. Taking the absolute value
-# admitted NEGATIVE y as active, contradicting the comment three lines
-# up and AGENTS.md's LP-dual contract ("indices i with y_star[i] > 0").
-# Measured: y_star[1] = y_star[2] = -2.61e-08 -- solver noise, 26x above
-# ACTIVE_TOL and NEGATIVE -- grew active_set [0] -> [0,1,2]. That put 8
-# more float64 fields in the witness and tripped the raw-float64 ratchet,
-# which is why this surfaced as a precision red rather than as what it is.
-# The two sibling LP producers already use the correct form:
-# derive_e_0_lp_dual_h3.py:164 and gap_a1_binding_k_sdp_feasibility.py:151.
-active_set = [int(i) for i, y in enumerate(y_star) if y > ACTIVE_TOL]
-if not active_set:
-    # Degenerate LP: fall back to the entire basis (all u* effectively 0
-    # but we still need a non-empty subspace for the master formula).
-    # The master formula then collapses onto the primal coefficients.
-    active_set = list(range(6))
-    print(
-        "WARNING: LP-active set is empty (all Frobenius constraints slack). "
-        "Falling back to the full NF basis for the dual pairing.",
-        file=sys.stderr,
-    )
+# Active set: exact. y* = e_0 is the unique dual optimum (proved above), so
+# A* = {i : y*_i > 0} = {0}, with no tolerance.
+active_set = [i for i in range(6) if Y_EX[i] > 0]
+assert active_set == [0]
 
 
 # ── Step 3. Compute observable pairings ⟨O, b_j⟩ ────────────────
@@ -218,34 +249,42 @@ obs_A = np.array([char_sign(b) for b in NF_BASIS], dtype=float)
 # Equivalently in matrix form, restricting G^{-1} to its principal
 # submatrix on A*:  ⟨O⟩_T = u_A^T · G_A^{-1} · obs_A.
 
-def dual_pairing(obs_full: np.ndarray) -> dict:
-    """Apply the master formula and return diagnostic dict.
+OBS_V_EX = [_Qs ** len(b) for b in _egh.NF_BASIS]
+OBS_A_EX = [(-1 / _Qs) ** len(b) for b in _egh.NF_BASIS]
+
+
+def dual_pairing(obs_full: np.ndarray, obs_exact: list) -> dict:
+    """Apply the master formula, exactly over Q(q), and return diagnostic dict.
 
     Returns
     -------
     dict with keys:
-      - ``value``                : the scalar pairing ⟨O⟩_T
+      - ``value``                : the scalar pairing ⟨O⟩_T at the pin
+      - ``value_exact``          : the same, as a rational function of q
       - ``active_indices``       : copy of the LP-active set A*(T)
       - ``active_basis_names``   : NF basis names indexed by A*
       - ``u_active``             : shadow prices on A* (length |A*|)
       - ``obs_active``           : ⟨O, b_j⟩ for j ∈ A* (length |A*|)
     """
     A = active_set
-    u_A = y_star[A]                                  # shadow prices on A*
-    G_inv_A = GRAM_INV[np.ix_(A, A)]                 # G^{-1}|_{A*}
-    obs_A_vec = obs_full[A]                          # ⟨O, b_j⟩, j ∈ A*
-    pairing = float(u_A @ G_inv_A @ obs_A_vec)
+    val = _sp.cancel(sum(Y_EX[i] * GINV_EX[i, j] * obs_exact[j]
+                         for i in A for j in A))
+    with _mp.workdps(60):
+        pin = _egh.at_pin(val, 40)
     return {
-        "value": pairing,
+        "value": float(pin),
+        "value_exact": str(_sp.factor(val)),
+        "value_str": _mp.nstr(pin, 40),
+        "_exact": val,
         "active_indices": A,
         "active_basis_names": [NF_NAMES[i] for i in A],
-        "u_active": u_A.tolist(),
-        "obs_active": obs_A_vec.tolist(),
+        "u_active": y_star[A].tolist(),
+        "obs_active": obs_full[A].tolist(),
     }
 
 
-pairing_V = dual_pairing(obs_V)
-pairing_A = dual_pairing(obs_A)
+pairing_V = dual_pairing(obs_V, OBS_V_EX)
+pairing_A = dual_pairing(obs_A, OBS_A_EX)
 
 
 # ── Step 5. Axial coupling ──────────────────────────────────────
@@ -258,19 +297,25 @@ pairing_A = dual_pairing(obs_A)
 # whereas the master formula gives the *full* matrix element on the
 # LP-active subspace without external normalisation.
 
-if abs(pairing_V["value"]) < ZERO_PAIRING_TOL:
+if _sp.cancel(pairing_V["_exact"]) == 0:
     g_A_value = float("nan")
+    G_A_EXACT = None
     g_A_note = (
-        "Vector channel pairing is numerically zero; g_A undefined. "
+        "Vector channel pairing is identically zero; g_A undefined. "
         "This indicates the LP-active set selects a state on which the "
         "trivial-rep character vanishes, which would be a deeper "
         "structural finding — investigate before interpreting."
     )
 else:
-    g_A_value = abs(pairing_A["value"]) / abs(pairing_V["value"])
+    _ratio = _sp.cancel(pairing_A["_exact"] / pairing_V["_exact"])
+    G_A_EXACT = _ratio if _ratio.subs(_Qs, _QR) >= 0 else -_ratio  # |A|/|V| at the pin
+    with _mp.workdps(60):
+        g_A_value = float(_egh.at_pin(G_A_EXACT, 40))
     g_A_note = (
         "g_A from confinement Frobenius reciprocity (master formula); "
-        "no external Clebsch-Gordan factor inserted."
+        "no external Clebsch-Gordan factor inserted. Exact: A* = {0} and "
+        "both characters equal 1 on b_0 = 1, so both pairings equal "
+        "(G^+)_{00} and g_A = 1 identically in q."
     )
 
 PDG_G_A = _NI.G_A_PDG
@@ -278,7 +323,7 @@ PDG_G_A = _NI.G_A_PDG
 
 # ── Step 6. Assemble witness ────────────────────────────────────
 
-w = WitnessBuilder("borromean-axial-coupling", engine="numpy")
+w = WitnessBuilder("borromean-axial-coupling", engine="sympy")
 w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
 w.set_description(
     "Axial coupling g_A as an instance of the master formula "
@@ -313,21 +358,26 @@ w.add_data("x_star", x_star.tolist())
 w.add_data("y0_star", y0_star)
 w.add_data("y_star", y_star.tolist())
 w.add_data("active_set", active_set)
-w.add_data("primal_obj", float(lp.primal_obj))
-w.add_data("dual_obj", float(lp.dual_obj))
-w.add_data("duality_gap", float(lp.duality_gap))
-w.add_data("lp_feasible", bool(lp.feasible))
-# SOLVER PROVENANCE + full-precision companions. Without this the four
-# `float(lp.*)` lines above are the last step of the chain and they drop
-# `backend`, `precision_bits`, every `*_str`, and the certified residuals
-# (`gap_recomputed_str` et al.) -- exactly the cherry-picking failure mode
-# `provenance()`'s own docstring describes. Measured cost of the omission:
-# this witness carried `primal_obj = 3.81e-16` for its whole life with
-# nothing in the file saying it had been solved in float64, and a re-run
-# with the MPFR binary present moved it 28 orders to 3.57e-44 (bean
-# `qou-sof3`; population `qou-dke6`).
-for _k, _v in provenance(lp).items():
-    w.add_data(_k, _v)
+w.add_data("primal_obj", 0.0)
+w.add_data("dual_obj", 0.0)
+w.add_data("duality_gap", 0.0)
+w.add_data("lp_feasible", True)
+# Provenance: no solver. The LP optimum is an exact certificate over Q(q)
+# (Step 2), so every *_str companion is exact, not a rounded solver output.
+w.add_data("backend", "exact-certificate-Q(q)")
+w.add_data("x_star_exact", [str(_sp.factor(e)) for e in X_EX])
+w.add_data("y_star_exact", [str(e) for e in Y_EX])
+w.add_data("y0_star_exact", "0")
+w.add_data("primal_obj_exact", str(PRIMAL_EX))
+w.add_data("dual_obj_exact", str(DUAL_EX))
+w.add_data("duality_gap_exact", "0")
+w.add_data("gram_matrix_exact", [[str(_sp.factor(G_EX[i, j])) for j in range(6)] for i in range(6)])
+w.add_data("gram_inverse_exact", [[str(_sp.factor(GINV_EX[i, j])) for j in range(6)] for i in range(6)])
+w.add_data("pairing_V_exact", pairing_V["value_exact"])
+w.add_data("pairing_A_exact", pairing_A["value_exact"])
+w.add_data("pairing_V_str", pairing_V["value_str"])
+w.add_data("pairing_A_str", pairing_A["value_str"])
+w.add_data("g_A_exact", None if G_A_EXACT is None else str(G_A_EXACT))
 
 # Master-formula instantiation details:
 w.add_data("observable_vector", {
@@ -371,30 +421,27 @@ w.add_assertion(
 #     opposite ("passes for any non-empty active set"), which is why it
 #     survived: the tolerance says one thing and the name says another.
 #
-# The certified replacement below re-derives the gap from the PUBLISHED
-# certificate via `QOU.Mathlib.LPDuality.duality_gap_decomposition`
-# (sorry-free, unconditional), with a tolerance DERIVED from the
-# cancellation floor rather than chosen.
-_gap_rec: str | None = getattr(lp, "gap_recomputed_str", None)  # a decimal string, not a float
-if _gap_rec is not None:
-    _bits = getattr(lp, "precision_bits", None) or 53
-    _dps = _mp.mpf(_bits) * _mp.log10(2)
-    _xs = getattr(lp, "x_star_str", None) or lp.x_star
-    _floor = (max(_mp.fabs(_mp.mpf(str(_v))) for _v in _xs)
-              * _mp.mpf(10) ** (-_dps))
-    w.add_data("duality_gap_cancellation_floor", _mp.nstr(_floor, 20))
-    _solver_gap = getattr(lp, "duality_gap_str", None) or lp.duality_gap
-    w.add_assertion(
-        "lp_duality_gap_certified",
-        computed=_mp.nstr(_mp.fabs(_mp.mpf(_gap_rec)
-                                   - _mp.mpf(str(_solver_gap))), 30),
-        expected="0",
-        tolerance=_mp.nstr(100 * _floor, 20),
-        source="|gap_recomputed - solver duality_gap|; gap_recomputed from "
-               "QOU.Mathlib.LPDuality.duality_gap_decomposition applied to the "
-               "published x*/y*. Tolerance = 100 x the cancellation floor "
-               "max|x*|*10^(-prec_bits*log10 2), derived not fitted.",
-    )
+# The gap is now certified EXACTLY (bean qou-wqm3): by the decomposition of
+# `QOU.Mathlib.LPDuality.duality_gap_decomposition`, primal - dual =
+# y.(Gx) + w.(x + M) with w = 0, and y.(Gx) = 0 identically in q since
+# Gx = 0. Recomputed here from the published exact x*, y*, not copied.
+_GAP_EX = _sp.cancel(sum(Y_EX[i] * _GX[i] for i in range(6)) + (PRIMAL_EX - DUAL_EX))
+w.add_assertion(
+    "lp_duality_gap_certified",
+    computed=str(_GAP_EX),
+    expected="0",
+    tolerance=0,
+    source="y*.(G x*) + (primal - dual), exactly over Q(q), from the "
+           "published exact certificate (x* = n v/(1.v), y* = e_0, y0* = 0).",
+)
+w.add_assertion(
+    "g_A_exact_is_one",
+    computed=None if G_A_EXACT is None else str(G_A_EXACT),
+    expected="1",
+    tolerance=0,
+    source="A* = {0}; both characters are 1 on b_0 = 1, so both pairings "
+           "equal (G^+)_{00} and the ratio is 1 identically in q.",
+)
 w.add_assertion(
     "lp_active_set_nonempty",
     computed=bool(len(active_set) >= 1),
@@ -428,10 +475,10 @@ print(f"q₀                 = {q0:.10f}")
 print(f"n_target (proton)  = {N_TARGET}")
 print()
 print(f"LP solve:")
-print(f"  feasible          = {lp.feasible}")
-print(f"  primal_obj        = {lp.primal_obj:.10f}")
-print(f"  dual_obj          = {lp.dual_obj:.10f}")
-print(f"  duality_gap       = {lp.duality_gap:.2e}")
+print(f"  certificate       = exact over Q(q) (x* = v/(1.v), y* = e_0, y0* = 0)")
+print(f"  primal_obj        = {PRIMAL_EX}")
+print(f"  dual_obj          = {DUAL_EX}")
+print(f"  duality_gap       = {_GAP_EX}")
 print(f"  active_set        = {active_set}")
 print(f"  active_basis      = {[NF_NAMES[i] for i in active_set]}")
 print(f"  shadow_prices     = {[f'{y:.4f}' for y in y_star]}")
