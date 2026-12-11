@@ -3491,6 +3491,7 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
+import QOU.MassTheory.BridgeAClusterFactorization
 import QOU.StandardModel.Particles.DictionaryChecks
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.BulkEdgeShare
