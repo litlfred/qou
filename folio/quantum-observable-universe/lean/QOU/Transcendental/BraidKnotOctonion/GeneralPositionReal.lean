@@ -86,8 +86,6 @@ def coordsHomeomorph : (ι → Fin 3 → ℝ) ≃ₜ (ι × Fin 3 → ℝ) where
   continuous_toFun := continuous_pi fun p => (continuous_apply p.2).comp (continuous_apply p.1)
   continuous_invFun := continuous_pi fun a => continuous_pi fun c => continuous_apply (a, c)
 
-theorem coordsHomeomorph_apply (x : ι → Fin 3 → ℝ) : coordsHomeomorph x = coordsR x := rfl
-
 variable [Fintype ι] [DecidableEq ι]
 
 theorem dense_det4_ne_zero (Q : Finset (ι × ι × ι × ι))
@@ -96,9 +94,10 @@ theorem dense_det4_ne_zero (Q : Finset (ι × ι × ι × ι))
   have hd := dense_forall_eval_ne_zero Q (fun t => det4PolyR (R := ℝ) t.1 t.2.1 t.2.2.1 t.2.2.2)
     fun t ht => det4PolyR_ne_zero (hQ t ht)
   have := hd.preimage (coordsHomeomorph (ι := ι)).isOpenMap
+  have hc : ∀ x : ι → Fin 3 → ℝ, coordsHomeomorph x = coordsR x := fun _ => rfl
   convert this using 1
   ext x
-  simp [coordsHomeomorph_apply, eval_det4PolyR, det4R, det4]
+  simp [hc, eval_det4PolyR, det4R, det4]
 
 omit [DecidableEq ι] in
 theorem isOpen_det4_ne_zero (Q : Finset (ι × ι × ι × ι)) :
@@ -106,9 +105,10 @@ theorem isOpen_det4_ne_zero (Q : Finset (ι × ι × ι × ι)) :
   have := (isOpen_forall_eval_ne_zero Q
     (fun t => det4PolyR (R := ℝ) t.1 t.2.1 t.2.2.1 t.2.2.2)).preimage
       (coordsHomeomorph (ι := ι)).continuous
+  have hc : ∀ x : ι → Fin 3 → ℝ, coordsHomeomorph x = coordsR x := fun _ => rfl
   convert this using 1
   ext x
-  simp [coordsHomeomorph_apply, eval_det4PolyR, det4R, det4]
+  simp [hc, eval_det4PolyR, det4R, det4]
 
 /-- **Configurations in general position are dense.** -/
 theorem dense_generalPosition : Dense {x : ι → Fin 3 → ℝ | GeneralPosition x} := by

@@ -85,14 +85,13 @@ theorem qou_isFinite_iff_not_infinite (x : ℝ*) :
 
 /-- **Exact Standard-Part Coherence (`hypr`):**
 For every finite hyperreal `x : ℝ*`, QOU's Dedekind-cut `QOU.AppendixSurreals.standardPart x`
-equals Mathlib's `Hyperreal.st x`. -/
+equals Mathlib's standard part `ArchimedeanClass.stdPart x` (formerly `Hyperreal.st x`). -/
 theorem qou_standardPart_eq_hyperreal_st {x : ℝ*} (hx : SurrealField.IsFinite x) :
-    QOU.AppendixSurreals.standardPart x = Hyperreal.st x := by
+    QOU.AppendixSurreals.standardPart x = ArchimedeanClass.stdPart x := by
   have hclose : IsClose x (SurrealField.ofReal (QOU.AppendixSurreals.standardPart x)) :=
     standardPart_spec hx
-  have hisSt : Hyperreal.IsSt x (QOU.AppendixSurreals.standardPart x) :=
-    (isClose_iff_isSt x (QOU.AppendixSurreals.standardPart x)).mp hclose
-  exact hisSt.st_eq.symm
+  exact (Hyperreal.stdPart_of_tendsto
+    ((isClose_iff_isSt x (QOU.AppendixSurreals.standardPart x)).mp hclose)).symm
 
 /-! ## §3 Uniform Exclusion of `flatBirthday` and `dyBirthday` from `SurrealField ℝ*` -/
 

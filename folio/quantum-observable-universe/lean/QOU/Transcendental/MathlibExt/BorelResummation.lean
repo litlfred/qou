@@ -126,18 +126,20 @@ theorem borelTransform_factorial_tendsto {z : ℝ} (hz : |z| < 1) :
   simpa only [partialBorel_factorial] using h1
 
 /-- The factorial series `Σ n! zⁿ` has a convergent Borel transform on the unit
-    disc — a nonvacuous instance of the conditional class. -/
-theorem instBorelTransformConverges_factorial {z : ℝ} (hz : |z| < 1) :
+    disc — a nonvacuous instance of the conditional class.  The disc hypothesis is a
+    `Fact` so that the instance is inferable (Lean v4.35 rejects instances with an
+    explicit hypothesis). -/
+instance instBorelTransformConverges_factorial {z : ℝ} [hz : Fact (|z| < 1)] :
     BorelTransformConverges (fun k => (k ! : ℝ)) z where
-  converges := ⟨(1 - z)⁻¹, borelTransform_factorial_tendsto hz⟩
+  converges := ⟨(1 - z)⁻¹, borelTransform_factorial_tendsto hz.out⟩
 
 /-- The Borel-transform value of the factorial series is `(1 − z)⁻¹` on the
     unit disc, confirming `borelTransformValue` computes the geometric sum. -/
 theorem borelTransformValue_factorial {z : ℝ} (hz : |z| < 1) :
-    @borelTransformValue (fun k => (k ! : ℝ)) z (instBorelTransformConverges_factorial hz)
+    @borelTransformValue (fun k => (k ! : ℝ)) z (@instBorelTransformConverges_factorial z ⟨hz⟩)
       = (1 - z)⁻¹ :=
   tendsto_nhds_unique
-    (@borelTransform_tendsto _ z (instBorelTransformConverges_factorial hz))
+    (@borelTransform_tendsto _ z (@instBorelTransformConverges_factorial z ⟨hz⟩))
     (borelTransform_factorial_tendsto hz)
 
 /-! ### Additivity of the Borel transform

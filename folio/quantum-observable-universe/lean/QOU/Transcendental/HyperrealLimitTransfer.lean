@@ -113,54 +113,17 @@ theorem tendsto_atTop_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoRea
   obtain ⟨N, hN⟩ := h ε hε
   exact ⟨N, fun n hn => by rw [Real.dist_eq]; exact hN n hn⟩
 
-/-! ### Mathlib's former `Hyperreal.IsSt`
-
-Mathlib v4.35 removed `Hyperreal.IsSt` and `Hyperreal.st` in favour of
-`Filter.Germ.Tendsto` and `ArchimedeanClass.stdPart`. The definition below is the
-removed one, verbatim, with the three lemmas this file uses re-proved from the new
-API, so every statement keeps its old meaning. -/
-
-/-- `x` is infinitely close to the real `r` (Mathlib's former `Hyperreal.IsSt`). -/
-def IsSt (x : ℝ*) (r : ℝ) : Prop :=
-  ∀ δ : ℝ, 0 < δ → (r - δ : ℝ*) < x ∧ x < r + δ
-
-theorem isSt_iff_abs_sub_lt_delta {x : ℝ*} {r : ℝ} :
-    IsSt x r ↔ ∀ δ : ℝ, 0 < δ → |x - ↑r| < ↑δ := by
-  simp only [abs_sub_lt_iff, sub_lt_iff_lt_add, IsSt, and_comm, add_comm]
-
-theorem isSt_of_tendsto {f : ℕ → ℝ} {r : ℝ} (hf : Filter.Tendsto f Filter.atTop (nhds r)) :
-    IsSt (Hyperreal.ofSeq f) r := by
-  have h := hf.mono_left Nat.hyperfilter_le_atTop
-  intro δ hδ
-  constructor
-  · rw [← Hyperreal.coe_sub]
-    exact Hyperreal.ofSeq_lt_ofSeq.2 (h.eventually (lt_mem_nhds (by linarith : r - δ < r)))
-  · rw [← Hyperreal.coe_add]
-    exact Hyperreal.ofSeq_lt_ofSeq.2 (h.eventually (gt_mem_nhds (by linarith : r < r + δ)))
-
-theorem IsSt.le {x y : ℝ*} {r s : ℝ} (hx : IsSt x r) (hy : IsSt y s) (hxy : x ≤ y) :
-    r ≤ s := by
-  by_contra hlt
-  push_neg at hlt
-  have hδ : 0 < (r - s) / 2 := by linarith
-  have h1 := (hx _ hδ).1
-  have h2 := (hy _ hδ).2
-  have h3 : ((s + (r - s) / 2 : ℝ) : ℝ*) = ((r - (r - s) / 2 : ℝ) : ℝ*) := by
-    congr 1; ring
-  rw [← Hyperreal.coe_sub] at h1
-  rw [← Hyperreal.coe_add, h3] at h2
-  exact absurd (lt_trans (lt_of_le_of_lt hxy h2) h1) (lt_irrefl _)
-
 /-! ## §1 — the limit-transfer content at `ℝ*`, unconditionally
 
 No `SurrealField`, no `birthday`, no instance, no conjecture class.  This section is
 the mathematics bean `hypr` was after. -/
 
 /-- The ω-evaluation of a convergent sequence has the limit as its standard part —
-in Mathlib's `IsSt` form. -/
+in Mathlib's `Hyperreal.Tendsto` form (`x.Tendsto (𝓝 r)`, which replaced
+`Hyperreal.IsSt x r` in Mathlib v4.35). -/
 theorem isSt_ofSeq_of_tendstoReal {a : ℕ → ℝ} {L : ℝ} (h : TendstoReal a L) :
-    IsSt (Hyperreal.ofSeq a) L :=
-  isSt_of_tendsto (tendsto_atTop_of_tendstoReal h)
+    (Hyperreal.ofSeq a).Tendsto (nhds L) :=
+  Hyperreal.tendsto_ofSeq.2 ((tendsto_atTop_of_tendstoReal h).mono_left Nat.hyperfilter_le_atTop)
 
 /-- **Limits are computed by `st ∘ ofSeq`.**  The unconditional `ℝ*` form of
 `standardPart_evalOmega_of_tendstoReal`. -/
@@ -188,9 +151,17 @@ inequality" round trip, with no conjecture class in the statement.
 compatible with `L = M`, which is why only `≤` survives.) -/
 theorem tendstoReal_le_of_eventuallyLE' {a b : ℕ → ℝ} {L M : ℝ}
     (ha : TendstoReal a L) (hb : TendstoReal b M) (hab : EventuallyLE a b) :
-    L ≤ M :=
-  (isSt_ofSeq_of_tendstoReal ha).le (isSt_ofSeq_of_tendstoReal hb)
-    (ofSeq_le_ofSeq_of_eventuallyLE hab)
+    L ≤ M := by
+  have hx := Hyperreal.tendsto_iff_forall.1 (isSt_ofSeq_of_tendstoReal ha)
+  have hy := Hyperreal.tendsto_iff_forall.1 (isSt_ofSeq_of_tendstoReal hb)
+  have hxy := ofSeq_le_ofSeq_of_eventuallyLE hab
+  by_contra hlt
+  push_neg at hlt
+  obtain ⟨s, hMs, hsL⟩ := exists_between hlt
+  obtain ⟨t, hst, htL⟩ := exists_between hsL
+  have h1 := hx.1 t htL
+  have h2 := hy.2 s hMs
+  exact absurd (Hyperreal.coe_lt_coe.2 hst) (not_lt.2 (h1.trans (hxy.trans h2)))
 
 /-! ## §2 — the birthday axioms admit a two-valued model
 
@@ -259,13 +230,31 @@ carrier that is not. -/
 
 section LocalWitness
 
-/-- `IsClose` at `ℝ*` is exactly Mathlib's `IsSt`.  This is the bridge lemma, and it
-is the reason §3 is cheap: `IsInfinitesimal (x - ofReal r)` unfolds to
-`∀ ε > 0, |x - r| < ε`, which is `Hyperreal.isSt_iff_abs_sub_lt_delta`. -/
+/-- `IsClose` at `ℝ*` is exactly Mathlib's standard-part convergence `x.Tendsto (𝓝 r)`
+(formerly `Hyperreal.IsSt x r`).  This is the bridge lemma, and it is the reason §3 is
+cheap: `IsInfinitesimal (x - ofReal r)` unfolds to `∀ ε > 0, |x - r| < ε`. -/
 theorem isClose_iff_isSt (x : ℝ*) (r : ℝ) :
-    IsClose x (SurrealField.ofReal (K := ℝ*) r) ↔ IsSt x r := by
-  rw [isSt_iff_abs_sub_lt_delta]
-  rfl
+    IsClose x (SurrealField.ofReal (K := ℝ*) r) ↔ x.Tendsto (nhds r) := by
+  show (∀ δ : ℝ, 0 < δ → |x - (r : ℝ*)| < (δ : ℝ*)) ↔ _
+  rw [Hyperreal.tendsto_iff_forall]
+  constructor
+  · intro h
+    refine ⟨fun s hs => ?_, fun s hs => ?_⟩
+    · have h1 := (abs_sub_lt_iff.1 (h (r - s) (by linarith))).2
+      rw [Hyperreal.coe_sub r s] at h1
+      linarith
+    · have h1 := (abs_sub_lt_iff.1 (h (s - r) (by linarith))).1
+      rw [Hyperreal.coe_sub s r] at h1
+      linarith
+  · rintro ⟨h1, h2⟩ δ hδ
+    rw [abs_sub_lt_iff]
+    have hu := h2 (r + δ / 2) (by linarith)
+    have hl := h1 (r - δ / 2) (by linarith)
+    have hu' : ((r + δ / 2 : ℝ) : ℝ*) < ((r + δ : ℝ) : ℝ*) := Hyperreal.coe_lt_coe.2 (by linarith)
+    have hl' : ((r - δ : ℝ) : ℝ*) < ((r - δ / 2 : ℝ) : ℝ*) := Hyperreal.coe_lt_coe.2 (by linarith)
+    rw [Hyperreal.coe_add r δ] at hu'
+    rw [Hyperreal.coe_sub r δ] at hl'
+    constructor <;> linarith
 
 /-- **`SurrealLimitTransfer ℝ*`.**  Since 2026-11-27 the class sits on the birthday-free
 `SurrealBase`, so this is an honest model of it at `ℝ*`; it says nothing about `𝐍𝐨`,

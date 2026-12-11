@@ -313,11 +313,12 @@ section DyadicLimitTransfer
 attribute [local instance] surrealFieldHyperrealDyadic
 
 /-- Under `surrealFieldHyperrealDyadic`, `IsClose` to an embedded standard real `r` is
-definitionally Mathlib's `Hyperreal.IsSt`. -/
+the `δ`-form of Mathlib's former `Hyperreal.IsSt x r` (`∀ δ > 0, |x - r| < δ`; Mathlib
+v4.35 replaced `IsSt` by standard-part convergence, see
+`HyperrealTransfer.isClose_iff_isSt`). -/
 theorem isClose_iff_isSt_dyadic (x : ℝ*) (r : ℝ) :
-    IsClose x (SurrealField.ofReal r) ↔ Hyperreal.IsSt x r := by
-  rw [Hyperreal.isSt_iff_abs_sub_lt_delta]
-  rfl
+    IsClose x (SurrealField.ofReal r) ↔ ∀ δ : ℝ, 0 < δ → |x - (r : ℝ*)| < (δ : ℝ*) :=
+  Iff.rfl
 
 /-- **`SurrealLimitTransfer ℝ*` on the `BirthdayFaithful` dyadic structure (`hypr`).**
 Rebases `HyperrealTransfer.surrealLimitTransferHyperreal` off the two-valued `flatBirthday`
@@ -332,7 +333,8 @@ noncomputable def surrealLimitTransferHyperrealDyadic : SurrealLimitTransfer ℝ
   evalOmega_le_of_eventuallyLE _ _ h := HyperrealTransfer.ofSeq_le_ofSeq_of_eventuallyLE h
   evalOmega_isClose_of_tendstoReal a L h :=
     (isClose_iff_isSt_dyadic (Hyperreal.ofSeq a) L).2
-      (HyperrealTransfer.isSt_ofSeq_of_tendstoReal h)
+      ((HyperrealTransfer.isClose_iff_isSt (Hyperreal.ofSeq a) L).2
+        (HyperrealTransfer.isSt_ofSeq_of_tendstoReal h))
 
 end DyadicLimitTransfer
 
