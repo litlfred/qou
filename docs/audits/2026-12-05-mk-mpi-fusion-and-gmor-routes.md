@@ -81,3 +81,20 @@ for π. The mass functional is the convention-D Markov (Jones) trace
 Verdict: scope-(a). On the clasp words, neither the canonical trace nor its energy
 gives `[3][4]`, so the row stays Selected. A different K/π word, or a mass
 functional that is not a trace, is not excluded.
+
+## 4. K and π on the γγ word (standing pick, card `cmsg_01CLiYvjTLE97k3bqmy2GDQMArdSHz4rEK1GSTqLQr6kRr`)
+
+`QOU.EightfoldWay.MesonGammaGammaRatioEquivalence`, sorry-free (lean-verify exit 0).
+
+The γγ-selected meson is the Hopf word `σ₀^{±2}`, and K and π are the **same word**
+(`Composites.kaon_pion_same_word`). Any functional of the word alone therefore gives
+the ratio 1, so the ratio has to come from the strand weights.
+
+Using the convention-D pair mass, `S_{us} = r·S_{ud}` holds iff
+`μ_s = r·μ_d + (r−1)·μ_u·z_D/(z_D − h)` (`pair_ratio_iff`). At q = 1 this becomes
+`μ_s = r·μ_d + (r−1)·μ_u`. In the isospin limit it becomes `μ_s/μ_d = 2r − 1`,
+which is the same shape as the GMOR equivalence.
+
+Verdict: on the γγ word the strands route collapses into the quark-scale route.
+`[3][4]` follows only from an independent `μ_s`, and the quark scales are open
+inputs. This is scope (a), so the row stays Selected.
