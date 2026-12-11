@@ -609,6 +609,12 @@ import QOU.BraidsAndKnots.LengthSpectralSequenceH3Degree2
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4Survival
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4Table
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQBase
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQ2
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQ3
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQ4
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQ
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4Paged
 import QOU.BraidsAndKnots.LongestWordNotTwoPhoton
 import QOU.BraidsAndKnots.LongestWordNotTwoPhotonHecke
 import QOU.BraidsAndKnots.MagicShellCouplingKappa
@@ -2393,6 +2399,7 @@ import QOU.StandardModel.FramingIsAChoice
 import QOU.StandardModel.FreezeOutMuegerCentre
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
+import QOU.StandardModel.GaugeHeckeB3Faithful
 import QOU.StandardModel.Gen1QuarkRays
 import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
 import QOU.StandardModel.HeckeTypeColourExclusion
@@ -2948,6 +2955,8 @@ import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine
 import QOU.Transcendental.MassTheory.HyperbolicIsometryInversion
 import QOU.Transcendental.MassTheory.HyperbolicIsometryReflection
 import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume
+import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeFiniteIndex
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterCoverVolume
 import QOU.Transcendental.MassTheory.HyperbolicMetric
 import QOU.Transcendental.MassTheory.HyperbolicMetricSeparation.IntegralSpeedFnNonneg
 import QOU.Transcendental.MassTheory.HyperbolicMetricSeparation.RealLenEqIntegral
