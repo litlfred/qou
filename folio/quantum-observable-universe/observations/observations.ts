@@ -39,9 +39,6 @@ export default chapter({
       blocks: [
         "particle-conjectures-intro",
         "higgs-t28",
-        "s5-equivariant-torus-knots",
-        "s5-equivariant-torus-knots-table-data",
-        "s5-equivariant-torus-knots-proof",
         "symmetry-preserving-leptons",
         "three-generations-even-ladder",
         "three-generations-even-ladder-proof",
@@ -150,6 +147,7 @@ export default chapter({
         "conditional-hypotheses-ew-nine-strand-intro",
         "alpha-em-two-loop-bloch-schwinger",
         "electroweak-vev-fixed-point",
+        "electroweak-vev-tree-factor-pointer",
         "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
         "neutron-lifetime-weak-bridge",
@@ -522,7 +520,6 @@ export default chapter({
         "einstein-nonsymmetric-metric-comparison",
         "time-reversal-energy-barrier",
         "virtual-particles-exceptional-divisor",
-        "virtual-subword",
         "virtual-subword-remark",
         "vacuum-polarization-virtual-pairs",
         // Detangler R3 (2026-05-23): 6-row QFT-to-QOU dictionary

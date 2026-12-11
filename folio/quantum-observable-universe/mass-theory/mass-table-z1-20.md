@@ -15,8 +15,8 @@ volume--density reading
 3. *Evaluate at* $q = q_{0}$ *and take* $\ln\lvert\cdot\rvert$.
 
 The prediction column is the substitution of step 3 into the
-three-invariant mass formula
-([Wedderburn mass formula](#thm:wedderburn-mass-formula)).  No
+three-invariant atomic mass
+([Wedderburn functional read as an atomic mass](#rem:wedderburn-functional-atomic-reading)).  No
 continuous integration, no dilogarithm evaluation; the dependence on
 $q_{0}$ is confined to step 3 alone.
 

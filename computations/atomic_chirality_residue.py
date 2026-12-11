@@ -138,10 +138,15 @@ def _process(args):
     nfac = mp.mpf(nfac_str)
     is_chir = is_chirality_cell(lam_t)
     depth = len(lam_t) - 1
+    # A kernel failure is returned to the parent with its traceback rather
+    # than swallowed: the old `except Exception: return None` turned a broken
+    # kernel (missing `pyhecke`, a bad word) into "every cell empty", and the
+    # parent then died on a ZeroDivisionError with the real cause lost.
     try:
         chi = _shared_chi_lambda_braid_mpf(lam_t, signed_word, q_value=q0_str)
     except Exception:
-        return None
+        import traceback
+        return ("__error__", lam_t, traceback.format_exc())
     if chi == 0:
         return None
     dq = dim_q(lam_t, mp.mpf(q0_str))
@@ -221,6 +226,13 @@ def main():
         per_depth = {}  # depth -> {'chir': [...], 'non_chir': [...]}
         n_chir_cells = 0
         n_total_cells = 0
+        errors = [r for r in results if r is not None and r[0] == "__error__"]
+        if errors:
+            _, lam_bad, tb = errors[0]
+            raise RuntimeError(
+                f"{name}: chi_lambda_braid failed on {len(errors)}/{len(jobs)} "
+                f"partitions; first failure at lambda={lam_bad}:\n{tb}"
+            )
         for r in results:
             if r is None:
                 continue
@@ -248,6 +260,11 @@ def main():
             Pi_chir[d] = pi_c
 
         print(f"\n  === {name} (Z={Z}, N={N}, 3A={n}) ===")
+        if n_total_cells == 0:
+            raise RuntimeError(
+                f"{name}: no partition has a non-zero character, so the "
+                "chirality split is undefined (was a ZeroDivisionError)."
+            )
         print(f"    Chirality cells: {n_chir_cells}/{n_total_cells} "
               f"({100*n_chir_cells/n_total_cells:.1f}% by count)")
         print(f"    {'depth':>5} {'#chir':>6} {'#total':>7} "
