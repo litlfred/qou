@@ -241,7 +241,7 @@ def main() -> int:
     # Pairing scale, label only (owner card 2026-12-11, "A: relabel arm_4 row honestly"):
     #   shape: theorem on one shell -- quasi-spin seniority, Delta = G*Omega/2 at every filling
     #          (prop:quasi-spin-pairing-gap, Lean QOU.Nuclear.QuasiSpinSeniorityStaggering);
-    #   strength: NOT derived -- the gap used below, (3/2) w_tet(q0)/sqrt(A), is the empirical
+    #   strength G: a labelled reading, NOT derived -- the gap used below, (3/2) w_tet(q0)/sqrt(A), is the empirical
     #          1/sqrt(A) form with the model w_tet scale (docs/audits/2026-12-11-derived-pairing-gap.md).
     kramers_scale = (three * w_tet) / two
 
