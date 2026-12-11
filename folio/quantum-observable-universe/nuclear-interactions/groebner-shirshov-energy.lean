@@ -269,4 +269,61 @@ theorem hecke_markov_braid_word_invariance {R M : Type*} [CommRing R] [AddCommGr
     ring
   exact ⟨h1, h2, hcyc.trans h2⟩
 
+/-! ## The theorem `thm:groebner-shirshov-energy` -/
+
+/-- **A length-preserving rewrite leaves `E` unchanged.** Replacing an isolated monomial
+    `c · w` by `c · w'` with `ℓ(w') = ℓ(w)` (Yang–Baxter, far commutativity, every
+    Bokut–Shiao rule) does not change the word-length norm. -/
+theorem lengthPreserving_step_energy (w w' : List ℕ) (c : ℝ) (hlen : w'.length = w.length) :
+    wordEnergy (Finsupp.single w' c) = wordEnergy (Finsupp.single w c) := by
+  rw [wordEnergy_single, wordEnergy_single, hlen]
+
+/-- **Total change depends only on the endpoints.** Two reduction paths from `x` that end at
+    the same element (by confluence, the normal form of `x`) have the same total change. -/
+theorem energyPath_total_eq_of_same_end (x : List ℕ →₀ ℝ) (p₁ p₂ : List (List ℕ →₀ ℝ))
+    (hend : (x :: p₁).getLast (List.cons_ne_nil _ _) = (x :: p₂).getLast (List.cons_ne_nil _ _)) :
+    (((x :: p₁).zip p₁).map fun p => wordEnergy p.2 - wordEnergy p.1).sum
+      = (((x :: p₂).zip p₂).map fun p => wordEnergy p.2 - wordEnergy p.1).sum := by
+  rw [energyPath_telescopes, energyPath_telescopes, hend]
+
+/-- **Theorem `thm:groebner-shirshov-energy`** (resolving declaration). For the word-length
+    norm `E = wordEnergy`:
+    1. a length-preserving rewrite of an isolated monomial leaves `E` unchanged;
+    2. along any path the step changes telescope, so two paths with the same end have the
+       same total change;
+    3. a Hecke step on an isolated monomial changes `E` by `|c| (|h| (ℓ − 1) − 2)`, and such
+       a step can lower `E`;
+    4. every `R`-linear functional respects the Hecke skein relation, and under the
+       normalised Markov rules `τ(σᵢ²) = h z + 1`, `τ(σ₁²σ₂) = τ(σ₁σ₂σ₁) = z (1 + h z)`;
+    5. in the short typed-crossing model `E(p) − E(n) = −|h|`. -/
+theorem groebner_shirshov_energy_statement :
+    (∀ (w w' : List ℕ) (c : ℝ), w'.length = w.length →
+      wordEnergy (Finsupp.single w' c) = wordEnergy (Finsupp.single w c)) ∧
+    (∀ (x : List ℕ →₀ ℝ) (p₁ p₂ : List (List ℕ →₀ ℝ)),
+      (x :: p₁).getLast (List.cons_ne_nil _ _) = (x :: p₂).getLast (List.cons_ne_nil _ _) →
+      (((x :: p₁).zip p₁).map fun p => wordEnergy p.2 - wordEnergy p.1).sum
+        = (((x :: p₂).zip p₂).map fun p => wordEnergy p.2 - wordEnergy p.1).sum) ∧
+    (∀ (u v : List ℕ) (i : ℕ) (c h : ℝ),
+      wordEnergy (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c)
+        - wordEnergy (Finsupp.single (u ++ [i, i] ++ v) c)
+        = |c| * (|h| * ((u ++ [i, i] ++ v).length - 1) - 2)) ∧
+    wordEnergy (Finsupp.single [1] (1 * (1 / 5 : ℝ)) + Finsupp.single [] 1)
+      < wordEnergy (Finsupp.single [1, 1] 1) ∧
+    (∀ (R M : Type) [CommRing R] [AddCommGroup M] [Module R M]
+      (τ : M →ₗ[R] R) (h : R) (w_sq w_lin w_id : M),
+      w_sq = h • w_lin + w_id → τ w_sq = h * τ w_lin + τ w_id) ∧
+    (∀ (R M : Type) [CommRing R] [AddCommGroup M] [Module R M]
+      (τ : M →ₗ[R] R) (h z : R) (e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ : M),
+      τ e = 1 → τ s₁ = z → τ s₂ = z → τ s₁₂ = z ^ 2 →
+      w_sq₁ = h • s₁ + e → w_s₁sq_s₂ = h • s₁₂ + s₂ → τ s₁₂₁ = τ w_s₁sq_s₂ →
+      τ w_sq₁ = h * z + 1 ∧ τ w_s₁sq_s₂ = z * (1 + h * z) ∧ τ s₁₂₁ = z * (1 + h * z)) ∧
+    (∀ h : ℝ, s3Energy (shortProton h) - s3Energy (shortNeutron h) = -|h|) := by
+  refine ⟨lengthPreserving_step_energy, energyPath_total_eq_of_same_end,
+    heckeStep_energy_change, heckeStep_can_lower_energy, ?_, ?_, beta_decay_energy_sub_shortModel⟩
+  · intro R M _ _ _ τ h w_sq w_lin w_id hs
+    exact trace_hecke_skein_invariance τ h w_sq w_lin w_id hs
+  · intro R M _ _ _ τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ he hs₁ hs₂ hs₁₂ hsq hsq2 hcyc
+    exact hecke_markov_braid_word_invariance τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂
+      he hs₁ hs₂ hs₁₂ hsq hsq2 hcyc
+
 end QOU.MassTheory.Archimedean
