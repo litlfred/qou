@@ -10,6 +10,9 @@ Error bounds: propagates δq throughout.
 
 CRT: for A > 10, delegates to hecke-crt Rust engine.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -304,7 +307,7 @@ Q_tritium_simplified = sp.simplify(sp.expand(a_sym * b_sym * (a_sym - b_sym)))
 print(f"    Q/m_e = |a·b·(a-b)| = |{Q_tritium_simplified}|")
 
 # Even-A decays (Frobenius-filtered)
-Q_He6_obs = 3.508  # MeV, ⁶He → ⁶Li
+Q_He6_obs = _NI.AME2020_QBETA_He6_MEV  # MeV, ⁶He → ⁶Li
 Q_He6_obs_err = 0.010
 Q_he6 = qvalue_even(2, 4, "⁶He→⁶Li", Q_He6_obs, Q_He6_obs_err)
 

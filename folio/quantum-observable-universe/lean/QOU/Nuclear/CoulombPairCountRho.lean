@@ -32,50 +32,63 @@ theorem pairCount_eq {ι : Type*} [DecidableEq ι] (s : Finset ι) :
   rw [Nat.choose_two_right]
   exact Nat.mul_div_cancel' (Nat.even_mul_pred_self _).two_dvd
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- A cubic IMME in `T_z`. -/
 def immeCubic (a b c d Tz : K) : K := a + b * Tz + c * Tz ^ 2 + d * Tz ^ 3
 
-/-- **Four-point formula**: the quartet combination isolates `c`; `a`, `b`, `d` cancel. -/
-theorem fourPoint_c (a b c d : K) :
-    (immeCubic a b c d (3 / 2) + immeCubic a b c d (-3 / 2)
-      - immeCubic a b c d (1 / 2) - immeCubic a b c d (-1 / 2)) / 4 = c := by
+/-- **Four-point formula**: the quartet combination isolates `c`; `a`, `b`, `d` cancel
+(`2` a unit; `x / n` is `x * inv n`). -/
+theorem fourPoint_c (h2 : IsUnit (2 : K)) (a b c d : K) :
+    (immeCubic a b c d (3 * inv 2) + immeCubic a b c d (-3 * inv 2)
+      - immeCubic a b c d (inv 2) - immeCubic a b c d (-inv 2)) * inv 4 = c := by
   unfold immeCubic
-  ring
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e4 := Ring.mul_inverse_cancel _ (show IsUnit (4 : K) by
+    simpa [show (4 : K) = 2 ^ 2 by norm_num] using h2.pow 2)
+  · linear_combination (c*(2*Ring.inverse 2 + 1)) * e2 + (4*c*Ring.inverse 2^2) * e4
 
 /-- The pair-count energy is a quadratic IMME with `c = ε/2` (`emEnergy_imme`), so the
 four-point formula returns `ε/2` on it, for any `A`. -/
-theorem fourPoint_emEnergy (ε A : K) :
-    (emEnergy ε ((A + 3) / 2) + emEnergy ε ((A - 3) / 2)
-      - emEnergy ε ((A + 1) / 2) - emEnergy ε ((A - 1) / 2)) / 4 = ε / 2 := by
+theorem fourPoint_emEnergy (h2 : IsUnit (2 : K)) (ε A : K) :
+    (emEnergy ε ((A + 3) * inv 2) + emEnergy ε ((A - 3) * inv 2)
+      - emEnergy ε ((A + 1) * inv 2) - emEnergy ε ((A - 1) * inv 2)) * inv 4 = ε * inv 2 := by
   unfold emEnergy
-  ring
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e4 := Ring.mul_inverse_cancel _ (show IsUnit (4 : K) by
+    simpa [show (4 : K) = 2 ^ 2 by norm_num] using h2.pow 2)
+  · linear_combination (-ε*Ring.inverse 2*(16*Ring.inverse 2^2*Ring.inverse 4
+      - 4*Ring.inverse 2^2 - 2*Ring.inverse 2 - 1)) * e2 + (8*ε*Ring.inverse 2^4) * e4
 
 /-- **Mirror difference** at odd `A = 2m+1`: `E(m+1) − E(m) = ε·m = ε(A−1)/2`. -/
-theorem mirror_diff (ε m : K) : emEnergy ε (m + 1) - emEnergy ε m = ε * m := by
+theorem mirror_diff (h2 : IsUnit (2 : K)) (ε m : K) :
+    emEnergy ε (m + 1) - emEnergy ε m = ε * m := by
   unfold emEnergy
-  ring
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (ε*m) * e2
 
 /-- **The `ρ_A = 1` identity**: `(A − 1)·(ε/2) / (E(m+1) − E(m)) = 1` at `A = 2m + 1`, for every
-scale `ε ≠ 0` and `m ≠ 0`. The scale cancels. -/
-theorem rho_eq_one (ε m : K) (hε : ε ≠ 0) (hm : m ≠ 0) :
-    ((2 * m + 1) - 1) * (ε / 2) / (emEnergy ε (m + 1) - emEnergy ε m) = 1 := by
-  rw [mirror_diff]
-  field_simp
-  ring
+unit scale `ε` and unit `m`. The scale cancels. -/
+theorem rho_eq_one (h2 : IsUnit (2 : K)) (ε m : K) (hε : IsUnit ε) (hm : IsUnit m) :
+    ((2 * m + 1) - 1) * (ε * inv 2) * inv (emEnergy ε (m + 1) - emEnergy ε m) = 1 := by
+  rw [mirror_diff h2]
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have em := Ring.mul_inverse_cancel _ (hε.mul hm)
+  · linear_combination (1) * e2 + (2*Ring.inverse 2) * em
 
 /-- The uncorrected form `2(A−1)c/ΔE` equals `2`. -/
-theorem rho_uncorrected_eq_two (ε m : K) (hε : ε ≠ 0) (hm : m ≠ 0) :
-    2 * ((2 * m + 1) - 1) * (ε / 2) / (emEnergy ε (m + 1) - emEnergy ε m) = 2 := by
-  rw [mirror_diff]
-  field_simp
-  ring
+theorem rho_uncorrected_eq_two (h2 : IsUnit (2 : K)) (ε m : K) (hε : IsUnit ε) (hm : IsUnit m) :
+    2 * ((2 * m + 1) - 1) * (ε * inv 2) * inv (emEnergy ε (m + 1) - emEnergy ε m) = 2 := by
+  linear_combination 2 * rho_eq_one h2 ε m hε hm
 
-/-- With the size law `ε = ε₁·L` for any length factor `L ≠ 0` (e.g. `L = A^{−1/3}` over a cell
+/-- With the size law `ε = ε₁·L` for any unit length factor `L` (e.g. `L = A^{−1/3}` over a cell
 radius), `ρ_A` does not depend on `ε₁` or `L`. -/
-theorem rho_scale_free (ε₁ L m : K) (hε : ε₁ ≠ 0) (hL : L ≠ 0) (hm : m ≠ 0) :
-    ((2 * m + 1) - 1) * ((ε₁ * L) / 2) / (emEnergy (ε₁ * L) (m + 1) - emEnergy (ε₁ * L) m) = 1 :=
-  rho_eq_one _ _ (mul_ne_zero hε hL) hm
+theorem rho_scale_free (h2 : IsUnit (2 : K)) (ε₁ L m : K) (hε : IsUnit ε₁) (hL : IsUnit L)
+    (hm : IsUnit m) :
+    ((2 * m + 1) - 1) * ((ε₁ * L) * inv 2) *
+      inv (emEnergy (ε₁ * L) (m + 1) - emEnergy (ε₁ * L) m) = 1 :=
+  rho_eq_one h2 _ _ (hε.mul hL) hm
 
 end QOU.Nuclear.CoulombPairCountRho

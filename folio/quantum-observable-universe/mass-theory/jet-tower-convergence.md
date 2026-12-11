@@ -3,7 +3,7 @@ Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-
 $\hbar_q = (q-1)/q$.  For a vortex $\varrho$ with braid
 representative $\beta \in B_n$, the brane-tower refinement of the
 mass endomorphism
-([mass tower](#prop:mass-endomorphism-tower),
+([mass tower](#conj:mass-endomorphism-tower),
 [jet-brane reformulation](#rem:mass-endomorphism-jet-tower))
 takes the form
 
@@ -36,16 +36,15 @@ $$
   \frac{\hbar_q^{2(N+1)}}{1 - \hbar_q^{2}}.
 $$
 
-*In particular, to achieve binding-energy precision
-$\varepsilon_B$ (in MeV) at archimedean calibration $E_0$, it
-suffices to take*
+*In particular, binding-energy precision $\varepsilon_B$ (in MeV) at archimedean calibration $E_0 \ge 0$ is reached at every depth $N$ with*
 
 $$
-  N \;\geq\;
-  \left\lceil \frac{\log\bigl( \tfrac{\varepsilon_B \,(1 - \hbar_q^{2})}
-                                {E_0 \,\Delta_{\max}(\varrho)} \bigr)}
-                 {\log(\hbar_q^{2})} \right\rceil.
+  E_0 \,\Delta_{\max}(\varrho)\, \hbar_q^{2(N+1)}
+  \;\leq\;
+  \varepsilon_B \,(1 - \hbar_q^{2}),
 $$
+
+*that is, $E_0 \cdot \bigl\lvert T(\varrho) - \sum_{n=1}^{N} \hbar_q^{2n}\Delta^{(n)}(\varrho)\bigr\rvert \le \varepsilon_B$.*
 
 The discussion of the boundedness hypothesis, the engineering
 consequence, and the relation to the confinement SDP are collected in

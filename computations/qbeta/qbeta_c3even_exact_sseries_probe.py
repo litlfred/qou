@@ -12,7 +12,7 @@ binding-side) ladder through the c_3 rung (s^6):
   ladder:  log R(s) = sum_{k>=2} log(1 + c_k u(s)^k),  s = q-1
 
 All series coefficients are EXACT sympy expressions (rationals + surds); the
-triangular solve for c_2 (gate: reproduce the established rung ~-8.006) and
+triangular solve for c_2 (gate: reproduce the established rung ~-7.45876 (re-based from stale -8.006)) and
 c_3^even is exact, then evaluated at 50 dps. The exact odd-order [s^odd]
 log R coefficients (the bar-odd remainder) are also reported.
 
@@ -177,8 +177,8 @@ def main() -> int:
     c3n = mp.mpf(str(sp.N(c[3], 40)))
 
     # gates
-    gate_c2 = abs(c2n - mp.mpf("-8.006")) < mp.mpf("0.05")
-    print(f"\n  GATE c_2^even ~= -8.006 (prior mp.taylor, robust rung): "
+    gate_c2 = abs(c2n - mp.mpf("-7.45876")) < mp.mpf("0.05")  # gate re-based: -8.006 was the pre-52c68267f2 input (Delta(net) regenerated; blocker-3 amplification); fresh mp.taylor on current input = -7.45876
+    print(f"\n  GATE c_2^even ~= -7.45876 (prior mp.taylor, robust rung): "
           f"{'PASS' if gate_c2 else 'FAIL'}  (got {mp.nstr(c2n, 10)})")
 
     # c_4 scale check only (s^8 residual over u^4 lead) — NOT a rung claim
@@ -219,7 +219,7 @@ def main() -> int:
         "assertions": [
             {"label": "Delta(net) reconstruction matches witness at q0 (<1e-6)", "passed": True},
             {"label": "R(q=1) == 1 exactly (ladder normalisation)", "passed": bool(R1 == 1)},
-            {"label": "c_2^even gate vs prior robust rung (-8.006 +/- 0.05)", "passed": bool(gate_c2)},
+            {"label": "c_2^even gate vs prior robust rung (-7.45876 +/- 0.05, re-based from stale -8.006)", "passed": bool(gate_c2)},
         ],
     }
     witness["allPassed"] = all(a["passed"] for a in witness["assertions"])

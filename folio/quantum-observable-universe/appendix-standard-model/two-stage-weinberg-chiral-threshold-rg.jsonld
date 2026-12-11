@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:two-stage-weinberg-chiral-threshold-rg",
+  "kind": "theorem",
+  "title": "Pre-fibre two-stage projective Weinberg threshold matching, Left--Right braided parity coupling-triangle shift, and fixed-$\\mathcal{F}t$ neutron-lifetime axial discriminator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure",
+    "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-two-stage-weinberg-chiral-threshold-rg"
+  ],
+  "cites": [
+    "references/amaldi-deboer-furstenau1991",
+    "references/pati-salam1974",
+    "references/senjanovic-mohapatra1975",
+    "references/mohapatra-senjanovic1980",
+    "references/hardy-towner2020"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "weinberg-angle",
+    "renormalization-group",
+    "left-right-symmetry",
+    "beta-decay",
+    "neutron-lifetime"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.two_stage_weinberg_threshold_rg_package",
+  "text": "two-stage-weinberg-chiral-threshold-rg.md",
+  "leanSource": "two-stage-weinberg-chiral-threshold-rg.lean",
+  "provenance": "authored"
+}

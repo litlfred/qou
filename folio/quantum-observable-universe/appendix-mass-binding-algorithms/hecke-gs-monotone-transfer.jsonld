@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
     "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form",
-    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity",
+    "papers/quantum-observable-universe/blocks/prop-block-multiplicativity-v-free"
   ],
   "cites": [
     "references/bokut2001",

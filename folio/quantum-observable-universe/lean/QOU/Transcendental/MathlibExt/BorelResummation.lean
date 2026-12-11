@@ -52,7 +52,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open scoped Nat
 open Filter
@@ -326,4 +326,4 @@ theorem abs_borelTransformValue_le_of_gevrey1 {a : ℕ → ℝ} {C A z : ℝ}
 example {z : ℝ} (hz : |z| < 1) : BorelTransformConverges (fun k => (k ! : ℝ)) z :=
   borelTransformConverges_of_gevrey1 gevrey1_factorial zero_le_one (by simpa using hz)
 
-end QOU.Mathlib.Borel
+end Borel

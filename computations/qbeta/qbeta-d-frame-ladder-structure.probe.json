@@ -4,16 +4,16 @@
   "dps": 60,
   "alpha_shift_C_to_D": "0.0118503429275860738800172478247",
   "c2_tier": "proved (z-free ring identity) \u2014 convention-immune",
-  "c2_emp_C": "-1.01762379751300711670884700237",
-  "c3_fitted_C": "-2.06934257711516783787971951725",
-  "rung_ratio_C": "0.01731983483187870064",
-  "c2_emp_D": "-9.29886287064503418138559059741",
-  "c3_fitted_D": "-974.431887746748422982615210779",
-  "rung_ratio_D": "0.89252471582202913991",
-  "z_star_fitted": "0.499104480184784994190898414448",
-  "z_window_1sigma_halfwidth": "0.0001012830307867875262",
-  "zC_minus_zstar": "0.00021585399890945822254",
-  "zD_minus_zstar": "0.1135835569616802574",
+  "c2_emp_C": "-1.01499311921436092259190513611",
+  "c3_fitted_C": "-1.76045485833244113729941248538",
+  "rung_ratio_C": "0.014772717823925081106",
+  "c2_emp_D": "-9.29623377283852881165573585157",
+  "c3_fitted_D": "-974.1231856054314717471800337",
+  "rung_ratio_D": "0.89249429987315976685",
+  "z_star_fitted": "0.499136694936910266585346605963",
+  "z_window_1sigma_halfwidth": "0.00010128906915128684743",
+  "zC_minus_zstar": "0.0001836392467841858281",
+  "zD_minus_zstar": "0.11355134220955498501",
   "ladder_phase_coeff_at_zC": "0.000679665816305547586557319742334",
   "ladder_phase_coeff_at_zD": "-0.112688037146465251595829863946",
   "y21_at_zD_actual_S2": "0.24729788674803459840622064838",
@@ -44,22 +44,22 @@
     {
       "name": "A3[C] c\u2083 == (c\u2082^emp+1)/(u(1\u2212u\u00b2)) exactly",
       "pass": true,
-      "detail": "rel dev 2.14e-56"
+      "detail": "rel dev 1.1e-56"
     },
     {
       "name": "A3[C] rung ratio == |c\u2082^emp+1|/|c\u2082^emp|",
       "pass": true,
-      "detail": "ratio = 0.017319835"
+      "detail": "ratio = 0.014772718"
     },
     {
       "name": "A3[D] c\u2083 == (c\u2082^emp+1)/(u(1\u2212u\u00b2)) exactly",
       "pass": true,
-      "detail": "rel dev 4.16e-59"
+      "detail": "rel dev 1.92e-59"
     },
     {
       "name": "A3[D] rung ratio == |c\u2082^emp+1|/|c\u2082^emp|",
       "pass": true,
-      "detail": "ratio = 0.89252472"
+      "detail": "ratio = 0.8924943"
     },
     {
       "name": "A4[C] Q_N3 == Q_exp exactly (\u21d2 c\u2084 \u2261 0)",
@@ -74,12 +74,12 @@
     {
       "name": "A5 z* is strictly between z_C and z_D? (reported, not required)",
       "pass": true,
-      "detail": "z_C=0.4993203342  z*=0.4991044802  z_D=0.6126880371"
+      "detail": "z_C=0.4993203342  z*=0.4991366949  z_D=0.6126880371"
     },
     {
       "name": "A6 \u0394c\u2083 is exactly the cos A_C \u2192 cos A_D substitution",
       "pass": true,
-      "detail": "rel dev 2.28e-58"
+      "detail": "rel dev 1.04e-58"
     },
     {
       "name": "A7 \u03b1 == \u2212h/4 \u2212 (h/2)\u00b7\u03ba(z), \u03ba(z) = 1/2 \u2212 z (affine in the phase coeff)",
@@ -114,17 +114,17 @@
     {
       "name": "A8 z_D == q\u00b2/[2]_q (TL loop parameter)",
       "pass": true,
-      "detail": "|diff| = 7.78e-62"
+      "detail": "|diff| = 1.56e-61"
     },
     {
       "name": "A8 z_C == 1/[2]_{\u221aq}",
       "pass": true,
-      "detail": "|diff| = 7.78e-62"
+      "detail": "|diff| = 3.89e-62"
     },
     {
       "name": "A8 \u03b4\u22122 == (q/b)\u00b7u exactly (TL expansion is a rescaled u-expansion)",
       "pass": true,
-      "detail": "|diff| = 6.32e-62"
+      "detail": "|diff| = 7.9e-62"
     }
   ]
 }

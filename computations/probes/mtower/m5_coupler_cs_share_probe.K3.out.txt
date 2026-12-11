@@ -1,0 +1,6 @@
+3H k=1: s_k = 0.00406177198095  tau(SS^T)=170.328 tau(b^Tb)=571.761 neg_blocks=0
+3H k=2: s_k = 2.09186107407e-9  tau(SS^T)=8010.74 tau(b^Tb)=1.6713e+7 neg_blocks=0
+3H k=3: s_k = 5.25510070651e-12  tau(SS^T)=2.88998e+7 tau(b^Tb)=1.16916e+19 neg_blocks=0
+3He k=1: s_k = 0.00561827811077  tau(SS^T)=90.0854 tau(b^Tb)=571.761 neg_blocks=0
+3He k=2: s_k = 1.32245787939e-9  tau(SS^T)=1125.02 tau(b^Tb)=1.6713e+7 neg_blocks=0
+3He k=3: s_k = 1.99780786926e-10  tau(SS^T)=249207.0 tau(b^Tb)=1.16916e+19 neg_blocks=0

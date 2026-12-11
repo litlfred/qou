@@ -9,7 +9,8 @@ import QOU.FluidDynamics.q_bkm_criterion
 QOU-internal reformulations of Millennium-class open problems:
 
 * **q-Collatz** — does every domain-stable positive Skein element reach the
-  fundamental cycle? (`QOU.AppendixSurreals.QCollatz.reaches_cycle`.)
+  fundamental cycle?  (Its Lean instance over the class `QCollatz` was retired
+  on 2026-12-07; see the note at the q-Collatz section below.)
 * **P-vs-NP** — is the degree-0 observation of a braid computation extractable
   in time polynomial in the crossing count, rather than the naive `3^c`
   resolution-tree cost? (`QOU.ComputationalHorizon`.)
@@ -33,14 +34,13 @@ Presas) the halting set is undecidable, hence *not* cut out by any ideal.
 So the two problems **share the ideal** (⟹ share the decidable observable,
 `haltsObserved_of_halts` below) and **differ only in the filtration-reachability
 question** they ask. This file packages that shared structure as
-`SkeinObservationSystem`, instantiates it for q-Collatz, links its filtration to
+`SkeinObservationSystem`, links its filtration to
 the horizon's `3^c` leaf count, and records the **conditional** proof-by-
 contradiction skeleton for a residue-based separation.
 
 ## Honesty / anti-laundering
 
-Nothing here proves either conjecture. The q-Collatz instance is conditional on
-a `[QCollatz Skein]` hypothesis (no fabricated instance); the separation
+Nothing here proves either conjecture. The separation
 skeleton `separation_of_residue_nonzero` is a modus-tollens *by design* whose
 entire content sits in two **named open hypotheses** — the faithfulness-leg
 equivalence (`QOU.Information.PNeqNpEquivalence`, still `sorry`) and the χ(A)
@@ -113,7 +113,7 @@ theorem haltsObserved_of_halts (P : S) (h : sys.Halts P) : sys.HaltsObserved P :
     decreases off the normal form on a forward-invariant cone `C`, every element
     of `C` halts. The *open* content of both q-Collatz and P-vs-NP is precisely
     the existence of such a descent for their filtration. -/
-theorem halts_of_len_descent (C : S → Prop)
+theorem halts_of_len_descent [DecidableEq S] (C : S → Prop)
     (hfwd : ∀ x, C x → x ≠ sys.normalForm → C (sys.step x))
     (hdesc : ∀ x, C x → x ≠ sys.normalForm → sys.len (sys.step x) < sys.len x) :
     ∀ x, C x → sys.Halts x :=
@@ -220,7 +220,7 @@ directly to the other. -/
     The two open walls share one missing ingredient — a controlled descent on
     the Skein filtration; P-vs-NP is the same descent with the *polynomial-rate*
     refinement added. -/
-theorem regular_and_halts_of_len_orbit_descent (P : S)
+theorem regular_and_halts_of_len_orbit_descent [DecidableEq S] (P : S)
     (hmono : ∀ k : ℕ, sys.len (sys.step^[k + 1] P) ≤ sys.len (sys.step^[k] P))
     (hstrict : ∀ k : ℕ, sys.step^[k] P ≠ sys.normalForm →
         sys.len (sys.step^[k + 1] P) < sys.len (sys.step^[k] P)) :
@@ -294,36 +294,14 @@ theorem separation_of_residue_nonzero {PolyCollapse resZero : Prop}
     (hequiv : PolyCollapse ↔ resZero) (hres : ¬ resZero) : ¬ PolyCollapse :=
   fun h => hres (hequiv.mp h)
 
-/-! ### q-Collatz as a Skein-observation system -/
+/-! ### q-Collatz as a Skein-observation system: retired (2026-12-07)
 
-/-- The **q-Collatz halting problem** as a Skein-observation system: `step = C_q`,
-    `obs` a chosen observation map (the Markov trace into `V`), `normalForm` the
-    fundamental 2-cycle attractor, and `len` the intended `[2]_q`-adic descent
-    measure (any ℕ-measure typechecks; the valuation is the intended witness).
-    Conditional on a `[QCollatz Skein]` instance — no fabricated data. -/
-def qCollatzSystem {Skein : Type u} [CommRing Skein] [QCollatz Skein]
-    {V : Type v} (obs : Skein → V) (len : Skein → ℕ) :
-    SkeinObservationSystem Skein V where
-  step := QCollatz.C
-  obs := obs
-  normalForm := QCollatz.attractor
-  len := len
-
-/-- q-Collatz `reaches_cycle` **is** `Halts` in the bridge — the two problems are
-    the same reachability question in this abstraction. -/
-theorem qCollatzSystem_halts_iff {Skein : Type u} [CommRing Skein] [QCollatz Skein]
-    {V : Type v} (obs : Skein → V) (len : Skein → ℕ) (P : Skein) :
-    (qCollatzSystem obs len).Halts P
-      ↔ ∃ k : ℕ, QCollatz.C^[k] P = QCollatz.attractor :=
-  Iff.rfl
-
-/-- The bridge recovers `reaches_cycle_observed`: conditional on the conjecture
-    (`QCollatz.reaches_cycle`), a positive q-Collatz orbit's observed output
-    stabilises to the attractor's — observed halting to the unknot trace. -/
-theorem qCollatzSystem_haltsObserved {Skein : Type u} [CommRing Skein]
-    [QCollatz Skein] {V : Type v} (obs : Skein → V) (len : Skein → ℕ) (P : Skein)
-    (hP : QCollatz.pos P) : (qCollatzSystem obs len).HaltsObserved P :=
-  (qCollatzSystem obs len).haltsObserved_of_halts P (QCollatz.reaches_cycle P hP)
+`qCollatzSystem`, `qCollatzSystem_halts_iff` and `qCollatzSystem_haltsObserved`
+instantiated the bridge from the conjecture class `QCollatz`, which was retired to
+the Recycle Bin on the owner's card of 2026-12-07 ("Do all of these").  They are
+kept at `fsh-guts/retired-decls/2026-12-07-owner-proposals/` on the branch
+`cat/cat-harness/fsh-guts`.  The bridge itself (`SkeinObservationSystem`,
+`haltsObserved_of_halts`) does not depend on the class. -/
 
 /-! ### The computational horizon supplies the length filtration -/
 
@@ -346,8 +324,7 @@ The q-NS leg above is abstract; here it is grounded two ways. First, a **concret
 crossing-reduction flow** — the vortex-knot complexity is `n : ℕ`, each step
 resolves one crossing (`n ↦ n − 1`), the observation is the complexity itself,
 and the normal form is the unknot `0`. It is unconditionally `Halts` **and**
-`Regular`, so the q-NS predicates are non-vacuous (as `qCollatzSystem` grounds
-the q-Collatz leg). Second, a **conditional transport** of the corpus q-BKM
+`Regular`, so the q-NS predicates are non-vacuous. Second, a **conditional transport** of the corpus q-BKM
 criterion (`QOU.FluidDynamics.q_bkm_criterion`) onto the bridge's no-blow-up /
 bounded-filtration predicates. -/
 

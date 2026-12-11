@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Surreal rate comparison in the $q \\to 1^+$ limit: cascade ceiling versus viscous gap",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-blowup-yekutieli",
+    "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
     "papers/quantum-observable-universe/blocks/conj-critical-exponent",
-    "papers/quantum-observable-universe/blocks/prop-ns-obstruction-computation"
+    "papers/quantum-observable-universe/blocks/conj-ns-obstruction-computation"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-blowup-yekutieli",
+  "interprets": "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
   "cites": [
     "references/conway1976"
   ],

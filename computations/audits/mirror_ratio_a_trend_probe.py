@@ -100,7 +100,7 @@ def main() -> int:
     R_live, factors = [], []
     for (nm, Z1, Z2, Aa), row in zip(PAIRS, rows):
         s = F(str(_ame_binding_mev(Z1, Aa))) - F(str(_ame_binding_mev(Z2, Aa)))
-        c = F(str(mirror_displacement_mev(Z2, Z1, Aa)))
+        c = F(str(mirror_displacement_mev(Z2, Z1, Aa, cell="one")))
         R_live.append(s / c)
         factors.append(F(str(row["coulomb_canonical"])) / c)
 

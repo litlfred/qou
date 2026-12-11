@@ -16,7 +16,7 @@ two applications of the Markov property:
                 = z · z = z².
 
 The identity is the **depth-2 cap** of the all-pairs jet-tower
-formula in `prop:mass-endomorphism-tower` — pairs are the largest
+formula in `conj:mass-endomorphism-tower` — pairs are the largest
 `|S|` at which the Markov property preserves closure
 ([forward-derivation §A Step 17](../../../docs/audits/2026-05-02-forward-derivation-pre-archimedean.md)).
 

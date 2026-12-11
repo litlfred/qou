@@ -1,0 +1,83 @@
+# m_K/m_π: the sl₂ fusion and GMOR routes (2026-12-05)
+
+Bean `qou-mk34`. Owner go-ahead 2026-12-05 ("Go") to run the two routes left on
+the alternatives card after the no-meson-total lemma (PR #9502).
+
+**Verdict: both routes leave the row Selected.** Both are scope-(a) results: the
+named construction, alone, does not derive the pair `(3,4)`. Neither excludes an
+ingredient.
+
+## 1. sl₂ fusion `V₃ ⊗ V₄`
+
+The meson label half-sums are 3 (pion, `(3,3)`) and 4 (kaon, `(3,5)`), and
+`dim_q(V₃ ⊗ V₄) = [3]_q[4]_q`. Two facts stop this being a derivation.
+
+- **The identity selects nothing.** `QOU.BraidsAndKnots.MesonFusionIndexSelection`
+  already proves the q-Clebsch–Gordan fusion for every pair `(m, m+d)`.
+- **The fusion rule is not forced (new).**
+  `QOU.EightfoldWay.MesonFusionReadingNotSelected` gives two sl₂ fusion rules:
+  - "fuse with the pion", `[3]_q[h]_q`;
+  - "fuse with the predecessor", `[h]_q[h−1]_q`.
+
+  Both read the kaon as `[3]_q[4]_q`, so the kaon data point cannot tell them apart.
+  At the next half-sum, `h = 5` (labels `(3,7)` or `(5,5)`), they differ by
+  `[5]_q([3]_q − [4]_q)`. That difference is a nonzero polynomial in `t = q + q⁻¹`;
+  at `q = 1` the two rules give 15 and 20. Everything is over a generic `CommRing`,
+  with no division and no `q₀`.
+
+A further oddity: in the fusion reading the pion appears in the kaon's numerator.
+A ratio `f(K)/f(π)` equals a product `g(π)g(K)` only if the kaon's own mass
+depends on the pion label. Nothing in the corpus defines such a dependence.
+
+## 2. GMOR quark-mass route
+
+GMOR at leading order gives `m_K²/m_π² = (1 + m_s/m̂)/2`. In the isospin limit,
+`m_K²/m_π² = [3]_q[4]_q` holds exactly when `m_s/m_d = 2[3]_q[4]_q − 1`
+(`MesonThreeByFourCharacterization.gmor_isospin_quark_ratio_iff`, already on
+`main`). Three points:
+
+- The route is an **equivalence, not a derivation**. It can close only if
+  `m_s/m_d` is derived independently of `[3]_q[4]_q`. The corpus records the
+  quark scales `μ_u, μ_d` as open inputs, and the fitted quark masses were
+  removed (#9875, #9884).
+- The bare generation-knot attempt, `T(2,5)/T(2,3)` for `m_s/m_d`, has already run
+  (`computations/derive_ms_md_torus_knot.py`). It does not reproduce
+  `2[3]_q[4]_q − 1`. That is a scope-(a) negative, so it is not re-run here.
+- GMOR also brings in chiral perturbation theory: the condensate scale and the
+  leading-order truncation. Neither is derived in the corpus. Using it to fix
+  `m_s/m_d` would import an empirical relation.
+
+No new Lean is needed for this route. The iff already states the equivalence,
+and a further lemma would be arithmetic on top of it.
+
+## What would close the row
+
+Two ways the row could close:
+
+- a definition of the K and π Hecke objects from which a mass functional yields
+  `[3]_q[4]_q` without choosing a channel or a fusion rule;
+- an independent derivation of `μ_s/μ_d`.
+
+Both stay open in `qou-mk34`.
+
+## 3. K and π defined from strands (owner tap 2026-12-05, card `cmsg_01CLiYvjTLE97k3bqmy2GDQMNooGEPNTqJbeW95eS7xQAK`)
+
+Probe: `computations/probes/meson_clasp_jones_trace_ratio_probe.py`, which works in
+exact sympy with no floats. K and π are the corpus clasp words
+`β(n₁,n₂) = σ₁^{n₁}σ₂^{−n₂}σ₁σ₂^{−1}` in `H₃(q)`, with labels (3,5) for K and (3,3)
+for π. The mass functional is the convention-D Markov (Jones) trace
+`T = [4]χ_(3) + [2]χ_(2,1)`; convention D kills the `(1³)` block.
+
+- **The trace ratio is not `[3][4]`.** `T_K/T_π` is an exact rational function
+  that tends to 1 at q = 1. It differs from `[3][4]`, and so do its square, its
+  inverse and its inverse square. Each word has `T(1) = 2`, the same for both.
+  This agrees with `claspHecke21_pion_eq_kaon_at_one`: at q = 1 the labels enter
+  only mod 2.
+- **The energy sees the labels additively, but not as 3 and 4.**
+  `U = −q d/dq log T` at q = 1 gives π: 0, K: 4, (3,7): 8 and (5,5): 0. That is
+  −2 × writhe, so it reads the label difference `n₂ − n₁`. The pion energy is 0,
+  so no ratio of energies is defined, and nothing gives 3 and 4.
+
+Verdict: scope-(a). On the clasp words, neither the canonical trace nor its energy
+gives `[3][4]`, so the row stays Selected. A different K/π word, or a mass
+functional that is not a trace, is not excluded.

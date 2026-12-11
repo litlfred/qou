@@ -2,6 +2,8 @@
 name: qou-model-rulings
 description: "Standing owner rulings on what the QOU model's objects are: the photon form (fourth term σ₀σ₁⁻¹), aether and brane terminology, and the symmetric-crystal (KLR / Kashiwara) authoring shortcuts. Read before touching photons, terminology or the Hecke reduction engine."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU model rulings: photon, aether, symmetric crystals
@@ -100,3 +102,26 @@ real `q > 0`, not `dim Hom ≥ 0` claims). Mass-formula mis-framings
 transcendence arguments on the trefoil (non-hyperbolic → D(z) = 0)
 are recurrent re-pitch failure modes — **read the audit doc first**
 before re-deriving the analysis on a new KLR re-pitch.
+
+## 🟥 QUANTUM DIMENSIONS; VERTEX OPERATORS AND 6j SYMBOLS DO NOT COMMUTE (owner, 2026-12-07) — STRICT
+
+Owner, verbatim (17:16Z, thread "Critically audit and narrow the conjectures"):
+*"Things need to have quantum dimensions. Quanta tetrahedra all of the vertex
+operators need to be evaluated closely to make sure that they're not assumed to
+be commutative"*; earlier (08:23Z): *"go back to vertex operators and tetrahedra
+folding. cehck didnt miss a non-comm factor somewhere"*.
+
+- **Counts and weights are quantum.** A multiplicity, degree, share or trace
+  weight is a quantum dimension (`[n]_q`, `[j+1]_q`, a Markov or pivotal trace),
+  not a classical count, unless a proof shows the classical number is what the
+  construction gives. An ordinary trace on an isotypic block where a quantum
+  trace belongs is a defect.
+- **Never assume commutativity.** Vertex operators, q-6j symbols, tetrahedral
+  folding and braid words are composed in the order the construction gives.
+  Reordering a product (`nucleon₁·nucleon₂·bridge` against
+  `nucleon₁·bridge·nucleon₂`) or dropping a pivot such as `K F K⁻¹ = q⁻² F` needs
+  a Lean proof that the factors commute.
+- **Review and audit.** A reviewer of a block, a Lean file or a producer that
+  uses either checks both points; the 2026-12-07 audits
+  (the scorecard conjecture audit, PR #13027, and
+  `QOU/Nuclear/PivotVertexCommutation.lean`) are the worked examples.

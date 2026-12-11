@@ -1,6 +1,4 @@
-import Mathlib.Tactic
-import Mathlib.Analysis.PSeries
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.LobPi
 
 /-!
 # The general Bloch–Wigner `D` via Lobachevsky — reaching `5₂`
@@ -104,194 +102,16 @@ case the corpus already trusts.
 -- Ref: [thurston1978] The geometry and topology of three-manifolds
 -- Ref: [zagier1986] DOI 10.1007/BFb0084581
 -- Ref: [leitner2026] computations/probes/qbeta_5two_saddle_sum_rule_and_provenance_probe.py
+
+The earlier steps of this file are a chain of modules under `BlochWignerLobachevsky/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 blochWigner_eq_vol_div_three
 -/
 
-namespace QOU.Archimedean
-
+namespace BlochWignerLobachevsky
+open _root_.ClausenFunctionMathlibFiller
 open Complex
-
-/-! ## Part 1 — Clausen series infrastructure
-
-The filler defines `Cl_2` as a `tsum` but proves nothing about convergence, so
-every `tsum` manipulation below would be vacuous without this. -/
-
-/-- **The Clausen series is summable**, by comparison with `∑ 1/(k+1)²`.
-`|sin x| ≤ 1` is the only analytic input. -/
-theorem summable_clausen (θ : ℝ) :
-    Summable (fun k : ℕ => Real.sin (((k : ℝ) + 1) * θ) / ((k : ℝ) + 1) ^ 2) := by
-  have hb : Summable (fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2) := by
-    have h : Summable (fun n : ℕ => 1 / (n : ℝ) ^ 2) :=
-      Real.summable_one_div_nat_pow.mpr one_lt_two
-    have h2 := (summable_nat_add_iff 1).mpr h
-    simpa using h2
-  apply Summable.of_abs
-  refine hb.of_nonneg_of_le (fun k => abs_nonneg _) (fun k => ?_)
-  have hpos : (0 : ℝ) < ((k : ℝ) + 1) ^ 2 := by positivity
-  rw [abs_div, abs_of_pos hpos]
-  gcongr
-  exact Real.abs_sin_le_one _
-
-/-- **`Cl₂` is odd.** Termwise from `sin(−x) = −sin x`. -/
-theorem Cl_2_neg (θ : ℝ) : Cl_2 (-θ) = -Cl_2 θ := by
-  unfold Cl_2
-  rw [← tsum_neg]
-  congr 1
-  funext k
-  rw [mul_neg, Real.sin_neg, neg_div]
-
-/-- **`Cl₂` is `2π`-periodic.** Each term has period `2π` in `θ` because
-`sin` is `2π`-periodic and the frequency `k+1` is an integer. -/
-theorem Cl_2_add_two_pi (θ : ℝ) : Cl_2 (θ + 2 * Real.pi) = Cl_2 θ := by
-  unfold Cl_2
-  congr 1
-  funext k
-  congr 1
-  have h : ((k : ℝ) + 1) * (θ + 2 * Real.pi)
-      = ((k : ℝ) + 1) * θ + ((k + 1 : ℤ) : ℝ) * (2 * Real.pi) := by push_cast; ring
-  rw [h, Real.sin_add_int_mul_two_pi]
-
-/-! ### The duplication formula
-
-`Cl₂(2θ) = 2·Cl₂(θ) − 2·Cl₂(π−θ)`, proved from the Fourier series. The
-mechanism: `sin(nπ − nθ) = −(−1)ⁿ sin(nθ)`, so the bracket
-`sin(nθ) − sin(n(π−θ))` carries a factor `1 + (−1)ⁿ` — it **vanishes for odd
-`n`** and doubles for even `n`. Splitting the sum on parity and reindexing
-`n = 2m` returns `Cl₂(2θ)`. -/
-
-/-- `cos(nπ) = (−1)ⁿ`, by induction on `n`. -/
-private lemma cos_nat_mul_pi (n : ℕ) :
-    Real.cos ((n : ℝ) * Real.pi) = (-1) ^ n := by
-  induction n with
-  | zero => simp
-  | succ m ih =>
-      have h : ((m + 1 : ℕ) : ℝ) * Real.pi = (m : ℝ) * Real.pi + Real.pi := by
-        push_cast; ring
-      rw [h, Real.cos_add, Real.cos_pi, Real.sin_pi, ih]
-      ring
-
-/-- The reflection `sin(n(π − θ)) = −(−1)ⁿ · sin(nθ)`. This sign alternation is
-the entire content of the duplication formula. -/
-private lemma sin_nat_mul_pi_sub (n : ℕ) (θ : ℝ) :
-    Real.sin ((n : ℝ) * (Real.pi - θ)) = -((-1) ^ n) * Real.sin ((n : ℝ) * θ) := by
-  have h : (n : ℝ) * (Real.pi - θ) = (n : ℝ) * Real.pi - (n : ℝ) * θ := by ring
-  rw [h, Real.sin_sub, Real.sin_nat_mul_pi, cos_nat_mul_pi]
-  ring
-
-/-- The same, in the index shape `Cl_2` actually uses. -/
-private lemma sin_succ_mul_pi_sub (k : ℕ) (θ : ℝ) :
-    Real.sin (((k : ℝ) + 1) * (Real.pi - θ))
-      = -((-1) ^ (k + 1)) * Real.sin (((k : ℝ) + 1) * θ) := by
-  have hc : ((k : ℝ) + 1) = ((k + 1 : ℕ) : ℝ) := by push_cast; ring
-  rw [hc]
-  exact sin_nat_mul_pi_sub (k + 1) θ
-
-/-- The termwise bracket of `2·Cl₂(θ) − 2·Cl₂(π−θ)`. -/
-private noncomputable def dupTerm (θ : ℝ) (k : ℕ) : ℝ :=
-  2 * (1 + (-1) ^ (k + 1)) * Real.sin (((k : ℝ) + 1) * θ) / (((k : ℝ) + 1) ^ 2)
-
-/-- Odd `n = k+1` (i.e. even `k`) kills the term. -/
-private lemma dupTerm_even (θ : ℝ) (m : ℕ) : dupTerm θ (2 * m) = 0 := by
-  unfold dupTerm
-  have h : (-1 : ℝ) ^ (2 * m + 1) = -1 := by
-    rw [pow_succ, pow_mul]; norm_num
-  rw [h]; ring
-
-/-- Even `n = k+1` doubles it, and the reindexing `n = 2(m+1)` turns the term
-into the `Cl₂(2θ)` term at index `m`. -/
-private lemma dupTerm_odd (θ : ℝ) (m : ℕ) :
-    dupTerm θ (2 * m + 1)
-      = Real.sin (((m : ℝ) + 1) * (2 * θ)) / (((m : ℝ) + 1) ^ 2) := by
-  unfold dupTerm
-  have h1 : (-1 : ℝ) ^ (2 * m + 1 + 1) = 1 := by
-    rw [show 2 * m + 1 + 1 = 2 * (m + 1) by ring, pow_mul]; norm_num
-  have h2 : ((2 * m + 1 : ℕ) : ℝ) + 1 = 2 * ((m : ℝ) + 1) := by push_cast; ring
-  rw [h1, h2, show (2 : ℝ) * ((m : ℝ) + 1) * θ = ((m : ℝ) + 1) * (2 * θ) by ring]
-  have hne : ((m : ℝ) + 1) ≠ 0 := by positivity
-  field_simp
-  ring
-
-/-- **The Clausen duplication formula.**
-
-    Cl₂(2θ) = 2·Cl₂(θ) − 2·Cl₂(π − θ)
-
-Proved from the Fourier series by the parity split described above. This is
-what `ClausenDuplication` was isolating; with it in hand the general
-`BlochWigner_lob` can be checked against the corpus's own unit-circle knots
-rather than only against numerics. -/
--- Ref: [zagier1986]
-theorem Cl_2_duplication (θ : ℝ) :
-    Cl_2 (2 * θ) = 2 * Cl_2 θ - 2 * Cl_2 (Real.pi - θ) := by
-  have hsθ := summable_clausen θ
-  have hsπ := summable_clausen (Real.pi - θ)
-  -- collapse the two series into one, termwise
-  have step1 : 2 * Cl_2 θ - 2 * Cl_2 (Real.pi - θ) = ∑' k, dupTerm θ k := by
-    unfold Cl_2
-    rw [← tsum_mul_left, ← tsum_mul_left,
-      ← Summable.tsum_sub (hsθ.mul_left 2) (hsπ.mul_left 2)]
-    refine tsum_congr fun k => ?_
-    unfold dupTerm
-    rw [sin_succ_mul_pi_sub k θ]
-    ring
-  -- split on parity: the even part is identically zero
-  have hse : Summable (fun m => dupTerm θ (2 * m)) := by
-    simp only [dupTerm_even]; exact summable_zero
-  have hso : Summable (fun m => dupTerm θ (2 * m + 1)) := by
-    simp only [dupTerm_odd]; exact summable_clausen (2 * θ)
-  have hsplit := tsum_even_add_odd hse hso
-  rw [step1, ← hsplit]
-  simp only [dupTerm_even, dupTerm_odd, tsum_zero, zero_add]
-  unfold Cl_2
-  rfl
-
-/-- **Consistency with the corpus's figure-8 value.** The regular ideal
-tetrahedron has all three angles `π/3`, so the general formula gives
-`3·Λ(π/3) = 3·Cl₂(2π/3)/2`, and duplication at `θ = π/3` forces
-`Cl₂(2π/3) = (2/3)·Cl₂(π/3)`, returning exactly `Cl₂(π/3)` — the
-per-tetrahedron value behind `Vol(4₁) = 2·Cl₂(π/3)`.
-
-This is the check that was missing: it is *not* `rfl`, and it validates the
-non-unit-circle definition against a case the corpus already trusts. -/
-theorem Cl_2_two_pi_div_three :
-    Cl_2 (2 * (Real.pi / 3)) = 2 / 3 * Cl_2 (Real.pi / 3) := by
-  have hdup := Cl_2_duplication (Real.pi / 3)
-  have hsub : Real.pi - Real.pi / 3 = 2 * (Real.pi / 3) := by ring
-  rw [hsub] at hdup
-  linarith
-
-/-- The regular ideal tetrahedron's Lobachevsky value **is** the figure-8
-per-tetrahedron Clausen value: `3·Λ(π/3) = Cl₂(π/3)`. -/
-theorem three_Lob_pi_div_three :
-    3 * (Cl_2 (2 * (Real.pi / 3)) / 2) = Cl_2 (Real.pi / 3) := by
-  rw [Cl_2_two_pi_div_three]; ring
-
-/-- The **Lobachevsky function** `Λ(t) = Cl₂(2t)/2`, the standard normalisation
-in which an ideal tetrahedron of dihedral angles `α, β, γ` has volume
-`Λ(α) + Λ(β) + Λ(γ)`. -/
--- Ref: [thurston1978], [milnor1982]
-noncomputable def Lob (t : ℝ) : ℝ := Cl_2 (2 * t) / 2
-
-/-- `Λ` is odd, inherited from `Cl₂`. -/
-theorem Lob_neg (t : ℝ) : Lob (-t) = -Lob t := by
-  unfold Lob
-  rw [show 2 * -t = -(2 * t) by ring, Cl_2_neg]
-  ring
-
-/-- `Λ(0) = 0`. -/
-@[simp] theorem Lob_zero : Lob 0 = 0 := by
-  unfold Lob; rw [mul_zero, Cl_2_zero]; norm_num
-
-/-- `Λ(π/2) = 0`, since `Cl₂(π) = 0`. -/
-@[simp] theorem Lob_pi_div_two : Lob (Real.pi / 2) = 0 := by
-  unfold Lob
-  rw [show 2 * (Real.pi / 2) = Real.pi by ring, Cl_2_pi]
-  norm_num
-
-/-- `Λ(π) = 0`, since `Cl₂(2π) = 0`. Together with `Lob_zero` this is what makes
-`D` vanish on degenerate (real-shape) tetrahedra. -/
-@[simp] theorem Lob_pi : Lob Real.pi = 0 := by
-  unfold Lob
-  rw [Cl_2_two_pi]
-  norm_num
 
 /-! ## Part 2 — the ideal-tetrahedron angles
 
@@ -347,12 +167,11 @@ theorem arg_mem_Ioo_of_im_pos (w : ℂ) (hw : 0 < w.im) :
       have := Complex.arg_eq_pi_iff.mp h
       exact absurd this.2 (ne_of_gt hw)
 
-/-- **The three angles multiply their shapes to `−1`.**
-`z · (1/(1−z)) · (1 − 1/z) = −1`. Pure algebra, and the source of the `π`. -/
-theorem tet_shape_prod (z : ℂ) (hz0 : z ≠ 0) (h1z : (1 : ℂ) - z ≠ 0) :
-    z * (1 / (1 - z)) * (1 - 1 / z) = -1 := by
-  field_simp
-  ring
+/-! **The three angles multiply their shapes to `−1`:**
+`z · (1/(1−z)) · (1 − 1/z) = −1`. Pure algebra, and the source of the `π`; it is
+`tet_shape_prod` of `QOU.Core.BlochWignerArgumentAlgebra` (over a commutative ring,
+inverses by `Ring.inverse`, from `tet_shape_prod_of_inv`), kept here by `export`. -/
+export QOU.Core.BlochWignerArgumentAlgebra (tet_shape_prod)
 
 /-- **The dihedral angles of an ideal tetrahedron sum to `π`.**
 
@@ -378,7 +197,8 @@ theorem tetAngles_sum_eq_pi (z : ℂ) (hz : 0 < z.im) :
   obtain ⟨hp2, hl2⟩ := arg_mem_Ioo_of_im_pos _ him2
   obtain ⟨hp3, hl3⟩ := arg_mem_Ioo_of_im_pos _ him3
   -- the arg-sum is `π` as an element of `Real.Angle`
-  have hprod := tet_shape_prod z hz0 h1z
+  have hprod : z * (1 / (1 - z)) * (1 - 1 / z) = -1 := by
+    simpa only [Ring.inverse_eq_inv, one_div] using tet_shape_prod z hz0.isUnit h1z.isUnit
   have hangle : ((z.arg + (1 / (1 - z)).arg + ((1 : ℂ) - 1 / z).arg : ℝ) :
       Real.Angle) = ((Real.pi : ℝ) : Real.Angle) := by
     have e1 : ((z * (1 / (1 - z))).arg : Real.Angle)
@@ -530,8 +350,8 @@ theorem BlochWigner_lob_real_eq_zero (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
 /-- The **regular** ideal tetrahedron `z = e^{iπ/3}` has all three angles equal
 to `π/3` — the degenerate case where the general formula must reproduce the
 corpus's figure-8 value. Recorded as the angle statement, which is what
-`tetAngles_sum_eq_pi` constrains; the numerical reconciliation with
-`Cl₂(π/3)` needs `ClausenDuplication` below. -/
+`tetAngles_sum_eq_pi` constrains; the exact identity `D(e^{iπ/3}) = Cl₂(π/3)`
+follows from the Clausen duplication formula `Cl_2_duplication` above. -/
 theorem regular_tet_angles_sum :
     Real.pi / 3 + Real.pi / 3 + Real.pi / 3 = Real.pi := by ring
 
@@ -549,18 +369,13 @@ def fiveTwoSaddleCubic {R : Type*} [CommRing R] (y : R) : R :=
 def fiveTwoShapeCubic {R : Type*} [CommRing R] (z : R) : R :=
   z ^ 3 - z ^ 2 + 1
 
-/-- **The Landen substitution `z = y/(y−1)` carries the saddle cubic to the
-shape cubic**: if `y ≠ 1` is a root of the saddle cubic, then `z = y/(y−1)` is
-a root of the shape cubic. Stated over a field, since the substitution
-inverts. -/
-theorem landen_root {K : Type*} [Field K] (y : K) (hy : y ≠ 1)
-    (h : fiveTwoSaddleCubic y = 0) :
-    fiveTwoShapeCubic (y / (y - 1)) = 0 := by
-  have hne : y - 1 ≠ 0 := sub_ne_zero.mpr hy
-  unfold fiveTwoShapeCubic
-  field_simp
-  unfold fiveTwoSaddleCubic at h
-  linear_combination h
+/-! **The Landen substitution `z = y/(y−1)` carries the saddle cubic to the
+shape cubic**: if `y ≠ 1` is a root of `fiveTwoSaddleCubic`, then `z = y/(y−1)` is a
+root of `fiveTwoShapeCubic`. This is `landen_root` of
+`QOU.Core.BlochWignerArgumentAlgebra` (stated with the two cubics unfolded, over a
+commutative ring, inverse by `Ring.inverse`, from `landen_root_of_inv`), kept here by
+`export`. -/
+export QOU.Core.BlochWignerArgumentAlgebra (landen_root)
 
 /-- **The real root contributes nothing to `D`.** The Bloch–Wigner function
 vanishes on the reals, so in `Σⱼ D(yⱼ)` only the conjugate pair contributes —
@@ -589,9 +404,8 @@ that `Vol(5₂) = 3·D(y₊)`.
 
 This is the actual mathematical content of the identity `D(y₊) = Vol(5₂)/3`.
 It is a fact of hyperbolic geometry (Thurston's gluing equations plus Mostow
-rigidity), not an algebraic one, and it is far outside Mathlib's reach. The
-numerical check stands at 20 digits — limited by the `Vol(5₂)` literal, not by
-the computation — but a numerical check is not a proof.
+rigidity at the upper-half-plane root `y₊` of `y³ − 2y² + 3y − 1 = 0`), not an
+algebraic one, and it remains outside Mathlib's reach as an open geometric input.
 
 The shape and the volume are **parameters**, so the class stays `Prop`-valued
 and carries only hypotheses. There is deliberately **no instance**.
@@ -615,9 +429,25 @@ two fields are already theorems there, and the third *defines* `vol`. So the
 absence of an instance is not unsatisfiability — it is a refusal to launder the
 name `vol`. Adding that instance would make a downstream conclusion read
 `… → nhds (3·D(y₊))`, which is true content, but it would no longer say **"the
-hyperbolic volume of the `5₂` complement"**, because Lean has no definition of
-hyperbolic volume to tie the name to. That is the whole gap, and it is a
-definitional one, not an arithmetic one.
+hyperbolic volume of the `5₂` complement"**, unless `vol` is tied to a defined
+volume.
+
+That definitional gap is now closed conditionally, in
+`QOU.Archimedean.KnotComplementVolume` (downstream of this file):
+`quotientVolume_fiveTwo` proves that the volume of `H³/Γ` (`quotientVolume`, the
+covolume of Riley's holonomy group `rileyGroup₅₂ hu`) equals `VOL_5_2 = 3·D(y₁)`,
+and `fiveTwoTriangulation_quotientVolume` proves this class at `vol` that
+covolume. Both are conditional on the named hypothesis `FiveTwoFundamentalDomain hu`
+(three placed ideal tetrahedra of shape `y₁` form a fundamental domain for the
+group), which mentions no volume. That class now has an instance from Poincaré's
+polyhedron theorem alone: in `QOU.Archimedean.KnotComplementPoincare`, the explicit
+triangulation in Riley's coordinates, its face pairings, edge cycles and cusp
+condition are proved (`D52_conditions`), and `fiveTwoFundamentalDomain_of_poincare`,
+`quotientVolume_fiveTwo_of_poincare` and `fiveTwoTriangulation_of_poincare` are
+conditional only on the shared named hypothesis
+`QOU.Archimedean.IdealPoincare.IdealPoincarePolyhedron`. That `H³/Γ` is the `5₂`
+complement (Riley's faithfulness theorem, Thurston's hyperbolisation, Mostow
+rigidity) is cited, not formalised.
 
 `OhtsukiAsymptotic` in `FiveTwoOhtsukiBridge` is a different animal: it carries
 genuine unproved analysis (steepest descent on the Kashaev invariant), and no
@@ -647,4 +477,4 @@ theorem blochWigner_eq_vol_div_three (shape : ℂ) (vol : ℝ)
   rw [h.vol_eq_three_D]
   ring
 
-end QOU.Archimedean
+end BlochWignerLobachevsky

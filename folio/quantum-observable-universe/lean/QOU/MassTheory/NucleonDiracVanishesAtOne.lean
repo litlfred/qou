@@ -17,6 +17,8 @@ Consequence (§28): any linear energy map calibrated on the electron gives an n 
 that vanishes at `q = 1`. Generic field, characteristic ≠ 2 where `½` appears. No empirical input.
 -/
 
+noncomputable section
+
 namespace QOU.MassTheory.NucleonDiracVanishesAtOne
 
 open Matrix

@@ -14,6 +14,11 @@ export default conjecture({
   lean: { ref: "qou:QOU.Observations.NVBringAction" },
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS-LEAN; EMPIRICAL-IN-STATEMENT.** Everything is `opaque`. A faithful trace-preserving S₅ action on H_n exists trivially for n ≥ 5 over a splitting field (inner automorphisms by the image of S₅ under Tits deformation), so the action alone carries no content; \"residual rescales by |S₅|\" is undefined. Supported only by a −0.58 % match to the measured VEV. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
       kind: "status",
       body: "**Conjectural.**  This is a substrate axiom in the precise sense\nof [`AGENTS.md` §3b](../../../AGENTS.md#3b-conjectural-propagation):\nthe categorical $S_5$-action on $H_n(R, q)$ at the EW slice is\nasserted but not formally constructed.  It is the **first** of the\ntwo lemmas in the\n[N_v derivation](#conj:n-v-leading-order-derivation) chain;\ncombining it with\n[the EW-slice depth lemma](#conj:n-v-tower-depth-ninety) gives the\nleading-order closure $N_v = 120 \\cdot q_0^{90}$ (residual $-0.58\\%$\nvs CODATA Higgs VEV).",
     },

@@ -67,7 +67,7 @@ Limits / what's still open:
     quark/inter-nucleon crossings.  Sympy handles ``Rational(1, 2)``
     natively, so coefficients land in ``ℚ[q^{±1}]``.
 
-Reference: prop:mass-endomorphism-tower, thm:wedderburn-mass-formula
+Reference: conj:mass-endomorphism-tower, thm:wedderburn-mass-formula
 """
 
 from __future__ import annotations

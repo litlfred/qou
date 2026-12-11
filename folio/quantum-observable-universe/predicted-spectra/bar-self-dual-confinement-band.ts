@@ -19,7 +19,7 @@ export default proposition({
     "substrate-parameter",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.BarSelfDualConfBand.bar_self_dual_confinement_band",
+    ref: "qou:QOU.Archimedean.BarSelfDualConfBand.bar_self_dual_confinement_band_maximal",
     validation: "not_checked",
   },
   uses: [

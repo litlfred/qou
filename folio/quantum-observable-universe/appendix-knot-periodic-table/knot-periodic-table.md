@@ -31,7 +31,7 @@ and $m_{\mathfrak{n}} = 2\mathcal{S}_{\mathfrak{u}\mathfrak{d}} + \mathcal{S}_{\
 the nucleon masses from the pair Skein formula
 ([pair Skein mass formula](#lem:pair-skein-mass-formula)), $B/A$ is the
 binding energy per nucleon from the Skein polynomial of the
-multi-nucleon Hopf link (AME2020 values used here), and
+multi-nucleon Hopf link (AME2020 \cite{ame2020} values used here), and
 $m_e \approx 0.511$ MeV is the electron mass.
 
 All individual knot types satisfy the embeddability closure
@@ -112,7 +112,7 @@ with anomalously high $B/A$.
 $2, 8, 20, 28, 50, 82, 126$ (neutrons).
 
 **Input parameters** (legacy atlas evaluation):
-The monograph's primary :refterm[aether]{#aether} anchor is the proton-pinned $q_0 = 1.109978582751381\ldots$ (from $m_{\mathfrak{p}}/m_e$); the legacy element rows below were evaluated at the muon-pinned $q_0^{(\mu)} = 1.109978595642739\ldots$ (16 dps) and inject empirical CODATA nucleon masses and AME2020 $B/A$ values into the constituent-sum mass formula above:
+The monograph's primary :refterm[aether]{#aether} anchor is the proton-pinned $q_0 = 1.109978582751381\ldots$ (from $m_{\mathfrak{p}}/m_e$); the legacy element rows below were evaluated at the muon-pinned $q_0^{(\mu)} = 1.109978595642739\ldots$ (16 dps) and inject empirical CODATA \cite{codata2022} nucleon masses and AME2020 $B/A$ values into the constituent-sum mass formula above:
 $\hbar_q = 1 - q_0^{-1} \approx 0.09908$,
 $\mathfrak{E}_{\times} = \tfrac{1}{2}(q_0 - q_0^{-1}) \approx 0.10453$,
 $m_{\mathfrak{p}} \approx {{ folio-assistant-sci.library.codata-2022.proton-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}$,
@@ -129,8 +129,8 @@ $m_e \approx 0.51100$ MeV.
 | $[2]_{q_0}$ | $q_0 + q_0^{-1}$ | $\approx 2.01090$ |
 
 **Knot-particle identification.** The torus-family constituents are
-classified by the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition}
-([fermions are knots, bosons are links](#prop:fermion-boson-knot-link)).
+conjecturally classified by the :refterm[fermion--boson decomposition]{#fermion-boson-decomposition}
+([fermions are knots, bosons are links](#conj:fermion-boson-weight); component count: [knot or two-component link](#prop:fermion-boson-knot-link)).
 Proton and neutron quarks are Borromean-linked unknot strands
 ([Borromean baryon](#def:borromean-baryon)), and nuclear binding comes from Hopf link
 crossings. The electron is the three-strand word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the positive Hopf

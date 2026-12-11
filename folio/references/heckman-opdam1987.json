@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "heckman-opdam1987",
+  "type": "article-journal",
+  "title": "Root systems and hypergeometric functions. I",
+  "author": [
+    {
+      "family": "Heckman",
+      "given": "G. J."
+    },
+    {
+      "family": "Opdam",
+      "given": "E. M."
+    }
+  ],
+  "container-title": "Compositio Mathematica",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "volume": "64",
+  "issue": "3",
+  "page": "329-352",
+  "URL": "https://www.numdam.org/item/CM_1987__64_3_329_0",
+  "note": "Hypergeometric functions attached to a root system with multiplicity function; for geometric multiplicities they are the spherical functions of a Riemannian symmetric space. Higher-rank home of the Jacobi family. Cited for the pair-determines-family rule (rem:pair-determines-dispersion-lit). HUMAN-REVIEW: unreviewed."
+}

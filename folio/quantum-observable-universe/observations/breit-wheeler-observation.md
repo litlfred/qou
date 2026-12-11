@@ -28,4 +28,4 @@ Ultra-peripheral heavy-ion collisions provide colliding quasi-real photons that 
 
 These measurements do not support the model's selection rule. The measured effect is a fourth harmonic that lowest-order QED reproduces, while the model's averaged amplitude above is a second harmonic. QED also gives nonzero pair production for parallel linear polarisations ([the Breit–Wheeler polarisation vertex](#rem:breit-wheeler-vertex)), so the model's suppression of same-mode pairs is not a property of physical photons. No agreement with data is claimed here.
 
-The model's distinct-mode scale $E_0 \approx 2.27\,\mathrm{MeV}$ does not decompose as $2m_e$ plus one unit of Reeb charge: $\hbar_q = (q-1)/q \approx 0.0991$ is dimensionless, and $m_e\hbar_q \approx 0.0506\,\mathrm{MeV}$, not $1.25\,\mathrm{MeV}$.
+The model's distinct-mode scale $E_0 \approx 2.27\,\mathrm{MeV}$ does not decompose as $2m_e$ plus one unit of the Reeb coefficient: $\hbar_q = (q-1)/q \approx 0.0991$ is dimensionless, and $m_e\hbar_q \approx 0.0506\,\mathrm{MeV}$, not $1.25\,\mathrm{MeV}$.

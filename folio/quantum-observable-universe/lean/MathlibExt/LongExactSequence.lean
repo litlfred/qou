@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.LongExactSequence — the LES, and the three things it is used for
+# LongExactSequence — the LES, and the three things it is used for
 
 Bean `qou-fngs`. Until now the corpus had **no** long exact sequence: an audit
 on 2026-08-24 found the phrase in exactly two prose lines and zero
@@ -52,7 +52,7 @@ statements are about kernels and ranges, which exist over any ring — including
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes
 -/
 
-namespace QOU.Mathlib.LongExactSequence
+namespace LongExactSequence
 
 universe u v
 
@@ -188,4 +188,4 @@ noncomputable def quotEquivOfSurjective (L : LES R M) (n : ℤ)
     (M (n + 1) ⧸ LinearMap.range (L.map n)) ≃ₗ[R] M (n + 1 + 1) :=
   Function.Exact.linearEquivOfSurjective (L.exact n) hsurj
 
-end QOU.Mathlib.LongExactSequence
+end LongExactSequence

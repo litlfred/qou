@@ -9,6 +9,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 Instantiates the root-parameterised algebraic `HoefsmitV21CosSymmetrization`
 identities over `ℝ` with `b = Real.sqrt (hoefsmit_b_sq q)` and trigonometric
 `Real.cos` / `Real.arccos` eigenphases.
+
+Archimedean step: T2 eigenphase_forced_real (the eigenphase `arccos`; the root `b` is `√` of a nonnegative polynomial).
 -/
 
 namespace QOU.Transcendental.HeckeTemperleyLieb.HoefsmitV21CosSymmetrizationReal

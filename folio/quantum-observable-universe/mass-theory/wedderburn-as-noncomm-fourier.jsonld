@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-as-noncomm-fourier"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995",
@@ -29,7 +32,7 @@
     "hecke-algebra",
     "plancherel"
   ],
-  "leanRef": "qou:QOU.WedderburnFourier.peter_weyl_decomposition",
+  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnAsNoncommFourier.trace_inverse_fourier",
   "text": "wedderburn-as-noncomm-fourier.md",
   "leanSource": "wedderburn-as-noncomm-fourier.lean",
   "provenance": "authored"

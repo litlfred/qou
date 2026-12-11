@@ -82,9 +82,9 @@ section AlgebraicTopologyAndHaarSchwinger
 /-- Euler characteristic `χ(Σ₄) = |V| - |E| + |F| = 30 - 60 + 24 = -6` read directly from the
 finite `S₅` Bring map (`BringMapChain`). -/
 noncomputable def bringFiniteEuler : ℤ :=
-  (QOU.RiemannSurface.CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.σ : ℤ) -
-    QOU.RiemannSurface.CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.α +
-    QOU.RiemannSurface.CombinatorialMapEuler.numCycles
+  (CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.σ : ℤ) -
+    CombinatorialMapEuler.numCycles QOU.BringsSurface.BringMapChain.α +
+    CombinatorialMapEuler.numCycles
       (QOU.BringsSurface.BringMapChain.σ * QOU.BringsSurface.BringMapChain.α)
 
 /-- First Betti number `b₁(Σ₄) = 2 - χ(Σ₄) = 8` of the finite `S₅` Bring map. -/

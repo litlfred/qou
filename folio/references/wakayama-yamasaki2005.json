@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wakayama-yamasaki2005",
+  "type": "article",
+  "title": "Integral representations of q-analogues of the Hurwitz zeta function",
+  "author": [
+    {
+      "family": "Wakayama",
+      "given": "Masato"
+    },
+    {
+      "family": "Yamasaki",
+      "given": "Yoshinori"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0503120",
+  "note": "Referenced source (text withheld, fair use): library/wakayama-yamasaki2005/. Uploaded copy: 0503120v2.pdf. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

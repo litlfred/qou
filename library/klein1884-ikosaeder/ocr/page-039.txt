@@ -1,0 +1,59 @@
+30 I, 2. Einführung von x + iy.
+
+dass nämlich jede Drehung der (x + iy)-Kugel um ihren Mittelpunkt
+durch eine lineare Substitution von 2:
+r az
+
+® een
+
+repräsentirt wird. In der That sind das 2, welches wir auf der ur-
+
+sprünglichen Kugel, und das z’, welches wir in genau derselben Weise
+
+auf der gedrehten Kugel mit seinen complexen Werthen ausgebreitet
+
+denken können, vermöge der Zusammengehörigkeit der beiderlei Kugel-
+
+punkte ausnahmslos ein-eindeutig, und überdies, da die Beziehung
+
+der beiden Kugeln eine conforme ist*), analytisch auf einander bezogen;
+
+sie hängen also auf Grund bekannter Sätze**) linear von einander ab.
+
+Genau so erkennt man, dass den Spiegelungen und sonstigen inversen
+‘ Operationen (die aus der Zusammensetzung einer Spiegelung mit be-
+
+liebigen Drehungen erwachsen) Formeln der folgenden Art entsprechen:
+
+‚ «z+Bß
+() 9 yE+0’
+wo z den conjugirt imaginären Werth (x — iy) von z bedeutet. Umsere
+Gleichungen f(2) = 0 haben also die Eigenschaft, bei einer Gruppe linearer
+Substitutionen (1) oder auch ev. bei einer erweiterten Gruppe, die neben
+Substitutionen (1) eine entsprechende Anzahl von Substitutionen (2) enthält,
+ungeändert zu bleiben***).
+
+Ich muss nun gleich des analytischen Hülfsmittels gedenken,
+welches sich bei der Aufstellung der Gleichungen f(z) = 0 und beim
+Studium ihrer wechselseitigen Beziehungen wie von selber aufdrängt,
+und das, vermöge seiner grösseren Vielseitigkeit, in mannigfachem
+Betracht über die bisherigen, geometrisch anschaulichen Ueberlegungen
+
+*) Sie ist sogar eine congruente, da ja die entsprechenden Punkte beider
+Kugeln durch Drehung mit einander zur Deckung gebracht werden können.
+
+**) Leider findet man die hier in Betracht kommenden Fundamentalsätze der
+Functionentheorie in den Lehrbüchern in der Form entwickelt, dass die conforme Ab-
+bildung, welche durch die Functionen vermittelt wird, immer nur beiläufig in Be-
+tracht gezogen ist; es ist also für unsere Zwecke jedesmal eine gewisse Umstellung
+und Combination der explicite gegebenen Beweise erforderlich, die aber dem Leser
+nicht schwer fallen kann, da es sich bei uns jedesmal nur um ganz elem£ntare
+Verhältnisse handelt.
+
+*®#) Das Gleiche gilt natürlich von den Gleichungen F(e) = 0, welche zu-
+sammenfassend mehrere der im Texte betrachteten Punktgruppen repräsentiren.
+Man kann diese Gleichungen F(z) = 0 als Verallgemeinerung der reciproken
+Gleichungen der niederen Analysis betrachten, insofern letztere ja auch bei einer
+bestimmten Gruppe linearer Substitutionen, nämlich bei der einfachen Gruppe:
+
+d=2,? -ı, ungeändert erhalten bleiben.

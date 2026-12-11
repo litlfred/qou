@@ -10,7 +10,10 @@ export default conjecture({
   },
   uses: [
     "prop:reeb-u1-chart-swap",
-    "thm:categorical-reeb-exists",
+    "def:reeb-thermal-circle",
+    "def:reeb-charge-circle",
+    "rem:reeb-u1-five-roles",
+    "conj:categorical-reeb-exists",
     "def:contact-affine-chart",
     "def:frobenius-hopf-aether",
     "def:archimedean-realization-functor",

@@ -13,6 +13,9 @@
   "label": "prop:pn-averaging-uniqueness",
   "kind": "proposition",
   "title": "Bar-invariant p-n interface averagings",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pn-averaging-uniqueness"
+  ],
   "cites": [
     "references/jones1987",
     "references/wenzl1988"

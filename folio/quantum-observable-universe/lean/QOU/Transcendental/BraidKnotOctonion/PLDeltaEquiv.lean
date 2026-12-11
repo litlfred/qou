@@ -87,7 +87,7 @@ namespace PolygonalLink
 /-- **Open-ball `Δ`-move admissibility.** Around any interior point `c₀` of the closing edge
 `[a, b]` of component `m`, all four hypotheses of `PolygonalLink.deltaMove` hold on an entire
 ambient neighbourhood `𝓝 c₀` in `E`. -/
-theorem eventually_deltaMove_conds_nhds (L : PolygonalLink E) (m : Fin L.k) {c₀ : E}
+theorem eventually_deltaMove_conds_nhds (L : PolygonalLink ℝ E) (m : Fin L.k) {c₀ : E}
     (hc₀ : c₀ ∈ openSegment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) :
     ∀ᶠ c in 𝓝 c₀,
       c ≠ (L.comp m).v (Fin.last _) ∧
@@ -217,9 +217,9 @@ theorem eventually_deltaMove_conds_nhds (L : PolygonalLink E) (m : Fin L.k) {c�
 
 /-- **Every point in a neighbourhood of an interior edge point `c₀` defines a single elementary
 `Move.delta` from `L`.** -/
-theorem eventually_exists_single_deltaMove (L : PolygonalLink E) (m : Fin L.k) {c₀ : E}
+theorem eventually_exists_single_deltaMove (L : PolygonalLink ℝ E) (m : Fin L.k) {c₀ : E}
     (hc₀ : c₀ ∈ openSegment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0)) :
-    ∀ᶠ c in 𝓝 c₀, ∃ L' : PolygonalLink E,
+    ∀ᶠ c in 𝓝 c₀, ∃ L' : PolygonalLink ℝ E,
       ∃ h : L'.k = L.k,
         (∀ i, L'.comp i = Function.update L.comp m ((L.comp m).subdivideLast c) (Fin.cast h i)) ∧
         Move L L' := by
@@ -244,10 +244,10 @@ def insertCornerConfig {k : ℕ} {N : Fin k → ℕ}
 
 /-- `insertCollinear` realizes `insertCornerConfig` at the degenerate corner `c₀`. -/
 theorem realizes_insertCornerConfig {k : ℕ} {N : Fin k → ℕ}
-    {W : (i : Fin k) → Fin (N i + 3) → E} {L : PolygonalLink E}
+    {W : (i : Fin k) → Fin (N i + 3) → E} {L : PolygonalLink ℝ E}
     (hL : Realizes W L) (m : Fin k) {c : E}
     (hc : c ∈ openSegment ℝ (W m (Fin.last (N m + 2))) (W m 0)) :
-    ∃ L_hi : PolygonalLink E, Move L L_hi ∧ Realizes (insertCornerConfig W m c) L_hi := by
+    ∃ L_hi : PolygonalLink ℝ E, Move L L_hi ∧ Realizes (insertCornerConfig W m c) L_hi := by
   obtain ⟨hk, hcomp⟩ := hL
   set m' : Fin L.k := Fin.cast hk m
   have hm_eq : L.comp m' = polyOf (W m) := hcomp m
@@ -298,13 +298,13 @@ theorem eventually_deltaEquiv_cornerBirth {X : Type*} [TopologicalSpace X] {x₀
     {k : ℕ} {N : Fin k → ℕ}
     (V_lo : X → (i : Fin k) → Fin (N i + 3) → E)
     (hV_lo : ∀ i, Continuous fun x => V_lo x i)
-    {L₀ : PolygonalLink E} (h₀ : Realizes (V_lo x₀) L₀)
+    {L₀ : PolygonalLink ℝ E} (h₀ : Realizes (V_lo x₀) L₀)
     (m : Fin k) {c₀ : E}
     (hc₀ : c₀ ∈ openSegment ℝ (V_lo x₀ m (Fin.last (N m + 2))) (V_lo x₀ m 0))
     (V_hi : X → (i : Fin k) → Fin (bumpCount N m i + 3) → E)
     (hV_hi : ∀ i, Continuous fun x => V_hi x i)
     (h₀_hi : V_hi x₀ = insertCornerConfig (V_lo x₀) m c₀) :
-    ∀ᶠ x in 𝓝 x₀, ∀ L_lo L_hi : PolygonalLink E,
+    ∀ᶠ x in 𝓝 x₀, ∀ L_lo L_hi : PolygonalLink ℝ E,
       Realizes (V_lo x) L_lo → Realizes (V_hi x) L_hi → DeltaEquiv L_lo L_hi := by
   obtain ⟨L₀_hi, hmove, hreal_hi⟩ := realizes_insertCornerConfig h₀ m hc₀
   have hreal_hi' : Realizes (V_hi x₀) L₀_hi := h₀_hi.symm ▸ hreal_hi
@@ -322,13 +322,13 @@ theorem eventually_deltaEquiv_cornerDeath {X : Type*} [TopologicalSpace X] {x₀
     {k : ℕ} {N : Fin k → ℕ}
     (V_lo : X → (i : Fin k) → Fin (N i + 3) → E)
     (hV_lo : ∀ i, Continuous fun x => V_lo x i)
-    {L₀ : PolygonalLink E} (h₀ : Realizes (V_lo x₀) L₀)
+    {L₀ : PolygonalLink ℝ E} (h₀ : Realizes (V_lo x₀) L₀)
     (m : Fin k) {c₀ : E}
     (hc₀ : c₀ ∈ openSegment ℝ (V_lo x₀ m (Fin.last (N m + 2))) (V_lo x₀ m 0))
     (V_hi : X → (i : Fin k) → Fin (bumpCount N m i + 3) → E)
     (hV_hi : ∀ i, Continuous fun x => V_hi x i)
     (h₀_hi : V_hi x₀ = insertCornerConfig (V_lo x₀) m c₀) :
-    ∀ᶠ x in 𝓝 x₀, ∀ L_hi L_lo : PolygonalLink E,
+    ∀ᶠ x in 𝓝 x₀, ∀ L_hi L_lo : PolygonalLink ℝ E,
       Realizes (V_hi x) L_hi → Realizes (V_lo x) L_lo → DeltaEquiv L_hi L_lo := by
   filter_upwards [eventually_deltaEquiv_cornerBirth V_lo hV_lo h₀ m hc₀ V_hi hV_hi h₀_hi]
     with x hx L_hi L_lo hL_hi hL_lo
@@ -352,7 +352,7 @@ theorem deltaEquiv_across_cornerBirth_Icc {t₀ t₁ t₂ : ℝ} (ht₀₁ : t�
     (hV_hi : ∀ i, Continuous fun t => V_hi t i)
     (hreal_hi : ∀ t, ∃ L, Realizes (V_hi t) L)
     (hglue : V_hi ⟨t₁, le_rfl, ht₁₂⟩ = insertCornerConfig (V_lo ⟨t₁, ht₀₁, le_rfl⟩) m c₀)
-    {L₀ L₂ : PolygonalLink E}
+    {L₀ L₂ : PolygonalLink ℝ E}
     (hL₀ : Realizes (V_lo ⟨t₀, le_rfl, ht₀₁⟩) L₀)
     (hL₂ : Realizes (V_hi ⟨t₂, ht₁₂, le_rfl⟩) L₂) :
     DeltaEquiv L₀ L₂ := by
@@ -373,19 +373,19 @@ theorem deltaEquiv_across_cornerBirth_Icc {t₀ t₁ t₂ : ℝ} (ht₀₁ : t�
 /-- Elementary step of a general-position piecewise-linear link evolution (`#9114`):
 either a continuous fixed-vertex-count interval evolution or a single elementary `Δ`-move
 (birth/relabelling) or its reverse (corner death). -/
-inductive GeneralPositionStep : PolygonalLink E → PolygonalLink E → Prop
+inductive GeneralPositionStep : PolygonalLink ℝ E → PolygonalLink ℝ E → Prop
   | fixedCountIcc {a b : ℝ} (hab : a ≤ b) {k : ℕ} {N : Fin k → ℕ}
       (V : Icc a b → (i : Fin k) → Fin (N i + 3) → E)
       (hV : ∀ i, Continuous fun t => V t i)
       (hreal : ∀ t, ∃ L, Realizes (V t) L)
-      {L L' : PolygonalLink E}
+      {L L' : PolygonalLink ℝ E}
       (hL : Realizes (V ⟨a, le_rfl, hab⟩) L)
       (hL' : Realizes (V ⟨b, hab, le_rfl⟩) L') : GeneralPositionStep L L'
-  | singleMove {L L' : PolygonalLink E} (h : Move L L') : GeneralPositionStep L L'
-  | singleMoveRev {L L' : PolygonalLink E} (h : Move L' L) : GeneralPositionStep L L'
+  | singleMove {L L' : PolygonalLink ℝ E} (h : Move L L') : GeneralPositionStep L L'
+  | singleMoveRev {L L' : PolygonalLink ℝ E} (h : Move L' L) : GeneralPositionStep L L'
 
 /-- Every general-position step is a `DeltaEquiv`. -/
-theorem GeneralPositionStep.deltaEquiv {L L' : PolygonalLink E}
+theorem GeneralPositionStep.deltaEquiv {L L' : PolygonalLink ℝ E}
     (h : GeneralPositionStep L L') : DeltaEquiv L L' := by
   cases h with
   | @fixedCountIcc a b hab _ _ V hV hreal _ _ hL hL' =>
@@ -396,7 +396,7 @@ theorem GeneralPositionStep.deltaEquiv {L L' : PolygonalLink E}
 
 /-- **Any finite chain of general-position interval evolutions and single-corner births/deaths
 implies `DeltaEquiv`.** -/
-theorem deltaEquiv_of_generalPositionChain {L L' : PolygonalLink E}
+theorem deltaEquiv_of_generalPositionChain {L L' : PolygonalLink ℝ E}
     (h : Relation.ReflTransGen GeneralPositionStep L L') : DeltaEquiv L L' := by
   induction h with
   | refl => exact Relation.EqvGen.refl _

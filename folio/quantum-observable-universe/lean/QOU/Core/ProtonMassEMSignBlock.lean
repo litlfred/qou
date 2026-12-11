@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic
+import Mathlib.Data.Rat.Cast.CharZero
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Substrate.ProtonMassEMSignBlock
@@ -70,7 +71,7 @@ theorem plancherel_sum_S3 :
 /-- **Plancherel weight of any 1-dimensional irrep of S_n** equals
     `1/n!`. This is the structural fact behind the proton's sign-block
     EM correction being `(α_em/π)/|S_3| = (α_em/π)/6`. -/
-theorem plancherel_one_dim_rep_eq_inv_factorial (n : ℕ) (hn : 0 < n) :
+theorem plancherel_one_dim_rep_eq_inv_factorial (n : ℕ) (_hn : 0 < n) :
     (1 : ℚ) / Nat.factorial n =
     (1 : ℚ)^2 / Nat.factorial n := by
   ring
@@ -95,22 +96,25 @@ theorem plancherel_sum_S4 :
 /-- The conjectural conditional class. Per AGENTS.md §3b-cond: this
     class axiomatizes the hypothesis that the proton-mass identity
     EM correction equals `(α_em/π) · P_(1,1,1)(H_3) = (α_em/π)/6`,
-    arising from EM coupling at the sign-rep Wedderburn block of H_3.
+    arising from EM coupling at the sign-rep Wedderburn block of H_3,
+    with `piSym` standing for the period `π` over any field `K`.
 
     NO INSTANCE is provided — the class IS the conjecture.  Downstream
     theorems that use this class are `theorem (conditional on
     ProtonMassEMSignBlock)`. -/
-class EmSignBlockCorrection (α_em : ℝ) (m_p_residual : ℝ) : Prop where
+class EmSignBlockCorrection {K : Type*} [Field K]
+    (α_em piSym m_p_residual : K) : Prop where
   /-- The proton-mass identity residual `12 - k_required` equals
       `(α_em/π) · 1/6 = (α_em/π)/6`. -/
   residual_equals_em_over_6π :
-    m_p_residual = α_em / Real.pi / 6
+    m_p_residual = α_em / piSym / 6
 
-/-- Trivial corollary: the form `(α_em/π)/6` numerically equals the
+/-- Trivial corollary: the form `(α_em/π)/6` algebraically equals the
     sign-block Plancherel contribution `(α_em/π) · plancherelSignH3`. -/
 theorem residual_eq_alpha_em_over_6pi
-    (α_em : ℝ) (m_p_residual : ℝ) [c : EmSignBlockCorrection α_em m_p_residual] :
-    m_p_residual = α_em / Real.pi * (plancherelSignH3 : ℝ) := by
+    {K : Type*} [Field K] [CharZero K]
+    (α_em piSym m_p_residual : K) [c : EmSignBlockCorrection α_em piSym m_p_residual] :
+    m_p_residual = α_em / piSym * (plancherelSignH3 : K) := by
   rw [c.residual_equals_em_over_6π]
   unfold plancherelSignH3
   push_cast

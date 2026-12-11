@@ -1,0 +1,1902 @@
+{
+  "engine": "mpmath (85-dps boundary-factored q-6j recoupling + 105-digit exact fixed-point core)",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T19:13:31.586867+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "assertions": [
+    {
+      "name": "fusion_matches_f6b_k_1_to_3",
+      "computed": "5.00563643232221944635779251552293347537962266247749489774384e-49",
+      "expected": 0,
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-42",
+      "source": "F6b colour-tower engine (f6b_colour_tower_probe.J) on 3-strand nucleon words, k=1..3"
+    },
+    {
+      "name": "boundary_factored_matches_unfactored_mpmath",
+      "computed": "1.25188600575862463289139316858831475716555791415626027157173e-81",
+      "expected": 0,
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "exact Hecke commutation W = block[0] * block[A-1] * M_core + 105-digit fixed-point core vs pure mpmath on (k=1..3, n=6) and (k=1, n=9)"
+    },
+    {
+      "name": "spectral_closed_forms_match_series_S1_to_S5",
+      "computed": "6.17706910736163470176674260816602676233005549748154739262369e-84",
+      "expected": 0,
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
+      "source": "exact rational generating identities for S1..S5 vs direct mpmath infinite series"
+    },
+    {
+      "name": "yekutieli_nonabelian_stokes_hinge_identity",
+      "computed": "3.90022267593954713447306205045655539627262832405790428482624e-85",
+      "expected": 0,
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-78",
+      "source": "exact 2D non-abelian Stokes identity H_1 = K_L^-1 * K_R^(v1) * H_2 on Hoefsmit V_(2,1) and Gluon V_(3,1)"
+    },
+    {
+      "name": "configs_evaluated",
+      "computed": "11",
+      "expected": "11",
+      "passed": true,
+      "tolerance": "0",
+      "source": "all pre-registered K_2, P_3, K_3, P_4, K_4 configurations completed"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 1638490,
+  "computation": "k4-colour-tower-slots-k2",
+  "scriptFile": "k4_colour_tower_slots_k2_probe.py",
+  "scriptHash": "b72dc3cf322c",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/k4_colour_tower_slots_k2/k4_colour_tower_slots_k2_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/k4_colour_tower_slots_k2/k4_colour_tower_slots_k2_probe.py"
+  },
+  "description": "Pre-registered 85-dps probe of whole-nucleus colour-fidelity tower slots k >= 2 on K_2, K_3 (k=1,2,3) and 12-strand K_4 (k=1,2, beta_1=3) plus activated-eigenvalue spectral-current multipliers S1..S6 (Bean qou-rmkn, epic qou-ijm3). Zero fitted parameters; AME2020 and Cushion.lean Kirchhoff bounds enter strictly as post-derivation comparisons.",
+  "data": {
+    "LN_Q": "0.104340720319519512315906279973072397053744280829",
+    "hbar_q": "0.099081716044258507839177117518906063985258373389463",
+    "work_dps": 85,
+    "fixed_point_digits": 105,
+    "colour_weights": {
+      "colour_fidelity_tau_Pk": {
+        "1": "1.0",
+        "2": "0.7527021132519654015937794",
+        "3": "0.5054042265039308031875587"
+      },
+      "molien_onerow_norm_k1": {
+        "1": "1.0",
+        "2": "0.4480181449737949271616736",
+        "3": "0.1194713236029717438645098"
+      },
+      "colour_fidelity_total_sum_k_ge_1": "3.043706208532521989402019"
+    },
+    "slot_and_tower_results": [
+      {
+        "nuclide": "2H",
+        "A": 2,
+        "Z": 1,
+        "N": 1,
+        "graph": "K_2",
+        "edges": 1,
+        "beta_1_loops": 0,
+        "route": "single pair",
+        "variant": "-",
+        "cell": "G",
+        "slots_evaluated": [
+          1,
+          2,
+          3
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "0.0020553682194719018282990299034863846",
+              "B_k_MeV_Q_beta": "0.00160798322652687729",
+              "R_k_whole": "1.009309089946015744573193",
+              "R_k_free_product": "1.006300129173590905130188",
+              "B_k_split_union_dimless": "0.0020602997834008007067",
+              "ln_R_k_excess": "0.0029856610885500001373",
+              "slot_ratio_over_2H": "1.0"
+            },
+            "weight": {
+              "B_k_dimless": "0.0013210459331011331309808899024720139",
+              "B_k_MeV_Q_beta": "0.00103349836869811966",
+              "R_k_whole": "1.010451141388688431544371",
+              "R_k_free_product": "1.008503178159874157978555",
+              "B_k_split_union_dimless": "0.0013300049285666880705",
+              "ln_R_k_excess": "0.001929675985646679306",
+              "slot_ratio_over_2H": "1.0"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "0.03726036659887244851488785020945099",
+              "B_k_MeV_Q_beta": "0.0291500296334363318",
+              "R_k_whole": "1.251188292224857916463789",
+              "R_k_free_product": "1.17042055593468834937704",
+              "B_k_split_union_dimless": "0.040239368070402568724",
+              "ln_R_k_excess": "0.066730599787972957563",
+              "slot_ratio_over_2H": "1.0"
+            },
+            "weight": {
+              "B_k_dimless": "0.024354103980482232330767932835583537",
+              "B_k_MeV_Q_beta": "0.0190530291977409065",
+              "R_k_whole": "1.249065246088504829303206",
+              "R_k_free_product": "1.191954104954246915227653",
+              "B_k_split_union_dimless": "0.028045771068069297982",
+              "ln_R_k_excess": "0.046801403094028869727",
+              "slot_ratio_over_2H": "1.0"
+            }
+          },
+          "3": {
+            "markov": {
+              "B_k_dimless": "-0.086115410288243530838217204773089928",
+              "B_k_MeV_Q_beta": "-0.0673709625249310113",
+              "R_k_whole": "8.060296644856141277742996",
+              "R_k_free_product": "4.422060275217517261918833",
+              "B_k_split_union_dimless": "0.094117067583509975872",
+              "ln_R_k_excess": "0.60034464731235517357",
+              "slot_ratio_over_2H": "1.0"
+            },
+            "weight": {
+              "B_k_dimless": "-0.13716497614203637165137821245491571",
+              "B_k_MeV_Q_beta": "-0.107308743423124125",
+              "R_k_whole": "6.950110199753556968872215",
+              "R_k_free_product": "4.81347147250670982705685",
+              "B_k_split_union_dimless": "0.058862955698358165342",
+              "ln_R_k_excess": "0.36733897187164156493",
+              "slot_ratio_over_2H": "1.0"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0020553682194719018282990299034863846",
+              "B_le_K_MeV_Q_beta": "0.00160798322652687729",
+              "B_le_K_MeV_E0_tower": "0.00868903493750634127",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0013210459331011331309808899024720139",
+              "B_le_K_MeV_Q_beta": "0.00103349836869811966",
+              "B_le_K_MeV_E0_tower": "0.00558469969420646209",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.030101324898986140476555165672283995",
+              "B_le_K_MeV_Q_beta": "0.0235492721329718186",
+              "B_le_K_MeV_E0_tower": "0.127252849992845618",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "14.6452225026230364"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.019652431465568211755205693773877483",
+              "B_le_K_MeV_Q_beta": "0.015374753709689099",
+              "B_le_K_MeV_E0_tower": "0.0830803269183298506",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "14.8764179754404596"
+            }
+          },
+          "K=3": {
+            "markov": {
+              "B_le_K_dimless": "-0.013421767427812225999621850563485267",
+              "B_le_K_MeV_Q_beta": "-0.0105002970707662481",
+              "B_le_K_MeV_E0_tower": "-0.0567402984042000512",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "-6.5301036090072278"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.04967132720492780331956616940185887",
+              "B_le_K_MeV_Q_beta": "-0.0388595387571837214",
+              "B_le_K_MeV_E0_tower": "-0.209984709010835745",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "-37.6000000910832807"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0020553682194719018282990299034863846",
+              "B_le_K_MeV_Q_beta": "0.00160798322652687729",
+              "B_le_K_MeV_E0_tower": "0.00868903493750634127",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0013210459331011331309808899024720139",
+              "B_le_K_MeV_Q_beta": "0.00103349836869811966",
+              "B_le_K_MeV_E0_tower": "0.00558469969420646209",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.018748688544142284682840891721156888",
+              "B_le_K_MeV_Q_beta": "0.014667725428830174",
+              "B_le_K_MeV_E0_tower": "0.0792597687602341891",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "9.12181494611194216"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.012232126420935697996549853076022233",
+              "B_le_K_MeV_Q_beta": "0.00956960116600155277",
+              "B_le_K_MeV_E0_tower": "0.051711110848455768",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "9.2594255161294708"
+            }
+          },
+          "K=3": {
+            "markov": {
+              "B_le_K_dimless": "0.0084603664943928595922978352239397501",
+              "B_le_K_MeV_Q_beta": "0.00661882736357045884",
+              "B_le_K_MeV_E0_tower": "0.0357660585375673437",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "4.11622910884874568"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.0041551548307234281002575458445162434",
+              "B_le_K_MeV_Q_beta": "-0.00325071644493077544",
+              "B_le_K_MeV_E0_tower": "-0.0175658478869448542",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "-3.14535227474586894"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "2H",
+        "A": 2,
+        "Z": 1,
+        "N": 1,
+        "graph": "K_2",
+        "edges": 1,
+        "beta_1_loops": 0,
+        "route": "single pair",
+        "variant": "-",
+        "cell": "P",
+        "slots_evaluated": [
+          1,
+          2
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "-0.45822661727433867044049703342065817",
+              "B_k_MeV_Q_beta": "-0.358485991728821912",
+              "R_k_whole": "22.10585003238741717047879",
+              "R_k_free_product": "22.00920791285721707622009",
+              "B_k_split_union_dimless": "0.00019428607730693085292",
+              "ln_R_k_excess": "0.0043813735549787447994",
+              "slot_ratio_over_2H": "1.0"
+            },
+            "weight": {
+              "B_k_dimless": "-0.71289538010088122090757492285300431",
+              "B_k_MeV_Q_beta": "-0.557721873195670737",
+              "R_k_whole": "33.75601550924494513626615",
+              "R_k_free_product": "210.6076332592673627240998",
+              "B_k_split_union_dimless": "-0.024666367142899791904",
+              "ln_R_k_excess": "-1.8308382055915789074",
+              "slot_ratio_over_2H": "1.0"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "-0.66748599447738033220876773230012619",
+              "B_k_MeV_Q_beta": "-0.522196593726164787",
+              "R_k_whole": "198.934072786376230980567",
+              "R_k_free_product": "179.0996363712788170018896",
+              "B_k_split_union_dimless": "0.00055522975674278912474",
+              "ln_R_k_excess": "0.1050311985507385995",
+              "slot_ratio_over_2H": "1.0"
+            },
+            "weight": {
+              "B_k_dimless": "-0.71897954692876138480259132003679549",
+              "B_k_MeV_Q_beta": "-0.562481720172937034",
+              "R_k_whole": "405.0731985476046687251041",
+              "R_k_free_product": "407.9087141979000850733368",
+              "B_k_split_union_dimless": "-0.000017139761829016441215",
+              "ln_R_k_excess": "-0.0069756217295425333274",
+              "slot_ratio_over_2H": "1.0"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "-0.45822661727433867044049703342065817",
+              "B_le_K_MeV_Q_beta": "-0.358485991728821912",
+              "B_le_K_MeV_E0_tower": "-1.93714539763346074",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.71289538010088122090757492285300431",
+              "B_le_K_MeV_Q_beta": "-0.557721873195670737",
+              "B_le_K_MeV_E0_tower": "-3.01375335368130656",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "-0.96064473588355255385539478450004429",
+              "B_le_K_MeV_Q_beta": "-0.751544471359484165",
+              "B_le_K_MeV_E0_tower": "-4.06110963162036453",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "2.09644027576952806"
+            },
+            "weight": {
+              "B_le_K_dimless": "-1.2540728044591005460009103872788308",
+              "B_le_K_MeV_Q_beta": "-0.981103052635441101",
+              "B_le_K_MeV_E0_tower": "-5.30157190759786744",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.75912600847776257"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "-0.45822661727433867044049703342065817",
+              "B_le_K_MeV_Q_beta": "-0.358485991728821912",
+              "B_le_K_MeV_E0_tower": "-1.93714539763346074",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.71289538010088122090757492285300431",
+              "B_le_K_MeV_Q_beta": "-0.557721873195670737",
+              "B_le_K_MeV_E0_tower": "-3.01375335368130656",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "-0.75727245431608333223231040126795018",
+              "B_le_K_MeV_Q_beta": "-0.592439540961652698",
+              "B_le_K_MeV_E0_tower": "-3.2013566962975877",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.65261559623173738"
+            },
+            "weight": {
+              "B_le_K_dimless": "-1.0350112629900044322779279499957659",
+              "B_le_K_MeV_Q_beta": "-0.809723890049219192",
+              "B_le_K_MeV_E0_tower": "-4.37549288717882497",
+              "ratio_B_le_K_over_2H": "1.0",
+              "tower_amplification_B_le_K_over_B_1": "1.4518417314522937"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "3H",
+        "A": 3,
+        "Z": 1,
+        "N": 2,
+        "graph": "P_3",
+        "edges": 2,
+        "beta_1_loops": 0,
+        "route": "adjacent chain",
+        "variant": "-",
+        "cell": "G",
+        "slots_evaluated": [
+          1,
+          2,
+          3
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "0.0040920265565605783796297858310045546",
+              "B_k_MeV_Q_beta": "0.00320132908698109683",
+              "R_k_whole": "1.015510936609879304451092",
+              "R_k_free_product": "1.009465062528647161642897",
+              "B_k_split_union_dimless": "0.004106813486146962831",
+              "ln_R_k_excess": "0.0059713221771000002746",
+              "slot_ratio_over_2H": "1.99089706544745908"
+            },
+            "weight": {
+              "B_k_dimless": "0.0026523293762528838113364140231410482",
+              "B_k_MeV_Q_beta": "0.00207500588353698434",
+              "R_k_whole": "1.016741323946279023730828",
+              "R_k_free_product": "1.012781842950495390263114",
+              "B_k_split_union_dimless": "0.002679187340843014135",
+              "ln_R_k_excess": "0.0039018879743451516202",
+              "slot_ratio_over_2H": "2.00774954889462864"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "0.065111028826082864559239697187024256",
+              "B_k_MeV_Q_beta": "0.0509385331651910945",
+              "R_k_whole": "1.447019465951373201819429",
+              "R_k_free_product": "1.26623091019591283795233",
+              "B_k_split_union_dimless": "0.073926398025428615888",
+              "ln_R_k_excess": "0.13346119957594591513",
+              "slot_ratio_over_2H": "1.74746076781899447"
+            },
+            "weight": {
+              "B_k_dimless": "0.048417504953459261929494670213031937",
+              "B_k_MeV_Q_beta": "0.0378786317205235973",
+              "R_k_whole": "1.450237187008003303226761",
+              "R_k_free_product": "1.301335569204716266389231",
+              "B_k_split_union_dimless": "0.059323668952484533675",
+              "ln_R_k_excess": "0.10833602228195236201",
+              "slot_ratio_over_2H": "1.98806348992604381"
+            },
+            "weight_w0_all_even_J": {
+              "B_k_dimless": "0.072711292571236291832573486409765166",
+              "B_k_MeV_Q_beta": "0.0568844734125921642",
+              "R_k_whole": "1.448797642652387731586006",
+              "slot_ratio_over_2H": "2.98558684932561191"
+            }
+          },
+          "3": {
+            "markov": {
+              "B_k_dimless": "-0.39215926027687008767277249647470038",
+              "B_k_MeV_Q_beta": "-0.30679929108489143",
+              "R_k_whole": "30.89510831077530795224953",
+              "R_k_free_product": "9.299015828365725527289176",
+              "B_k_split_union_dimless": "0.072680647452722865162",
+              "ln_R_k_excess": "1.2006892946247103471",
+              "slot_ratio_over_2H": "4.5538801820050974"
+            },
+            "weight": {
+              "B_k_dimless": "-0.44382686790756003192507033491111914",
+              "B_k_MeV_Q_beta": "-0.347220586713500466",
+              "R_k_whole": "28.23505687947099724246017",
+              "R_k_free_product": "10.56057592864631123170404",
+              "B_k_split_union_dimless": "0.057440841445101728422",
+              "ln_R_k_excess": "0.98343654213651772217",
+              "slot_ratio_over_2H": "3.23571570812632747"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0040920265565605783796297858310045546",
+              "B_le_K_MeV_Q_beta": "0.00320132908698109683",
+              "B_le_K_MeV_E0_tower": "0.0172989741586518209",
+              "ratio_B_le_K_over_2H": "1.99089706544745908",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0026523293762528838113364140231410482",
+              "B_le_K_MeV_Q_beta": "0.00207500588353698434",
+              "B_le_K_MeV_E0_tower": "0.0112126782917549948",
+              "ratio_B_le_K_over_2H": "2.00774954889462864",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.053101235549962786572810432284733375",
+              "B_le_K_MeV_Q_beta": "0.0415428706463757597",
+              "B_le_K_MeV_E0_tower": "0.224484589450804251",
+              "ratio_B_le_K_over_2H": "1.76408300060411357",
+              "tower_amplification_B_le_K_over_B_1": "12.9767573147412138"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.039096287673109173004854673282292118",
+              "B_le_K_MeV_Q_beta": "0.0305863320266680261",
+              "B_le_K_MeV_E0_tower": "0.165278905404953469",
+              "ratio_B_le_K_over_2H": "1.98938679631613614",
+              "tower_amplification_B_le_K_over_B_1": "14.7403591813106604"
+            }
+          },
+          "K=3": {
+            "markov": {
+              "B_le_K_dimless": "-0.14509771205662241679876132049904355",
+              "B_le_K_MeV_Q_beta": "-0.113514787756338107",
+              "B_le_K_MeV_E0_tower": "-0.613398162659224978",
+              "ratio_B_le_K_over_2H": "10.8106263081235363",
+              "tower_amplification_B_le_K_over_B_1": "-35.4586437920333642"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.1852156872033734744996460377957515",
+              "B_le_K_MeV_Q_beta": "-0.14490042002750971",
+              "B_le_K_MeV_E0_tower": "-0.782996234853654189",
+              "ratio_B_le_K_over_2H": "3.72882501084043026",
+              "tower_amplification_B_le_K_over_B_1": "-69.8313297215896996"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0040920265565605783796297858310045546",
+              "B_le_K_MeV_Q_beta": "0.00320132908698109683",
+              "B_le_K_MeV_E0_tower": "0.0172989741586518209",
+              "ratio_B_le_K_over_2H": "1.99089706544745908",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0026523293762528838113364140231410482",
+              "B_le_K_MeV_Q_beta": "0.00207500588353698434",
+              "B_le_K_MeV_E0_tower": "0.0112126782917549948",
+              "ratio_B_le_K_over_2H": "2.00774954889462864",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.033262948908557511722780724329607189",
+              "B_le_K_MeV_Q_beta": "0.0260227162233361416",
+              "B_le_K_MeV_E0_tower": "0.140618562870065709",
+              "ratio_B_le_K_over_2H": "1.77414803335404309",
+              "tower_amplification_B_le_K_over_B_1": "8.12872263872002241"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.024344250129761229430102306309732454",
+              "B_le_K_MeV_Q_beta": "0.0190453202011115125",
+              "B_le_K_MeV_E0_tower": "0.102914912228835465",
+              "ratio_B_le_K_over_2H": "1.99018954611973452",
+              "tower_amplification_B_le_K_over_B_1": "9.17844154188493599"
+            }
+          },
+          "K=3": {
+            "markov": {
+              "B_le_K_dimless": "-0.01358883697988245699237192971303762",
+              "B_le_K_MeV_Q_beta": "-0.0106310011630292465",
+              "B_le_K_MeV_E0_tower": "-0.0574465821548093504",
+              "ratio_B_le_K_over_2H": "-1.60617592498959837",
+              "tower_amplification_B_le_K_over_B_1": "-3.32080859986014311"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.028680333229716269802052984053708943",
+              "B_le_K_MeV_Q_beta": "-0.0224375828757508128",
+              "B_le_K_MeV_E0_tower": "-0.121245631362519728",
+              "ratio_B_le_K_over_2H": "6.90235006831813192",
+              "tower_amplification_B_le_K_over_B_1": "-10.8132622918179265"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "3H",
+        "A": 3,
+        "Z": 1,
+        "N": 2,
+        "graph": "K_3",
+        "edges": 3,
+        "beta_1_loops": 1,
+        "route": "all pairs",
+        "variant": "over",
+        "cell": "G",
+        "slots_evaluated": [
+          1,
+          2,
+          3
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "0.0064895141891541644904742350989409366",
+              "B_k_MeV_Q_beta": "0.00507696376036659773",
+              "R_k_whole": "1.019069342757385980106935",
+              "R_k_free_product": "1.009465062528647161642897",
+              "B_k_split_union_dimless": "0.0065043011187405489419",
+              "ln_R_k_excess": "0.0094692522532303250038",
+              "slot_ratio_over_2H": "3.1573487065113591"
+            },
+            "weight": {
+              "B_k_dimless": "0.0048686885704121115237197982590447527",
+              "B_k_MeV_Q_beta": "0.0038089377281591372",
+              "R_k_whole": "1.020037027825138191760349",
+              "R_k_free_product": "1.012781842950495390263114",
+              "B_k_split_union_dimless": "0.0048955465350022418474",
+              "ln_R_k_excess": "0.007138083756088192898",
+              "slot_ratio_over_2H": "3.68548015509418882"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "0.11440590028405701365485097566328018",
+              "B_k_MeV_Q_beta": "0.0895035580144062209",
+              "R_k_whole": "1.594981489446153073786127",
+              "R_k_free_product": "1.26623091019591283795233",
+              "B_k_split_union_dimless": "0.12322126948340276498",
+              "ln_R_k_excess": "0.23081743019656458488",
+              "slot_ratio_over_2H": "3.07044483796139296"
+            },
+            "weight": {
+              "B_k_dimless": "0.093257216795553309615053493104641231",
+              "B_k_MeV_Q_beta": "0.072958236358427014",
+              "R_k_whole": "1.584281142059343034407768",
+              "R_k_free_product": "1.301335569204716266389231",
+              "B_k_split_union_dimless": "0.10416338079457858136",
+              "ln_R_k_excess": "0.1967396682966801874",
+              "slot_ratio_over_2H": "3.82921978448852529"
+            },
+            "weight_w0_all_even_J": {
+              "B_k_dimless": "0.11657714548186904352510084021009339",
+              "B_k_MeV_Q_beta": "0.0912021956724584716",
+              "R_k_whole": "1.57945706946002396914258",
+              "slot_ratio_over_2H": "4.78675567679664293"
+            }
+          },
+          "3": {
+            "markov": {
+              "B_k_dimless": "-0.37616647598564454750418911014413912",
+              "B_k_MeV_Q_beta": "-0.294287601625977541",
+              "R_k_whole": "61.79474374267886083752947",
+              "R_k_free_product": "9.299015828365725527289176",
+              "B_k_split_union_dimless": "0.088673431743948405331",
+              "ln_R_k_excess": "1.8939097384865481774",
+              "slot_ratio_over_2H": "4.36816679763295241"
+            },
+            "weight": {
+              "B_k_dimless": "-0.42710583544822749363712561137225391",
+              "B_k_MeV_Q_beta": "-0.334139164382407667",
+              "R_k_whole": "54.13311911457164889761472",
+              "R_k_free_product": "10.56057592864631123170404",
+              "B_k_split_union_dimless": "0.07416187390443426671",
+              "ln_R_k_excess": "1.634318366320001341",
+              "slot_ratio_over_2H": "3.1138111744061622"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0064895141891541644904742350989409366",
+              "B_le_K_MeV_Q_beta": "0.00507696376036659773",
+              "B_le_K_MeV_E0_tower": "0.0274343132207676546",
+              "ratio_B_le_K_over_2H": "3.1573487065113591",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0048686885704121115237197982590447527",
+              "B_le_K_MeV_Q_beta": "0.0038089377281591372",
+              "B_le_K_MeV_E0_tower": "0.0205822998951585008",
+              "ratio_B_le_K_over_2H": "3.68548015509418882",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.092603077101457507490720717825407269",
+              "B_le_K_MeV_Q_beta": "0.0724464810213800446",
+              "B_le_K_MeV_E0_tower": "0.391477967126443424",
+              "ratio_B_le_K_over_2H": "3.07637877775195614",
+              "tower_amplification_B_le_K_over_B_1": "14.2696470648332586"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.075063592728421768756523513523744686",
+              "B_le_K_MeV_Q_beta": "0.0587247564142835273",
+              "B_le_K_MeV_E0_tower": "0.317330088873119356",
+              "ratio_B_le_K_over_2H": "3.81955753719004008",
+              "tower_amplification_B_le_K_over_B_1": "15.4176205035164099"
+            }
+          },
+          "K=3": {
+            "markov": {
+              "B_le_K_dimless": "-0.097513049730776636527433580879383522",
+              "B_le_K_MeV_Q_beta": "-0.0762877166480940637",
+              "B_le_K_MeV_E0_tower": "-0.412234794693484149",
+              "ratio_B_le_K_over_2H": "7.26529127070945319",
+              "tower_amplification_B_le_K_over_B_1": "-15.0262480192660417"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.14079750167160479744058644339496828",
+              "B_le_K_MeV_Q_beta": "-0.110150589505077005",
+              "B_le_K_MeV_E0_tower": "-0.595219094830859887",
+              "ratio_B_le_K_over_2H": "2.8345830400448114",
+              "tower_amplification_B_le_K_over_B_1": "-28.9189788246585164"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0064895141891541644904742350989409366",
+              "B_le_K_MeV_Q_beta": "0.00507696376036659773",
+              "B_le_K_MeV_E0_tower": "0.0274343132207676546",
+              "ratio_B_le_K_over_2H": "3.1573487065113591",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0048686885704121115237197982590447527",
+              "B_le_K_MeV_Q_beta": "0.0038089377281591372",
+              "B_le_K_MeV_E0_tower": "0.0205822998951585008",
+              "ratio_B_le_K_over_2H": "3.68548015509418882",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.057745433408474345872282215099766814",
+              "B_le_K_MeV_Q_beta": "0.0451761817905353089",
+              "B_le_K_MeV_E0_tower": "0.244117858597909855",
+              "ratio_B_le_K_over_2H": "3.07997187496700639",
+              "tower_amplification_B_le_K_over_B_1": "8.89826753210332629"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.046649613844574937387239654997549484",
+              "B_le_K_MeV_Q_beta": "0.0364955514420212872",
+              "B_le_K_MeV_E0_tower": "0.197210466074462137",
+              "ratio_B_le_K_over_2H": "3.8136961832517154",
+              "tower_amplification_B_le_K_over_B_1": "9.58155634107980491"
+            }
+          },
+          "K=3": {
+            "markov": {
+              "B_le_K_dimless": "0.012804326627403906765789063152179289",
+              "B_le_K_MeV_Q_beta": "0.0100172525043357125",
+              "B_le_K_MeV_E0_tower": "0.0541300776973876153",
+              "ratio_B_le_K_over_2H": "1.51344822188140708",
+              "tower_amplification_B_le_K_over_B_1": "1.97307937916271162"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.0043772856349778496974879110737761794",
+              "B_le_K_MeV_Q_beta": "-0.00342449679433590934",
+              "B_le_K_MeV_E0_tower": "-0.0185049021647029118",
+              "ratio_B_le_K_over_2H": "1.05345909197221125",
+              "tower_amplification_B_le_K_over_B_1": "-0.899068726962614722"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "3H",
+        "A": 3,
+        "Z": 1,
+        "N": 2,
+        "graph": "K_3",
+        "edges": 3,
+        "beta_1_loops": 1,
+        "route": "all pairs",
+        "variant": "under",
+        "cell": "G",
+        "slots_evaluated": [
+          1,
+          2,
+          3
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "0.0064977084994117768665356775502267713",
+              "B_k_MeV_Q_beta": "0.00508337444304737953",
+              "R_k_whole": "1.019081541804411026937196",
+              "R_k_free_product": "1.009465062528647161642897",
+              "B_k_split_union_dimless": "0.0065124954289981613179",
+              "ln_R_k_excess": "0.0094812229538468451622",
+              "slot_ratio_over_2H": "3.16133549105924794"
+            },
+            "weight": {
+              "B_k_dimless": "0.0048332783794363791028716735824899513",
+              "B_k_MeV_Q_beta": "0.00378123515272877426",
+              "R_k_whole": "1.019984228434984683780999",
+              "R_k_free_product": "1.012781842950495390263114",
+              "B_k_split_union_dimless": "0.0048601363440265094265",
+              "ln_R_k_excess": "0.007086320187445685524",
+              "slot_ratio_over_2H": "3.65867549214609012"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "0.11644731090892273195175461092979358",
+              "B_k_MeV_Q_beta": "0.0911006217483590758",
+              "R_k_whole": "1.601690202493133223429625",
+              "R_k_free_product": "1.26623091019591283795233",
+              "B_k_split_union_dimless": "0.12526268010826848328",
+              "ln_R_k_excess": "0.23501474762087719447",
+              "slot_ratio_over_2H": "3.12523256044524781"
+            },
+            "weight": {
+              "B_k_dimless": "0.092519395050735827781804040000552127",
+              "B_k_MeV_Q_beta": "0.0723810137573409006",
+              "R_k_whole": "1.581897709756492000458217",
+              "R_k_free_product": "1.301335569204716266389231",
+              "B_k_split_union_dimless": "0.10342555904976109953",
+              "ln_R_k_excess": "0.19523411042101217717",
+              "slot_ratio_over_2H": "3.79892420287284426"
+            },
+            "weight_w0_all_even_J": {
+              "B_k_dimless": "0.11528460463059231324517048689904883",
+              "B_k_MeV_Q_beta": "0.0901909977816066975",
+              "R_k_whole": "1.575308613931246900099809",
+              "slot_ratio_over_2H": "4.73368286195144915"
+            }
+          },
+          "3": {
+            "markov": {
+              "B_k_dimless": "-0.37424550670861934954586660621637956",
+              "B_k_MeV_Q_beta": "-0.292784763182302652",
+              "R_k_whole": "70.18953330140183976561865",
+              "R_k_free_product": "9.299015828365725527289176",
+              "B_k_split_union_dimless": "0.090594401020973603289",
+              "ln_R_k_excess": "2.0212906319924357781",
+              "slot_ratio_over_2H": "4.34585988101262426"
+            },
+            "weight": {
+              "B_k_dimless": "-0.42692464960963554119678809618007701",
+              "B_k_MeV_Q_beta": "-0.333997416647583334",
+              "R_k_whole": "54.67425999801977977032568",
+              "R_k_free_product": "10.56057592864631123170404",
+              "B_k_split_union_dimless": "0.07434305974302621915",
+              "ln_R_k_excess": "1.6442652164243419856",
+              "slot_ratio_over_2H": "3.11249024071238653"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0064977084994117768665356775502267713",
+              "B_le_K_MeV_Q_beta": "0.00508337444304737953",
+              "B_le_K_MeV_E0_tower": "0.0274689545309925711",
+              "ratio_B_le_K_over_2H": "3.16133549105924794",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0048332783794363791028716735824899513",
+              "B_le_K_MeV_Q_beta": "0.00378123515272877426",
+              "B_le_K_MeV_E0_tower": "0.0204326039021889467",
+              "ratio_B_le_K_over_2H": "3.65867549214609012",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.094147845503066561218036386658234847",
+              "B_le_K_MeV_Q_beta": "0.0736550049516052149",
+              "B_le_K_MeV_E0_tower": "0.39800844983254736",
+              "ratio_B_le_K_over_2H": "3.12769772822317224",
+              "tower_amplification_B_le_K_over_B_1": "14.4893919928217089"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.074472822550918665408211852040473658",
+              "B_le_K_MeV_Q_beta": "0.0582625771671988506",
+              "B_le_K_MeV_E0_tower": "0.314832617780722979",
+              "ratio_B_le_K_over_2H": "3.78949661681292773",
+              "tower_amplification_B_le_K_over_B_1": "15.4083453723191361"
+            }
+          },
+          "K=3": {
+            "markov": {
+              "B_le_K_dimless": "-0.09499741533757484745282521472562961",
+              "B_le_K_MeV_Q_beta": "-0.074319651816683015",
+              "B_le_K_MeV_E0_tower": "-0.40159999216737565",
+              "ratio_B_le_K_over_2H": "7.07786182769966306",
+              "tower_amplification_B_le_K_over_B_1": "-14.6201411383989837"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.14129669976050086901079265787024497",
+              "B_le_K_MeV_Q_beta": "-0.110541128847884105",
+              "B_le_K_MeV_E0_tower": "-0.597329446442829851",
+              "ratio_B_le_K_over_2H": "2.84463306522003054",
+              "tower_amplification_B_le_K_over_B_1": "-29.234132335861407"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0064977084994117768665356775502267713",
+              "B_le_K_MeV_Q_beta": "0.00508337444304737953",
+              "B_le_K_MeV_E0_tower": "0.0274689545309925711",
+              "ratio_B_le_K_over_2H": "3.16133549105924794",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0048332783794363791028716735824899513",
+              "B_le_K_MeV_Q_beta": "0.00378123515272877426",
+              "B_le_K_MeV_E0_tower": "0.0204326039021889467",
+              "ratio_B_le_K_over_2H": "3.65867549214609012",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.058668216720014092919697443848796654",
+              "B_le_K_MeV_Q_beta": "0.045898106004706571",
+              "B_le_K_MeV_E0_tower": "0.248018909688296374",
+              "ratio_B_le_K_over_2H": "3.12919042747360586",
+              "tower_amplification_B_le_K_over_B_1": "9.0290625880377977"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.046283646124164748064452554226104453",
+              "B_le_K_MeV_Q_beta": "0.0362092426676153749",
+              "B_le_K_MeV_E0_tower": "0.195663343627730563",
+              "ratio_B_le_K_over_2H": "3.78377761408259505",
+              "tower_amplification_B_le_K_over_B_1": "9.57603566165001278"
+            }
+          },
+          "K=3": {
+            "markov": {
+              "B_le_K_dimless": "0.013956610681070497912500010489465319",
+              "B_le_K_MeV_Q_beta": "0.0109187228165342437",
+              "B_le_K_MeV_E0_tower": "0.059001339355219878",
+              "ratio_B_le_K_over_2H": "1.64964611052255186",
+              "tower_amplification_B_le_K_over_B_1": "2.14792810147361318"
+            },
+            "weight": {
+              "B_le_K_dimless": "-0.0047216068434333440640154671815881346",
+              "B_le_K_MeV_Q_beta": "-0.00369387077924463545",
+              "B_le_K_MeV_E0_tower": "-0.019960514342438588",
+              "ratio_B_le_K_over_2H": "1.13632512765145133",
+              "tower_amplification_B_le_K_over_B_1": "-0.976895281579858568"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "3H",
+        "A": 3,
+        "Z": 1,
+        "N": 2,
+        "graph": "K_3",
+        "edges": 3,
+        "beta_1_loops": 1,
+        "route": "all pairs",
+        "variant": "over",
+        "cell": "P",
+        "slots_evaluated": [
+          1,
+          2
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "-1.0689904412416096406228510972489739",
+              "B_k_MeV_Q_beta": "-0.8363069364163497",
+              "R_k_whole": "121.5669430666859210775226",
+              "R_k_free_product": "119.9295670236025640075554",
+              "B_k_split_union_dimless": "0.0001118469280262508129",
+              "ln_R_k_excess": "0.01356045379918090436",
+              "slot_ratio_over_2H": "2.33288595848112596"
+            },
+            "weight": {
+              "B_k_dimless": "-1.4573266771456415290176368595902217",
+              "B_k_MeV_Q_beta": "-1.1401153478097634",
+              "R_k_whole": "265.634099259852824456668",
+              "R_k_free_product": "3923.978754604844319798734",
+              "B_k_split_union_dimless": "-0.0035062317116722009662",
+              "ln_R_k_excess": "-2.692741611322598193",
+              "slot_ratio_over_2H": "2.04423638842969703"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "-1.4382888114329525356998227967360935",
+              "B_k_MeV_Q_beta": "-1.12522138942076946",
+              "R_k_whole": "5232.428525116848974297345",
+              "R_k_free_product": "3732.821616061946372842659",
+              "B_k_split_union_dimless": "0.000076769255724155956508",
+              "ln_R_k_excess": "0.33771110233649305356",
+              "slot_ratio_over_2H": "2.15478500422931804"
+            },
+            "weight": {
+              "B_k_dimless": "-1.5075809596715080449518748915977363",
+              "B_k_MeV_Q_beta": "-1.17943095199065251",
+              "R_k_whole": "13328.15549493787073959145",
+              "R_k_free_product": "12623.37764379482807714749",
+              "B_k_split_union_dimless": "4.1888032858978838893e-6",
+              "ln_R_k_excess": "0.054328288701135092872",
+              "slot_ratio_over_2H": "2.09683427868203825"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "-1.0689904412416096406228510972489739",
+              "B_le_K_MeV_Q_beta": "-0.8363069364163497",
+              "B_le_K_MeV_E0_tower": "-4.51913929767543793",
+              "ratio_B_le_K_over_2H": "2.33288595848112596",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "-1.4573266771456415290176368595902217",
+              "B_le_K_MeV_Q_beta": "-1.1401153478097634",
+              "B_le_K_MeV_E0_tower": "-6.16082427134736148",
+              "ratio_B_le_K_over_2H": "2.04423638842969703",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "-2.1515934690738505900533591182446723",
+              "B_le_K_MeV_Q_beta": "-1.68326345410967558",
+              "B_le_K_MeV_E0_tower": "-9.09582557858982866",
+              "ratio_B_le_K_over_2H": "2.23973898851891744",
+              "tower_amplification_B_le_K_over_B_1": "2.01273405829038151"
+            },
+            "weight": {
+              "B_le_K_dimless": "-2.5920860513888116622881788713772704",
+              "B_le_K_MeV_Q_beta": "-2.02787551780790489",
+              "B_le_K_MeV_E0_tower": "-10.9580006386043773",
+              "ratio_B_le_K_over_2H": "2.06693426583539963",
+              "tower_amplification_B_le_K_over_B_1": "1.7786582048067217"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "-1.0689904412416096406228510972489739",
+              "B_le_K_MeV_Q_beta": "-0.8363069364163497",
+              "B_le_K_MeV_E0_tower": "-4.51913929767543793",
+              "ratio_B_le_K_over_2H": "2.33288595848112596",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "-1.4573266771456415290176368595902217",
+              "B_le_K_MeV_Q_beta": "-1.1401153478097634",
+              "B_le_K_MeV_E0_tower": "-6.16082427134736148",
+              "ratio_B_le_K_over_2H": "2.04423638842969703",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "-1.7133699264763653644739815155558107",
+              "B_le_K_MeV_Q_beta": "-1.34042653598947895",
+              "B_le_K_MeV_E0_tower": "-7.24324284621417041",
+              "ratio_B_le_K_over_2H": "2.26255413980924983",
+              "tower_amplification_B_le_K_over_B_1": "1.6027925605081395"
+            },
+            "weight": {
+              "B_le_K_dimless": "-2.1327503020954841038116865353752384",
+              "B_le_K_MeV_Q_beta": "-1.66852181504529252",
+              "B_le_K_MeV_E0_tower": "-9.01616640382144577",
+              "ratio_B_le_K_over_2H": "2.06060588745117939",
+              "tower_amplification_B_le_K_over_B_1": "1.46346755023571318"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "3He",
+        "A": 3,
+        "Z": 2,
+        "N": 1,
+        "graph": "K_3",
+        "edges": 3,
+        "beta_1_loops": 1,
+        "route": "all pairs",
+        "variant": "over",
+        "cell": "P",
+        "slots_evaluated": [
+          1,
+          2
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "-1.0138170252080489775165897438033995",
+              "B_k_MeV_Q_beta": "-0.793142929747535169",
+              "R_k_whole": "89.99618522342498930515373",
+              "R_k_free_product": "88.89697303755535065540382",
+              "B_k_split_union_dimless": "0.00013663655371084321132",
+              "ln_R_k_excess": "0.012289190156739230029",
+              "slot_ratio_over_2H": "2.21247956139806753"
+            },
+            "weight": {
+              "B_k_dimless": "-1.4252801194089115188086923679458867",
+              "B_k_MeV_Q_beta": "-1.11504425503893765",
+              "R_k_whole": "187.1895200328057816523441",
+              "R_k_free_product": "2380.650685491042682866824",
+              "B_k_split_union_dimless": "-0.0049150906394087099184",
+              "ln_R_k_excess": "-2.5430075468187806933",
+              "slot_ratio_over_2H": "1.99928370865192216"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "-1.3728251774875406934367962757067206",
+              "B_k_MeV_Q_beta": "-1.07400700149043357",
+              "R_k_whole": "2104.350435296401046820235",
+              "R_k_free_product": "1539.029257171850836507886",
+              "B_k_split_union_dimless": "0.00017450539737890223753",
+              "ln_R_k_excess": "0.31285497252217665894",
+              "slot_ratio_over_2H": "2.05671008657255473"
+            },
+            "weight": {
+              "B_k_dimless": "-1.4652842444327001513765542948261441",
+              "B_k_MeV_Q_beta": "-1.1463408185552617",
+              "R_k_whole": "4956.411811370411702984896",
+              "R_k_free_product": "5376.669914730130011149531",
+              "B_k_split_union_dimless": "-0.000015768612113134145787",
+              "ln_R_k_excess": "-0.081387153760706005864",
+              "slot_ratio_over_2H": "2.03800546300920691"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "-1.0138170252080489775165897438033995",
+              "B_le_K_MeV_Q_beta": "-0.793142929747535169",
+              "B_le_K_MeV_E0_tower": "-4.28589459972036435",
+              "ratio_B_le_K_over_2H": "2.21247956139806753",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "-1.4252801194089115188086923679458867",
+              "B_le_K_MeV_Q_beta": "-1.11504425503893765",
+              "B_le_K_MeV_E0_tower": "-6.02534798191013062",
+              "ratio_B_le_K_over_2H": "1.99928370865192216",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "-2.0471454374284253358036511395804866",
+              "B_le_K_MeV_Q_beta": "-1.60155026941679127",
+              "B_le_K_MeV_E0_tower": "-8.65427326328057913",
+              "ratio_B_le_K_over_2H": "2.13101197660294704",
+              "tower_amplification_B_le_K_over_B_1": "2.01924547184273551"
+            },
+            "weight": {
+              "B_le_K_dimless": "-2.5282026667082143421427674840737008",
+              "B_le_K_MeV_Q_beta": "-1.97789741167247096",
+              "B_le_K_MeV_E0_tower": "-10.6879346931659055",
+              "ratio_B_le_K_over_2H": "2.0159935353981814",
+              "tower_amplification_B_le_K_over_B_1": "1.77382861956757245"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "-1.0138170252080489775165897438033995",
+              "B_le_K_MeV_Q_beta": "-0.793142929747535169",
+              "B_le_K_MeV_E0_tower": "-4.28589459972036435",
+              "ratio_B_le_K_over_2H": "2.21247956139806753",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "-1.4252801194089115188086923679458867",
+              "B_le_K_MeV_Q_beta": "-1.11504425503893765",
+              "B_le_K_MeV_E0_tower": "-6.02534798191013062",
+              "ratio_B_le_K_over_2H": "1.99928370865192216",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "-1.6288676145993377358318074739613857",
+              "B_le_K_MeV_Q_beta": "-1.27431755424414702",
+              "B_le_K_MeV_E0_tower": "-6.88601072924186276",
+              "ratio_B_le_K_over_2H": "2.1509664128354167",
+              "tower_amplification_B_le_K_over_B_1": "1.60666823903955652"
+            },
+            "weight": {
+              "B_le_K_dimless": "-2.0817540484589785376154244044862347",
+              "B_le_K_MeV_Q_beta": "-1.62862574207580763",
+              "B_le_K_MeV_E0_tower": "-8.80058059037368206",
+              "ratio_B_le_K_over_2H": "2.01133468098219427",
+              "tower_amplification_B_le_K_over_B_1": "1.46059291791870232"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "4He",
+        "A": 4,
+        "Z": 2,
+        "N": 2,
+        "graph": "P_4",
+        "edges": 3,
+        "beta_1_loops": 0,
+        "route": "adjacent chain",
+        "variant": "-",
+        "cell": "G",
+        "slots_evaluated": [
+          1,
+          2
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "0.0061100326351955631495043433612354457",
+              "B_k_MeV_Q_beta": "0.00478008266248790842",
+              "R_k_whole": "1.021750891423590333559213",
+              "R_k_free_product": "1.012639949974785741481603",
+              "B_k_split_union_dimless": "0.0061395909700444574812",
+              "ln_R_k_excess": "0.0089569832656500004118",
+              "slot_ratio_over_2H": "2.97271923216047913"
+            },
+            "weight": {
+              "B_k_dimless": "0.0040472041051609788565993221585680135",
+              "B_k_MeV_Q_beta": "0.00316626298576401636",
+              "R_k_whole": "1.0231946609030202933732",
+              "R_k_free_product": "1.017078660358566876828453",
+              "B_k_split_union_dimless": "0.0041008819910700343966",
+              "ln_R_k_excess": "0.0059952936696634868619",
+              "slot_ratio_over_2H": "3.06363617172662212"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "0.084305051872649748121825640909086228",
+              "B_k_MeV_Q_beta": "0.0659546586535864774",
+              "R_k_whole": "1.673501380930359021625188",
+              "R_k_free_product": "1.36988427775446493913346",
+              "B_k_split_union_dimless": "0.10169327006031197872",
+              "ln_R_k_excess": "0.20019179936391887269",
+              "slot_ratio_over_2H": "2.26259319400257695"
+            },
+            "weight": {
+              "B_k_dimless": "0.061674178713869130574229993838541024",
+              "B_k_MeV_Q_beta": "0.0482497704996154679",
+              "R_k_whole": "1.677734113648339645026281",
+              "R_k_free_product": "1.42075458831727987058047",
+              "B_k_split_union_dimless": "0.083150126758442214253",
+              "ln_R_k_excess": "0.16625601047468558413",
+              "slot_ratio_over_2H": "2.53239366815941173"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0061100326351955631495043433612354457",
+              "B_le_K_MeV_Q_beta": "0.00478008266248790842",
+              "B_le_K_MeV_E0_tower": "0.0258300612676394276",
+              "ratio_B_le_K_over_2H": "2.97271923216047913",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0040472041051609788565993221585680135",
+              "B_le_K_MeV_Q_beta": "0.00316626298576401636",
+              "B_le_K_MeV_E0_tower": "0.0171094879914015227",
+              "ratio_B_le_K_over_2H": "3.06363617172662212",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.069566623337555591721196878448401027",
+              "B_le_K_MeV_Q_beta": "0.054424293609854477",
+              "B_le_K_MeV_E0_tower": "0.294091742266830342",
+              "ratio_B_le_K_over_2H": "2.31108177367630433",
+              "tower_amplification_B_le_K_over_B_1": "11.3856385867452867"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.050469488756169655052901695463903825",
+              "B_le_K_MeV_Q_beta": "0.0394839672047469175",
+              "B_le_K_MeV_E0_tower": "0.213358923683813721",
+              "ratio_B_le_K_over_2H": "2.5681040457815141",
+              "tower_amplification_B_le_K_over_B_1": "12.4702109023390148"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0061100326351955631495043433612354457",
+              "B_le_K_MeV_Q_beta": "0.00478008266248790842",
+              "B_le_K_MeV_E0_tower": "0.0258300612676394276",
+              "ratio_B_le_K_over_2H": "2.97271923216047913",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.0040472041051609788565993221585680135",
+              "B_le_K_MeV_Q_beta": "0.00316626298576401636",
+              "B_le_K_MeV_E0_tower": "0.0171094879914015227",
+              "ratio_B_le_K_over_2H": "3.06363617172662212",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.04388022558709965951280022642877764",
+              "B_le_K_MeV_Q_beta": "0.034328966484847573",
+              "B_le_K_MeV_E0_tower": "0.185502923310710916",
+              "ratio_B_le_K_over_2H": "2.34044239861295817",
+              "tower_amplification_B_le_K_over_B_1": "7.18166795613116883"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.031678355245330936163787726816951063",
+              "B_le_K_MeV_Q_beta": "0.0247830356604130727",
+              "B_le_K_MeV_E0_tower": "0.133919719533340127",
+              "ratio_B_le_K_over_2H": "2.58976682836700902",
+              "tower_amplification_B_le_K_over_B_1": "7.82721958720461401"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "4He",
+        "A": 4,
+        "Z": 2,
+        "N": 2,
+        "graph": "K_4",
+        "edges": 6,
+        "beta_1_loops": 3,
+        "route": "D+D pairing a",
+        "variant": "over",
+        "cell": "G",
+        "slots_evaluated": [
+          1,
+          2
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "0.0136383698441548410693406969263905",
+              "B_k_MeV_Q_beta": "0.0106697523776083502",
+              "R_k_whole": "1.033117316516162302206304",
+              "R_k_free_product": "1.012639949974785741481603",
+              "B_k_split_union_dimless": "0.013667928179003735401",
+              "ln_R_k_excess": "0.020020019792485822676",
+              "slot_ratio_over_2H": "6.63548736180178451"
+            },
+            "weight": {
+              "B_k_dimless": "0.010982372048222270223368276955721984",
+              "B_k_MeV_Q_beta": "0.00859187656679657639",
+              "R_k_whole": "1.033683228067273234218105",
+              "R_k_free_product": "1.017078660358566876828453",
+              "B_k_split_union_dimless": "0.011036049934131325763",
+              "ln_R_k_excess": "0.016193913754612186282",
+              "slot_ratio_over_2H": "8.31339151276998853"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "0.22215138620449541337086344730310348",
+              "B_k_MeV_Q_beta": "0.173796451352305398",
+              "R_k_whole": "2.341757625050952016683369",
+              "R_k_free_product": "1.36988427775446493913346",
+              "B_k_split_union_dimless": "0.23953960439215764397",
+              "ln_R_k_excess": "0.5361755017554590979",
+              "slot_ratio_over_2H": "5.96213635244313536"
+            },
+            "weight": {
+              "B_k_dimless": "0.18619309930341820817626255105046186",
+              "B_k_MeV_Q_beta": "0.145665082168038553",
+              "R_k_whole": "2.264277860968406341404603",
+              "R_k_free_product": "1.42075458831727987058047",
+              "B_k_split_union_dimless": "0.20766904734799129185",
+              "ln_R_k_excess": "0.46606775222642559887",
+              "slot_ratio_over_2H": "7.64524531276684743"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0136383698441548410693406969263905",
+              "B_le_K_MeV_Q_beta": "0.0106697523776083502",
+              "B_le_K_MeV_E0_tower": "0.057655981514077486",
+              "ratio_B_le_K_over_2H": "6.63548736180178451",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.010982372048222270223368276955721984",
+              "B_le_K_MeV_Q_beta": "0.00859187656679657639",
+              "B_le_K_MeV_E0_tower": "0.0464277950391851522",
+              "ratio_B_le_K_over_2H": "8.31339151276998853",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.18085218770213205205202852724059297",
+              "B_le_K_MeV_Q_beta": "0.141486708586181023",
+              "B_le_K_MeV_E0_tower": "0.764549613339860499",
+              "ratio_B_le_K_over_2H": "6.00811387236391829",
+              "tower_amplification_B_le_K_over_B_1": "13.2605428485019441"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.15113031136683820268029118284855437",
+              "B_le_K_MeV_Q_beta": "0.118234291741700377",
+              "B_le_K_MeV_E0_tower": "0.638900875834341384",
+              "ratio_B_le_K_over_2H": "7.6901584229729593",
+              "tower_amplification_B_le_K_over_B_1": "13.7611720585719774"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.0136383698441548410693406969263905",
+              "B_le_K_MeV_Q_beta": "0.0106697523776083502",
+              "B_le_K_MeV_E0_tower": "0.057655981514077486",
+              "ratio_B_le_K_over_2H": "6.63548736180178451",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.010982372048222270223368276955721984",
+              "B_le_K_MeV_Q_beta": "0.00859187656679657639",
+              "B_le_K_MeV_E0_tower": "0.0464277950391851522",
+              "ratio_B_le_K_over_2H": "8.31339151276998853",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.11316622179484997357213914825058452",
+              "B_le_K_MeV_Q_beta": "0.0885337161154966072",
+              "B_le_K_MeV_E0_tower": "0.478408319057151499",
+              "ratio_B_le_K_over_2H": "6.03595400971162187",
+              "tower_amplification_B_le_K_over_B_1": "8.29763550101634557"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.094400259005061284280481438025534714",
+              "B_le_K_MeV_Q_beta": "0.0738524764671766231",
+              "B_le_K_MeV_E0_tower": "0.399075523710966087",
+              "ratio_B_le_K_over_2H": "7.71740380670788759",
+              "tower_amplification_B_le_K_over_B_1": "8.59561655629231463"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "4He",
+        "A": 4,
+        "Z": 2,
+        "N": 2,
+        "graph": "K_4",
+        "edges": 6,
+        "beta_1_loops": 3,
+        "route": "D+D pairing a",
+        "variant": "under",
+        "cell": "G",
+        "slots_evaluated": [
+          1,
+          2
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "0.013641758914883142103442804096471365",
+              "B_k_MeV_Q_beta": "0.0106724037608656147",
+              "R_k_whole": "1.033122482507732126229937",
+              "R_k_free_product": "1.012639949974785741481603",
+              "B_k_split_union_dimless": "0.013671317249732036435",
+              "ln_R_k_excess": "0.020025020171988990931",
+              "slot_ratio_over_2H": "6.63713624918663072"
+            },
+            "weight": {
+              "B_k_dimless": "0.010850530181534339656284776196811261",
+              "B_k_MeV_Q_beta": "0.00848873226974081315",
+              "R_k_whole": "1.033482104809463045385835",
+              "R_k_free_product": "1.017078660358566876828453",
+              "B_k_split_union_dimless": "0.010904208067443395196",
+              "ln_R_k_excess": "0.015999325295483064651",
+              "slot_ratio_over_2H": "8.21359039050436526"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "0.22326805017264968583686327274375651",
+              "B_k_MeV_Q_beta": "0.174670054881565163",
+              "R_k_whole": "2.349127208265633518913616",
+              "R_k_free_product": "1.36988427775446493913346",
+              "B_k_split_union_dimless": "0.24065626836031191643",
+              "ln_R_k_excess": "0.53931759095172077969",
+              "slot_ratio_over_2H": "5.99210556826368137"
+            },
+            "weight": {
+              "B_k_dimless": "0.18100594141569733716489840014114108",
+              "B_k_MeV_Q_beta": "0.141606995253108626",
+              "R_k_whole": "2.23260501538979130759276",
+              "R_k_free_product": "1.42075458831727987058047",
+              "B_k_split_union_dimless": "0.20248188946027042084",
+              "ln_R_k_excess": "0.45198094133702098095",
+              "slot_ratio_over_2H": "7.43225624563147089"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.013641758914883142103442804096471365",
+              "B_le_K_MeV_Q_beta": "0.0106724037608656147",
+              "B_le_K_MeV_E0_tower": "0.0576703087541724281",
+              "ratio_B_le_K_over_2H": "6.63713624918663072",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.010850530181534339656284776196811261",
+              "B_le_K_MeV_Q_beta": "0.00848873226974081315",
+              "B_le_K_MeV_E0_tower": "0.0458704357421868642",
+              "ratio_B_le_K_over_2H": "8.21359039050436526",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.18169609210148239936644771817623175",
+              "B_le_K_MeV_Q_beta": "0.142146923192056488",
+              "B_le_K_MeV_E0_tower": "0.768117205141856207",
+              "ratio_B_le_K_over_2H": "6.03614932934736726",
+              "tower_amplification_B_le_K_over_B_1": "13.3191103313849204"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.14709408479629117142844350919997669",
+              "B_le_K_MeV_Q_beta": "0.115076616848016709",
+              "B_le_K_MeV_E0_tower": "0.621837795187806166",
+              "ratio_B_le_K_over_2H": "7.4847779041491868",
+              "tower_amplification_B_le_K_over_B_1": "13.5563960779187525"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.013641758914883142103442804096471365",
+              "B_le_K_MeV_Q_beta": "0.0106724037608656147",
+              "B_le_K_MeV_E0_tower": "0.0576703087541724281",
+              "ratio_B_le_K_over_2H": "6.63713624918663072",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.010850530181534339656284776196811261",
+              "B_le_K_MeV_Q_beta": "0.00848873226974081315",
+              "B_le_K_MeV_E0_tower": "0.0458704357421868642",
+              "ratio_B_le_K_over_2H": "8.21359039050436526",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.1136698965851498285696616554507162",
+              "B_le_K_MeV_Q_beta": "0.0889277577313753921",
+              "B_le_K_MeV_E0_tower": "0.480537595849794078",
+              "ratio_B_le_K_over_2H": "6.06281854421567495",
+              "tower_amplification_B_le_K_over_B_1": "8.33249563303278377"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.091944476283830460655373921347548933",
+              "B_le_K_MeV_Q_beta": "0.0719312355983515235",
+              "B_le_K_MeV_E0_tower": "0.388693743131921413",
+              "ratio_B_le_K_over_2H": "7.51663881812604392",
+              "tower_amplification_B_le_K_over_B_1": "8.4737312136418461"
+            }
+          }
+        }
+      },
+      {
+        "nuclide": "4He",
+        "A": 4,
+        "Z": 2,
+        "N": 2,
+        "graph": "K_4",
+        "edges": 6,
+        "beta_1_loops": 3,
+        "route": "3H+p",
+        "variant": "over",
+        "cell": "G",
+        "slots_evaluated": [
+          1,
+          2
+        ],
+        "per_slot": {
+          "1": {
+            "markov": {
+              "B_k_dimless": "0.01362601239688360675029031449098452",
+              "B_k_MeV_Q_beta": "0.0106600847337542769",
+              "R_k_whole": "1.033098480323929128080827",
+              "R_k_free_product": "1.012639949974785741481603",
+              "B_k_split_union_dimless": "0.013655570731732501082",
+              "ln_R_k_excess": "0.020001787241691755062",
+              "slot_ratio_over_2H": "6.62947508275895227"
+            },
+            "weight": {
+              "B_k_dimless": "0.010973081208628351681304309754680028",
+              "B_k_MeV_Q_beta": "0.00858460803258171376",
+              "R_k_whole": "1.03366905278396814160682",
+              "R_k_free_product": "1.017078660358566876828453",
+              "B_k_split_union_dimless": "0.011026759094537407221",
+              "ln_R_k_excess": "0.016180200287936368433",
+              "slot_ratio_over_2H": "8.30635857064351118"
+            }
+          },
+          "2": {
+            "markov": {
+              "B_k_dimless": "0.21899381136768441903268434047947526",
+              "B_k_MeV_Q_beta": "0.171326175065071586",
+              "R_k_whole": "2.321147419972821990323976",
+              "R_k_free_product": "1.36988427775446493913346",
+              "B_k_split_union_dimless": "0.23638202955534664963",
+              "ln_R_k_excess": "0.52733537350955014509",
+              "slot_ratio_over_2H": "5.87739282668011866"
+            },
+            "weight": {
+              "B_k_dimless": "0.18405805599639124401276538255679959",
+              "B_k_MeV_Q_beta": "0.143994766458627651",
+              "R_k_whole": "2.251141893840442131675028",
+              "R_k_free_product": "1.42075458831727987058047",
+              "B_k_split_union_dimless": "0.20553400404096432769",
+              "ln_R_k_excess": "0.46024946515753225007",
+              "slot_ratio_over_2H": "7.55757863824094321"
+            }
+          }
+        },
+        "cumulative_colour_fidelity": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.01362601239688360675029031449098452",
+              "B_le_K_MeV_Q_beta": "0.0106600847337542769",
+              "B_le_K_MeV_E0_tower": "0.0576037406114202795",
+              "ratio_B_le_K_over_2H": "6.62947508275895227",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.010973081208628351681304309754680028",
+              "B_le_K_MeV_Q_beta": "0.00858460803258171376",
+              "B_le_K_MeV_E0_tower": "0.0463885181694420424",
+              "ratio_B_le_K_over_2H": "8.30635857064351118",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.17846311700244195250118020003766728",
+              "B_le_K_MeV_Q_beta": "0.13961765876060984",
+              "B_le_K_MeV_E0_tower": "0.754449856721499601",
+              "ratio_B_le_K_over_2H": "5.92874624626415923",
+              "tower_amplification_B_le_K_over_B_1": "13.0972372403872239"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.14951396891816062342011245967902001",
+              "B_le_K_MeV_Q_beta": "0.116969773043213973",
+              "B_le_K_MeV_E0_tower": "0.632067815035560247",
+              "ratio_B_le_K_over_2H": "7.607911986876262",
+              "tower_amplification_B_le_K_over_B_1": "13.6255228659562658"
+            }
+          }
+        },
+        "cumulative_molien_onerow": {
+          "K=1": {
+            "markov": {
+              "B_le_K_dimless": "0.01362601239688360675029031449098452",
+              "B_le_K_MeV_Q_beta": "0.0106600847337542769",
+              "B_le_K_MeV_E0_tower": "0.0576037406114202795",
+              "ratio_B_le_K_over_2H": "6.62947508275895227",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.010973081208628351681304309754680028",
+              "B_le_K_MeV_Q_beta": "0.00858460803258171376",
+              "B_le_K_MeV_E0_tower": "0.0463885181694420424",
+              "ratio_B_le_K_over_2H": "8.30635857064351118",
+              "tower_amplification_B_le_K_over_B_1": "1.0"
+            }
+          },
+          "K=2": {
+            "markov": {
+              "B_le_K_dimless": "0.11173921352657474433268335849341423",
+              "B_le_K_MeV_Q_beta": "0.087417319871863288",
+              "B_le_K_MeV_E0_tower": "0.472375665354672961",
+              "ratio_B_le_K_over_2H": "5.95984157843860496",
+              "tower_amplification_B_le_K_over_B_1": "8.20043386663368375"
+            },
+            "weight": {
+              "B_le_K_dimless": "0.09343443002361442875427961561696848",
+              "B_le_K_MeV_Q_beta": "0.0730968761873108999",
+              "B_le_K_MeV_E0_tower": "0.394992497767515365",
+              "ratio_B_le_K_over_2H": "7.63844541891737174",
+              "tower_amplification_B_le_K_over_B_1": "8.51487638222754433"
+            }
+          }
+        }
+      }
+    ],
+    "spectral_current_multipliers": {
+      "S1_reeb_casimir_back": {
+        "formula": "(1 + q_0^-1) / hbar_q^3 = sum_{k>=1} k^2 q_0^{-(k-1)}",
+        "M_spec_dimensionless": "1954.2624561180535119",
+        "deuteron_k1_weight_MeV": "2.019727060405989",
+        "deuteron_k1_weight_pred_over_AME": "0.90791951276",
+        "deuteron_k1_weight_rel_err_pct": "-9.2080487",
+        "deuteron_k1_markov_MeV": "3.142421249669048",
+        "deuteron_k1_markov_pred_over_AME": "1.41259956645",
+        "deuteron_tower_avg_k1_k2_weight_MeV": "17.14284687610676",
+        "deuteron_tower_avg_k1_k2_weight_pred_over_AME": "7.70615272142",
+        "deuteron_tower_avg_k1_k2_weight_rel_err_pct": "670.61527"
+      },
+      "S2_reeb_casimir_fwd": {
+        "formula": "(1 + q_0) / hbar_q^3 = q_0 sum_{k>=1} k^2 q_0^{-(k-1)}",
+        "M_spec_dimensionless": "2169.1894713661495642",
+        "deuteron_k1_weight_MeV": "2.241853780054052",
+        "deuteron_k1_weight_pred_over_AME": "1.00777121403",
+        "deuteron_k1_weight_rel_err_pct": "0.7771214",
+        "deuteron_k1_markov_MeV": "3.488020285115472",
+        "deuteron_k1_markov_pred_over_AME": "1.56795526477",
+        "deuteron_tower_avg_k1_k2_weight_MeV": "19.02819287986492",
+        "deuteron_tower_avg_k1_k2_weight_pred_over_AME": "8.55366447619",
+        "deuteron_tower_avg_k1_k2_weight_rel_err_pct": "755.36645"
+      },
+      "S3_twostrand_casimir": {
+        "formula": "(1 + q_0^-2) / (1 - q_0^-2)^3 = sum_{k>=1} k^2 q_0^{-2(k-1)}",
+        "M_spec_dimensionless": "271.1466825489143163",
+        "deuteron_k1_weight_MeV": "0.2802296540922099",
+        "deuteron_k1_weight_pred_over_AME": "0.125970471947",
+        "deuteron_k1_weight_rel_err_pct": "-87.402953",
+        "deuteron_k1_markov_MeV": "0.4359993174670622",
+        "deuteron_k1_markov_pred_over_AME": "0.195992961444",
+        "deuteron_tower_avg_k1_k2_weight_MeV": "2.378506553891232",
+        "deuteron_tower_avg_k1_k2_weight_pred_over_AME": "1.06920016761",
+        "deuteron_tower_avg_k1_k2_weight_rel_err_pct": "6.9200168"
+      },
+      "S4_qint_casimir_q3": {
+        "formula": "sum_{k>=1} [k]_{q_0}^2 q_0^{-3(k-1)}",
+        "M_spec_dimensionless": "159.93223277137009135",
+        "deuteron_k1_weight_MeV": "0.1652897016714589",
+        "deuteron_k1_weight_pred_over_AME": "0.0743019927532",
+        "deuteron_k1_weight_rel_err_pct": "-92.569801",
+        "deuteron_k1_markov_MeV": "0.2571683476773553",
+        "deuteron_k1_markov_pred_over_AME": "0.115603818703",
+        "deuteron_tower_avg_k1_k2_weight_MeV": "1.402930178784461",
+        "deuteron_tower_avg_k1_k2_weight_pred_over_AME": "0.630653373581",
+        "deuteron_tower_avg_k1_k2_weight_rel_err_pct": "-36.934663"
+      },
+      "S5_su2_casimir_reeb": {
+        "formula": "(3 - q_0^-1) / (3 hbar_q^3) = sum_{k>=1} (k(k+2)/3) q_0^{-(k-1)}",
+        "M_spec_dimensionless": "719.32893777574931268",
+        "deuteron_k1_weight_MeV": "0.7434252837485881",
+        "deuteron_k1_weight_pred_over_AME": "0.3341888786",
+        "deuteron_k1_weight_rel_err_pct": "-66.581112",
+        "deuteron_k1_markov_MeV": "1.156668866298801",
+        "deuteron_k1_markov_pred_over_AME": "0.519952549085",
+        "deuteron_tower_avg_k1_k2_weight_MeV": "6.309974279676426",
+        "deuteron_tower_avg_k1_k2_weight_pred_over_AME": "2.83649651769",
+        "deuteron_tower_avg_k1_k2_weight_rel_err_pct": "183.64965"
+      }
+    },
+    "hecke_jm_activated_content_S6": {
+      "2H": {
+        "C2_whole_weight": "19.6213140331814989",
+        "C2_free_sum_A_nucleons": "6.02913747235501466",
+        "ratio_C2_whole_over_free_sum": "3.25441476880395371"
+      },
+      "3H_3He": {
+        "C2_whole_weight": "68.8679908802201923",
+        "C2_free_sum_A_nucleons": "9.04370620853252199",
+        "ratio_C2_whole_over_free_sum": "7.61501858776050009"
+      },
+      "4He": {
+        "C2_whole_weight": "165.061725450282695",
+        "C2_free_sum_A_nucleons": "12.0582749447100293",
+        "ratio_C2_whole_over_free_sum": "13.6886682553788798"
+      }
+    },
+    "yekutieli_microscopic_frustration": {
+      "Hoefsmit_V21_TL4_J0_dim2": {
+        "dim": 2,
+        "stokes_identity_err": "3.82954e-85",
+        "E_kron_apex_quarter_sum_frob_sq": "3.13167465101566068",
+        "E_kron_apex_per_dim": "1.56583732550783034",
+        "E_hinge_half_cheeks_frob_sq": "3.3945480217327149",
+        "E_hinge_per_dim": "1.69727401086635745",
+        "quarter_frob_I_minus_H1_H2inv_sq": "1.99340908188954547"
+      },
+      "Gluon_V31_TL4_J2_dim3": {
+        "dim": 3,
+        "stokes_identity_err": "3.90022e-85",
+        "E_kron_apex_quarter_sum_frob_sq": "3.32241858201735895",
+        "E_kron_apex_per_dim": "1.10747286067245298",
+        "E_hinge_half_cheeks_frob_sq": "3.93970317536923477",
+        "E_hinge_per_dim": "1.31323439178974492",
+        "quarter_frob_I_minus_H1_H2inv_sq": "1.70802889330133151"
+      }
+    },
+    "yekutieli_tetrahedron_folding_candidates": {
+      "Y0_baseline_1skeleton_K4": {
+        "description": "1-skeleton K_4 (beta_1=3) weight-state B_1(K_4)/B_1(K_2)",
+        "predicted_4He_over_2H": "8.313391512769989",
+        "pred_over_AME2020": "0.653587447618",
+        "rel_err_pct": "-34.641255"
+      },
+      "Y1a_facet_over_cycle_4_3": {
+        "description": "(F / beta_1) * B_1(K_4)/B_1(K_2) = (4/3) * 8.31339 ([1,2,2] wing conductance jump 8/3 / 2)",
+        "predicted_4He_over_2H": "11.08452201702665",
+        "pred_over_AME2020": "0.871449930157",
+        "rel_err_pct": "-12.855007"
+      },
+      "Y1b_fourth_facet_holonomy_add": {
+        "description": "B_1(K_4)/B_1(K_2) + (1/3)*(B_1(K_4)/B_1(K_2) - 6) [6 edges + 4 facet holonomies]",
+        "predicted_4He_over_2H": "9.084522017026651",
+        "pred_over_AME2020": "0.714212671064",
+        "rel_err_pct": "-28.578733"
+      },
+      "Y1c_12strand_4kite_surface_word": {
+        "description": "Direct 12-strand 4-plaquette boundary word W_{dDelta^3} (12 bond traversals = 2 per edge)",
+        "predicted_4He_over_2H": "39.37470492025283",
+        "pred_over_AME2020": "3.09558533963",
+        "rel_err_pct": "209.55853"
+      },
+      "Y2a_kron_apex_folded_facet_3_4": {
+        "description": "B_1(K_4)/B_1(K_2) + (3/4)*B_1(K_3)/B_1(K_2) [sum_{dDelta^2} kappa_{K_4} = 3/4 folded facet]",
+        "predicted_4He_over_2H": "11.07750162909063",
+        "pred_over_AME2020": "0.870897996879",
+        "rel_err_pct": "-12.9102"
+      },
+      "Y2b_kron_apex_hoefsmit_v21_add": {
+        "description": "B_1(K_4)/B_1(K_2) + Delta B_Kron(V_{(2,1)}) / B_1(K_2)",
+        "predicted_4He_over_2H": "254.7426947074237",
+        "pred_over_AME2020": "20.0275215449",
+        "rel_err_pct": "1902.7522"
+      },
+      "Y3a_hinge_4_3_plus_1x_cheek_excess": {
+        "description": "(4/3)*B_1(K_4)/B_1(K_2) + (1/2 + 1/2)*Delta_face(K_3)",
+        "predicted_4He_over_2H": "11.77000217212084",
+        "pred_over_AME2020": "0.925341440532",
+        "rel_err_pct": "-7.4658559"
+      },
+      "Y3b_hinge_4_3_plus_2x_cheek_excess_K3": {
+        "description": "(4/3)*B_1(K_4)/B_1(K_2) + 2*Delta_face(K_3) [wing 4/3 jump + 2 collapsed cheeks]",
+        "predicted_4He_over_2H": "12.45548232721503",
+        "pred_over_AME2020": "0.979232950907",
+        "rel_err_pct": "-2.0767049"
+      },
+      "Y3c_hinge_4_3_plus_2x_cheek_excess_K4": {
+        "description": "(4/3)*B_1(K_4)/B_1(K_2) + 2*Delta_loop(K_4) [wing 4/3 jump + 2 K_4 cheek holonomies]",
+        "predicted_4He_over_2H": "12.62678302553998",
+        "pred_over_AME2020": "0.99270037705",
+        "rel_err_pct": "-0.7299623"
+      },
+      "Y3d_hinge_12strand_122_word": {
+        "description": "Direct 12-strand [1,2,2] hinge-folded word (hinge V^3 + doubled wing bonds)",
+        "predicted_4He_over_2H": "27.58788404345513",
+        "pred_over_AME2020": "2.16892163559",
+        "rel_err_pct": "116.89216"
+      },
+      "Y3e_hinge_4_3_plus_hoefsmit_v21": {
+        "description": "(4/3)*B_1(K_4)/B_1(K_2) + Delta B_hinge(V_{(2,1)}) / B_1(K_2)",
+        "predicted_4He_over_2H": "269.5473091132627",
+        "pred_over_AME2020": "21.1914400404",
+        "rel_err_pct": "2019.144"
+      }
+    },
+    "comparison_boundary": {
+      "status": "COMPARISON ONLY — strictly post-derivation, zero fitted parameters (calibration-and-fitting.md)",
+      "AME2020_MeV": {
+        "2H": "2.2245662",
+        "3H": "8.4817962",
+        "3He": "7.71804132",
+        "4He": "28.2956624"
+      },
+      "AME2020_ratios_over_2H": {
+        "3H_over_2H": "3.81278660082",
+        "3He_over_2H": "3.4694590433",
+        "A3_mirror_mean_over_2H": "3.64112282206",
+        "4He_over_2H": "12.7196315398"
+      },
+      "empirical_scale_gap_at_k1_Cell_G": {
+        "AME_2H_over_B1_weight_2H": "2152.46222672",
+        "AME_2H_over_B1_markov_2H": "1383.45112269"
+      }
+    },
+    "preregistration": "computations/probes/k4_colour_tower_slots_k2/PREREGISTRATION.md"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

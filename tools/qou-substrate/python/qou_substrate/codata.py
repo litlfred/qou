@@ -198,3 +198,15 @@ def value_str(quantity: str) -> str:
 def uncertainty_str(quantity: str) -> str:
     """The standard uncertainty's digit string as printed."""
     return codata(quantity).uncertainty_str
+
+
+# The public API of this module: what `from qou_substrate.codata import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "CodataEntry",
+    "table",
+    "codata",
+    "value_str",
+    "uncertainty_str",
+]

@@ -1,0 +1,36 @@
+{
+  "q0_proton_pin": "1.10997858275138080759166909561",
+  "q_muon_pin_diagnostic": "1.10997859564273904668179512938",
+  "pin_separation_ppb": "-11.6140602077",
+  "w_at_proton_pin": "0.010896866707122299752",
+  "slot_M": {
+    "needed_relative_change": "-2.11205864458677e-7",
+    "direction": "down"
+  },
+  "slot_S": {
+    "needed_value_at_muon_pin": "5.9997761177099492317",
+    "needed_change": "-0.000223882290050768",
+    "direction": "down",
+    "over_w2": "-1.8854554"
+  },
+  "slot_M_shared_both_identities": {
+    "needed_relative_change": "-1.64688067769367e-6",
+    "direction": "down",
+    "q_star": "1.109978495122143770738651"
+  },
+  "slot_F_Bor": {
+    "needed_relative_change": "2.42276893582881e-7",
+    "direction": "up",
+    "rho_max_integer_exponents": "4.44672e-5",
+    "rho_max_half_integer_exponents": "0.00017799"
+  },
+  "verdict": "positive bar-even dressings: wrong direction on M and S; on F_Bor off-constant weight <= rho_max (Lean offConstant_weight_le)",
+  "inputs": {
+    "m_p_over_m_e": "1836.152673426",
+    "m_mu_over_m_e": "206.7682827",
+    "Vol41": "2*Cl2(pi/3)"
+  },
+  "dps": 60,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

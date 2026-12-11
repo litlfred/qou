@@ -47,11 +47,14 @@ Everything is over `ℝ` (archimedean — `LiTwo`, `Real.log`, `Real.exp`, and t
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; bean qou-jplv; PR #4299
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
+
+Archimedean step: T2 `wp1_outer_tendsto` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartBIteratedLimit
+open _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBranchPointSum
 
-open Filter Topology QOU.QPochhammer
+open Filter Topology _root_.QPochhammer
 
 /-- The **bulk floor index** `n(q) = ⌊log(ρ/x)/log q⌋₊` — the largest `n` with
     `x qⁿ ≤ ρ` when `1 < q` and `x < ρ`.  Unlike the branch-point index
@@ -263,4 +266,4 @@ theorem wp1_outer_tendsto (x : ℝ) :
       (𝓝 (LiTwo x - Real.pi ^ 2 / 6)) :=
   tendsto_const_nhds.sub tendsto_LiTwo_nhdsWithin_lt_one
 
-end QOU.Archimedean
+end DilogPartBIteratedLimit

@@ -43,8 +43,8 @@ namespace QOU.QBeta.FiveTwoLevelSevenAssembly
 
 open QOU.MathlibExt QOU.QBeta.FiveTwoDeformedSaddle
 open QOU.QBeta.FiveTwoExtendIdentification
-open QOU.QBeta.FiveTwoRogersExtend QOU.QBeta.FiveTwoRogersReflection
-open QOU.QBeta.FiveTwoAbelFiveTerm
+open FiveTwoRogersExtend FiveTwoRogersReflection
+open FiveTwoAbelFiveTerm
 
 /-- **`V` at `x = −1` splits into two Rogers `L`s and the correction.**
 

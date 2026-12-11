@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "charles-livine2015",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 549,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1501.00855v1/arxiv-1501.00855v1.pdf"
+        },
+        "id": "charles-livine2015",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1501.00855v1. Source arXiv page: https://arxiv.org/abs/1501.00855. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Two closure constraints (compact SU(2) normals; non-compact SB(2,C) triangular matrices) that each determine a unique hyperbolic tetrahedron up to translation on the one-sheet hyperboloid. The SB(2,C) form is the classical shadow of the U_q(su(2)) Borel, so this is the best prior art for a 'q-tetrahedron' as a hyperbolic tetrahedron cut out by algebraic closure data. Exposition only.",
+          "keyResults": [
+            {
+              "locator": "Abstract and main theorem",
+              "statement": "Each closure constraint determines a unique dual hyperbolic tetrahedron (up to global translations); the two are equivalent.",
+              "useForFolio": "Prior art for the hyperbolic q-tetrahedron picture in the q-tetrahedra packing question.",
+              "targets": [
+                "prop:q-cell-fcc-deficit-closed-form"
+              ]
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Exposition; cite if a q-tetrahedron remark is written."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

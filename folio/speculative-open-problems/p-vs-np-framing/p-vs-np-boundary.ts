@@ -14,7 +14,7 @@ export default conjecture({
   ],
   uses: [
     "sec:p-vs-np-boundary-intro",
-    "quantum-observable-universe:prop:p-bandwidth-bound",
+    "quantum-observable-universe:conj:p-bandwidth-bound",
     "quantum-observable-universe:def:polynomial-observable-subcategory",
     "quantum-observable-universe:def:computational-boundary",
     "quantum-observable-universe:rem:aether-gm-torsion",

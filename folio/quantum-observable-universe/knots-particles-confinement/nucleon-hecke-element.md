@@ -1,4 +1,4 @@
-Let $\mathfrak{N} = [\mathfrak{q}_1, \mathfrak{q}_2, \mathfrak{q}_3]$ denote a :refterm[Borromean baryon]{#borromean-baryon} with quark flavors $f_1, f_2, f_3 \in \{\mathfrak{u}, \mathfrak{d}\}$. The **:defterm[nucleon Hecke element]{#nucleon-hecke-element}** evaluates in $H_3(R, q)$ as:
+A **:defterm[nucleon]{#nucleon}** $\mathfrak{N} = [\mathfrak{q}_1, \mathfrak{q}_2, \mathfrak{q}_3]$ is a :refterm[Borromean baryon]{#borromean-baryon} with quark flavors $f_1, f_2, f_3 \in \{\mathfrak{u}, \mathfrak{d}\}$. The **:defterm[nucleon Hecke element]{#nucleon-hecke-element}** evaluates in $H_3(R, q)$ as:
 
 $$
   \mathfrak{N}(f_1, f_2, f_3)

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
+import QOU.Core.IdealTetrahedronShapeCycle
 
 /-!
 # QOU.Archimedean.BlochWignerSymmetry — the cyclic symmetry of `D`
@@ -52,43 +53,17 @@ Archimedean (ℂ → ℝ).
 -/
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 open Complex
 
-/-! ## The three field identities
+/-! ## The three shape identities (algebraic, `QOU.Core`)
 
-Everything below rests on these. They are `field_simp`/`ring` facts about the
-order-3 Möbius map `z ↦ 1 − 1/z`, with no complex analysis in sight. -/
-
-/-- Under `w = 1 − 1/z`, the "one minus" slot returns `1/z`. -/
-theorem one_sub_mobius (z : ℂ) : 1 - (1 - 1 / z) = 1 / z := by ring
-
-/-- Under `w = 1 − 1/z`, the second shape parameter returns `z` itself.
-This is the step that closes the 3-cycle. -/
-theorem inv_one_sub_mobius (z : ℂ) (hz : z ≠ 0) :
-    1 / (1 - (1 - 1 / z)) = z := by
-  rw [one_sub_mobius]
-  field_simp
-
-/-- Under `w = 1 − 1/z`, the third shape parameter returns `1/(1−z)`.
-
-Note the shape of the proof: rewrite `1 − 1/z` as `(z−1)/z` **first**, so the
-nested division becomes a single quotient and `field_simp` has the non-vanishing
-facts it needs already in hand. Trying to `field_simp` the nested form directly
-asks it to discharge `1 − 1/z ≠ 0` on its own.
-
-**Both** orientations of the non-vanishing fact have to be in context. `field_simp`
-matches hypotheses syntactically, so `z − 1 ≠ 0` does not discharge the `(1 − z)⁻¹`
-that the right-hand side contributes: with only that one, the goal reduces to
-`-1 = z * (1 - z)⁻¹ - (1 - z)⁻¹` and stalls there. -/
-theorem one_sub_inv_mobius (z : ℂ) (hz : z ≠ 0) (hz1 : z ≠ 1) :
-    1 - 1 / (1 - 1 / z) = 1 / (1 - z) := by
-  have hz1' : z - 1 ≠ 0 := sub_ne_zero.mpr hz1
-  have h1z : (1 : ℂ) - z ≠ 0 := sub_ne_zero.mpr (Ne.symm hz1)
-  have hzm : (1 : ℂ) - 1 / z = (z - 1) / z := by field_simp
-  rw [hzm, one_div_div]
-  field_simp
-  ring
+Everything below rests on `1 − w = 1/z`, `1/(1 − w) = z`, `1 − 1/w = 1/(1 − z)` for the
+order-3 Möbius map `w = 1 − 1/z`. They hold over any commutative ring for admissible
+shapes (`z`, `1 − z` units) and are proved in `QOU.Core.IdealTetrahedronShapeCycle`; at
+`ℂ` they are read off through `Ring.inverse = Inv.inv` where they are used. -/
 
 /-! ## The angles are permuted, not recomputed -/
 
@@ -100,13 +75,20 @@ theorem tetAngle₁_mobius (z : ℂ) : tetAngle₁ (1 - 1 / z) = tetAngle₃ z :
 theorem tetAngle₂_mobius (z : ℂ) (hz : z ≠ 0) :
     tetAngle₂ (1 - 1 / z) = tetAngle₁ z := by
   unfold tetAngle₂ tetAngle₁
-  rw [inv_one_sub_mobius z hz]
+  have h : (1 : ℂ) / (1 - (1 - 1 / z)) = z := by
+    simpa only [Ring.inverse_eq_inv', one_div] using
+      QOU.Core.IdealTetrahedronShapeCycle.inverse_one_sub_mobius (isUnit_iff_ne_zero.2 hz)
+  rw [h]
 
 /-- `tetAngle₃` of the rotated shape is `tetAngle₂` of the original. -/
 theorem tetAngle₃_mobius (z : ℂ) (hz : z ≠ 0) (hz1 : z ≠ 1) :
     tetAngle₃ (1 - 1 / z) = tetAngle₂ z := by
   unfold tetAngle₃ tetAngle₂
-  rw [one_sub_inv_mobius z hz hz1]
+  have h : (1 : ℂ) - 1 / (1 - 1 / z) = 1 / (1 - z) := by
+    simpa only [Ring.inverse_eq_inv', one_div] using
+      QOU.Core.IdealTetrahedronShapeCycle.one_sub_inverse_mobius (isUnit_iff_ne_zero.2 hz)
+        (isUnit_iff_ne_zero.2 (sub_ne_zero.2 (Ne.symm hz1)))
+  rw [h]
 
 /-! ## The symmetry -/
 

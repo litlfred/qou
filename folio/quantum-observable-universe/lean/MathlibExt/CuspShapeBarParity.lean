@@ -11,7 +11,7 @@ the root of the cyclotomic `Φ₆(z) = z² − z + 1` whose splitting field is t
 figure-eight **trace field `ℚ(√−3)`**.
 
 This file makes the shape explicit **in the bar-parity coordinates** of
-`QOU.QBeta.BarParityZeta4Swap` (reusing `barEven`/`barOdd`), and proves — over a
+`BarParityZeta4Swap` (reusing `barEven`/`barOdd`), and proves — over a
 generic field, no archimedean structure — that the shape's bar-parity split is
 **exactly the `𝔙 = Vol + i·CS` split**:
 
@@ -39,9 +39,9 @@ Generic field, §7c. No `c_k` wired; no archimedean evaluation.
 -- Ref: [leitner2026] docs/audits/2026-07-11-qbeta-c3-barodd-nz-deformation-gap.md
 -/
 
-namespace QOU.QBeta.CuspShapeBarParity
+namespace CuspShapeBarParity
 
-open QOU.QBeta.BarParityZeta4Swap
+open BarParityZeta4Swap
 
 variable {R : Type*} [Field R]
 
@@ -162,4 +162,4 @@ theorem goldenShape_barEven_sq {ω : R} (hω : IsGoldenShape ω) : (barEven ω) 
   have h2 := goldenShape_sq hω
   linear_combination 4 * h2
 
-end QOU.QBeta.CuspShapeBarParity
+end CuspShapeBarParity

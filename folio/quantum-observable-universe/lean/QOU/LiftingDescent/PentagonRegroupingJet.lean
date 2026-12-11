@@ -12,7 +12,7 @@ import BraidKnotOctonion.PhiQTowerAlgebraicStratification
 as a parameter. This file instantiates it with the jet module of order `k`,
 `(S ⊗ S) ⧸ I^(k+1)` with `I = ker (m : S ⊗ S → S)`: the residual subgroup is
 `I^(k+1)`. For `k = 1` this is the first jet module `J¹(S) = (S ⊗ S) ⧸ I²`, which is
-`QOU.LiftingDescent.jetModule R S` in `JetModuleSplitting.lean`; the quotient is
+`JetModuleSplitting.jetModule R S` in `JetModuleSplitting.lean`; the quotient is
 written out here, and the two types are definitionally equal.
 
 **The jet order `k` is not the brane-tower level `n`.** The tower iterates first

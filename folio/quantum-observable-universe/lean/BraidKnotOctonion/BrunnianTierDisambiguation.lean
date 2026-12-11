@@ -60,7 +60,7 @@ import BraidKnotOctonion.MilnorIndeterminacyGate
 
 namespace QOU.Mass.BrunnianTierDisambiguation
 
-open QOU.Mass.FreedmanHeGenusHandleNeedsVanishingLinking
+open FreedmanHeGenusHandleNeedsVanishingLinking
 open QOU.Mass.BrunnianBindingChannel
 
 /-- **T2 ⟺ T3, on a three-component cluster.**

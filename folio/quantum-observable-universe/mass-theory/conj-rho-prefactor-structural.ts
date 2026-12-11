@@ -2,6 +2,12 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj04 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict FALSE. Its own deuteron data refute it: rho = 1 but [5]_q >= 5 for every real q != 0 (theorem rho_prefactor_refuted_deuteron); the instances pass only through the placeholder q_int := fun _ => rho. Kept for the record; not to be reworked on its old basis.",
+    },
     {
       kind: "note",
       date: "2026-08-08",

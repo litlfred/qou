@@ -1,10 +1,11 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:noble-gas-characterization",
+export default remark({
+  label: "rem:noble-gas-characterization",
+  renamedFrom: ["prop:noble-gas-characterization"],
   lean: { ref: "qou:QOU.MassTheory.noble_gas_characterization", validation: "not_checked" },
   title:
-    "Noble gas characterization: a full shell has no free linking site",
+    "Noble gases and closed sub-Hopf partitions: a comparison",
   tags: [
     "noble-gas",
     "hopf-link",

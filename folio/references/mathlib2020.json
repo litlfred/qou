@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mathlib2020",
+  "type": "paper-conference",
+  "title": "The Lean mathematical library",
+  "author": [
+    {
+      "literal": "The mathlib Community"
+    }
+  ],
+  "container-title": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)",
+  "publisher": "Association for Computing Machinery",
+  "page": "367-381",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1145/3372885.3373824",
+  "URL": "https://github.com/leanprover-community/mathlib4",
+  "note": "Knowledge-graph source for the glossary: a glossary term whose formal definition is a Mathlib declaration links it through folio/<paper>/glossary-lean-links.json, and the link resolves at https://leanprover-community.github.io/mathlib4_docs/. Checked by scripts/glossary-coverage-qa.py."
+}

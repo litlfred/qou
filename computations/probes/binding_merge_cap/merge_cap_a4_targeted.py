@@ -62,15 +62,34 @@ def foata(w):
 def main():
     x = [(s + 3 * a, i) for a in range(A) for (s, i) in b.V(0) * 3]
     reps = {}
-    for w in itertools.product(range(N - 2), repeat=L):
-        if not all(J & set(w) for J in JUNCTIONS):
-            continue
-        if components(w) != NCOMP:
-            continue
-        p = b.perm(x + [lt for s in w for lt in b.V(s)])
-        if N - len(cyc_lengths(p)) != MERGES or classical_fail_levels(p):
-            continue
-        reps.setdefault(foata(w), w)
+    # Depth-first over bond words: the strand permutation of x + K is built letter by letter
+    # from the permutation of x (b.perm applies the swaps in word order), instead of recomputing
+    # all of x + K per word; branches that can no longer touch every junction are cut.
+    # Same word set and the same tests as the former itertools.product loop.
+    px = b.perm(x)
+    letters = range(N - 2)
+    junction_of = [[j for j, J in enumerate(JUNCTIONS) if s in J] for s in letters]
+    word = [0] * L
+
+    def dfs(depth, p, hit):
+        missing = len(JUNCTIONS) - len(hit)
+        if missing > L - depth:
+            return
+        if depth == L:
+            if NCOMP and components(word) != NCOMP:  # NCOMP = 0: any number of components
+                return
+            if N - len(cyc_lengths(p)) != MERGES or classical_fail_levels(p):
+                return
+            reps.setdefault(foata(word), tuple(word))
+            return
+        for s in letters:
+            q = p[:]
+            q[s], q[s + 1] = q[s + 1], q[s]
+            q[s + 1], q[s + 2] = q[s + 2], q[s + 1]
+            word[depth] = s
+            dfs(depth + 1, q, hit | frozenset(junction_of[s]))
+
+    dfs(0, px, frozenset())
     done = set()
     if CKPT.exists():
         done = {json.loads(l)["word"] for l in CKPT.read_text().splitlines()}
@@ -78,19 +97,48 @@ def main():
     print(f"A={A} L={L} merges={MERGES} comps={NCOMP}: {len(reps)} commutation classes, "
           f"{len(done)} done, {len(todo)} to run", flush=True)
     t0 = time.time()
+    # The nucleon prefix x is the same for every bond word. Confinement keeps its matrix sparse
+    # in the seminormal basis (at most 2*3^(A-1) nonzeros per column: each nucleon's word only
+    # mixes tableaux that differ inside that nucleon), so it is built once, column-sparse, and
+    # only the bond letters are applied per word: diag(xK)_T = sum_j x[T][j] K[j][T].
+    # Same numbers as diag_of(x + K); about 40x faster per word at A = 4, and the A = 5 prefix
+    # builds in about 80 s instead of about 830 s dense.
+    # Lambda-outer order: the prefix for one two-row lambda is built, every bond word's diagonal
+    # at that lambda is taken, and the prefix is freed before the next lambda. Peak memory is one
+    # lambda block of the prefix (at A = 6 all blocks together do not fit in 15 GB).
+    # Prefix from the nucleon blocks (computations/probes/nucleon_blocks, PR 11652): x on S^lambda
+    # is assembled from the cached local nucleon modules in the rational GT basis, and the bond
+    # word is taken in the same basis. The diagonal of xK is the same as in the corpus orthogonal
+    # form (diagonal conjugation), so it is mapped back to the corpus tableau order.
+    sys.path.insert(0, str(HERE.parent / "nucleon_blocks"))
+    import nucleon_blocks as nb  # noqa: E402
+    F = nb.field("q0")
+    pw = [nb.letters(F, b.V(0) * 3)] * A
+    Kw = [nb.letters(F, [lt for s in w for lt in b.V(s)]) for w in todo]
+    diags = [dict() for _ in todo]
+    for lam in (b.base.two_row(N) if todo else []):
+        lam2 = (tuple(lam) + (0,))[:2]  # nucleon_blocks writes one-row shapes as (n, 0)
+        blk, P = nb.prefix_columns_from_blocks(F, lam2, A, pw)
+        pos = {r: T for T, r in enumerate(blk.rows)}
+        order = [pos[tuple(r)] for r in b.base.tableau_rows(lam)]
+        for k, Kword in enumerate(Kw):
+            Kc = nb.sparse_word_gt(F, lam2, Kword)
+            dg = [mp.fsum(P[j].get(T, 0) * v for j, v in Kc[T].items()) for T in range(len(P))]
+            diags[k][lam] = [dg[T] for T in order]
+        del P, blk
+        nb._GTC.clear()
+        print(f"  lambda {lam} done {time.time() - t0:.0f}s", flush=True)
+
     with CKPT.open("a") as fh:
         for k, w in enumerate(todo, 1):
-            K = [lt for s in w for lt in b.V(s)]
-            d = b.base.diag_of(b.corpus_letters(x + K), N)
+            d = diags[k - 1]
             lc = b.gga.level_chars(d, N, 1)
             fails = {f"{m}:{','.join(map(str, mu))}": mp.nstr(v, 12)
                      for (m, mu), v in lc.items() if v < -b.TOL}
             rec = {"word": "".join(f"V{s}" for s in w), "gens": list(w), "pass_q0": not fails,
                    "fails_q0": fails, "merges": MERGES, "components": NCOMP, "A": A}
             fh.write(json.dumps(rec) + "\n"); fh.flush()
-            el = time.time() - t0
-            print(f"  {k}/{len(todo)} {el:.0f}s ETA {el / k * (len(todo) - k):.0f}s "
-                  f"{rec['word']} {'PASS' if rec['pass_q0'] else 'fail'}", flush=True)
+            print(f"  {k}/{len(todo)} {rec['word']} {'PASS' if rec['pass_q0'] else 'fail'}", flush=True)
     print("done", flush=True)
 
 

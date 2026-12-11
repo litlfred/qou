@@ -1,0 +1,40 @@
+Kapitel IV.
+Das Problem der A und die Jacobi’schen Gleichungen sechsten Grades.
+
+$ 1. Zielpunkt der folgenden Entwickelungen.
+
+Im vorigen Kapitel haben wir zwei Reihen binärer Veränder-
+licher A,, A, und w,, i, betrachtet, welche simultan homogenen Iko-
+saedersubstitutionen und ausserdem einem Processe, den wir Vertau-
+schung von A, w nannten, unterworfen wurden. Wir haben ferner
+gewisse bilineare Formen der A, # in Untersuchung gezogen, die wir 9,
+nannten. Die y, erfuhren bei den in Rede stehenden Transformationen
+der A, w ihrerseits lineare Substitutionen der einfachsten Art, nämlich
+blosse Vertauschungen, und zwar sümmtliche Vertauschungen, die
+möglich sind; sollen wir also ein zugehöriges Formenproblem der y
+aufstellen, so findet dieses in der Gleichung fünften Grades, der die
+Yy, genügen, d. h. in der Hauptgleichung, seinen vollständigen Aus-
+druck. Wir können in diesem Sinne behaupten, dass wir uns im
+vorigen Kapitel mit einem Formenprobleme beschäftigt haben, das
+durch Betrachtung der simultanen Substitutionen der A, w entsteht.
+
+Es soll nun im Folgenden eine Fragestellung ganz ähnlicher Art
+(die übrigens im Grunde noch ' einfacheren Charakter besitzt) be-
+handelt werden. Die simultanen Ikosaedersubstitutionen der A, u waren,
+wie wir es nannten, contragredient: wir wollen jetzt zwei Reihen binärer
+Variabler in Betracht ziehen:
+
+Ay Ay Ar
+welche simultan, jeweils denselben Ikosaedersubstitutionen unterworfen werden,
+somit als cogredient bezeichnet werden können. Auch bei ihnen bilden
+wir gewisse bilineare Formen, nämlich die symmetrischen Funetionen:
+
+6) A= _ + (Ad) + Ah), A= Ay, R=— Akı,
+d. h. die Coefficienten derjenigen quadratischen Form:
+(2) Aa? + 222 — As,
+
+welche durch Ausmultiplication der Factoren
+
+‚ ‚
+4—hi, ka—h®
+hr 14*

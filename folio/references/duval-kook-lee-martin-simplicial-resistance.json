@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "duval-kook-lee-martin-simplicial-resistance",
+  "type": "article",
+  "title": "Simplicial effective resistance and enumeration of spanning trees",
+  "author": [
+    {
+      "family": "Duval",
+      "given": "Art M."
+    },
+    {
+      "family": "Kook",
+      "given": "Woong"
+    },
+    {
+      "family": "Lee",
+      "given": "Kang-Ju"
+    },
+    {
+      "family": "Martin",
+      "given": "Jeremy L."
+    }
+  ],
+  "note": "Referenced source (text withheld, fair use): library/duval-kook-lee-martin-simplicial-resistance/. Uploaded copy: SER.pdf."
+}

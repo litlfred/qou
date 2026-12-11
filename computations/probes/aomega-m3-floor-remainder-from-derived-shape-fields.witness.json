@@ -4,7 +4,7 @@
   "computation": "aomega-m3-floor-remainder-from-derived-shape-fields",
   "engine": "python",
   "scriptFile": "aomega_m3_floor_remainder_from_derived_shape_fields_probe.py",
-  "computedAt": "2026-09-07T10:10:41.364521+00:00",
+  "computedAt": "2026-12-04T19:38:54.056311+00:00",
   "durationMs": 0,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-09-06-two-bridge-layering-from-farey-word.md",
@@ -151,9 +151,9 @@
       "passed": true
     }
   ],
-  "scriptHash": "22930a83a540",
-  "scriptCommitSha": "unknown",
-  "commitSha": "febdd3dca33ada590dc542f6751cb18cb7763c0c",
+  "scriptHash": "5826d3da3292",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -13,5 +13,8 @@
   "label": "sec:categorical-mass-foundations-intro",
   "kind": "prose",
   "text": "categorical-mass-foundations-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

@@ -35,6 +35,16 @@ CURRENT_BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || echo "DETACHED")"
 
 # 2. Did main change since this branch was created?
 NEW_COMMITS_ON_MAIN="$(git log --oneline HEAD..origin/main 2>/dev/null | wc -l | tr -d ' ')"
+# On a SHALLOW clone the count above also includes merged side-branch history
+# that later fetches made reachable, so it can read as tens of thousands of
+# commits for a two-hour-old branch (measured 2026-09-08: 37121 vs a true
+# first-parent distance of 20; bean qou-lww5). Report the first-parent distance
+# as the headline figure and say when the clone is shallow.
+NEW_FIRST_PARENT="$(git rev-list --count --first-parent HEAD..origin/main 2>/dev/null || echo "$NEW_COMMITS_ON_MAIN")"
+SHALLOW_NOTE=""
+if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" = "true" ]; then
+  SHALLOW_NOTE=" (shallow clone: the all-history count, $NEW_COMMITS_ON_MAIN, can include merged side-branch history and is not a main-advance count)"
+fi
 
 # 3. Find sibling claude/* branches updated in last 24h
 RECENT_SIBLINGS="$(git for-each-ref --sort=-committerdate \
@@ -48,7 +58,7 @@ cat <<EOF
 ## Coord sweep (session start) — $(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 **Branch:** \`$CURRENT_BRANCH\`
-**Origin/main is ahead by:** $NEW_COMMITS_ON_MAIN commit(s) since this branch diverged.
+**Origin/main is ahead by:** $NEW_FIRST_PARENT first-parent commit(s) since this branch diverged$SHALLOW_NOTE.
 
 EOF
 
@@ -102,7 +112,7 @@ else
   # Since the beans cutover (issue #7642) beans/ is a branch mount made by
   # scripts/mount-fsh-guts.sh, whose own output goes to a log file. Say it here,
   # where the session sees it: a missing mount is NOT an empty work-plan.
-  echo "**⚠ Bean work-plan UNAVAILABLE: \`beans/defs/\` is not mounted.** An empty \`beans list\` must not be read as \"no work\". Fix: \`./scripts/mount-platform-lite.sh && bun folio-assistant/cat-harness-tools/scripts/state-mount.ts\` (log: \`\${TMPDIR:-/tmp}/qou-mount-fsh-guts.log\`)."
+  echo "**⚠ Bean work-plan UNAVAILABLE: \`beans/defs/\` is not mounted.** An empty \`beans list\` must not be read as \"no work\". Fix: \`./scripts/mount-fsh-guts.sh\` (log: \`\${TMPDIR:-/tmp}/qou-mount-fsh-guts.log\`)."
   echo
 fi
 

@@ -1,0 +1,22 @@
+{
+  "description": "C*-norm of one gamma-gamma vertex in H_3(q)",
+  "q0Anchor": "proton",
+  "dps": 60,
+  "seminormal_sigma2": "Matrix([[-1/(q**3 + q), sqrt(q**4 + q**2 + 1)/(q**2 + 1)], [sqrt(q**4 + q**2 + 1)/(q**2 + 1), q**3/(q**2 + 1)]])",
+  "checks": {
+    "P1_letter_norm_eq_q_all_signs": true,
+    "trace_V_21": "-(q**4 - q**2 + 1)/q**2",
+    "det_V_21": "1",
+    "tr_VtV": "(q**4 + 1)*(q**4 - q**2 + 1)/q**4",
+    "q4_plus_qm4_minus_trVtV": "(q - 1)**2*(q + 1)**2/q**2",
+    "q0": "1.10997858275138080759166909561",
+    "P2_one_plus_h2": "1.04370620853252198940201933568",
+    "P2_elliptic_at_q0": true,
+    "P2_spectral_radius_V": "1 in all irreps (1-dim: V->1; (2,1): det 1, |tr|<2)",
+    "normV": "1.198858211144816357703894701",
+    "q0_sq": "1.23205245416676393126980451354",
+    "log_normV_over_log_q0": "1.73824382821267121189970430837",
+    "P3_strictly_between": true
+  },
+  "all_preregistered_pass": true
+}

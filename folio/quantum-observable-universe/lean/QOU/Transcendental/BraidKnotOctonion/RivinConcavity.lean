@@ -210,17 +210,17 @@ Chain rule on `Λ(t) = Cl₂(2t)/2` through `hasDerivAt_Cl_2_series`: the factor
 from the inner derivative cancels the `/2` in the normalisation, which is exactly
 why this normalisation of the Lobachevsky function is the standard one. -/
 theorem hasDerivAt_Lob {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
-    HasDerivAt QOU.Archimedean.Lob (-Real.log (2 * Real.sin t)) t := by
+    HasDerivAt BlochWignerLobachevsky.Lob (-Real.log (2 * Real.sin t)) t := by
   have hinner : HasDerivAt (fun s : ℝ => 2 * s) 2 t := by
     simpa using (hasDerivAt_id t).const_mul (2 : ℝ)
   have hout := QOU.Knot.hasDerivAt_Cl_2_series (θ := 2 * t)
     (by linarith) (by linarith)
-  have hcomp : HasDerivAt (fun s : ℝ => QOU.Archimedean.Cl_2 (2 * s))
+  have hcomp : HasDerivAt (fun s : ℝ => ClausenFunctionMathlibFiller.Cl_2 (2 * s))
       (-Real.log (2 * Real.sin (2 * t / 2)) * 2) t := hout.comp t hinner
   rw [show 2 * t / 2 = t by ring] at hcomp
   have h2 := hcomp.div_const 2
   rw [show -Real.log (2 * Real.sin t) * 2 / 2 = -Real.log (2 * Real.sin t) by ring] at h2
-  show HasDerivAt (fun s : ℝ => QOU.Archimedean.Cl_2 (2 * s) / 2) _ t
+  show HasDerivAt (fun s : ℝ => ClausenFunctionMathlibFiller.Cl_2 (2 * s) / 2) _ t
   exact h2
 
 /-- `d/dt (−log(2 sin t)) = −cot t` on `(0, π)`. -/
@@ -250,8 +250,8 @@ of `α+β+γ = π`.  That is Rivin concavity for one ideal tetrahedron.
 **positive** on `(π/2, π)`, so `Λ` is concave on the first and **convex** on the
 second.  The concavity is a property of the constrained sum, never of `Λ`. -/
 theorem hasDerivAt_deriv_Lob {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
-    HasDerivAt (deriv QOU.Archimedean.Lob) (-Real.cot t) t := by
-  have hev : deriv QOU.Archimedean.Lob
+    HasDerivAt (deriv BlochWignerLobachevsky.Lob) (-Real.cot t) t := by
+  have hev : deriv BlochWignerLobachevsky.Lob
       =ᶠ[nhds t] fun s : ℝ => -Real.log (2 * Real.sin s) := by
     filter_upwards [Ioo_mem_nhds h0 h1] with s hs
     exact (hasDerivAt_Lob hs.1 hs.2).deriv
@@ -263,7 +263,7 @@ theorem hasDerivAt_deriv_Lob {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
 /-- The Hessian entry, in the form `cot_quadratic_pos` consumes: the second
 derivative of `Λ` at an angle is `−cot`, so `−Λ″ = cot`. -/
 theorem deriv_deriv_Lob {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
-    deriv (deriv QOU.Archimedean.Lob) t = -Real.cot t :=
+    deriv (deriv BlochWignerLobachevsky.Lob) t = -Real.cot t :=
   (hasDerivAt_deriv_Lob h0 h1).deriv
 
 /-! ### Rivin concavity for one ideal tetrahedron, assembled
@@ -286,8 +286,8 @@ so `cot_quadratic_pos` applies at *every* point of the line, not just at `t = 0`
 /-- The tetrahedron volume `Λ(α)+Λ(β)+Λ(γ)` restricted to the line
 `t ↦ (α+tu, β+tv, γ+tw)`. -/
 noncomputable def tetVolLine (α β γ u v w t : ℝ) : ℝ :=
-  QOU.Archimedean.Lob (α + t * u) + QOU.Archimedean.Lob (β + t * v)
-    + QOU.Archimedean.Lob (γ + t * w)
+  BlochWignerLobachevsky.Lob (α + t * u) + BlochWignerLobachevsky.Lob (β + t * v)
+    + BlochWignerLobachevsky.Lob (γ + t * w)
 
 /-- The admissible parameters: those keeping all three angles positive.  Given
 `α+β+γ = π` and `u+v+w = 0` this also forces each angle `< π`. -/

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-isospin-singlet-binds-more"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-content-keyed-interface-refuted"
+  ],
   "tags": [
     "refutation",
     "isospin",

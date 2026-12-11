@@ -25,7 +25,7 @@ an orientation of `G_m`. Complex conjugation acts on `μ_n = G_m[n]` by this inv
 Pure algebra over any domain (in particular `ℤ`). No measured values.
 -/
 
-namespace QOU.FormalGroups.GmAut
+namespace FormalGroups.GmAut
 
 open LaurentPolynomial AddMonoidAlgebra
 
@@ -185,4 +185,4 @@ theorem eq_one_or_neg_one_of_surjective (φ : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹])
 
 end
 
-end QOU.FormalGroups.GmAut
+end FormalGroups.GmAut

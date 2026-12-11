@@ -1,1 +1,0 @@
-Let $s$ on $A$ and $t$ on $B$ have the same point $x$. Then $\ell(x) = \sum_a s(a)\, \ell(f(a)) \le c$ and likewise $\ell(x) \ge c$, so $\ell(x) = c$. The weights are non-negative and sum to $1$, so equality forces $s(a) = 0$ whenever $\ell(f(a)) < c$, and $t(b) = 0$ whenever $\ell(f(b)) > c$. Hence $s$ is supported in $A_c$ and $t$ in $B_c$, and the hypothesis gives $s = t$.

@@ -48,12 +48,12 @@ namespace QOU.Observations.QCltCut
 open Polynomial QOU.Core.CutLimit QOU.Core.QGaussianMoments
 
 /-- The value of an integer polynomial at `q ∈ K`. -/
-noncomputable def evalAt {K : Type*} [CommRing K] (q : K) (p : ℤ[X]) : K :=
+def evalAt {K : Type*} [CommRing K] (q : K) (p : ℤ[X]) : K :=
   p.eval₂ (Int.castRingHom K) q
 
 /-- The normalised `2k`-th moment `ω(S_n^{2k}) / n^k` of a sum sequence under a
 state. -/
-noncomputable def evenMoment {K A : Type*} [Field K] [Ring A] [Algebra K A]
+def evenMoment {K A : Type*} [Field K] [Ring A] [Algebra K A]
     (state : A →ₗ[K] K) (sum : ℕ → A) (k n : ℕ) : K :=
   state (sum n ^ (2 * k)) / (n : K) ^ k
 

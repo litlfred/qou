@@ -63,7 +63,8 @@ theorem offDiag_vanish_iff_pure (E : ℕ → ℕ → ℕ) :
     have : f (p, q) = 0 := by omega
     simpa [hf] using this
 
-open QOU.Common
+open _root_.MagicNumbers
+open _root_.MagicNumbers
 
 /-- Saturation at three small values, by direct evaluation of a finite set. -/
 theorem sat_two : Saturated 2 := by simp [Saturated, magicSet]

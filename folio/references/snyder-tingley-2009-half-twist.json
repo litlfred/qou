@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "snyder-tingley-2009-half-twist",
+  "type": "article-journal",
+  "title": "The half-twist for U_q(g) representations",
+  "author": [
+    {
+      "family": "Snyder",
+      "given": "Noah"
+    },
+    {
+      "family": "Tingley",
+      "given": "Peter"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "number": "arXiv:0810.0084",
+  "note": "ACCESS: arXiv open page; PDF read (abstract, introduction, section 5.4 to 5.5) for this ingest 2026-12-05 from an owner-supplied copy (v3, 30 Oct 2009), not placed in library/ or redistributed (light ingest, owner 2026-12-04). Venue Algebra & Number Theory 3 (2009) 809-834 as cited in the Wu thesis reference list (second-hand; DOI UNVERIFIED). Half-ribbon Hopf algebra: t with R = (t^-1 (x) t^-1) Delta(t) and C = t^-2; for U_q(sl2) only the non-standard ribbon element X^-2 is a square of a half-ribbon element; for sl4 both ribbon elements are, via a Z/4 central twist. Verdict: context for the half-twist sigma0 sigma1 sigma0 and pivotal sign conventions; no new number."
+}

@@ -44,9 +44,9 @@ usually gets painful in a proof assistant.
    resulting square submatrix has independent columns, hence is a unit.
 -/
 
-namespace QOU.MathlibExt.RankMinor
+namespace RankMinor
 
-open Matrix Finset QOU.MathlibExt.CauchyBinet
+open Matrix Finset CauchyBinet
 
 variable {K : Type*} [Field K]
 
@@ -195,4 +195,4 @@ theorem det_gram_map_ne_zero_of_linearIndependent' {ι κ : Type*} [Fintype ι] 
     rw [Matrix.transpose_submatrix, Matrix.submatrix_mul_equiv]
   rwa [hgram, Matrix.det_submatrix_equiv_self] at key
 
-end QOU.MathlibExt.RankMinor
+end RankMinor

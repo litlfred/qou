@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison2007-thesis",
+  "type": "thesis",
+  "title": "A diagrammatic category for the representation theory of U_q(sl_n)",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Kim"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "number": "arXiv:0704.1503",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): PhD thesis, UC Berkeley, 2007. Verdict at full-read depth for 0907.0256 and 0704.1503 (key theorems, relations and proofs read); abstract, introduction and main theorems only for 1004.0665 and 1710.07362: Free pivotal category of trivalent graphs with a functor to Rep U_q(sl_n) (fundamental representations), full by Schur-Weyl duality; kernel found by a branching functor to U_q(sl_{n-1}); three families of relations (I=H, square-switch, Kekule) proved to lie in the kernel; Conjecture 5.5 that they generate it (affirmed later by Cautis-Kamnitzer-Morrison, cautis-kamnitzer-morrison2014). No rewriting system or confluence claim."
+}

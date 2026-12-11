@@ -30,8 +30,8 @@ namespace QOU.ShellNeutrality
 -- The seven magic numbers + Saturated predicate are defined once
 -- in `QOU.Common.MagicNumbers` (single source of truth — see PR
 -- #501 review). Re-exported here for ergonomic local access.
-abbrev magicSet : Finset ℕ := QOU.Common.magicSet
-abbrev Saturated (n : ℕ) : Prop := QOU.Common.Saturated n
+abbrev magicSet : Finset ℕ := MagicNumbers.magicSet
+abbrev Saturated (n : ℕ) : Prop := MagicNumbers.Saturated n
 
 /-- The mass-endomorphism module at level `n`, abstracted: any type
     with a designated full-twist action and a designated mass

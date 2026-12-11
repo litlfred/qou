@@ -36,12 +36,14 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevPeakValue.lean
   -- Ref: [leitner2026] QOU/Knot/LobTaylorSaddle.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaBound.lean
+
+Archimedean step: T2 abs_log_kashaevProd_ratio_gaussian (the Gaussian expansion of the term ratio).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- The error bound of `log_kashaevProd_asymptotic`, named. -/
 noncomputable def logKashaevErr (N k : ℕ) : ℝ :=
@@ -195,7 +197,7 @@ theorem abs_log_two_sin_sub_le {a b K : ℝ}
       HasDerivWithinAt (fun y => Real.log (2 * Real.sin y))
         (Real.cos x / Real.sin x) (Set.uIcc a b) x := by
     intro x hx
-    exact (QOU.MathlibExt.hasDerivAt_log_two_sin
+    exact (MathlibExt.hasDerivAt_log_two_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi (hmem x hx).1
         (hmem x hx).2))).hasDerivWithinAt
   have hbound : ∀ x ∈ Set.uIcc a b, ‖Real.cos x / Real.sin x‖ ≤ K := by
@@ -213,7 +215,7 @@ theorem abs_cot_sub_le {a b M : ℝ}
       HasDerivWithinAt (fun y => Real.cos y / Real.sin y)
         (-(1 / Real.sin x ^ 2)) (Set.uIcc a b) x := by
     intro x hx
-    exact (QOU.MathlibExt.hasDerivAt_cos_div_sin
+    exact (MathlibExt.hasDerivAt_cos_div_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi (hmem x hx).1
         (hmem x hx).2))).hasDerivWithinAt
   have hbound : ∀ x ∈ Set.uIcc a b, ‖-(1 / Real.sin x ^ 2)‖ ≤ M := by

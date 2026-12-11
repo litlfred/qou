@@ -48,17 +48,17 @@ The following are proved:
 - The root-angle ratio $\cos\theta = a_{ij}/a_{ii} = -1/2$
 .
 
-**What is not established here.**
-That Drinfeld--Jimbo quantisation leaves the root datum invariant is a
-theorem of Lusztig/Kashiwara, cited here and *not* proved in this
-work; it belongs to the "standard, but not proved here" list below, not
-to the proved list above.  What is proved is the
+**Pending.**
+That Drinfeld--Jimbo quantisation leaves the root datum and its weight
+combinatorics invariant is the
+[deformation theorem for highest-weight modules](#prop:quantum-weight-multiplicities);
+it belongs to the standard list below, not to the proved list above.  What is proved is the
 *arithmetic* of the separation on the $A_2$ datum, which is a weaker
 statement and should not be cited for the stronger one.
 
-**What is $q$-independent — standard, but not proved here.**
-These follow from the Drinfeld--Jimbo construction and are cited here, not
-proved:
+**What is $q$-independent — standard.**
+These follow from the Drinfeld--Jimbo construction and the
+[deformation theorem for highest-weight modules](#prop:quantum-weight-multiplicities):
 
 - The root lattice $\Lambda_R = \mathbb{Z}\alpha_1 \oplus
   \mathbb{Z}\alpha_2$ and the weight lattice $\Lambda_W =

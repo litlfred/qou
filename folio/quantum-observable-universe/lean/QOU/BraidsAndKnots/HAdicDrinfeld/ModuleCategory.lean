@@ -71,7 +71,7 @@ theorem hom_ext {X Y : Rep.{u, w, v} D} {φ ψ : X ⟶ Y} (h : φ.f = ψ.f) : φ
 /-! ### The tensor product -/
 
 /-- The action of `A ⊗ A` on `V ⊗ W`. -/
-noncomputable def pairAction (X Y : Rep.{u, w, v} D) :
+def pairAction (X Y : Rep.{u, w, v} D) :
     A ⊗[k] A →ₐ[k] Module.End k (X.V ⊗[k] Y.V) :=
   (Module.endTensorEndAlgHom (R := k) (S := k) (A := k)).comp
     (Algebra.TensorProduct.map X.ρ Y.ρ)
@@ -80,7 +80,7 @@ theorem pairAction_tmul (X Y : Rep.{u, w, v} D) (a b : A) :
     pairAction X Y (a ⊗ₜ b) = TensorProduct.map (X.ρ a) (Y.ρ b) := rfl
 
 /-- The tensor product of two representations: `a` acts on `V ⊗ W` by `(ρ_V ⊗ ρ_W)(Δ a)`. -/
-noncomputable def tensorObj (X Y : Rep.{u, w, v} D) : Rep.{u, w, v} D where
+def tensorObj (X Y : Rep.{u, w, v} D) : Rep.{u, w, v} D where
   V := X.V ⊗[k] Y.V
   ρ := (pairAction X Y).comp D.Δ
 
@@ -100,7 +100,7 @@ theorem map_comm_pairAction {X X' Y Y' : Rep.{u, w, v} D} (φ : X ⟶ X') (ψ : 
   | add x y hx hy => rw [map_add, map_add, LinearMap.comp_add, LinearMap.add_comp, hx, hy]
 
 /-- The tensor product of two morphisms. -/
-noncomputable def tensorHom {X X' Y Y' : Rep.{u, w, v} D} (φ : X ⟶ X') (ψ : Y ⟶ Y') :
+def tensorHom {X X' Y Y' : Rep.{u, w, v} D} (φ : X ⟶ X') (ψ : Y ⟶ Y') :
     tensorObj X Y ⟶ tensorObj X' Y' :=
   ⟨TensorProduct.map φ.f ψ.f, fun a => map_comm_pairAction φ ψ (D.Δ a)⟩
 

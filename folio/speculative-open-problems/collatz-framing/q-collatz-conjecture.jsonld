@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-reeb-bundle",
     "papers/quantum-observable-universe/blocks/prop-q-syracuse-lift",
     "papers/quantum-observable-universe/blocks/prop-balanced-holonomy-exclusion",
-    "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
+    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
   ],
   "cites": [
     "references/collatz1937",

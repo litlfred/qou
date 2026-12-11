@@ -1,0 +1,13 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bryant-pl-topology",
+  "type": "chapter",
+  "title": "Piecewise linear topology",
+  "author": [
+    {
+      "family": "Bryant",
+      "given": "J. L."
+    }
+  ],
+  "note": "Referenced source (text withheld, fair use): library/bryant-pl-topology/. Uploaded copy: pltop.pdf."
+}

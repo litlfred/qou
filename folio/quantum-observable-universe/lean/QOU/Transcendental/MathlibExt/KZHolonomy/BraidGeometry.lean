@@ -31,7 +31,7 @@ in the closed upper half plane and avoids `−i·[0,∞)`.
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set Complex
 
@@ -274,4 +274,4 @@ lemma genPath_comp_mem (j : Fin m) (σ : Equiv.Perm (Fin (m + 1)))
   rw [ha, hb] at hab
   exact lt_asymm hab hσ
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

@@ -1,4 +1,4 @@
-**Proof.** The crystal-limit character $\chi^\lambda_{\mathrm{crystal}}(\sigma)$
+**Argument sketch.** The crystal-limit character $\chi^\lambda_{\mathrm{crystal}}(\sigma)$
 on a single Hecke generator $\sigma$ is, by
 [crystal-graph realisation](#conj:crystal-graph-realization),
 the trace of the signed-permutation action
@@ -86,6 +86,6 @@ $\bowtie_K$-coupled convention,
 ${}^3\mathrm{H}$ has interface types $(pn{=}\bowtie_K,\;nn{=}\sigma^{-1})$
 while ${}^3\mathrm{He}$ has $(pp{=}\sigma,\;pn{=}\bowtie_K)$ — the
 words differ in *interface type*, not just generator signs, so the
-sign-flip proposition does not apply directly.  The
+sign-flip statement does not apply directly.  The
 disjoint-product words
 erase this isospin asymmetry. $\square$

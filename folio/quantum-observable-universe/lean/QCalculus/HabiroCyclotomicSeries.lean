@@ -334,12 +334,49 @@ theorem evalRoot_figureEight :
 
 end Eval
 
-/-- Over a field the figure-eight value is `∑_{n<N} (ζ⁻¹;ζ⁻¹)_n (ζ;ζ)_n`. -/
-theorem evalRoot_figureEight_field {K : Type*} [Field K] [Algebra R K] {N : ℕ} (hN : N ≠ 0)
-    {ζ : K} (hζ : aeval ζ (cyclotomic N R) = 0) :
-    evalRoot hN ζ hζ figureEight = ∑ n ∈ range N, poch ζ⁻¹ n * poch ζ n := by
+/-- Every root `ζ : S` of `Φ_N` (`N ≠ 0`) in any commutative `R`-algebra `S` is a unit with
+explicit inverse `ζ ^ (N - 1)`. -/
+def cyclotomicRootUnit {N : ℕ} (hN : N ≠ 0) {ζ : S}
+    (hζ : aeval ζ (cyclotomic N R) = 0) : Sˣ where
+  val := ζ
+  inv := ζ ^ (N - 1)
+  val_inv := by
+    rw [← pow_succ', Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hN)]
+    exact pow_eq_one_of_aeval_cyclotomic hζ
+  inv_val := by
+    rw [← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hN)]
+    exact pow_eq_one_of_aeval_cyclotomic hζ
+
+/-- In any commutative `R`-algebra `S`, `evalRoot hN ζ hζ qInv = ζ ^ (N - 1)`. -/
+theorem evalRoot_qInv_eq_pow_pred {N : ℕ} (hN : N ≠ 0) {ζ : S}
+    (hζ : aeval ζ (cyclotomic N R) = 0) :
+    evalRoot hN ζ hζ qInv = ζ ^ (N - 1) := by
   have h1 := evalRoot_q_mul_qInv hN hζ
-  have hz : ζ ≠ 0 := left_ne_zero_of_mul_eq_one h1
-  rw [evalRoot_figureEight, eq_inv_of_mul_eq_one_right h1]
+  have h2 : ζ * ζ ^ (N - 1) = 1 := (cyclotomicRootUnit hN hζ).val_inv
+  calc evalRoot hN ζ hζ qInv
+      = evalRoot hN ζ hζ qInv * (ζ * ζ ^ (N - 1)) := by rw [h2, mul_one]
+    _ = (ζ * evalRoot hN ζ hζ qInv) * ζ ^ (N - 1) := by ring
+    _ = ζ ^ (N - 1) := by rw [h1, one_mul]
+
+/-- Over any commutative `R`-algebra `S`, the figure-eight Habiro evaluation equals
+`∑_{n<N} (ζ^{N-1}; ζ^{N-1})_n (ζ; ζ)_n` with zero field assumptions. -/
+theorem evalRoot_figureEight_pow_pred {N : ℕ} (hN : N ≠ 0) {ζ : S}
+    (hζ : aeval ζ (cyclotomic N R) = 0) :
+    evalRoot hN ζ hζ figureEight = ∑ n ∈ range N, poch (ζ ^ (N - 1)) n * poch ζ n := by
+  rw [evalRoot_figureEight, evalRoot_qInv_eq_pow_pred hN hζ]
+
+/-- Unit-root form over any commutative `R`-algebra `S`: for `ζ : Sˣ` with `Φ_N(ζ) = 0`,
+`evalRoot` of `figureEight` is `∑_{n<N} (ζ⁻¹; ζ⁻¹)_n (ζ; ζ)_n`. -/
+theorem evalRoot_figureEight_unit {N : ℕ} (hN : N ≠ 0) (ζ : Sˣ)
+    (hζ : aeval (ζ : S) (cyclotomic N R) = 0) :
+    evalRoot hN (ζ : S) hζ figureEight =
+      ∑ n ∈ range N, poch (↑ζ⁻¹ : S) n * poch (ζ : S) n := by
+  have h1 := evalRoot_q_mul_qInv hN hζ
+  have hinv : evalRoot hN (ζ : S) hζ qInv = (↑ζ⁻¹ : S) := by
+    calc evalRoot hN (ζ : S) hζ qInv
+        = (↑ζ⁻¹ : S) * ((ζ : S) * evalRoot hN (ζ : S) hζ qInv) := by
+            rw [← mul_assoc, Units.inv_mul, one_mul]
+      _ = (↑ζ⁻¹ : S) := by rw [h1, mul_one]
+  rw [evalRoot_figureEight, hinv]
 
 end QCalculus.HabiroSeries

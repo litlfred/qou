@@ -1,3 +1,5 @@
+The inversion formula relates $\mathrm{Li}_n(z)$ and $\mathrm{Li}_n(1/z)$ through a Bernoulli polynomial in $\log(-z)$. On the unit circle $1/z$ is the complex conjugate of $z$, so the left side becomes twice the real or the imaginary part, depending on the parity of $n$; at a root of unity the Bernoulli argument is the rational number $1/K$, which makes the right side a rational multiple of $\pi^n$.
+
 **Step 1 (Jonquière inversion formula \cite{lewin1981}).** For
 $z \notin (0, 1)$ and $n \geq 1$:
 
@@ -51,7 +53,7 @@ $$
   \mathrm{Re}\,\mathrm{Li}_n(\zeta_K) \;=\; -\frac{(2\pi i)^n}{2 \cdot n!}\,B_n(1/K), \qquad n \text{ even}.
 $$
 
-Both expressions are rational multiples of $\pi^n$ — **Tate-rational**.
+Since $B_n$ has rational coefficients, $B_n(1/K)$ is rational, and both expressions are rational multiples of $\pi^n$, that is, Tate-rational.
 
 ### Verification at low depths
 

@@ -1,37 +1,37 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T10:56:31.428599+00:00",
-  "commitSha": "fc0f9fb1406d2d5db726f9bb782ab60f82c8ca1e",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T15:49:10.634754+00:00",
+  "commitSha": "09273972229e7cf9b8135486f235f3b586bfbe5d",
   "assertions": [
     {
       "name": "Q_beta_pred_within_0.5_pct_of_codata",
-      "computed": "0.001677537638011442535960476981091610824853095031339538634011750704277993",
+      "computed": "0.00167737667521076685095188869125554798224783957631194993619514",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.005"
     },
     {
       "name": "Q_beta_pred_residual_under_2_keV",
-      "computed": "1.312393740748837458177007581843905419000234584921918127373154908547704",
+      "computed": "1.31226806462121307493975134139689052573644103029401015647007",
       "expected": 0.0,
       "passed": true,
       "tolerance": 2.0
     },
     {
       "name": "single_wrap_beats_typed_crossings",
-      "computed": "0.001312393740748837458177007581843905419000234584921918127373154908547704",
+      "computed": "0.00131226806462121307493975134139689052573644103029401015647007",
       "expected": 0.0,
       "passed": true,
-      "tolerance": 0.013661951235981984
+      "tolerance": 0.07345328940669837
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "q-beta-predicted",
   "scriptFile": "q_beta_predicted.py",
-  "scriptHash": "b8dbcda9f9c7",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "432617ab817b",
+  "scriptCommitSha": "9b26334add4ceb7790599457028db8a4c95af779",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,14 +39,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -67,41 +64,41 @@
   ],
   "parameters": {
     "m_e_MeV": "0.51099895069",
-    "q_0_50dps": "1.109978595642739046681795129380001752700065561029011556974045769999095"
+    "q_0_50dps": "1.109978582751380807591669095610768879874499121873578736072814240181799"
   },
   "data": {
     "energy_scale_E_0": {
-      "E_0_full_MeV": "4.227482819850349871542277045668884623156341688571772431979230847606849",
+      "E_0_full_MeV": "4.545031763484319061471796356555445471736524035266565067230642107947518",
       "E_0_full_formula": "m_e / (q_0 (q_0 - 1)) = m_e c_q² ℏ_q",
       "E_0_calibrated_MeV": "4.1549250300084931033542380034303330229973926723012532144561483931274",
       "E_0_calibrated_formula": "Q_β_CODATA / |Δ(net)|",
-      "agreement_pct": "1.746308039683412830227296841970871166211766477284260276921163889168368",
+      "agreement_pct": "9.389019793578045353144191535254573678807982462846057959977810976052994",
       "residual_attribution": "0.75% residual is the brane-tower correction: the derived expression uses single-level c_q² ℏ_q, while the calibrated value implicitly includes the full tower of n and p (per beta-decay-energy-scale.md §Calibration cross-check)."
     },
     "q_beta_prediction": {
-      "Q_beta_pred_MeV": "0.7836458037407488374581770075818439054190002345849219181273731549085477",
+      "Q_beta_pred_MeV": "0.7836458273746212130749397513413968905257364410302940101564700701024648",
       "Q_beta_pred_formula": "Q_β = m_e · |q² - 2q - 1| · (q+1) / (2q³)  (single-wrap symbolic form per prop:neutron-qvalue-symbolic). The L_± and e^- contributions cancel exactly at single wrap; Q-value comes entirely from γ + σ_0 + σ_1 channels.",
-      "Q_beta_codata_MeV": "0.78233341",
-      "err_pct": "0.1677537638011442535960476981091610824853095031339538634011750704277993",
-      "err_keV": 1.3123937407488375,
-      "err_ppb": 1677537.6380114425,
+      "Q_beta_codata_MeV": "0.78233355931",
+      "err_pct": "0.1677376675210766850951888691255547982247839576311949936195138501331107",
+      "err_keV": 1.312268064621213,
+      "err_ppb": 1677376.675210767,
       "residual_attribution": "+0.17% / +1.31 keV is the brane-tower truncation residual: derived E_0 = m_e/(q(q-1)) is the single-level Planck-tick approximation; exact tower-summed E_0 absorbs this 0.17%. Closure path: Workplan 2 Phase 2 50-dps m_e_Hecke lift."
     },
     "q_beta_typed_crossings_legacy": {
-      "Q_beta_pred_MeV": "0.795995361235981984479479531852261338061230198036373727829870741571601",
+      "Q_beta_pred_MeV": "0.8557868487166983675849936701807568564529017630691422436609775956771768",
       "Q_beta_pred_formula": "|Δ(net)| · E_0_full  (typed-crossings 6-term, Δ(net) = -0.18829 from beta-decay-energy-scale.witness.json)",
-      "err_pct": "1.746308039686300049422602551546576294272054421959778993699213430192248",
+      "err_pct": "9.388998916457381696440275920950490773712960672141135336026161206194107",
       "comment": "Legacy 6-term decomposition that gave +0.747% error (the L_± and e^- channels picked up small asymmetric contributions that exactly cancel at single wrap). Replaced by the single-wrap symbolic form above (4.5x improvement). Kept here only for cross-check."
     },
     "observable_virtual_split": {
-      "Q_observable_MeV": "0.4653207439390403136568116016516624344887571087984164844343868441839418",
+      "Q_observable_MeV": "0.5002734846089706068944664870344675938061065873431977657993759134111319",
       "Q_observable_formula": "|Δ(obs)| · E_0  (ℓ ≥ 2 terms: Hopf links L_±, trefoil e^-)",
-      "Q_observable_fraction": 0.5937896198994782,
-      "Q_virtual_MeV": "0.3306746172969418821968089227180924806863253726821884012125683259762808",
+      "Q_observable_fraction": 0.638392328693936,
+      "Q_virtual_MeV": "0.3555133641077279879421153573622423362366130034982180646878034455942982",
       "Q_virtual_formula": "|Δ(virt)| · E_0  (ℓ < 2 terms: γ, σ_0, σ_1)",
-      "Q_virtual_fraction": 0.42196948636547277,
-      "sum_obs_plus_virt_MeV": "0.7959953612359821958536205243697549151750824814806048856469551701602226",
-      "sum_residual_MeV": 2.113741409925175e-16,
+      "Q_virtual_fraction": 0.45366586752432886,
+      "sum_obs_plus_virt_MeV": "0.8557868487166985948365818443967099300427195908414158304871793590054302",
+      "sum_residual_MeV": 2.2725158817421595e-16,
       "physical_interpretation": "Observable component (58.46%) is the topologically non-trivial part — physical kinetic energy released in the β-decay event. Virtual component (41.54%) is the gauge / vacuum-debt contribution that cancels in asymptotic states. See beta-decay-energy-scale.md §'Observable vs virtual: Q_{≥2}'."
     }
   },
@@ -109,21 +106,47 @@
     "phase": "0b.4 (FULL Q_β chain wired; nucleon + light-nucleus masses stubbed)",
     "calibration_inputs_loaded": {
       "CAL-1_m_e_MeV": "0.51099895069",
-      "CAL-2_q_0": "1.109978595642739046681795129380001752700065561029011556974045769999095",
-      "CAL-3_Q_beta_MeV": "0.78233341 (cross-check only; predicted by framework below)"
+      "q_0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+      "CAL-3_Q_beta_MeV": "0.78233355931 (cross-check only; predicted by framework below)"
     },
     "wired_predictions": {
-      "E_0_N0_MeV": "4.185980824010171367799724430485258393389751702536966425209855759395583",
-      "E_0_full_MeV": "4.227482819850349871542277045668884623156341688571772431979230847606849",
+      "E_0_N0_MeV": "4.185981363294475896945062158759008410143486890879604982783672079638251",
+      "E_0_full_MeV": "4.545031763484319061471796356555445471736524035266565067230642107947518",
       "E_0_calibrated_MeV": "4.1549250300084931033542380034303330229973926723012532144561483931274",
-      "E_0_N0_vs_calibrated_pct": 0.7474453516581209,
-      "E_0_full_vs_calibrated_pct": 1.7463080396834127,
-      "Q_beta_predicted_MeV": "0.7836458037407488374581770075818439054190002345849219181273731549085477",
-      "Q_beta_observable_MeV": "0.4653207439390403136568116016516624344887571087984164844343868441839418",
-      "Q_beta_virtual_MeV": "0.3306746172969418821968089227180924806863253726821884012125683259762808",
+      "E_0_N0_vs_calibrated_pct": "0.7474583310572829079959981331814038530975618819727271427698202300854679",
+      "E_0_full_vs_calibrated_pct": "9.389019793578045353144191535254573678807982462846057959977810976052994",
+      "Q_beta_predicted_MeV": "0.7836458273746212130749397513413968905257364410302940101564700701024648",
+      "Q_beta_observable_MeV": "0.5002734846089706068944664870344675938061065873431977657993759134111319",
+      "Q_beta_virtual_MeV": "0.3555133641077279879421153573622423362366130034982180646878034455942982",
       "Q_beta_codata_MeV": "0.7823334100000222",
-      "Q_beta_pred_vs_codata_pct": 0.16775376379830184,
-      "Q_beta_observable_fraction": 0.5937896198994782
+      "Q_beta_pred_vs_codata_pct": "0.1677567847446238852222274432705579058989740661131806430492841889958436",
+      "Q_beta_observable_fraction": "0.6383923286939359894038056538634255991923740562143741507686066084140756"
+    },
+    "two_term_borromean_diagnostics": {
+      "lean_ref": "QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm",
+      "E_0_scale_hierarchy_matter_MeV": "0.51099895069",
+      "Delta_m_QCD_e21_E0_full_MeV": "1.762459294675425012364429571508137182559538660598826457327197046912306",
+      "Delta_m_QCD_e21_E0_N0_MeV": "1.745156903161526229212193489020445293282415506520266705412072437933908",
+      "Delta_m_QCD_e21_alpha_bind_MeV": "1.561084261257677414188929737497950133262491822413532724074819172777622",
+      "weighting_canonical": "derived quantum trace Tr(K^{⊗3}·)/[2]_q³ (qou-99qc)",
+      "scored_insertion": "covariant all-pairs (owner 2026-11-20 16:44): M_p and Delta_m are 0 on V³",
+      "M_p_QED_conn_scored_MeV": "0.0",
+      "Delta_m_QED_conn_scored_MeV": "0.0",
+      "M_p_QED_conn_derived_adjacent_MeV": "0.00009012425726681670053551740004765723944259265432699459309766048515150533",
+      "M_p_QED_conn_plain_MeV": "0.0002200772938039829398522939043936757017829810275198477740369324709216481",
+      "M_p_QED_conn_Kp_MeV": "0.0002442810826723042242804662119960528355577449213326005035268436012160211",
+      "Delta_m_QED_conn_derived_adjacent_MeV": "-0.0001272243009639021347035416845376732613848582895941121596145781666526023",
+      "Delta_m_QED_conn_plain_MeV": "-0.0003316960446051788476748025469556392599104915533008665044371960648384364",
+      "Delta_m_QED_conn_KnKp_MeV": "-0.0003448404561014011873464089885750038857782362718932732088777773818339185",
+      "Delta_m_QED_conn_Kp3_MeV": "-0.0003558998334735001321029748545580163936852554471136192339271071951328095",
+      "Delta_m_QED_conn_q_MeV": "-0.0003681755054950952090688729058742475166553607409542584130064868292854182",
+      "Q_beta_kashiwara_n2_MeV": "0.7828047135826016080473666995942314565150482003564383843299652571291489",
+      "Q_beta_kashiwara_n2_two_term_scored_MeV": "0.7828047135826016080473666995942314565150482003564383843299652571291489",
+      "Q_beta_kashiwara_n2_two_term_derived_adjacent_MeV": "0.7826774892816377059126631579096937832536633420668442721703506789624963",
+      "Q_beta_kashiwara_n2_two_term_plain_MeV": "0.7824730175379964291996918970472758172551377088031375178255280610643104",
+      "Q_beta_kashiwara_n2_two_term_KnKp_MeV": "0.7824598731265002068600202906056564526292699640845451111210874797473149",
+      "Q_beta_kashiwara_n2_two_term_Kp3_MeV": "0.782448813749128107915263724739673440121362944909324765096038149934016",
+      "Q_beta_kashiwara_n2_two_term_q_MeV": "0.7824365380771065128382978266883572089983928396154841259169587702998634"
     },
     "stubbed_predictions": [
       "proton_mass_mev",
@@ -136,6 +159,6 @@
     "owner_directive_2026_05_10": "do not use LO -- use full. look at discussion on observable vs nonobservable energy in case of beta decay. Per this directive: do NOT pull mass predictions from LO ρ_K (which is tautological by |tr_M| cancellation) or Strategy-3 (which has the multiplicative T1 bug). Q_β has a clean FULL chain — wired above. Nucleon + light-nucleus masses don't yet have a FULL chain implementation; stubs raise NotImplementedError pointing at the blockers.",
     "handoff_doc": "docs/audits/2026-05-10-workplan-0b-script-rewire-handoff.md"
   },
-  "q0Anchor": "muon",
-  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

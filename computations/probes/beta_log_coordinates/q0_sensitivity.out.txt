@@ -1,0 +1,7 @@
+(1, 2) (2, 1) s_p 12.049 s_d 12.049 dB_strong 0.0 d(dB)/dlnq MeV 0.0
+(6, 8) (7, 7) s_p 12.036 s_d 12.036 dB_strong 0.0 d(dB)/dlnq MeV 0.0
+(8, 10) (9, 9) s_p 12.032 s_d 12.031 dB_strong -3.9538 d(dB)/dlnq MeV -47.454
+(19, 21) (20, 20) s_p 12.026 s_d 12.026 dB_strong -3.2503 d(dB)/dlnq MeV -39.011
+(27, 33) (28, 32) s_p 12.021 s_d 12.02 dB_strong -7.9497 d(dB)/dlnq MeV -95.174
+(38, 52) (39, 51) s_p 12.016 s_d 12.015 dB_strong -9.0239 d(dB)/dlnq MeV -107.69
+1.3953964710235596

@@ -1,0 +1,1 @@
+**:defterm[Monad]{#monad}.** A monad on $\mathbf{C}$ is an endofunctor $T$ with natural transformations $\eta \colon \mathrm{id} \Rightarrow T$ and $\mu \colon TT \Rightarrow T$ satisfying the associativity and unit laws.

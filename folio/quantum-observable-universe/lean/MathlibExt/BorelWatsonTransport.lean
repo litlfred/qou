@@ -42,7 +42,7 @@
 
 import Mathlib.Analysis.Complex.PhragmenLindelof
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Complex
 
@@ -68,4 +68,4 @@ theorem differentiableOn_comp_inv {E : Type*} [NormedAddCommGroup E]
     exact (differentiableAt_id.inv hw0).differentiableWithinAt
   exact hg.comp hinv (fun z hz => inv_re_pos hz)
 
-end QOU.Mathlib.Borel
+end Borel

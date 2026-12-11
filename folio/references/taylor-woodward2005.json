@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "taylor-woodward2005",
+  "library": {
+    "docId": "arxiv-math-0305113v3",
+    "dir": "library/arxiv-math-0305113v3",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "$6j$ symbols for $U_q(\\mathfrak{sl}_2)$ and non-Euclidean tetrahedra",
+  "author": [
+    {
+      "family": "Taylor",
+      "given": "Yuka U."
+    },
+    {
+      "family": "Woodward",
+      "given": "Christopher T."
+    }
+  ],
+  "container-title": "Selecta Mathematica (N.S.)",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0305113",
+  "note": "arXiv:math/0305113. Volume and pages as cited in Dupuis–Girelli–Livine 2014 ref. [10] (library/arxiv-1403.7482v1); DOI not verified. Ingested at library/arxiv-math-0305113v3/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Theorem 1.0.1 gives the asymptotics of U_q(sl_2) 6j symbols for spherical tetrahedra with edge lengths l_ab = 2 pi (k j_ab + 1/2)/r(k); Section 9 (Thm 9.0.6) states the hyperbolic case at real q with Gram matrix G_-(l)_ab = -cosh(l_ab), without proof; Prop 4.1.1 is the q-Schulten–Gordon three-term recursion. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04).",
+  "volume": "11",
+  "page": "539–571"
+}

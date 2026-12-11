@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arinkin-gaitsgory2015",
+  "type": "article-journal",
+  "title": "Singular support of coherent sheaves and the geometric Langlands conjecture",
+  "author": [
+    {
+      "family": "Arinkin",
+      "given": "Dima"
+    },
+    {
+      "family": "Gaitsgory",
+      "given": "Dennis"
+    }
+  ],
+  "container-title": "Selecta Mathematica (N.S.)",
+  "volume": "21",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "page": "1-199",
+  "URL": "https://arxiv.org/abs/1201.6343"
+}

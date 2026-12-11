@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "koelink1996qkrawtchouk",
+  "type": "article",
+  "title": "q-Krawtchouk polynomials as spherical functions on the Hecke algebra of type B",
+  "author": [
+    {
+      "family": "Koelink",
+      "given": "Hendrik T."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/q-alg/9605040",
+  "note": "arXiv:q-alg/9605040v1 (28 May 1996), Report 96-07 Univ. Amsterdam. UNVERIFIED: journal ref (believed Trans. Amer. Math. Soc. 352 (2000)) from memory. ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. Zonal spherical functions of the type B Hecke algebra over the type A_{n-1} subalgebra are q-Krawtchouk polynomials."
+}

@@ -56,7 +56,7 @@ U_SUB = B * HBAR_Q ** 2  # 0.008517234550156142… (matches witness)
 
 # Targets
 C2_TARGET = mp.mpf("-1.0")
-C3_TARGET = mp.mpf("-2.06934257711516783787971951725")
+C3_TARGET = __import__("qbeta_utils").c3_proton_extracted(60)
 
 VOL_41 = 2 * mp.im(mp.polylog(2, mp.exp(1j * mp.pi / 3)))  # 2·Cl₂(π/3) = 6Λ(π/3) ≈ 2.02988
 

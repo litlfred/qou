@@ -1,0 +1,165 @@
+{
+  "probe": "isobar_ground_state_chain_probe",
+  "q0Anchor": "proton",
+  "q0": "1.109978582751380807591669095610768879874",
+  "hypotheses": {
+    "H-add": "B = E0 sum_edges (w0 P0 + w1 P1) as an operator",
+    "H-var": "nucleus = most-bound state at fixed T_z"
+  },
+  "graph": "open chain A=14 (ruled atom word, A-1 bonds)",
+  "chain_spectrum_A14": {
+    "0.0": {
+      "dim": 3432,
+      "lambda_min": "-6.026724661862170461241134583764146249116",
+      "residual_min": "2.03e-36",
+      "T_of_min": "0.0",
+      "lambda_max": "3.249999999999999999999999999999999979929",
+      "T_of_max": "7.0"
+    },
+    "1.0": {
+      "dim": 3003,
+      "lambda_min": "-5.780492604462411638835593281090057498207",
+      "residual_min": "9.03e-36",
+      "T_of_min": "1.0",
+      "lambda_max": "3.249999999999999999999999999999999969344",
+      "T_of_max": "7.0"
+    },
+    "2.0": {
+      "dim": 2002,
+      "lambda_min": "-5.028280176085795160474839267858479999291",
+      "residual_min": "2.0e-36",
+      "T_of_min": "2.0",
+      "lambda_max": "3.249999999999999999999999999999999996137",
+      "T_of_max": "7.0"
+    },
+    "3.0": {
+      "dim": 1001,
+      "lambda_min": "-3.855020976627253397816372653037698984647",
+      "residual_min": "9.32e-35",
+      "T_of_min": "3.0",
+      "lambda_max": "3.249999999999999999999999999999999999954",
+      "T_of_max": "7.0"
+    },
+    "4.0": {
+      "dim": 364,
+      "lambda_min": "-2.35414917452628504583998265736770209661",
+      "residual_min": "1.82e-35",
+      "T_of_min": "4.0",
+      "lambda_max": "3.25",
+      "T_of_max": "7.0"
+    },
+    "5.0": {
+      "dim": 91,
+      "lambda_min": "-0.6166180078366154369180357888187237922815",
+      "residual_min": "9.05e-38",
+      "T_of_min": "5.0",
+      "lambda_max": "3.25",
+      "T_of_max": "7.0"
+    },
+    "6.0": {
+      "dim": 14,
+      "lambda_min": "1.275072087818176392981868317006068782767",
+      "residual_min": "2.53e-51",
+      "T_of_min": "6.0",
+      "lambda_max": "3.25",
+      "T_of_max": "7.0"
+    },
+    "7.0": {
+      "dim": 1,
+      "lambda_min": "3.25",
+      "residual_min": "0.0",
+      "T_of_min": "7.0",
+      "lambda_max": "3.25",
+      "T_of_max": "7.0"
+    }
+  },
+  "chain_gap_T1_minus_T0": "0.2462320573997588224055413026740887509093",
+  "rotor_ratio": {
+    "1.0": "0.24623205739975882241",
+    "2.0": "0.33281482859212510026",
+    "3.0": "0.36195061420581951057",
+    "4.0": "0.36725754873358854154",
+    "5.0": "0.36067377693503700162",
+    "6.0": "0.34770460712763556449",
+    "7.0": "0.3313115950665060879"
+  },
+  "per_letter": {
+    "V(2)^3 [ruled B]": {
+      "w1_gt_w0": true,
+      "T_14C": 7,
+      "T_14N": 7,
+      "dB_strong_14N_minus_14C_MeV_E0_ruled": "2.00966431733003551160188493759e-37",
+      "dB_strong_14N_minus_14C_MeV_E0_order0": "1.98993506801630312350831531714e-37",
+      "kappa_eff_MeV_E0_ruled": "1.0048321586650177558009424688e-37",
+      "kappa_eff_over_kappa_star_comparison": "8.31539356724e-38",
+      "complete_graph_kappa_MeV_E0_ruled": "-0.0094926027259963311191631431931"
+    },
+    "e = q - s2": {
+      "w1_gt_w0": true,
+      "T_14C": 7,
+      "T_14N": 7,
+      "dB_strong_14N_minus_14C_MeV_E0_ruled": "1.85370374204268185228435664463e-35",
+      "dB_strong_14N_minus_14C_MeV_E0_order0": "1.83550558677606142036228922852e-35",
+      "kappa_eff_MeV_E0_ruled": "9.26851871021340926142178322317e-36",
+      "kappa_eff_over_kappa_star_comparison": "7.67007506638e-36",
+      "complete_graph_kappa_MeV_E0_ruled": "-0.875592657100165591276692477302"
+    },
+    "T = (s2+s2^-1)/2": {
+      "w1_gt_w0": false,
+      "T_14C": 1,
+      "T_14N": 0,
+      "dB_strong_14N_minus_14C_MeV_E0_ruled": "0.534230000589681343817490410089",
+      "dB_strong_14N_minus_14C_MeV_E0_order0": "0.528985365064424959434806313276",
+      "kappa_eff_MeV_E0_ruled": "0.267115000294840671908745205045",
+      "kappa_eff_over_kappa_star_comparison": "0.22104849412",
+      "complete_graph_kappa_MeV_E0_ruled": "1.08481000855700239044931808194"
+    },
+    "s2": {
+      "w1_gt_w0": false,
+      "T_14C": 1,
+      "T_14N": 0,
+      "dB_strong_14N_minus_14C_MeV_E0_ruled": "0.43045024727151917599563118454",
+      "dB_strong_14N_minus_14C_MeV_E0_order0": "0.426224436934765861891268262424",
+      "kappa_eff_MeV_E0_ruled": "0.21522512363575958799781559227",
+      "kappa_eff_over_kappa_star_comparison": "0.178107517077",
+      "complete_graph_kappa_MeV_E0_ruled": "0.874074342344224733530087623248"
+    },
+    "B10": {
+      "w1_gt_w0": false,
+      "T_14C": 1,
+      "T_14N": 0,
+      "dB_strong_14N_minus_14C_MeV_E0_ruled": "1.32826065600357479874278013136",
+      "dB_strong_14N_minus_14C_MeV_E0_order0": "1.31522087348370998073291087507",
+      "kappa_eff_MeV_E0_ruled": "0.664130328001787399371390065682",
+      "kappa_eff_over_kappa_star_comparison": "0.549594776566",
+      "complete_graph_kappa_MeV_E0_ruled": "2.69717247630177132630767164563"
+    },
+    "B10 reverse": {
+      "w1_gt_w0": false,
+      "T_14C": 1,
+      "T_14N": 0,
+      "dB_strong_14N_minus_14C_MeV_E0_ruled": "0.96147175167265693269114225679",
+      "dB_strong_14N_minus_14C_MeV_E0_order0": "0.952032804215967997510850481242",
+      "kappa_eff_MeV_E0_ruled": "0.480735875836328466345571128395",
+      "kappa_eff_over_kappa_star_comparison": "0.397828430848",
+      "complete_graph_kappa_MeV_E0_ruled": "1.95236916310962576574655728808"
+    }
+  },
+  "checks": {
+    "X2a: lowest state of each T_z sector has T = |T_z| (S^2 on the mpmath vector)": true,
+    "X2b: lambda_min(T) strictly increasing in T (Lieb-Mattis ordering)": true,
+    "residuals of every lambda_min below 1e-30 (Ritz values certified)": true,
+    "X1: lambda_max = 13/4 with T = 7 in every T_z sector": true,
+    "X3: chain tower is not an exact T(T+1) rotor (ratio varies by > 1e-3)": true,
+    "X1: ruled V(2)^3 gives T = 7 for 14C and 14N and strong dB = 0": true,
+    "X4: A=3 lowest state of T_z=1/2 has T=1/2 (mirror pair share it; strong dB = 0)": true
+  },
+  "comparison_only": {
+    "kappa_star_MeV": "1.2084",
+    "source": "PR #10932"
+  },
+  "fitted_parameters": 0,
+  "inputs": {
+    "edge_witness": "computations/probes/edge_isospin_channels/edge-isospin-channels.witness.json"
+  }
+}

@@ -1,0 +1,20 @@
+PASS M1 state is S=1/2 (Σσ·σ = −3) for p and n
+PASS M1 Coulomb factors p 0, n −1/3  p 0, n -1/3
+PASS M1 magnetic factors p 4/3, n 1  p 4/3, n 1
+PASS M1 both n−p factors −1/3
+PASS M2 operator sign reproduces hydrogen (triplet above singlet)
+PASS M2 sign: ΔE_C coefficient < 0, ΔE_M coefficient > 0  magnetic opposes Coulomb in m_n − m_p
+PASS M3 reproduces #10962 arm A at c=1 (−0.4558312608)  -0.455831260842
+PASS M3 c = q0^2 gives ≈ −0.3700 MeV  -0.36997715422
+PASS U two units give one energy (≤1e-40 MeV)
+PASS M4 ratio ≈ −0.027  -0.02733202848
+PASS M4 ΔE_M ≈ +0.010 MeV  0.01011222612
+PASS M5 total stays above −0.37 MeV (short of band)  -0.3598649281
+
+  EM Coulomb (c=q0^2)  = -0.3699771542 MeV
+  EM magnetic (arm)    = 0.01011222612 MeV
+  EM total (arm)       = -0.3598649281 MeV
+  form factors: <λ̄_π/r> = 0.5448881237, <λ̄_N/r> = 0.08105351187
+  literature QED part (comparison only): -0.58 / -1.00 / -1.30 MeV
+
+12/12 checks pass

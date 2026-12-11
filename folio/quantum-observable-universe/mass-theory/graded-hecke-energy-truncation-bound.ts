@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:graded-hecke-energy-truncation-bound",
+export default conjecture({
+  label: "conj:graded-hecke-energy-truncation-bound",
+  renamedFrom: ["prop:graded-hecke-energy-truncation-bound"],
   title:
     "Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",
   lean: {
@@ -22,6 +23,7 @@ export default proposition({
     "klr-module",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:gs-graded-markov-trace-existence` (owner: propagation runs both ways). Flip back when `conj:gs-graded-markov-trace-existence` is proved." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration graded_hecke_energy_truncation_bound proves the vanishing of the coefficients outside $[0, \\ell(K,q)]$ by projecting the fields vanishes_above and vanishes_below of the hypothesis class GradedMarkovTraceDescent, so it assumes the conclusion; the bound for the graded dimensions of Hom spaces into the KLR module $\\mathfrak{M}_K$ is not formalised." },
     {
       kind: "caveat",

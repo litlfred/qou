@@ -1,0 +1,68 @@
+{
+ "q0": "693736614219613004744793184756730549921561951171/625000000000000000000000000000000000000000000000",
+ "polynomial": "(B - 1)(B + q^2)(B + q^-2)",
+ "rows": [
+  {
+   "block": 0,
+   "bond": 0,
+   "dim": 1,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 0,
+   "bond": 1,
+   "dim": 1,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 1,
+   "bond": 0,
+   "dim": 8,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 1,
+   "bond": 1,
+   "dim": 8,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 2,
+   "bond": 0,
+   "dim": 27,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 2,
+   "bond": 1,
+   "dim": 27,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 3,
+   "bond": 0,
+   "dim": 48,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 3,
+   "bond": 1,
+   "dim": 48,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 4,
+   "bond": 0,
+   "dim": 42,
+   "minpoly_vanishes": true
+  },
+  {
+   "block": 4,
+   "bond": 1,
+   "dim": 42,
+   "minpoly_vanishes": true
+  }
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

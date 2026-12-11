@@ -39,7 +39,7 @@ namespace QOU.SchurWeyl
 variable {K : Type*} [Field K]
 namespace SeminormalRep
 
-open QOU.Mathlib QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
+open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
 /-- **The Markov condition for `wenzlWeight r (q²)`, at every integer level `r`.**
 

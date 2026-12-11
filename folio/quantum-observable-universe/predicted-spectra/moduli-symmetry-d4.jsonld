@@ -26,7 +26,7 @@
     "d4-action",
     "golden-octet"
   ],
-  "leanRef": "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4",
+  "leanRef": "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_statement",
   "text": "moduli-symmetry-d4.md",
   "leanSource": "moduli-symmetry-d4.lean",
   "provenance": "authored"

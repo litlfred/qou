@@ -30,7 +30,7 @@ Nothing here is Hecke-specific and nothing is archimedean: `[Field K]`,
 `[Ring A]`, `[Algebra K A]`, per §7c.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Matrix
 
@@ -102,4 +102,4 @@ theorem exists_ne_zero_forall_mul_eq_zero_of_traceWeight_eq_zero
 
 end Transport
 
-end QOU.MathlibExt
+end MathlibExt

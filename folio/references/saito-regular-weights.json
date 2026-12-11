@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "saito-regular-weights",
+  "type": "article-journal",
+  "title": "Duality for regular systems of weights",
+  "author": [
+    {
+      "family": "Saito",
+      "given": "Kyoji"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "container-title": "Asian J. Math. 2, 983-1047",
+  "note": "Duality among weight systems; table of exceptional weight systems (W12 255/255, Z11 238/245). Journal details UNVERIFIED. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

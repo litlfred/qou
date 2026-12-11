@@ -1,4 +1,5 @@
 import QOU.MassTheory.PairSkeinMassConventionD
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # QOU.HadronicMass.pair_skein_mass_formula
@@ -53,7 +54,10 @@ mass. -/
 theorem pair_skein_mass_formula_of_pairMassD {K : Type*} [Field K] (q : K)
     (μ : ℕ → K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     pair_skein_mass_formula q μ (fun a b => pairMassD q (μ a) (μ b)) :=
-  fun a b => pairMassD_closed q (μ a) (μ b) hq hq2
+  fun a b => by
+    show pairMassD q (μ a) (μ b) = _
+    rw [pairMassD_closed q (μ a) (μ b) (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq2),
+      Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Species exchange is antisymmetric with the Skein coefficient**:
 `𝒮_ab − 𝒮_ba = (q − q⁻¹)(μ_a − μ_b)`. The factor `q² + 1` cancels, because

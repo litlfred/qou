@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "The cell structures of certain lattices",
+    "version": "image-only scan, no text layer; identity taken from folio/references/conway-sloane1991.json, not read off the scan",
+    "document_number": "chapter in Miscellanea Mathematica (Springer, 1991)",
+    "date": "1991",
+    "publisher": "Springer"
+  },
+  "source": {
+    "file": "litlfred/qou-private@2ec34800a11a:uploads/structure.pdf",
+    "sha256": "5ab0558091db18080a84555ebe792a5bbca554f6cf7eb78986a943d175b3af12",
+    "bytes": 1059683,
+    "mtime": "2026-11-30T22:52:59Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/2ec34800a11a/uploads/structure.pdf"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner-rulings row 384 (2026-11-30): the copyright card on the six publisher-copyright uploads went unanswered, so its default stands and full text stays out of public qou; structure, claims and licence only. Copyright Springer-Verlag."
+  }
+}

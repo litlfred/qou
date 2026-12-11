@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Variational equations of the categorical action",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-action"
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/prop-palatini-trace-reversal"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-variational-equations"
@@ -24,7 +25,7 @@
     "yang-mills",
     "einstein"
   ],
-  "leanRef": "qou:QOU.Core.variational_equations",
+  "leanRef": "qou:QOU.VariationalEquations.variational_equations",
   "text": "variational-equations.md",
   "leanSource": "variational-equations.lean",
   "provenance": "authored"

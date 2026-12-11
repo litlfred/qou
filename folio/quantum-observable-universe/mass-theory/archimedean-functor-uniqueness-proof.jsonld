@@ -5,17 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-archimedean-functor-uniqueness",
+  "@id": "papers/quantum-observable-universe/blocks/rem-archimedean-functor-uniqueness-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:archimedean-functor-uniqueness",
-  "kind": "proof",
-  "title": "Proof of archimedean realisation uniqueness",
+  "label": "rem:archimedean-functor-uniqueness-sketch",
+  "kind": "remark",
+  "title": "Argument sketch for archimedean realisation uniqueness",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness"
+    "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness",
   "text": "archimedean-functor-uniqueness-proof.md",
   "provenance": "authored"
 }

@@ -649,8 +649,8 @@ theorem sum_partsOf_eq_sum_depthOneShapes (k : ℕ) (hk : 2 ≤ k) (g : List ℕ
 `ν`-system restricts to the `k − 1` shapes of `depthOneShapes k`, each with multiplicity `1`. -/
 theorem depthOne_mixedMoment_eq_depthOneShapes_sum (k : ℕ) (hk : 2 ≤ k) :
     ((partsOf k).map
-        (fun l => tilt 0 (sytDim l) * (hookCount l (k - 1) : ℝ) * (omega3 k l : ℝ))).sum
-      = ((depthOneShapes k).map (fun l => tilt 0 (sytDim l) * (omega3 k l : ℝ))).sum := by
+        (fun l => tiltZero (sytDim l) * (hookCount l (k - 1) : ℝ) * (omega3 k l : ℝ))).sum
+      = ((depthOneShapes k).map (fun l => tiltZero (sytDim l) * (omega3 k l : ℝ))).sum := by
   rw [sum_partsOf_eq_sum_depthOneShapes k hk _ (fun l hl hnm => by
     rw [hookCount_depthOne_eq_zero_of_not_mem k (by omega) l hl hnm]
     push_cast

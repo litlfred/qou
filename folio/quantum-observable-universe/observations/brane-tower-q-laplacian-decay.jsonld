@@ -12,16 +12,14 @@
   ],
   "label": "prop:brane-tower-q-laplacian-decay",
   "kind": "proposition",
-  "title": "Brane-tower convergence: q-Laplacian exponential decay drives the $\\hbar_q^{2n}$ tail bound",
+  "title": "Brane-tower convergence: the q-heat resolvent bounds the $\\hbar_q^{2n}$ tower on every mode",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-non-commutative-probability-dictionary",
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/def-q-heat-equation",
+    "papers/quantum-observable-universe/blocks/def-q-resolvent",
+    "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-brane-tower-q-laplacian-decay"
-  ],
-  "cites": [
-    "references/wenzl1988"
   ],
   "tags": [
     "brane-tower",
@@ -32,7 +30,7 @@
     "issue-649",
     "established"
   ],
-  "leanRef": "qou:QOU.Observations.brane_tower_q_laplacian_decay",
+  "leanRef": "qou:QOU.Observations.BraneTowerResolvent.resolventMode_sub_le",
   "text": "brane-tower-q-laplacian-decay.md",
   "provenance": "authored"
 }

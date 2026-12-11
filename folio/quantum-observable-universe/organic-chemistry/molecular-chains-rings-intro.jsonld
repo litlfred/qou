@@ -17,5 +17,8 @@
     "references/flapan2000"
   ],
   "text": "molecular-chains-rings-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

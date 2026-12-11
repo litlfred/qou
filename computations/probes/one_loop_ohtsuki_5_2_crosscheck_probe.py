@@ -99,9 +99,11 @@ PRINTED_DIGITS = 10
 def main() -> int:
     import snappy
 
-    y0 = mp.findroot(lambda t: (t - 1) ** 3 - t,
-                     mp.mpc(OHTSUKI_Y0_RE, OHTSUKI_Y0_IM),
-                     tol=mp.mpf(10) ** -120)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    # (t-1)^3 - t = t^3 - 3t^2 + 2t - 1; Ohtsuki's y0 is the root with Im > 0
+    y0 = all_roots_mp([1, -3, 2, -1])[1]
     omega = mp.e ** (-mp.pi * 1j / 4) * mp.sqrt((1 - y0) / (2 * y0 + 1))
     paper_omega = mp.mpc(OHTSUKI_OMEGA_RE, OHTSUKI_OMEGA_IM)
 

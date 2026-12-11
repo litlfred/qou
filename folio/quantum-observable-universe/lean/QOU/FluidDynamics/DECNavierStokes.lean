@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import QOU.Core.QStep
 
 /-!
 # Discrete-exterior-calculus identities of the q-Navier–Stokes system
@@ -247,8 +248,7 @@ end Ordered
 section Viscosity
 
 /-- Substrate grain `ℏ_q = 1 − q⁻¹` (`def:aether-parameter`). -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := 1 - q⁻¹
-
+def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
 /-- The q-NS kinematic viscosity as *introduced* in `def:q-navier-stokes`:
 `ν_q = ½(1 − q⁻¹)`. This file does not derive it. -/
 def nuQ {K : Type*} [Field K] (q : K) : K := (1 - q⁻¹) / 2

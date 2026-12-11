@@ -36,7 +36,7 @@ and `u ∈ [0, 1)` (`pt_injective`); the components are the cycles of the strand
 * `pt w p k u` — the point at parameter `u` on piece `k` of the pass of the strand starting at
   position `p`.
 * `closureComp w r` — the polygon of the component through `r`.
-* `closureLink w` — the closure, a `PolygonalLink (Fin 3 → ℝ)`.
+* `closureLink w` — the closure, a `PolygonalLink ℝ (Fin 3 → ℝ)`.
 
 ## What is a THEOREM here
 
@@ -486,7 +486,7 @@ noncomputable def compVerts (r : Fin n) (i : ℕ) : Fin 3 → ℝ :=
 lemma five_le_passLen : 5 ≤ passLen w := by unfold passLen; omega
 
 /-- **The component through `r`**, as a polygon. -/
-noncomputable def closureComp (r : Fin n) : Polygon (Fin 3 → ℝ) where
+noncomputable def closureComp (r : Fin n) : Polygon ℝ (Fin 3 → ℝ) where
   n := period w r * passLen w - 1
   two_le := by
     have := period_pos w r; have := five_le_passLen w
@@ -588,7 +588,7 @@ lemma repOf_mem (a : Fin (reps w).card) : repOf w a ∈ reps w :=
 
 /-- **The geometric closure of a braid word**, a polygonal link in `ℝ³`. Its components are
 the cycles of the strand permutation `endPerm w`, one for each representative in `reps w`. -/
-noncomputable def closureLink : PolygonalLink (Fin 3 → ℝ) :=
+noncomputable def closureLink : PolygonalLink ℝ (Fin 3 → ℝ) :=
   PolygonalLink.ofPieceInjective (reps w).card (fun a => closureComp w (repOf w a))
     (by
       intro a b i j u u' hu hu' h

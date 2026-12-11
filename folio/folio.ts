@@ -37,15 +37,6 @@ export default folio({
       url: "/viewer/#/view/speculative-open-problems",
     }),
     paperRef({
-      dir: "pl-knot-topology",
-      title: "Polygonal Knots, Braid Closures and Surfaces",
-      description:
-        "Formally verified PL knot theory in three-space: polygonal links up to " +
-        "Delta-moves, unknots, and geometric closures of braid words.",
-      tags: ["knot-theory", "pl-topology", "formalization", "mathlib-contrib"],
-      url: "/viewer/#/view/pl-knot-topology",
-    }),
-    paperRef({
       dir: "unital-groebner-bases",
       title: "Unital Gröbner--Shirshov Bases over Arbitrary Commutative Ground Rings",
       description:
@@ -63,6 +54,16 @@ export default folio({
         "deformation of a commutative one by a skewed-Poisson structure.",
       tags: ["formal-groups", "skew-poisson", "formalization"],
       url: "/viewer/#/view/leitner2005-formal-groups",
+    }),
+    paperRef({
+      dir: "fothleitner2003-quaternionic-flags",
+      title: "Geometry of Four-Vector Fields on Quaternionic Flag Manifolds",
+      description:
+        "Foth and Leitner, CMP 238 (2003), with errata: quatrisson " +
+        "structures, the Bruhat normal form over the quaternions, and " +
+        "the invariant 4-vector fields on HP^1.",
+      tags: ["quaternionic-flags", "quatrisson", "formalization"],
+      url: "/viewer/#/view/fothleitner2003-quaternionic-flags",
     }),
     paperRef({
       dir: "visualizer",

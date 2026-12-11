@@ -29,7 +29,9 @@ namespace QOU.HeckeTemperleyLieb.TLVacuumRow
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLRootOfUnity
 
-variable {K : Type*} [Field K]
+section
+
+variable {K : Type*} [CommRing K]
 
 /-- `ζ·[n+1] = ζ^{n+1} + [n]`. -/
 theorem zeta_mul_qInt_succ (ζ : Kˣ) (n : ℕ) :
@@ -68,21 +70,43 @@ theorem qInt_ne_zero {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)
   rw [zpow_natCast] at h2
   exact hζ.pow_ne_one_of_pos_of_lt (by omega) (by omega) h2
 
+/-- **Vacuum row, ring form.** Over a commutative ring, for any Markov trace on the
+Temperley–Lieb tower at loop value `δ = ζ + ζ⁻¹` with `δε = 1`, if `[j + 1]` is a unit for `j ≤ n`
+then `δ^{n+1} τ(p_n) = S_{0,n+1} = [n+2]`. -/
+theorem vacuum_row_eq_sMatrix_of_isUnit {ζ : Kˣ} (k : ℕ) {ε : K}
+    (T : MarkovTower ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) ε)
+    (hε : ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) * ε = 1) (n : ℕ) (hn : n + 1 ≤ k)
+    (hu : ∀ j ≤ n, IsUnit (qIntBal ζ (j + 1))) :
+    ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) ^ (n + 1) * T.τ n (jw ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) n) =
+      sMatrix ζ k 0 ⟨n + 1, by omega⟩ := by
+  have hg : ∀ j ≤ n, IsUnit (qint ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) (j + 1)) := fun j hj => by
+    rw [qint_eq_qInt]; exact hu j hj
+  rw [tau_jw_of_isUnit T hε n hg (fun m hm => jw_spec_of_isUnit _ m (fun j hj => hg j (by omega))),
+    qint_eq_qInt]
+  have hs : sMatrix ζ k 0 ⟨n + 1, by omega⟩ = qIntBal ζ (n + 2) := by
+    simp only [sMatrix, Fin.val_zero]; congr 1; ring
+  rw [hs, mul_left_comm, ← mul_pow, hε, one_pow, mul_one]
+
+end
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
 /-- **Vacuum row from the Jones–Wenzl trace.** For any Markov trace on the Temperley–Lieb tower at
 loop value `δ = ζ + ζ⁻¹` with `δε = 1`, `ζ` a primitive `2(k+2)`-th root of unity, the unnormalised
 trace of the Jones–Wenzl projector on `n + 1` strands is the `S`-matrix entry `S_{0,n+1} = [n+2]`,
-for every `n + 1 ≤ k`. -/
+for every `n + 1 ≤ k`. Field-bound: at a primitive root `[m] ≠ 0`, and a nonzero element is a unit
+only over a field. -/
 theorem vacuum_row_eq_sMatrix {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) {ε : K}
     (T : MarkovTower ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) ε)
     (hε : ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) * ε = 1) (n : ℕ) (hn : n + 1 ≤ k) :
     ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) ^ (n + 1) * T.τ n (jw ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) n) =
-      sMatrix ζ k 0 ⟨n + 1, by omega⟩ := by
-  have hg : ∀ j ≤ n, qint ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) (j + 1) ≠ 0 := fun j hj => by
-    rw [qint_eq_qInt]; exact qInt_ne_zero k hζ (by omega) (by omega)
-  rw [tau_jw T hε n hg (fun m hm => jw_spec _ m (fun j hj => hg j (by omega))), qint_eq_qInt]
-  have hs : sMatrix ζ k 0 ⟨n + 1, by omega⟩ = qIntBal ζ (n + 2) := by
-    simp only [sMatrix, Fin.val_zero]; congr 1; ring
-  rw [hs, mul_left_comm, ← mul_pow, hε, one_pow, mul_one]
+      sMatrix ζ k 0 ⟨n + 1, by omega⟩ :=
+  vacuum_row_eq_sMatrix_of_isUnit k T hε n hn fun j hj =>
+    (qInt_ne_zero k hζ (by omega) (by omega)).isUnit
+
+end FieldForm
 
 /-! ## Non-vacuity
 

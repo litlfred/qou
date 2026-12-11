@@ -1,0 +1,186 @@
+{
+  "engine": "mpmath+sympy",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T11:40:35.427909+00:00",
+  "commitSha": "919a5ad203c82f49e415966d29c5cef2aef3311f",
+  "assertions": [
+    {
+      "name": "prediction_A_pass",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_B_pass",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    },
+    {
+      "name": "prediction_C_pass",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "spin-orbit-from-twist",
+  "scriptFile": "spin_orbit_from_twist_probe.py",
+  "scriptHash": "a257141fa241",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/spin_orbit_from_twist/spin_orbit_from_twist_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/spin_orbit_from_twist/spin_orbit_from_twist_probe.py"
+  },
+  "description": "Spin-orbit C and orbit-orbit D from the ribbon twist (Reading R-J: q-oscillator rotational term on the total J). Preregistered; nothing wired; bean qou-jn4w.",
+  "parameters": {
+    "q0": "1.1099785827513808076"
+  },
+  "data": {
+    "q0": "1.10997858275",
+    "tau_ln_q0": "0.10434072032",
+    "A": {
+      "rot_order0": "0",
+      "rot_order1": "l*(-l - 1)",
+      "RJ_ls_coef": "-2",
+      "RJ_l2_part": "-l*(l + 1)",
+      "pass_": true
+    },
+    "RJ_exact": {
+      "gap": {
+        "closures": [
+          2,
+          14,
+          28,
+          70,
+          76,
+          106,
+          148
+        ],
+        "hits": 2,
+        "false_pos": 5
+      },
+      "rms_heavy_before": "10.308488765",
+      "rms_heavy_after": "19.083622",
+      "dE_magic": {
+        "28": "-0.690964764749",
+        "50": "-0.536152464485",
+        "82": "1.59939632355",
+        "126": "2.4235372112"
+      }
+    },
+    "RJsub": {
+      "gap": {
+        "closures": [
+          2,
+          6,
+          8,
+          14,
+          28,
+          44,
+          56
+        ],
+        "hits": 3,
+        "false_pos": 4
+      },
+      "rms_heavy_before": "10.308488765",
+      "rms_heavy_after": "42.5159196601",
+      "dE_magic": {
+        "28": "-1.99595000885",
+        "50": "-2.67048349407",
+        "82": "3.81899470097",
+        "126": "7.99733867822"
+      }
+    },
+    "MHO_208Pb_comparison": {
+      "gap": {
+        "closures": [
+          2,
+          8,
+          20,
+          28,
+          50,
+          82,
+          126
+        ],
+        "hits": 7,
+        "false_pos": 0
+      },
+      "rms_heavy_before": "10.308488765",
+      "rms_heavy_after": "10.022812549",
+      "dE_magic": {
+        "28": "-0.0902404287743",
+        "50": "-0.617504720304",
+        "82": "-1.11374173158",
+        "126": "-0.991733645475"
+      }
+    },
+    "D_comparison": {
+      "C_RJ": "-0.208681440639",
+      "D_RJ": "-0.10434072032",
+      "C_MHO": "-0.14",
+      "D_MHO": "-0.024",
+      "C_ratio": "1.49058171885",
+      "D_ratio": "4.34753001331",
+      "CD_RJ": 2,
+      "CD_MHO": "5.83333333333",
+      "tau_over_tau_Raychev": "4.75399673408"
+    },
+    "E_window": {
+      "scan": "tau' = 0.001..0.120 step 0.001",
+      "n_ok": 0,
+      "lo": null,
+      "hi": null,
+      "width_frac_of_scan": "0.0",
+      "ln_q0_inside": false
+    },
+    "E_fine": {
+      "scan": "tau' = 0.0001..0.15 step 0.0001",
+      "best_hits": 5,
+      "best_at": [
+        "0.0198",
+        [
+          2,
+          8,
+          20,
+          40,
+          70,
+          82,
+          126
+        ]
+      ],
+      "mu_ok_min": "0.1",
+      "mu_ok_max": "0.85",
+      "mu_1_ok": false
+    },
+    "predictions": {
+      "A_pass": true,
+      "B_pass": false,
+      "C_pass": false
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

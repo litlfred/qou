@@ -42,12 +42,13 @@ export default proposition({
   title:
     "The 1-loop prefactor law splits: the exponent $-1/2$ is normalisation-invariant and measured, and the constant $k = 2^{-1/2}$ is forced by the saddle condition rather than calibrated on $4_1$",
   lean: {
-    ref: "qou:QOU.OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half",
+    ref: "qou:OneLoopPrefactorInvariance.k_const_iff_exponent_neg_half",
     validation: "validated",
   },
   uses: [
     // conj:b1-hyperbolic-rows-theorem removed (qou-tm3c): the .md is about the DGLZ / van der Veen saddle point and never cites the depth correspondence.
   ],
+  proofs: ["prf:one-loop-prefactor-provenance"],
   cites: [
     "dimofte-gukov-lenells-zagier-2009",
     "gukov-murakami-2008",

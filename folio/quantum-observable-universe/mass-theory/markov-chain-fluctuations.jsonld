@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-markov-lambda-knot-operations",
     "papers/quantum-observable-universe/blocks/conj-jet-convergence-classical-limit",
-    "papers/quantum-observable-universe/blocks/prop-hecke-convergence-bound",
+    "papers/quantum-observable-universe/blocks/rem-hecke-convergence-bound",
     "papers/quantum-observable-universe/blocks/prop-q-gaussian-obstruction-at-q0"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-markov-lambda-knot-operations",

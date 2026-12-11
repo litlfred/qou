@@ -1,0 +1,33 @@
+{
+ "$comment": "Exclusions for scripts/saddle-exactness-audit.py (milestone qou-sdx0): scope -> file -> {marker: reason}. A marker is excluded only where the saddle location is nonetheless exact (closed form, or Z-polynomial + root selector, critical equation proved). Classified 2026-12-04; a reviewer may move an entry back.",
+ "lean": {
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge.lean": {
+   "decimal": "rational bracket [23/10, 24/10] isolating the real root of t^3 - 3t^2 + 2t - 1; the location is a root of an explicit Z-polynomial, isolated by a rational bracket; the IVT/choice only inhabits it",
+   "ivt": "the location is a root of an explicit Z-polynomial, isolated by a rational bracket; the IVT/choice only inhabits it"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
+   "choice": "realRoot is the root in (0,1) of y^3 - 2y^2 + 3y - 1 (realRoot_spec); the location is a root of an explicit Z-polynomial, isolated by a rational bracket; the IVT/choice only inhabits it"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean": {
+   "ivt": "exists_real_root of y^3 - 2y^2 + 3y - 1 on (0,1); the location is a root of an explicit Z-polynomial, isolated by a rational bracket; the IVT/choice only inhabits it"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume.lean": {
+   "compact": "compactness gives a maximiser; the critical equation then pins it exactly at y = pi/4"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume.lean": {
+   "compact": "compactness gives a maximiser; the critical equation then pins it exactly at a = 3pi/4"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle.lean": {
+   "compact": "compactness gives a minimiser; the critical equation then pins it exactly at 5pi/3"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SaddleOffsetZeroCut.lean": {
+   "ivt": "the zero is located by the exact rational cut (893108/10^7, 893109/10^7); IVT only inhabits it (qou-sdx1)"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Core/FiveTwoArgSector.lean": {
+   "doc:numeric": "docstring text moved verbatim from Transcendental/Nuclear/FiveTwoArgSector.lean by the S1 strangler split; it recalls a measured margin of a sign inequality that the file then proves, and states no saddle location. The saddle is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean": {
+   "doc:numeric": "doc paragraphs about probes and numerical checks sit in the same comment block as the word saddle after the S1 split moved declarations to Core/FiveTwoSaddleSumRule.lean; the location is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1 and the sum rule is proved."
+  }
+ }
+}

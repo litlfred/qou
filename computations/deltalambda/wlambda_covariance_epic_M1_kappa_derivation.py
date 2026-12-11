@@ -82,6 +82,10 @@ from fractions import Fraction as F
 from pathlib import Path
 
 from mpmath import mp, mpf, nstr
+import sys
+import sympy as sp
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from closed_form_cuts import T, to_mpf, u_hat_exact  # noqa: E402
 
 mp.dps = 30
 
@@ -107,7 +111,10 @@ def W(t):
 
 
 def f_quad(m):
-    return mp.quad(lambda t: W(t) * mp.sin(t) * mp.sin(m * t), [0, mp.pi])
+    """int_0^pi W(t) sin t sin(m t) dt, EXACT (sympy antiderivative; the name is kept
+    for the callers). Was mp.quad; milestone qou-sdx0, bean sdx9."""
+    w_sp = sp.cos(T) * (sp.pi / 2 - T) + sp.sin(T)
+    return to_mpf(sp.pi / 2 * u_hat_exact([(w_sp, 0, sp.pi)], m))
 
 
 def f_closed(m):

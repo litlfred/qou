@@ -71,7 +71,7 @@ from derived_chi_catalogue_matrix_m import (  # noqa: E402
     ISOSPIN_DEGENERACY_NOTE,
     _word_for_braid_word_3a,
 )
-from derived_chi_catalogue_matrix_m_mpfr import chi_rust_at_q_mpf  # noqa: E402
+from derived_chi_catalogue_matrix_m_mpfr import chi_rust_at_q_mpf_batch  # noqa: E402
 from chi_path_sum_seminormal import (  # noqa: E402
     NotLevelLocal, build_segments, chi_lambda_path_sum, segments_of,
 )
@@ -239,6 +239,13 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
                  if len(tuple(s)) <= 2 and y_table.get(tuple(s)) is not None)
     step = max(1, n_todo // 20)
     last_log = t0
+    gp_chi = {}
+    if backend != "path-sum":
+        # One Geck–Pfeiffer reduction for every computed λ (bean qou-mtx9);
+        # values identical to the per-shape call.
+        todo = [tuple(s) for s in shapes
+                if len(tuple(s)) <= 2 and y_table.get(tuple(s)) is not None]
+        gp_chi = dict(zip(todo, chi_rust_at_q_mpf_batch(todo, n_strands, word, q)))
     for shape in shapes:
         shape_t = tuple(shape)
         # Convention D (Wenzl level r = 2) vanishes identically on >2-row
@@ -252,7 +259,7 @@ def compute_atom(atom: str, q: mp.mpf, fresh: bool = False,
         if backend == "path-sum":
             chi = chi_lambda_path_sum(shape_t, n, word, q, _segs=segs)
         else:
-            chi = chi_rust_at_q_mpf(shape_t, n_strands, word, q)
+            chi = gp_chi[shape_t]
         contrib = mp.mpf(str(y_lam)) * chi
         running += contrib
         per_partition.append({

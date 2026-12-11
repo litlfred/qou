@@ -1,0 +1,161 @@
+{
+ "schema": "witness/v1",
+ "producer": "computations/probes/braided_averaging/braided_averaging_probe.py",
+ "audit_only": true,
+ "free_parameters": 0,
+ "q0Anchor": "proton",
+ "convention": "D",
+ "reads_measured_values": false,
+ "result": {
+  "2": {
+   "E_plus_MeV": "2.13063837805",
+   "c^(A+1)": {
+    "C_single": "1.04370620853",
+    "C_avg_primary": "1.04370620853",
+    "C_avg_uniform": "1.04370620853",
+    "C_full_trace": "1.38492439156",
+    "B_single_MeV": "2.22376050331",
+    "B_avg_primary_MeV": "2.22376050331",
+    "B_avg_uniform_MeV": "2.22376050331"
+   },
+   "Delta2_s1": {
+    "C_single": "1.04370620853",
+    "C_avg_primary": "1.04370620853",
+    "C_avg_uniform": "1.04370620853",
+    "C_full_trace": "1.38492439156",
+    "B_single_MeV": "2.22376050331",
+    "B_avg_primary_MeV": "2.22376050331",
+    "B_avg_uniform_MeV": "2.22376050331"
+   },
+   "chain": {
+    "C_single": "1.04370620853",
+    "C_avg_primary": "1.04370620853",
+    "C_avg_uniform": "1.04370620853",
+    "C_full_trace": "1.38492439156",
+    "B_single_MeV": "2.22376050331",
+    "B_avg_primary_MeV": "2.22376050331",
+    "B_avg_uniform_MeV": "2.22376050331"
+   }
+  },
+  "3": {
+   "E_plus_MeV": "4.5996184569",
+   "c^(A+1)": {
+    "C_single": "1.61477574334",
+    "C_avg_primary": "1.72688189277",
+    "C_avg_uniform": "1.72851513768",
+    "C_full_trace": "2.44346866394",
+    "B_single_MeV": "7.42735231283",
+    "B_avg_primary_MeV": "7.94299782686",
+    "B_avg_uniform_MeV": "7.95051013032"
+   },
+   "Delta2_s1": {
+    "C_single": "0.600857024105",
+    "C_avg_primary": "1.13709537291",
+    "C_avg_uniform": "1.14490768794",
+    "C_full_trace": "2.93259930317",
+    "B_single_MeV": "2.76371305803",
+    "B_avg_primary_MeV": "5.23020486449",
+    "B_avg_uniform_MeV": "5.2661385329"
+   },
+   "chain": {
+    "C_single": "1.08932264973",
+    "C_avg_primary": "1.44545418582",
+    "C_avg_uniform": "1.45064257221",
+    "C_full_trace": "1.91801557033",
+    "B_single_MeV": "5.01046856522",
+    "B_avg_primary_MeV": "6.64853775169",
+    "B_avg_uniform_MeV": "6.6724023495"
+   }
+  },
+  "4": {
+   "E_plus_MeV": "8.2971487661",
+   "c^(A+1)": {
+    "C_single": "3.39810773533",
+    "C_avg_primary": "3.83971367307",
+    "C_avg_uniform": "3.8496427801",
+    "C_full_trace": "5.27606976918",
+    "B_single_MeV": "28.1946054032",
+    "B_avg_primary_MeV": "31.8586755647",
+    "B_avg_uniform_MeV": "31.9410588429"
+   },
+   "Delta2_s1": {
+    "C_single": "1.63928313692",
+    "C_avg_primary": "2.2893505565",
+    "C_avg_uniform": "2.31074861283",
+    "C_full_trace": "7.06520273534",
+    "B_single_MeV": "13.6013760567",
+    "B_avg_primary_MeV": "18.995082145",
+    "B_avg_uniform_MeV": "19.1726250017"
+   },
+   "chain": {
+    "C_single": "1.13693281262",
+    "C_avg_primary": "2.09388138469",
+    "C_avg_uniform": "2.11809123859",
+    "C_full_trace": "2.65630654673",
+    "B_single_MeV": "9.43330068334",
+    "B_avg_primary_MeV": "17.3732453473",
+    "B_avg_uniform_MeV": "17.5741181067"
+   }
+  },
+  "5": {
+   "E_plus_MeV": "13.5884918505",
+   "c^(A+1)": {
+    "C_single": "9.17078207641",
+    "C_avg_primary": "10.5751389965",
+    "C_avg_uniform": "10.6183099522",
+    "C_full_trace": "13.7638460733",
+    "B_single_MeV": "124.617097508",
+    "B_avg_primary_MeV": "143.700190072",
+    "B_avg_uniform_MeV": "144.286818252"
+   },
+   "Delta2_s1": {
+    "C_single": "5.3452026844",
+    "C_avg_primary": "6.34926405105",
+    "C_avg_uniform": "6.40180103928",
+    "C_full_trace": "19.4558946879",
+    "B_single_MeV": "72.6332431164",
+    "B_avg_primary_MeV": "86.2769228146",
+    "B_avg_uniform_MeV": "86.990821251"
+   },
+   "chain": {
+    "C_single": "1.18662383521",
+    "C_avg_primary": "3.01970738386",
+    "C_avg_uniform": "3.08742295652",
+    "C_full_trace": "3.67878372802",
+    "B_single_MeV": "16.1244283144",
+    "B_avg_primary_MeV": "41.0332691766",
+    "B_avg_uniform_MeV": "41.9534216839"
+   }
+  },
+  "6": {
+   "E_plus_MeV": "20.9963559179",
+   "c^(A+1)": {
+    "C_single": "30.6540816214",
+    "C_avg_primary": "35.1334416312",
+    "C_avg_uniform": "35.3064199199",
+    "C_full_trace": "43.3109119587",
+    "B_single_MeV": "643.62400806",
+    "B_avg_primary_MeV": "737.674245111",
+    "B_avg_uniform_MeV": "741.306158826"
+   },
+   "Delta2_s1": {
+    "C_single": "20.3625761046",
+    "C_avg_primary": "21.9454160111",
+    "C_avg_uniform": "22.0587302389",
+    "C_full_trace": "61.581393969",
+    "B_single_MeV": "427.539895298",
+    "B_avg_primary_MeV": "460.773765336",
+    "B_avg_uniform_MeV": "463.152951193"
+   },
+   "chain": {
+    "C_single": "1.238486664",
+    "C_avg_primary": "4.30542418304",
+    "C_avg_uniform": "4.45214805692",
+    "C_full_trace": "5.0948373162",
+    "B_single_MeV": "26.0037067971",
+    "B_avg_primary_MeV": "90.3982185249",
+    "B_avg_uniform_MeV": "93.4788852024"
+   }
+  }
+ }
+}

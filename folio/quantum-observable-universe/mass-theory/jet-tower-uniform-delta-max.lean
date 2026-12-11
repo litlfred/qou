@@ -74,15 +74,16 @@ theorem geometric_tail_bound_abstract
     exact pow_nonneg (le_of_lt hbarQSq_pos) _
   · linarith
 
-/-- **Trivial-delta skeleton instance.**  Sets `delta ≡ 0` and
-    `delta_max = 0`; the uniform bound `|0| ≤ 0` reduces to `0 ≤ 0`.
-    Encodes none of the actual jet-tower binding content but
-    discharges the §3b-cond hypothesis. -/
--- Ref: [leitner2026] conj:jet-tower-uniform-delta-max §"Skeleton"
-instance canonical (ρ : Type*) : JetTowerUniformDeltaMax ρ where
-  delta := fun _ => 0
-  delta_max := 0
-  delta_max_nonneg := le_refl 0
-  uniform_bound := fun _ _ => by simp
+/-! ## Retired 2026-12-04: the `canonical` instance
+
+    This file used to end with `instance canonical (ρ : Type*) : JetTowerUniformDeltaMax ρ`
+    setting `delta ≡ 0`, `delta_max = 0`. That carrier encodes none of the jet-tower binding
+    content, yet as an instance it silently discharged every `[JetTowerUniformDeltaMax ρ]`
+    hypothesis, so a theorem conditional on the class proved nothing about the brane tower.
+    Retired to the Recycle Bin on owner consent (card "All 7 fixes", 2026-12-04 07:54Z; red-team
+    `docs/audits/2026-12-04-gg-derivation-chain-red-team.md`):
+    `fsh-guts/retired-decls/2026-12-04-gg-red-team/mass-theory/jet-tower-uniform-delta-max.lean`,
+    bin commit `e9772f65b`. The class is now deliberately **uninstantiated** — the honest open
+    state of `conj:jet-tower-uniform-delta-max`. Do not add a trivial instance back. -/
 
 end QOU.BraidKnot

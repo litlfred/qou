@@ -21,13 +21,13 @@
     "groebner-basis",
     "remainder"
   ],
-  "leanRef": "ugb:UGB.GrobnerShirshov.isNormalForm",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.remainderModuleTilde",
   "text": "remainder-module.md",
   "leanSource": "remainder-module.lean",
   "meta": {
     "paperNumber": "4",
     "paperLocation": "§2, p. 4",
-    "formalStatus": "related-different-statement"
+    "formalStatus": "states-definition"
   },
   "provenance": "authored"
 }

@@ -45,23 +45,36 @@ PROVENANCE IN AUTHORING. Block `authorNotes` record exact source theorem/equatio
         <bpmn:documentation>Writes topic-area shortlists, queries bibliographic/scientific databases, ingests into `library/` + `folio/references/` + `bib-verification/`, triages relevancy, and records provenance in block `authorNotes` and `cites[]`.</bpmn:documentation>
         <bpmn:extensionElements><bootstrap.processes:role ref="authoring-agent"/></bpmn:extensionElements>
         <bpmn:flowNodeRef>StartEvent_ResearchTopic</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RescanLibrary</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_ScopeShortlist</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_QueryDatabases</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_AccessGated</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_IngestKG</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_AssessRelevancy</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_RecordProvenance</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UsefulnessReport</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>EndEvent_ProvenanceLinked</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
 
     <bpmn:startEvent id="StartEvent_ResearchTopic" name="Research topic or&#10;block authoring opened">
       <bpmn:documentation>Entered whenever a niche research agent investigates a mathematical/physical question or an authoring agent drafts/updates content blocks grounded in external results or datasets.</bpmn:documentation>
-      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0</bpmn:outgoing>
     </bpmn:startEvent>
 
+    <bpmn:serviceTask id="Task_RescanLibrary" name="Re-scan the held library&#10;for THIS question">
+      <bpmn:documentation>Owner, 2026-12-04: "some of it ingested long ago w/o 'is it useful' and for only very specific context ... so that the Library can be re-looked at whenever there is a new question to see if there's anything relevant." Every new question re-reads the whole held library, whatever each document was ingested for: run `scripts/library-question-scan.py "&lt;question terms&gt;"` (BM25 over titles, INDEX.md briefs, manifest narratives, candidate statements and reference notes), open the top hits, and record per hit a verdict (on point / background / not relevant) in the audit doc's literature section. A referenced (fair-use) hit holds only identity and a result index: read the uploaded copy in qou-private before judging it. "Nothing held on point" is a recorded answer.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="evidence-gathering-and-provenance" />
+        <bootstrap.processes:skill ref="corpus-grep-checklist" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:serviceTask>
+
     <bpmn:serviceTask id="Task_ScopeShortlist" name="Write topic areas &amp;&#10;shortlist papers/data">
-      <bpmn:documentation>Check existing `library/` and `folio/references/` holdings first, then write up the topic areas under study and a concrete shortlist of papers, theorems, and datasets needed for each.</bpmn:documentation>
+      <bpmn:documentation>With the library re-scan's hits in hand, write up the topic areas under study and a concrete shortlist of papers, theorems, and datasets needed for each.</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="evidence-gathering-and-provenance" />
         <cat-harness.processes:bean op="note" />
@@ -71,7 +84,7 @@ PROVENANCE IN AUTHORING. Block `authorNotes` record exact source theorem/equatio
     </bpmn:serviceTask>
 
     <bpmn:serviceTask id="Task_QueryDatabases" name="Query DOI, arXiv, PubMed,&#10;Scholar &amp; data registries">
-      <bpmn:documentation>Retrieve bibliographic metadata, full texts, and reference datasets from Crossref/DOI, arXiv, INSPIRE-HEP, PubMed/PMC, OpenAlex/Semantic Scholar/Google Scholar, and CODATA/PDG/AME2020 without bypassing access or anti-bot gates.</bpmn:documentation>
+      <bpmn:documentation>Retrieve bibliographic metadata, full texts, and reference datasets from Crossref/DOI, arXiv, INSPIRE-HEP, PubMed/PMC, OpenAlex/Semantic Scholar/Google Scholar, and CODATA/PDG/AME2020 without bypassing access or anti-bot gates. arXiv is fetched from export.arxiv.org (api/query, pdf, src), which cloud sessions can reach; arxiv.org itself is blocked (owner, 2026-11-30).</bpmn:documentation>
       <bpmn:extensionElements>
         <bootstrap.processes:skill ref="evidence-gathering-and-provenance" />
         <cat-harness.processes:bean op="note" />
@@ -128,11 +141,22 @@ PROVENANCE IN AUTHORING. Block `authorNotes` record exact source theorem/equatio
       <bpmn:outgoing>Flow_6</bpmn:outgoing>
     </bpmn:serviceTask>
 
-    <bpmn:endEvent id="EndEvent_ProvenanceLinked" name="KG ingested &amp;&#10;provenance linked">
+    <bpmn:serviceTask id="Task_UsefulnessReport" name="Usefulness report to&#10;the research project">
+      <bpmn:documentation>Owner, 2026-12-04: "ingestion agent should report back when part of research project - was anything useful". Per source (newly ingested or re-found by the library scan): what it proves or unblocks, which open gaps and threads it helps, and the impact; "nothing useful" is reported too. Written in the audit doc's `## Usefulness report` and sent to the project chat; each helped thread is messaged. See `document-intake` §Usefulness report.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="document-intake" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="EndEvent_ProvenanceLinked" name="KG ingested &amp;&#10;provenance linked">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
     </bpmn:endEvent>
 
-    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_ResearchTopic" targetRef="Task_ScopeShortlist" />
+    <bpmn:sequenceFlow id="Flow_0" sourceRef="StartEvent_ResearchTopic" targetRef="Task_RescanLibrary" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Task_RescanLibrary" targetRef="Task_ScopeShortlist" />
     <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ScopeShortlist" targetRef="Task_QueryDatabases" />
     <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_QueryDatabases" targetRef="Gateway_AccessGated" />
     <bpmn:sequenceFlow id="Flow_DirectIngest" name="no" sourceRef="Gateway_AccessGated" targetRef="Task_IngestKG" />
@@ -140,73 +164,86 @@ PROVENANCE IN AUTHORING. Block `authorNotes` record exact source theorem/equatio
     <bpmn:sequenceFlow id="Flow_Uploaded" sourceRef="Task_SupplyGatedSource" targetRef="Task_IngestKG" />
     <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_IngestKG" targetRef="Task_AssessRelevancy" />
     <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_AssessRelevancy" targetRef="Task_RecordProvenance" />
-    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_RecordProvenance" targetRef="EndEvent_ProvenanceLinked" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_RecordProvenance" targetRef="Task_UsefulnessReport" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_UsefulnessReport" targetRef="EndEvent_ProvenanceLinked" />
   </bpmn:process>
 
   <bpmndi:BPMNDiagram id="BPMNDiagram_EvidenceGatheringAndProvenance">
     <bpmndi:BPMNPlane id="BPMNPlane_EvidenceGatheringAndProvenance" bpmnElement="Collaboration_EvidenceGatheringAndProvenance">
       <bpmndi:BPMNShape id="Participant_EvidenceGatheringAndProvenance_di" bpmnElement="Participant_EvidenceGatheringAndProvenance" isHorizontal="true">
-        <dc:Bounds x="40" y="40" width="1280" height="360" />
+        <dc:Bounds x="40" y="40" width="1640" height="360" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Owner_di" bpmnElement="Lane_Owner" isHorizontal="true">
-        <dc:Bounds x="70" y="40" width="1250" height="145" />
+        <dc:Bounds x="70" y="40" width="1610" height="145" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Agent_di" bpmnElement="Lane_Agent" isHorizontal="true">
-        <dc:Bounds x="70" y="185" width="1250" height="215" />
+        <dc:Bounds x="70" y="185" width="1610" height="215" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="StartEvent_ResearchTopic_di" bpmnElement="StartEvent_ResearchTopic">
         <dc:Bounds x="112" y="272" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_ScopeShortlist_di" bpmnElement="Task_ScopeShortlist">
+      <bpmndi:BPMNShape id="Task_RescanLibrary_di" bpmnElement="Task_RescanLibrary">
         <dc:Bounds x="185" y="250" width="145" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_QueryDatabases_di" bpmnElement="Task_QueryDatabases">
+      <bpmndi:BPMNShape id="Task_ScopeShortlist_di" bpmnElement="Task_ScopeShortlist">
         <dc:Bounds x="365" y="250" width="145" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_QueryDatabases_di" bpmnElement="Task_QueryDatabases">
+        <dc:Bounds x="545" y="250" width="145" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_AccessGated_di" bpmnElement="Gateway_AccessGated" isMarkerVisible="true">
-        <dc:Bounds x="545" y="265" width="50" height="50" />
+        <dc:Bounds x="725" y="265" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_SupplyGatedSource_di" bpmnElement="Task_SupplyGatedSource">
-        <dc:Bounds x="615" y="70" width="145" height="80" />
+        <dc:Bounds x="795" y="70" width="145" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_IngestKG_di" bpmnElement="Task_IngestKG">
-        <dc:Bounds x="720" y="250" width="145" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_AssessRelevancy_di" bpmnElement="Task_AssessRelevancy">
         <dc:Bounds x="900" y="250" width="145" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_RecordProvenance_di" bpmnElement="Task_RecordProvenance">
+      <bpmndi:BPMNShape id="Task_AssessRelevancy_di" bpmnElement="Task_AssessRelevancy">
         <dc:Bounds x="1080" y="250" width="145" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndEvent_ProvenanceLinked_di" bpmnElement="EndEvent_ProvenanceLinked">
-        <dc:Bounds x="1257" y="272" width="36" height="36" />
+      <bpmndi:BPMNShape id="Task_RecordProvenance_di" bpmnElement="Task_RecordProvenance">
+        <dc:Bounds x="1260" y="250" width="145" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+      <bpmndi:BPMNShape id="Task_UsefulnessReport_di" bpmnElement="Task_UsefulnessReport">
+        <dc:Bounds x="1440" y="250" width="145" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_ProvenanceLinked_di" bpmnElement="EndEvent_ProvenanceLinked">
+        <dc:Bounds x="1617" y="272" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0_di" bpmnElement="Flow_0">
         <di:waypoint x="148" y="290" /><di:waypoint x="185" y="290" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
         <di:waypoint x="330" y="290" /><di:waypoint x="365" y="290" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
         <di:waypoint x="510" y="290" /><di:waypoint x="545" y="290" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="690" y="290" /><di:waypoint x="725" y="290" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_DirectIngest_di" bpmnElement="Flow_DirectIngest">
-        <di:waypoint x="595" y="290" /><di:waypoint x="720" y="290" />
+        <di:waypoint x="775" y="290" /><di:waypoint x="900" y="290" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_AskOwnerUpload_di" bpmnElement="Flow_AskOwnerUpload">
-        <di:waypoint x="570" y="265" /><di:waypoint x="570" y="110" /><di:waypoint x="615" y="110" />
+        <di:waypoint x="750" y="265" /><di:waypoint x="750" y="110" /><di:waypoint x="795" y="110" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Uploaded_di" bpmnElement="Flow_Uploaded">
-        <di:waypoint x="760" y="110" /><di:waypoint x="792" y="110" /><di:waypoint x="792" y="250" />
+        <di:waypoint x="940" y="110" /><di:waypoint x="972" y="110" /><di:waypoint x="972" y="250" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
-        <di:waypoint x="865" y="290" /><di:waypoint x="900" y="290" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
         <di:waypoint x="1045" y="290" /><di:waypoint x="1080" y="290" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="1225" y="290" /><di:waypoint x="1260" y="290" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
-        <di:waypoint x="1225" y="290" /><di:waypoint x="1257" y="290" />
+        <di:waypoint x="1405" y="290" /><di:waypoint x="1440" y="290" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1585" y="290" /><di:waypoint x="1617" y="290" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

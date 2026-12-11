@@ -144,6 +144,8 @@ PnConvention = Literal["chi_lambda_braid", "strict_averaged", "bring_color_weigh
 def markov_z(q: mp.mpf) -> mp.mpf:
     """Markov parameter z(q) = q^3 / (q^2 + 1) — registry convention **D**.
 
+    lean-ref: qou:QOU.MathlibExt.MarkovBondRule.markovZ computes
+
     OWNER RULING 2026-08-09: convention C excised. This returned C's
     `1/(q^{1/2} + q^{-1/2}) = 0.4993203` until then; it now returns D's
     `q^3/(q^2+1) = 0.6126880`.
@@ -388,18 +390,16 @@ def closed_form_ratio(
         A = Z + N
         if A < 2:
             return mp.mpf(1)
-        ordering_list: list[str] = ["p"] * Z + ["n"] * N
-        product = mp.mpf(1)
-        for k_idx in range(A - 1):
-            nuc, next_nuc = ordering_list[k_idx], ordering_list[k_idx + 1]
-            if nuc == "p" and next_nuc == "p":
-                product *= z
-            elif nuc == "n" and next_nuc == "n":
-                product *= z - h
-            else:
-                # Q₈-weighted p-n: asymmetric 50/50 ± δ/4
-                product *= z - h * (mp.mpf(1) / 2 - delta_m_over_M / 4)
-        return product
+        n_pp = max(0, Z - 1)
+        n_nn = max(0, N - 1)
+        has_pn = Z >= 1 and N >= 1
+        f_pn = z - h * (mp.mpf(1) / 2 - delta_m_over_M / 4)
+        with mp.workdps(mp.mp.dps + 16):
+            zg = +z
+            zhg = +(z - h)
+            fpng = +f_pn
+            prod_g = (zg ** n_pp) * (zhg ** n_nn) * (fpng if has_pn else mp.mpf(1))
+        return +prod_g
 
     kinds = canonical_interface_kinds(Z, N, pn_convention=pn_convention)
     product = mp.mpf(1)

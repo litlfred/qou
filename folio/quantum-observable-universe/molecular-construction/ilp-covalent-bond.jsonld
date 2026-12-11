@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-ilp-covalent-bond",
+  "@id": "papers/quantum-observable-universe/blocks/rem-ilp-covalent-bond",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:ilp-covalent-bond",
-  "kind": "proposition",
+  "label": "rem:ilp-covalent-bond",
+  "kind": "remark",
   "title": "The $H_2$ bond word among the powers of $V_s$ is $V_s^3$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-molecular-braid",

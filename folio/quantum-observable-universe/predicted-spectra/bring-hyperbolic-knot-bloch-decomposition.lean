@@ -35,6 +35,7 @@ This file establishes the unconditional algebraic skeleton:
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- Borel regulator dimension for the cyclotomic field `Q(ζ_n)`
     with `n ≥ 3` odd: by Borel's theorem, `r_2(Q(ζ_n)) = φ(n) / 2`,

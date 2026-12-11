@@ -29,7 +29,7 @@
     "2-group",
     "instanton"
   ],
-  "leanRef": "qou:QOU.Core.emergence_to_quantum_flat",
+  "leanRef": "qou:QOU.QuantumFlatness.emergence_to_quantum_flat",
   "text": "emergence-to-quantum-flat.md",
   "leanSource": "emergence-to-quantum-flat.lean",
   "provenance": "authored"

@@ -1,1 +1,0 @@
-For $x_0 < x_1$ and $y_0 < y_1$, the :refterm[simple polygon]{#simple-polygon} with vertices $(x_1, y_0, 0)$, $(x_1, y_1, 0)$, $(x_0, y_1, 0)$, $(x_0, y_0, 0)$ is :refterm[Δ-equivalent]{#delta-equivalence} to the :refterm[unknot]{#unknot}.

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Regularity as lifting through the obstruction tower",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-blowup-yekutieli",
-    "papers/quantum-observable-universe/blocks/thm-q-ns-wellposedness"
+    "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
+    "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-blowup-yekutieli",
+  "interprets": "papers/quantum-observable-universe/blocks/def-blowup-yekutieli",
   "tags": [
     "blowup",
     "regularity",

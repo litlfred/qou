@@ -10,6 +10,11 @@ export default conjecture({
     "The q-difference kernel R is the jet-prolongation symbol, carried by the " +
     "binding q-lift module",
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict UNFORMALIZED. The prolongation operator is not constructed; the Lean has free kernel and symbol; several partial refutations already recorded.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): in [The binding q-lift module and the resurgent Stokes carrier are bar-parity conjugate faces](#conj:c1-ggm-bar-parity-faces)\n>" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): — the Door-v residual of\n>    [The binding q-lift module and the resurgent Stokes carrier are bar-parity conjugate faces](#conj:c1-ggm-bar-parity-faces). Carrying\n>    that residual needs an **odd** shift." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): > The surviving — and genuinely non-trivial — relationship between the two is\n> stated separately as\n> [The binding q-lift module and the resurgent Stokes carrier are bar-parity conjugate faces](#conj:c1-ggm-bar-parity-faces)." },

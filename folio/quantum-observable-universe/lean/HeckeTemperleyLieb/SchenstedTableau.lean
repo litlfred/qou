@@ -32,7 +32,7 @@ Specialising to `T = insertWord w` gives the semistandard insertion tableau
 the QOU RSK program into Mathlib's `numStandardYoungTableaux` world.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 open YoungDiagram List
 
@@ -103,4 +103,4 @@ def insertWordSSYT (w : List ℕ) :
 @[simp] theorem insertWordSSYT_entry (w : List ℕ) (i j : ℕ) :
     (insertWordSSYT w) i j = ((insertWord w).getD i []).getD j 0 := rfl
 
-end QOU.Mathlib.Schensted
+end Schensted

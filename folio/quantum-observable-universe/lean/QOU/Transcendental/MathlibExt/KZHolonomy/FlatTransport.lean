@@ -36,7 +36,7 @@ flatness (`defect_identity`).  No homotopy theory is needed.
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set Filter Topology Metric
 
@@ -489,4 +489,4 @@ theorem flat_transport_eq_of_endpoints {ω : E → E →L[ℝ] A} {ω' : E → E
   exact (isUnit_radialTransport hstar hfl (h₂D 0 ⟨le_rfl, zero_le_one⟩)).mul_right_cancel
     (e₁.trans e₂.symm)
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

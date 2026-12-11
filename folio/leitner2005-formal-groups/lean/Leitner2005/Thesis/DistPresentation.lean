@@ -42,7 +42,7 @@ set_option linter.unusedSectionVars false
 namespace Leitner2005.DistPresentation
 
 open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.BlockSplay
-  QOU.GrobnerShirshov.Quadratic AlgElement QOU.FormalGroups
+  QOU.GrobnerShirshov.Quadratic AlgElement FormalGroups
 
 /-! ## §1  Converse of Normal-Form Basis (`(iii) ⇒ (i)` of Composition–Diamond) -/
 
@@ -675,7 +675,7 @@ noncomputable instance : Ring (DistConvAlg G) :=
   { (inferInstance : AddCommGroup (Dist R ι)) with
     mul := conv G
     mul_assoc := conv_assoc G
-    one := QOU.FormalGroups.one
+    one := FormalGroups.one
     one_mul := one_conv G
     mul_one := conv_one G
     left_distrib := conv_add_right G

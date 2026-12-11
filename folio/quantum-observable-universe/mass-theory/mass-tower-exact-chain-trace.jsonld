@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Exact traces of the atom word and what the tower adds",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower"
+    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-mass-endomorphism-tower",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
   "tags": [
     "mass-tower",
     "markov-trace",

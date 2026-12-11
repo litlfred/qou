@@ -1,5 +1,14 @@
-import Mathlib.Tactic
-import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Star.Module
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.Star
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Observations.AlgebraicGnsEmbedding
@@ -30,48 +39,7 @@ embedding `π_GNS : H_∞(q) → L(H)` is exhibited.
 
 namespace QOU.Observations.AlgebraicGnsEmbedding
 
-universe u v
-
-open scoped BigOperators
-
-/-- **Markov-trace GNS embedding data.**
-
-A class witnessing the Jones–Wenzl GNS embedding of the inductive
-limit Hecke algebra `H_∞(q)` into bounded operators on a Hilbert
-space. Each field carries concrete content; no `True` placeholders.
-
-The carrier `A` represents `H_∞(q)`, the carrier `H` represents the
-GNS Hilbert space, and `repr` is the faithful representation. -/
-class HasMarkovGnsEmbedding (A : Type u) (H : Type v)
-    [NonUnitalNonAssocRing A] [Star A]
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] where
-  /-- The (real-valued) Markov trace. -/
-  trM : A → ℝ
-  /-- **Linearity** of `trM`. -/
-  trM_add : ∀ (x y : A), trM (x + y) = trM x + trM y
-  /-- **Traciality** (cyclicity): `tr_M(x · y) = tr_M(y · x)`. -/
-  trM_cyclic : ∀ (x y : A), trM (x * y) = trM (y * x)
-  /-- **Positivity** (every real `q > 0` under convention D): `tr_M(x* x) ≥ 0`. -/
-  trM_pos : ∀ (x : A), 0 ≤ trM (star x * x)
-  /-- **Faithfulness on the GNS quotient**:
-      `tr_M(x* x) = 0 → x ∈ trace ideal`. Encoded via an explicit
-      ideal predicate. -/
-  traceIdeal : A → Prop
-  trM_faithful : ∀ (x : A), trM (star x * x) = 0 ↔ traceIdeal x
-  /-- **The GNS representation** as a function `A → (H → H)`
-      (left multiplication on the GNS quotient, extended to H by
-      continuity). -/
-  repr : A → (H → H)
-  /-- **Linearity of `repr`** in its first argument
-      (so `repr (x + y) = repr x + repr y` pointwise). -/
-  repr_add : ∀ (x y : A) (h : H), repr (x + y) h = repr x h + repr y h
-  /-- **Multiplicativity of `repr`** (a *-homomorphism on the
-      algebra-action side). -/
-  repr_mul : ∀ (x y : A) (h : H), repr (x * y) h = repr x (repr y h)
-  /-- **Faithfulness of `repr`**: zero representation only for
-      ideal elements. -/
-  repr_faithful : ∀ (x : A), (∀ h : H, repr x h = 0) → traceIdeal x
-
+universe u
 
 /-! ### The trace ideal of a positive tracial functional is a two-sided ideal
 
@@ -240,6 +208,34 @@ theorem gns_action_faithful (tr : A →ₗ[ℝ] ℝ) (hpos : ∀ a : A, 0 ≤ tr
     (∀ b : A, tr (star (a * b) * (a * b)) = 0) ↔ tr (star a * a) = 0 := by
   refine ⟨fun h => by simpa using h 1, fun ha b => ?_⟩
   exact (markov_gns_null_ideal tr hpos hcyc).2.2.2 a b ha
+
+/-- **The algebraic GNS construction, bundled** (`prop:algebraic-gns-embedding`,
+the part that holds for every positive, tracial, hermitian functional on a real
+unital `*`-algebra). The null set `𝒩` is a two-sided ideal; the form
+`⟨[x], [y]⟩ = tr(x* y)` is well defined and definite on `A/𝒩`; left
+multiplication descends to `A/𝒩`, is a `*`-action, and is faithful on the
+quotient. Positivity of the Markov trace on `H_∞(q)` (Jones, Wenzl) and the
+Hilbert-space completion are not proved here. -/
+theorem algebraic_gns_construction (tr : A →ₗ[ℝ] ℝ) (hpos : ∀ a : A, 0 ≤ tr (star a * a))
+    (hcyc : ∀ a b : A, tr (a * b) = tr (b * a)) (hherm : ∀ a : A, tr (star a) = tr a) :
+    (tr (star (0 : A) * 0) = 0 ∧
+      (∀ x y : A, tr (star x * x) = 0 → tr (star y * y) = 0 →
+        tr (star (x + y) * (x + y)) = 0) ∧
+      (∀ a x : A, tr (star x * x) = 0 → tr (star (a * x) * (a * x)) = 0) ∧
+      (∀ x a : A, tr (star x * x) = 0 → tr (star (x * a) * (x * a)) = 0)) ∧
+    (∀ x x' y y' : A, tr (star (x - x') * (x - x')) = 0 →
+      tr (star (y - y') * (y - y')) = 0 → tr (star x * y) = tr (star x' * y')) ∧
+    (∀ x : A, tr (star x * x) = 0 ↔ ∀ y : A, tr (star y * x) = 0) ∧
+    (∀ a x x' : A, tr (star (x - x') * (x - x')) = 0 →
+      tr (star (a * x - a * x') * (a * x - a * x')) = 0) ∧
+    (∀ a x y : A, tr (star (a * x) * y) = tr (star x * (star a * y))) ∧
+    (∀ a : A, (∀ b : A, tr (star (a * b) * (a * b)) = 0) ↔ tr (star a * a) = 0) :=
+  ⟨markov_gns_null_ideal tr hpos hcyc,
+    fun _ _ _ _ hx hy => gns_form_well_defined tr hpos hherm hx hy,
+    gns_form_definite tr hpos hherm,
+    fun a _ _ hx => gns_action_well_defined tr hpos hcyc a hx,
+    gns_action_adjoint tr,
+    gns_action_faithful tr hpos hcyc⟩
 
 end PreHilbert
 

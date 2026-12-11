@@ -1,0 +1,4 @@
+U1 4.50041 lam_pi 1.41382 mN 939.002
+lam_pi omega 9.6624 B mean 8.0796 Q med 70.575
+lam_pi/2 omega 19.325 B mean 10.24 Q med 60.603
+ratios: E0[3]q/eps_F 0.36382  4*E0[3]q vs c=4 eps_F

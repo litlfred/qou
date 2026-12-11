@@ -1,0 +1,50 @@
+II, 5. Die allgemeinen Gleichungen fünften Grades. 247
+Es wird dann:
+
+ZA=-+ Ay, — Au- > (FIR — BÜHERL ihr _ HAN).
+
+Dr
+as)! A—=+4. _ Diieitze — EHER) ap,
+nE
+\=— 43; = Diet +90) "dir,
+GE
+
+so wie ferner:
+
+2 = — Ay Au= > TRETEN HR HAN) an,
+[3
+
+(19) A, = + Ayı — Dieiti — etit3k) "Air,
+uk
+N-Ht4 — Diet it) an.
+ük
+
+$ 5. Von den $Substitutionen der A, A’. Definitive Formulirung.
+
+Vermöge der geometrischen Betrachtungen, die wir voranstellten,
+ist es selbstverständlich, dass sich die Verhältnisse der gerade auf-
+gestellten A,, A,, A, (18) bei den geraden Permutationen der x, x,,
+%y, y, % genau so linear substituiren, wie die Verhältnisse der im
+vorigen Kapitel zu Grunde gelegten, mit denselben Buchstaben bezeich-
+neten Grössen; ebenso ist ersichtlich, dass sich die Verhältnisse der in (19)
+eingeführten A’ zu den Verhältnissen der A contragredient verhalten.
+Ich sage nun, dass diese Ucbereinstimmung bestehen bleibt, weun wir
+statt der Verhältnisse der A, A’ die A, A’ selber ins Auge fassen. Es
+wäre nicht schwer, die Richtigkeit dieser Behauptung aus allgemeinen
+Gründen zu beweisen; wir werden sogleich noch ($ 9) den Ansatz
+dazu geben. Einstweilen begnügen wir uns damit, die Richtigkeit aus
+den Formeln zu verificiren. Offenbar haben wir nur die beiden Ope-
+rationen S, 7 in Betracht zu ziehen, aus denen sich alle anderen
+durch Wiederholung und Combination zusammensetzen. Was zunächst
+die geraden Vertauschungen der x angeht, so haben wir in I, 3, $ 2
+als solche 8, T die nachstehenden eingeführt:
+
+|
+
+Ihnen entsprechend erhalten wir bestimmte Permutationen der a; (14)
+‚und, wenn wir diesen Rechnung tragen, für die durch (18) definirten
+A folgende Substitutionen:
+
+I: u = 41
+rt ‚ _ _ nr
+T: np nn nn mi Ui.

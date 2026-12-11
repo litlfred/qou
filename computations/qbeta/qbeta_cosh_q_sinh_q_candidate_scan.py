@@ -71,7 +71,7 @@ def main() -> int:
     two_q = q + q_inv
     two_q_half = mp.sqrt(q) + 1 / mp.sqrt(q)
 
-    EMPIRICAL = mpf("-2.0693")
+    EMPIRICAL = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
     NOMINAL = mpf("-2")
 
     print(f"q             = {fmt(q)[:30]}")

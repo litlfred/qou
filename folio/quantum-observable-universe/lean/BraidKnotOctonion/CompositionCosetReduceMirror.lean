@@ -31,7 +31,7 @@ open QOU.BraidKnot.CompositionEigenPower
 open QOU.Hecke.SymmetricCoxeter QOU.Hecke.TwBasis QOU.Hecke.Inversions
 open QOU.Hecke.IwahoriHecke Equiv
 
-variable {n : ℕ} (K : Type*) [Field K] (q : K)
+variable {n : ℕ} (K : Type*) [CommRing K] (q : K)
 
 /-- **The mirror eigenvector power**: `T_v · x_μ = q^{ℓ(v)} · x_μ` for `v ∈ S_μ`. -/
 theorem Tw_mul_xComp_of_mem (c : Composition (n + 1))

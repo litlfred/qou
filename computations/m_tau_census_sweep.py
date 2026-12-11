@@ -23,6 +23,9 @@ for the knot.
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import warnings
 
@@ -78,7 +81,7 @@ def ceiling_of(census, start: float = 60.0, step: float = 0.5,
 
 def _vol(m):
     """Hyperbolic volume as mpf at working precision — never through float()."""
-    bits = int(mp.dps * 3.3219) + 16
+    bits = int(mp.dps * _NI.LOG2_10) + 16
     return mpf(str(m.volume(bits_prec=bits)).replace(" ", ""))
 
 

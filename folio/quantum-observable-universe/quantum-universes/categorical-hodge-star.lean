@@ -24,6 +24,8 @@ That file no longer exists — the library was split, and `CatHodgeInvolution` n
   folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/Structures.lean
 -/
 
+set_option autoImplicit false
+
 open scoped Topology Manifold CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace QOU
@@ -65,5 +67,19 @@ def HodgeInvolution.IsSelfDual {V : Type*} (h : HodgeInvolution V)
 def HodgeInvolution.IsAntiSelfDual {V : Type*} [Neg V]
     (h : HodgeInvolution V) (v : V) : Prop :=
   h.star v = -v
+
+/-- Constructive primal-dual swap Hodge involution `(u, v) ↦ (v, u)` on `E ⊕ E → R`
+for any edge set `E` and type `R`. -/
+def swapHodgeInvolution (E R : Type*) : HodgeInvolution ((E ⊕ E) → R) where
+  star ω := Sum.elim (fun e => ω (Sum.inr e)) (fun e => ω (Sum.inl e))
+  star_sq ω := by funext x; cases x <;> rfl
+
+/-- Constructive identity categorical Hodge involution in any category `C` (complemented by
+the non-trivial cellular `ℚ[i]` `ModuleCat` involution `cellularCatHodgeInvolution` in
+`QOU.BringsSurface.ConstructiveRRAndCellularHodgeBridge`). -/
+def idCatHodgeInvolution {C : Type u} [CategoryTheory.Category.{v} C] (X : C) :
+    CatHodgeInvolution X where
+  star := 𝟙 X
+  star_sq := CategoryTheory.Category.id_comp (𝟙 X)
 
 end QOU

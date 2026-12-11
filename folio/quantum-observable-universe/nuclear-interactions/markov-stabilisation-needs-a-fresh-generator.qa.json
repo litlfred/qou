@@ -473,6 +473,23 @@
         "reviewed_at": "2026-11-24T09:17:42.955Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "70364e36a75e",
+          "ts": "cd2ba4119e5a",
+          "lean": "38b9abccdd34",
+          "lean_statement": "aa661bb7be01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:40.894Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Nuclear/InterfaceScalar.lean:523 markov_stabilisation_fails_on_repeat (linear tr, tr 1 = 1, tr σ = q^3/(q^2+1), σ^2 = (q-q^-1)σ+1, q>0 ⊢ tr(σσ) ≠ z·tr σ) composes markov_repeat_forces_quadratic (:481, z^2 = hz+1) with conventionD_markov_defect(_neg) (:502/:512, closed form -(q^2-q+1)(q^2+q+1)/(q^2+1)^2 < 0). These are exactly md:1-15 and the proof's steps, with the same hypotheses and generality (ordered field). No sorry."
       }
     ],
     "proof-substantive": [
@@ -1909,5 +1926,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:17:42.955Z"
+  "updated_at": "2026-12-08T00:18:40.894Z"
 }

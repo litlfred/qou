@@ -1,0 +1,9 @@
+# Per-nucleus contact-graph determinant (scope a, A = 3..8)
+Written before any run. User asked: per-nucleus contact graph, determinant through knot operations on q-power R-matrix (braid operations). The earlier pasted Turaev-Viro/Kirchhoff-Tellegen formula is not in the monograph; both candidates here are my own Readings.
+Graphs: production complex `ev.complex_for_a(A)` (edge_caps) for A = 3..8, vertices = A strands, edges = n_e (3, 6, 8, 11, 14, 18). Literature note: /mnt/project-files/yd-rmatrix-lit/findings.md (weighted matrix-tree changes by S under Y->Delta; TL state sum = Potts/Tutte).
+Candidates for the share exponent x in s = z_D^x:
+- D1 braid trace: edge word W_e (one conjugated single crossing per edge, TL sigma = q - e, tl_core.py), x1 = ln|tau(W_e)| / (n_e ln z_D). Order dependence measured over the default order, its reverse and 6 seeded random orders.
+- D2 matrix-tree determinant: weighted Laplacian with every edge weight z_D, tree weight T = z_D^(A-1) kappa(G), x2 = ln T / (n_e ln z_D), kappa the spanning-tree count from the exact reduced Laplacian determinant.
+Test: replace the exponent n_t/n_e with x on the 16 nuclei A <= 8 of the 2542-row table (rows_cache.json: no ladder, corpus Coulomb default cell, production shell), mean |error| %, against 13.17 % (n_t/n_e) and a smooth-in-A requirement.
+Predictions: P1 D1 is order dependent (spread of x1 over orders > 20 % of its value for some A >= 5). P2 D1 lowers the A <= 8 mean error below 13.17 % for the default order (share larger, 4He under-bound improves). P3 x1 is not monotone in A (0.25, 0.24, 0.35, 0.30, 0.19, 0.21 from PR 12291), so it cannot supply the smooth transition to z_D in the bulk. P4 D2 has x2 well below the triangle exponent and worsens A <= 8.
+Not tested: A > 8 (dense TL infeasible), the 8Be bridge sign, any weighting of the letters by the production caps.

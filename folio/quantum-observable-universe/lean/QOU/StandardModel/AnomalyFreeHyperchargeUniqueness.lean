@@ -68,14 +68,20 @@ up to one scale and the `u ↔ d` label, and 3 fixes the scale.  The strand-twis
 meet.  What remains open for Check A is input 1 from the categorical braid words, and input 2
 from the QOU axioms.
 
-Base: any field with `18 ≠ 0` (so `ℚ`, `ℝ`, or any characteristic other than `2, 3`).
+Base (§7c): the anomaly algebra over any commutative ring; the classification `anomalyFree_iff`
+over a domain with `18 ≠ 0`; the traces with `2` a unit; the scale (`± 1/6`, `3/8`) over a
+characteristic-zero domain in which `6` is a unit. `x / n` reads `x * Ring.inverse n`. Over a
+field these are the old hypotheses (`ℚ`, `ℝ`, or any characteristic other than `2, 3`).
 Reference: the classical uniqueness of Standard Model hypercharge from anomaly cancellation
 (Geng–Marshak 1989; Minahan–Ramond–Warner 1990).
 -/
 
 namespace QOU.StandardModel.AnomalyFreeHypercharge
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
+  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
 
 /-- Five independent abelian charges on one generation of `SU(3) × SU(2)` Weyl multiplets. -/
 structure Charges (K : Type*) where
@@ -125,10 +131,10 @@ theorem cubic_factor (c : Charges K) (h3 : anomSU3 c = 0) (h2 : anomSU2 c = 0)
   rw [hL, hd, he]
   ring
 
-/-- **Anomaly freedom forces the hypercharge ratios.**  Over a field with `18 ≠ 0`, the four
+/-- **Anomaly freedom forces the hypercharge ratios.**  Over a domain with `18 ≠ 0`, the four
 perturbative anomaly conditions hold iff the charges are a chiral solution
 `(yQ, yu, yd, yL, ye) ∈ yQ · {(1, -4, 2, -3, 6), (1, 2, -4, -3, 6)}` or vector-like. -/
-theorem anomalyFree_iff (h18 : (18 : K) ≠ 0) (c : Charges K) :
+theorem anomalyFree_iff [NoZeroDivisors K] (h18 : (18 : K) ≠ 0) (c : Charges K) :
     AnomalyFree c ↔ IsChiralSolution c ∨ IsVectorLikeSolution c := by
   constructor
   · rintro ⟨h3, h2, hg, hc⟩
@@ -170,7 +176,7 @@ theorem anomalyFree_iff (h18 : (18 : K) ≠ 0) (c : Charges K) :
         simp only [anomSU3, anomSU2, anomGrav, anomCubic, hQ, hL, he, hd] <;> ring
 
 /-- The non-degenerate case: if `yQ ≠ 0` the solution is chiral. -/
-theorem anomalyFree_chiral_of_ne_zero (h18 : (18 : K) ≠ 0) (c : Charges K)
+theorem anomalyFree_chiral_of_ne_zero [NoZeroDivisors K] (h18 : (18 : K) ≠ 0) (c : Charges K)
     (hc : AnomalyFree c) (hQ : c.yQ ≠ 0) : IsChiralSolution c := by
   rcases (anomalyFree_iff h18 c).mp hc with h | h
   · exact h
@@ -228,7 +234,7 @@ def hyp (c : Charges K) : State → K
   | .e => c.ye
 
 /-- Electric charge `T₃ + Y`. -/
-def charge (c : Charges K) (s : State) : K := twoT3 s / 2 + hyp c s
+noncomputable def charge (c : Charges K) (s : State) : K := twoT3 s * Ring.inverse 2 + hyp c s
 
 /-- Sum over the 15 states, unfolded multiplet by multiplet. -/
 theorem sum_state (f : State → K) :
@@ -256,12 +262,12 @@ theorem sum_state (f : State → K) :
   simp [Fintype.sum_sum_type, Fintype.sum_prod_type, e, add_assoc]
 
 /-- `Tr T₃² = 2` on one generation. -/
-theorem trace_T3_sq (h2 : (2 : K) ≠ 0) :
-    ∑ s : State, (twoT3 s / 2 : K) ^ 2 = 2 := by
+theorem trace_T3_sq (h2 : IsUnit (2 : K)) :
+    ∑ s : State, (twoT3 s * Ring.inverse 2 : K) ^ 2 = 2 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
   rw [sum_state]
   simp [Fin.sum_univ_succ, twoT3]
-  field_simp
-  norm_num
+  linear_combination (4 * Ring.inverse (2 : K) + 2) * e2
 
 /-- `Tr Y² = 6 yQ² + 3 yu² + 3 yd² + 2 yL² + ye²` on one generation. -/
 theorem trace_Y_sq_general (c : Charges K) :
@@ -273,10 +279,9 @@ theorem trace_Y_sq_general (c : Charges K) :
 
 /-- `Tr T₃ Y = 0`: each doublet has `T₃` summing to zero. -/
 theorem trace_T3_Y (c : Charges K) :
-    ∑ s : State, (twoT3 s / 2) * hyp c s = 0 := by
+    ∑ s : State, (twoT3 s * Ring.inverse 2) * hyp c s = 0 := by
   rw [sum_state]
   simp [Fin.sum_univ_succ, twoT3, hyp]
-  ring
 
 /-- On a chiral solution, `Tr Y² = 120 yQ²`. -/
 theorem trace_Y_sq (c : Charges K) (hc : IsChiralSolution c) :
@@ -285,88 +290,143 @@ theorem trace_Y_sq (c : Charges K) (hc : IsChiralSolution c) :
   obtain ⟨hL, he, ⟨hu, hd⟩ | ⟨hu, hd⟩⟩ := hc <;> rw [hL, he, hu, hd] <;> ring
 
 /-- `Tr Q² = Tr T₃² + Tr Y²` (the cross term vanishes). -/
-theorem trace_charge_sq (h2 : (2 : K) ≠ 0) (c : Charges K) :
+theorem trace_charge_sq (h2 : IsUnit (2 : K)) (c : Charges K) :
     ∑ s : State, charge c s ^ 2 = 2 + ∑ s : State, hyp c s ^ 2 := by
   have hsplit : ∀ s : State, charge c s ^ 2 =
-      (twoT3 s / 2 : K) ^ 2 + 2 * ((twoT3 s / 2) * hyp c s) + hyp c s ^ 2 := by
+      (twoT3 s * Ring.inverse 2 : K) ^ 2 + 2 * ((twoT3 s * Ring.inverse 2) * hyp c s) +
+        hyp c s ^ 2 := by
     intro s; unfold charge; ring
   simp only [hsplit, Finset.sum_add_distrib, ← Finset.mul_sum, trace_T3_sq h2, trace_T3_Y]
   ring
 
 /-- **The weak trace ratio on a chiral solution:** `Tr T₃² / Tr Q² = 1 / (1 + 60 yQ²)`. -/
-theorem weakTraceRatio_eq (h2 : (2 : K) ≠ 0) (c : Charges K) (hc : IsChiralSolution c)
-    (hden : 1 + 60 * c.yQ ^ 2 ≠ 0) :
-    (∑ s : State, (twoT3 s / 2 : K) ^ 2) / (∑ s : State, charge c s ^ 2) =
-      1 / (1 + 60 * c.yQ ^ 2) := by
+theorem weakTraceRatio_eq (h2 : IsUnit (2 : K)) (c : Charges K) (hc : IsChiralSolution c)
+    (hden : IsUnit (1 + 60 * c.yQ ^ 2)) :
+    (∑ s : State, (twoT3 s * Ring.inverse 2 : K) ^ 2) * Ring.inverse (∑ s : State, charge c s ^ 2) =
+      1 * Ring.inverse (1 + 60 * c.yQ ^ 2) := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have eD := Ring.mul_inverse_cancel _ hden
   rw [trace_T3_sq h2, trace_charge_sq h2, trace_Y_sq c hc]
-  have h2' : (2 : K) + 120 * c.yQ ^ 2 = 2 * (1 + 60 * c.yQ ^ 2) := by ring
-  rw [h2', div_eq_div_iff (mul_ne_zero h2 hden) hden]
-  ring
+  have hi : Ring.inverse (2 + 120 * c.yQ ^ 2) =
+      Ring.inverse 2 * Ring.inverse (1 + 60 * c.yQ ^ 2) := by
+    apply inverse_eq_of_mul_eq_one
+    linear_combination ((1 + 60 * c.yQ ^ 2) * Ring.inverse (1 + 60 * c.yQ ^ 2)) * e2 + eD
+  rw [hi]
+  linear_combination Ring.inverse (1 + 60 * c.yQ ^ 2) * e2
 
 /-- The doublet `L` has a member of zero electric charge. -/
 def HasNeutralLepton (c : Charges K) : Prop := ∃ i : Fin 2, charge c (.L i) = 0
 
 /-- **One neutral lepton fixes the scale:** on a chiral solution, `L` has a neutral member iff
 `yQ = 1/6` or `yQ = -1/6`. -/
-theorem neutral_lepton_iff [CharZero K] (c : Charges K) (hc : IsChiralSolution c) :
-    HasNeutralLepton c ↔ c.yQ = 1 / 6 ∨ c.yQ = -1 / 6 := by
+theorem six_units (h6 : IsUnit (6 : K)) :
+    (2 : K) * Ring.inverse 2 = 1 ∧ (3 : K) * Ring.inverse 3 = 1 ∧ (6 : K) * Ring.inverse 6 = 1 := by
+  have h23 : IsUnit ((2 : K) * 3) := by rwa [show (2 : K) * 3 = 6 by norm_num]
+  exact ⟨Ring.mul_inverse_cancel _ (isUnit_of_mul_isUnit_left h23),
+    Ring.mul_inverse_cancel _ (isUnit_of_mul_isUnit_right h23), Ring.mul_inverse_cancel _ h6⟩
+
+theorem neutral_lepton_iff (h6 : IsUnit (6 : K)) (c : Charges K) (hc : IsChiralSolution c) :
+    HasNeutralLepton c ↔ c.yQ = 1 * Ring.inverse 6 ∨ c.yQ = -1 * Ring.inverse 6 := by
+  obtain ⟨e2, -, e6⟩ := six_units h6
   obtain ⟨hL, -, -⟩ := hc
   unfold HasNeutralLepton charge
   constructor
   · rintro ⟨i, hi⟩
     fin_cases i <;> simp only [twoT3, hyp, hL] at hi
-    · left; linear_combination (-1 / 3 : K) * hi
-    · right; linear_combination (-1 / 3 : K) * hi
+    · left
+      linear_combination -2 * Ring.inverse (6 : K) * hi + Ring.inverse (6 : K) * e2 - c.yQ * e6
+    · right
+      linear_combination -2 * Ring.inverse (6 : K) * hi - Ring.inverse (6 : K) * e2 - c.yQ * e6
   · rintro (h | h)
-    · refine ⟨0, ?_⟩; simp only [twoT3, hyp, hL, h]; norm_num
-    · refine ⟨1, ?_⟩; simp only [twoT3, hyp, hL, h]; norm_num
+    · refine ⟨0, ?_⟩; simp only [twoT3, hyp, hL, h]
+      linear_combination 3 * Ring.inverse (6 : K) * e2 - Ring.inverse (2 : K) * e6
+    · refine ⟨1, ?_⟩; simp only [twoT3, hyp, hL, h]
+      linear_combination -3 * Ring.inverse (6 : K) * e2 + Ring.inverse (2 : K) * e6
 
 /-- **Neutral lepton iff `3/8`:** on a chiral solution (over a field of characteristic zero),
 `L` has a neutral member iff the weak trace ratio equals `3/8`. -/
-theorem neutral_lepton_iff_three_eighths [CharZero K] (c : Charges K) (hc : IsChiralSolution c)
-    (hden : 1 + 60 * c.yQ ^ 2 ≠ 0) :
+theorem neutral_lepton_iff_three_eighths [CharZero K] [NoZeroDivisors K] (h6 : IsUnit (6 : K))
+    (c : Charges K) (hc : IsChiralSolution c) (hden : IsUnit (1 + 60 * c.yQ ^ 2)) :
     HasNeutralLepton c ↔
-      (∑ s : State, (twoT3 s / 2 : K) ^ 2) / (∑ s : State, charge c s ^ 2) = 3 / 8 := by
-  rw [neutral_lepton_iff c hc, weakTraceRatio_eq two_ne_zero c hc hden,
-    div_eq_div_iff hden (by norm_num)]
+      (∑ s : State, (twoT3 s * Ring.inverse 2 : K) ^ 2) *
+        Ring.inverse (∑ s : State, charge c s ^ 2) = 3 * Ring.inverse 8 := by
+  obtain ⟨e2, -, e6⟩ := six_units h6
+  have h8 : IsUnit (8 : K) := by
+    have := ((isUnit_of_mul_eq_one _ _ e2).mul (isUnit_of_mul_eq_one _ _ e2)).mul
+      (isUnit_of_mul_eq_one _ _ e2)
+    rwa [show (2 : K) * 2 * 2 = 8 by norm_num] at this
+  have e8 := Ring.mul_inverse_cancel _ h8
+  have eD := Ring.mul_inverse_cancel _ hden
+  rw [neutral_lepton_iff h6 c hc, weakTraceRatio_eq (isUnit_of_mul_eq_one _ _ e2) c hc hden]
   constructor
-  · rintro (h | h) <;> rw [h] <;> ring
+  · rintro (h | h) <;> rw [h]
+    · rw [inverse_eq_of_mul_eq_one (b := 3 * Ring.inverse (8 : K)) (by
+        linear_combination 5 * Ring.inverse (8 : K) * (6 * Ring.inverse (6 : K) + 1) * e6 + e8)]
+      ring
+    · rw [inverse_eq_of_mul_eq_one (b := 3 * Ring.inverse (8 : K)) (by
+        linear_combination 5 * Ring.inverse (8 : K) * (6 * Ring.inverse (6 : K) + 1) * e6 + e8)]
+      ring
   · intro h
-    have hsq : (c.yQ - 1 / 6) * (c.yQ + 1 / 6) = 0 := by linear_combination -h / 180
+    have hsq : (5 : K) * ((6 * c.yQ - 1) * (6 * c.yQ + 1)) = 0 := by
+      linear_combination -8 * (1 + 60 * c.yQ ^ 2) * h + 8 * eD - 3 * (1 + 60 * c.yQ ^ 2) * e8
+    rcases mul_eq_zero.mp hsq with h5 | hsq
+    · exact absurd h5 (by norm_num)
     rcases mul_eq_zero.mp hsq with h' | h'
-    · left; linear_combination h'
-    · right; linear_combination h'
+    · left; linear_combination Ring.inverse (6 : K) * h' - c.yQ * e6
+    · right; linear_combination Ring.inverse (6 : K) * h' - c.yQ * e6
 
 /-- **The forced first-generation charges.**  At `yQ = 1/6` with `u^c` the `-4 yQ` singlet, the
 electric charges are `u_L = 2/3`, `d_L = -1/3`, `u^c = -2/3`, `d^c = 1/3`, `ν = 0`, `e = -1`,
 `e^c = 1`. -/
-theorem charges_at_one_sixth [CharZero K] (c : Charges K) (hQ : c.yQ = 1 / 6)
+theorem charges_at_one_sixth (h6 : IsUnit (6 : K)) (c : Charges K) (hQ : c.yQ = 1 * Ring.inverse 6)
     (hL : c.yL = -3 * c.yQ) (he : c.ye = 6 * c.yQ) (hu : c.yu = -4 * c.yQ)
     (hd : c.yd = 2 * c.yQ) (a : Fin 3) :
-    charge c (.Q a 0) = 2 / 3 ∧ charge c (.Q a 1) = -1 / 3 ∧ charge c (.u a) = -2 / 3 ∧
-      charge c (.d a) = 1 / 3 ∧ charge c (.L 0) = 0 ∧ charge c (.L 1) = -1 ∧
-      charge c .e = 1 := by
+    charge c (.Q a 0) = 2 * Ring.inverse 3 ∧ charge c (.Q a 1) = -1 * Ring.inverse 3 ∧
+      charge c (.u a) = -2 * Ring.inverse 3 ∧ charge c (.d a) = 1 * Ring.inverse 3 ∧
+      charge c (.L 0) = 0 ∧ charge c (.L 1) = -1 ∧ charge c .e = 1 := by
+  obtain ⟨e2, e3, e6⟩ := six_units h6
+  have a2 : Ring.inverse (2 : K) - 3 * Ring.inverse 6 = 0 := by
+    linear_combination 3 * Ring.inverse (6 : K) * e2 - Ring.inverse (2 : K) * e6
+  have a3 : Ring.inverse (3 : K) - 2 * Ring.inverse 6 = 0 := by
+    linear_combination 2 * Ring.inverse (6 : K) * e3 - Ring.inverse (3 : K) * e6
   simp only [charge, twoT3, hyp, hL, he, hu, hd, hQ]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · linear_combination a2 - 2 * a3
+  · linear_combination -a2 + a3
+  · linear_combination 2 * a3
+  · linear_combination -a3
+  · linear_combination a2
+  · linear_combination -a2 - e6
+  · linear_combination e6
 
 /-- **Summary for `qou-qvpl` Open Check A.**  On the `SU(3) × SU(2)` content of one generation,
 any anomaly-free abelian charge with a neutral lepton is, up to the `u ↔ d` label of the two
 `3̄` singlets, the Standard Model hypercharge at `yQ = ± 1/6`, and its weak trace ratio is
 `3/8`.  No measured number enters. -/
-theorem anomalyFree_neutral_forces_hypercharge [CharZero K] (c : Charges K)
-    (hc : AnomalyFree c) (hn : HasNeutralLepton c) :
-    IsChiralSolution c ∧ (c.yQ = 1 / 6 ∨ c.yQ = -1 / 6) ∧
-      (∑ s : State, (twoT3 s / 2 : K) ^ 2) / (∑ s : State, charge c s ^ 2) = 3 / 8 := by
+theorem anomalyFree_neutral_forces_hypercharge [CharZero K] [NoZeroDivisors K]
+    (h6 : IsUnit (6 : K)) (c : Charges K) (hc : AnomalyFree c) (hn : HasNeutralLepton c) :
+    IsChiralSolution c ∧ (c.yQ = 1 * Ring.inverse 6 ∨ c.yQ = -1 * Ring.inverse 6) ∧
+      (∑ s : State, (twoT3 s * Ring.inverse 2 : K) ^ 2) *
+        Ring.inverse (∑ s : State, charge c s ^ 2) = 3 * Ring.inverse 8 := by
   have h18 : (18 : K) ≠ 0 := by norm_num
+  obtain ⟨e2, -, e6⟩ := six_units h6
+  have hi2 : Ring.inverse (2 : K) ≠ 0 := fun h => by simp [h] at e2
   have hch : IsChiralSolution c := by
     rcases (anomalyFree_iff h18 c).mp hc with h | ⟨hQ, hL, -, -⟩
     · exact h
     · exfalso
       obtain ⟨i, hi⟩ := hn
-      fin_cases i <;> simp [charge, twoT3, hyp, hL] at hi
-  have hscale := (neutral_lepton_iff c hch).mp hn
-  have hden : 1 + 60 * c.yQ ^ 2 ≠ 0 := by
-    rcases hscale with h | h <;> rw [h] <;> norm_num
-  exact ⟨hch, hscale, (neutral_lepton_iff_three_eighths c hch hden).mp hn⟩
+      fin_cases i <;> simp [charge, twoT3, hyp, hL, hi2] at hi
+  have hscale := (neutral_lepton_iff h6 c hch).mp hn
+  have h8 : IsUnit (8 : K) := by
+    have := ((isUnit_of_mul_eq_one _ _ e2).mul (isUnit_of_mul_eq_one _ _ e2)).mul
+      (isUnit_of_mul_eq_one _ _ e2)
+    rwa [show (2 : K) * 2 * 2 = 8 by norm_num] at this
+  have e8 := Ring.mul_inverse_cancel _ h8
+  have hden : IsUnit (1 + 60 * c.yQ ^ 2) := by
+    refine isUnit_of_mul_eq_one _ (3 * Ring.inverse 8) ?_
+    rcases hscale with h | h <;> rw [h] <;>
+      linear_combination 5 * Ring.inverse (8 : K) * (6 * Ring.inverse (6 : K) + 1) * e6 + e8
+  exact ⟨hch, hscale, (neutral_lepton_iff_three_eighths h6 c hch hden).mp hn⟩
 
 end QOU.StandardModel.AnomalyFreeHypercharge

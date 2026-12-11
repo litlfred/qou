@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-localized-knot",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
-    "papers/quantum-observable-universe/blocks/rem-building-block-knots"
+    "papers/quantum-observable-universe/blocks/rem-building-block-knots",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-knot-particle-correspondence",
   "tags": [

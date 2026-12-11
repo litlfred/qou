@@ -15,6 +15,8 @@ description: >
   batch-by-batch until the paper is completely drained. Sister to
   `/integration-backlog` (that drains watcher findings; this drains
   exposition quality).
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /exposition-swarm-drain — Milnor-exposition audit→resolve drain

@@ -1,0 +1,66 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1501.00855v1",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "f5da871cbb1c94a1709efd49e4a03582da2847df94e52bc7b6eaa6833f88a425",
+    "file": "arxiv-1501.00855v1.pdf"
+  },
+  "provenance": {
+    "title": "Closure constraints for hyperbolic tetrahedra",
+    "authors": "Christoph Charles 1,∗ and Etera R. Livine 1,†",
+    "arxiv": {
+      "id": "1501.00855",
+      "version": "1",
+      "primary_class": "gr-qc",
+      "stamp_date": "5 Jan 2015"
+    },
+    "doi": null
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statement excerpts for the results this folio formalises in Lean; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "section": 2
+    },
+    "formalization_candidates": 2
+  },
+  "candidates": [
+    {
+      "kind": "section",
+      "source_kind": "section",
+      "number": "III",
+      "name": null,
+      "statement": "Compact closure constraint: four SU(2) elements with H1H2H3H4 = I (normals of the faces) determine a unique hyperbolic tetrahedron, up to isometry.",
+      "section_file": null,
+      "section_title": "Compact closure constraint for the hyperbolic tetrahedron",
+      "pages": "14-17",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement",
+      "added_by_hand": "2026-12-04, cited-result-escalation step: the extractor missed it"
+    },
+    {
+      "kind": "section",
+      "source_kind": "section",
+      "number": "IV",
+      "name": null,
+      "statement": "Non-compact closure constraint: four SB(2,C) triangular matrices with L1L2L3L4 = I determine a unique hyperbolic tetrahedron, up to isometry.",
+      "section_file": null,
+      "section_title": "Non-compact closure constraint for the hyperbolic tetrahedron",
+      "pages": "17-20",
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our words identifying a result this folio formalises; read the source for the full statement",
+      "added_by_hand": "2026-12-04, cited-result-escalation step: the extractor missed it"
+    }
+  ]
+}

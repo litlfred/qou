@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "xu-et-al2015-po212",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1511.07584v1.pdf",
+  "sha256": "a930012cab402baaf03bba481f3fdd88865defd2f7529fa4ded2a6227192579d"
+ },
+ "provenance": {
+  "title": "Alpha decay width of 212Po from a quartetting wave function approach",
+  "year": 2015
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

@@ -1,40 +1,11 @@
-**Proof sketch.** What is missing, mathematically: that $S^2 V$ is simple, so that $c_{V,V}$ acts on it by a scalar (Step 1); that the positive-definite dagger structure forces $q \in \mathbb{R}_{>0}$ (Step 3); the characterisation of $q$ by faithfulness of $H_n(q)$ on $V^{\otimes n}$ (Step 4); and, for the archimedean clause, that the extracted value satisfies $q \geq 1$ rather than $q \leq 1$.
+**Proof.** The parameter $q$ is read off from the braiding $c_{V,V}$ of the fundamental object: it is one of the two eigenvalues by which the braiding acts on the tensor square. The quadratic relation and its normalisation are what make that reading well defined, and the rest follows from them.
 
-The braiding $c_{V,V} \colon V \otimes V \to V \otimes V$ of the QOU
-provides the :refterm[aether parameter]{#aether-parameter} categorically — no external choice is
-needed.
+*Step 1: where the quadratic relation comes from.* This step explains the hypothesis of the theorem; it is not part of what the theorem proves. The volume constraint splits $V \otimes V = S^2 V \oplus \Lambda^2 V$, with $\Lambda^2 V \cong \mathbf{1}$, and the braiding preserves this splitting because it is natural. On the simple summand $\Lambda^2 V$ every endomorphism is a scalar, so $c_{V,V}$ acts there by some $\lambda_- \in \mathrm{End}(\mathbf{1})$. When $S^2 V$ is simple as well, so $c_{V,V}$ acts on it by a scalar $\lambda_+$, and $c_{V,V}$ satisfies the quadratic relation $(T - \lambda_+)(T - \lambda_-) = 0$.
 
-**Step 1 (spectral decomposition).** The volume constraint
-$\epsilon \colon \Lambda^2 V \twoheadrightarrow \mathbf{1}$ splits
-$V \otimes V = S^2 V \oplus \Lambda^2 V$ into eigenspaces of
-$c_{V,V}$.  Since $\Lambda^2 V \cong \mathbf{1}$ is simple and
-$\dim S^2 V = 3$, the braiding acts by scalars
-$\lambda_+ \in \mathrm{End}(\mathbf{1})$ on $S^2 V$ and
-$\lambda_- \in \mathrm{End}(\mathbf{1})$ on $\Lambda^2 V$.
+*Step 2: normalisation and the definition of $q$.* Multiplying $c_{V,V}$ by an invertible scalar preserves the braid relation, which is homogeneous in $c_{V,V}$, and rescales $\lambda_+$ and $\lambda_-$ together. The hypothesis $\lambda_+\lambda_- = -1$ fixes that scale; it is the standard Hecke normalisation \cite{kassel1995}, a convention rather than the value of a determinant. With it, $q := \lambda_+$ forces $\lambda_- = -q^{-1}$, and the quadratic relation becomes the Hecke relation $(T - q)(T + q^{-1}) = 0$ of [braiding eigenvalue extraction](#prop:braiding-eigenvalue-extraction). So once the quadratic relation is given, $q \in \mathrm{End}(\mathbf{1})$ is fixed by it, with no choice beyond the normalisation.
 
-**Step 2 (define $q$).** Set $q := \lambda_+$.  The determinant
-constraint $\lambda_+ \cdot \lambda_- = -1$ (from
-$\det(c_{V,V}) = -1$ on a rank-$2$ object with trivial determinant)
-forces $\lambda_- = -q^{-1}$.  Therefore $c_{V,V}$ satisfies the
-Hecke relation
-$(T - q)(T + q^{-1}) = 0$
-([braiding eigenvalue extraction](#prop:braiding-eigenvalue-extraction)).
+*Step 3: not a root of unity.* The axiom $c_{V,V}^2 \neq \mathrm{id}$ excludes $q = \pm 1$, since at $q = \pm 1$ both eigenvalues square to $1$. That alone does not exclude other roots of unity, which is why the theorem adds positivity for this clause. If $\mathrm{End}(\mathbf{1})$ embeds in an ordered field and $q$ is positive there, then $q^m = 1$ for some $m \geq 1$ forces $q = 1$, which is already excluded, so $q$ is not a root of unity.
 
-**Step 3 (non-degeneracy).** The QOU assumption
-$c_{V,V}^2 \neq \mathrm{id}$ ensures $q \neq \pm 1$.  The
-positive-definite dagger structure forces $q \in \mathbb{R}_{>0}$,
-and a positive real $q \neq 1$ is not a root of unity, since
-$q^m = 1$ with $q > 0$ forces $q = 1$; hence $q \notin \mu_\infty(k)$.
+*Step 4: the archimedean clause.* Replacing the braiding $c$ by its inverse $c^{-1}$, which is also a braiding, inverts both eigenvalues; after Hecke normalisation of $c^{-1}$ the new parameter is $q^{-1}$. A positive element $q \neq 1$ of an ordered field satisfies exactly one of $q > 1$ and $q^{-1} > 1$, so one of the two braidings gives $q > 1$. The inequality is therefore a choice of braiding and not a consequence of the braided structure. The further identification of this $q$ with the interpolation parameter of $d_q$ is discussed in [a remark](#rem:aether-parameter-interpolation) and is not part of the theorem.
 
-**Step 4 (agreement with $d_q$).** The categorical $q$ extracted from
-the braiding coincides with the interpolation parameter in
-$d_q = q^{-1}d + (1 - q^{-1})\pi_V \circ d$: both are
-characterised as the unique $q \in \mathrm{End}(\mathbf{1})$ for
-which the Iwahori--Hecke algebra $H_n(q)$ acts faithfully on
-$V^{\otimes n}$.
-
-In the archimedean realisation, the constant :refterm[aether]{#aether} field
-$q(p) = q_0 > 1$ for all $p$ satisfies the classicality bound
-$q \ge 1$ and positivity. Non-constant aether fields arise from
-the Reeb flow parameterisation of the categorical
-$\mathrm{End}(\mathbf{1})$-valued coordinate.
+Steps 2 to 4 are the content of the theorem and of its formal counterpart, which works with the braiding as a unit of an algebra over $\mathrm{End}(\mathbf{1})$ and with the archimedean realisation as an injective ring map into an ordered field; Step 1 is the reason the quadratic relation is a reasonable hypothesis, and it stays a hypothesis. $\square$

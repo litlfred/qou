@@ -1,0 +1,52 @@
+I, 5. Allgemeine Theoreme und Gesichtspunkte. 135
+2in
+wov=0,1,2,3,4 und 2=e° zu nehmen ist. Die Indices x, v
+sind hier genau so gewählt, wie in $ 15 des vorigen Kapitels. Die
+Formel (23) können wir zugleich benutzen, um die Angaben des vo-
+rigen Paragraphen zu vervollständigen; aus ihnen ergibt sich nämlich
+die absolute Invariante des elliptischen Integrals in der Form:
+2x
+
+Rn 3
+(14203 u)
+1 1 “
+
+25 9° _
+( ) d 1728 ge Zr:
+In (1 a
+
+1
+
+$ 9. Bedeutung der transcendenten Lösungen.
+
+Die Bedeutung der transcendenten Lösungen, welche wir nun
+haben kennen lernen, ist zuvörderst eine rein praktische. Logarithmen,
+trigonometrische Functionen und elliptische Modulfunctionen sind bei
+der Wichtigkeit, welche sie auch anderweitig in der Analysis besitzen,
+längst tabellirt. Indem wir die Auflösung unserer Gleichungen auf
+die genannten transcendenten Funetionen zurückführen, machen wir
+uns diese Tabellen dienstbar und sparen die langwierige Rechnung,
+welche bei Durchführung der in Kap. III gegebenen Methode der Lö-
+sung durch hypergeometrische Reihen erforderlich sein würde ®).
+
+Aber es gibt eine tiefere Auffassung der transcendenten Lösungen,
+durch welche die letzteren den Charakter der Fremdartigkeit, den sie
+inmitten unserer sonstigen Untersuchungen zu besitzen scheinen, ver-
+lieren, vielmehr mit denselben auf das Engste verbunden werden.
+
+Betrachten wir etwa, um die Ideen zu fixiren, die Auflösung der
+Ikosaedergleichung, wie sie durch (20) geliefert wird. So oft wir =
+einer der unendlich vielen zugehörigen linearen ganzzahligen Substi-
+tutionen unterwerfen, erfährt vermöge dieser Formel das z eine der
+60 linearen Ikosaedersubstitutionen. Es erscheint also die Gruppe der
+Substitutionen von = isomorph auf die Gruppe der 60 Ikosaedersubstitu-
+tionen bezogen. Der Isomorphismus ist nur, wenn wir uns so aus"
+drücken, von „unendlich hoher“ Meriedrie: der einzelnen Substitution von
+
+‚
+
+x entspricht immer eine und nur eine Substitution von z, jeder Sub-
+*) Hier macht sich, was elliptische Modulfunctionen angeht, der Umstand
+störend geltend, dass Legendre's Tabellen zur Berechnung der elliptischen Inte-
+grale immer noch nicht in einer Weise umgesetzt worden sind, die der
+Weierstrass’schen Theorie der elliptischen Funetionen entsprechen würde.

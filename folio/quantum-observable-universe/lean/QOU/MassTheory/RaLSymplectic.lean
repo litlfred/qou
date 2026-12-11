@@ -101,7 +101,7 @@ theorem ra_isSymm_all {a : ℕ} (h3 : 3 ≤ a) : (raA a * (raB a)ᵀ).IsSymm := 
     sum_rowA_mul h2 (Nat.lt_succ_iff.1 k.isLt) (rowB a l)]
   exact evA_rowB_symm h3 (Nat.lt_succ_iff.1 l.isLt) (Nat.lt_succ_iff.1 k.isLt)
 
-variable {F : Type*} [Field F] [DecidableEq F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 
 /-- **Every solution of the `RᵃL` gluing rows gives a Bloch class up to `det B`, for every
 `a ≥ 3`.** -/

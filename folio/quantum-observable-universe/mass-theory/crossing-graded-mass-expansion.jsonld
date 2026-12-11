@@ -14,7 +14,6 @@
   "kind": "conjecture",
   "title": "Crossing-graded expansion of the categorical mass endomorphism",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-mass-volume-factorization",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve"
   ],

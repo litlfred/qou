@@ -5,11 +5,12 @@ export default proposition({
   title:
     "Deformed exchange criticality: $g^2\\,(1+[2]_v^2)=1$ characterizes the pn-bond magnitude, with $5+(v-v^{-1})^2 = 1+[2]_v^2$",
   lean: {
-    ref: "qou:QOU.MassTheory.ReebPnMagnitude.ss_det_zero_at_criticality",
+    ref: "qou:QOU.MassTheory.Backing.ReebPnMagnitudeCriticality.reeb_pn_magnitude_criticality",
   },
   uses: [
-    "prop:wigner-np-pairing",
+    "rem:wigner-np-pairing",
   ],
+  proofs: ["prf:reeb-pn-magnitude-criticality"],
   cites: [
     "jones1987",
   ],

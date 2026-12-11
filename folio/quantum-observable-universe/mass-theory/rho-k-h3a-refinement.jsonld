@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-rho-k-h3a-refinement"
+  ],
   "cites": [
     "references/wenzl1988",
     "references/hoefsmit1974",

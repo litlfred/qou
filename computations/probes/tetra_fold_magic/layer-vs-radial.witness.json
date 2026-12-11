@@ -1,0 +1,147 @@
+{
+  "schema": "witness/v1",
+  "q0Anchor": "proton",
+  "description": "Production binding with layer (taxicab, oscillator closures 4,16,40,80,140) vs radial FCC placement; AME2020 comparison only.",
+  "data": {
+    "radial": {
+      "all": {
+        "n": 2548,
+        "mean_abs_pct": "30.12",
+        "median_abs_pct": "31.253",
+        "mean_signed_pct": "-28.626"
+      },
+      "A2-16": {
+        "n": 71,
+        "mean_abs_pct": "32.147",
+        "median_abs_pct": "15.742",
+        "mean_signed_pct": "17.304"
+      },
+      "A17-56": {
+        "n": 327,
+        "mean_abs_pct": "22.399",
+        "median_abs_pct": "23.229",
+        "mean_signed_pct": "-21.494"
+      },
+      "A57-150": {
+        "n": 1083,
+        "mean_abs_pct": "28.923",
+        "median_abs_pct": "28.797",
+        "mean_signed_pct": "-28.923"
+      },
+      "A151-420": {
+        "n": 1067,
+        "mean_abs_pct": "33.567",
+        "median_abs_pct": "33.593",
+        "mean_signed_pct": "-33.567"
+      },
+      "magic_Z_or_N": {
+        "n": 238,
+        "mean_abs_pct": "27.603",
+        "median_abs_pct": "28.641",
+        "mean_signed_pct": "-25.202"
+      },
+      "S2n_drop_at_magic_N": {
+        "8": {
+          "chains": 9,
+          "model_mean_MeV": "1.762",
+          "ame_mean_MeV": "7.657"
+        },
+        "20": {
+          "chains": 12,
+          "model_mean_MeV": "7.872",
+          "ame_mean_MeV": "4.423"
+        },
+        "28": {
+          "chains": 12,
+          "model_mean_MeV": "7.531",
+          "ame_mean_MeV": "5.173"
+        },
+        "50": {
+          "chains": 17,
+          "model_mean_MeV": "2.312",
+          "ame_mean_MeV": "4.637"
+        },
+        "82": {
+          "chains": 20,
+          "model_mean_MeV": "0.3107",
+          "ame_mean_MeV": "4.495"
+        },
+        "126": {
+          "chains": 12,
+          "model_mean_MeV": "-0.04451",
+          "ame_mean_MeV": "3.595"
+        }
+      }
+    },
+    "layers": {
+      "all": {
+        "n": 2548,
+        "mean_abs_pct": "31.958",
+        "median_abs_pct": "33.129",
+        "mean_signed_pct": "-30.471"
+      },
+      "A2-16": {
+        "n": 71,
+        "mean_abs_pct": "32.147",
+        "median_abs_pct": "15.742",
+        "mean_signed_pct": "17.304"
+      },
+      "A17-56": {
+        "n": 327,
+        "mean_abs_pct": "23.842",
+        "median_abs_pct": "24.012",
+        "mean_signed_pct": "-22.997"
+      },
+      "A57-150": {
+        "n": 1083,
+        "mean_abs_pct": "30.981",
+        "median_abs_pct": "31.313",
+        "mean_signed_pct": "-30.981"
+      },
+      "A151-420": {
+        "n": 1067,
+        "mean_abs_pct": "35.424",
+        "median_abs_pct": "35.516",
+        "mean_signed_pct": "-35.424"
+      },
+      "magic_Z_or_N": {
+        "n": 238,
+        "mean_abs_pct": "29.103",
+        "median_abs_pct": "31.611",
+        "mean_signed_pct": "-26.701"
+      },
+      "S2n_drop_at_magic_N": {
+        "8": {
+          "chains": 9,
+          "model_mean_MeV": "0.3612",
+          "ame_mean_MeV": "7.657"
+        },
+        "20": {
+          "chains": 12,
+          "model_mean_MeV": "16.81",
+          "ame_mean_MeV": "4.423"
+        },
+        "28": {
+          "chains": 12,
+          "model_mean_MeV": "13.29",
+          "ame_mean_MeV": "5.173"
+        },
+        "50": {
+          "chains": 17,
+          "model_mean_MeV": "0.4774",
+          "ame_mean_MeV": "4.637"
+        },
+        "82": {
+          "chains": 20,
+          "model_mean_MeV": "0.124",
+          "ame_mean_MeV": "4.495"
+        },
+        "126": {
+          "chains": 12,
+          "model_mean_MeV": "-0.3423",
+          "ame_mean_MeV": "3.595"
+        }
+      }
+    }
+  }
+}

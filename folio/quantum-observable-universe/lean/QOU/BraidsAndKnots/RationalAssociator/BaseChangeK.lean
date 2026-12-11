@@ -19,11 +19,11 @@ section PolyTrick
 
 set_option linter.unusedSectionVars false
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 
 /-- Evaluation of a polynomial over `S` at the central element `c ∈ K`. -/
-noncomputable def evT (c : K) : S[X] →ₐ[K] S :=
+def evT (c : K) : S[X] →ₐ[K] S :=
   Polynomial.eval₂AlgHom' (AlgHom.id K S) (algebraMap K S c)
     (fun a => (Algebra.commutes c a).symm)
 
@@ -74,16 +74,16 @@ end PolyTrick
 
 section ShiftK
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 
 variable (K) in
 /-- `X` with coefficient `1` in `K ⊗ ℚ⟨X, Y⟩`. -/
-noncomputable abbrev X1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ FreeAlgebra.ι ℚ 0
+abbrev X1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ FreeAlgebra.ι ℚ 0
 
 variable (K) in
 /-- `Y` with coefficient `1` in `K ⊗ ℚ⟨X, Y⟩`. -/
-noncomputable abbrev Y1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ FreeAlgebra.ι ℚ 1
+abbrev Y1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ FreeAlgebra.ι ℚ 1
 
 @[simp] theorem evK_X1 (a b : S) : evK a b (X1 K) = a := by simp
 
@@ -91,7 +91,7 @@ noncomputable abbrev Y1 : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) := (1 : K) ⊗ₜ F
 
 /-- **The right action of `G ∈ K ⊗ ℚ⟨X, Y⟩` on `Φ`**: `Φ(G · A · G(B, A), B) · G`, Drinfeld's
 (5.16) with the inverse written through (5.12), now with both arguments over `K`. -/
-noncomputable def compKK (Φ G : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
+def compKK (Φ G : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
   evK (G * X1 K * evK (Y1 K) (X1 K) G) (Y1 K) Φ * G
 
 theorem evK_compKK (a b : S) (Φ G : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) :
@@ -99,7 +99,7 @@ theorem evK_compKK (a b : S) (Φ G : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) :
   simp only [compKK, map_mul, map_evK, evK_X1, evK_Y1]
 
 /-- `exp(c h) = Σ_{k<n} c^k ⊗ e_k`, the truncated (5.16)-exponential of `c h`, `c ∈ K`. -/
-noncomputable def GK (h : FreeAlgebra ℚ (Fin 2)) (n : ℕ) (c : K) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
+def GK (h : FreeAlgebra ℚ (Fin 2)) (n : ℕ) (c : K) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) :=
   ∑ k ∈ Finset.range n, (c ^ k) ⊗ₜ expTerm h k
 
 theorem evK_GK (a b : S) (h : FreeAlgebra ℚ (Fin 2)) (n : ℕ) (c : K) :
@@ -141,7 +141,7 @@ end ShiftK
 
 section Step2
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
 
 theorem evK_compKK_eq_evT (c : K) {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S]
     [IsScalarTower ℚ K S] (Φ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) (h : FreeAlgebra ℚ (Fin 2))
@@ -195,7 +195,7 @@ end Step2
 
 section Proj
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {M N : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {M N : ℕ}
 
 theorem word_eq_zero_of_le (w : List (Fin 6)) (hw : M ≤ w.length) :
     (w.map (t M)).prod = 0 := by
@@ -203,7 +203,7 @@ theorem word_eq_zero_of_le (w : List (Fin 6)) (hw : M ≤ w.length) :
     word_eq_zero M (w.take M) (by simp [hw]), zero_mul]
 
 /-- The quotient map `U4 N → U4 M`, `t_i ↦ t_i`, for `M ≤ N`. -/
-noncomputable def projU (h : M ≤ N) : U4 N →ₐ[ℚ] U4 M :=
+def projU (h : M ≤ N) : U4 N →ₐ[ℚ] U4 M :=
   lift N (t M) (dk4 M) fun w hw => word_eq_zero_of_le w (by omega)
 
 @[simp] theorem projU_t (h : M ≤ N) (i : Fin 6) : projU h (t N i) = t M i := by
@@ -231,7 +231,7 @@ theorem exists_projU_Fil (h : M ≤ N) {k : ℕ} {u : U4 M} (hu : u ∈ Fil M k)
 
 variable (K) in
 /-- `K ⊗ U4 N → K ⊗ U4 M`. -/
-noncomputable def projK (h : M ≤ N) : K ⊗[ℚ] U4 N →ₐ[K] K ⊗[ℚ] U4 M :=
+def projK (h : M ≤ N) : K ⊗[ℚ] U4 N →ₐ[K] K ⊗[ℚ] U4 M :=
   Algebra.TensorProduct.map (AlgHom.id K K) (projU h)
 
 theorem projK_ιK (h : M ≤ N) (u : U4 N) : projK K h (ιK K N u) = ιK K M (projU h u) := by
@@ -260,7 +260,7 @@ end Proj
 
 section Step3
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 theorem FFK_anti {m n : ℕ} (h : m ≤ n) : FFK K n ≤ FFK K m := by
   rintro _ ⟨z, rfl⟩
@@ -424,7 +424,7 @@ end Step3
 
 section Step4
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **Step (4), with an invariant.** Shifting `Ψ₀ ≡ 1 (FFK 1)` successively by `exp(c_i h_i)`,
 `i ∈ s`, `h_i ∈ FF d`, keeps any predicate `Q` that each single shift keeps, and gives
@@ -435,10 +435,9 @@ theorem shift_finset_pred (hd : 1 ≤ d) {n : ℕ} (hn : 2 ≤ n) {ι : Type*} (
     (hQ : ∀ i Ψ, Q Ψ → Q (compKK Ψ (GK (h i) n (c i))))
     {Ψ₀ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)} (hΨ₀ : Q Ψ₀) (h1 : Ψ₀ - 1 ∈ FFK K 1) :
     ∃ Ψ, Q Ψ ∧ Ψ - Ψ₀ - ∑ i ∈ s, c i ⊗ₜ h i ∈ FFK K (d + 1) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => exact ⟨Ψ₀, hΨ₀, by simp⟩
-  | @insert a s ha ih =>
+  | cons a s ha ih =>
     obtain ⟨Ψ, hΨ, hmem⟩ := ih
     have hsum : ∑ i ∈ s, c i ⊗ₜ h i ∈ FFK K 1 :=
       Submodule.sum_mem _ fun i _ => tmul_mem_FFK _ (FF_anti hd (hh i))
@@ -448,7 +447,7 @@ theorem shift_finset_pred (hd : 1 ≤ d) {n : ℕ} (hn : 2 ≤ n) {ι : Type*} (
       rw [e]; exact add_mem (add_mem (FFK_anti (by omega) hmem) hsum) h1
     refine ⟨compKK Ψ (GK (h a) n (c a)), hQ a Ψ hΨ, ?_⟩
     have hc := compKK_congr hd hn (hh a) hΨ1 (c a)
-    rw [Finset.sum_insert ha]
+    rw [Finset.sum_cons]
     have e : compKK Ψ (GK (h a) n (c a)) - Ψ₀ - (c a ⊗ₜ h a + ∑ i ∈ s, c i ⊗ₜ h i) =
         (compKK Ψ (GK (h a) n (c a)) - Ψ - c a ⊗ₜ h a) + (Ψ - Ψ₀ - ∑ i ∈ s, c i ⊗ₜ h i) := by
       abel
@@ -520,7 +519,7 @@ theorem assocLin_eq_zero_of_mem_FF {N : ℕ} {y : FreeAlgebra ℚ (Fin 2)} (hy :
   · simp [assocLin, hz (m 3) (m 5), hz (m2 0 1) (m2 4 5), hz (m 0) (m 3), hz (m 0) (m2 3 4),
       hz (m2 1 3) (m 5)]
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 theorem linFF_contract_eq_zero {w : K ⊗[ℚ] FF d} (hw : KerK K d w) (μ : K →ₗ[ℚ] ℚ) :
     linFF d (contract μ (FF d) w) = 0 := by
@@ -552,7 +551,7 @@ end Bridge
 
 section Induction
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **The induction step of gap B1, core form.** Let `d ≥ 1`, `d + 1 ≤ N ≤ n`, `2 ≤ n`,
 `ε(E) = ε(Φ) = 1`, and let `1 ⊗ Φ + z` (`z ∈ K ⊗ FF d`) be a `K`-associator in `U4 N`. Suppose

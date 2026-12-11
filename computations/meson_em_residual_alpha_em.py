@@ -18,6 +18,9 @@ and tests order-of-magnitude consistency with the measured 49.5 MeV²
 residual.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_K_PM_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import sys
@@ -166,7 +169,7 @@ def main():
     # ---------------------------------------------------------------
     # The reference EM scale: π± − π⁰ splitting (Dashen LO, ~pure EM)
     # ---------------------------------------------------------------
-    em_pi_meas = float(m_pi_pm**2) - 134.9768**2
+    em_pi_meas = float(m_pi_pm**2) - _NI.M_PI_0_MEV_VALIDATION**2
     print(f"  Reference: (m_π±² − m_π⁰²)_meas = {em_pi_meas:.1f} MeV² (~pure EM)")
     print(f"  Residual / em_pi_meas = {float(resid_MeV2)/em_pi_meas:.3f}")
     print(f"  ⟹ meson residual ≈ {float(resid_MeV2)/em_pi_meas*100:.0f}% of the π EM splitting")

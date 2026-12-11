@@ -1,6 +1,6 @@
 The amplification factor $\mathcal{A}$ of [the binding error amplification](#prop:binding-error-amplification) is large precisely because binding is a small
 defect of two large, nearly equal masses. For the light nuclei
-(CODATA / AME-2020 values):
+(CODATA \cite{codata2022} / AME-2020 \cite{ame2020} values):
 
 | :refterm[Nucleus]{#stable-nucleus} | nuclear mass $M_{\mathrm{bound}}$ (MeV) | $B_{\mathrm{AME}}$ (MeV) | $\mathcal{A} = M_{\mathrm{bound}}/B$ |
 |---|---|---|---|
@@ -9,9 +9,9 @@ defect of two large, nearly equal masses. For the light nuclei
 | ${}^3\mathrm{He}$ | $\approx 2808.4$ | $\approx 7.718$ | $\approx 364$ |
 | ${}^4\mathrm{He}$ | $\approx 3727.4$ | $\approx 28.296$ | $\approx 132$ |
 
-A bound-state mass predicted to $0.1\%$ — already a demanding target for the
-per-knot mass formula
-[$\mathfrak{m}(K) = \mathfrak{m}_e\,\mathrm{Vol}(K)\,\varrho(K)/\hbar_q^2$](#conj:binding-scale-catalan) —
+A bound-state mass predicted to $0.1\%$ — already a demanding target for a
+dimensionless nuclear mass ratio
+([binding-scale Catalan conjecture](#conj:binding-scale-catalan)) —
 therefore yields a binding energy wrong by tens of percent
 ($0.1\% \times 843 \approx 84\%$ for the deuteron). The amplification is
 worst for the lightest, most weakly bound nuclei.

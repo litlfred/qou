@@ -7,6 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 Supplies the positive real square-root witness `bCoupling q` for
 `QOU.QBeta.Seminormal.HoefsmitCouplingSq` and the trigonometric `Real.cos α`
 corollary of `trace_sigma1_mul_sigma2`.
+
+Archimedean step: T2 hoefsmitCouplingSq_bCoupling (the real square root witness; the `cos` corollary reads the algebraic trace `−1`).
 -/
 
 namespace QOU.Transcendental.HeckeTemperleyLieb.SeminormalV21TraceReal

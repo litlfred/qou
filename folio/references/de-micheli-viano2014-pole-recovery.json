@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "de-micheli-viano2014-pole-recovery",
+  "type": "article-journal",
+  "title": "Numerical recovery of location and residue of poles of meromorphic functions",
+  "author": [
+    {
+      "family": "De Micheli",
+      "given": "Enrico"
+    },
+    {
+      "family": "Viano",
+      "given": "Giovanni Alberto"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "number": "arXiv:1409.1145",
+  "note": "ACCESS: arXiv open page (v1, 3 Sep 2014); owner-supplied copy 2026-12-06, not placed in library/. UNVERIFIED: journal venue. Theorem A restates Carlson's theorem (cited Carlson [4]) as the hypothesis for pole recovery from samples on the real half-line. Relevance: an applied statement of the Carlson hypothesis."
+}

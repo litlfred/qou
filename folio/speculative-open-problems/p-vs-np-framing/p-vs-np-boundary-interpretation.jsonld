@@ -17,7 +17,7 @@
     "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
     "papers/speculative-open-problems/blocks/tbl-p-vs-np-boundary-table1-data",
     "papers/speculative-open-problems/blocks/tbl-p-vs-np-boundary-table2-data",
-    "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound"
+    "papers/quantum-observable-universe/blocks/conj-p-bandwidth-bound"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
   "tags": [

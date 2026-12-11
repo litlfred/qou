@@ -366,6 +366,57 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "e7c97a8c938b",
+          "ts": "0b92ece6f059"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:13.000Z",
+        "reviewed_sha": "45399c281a6396d221c06b16a4189e2ab7d01d19",
+        "evidence": "Proof improved: opening paragraph states the key fact (S acts on the two characters by an exchange, so products are fixed, ratios inverted, Phi_1 moved to q^{-1}); the proton-pin numerics were moved to authorNotes. The proof itself is valid for chains of bar-homogeneous factors (every chain of the three nucleon primitives). The gap is in the statement: it asserts Phi_2 and Phi_3 carry S-eigenvalues +1 and -1 on H_n(R,q) unconditionally, while the proof's scope paragraph gives X = sigma + 1 where the ratio product is -(q+1)^2/(q-1)^2 != +-1. Needs a statement change adding the hypothesis 'on chains of the nucleon crossing primitives (bar-homogeneous factors)'."
+      },
+      {
+        "field_hash": {
+          "md": "0ad41f50397d",
+          "ts": "0b92ece6f059"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:23.000Z",
+        "reviewed_sha": "488347a31cbabe6b446e6446481fcf2cdb1a43bc",
+        "evidence": "Statement now names the hypothesis the proof uses: every chain product is a chain of the nucleon crossing primitives sigma, sigma - h_A, sigma - h_A/2. The proof cites it at the homogeneity step (these primitives are bar-homogeneous of sign +1, closure makes every chain homogeneous, the character swap inverts the Phi_3 ratio), and the sigma + 1 counterexample now matches the statement's closing sentence instead of contradicting it."
+      },
+      {
+        "field_hash": {
+          "md": "0ad41f50397d",
+          "ts": "4127df044ac1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Statement now names the hypothesis the proof uses: every chain product is a chain of the nucleon crossing primitives sigma, sigma - h_A, sigma - h_A/2. The proof cites it at the homogeneity step (these primitives are bar-homogeneous of sign +1, closure makes every chain homogeneous, the character swap inverts the Phi_3 ratio), and the sigma + 1 counterexample now matches the statement's closing sentence instead of contradicting it."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1445,7 +1496,7 @@
           "in_degree": 0,
           "cone_size": 3,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 2,
           "edge_span_mean": 2,
           "worst_target": ""
@@ -2024,6 +2075,57 @@
         "reviewed_at": "2026-08-15T10:31:00.382Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "evidence": "sentence lengths speakable"
+      },
+      {
+        "field_hash": {
+          "md": "e7c97a8c938b",
+          "ts": "0b92ece6f059"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:13.000Z",
+        "reviewed_sha": "45399c281a6396d221c06b16a4189e2ab7d01d19",
+        "evidence": "Both unreadable sentences flagged earlier are gone (the bare 'canonical, since S maps...' opening and the 'Witness: the formal derivation...' line). Remaining uses of 'canonical' as filler ('real canonical constants', 'canonical Markov trace', 'canonical weight') replaced by 'real constants', 'Markov trace', 'Markov weight'. Every sentence now parses as English and names a mathematical object."
+      },
+      {
+        "field_hash": {
+          "md": "0ad41f50397d",
+          "ts": "0b92ece6f059"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:23.000Z",
+        "reviewed_sha": "488347a31cbabe6b446e6446481fcf2cdb1a43bc",
+        "evidence": "Live text has no bare 'canonical,' sentence opener and no 'Witness: the formal derivation' token; every sentence reads aloud (proton/neutron sentence now begins 'Since S maps the proton braid')."
+      },
+      {
+        "field_hash": {
+          "md": "0ad41f50397d",
+          "ts": "4127df044ac1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Live text has no bare 'canonical,' sentence opener and no 'Witness: the formal derivation' token; every sentence reads aloud (proton/neutron sentence now begins 'Since S maps the proton braid')."
       }
     ],
     "wall-base-ring-minimal": [

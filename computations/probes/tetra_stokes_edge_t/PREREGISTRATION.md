@@ -1,0 +1,13 @@
+# Preregistration: edge share vs number of triangles through the edge, t=1 vs t=2 (2026-12-05), written before the run
+Coordinator question (PR 12136): does the ordered-product walk give an edge share min(1,2/t) or 1/t? Scope (a)/(b). Nothing wired; no AME value; exact Fractions, proton-pin rational q, no float64.
+Method: n=12 (four Borromean cells on strands 1-3,4-6,7-9,10-12). Only shapes with <=2 rows are needed (y=0 at z_D on others), dims <=132. Validation asserted: sum f y over <=2-row shapes = 1, tr_M(sigma_i)=z, Hecke/braid relations on all <=2-row shapes.
+Edge letter between nodes i<j: L(i,j) = P sigma_{3i} P^-1, P = sigma_{3j-3} ... sigma_{3i+1} (crosses strand 3i with strand 3j-2); L(i,i+1) = sigma_{3i}. Same letter family as the earlier edge-share probe (n=9).
+Share of edge 12 = tr_M(word with L(1,2)) / tr_M(word without), all other edges unchanged.
+Configurations (declared): t=1: other edges {13,23} (edge 12 in triangle 123 only). t=2: other edges {13,23,14,24} (edge 12 in triangles 123 and 124). Reference t=0: no other edge (lone).
+Orders: (E-last) rest in listed order then L(1,2); (E-first) L(1,2) then rest. Letters: sigma and sigma^-1 (all letters of the word inverted together). So 2 orders x 2 letters x 3 configurations = 12 shares, 4 ratios share(t=2)/share(t=1) reported.
+Predictions: P1 the ratios share(t=2)/share(t=1) are NOT 1/2 (i.e. 1/t rule not supported): all four ratios lie in (0.8, 1.2). P2 therefore the walk is closer to min(1,2/t) (ratio 1 at t=2) than to 1/t (ratio 0.5). P3 the shares depend on letter order (E-first vs E-last), so the trace-ratio share is a convention-dependent quantity, not a canonical edge weight (if so, it cannot select between the two rules by itself).
+Classification: scope (a), trace ratios of one declared letter family; not a derivation of a binding share and no claim about 4He. Not done: faces, caps, binding weights.
+
+## Addendum (written before the output was read; run already started)
+Coordinator asks for the walk's function s(t), t = 0,1,2,4, against paired-test targets ~0.98 (t=0), ~0.90 (t=1), ~0.61 (bulk, z_D=0.6127). Declared: s(t) := the share defined above for t=0,1,2 (12 shares already declared), read for each letter and order separately; no normalisation, no choice among them by closeness to the targets. t=4 is NOT run (needs n=18, two-row dims up to 4862, not exact-feasible here); stated as not done.
+Comparison declared (3 targets x up to 4 variants = up to 12 numbers, same 12 shares): reported as is. P4: no variant reproduces (0.98, 0.90, 0.61) within 2% at t=0,1,2 simultaneously. (Prior from the edge-share probe: t=0 share is exactly z_D = 0.6127, so the t=0 target 0.98 is not expected.) Scope (a).

@@ -5,10 +5,10 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Algebra.Ring.Periodic
 
 /-!
-# QOU.Mathlib.EllipticAnnulusDescent — step 1 of Liouville's third theorem
+# EllipticAnnulusDescent — step 1 of Liouville's third theorem
 
 Bean `qou-z4jb` (owner ruling 2026-11-20 on #8526, option 3). The planned proof of
-`QOU.Mathlib.EllipticDivisorDegree.elliptic_divisor_degree_zero` pulls an elliptic
+`EllipticDivisorDegree.elliptic_divisor_degree_zero` pulls an elliptic
 function back along `w = exp (2πi z / ω₁)`, which turns the `ω₁`-periodicity into
 single-valuedness on `ℂ*` and the `ω₂`-periodicity into invariance under the
 dilation `w ↦ p w`, `p = exp (2πi ω₂/ω₁)`. The divisor sum over a fundamental cell
@@ -36,7 +36,7 @@ transfer of the divisor sum between the annulus and the fundamental parallelogra
 
 open Filter Topology
 
-namespace QOU.Mathlib.EllipticAnnulusDescent
+namespace EllipticAnnulusDescent
 
 /-- An analytic map `φ` with `φ' x ≠ 0` factors as `φ z - φ x = (z - x) * h z`
 with `h` analytic at `x` and `h x = φ' x ≠ 0` (namely `h = dslope φ x`). -/
@@ -189,4 +189,4 @@ theorem annulusPullback_mul {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hω : ω₁ �
     rw [hn]; field_simp; ring
   rw [annulusPullback, annulusPullback, this, (hper₁.int_mul n) _, hper₂]
 
-end QOU.Mathlib.EllipticAnnulusDescent
+end EllipticAnnulusDescent

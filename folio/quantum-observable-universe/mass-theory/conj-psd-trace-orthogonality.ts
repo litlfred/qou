@@ -8,6 +8,12 @@ export default conjecture({
   uses: ["conj:atom-braid-exterior-algebra"],
   cites: [],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict VACUOUS-LEAN. The carrier is met by two empty families (theorem psdTraceOrthogonalityHolds_vacuous); the md disjointness is immediate from row counts, and the growth claim rests on two points at q0 (A = 4, 6).",
+    },
     {
       kind: "status",
       date: "2026-05-25",

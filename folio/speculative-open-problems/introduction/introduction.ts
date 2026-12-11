@@ -9,6 +9,7 @@ export default chapter({
       title: "Scope and epistemic boundary",
       label: "sec:speculative-scope",
       blocks: [
+        "speculative-purpose",
         "speculative-scope-intro",
       ],
     }),

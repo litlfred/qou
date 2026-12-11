@@ -1,0 +1,23 @@
+{
+ "E0": {
+  "w_MeV": "12.7409",
+  "B_mean": "8.744",
+  "Q_med": "53.003",
+  "flat_beat_B": 75,
+  "flat_beat_Q": 16
+ },
+ "U1": {
+  "w_MeV": "13.6979",
+  "B_mean": "8.9548",
+  "Q_med": "49.063",
+  "flat_beat_B": 78,
+  "flat_beat_Q": 12
+ },
+ "m_e": {
+  "w_MeV": "1.55533",
+  "B_mean": "6.3991",
+  "Q_med": "117.79",
+  "flat_beat_B": 0,
+  "flat_beat_Q": 110
+ }
+}

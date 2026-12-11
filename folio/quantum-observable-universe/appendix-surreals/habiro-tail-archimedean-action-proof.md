@@ -1,0 +1,15 @@
+**Proof.** Item 1 is a symmetry of each factor. Item 2 is an identity for each factor and the evaluation of one integral, which reduces to one classical dilogarithm value. That value is derived from three standard functional equations, and the integral is brought to it by a series expansion; these are the inputs on which the statement is conditional. Before the evaluation, the proof explains why this integral is the optimal-truncation action of $S$.
+
+*Item 1.* Exchanging $q$ and $q^{-1}$ swaps the two factors of $(1 - q^j)(1 - q^{-j})$, so every summand of $S$, and hence $S$, is unchanged.
+
+*Item 2: where the minimal term sits.* With $q = e^t$, $(1 - e^{jt})(1 - e^{-jt}) = 2 - 2\cosh(jt) = -4\sinh^2(jt/2)$, so the $n$-th summand is $(-1)^n \prod_{j=1}^n 4\sinh^2(jt/2)$: the series alternates. Passing from the $(n-1)$-st to the $n$-th summand multiplies the absolute value by $4\sinh^2(nt/2)$, which is below $1$ while $2\sinh(nt/2) < 1$ and above $1$ afterwards. The terms therefore decrease until $nt/2$ reaches $\mathrm{arcsinh}(1/2) = \ln\varphi$ (indeed $\sinh(\ln\varphi) = (\varphi - \varphi^{-1})/2 = 1/2$) and increase from then on; optimal truncation stops at that index.
+
+*Item 2: the size of the minimal term.* The logarithm of the minimal term is $\sum_{j \le n} 2\ln\bigl(2\sinh(jt/2)\bigr)$ with $nt/2 \approx \ln\varphi$, a Riemann sum with step $t/2$ in the variable $s = jt/2$. To leading order as $t \to 0$ it equals $\frac{4}{t}\int_0^{\ln\varphi} \ln(2\sinh s)\,ds$. The integrand is negative on $(0, \ln\varphi)$, so the minimal term is of size $e^{-A_0/t}$ with $A_0 = -4\int_0^{\ln\varphi} \ln(2\sinh s)\,ds$, which is the action of the statement.
+
+*Item 2: the integral.* Write $\ln(2\sinh s) = s + \ln(1 - e^{-2s})$ and expand the logarithm: $\int_0^a \ln(1 - e^{-2s})\,ds = -\sum_{k \ge 1} \frac{1 - e^{-2ka}}{2k^2} = -\tfrac12\bigl(\zeta(2) - \mathrm{Li}_2(e^{-2a})\bigr)$. At $a = \ln\varphi$ this gives
+$$
+  \int_0^{\ln\varphi} \ln(2\sinh s)\,ds = \frac{\ln^2\varphi}{2} - \frac{\pi^2}{12} + \frac12 \mathrm{Li}_2(\varphi^{-2}).
+$$
+The value $\mathrm{Li}_2(\varphi^{-2}) = \pi^2/15 - \ln^2\varphi$ \cite[§1]{zagier-dilogarithm} makes the $\ln^2\varphi$ terms cancel and leaves $-\pi^2/12 + \pi^2/30 = -\pi^2/20$, so $A_0 = \pi^2/5$.
+
+*The golden-ratio value.* Put $\psi = \varphi^{-1}$, so that $1 - \psi = \psi^2$, $1 + \psi = \varphi$ and $\psi/(1+\psi) = \psi^2$. Let $a = \mathrm{Li}_2(\psi)$, $b = \mathrm{Li}_2(\psi^2)$, $c = \mathrm{Li}_2(-\psi)$. Euler's reflection at $\psi$ gives $a + b = \pi^2/6 - 2\ln^2\varphi$; duplication gives $a + c = b/2$; Landen's identity at $\psi$ gives $c = -b - \tfrac12\ln^2\varphi$ \cite[§1.1]{hakimoglu-brown2025}. Eliminating $c$ gives $a = \tfrac32 b + \tfrac12\ln^2\varphi$, and substituting into the first equation gives $\tfrac52 b = \pi^2/6 - \tfrac52\ln^2\varphi$, that is, $b = \pi^2/15 - \ln^2\varphi$. This is why only the golden ratio appears: the three functional equations close up at $\psi$ because $\psi$ satisfies $\psi + \psi^2 = 1$. $\square$

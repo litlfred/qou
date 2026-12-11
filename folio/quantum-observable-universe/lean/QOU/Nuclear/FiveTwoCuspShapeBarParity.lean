@@ -3,7 +3,7 @@ import MathlibExt.BarParityZeta4Swap
 /-!
 # The 5₂ cusp shapes in bar-parity coordinates — two cubic classes, and `Φ₆` reappears
 
-The **5₂ analogue** of `QOU.QBeta.CuspShapeBarParity`, which does the same job for
+The **5₂ analogue** of `CuspShapeBarParity`, which does the same job for
 the figure-eight. That file records the 4₁ complete structure — both ideal
 tetrahedra at the sixth root of unity `ω`, `Φ₆(ω) = ω² − ω + 1 = 0`, trace field
 `ℚ(√−3)` — and reads its bar-parity split `barEven ω = 1`, `(barOdd ω)² = −3` as
@@ -62,7 +62,7 @@ a cubic field rather than in `ℚ` plus `√−3`.
 
 `lean`-direct **exit 0**, sorry-free, on all 19 declarations of this file
 (16 theorems + 3 definitions) — **this file as written, compiled against its
-real `import QOU.QBeta.BarParityZeta4Swap`, itself rebuilt from current source
+real `import BarParityZeta4Swap`, itself rebuilt from current source
 into a shadow directory placed first on `LEAN_PATH`.**
 
 **The shadow rebuild is the load-bearing half, and a plain restored-cache run
@@ -109,7 +109,7 @@ symbolically.
 
 namespace QOU.QBeta.FiveTwoCuspShapeBarParity
 
-open QOU.QBeta.BarParityZeta4Swap
+open BarParityZeta4Swap
 
 variable {R : Type*} [Field R]
 

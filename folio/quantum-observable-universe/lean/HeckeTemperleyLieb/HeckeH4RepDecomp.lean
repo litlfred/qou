@@ -51,7 +51,7 @@ needs inverses for `-q⁻¹`. No ordering and no archimedean construct.
 
 namespace QOU.Machinery.H4
 
-open QOU.Machinery.BilinearTrace
+open BilinearTrace
 
 variable {K : Type*} [Field K]
 

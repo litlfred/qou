@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "manin1973-periods",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/sm_3354_refs_eng.pdf",
+  "sha256": "0e9db1f92433763756edd4416082913cc395619216073a7c53c44f592fa02f58"
+ },
+ "provenance": {
+  "title": "Periods of parabolic forms and p-adic Hecke series",
+  "authors": "Yuri I. Manin",
+  "year": 1973
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

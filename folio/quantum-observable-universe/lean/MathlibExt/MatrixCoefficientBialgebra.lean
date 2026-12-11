@@ -37,7 +37,7 @@ it determines `Δ` (`IsMatrixCoproduct.unique`). The corpus instances are in
    and Ch. XI (reconstruction). https://doi.org/10.1007/978-1-4612-0783-2
 -/
 
-namespace QOU.Coproduct
+namespace Coproduct
 
 open TensorProduct
 
@@ -173,4 +173,4 @@ theorem IsMatrixCounit.unique {M : Matrix n n A}
 
 end
 
-end QOU.Coproduct
+end Coproduct

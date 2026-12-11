@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tau-assignment-tower-square"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995"
@@ -28,7 +31,7 @@
     "tower-inclusion",
     "hodge-lift"
   ],
-  "leanRef": "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_natural",
+  "leanRef": "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_square",
   "text": "tau-assignment-tower-square.md",
   "provenance": "authored"
 }

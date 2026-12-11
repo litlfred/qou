@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Bar-transfer principle: one-sided bounds on bar-invariant properties extend for free",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bar-apply-transfer"
+    "papers/quantum-observable-universe/blocks/prop-bar-apply-transfer",
+    "papers/quantum-observable-universe/blocks/prop-bar-t-duality-aether"
   ],
   "text": "bar-apply-transfer-proof.md",
   "provenance": "authored"

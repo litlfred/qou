@@ -1,0 +1,49 @@
+II, 2. Geometrische Interpretation. 167
+
+Eigenschaften auch bei der Bring’schen Curve ungeändert vorhanden
+sind. Die Bring’sche Curve ist also gewiss, ebenso wie Hauptflüche
+und Diagonalfläche, regulär.
+
+Es folgen die weiteren Fälle, in denen wenigstens einer der Coeffi-
+eienten c, d verschwindet. Wir wollen dieselben hier nicht einzeln
+ausführlich besprechen, indem wir weiterhin gerade auf sie doch
+nicht besonders einzugehen haben. Bemerken wir nur, dass im
+Falle d=0 ein Zerfallen des räumlichen Bildes in irreguläre Be-
+standtheile statt hat: es sind die fünf Ebenen der Coordinatenpen-
+taeders selbst, welche dem Falle d=0 entsprechen.
+
+$ 4. Gleichungen fünften Grades, welche beim Ikosaeder auftreten.
+
+Wir wenden uns jetzt zur Betrachtung jener Gleichungen fünften
+Grades zurück, die wir im vierten Kapitel des vorigen Abschnitts als
+Resolventen der Ikosaedergleichung aufgestellt haben, und versuchen
+dieselben in die eben gegebenen Begriffsbildungen einzuordnen. Es
+sind Gleichungen mit nur einem wesentlichen Parameter Z (der rechten
+Seite der Ikosaedergleichung), die also geometrisch durch Ourven zu
+deuten sind. Diese Curven zerfallen, wie wir noch specieller nach-
+weisen werden, je in zwei reguläre Bestandtheile. In der That ist
+die Gruppe der Monodromie in allen Fällen durch die 60 Ikosaeder-
+
+substitutionen gegeben.
+Beginnen wir etwa zunächst mit der I, 4, $ 11 sogenannten
+
+Resolvente der u:
+
+(6) 8#(1 —- ZP- 0 —- Zaun 12=0.
+Indem wir die Potenzsummen der Wurzeln berechnen, finden wir:
+5° 5
+30,5 = sa 2’ 97 I, = 361 — 2) ete.,
+also
+( 2 = 205,
+
+Wir bekommen hiernach als geometrisches Bild von (6) eine Curve zwölfter
+Ordnung, welche der Durchschnitt der Diagonalfläche mit der Fläche vierter
+Ordnung (7) ist. Nun sage ich, dass diese Curve in zwei halbreguläre
+Bestandtheile von der sechsten Ordnung, deren jeder eine rationale
+Raumcurve vorstellt, zerfällt. In der That sind die Wurzeln a, von
+(6),.von der an sich beliebigen Anordnung abgesehen, den früher ein-
+geführten Oktaederformen:
+
+2) bl a) + 2er — Bert
+
+“ — betraut — 2 + etz

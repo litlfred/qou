@@ -5,17 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-chirality-residue-mass-term",
+  "@id": "papers/quantum-observable-universe/blocks/rem-chirality-residue-mass-term-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:chirality-residue-mass-term",
-  "kind": "proof",
-  "title": "Proof of Chirality / non-chirality split",
+  "label": "rem:chirality-residue-mass-term-sketch",
+  "kind": "remark",
+  "title": "Argument sketch for Chirality / non-chirality split",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term"
+    "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-chirality-residue-mass-term",
   "text": "chirality-residue-mass-term-proof.md",
   "provenance": "authored"
 }

@@ -1,0 +1,46 @@
+II, 3. Thorie der Hauptgleichungen. 191
+
+werden sollen. Zunächst, was die m, » betrifft, so können wir diese
+aus den vorgegebenen y,, der Formel (26) entsprechend, nicht nur
+dem Verhältnisse nach, sondern auch mit Bestimmung der absoluten
+Werthe linear berechnen. Diese Formeln ändern sich nicht, wenn wir
+die y, irgendwie in gerader Weise vertauschen. Denn durch die Ver-
+mittelung der Ikosaedersubstitutionen des A erfahren die rechter Hand
+auftretenden ,(A), v,(A) immer dieselben geraden Permutationen, wie
+die links stehenden y,. Die m, n hängen also in der Weise rational
+von den y, ab, dass sie bei geraden Vertauschungen der y, ungeändert
+bleiben, oder anders ausgedrückt: die m, n sind als rationale Functionen der
+gegebenen Grössen a, ß, y, V darstellbar. — Wir beachten ferner die Ab-
+hängigkeit zwischen den A, u, welche durch die Formeln (25) vermittelt
+wird. Unterwerfen wir A irgendwelchen Ikosaedersubstitutionen, so erfährt
+das w, insofern es von den zugehörigen Y, abhängt (genau so, wie
+wir im vorigen Paragraphen sahen) andere Ikosaedersubstitutionen, die
+sich aus den gegebenen durch Verwandlung von & in &? ergeben. In-
+dem wir der Terminologie folgen, die in dieser Beziehung von Herrn
+Gordan eingeführt wurde, wollen wir die Aenderungen von u als
+contragredient zu den Aenderungen von A bezeichnen. Die Formeln
+(25) liefern uns unendlich viele rationale Functionen von A, die sich zu
+A in diesem Sinme contragredient verhalten*).
+
+$ 5. Auflösung der Hauptgleichungen fünften Grades.
+
+Bereits in $ 1—2 gaben wir das Mittel, um die Auflösung der
+Hauptgleichungen fünften Grades auf eine Ikosaedergleichung zurück-
+zuführen:
+
+3
+(28) ara Ze
+indem wir A als Function der y bestimmten. Wollen wir jetzt rück-
+wärts die y, durch die einzelne Wurzel A ausdrücken, so können wir
+uns offenbar der Gleichung (26) bedienen. Ich will dieselbe jetzt so
+schreiben, dass ich m, n mit einem Index 1 versehe, damit die Zu-
+
+*) Die im Texte bewiesenen Sätze, sowie die sogleich zu entwickelnden
+Prineipien zur Auflösung der Hauptgleichungen fünften Grades wurden von Hrn.
+Gordan und gleichzeitig von mir am 21. Mai 1877 der Erlanger Societät vorge-
+legt. Dabei ging Hr. Gordan von wesentlich anderen Gesichtspunkten aus, auf
+die wir hernach zurückkommen. Auch meine eigene Darstellung war von der
+jetzt im Text gegebenenen einigermassen verschieden und in manchem Betracht
+weniger einfach. Vergl. hier überall meine zusammenfassende Abhandlung:
+„Weitere Untersuchungen über das Ikosaeder“ im 12. Bande der Math. Annalen
+(1877, Aug.).

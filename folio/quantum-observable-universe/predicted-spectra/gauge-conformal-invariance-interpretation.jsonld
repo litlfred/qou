@@ -17,6 +17,17 @@
     "papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-gauge-conformal-invariance",
+  "cites": [
+    "references/penrose2010",
+    "references/matthee2024",
+    "references/greene2024"
+  ],
+  "tags": [
+    "conformal-shift",
+    "emission-gaps",
+    "jwst",
+    "little-red-dots"
+  ],
   "text": "gauge-conformal-invariance-interpretation.md",
   "provenance": "authored"
 }

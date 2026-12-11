@@ -24,7 +24,7 @@ Generic `[Field F]` — Mathlib's `Lagrange` API needs the inverses.  No orderin
 LaTeX label: `lem:lagrange-coeff-sum`
 -/
 
-namespace QOU.Mathlib
+namespace LagrangeCoeffSum
 
 open Polynomial Finset
 
@@ -323,4 +323,4 @@ theorem sum_prod_qratio_weighted {s : Finset ι} {v : ι → F} (hv : Set.InjOn 
   congr 1
   omega
 
-end QOU.Mathlib
+end LagrangeCoeffSum

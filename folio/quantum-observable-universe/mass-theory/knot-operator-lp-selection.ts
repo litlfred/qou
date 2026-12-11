@@ -9,7 +9,6 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "rem:gram-matrix-spectral-connection",
     "prop:weak-spectral-completeness",
     "def:hecke-normal-form",
     "prop:frobenius-gram-matrix",
@@ -18,6 +17,7 @@ export default proposition({
     "def:crossing-energy",
     "prop:operator-selection-lp",
   ],
+  proofs: ["prf:knot-operator-lp-selection"],
   computation: {
     engine: "python+mpmath",
     script: "computations/knot_operator_lp_selection.py",
@@ -35,6 +35,7 @@ export default proposition({
     "shadow-price",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:gram-matrix-spectral-connection` from uses: weak duality, optimality of an equal-objective pair and complementary slackness are proved sorry-free (Lean `knot_operator_lp_selection`); the Gram/E-infinity remark is context and carries `conj:e-infinity-page-identifications` into the cone (owner: propagation runs both ways)." },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, every chapter strict): ([demand profile](#def:demand-profile))" },
     {
       kind: "status",

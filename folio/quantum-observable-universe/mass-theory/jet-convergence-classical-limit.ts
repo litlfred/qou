@@ -14,6 +14,7 @@ export default conjecture({
     "branching-rule",
     "wedderburn",
     "jet-filtration",
+    "fitted-input",
   ],
   cites: [
     "ivanov-olshanski2003",
@@ -22,6 +23,16 @@ export default conjecture({
     "fulman2003",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-12-04",
+      body: "Fitted input (owner ruling 2026-12-04, \"Label as fitted; derive later\"): the constant C_q ≈ 0.088 in the SkewSYT `ConvergenceBound` docstring, and the cumulative 2.83 × C_q ≈ 0.25 MeV that follows from it, are sized to data, not derived. For the coherent Kerov / Féray–Méliot weights the fraction is exact and needs no C_q (`CoherentBranchingFraction.lean`). Derivation or retirement of C_q for the d_q²/[k]_q! weight is tracked in bean `qou-alds`.",
+    },
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict VACUOUS-LEAN. a and a_infty are free fields and a_k is never defined; the md claims an O(1/sqrt k) rate stronger than what is proved at q = 1.",
+    },
     {
       kind: "note",
       date: "2026-11-24",

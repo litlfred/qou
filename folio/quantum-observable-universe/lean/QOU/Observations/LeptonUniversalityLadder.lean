@@ -197,6 +197,7 @@ theorem ladderMass_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : ℕ) :
     rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
   have hk' : q⁻¹ ^ (6 * k) ≠ 0 := pow_ne_zero _ (inv_ne_zero hq)
   unfold qInt4
+  simp only [Ring.inverse_eq_inv]
   field_simp
   have : q ^ (6 * k) = (q⁻¹ ^ (6 * k))⁻¹ := by rw [inv_pow, inv_inv]
   rw [this]
@@ -231,6 +232,7 @@ theorem ladderMass_strictAnti {R : Type*} [Field R] [LinearOrder R] [IsStrictOrd
   have hpos : 0 < ladderMass q k := by
     rw [ladderMass_eq q hq.ne' h2]
     unfold qInt4
+    simp only [Ring.inverse_eq_inv]
     positivity
   have hlt : q⁻¹ ^ 6 < 1 := by
     apply pow_lt_one₀ (by positivity) (inv_lt_one_of_one_lt₀ hq1) (by norm_num)

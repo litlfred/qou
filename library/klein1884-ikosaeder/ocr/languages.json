@@ -1,0 +1,1358 @@
+{
+ "hints": [
+  "de"
+ ],
+ "forced": null,
+ "pages": [
+  {
+   "page": 1,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 2,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 3,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 4,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 5,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 6,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 7,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 8,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 9,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 10,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 11,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 12,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 13,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 14,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 15,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 16,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 17,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 18,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 19,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 20,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 21,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 22,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 23,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 24,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 25,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 26,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 27,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 28,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 29,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 30,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 31,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 32,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 33,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 34,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 35,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 36,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 37,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 38,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 39,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 40,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 41,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 42,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 43,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 44,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 45,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 46,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 47,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 48,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 49,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 50,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 51,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 52,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 53,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 54,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 55,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 56,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 57,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 58,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 59,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 60,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 61,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 62,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 63,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 64,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 65,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 66,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 67,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 68,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 69,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 70,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 71,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 72,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 73,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 74,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 75,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 76,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 77,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 78,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 79,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 80,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 81,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 82,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 83,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 84,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 85,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 86,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 87,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 88,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 89,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 90,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 91,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 92,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 93,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 94,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 95,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 96,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 97,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 98,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 99,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 100,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 101,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 102,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 103,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 104,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 105,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 106,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 107,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 108,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 109,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 110,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 111,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 112,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 113,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 114,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 115,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 116,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 117,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 118,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 119,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 120,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 121,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 122,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 123,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 124,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 125,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 126,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 127,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 128,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 129,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 130,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 131,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 132,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 133,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 134,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 135,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 136,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 137,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 138,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 139,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 140,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 141,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 142,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 143,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 144,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 145,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 146,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 147,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 148,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 149,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 150,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 151,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 152,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 153,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 154,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 155,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 156,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 157,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 158,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 159,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 160,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 161,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 162,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 163,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 164,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 165,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 166,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 167,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 168,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 169,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 170,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 171,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 172,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 173,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 174,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 175,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 176,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 177,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 178,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 179,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 180,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 181,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 182,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 183,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 184,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 185,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 186,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 187,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 188,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 189,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 190,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 191,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 192,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 193,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 194,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 195,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 196,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 197,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 198,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 199,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 200,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 201,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 202,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 203,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 204,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 205,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 206,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 207,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 208,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 209,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 210,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 211,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 212,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 213,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 214,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 215,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 216,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 217,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 218,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 219,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 220,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 221,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 222,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 223,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 224,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 225,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 226,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 227,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 228,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 229,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 230,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 231,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 232,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 233,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 234,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 235,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 236,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 237,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 238,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 239,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 240,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 241,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 242,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 243,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 244,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 245,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 246,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 247,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 248,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 249,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 250,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 251,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 252,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 253,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 254,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 255,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 256,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 257,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 258,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 259,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 260,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 261,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 262,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 263,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 264,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 265,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 266,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 267,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 268,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 269,
+   "lang": "deu",
+   "direction": "ltr"
+  },
+  {
+   "page": 270,
+   "lang": "deu",
+   "direction": "ltr"
+  }
+ ]
+}

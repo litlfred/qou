@@ -52,7 +52,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity
 
 namespace QOU.Archimedean.BlochWignerNonneg
 
-open QOU.Archimedean QOU.MathlibExt
+open QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.MathlibExt
 
 /-- **An ideal tetrahedron has nonnegative volume.**
 

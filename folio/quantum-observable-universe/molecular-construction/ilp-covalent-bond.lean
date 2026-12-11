@@ -6,13 +6,13 @@
   inverse trefoil σ₀⁻¹σ₁⁻¹σ₀⁻¹, has three letters, and every γγ word has even
   length, so the inverse trefoil is not admissible as a bond word.  Which γγ
   word IS selected is a computation (witness `h2-gg-electron`), recorded in the
-  narrative of prop:ilp-covalent-bond.
+  narrative of rem:ilp-covalent-bond.
 
   Replaced here: `covalent_bond_is_ilp_optimal : inverse_trefoil.length = 3 := rfl`
   (it proved the length, not optimality) and `axiom h2_binding_energy`
   (`∃ E, 0 < E ∧ E < 5`, which holds for E = 1 and says nothing about H₂).
 
-  Ref: [leitner2026] Ch 12 §1, prop:ilp-covalent-bond; bean qou-ales
+  Ref: [leitner2026] Ch 12 §1, rem:ilp-covalent-bond; bean qou-ales
 -/
 
 import QOU.Nuclear.GammaGammaSelectedDeltaVanishes

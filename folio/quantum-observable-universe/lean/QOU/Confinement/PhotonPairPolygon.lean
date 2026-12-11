@@ -37,6 +37,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
+import QOU.Core.QStep
 
 namespace QOU.Confinement.PhotonPairPolygon
 
@@ -146,69 +147,100 @@ theorem pow_mul_pow_mul_pow_expand {S : Type*} [Ring S] {R : Type*} [CommRing R]
 
 section Block
 
-variable {K : Type*} [Field K] (q : K)
+variable {K : Type*} [CommRing K] (q : K)
+
+local notation "inv" => Ring.inverse
 
 /-- `σ₀` on the 2-dim block (eigenvalues `q`, `−q⁻¹`). -/
-def s0 : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -q⁻¹]
+noncomputable def s0 : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -inv q]
 
 /-- `σ₁` on the 2-dim block. -/
-def s1 : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 0; 1, q]
+noncomputable def s1 : Matrix (Fin 2) (Fin 2) K := !![-inv q, 0; 1, q]
 
 /-- `h = q − q⁻¹`. -/
-def hq : K := q - q⁻¹
-
+noncomputable def hq : K := QStep.stepTwo q (inv q)
 /-- `σ₁⁻¹ = σ₁ − h` (from the quadratic relation). -/
-def s1inv : Matrix (Fin 2) (Fin 2) K := s1 q - hq q • 1
+noncomputable def s1inv : Matrix (Fin 2) (Fin 2) K := s1 q - hq q • 1
 
 /-- The chiral photon vertex `V = σ₀σ₁⁻¹` on the 2-dim block. -/
-def V : Matrix (Fin 2) (Fin 2) K := s0 q * s1inv q
+noncomputable def V : Matrix (Fin 2) (Fin 2) K := s0 q * s1inv q
 
 variable {q}
 
-theorem s0_quad (hq0 : q ≠ 0) : s0 q * s0 q = hq q • s0 q + 1 := by
+theorem s0_quad (hq0 : IsUnit q) : s0 q * s0 q = hq q • s0 q + 1 := by
   rw [s0, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq] <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hq0
+  ext i j; fin_cases i <;> fin_cases j <;> simp [hq]
+  all_goals try simp only [QStep.stepTwo]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
-theorem s1_quad (hq0 : q ≠ 0) : s1 q * s1 q = hq q • s1 q + 1 := by
+theorem s1_quad (hq0 : IsUnit q) : s1 q * s1 q = hq q • s1 q + 1 := by
   rw [s1, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq] <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hq0
+  ext i j; fin_cases i <;> fin_cases j <;> simp [hq]
+  all_goals try simp only [QStep.stepTwo]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
-theorem braid (hq0 : q ≠ 0) : s0 q * s1 q * s0 q = s1 q * s0 q * s1 q := by
+theorem braid (hq0 : IsUnit q) : s0 q * s1 q * s0 q = s1 q * s0 q * s1 q := by
   rw [s0, s1, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hq0
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  all_goals try simp only [QStep.stepTwo]
+  · linear_combination (-q - Ring.inverse q) * e
+  · linear_combination (-1) * e
+  · linear_combination (1) * e
+  · linear_combination (q + Ring.inverse q) * e
 
 /-- `σ₁⁻¹ = σ₁ − h` in explicit entries. -/
-theorem s1inv_eq : s1inv q = !![-q, 0; 1, q⁻¹] := by
+theorem s1inv_eq : s1inv q = !![-q, 0; 1, inv q] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [s1inv, s1, hq] <;> ring
 
-theorem s1_mul_s1inv (hq0 : q ≠ 0) : s1 q * s1inv q = 1 := by
+theorem s1_mul_s1inv (hq0 : IsUnit q) : s1 q * s1inv q = 1 := by
   rw [s1, s1inv_eq, Matrix.mul_fin_two, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
+  have e := Ring.mul_inverse_cancel _ hq0
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  all_goals try simp only [QStep.stepTwo]
+  · linear_combination (1) * e
+  · linear_combination (1) * e
 
 /-- The vertex in explicit entries. -/
-theorem V_eq : V q = !![1 - q ^ 2, q⁻¹; -q⁻¹, -q⁻¹ ^ 2] := by
+theorem V_eq : V q = !![1 - q ^ 2, inv q; -inv q, -inv q ^ 2] := by
   rw [V, s0, s1inv_eq, Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp <;> ring
 
-theorem V_trace (hq0 : q ≠ 0) : (V q).trace = -(1 + hq q ^ 2) := by
+theorem V_trace (hq0 : IsUnit q) : (V q).trace = -(1 + hq q ^ 2) := by
   rw [V_eq, Matrix.trace_fin_two_of, hq]
-  field_simp; ring
+  have e := Ring.mul_inverse_cancel _ hq0
+  all_goals try simp only [QStep.stepTwo]
+  · linear_combination (-2) * e
 
-theorem V_det (hq0 : q ≠ 0) : (V q).det = 1 := by
+theorem V_det (hq0 : IsUnit q) : (V q).det = 1 := by
   rw [V_eq, Matrix.det_fin_two_of]
-  field_simp; ring
+  have e := Ring.mul_inverse_cancel _ hq0
+  all_goals try simp only [QStep.stepTwo]
+  · linear_combination (q*Ring.inverse q + 1) * e
 
 /-- **Quadratic relation of the vertex on the block**: `V² + (1+h²)V + 1 = 0`. -/
-theorem V_quadratic (hq0 : q ≠ 0) : V q * V q + (1 + hq q ^ 2) • V q + 1 = 0 := by
+theorem V_quadratic (hq0 : IsUnit q) : V q * V q + (1 + hq q ^ 2) • V q + 1 = 0 := by
   rw [V_eq, Matrix.mul_fin_two, Matrix.one_fin_two, hq]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hq0
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+  all_goals try simp only [QStep.stepTwo]
+  · linear_combination (2*q^2 - q*Ring.inverse q - 3) * e
+  · linear_combination (-2*Ring.inverse q) * e
+  · linear_combination (2*Ring.inverse q) * e
+  · linear_combination (-q*Ring.inverse q + 2*Ring.inverse q^2 - 1) * e
 
 /-- `V² = −(1+h²)V − 1`, the quadratic relation solved for `V²`. -/
-theorem V_mul_V (hq0 : q ≠ 0) : V q * V q = -((1 + hq q ^ 2) • V q) - 1 := by
+theorem V_mul_V (hq0 : IsUnit q) : V q * V q = -((1 + hq q ^ 2) • V q) - 1 := by
   rw [← sub_eq_zero, ← V_quadratic hq0]; abel
 
 /-- **The photon-pair cubic** on the block, with `x = h²`. -/
-theorem V_cubic (hq0 : q ≠ 0) :
+theorem V_cubic (hq0 : IsUnit q) :
     V q ^ 3 = 1 + hq q ^ 2 • V q - hq q ^ 2 • V q ^ 2 := by
   have e3 : V q ^ 3 = V q * V q * V q := by rw [pow_succ, pow_two]
   rw [e3, V_mul_V hq0, sub_mul, neg_mul, smul_mul_assoc, one_mul, V_mul_V hq0, pow_two (V q),
@@ -217,7 +249,7 @@ theorem V_cubic (hq0 : q ≠ 0) :
 
 /-- The trace recurrence `tr V^{k+2} = tr V · tr V^{k+1} − tr V^k` (Cayley–Hamilton, `det V = 1`);
 with `tr V⁰ = 2` this gives `χ_(2,1)(V^k) = 2·T_k(−(1+h²)/2)`. -/
-theorem V_trace_rec (hq0 : q ≠ 0) (k : ℕ) :
+theorem V_trace_rec (hq0 : IsUnit q) (k : ℕ) :
     (V q ^ (k + 2)).trace = -(1 + hq q ^ 2) * (V q ^ (k + 1)).trace - (V q ^ k).trace := by
   have e : V q ^ (k + 2) = -((1 + hq q ^ 2) • V q ^ (k + 1)) - V q ^ k := by
     rw [pow_succ (V q) (k + 1), pow_succ (V q) k, mul_assoc, V_mul_V hq0, mul_sub, mul_neg,
@@ -232,7 +264,7 @@ noncomputable def qNormal {n : Type*} [Fintype n] [DecidableEq n]
     (M : Matrix n n K) : Matrix n n K := M - M⁻¹
 
 /-- On the block, `V⁻¹ = −V − (1+h²)`, so the q-normal is `2V + (1+h²)`. -/
-theorem qNormal_block (hq0 : q ≠ 0) : qNormal (V q) = 2 • V q + (1 + hq q ^ 2) • 1 := by
+theorem qNormal_block (hq0 : IsUnit q) : qNormal (V q) = 2 • V q + (1 + hq q ^ 2) • 1 := by
   have hinv : (V q)⁻¹ = -(V q) - (1 + hq q ^ 2) • 1 := by
     rw [Matrix.inv_eq_right_inv]
     rw [mul_sub, mul_neg, mul_smul_comm, mul_one, V_mul_V hq0]
@@ -241,7 +273,7 @@ theorem qNormal_block (hq0 : q ≠ 0) : qNormal (V q) = 2 • V q + (1 + hq q ^ 
 
 /-- **The q-normal squares to a negative scalar**: `N² = −(1 − h²)(3 + h²)`. At `q = 1` it is
 `−3`, the 120° triangle; the unit q-normal `N/√((1−h²)(3+h²))` is a quarter turn. -/
-theorem qNormal_sq (hq0 : q ≠ 0) :
+theorem qNormal_sq (hq0 : IsUnit q) :
     qNormal (V q) * qNormal (V q) = (-(1 - hq q ^ 2) * (3 + hq q ^ 2)) • (1 : Matrix _ _ K) := by
   rw [qNormal_block hq0]
   have h2 := V_quadratic hq0
@@ -255,7 +287,7 @@ end Block
 /-- **The q-normal is perpendicular in any preserved symmetric metric.** If `B` is a symmetric
 bilinear form and `T` an invertible linear map with `B (T u) (T v) = B u v`, then
 `B v ((T − T⁻¹) v) = 0` for every `v`. -/
-theorem qNormal_orthogonal {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+theorem qNormal_orthogonal {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M]
     (B : LinearMap.BilinForm K M) (hB : B.IsSymm) (T : M ≃ₗ[K] M)
     (hT : ∀ u v, B (T u) (T v) = B u v) (v : M) :
     B v (T v - T.symm v) = 0 := by
@@ -270,7 +302,7 @@ theorem qNormal_orthogonal {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
 /-- **`prop:q-normal-perpendicular`, both parts.** On the two-dimensional block of `H₃(q)`,
 `N(V)² = −(1 − h²)(3 + h²)` for `V = σ₀σ₁⁻¹`; and for any symmetric bilinear form `B`
 preserved by an invertible linear map `T`, `B v (N(T) v) = 0` for every `v`. -/
-theorem q_normal_perpendicular {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) :
+theorem q_normal_perpendicular {K : Type*} [CommRing K] (q : K) (hq0 : IsUnit q) :
     qNormal (V q) * qNormal (V q) = (-(1 - hq q ^ 2) * (3 + hq q ^ 2)) • (1 : Matrix _ _ K) ∧
     ∀ {M : Type*} [AddCommGroup M] [Module K M] (B : LinearMap.BilinForm K M), B.IsSymm →
       ∀ T : M ≃ₗ[K] M, (∀ u v, B (T u) (T v) = B u v) → ∀ v : M, B v (T v - T.symm v) = 0 :=

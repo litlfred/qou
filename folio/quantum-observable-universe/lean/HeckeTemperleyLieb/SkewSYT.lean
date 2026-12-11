@@ -253,13 +253,13 @@ theorem removeCorner_sum (lam : Partition) (row : ℕ)
   omega
 
 /-- Sorting a list (by any relation) preserves its sum. Backed by
-    `QOU.MathlibExt.sum_insertionSort_eq` (a candidate Mathlib
+    `MathlibExt.sum_insertionSort_eq` (a candidate Mathlib
     upstream lemma); this alias preserves the local name used by
     `removeCorner_size`. -/
 theorem sum_insertionSort_eq (xs : List ℕ) (r : ℕ → ℕ → Prop)
     [DecidableRel r] :
     (xs.insertionSort r).sum = xs.sum :=
-  QOU.MathlibExt.sum_insertionSort_eq r xs
+  MathlibExt.sum_insertionSort_eq r xs
 
 /-- Removing a corner decreases the partition size by exactly 1. -/
 theorem removeCorner_size (lam : Partition) (row : ℕ)
@@ -357,7 +357,7 @@ theorem Partition.cells_card_eq_size_proved (lam : Partition) :
           = lam.parts.getD i 0 := fun i _ => cells_row_card_eq i _
     rw [Finset.sum_congr rfl h_each]
     -- ∑ i ∈ range parts.length, parts.getD i 0 = parts.sum
-    exact (QOU.MathlibExt.sum_eq_finsetSum_getD lam.parts 0).symm
+    exact (MathlibExt.sum_eq_finsetSum_getD lam.parts 0).symm
   · -- Pairwise disjointness across rows
     intro i _ j _ hne
     exact cells_rows_disjoint_pair lam i j hne
@@ -1003,9 +1003,22 @@ noncomputable def branchingFraction
     the fraction of "new" Wedderburn weight is O(1/k),
     and the q-deformation contributes O(h²) per new level.
 
-    For our q₀ ≈ 1.110: C_q ≈ h² × [2]_q ≈ 0.088,
-    so at k = 8: |error| ≤ 0.088/5 = 0.018,
-    consistent with the numerical error of 0.008 at k = 9. -/
+    HISTORICAL FITTED VALUE (owner ruling 2026-12-04, "Label as fitted;
+    derive later"; bean qou-alds; kept as a record, not used): the value
+    below was sized to data, not derived, and is not used by any
+    derivation. The value C_q ≈ h² × [2]_q ≈ 0.088 at q₀ ≈ 1.110, with the
+    k = 8 bound 0.088/5 = 0.018, has no support: the weights
+    d_q(lam)² / [k]_q! are not coherent across levels (at q = 2,
+    f_{(3)}^{(k)} = 4/33, 457/2085, 150893/690697 for k = 3, 4, 5), so
+    the fraction depends on k and no rate is derived for them. With
+    coherent Kerov / Féray–Méliot weights the fraction is exactly
+    constant in k, so |f_μ^{(k)} - f_μ^{(0)}| = 0 with no C_q
+    (`QOU.Archimedean.CoherentBranching.fraction_exact`,
+    `kerovFraction4_eq`, HeckeTemperleyLieb/CoherentBranchingFraction.lean).
+    For the Markov-trace (Ocneanu) weights this holds at **every** level and
+    every `z`, on the whole Young graph: `QOU.MassTheory.OcneanuCoherentTower`
+    (`ocneanuFraction_exact`, `ocneanuConvergenceBound`, bean `qou-alds`), so
+    for the trace weights the sharp constant is `C_q = 0`. -/
 -- Ref: [vershik-kerov1977] https://doi.org/10.1007/BF01106153 — classical
 --       Plancherel concentration / limit-shape argument being q-adapted
 -- Mathlib gap: q-Plancherel analysis (Kerov-Vershik q-analogue).
@@ -1033,7 +1046,11 @@ instance convergenceBound_refl (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 
   have : ((k : ℝ) - 3) ≥ 0 := by linarith
   positivity
 
-/-- Per-instance form. -/
+/-- Per-instance form.
+
+    Not derived here: this returns the class field
+    `ConvergenceBound.bound` as it is, so the content is carried by that
+    hypothesis. A derivation is pending (§3b placeholder). -/
 theorem convergence_bound (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 0)
     (f_k f_inf : ℝ)
     [hi : ConvergenceBound k hk C_q hC f_k f_inf] :
@@ -1102,8 +1119,10 @@ instance knotInvariantConvergence_refl (k : ℕ) (hk : k ≥ 4)
 
     where H_n is the n-th harmonic number.
     For K = 12: H_9 ≈ 2.83, so cumulative error ≤ 2.83 × C_q.
-    At q₀: 2.83 × 0.088 ≈ 0.25 MeV — consistent with the
-    observed mass table residuals of 0.05-2.7 MeV. -/
+    The numerical value C_q ≈ 0.088 is a FITTED INPUT (sized to data;
+    owner ruling 2026-12-04, bean qou-alds) and has no support (see §11: the
+    d_q²/[k]_q! weights are not coherent), so the product
+    2.83 × 0.088 ≈ 0.25 MeV is not a derived bound. -/
 /-- **Cumulative-error harmonic bound — typeclass.**
     Per-`(K, C_q)` witness that the cumulative error from levels
     4 to K is bounded by `H_{K-3} · C_q`, where `H_n` is the

@@ -100,10 +100,9 @@ def laurentCoeff (f : LaurentPolynomial R) (m : ℤ) : R := f.toFun m
 
 theorem laurentCoeff_sum {ι : Type*} (s : Finset ι) (f : ι → LaurentPolynomial R) (m : ℤ) :
     laurentCoeff (∑ i ∈ s, f i) m = ∑ i ∈ s, laurentCoeff (f i) m := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rfl
-  | insert a s ha ih => simp [Finset.sum_insert ha, ih]
+  | cons a s ha ih => simp [Finset.sum_cons, ih]
 
 theorem laurentCoeff_C_mul_T (r : R) (d m : ℤ) :
     laurentCoeff (C r * T d) m = if d = m then r else 0 := by
@@ -888,6 +887,75 @@ theorem kashaevFigureEight_seven_norm {R : Type*} [CommRing R] (c : R)
       + 52267 * c ^ 2 + 244538 * c - 56018) * hc
 
 end KashaevGaloisConjugatePositivity
+
+/-! ## Bundled statement of `thm:staged-surreal-lawvere-cuts` -/
+
+/-- **`thm:staged-surreal-lawvere-cuts`, parts 1–3.**
+1. Over any commutative ring, the cleared Pachner pentagon at `y = 1 - T⁻¹` is supported in
+   grades `[-N, N]`, with extreme coefficients `p_N (x^N - 1)(1 - x)^N` and
+   `(-1)^N p_N (1 - x^N)`; over `ℚ` at `x = 2` both are non-zero whenever `p_N ≠ 0`.
+2. Staged cuts satisfy cross-stage soundness `l_M ≤ u_N`; the staged Liouville criterion excludes
+   rational roots when `q_N^d L w_N < 1`; no morphism goes from a `W₀` cut to a `W₂` cut.
+3. Under `c_j ≤ 2`, every conjugate satisfies `σ(J_N(4₁)) ≥ 1`, so `max(1, σ) = σ`; the norms are
+   `13`, `27`, `2096`, `1332731` at `N = 3, 4, 5, 7`. -/
+theorem staged_surreal_lawvere_cuts :
+    -- Part 1: support and extreme coefficients over any commutative ring
+    (∀ (R : Type) [CommRing R] (P : Polynomial R) (N : ℕ) (x : R) (m : ℤ),
+      (m < -(N : ℤ) ∨ (N : ℤ) < m) →
+      laurentCoeff (pachnerLaurentPentagon P N x) m = 0) ∧
+    (∀ (R : Type) [CommRing R] (P : Polynomial R) (N : ℕ) (x : R), 1 ≤ N →
+      laurentCoeff (pachnerLaurentPentagon P N x) (N : ℤ) =
+          P.coeff N * (x ^ N - 1) * (1 - x) ^ N ∧
+        laurentCoeff (pachnerLaurentPentagon P N x) (-(N : ℤ)) =
+          (-1) ^ N * P.coeff N * (1 - x ^ N)) ∧
+    (∀ (P : Polynomial ℚ) (N : ℕ), 1 ≤ N → P.coeff N ≠ 0 →
+      laurentCoeff (pachnerLaurentPentagon P N 2) (N : ℤ) ≠ 0 ∧
+        laurentCoeff (pachnerLaurentPentagon P N 2) (-(N : ℤ)) ≠ 0) ∧
+    -- Part 2
+    (∀ (S : StagedCut) (M N : ℕ), S.lo M ≤ S.hi N) ∧
+    (∀ (S : StagedCut) (P : Polynomial ℤ) (d N : ℕ), P.natDegree ≤ d →
+      ∀ (p_N q_N : ℤ), 0 < q_N → S.lo N = (p_N : ℚ) / (q_N : ℚ) →
+      (P.map (algebraMap ℤ ℚ)).eval (S.lo N) ≠ 0 →
+      ∀ L : ℚ, (∀ x : ℚ, S.lo N ≤ x → x ≤ S.hi N →
+        |(P.map (algebraMap ℤ ℚ)).eval x - (P.map (algebraMap ℤ ℚ)).eval (S.lo N)| ≤
+          L * (x - S.lo N)) →
+      0 ≤ L → (q_N : ℚ) ^ d * (L * S.width N) < 1 →
+      ∀ r : ℚ, S.lo N ≤ r → r ≤ S.hi N → (P.map (algebraMap ℤ ℚ)).eval r ≠ 0) ∧
+    (∀ S T : StagedCut, StagedCut.IsW0TorusClass S → StagedCut.IsW2HyperbolicClass T →
+      ¬ Nonempty (StagedCut.Hom S T)) ∧
+    -- Part 3
+    (∀ (R : Type) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (c : R) (N : ℕ),
+      1 ≤ N → (∀ j < N - 1, dicksonC c (j + 1) ≤ 2) →
+      1 ≤ kashaevFigureEight c N ∧ max (1 : R) (kashaevFigureEight c N) = kashaevFigureEight c N) ∧
+    (kashaevFigureEight (-1 : ℤ) 3 = 13 ∧ kashaevFigureEight (0 : ℤ) 4 = 27) ∧
+    (∀ (R : Type) [CommRing R] (c : R), c ^ 2 + c - 1 = 0 →
+      kashaevFigureEight c 5 * kashaevFigureEight (-1 - c) 5 = 2096) ∧
+    (∀ (R : Type) [CommRing R] (c : R), c ^ 3 + c ^ 2 - 2 * c - 1 = 0 →
+      kashaevFigureEight c 7 * kashaevFigureEight (c ^ 2 - 2) 7 *
+        kashaevFigureEight (-c ^ 2 - c + 1) 7 = 1332731) := by
+  refine ⟨fun _ _ P N x m hm => pachnerLaurentPentagon_support_subset P N x m hm,
+    fun _ _ P N x hN => ⟨pachnerLaurentPentagon_top_pole_leader P hN x,
+      pachnerLaurentPentagon_bottom_jet_leader P hN x⟩, ?_,
+    fun S M N => S.cross_stage_ev M N,
+    fun S P d N hdeg p_N q_N hq hlo hP L hL hL0 hsmall r hr1 hr2 =>
+      S.staged_liouville_rat_exclusion P hdeg hq hlo hP hL hL0 hsmall hr1 hr2,
+    fun S T hS hT ⟨f⟩ => StagedCut.no_hom_w0_to_w2 hS hT f,
+    fun R _ _ _ c N hN hbd => ⟨one_le_kashaevFigureEight hN hbd,
+      max_one_kashaevFigureEight_eq hN hbd⟩,
+    kashaevFigureEight_three_four,
+    fun R _ c hc => (kashaevFigureEight_five_norm c hc).2,
+    fun R _ c hc => (kashaevFigureEight_seven_norm c hc).2.2⟩
+  intro P N hN hp
+  have hgt : (1 : ℚ) < (2 : ℚ) ^ N := one_lt_pow₀ (by norm_num) (by omega)
+  refine ⟨?_, ?_⟩
+  · rw [pachnerLaurentPentagon_top_pole_leader P hN 2]
+    have hpow2 : (2 : ℚ) ^ N - 1 ≠ 0 := by linarith
+    have hm1 : (1 - (2 : ℚ)) ^ N ≠ 0 := pow_ne_zero _ (by norm_num)
+    exact mul_ne_zero (mul_ne_zero hp hpow2) hm1
+  · rw [pachnerLaurentPentagon_bottom_jet_leader P hN 2]
+    have hsgn : (-1 : ℚ) ^ N ≠ 0 := pow_ne_zero _ (by norm_num)
+    have h1pow : (1 : ℚ) - (2 : ℚ) ^ N ≠ 0 := by linarith
+    exact mul_ne_zero (mul_ne_zero hsgn hp) h1pow
 
 end StagedSurrealLawvereCut
 end QOU.Core

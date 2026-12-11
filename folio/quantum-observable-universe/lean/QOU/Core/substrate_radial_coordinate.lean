@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import QOU.Core.QStep
 
 /-!
 # QOU.aether_radial_coordinate — Reeb rotation `𝓛_ξ Z = J·ℏ_q·Z`
@@ -27,7 +28,7 @@ Reeb-flow generator against an abstract `SubstrateRadialContext`.
 namespace QOU
 
 /-- The quantum Planck constant `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def quantumPlanck (q : ℝ) : ℝ := 1 - q⁻¹
+noncomputable def quantumPlanck (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 
 /-- Abstract context for the Reeb-rotation eigenvalue equation. -/
 class SubstrateRadialContext where

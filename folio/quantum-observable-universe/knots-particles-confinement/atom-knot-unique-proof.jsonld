@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-atom-knot-unique"
   ],
+  "leanRef": "qou:QOU.BraidKnot.AtomKnotUnique.atom_knot_unique_markov",
   "text": "atom-knot-unique-proof.md",
   "provenance": "authored"
 }

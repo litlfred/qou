@@ -1,0 +1,84 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "50ebd2766a3a",
+          "lean": "23374a5f9470",
+          "lean_statement": "e36a5e72344a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:06.985Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref seifert_orbital_readout_two_component (lean/QOU/BraidsAndKnots/TwoComponentSeifertOrbitalAndSpinStats.lean:464, sorry-free, verified) proves only arithmetic on (s,c)=(n+2, n+2+2l): (c-s)/2 = l, s-c = -2l, 1-(s-c) = 2l+1, card Icc(-l,l)=2l+1. It covers part of item 2 of a four-item theorem (md:5-39). Items 1, 3, 4 and the n^2 sum / selection rule are separate declarations (braidPerm_levelWord_val, levelWord_two_orbit_partition, sign_braidPerm_levelWord, two_component_orbital_sum_eq_sq, dipole_skein_selection_rule, photonElectronTransferMatrix_algebraic_laws, compositeMatterBoson_ribbon2PiSign_eq, ...) not named by lean.ref; the .ts caveat admits this. In item 2 the topological content (that Seifert's algorithm on w_{n,l} gives a connected surface with r=2 boundary components whose genus is (c-s)/2 and b1 = 1-chi) is built into the definitions seifertGenus2Comp := (c-s)/2 and seifertFirstBettiConnected := 1-(s-c) (:445-456), so the Lean does not prove what md:7-15 asserts. In item 4, IsCompositeMatterBosonSpin (:600) is defined as twoJ%2 = mMatter%2, i.e. the hypothesis states the parity that the conclusion (-1)^twoJ = (-1)^mMatter restates; the Clebsch-Gordan derivation in md:33 is not formalised for composites. Narrative proof argues the full four items.",
+        "notes": "Point lean.ref at a bundled theorem conjoining items 1-4 (the declarations exist); either formalise the Seifert-surface Euler characteristic for positive braid closures or restate item 2 as 'with g and b1 defined by the Seifert-algorithm counts'; derive IsCompositeMatterBosonSpin from iterated IsAdmissibleClebschGordan rather than defining it as the parity condition."
+      },
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "b5874e4cda4d",
+          "lean": "3b6e8445423d",
+          "lean_statement": "4cc1e7884022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.707Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "two-component-seifert-orbital-and-spin-stats.lean two_component_seifert_orbital_and_spin_stats_complete bundles all four items (permutation cycle partition, cellular Seifert genus/Betti + n^2 orbital sum, dipole selection & transfer matrix, iterated Clebsch-Gordan ribbon 2pi sign) matching statement and proof (0 sorry).",
+        "notes": "Created co-located complete bundle and repointed lean.ref."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "50ebd2766a3a",
+          "lean": "23374a5f9470",
+          "lean_statement": "e36a5e72344a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:07.565Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "TwoComponentSeifertOrbitalAndSpinStats.lean:455 seifertGenus2Comp s c := (c - s)/2 and :450 seifertFirstBettiConnected := 1 - (s - c); the lean.ref theorem (:464) evaluates these at s=n+2, c=n+2+2l by omega/ring. The claimed topology lives in the definitions' names. Likewise :600 IsCompositeMatterBosonSpin assumes twoJ%2 = mMatter%2, which is the conclusion of compositeMatterBoson_ribbon2PiSign_eq up to (-1)^.",
+        "notes": "See proof-narrative-lean-equiv notes."
+      },
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "b5874e4cda4d",
+          "lean": "3b6e8445423d",
+          "lean_statement": "4cc1e7884022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.672Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "two-component-seifert-orbital-and-spin-stats.lean derives g = ℓ and b_1 = 2ℓ+1 from cellular Euler characteristic chi = |disks|-|bands| = 2-2g-r on SeifertDiskBandComplex and derives (-1)^(2J) = (-1)^(m_matter) from inductive IteratedClebschGordanSpin (0 sorry).",
+        "notes": "Replaced definitional formulas with cellular Seifert Euler-characteristic derivation and inductive Clebsch-Gordan spin parity."
+      }
+    ]
+  },
+  "updated_at": "2026-12-10T06:01:02.707Z"
+}

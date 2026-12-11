@@ -95,17 +95,8 @@ structure FrobeniusHopfAether (C : Type u) [Category.{v} C]
   antipode_unit : unit ≫ antipode = unit
   /-- **Antipode axiom 4 — `S` preserves the counit.** -/
   antipode_counit : antipode ≫ counit = counit
-  /-- **Antipode axiom 5 — `S` is involutive (unimodular / `q = 1` specialization).**
-      `S ≫ S = 𝟙_A`.
-
-      On its own this pins nothing: `S = 𝟙_A` satisfies it on every group
-      tested (`computations/probes/frobenius_hopf_intermediate_axioms_probe.py`).
-      It earns its place only alongside `antipode_anti_mul`, which `𝟙_A`
-      fails whenever `A` is non-commutative. Away from `q = 1` (`O_q(SU(2))`
-      where `S²(β) = q⁻² β`, or Taft `H_4` where `S²(X) = -X`), `S²` equals a
-      pivotal automorphism `γ_A` (`TwistedPivotalFrobeniusHopfSubstrate` below). -/
-  antipode_involutive : antipode ≫ antipode = 𝟙 obj
-  /-- **Antipode axiom 6 — `S` preserves the Frobenius form (unimodular specialization).**
+  /-- **Antipode axiom 5 — `S` preserves the Frobenius form (unimodular specialization).**
+      (Axiom 6 until 2026-12-05, when the old axiom 5 `S ≫ S = 𝟙` was dropped by the owner.)
       `S ≫ λ = λ`, so the pairing `⟨a, b⟩ = λ(ab)` is `S`-invariant; on
       non-unimodular Hopf algebras (`H_4`), `S ≫ λ = modulusShift ≫ λ`. -/
   antipode_frobeniusForm : antipode ≫ frobeniusForm = frobeniusForm
@@ -154,10 +145,13 @@ structure TwistedPivotalFrobeniusHopfSubstrate (C : Type u) [Category.{v} C]
   antipode_sq_eq_pivotal : antipode ≫ antipode = pivotalAut.hom
   antipode_frobeniusForm_twisted : antipode ≫ frobeniusForm = modulusShift ≫ frobeniusForm
 
-/-- Every classical `FrobeniusHopfAether` embeds into `TwistedPivotalFrobeniusHopfSubstrate`. -/
-def FrobeniusHopfAether.toTwistedPivotal {C : Type u} [Category.{v} C]
+/-- Every `FrobeniusHopfAether` whose antipode has invertible square embeds into
+    `TwistedPivotalFrobeniusHopfSubstrate`, with pivotal automorphism `S²` (which is `𝟙` when
+    `S` is involutive; `S ≫ S = 𝟙` stopped being an axiom on 2026-12-05). -/
+noncomputable def FrobeniusHopfAether.toTwistedPivotal {C : Type u} [Category.{v} C]
     [MonoidalCategory C] [BraidedCategory C]
-    (S : FrobeniusHopfAether C) : TwistedPivotalFrobeniusHopfSubstrate C where
+    (S : FrobeniusHopfAether C) [IsIso (S.antipode ≫ S.antipode)] :
+    TwistedPivotalFrobeniusHopfSubstrate C where
   obj := S.obj
   mul := S.mul
   unit := S.unit
@@ -166,7 +160,7 @@ def FrobeniusHopfAether.toTwistedPivotal {C : Type u} [Category.{v} C]
   antipode := S.antipode
   frobeniusForm := S.frobeniusForm
   coevaluation := S.coevaluation
-  pivotalAut := Iso.refl S.obj
+  pivotalAut := asIso (S.antipode ≫ S.antipode)
   modulusShift := 𝟙 S.obj
   mul_assoc := S.mul_assoc
   frobenius_relation := S.frobenius_relation
@@ -181,7 +175,7 @@ def FrobeniusHopfAether.toTwistedPivotal {C : Type u} [Category.{v} C]
   antipode_anti_comul := S.antipode_anti_comul
   antipode_unit := S.antipode_unit
   antipode_counit := S.antipode_counit
-  antipode_sq_eq_pivotal := S.antipode_involutive
+  antipode_sq_eq_pivotal := rfl
   antipode_frobeniusForm_twisted := by simp [S.antipode_frobeniusForm]
 
 end QOU.AlgebraicSubstrate

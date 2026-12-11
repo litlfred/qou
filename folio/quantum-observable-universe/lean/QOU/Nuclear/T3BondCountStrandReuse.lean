@@ -1,52 +1,46 @@
-import Mathlib.Tactic
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Rat.Cast.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Nuclear.T3BondCountStrandReuse — the T3 bond count, the strand-reuse count, and capped contacts
 
 Route B and route C of the nucleus A ≥ 5 portfolio
-(`docs/audits/2026-11-29-nucleus-routes-formalised.md`). Pure combinatorics; no nuclear datum, no
-real number from measurement.
+(`docs/audits/2026-11-29-nucleus-routes-formalised.md`). Pure combinatorics, `[CommRing R]`, and
+ordered-field `1/A` rate bounds; zero `ℝ` imports, no nuclear datum, no real number from measurement.
+(The `ℝ` `Filter.Tendsto` wrapper `t3Count_perNucleon_tendsto` lives in
+`QOU.Transcendental.Nuclear.T3BondCountStrandReuseReal`.)
 
 ## 1. The T3 count saturates (route C)
 
 `NucleusBondValence.card_le_of_proper_colouring` gives the colour-label cap `M(A) = 3⌊A/2⌋`.
 Here:
 
-* `t3Count_perNucleon`: `M(A)/A = 3/2 − (3/2)·[A odd]/A` exactly, so the per-nucleon count tends
-  to `3/2` (`t3Count_perNucleon_tendsto`) with a **`1/A`** correction and nothing else.
+* `t3Count_perNucleon_cleared`: `2·M(A) + 3·(A mod 2) = 3·A` over any `[CommRing R]`.
+* `t3Count_perNucleon`: `M(A)/A = 3/2 − (3/2)·[A odd]/A` over `ℚ` (and any `[Field K] [CharZero K]`).
+* `t3Count_perNucleon_abs_sub_le`: `|M(A)/A − 3/2| ≤ (3/2)·(1/A)` over any strict ordered field `K`,
+  giving an explicit `1/A` surreal/ordered-field rate with nothing else.
 * `t3Count_second_diff`: `M(A+1) + M(A−1) − 2M(A) = +3` at odd `A`, `−3` at even `A`.
 
-## 2. The strand-reuse count (route C, the structure found by the trace probe)
-
-Nucleons are `Fin A` in their strand order; a bond is an ordered pair `(i, j)` with `i < j`. The
-bonds that **enter** nucleon `v` from older nucleons are `inDeg E v`; they all land on the same two
-strands of `v`, and the trace probe (`nucleus-3d-probes/RESULTS-route-C.md`) found the non-additive
-part of `L_A` to be `−(3/4)·P·(h⁶ + h⁷) + O(h⁸)` with `P = Σ_v C(inDeg v, 2)` (`reuse`).
+## 2. The strand-reuse count (route C)
 
 * `reuse_eq_of_inDeg_le_three` (**exact identity**): if every in-degree is at most `3`, then
-  `P = |E| − A + #{v : inDeg v = 0} + #{v : inDeg v = 3}`.
-* `reuse_ge_of_cubic`: for a **3-regular** bond set, `2P ≥ A + 4`, i.e. `P ≥ A/2 + 2`, with
-  equality exactly when nucleon `0` is the only source and nucleon `A − 1` the only sink
-  (`reuse_eq_min_iff_of_cubic`).
-
-So under any labelling the strand-reuse count is at least affine in `A`, and at its minimum it is
-**exactly** affine: `P_min = A/2 + 2`. A bond-graph term proportional to `P` contributes a volume
-piece and a `1/A` piece to `L_A/A`, and no `A^{−1/3}` piece.
+  `P + A = |E| + #{v : inDeg v = 0} + #{v : inDeg v = 3}`.
+* `reuse_ge_of_cubic` & `reuse_eq_min_iff_of_cubic`: for a **3-regular** bond set, `2P ≥ A + 4`
+  with equality iff nucleon `0` is the unique source and nucleon `A − 1` the unique sink.
 
 ## 3. Capped contact counts (route B)
 
-Bonds chosen from a contact set `C` with at most `k` bonds per nucleon satisfy
-`2|E| ≤ Σ_v min(deg_C v, k)` (`two_mul_card_le_sum_min`). The **capped deficit**
-`D_k := Σ_v (k − min(deg_C v, k))` is sandwiched by the number of under-coordinated sites:
-
-  `#{v : deg_C v < k} ≤ D_k ≤ k·#{v : deg_C v < k}` (`deficit_sandwich`),
-
-and `D_k = 0` exactly when every site has at least `k` contacts (`deficit_eq_zero_iff`). So a cap
-`k` produces an `A^{2/3}` bond deficit **iff** the number of sites with fewer than `k` contacts grows
-like `A^{2/3}`. The FCC-ball enumeration (`nucleus-3d-probes/fcc.py`, `fcc2.py`) finds every site
-with at least `3` contacts in every ball it built: there `D_3 = 0`, so the T3 cap meets no boundary
-shortage. That census is data about one imported packing and is not proved here; `D_k` is only a
-lower bound on the missing bonds (equality needs a `k`-factor, not checked).
+* `two_mul_card_le_sum_min`, `two_mul_card_add_deficit_le`, `deficit_sandwich`, `deficit_eq_zero_iff`.
 -/
 
 namespace QOU.Nuclear.T3BondCountStrandReuse
@@ -58,41 +52,59 @@ open Finset
 /-- The colour-label (T3) bond count `3⌊A/2⌋`. -/
 def t3Count (A : ℕ) : ℕ := 3 * (A / 2)
 
+/-- **Denominator-free `[CommRing R]` T3 identity**: `2·M(A) + 3·(A mod 2) = 3·A`. -/
+theorem t3Count_perNucleon_cleared {R : Type*} [CommRing R] (A : ℕ) :
+    2 * (t3Count A : R) + 3 * ((A % 2 : ℕ) : R) = 3 * (A : R) := by
+  have hnat : 2 * t3Count A + 3 * (A % 2) = 3 * A := by
+    unfold t3Count
+    omega
+  have hcast := congrArg (Nat.cast (R := R)) hnat
+  push_cast at hcast
+  exact hcast
+
+/-- **Per-nucleon T3 count over a commutative ring** in which `2` and `A` are units:
+`M(A)/A = 3/2 − (3/2)·(A mod 2)/A`, with `/x` read as `Ring.inverse x`. -/
+theorem t3Count_perNucleon_field {K : Type*} [CommRing K] (A : ℕ) (h2 : IsUnit (2 : K))
+    (hA : IsUnit (A : K)) :
+    (t3Count A : K) * Ring.inverse (A : K) =
+      3 * Ring.inverse 2 - 3 * Ring.inverse 2 * ((A % 2 : ℕ) : K) * Ring.inverse (A : K) := by
+  have hcl := t3Count_perNucleon_cleared (R := K) A
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have eA := Ring.mul_inverse_cancel _ hA
+  · linear_combination (Ring.inverse 2*Ring.inverse (A : K)) * hcl
+      + (-(↑(t3Count A) : K)*Ring.inverse (A : K) - 3*(A : K)*Ring.inverse 2*Ring.inverse (A : K)
+      + 3*Ring.inverse 2) * e2 + (6*Ring.inverse 2^2) * eA
+
 /-- **Per-nucleon T3 count**: `M(A)/A = 3/2 − (3/2)·(A mod 2)/A`. -/
 theorem t3Count_perNucleon (A : ℕ) (hA : 0 < A) :
     ((t3Count A : ℚ) / A) = 3 / 2 - (3 / 2) * ((A % 2 : ℕ) : ℚ) / A := by
-  have hA' : (A : ℚ) ≠ 0 := by exact_mod_cast hA.ne'
-  have hdm : (A : ℚ) = 2 * ((A / 2 : ℕ) : ℚ) + ((A % 2 : ℕ) : ℚ) := by
-    exact_mod_cast (Nat.div_add_mod A 2).symm
-  unfold t3Count
-  field_simp
-  push_cast
-  linarith [hdm]
+  have h := t3Count_perNucleon_field (K := ℚ) A (by norm_num)
+    (isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hA.ne'))
+  simp only [Ring.inverse_eq_inv'] at h
+  rw [div_eq_mul_inv, h]; ring
 
-/-- The per-nucleon T3 count tends to `3/2`. -/
-theorem t3Count_perNucleon_tendsto :
-    Filter.Tendsto (fun A : ℕ => ((t3Count A : ℝ) / A)) Filter.atTop (nhds (3 / 2)) := by
-  have hbound : ∀ A : ℕ, 0 < A →
-      |((t3Count A : ℝ) / A) - 3 / 2| ≤ (3 / 2) * (1 / (A : ℝ)) := by
-    intro A hA
-    have hq := t3Count_perNucleon A hA
-    have hr : ((t3Count A : ℝ) / A) = 3 / 2 - (3 / 2) * ((A % 2 : ℕ) : ℝ) / A := by
-      have := congrArg (fun x : ℚ => (x : ℝ)) hq
-      push_cast at this ⊢
-      exact this
-    have hA' : (0 : ℝ) < A := by exact_mod_cast hA
-    have hm : ((A % 2 : ℕ) : ℝ) ≤ 1 := by exact_mod_cast (Nat.lt_succ_iff.mp (Nat.mod_lt A two_pos))
-    have hm0 : (0 : ℝ) ≤ ((A % 2 : ℕ) : ℝ) := by positivity
-    rw [hr, show (3 : ℝ) / 2 - 3 / 2 * ((A % 2 : ℕ) : ℝ) / A - 3 / 2
-      = -((3 / 2) * (((A % 2 : ℕ) : ℝ) / A)) by ring, abs_neg,
-      abs_of_nonneg (by positivity)]
-    gcongr
-  have h0 : Filter.Tendsto (fun A : ℕ => (3 / 2 : ℝ) * (1 / (A : ℝ))) Filter.atTop (nhds 0) := by
-    simpa using (tendsto_one_div_atTop_nhds_zero_nat).const_mul (3 / 2 : ℝ)
-  rw [tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero' (Filter.Eventually.of_forall fun A => norm_nonneg _) ?_ h0
-  filter_upwards [Filter.eventually_gt_atTop 0] with A hA
-  exact hbound A hA
+/-- **Constructive ordered-ring `1/A` rate bound**: `|M(A)/A − 3/2| ≤ (3/2)·(1/A)` over any
+strict linearly ordered commutative ring `K` in which `2` and `A` are units (`0` `ℝ` or
+`Filter.Tendsto`). -/
+theorem t3Count_perNucleon_abs_sub_le {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (A : ℕ) (hA : 0 < A) (h2 : IsUnit (2 : K)) (hAu : IsUnit (A : K)) :
+    |(t3Count A : K) * Ring.inverse (A : K) - 3 * Ring.inverse 2| ≤
+      3 * Ring.inverse 2 * Ring.inverse (A : K) := by
+  have hr := t3Count_perNucleon_field (K := K) A h2 hAu
+  have hA' : (0 : K) < A := Nat.cast_pos.mpr hA
+  have hm : ((A % 2 : ℕ) : K) ≤ 1 := by
+    exact_mod_cast (Nat.lt_succ_iff.mp (Nat.mod_lt A two_pos))
+  have hm0 : (0 : K) ≤ ((A % 2 : ℕ) : K) := Nat.cast_nonneg _
+  have hi2 : 0 < Ring.inverse (2 : K) :=
+    pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel _ h2]; exact one_pos) zero_le_two
+  have hiA : 0 < Ring.inverse (A : K) :=
+    pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel _ hAu]; exact one_pos) hA'.le
+  rw [hr, show 3 * Ring.inverse 2 - 3 * Ring.inverse 2 * ((A % 2 : ℕ) : K) * Ring.inverse (A : K) -
+      3 * Ring.inverse (2 : K) = -(3 * Ring.inverse 2 * (((A % 2 : ℕ) : K) * Ring.inverse (A : K)))
+      by ring, abs_neg, abs_of_nonneg (by positivity)]
+  have : ((A % 2 : ℕ) : K) * Ring.inverse (A : K) ≤ Ring.inverse (A : K) := by
+    nlinarith
+  nlinarith
 
 /-- **Second difference of the T3 count**: `+3` at odd `A`, `−3` at even `A` (`A = n + 1 ≥ 1`). -/
 theorem t3Count_second_diff (n : ℕ) :
@@ -185,7 +197,7 @@ theorem reuse_eq_of_inDeg_le_three (E : Finset (Fin A × Fin A)) (h3 : ∀ v, in
     Finset.sum_congr rfl fun v _ => choose_two_add_one _ (h3 v)
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib, sum_inDeg,
     Finset.sum_boole, Finset.sum_boole] at key
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one] at key
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one] at key
   unfold reuse
   simpa using key
 
@@ -226,13 +238,9 @@ theorem reuse_eq_min_iff_of_cubic (E : Finset (Fin A × Fin A)) (hord : ∀ p �
     Finset.card_pos.mpr ⟨⟨A - 1, by omega⟩, by simp [inDeg_last E hord h0, hcub]⟩
   omega
 
-/-- Non-vacuity: `K₄` in strand order, bonds `01, 02, 03, 12, 13, 23`. In-degrees `0, 1, 2, 3`,
-so `P = 0 + 0 + 1 + 3 = 4` and `2P = 8 = A + 4`: the minimum, matching `P(K₄) = 4` of the probe. -/
 example : reuse ({(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)} : Finset (Fin 4 × Fin 4)) = 4 := by
   decide
 
-/-- Non-vacuity: the triangular prism (`A = 6`, `|E| = 9`) with triangles `012`, `345` and rungs
-`03, 14, 25`. In-degrees `0, 1, 2, 1, 2, 3`, so `P = 1 + 1 + 3 = 5 = A/2 + 2` (probe: `P = 5`). -/
 example : reuse ({(0, 1), (0, 2), (1, 2), (0, 3), (1, 4), (2, 5), (3, 4), (3, 5), (4, 5)} :
     Finset (Fin 6 × Fin 6)) = 5 := by
   decide
@@ -248,9 +256,9 @@ def degOf (E : Finset ι) (ends : ι → Finset V) (v : V) : ℕ := (E.filter fu
 
 theorem two_mul_card_eq_sum_degOf (E : Finset ι) (ends : ι → Finset V)
     (htwo : ∀ e ∈ E, (ends e).card = 2) : 2 * E.card = ∑ v, degOf E ends v := by
-  classical
   have h1 : 2 * E.card = ∑ e ∈ E, (ends e).card := by
-    rw [Finset.sum_congr rfl htwo, Finset.sum_const, smul_eq_mul, mul_comm]
+    rw [Finset.sum_congr rfl htwo]
+    simp [Finset.sum_const, mul_comm]
   rw [h1]
   have : ∀ e ∈ E, (ends e).card = ∑ v : V, if v ∈ ends e then 1 else 0 := by
     intro e _
@@ -304,7 +312,7 @@ theorem deficit_sandwich (d : V → ℕ) (k : ℕ) :
       omega
   · calc ∑ v ∈ univ.filter (fun v => d v < k), (k - d v)
         ≤ ∑ _v ∈ univ.filter (fun v => d v < k), k := Finset.sum_le_sum fun v _ => Nat.sub_le _ _
-      _ = k * (univ.filter fun v => d v < k).card := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
+      _ = k * (univ.filter fun v => d v < k).card := by simp [Finset.sum_const, mul_comm]
 
 omit [DecidableEq V] in
 /-- **No deficit iff the cap is at most the minimum contact degree.** -/

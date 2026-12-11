@@ -1,0 +1,130 @@
+global edge share s* 0.529627 fitted aC 0.44728 strong fit ['12.641', '-8.3675', '-16.476']
+resid coeffs {'volume': '1.8745', 'surface': '-0.92128', 'asymmetry': '-10.12', 'coulomb': '-0.19351', 'pairing': '9.2465', 'shell_dist': '-0.47683'}
+
+== ALL: n=2542 mean|%|=6.107 rms=52.71 signed=-47.94 SSEshare=100.0%
+  dSSE%: {'noCoul': '4587.0', 'noShell': '-6.737', 'noCells': '2.66e+4', 'noEdge': '2.021e+4', 'zD': '435.2', 'sstar': '-63.43', 'fitCoul': '-55.08', 'fitStrong': '-97.01', 'allfit': '-95.9', 'in_volume': '-66.17', 'in_surface': '-74.78', 'in_asymmetry': '-35.1', 'in_coulomb': '-55.08', 'in_pairing': '-0.08042', 'in_shell_dist': '-53.53', 'out_volume': '-94.75', 'out_surface': '-95.87', 'out_asymmetry': '-90.55', 'out_coulomb': '-93.47', 'out_pairing': '-95.88', 'out_shell_dist': '-95.44'}
+
+== light A<=20: n=95 mean|%|=15.79 rms=13.48 signed=-5.769 SSEshare=0.2445%
+  dSSE%: {'noCoul': '-50.55', 'noShell': '21.66', 'noCells': '1740.0', 'noEdge': '1325.0', 'zD': '-13.63', 'sstar': '-13.74', 'fitCoul': '-11.86', 'fitStrong': '43.5', 'allfit': '-72.76', 'in_volume': '-18.27', 'in_surface': '-12.59', 'in_asymmetry': '78.9', 'in_coulomb': '-9.552', 'in_pairing': '4.443', 'in_shell_dist': '4.498', 'out_volume': '16.17', 'out_surface': '-73.32', 'out_asymmetry': '337.3', 'out_coulomb': '96.49', 'out_pairing': '-71.91', 'out_shell_dist': '-72.72'}
+
+== alpha multiple (N=Z, A=4k, 8..40): n=9 mean|%|=12.61 rms=23.0 signed=-21.92 SSEshare=0.06742%
+  dSSE%: {'noCoul': '-69.69', 'noShell': '12.89', 'noCells': '4209.0', 'noEdge': '2601.0', 'zD': '-91.97', 'sstar': '-41.79', 'fitCoul': '-23.41', 'fitStrong': '-67.06', 'allfit': '-86.59', 'in_volume': '-53.31', 'in_surface': '-84.42', 'in_asymmetry': '0.0', 'in_coulomb': '-22.43', 'in_pairing': '-28.35', 'in_shell_dist': '-64.97', 'out_volume': '-57.44', 'out_surface': '-83.39', 'out_asymmetry': '-27.38', 'out_coulomb': '-45.21', 'out_pairing': '-89.16', 'out_shell_dist': '-89.12'}
+
+== medium 20<A<60: n=325 mean|%|=11.36 rms=43.81 signed=-38.22 SSEshare=8.83%
+  dSSE%: {'noCoul': '-85.37', 'noShell': '-6.42', 'noCells': '2958.0', 'noEdge': '2202.0', 'zD': '-85.74', 'sstar': '-37.18', 'fitCoul': '-22.17', 'fitStrong': '-91.25', 'allfit': '-90.26', 'in_volume': '-44.19', 'in_surface': '-63.74', 'in_asymmetry': '-11.42', 'in_coulomb': '-22.17', 'in_pairing': '-0.2732', 'in_shell_dist': '-35.87', 'out_volume': '-89.28', 'out_surface': '-90.8', 'out_asymmetry': '-77.63', 'out_coulomb': '-87.43', 'out_pairing': '-90.15', 'out_shell_dist': '-89.74'}
+
+== heavy A>=60: n=2122 mean|%|=4.869 rms=55.01 signed=-51.32 SSEshare=90.93%
+  dSSE%: {'noCoul': '5053.0', 'noShell': '-6.845', 'noCells': '2.896e+4', 'noEdge': '2.201e+4', 'zD': '486.9', 'sstar': '-66.12', 'fitCoul': '-58.39', 'fitStrong': '-97.95', 'allfit': '-96.51', 'in_volume': '-68.44', 'in_surface': '-76.02', 'in_asymmetry': '-37.7', 'in_coulomb': '-58.39', 'in_pairing': '-0.07386', 'in_shell_dist': '-55.41', 'out_volume': '-95.58', 'out_surface': '-96.42', 'out_asymmetry': '-92.96', 'out_coulomb': '-94.57', 'out_pairing': '-96.5', 'out_shell_dist': '-96.06'}
+
+== near magic (<=2 of Z or N): n=974 mean|%|=7.75 rms=51.75 signed=-46.91 SSEshare=36.93%
+  dSSE%: {'noCoul': '2885.0', 'noShell': '0.9991', 'noCells': '1.944e+4', 'noEdge': '1.458e+4', 'zD': '211.2', 'sstar': '-69.1', 'fitCoul': '-60.14', 'fitStrong': '-96.49', 'allfit': '-95.05', 'in_volume': '-72.23', 'in_surface': '-81.19', 'in_asymmetry': '-37.45', 'in_coulomb': '-60.12', 'in_pairing': '-0.646', 'in_shell_dist': '-51.79', 'out_volume': '-94.17', 'out_surface': '-95.12', 'out_asymmetry': '-88.89', 'out_coulomb': '-93.22', 'out_pairing': '-95.02', 'out_shell_dist': '-94.78'}
+
+== N=Z: n=41 mean|%|=11.33 rms=40.6 signed=-35.84 SSEshare=0.9568%
+  dSSE%: {'noCoul': '305.6', 'noShell': '-5.71', 'noCells': '6504.0', 'noEdge': '4245.0', 'zD': '-73.14', 'sstar': '-50.72', 'fitCoul': '-40.22', 'fitStrong': '-92.06', 'allfit': '-92.6', 'in_volume': '-57.14', 'in_surface': '-75.81', 'in_asymmetry': '0.0', 'in_coulomb': '-40.09', 'in_pairing': '-0.914', 'in_shell_dist': '-45.07', 'out_volume': '-86.97', 'out_surface': '-92.1', 'out_asymmetry': '-83.09', 'out_coulomb': '-84.16', 'out_pairing': '-92.6', 'out_shell_dist': '-92.43'}
+
+== N>Z: n=2391 mean|%|=5.532 rms=53.09 signed=-48.46 SSEshare=95.4%
+  dSSE%: {'noCoul': '4807.0', 'noShell': '-6.812', 'noCells': '2.774e+4', 'noEdge': '2.108e+4', 'zD': '459.9', 'sstar': '-64.81', 'fitCoul': '-56.48', 'fitStrong': '-97.34', 'allfit': '-96.54', 'in_volume': '-67.37', 'in_surface': '-75.46', 'in_asymmetry': '-36.64', 'in_coulomb': '-56.47', 'in_pairing': '-0.04823', 'in_shell_dist': '-54.37', 'out_volume': '-95.07', 'out_surface': '-96.43', 'out_asymmetry': '-90.78', 'out_coulomb': '-93.75', 'out_pairing': '-96.52', 'out_shell_dist': '-96.1'}
+
+== even-even: n=662 mean|%|=6.173 rms=53.14 signed=-48.15 SSEshare=26.47%
+  dSSE%: {'noCoul': '4737.0', 'noShell': '-6.228', 'noCells': '2.681e+4', 'noEdge': '2.037e+4', 'zD': '451.2', 'sstar': '-61.1', 'fitCoul': '-52.73', 'fitStrong': '-97.11', 'allfit': '-95.54', 'in_volume': '-63.91', 'in_surface': '-72.82', 'in_asymmetry': '-33.08', 'in_coulomb': '-52.72', 'in_pairing': '-5.838', 'in_shell_dist': '-49.92', 'out_volume': '-94.43', 'out_surface': '-95.52', 'out_asymmetry': '-90.3', 'out_coulomb': '-93.09', 'out_pairing': '-95.48', 'out_shell_dist': '-95.09'}
+
+== odd-A: n=1273 mean|%|=6.129 rms=52.75 signed=-48.04 SSEshare=50.14%
+  dSSE%: {'noCoul': '4571.0', 'noShell': '-6.782', 'noCells': '2.657e+4', 'noEdge': '2.019e+4', 'zD': '433.0', 'sstar': '-63.8', 'fitCoul': '-55.47', 'fitStrong': '-97.03', 'allfit': '-96.07', 'in_volume': '-66.53', 'in_surface': '-75.11', 'in_asymmetry': '-35.41', 'in_coulomb': '-55.46', 'in_pairing': '0.0', 'in_shell_dist': '-53.97', 'out_volume': '-94.91', 'out_surface': '-96.04', 'out_asymmetry': '-90.7', 'out_coulomb': '-93.64', 'out_pairing': '-96.07', 'out_shell_dist': '-95.63'}
+
+== odd-odd: n=607 mean|%|=5.99 rms=52.17 signed=-47.52 SSEshare=23.39%
+  dSSE%: {'noCoul': '4451.0', 'noShell': '-7.218', 'noCells': '2.641e+4', 'noEdge': '2.005e+4', 'zD': '421.6', 'sstar': '-65.28', 'fitCoul': '-56.92', 'fitStrong': '-96.87', 'allfit': '-95.92', 'in_volume': '-67.97', 'in_surface': '-76.28', 'in_asymmetry': '-36.71', 'in_coulomb': '-56.91', 'in_pairing': '6.261', 'in_shell_dist': '-56.68', 'out_volume': '-94.79', 'out_surface': '-95.9', 'out_asymmetry': '-90.52', 'out_coulomb': '-93.54', 'out_pairing': '-95.9', 'out_shell_dist': '-95.43'}
+
+=== TIER 2 (after best volume+surface of the residual; diagnostic) coeffs ['-1.1507', '8.0186']
+ALL rms2 17.17 signed2 1.16 removedBy 89.39 | in: {'asymmetry': '5.436', 'coulomb': '0.04076', 'pairing': '0.06428', 'shell_dist': '1.131'} | uniq: {'asymmetry': '23.21', 'coulomb': '22.81', 'pairing': '0.05587', 'shell_dist': '3.311'} rms4 14.33
+light A<=20 rms2 26.63 signed2 23.46 removedBy -290.1 | in: {'asymmetry': '7.727', 'coulomb': '-0.03694', 'pairing': '-0.0122', 'shell_dist': '2.591'} | uniq: {'asymmetry': '24.33', 'coulomb': '28.37', 'pairing': '0.0471', 'shell_dist': '5.73'} rms4 21.19
+alpha multiple (N=Z, A=4k, 8..40) rms2 16.23 signed2 15.66 removedBy 50.22 | in: {'asymmetry': '0.0', 'coulomb': '-0.285', 'pairing': '-14.37', 'shell_dist': '5.263'} | uniq: {'asymmetry': '-17.98', 'coulomb': '19.35', 'pairing': '-12.81', 'shell_dist': '17.01'} rms4 17.14
+medium 20<A<60 rms2 20.72 signed2 9.13 removedBy 77.63 | in: {'asymmetry': '8.359', 'coulomb': '-0.03497', 'pairing': '0.1534', 'shell_dist': '2.576'} | uniq: {'asymmetry': '25.72', 'coulomb': '28.23', 'pairing': '0.1836', 'shell_dist': '5.101'} rms4 16.35
+heavy A>=60 rms2 15.99 signed2 -1.059 removedBy 91.55 | in: {'asymmetry': '4.4', 'coulomb': '0.06989', 'pairing': '0.05087', 'shell_dist': '0.5789'} | uniq: {'asymmetry': '22.42', 'coulomb': '20.73', 'pairing': '0.0241', 'shell_dist': '2.551'} rms4 13.6
+near magic (<=2 of Z or N) rms2 17.66 signed2 1.993 removedBy 88.36 | in: {'asymmetry': '0.7922', 'coulomb': '0.7136', 'pairing': '-0.05403', 'shell_dist': '-1.525'} | uniq: {'asymmetry': '29.61', 'coulomb': '33.7', 'pairing': '-0.02388', 'shell_dist': '5.539'} rms4 14.07
+N=Z rms2 15.03 signed2 9.528 removedBy 86.3 | in: {'asymmetry': '0.0', 'coulomb': '-0.4018', 'pairing': '1.667', 'shell_dist': '5.524'} | uniq: {'asymmetry': '-29.3', 'coulomb': '1.368', 'pairing': '0.9769', 'shell_dist': '16.18'} rms4 15.87
+N>Z rms2 17.16 signed2 1.043 removedBy 89.55 | in: {'asymmetry': '5.724', 'coulomb': '0.04009', 'pairing': '0.03306', 'shell_dist': '1.13'} | uniq: {'asymmetry': '24.54', 'coulomb': '23.62', 'pairing': '0.0304', 'shell_dist': '3.171'} rms4 14.18
+even-even rms2 17.46 signed2 0.6956 removedBy 89.2 | in: {'asymmetry': '5.58', 'coulomb': '-0.004521', 'pairing': '-1.212', 'shell_dist': '1.193'} | uniq: {'asymmetry': '21.82', 'coulomb': '20.74', 'pairing': '-0.5967', 'shell_dist': '3.381'} rms4 14.86
+odd-A rms2 17.05 signed2 1.067 removedBy 89.55 | in: {'asymmetry': '5.172', 'coulomb': '0.07571', 'pairing': '0.0', 'shell_dist': '0.9741'} | uniq: {'asymmetry': '23.79', 'coulomb': '23.58', 'pairing': '-0.001424', 'shell_dist': '3.301'} rms4 14.18
+odd-odd rms2 17.1 signed2 1.862 removedBy 89.25 | in: {'asymmetry': '5.821', 'coulomb': '0.01941', 'pairing': '1.649', 'shell_dist': '1.389'} | uniq: {'asymmetry': '23.57', 'coulomb': '23.56', 'pairing': '0.9169', 'shell_dist': '3.253'} rms4 14.08
+alpha rows [{'A': 8, 'B_pred': '44.72118', 'B_AME': '56.49948', 'err_MeV': '-11.778'}, {'A': 12, 'B_pred': '73.38415', 'B_AME': '92.16174', 'err_MeV': '-18.778'}, {'A': 16, 'B_pred': '117.6993', 'B_AME': '127.6193', 'err_MeV': '-9.92'}, {'A': 20, 'B_pred': '141.5567', 'B_AME': '160.6448', 'err_MeV': '-19.088'}, {'A': 24, 'B_pred': '170.8253', 'B_AME': '198.257', 'err_MeV': '-27.432'}, {'A': 28, 'B_pred': '211.1513', 'B_AME': '236.5368', 'err_MeV': '-25.386'}, {'A': 32, 'B_pred': '242.2036', 'B_AME': '271.7802', 'err_MeV': '-29.577'}, {'A': 36, 'B_pred': '277.52', 'B_AME': '306.7167', 'err_MeV': '-29.197'}, {'A': 40, 'B_pred': '315.9032', 'B_AME': '342.0522', 'err_MeV': '-26.149'}]
+component rms {
+"ALL": {
+"asymmetry": "17.35",
+"coulomb": "21.49",
+"pairing": "0.406",
+"shell_dist": "6.759",
+"strong_deficit(vol+surf)": "49.84"
+},
+"light A<=20": {
+"asymmetry": "5.037",
+"coulomb": "0.5247",
+"pairing": "1.078",
+"shell_dist": "1.481",
+"strong_deficit(vol+surf)": "29.75"
+},
+"alpha multiple (N=Z, A=4k, 8..40)": {
+"asymmetry": "0.0",
+"coulomb": "1.648",
+"pairing": "1.163",
+"shell_dist": "2.332",
+"strong_deficit(vol+surf)": "38.41"
+},
+"medium 20<A<60": {
+"asymmetry": "5.35",
+"coulomb": "2.949",
+"pairing": "0.574",
+"shell_dist": "2.278",
+"strong_deficit(vol+surf)": "47.6"
+},
+"heavy A>=60": {
+"asymmetry": "18.84",
+"coulomb": "23.49",
+"pairing": "0.3081",
+"shell_dist": "7.337",
+"strong_deficit(vol+surf)": "50.88"
+},
+"near magic (<=2 of Z or N)": {
+"asymmetry": "13.39",
+"coulomb": "17.39",
+"pairing": "0.5026",
+"shell_dist": "3.578",
+"strong_deficit(vol+surf)": "49.68"
+},
+"N=Z": {
+"asymmetry": "0.0",
+"coulomb": "6.164",
+"pairing": "1.082",
+"shell_dist": "2.995",
+"strong_deficit(vol+surf)": "46.85"
+},
+"N>Z": {
+"asymmetry": "17.88",
+"coulomb": "22.13",
+"pairing": "0.365",
+"shell_dist": "6.94",
+"strong_deficit(vol+surf)": "50.18"
+},
+"even-even": {
+"asymmetry": "17.59",
+"coulomb": "21.93",
+"pairing": "0.5674",
+"shell_dist": "6.887",
+"strong_deficit(vol+surf)": "49.61"
+},
+"odd-A": {
+"asymmetry": "17.39",
+"coulomb": "21.48",
+"pairing": "0.0",
+"shell_dist": "6.768",
+"strong_deficit(vol+surf)": "49.84"
+},
+"odd-odd": {
+"asymmetry": "16.99",
+"coulomb": "21.03",
+"pairing": "0.5823",
+"shell_dist": "6.597",
+"strong_deficit(vol+surf)": "50.08"
+}
+}
+4-term {'asymmetry': '-3.2094', 'coulomb': '0.026764', 'pairing': '5.0227', 'shell_dist': '-0.38173'}
+LD {'model': ['13.42', '-15.35', '-12.06', '-0.4924', '2.02'], 'AME': ['15.41', '-16.86', '-22.5', '-0.6952', '12.03']}

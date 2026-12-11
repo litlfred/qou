@@ -12,10 +12,7 @@
   ],
   "label": "thm:grothendieck-period-proton-pin-bridge",
   "kind": "theorem",
-  "title": "Unconditional proton-anchor transcendence equivalence and conditional Grothendieck period independence across the Kummer–Bloch tuple",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/rem-transcendental-accounting"
-  ],
+  "title": "Unconditional transcendence transfer through a rational volume relation and conditional Grothendieck period independence across the Kummer–Bloch tuple",
   "cites": [
     "references/kontsevich1995",
     "references/zagier1986",
@@ -30,7 +27,8 @@
     "figure-eight-knot",
     "tate-motives"
   ],
-  "leanRef": "qou:QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.unconditional_cds1_transcendental_iff",
+  "leanRef": "qou:QOU.AppendixSurreals.grothendieck_period_proton_pin_bridge",
   "text": "grothendieck-period-proton-pin-bridge.md",
+  "leanSource": "grothendieck-period-proton-pin-bridge.lean",
   "provenance": "authored"
 }

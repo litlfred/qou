@@ -29,7 +29,7 @@
   "defines": [
     "ecalle-borel-resummation"
   ],
-  "leanRef": "qou:QOU.Mathlib.Borel.borelCoeff",
+  "leanRef": "qou:Borel.borelCoeff",
   "text": "ecalle-borel-resummation.md",
   "leanSource": "ecalle-borel-resummation.lean",
   "provenance": "authored"

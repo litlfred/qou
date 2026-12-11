@@ -1,50 +1,13 @@
-**Proof sketch.**
+**Proof.**
 
-The Hoefsmit seminormal basis is built by inductively decomposing
-$V^{\otimes n}$ via the chain
-$H_1(q) \subset H_2(q) \subset \cdots \subset H_n(q)$. At each step
-$k$, every existing eigenvector $v_t$ for $H_k(q)$ splits
-under $\sigma_k$ into:
+The idea is that both sides of the correspondence are binary trees grown one step at a time, and $\Phi$ is the map that reads off which branch was taken at each step.
 
-- $a^+_t \cdot v_{t \cup \square_{k+1}^{\to}}$ (extend tableau
-  rightward; $q$-eigenvalue);
-- $a^-_t \cdot v_{t \cup \square_{k+1}^{\downarrow}}$ (extend
-  tableau downward; $-q^{-1}$-eigenvalue).
+*The tableau side.* A standard tableau $t$ with at most two rows and $n$ boxes is the same thing as the order in which its boxes were added: box $1$ always opens row 1, and each later box $k = 2, \dots, n$ goes either into row 1 or into row 2. Record this as a word $s(t) \in \{+, -\}^{n-1}$, with $+$ for row 1 and $-$ for row 2. Standardness says that row 2 never becomes longer than row 1, that is, every prefix of $s(t)$ satisfies the ballot inequality $\#\{-\} \le \#\{+\} + 1$; conversely every word with this prefix property is the record of exactly one standard two-row tableau. The Young--Jucys--Murphy chain $H_1(q) \subset \cdots \subset H_n(q)$ underlying the [Hoefsmit seminormal form](#prop:hoefsmit-seminormal-form) is indexed by exactly these paths in Young's lattice \cite{hoefsmit1974}, so a YJM edge $t \to t'$ is the addition of one box to row 1 or to row 2, which appends $+$ or $-$ to $s(t)$. This is item 2, together with the length count $|s(t)| = n - 1$.
 
-Conway's surreal construction at stage $k$ takes each existing
-surreal $x$ with sign-sequence $s$ and produces *exactly two*
-new surreals: $x^+$ (insert $+$ at position $k+1$) and $x^-$
-(insert $-$ at position $k+1$). The embedding $\Phi$ matches each
-tableau splitting with the corresponding sign extension
-step-by-step. The tableau side, however, produces the antisymmetric
-child only when the two-row shape constraint permits it (a box can
-be added to the second row of $\lambda = (\lambda_1, \lambda_2)$
-only if $\lambda_2 < \lambda_1$), while Conway's construction always
-splits both ways — which is exactly why $\Phi$ is injective but not
-surjective: the unmatched sign sequences are the non-tableau dyadic
-rationals identified in the statement.
+*The surreal side.* Conway's construction \cite{conway1976} builds each new number on day $k+1$ as $\{L \mid R\}$ immediately to the right or to the left of an existing one, and Gonshor's sign-sequence description \cite{gonshor1986} encodes a surreal by the word of rights ($+$) and lefts ($-$) taken from $0$. For finite words this is completely explicit: start at $0$ with no bounds; a $+$ moves up by $1$ while no upper bound has been met and otherwise to the midpoint of the current value and the upper bound, and symmetrically for $-$. Finite words land exactly on the dyadic rationals, and a word of length $m$ gives a number of birthday $m$ \cite{gonshor1986}.
 
-Compatibility with sums is forced by the eigenvalue convention:
-$\sigma_i$'s $q$-eigenspace + $-q^{-1}$-eigenspace decomposition
-matches Conway's $\{L \mid R\}$ pairing $L < x < R$.
+*The map.* Set $\Phi(t) = g(s(t))$, the value of the walk driven by the sign sequence $s(t)$. The two halves fit because the same alphabet $\{+,-\}$ drives both trees: a YJM edge and a Conway day are each a single binary choice. Injectivity follows in two stages. First $t \mapsto s(t)$ is injective because the word records where every box went. Second, Gonshor's evaluation is injective on words: along the walk the current value always lies strictly between its active bounds, so after the first position where two words differ, the one that went right stays strictly above the one that went left, and the two values cannot coincide.
 
-For tableaux of shape $\lambda$ with $\ell(\lambda) \leq 2$, the
-restriction to "first or second row" is exactly the $\mathrm{SU}(2)$
-constraint that limits Young diagrams to two-rowed shapes —
-giving the *binary* (rather than $r$-ary) split needed for the
-sign-sequence interpretation.
+*Items 1 and 3.* For $n = 0$ and $n = 1$ the word is empty, so both tableaux go to $0$. For $n \ge 2$ the one-row tableau has word $+^{\,n-1}$, which never meets an upper bound and so evaluates to $n - 1 > 0$. For $n \ge 3$ the word $-\,-\,+^{\,n-3}$ has length $n - 1$ and violates the ballot inequality at its second letter (two boxes in row 2 while row 1 has one), so no tableau produces it. The sign-sequence map is therefore not onto the words of length $n - 1$, and the words outside its image are exactly those that break the ballot condition somewhere. Read through Gonshor's theorem, which gives the value of a word of length $n - 1$ birthday $n - 1$, this is the birthday picture of the [context note](#rem:hoefsmit-is-surreal-construction-context); the proposition is the statement about the rational values.
 
-A full proof requires:
-
-- making the YJM-tableau tree structure precise (Young tableaux
-  together with a successor relation);
-- a precise treatment of Gonshor's sign-sequence-to-surreal map;
-- checking the eigenvalue conventions (Hoefsmit uses
-  $q$ and $-q^{-1}$; Conway's construction uses left/right of
-  midpoint).
-
-What is missing, mathematically, is an explicit definition of $\Phi$
-on the YJM tableau forest (via the [sign sequence functor](#def:sign-sequence-of-braid))
-together with a proof that it is well defined, injective, and
-birthday-bounded as in items 1–3; the step-by-step matching above
-describes $\Phi$ but does not establish these properties.
+*Rows, not eigenvalues.* The two letters record the row that receives the new box, not an eigenvalue of a generator. The eigenvalue of $\sigma_k$ on the seminormal vector $v_{t'}$ is $q$ or $-q^{-1}$ only when boxes $k$ and $k+1$ of $t'$ share a row or a column; when they share neither, $\sigma_k$ mixes $v_{t'}$ with the vector of the tableau obtained by swapping $k$ and $k+1$ \cite{hoefsmit1974}. The map $\Phi$ uses only the row choice, so the argument does not depend on these eigenvalues. $\square$

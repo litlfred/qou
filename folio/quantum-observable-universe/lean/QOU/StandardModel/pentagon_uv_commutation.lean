@@ -5,7 +5,7 @@ import QOU.StandardModel.PentagonUvCommutation
 # QOU.StandardModel.pentagon_uv_commutation
 
 **Canonical declaration** for content block
-[`prop:pentagon-uv-commutation`](../../../mass-theory/pentagon-uv-commutation.md):
+[`conj:pentagon-uv-commutation`](../../../mass-theory/pentagon-uv-commutation.md):
 `QOU.StandardModel.pentagon_uv_commutation` (also exported as
 `QOU.QuantumBloch.pentagon_uv_commutation` for backwards compatibility).
 
@@ -37,7 +37,7 @@ namespace QOU.QuantumBloch
 
 open QOU.Hecke
 
-/-- §3b context for `prop:pentagon-uv-commutation`: pairs a `MarkovTraceContext`
+/-- §3b context for `conj:pentagon-uv-commutation`: pairs a `MarkovTraceContext`
     with an idempotent `R`-linear descent projection on `A`, inter-level lifted
     operators `u, v ∈ A` whose quantum-torus residual lies in the descended
     image, and a `q`-dilogarithm map `Phi_q : A → A` obeying the Faddeev–Kashaev
@@ -69,7 +69,7 @@ class PentagonUvCommutationContext.{w} extends QOU.Shared.MarkovTraceContext.{w}
     ∀ x y : A, x * y = q • (y * x) →
       Phi_q y * Phi_q x = Phi_q x * Phi_q (x * y) * Phi_q y
 
-/-- **Canonical theorem for `prop:pentagon-uv-commutation`:**
+/-- **Canonical theorem for `conj:pentagon-uv-commutation`:**
     combines the Faddeev–Kashaev pentagon instantiated at the `q`-commuting
     transient lift `(u_tr, v_tr)` with the four proved algebraic steps:
     (i) Hecke braid relation on `A`, (ii) involutivity of the derived descent
@@ -124,7 +124,7 @@ open QOU.QuantumBloch
 abbrev PentagonUvCommutationContext := QOU.QuantumBloch.PentagonUvCommutationContext
 
 /-- Canonical `lean.ref` target (`qou:QOU.StandardModel.pentagon_uv_commutation`)
-    for `prop:pentagon-uv-commutation`. -/
+    for `conj:pentagon-uv-commutation`. -/
 theorem pentagon_uv_commutation [ctx : PentagonUvCommutationContext] :
     (letI := ctx.ringA;
       ctx.Phi_q ctx.v_tr * ctx.Phi_q ctx.u_tr =

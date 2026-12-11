@@ -1,3 +1,0 @@
-A :defterm[triangle complex]{#triangle-complex} is a finite vertex set $V$ with a finite family of three-element subsets of $V$, its triangles. A map $f \colon V \to \mathbb{R}^3$ realizes a point of the complex, named by barycentric weights $t \colon V \to [0, 1]$ with $\sum_v t(v) = 1$ supported in one triangle, as the point $\sum_v t(v)\, f(v)$.
-
-The map $f$ is an :defterm[embedded realization]{#embedded-realization} when distinct weights give distinct points. Two vertex sets $A$ and $B$ :defterm[meet properly]{#meet-properly} under $f$ when a weight supported in $A$ and a weight supported in $B$ with the same point are equal.

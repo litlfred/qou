@@ -20,7 +20,8 @@
   "interprets": "papers/quantum-observable-universe/blocks/prop-q-hecke-seminormal-character-closure",
   "cites": [
     "references/wenzl1988",
-    "references/hoefsmit1974"
+    "references/hoefsmit1974",
+    "references/codata2022"
   ],
   "tags": [
     "mass-table",

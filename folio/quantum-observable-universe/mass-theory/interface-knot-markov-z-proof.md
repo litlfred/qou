@@ -1,3 +1,5 @@
+The ratio of a braid's trace to that of its vacuum braid is a product of one factor per interface crossing. A connector at the end of a word contributes $z$ or $z - h$ by the Markov axiom and the skein relation; the block-multiplicativity lemma shows that the same is true for a connector between two blocks, because the block to its right lives on fresh strands and can be traced separately.
+
 *(Markov axiom and Hecke skein.)*
 
 For a positive interface generator $\sigma_g$, the **Markov axiom**
@@ -98,13 +100,11 @@ $$
   z - \tfrac{h}{2} \;=\; \tfrac{1}{2}\bigl(z + \overline{z}\bigr),
 $$
 
-which is the bar-symmetriser of $z$ — manifestly bar-even. The name
-"bar-invariant p-n interface" is therefore literal rather than descriptive:
-the p-n factor is not merely *a* bar-invariant choice, it is *the*
-bar-symmetrisation of the p-p factor.
+which is the bar-symmetriser of $z$ and so is bar-even. The p-n factor is
+the bar-symmetrisation of the p-p factor.
 
 This also fixes where a flavour weighting can act. The colour-tube-weighted
-form of the p-n factor is the same mean, **tilted**:
+form of the p-n factor is the same mean with unequal weights:
 
 $$
   z - h\Bigl(\tfrac{1}{2} - \tfrac{\delta}{4}\Bigr)
@@ -119,11 +119,11 @@ $$
 
 with $\delta$ the aether flavour split of
 [the aether flavor split conjecture](#conj:flavor-split-aether-mass). A like-flavour
-bond has no mean to tilt — averaging $f_{pp}$ with itself returns $f_{pp}$ for
-any weights summing to one — which is why the weighting is defined at the p-n
+bond has no mean to tilt: averaging $f_{pp}$ with itself returns $f_{pp}$ for
+any weights summing to one. This is why the weighting is defined at the p-n
 interface and nowhere else.
 
-**The tilt is not bar-invariant.** $\delta$ is bar-mixed,
+The weighted factor is not bar-invariant. Indeed $\delta$ is bar-mixed,
 $\overline{\delta} = -q^{2}\delta$, and
 
 $$
@@ -133,7 +133,7 @@ $$
 
 nonzero for $q \neq 1$.
 The unweighted factor above is the only one of the two that is bar-even, and
-the derivation in this proof — trace-linearity from the single Markov axiom —
+the derivation in this proof, by trace-linearity from the single Markov axiom,
 yields that one. The weighted form requires $\delta$ as an additional input
 and is therefore not obtained here.
 
@@ -148,8 +148,8 @@ $$
   \;=\; -\bigl(\overline{\varepsilon} + \varepsilon\bigr)\,\frac{q^{2}-1}{q},
 $$
 
-which vanishes **iff $\overline{\varepsilon} = -\varepsilon$** — the offset must
-be bar-**odd**. (Not bar-even: symmetrising the weight is the wrong repair.)
+which vanishes if and only if $\overline{\varepsilon} = -\varepsilon$: the offset must
+be bar-odd, and symmetrising the weight would not repair it.
 
 The colour weighting uses $\varepsilon = \delta/4$, and
 $\overline{\delta} = -q^{2}\delta$, so it misses bar-oddness by exactly a factor
@@ -157,47 +157,44 @@ of $q^{2}$ and nothing else. That factor localises: in the factored form
 $\delta \sim \hbar_q^{2}\, h_q\, [2]_q$ of
 [the closed and factored forms of the aether flavor split](#prop:flavor-split-aether), the Hecke
 crossing $h_q$ is already bar-odd and the doublet integer $[2]_q$ is bar-even,
-so the **entire** obstruction is the $\hbar_q^{2}$ prefactor — the two quanta of
-aether Planck action.
+so the obstruction comes from the $\hbar_q^{2}$ prefactor alone.
 
-Consequently a bar-invariant colour weighting **exists**: $\varepsilon = q\,\delta\,E/4$
+Consequently a bar-invariant colour weighting exists: $\varepsilon = q\,\delta\,E/4$
 is bar-odd for *any* bar-even $E$, since $\overline{q\delta} = -q\delta$. Two
 natural members are $E = 1$ and $E = [2]_q/2$ (the latter being the bar-odd
 projection of $\delta$).
 
-**Bar-invariance is necessary but not sufficient.** It fixes the parity and
+Bar-invariance is necessary but not sufficient: it fixes the parity and
 leaves a whole bar-even function $E$ free, so it does not by itself determine
 the weighting; selecting $E$ requires re-deriving the colour weighting from the
-colour-tube geometry, and no particular $E$ is asserted here. The four identities that are
-field-theoretic rather than aether-specific — $\overline{z} = z - h$, the
+colour-tube geometry, and no particular $E$ is asserted here. The four identities $\overline{z} = z - h$, the
 bar-symmetriser form, the bar defect $-(\overline{\varepsilon} + \varepsilon)h$, and the
-bar-even-iff-offset-bar-odd equivalence — hold over an arbitrary field of
+equivalence of bar-evenness with a bar-odd offset are identities of rational functions and hold over an arbitrary field of
 characteristic zero.
 
 ### Interface census
 
-Per-atom interface census (from the canonical atom braid word):
+Per-atom interface census, read off the canonical atom braid words:
 
-- **D**: $p \cdot \sigma_3 \cdot n$ — 1 positive (p-n).
-- **T**: $p \cdot \sigma_3 \cdot n \cdot \sigma_6^{-1} \cdot n$ — 1 positive (p-n) + 1 negative (n-n).
-- **${}^{3}$He**: $p \cdot \sigma_3 \cdot p \cdot \sigma_6 \cdot n$ — 2 positive (p-p, p-n).
-- **${}^{4}$He**: $p \cdot \sigma_3 \cdot p \cdot \sigma_6 \cdot n \cdot \sigma_9^{-1} \cdot n$ — 2 positive (p-p, p-n) + 1 negative (n-n).
+- **D**: $p \cdot \sigma_3 \cdot n$: 1 positive (p-n).
+- **T**: $p \cdot \sigma_3 \cdot n \cdot \sigma_6^{-1} \cdot n$: 1 positive (p-n) + 1 negative (n-n).
+- **${}^{3}$He**: $p \cdot \sigma_3 \cdot p \cdot \sigma_6 \cdot n$: 2 positive (p-p, p-n).
+- **${}^{4}$He**: $p \cdot \sigma_3 \cdot p \cdot \sigma_6 \cdot n \cdot \sigma_9^{-1} \cdot n$: 2 positive (p-p, p-n) + 1 negative (n-n).
 
 ### Structural reading
 
-The interface knot $\bowtie_K$ is **categorically the Markov-axiom
-boundary contribution** to the canonical atomic braid:
+The interface knot $\bowtie_K$ is the Markov-axiom
+boundary contribution to the canonical atomic braid:
 
-- **Positive interface** $\sigma_g$ (p-p or p-n boundary) $\to$ factor $z$ exactly
+- **Positive interface** $\sigma_g$ (p-p or p-n boundary) $\to$ factor $z$
   (single application of the Markov axiom).
 - **Negative interface** $\sigma_g^{-1}$ (n-n boundary, antisymmetric quark
-  pair) $\to$ factor $z - h$ exactly (Markov axiom + Hecke skein $\sigma^{-1} =
+  pair) $\to$ factor $z - h$ (Markov axiom + Hecke skein $\sigma^{-1} =
   \sigma - h \cdot \mathbf{1}$).
 
 The crossing-sign / nucleon-flavor pairing is encoded in
-$\bowtie_K$ via $p_+(K)$ and $p_-(K)$ counts — these are determined
-structurally by the canonical-braid construction, not phenomenologically
-fit.
+$\bowtie_K$ via the counts $p_+(K)$ and $p_-(K)$, which are read off the
+canonical-braid construction.
 
 So each interface in the canonical atomic braid
 contributes a Markov-trace factor that is either $z$ or $z - h$,

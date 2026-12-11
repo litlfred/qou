@@ -10,6 +10,9 @@ The compute-integration-watcher I9 audit therefore classifies this
 script as `ok_acknowledged_anchor` rather than as a registry-bypass
 violation.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 #!/usr/bin/env python3
 """
@@ -122,7 +125,7 @@ def get_ilp_ground(Z, N):
 # E_0_PROTON_TOWER_MEV · m_proton_tower_cat = 938.272 MeV.  Used by
 # the H_3-per-generator tower path (tower_binding_full) as its
 # per-cat-unit MeV conversion.  Distinct from the β-decay calibration
-# E_0_BETA_DECAY_MEV = 0.78233341 MeV used by the canonical Markov-trace
+# E_0_BETA_DECAY_MEV = 0.78233356 MeV used by the canonical Markov-trace
 # path — which path applies depends on which tower is being summed.
 _M_PROTON_TOWER_CAT = 1178995.5254  # from mass_endomorphism.py witness
 E_0_PROTON_TOWER_MEV = float(M_P_MEV_VALIDATION) / _M_PROTON_TOWER_CAT
@@ -132,14 +135,14 @@ def binding_flat_all_pairs(Z, N, E_0=E_0_PROTON_TOWER_MEV):
     """Flat single-level binding with all-pairs cross-term.
 
     Prop-compliant EXCEPT that |i−j|≥2 pairs are INCLUDED (against
-    claim 1 of prop:mass-endomorphism-tower, which asserts adjacent
+    claim 1 of conj:mass-endomorphism-tower, which asserts adjacent
     only).  Matches the jet-brane reformulation
     (rem:mass-endomorphism-jet-tower) at a single jet level.
 
     ``E_0`` defaults to the proton-tower calibration
     (E_0_PROTON_TOWER_MEV) since this path uses the H_3-per-generator
     V̂ built via atom_per_generator_volumes — same convention as
-    tower_binding_full.  The β-decay calibration (0.78233341 MeV) applies
+    tower_binding_full.  The β-decay calibration (0.78233356 MeV) applies
     to the canonical Markov-trace path, not this tower.
     """
     gs = get_ilp_ground(Z, N)
@@ -154,16 +157,16 @@ def binding_flat_all_pairs(Z, N, E_0=E_0_PROTON_TOWER_MEV):
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D",    1, 1,  2.22452),
-        ("T",    1, 2,  8.481821),
+        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
+        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
         ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
         ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
         ("6Li",  3, 3, 32.0),
-        ("9Be",  4, 5, 58.1650),
-        ("10B",  5, 5, 64.750),
-        ("12C",  6, 6, 92.161728),
-        ("14N",  7, 7, 104.659),
-        ("16O",  8, 8, 127.619),
+        ("9Be",  4, 5, _NI.AME2020_B_Be9_MEV),
+        ("10B",  5, 5, _NI.AME2020_B_B10_MEV),
+        ("12C",  6, 6, _NI.AME2020_B_C12_MEV),
+        ("14N",  7, 7, _NI.AME2020_B_N14_MEV),
+        ("16O",  8, 8, _NI.AME2020_B_O16_MEV),
     ]
     print("=" * 100)
     print("MULTI-LEVEL JET SUM — flat single-level, all-pairs quadratic")

@@ -1027,6 +1027,21 @@
         "reviewed_at": "2026-11-21T08:07:44.769Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[full review 2026-11-21; proof rewritten] The proof is now a direct construction: d_q = q^{-1} d + (1 - q^{-1}) pi_V o d, where d: Omega^k -> Omega^{k+1} is part of the connection data and pi_V is a morphism by the weight decomposition. q^{-1} and 1 - q^{-1} are scalars of the R-linear category, and sums and scalar multiples of morphisms are morphisms. So d_q is a morphism Omega^k -> Omega^{k+1}, which is exactly the statement. Valid."
+      },
+      {
+        "field_hash": {
+          "md": "bd6472b4f60e",
+          "ts": "5985ed6324e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "pi_V is now the contact projection, a morphism as the composite of contraction with xi and left multiplication by Theta_A; d_q is then an R-linear combination of morphisms, as before."
       }
     ],
     "da-lean-narrative-divergence": [

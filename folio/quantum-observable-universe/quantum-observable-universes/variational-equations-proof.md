@@ -1,44 +1,13 @@
-Each equation is obtained by computing
-$\delta\mathfrak{S}_q = 0$ with respect to the indicated variable, using
-the non-degeneracy of $\int_A$.
+**Proof.** The action $\mathfrak{S}_q$ has three kinds of variable: the Frobenius trace $\int_A$, the connection $\nabla$ and the matter field $\psi$. Each equation is the Euler–Lagrange equation for one of them. The pattern is the same in each case: compute the first-order change of $\mathfrak{S}_q$ under a small variation, write it as $\int_A$ applied to (variation) $\cdot$ (something), and conclude from the non-degeneracy of $\int_A$ that the something vanishes, since it pairs to zero with every variation. The three items differ in how much of this pattern is available, and the proof says so item by item.
 
-*Item (1): Vary $\int_A$.*
-The statement takes the categorical Einstein equation as a hypothesis;
-the following variation indicates where it comes from.  The gravity term $\mathrm{tr}(q \cdot R_{\int})$ depends on $\int_A$
-through the Frobenius--Ricci endomorphism $R_{\int}$.  Varying
-$\int_A \mapsto \int_A + \delta\!\int_A$ and requiring
-$\delta\mathfrak{S}_q = 0$ for all $\delta\!\int_A$ gives, by
-non-degeneracy of the categorical trace,
-$R_{\int} - \tfrac{1}{2}\mathrm{tr}(R_{\int})\mathrm{id}_A = T_q[\nabla, \psi]$,
-where the stress-energy $T_q$ collects the $\int_A$-dependence of the
-gauge and matter terms.  Taking the categorical trace of both sides,
-with $\mathrm{tr}(\mathrm{id}_A) = \dim A$, gives the trace condition
-$\mathrm{tr}(T_q) = \bigl(1 - \tfrac{1}{2}\dim A\bigr)\mathrm{tr}(R_{\int})$,
-which any admissible stress-energy endomorphism must satisfy.
+*Item (1): varying $\int_A$.* Here the statement takes the categorical Einstein equation as a hypothesis, so there is nothing to derive; what the variation does show is why the equation has this shape and what it costs. The gravity term $\mathrm{tr}(q \cdot R_{\int})$ depends on $\int_A$ through the Frobenius–Ricci endomorphism $R_{\int}$, and the gauge and matter terms depend on it through the pairing they are integrated against. Collecting the second dependence into $T_q$ and setting the total variation to zero for every $\delta\!\int_A$ gives an equation of the form $R_{\int} + c\,\mathrm{tr}(R_{\int})\,\mathrm{id}_A = T_q$ for some constant $c$. The variation in $\int_A$ alone does not fix $c$, because $T_q$ is not yet defined as a variation of the other terms. The value $c = -\tfrac12$ comes from a different calculation: if the gravity term is the Palatini four-form (named choice N28), varying it in the frame produces the trace-reversed combination, as shown in [the trace-reversal contraction](#prop:palatini-trace-reversal). Once the equation has this form, taking the categorical trace of both sides with $\mathrm{tr}(\mathrm{id}_A) = \dim A$ gives
+$$
+  \mathrm{tr}(T_q) = \bigl(1 - \tfrac12 \dim A\bigr)\,\mathrm{tr}(R_{\int}),
+$$
+a consistency condition that any admissible stress-energy endomorphism must satisfy.
 
-*Item (2): Vary $\nabla$.*
-The gauge term
-$\int_A \circ \mathrm{tr}_A(F_\nabla \wedge_q \star_q F_\nabla)$
-depends on $\nabla$ through $F_\nabla = \nabla^2$, with
-$\delta F_\nabla = d_\nabla(\delta\nabla)$.  Integrating by parts
-(via non-degeneracy of $\int_A$) moves $d_\nabla$ onto
-$\star_q F_\nabla$, and the matter term contributes
-$\int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$ by the
-definition of $J_\psi$.  Requiring the sum to vanish for every
-$\delta\nabla$ gives $d_\nabla \star_q F_\nabla = \star_q J_\psi$.
-Both sides are $(n-1)$-forms, as $\star_q$ maps $k$-forms to
-$(n-k)$-forms.  In the abelian case on a finite cochain complex this
-step is `QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange`.
-Whether a $q$-correction of degree $n-1$ is added for $q \neq 1$ is
-open: it would come from the failure of $\wedge_q$ to be graded
-commutative, and $\wedge_q$ is not defined in this setting.
+*Item (2): varying $\nabla$.* The equation needs a term quadratic in the curvature, so it refers to the action extended by $\int_A \circ \mathrm{tr}_A(F_\nabla \wedge_q \star_q F_\nabla)$, as the statement says. Since $F_\nabla = \nabla^2$, a variation $\nabla \mapsto \nabla + \delta\nabla$ changes the curvature by $d_\nabla(\delta\nabla)$ to first order, so the gauge term changes by twice $\int_A \mathrm{tr}_A\bigl(d_\nabla(\delta\nabla) \wedge \star_q F_\nabla\bigr)$. To bring this into the form "variation times something", $d_\nabla$ has to be moved off $\delta\nabla$ and onto $\star_q F_\nabla$. That is integration by parts, and it needs one input beyond non-degeneracy: the Stokes property assumed in the statement, that $\int_A \circ \mathrm{tr}_A$ vanishes on covariantly exact forms. With it, the gauge term contributes $\int_A \mathrm{tr}_A(\delta\nabla \wedge d_\nabla \star_q F_\nabla)$, up to sign. The matter term contributes $\int_A \mathrm{tr}_A(\delta\nabla \wedge \star_q J_\psi)$, which is how $J_\psi$ is defined. The sum vanishes for every $\delta\nabla$ exactly when $d_\nabla \star_q F_\nabla = \star_q J_\psi$, an identity between $(n-1)$-forms since $\star_q$ sends $k$-forms to $(n-k)$-forms. In the abelian case on a finite cochain complex every step is explicit: the coboundary $d_1$ and its transpose are adjoint for the standard pairing, which is the Stokes property, and the first variation vanishes in every direction if and only if $d_1^{\mathsf T} d_1 A = J$, the discrete Ampère law. In the general categorical setting the Stokes property is the hypothesis of the item. For $q \neq 1$ a correction of degree $n-1$ could arise from the failure of $\wedge_q$ to be graded commutative; whether it does is open, because $\wedge_q$ is not defined in this setting.
 
-*Item (3): Vary $\psi$.*
-The matter term $\int_A(\psi^* \cdot D_\nabla\psi)$ is quadratic
-in the field: linear in $\psi$ and linear in $\psi^*$.  Treating
-$\psi$ and $\psi^*$ as independent variables, as for any complex field,
-the variation $\psi^* \mapsto \psi^* + (\delta\psi)^*$ changes the term
-by $\int_A\bigl((\delta\psi)^* \cdot D_\nabla\psi\bigr)$.  Requiring
-this to vanish for all $\delta\psi$ gives $D_\nabla\psi = 0$ by non-degeneracy
-of $\int_A$ and the dagger structure
-([positive definite dagger](#prop:positive-definite-dagger)).
+*Item (3): varying $\psi$.* The matter term $\int_A(\psi^* \cdot D_\nabla \psi)$ is linear in $\psi$ and linear in $\psi^*$. As for any complex field, $\psi$ and $\psi^*$ are varied independently. Varying $\psi^*$ by $(\delta\psi)^*$ changes the term by $\int_A\bigl((\delta\psi)^* \cdot D_\nabla \psi\bigr)$, and no other term of the action contains $\psi^*$. For this to vanish for every $\delta\psi$, $D_\nabla\psi$ must pair to zero with everything; non-degeneracy of $\int_A$, together with the [positive definite dagger](#prop:positive-definite-dagger) that makes $(\delta\psi)^*$ range over all covectors, gives $D_\nabla \psi = 0$.
+
+*Scope.* Item (1) is a hypothesis with a derived trace coefficient, item (2) is derived given the Stokes property of $\int_A$, and item (3) is derived from non-degeneracy alone. $\square$

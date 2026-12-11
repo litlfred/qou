@@ -4,7 +4,7 @@ export default remark({
   label: "rem:typed-b3-sub-braid-extraction",
   title:
     "Typed-$B_3$ sub-braid extraction to the 2-strand chain and $c_3 = -2$",
-  interprets: "prop:q-beta-c3-hopf-three-fold-markov",
+  interprets: "rem:q-beta-c3-hopf-three-fold-markov",
   uses: ["rem:braid-link-types"],
   cites: ["jones1985"],
   tags: [

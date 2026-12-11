@@ -1,0 +1,10 @@
+[package]
+name = "qou-named-inputs"
+version = "0.1.0"
+edition = "2021"
+description = "Named inputs for QOU compute (milestone qou-sdx0, bean sdx7): constants generated from computations/named_inputs.json"
+license = "CC-BY-4.0"
+publish = false
+
+[build-dependencies]
+serde_json = "1"

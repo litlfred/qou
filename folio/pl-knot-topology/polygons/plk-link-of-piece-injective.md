@@ -1,1 +1,0 @@
-Let $C_1, \dots, C_k$ be :refterm[piece-injective]{#piece-injective} :refterm[polygons]{#polygon}, and suppose that no half-open piece of $C_a$ meets a half-open piece of $C_b$ for $a \ne b$. Then $C_1, \dots, C_k$ form a :refterm[polygonal link]{#polygonal-link}.

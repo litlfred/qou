@@ -13,7 +13,7 @@ export default remark({
     "infinitesimal",
   ],
   interprets: "def:classical-limit-functor",
-  uses: ["def:classical-limit-functor", "def:aether-parameter"],
+  uses: ["def:q-step", "def:classical-limit-functor", "def:aether-parameter"],
   cites: [
     "berarducci-mantova2018",
     "kuhlmann-matusinski-2012",

@@ -15,7 +15,7 @@
   "title": "Virtual particles as excitations of the exceptional divisor",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",
-    "papers/quantum-observable-universe/blocks/prop-vertex-is-exceptional-divisor",
+    "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
     "papers/quantum-observable-universe/blocks/rem-heisenberg-commutator"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-recursive-brane-tower",

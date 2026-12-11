@@ -16,7 +16,7 @@
       different statement from the one below.
 
   (2) More decisively, the target does not need this chain at all.
-      `QOU.MathlibExt.DoublyPeriodicLiouville` is SORRY-FREE and already reduces
+      `DoublyPeriodicLiouville` is SORRY-FREE and already reduces
       `uniqueUpToScalar` to two smaller named inputs — `hratio` (bean qou-cons:
       the ratio of two FaddeevPhi solutions is entire, their divisors coinciding)
       and `hibinv` (bean qou-rp5f) — with the doubly-periodic ⇒ constant step
@@ -59,7 +59,7 @@
     * `differentiable_weierstrassFactor` : each `Eₚ` is entire.
     * `norm_one_sub_weierstrassFactor_le` — the Weierstrass estimate
       `‖1 - Eₚ(z)‖ ≤ ‖z‖^{p+1}` for `‖z‖ ≤ 1`, the convergence-critical lemma.
-      PI-2, closed 2026-08-07 in `QOU.Mathlib.WeierstrassFactorEstimate`.
+      PI-2, closed 2026-08-07 in `WeierstrassFactorEstimate`.
     * `multipliable_canonicalProduct` — convergence of the canonical product
       `∏ₙ Eₚ(z/aₙ)` when `∑ₙ ‖aₙ‖^{-(p+1)} < ∞`. PI-3, closed 2026-08-08.
 
@@ -88,12 +88,12 @@
           `Summable.of_norm_bounded_eventually_nat` accepts.
     PI-4  order/genus lemmas (`p ≤ ρ`, exponent of convergence ≤ order).
           Exponent of convergence ≤ order is PROVED (2026-11-20) in
-          `QOU.Mathlib.ExponentOfConvergence.summable_divisor_mul_rpow_neg`, via Jensen
-          (`QOU.Mathlib.JensenZeroCounting`); genus corollary `summable_divisor_floor_genus`.
+          `ExponentOfConvergence.summable_divisor_mul_rpow_neg`, via Jensen
+          (`JensenZeroCounting`); genus corollary `summable_divisor_floor_genus`.
     PI-5  progress (2026-11-20). PROVED: the canonical product is entire and of order
           ≤ σ when ∑‖aₙ‖^{-σ} < ∞ (`QOU.Mathlib.CanonicalProductGrowth`); a zero-free
           entire function of order ≤ ρ is exp of a polynomial of degree ≤ ρ
-          (`QOU.Mathlib.HadamardZeroFree.exists_polynomial_of_zeroFree`). STILL OPEN:
+          (`HadamardZeroFree.exists_polynomial_of_zeroFree`). STILL OPEN:
           enumerating the zeros (divisor → sequence with multiplicity), showing f/P is
           entire and zero-free, and the lower bound on |P| off small discs that gives
           f/P order ≤ ρ (minimum-modulus estimate).
@@ -116,7 +116,7 @@ import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Degree.Definitions
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
 
-namespace QOU.Mathlib.HadamardFactorization
+namespace HadamardFactorization
 
 open scoped BigOperators
 
@@ -183,7 +183,7 @@ def IsGenus (a : ℕ → ℂ) (p : ℕ) : Prop :=
     `‖1 - Eₚ(z)‖ ≤ ‖z‖^{p+1}`. This is the bound that makes the canonical
     product converge.
 
-    PROVED (2026-08-07), sorry-free, in `QOU.Mathlib.WeierstrassFactorEstimate`.
+    PROVED (2026-08-07), sorry-free, in `WeierstrassFactorEstimate`.
 
     Not by the textbook route. Ahlfors/Conway argue from the nonneg-coefficient
     power series `Eₚ(z) = 1 - ∑_{k>p} a_k z^k`, which needs real power-series
@@ -197,9 +197,9 @@ theorem norm_one_sub_weierstrassFactor_le (p : ℕ) {z : ℂ} (hz : ‖z‖ ≤ 
     ‖1 - weierstrassFactor p z‖ ≤ ‖z‖ ^ (p + 1) := by
   -- Ref: [leitner2026] Ahlfors §5.3, Lemma; Conway XI.§2, Lemma 2.6.
   have hdef : weierstrassFactor p z
-      = QOU.Mathlib.WeierstrassFactorEstimate.weierstrassFactor p z := rfl
+      = WeierstrassFactorEstimate.weierstrassFactor p z := rfl
   rw [hdef]
-  exact QOU.Mathlib.WeierstrassFactorEstimate.norm_one_sub_weierstrassFactor_le p hz
+  exact WeierstrassFactorEstimate.norm_one_sub_weierstrassFactor_le p hz
 
 /-- **Canonical product convergence** (PI-3). If `∑ₙ ‖aₙ‖^{-(p+1)} < ∞` (i.e.
     genus `≤ p`), the canonical product `∏ₙ Eₚ(z/aₙ)` converges (is multipliable)
@@ -354,4 +354,4 @@ theorem hadamard_factorization [HasHadamardFactorization] {f : ℂ → ℂ} {ρ 
             f z = Complex.exp (g.eval z) * ∏' i, weierstrassFactor p (z / a i)) :=
   HasHadamardFactorization.factorization hf hf0 hρ
 
-end QOU.Mathlib.HadamardFactorization
+end HadamardFactorization

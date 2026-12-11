@@ -27,7 +27,8 @@
     "classical-limit",
     "branching-rule",
     "wedderburn",
-    "jet-filtration"
+    "jet-filtration",
+    "fitted-input"
   ],
   "leanRef": "qou:BraidKnotOctonion.jet_convergence_classical_limit",
   "text": "jet-convergence-classical-limit.md",

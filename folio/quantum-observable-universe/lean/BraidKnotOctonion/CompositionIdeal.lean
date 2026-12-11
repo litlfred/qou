@@ -74,7 +74,7 @@ open QOU.BraidKnot.CompositionMurphy QOU.BraidKnot.HeckeMurphy
 open QOU.BraidKnot.CompositionIntertwine
 open QOU.Hecke.TwBasis QOU.Hecke.IwahoriHecke Equiv
 
-variable (K : Type*) [Field K] (q : K) {n : ℕ}
+variable (K : Type*) [CommRing K] (q : K) {n : ℕ}
 
 section Units
 

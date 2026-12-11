@@ -84,14 +84,14 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import QOU.Core.QStep
 
 namespace QOU.Hecke.FlavourSplitBarParity
 
 variable {R : Type*} [Field R]
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarQ (q : R) : R := 1 - q⁻¹
-
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 /-- The `k = 2` crossing-reversal value `q² - q⁻²`. -/
 noncomputable def symValue (q : R) : R := q ^ 2 - (q ^ 2)⁻¹
 

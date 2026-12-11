@@ -1,6 +1,6 @@
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Fin
@@ -23,54 +23,54 @@ and its siblings, which take `tr = q³` as stated. Generic field (§7c).
 
 namespace QOU.Nuclear.ElectronChargeSectorTrace
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Index set of `V ⊗ V ⊗ V`. -/
 abbrev I3 := Fin 2 × Fin 2 × Fin 2
 
 /-- The two-strand `R`-matrix, entries indexed by `(a, b) → (a', b')` (row, column). -/
-def rMat (q : R) (a b a' b' : Fin 2) : R :=
-  if a = 0 ∧ b = 0 ∧ a' = 0 ∧ b' = 0 then q
-  else if a = 1 ∧ b = 1 ∧ a' = 1 ∧ b' = 1 then q
+def rMat (q : Rˣ) (a b a' b' : Fin 2) : R :=
+  if a = 0 ∧ b = 0 ∧ a' = 0 ∧ b' = 0 then (q : R)
+  else if a = 1 ∧ b = 1 ∧ a' = 1 ∧ b' = 1 then (q : R)
   else if a = 0 ∧ b = 1 ∧ a' = 1 ∧ b' = 0 then 1
   else if a = 1 ∧ b = 0 ∧ a' = 0 ∧ b' = 1 then 1
-  else if a = 0 ∧ b = 1 ∧ a' = 0 ∧ b' = 1 then q - q⁻¹
+  else if a = 0 ∧ b = 1 ∧ a' = 0 ∧ b' = 1 then (q : R) - ↑q⁻¹
   else 0
 
 /-- `g₀ = Ř ⊗ 1` on three strands. -/
-def gen0 (q : R) : Matrix I3 I3 R := fun x y =>
+def gen0 (q : Rˣ) : Matrix I3 I3 R := fun x y =>
   rMat q x.1 x.2.1 y.1 y.2.1 * (if x.2.2 = y.2.2 then 1 else 0)
 
 /-- `g₁ = 1 ⊗ Ř` on three strands. -/
-def gen1 (q : R) : Matrix I3 I3 R := fun x y =>
+def gen1 (q : Rˣ) : Matrix I3 I3 R := fun x y =>
   (if x.1 = y.1 then 1 else 0) * rMat q x.2.1 x.2.2 y.2.1 y.2.2
 
 /-- The all-down basis vector, spanning the `K = q⁻³` sector. -/
 def allDown : I3 → R := fun x => if x = (1, 1, 1) then 1 else 0
 
-theorem gen0_all_down (q : R) : (gen0 q).mulVec allDown = q • allDown := by
+theorem gen0_all_down (q : Rˣ) : (gen0 q).mulVec allDown = (q : R) • allDown := by
   funext x
   obtain ⟨a, b, c⟩ := x
   fin_cases a <;> fin_cases b <;> fin_cases c <;>
     simp [Matrix.mulVec, dotProduct, gen0, rMat, allDown, Fintype.sum_prod_type, Fin.sum_univ_two]
 
-theorem gen1_all_down (q : R) : (gen1 q).mulVec allDown = q • allDown := by
+theorem gen1_all_down (q : Rˣ) : (gen1 q).mulVec allDown = (q : R) • allDown := by
   funext x
   obtain ⟨a, b, c⟩ := x
   fin_cases a <;> fin_cases b <;> fin_cases c <;>
     simp [Matrix.mulVec, dotProduct, gen1, rMat, allDown, Fintype.sum_prod_type, Fin.sum_univ_two]
 
 /-- The electron word `σ₀σ₁σ₀` acts on the all-down sector by `q³`. -/
-theorem electron_acts_by_q_cubed (q : R) :
-    (gen0 q * gen1 q * gen0 q).mulVec allDown = q ^ 3 • allDown := by
+theorem electron_acts_by_q_cubed (q : Rˣ) :
+    (gen0 q * gen1 q * gen0 q).mulVec allDown = (q : R) ^ 3 • allDown := by
   rw [← Matrix.mulVec_mulVec, gen0_all_down, Matrix.mulVec_smul, ← Matrix.mulVec_mulVec,
     gen1_all_down, Matrix.mulVec_smul, gen0_all_down, smul_smul, smul_smul]
   ring_nf
 
 /-- Sector trace: the sector is one-dimensional, so its trace is the diagonal entry at `e₁₁₁`,
 which is `q³`. -/
-theorem electron_sector_trace (q : R) :
-    (gen0 q * gen1 q * gen0 q) (1, 1, 1) (1, 1, 1) = q ^ 3 := by
+theorem electron_sector_trace (q : Rˣ) :
+    (gen0 q * gen1 q * gen0 q) (1, 1, 1) (1, 1, 1) = (q : R) ^ 3 := by
   have h := congrFun (electron_acts_by_q_cubed q) (1, 1, 1)
   simp only [Matrix.mulVec, dotProduct, allDown, Pi.smul_apply, smul_eq_mul, mul_ite, mul_one,
     mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h

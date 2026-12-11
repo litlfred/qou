@@ -28,6 +28,9 @@ a positive (some structural weight closes all four) is surfaced for promotion
 review + a categorical derivation. Δ_λ / A≥3-absolute remains an open gate.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -171,7 +174,7 @@ def main() -> int:
     )
     wb.add_data("weights", results)
     wb.add_data("best_weight", best)
-    wb.add_data("target_A_growth_ratio", 12.72)
+    wb.add_data("target_A_growth_ratio", _NI.AME_B_RATIO_He4_OVER_H2)
     wb.add_assertion(
         name="no_parameter_free_weight_closes_A3plus_absolute",
         computed=str(int(not closes)),

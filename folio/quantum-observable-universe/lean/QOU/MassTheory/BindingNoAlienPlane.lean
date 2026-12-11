@@ -49,7 +49,7 @@ by arithmetic and which this corpus did not hold until 2026-09-07.
 
 `bindingKernel_isoformalDim_eq_zero` is that count at `L_K`'s own Newton data
 `(r,d) = (2,1)`.  It is the same arithmetic as
-`QOU.MathlibExt.RSZ.c1_infinity_isoformalDim_eq_zero`, and it is stated separately
+`RSZ.c1_infinity_isoformalDim_eq_zero`, and it is stated separately
 for the reason that file gives in its own docstring: a lemma naming the object is
 harder to walk past than a lemma about an abstract `k = 1`.  `L_K` and C1's `L1`
 are different modules that happen to share a Newton polygon.
@@ -80,7 +80,7 @@ import MathlibExt.RSZIsoformalInterface
 
 namespace QOU.Mass.BindingNoAlienPlane
 
-open QOU.MathlibExt.RSZ
+open RSZ
 
 /-- **The binding kernel's `∞` has no local isoformal moduli.**
 

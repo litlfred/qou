@@ -82,7 +82,8 @@ theorem block_viscous_energy_rate (hq : ∀ n, qSqNum q n ≠ 0) (ν : K) (P : P
   obtain ⟨Q, hQ⟩ := lap_ev_mem q P
   have hcomm : lap q (ev q P) * ev q P = ev q P * lap q (ev q P) := by
     rw [hQ, ev_comm]
-  have hb := haarState_budget_poly q hq P P
+  have hb := haarState_budget_poly q (fun n => (hq n).isUnit) P P
+  simp only [qi_eq_inv] at hb
   have h0 : (q : K) ≠ 0 := q.ne_zero
   rw [smul_mul_assoc, mul_smul_comm, hcomm, map_smul, smul_eq_mul, hb]
   field_simp
@@ -136,7 +137,8 @@ theorem qSqNum_ne_zero (n : ℕ) : qSqNum q n ≠ 0 := by
 theorem haarState_block_lap_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : Kˣ)
     (hs : s ^ 2 = q⁻¹) (P : Polynomial K) :
     0 ≤ haarState q (ev q P * lap q (ev q P)) := by
-  have hb := haarState_budget_poly q (qSqNum_ne_zero q) P P
+  have hb := haarState_budget_poly q (fun n => (qSqNum_ne_zero q n).isUnit) P P
+  simp only [qi_eq_inv] at hb
   have hn := haarState_plusMinus_nonpos q hq0 hq1 s hs (ev q P) (compactStar_ev q P)
   rw [hb] at hn
   have hpos : 0 < (q : K)⁻¹ * (q : K)⁻¹ := by positivity

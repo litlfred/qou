@@ -1,0 +1,50 @@
+II, 5, Die allgemeinen Gleichungen fünften Grades. 259
+
+der geraden Vertauschungen von fünf Dingen einfach ist*), sofort eine
+scheinbar engere Formulirung ertheilen können. Wir werden nämlich
+aus dem angegebenen Grunde von jeder rationalen Resolvente durch
+erneute Resolventenbildung wieder eine Gleichung fünften Grades
+F(X)= 0 ableiten können, wobei wir die X ohne Weiteres auch der
+Bedingung ZX= 0 unterwerfen dürfen. Dabei sind die Wurzeln
+X, den ursprünglichen x, in der Art einzeln zugeordnet, dass die
+Zuordnung bei beliebigen geraden Vertauschungen der x, ungeändert
+bleibt. Wir können also in früherer Weise schreiben:
+
+(85) er Mr MM Hr a Hs,
+
+1 . Eee
+wen $ Za* und die p, q, r, s von den Coefficienten der
+
+vorgelegten Gleichung fünften Grades und der Quadratwurzel aus der
+zugehörigen Discriminante rational abhängen. Alles, was wir zeigen
+müssen, ist jetet dieses, dass es unmöglich ist, aus der allgemeinen Glei-
+chung fünften Grades durch eine Tschirnhaustransformation (35) eine
+Gleichung fünften Grades mit nur einem Parameter zu machen.
+
+Zu dem Zwecke überlegen wir vorab im Allgemeinen, welche
+geometrische Interpretation eine solche Gleichung finden müsste. Die
+Gesammtheit der willkürlichen Werthe &,, &, #3, %, &, bildet ein
+zusammenhängendes Continuum. Lassen wir also die &,, 2, x, in
+(35) sich ‚beliebig ändern, so wird der Punkt X jedenfalls ein örredu-
+cibeles Gebilde durchlaufen. Fügen wir jetzt die Voraussetzung hinzu,
+dass die Gleichung der X, nur einen Parameter enthalte, so wird das
+fragliche irreducibele Gebilde eine Curve sein müssen. Ich sage
+jetzt, dass die so erhaltene irreducibele Curve bei den 60 geraden
+Collineationen des Raumes in sich übergehen wird, In der That, ver-
+möge der Festsetzung, die wir hinsichtlich der in (85) auftretenden
+Coefficienten p, q, r, s gemacht haben, entsprechen den geraden Ver-
+tauschungen der x, die geraden Vertauschungen der X,, — anderer-
+seits aber können wir jede Vertauschung der x, (und also insbesondere
+jede gerade Vertauschung derselben) erzielen, indem wir die x, von
+irgend welchen Anfangswerthen beginnend in geeigneter Weise con-
+tinuirlich laufen lassen.
+
+Wir greifen jetzt speciell auf die Entwickelungen des vorigen
+Paragraphen zurück. Es ist nämlich deutlich, dass die gerade besprochene
+Curve der X, auf alle Fälle rational sein muss. Denn wir können uns
+die 2), &, ' %, in (35) irgendwie rational von einem Parameter A
+abhängig denken, worauf die X, selber rationale Functionen dieses A
+werden: den Einwand, dass in besonderen Fällen das A aus den
+
+*) Vergl. die Definition in I, 1,92%.
+17*

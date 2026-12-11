@@ -4,21 +4,28 @@ import { chapter, section } from "../../schema/builders";
  * Chapter 0: Introduction.
  *
  * Written for a mathematically literate reader who has not met category
- * theory or the paper's physics vocabulary. One Overview section carries
- * the opening and four titled subsections (owner ruling 2026-10-10: one
- * Overview, with the five parts kept as headings for navigation):
- *   1.   Overview (opening)        — observations → the structure they
- *                                    force; motivation from Einstein,
- *                                    Heisenberg, Wigner, Noether;
- *                                    constants that need not be constant.
- *   1.1  The substrate parameter   — one family of universes, labelled by q.
- *   1.2  State space and knots     — Bring's surface, the knot dictionary,
- *                                    the Hecke algebra, the photon.
- *   1.3  From structure to numbers — the derivation chain in words.
- *   1.4  Mathematics and measurement — where the empirical claims live;
- *                                    CAL-1/2/3 only, no fitting.
- *   2.   Chapter overview          — chapter-by-chapter walkthrough.
- *   (The authors' note is its own chapter, `authors-note/`, after this one.)
+ * theory or the paper's physics vocabulary. One level of sections, with no
+ * subsections (owner, 2026-11-30; restructured per owner card 2026-12-01,
+ * A1–A3):
+ *   lead Overview              — unheaded 3-paragraph concrete picture,
+ *                                3-calibration discipline, and roadmap.
+ *   0.1  Key results           — plain-English summary of mathematical and
+ *                                empirical results with derivation status.
+ *   0.2  Philosophical Ramblings — observations and motivation (Einstein,
+ *                                Heisenberg, Wigner, Leibniz, Noether).
+ *   0.3  Chapter overview      — chapter-by-chapter walkthrough.
+ *   0.4  For physicists        — the accuracy dashboard (moved from the
+ *                                authors' note, owner 2026-12-03), the aether parameter, state space and knots,
+ *                                from structure to numbers, mathematics and
+ *                                measurement, the 26-parameter SM table, the
+ *                                two-photon hadron and Eightfold tables, then
+ *                                Classification (the former
+ *                                Physics and For physicists sections, merged
+ *                                on owner card 2026-12-03).
+ *   0.5  Mathematics           — why commutative rings replace the reals,
+ *                                highlights, then the Named choices table
+ *                                (N1–N29) at the end (owner, 2026-12-03).
+ * (The authors' note is its own chapter, `authors-note/`, after this one.)
  */
 export default chapter({
   tabLabel: "I",
@@ -26,51 +33,25 @@ export default chapter({
   label: "chap:introduction",
   sections: [
     section({
-      title: "Overview",
-      label: "sec:introduction-overview",
+      title: "Introduction",
+      label: "sec:introduction-opening",
+      lead: true,
+      blocks: [
+        "intro-opening",
+      ],
+    }),
+    section({
+      title: "Key results",
+      label: "sec:introduction-key-results",
+      blocks: [
+        "intro-key-results",
+      ],
+    }),
+    section({
+      title: "Philosophical Ramblings",
+      label: "sec:introduction-philosophical-ramblings",
       blocks: [
         "intro",
-      ],
-      subsections: [
-        section({
-          title: "The aether parameter",
-          label: "sec:introduction-aether-parameter",
-          renamedFrom: ["sec:introduction-substrate-parameter"],
-          blocks: [
-            "intro-substrate-parameter",
-          ],
-        }),
-        section({
-          title: "Why not the real numbers",
-          label: "sec:introduction-why-not-the-reals",
-          blocks: [
-            "intro-why-not-the-reals",
-          ],
-        }),
-        section({
-          title: "State space and knots",
-          label: "sec:introduction-state-space-knots",
-          blocks: [
-            "intro-particles-as-knots",
-            "intro-gg-hadron-highlights",
-            "intro-eightfold-status",
-          ],
-        }),
-        section({
-          title: "From structure to numbers",
-          label: "sec:introduction-structure-to-numbers",
-          blocks: [
-            "intro-structure-to-numbers",
-          ],
-        }),
-        section({
-          title: "Mathematics and measurement",
-          label: "sec:introduction-mathematics-measurement",
-          blocks: [
-            "intro-model-and-measurement",
-            "intro-sm-26-parameters",
-          ],
-        }),
       ],
     }),
     section({
@@ -78,6 +59,46 @@ export default chapter({
       label: "sec:chapter-overview",
       blocks: [
         "chapter-overview",
+      ],
+    }),
+    section({
+      title: "For physicists",
+      label: "sec:introduction-for-physicists",
+      renamedFrom: [
+        "sec:introduction-physics",
+        "sec:introduction-aether-parameter",
+        "sec:introduction-substrate-parameter",
+        "sec:introduction-state-space-knots",
+        "sec:introduction-structure-to-numbers",
+        "sec:introduction-mathematics-measurement",
+      ],
+      blocks: [
+        "accuracy-dashboard",
+        "intro-substrate-parameter",
+        "intro-worked-miniature",
+        "intro-particles-as-knots",
+        "intro-structure-to-numbers",
+        "intro-model-and-measurement",
+        "intro-observation-as-cut",
+        "intro-physics-notation-translation",
+        "intro-sm-26-parameters",
+        "intro-sm-completeness-synopsis",
+        "intro-gg-hadron-highlights",
+        "intro-eightfold-status",
+        "intro-classification",
+      ],
+    }),
+    section({
+      title: "Mathematics",
+      label: "sec:introduction-mathematics",
+      renamedFrom: ["sec:introduction-why-not-the-reals"],
+      blocks: [
+        "intro-why-not-the-reals",
+        "intro-functor-boundary-architecture",
+        "pre-transcription-functor-boundary-spine",
+        "pre-transcription-functor-boundary-spine-proof",
+        "intro-math-highlights",
+        "intro-named-choices",
       ],
     }),
   ],

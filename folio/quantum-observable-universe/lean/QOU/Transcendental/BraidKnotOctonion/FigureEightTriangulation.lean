@@ -48,7 +48,7 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 
 namespace QOU.Knot.FigureEightTri
 
-open Real Complex QOU.Archimedean QOU.MathlibExt
+open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.MathlibExt
 
 /-- The regular ideal tetrahedron's shape, `e^{iπ/3}`. -/
 noncomputable def w : ℂ := Complex.exp (((π / 3 : ℝ) : ℂ) * Complex.I)
@@ -83,7 +83,11 @@ theorem w_sq_sub : w ^ 2 - w + 1 = 0 := by
     rw [hr, w_cube]; ring
   exact (mul_eq_zero.mp hfac).resolve_left w_add_one_ne_zero
 
-theorem w_ne_zero : w ≠ 0 := Complex.exp_ne_zero _
+/-- `w ≠ 0`, because `w³ = −1`. -/
+theorem w_ne_zero : w ≠ 0 := fun h => by
+  have h3 := w_cube
+  rw [h] at h3
+  norm_num at h3
 
 theorem one_sub_w_ne_zero : (1 : ℂ) - w ≠ 0 :=
   QOU.Knot.IdealTet.one_sub_ne_zero w_im_pos

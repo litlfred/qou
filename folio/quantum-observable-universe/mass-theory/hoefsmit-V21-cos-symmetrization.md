@@ -1,4 +1,4 @@
-**Proposition (conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#conj:borromean-quark)).**
+**Proposition (conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark)).**
 
 The 1-d Hecke irreps use the universal closed form in [Universal closed form for 1-d Hecke irrep characters](#prop:hecke-1d-irrep-closed-form-character). The 2-d irrep $V_{(2,1)}$ of $H_3(q)$ requires the **Hoefsmit seminormal action**:
 
@@ -34,4 +34,4 @@ $$
 
 with $y_{(1^3)} = 0$ identically at $n = 3$ for $z = q^3/(q^2 + 1)$. For $H_3$, $V_{(2,1)}$ is the unique $2$-dimensional irreducible representation; for $H_5$ and beyond, higher-rank Hook and two-row modules enter analogously.
 
-At $q_0$, the Hoefsmit $V_{(2,1)}$ matrix entries yield $\Delta \chi^{(2,1)}_q = +0.1068144700$. Because $|\cos\alpha| \leq 1$, dressing the $z = q^3/(q^2 + 1)$ free-neutron difference base ($\mathfrak{Q}_\beta \approx 0.4491\;\text{MeV}$) by $\cos\alpha$ acts as a contraction and does not close the residual against CODATA ($0.7823\;\text{MeV}$); the retired $305\;\text{ppm}$ match combined the superseded $z = 1$ Form-A base with the half-argument phase weight $1/(\sqrt{q} + 1/\sqrt{q})$ and does not carry over to $z = q^3/(q^2 + 1)$.
+At $q_0$, the Hoefsmit $V_{(2,1)}$ matrix entries yield $\Delta \chi^{(2,1)}_q = +0.1068144700$. Because $|\cos\alpha| \leq 1$, dressing the $z = q^3/(q^2 + 1)$ free-neutron difference base ($\mathfrak{Q}_\beta \approx 0.4491\;\text{MeV}$) by $\cos\alpha$ acts as a contraction and does not close the residual against CODATA \cite{codata2022} ($0.7823\;\text{MeV}$); the retired $305\;\text{ppm}$ match combined the superseded $z = 1$ Form-A base with the half-argument phase weight $1/(\sqrt{q} + 1/\sqrt{q})$ and does not carry over to $z = q^3/(q^2 + 1)$.

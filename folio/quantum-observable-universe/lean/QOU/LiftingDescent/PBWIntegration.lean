@@ -41,7 +41,7 @@ No `sorry`, no axiom beyond Lean's three.
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.FormalGroups.PBW
+namespace FormalGroups.PBW
 
 open UGB.GrobnerShirshov QOU.GrobnerShirshov UGB.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Diamond QOU.GrobnerShirshov.Quadratic
   QOU.GrobnerShirshov.BlockSplay LinearAlgebra
@@ -233,4 +233,4 @@ theorem integrationBasis [DecidableEq R] :
 
 end
 
-end QOU.FormalGroups.PBW
+end FormalGroups.PBW

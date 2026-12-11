@@ -24,12 +24,4 @@ the strict commutative limit, while a unit-circle deformation
 recovers a non-trivial $\mathrm{U}(1)$ phase.
 
 **Diagnostic application.**
-The commutative limit provides a structural test: any feature of
-the formula that persists as $q \to 1$ is independent of the
-quantum deformation and lies in the underlying classical
-representation theory. In the strict $q \to 1$ limit of the
-formula above, the proton--neutron mass splitting *vanishes* (consistent with the chirality channel being the unique
-S-odd carrier), and that the wrong-sign binding for $Z = N$
-fully-paired atoms (D, ${}^{4}\mathrm{He}$) is **not** a $q$-deformation artefact
-but a structural feature of $\Phi_1$ in the symmetric group
-algebra $\mathbb{C}[S_n] = H_n(1)$. $\square$
+The commutative limit gives a structural test: a feature of the formula that persists as $q \to 1$ does not depend on the quantum deformation and lies in the classical representation theory of $\mathbb{C}[S_n] = H_n(1)$. In the strict limit the chirality term $h_{\mathrm{A}}^2\Phi_3$, the one $S$-odd carrier, vanishes, so the proton–neutron splitting it carries vanishes with it. A feature that survives the limit, such as the sign of the $\Phi_1$ contribution for $Z = N$ fully paired atoms, is therefore a property of the symmetric group algebra and not of the deformation. $\square$

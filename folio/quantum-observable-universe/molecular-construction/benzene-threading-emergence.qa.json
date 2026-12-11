@@ -1,6 +1,6 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:benzene-threading-emergence",
+  "label": "conj:benzene-threading-emergence",
   "kind": "proposition",
   "paths": {
     "ts": "folio/quantum-observable-universe/molecular-construction/benzene-threading-emergence.ts",

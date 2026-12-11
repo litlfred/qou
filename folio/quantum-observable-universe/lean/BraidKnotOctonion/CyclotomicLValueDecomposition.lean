@@ -1,66 +1,39 @@
 import MathlibExt.Polylogarithm
-import MathlibExt.DirichletL
-import MathlibExt.Clausen
 
 /-!
-# Cyclotomic Cl_n decomposes into Dirichlet L-values
+# Cyclotomic Cl_n decomposes into Dirichlet L-values (algebraic period-symbol core)
 
 Compiled formalisation of
 `prop:cyclotomic-l-value-decomposition` from
-`folio/quantum-observable-universe/braids-and-knots/cyclotomic-l-value-decomposition.md`.
+`folio/quantum-observable-universe/q-geometric-langlands/cyclotomic-l-value-decomposition.md`.
 
-The sibling docstub at
-`braids-and-knots/cyclotomic-l-value-decomposition.lean`
-points here via the `lean.ref` URI
-`qou:QOU.BraidKnot.CyclotomicLValueDecomposition.beta_3_from_jonquiere`.
-
-This file is Lake-compiled (the sibling is documentation only).
-Carries one verified `ring`-arithmetic theorem
-(`beta_3_from_jonquiere`) and one `class`-level conjecture
-(`LValueDecomposition`) per the §3b-cond conditional-class
-pattern.
+The `lean.ref` URI `qou:QOU.BraidKnot.CyclotomicLValueDecomposition.beta_3_from_jonquiere`
+points to `beta_3_from_jonquiere`, proved over any characteristic-zero field `K`
+with period symbol `pi3 : K` (`0` `Real.pi`), together with the conditional class
+`LValueDecomposition` over `[Field K]`.
 
 References:
 - [bloch2000] Bloch, Higher regulators and L-values.
 - [zagier1986] Zagier, polylog / L-value identities.
-- Lewin (1991), *Polylogarithms and Associated Functions*.
+- [lewin1981] Lewin, *Polylogarithms and Associated Functions*.
 -/
 
 namespace QOU.BraidKnot.CyclotomicLValueDecomposition
 
-open QOU.Infra.Polylogarithm
-open QOU.Infra.DirichletL
+open Polylogarithm
 
-/-- **Theorem (`prop:cyclotomic-l-value-decomposition`,
-    arithmetic core).**
+/-- **Theorem (`prop:cyclotomic-l-value-decomposition`, arithmetic core).**
+Forwards to `Polylogarithm.beta3_from_jonquiere` over any
+characteristic-zero field `K` and period symbol `pi3 : K`. -/
+theorem beta_3_from_jonquiere {K : Type*} [Field K] [CharZero K] (pi3 : K) :
+    imLi3ZetaPredicted (4 : K) pi3 = beta3 pi3 :=
+  Polylogarithm.beta3_from_jonquiere pi3
 
-    `lean.ref` alias for the manuscript's
-    `prop:cyclotomic-l-value-decomposition` block.  Forwards to
-    the canonical proof in `QOU.Infra.Polylogarithm`
-    (`beta3_from_jonquiere`) to avoid duplicating the
-    arithmetic identity.  Per Gemini review:
-    central utility goes in the infra module; chapter modules
-    forward. -/
-theorem beta_3_from_jonquiere : imLi3ZetaPredicted (4 : ℝ) (Real.pi ^ 3) = beta3 (Real.pi ^ 3) :=
-  QOU.Infra.Polylogarithm.beta3_from_jonquiere (Real.pi ^ 3)
-
-/-- **Conditional-class wrapper for the full L-value decomposition.**
-
-    Records the manuscript claim
-
-      `β(3) = L(χ_4, 3) = Im Li_3(i) = π³ / 32`
-
-    via the full chain (1) Theorem A → (2) β(3) Dirichlet series →
-    (3) Hurwitz-Lerch decomposition → (4) L(χ, n) identification.
-
-    Steps (2)-(4) are conjectural-class content (require Mathlib
-    `Polylogarithm` / `DirichletL` infrastructure not yet
-    available); step (1) is the verified `beta_3_from_jonquiere`
-    above.  Downstream propositions taking
-    `[LValueDecomposition]` as a hypothesis become rigorous
-    conditional results per AGENTS.md §3b-cond. -/
-class LValueDecomposition where
-  /-- The full chain β(3) = L(χ_4, 3) = Im Li_3(i) = π³ / 32. -/
-  full_decomposition : beta3 (Real.pi ^ 3) = Real.pi ^ 3 / 32
+/-- **Conditional-class wrapper for the full L-value decomposition over `[Field K]`.**
+Records the full chain `L(χ₄, 3) = Im Li₃(i) = β(3) = pi3 / 32` with period symbol `pi3 : K`
+and Dirichlet series value `lChi4_3 : K`. -/
+class LValueDecomposition (K : Type*) [Field K] (pi3 lChi4_3 : K) : Prop where
+  /-- Identification of `L(χ₄, 3)` with `β(3) = pi3 / 32`. -/
+  full_decomposition : lChi4_3 = beta3 pi3 ∧ beta3 pi3 = pi3 / 32
 
 end QOU.BraidKnot.CyclotomicLValueDecomposition

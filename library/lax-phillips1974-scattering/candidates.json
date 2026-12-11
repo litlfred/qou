@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "lax-phillips1974-scattering",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/SEDP_1973-1974____A21_0.pdf",
+  "sha256": "3bd28ded0ccadc55b4b01c323d5d76be7bf6aea65960e9f40b1b6c0af0c18f46"
+ },
+ "provenance": {
+  "title": "A scattering theory for automorphic functions",
+  "authors": "Peter D. Lax; Ralph S. Phillips",
+  "year": 1974
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

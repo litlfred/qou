@@ -1,0 +1,149 @@
+q = 1.109978582751380807591669  h = 0.2090602987956393154308462  z = 0.6126880371464652515958299  dps = 70
+
+== identities ==
+  f(0.3) = h ln E = 0.2801635352408398581478374   producer -Li2^q(-x) = 0.2801635352408398484327246
+  f(1.0) = h ln E = 0.8230513145803342988987928   producer -Li2^q(-x) = 0.8230513145803342988987928
+  f(2.5) = h ln E = 1.700681537955528899043884   producer -Li2^q(-x) = 1.700681537955528899043884
+  prefactor: h * Sum_m q^-(2m+1) - 1 = -2.72e-71  (h is the unique c with c ln E(x) = x + O(x^2))
+  tau(P+) + tau(P-) - 1 = 0.0
+  transport check: (a + b q) - E(l+) = -2.0e-70,  (a - b/q) - E(l-) = 2.59e-72
+
+== T1/T2: p, n, 2H, 4He, atom and free ==
+
+-- p atom: n = 3 strands, 11 letters, slots with E<=0 eigenvalue (C1) = 0, letters with E<=0 eigenvalue (C2) = 3
+  C1  M1 = h ln tau prod E(X_i)      = 2.15718383050426003
+      Sum_i h ln tau E(X_i)          = 2.15718383050426003   M1 - Sum = 0.0  (prediction: 0)
+      Sum_i f(|V_i|) (tower singles) = 1.759786553606925
+      Jensen gap Sum[h ln tauE(X_i) - f(|V_i|)] = 0.397397276897335031
+      (h/2) ln tau(y1+y1) = 2.27128330017121748   h ln Z_E1 = -0.228198939333914905
+  C2  M2 = h ln tau prod_t E(l_t)    = 9.16074540764579281   (tau = 1.072035099e+19)
+      grouped singles                = 9.18424305697362759
+      word-order interaction I2      = -0.0234976493278347847
+      tower pair  z^2 Sum f(|ViVj|)  = 0.346188299679709522   coeff-1 Sum f = 0.922217977993514181
+      Ursell  Sum u_ij (coef 1)      = -0.0145172610330765164   z^2 Sum u_ij = -0.00544958570855642932
+      (h/2) ln tau(y2+y2) = 9.23169483642427705   h ln Z_E2 = -0.141898857556968493
+  C4  Sum_k f(1/R_k)                 = 1.86155707572943939   (ref h ln Z(x) = -0.278849688926093597)
+  tower: |prod V| = 1.14575969245730087  tau(x) = 0.629328402202921918  m_tower = 3.25173454574393539
+  per slot: i, V_i, lambda+, lambda-, h ln tauE(X_i), f(|V_i|), f(V_i), gap
+    0  1.28242047007  1.880387676  -0.5376160273  1.312169224157  1.011810298894  1.011810298894  0.300359
+    1  0.893435280545  0.7352177857  1.375002852  0.84501460634726  0.7479762547129  0.7479762547129  0.0970384
+
+-- n atom: n = 3 strands, 11 letters, slots with E<=0 eigenvalue (C1) = 0, letters with E<=0 eigenvalue (C2) = 4
+  C1  M1 = h ln tau prod E(X_i)      = 2.11329919805294355
+      Sum_i h ln tau E(X_i)          = 2.11329919805294355   M1 - Sum = 0.0  (prediction: 0)
+      Sum_i f(|V_i|) (tower singles) = 1.6462195347708404
+      Jensen gap Sum[h ln tauE(X_i) - f(|V_i|)] = 0.46707966328210315
+      (h/2) ln tau(y1+y1) = 2.25469435330802416   h ln Z_E1 = -0.28279031051016122
+  C2  M2 = h ln tau prod_t E(l_t)    = 9.01583584019307125   (tau = 5.360175219e+18)
+      grouped singles                = 9.03933350029641047
+      word-order interaction I2      = -0.0234976601033392222
+      tower pair  z^2 Sum f(|ViVj|)  = 0.305764233862594516   coeff-1 Sum f = 0.81453149559469397
+      Ursell  Sum u_ij (coef 1)      = -0.00863672459581212823   z^2 Sum u_ij = -0.0032421109477082379
+      (h/2) ln tau(y2+y2) = 9.08678527970667757   h ln Z_E2 = -0.141898879027212637
+  C4  Sum_k f(1/R_k)                 = 1.79741782912613091   (ref h ln Z(x) = -0.35258381686666345)
+  tower: |prod V| = 0.987743688115809572  tau(x) = 0.475133517155682213  m_tower = 2.93972745674924448
+  per slot: i, V_i, lambda+, lambda-, h ln tauE(X_i), f(|V_i|), f(V_i), gap
+    0  1.13370465125  1.703305696  -0.5999935865  1.2105466595197  0.91416236958287  0.91416236958287  0.296384
+    1  0.871253096672  0.658781817  1.51795325  0.90275253853321  0.73205716518797  0.73205716518797  0.170695
+
+-- 2H atom: n = 6 strands, 23 letters, slots with E<=0 eigenvalue (C1) = 0, letters with E<=0 eigenvalue (C2) = 7
+  C1  M1 = h ln tau prod E(X_i)      = 5.03797183643963101
+      Sum_i h ln tau E(X_i)          = 5.03797183643963101   M1 - Sum = 7.24e-71  (prediction: 0)
+      Sum_i f(|V_i|) (tower singles) = 3.86129814714707286
+      Jensen gap Sum[h ln tauE(X_i) - f(|V_i|)] = 1.17667368929255816
+      (h/2) ln tau(y1+y1) = 5.32316134783324979   h ln Z_E1 = -0.570379022787237555
+  C2  M2 = h ln tau prod_t E(l_t)    = 18.9440700557212915   (tau = 2.258094628e+39)
+      grouped singles                = 18.9910653651524655
+      word-order interaction I2      = -0.0469953094311740069
+      tower pair  z^2 Sum f(|ViVj|)  = 2.68296380935472886   coeff-1 Sum f = 7.1472012820250564
+      Ursell  Sum u_ij (coef 1)      = -0.0674781607598920324   z^2 Sum u_ij = -0.0253303994244464912
+      (h/2) ln tau(y2+y2) = 19.1156638104849628   h ln Z_E2 = -0.34318750952734256
+  C4  Sum_k f(1/R_k)                 = 3.076783567965801   (ref h ln Z(x) = -0.916713585512898773)
+  tower: |prod V| = 0.575172243917771871  tau(x) = 0.151968339204231608  m_tower = 7.11943420041957359
+
+-- 2H free: n = 6 strands, 22 letters, slots with E<=0 eigenvalue (C1) = 0, letters with E<=0 eigenvalue (C2) = 7
+  C1  M1 = h ln tau prod E(X_i)      = 5.09353434313753787
+      Sum_i h ln tau E(X_i)          = 5.09353434313753787   M1 - Sum = 0.0  (prediction: 0)
+      Sum_i f(|V_i|) (tower singles) = 4.22905740295809969
+      Jensen gap Sum[h ln tauE(X_i) - f(|V_i|)] = 0.864476940179438182
+      (h/2) ln tau(y1+y1) = 5.34902896805957594   h ln Z_E1 = -0.510989249844076125
+  C2  M2 = h ln tau prod_t E(l_t)    = 18.1765812478388641   (tau = 5.746295973e+37)
+      grouped singles                = 18.2235765572700381
+      word-order interaction I2      = -0.0469953094311740069
+      tower pair  z^2 Sum f(|ViVj|)  = 3.251672015268836   coeff-1 Sum f = 8.66219451608774684
+      Ursell  Sum u_ij (coef 1)      = -0.0235219499413089417   z^2 Sum u_ij = -0.00882982553978171783
+      (h/2) ln tau(y2+y2) = 18.3184801161309546   h ln Z_E2 = -0.28379773658418113
+  C4  Sum_k f(1/R_k)                 = 3.6589749048555703   (ref h ln Z(x) = -0.631433505792757047)
+  tower: |prod V| = 1.13171690432221008  tau(x) = 0.299015017184640077  m_tower = 8.61244632254914578
+
+-- 4He atom: n = 12 strands, 47 letters, slots with E<=0 eigenvalue (C1) = 1, letters with E<=0 eigenvalue (C2) = 15
+  C1  M1 = h ln tau prod E(X_i)      = 10.8412307277624012
+      Sum_i h ln tau E(X_i)          = 10.8412307277624012   M1 - Sum = 0.0  (prediction: 0)
+      Sum_i f(|V_i|) (tower singles) = 8.1746448333641322
+      Jensen gap Sum[h ln tauE(X_i) - f(|V_i|)] = 2.66658589439826904
+      (h/2) ln tau(y1+y1) = 11.441303958574066   h ln Z_E1 = -1.20014646162332957
+  C2  M2 = h ln tau prod_t E(l_t)    = 38.6534271663257222   (tau = 1.982734563e+80)
+      grouped singles                = 38.7474177851880702
+      word-order interaction I2      = -0.0939906188623480137
+      tower pair  z^2 Sum f(|ViVj|)  = 13.7541601311908074   coeff-1 Sum f = 36.6399839535918231
+      Ursell  Sum u_ij (coef 1)      = 0.161357921868887604   z^2 Sum u_ij = 0.0605716066533182172
+      (h/2) ln tau(y2+y2) = 39.026308883877492   h ln Z_E2 = -0.745763435103539576
+  C4  Sum_k f(1/R_k)                 = 5.56892321861773757   (ref h ln Z(x) = -2.13909606228285946)
+  tower: |prod V| = 0.160974145442407382  tau(x) = 0.0112374176597674216  m_tower = 22.089779109997347
+
+-- 4He free: n = 12 strands, 44 letters, slots with E<=0 eigenvalue (C1) = 0, letters with E<=0 eigenvalue (C2) = 14
+  C1  M1 = h ln tau prod E(X_i)      = 11.01012000085541
+      Sum_i h ln tau E(X_i)          = 11.01012000085541   M1 - Sum = 0.0  (prediction: 0)
+      Sum_i f(|V_i|) (tower singles) = 9.28116612049653368
+      Jensen gap Sum[h ln tauE(X_i) - f(|V_i|)] = 1.72895388035887636
+      (h/2) ln tau(y1+y1) = 11.5211092506994862   h ln Z_E1 = -1.02197849968815225
+  C2  M2 = h ln tau prod_t E(l_t)    = 36.3531624956777281   (tau = 3.301991741e+75)
+      grouped singles                = 36.4471531145400761
+      word-order interaction I2      = -0.0939906188623480137
+      tower pair  z^2 Sum f(|ViVj|)  = 17.8338001039706912   coeff-1 Sum f = 47.5078189732023752
+      Ursell  Sum u_ij (coef 1)      = -0.0360199298445751696   z^2 Sum u_ij = -0.0135214001082546658
+      (h/2) ln tau(y2+y2) = 36.6369602322619092   h ln Z_E2 = -0.56759547316836226
+  C4  Sum_k f(1/R_k)                 = 7.3179498097111406   (ref h ln Z(x) = -1.26286701158551409)
+  tower: |prod V| = 1.28078315152864641  tau(x) = 0.0894099805019306004  m_tower = 28.3957493759958713
+
+== binding differences free - atom (sign as tower: B = m_free - m_atom) ==
+    2H     M1: atom 5.0379718364396  free 5.0935343431375  free-atom 0.055562506697907
+    2H     M2: atom 18.944070055721  free 18.176581247839  free-atom -0.76748880788243
+    2H     I2: atom -0.046995309431174  free -0.046995309431174  free-atom 0.0
+    2H     C4: atom 3.0767835679658  free 3.6589749048556  free-atom 0.58219133688977
+    2H   hlnZ: atom -0.9167135855129  free -0.63143350579276  free-atom 0.28528007972014
+    2H  tsing: atom 3.8612981471471  free 4.2290574029581  free-atom 0.36775925581103
+    2H  tpair: atom 7.1472012820251  free 8.6621945160877  free-atom 1.5149932340627
+    2H    urs: atom -0.067478160759892  free -0.023521949941309  free-atom 0.043956210818583
+    2H  prodV: atom 0.57517224391777  free 1.1317169043222  free-atom 0.55654466040444
+   4He     M1: atom 10.841230727762  free 11.010120000855  free-atom 0.16888927309301
+   4He     M2: atom 38.653427166326  free 36.353162495678  free-atom -2.300264670648
+   4He     I2: atom -0.093990618862348  free -0.093990618862348  free-atom 0.0
+   4He     C4: atom 5.5689232186177  free 7.3179498097111  free-atom 1.7490265910934
+   4He   hlnZ: atom -2.1390960622829  free -1.2628670115855  free-atom 0.87622905069735
+   4He  tsing: atom 8.1746448333641  free 9.2811661204965  free-atom 1.1065212871324
+   4He  tpair: atom 36.639983953592  free 47.507818973202  free-atom 10.867835019611
+   4He    urs: atom 0.16135792186889  free -0.036019929844575  free-atom -0.19737785171346
+   4He  prodV: atom 0.16097414544241  free 1.2807831515286  free-atom 1.1198090060862
+
+== T3: does a pairing produce E(1/R)? ==
+  cos^2 = 0.25:  h ln E(c) = 0.2359652348025711   h ln(1 + (E(1)-1)c) = 0.5451228604107453
+  cos^2 = 0.5:  h ln E(c) = 0.4486225372120689   h ln(1 + (E(1)-1)c) = 0.6821809235727634
+  cos^2 = 0.9:  h ln E(c) = 0.7526676917292858   h ln(1 + (E(1)-1)c) = 0.8014772830120629
+  cos^2 = 1.0:  h ln E(c) = 0.8230513145803343   h ln(1 + (E(1)-1)c) = 0.8230513145803343
+  equal only at c in {0, 1}: E(1/R) is a product of expectations (one per radial level m), i.e. a trace on the tensor power over m, not a single Frobenius pairing.
+  tensor power over m (4000 levels), c = 0.5: h ln prod = 0.4486225372120689  vs h ln E(c) = 0.4486225372120689
+
+  source of step q^-2 and offset q^-1 (exact eigenvalue identities):
+    q^-(2m+1) = eigenvalue of sigma^-(2m+1) on P_+  = -(eigenvalue of sigma^(2m+1) on P_-);  -lambda_-/lambda_+ = q^-2: 9.06e-72
+    so E(x) = prod_m (1 + x sigma^-1 (sigma^-2)^m)|P_+ : offset = half twist, step = full twist on the symmetric block. Interpretation only; not derived from def:mass-identity.
+
+== verdicts ==
+  T1  slot transport E(X) = E(a+bq)P+ + E(a-b/q)P- is a letter: exact (Lean spectral_split)
+  T2a C1 = Sum_i h ln tau E(X_i): exact (Markov factorisation; 0 to 1e-70)
+  T2b singles: Jensen gap > 0 on every nucleus (p 0.397, n 0.467, 2H 1.18, 4He 2.67)
+  T2c pairs: C1 none; C2 word-order interaction is intra-nucleon only, free-atom = 0 exactly: refuted-(a) as the source of z^2 Sum f(|ViVj|) or of Sum u_ij
+  T2d |prod V|: not produced (linear term of h ln tau E(X) is tau X = V; Sum V, not prod V): refuted-(a)
+  T2e prefactor h: exact, unique c with c ln E(x) = x + O(x^2) (Lean h_normalisation)
+  T3a single pairing <y,F(e_k)y>/<y,y> = E(1/R_k): refuted-(b) for every F (Lean functional_affine); tensor power over radial levels m: exact construction, not derived
+  T3b categorical source of q^-2, q^-1: half/full-twist eigenvalues on P_+: open (candidate)

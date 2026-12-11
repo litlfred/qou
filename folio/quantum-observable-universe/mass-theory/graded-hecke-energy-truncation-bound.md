@@ -1,4 +1,4 @@
-**Proposition (conditional on [graded Markov trace existence](#conj:gs-graded-markov-trace-existence)).**
+**Conjecture (conditional on [graded Markov trace existence](#conj:gs-graded-markov-trace-existence)).**
 
 *Let $\mathcal{B}_K \in B_n$ be a braid, $\hat{\beta}_K$ its closure, and $\mathfrak{M}_K$ its highest-weight KLR module. The mass-spectrum generating function:*
 

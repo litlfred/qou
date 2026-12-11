@@ -53,7 +53,7 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Analysis.Complex.Basic
 
-namespace QOU.Archimedean.TauRhoHodgeLiftInterface
+namespace TauRhoHodgeLiftInterface
 
 open Matrix
 
@@ -108,4 +108,4 @@ theorem doubled_total [TauRhoHodgeLift g W Wbar] :
 
 end TauRhoHodgeLift
 
-end QOU.Archimedean.TauRhoHodgeLiftInterface
+end TauRhoHodgeLiftInterface

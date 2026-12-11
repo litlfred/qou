@@ -8,6 +8,8 @@ description: >
   screenshot/image evidence.  Generates bib-qa.json consumed by the
   standalone bib-qa.html dashboard.
 allowed-tools: Read Write Edit Bash Grep Glob WebFetch Agent
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # Bibliography QA Skill
@@ -44,7 +46,7 @@ The **score** (0–7) is the count of passing tags.
 ### Verification status model (the source ledger)
 
 The source ledger records per-paper verification metadata. It is
-the source ledger — since 2026-10-05 the attestation store's `bib-verification` family, one file per reference under `test/attestations/bib-verification/` (rows with no reference id under `source/<file>`). Read and write it only through the platform's `folio-assistant/cat-harness/schemas/bib-attestations.ts` (Python: `scripts/lib/bib_ledger.py`, read-only); never hand-edit a store file's `position`, and never add `verified_by` to a row marked `verifier: "unknown"`. Loaded by `bib-qa.ts`
+the source ledger — since 2026-10-05 the attestation store's `bib-verification` family, one file per reference under `test/attestations/bib-verification/` (rows with no reference id under `source/<file>`). Read and write it only through the platform's `folio-assistant/cat-harness/schemas/bib-attestations.ts` (Python: `scripts/lib/bib_ledger.py`, read-only); never hand-edit a store file's `position`, and never add `verified_by` to a row marked `verifier: "unknown"`. Parallel sessions that each append rows can merge into duplicate positions, which the loader refuses (and then `references.bib` cannot be regenerated); `bun run scripts/run-validate.ts` now fails on that, and the one sanctioned repair is `python3 scripts/repair-bib-attestation-positions.py --apply` (moves only the later rows' `position`). Loaded by `bib-qa.ts`
 and surfaced both as the `verification_status` QA tag (#7) and in
 each entry's `.verification` field of `bib-qa.json` (which
 flows through to the standalone `bib-qa.html` dashboard).

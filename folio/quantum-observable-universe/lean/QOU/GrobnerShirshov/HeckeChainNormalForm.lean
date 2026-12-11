@@ -126,14 +126,13 @@ def relSet : Set (MA G k) := {F | ∃ r ∈ sys.rules, F = toMA r.relation}
 theorem zeroNF_sum (hgs : IsGrobnerShirshovBasis G k ord sys)
     (hlc : ∀ r ∈ sys.rules, IsUnit (r.lc ord)) {ι : Type*} (s : Finset ι) (F : ι → MA G k)
     (h : ∀ i ∈ s, ZeroNF ord sys (ofMA (F i))) : ZeroNF ord sys (ofMA (∑ i ∈ s, F i)) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using zeroNF_of_isZero (ord := ord) (sys := sys) (ofMA_zero (G := G) (k := k))
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi]
+  | cons i s hi ih =>
+    rw [Finset.sum_cons]
     exact zeroNF_congr hlc (ofMA_add _ _)
       (zeroNF_add hlc (reductionUnique ord sys hgs hlc _) (reductionUnique ord sys hgs hlc _)
-        (h i (Finset.mem_insert_self _ _)) (ih (fun j hj => h j (Finset.mem_insert_of_mem hj))))
+        (h i (Finset.mem_cons_self _ _)) (ih (fun j hj => h j (Finset.mem_cons_of_mem hj))))
 
 /-- Every element of the ideal of the relations reduces to zero. -/
 theorem zeroNF_of_twoIdeal (hgs : IsGrobnerShirshovBasis G k ord sys)
@@ -369,6 +368,21 @@ theorem chainXi_normalForm_exists (hn : 0 < n) (L : Fin n → List (ℝ × ℝ))
   obtain ⟨nf, h⟩ := normal_form_exists (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
     (heckeCompleted_rules_lc_isUnit hn hp) (ofMA (chainXi L))
   exact ⟨nf, h, chainXi_normalForm hp hn L h⟩
+
+/-- **`prop:tm-gs-normal-form`, in the form proved here.** `Ξ` minus the chain form lies in
+the two-sided ideal of the Hecke relations alone; `Ξ` has a normal form under the completed
+Hecke system; and every normal form of `Ξ` is the chain form, up to `CoeffEq`. (The per-path
+statement and the step count `C(A−1, 2)` are proved in `HeckeChainEveryPath.lean`, and
+the whole proposition is bundled there as `tm_gs_normal_form_full`.) -/
+theorem tm_gs_normal_form (hn : 0 < n) (L : Fin n → List (ℝ × ℝ)) :
+    TwoIdeal (heckeOnlySet hp) (chainXi L - chainForm hp L)
+      ∧ (∃ nf, ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+          (ofMA (chainXi L)) nf ∧ CoeffEq nf (ofMA (chainForm hp L)))
+      ∧ ∀ nf : AlgElement (HeckeGen n) ℝ,
+          ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hp)
+            (ofMA (chainXi L)) nf → CoeffEq nf (ofMA (chainForm hp L)) :=
+  ⟨chainXi_sub_chainForm_mem hp L, chainXi_normalForm_exists hp hn L,
+    fun _ h => chainXi_normalForm hp hn L h⟩
 
 end HeckeChain
 

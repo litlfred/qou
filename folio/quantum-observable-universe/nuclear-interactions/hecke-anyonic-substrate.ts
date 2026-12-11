@@ -26,4 +26,7 @@ export default conjecture({
     "closure-tier-b",
     "phase-2-sprint-2-followup-discharge",
   ],
+  authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN (self-documented) + UNDERDEFINED. Fields carry only a braid action and the Hecke quadratic, so any H_n(q) instantiates it. \"The entire particle spectrum\" has no definition to be exhausted.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
+  ],
 });

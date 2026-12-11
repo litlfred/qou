@@ -116,7 +116,7 @@ omit hc in
 theorem θmat_mul_θinv (X : Obj) : θmat c X * θinv c X = 1 := expi_mul_expi_neg _
 
 /-- **`D_ℏ` is balanced**: `θ_X = exp(iπℏ Ω_X)`. -/
-instance balanced : QOU.MathlibExt.BalancedCategory (DH Ψ c) where
+instance balanced : MathlibExt.BalancedCategory (DH Ψ c) where
   twist X := ⟨θmat c X, equivariant_θmat c X⟩
   twist_isIso X := ⟨⟨⟨θinv c X, equivariant_θinv c X⟩, hom_ext (θinv_mul_θmat c X),
     hom_ext (θmat_mul_θinv c X)⟩⟩
@@ -128,7 +128,7 @@ instance balanced : QOU.MathlibExt.BalancedCategory (DH Ψ c) where
     rw [θmat_tensor]
     rfl)
 
-theorem twist_val (X : DH Ψ c) : (QOU.MathlibExt.BalancedCategory.twist X).1 = θmat c X := rfl
+theorem twist_val (X : DH Ψ c) : (MathlibExt.BalancedCategory.twist X).1 = θmat c X := rfl
 
 end Balanced
 
@@ -137,7 +137,7 @@ section Ribbon
 variable (Ψ : Associator.{0}) (c : ℂ) [hc : Fact (Transcendental ℚ c)]
 
 /-- **`D_ℏ` is ribbon** (`ℏ` transcendental, any associator `Ψ`). -/
-instance ribbon : QOU.MathlibExt.RibbonCategory (DH Ψ c) where
+instance ribbon : MathlibExt.RibbonCategory (DH Ψ c) where
   twist_dual X := by
     apply eq_of_whiskerRight_comp_evaluation (X := X)
     rw [rightAdjointMate_comp_evaluation]
@@ -152,7 +152,7 @@ end Ribbon
 
 section ScaledHecke
 
-open QOU.MathlibExt BraidedCategory
+open QOU.MathlibExt _root_.MathlibExt BraidedCategory
 
 variable {C : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C] [Preadditive C]
   [MonoidalPreadditive C] {k : Type*} [Field k] [Linear k C] [MonoidalLinear k C]
@@ -182,7 +182,7 @@ end ScaledHecke
 
 section Dimension
 
-open QOU.MathlibExt BraidedCategory
+open QOU.MathlibExt _root_.MathlibExt BraidedCategory
 
 theorem casimir_V : tsl (univ : Finset (Leaves V)) univ = (3 / 2 : ℂ) • 1 := by
   have hu : (univ : Finset (Leaves V)) = {()} := rfl
@@ -245,7 +245,7 @@ theorem qDim_V_eq_qint_two :
   have hd := end_unit_eq Ψ c (qDimTwistedWith (Vd Ψ c) (Vd Ψ c)ᘁ)
   set d := (qDimTwistedWith (Vd Ψ c) (Vd Ψ c)ᘁ).1 default default
   have hs := sV_ne_zero c
-  have ha : aV c ≠ 0 := Complex.exp_ne_zero _
+  have ha : aV c ≠ 0 := by rw [aV_eq]; exact pow_ne_zero 3 hs
   have h := ribbon_hecke_dimension_scaled (Vd Ψ c) (sV c) (qV c) (aV c) d ha (hecke_DH Ψ c)
     (twist_V Ψ c) hd
   have h0 : (qV c - (qV c)⁻¹) * d - (sV c * aV c - (sV c)⁻¹ * (aV c)⁻¹) = 0 := by

@@ -82,7 +82,8 @@ Z = sp.Symbol("z")
 
 def borromean_symbolic():
     """(tr_M(beta_Bor)(z, q), {lambda: y_lambda(z)}, {lambda: chi^lambda(beta_Bor)})."""
-    bor = [(0, "sigma"), (1, "sigma_inv")] * 3          # (s0 s1^-1)^3
+    import named_braid_words as NBW  # noqa: E402
+    bor = NBW.borromean_core("gen_name")          # (s0 s1^-1)^3
     X = {lam: sp.cancel(sp.together(chi(lam, bor, Q))) for lam in PARTS}
     # the 3x3 normalised-Markov system: (tr 1, tr s0, tr s0s1) = (1, z, z^2)
     classes = {"1": [], "s0": [(0, "sigma")], "s0s1": [(0, "sigma"), (1, "sigma")]}

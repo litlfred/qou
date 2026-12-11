@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1301.1844v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "$q$-analogues of Ehrhart polynomials",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "searched": [
+      {
+        "where": "https://export.arxiv.org (abs page / OAI record)",
+        "result": "not reachable from the agent container (proxy refused export.arxiv.org, HTTP 403, 2026-12-04)",
+        "on": "2026-12-04"
+      }
+    ],
+    "note": "Licence not established. PDF not committed: it stays in litlfred/qou-private uploads/ (commit d98adc5f6db9, owner upload 2026-12-04; owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "library intake thread 'Ingest the 13 uploaded papers into qou' (2026-12-04)"
+  },
+  "meta": {
+    "doc_id": "arxiv-1301.1844v2",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-1301.1844v2.pdf",
+    "source_sha256": "fca751b6407b98ad905b87535425319bb176381953f1f98ee27f2ba93a13c41c",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

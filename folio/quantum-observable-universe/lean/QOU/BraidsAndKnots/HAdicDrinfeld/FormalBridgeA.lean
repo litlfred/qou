@@ -51,7 +51,8 @@ and `Φ(B, A) = Φ(A, B)⁻¹` for a rational associator (Drinfeld's (5.12)). Ji
 
 ## Not proved here
 
-* `DrinfeldJimboConj N Φ` for `N ≥ 4`. From `c³` on, `Φ` has degree-3 terms with `ζ(3)`-type
+* *(Superseded: `DrinfeldKohnoThree.drinfeldKohnoCited` proves `DrinfeldJimboConj N Φ` for
+  every `N` and every associator modulo degree `N`.)* `DrinfeldJimboConj N Φ` for `N ≥ 4`. From `c³` on, `Φ` has degree-3 terms with `ζ(3)`-type
   coefficients in the KZ associator; a rational `Φ` must be chosen there, and the statement that
   the traces do not depend on that choice is not proved here. The `N = 3` traces above use the
   stage-1 `Φ = 1 + [X, Y]/24` of `RationalAssociator`, and only that `Φ`.
@@ -85,20 +86,20 @@ def p12 : Matrix T T k := Matrix.of fun a b => if a = (b.2.1, b.1, b.2.2) then 1
 def p23 : Matrix T T k := Matrix.of fun a b => if a = (b.1, b.2.2, b.2.1) then 1 else 0
 
 /-- `exp(x/2)` truncated at degree `N`: `Σ_{i<N} x^i / (2^i i!)`. -/
-noncomputable def expHalfT {R : Type*} [Ring R] [Algebra ℚ R] (N : ℕ) (x : R) : R :=
+def expHalfT {R : Type*} [Ring R] [Algebra ℚ R] (N : ℕ) (x : R) : R :=
   ∑ i ∈ Finset.range N, ((2 ^ i * i.factorial : ℕ) : ℚ)⁻¹ • x ^ i
 
 /-- `q = e^{h/2}` modulo `h^N`, at `h = c`. -/
-noncomputable def qh (N : ℕ) (c : k) : k := expHalfT N c
+def qh (N : ℕ) (c : k) : k := expHalfT N c
 
 /-- `q⁻¹ = e^{−h/2}` modulo `h^N`, at `h = c`. -/
-noncomputable def qhInv (N : ℕ) (c : k) : k := expHalfT N (-c)
+def qhInv (N : ℕ) (c : k) : k := expHalfT N (-c)
 
 /-- The first Drinfeld generator `P₁₂ · E_N(c P₁₂)`. -/
-noncomputable def dSigma1 (N : ℕ) (c : k) : Matrix T T k := p12 * expHalfT N (c • p12)
+def dSigma1 (N : ℕ) (c : k) : Matrix T T k := p12 * expHalfT N (c • p12)
 
 /-- The second Drinfeld generator `Φ(c P₂₃, c P₁₂) · P₂₃ E_N(c P₂₃) · Φ(c P₁₂, c P₂₃)`. -/
-noncomputable def dSigma2 (N : ℕ) (Φ : FreeAlgebra ℚ (Fin 2)) (c : k) : Matrix T T k :=
+def dSigma2 (N : ℕ) (Φ : FreeAlgebra ℚ (Fin 2)) (c : k) : Matrix T T k :=
   eval (c • p23) (c • p12) Φ * (p23 * expHalfT N (c • p23)) * eval (c • p12) (c • p23) Φ
 
 /-- The weight of a basis vector: the number of tensor factors equal to `e₁`. -/
@@ -156,7 +157,11 @@ The claim ids below are not numeric, so `cited-result-audit.py` (which matches
 `#theorem:<digits>`) does not register them; Theorem A″ has no claim id in the library's
 `candidates.json`.
 
-Cited result: drinfeld1991-quasitriangular#theorem:A, drinfeld1991-quasitriangular#theorem:B -/
+Cited result: drinfeld1991-quasitriangular#theorem:A, drinfeld1991-quasitriangular#theorem:B
+
+**Now proved** in `DrinfeldKohnoThree.drinfeldKohnoCited`, for every `N`, by rigidity of the Hecke
+algebra `H₃(q)` (the Casimir of `H₃` is the intertwiner); the weight condition is part of what is
+proved there. -/
 def DrinfeldKohnoCited (N : ℕ) : Prop :=
   ∀ Φ : FreeAlgebra ℚ (Fin 2), IsAssociatorMod N Φ → DrinfeldJimboConj N Φ
 

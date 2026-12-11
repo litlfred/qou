@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "yang-et-al2019-alpha-doubly-magic",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1912.01151v1.pdf",
+  "sha256": "298ef180cebc731b7d77b6301e2d9ce2cebfed626b6a3bb179085955f49ce3dd"
+ },
+ "provenance": {
+  "title": "Alpha decay to doubly magic core in quartetting wave function approach",
+  "year": 2019
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

@@ -15,8 +15,10 @@
   "title": "Binding isovector coefficient as the $W_\\lambda$ chiral residue (conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mirror-baseline-cancellation",
-    "papers/quantum-observable-universe/blocks/prop-chirality-residue-mass-term",
     "papers/quantum-observable-universe/blocks/rem-archimedean-chirality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-isovector-chiral-residue"
   ],
   "tags": [
     "delta-lambda",

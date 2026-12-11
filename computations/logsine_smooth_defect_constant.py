@@ -43,6 +43,8 @@ from pathlib import Path
 import mpmath as mp
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
+from fractions import Fraction  # noqa: E402
+from closed_form_cuts import logsine_phi_integral  # noqa: E402
 
 
 def phi(x):
@@ -51,19 +53,16 @@ def phi(x):
 
 
 def scaled_defect(N: int) -> mp.mpf:
-    """(1/h) * sum_j int_{cell_j} (phi(x_j) - phi(u)) du, at n = N/2."""
+    """(1/h) * sum_j int_{cell_j} (phi(x_j) - phi(u)) du, at n = N/2.
+
+    In CLOSED FORM, no quadrature: the cell integrals of phi telescope to
+    int_0^{nh} phi = -Lambda(nh) - (nh log nh - nh) (Lobachevsky Lambda as a
+    Clausen cut at the rational multiple n/N of pi; the log singularity of phi
+    at 0 is integrated exactly, no endpoint nudge). closed_form_cuts."""
     h = mp.pi / N
     n = N // 2
-    total = mp.mpf(0)
-    for j in range(1, n + 1):
-        xj = j * h
-        lo = xj - h
-        # the first cell starts at 0, where phi has an integrable log
-        # singularity; nudge the endpoint (the integrand is integrable).
-        if lo <= 0:
-            lo = mp.mpf("1e-30")
-        total += mp.quad(lambda u: phi(xj) - phi(u), [lo, xj])
-    return total / h
+    riemann = h * mp.fsum(phi(j * h) for j in range(1, n + 1))
+    return (riemann - logsine_phi_integral(0, Fraction(n, N))) / h
 
 
 def main() -> int:

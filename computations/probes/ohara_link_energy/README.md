@@ -1,5 +1,23 @@
 # O'Hara / Möbius link energy of the candidate closures — route 1 (beans `qou-pzsi`, `qou-99qc`)
 
+> **🛑 WITHDRAWN 2026-12-02: every candidate row and the conjugacy finding below concern SIGN-ERASED words, not the corpus nucleon.**
+> The candidate list (`braid_topology.py` `CANDIDATES`, `run_candidate.py` `WORDS`) was copied from `qbeta_candidate_closures_are_links_probe`.
+> That probe keeps only which generator each letter uses, which is enough for counting link components but drops every sign.
+> The canonical nucleon (`pyhecke.atom.build_nucleon_nf`) differs in two ways:
+> - its core is **(σ₀σ₁⁻¹)³**, not (σ₀σ₁)³;
+> - its ud letters are **½(σ + σ⁻¹)**, so the nucleon is a **sum of four braids**, not a single word.
+>
+> Withdrawn:
+> - findings 1 (the "two links, not four" conjugacy, which holds for the positive words only), 3 (the ranking) and 5 as applied to the candidates;
+> - the corresponding tables in `results.md` and `multistart/results.md`.
+>
+> Still standing:
+> - the energy library and calibration (finding 2: Hopf → 2π², trefoil 74.42, Möbius invariance);
+> - finding 4, the discretisation bias of the flow;
+> - the general limit that an embedding energy sees only the link type.
+>
+> Context: route 2 found and fixed the same defect (`computations/probes/bring_route2/results_signed.md`, PR #7695). Beans `qou-pzsi` and `qou-99qc` record the correction. A per-term re-run on the four signed braids of each nucleon may follow. Under the owner default B4, no energy is defined for the sum, so any re-run reports terms only and combines nothing.
+
 Owner, 2026-10-10: work the energy / O'Hara selection principle by route 1. That means computing the **link** Möbius energy of the canonical closed-braid embedding of each candidate braid word, then flowing it down. Owner, same day: *"Multi-start first"*, then *"record as bean notes + probe PR"*.
 
 **Numerical evidence only.** Every energy below is an **upper bound**: a local minimum reached by gradient flow, in float64. No Q_β, CODATA or mass number enters any computation or ordering.

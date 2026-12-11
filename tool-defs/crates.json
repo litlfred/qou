@@ -425,6 +425,24 @@
       "features": []
     },
     {
+      "id": "crate-qou-constants",
+      "name": "qou-constants",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "MIT",
+      "path": "crates/qou-constants",
+      "manifestPath": "crates/qou-constants/Cargo.toml",
+      "description": "CODATA and AME reference values for the QOU crates, generated from the KG library entries (library/codata-*, library/ame-2020) as exact decimal strings with uncertainty, edition and role. No floats.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": [
+        "codata-2018",
+        "codata-2022"
+      ]
+    },
+    {
       "id": "crate-qou-gg-cli",
       "name": "qou-gg-cli",
       "version": "0.1.0",
@@ -470,6 +488,99 @@
       "features": []
     },
     {
+      "id": "crate-qou-mesh",
+      "name": "qou-mesh",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "CC-BY-4.0",
+      "path": "crates/qou-mesh",
+      "manifestPath": "crates/qou-mesh/Cargo.toml",
+      "description": "Ring-generic mesh library for QOU simulators: weighted graphs, Laplacian, discrete quantum pressure, star-mesh, facet q-barycentre, fold ribbon and a discrete step, over any commutative ring including finite ones.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
+      "id": "crate-qou-mesh-wasm",
+      "name": "qou-mesh-wasm",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "CC-BY-4.0",
+      "path": "crates/qou-mesh-wasm",
+      "manifestPath": "crates/qou-mesh-wasm/Cargo.toml",
+      "description": "WebAssembly bindings for qou-mesh, used by the mesh and double-slit simulator pages",
+      "workspaceMember": false,
+      "libCrateTypes": [
+        "cdylib",
+        "rlib"
+      ],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
+      "id": "crate-qou-modular",
+      "name": "qou-modular",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "MIT",
+      "path": "crates/qou-modular",
+      "manifestPath": "crates/qou-modular/Cargo.toml",
+      "description": "Skeleton: residues modulo 31-bit primes, Chinese remaindering, rational reconstruction and the multi-modular driver (GPU proposes, exact CPU path checks), plus an f64 interval for CPU-side readings. Pure Rust, builds to wasm32.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
+      "id": "crate-qou-scene",
+      "name": "qou-scene",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "MIT",
+      "path": "crates/qou-scene",
+      "manifestPath": "crates/qou-scene/Cargo.toml",
+      "description": "Skeleton: the qou-scene/v1 scene format for the GPU engine, with per-element status (Proved needs a Lean name, Conditional needs its conjectures, DrawnOnly needs a note) and a validator. Pure Rust, builds to wasm32.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
+      "id": "crate-qou-shaders",
+      "name": "qou-shaders",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "MIT",
+      "path": "crates/qou-shaders",
+      "manifestPath": "crates/qou-shaders/Cargo.toml",
+      "description": "Skeleton: WGSL shaders shared by the browser (WebGPU) and native (wgpu) renderers of the GPU engine, with CPU reference kernels that are the shaders' test oracles. No GPU dependency.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
+      "id": "crate-qou-tower",
+      "name": "qou-tower",
+      "version": "0.1.0",
+      "edition": "2021",
+      "license": "MIT",
+      "path": "crates/qou-tower",
+      "manifestPath": "crates/qou-tower/Cargo.toml",
+      "description": "Skeleton: sparse normal-form vectors over a known Gröbner–Shirshov basis (Temperley–Lieb, Hecke, coloured tower), generator actions as sparse column maps, word sweeps, and the mod-p sweep that feeds the multi-modular driver. Pure Rust, builds to wasm32.",
+      "workspaceMember": true,
+      "libCrateTypes": [],
+      "bins": [],
+      "defaultFeatures": [],
+      "features": []
+    },
+    {
       "id": "crate-qou-values",
       "name": "qou-values",
       "version": "0.1.0",
@@ -489,53 +600,6 @@
           "requiredFeatures": []
         }
       ],
-      "defaultFeatures": [],
-      "features": []
-    },
-    {
-      "id": "crate-qou-visualizer-core",
-      "name": "qou-visualizer-core",
-      "version": "0.1.0",
-      "edition": "2021",
-      "license": "Apache-2.0",
-      "path": "crates/qou-visualizer-core",
-      "manifestPath": "crates/qou-visualizer-core/Cargo.toml",
-      "description": "Lightweight pure-Rust physics, interferometry, and topological network library for QOU interactive visualizers",
-      "workspaceMember": true,
-      "libCrateTypes": [
-        "rlib"
-      ],
-      "bins": [
-        {
-          "name": "qou-visualizer-cli",
-          "path": "src/bin/qou-visualizer-cli.rs",
-          "requiredFeatures": [
-            "serde"
-          ]
-        }
-      ],
-      "defaultFeatures": [
-        "serde"
-      ],
-      "features": [
-        "serde"
-      ]
-    },
-    {
-      "id": "crate-qou-visualizer-wasm",
-      "name": "qou-visualizer-wasm",
-      "version": "0.1.0",
-      "edition": "2021",
-      "license": "Apache-2.0",
-      "path": "crates/qou-visualizer-wasm",
-      "manifestPath": "crates/qou-visualizer-wasm/Cargo.toml",
-      "description": "Thin WebAssembly bindings for qou-visualizer-core",
-      "workspaceMember": false,
-      "libCrateTypes": [
-        "cdylib",
-        "rlib"
-      ],
-      "bins": [],
       "defaultFeatures": [],
       "features": []
     }

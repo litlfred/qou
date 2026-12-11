@@ -32,7 +32,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- A word of content `{1, …, n}` has length `n`, no repeats, and entries in `[1, n]`. -/
 theorem length_nodup_mem_of_content {w : List ℕ} {n : ℕ}
@@ -82,4 +83,4 @@ theorem exists_wordOfPerm_eq {w : List ℕ} {n : ℕ}
   rw [getD_eq_getElem_mem hk] at this ⊢
   omega
 
-end QOU.Mathlib.Schensted
+end Schensted

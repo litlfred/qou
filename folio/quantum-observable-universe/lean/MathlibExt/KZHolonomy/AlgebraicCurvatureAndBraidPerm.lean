@@ -43,7 +43,7 @@ analytic, normed-space, or real/complex transcendental dependencies:
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Equiv Finset
 
@@ -418,4 +418,4 @@ theorem involution_split_hecke {P : A} (hP : P * P = 1) {q qInv : k} (hq : q * q
 
 end SplitInvolution
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

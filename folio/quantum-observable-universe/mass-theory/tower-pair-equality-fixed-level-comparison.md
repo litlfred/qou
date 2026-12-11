@@ -1,7 +1,7 @@
 The comparison table on light atoms
 ([jet-brane reformulation of the mass tower](#rem:mass-endomorphism-jet-tower), all-pairs vs adjacent error)
 shows that the all-pairs sum at jet level $0$ leaves a sub-1%
-residual to CODATA — e.g., $0.57\%$ for $^6\mathrm{Li}$, $0.86\%$
+residual to CODATA \cite{codata2022} — e.g., $0.57\%$ for $^6\mathrm{Li}$, $0.86\%$
 for $^{16}\mathrm{O}$. The [lemma](#lem:tower-pair-equality-fixed-level) shows that **this residual is not
 a sharpness gap in the level-$0$ pair formula** (the formula is
 exact at level $0$); rather, the residual is the **level-$\ge 1$

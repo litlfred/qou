@@ -16,7 +16,7 @@ export default conjecture({
     "conj:p-vs-np-boundary",
     "quantum-observable-universe:conj:wigner-axiom",
     "quantum-observable-universe:prop:jvw-tractable-orders",
-    "quantum-observable-universe:thm:qou-obstruction-reduction",
+    "quantum-observable-universe:conj:qou-obstruction-reduction",
   ],
   cites: ["jaeger1990", "aharonov2009", "freedman2003", "cook1971"],
 });

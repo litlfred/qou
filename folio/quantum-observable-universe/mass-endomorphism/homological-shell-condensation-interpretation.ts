@@ -12,10 +12,10 @@ export default remark({
     "brane-tower",
     "homological-condensation",
   ],
-  foreshadows: ["prop:categorical-neutrality-saturated-shells"],
+  foreshadows: ["conj:categorical-neutrality-saturated-shells"],
   uses: [
     "conj:homological-shell-condensation",
-    "prop:categorical-neutrality-saturated-shells",
+    "conj:categorical-neutrality-saturated-shells",
     "prop:graded-trace-residue-split",
   ],
   cites: ["yekutieli2010"],

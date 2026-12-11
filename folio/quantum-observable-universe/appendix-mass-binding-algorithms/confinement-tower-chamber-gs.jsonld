@@ -15,6 +15,7 @@
   "title": "Five-Layer Confinement-Tower Promotion and Physical Cluster-Chamber Reduction ($\\mathcal{L}_0\\to\\mathcal{L}_4$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation",
     "papers/quantum-observable-universe/blocks/def-iterated-confinement-layer",
     "papers/quantum-observable-universe/blocks/rem-confinement-layer-operator-selection"
   ],

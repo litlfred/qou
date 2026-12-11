@@ -1,3 +1,3 @@
-This concludes categorical lifting and descent. The framework has assembled the :refterm[brane]{#brane} tower, while the :refterm[descent involution]{#descent-involution} recovers the physical algebra in the :refterm[classical limit]{#classical-limit-functor}. The cosimplicial crossed groupoid elevates this arithmetic to a higher-categorical structure.
+This concludes categorical lifting and descent. The framework has assembled the :refterm[brane]{#brane} tower, while the :refterm[descent projection]{#descent-involution} recovers the physical algebra in the :refterm[classical limit]{#classical-limit-functor}. The cosimplicial crossed groupoid elevates this arithmetic to a higher-categorical structure.
 
 The subsequent chapter (*Braids and Knots*) consumes this brane tower. The algebraic level $A_n$ carries the $n$-strand braid action, yielding the Hecke algebra at $q \neq 1$. The Yekutieli cocycle data introduced here controls the resulting knot category.

@@ -96,7 +96,7 @@ noncomputable section
 namespace QOU.QBeta.StokesAmplitudeE
 
 open QOU.QBeta.A3AntiSelfAdjointLift
-open QOU.MathlibExt.RSZ
+open RSZ
 
 /-! ### The local q-Stokes amplitude model (RSZ Thm 5.5.7 unipotency). -/
 

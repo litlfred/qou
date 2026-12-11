@@ -1,7 +1,7 @@
 /-
 # The Markov bond rule forces pairwise-additivity — so `b₃ = 0` is the TRACE's, not the assembly's
 
-`QOU.Mass.PairwiseCumulantVanishing` proves that every **bond-functional**
+`PairwiseCumulantVanishing` proves that every **bond-functional**
 assembly `B = Σ_{i<j} f (μ i j)` has identically vanishing connected cumulants
 above order two, for every `f`. Its own scope note is careful about what that
 leaves open:
@@ -115,7 +115,7 @@ import MathlibExt.PairwiseCumulantVanishing
 
 namespace QOU.Mass.MarkovBondRuleForcesPairwise
 
-open QOU.Mass.PairwiseCumulantVanishing
+open PairwiseCumulantVanishing
 
 variable {R : Type*} [CommMonoid R] {S : Type*} [CommRing S]
 

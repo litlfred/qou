@@ -55,8 +55,8 @@ Then:
    Markov trace then averages the sectors. Three statements follow directly from the stated input.
 
    - *Isotopy.* A smooth ideal flow carries vortex lines with it \cite{moffatt1969}, so the closed
-     vortex link at time $t$ is isotopic to the link at time $0$. By the Alexander and Markov
-     theorems \cite{alexander1923,markov1936,birman1974} the two braid words are joined by
+     vortex link at time $t$ is isotopic to the link at time $0$. By [Alexander's theorem](#prop:alexander-theorem) and
+     [Markov's theorem](#prop:markov-theorem) the two braid words are joined by
      conjugations, stabilisations $x \mapsto x\,\sigma_n^{\pm 1}$ and their inverses. Along such a
      path the Markov trace changes only by the recorded stabilisation factors, so the normalised
      value $J_L$ is conserved.
@@ -68,8 +68,8 @@ Then:
      isotopy. By the skein relation $\sigma - \sigma^{-1} = q - q^{-1}$, every closure invariant
      jumps by exactly $q - q^{-1}$ times its value on the word with that crossing smoothed.
 
-   The two inputs to the isotopy statement, frozen-in vortex lines and Markov's theorem, are cited
-   and not proved here. The classical counterpart of closing the strands is the asymptotic linking
+   The two inputs to the isotopy statement are frozen-in vortex lines, which are cited, and
+   [Markov's theorem](#prop:markov-theorem). The classical counterpart of closing the strands is the asymptotic linking
    number, where long orbit segments are closed by short paths whose contribution vanishes in the
    limit \cite{komendarczyk2008}.
 

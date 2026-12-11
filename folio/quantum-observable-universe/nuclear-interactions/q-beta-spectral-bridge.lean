@@ -198,7 +198,7 @@ theorem log_one_add_taylor_bound_quadratic (x : ℝ) (hx : 0 ≤ x) :
   nlinarith [sq_nonneg x]
 
 -- Ref: [leitner2026] conj:q-beta-spectral-bridge §"Form B side"
--- Ref: [jones1985] doi:10.2307/1971403   (Markov-trace bridge)
+-- Ref: [jones1987] doi:10.2307/1971403   (Markov-trace bridge)
 /- **Sharp form (literature `x³` bound, Mathlib gap).** The
     tighter alternating-series bound
 
@@ -277,7 +277,7 @@ end QOU.Interactions
 
 namespace QOU.ParticleInteractions.QBetaSpectral.ConditionalAudit
 
-/-- §3b-cond conjecture class for `conj:borromean-quark` as used by the
+/-- §3b-cond hypothesis class for `def:borromean-quark` as used by the
     Q_β spectral bridge.  Carries the conjectural categorical *inputs*
     (the two presentations of the free-neutron Q-value and the bridge
     identity relating them) as hypotheses — NOT the conclusion, which is

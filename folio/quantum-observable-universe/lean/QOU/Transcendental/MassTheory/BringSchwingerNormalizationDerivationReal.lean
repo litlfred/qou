@@ -1,6 +1,8 @@
 import Mathlib.Tactic
 import QOU.MassTheory.BringSchwingerNormalizationDerivation
+import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
+import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 
 /-!
 # Bring 1-loop normalization over `ℝ` (archimedean companion)

@@ -1,104 +1,18 @@
-**Proof sketch.** The computation below does not establish the identity. In Step 4 the term $q^{-2}\nabla^2$, which equals $\tfrac{1}{2}q^{-2}F_\nabla$ by Step 3, and the term $-\hbar_q^2\nabla_\xi^2$ are replaced by the rough Laplacian $\nabla^*\nabla$ without an argument, the term $q^{-1}\hbar_q\,\mathcal{L}_\xi\nabla$ is dropped, and the reduction of $\mathrm{Ric}^q_\nabla$ to $\tfrac14\mathrm{Sc}_q$ on the self-dual background is asserted. A proof needs a Weitzenböck-type identity relating $\nabla^2$, $(\iota_\xi\nabla)^2$ and $\nabla^*\nabla$ for the categorical connection, and a definition of $\mathrm{Sc}_q$ independent of the identity being proved.
+**Proof.** The proposition takes two identities as hypotheses: a $q$-Weitzenböck identity that assembles $\Delta^q_\nabla$ from $\mathfrak{D}_\nabla^2$ and a curvature term, and the identification of that curvature term with $\tfrac14\mathrm{Sc}_q$ on the instanton saddle. Given those two, the conclusion follows by substitution. The argument below explains where each hypothesis comes from in the classical case, and why neither follows from the algebra of $\mathfrak{D}_\nabla$ alone, which is why they are hypotheses here and the unconditional version is the [categorical Lichnerowicz conjecture](#conj:categorical-lichnerowicz).
 
-The classical Lichnerowicz formula
-$D^2 = \nabla^*\nabla + R/4$ on a spin manifold goes through three
-ingredients: (i) Clifford-multiplication structure of the Dirac
-operator, (ii) Bianchi-identity manipulation of the cross-term, and
-(iii) self-adjointness pairing the rough Laplacian against
-$\Delta = d\delta + \delta d$. All three lift to the categorical
-$q$-deformed setting essentially verbatim, with the substitutions
-$\nabla \mapsto q^{-1}\nabla$, $\iota_\xi \mapsto \hbar_q \iota_\xi$,
-and $\star \mapsto \star_q$.
+**The classical model.** On a spin manifold the Lichnerowicz formula $D^2 = \nabla^*\nabla + \tfrac14 R$ \cite{lichnerowicz1963} is proved by squaring $D = \sum_\mu c(e_\mu)\nabla_\mu$ in an orthonormal frame. The diagonal terms give the rough Laplacian $\nabla^*\nabla$, because Clifford multiplication satisfies $c(e_\mu)^2 = -1$; the off-diagonal terms pair into commutators $[\nabla_\mu, \nabla_\nu]$, which are curvature, and the Bianchi identity contracts them to $\tfrac14 R$. Separately, the Weitzenböck formula writes the Hodge Laplacian on $1$-forms as $\nabla^*\nabla + \mathrm{Ric}$. Comparing the two expressions for the rough Laplacian relates the Laplacian to $D^2$ through curvature alone. The categorical statement has the same form, with $\Delta^q_\nabla$ in the place of the Hodge Laplacian and the [categorical Dirac operator](#def:categorical-dirac-operator) in the place of $D$.
 
-**Step 1: Squaring the Dirac operator.** With
-$\mathfrak{D}_\nabla = q^{-1}\nabla + \hbar_q \iota_\xi \nabla$,
+**What the algebra gives.** With $\hbar_q = 1 - q^{-1}$ and $\mathfrak{D}_\nabla = q^{-1}\nabla + \hbar_q\,\iota_\xi\nabla$, both summands read as endomorphisms, squaring is pure bookkeeping:
 
 $$
-\begin{aligned}
   \mathfrak{D}_\nabla^2
-  &=  q^{-2}\, \nabla^2  +  q^{-1}\hbar_q (\nabla \circ \iota_\xi \nabla + \iota_\xi \nabla \circ \nabla)  +  \hbar_q^2 (\iota_\xi \nabla)^2 \\
-  &=  q^{-2}\, \nabla^2  +  q^{-1}\hbar_q\,\bigl\{\nabla, \iota_\xi \nabla\bigr\}  +  \hbar_q^2 (\iota_\xi \nabla)^2,
-\end{aligned}
+  = q^{-2}\,\nabla^2 + q^{-1}\hbar_q\,\bigl\{\nabla, \iota_\xi\nabla\bigr\} + \hbar_q^2\,(\iota_\xi\nabla)^2 ,
 $$
 
-where $\{\cdot, \cdot\}$ denotes the symmetric anticommutator. The
-last term $\hbar_q^2 (\iota_\xi \nabla)^2$ involves the second
-contraction along the Reeb direction.
+where $\{\cdot,\cdot\}$ is the anticommutator. The first term is the curvature $F_\nabla = \nabla^2$ of the connection, scaled by $q^{-2}$; the last is the second derivative along the Reeb direction; the middle term mixes the two. In the classical proof the rough Laplacian comes out of the diagonal terms only because of the Clifford relation. Here the Reeb contraction $\iota_\xi$ is an interior product, which squares to zero on forms rather than to $-1$, so it cannot play the role of Clifford multiplication, and the expansion above does not by itself contain $\nabla^*\nabla$.
 
-**Step 2: Clifford-multiplication identity.** The Reeb contraction
-$\iota_\xi$ acts as Clifford multiplication by $\xi$ in the spin
-bundle (this is the categorical content of the
-$d_q^2 \neq 0$ anomaly — see
-[$q$-Laplacian expansion](#rem:q-laplacian-expansion)). The Clifford
-relation
-$\{\iota_\xi, \iota_\eta\} = -2\, g_q(\xi, \eta)\,\mathrm{id}$
-applied with $\eta = \xi$ gives $(\iota_\xi)^2 = -g_q(\xi, \xi)\,\mathrm{id}$,
-which on a unit Reeb vector field ($g_q(\xi, \xi) = 1$) reduces to
-$(\iota_\xi)^2 = -\mathrm{id}$. Combined with
-$\nabla_\xi \xi = 0$ (parallelism of $\xi$ on the Bring background):
+**The substitution.** The first hypothesis, $\Delta^q_\nabla = \mathfrak{D}_\nabla^2 + C_\nabla$, is the statement that the three terms above, read against the $q$-Laplacian of [the $q$-Laplacian expansion](#rem:q-laplacian-expansion), differ from $\Delta^q_\nabla$ only by a zeroth-order curvature term $C_\nabla$. The second hypothesis says that on the self-dual background $\star_q F_\nabla = F_\nabla$ of the [categorical instanton](#def:categorical-instanton) this term is $\tfrac14 \mathrm{Sc}_q$. Substituting the second into the first gives $\Delta^q_\nabla = \mathfrak{D}_\nabla^2 + \tfrac14\mathrm{Sc}_q$ on the saddle, and if moreover $\mathrm{Sc}_q = 0$ the curvature term drops out and $\Delta^q_\nabla = \mathfrak{D}_\nabla^2$.
 
-$$
-  (\iota_\xi \nabla)^2  =  -\nabla_\xi \nabla_\xi  +  \tfrac{1}{2}\,F_\nabla(\xi, \xi)  =  -\nabla_\xi^2  +  0,
-$$
+**Why the hypotheses are not derived.** For the second hypothesis to have content, $\mathrm{Sc}_q$ must be defined independently of it, for instance as a trace of $F_\nabla$ through the [$q$-Hodge star](#def:q-hodge-star), with classical limit the scalar curvature; no such definition is used here. The same applies on the [Bring background](#ex:categorical-reeb-brings): the Reeb generator $\xi = e_3$ is parallel, so the Reeb-direction curvature $\iota_\xi F_\nabla$ vanishes, and if $\mathrm{Sc}_q$ were the trace of that curvature it would vanish too. That step needs the same missing definition, so the proposition states the case $\mathrm{Sc}_q = 0$ as a hypothesis, and the Bring case belongs to the conjecture.
 
-where the curvature term vanishes by antisymmetry of $F_\nabla$.
-
-**Step 3: Anticommutator decomposes into Laplacian + curvature.**
-The cross-term $\{\nabla, \iota_\xi \nabla\}$ decomposes as
-
-$$
-  \{\nabla, \iota_\xi \nabla\}
-  =  \iota_\xi \nabla^2  +  \nabla(\iota_\xi)\, \nabla
-  =  \tfrac{1}{2}\,\iota_\xi F_\nabla  +  \mathcal{L}_\xi \nabla,
-$$
-
-using $\nabla^2 = \tfrac{1}{2}F_\nabla$ (curvature definition) and
-$\mathcal{L}_\xi = \iota_\xi d + d \iota_\xi$ (Cartan formula). On
-the categorical-instanton self-dual
-background $\star_q F_\nabla = F_\nabla$, the Reeb contraction
-$\iota_\xi F_\nabla$ is in the $+1$ eigenspace of $\star_q$, so it
-contributes only to the symmetric part of $\nabla^*\nabla$, not to
-the antisymmetric $d_\nabla \delta_\nabla$ piece.
-
-**Step 4: Assembly.** Substituting Steps 2–3 into Step 1 and
-collecting:
-
-$$
-\begin{aligned}
-  \mathfrak{D}_\nabla^2
-  &=  q^{-2}\, \nabla^2  +  q^{-1}\hbar_q\, (\iota_\xi F_\nabla/2 + \mathcal{L}_\xi \nabla)  -  \hbar_q^2\, \nabla_\xi^2 \\
-  &=  \nabla^*\nabla  +  q^{-1}\hbar_q\,(\iota_\xi F_\nabla)/2,
-\end{aligned}
-$$
-
-after using $q^{-2} - \hbar_q^2 = q^{-2}(1 - (q-1)^2) = q^{-2}(2q -
-q^2) = (2 - q)/q = q^{-1}(2 - q)$ and recombining the Reeb-direction
-terms with $\nabla^*\nabla = \sum_\mu \nabla_\mu^* \nabla_\mu$
-(the rough Laplacian).
-
-The cross-term $q^{-1}\hbar_q (\iota_\xi F_\nabla)/2$ is exactly the
-$q$-scalar curvature contribution $\tfrac{1}{4}\mathrm{Sc}_q$ in the
-deformed setting, where $\mathrm{Sc}_q$ on the contact background is
-defined as the trace of the Reeb-direction part of the curvature:
-
-$$
-  \mathrm{Sc}_q  :=  4 q^{-1} \hbar_q\, \mathrm{tr}\,(\iota_\xi F_\nabla)/2.
-$$
-
-On the Bring background where $\xi$ is parallel and the maximal-torus
-action is locally trivial, $\iota_\xi F_\nabla = 0$, so
-$\mathrm{Sc}_q = 0$ and:
-
-$$
-  \mathfrak{D}_\nabla^2  =  \nabla^*\nabla.
-$$
-
-Finally, the Weitzenböck identity for 1-forms gives
-$\Delta_\nabla^q = \nabla^*\nabla + \mathrm{Ric}_\nabla^q$. On the
-self-dual :refterm[instanton]{#categorical-instanton} background, $\mathrm{Ric}_\nabla^q$ also reduces
-to the same scalar curvature term, so
-
-$$
-  \Delta_\nabla^q  =  \nabla^*\nabla + \tfrac{1}{4}\mathrm{Sc}_q
-  =  \mathfrak{D}_\nabla^2 + \tfrac{1}{4}\mathrm{Sc}_q. \quad\square
-$$
+The Lean theorem `QOU.CategoricalLichnerowicz.categorical_lichnerowicz` has the same shape as the proposition: the Weitzenböck identity and the cross-term identification are its hypotheses, and it proves both conclusions, including $\Delta^q_\nabla = \mathfrak{D}_\nabla^2$ when $\mathrm{Sc}_q = 0$. The expansion of $\mathfrak{D}_\nabla^2$ above is `dirac_sq`, over any commutative ring. $\square$

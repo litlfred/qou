@@ -2,6 +2,8 @@
 name: qou-environment
 description: "Starting MCP servers on demand, Lean setup, the local Mathlib cache and the lake-cache restore recipe with its measurements, the retired remote MCP server, and the session-start hook."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU environment: MCP, Lean setup and caches
@@ -100,12 +102,42 @@ and **`lake exe cache get`** returns 403 forbidden on every shard
 **`lean_diagnostic_messages`** also times out at 60 s because no
 prebuilt oleans exist.
 
+**Step −1 (owner, 2026-12-07): check that a WARM cache exists, use it, and if it does
+not, build it and publish it for the next agent.** Before any Lean work that compiles
+paper modules (verification, a batch over many files, a noncomputable/strata sweep):
+
+1. Find the newest paper cache: list `cat/folio-assistant-sci/lake-cache/qou-v4-24-0*`
+   with `git ls-remote`, and read each tip's commit date with
+   `gh api repos/litlfred/qou/commits/<branch>` (cheap; do not `git fetch` them all).
+2. If the newest is recent enough for your files (their modules are in it and main
+   has not moved far), restore it and work against it with `lean-direct-cone.sh`.
+3. If it is stale or missing your modules, **you** refresh it. Before you start,
+   claim it as a bean (type task, parent your epic) that names your session, the
+   exact command, an **ETA**, and a **failure deadline** ("if this note is not
+   updated by T, the claim has failed; take it over"). Then run
+   `scripts/lean-direct-cone.sh --all -k -j<cores>` on main, publish the oleans with
+   `scripts/lean-publish-refresh-oleans.sh` (the inverse of
+   `scripts/lean-restore-refresh-oleans.sh`; it stages the parts under GitHub's 2 GB
+   push limit, then moves the refresh branch in one step), record the branch on the
+   bean, and close it. In a cloud session a background command stops after 2 hours,
+   and a detached one about 10 minutes after the thread goes quiet: run the build in
+   2-hour pieces (each resumes where the last stopped), publish after each piece,
+   and move the bean's ETA when the rate changes.
+4. Check for such a claim first: if another agent holds a live one, wait for its
+   ETA instead of starting a second build.
+5. Break the dependent work into small pieces (one file, or a few, per commit and
+   PR), so a stopped run loses one piece, not the batch.
+
+Why: on 2026-12-07 a 40-file noncomputable sweep rebuilt cold modules file by file
+(24 min for one module) because the newest cache was 12 days old; nobody had
+refreshed it, and nothing told the next agent to.
+
 **FASTEST FIRST (Step 0): restore prebuilt oleans from the `lake-cache/*`
 orphan branch — ≈2 min vs a 30–60 min from-source build.** A full build is
 preserved on `lake-cache/qou-v4-24-0` (slug matches `cat lean-toolchain`).
 Only if the restore misses do Steps 1–3 (source clone + from-source build) —
 and **SEED the cache branch afterwards**. Full slug/seed rules:
-[`lean-environment-setup.md` §"PRESERVE THE BUILD"](../../.claude/skills/local/lean-environment-setup.md).
+[`lean-environment-setup.md` §"PRESERVE THE BUILD"](lean-environment-setup.md).
 
 ```bash
 # Step 0 (FASTEST — try before Steps 1–3): restore prebuilt oleans from the
@@ -246,7 +278,7 @@ git config --global url."file:///home/user/mathlib4".insteadOf \
 ```
 
 This is also documented in
-[`.claude/skills/local/lean-environment-setup.md` §"Mathlib cache 403 fallback"](../../.claude/skills/local/lean-environment-setup.md#mathlib-cache-403-fallback-proven-workaround-2026-06-03).
+[`.claude/skills/local/lean-environment-setup.md` §"Mathlib cache 403 fallback"](lean-environment-setup.md#mathlib-cache-403-fallback-proven-workaround-2026-06-03).
 Don't iterate Lean proofs blind when the LSP is cold — establish
 LSP feedback first, then iterate against real diagnostics.
 
@@ -261,7 +293,7 @@ checks, sorry-free). The Mathlib oleans **are reachable** — they ship on
 is ~2 min vs a 40-min `lake build` storm. If a stray `lake build` already
 dropped the olean count (`find .lake/packages/mathlib -name '*.olean' | wc -l` ≪ 2919),
 re-restore the cache branch before `lean`-direct. Full recipe + recovery:
-[`lean-environment-setup.md` §"VERIFY a single file with lean-direct"](../../.claude/skills/local/lean-environment-setup.md#verify-a-single-file-with-lean-direct).
+[`lean-environment-setup.md` §"VERIFY a single file with lean-direct"](lean-environment-setup.md#verify-a-single-file-with-lean-direct).
 
 > **🛑 A BARE `lean` IS A WEAKER CHECK THAN `lake build` — pass
 > `-DautoImplicit=false` (measured 2026-09-05, bean `qou-56qy`).** `lean`
@@ -448,7 +480,7 @@ re-restore the cache branch before `lean`-direct. Full recipe + recovery:
 > AGENTS.md docs/` (a generalisation of the corpus-grep / formalize-first
 > disciplines: check what's known before declaring a capability unavailable),
 > then **delegate the long install to a background sub-agent** per
-> [`lean-environment-setup.md` §"Delegate the install to a sub-agent"](../../.claude/skills/local/lean-environment-setup.md)
+> [`lean-environment-setup.md` §"Delegate the install to a sub-agent"](lean-environment-setup.md)
 > so the main task isn't blocked. Only after the documented workarounds hit a
 > *hard* network block may you fall back to a rigorous hand-audit — and then
 > say so explicitly.

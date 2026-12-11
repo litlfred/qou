@@ -43,7 +43,7 @@ evaluates the five-rung $z_{\mathrm{aux}}$ ladder on the $z = 1$ coordinate-sum 
 The two numbers evaluate distinct functionals and must not be conflated.
 
 Under the three-calibration discipline, the higher rungs are calibration-anchored
-fits: they encode the CODATA datum they are matched to, so they are a calibration
+fits: they encode the CODATA \cite{codata2022} datum they are matched to, so they are a calibration
 record rather than a prediction, and any downstream claim relying on them must
 declare that dependency. 
 
@@ -61,13 +61,12 @@ c_6 extracted = +3.4976   (empirical sweep)
 c_7 extracted = +57.149   (empirical sweep)
 ```
 
-**Anchor dependence of $c_3$.** At $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$, re-evaluating $c_3$ across the aether anchors gives:
+**Anchor dependence of $c_3$.** At $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$, re-evaluating $c_3$ across the aether anchors gives (CODATA-2022 $Q_\beta$; propagated $\sigma(c_3)\approx 0.79$; the values $-2.0693$ and $-2.0202$ quoted earlier used the AME-2020 direct $Q_\beta$):
 
 | anchor | $c_3$ at $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ |
 |---|---|
-| proton ($m_{\mathfrak{p}}/m_e$ anchor) | $-2.06934257711516783787971951725$ |
-| muon, CODATA 2022 | $-2.019860311874005$ |
-| muon, CODATA 2018 | $-2.020200233$ |
+| proton ($m_{\mathfrak{p}}/m_e$ anchor) | $-1.7604548583324411373$ |
+| muon, CODATA 2022 | $-1.7109727797319518$ |
 
 With the eigenphase evaluated instead at $z = q^3/(q^2+1)$ on the proton anchor, the same ratio gives $-974.43$, reflecting the loop-parameter sensitivity quantified in the previous section.
 

@@ -15,7 +15,10 @@
   "title": "Osterwalder--Schrader reflection positivity from the Reeb $\\mathbb{Z}_2$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap",
-    "papers/quantum-observable-universe/blocks/thm-categorical-reeb-exists",
+    "papers/quantum-observable-universe/blocks/def-reeb-thermal-circle",
+    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
+    "papers/quantum-observable-universe/blocks/rem-reeb-u1-five-roles",
+    "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
     "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",

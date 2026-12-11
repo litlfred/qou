@@ -718,7 +718,7 @@
           "in_degree": 0,
           "cone_size": 86,
           "depth": 17,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -975,6 +975,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Universality is put in by hand. The proof's \"key observation\" (prf:5-15) is that the vertex \"creates\" rather than composes, and this physical assertion *is* the factorisation \\ | 𝓜_e\\ | ² = \\ | 𝓜_μ\\ | ² (md:24-30). Nothing derives it. The physical-significance paragraph (md:42) still claims universality \"emerges\" from the Hecke structure. Empirical content: τ branching ratios, with the Fermi phase-space f(x) imported. The formula f(x) itself is the standard one. The \"≈ 0.69\" product-model ratio (prf:18) was not checked."
+      },
+      {
+        "field_hash": {
+          "md": "68108a0381b3",
+          "ts": "ea0ddf9c7792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:35:26Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The objection is answered by the current text: the statement and the proof both present universality as an assumption of the factorised model (vertex creates the daughter as a separate component, so |M_l|^2 = |tr_M(T_{3,5})|^2 for each l), the proof notes the composed model would depend on the daughter since H_3(q) is not commutative, and the 'emerges from the Hecke structure' claim and the 0.69 figure are gone. Given the assumption, the ratio follows: W(q) > 0 for q >= 1 so the matrix elements cancel, and f(x) is an input."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1535,8 +1550,25 @@
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5",
         "notes": "block has no .lean sibling"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "68108a0381b3",
+          "ts": "ea0ddf9c7792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:35:27Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Matches QOU.Archimedean.tau_leptonic_universality in lean/QOU/MassTheory/tau_leptonic_universality.lean: TauLeptonicContext carries the factorisation as fields (the model assumption the narrative states) and the theorem cancels the shared nonzero weakVertexTraceSq to give the phase-space ratio. The statement's lean.ref names QOU.MassTheory.tau_leptonic_universality, which does not resolve; it should be QOU.Archimedean.tau_leptonic_universality. The narrative's W(q) > 0 step is a field (weakVertexTraceSq_ne_zero) in Lean."
+      }
     ]
   },
-  "updated_at": "2026-11-15T21:56:03.490Z",
+  "updated_at": "2026-12-07T18:35:27Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

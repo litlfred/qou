@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cooper-long1997",
+  "type": "article-journal",
+  "title": "A presentation for the image of Burau(4) tensor $Z_2$",
+  "author": [
+    {
+      "family": "Cooper",
+      "given": "Daryl"
+    },
+    {
+      "family": "Long",
+      "given": "Darren D."
+    }
+  ],
+  "container-title": "Inventiones Mathematicae",
+  "volume": "127",
+  "page": "535-570",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "DOI": "10.1007/s002220050130"
+}

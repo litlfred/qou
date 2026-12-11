@@ -1,4 +1,5 @@
 import QOU.MassTheory.KohnoComparison
+import QOU.Core.KohnoAssembly
 import QOU.Transcendental.MassTheory.KZHolonomy.Continuity
 import QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy
 import HeckeTemperleyLieb.BraidHeckeFactor
@@ -15,14 +16,14 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 This file assembles the rigidity route of docs/audits/2026-10-11-drinfeld-kohno-sl2-via-emvz.md
 §5 into one theorem, **with no hypotheses**. Gap 1 of §5.1 (the Hecke quadratic for the KZ
-generator) is `QOU.Mass.KZHolonomy.LocalMonodromy.kzBraidRep_sigma_isHeckeQuad`; gaps 2 and 3
+generator) is `KZHolonomy.LocalMonodromy.kzBraidRep_sigma_isHeckeQuad`; gaps 2 and 3
 (continuity of the Wedderburn matrix units through `q = 1`, and the base point) are
 `QOU.SchurWeyl.JMProjectorContinuity`. `kz_conj_jimbo` is first proved conditionally on the
 quadratic (`KZQuad`), and `kzQuad_holds` then discharges it.
 
 ## Conventions (checked against the source, not assumed)
 
-* The KZ representation is `QOU.Mass.KZHolonomy.kzBraidRep ρ κ c`, built from the transport of
+* The KZ representation is `KZHolonomy.kzBraidRep ρ κ c`, built from the transport of
   the KZ form with coupling `κ`; its generator, rescaled by `s = e^{2πiκc}`, satisfies the Hecke
   quadratic with **`q = e^{2πiκ}`** (`KZTwoStrandHecke`). Note `2πiκ`, not `iπκ`: with the
   corpus's normalisation of `kzForm`, the coupling of the real pin `q₀` is
@@ -40,6 +41,10 @@ quadratic (`KZQuad`), and `kzQuad_holds` then discharges it.
   (`permRep_adjSwap`), with no scalar.
 
 ## Results
+
+The algebraic part (`rCheck_map`, `embedPair_map`, `strandBraid_map`, `strandBraid_eq_eval`,
+`permRep`, `permRep_apply`, `strandBraid_quad` for `q * qi = 1`, `rank_eq_of_intertwine`) lives
+in `QOU.Core.KohnoAssembly`, same namespace, same names, over a commutative ring.
 
 * `strandBraid_map` — the Jimbo generator commutes with any ring map of coefficients; with
   `laurentT := (T 1, T (-1))` over `LaurentPolynomial`, `strandBraid q q⁻¹ j` is the
@@ -81,7 +86,7 @@ namespace QOU.Mass.KohnoAssembly
 
 open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix
 open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
-open QOU.Mass.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
+open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open Complex Set
 
 /-! ## The Jimbo generator as a function of `q` -/
@@ -89,35 +94,6 @@ open Complex Set
 section JimboFamily
 
 variable {R S : Type*} [CommRing R] [CommRing S]
-
-theorem rCheck_map (f : R →+* S) (q qi : R) : (rCheck q qi).map f = rCheck (f q) (f qi) := by
-  ext a b
-  simp only [Matrix.map_apply, rCheck_apply]
-  split_ifs <;> simp
-
-theorem embedPair_map (f : R →+* S) {n : ℕ} (i j : Fin n)
-    (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) R) :
-    (embedPair i j M).map f = embedPair i j (M.map f) := by
-  ext a b
-  simp only [Matrix.map_apply, embedPair_apply]
-  split_ifs <;> simp
-
-/-- **The Jimbo generator commutes with change of coefficients.** -/
-theorem strandBraid_map (f : R →+* S) {m : ℕ} (q qi : R) (j : Fin m) :
-    (strandBraid q qi j).map f = strandBraid (f q) (f qi) j := by
-  simp only [strandBraid, braidAt, embedPair_map, rCheck_map]
-
-/-- **The Jimbo generator is a Laurent-polynomial matrix in `q`.** For every unit `q` of a
-commutative ring, `Ř_{j,j+1}(q, q⁻¹)` is the evaluation at `q` of the fixed matrix
-`Ř_{j,j+1}(T, T⁻¹)` over `R[T, T⁻¹]`. -/
-theorem strandBraid_eq_eval {m : ℕ} (q : Rˣ) (j : Fin m) :
-    strandBraid (q : R) (↑q⁻¹ : R) j =
-      (strandBraid (LaurentPolynomial.T 1 : LaurentPolynomial R) (LaurentPolynomial.T (-1)) j).map
-        (LaurentPolynomial.eval₂ (RingHom.id R) q) := by
-  rw [strandBraid_map]
-  congr 1
-  · simp [LaurentPolynomial.eval₂_T]
-  · simp [LaurentPolynomial.eval₂_T]
 
 /-- **The Jimbo generator is continuous in the coupling.** With `q = e^z`, `z ∈ ℂ`
 (`z = 2πiκ` in the KZ normalisation), every entry is `0`, `1`, `q` or `q − q⁻¹`. -/
@@ -137,25 +113,6 @@ end JimboFamily
 section Perm
 
 variable {R : Type*} [CommRing R] {k : ℕ}
-
-/-- The permutation representation of `S_k` on `V^{⊗k}`, `V = R²`, in the coordinate model
-`(Fin k → Fin 2) → R`: `permRep σ a b = 1` iff `b = a ∘ σ`. -/
-def permRep : Equiv.Perm (Fin k) →* Matrix (Fin k → Fin 2) (Fin k → Fin 2) R where
-  toFun σ := Matrix.of fun a b => if b = a ∘ σ then 1 else 0
-  map_one' := by
-    ext a b
-    simp only [Equiv.Perm.coe_one, Function.comp_id, Matrix.of_apply, Matrix.one_apply]
-    simp only [eq_comm]
-  map_mul' σ τ := by
-    ext a b
-    simp only [Matrix.of_apply, Matrix.mul_apply, Equiv.Perm.coe_mul, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_eq_single (a ∘ σ)]
-    · simp [Function.comp_assoc]
-    · intro c _ hc; simp [hc]
-    · simp
-
-theorem permRep_apply (σ : Equiv.Perm (Fin k)) (a b : Fin k → Fin 2) :
-    (permRep σ : Matrix _ _ R) a b = if b = a ∘ σ then 1 else 0 := rfl
 
 /-- **At `q = 1` the Jimbo generator is the permutation matrix of the adjacent transposition**,
 exactly (no scalar). This is the base-point match between KZ at coupling `0`
@@ -199,19 +156,10 @@ section JimboHecke
 
 variable {K : Type*} [Field K]
 
-theorem strandBraid_quad {m : ℕ} {q : K} (hq : q ≠ 0) (j : Fin m) :
-    strandBraid q q⁻¹ j * strandBraid q q⁻¹ j =
-      (q - q⁻¹) • strandBraid q q⁻¹ j + (q * q⁻¹) • (1 : Matrix (Fin (m + 1) → Fin 2) _ K) := by
-  have h := (isHeckeGenerator_braidAt (R := K) q q⁻¹ (i := j.castSucc) (j := j.succ)
-    (by simp [Fin.ext_iff]) (mul_inv_cancel₀ hq))
-  have h' : strandBraid q q⁻¹ j * strandBraid q q⁻¹ j =
-      algebraMap K _ (q - q⁻¹) * strandBraid q q⁻¹ j + 1 := h
-  rw [h', mul_inv_cancel₀ hq, one_smul, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-
 /-- **The Jimbo action** `H_{m+1}(q) →ₐ M_{2^{m+1}}(K)`, `σ_j ↦ Ř_{j,j+1}`. -/
 noncomputable def jimboRep (q : K) (hq : q ≠ 0) (m : ℕ) :
     Hecke K q q⁻¹ m →ₐ[K] Matrix (Fin (m + 1) → Fin 2) (Fin (m + 1) → Fin 2) K :=
-  Hecke.lift K q q⁻¹ m (fun j => strandBraid q q⁻¹ j) (fun j => strandBraid_quad hq j)
+  Hecke.lift K q q⁻¹ m (fun j => strandBraid q q⁻¹ j) (fun j => strandBraid_quad (mul_inv_cancel₀ hq) j)
     (fun i hi => braidAt_braid (R := K) q q⁻¹ (i := i.castSucc) (j := i.succ)
       (k := (⟨(i : ℕ) + 1, hi⟩ : Fin m).succ)
       (by simp [Fin.ext_iff]) (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff])
@@ -249,12 +197,6 @@ open Hecke
 
 variable {X : Type*} [TopologicalSpace X] {S : Set X} {q : X → ℂ} {n : ℕ}
   {m : Type*} [Fintype m] [DecidableEq m]
-
-lemma rank_eq_of_intertwine {A B : Matrix m m ℂ} (U : (Matrix m m ℂ)ˣ)
-    (h : (U : Matrix m m ℂ) * A = B * U) : A.rank = B.rank := by
-  have hdet : IsUnit (U : Matrix m m ℂ).det := (Matrix.isUnit_iff_isUnit_det _).mp U.isUnit
-  rw [← Matrix.rank_mul_eq_right_of_isUnit_det (U : Matrix m m ℂ) A hdet, h,
-    Matrix.rank_mul_eq_left_of_isUnit_det (U : Matrix m m ℂ) B hdet]
 
 theorem conj_of_isPreconnected_hecke (hS : IsPreconnected S)
     (hq : ContinuousOn q S) (hq0 : ∀ x ∈ S, q x ≠ 0)
@@ -452,7 +394,7 @@ theorem kz_conj_jimbo_σ (c : ℂ) {L : ℝ} (H1 : ∀ t ∈ Icc (0 : ℝ) L, KZ
 
 /-! ## Discharging H1: gap 1 is closed
 
-`QOU.Mass.KZHolonomy.kzBraidRep_sigma_isHeckeQuad` (local monodromy, `LocalMonodromy.lean`)
+`KZHolonomy.kzBraidRep_sigma_isHeckeQuad` (local monodromy, `LocalMonodromy.lean`)
 proves the Hecke quadratic for every generator, every `ρ`, every `κ, c`, on `≥ 2` strands. -/
 
 /-- **H1 holds unconditionally.** -/

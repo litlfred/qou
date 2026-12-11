@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "rem:skein-decomposition",
     "thm:weight-decomposition-exists",
-    "thm:categorical-reeb-exists",
+    "conj:categorical-reeb-exists",
     "thm:aether-parameter-exists",
   ],
   computation: {
@@ -17,6 +17,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`QOU.MassTheory.MuonWordFigureEightMismatch.muon_closure_ne_figureEight`)" },
     {
       kind: "refined-framing",
       date: "2026-11-16",
@@ -37,7 +38,7 @@ export default remark({
     },
     {
       kind: "deprecated",
-      body: "**Substrate-density ($\\rho_q$) ansatz — leading-order only.** The relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ uses the superseded substrate density $\\rho_q = 1/\\hbar_q^2$ as the dimensional factor. Per [`prop:mass-endomorphism-tower`](../mass-theory/mass-endomorphism-tower.md) and [`prop:rho-k-graded-expansion`](../mass-endomorphism/rho-k-graded-expansion.md), the scalar $\\rho_q$ is braid-class-independent, whereas the categorical density $\\rho_K$ varies $\\sim 30\\times$ across atoms. The Skein formula here is the leading-order substrate-truncation of the operator-valued $\\rho_K^{\\text{LO}} + \\rho_K^{\\text{single-gen}} + \\rho_K^{\\text{pair-gen}} + \\cdots$ graded expansion. The numerical match to $m_\\mu/m_e \\approx 206.77$ holds at lepton level because operator-valued corrections are small for leptons; the $+0.17\\%$ $\\mathfrak{Q}_\\beta$ residual is consistent with those corrections becoming non-negligible for hadronic observables. Re-derivation of $m_\\mu/m_e$ in canonical (graded-expansion) form is open work.",
+      body: "**Substrate-density ($\\rho_q$) ansatz — leading-order only.** The relation $m_\\mu/m_e = \\mathrm{Vol}(4_1)/\\hbar_q^2$ uses the superseded substrate density $\\rho_q = 1/\\hbar_q^2$ as the dimensional factor. Per [`conj:mass-endomorphism-tower`](../mass-theory/mass-endomorphism-tower.md) and [`rem:rho-k-graded-expansion`](../mass-endomorphism/rho-k-graded-expansion.md), the scalar $\\rho_q$ is braid-class-independent, whereas the categorical density $\\rho_K$ varies $\\sim 30\\times$ across atoms. The Skein formula here is the leading-order substrate-truncation of the operator-valued $\\rho_K^{\\text{LO}} + \\rho_K^{\\text{single-gen}} + \\rho_K^{\\text{pair-gen}} + \\cdots$ graded expansion. The numerical match to $m_\\mu/m_e \\approx 206.77$ holds at lepton level because operator-valued corrections are small for leptons; the $+0.17\\%$ $\\mathfrak{Q}_\\beta$ residual is consistent with those corrections becoming non-negligible for hadronic observables. Re-derivation of $m_\\mu/m_e$ in canonical (graded-expansion) form is open work.",
       see: "../mass-endomorphism/rho-k-graded-expansion.md",
     },
   ],

@@ -8,7 +8,7 @@ $$
   \mu_{\mathfrak{d}} - \mu_{\mathfrak{u}} \;\approx\; 1.271\,\text{MeV}.
 $$
 
-The splitting comes from $M_N$ and $q_0$ through the convention-D [pair Skein mass formula](#lem:pair-skein-mass-formula). The mean is fixed by taking $M_N$ as an input. The resulting $m_n - m_p \approx 1.2917\,\text{MeV}$ sits at $-0.128\%$ from the CODATA value $1.2933\,\text{MeV}$. This is the comparison already recorded for [the conjectured mass split](#conj:flavor-split-aether-mass), not an independent one.
+The splitting comes from $M_N$ and $q_0$ through the convention-D [pair Skein mass formula](#lem:pair-skein-mass-formula). The mean is fixed by taking $M_N$ as an input. The resulting $m_n - m_p \approx 1.2917\,\text{MeV}$ sits at $-0.128\%$ from the CODATA \cite{codata2022} value $1.2933\,\text{MeV}$. This is the comparison already recorded for [the conjectured mass split](#conj:flavor-split-aether-mass), not an independent one.
 
 ## The mean dressed mass
 

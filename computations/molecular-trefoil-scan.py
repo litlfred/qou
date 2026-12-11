@@ -14,6 +14,9 @@ Usage:
     cd computations
     python3 molecular-trefoil-scan.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math, sys
@@ -142,7 +145,7 @@ print("  E_mol = {:.4f} eV".format(E_mol))
 print()
 
 bond_types = [
-    ("H-H",  1, 0, 1, 0, 4.478),
+    ("H-H",  1, 0, 1, 0, _NI.D0_H2_EV),
     ("C-H",  6, 6, 1, 0, 4.48),
     ("C-C",  6, 6, 6, 6, 3.60),
     ("C-O",  6, 6, 8, 8, 3.70),
@@ -223,8 +226,8 @@ for i in range(6): c6h6_bonds.append((i, 6+i, ch_k))  # C-H
 E_C6H6 = molecule_energy([(6,6)]*6 + [(1,0)]*6, c6h6_bonds)
 
 molecules = [
-    ("H₂",   E_H2,   4.478),
-    ("CO",    E_CO,   11.09),
+    ("H₂",   E_H2,   _NI.D0_H2_EV),
+    ("CO",    E_CO,   _NI.D0_CO_EV),
     ("CO₂",  E_CO2,  16.56),
     ("CH₄",  E_CH4,  17.9),
     ("C₆H₆", E_C6H6, 57.4),

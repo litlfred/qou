@@ -1,0 +1,45 @@
+1,5. Allgemeine Theoreme und Gesichtspunkte, 121
+
+Wir ersetzen zunächst, wie wir es im dritten Kapitel thaten (8 7
+daselbst), die Differentialgleichung (7) durch diejenige Differential-
+gleichung dritter Ordnung:
+
+& Ina = 7 — : (F)- 29 25 "-p=r(Z),
+
+von welcher der Quotient n zweier beliebiger Partieularlösungen y,, %,
+von (7) abhängt. Offenbar ist n algebraisch, wenn y, und y, es sind.
+Erinnern wir uns nun der Formeln (Kap. II, Glch. (33)):
+
+0 _1 P
+Y=n'Y n=V4.: 2 ’
+so sehen wir, dass wir dann, aber auch nur dann den Rückschluss
+machen können, wenn Spaz der Logarithmus einer algebraischen
+Function ist*). Es ist dies eine erste, dem Coefficienten p aufzuerlegende
+Bedingung. Indem wir dieselbe in der Folge als erfüllt ansehen, können
+wir überhaupt die Gleichungen (7) bei Seite lassen und haben nur
+noch die Aufgabe, alle algebraisch integrirbaren Gleichungen (8) auf-
+zustellen, wobei » (Z) eine unbekannte, aber jedenfalls rationale
+Function bezeichnet. Diese Aufgabe behandeln wir dann in der Weise,
+dass wir zuvörderst alle algebraischen Integralgleichungen angeben,
+welche differentüirt zu Differentialgleichungen dritter Ordnung der ge-
+suchten Art hinleiten; die Aufstellung der Differentialgleichungen selbst
+wird dann hinterher mit grosser Leichtigkeit erfolgen.
+
+Die Function n (Z) wird als algebraische Function von Z in der
+Ebene Z eine endliche Anzahl von Verzweigungspunkten besitzen; wir
+wollen dieselben in der Art durch ein Netz von Querschnitten verbinden,
+dass die Ebene Z eine einzige zusammenhängende Randeurve bekommt.
+In der so zerschnittenen Ebene construiren wir uns dann zunächst einen
+ersten, nothwendig überall eindeutigen Functionszweig n,, welcher der
+Differentialgleichung (8) genügt. Der allgemeinste Funetionszweig, wel-
+cher (8) befriedigt, wird, wegen der Grundeigenschaft des Differentialaus-
+drucks [1]z, eine lineare Function dieses 7, sein. So oft wir daher n,
+über einen der Querschnitte hinüber fortsetzen, erfährt es eine (natür-
+lich nur von dem Querschnitte abhängige) lineare Substitution. Wir
+erhalten also, indem wir in irgendwelcher Combination oder Wieder-
+holung alle möglichen Querschnitte überschreiten, für unser 9, eine
+Gruppe linearer Substitutionen. Nun soll, verlangen wir, 7, von Z
+algebraisch abhängen. Daher muss die Anzahl der Functionszweige,
+
+*) Da p rational sein soll, so können wir ebensowohl sagen: Sp 4Z soll der
+Logarithmus einer rationalen Function sein.

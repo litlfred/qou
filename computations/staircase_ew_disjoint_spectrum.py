@@ -53,6 +53,23 @@ def expected_bucket_counter(q: float, multiplicity: int) -> Counter:
     return Counter({round(float(q ** exp), 12): multiplicity for exp in EW_EXPONENTS})
 
 
+# float64 eigvals of the non-normal 768x768 beta_EW matrix scatter ~5e-13 about
+# each exact bucket (measured), which exceeds the 1e-12 digit-rounding used to
+# build a Counter and splits one bucket across several keys.  Match each
+# eigenvalue to its nearest expected bucket within BUCKET_TOL instead.
+BUCKET_TOL = 1e-9
+
+
+def matches_expected_buckets(counter: Counter, expected: Counter) -> bool:
+    got: Counter = Counter()
+    for val, mult in counter.items():
+        hit = [k for k in expected if abs(val - k) < BUCKET_TOL]
+        if len(hit) != 1:
+            return False
+        got[hit[0]] += mult
+    return got == expected
+
+
 def beta_ew_matrix(shape: tuple[int, ...]) -> np.ndarray:
     sigmas, dim, _ = build_seminormal_matrices_cached(
         shape, cache=_BLOCK_CACHE, sparse=False, q_val=float(q0),
@@ -175,9 +192,9 @@ def main() -> int:
     k5_pure_total = sum(k5_bucket_exponents.values())
 
     w.add_assertion("rho_3 dimension", k3_dim, 16)
-    w.add_assertion("rho_3 exact 8-bucket spectrum", k3_counter == expected_bucket_counter(q0, 2), True)
+    w.add_assertion("rho_3 exact 8-bucket spectrum", matches_expected_buckets(k3_counter, expected_bucket_counter(q0, 2)), True)
     w.add_assertion("rho_4 dimension", k4_dim, 768)
-    w.add_assertion("rho_4 exact 8-bucket spectrum", k4_counter == expected_bucket_counter(q0, 96), True)
+    w.add_assertion("rho_4 exact 8-bucket spectrum", matches_expected_buckets(k4_counter, expected_bucket_counter(q0, 96)), True)
     w.add_assertion("rho_5 total SYT count", k5_total, 292864)
     w.add_assertion("rho_5 pure diagonal sector", k5_pure_total, 52224)
 

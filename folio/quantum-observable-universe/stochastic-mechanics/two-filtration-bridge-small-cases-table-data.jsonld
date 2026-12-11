@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Max-hook filtration and period-depth verification for $n \\leq 3$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-two-filtration-bridge-small-cases"
+    "papers/quantum-observable-universe/blocks/rem-two-filtration-bridge-small-cases"
   ],
   "tags": [
     "extracted-table"

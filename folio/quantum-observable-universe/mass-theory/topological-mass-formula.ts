@@ -20,6 +20,11 @@ export default conjecture({
     validation: "not_checked",
   },
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. The rho_q = 1/hbar_q^2 ansatz with the stale Vol(4_1)/hbar_q^2 relation; Step 2 misattributes KMM; only Step 3 is proved. Kept for the record; not to be reworked on its old basis.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean formalisation isolates this identity as a hypothesis on\nthe archimedean structure rather than a derived theorem;" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): $q$-deformation; this is `Hypothesis 2 (Dilogarithm evaluation)`\non the Lean structure\n[`qou:QOU.ArchimedeanMassFormula`](https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lean/QOU/ArchimedeanMassFormula.lean),\nfield `exceptional_sum_eq`):" },
   ],
