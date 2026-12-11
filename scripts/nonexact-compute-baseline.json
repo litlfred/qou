@@ -421,9 +421,6 @@
 "computations/binding_a3plus_arccosh_growth_split.py": {
 "literal": 1
 },
-"computations/binding_canonical.py": {
-"precision": 1
-},
 "computations/binding_channel_saturation_probe.py": {
 "precision": 1
 },
