@@ -348,6 +348,8 @@ def main() -> int:
     slot1 = compute_k2_slot1_invariants(q0, work_dps=WORK_DPS)
     b_pair = m_e * q_m1_lin * slot1["b1_k2_markov"]
     b_like = b_pair * slot1["w_like_over_pn"]
+    # Derived Wigner coefficient (prop:wigner-coefficient-from-channel-split): kappa_W = (2z/3)(w_pn - w_like), z = 12.
+    kappa_w_derived = (mp.mpf(2) * mp.mpf(12) / mp.mpf(3)) * (b_pair - b_like)
     w_face = b_pair * rho_q1
     w_tet = b_pair * (rho_q1 ** 2)
     w_hinge = w_tet * eta_tv
@@ -678,6 +680,18 @@ def main() -> int:
         if sym_mode == "m1a":
             a_half = a_kin_fcc / (one + kappa_ss * ua)
             return -a_half * (mp.mpf(2 * (d_iso ** 2) + 2 * d_iso) / am)
+        if sym_mode in ("kw_t1", "kw_4t2", "kw_t4"):
+            # PREREGISTRATION_wigner_kappa_w_three_arms.md: kinetic half of w8a5 kept,
+            # linear-kink half replaced by kappa_W f(T)/A, kappa_W = 8 (b_pair - b_like) (derived).
+            t2 = mp.mpf(d_iso)  # 2T
+            if sym_mode == "kw_t1":
+                f_t = t2 * (t2 + two) / four          # T(T+1)
+            elif sym_mode == "kw_4t2":
+                f_t = t2 * (t2 + four)                 # 4T(T+2) = D(D+4)
+            else:
+                f_t = t2 * (t2 + mp.mpf(8)) / four     # T(T+4)
+            e_kin_half = -(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso ** 2) / am)
+            return e_kin_half - kappa_w_derived * (f_t / am)
         if sym_mode == "m1b":
             e_kin = -a_kin_k2 * (mp.mpf(d_iso ** 2) / am)
             e_pot = -(a_vol_tfcg / (one + kappa_pot * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)
@@ -983,6 +997,9 @@ def main() -> int:
         ("arm_4_strutinsky_2h_table_and_k4_quartet", "w8a5", "y1_classical", "skew4_2h", "sym_1h", False, True),
         ("arm_5_matched_skin_fock_hf2h_k4_quartet", "m1a", "y1_hf_skin", "skew4_2h", "skew4_2h", True, True),
         ("arm_6_unscreened_kin_fock_hf2h_k4_quartet", "m1b", "y1_hf_skin", "skew4_2h", "skew4_2h", True, True),
+        ("arm_7_kappa_w_t_t_plus_1", "kw_t1", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_8_kappa_w_4t_t_plus_2", "kw_4t2", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_9_kappa_w_t_t_plus_4", "kw_t4", "y1_classical", "skew4_2h", "sym_1h", False, True),
     ]
 
     b_he4_classical = eval_bulk_res_part(2, 2, "w8a5", "y1_classical", "skew4_1h", False)
@@ -1286,6 +1303,7 @@ def main() -> int:
     )
     wb.add_data("mirror_doublet_nolen_schiffer_sample", mirror_audit_rows)
     wb.add_data("ablation_arms", clean_arms_out)
+    wb.add_data("kappa_w_derived_MeV", fmt(kappa_w_derived))
 
     tol_sph = mp.mpf(10) ** (-80)
     wb.add_assertion(
