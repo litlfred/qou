@@ -5,16 +5,16 @@ $$
 B(Z + 1, N - 1) - B(Z, N) = B_{\mathrm{iso}}(Z + N, Z + 1, N - 1) - B_{\mathrm{iso}}(Z + N, Z, N).
 $$
 
-2. *:refterm[Wigner supermultiplet $\alpha$-step invariance and isobaric $\beta^-$ linear kink]{#wigner-su4-isobaric-step}.* Define the pure quadratic isospin Casimir $C_{\mathrm{par}}(Z', N') := (N' - Z')^2 \in R$ and the cleared Wigner $\mathrm{SU}(4)$ supermultiplet Casimir $C_{\mathrm{SU}(4)}(Z', N') := |N' - Z'|\bigl(|N' - Z'| + 4\bigr) \in R$ \cite{wigner1937} ([demand stability](#prop:demand-stability)). Along every $\alpha$-decay step $(Z_z, N_z) \to (Z_z - 2, N_z - 2)$, the supermultiplet Casimir is preserved and contributes zero fixed-scale $Q_\alpha$ shift, whereas along the neutron-rich isobaric $\beta^-$ step $(Z_z, N_z) \to (Z_z + 1, N_z - 1)$ with $2 \le N_z - Z_z$, the Wigner Casimir jump exceeds the pure parabolic jump by the constant positive offset $8$:
+2. *:refterm[Wigner supermultiplet $\alpha$-step invariance and isobaric $\beta^-$ linear kink]{#wigner-su4-isobaric-step}.* Define the pure quadratic isospin Casimir $C_{\mathrm{par}}(Z', N') := (N' - Z')^2 \in R$ and the linear-kink form $C_{\mathrm{kink}}(Z', N') := |N' - Z'|\bigl(|N' - Z'| + 4\bigr) \in R$, which is $4T(T+2)$ for $T = |N' - Z'|/2$ and is not the $\mathrm{SU}(4)$ Casimir $T(T+4)$ of the supermultiplet $(T, 0, 0)$ \cite{wigner1937} ([demand stability](#prop:demand-stability)). Along every $\alpha$-decay step $(Z_z, N_z) \to (Z_z - 2, N_z - 2)$, the linear-kink form is preserved and contributes zero fixed-scale $Q_\alpha$ shift, whereas along the neutron-rich isobaric $\beta^-$ step $(Z_z, N_z) \to (Z_z + 1, N_z - 1)$ with $2 \le N_z - Z_z$, the linear-kink jump exceeds the pure parabolic jump by the constant positive offset $8$:
 $$
-C_{\mathrm{SU}(4)}(Z_z - 2, N_z - 2) = C_{\mathrm{SU}(4)}(Z_z, N_z),
+C_{\mathrm{kink}}(Z_z - 2, N_z - 2) = C_{\mathrm{kink}}(Z_z, N_z),
 \qquad
-\bigl(-a_{\mathrm{sym}}\,C_{\mathrm{SU}(4)}(Z_z - 2, N_z - 2)\bigr) + \bigl(-a_{\mathrm{sym}}\,C_{\mathrm{SU}(4)}(2, 2)\bigr) - \bigl(-a_{\mathrm{sym}}\,C_{\mathrm{SU}(4)}(Z_z, N_z)\bigr) = 0,
+\bigl(-a_{\mathrm{sym}}\,C_{\mathrm{kink}}(Z_z - 2, N_z - 2)\bigr) + \bigl(-a_{\mathrm{sym}}\,C_{\mathrm{kink}}(2, 2)\bigr) - \bigl(-a_{\mathrm{sym}}\,C_{\mathrm{kink}}(Z_z, N_z)\bigr) = 0,
 $$
 $$
 C_{\mathrm{par}}(Z_z, N_z) - C_{\mathrm{par}}(Z_z + 1, N_z - 1) = 4\bigl(|N_z - Z_z| - 1\bigr),
 \qquad
-C_{\mathrm{SU}(4)}(Z_z, N_z) - C_{\mathrm{SU}(4)}(Z_z + 1, N_z - 1) = 4\bigl(|N_z - Z_z| - 1\bigr) + 8.
+C_{\mathrm{kink}}(Z_z, N_z) - C_{\mathrm{kink}}(Z_z + 1, N_z - 1) = 4\bigl(|N_z - Z_z| - 1\bigr) + 8.
 $$
 
 3. *:refterm[Racah--Lipkin--Nogami projected seniority gap and deformed Nilsson bounds]{#lipkin-nogami-deformed-gap}.* Define the four-times-cleared Racah seniority pairing energy $E_{\mathrm{sen},4}(G; \Omega, N_p, \nu) := -G\,(N_p - \nu)(2\Omega + 2 - N_p - \nu) \in R$ \cite{bohr-mottelson-pines1958,gallagher-moszkowski1958} and the twice-cleared deformed Lipkin--Nogami pairing gap $\Delta_{\mathrm{LN},2}(w_{\mathrm{tet}}, s, \theta_{\mathrm{eff}}^2) := (7 - \theta_{\mathrm{eff}}^2)\,w_{\mathrm{tet}}\,s \in R$ \cite{nilsson1955} ([Nilsson quadrupole trace-zero law](#thm:nilsson-deformed-shell-and-oddodd-pairing), [Jones--Wenzl ribbon spin--orbit shape](#prop:framing-spin-orbit-belt-scale)). At twelve-neighbour Kramers degeneracy $\Omega = 6$, the centered three-point seniority gap around half-filling $N_p = 6$ equals $28\,w_{\mathrm{tet}}$ (lifting mean-field $3\,w_{\mathrm{tet}}$ to $\tfrac{7}{2} w_{\mathrm{tet}}$), and every bounded quadrupole attenuation $0 \le \theta_{\mathrm{eff}}^2 < 1$ interpolates strictly between the bare mean-field and spherical seniority limits:

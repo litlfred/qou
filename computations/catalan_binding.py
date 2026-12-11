@@ -37,14 +37,15 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 from _precision import set_compute_dps  # noqa: E402 — raise dps before any mpmath value
 import sys
 import json
-import math
 from pathlib import Path
 from mpmath import mp
 from datetime import datetime, timezone
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q0
-from hecke_core import atom_per_generator_volumes, w_sym, w_std, w_alt, Phi_q
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0
+from hecke_core import atom_per_generator_volumes
+from hecke_characters import dim_q, qfac
+from _precision import fmt  # noqa: E402
 from codata_constants import (
     M_E_MEV as _M_E_MEV,
     M_P_MEV_VALIDATION as _M_P_MEV,
@@ -53,43 +54,76 @@ from codata_constants import (
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
 
-HBAR_Q = (q0 - 1.0) / q0
+# Precision is raised BEFORE any constant below is built, so every value in
+# this producer is an mpf at the repository compute precision. (It used to
+# cast the CODATA inputs, q0, G and the Wedderburn weights to Python floats
+# and clamp |V| at the float `q0 * 0.995`; all of that is gone.)
+set_compute_dps()
+
+HBAR_Q = (q0 - 1) / q0
 HBAR_Q_SQ = HBAR_Q * HBAR_Q
 
-# Catalan's constant G ≈ 0.91597 — Dirichlet L(2, χ_{-4})
-CATALAN_G = _NI.CATALAN
-VOL_BORROMEAN = 8.0 * CATALAN_G    # 7.32772475...
+# Catalan's constant G ≈ 0.91597 — Dirichlet L(2, χ_{-4}), exact at mp.dps.
+CATALAN_G = mp.catalan
+VOL_BORROMEAN = 8 * CATALAN_G    # 7.32772475...
 
 # CODATA inputs — sourced from `codata_constants` (P31 audit: no
-# hardcoded literals). float() cast for legacy compatibility with the
-# downstream f64-based arithmetic in this script.
-M_E_MEV = float(_M_E_MEV)
-M_P_MEV = float(_M_P_MEV)
-M_N_MEV = float(_M_N_MEV)
+# hardcoded literals), carried as mpf.
+M_E_MEV = mp.mpf(_M_E_MEV)
+M_P_MEV = mp.mpf(_M_P_MEV)
+M_N_MEV = mp.mpf(_M_N_MEV)
 
 # Binding scale from paper
 ALPHA_MEV = M_E_MEV * VOL_BORROMEAN  # = 3.74447... MeV
 
+# q-Plancherel weights of the three H_3 blocks, w_λ = dim_q(λ)² / [3]_q!,
+# at mp.dps (the hecke_core W_SYM/W_STD/W_ALT are float64).
+_NF3 = qfac(3, q0)
+w_sym = dim_q((3,), q0) ** 2 / _NF3
+w_std = dim_q((2, 1), q0) ** 2 / _NF3
+w_alt = dim_q((1, 1, 1), q0) ** 2 / _NF3
+_W_TOT = w_sym + w_std + w_alt
+w_sym, w_std, w_alt = w_sym / _W_TOT, w_std / _W_TOT, w_alt / _W_TOT
 
-# This producer never raised working precision, so every mpmath value in
-# it was built at mpmath's default 15 dps and the numbers it emits are
-# HONESTLY float64 — no fake precision to detect, no constant built too
-# early, so the padding / raw-float64 / import-time gates all pass it.
-# Gate: never_raises_dps_audit.py (bean qou-j6gb). Idempotent.
-set_compute_dps()
 
-def phi_atom_wedderburn(Z: int, N: int, include_inter: bool = True) -> float:
+class PhiDivergent(ValueError):
+    """Φ_q(z) has no value: |z| ≥ q0 lies outside the disc of convergence."""
+
+
+def Phi_q(z_val, max_k=4000):
+    """Φ_q(z) = ∏_{k≥1} (1 − q^{−k} z)^{−1} at mp.dps.
+
+    Raises outside the disc of convergence |z| < q0 instead of returning a
+    sentinel: the old float path clamped |z| to `q0 * 0.995` and turned any
+    failure into ln Φ = 0, which hid divergent inputs as zero contributions.
+    """
+    z_val = mp.mpf(z_val)
+    if abs(z_val) >= q0:
+        raise PhiDivergent(f"Phi_q: |z| = {mp.nstr(abs(z_val), 12)} >= q0, "
+                         "outside the disc of convergence")
+    product = mp.mpf(1)
+    qi_pow = qi0
+    tiny = mp.mpf(10) ** (-(mp.dps + 5))
+    for _ in range(max_k):
+        term = qi_pow * z_val
+        product /= (1 - term)
+        if abs(term) < tiny:
+            return product
+        qi_pow *= qi0
+    raise ArithmeticError(f"Phi_q: product not converged in {max_k} factors")
+
+def phi_atom_wedderburn(Z: int, N: int, include_inter: bool = True) -> mp.mpf:
     """Σ_i ln|V̂_i^{full}| for the atom's braid (paper: wedderburn formula).
 
     V̂_i^{full} = w_sym·V_i^sym + w_std·V_i^std + w_alt·V_i^alt, aggregated.
     ln|V̂| < 0 for small V̂ (bound state); ln|V̂| > 0 for large V̂.
     """
     vols = atom_per_generator_volumes(Z, N, include_inter=include_inter)
-    total = 0.0
+    total = mp.mpf(0)
     for v in vols:
-        Vf = v["full"]
-        if abs(Vf) < 1e-30:
-            return float("-inf")
+        Vf = mp.mpf(v["full"])
+        if Vf == 0:
+            raise ZeroDivisionError(f"V_full = 0 for ({Z},{N}); ln|V| undefined")
         total += mp.log(abs(Vf))
     return total
 
@@ -101,19 +135,13 @@ def phi_atom_tower_per_block(Z: int, N: int,
     vols = atom_per_generator_volumes(Z, N, include_inter=include_inter)
 
     def _log_phi(v):
-        a = abs(v)
-        if a >= q0 * 0.995:
-            a = q0 * 0.995
-        try:
-            p = Phi_q(a)
-            if p <= 0 or not math.isfinite(p):
-                return 0.0
-            return mp.log(p)
-        except Exception:
-            return 0.0
-    sym_sum = sum(_log_phi(v["sym"]) for v in vols)
-    std_sum = sum(_log_phi(v["std"]) for v in vols)
-    alt_sum = sum(_log_phi(v["alt"]) for v in vols)
+        p = Phi_q(abs(mp.mpf(v)))
+        if p <= 0:
+            raise ValueError(f"Phi_q(|{mp.nstr(v, 12)}|) = {mp.nstr(p, 12)} <= 0")
+        return mp.log(p)
+    sym_sum = mp.fsum(_log_phi(v["sym"]) for v in vols)
+    std_sum = mp.fsum(_log_phi(v["std"]) for v in vols)
+    alt_sum = mp.fsum(_log_phi(v["alt"]) for v in vols)
     return {
         "sym": w_sym * sym_sum,
         "std": w_std * std_sum,
@@ -122,17 +150,41 @@ def phi_atom_tower_per_block(Z: int, N: int,
     }
 
 
+def _s(x, width: int, digits: int = 8) -> str:
+    """Display-only rendering of an mpf (no float() round-trip)."""
+    return mp.nstr(x, digits).rjust(width)
+
+
+_FAILURES: list = []
+
+
+def _record_failure(formula: str, atom: str) -> None:
+    """Keep the full traceback of a per-atom failure and print the first one.
+
+    The loops used to print a 60-character `ERR` line and carry on, so a
+    shared upstream failure (it was an `mpf.__format__` TypeError in every
+    row) emptied every table while the run still wrote a witness.
+    """
+    import traceback
+    tb = traceback.format_exc()
+    if not _FAILURES:
+        print(f"\n  FIRST FAILURE ({formula}, {atom}):\n{tb}")
+    _FAILURES.append({"formula": formula, "atom": atom,
+                      "error": tb.strip().splitlines()[-1]})
+    print(f"  {atom:>6}: ERR {tb.strip().splitlines()[-1]}")
+
+
 if __name__ == "__main__":
     import time
     start_time = time.monotonic()
     print("=" * 100)
     print("CATALAN-G BINDING PROBE — paper's ρ·Vol formula, no fitting")
     print("=" * 100)
-    print(f"  Catalan G      = {CATALAN_G:.15f}")
-    print(f"  Vol(𝓑_3) = 8G = {VOL_BORROMEAN:.10f}  (geometric invariant)")
-    print(f"  m_e           = {M_E_MEV} MeV  (density = lepton scale)")
-    print(f"  α = m_e · 8G  = {ALPHA_MEV:.6f} MeV  (binding scale)")
-    print(f"  q₀, ℏ_q²      = {q0:.4f}, {HBAR_Q_SQ:.4e}")
+    print(f"  Catalan G      = {mp.nstr(CATALAN_G, 16)}")
+    print(f"  Vol(𝓑_3) = 8G = {mp.nstr(VOL_BORROMEAN, 11)}  (geometric invariant)")
+    print(f"  m_e           = {mp.nstr(M_E_MEV, 12)} MeV  (density = lepton scale)")
+    print(f"  α = m_e · 8G  = {mp.nstr(ALPHA_MEV, 7)} MeV  (binding scale)")
+    print(f"  q₀, ℏ_q²      = {mp.nstr(q0, 5)}, {mp.nstr(HBAR_Q_SQ, 5)}")
     print("=" * 100)
 
     ATOMS = [
@@ -164,10 +216,10 @@ if __name__ == "__main__":
             # → ln|V̂| more negative → Φ_atom < Φ_free → ΔΦ < 0 → -α·ΔΦ > 0.
             B_pred = -ALPHA_MEV * delta_phi
             err = ((B_pred - B_AME) / B_AME * 100
-                    if B_AME else float("nan"))
-            print(f"  {name:>6} {B_AME:>10.4f} {phi_atom:>+14.4f} "
-                  f"{phi_free:>+14.4f} {delta_phi:>+12.4f} "
-                  f"{B_pred:>+10.4f} {err:>+9.3f}%")
+                    if B_AME else mp.nan)
+            print(f"  {name:>6} {_s(B_AME, 10)} {_s(phi_atom, 14)} "
+                  f"{_s(phi_free, 14)} {_s(delta_phi, 12)} "
+                  f"{_s(B_pred, 10)} {_s(err, 9, 5)}%")
             results_f1.append({"atom": name, "Z": Z, "N": N,
                                  "A": Z + N, "B_AME": B_AME,
                                  "phi_atom": phi_atom,
@@ -175,8 +227,8 @@ if __name__ == "__main__":
                                  "delta_phi": delta_phi,
                                  "B_pred_MeV": B_pred,
                                  "err_pct": err})
-        except Exception as e:
-            print(f"  {name:>6}: ERR {type(e).__name__}: {str(e)[:60]}")
+        except Exception:
+            _record_failure("formula_1", name)
 
     # ── Formula 2b: per-block Φ_q log on ATOM braid only (no free subtraction)
     print("\n" + "=" * 80)
@@ -192,17 +244,26 @@ if __name__ == "__main__":
             B_pred = M_E_MEV * pa["total"]
             err = ((B_pred - B_AME) / B_AME * 100
                     if B_AME else mp.nan)
-            print(f"  {name:>6} {B_AME:>10.4f} "
-                  f"{float(pa['sym']):>+12.4f} {float(pa['std']):>+12.4f} "
-                  f"{float(pa['alt']):>+12.4f} {float(pa['total']):>+12.4f} "
-                  f"{float(B_pred):>+10.4f} {err:>+9.3f}%")
+            print(f"  {name:>6} {_s(B_AME, 10)} "
+                  f"{_s(pa['sym'], 12)} {_s(pa['std'], 12)} "
+                  f"{_s(pa['alt'], 12)} {_s(pa['total'], 12)} "
+                  f"{_s(B_pred, 10)} {_s(err, 9, 5)}%")
             results_f2b.append({"atom": name, "Z": Z, "N": N,
                                   "A": Z + N, "B_AME": B_AME,
                                   "phi_atom_total": pa["total"],
                                   "B_pred_MeV": B_pred,
                                   "err_pct": err})
-        except Exception as e:
-            print(f"  {name:>6}: ERR {type(e).__name__}: {str(e)[:60]}")
+        except PhiDivergent as e:
+            # A mathematical outcome, not a code failure: the per-block
+            # Φ_q form has no value on this atom. Recorded as such (the
+            # old float clamp |V| -> 0.995·q0 printed a number here).
+            print(f"  {name:>6}: undefined ({e})")
+            results_f2b.append({"atom": name, "Z": Z, "N": N, "A": Z + N,
+                                 "B_AME": B_AME, "B_pred_MeV": None,
+                                 "err_pct": None, "status": "undefined",
+                                 "reason": str(e)})
+        except Exception:
+            _record_failure("formula_2b", name)
 
     # ── Formula 2: per-block Φ_q log (tower-binding-energy) ─
     print("\n" + "=" * 80)
@@ -219,11 +280,11 @@ if __name__ == "__main__":
             d = {k: pa[k] - pf[k] for k in pa}
             B_pred = M_E_MEV * d["total"]
             err = ((B_pred - B_AME) / B_AME * 100
-                    if B_AME else float("nan"))
-            print(f"  {name:>6} {B_AME:>10.4f} "
-                  f"{d['sym']:>+12.4f} {d['std']:>+12.4f} "
-                  f"{d['alt']:>+12.4f} {d['total']:>+12.4f} "
-                  f"{B_pred:>+10.4f} {err:>+9.3f}%")
+                    if B_AME else mp.nan)
+            print(f"  {name:>6} {_s(B_AME, 10)} "
+                  f"{_s(d['sym'], 12)} {_s(d['std'], 12)} "
+                  f"{_s(d['alt'], 12)} {_s(d['total'], 12)} "
+                  f"{_s(B_pred, 10)} {_s(err, 9, 5)}%")
             results_f2.append({"atom": name, "Z": Z, "N": N,
                                  "A": Z + N, "B_AME": B_AME,
                                  "delta_block_sym": d["sym"],
@@ -232,8 +293,36 @@ if __name__ == "__main__":
                                  "delta_total": d["total"],
                                  "B_pred_MeV": B_pred,
                                  "err_pct": err})
-        except Exception as e:
-            print(f"  {name:>6}: ERR {type(e).__name__}: {str(e)[:60]}")
+        except PhiDivergent as e:
+            # A mathematical outcome, not a code failure: the per-block
+            # Φ_q form has no value on this atom. Recorded as such (the
+            # old float clamp |V| -> 0.995·q0 printed a number here).
+            print(f"  {name:>6}: undefined ({e})")
+            results_f2.append({"atom": name, "Z": Z, "N": N, "A": Z + N,
+                                 "B_AME": B_AME, "B_pred_MeV": None,
+                                 "err_pct": None, "status": "undefined",
+                                 "reason": str(e)})
+        except Exception:
+            _record_failure("formula_2", name)
+
+    for label, res in (("formula_1", results_f1), ("formula_2b", results_f2b),
+                       ("formula_2", results_f2)):
+        if not res:
+            raise SystemExit(
+                f"catalan_binding: {label} produced no rows "
+                f"({len(_FAILURES)} failures; first: "
+                f"{_FAILURES[0] if _FAILURES else 'none'}). No witness written."
+            )
+
+    def _ser(obj):
+        """mpf → decimal string via _precision.fmt; recurse into rows."""
+        if isinstance(obj, mp.mpf):
+            return fmt(obj)
+        if isinstance(obj, dict):
+            return {k: _ser(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [_ser(v) for v in obj]
+        return obj
 
     witness = {
         "computation": "catalan-binding",
@@ -249,18 +338,19 @@ if __name__ == "__main__":
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {
-            "Catalan_G": CATALAN_G,
-            "Vol_Borromean": VOL_BORROMEAN,
-            "m_e_MeV": M_E_MEV,
-            "m_p_MeV": M_P_MEV,
-            "m_n_MeV": M_N_MEV,
-            "alpha_MeV": ALPHA_MEV,
-            "q0": q0, "hbar_q_sq": HBAR_Q_SQ,
-            "w_sym": w_sym, "w_std": w_std, "w_alt": w_alt,
+            "Catalan_G": fmt(CATALAN_G),
+            "Vol_Borromean": fmt(VOL_BORROMEAN),
+            "m_e_MeV": fmt(M_E_MEV),
+            "m_p_MeV": fmt(M_P_MEV),
+            "m_n_MeV": fmt(M_N_MEV),
+            "alpha_MeV": fmt(ALPHA_MEV),
+            "q0": fmt(q0), "hbar_q_sq": fmt(HBAR_Q_SQ),
+            "w_sym": fmt(w_sym), "w_std": fmt(w_std), "w_alt": fmt(w_alt),
         },
-        "formula_1_wedderburn_log": results_f1,
-        "formula_2_tower_per_block": results_f2,
-        "formula_2b_tower_atom_only": results_f2b,
+        "formula_1_wedderburn_log": _ser(results_f1),
+        "formula_2_tower_per_block": _ser(results_f2),
+        "formula_2b_tower_atom_only": _ser(results_f2b),
+        "failures": _FAILURES,
     }
     # Wrap legacy payload via WitnessBuilder.wrap_legacy for provenance
     sys.path.insert(0, str(Path(__file__).parent))

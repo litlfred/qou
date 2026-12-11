@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Limits of the aether parameter and the Lusztig integral form",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-aether-parameter",
   "cites": [
