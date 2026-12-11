@@ -20,7 +20,8 @@ theorem isVolumeIsometry_translation (s : ℂ) :
     IsVolumeIsometry (fun p => horiz s + p) where
   mapsTo := fun p hp => by
     show 0 < (horiz s + p) 2
-    simpa [QOU.Core.QuaternionPoincare.HorizontalEmbedding.horiz] using hp
+    have hp2 : 0 < p 2 := hp
+    simpa [QOU.Core.QuaternionPoincare.HorizontalEmbedding.horiz] using hp2
   continuousOn := (continuous_const.add continuous_id).continuousOn
   injOn := fun _ _ _ _ h => add_left_cancel h
   hypVolume_image A hA _ := by

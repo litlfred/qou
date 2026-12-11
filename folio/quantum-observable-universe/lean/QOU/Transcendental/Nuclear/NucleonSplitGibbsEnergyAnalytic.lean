@@ -1,5 +1,6 @@
 import QOU.Nuclear.NucleonSplitGibbsEnergy
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import QOU.Core.NucleonSplitGibbsEnergyAnalytic
 

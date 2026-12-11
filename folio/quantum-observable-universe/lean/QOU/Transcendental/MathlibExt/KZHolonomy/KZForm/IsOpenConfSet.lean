@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.FlatTransport
 import MathlibExt.KZHolonomy.GaudinCommute
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp

@@ -1,5 +1,6 @@
 import QOU.Observations.RingMassLinkingThreeStrand
 import QOU.Nuclear.E0WeightCandidates
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -34,5 +35,9 @@ theorem hasDerivAt_genR (l : Letter) (i j : Fin 2) :
     | exact hinv
     | simpa using hinv.neg
     | simpa using hinv.neg.sub (hid.sub hinv)
+    | exact hinv.neg.congr_deriv (by norm_num)
+    | exact (hinv.neg.sub (hid.sub hinv)).congr_deriv (by norm_num)
+    | exact (hinv.neg.sub hid).congr_deriv (by norm_num)
+    | exact (hid.sub hinv).congr_deriv (by norm_num)
 
 end QOU.Transcendental.MassTheory.RingMassLinkingThreeStrand

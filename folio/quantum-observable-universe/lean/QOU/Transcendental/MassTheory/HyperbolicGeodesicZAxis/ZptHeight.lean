@@ -18,6 +18,6 @@ open scoped ENNReal
 noncomputable def zpt (a : ℝ) : E := EuclideanSpace.single 2 a
 
 @[simp] theorem zpt_height (a : ℝ) : (zpt a) 2 = a := by
-  simp [zpt, EuclideanSpace.single_apply]
+  simp [zpt, PiLp.single_apply]
 
 end QOU.Archimedean

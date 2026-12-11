@@ -1,5 +1,6 @@
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure

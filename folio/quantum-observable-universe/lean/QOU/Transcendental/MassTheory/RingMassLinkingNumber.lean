@@ -13,6 +13,7 @@ This is the two-strand case of the Jones-derivative identity `V′(1) = −3·lk
 general link case is not proved here.
 -/
 import QOU.Observations.RingMassLinkingNumber
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul

@@ -1,4 +1,5 @@
 import Mathlib.MeasureTheory.Integral.CircleIntegral
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import QOU.Transcendental.FormalGroups.GmPeriod

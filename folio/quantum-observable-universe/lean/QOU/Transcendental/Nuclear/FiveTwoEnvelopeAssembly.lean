@@ -1,6 +1,7 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum
 import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.Transcendental.MathlibExt.ConstantOffOnePoint
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars

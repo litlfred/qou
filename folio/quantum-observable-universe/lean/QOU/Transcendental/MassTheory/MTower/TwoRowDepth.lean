@@ -41,7 +41,7 @@ theorem norm_prod_inv_sub_one_le {𝕜 : Type*} [NormedField 𝕜] [Nontrivial �
   change ‖∏ j ∈ s, (1 - x j)⁻¹ - 1‖ ≤ ∏ j ∈ s, (1 + 2 * ‖x j‖) - 1 at halg
   have hexp : ∏ j ∈ s, (1 + 2 * ‖x j‖) ≤ Real.exp (2 * ∑ j ∈ s, ‖x j‖) := by
     rw [mul_sum, Real.exp_sum]
-    apply prod_le_prod
+    apply prod_le_prod₀
     · intro j _; positivity
     · intro j _; linarith [Real.add_one_le_exp (2 * ‖x j‖)]
   linarith
