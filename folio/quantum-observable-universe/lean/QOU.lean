@@ -1692,6 +1692,7 @@ import QOU.MassTheory.HopfLinkComplexVolume
 import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.InterfaceLengthPinned
+import QOU.MassTheory.InvolutionStatisticHookMinimum
 import QOU.MassTheory.InterfaceLetterCrossingMixture
 import QOU.MassTheory.InvariantFormTransport
 import QOU.MassTheory.InvolutionSelectionRule
@@ -2843,6 +2844,7 @@ import QOU.Transcendental.FrechetShohat
 import QOU.Transcendental.FrobeniusNorm
 import QOU.Transcendental.HeckeTemperleyLieb.BarWeightFamily
 import QOU.Transcendental.HeckeTemperleyLieb.ChannelRangeGrowthClassReal
+import QOU.Transcendental.HeckeTemperleyLieb.CoxeterGeometricRepresentationReal
 import QOU.Transcendental.HeckeTemperleyLieb.ForcedLinkBondCounting
 import QOU.Transcendental.HeckeTemperleyLieb.HeckeH2WedderburnReal
 import QOU.Transcendental.HeckeTemperleyLieb.MarkovConventionSeparation
@@ -3060,6 +3062,7 @@ import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
 import QOU.Transcendental.MassTheory.MTower.HalfRatioStateReal
 import QOU.Transcendental.MassTheory.MTower.InversionDual
 import QOU.Transcendental.MassTheory.MTower.KenyonChainKronReal
+import QOU.Transcendental.MassTheory.MTower.KenyonChainHyperbolicTriangle
 import QOU.Transcendental.MassTheory.MTower.LogDetSubmodularReal
 import QOU.Transcendental.MassTheory.MTower.MassStatesDownstreamReal
 import QOU.Transcendental.MassTheory.MTower.MassiveKenyonChainReal

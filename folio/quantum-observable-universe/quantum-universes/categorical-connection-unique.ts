@@ -6,10 +6,15 @@ export default proposition({
   lean: { ref: "qou:QOU.CategoricalConnection.unique_up_to_derivation",
     validation: "not_checked",
   },
-  uses: ["prop:categorical-connection-exists"],
+  uses: ["prop:categorical-connection-exists", "conj:categorical-connection-exists-braided"],
   proofs: ["prf:categorical-connection-unique"],
   tags: ["uniqueness", "connection", "gauge"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-11",
+      body: "Non-emptiness of the space of connections is now stated with its hypothesis: proved for a commutative algebra (prop:categorical-connection-exists), conditional on conj:categorical-connection-exists-braided otherwise (bean qou-wsqv). The affine structure and unique_up_to_derivation do not depend on existence.",
+    },
     {
       kind: "caveat",
       date: "2026-11-29",

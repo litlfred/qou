@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fc935fc6dc2c",
+          "ts": "88bc77d663a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:31.675Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "Remark: the matrix and B3 paragraphs now point to prop:braid-prime-matrix-specialisation-and-b3-nonconjugacy (BraidPrimeFrobenius.braid_matrix_specialisation_and_nonconjugacy); summary (trace 7, det 8 => M^(N-1)=I mod N; Stern-Brocot braids length 9, Burau traces 40/36, not conjugate) matches the Lean. Rebase conflict in the .ts resolved keeping main's cites [bailliewagstaff1980] and the branch's extra uses entry. Remaining claims (splitting for (17/p)=+1, Baillie-Wagstaff family, two-bridge volume) marked not formalised."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:10:31.675Z"
+}

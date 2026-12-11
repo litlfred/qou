@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-braid-prime-matrix-specialisation-and-b3-nonconjugacy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:braid-prime-matrix-specialisation-and-b3-nonconjugacy",
+  "kind": "proposition",
+  "title": "Integer braid matrices pass the Frobenius test; two braids of equal length are not conjugate",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests",
+    "papers/quantum-observable-universe/blocks/prop-stern-brocot-lawvere-cuts"
+  ],
+  "tags": [
+    "primality",
+    "frobenius-test",
+    "stern-brocot",
+    "braid-group",
+    "burau"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.BraidPrimeFrobenius.braid_matrix_specialisation_and_nonconjugacy",
+  "text": "braid-prime-matrix-specialisation-and-b3-nonconjugacy.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fa3079e1e12e",
+          "ts": "f5495b52e474",
+          "lean": "b6fdf2189ce0",
+          "lean_statement": "0cbb270400b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:05.992Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "lean/QOU/Transcendental/MassTheory/MTower/KenyonChainHyperbolicTriangle.lean:30 colour_ladder_hyperbolic_right_triangle (l>0, k>=1): cosBeta(e^{2l}) k = tanh l / tanh((k+1)l), 0<c_k<1, arccos c_k in (0,pi/2), and exists A on the upper sheet (mink A A=1, A.1>0) with mink C B = cosh l, mink A B = cosh((k+1)l), right angle at C (tangentAt), and -<t_C,t_A> = cos(beta_k) sqrt(<t_C,t_C><t_A,t_A>) at B. The .md proof states the definitions used: Minkowski form x0y0-x1y1-x2y2, sheet <x,x>=1, x0>0, cosh d(x,y)=<x,y>, tangent t_x = x-<x,p>p and cos angle = -<t_x,t_y>/sqrt(<t_x,t_x><t_y,t_y>) -- the same mink/tangentAt as KenyonChainGeometryCore.lean:190-205. Tangent products at B re-derived by hand. One T3 step; algebra in right_triangle_minkowski over a CommRing. Axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:10:05.992Z"
+}

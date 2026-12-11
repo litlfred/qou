@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c35d78952b92",
+          "ts": "33a30f39ac49",
+          "lean": "ca43a498a319",
+          "lean_statement": "7817661ebd4b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T21:10:09.586Z",
+        "reviewed_sha": "b3d2683ec83ca4eff4f22edf117e547894f7932c",
+        "evidence": "lean/QOU/Transcendental/HeckeTemperleyLieb/CoxeterGeometricRepresentationReal.lean:29 coxeter_geometric_representation_real: for every CoxeterSystem, GeomCoeff over R with b i j = 1 / -1 (m=0, i.e. infinity) / -cos(pi/m), geomRepG sends simple i to reflEndG i, reflections R-linear, f_i^2=1, (f_i f_j)^(m_ij)=1, and x^2+2bxy+y^2>0 off (0,0) for finite bonds -- exactly the .md statement. Proof narrative (Chebyshev recursion u_{k+2}=(4c^2-2)u_{k+1}-u_k returning at k=m, then (2-2c^2)Y=0 with 2-2c^2=2sin^2>0, positivity by completing the square) matches GeomCoeff fields periodic/regular (QOU/Core/CoxeterGeometricGeneric.lean:38-47) and reflEndG_pair_pow_eq_one (:110). Compiled; axioms propext, Classical.choice, Quot.sound. Nit: Lean docstrings name prop:coxeter-geometric-representation-real-form and a path QOU/Transcendental/Coxeter/GeometricRepresentationReal.lean that do not exist."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T21:10:09.586Z"
+}
