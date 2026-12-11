@@ -2,4 +2,4 @@ A channel is determined by its trace value, so every law about parallel placemen
 
 For the monoid laws, two channels are equal exactly when their traces are equal. The trace of $(\mathcal{F}_A \parallel \mathcal{F}_B) \parallel \mathcal{F}_C$ is $(ab)c$ and that of $\mathcal{F}_A \parallel (\mathcal{F}_B \parallel \mathcal{F}_C)$ is $a(bc)$, writing $a, b, c$ for the three traces; associativity of multiplication in $R$ makes them equal. In the same way the traces of $\mathcal{F}_A \parallel \mathcal{F}_B$ and $\mathcal{F}_B \parallel \mathcal{F}_A$ are $ab$ and $ba$, equal because $R$ is commutative, and placing the vacuum channel (trace $1$) on either side gives trace $1 \cdot a = a = a \cdot 1$. These are the axioms of a commutative monoid, with the vacuum channel as unit. Only the ring axioms of $R$ are used, so the result holds over any commutative ring.
 
-The Lean statement `parallel_commMonoid_laws` collects the four laws, and the channels are also given the corresponding `CommMonoid` instance. $\qquad\blacksquare$
+Together the four laws make the channels a commutative monoid under parallel composition. $\qquad\blacksquare$
