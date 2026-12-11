@@ -232,7 +232,10 @@ end HadronicAndRibbonCasimir
 
 section NilssonSpectrumAndPrune
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+/-! Over an ordered commutative ring with `2` invertible: `x / 2` reads `x * ⅟2`, and the rational
+bounds are cleared (`43/39 < q` as `43 < 39 q`). Over an ordered field these are the field forms. -/
+
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] [Invertible (2 : F)]
 
 /-- Single-particle energy `E / ħω₀` of the centroid-subtracted Nilsson oscillator:
     `N + 3/2 + D * (ℓ(ℓ + 1) - N(N + 3)/2) + C * (l·s)`.
@@ -240,8 +243,8 @@ variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
     oscillator shell's centroid and removes the artificial `N = 6` shell-collapse cap
     of the unsubtracted scan in `qou-frso`. -/
 def nilssonCentroidLevel (C D N l : F) (aligned : Bool) : F :=
-  N + 3 / 2 + D * (l * (l + 1) - N * (N + 3) / 2) +
-    C * (match aligned with | true => l / 2 | false => -(l + 1) / 2)
+  N + 3 * ⅟2 + D * (l * (l + 1) - N * (N + 3) * ⅟2) +
+    C * (match aligned with | true => l * ⅟2 | false => -(l + 1) * ⅟2)
 
 /-- **Unconditional Scope-(a) Negative Prune**:
     With the kinetic-normalized Dirac spin-orbit ratio `C = -(q - 1)` and the **bare**
@@ -252,13 +255,16 @@ def nilssonCentroidLevel (C D N l : F) (aligned : Bool) : F :=
     Hence closing `{28, 50, 82, 126}` in a global oscillator spectrum requires a
     genuinely 3D radial surface-flatness matrix element beyond the 1D algebraic `(q - 1)²`. -/
 theorem pure_dirac_reeb_flatness_fails_magic28_vs_ho40
-    (q : F) (hq1 : 1 < q) (hq98 : q < 9 / 8) :
+    (q : F) (hq1 : 1 < q) (hq98 : 8 * q < 9) :
     nilssonCentroidLevel (-(q - 1)) (-(q - 1) ^ 2) 3 1 true -
         nilssonCentroidLevel (-(q - 1)) (-(q - 1) ^ 2) 3 3 true <
       nilssonCentroidLevel (-(q - 1)) (-(q - 1) ^ 2) 4 4 true -
         nilssonCentroidLevel (-(q - 1)) (-(q - 1) ^ 2) 3 1 false := by
+  have e2 : (2 : F) * ⅟2 = 1 := mul_invOf_self 2
+  have ht : 0 < (⅟2 : F) := pos_of_mul_pos_right (e2 ▸ one_pos) zero_le_two
   unfold nilssonCentroidLevel
-  nlinarith [sq_nonneg (q - 1)]
+  nlinarith [sq_nonneg (q - 1), mul_pos ht (sq_pos_of_pos (sub_pos.2 hq1)),
+    mul_pos ht (sub_pos.2 hq1), mul_pos (mul_pos ht (sub_pos.2 hq1)) (sub_pos.2 hq1)]
 
 /-! ## §4. Explicit `§3b-cond` Radial-Reduction Hypothesis & `7/7` Magic-Gap Dominance -/
 
@@ -272,19 +278,21 @@ theorem pure_dirac_reeb_flatness_fails_magic28_vs_ho40
        Nilsson's surface-to-spin-orbit ratio `D = -(q - 1) / 4` (`μ_Nilsson = 2D/C = 1/2`);
     3. `h_q_lower`, `h_q_upper`: `q` lies in the rational window `(43 / 39, 19 / 17)`. -/
 class RadialSpinOrbitReductionHypothesis
-    (F : Type*) [Field F] [LinearOrder F] [IsStrictOrderedRing F] (q : F) where
+    (F : Type*) [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] (q : F) where
   /-- Dimensionless spin-orbit coupling `C = -2κ_Nilsson`. -/
   spinOrbitCoupling : F
   /-- Dimensionless centrifugal flatness coefficient `D = -κ_Nilsson μ_Nilsson`. -/
   centrifugalFlatness : F
   /-- Spin-orbit strength fixed by the kinetic-normalized Dirac cross-term `-(q - 1)`. -/
   h_so_dirac : spinOrbitCoupling = -(q - 1)
-  /-- Woods–Saxon centrifugal flatness fixed by `D = -(q - 1) / 4`. -/
-  h_woods_saxon_ratio : centrifugalFlatness = -(q - 1) / 4
-  /-- Rational lower threshold `43 / 39 < q` (`28` intruder beats `40` harmonic closure). -/
-  h_q_lower : (43 : F) / 39 < q
-  /-- Rational upper threshold `q < 19 / 17` (prevents `N = 6` intruder crossover at `126`). -/
-  h_q_upper : q < (19 : F) / 17
+  /-- Woods–Saxon centrifugal flatness fixed by `D = -(q - 1) / 4`, cleared: `4 D = -(q - 1)`. -/
+  h_woods_saxon_ratio : 4 * centrifugalFlatness = -(q - 1)
+  /-- Rational lower threshold `43 / 39 < q`, cleared: `43 < 39 q` (`28` intruder beats `40`
+  harmonic closure). -/
+  h_q_lower : (43 : F) < 39 * q
+  /-- Rational upper threshold `q < 19 / 17`, cleared: `17 q < 19` (prevents `N = 6` intruder
+  crossover at `126`). -/
+  h_q_upper : 17 * q < 19
 
 /-- **Conditional `7/7` Magic-Closure Dominance Theorem (`§3b-cond`, `0 sorry`)**:
     Under `[h : RadialSpinOrbitReductionHypothesis F q]`, every one of the seven magic
@@ -313,9 +321,16 @@ theorem magic_seven_gaps_strictly_dominate_competitors
   have hD := h.h_woods_saxon_ratio
   have hlo := h.h_q_lower
   have hhi := h.h_q_upper
+  have e2 : (2 : F) * ⅟2 = 1 := mul_invOf_self 2
+  set t : F := ⅟2 with ht
+  set D := h.centrifugalFlatness with hDdef
+  have htD : 8 * (t * D) = -(q - 1) := by linear_combination (4 * D) * e2 + hD
+  have htq : 2 * (t * q) = q := by linear_combination q * e2
   dsimp only
   unfold nilssonCentroidLevel
-  rw [hC, hD]
+  rw [hC]
+  ring_nf
+  ring_nf at htD htq e2
   refine ⟨by linarith, by linarith, by linarith, by linarith,
           by linarith, by linarith, by linarith,
           by linarith, by linarith, by linarith⟩
