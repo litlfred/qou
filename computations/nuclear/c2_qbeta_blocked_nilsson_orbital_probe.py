@@ -1508,7 +1508,7 @@ def main() -> int:
         "c2a_oddA_below_arm4": bool(ac2a["_raw_qb_odd"] < a4["_raw_qb_odd"]),
         "c2a_1009_not_above_arm4": bool(ac2a["_raw_qb1009"] <= a4["_raw_qb1009"]),
     })
-    out_path = wb.save()
+    out_path = wb.save({"q0Anchor": "proton"})
     print(f"witness -> {out_path} ({duration_ms} ms)")
     for arm_name, *_ in arm_specs:
         d = clean_arms_out[arm_name]
