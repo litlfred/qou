@@ -39,11 +39,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/PLPush.lean": {
-   "pullTime": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
    "BraidGeneric": [
     "classical-choice"
