@@ -12,9 +12,15 @@ export default proposition({
     ref: "qou:QOU.Observations.RydbergContentLadder.rydberg_scale_balance_statement",
     validation: "not_checked",
   },
-  uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg"],
+  uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg", "prop:discrete-quantum-pressure", "rem:discrete-quantum-pressure-madelung-factor"],
+  cites: ["watson1939-triple", "joyce1998"],
   tags: ["hydrogen", "rydberg", "pauli", "runge-lenz", "virial", "scale-balance", "self-square"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Owner card 2026-12-11 (\"Yes: named hypothesis + Lean\"): the degree input is traded for the named hypothesis `PressureGreenCoulomb` (kinetic = discrete quantum pressure, Coulomb = Green function of the same Laplacian in dimension d). Lean `QOU.Observations.RydbergPressureGreen`: `laplacian_smul`, `pressure_cleared_smul`, `greenPotential_scale`, `doubled_degree_iff_dim_three`, `degrees_of_dim_three`. Check (not in any proof): with tau = hbar^2/(2 m_e) (CAL-1) and kappa = alpha_q, R_inf = alpha_q^2 m_e c/(2h) misses CODATA 2022 by +7.3e-10, all of it alpha_q's own error. Preregistration: project file vertex-dispersion-2026-12-11/preregistration-rydberg-inputs.md.",
+    },
     {
       kind: "note",
       date: "2026-11-28",
