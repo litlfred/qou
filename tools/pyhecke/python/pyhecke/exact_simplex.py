@@ -10,10 +10,12 @@ milestone qou-sdx0; replaces float LP solves counted by the `fit` cluster of
          A_eq x  = b_eq
          l_j <= x_j <= u_j        (l_j may be None = -inf, u_j None = +inf)
 
-Every input is converted to `fractions.Fraction` EXACTLY (a float64 becomes
-the rational it denotes, a decimal string the rational it spells, an mpmath
-`mpf` its binary mantissa/exponent), so the solve answers the LP posed by
-those inputs with no rounding anywhere. Two-phase tableau simplex, Bland's
+Every input is converted to `fractions.Fraction` with no rounding: a decimal
+string is the rational it spells, an mpmath `mpf` its binary
+mantissa/exponent, and a float64 its shortest round-trip decimal `repr(x)` --
+the same reading the clarabel-MPFR path of `lp_dual_solver` gives a float
+(it ships `repr(float(x))` strings), so the two backends solve the same LP.
+The solve then answers that LP with no rounding anywhere. Two-phase tableau simplex, Bland's
 rule (terminates; no cycling).
 
 The returned solution is CERTIFIED in the original variables, in exact
@@ -76,7 +78,11 @@ def to_fraction(v) -> Fraction:
         raise ValueError(f"to_fraction: non-finite {v!r}")
     if type(v) is not float and hasattr(v, "dtype") and getattr(v.dtype, "kind", "") not in "fiu":
         raise TypeError(f"to_fraction: unsupported dtype {v.dtype}")
-    return Fraction(f)
+    if hasattr(v, "dtype") and v.dtype.kind in "iu":
+        return Fraction(int(v))
+    # Shortest round-trip decimal: the value the caller wrote / the
+    # clarabel-MPFR path reads, not the binary expansion of the double.
+    return Fraction(repr(f))
 
 
 def frac_str(v, dps: int = 60) -> str:
@@ -352,9 +358,9 @@ def _selftest():
     import mpmath
     assert to_fraction(mpmath.mpf(-3)) == -3 and to_fraction(mpmath.mpf("-0.375")) == F(-3, 8)
     assert to_fraction(mpmath.mpf(0)) == 0
-    # float input is taken at its exact binary value
+    # a float input is read as its shortest round-trip decimal
     r = simplex_lp([0.1], A_eq=[[1]], b_eq=[0.1], bounds=[(None, None)])
-    assert r["fun"] == F(0.1) * F(0.1)
+    assert r["fun"] == F(1, 100)
     # redundant equality rows
     r = simplex_lp([1, 1], A_eq=[[1, 1], [2, 2]], b_eq=[1, 2])
     assert r["certified"] and r["fun"] == 1

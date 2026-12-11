@@ -42,7 +42,8 @@ Forms
 5. simplex_lp(c, A_ub, b_ub, A_eq, b_eq, bounds):
        min c·x  s.t. A_ub x ≤ b_ub, A_eq x = b_eq, l ≤ x ≤ u
    — any small LP. Exact two-phase rational simplex (Bland) over `Fraction`;
-   inputs are converted EXACTLY (a float64 is the rational it denotes), and
+   inputs are converted without rounding (a float64 as its shortest
+   round-trip decimal repr, an mpf as its binary value), and
    the KKT certificate is re-checked in ℚ in the original variables. Lives in
    `pyhecke.exact_simplex` (shared with `pyhecke.lp_dual_solver`) and is
    re-exported here.
@@ -181,14 +182,16 @@ def l1_single_equality_min(a, T, t, tol=0):
 def psd2_pair_coupling_max(V, tol=None, dps=70):
     """Closed form 4 above, with its dual certificate checked at `dps` digits.
 
-    `V` entries are converted to mpmath at `dps` (float64 entries are taken at
-    their exact binary value; strings at full width). Raises `CertificateError`
+    `V` entries are converted to mpmath at `dps` (a float64 as its repr
+    decimal, like `simplex_lp`; strings at full width). Raises `CertificateError`
     when the certificate fails and `ValueError` when some V_i <= 0 (then the
     SDP is infeasible (V_i < 0) or its dual is not attained (V_i = 0)).
     """
     import mpmath
     with mpmath.workdps(dps):
-        Vm = [v if isinstance(v, mpmath.mpf) else mpmath.mpf(v) for v in V]
+        Vm = [v if isinstance(v, mpmath.mpf)
+              else mpmath.mpf(repr(v)) if isinstance(v, float) else mpmath.mpf(v)
+              for v in V]
         Vm = [+v for v in Vm]
         if tol is None:
             tol = mpmath.mpf(10) ** (-(dps - 10))

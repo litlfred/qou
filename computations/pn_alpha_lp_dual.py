@@ -361,8 +361,9 @@ def lp_dual_at_alpha(alpha: float, G: np.ndarray) -> dict:
     target_net = float(pn_vec.sum())
 
     # Exact rational simplex with a verified KKT certificate (bean qou-lpdr):
-    # the float64 inputs below are taken at their exact binary values, so the
-    # LP solved is exactly the one posed. Was scipy `linprog(method="highs")`.
+    # the float64 inputs below are read as their repr decimals (as the
+    # canonical clarabel solve reads them), and that LP is solved with no
+    # rounding. Was scipy `linprog(method="highs")`.
     from exact_lp import simplex_lp, frac_str
 
     c = TR_M_BASIS.copy()
