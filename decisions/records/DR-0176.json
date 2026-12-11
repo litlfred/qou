@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0176",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The site publishes itself on every merge to main, through the harness's canonical `site-publish.yml`",
+  "decides": "The site publishes itself on every merge to main, through the harness's canonical `site-publish.yml`",
+  "statement": "The site publishes itself on every merge to main, through the harness's canonical `site-publish.yml`. Merges are fast: the ONLY blocking pre-merge gate is the JSON-LD KG publication check; every other QA runs AFTER the merge; the merge guard is agent-run, not a GitHub Actions runner.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "knowledge-graph",
+    "paper",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, and plan full merge guard",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L400",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L400",
+      "quote": "Yes, and plan full merge guard … Publish the QOU site automatically on every merge to main? … but C -- i dont want to have slow merge times, no red gates (excpet json(ld) KG publication). all QA runs after. can be agent, does not need to be github action w/ runner queue issues. … current harness merge/CI workflow WAY TOO SLOW"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9440",
+      "url": "https://github.com/litlfred/qou/pull/9440"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cfwx"
+    }
+  ],
+  "decidedAt": "2026-11-27",
+  "raisedAt": "2026-11-27",
+  "history": [
+    {
+      "at": "2026-11-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 400"
+    }
+  ],
+  "summary": "The site publishes itself on every merge to main, through the harness's canonical `site-publish.yml`",
+  "createdAt": "2026-11-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L400",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9440",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

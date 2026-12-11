@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0860",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The last 9 content-block sibling axioms (the \"degenerate\" group of the 2026-12-05 triage) are removed by restating each on real definitions and proving it; a statement that turns…",
+  "decides": "The last 9 content-block sibling axioms (the \"degenerate\" group of the 2026-12-05 triage) are removed by restating each on real definitions and proving it; a statement that turns…",
+  "statement": "The last 9 content-block sibling axioms (the \"degenerate\" group of the 2026-12-05 triage) are removed by restating each on real definitions and proving it; a statement that turns out false comes back to the owner with its refutation. Named hypothesis classes are the fallback for a file that cannot be restated.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate on real definitions",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L923",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L923",
+      "quote": "Restate on real definitions … How should the last 9 content-file axioms be removed?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7KqWt2SREhWMc5mZhDrnAY"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12969",
+      "url": "https://github.com/litlfred/qou/pull/12969"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-zfhp"
+    },
+    {
+      "kind": "file",
+      "ref": "Epic qou-zfhp; PR #12969"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 923"
+    }
+  ],
+  "summary": "The last 9 content-block sibling axioms (the \"degenerate\" group of the 2026-12-05 triage) are removed by restating each on real definitions and proving it; a statement that turns…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L923",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12969",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

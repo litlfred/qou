@@ -1771,6 +1771,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "perdew-parr-levy-balduz1982" },
   { id: "haxel-jensen-suess1949" },
   { id: "bohr-mottelson-pines1958" },
+  { id: "racah1943" },
+  { id: "kerman1961" },
   { id: "strutinsky1967" },
   { id: "bohr-wheeler1939" },
   { id: "nilsson1955" },
@@ -4202,6 +4204,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "johnstone2002" },
   // 2026-12-10: classical energy-momentum relation, cited by prop:energy-momentum-relation.
   { id: "landau1975" },
+  // 2026-12-11: Lucas-type probable-prime tests, cited by rem:braid-prime-tests-interpretation.
+  { id: "bailliewagstaff1980" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

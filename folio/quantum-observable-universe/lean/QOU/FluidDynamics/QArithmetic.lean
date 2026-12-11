@@ -43,7 +43,7 @@ namespace QOU.GaugeFieldFluidDynamics
 -- said `unfold <local>` become `simp only [<local>, ...qIntBal]` -- `unfold`
 -- reduces through the alias and leaves the follow-up tactic nothing to act on.
 -- See QOU/MathlibExt/QIntegerCanonical.lean.
-noncomputable abbrev qInteger {R : Type*} [Field R] (q : R) (k : ℕ) : R :=
+noncomputable abbrev qInteger {R : Type*} [CommRing R] (q : R) (k : ℕ) : R :=
   QOU.QInteger.qIntBal q k
 
 /-- [0]_q = 0 for all q. -/
@@ -90,7 +90,7 @@ theorem qInteger_succ {R : Type*} [Field R] (q : R) (n : ℕ) (hq : q - q⁻¹ �
   ring
 
 /-- The q-factorial `[n]_q! = ∏_{k=1..n} [k]_q`.  Returns 1 for n = 0. -/
-noncomputable def qFactorial {R : Type*} [Field R] (q : R) : ℕ → R
+noncomputable def qFactorial {R : Type*} [CommRing R] (q : R) : ℕ → R
   | 0     => 1
   | n + 1 => qInteger q (n + 1) * qFactorial q n
 
@@ -122,7 +122,7 @@ theorem qBinomial_self {R : Type*} [Field R] (q : R) (n : ℕ)
   rw [Nat.sub_self, h0, mul_one, div_self hfact]
 
 /-- `[0]_q! = 1` by convention. -/
-theorem qFactorial_zero {R : Type*} [Field R] (q : R) : qFactorial q 0 = 1 := rfl
+theorem qFactorial_zero {R : Type*} [CommRing R] (q : R) : qFactorial q 0 = 1 := rfl
 
 /-- `[1]_q! = [1]_q = 1` (for `q ≠ q⁻¹`). -/
 theorem qFactorial_one {R : Type*} [Field R] (q : R) (hq : q - q⁻¹ ≠ 0) :
@@ -139,15 +139,15 @@ theorem qFactorial_two {R : Type*} [Field R] (q : R) (hq : q - q⁻¹ ≠ 0) :
 /-- The q-hook product `H_q(λ) = ∏_{x ∈ λ} [h_x]_q` over a partition
     `λ` represented as the list of its hook lengths.  The `dim_q(λ)`
     formula is `[n]_q! / H_q(λ)`. -/
-noncomputable def qHookProduct {R : Type*} [Field R] (q : R) : List ℕ → R
+noncomputable def qHookProduct {R : Type*} [CommRing R] (q : R) : List ℕ → R
   | []        => 1
   | h :: rest => qInteger q h * qHookProduct q rest
 
 /-- The empty partition has hook product `1`. -/
-theorem qHookProduct_nil {R : Type*} [Field R] (q : R) : qHookProduct q [] = 1 := rfl
+theorem qHookProduct_nil {R : Type*} [CommRing R] (q : R) : qHookProduct q [] = 1 := rfl
 
 /-- The hook product distributes over `cons`. -/
-theorem qHookProduct_cons {R : Type*} [Field R] (q : R) (h : ℕ) (rest : List ℕ) :
+theorem qHookProduct_cons {R : Type*} [CommRing R] (q : R) (h : ℕ) (rest : List ℕ) :
     qHookProduct q (h :: rest) = qInteger q h * qHookProduct q rest := rfl
 
 /-- Hook lengths for the row partition `[n]` are `n, n-1, …, 1`. -/
@@ -171,7 +171,7 @@ theorem qHookProduct_row_two {R : Type*} [Field R] (q : R) (hq : q - q⁻¹ ≠ 
   rw [qInteger_two q hq, qInteger_one q hq]; ring
 
 /-- Hook product for the row partition `[3]` equals `[3]_q!`. -/
-theorem qHookProduct_row_three {R : Type*} [Field R] (q : R) :
+theorem qHookProduct_row_three {R : Type*} [CommRing R] (q : R) :
     qHookProduct q (hooksRow 3) =
       qInteger q 3 * (qInteger q 2 * (qInteger q 1 * 1)) := rfl
 
@@ -191,7 +191,7 @@ theorem qHookProduct_lshape21 {R : Type*} [Field R] (q : R) (hq : q - q⁻¹ ≠
 def hooksCol3 : List ℕ := [3, 2, 1]
 
 /-- Hook product for the column `[1,1,1]` equals `[3]_q!`. -/
-theorem qHookProduct_col3 {R : Type*} [Field R] (q : R) :
+theorem qHookProduct_col3 {R : Type*} [CommRing R] (q : R) :
     qHookProduct q hooksCol3 =
       qInteger q 3 * (qInteger q 2 * (qInteger q 1 * 1)) := rfl
 

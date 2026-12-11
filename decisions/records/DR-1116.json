@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1116",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N54: The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the Lipkin–Nogami shared-core conjecture",
+  "decides": "Can named choice N54 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N54: The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the Lipkin–Nogami shared-core conjecture. It enters only the α half-life check.",
+  "topics": [
+    "named-choices",
+    "production-nuclear-arm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L21",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L21"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 17"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 16,
+    "groupCell": "",
+    "group": "Production nuclear arm (selected constants)",
+    "idCell": ":defterm[N54]{#named-choice-n54}",
+    "statementCell": "The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the [Lipkin–Nogami shared-core conjecture](#conj:lipkin-nogami-shared-core-qbeta-qalpha). It enters only the α half-life check.",
+    "restsOnCell": ":refterm[N51]{#named-choice-n51}",
+    "ids": [
+      "N54"
+    ],
+    "counted": true,
+    "epic": "qou-nt14",
+    "blockedBy": [
+      "qou-nq51"
+    ]
+  },
+  "context": "Rests on or refers to N51.",
+  "workItem": "qou-nq54",
+  "summary": "N54: The pair-preformation factor $\\tfrac{1}{20}$ used for α parents with $N = 126$ in the Lipkin–Nogami shared-core conjecture",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L21",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq54"
+      }
+    ]
+  }
+}

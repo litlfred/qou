@@ -1,7 +1,7 @@
 import QOU.Core.AntitoneWeightedTail
 import QOU.Transcendental.Zeta.HasseDifferenceNonneg
 import QOU.Transcendental.Zeta.HasseConvergence
-
+import QOU.Transcendental.Zeta.HasseConvergence.HasseZetaIdentity
 /-!
 # The Hasse series for real `s > 0`: a geometric located cut
 

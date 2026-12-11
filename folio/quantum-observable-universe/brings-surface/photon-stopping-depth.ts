@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:photon-stopping-depth",
   lean: { ref: "qou:QOU.StandardModel.PhotonStoppingDepthConjecture.PhotonStoppingDepthConj" },
   title: "The photon stopping depth is $\\lfloor n^2/4 \\rfloor$",
-  uses: ["prop:photon-filtration-depth-bounds"],
+  uses: ["prop:photon-filtration-depth-bounds", "rem:photon-filtration-depth-upper-bound"],
   tags: ["photon", "hecke-algebra", "filtration", "open-problem", "conjectural-framing"],
   authorNotes: [
     { kind: "status", date: "2026-12-08", body: "Open conjecture; tracked by bean qou-80x0 (exact L(n) beyond n = 6, Lean lower bound)." },

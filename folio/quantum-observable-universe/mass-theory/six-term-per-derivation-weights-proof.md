@@ -42,7 +42,7 @@ the per-derivation reading above:
   scale, the binding contribution is
   $E_{0,\beta} \cdot (a_K - 1) \cdot T_1^{\rm atom}$.
 - *$T_6$ binding (cyclotomic tail):* per
-  [full pole structure](#prop:full-pole-structure-mass-trace),
+  [full pole structure](#conj:full-pole-structure-mass-trace),
   $T_6$ comes pre-converted to MeV via the canonical Habiro
   residue evaluation.  No additional scaling needed.
 
