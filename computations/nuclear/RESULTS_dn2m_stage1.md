@@ -118,3 +118,36 @@ Noted for the next preregistration:
 - `D = 11/500` is a named choice. At the upper end of the chamber interval the shell correction does not converge at N = 23 (stage 1′).
 - The scope is C1's (180 ≤ A ≤ 209 and daughters). A full-range arm is a separate preregistration.
 - c1b, which uses the full Nilsson–Strutinsky shell in place of arm_4's table, does worse than c1a. c1a was the preregistered primary, and the comparison is reported, not used to select.
+
+---
+
+# Stage 3: the stage-2 arm over the full emitter range
+
+- **Preregistration:** `PREREGISTRATION_dn2m_stage3_full_range_qalpha.md`, committed before the run.
+- **Witness:** `dn2m-stage3-full-range-qalpha.witness.json`.
+- **Scope `S_full`:** all 1,051 emitters and their daughters (1,190 nuclides, `A ≥ 100`).
+
+| Median | arm_4 | c1a (primary) | c1b (diagnostic) |
+|---|---:|---:|---:|
+| `Q_α` 1,051 | 18.436 % | **25.895 %** | 21.462 % |
+| `Q_α` `A < 150` | 30.227 % | 48.014 % | 31.358 % |
+| `Q_α` `A ≥ 150` | 16.401 % | 23.633 % | 20.630 % |
+| `Q_α` 150–209 | 24.169 % | 27.871 % | 23.836 % |
+| `Q_α` 180–209 | 32.470 % | 16.353 % | 24.903 % |
+| binding 2,548 | 0.5561 % | **0.6251 %** | 0.5244 % |
+| binding over `S_full` (1,190) | 1.378 % | 1.760 % | 1.292 % |
+
+**Verdict: refuted. Three of the preregistered refutations fired:**
+- (i) c1a's 1,051 median, 25.89 %, is above arm_4's 18.44 %;
+- (iii) the convergence certificate over `S_full`'s particle numbers is **3.93 keV** at `ħω₀(100)`, above 1 keV. Stage 1′ had certified only `M = 70..127`;
+- (iv) c1a's binding median rises from 0.556 % to 0.625 %.
+
+(ii) did not fire: 54 of 1,142 deformed nuclides sit on a grid boundary.
+
+**Reading.**
+- c1a's large gain in the 180–209 band (stage 2) does not carry to the rest of the chart. It is paid for by a large loss below `A = 180`.
+- c1a mixes arm_4's spherical shell table with the oscillator's deformation change. Where the two disagree on the spherical shell energy, the mixed arm is inconsistent.
+- c1b uses the oscillator's own shell energy throughout. It improves binding (0.556 → 0.524 %) and the 150–209 band, but worsens `Q_α` overall. It was the preregistered diagnostic and is not selected.
+- The shell correction is converged to < 1 keV only for `M ≥ 70`. Lighter particle numbers need `N_max` > 24.
+
+**Bean status.** The converged ΔN = 2 shell correction exists, which was stage 1′'s question. The C1 deformation-energy arm built on it is refuted over the full range. Nothing goes to production.
