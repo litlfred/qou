@@ -37,7 +37,7 @@ transcendental-boundary leakage**), while strictly preserving `AGENTS.md §3b-ta
 2. **Section 2 — `TensorGenerationFree` All-Rank Partially-Ordered Weight-Lattice Instance:**
    - Upgrades `TensorGenerationFree` from `PUnit` (`rank 1` only) to **arbitrary rank** `S`
      (`TensorGenerationFree (S → ℕ) S` for every `[DecidableEq S]`, e.g. `Fin 2`, `Fin 3`),
-     and derives `¬ IsTotal (Fin 2 → ℕ) (· ≤ ·)` via `rankOne_of_chain_of_bridge`.
+     and derives `¬ Std.Total (α := Fin 2 → ℕ) (· ≤ ·)` via `rankOne_of_chain_of_bridge`.
 3. **Section 3 — 4-Node $U_q(\mathfrak{sl}_2)$ Crystal & Non-Zero `CemeteryGroupEmergence` / Grading Models:**
    - Constructs `sl2TensorTwoCrystal` ($B(2) \sqcup B(0)$ on `Fin 4` with non-trivial Kashiwara
      `raising` and `lowering` operators) and `sl2NonzeroCemeteryModel` (`tauImage false = 1 ≠ 0`,
@@ -154,9 +154,9 @@ instance freeWeightLattice_tensorGenerationFree (S : Type*) [DecidableEq S] :
 
 /-- Applying `rankOne_of_chain_of_bridge` to the rank-2 weight lattice `Fin 2 → ℕ` refutes
 totality of the componentwise order, showing that `TensorGenerationFree` is satisfiable in
-every rank while the chain axiom `IsTotal` is what forces rank $\le 1$. -/
+every rank while the chain axiom `Std.Total` is what forces rank $\le 1$. -/
 theorem rankTwo_weightLattice_not_total :
-    ¬ IsTotal (Fin 2 → ℕ) (· ≤ ·) := by
+    ¬ Std.Total (α := Fin 2 → ℕ) (· ≤ ·) := by
   intro htot
   have hsub : Subsingleton (Fin 2) :=
     QOU.Atomicity.rankOne_of_chain_of_bridge (W := Fin 2 → ℕ) (S := Fin 2) htot

@@ -55,7 +55,11 @@ theorem cubic_of_commute (a b : A) (q r : R) (hqr : q * r = 1) (hab : Commute a 
     · exact hab.eq
     · exact hab.eq.symm
     · rfl
-  letI : CommRing S := Algebra.adjoinCommRingOfComm R hcomm
+  -- v4.35 port: `Algebra.adjoinCommRingOfComm` was removed; rebuild it from
+  -- `Algebra.isMulCommutative_adjoin`.
+  have hS : IsMulCommutative S :=
+    Algebra.isMulCommutative_adjoin R fun x hx y hy _ => hcomm x hx y hy
+  letI : CommRing S := { (inferInstance : Ring S) with mul_comm := hS.is_comm.comm }
   let a' : S := ⟨a, Algebra.subset_adjoin (Set.mem_insert a _)⟩
   let b' : S := ⟨b, Algebra.subset_adjoin (Set.mem_insert_of_mem a rfl)⟩
   have ha' : (a' - algebraMap R S q) * (a' + algebraMap R S r) = 0 := Subtype.ext ha

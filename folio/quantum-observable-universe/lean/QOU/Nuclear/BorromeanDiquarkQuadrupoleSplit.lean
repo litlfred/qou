@@ -680,7 +680,7 @@ theorem qCartanQuad_flavour_diagonalization (h : R) :
   · simp [dot₃, flavourScalarVec, flavourSymVec]
   · simp [dot₃, flavourAxialVec, flavourSymVec]; norm_num
   · simp [quadPair₃, qCartanQuadContrast, qCartanQuadNeutron, qCartanQuadProton,
-      flavourScalarVec, flavourAxialVec]; ring
+      flavourScalarVec, flavourAxialVec]
   · simp [quadPair₃, dot₃, qCartanQuadContrast, qCartanQuadNeutron, qCartanQuadProton,
       flavourScalarVec]; ring
   · simp [quadPair₃, dot₃, qCartanQuadContrast, qCartanQuadNeutron, qCartanQuadProton,

@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # The deformed saddle condition **is** the GGM curve

@@ -25,7 +25,7 @@ theorem intervalIntegrable_real_log_one_sub_mul (x a b : ℝ) :
   have hmero : MeromorphicOn (fun t : ℝ => (1 - x * t : ℝ)) (Set.uIcc a b) := by
     intro t _
     exact (analyticAt_const.sub (analyticAt_const.mul analyticAt_id)).meromorphicAt
-  have h := intervalIntegrable_log_norm_meromorphicOn hmero
+  have h := hmero.intervalIntegrable_log_norm
   simpa [Real.norm_eq_abs, Real.log_abs] using h
 
 end QOU.MathlibExt

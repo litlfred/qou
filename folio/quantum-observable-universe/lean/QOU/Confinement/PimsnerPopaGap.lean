@@ -3,6 +3,7 @@ import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Pimsner–Popa constant of `TL₆ ⊂ TL₉` and the three-body gap
@@ -255,7 +256,7 @@ theorem neg_part_bound (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' 
   rw [hEp, hX]
   have hl : lam ≠ 0 := hlam.ne'
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul]
+  simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
   field_simp
   ring
 
@@ -272,7 +273,7 @@ theorem repair_posSemidef {X S₀ : Matrix n n ℝ} {κ m₀ : ℝ} (hκ : 0 ≤
   have hsum := (hX.smul ha).add (hS.smul hb)
   convert hsum using 1
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul]
+  simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
   field_simp
   ring
 
@@ -464,7 +465,7 @@ theorem gFull_le_repair {ρ : ι → Matrix n n ℝ} {c : ι → ℝ} (hc : ∀ 
         Finset.sum_pi_single', Finset.mem_univ, if_true]
       ring
     · convert hpsd using 1
-      simp only [hw, add_smul, Finset.sum_add_distrib, MulAction.mul_smul, ← Finset.smul_sum]
+      simp only [hw, add_smul, Finset.sum_add_distrib, mul_smul, ← Finset.smul_sum]
       congr 2
       rw [Finset.sum_eq_single s₀]
       · simp

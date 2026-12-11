@@ -1,4 +1,5 @@
 import QOU.Confinement.QBetaChiralityMarkovGap
+import Mathlib.Tactic.Ring
 
 /-!
 # The `λ ↔ λ′` symmetric Markov trace on `H₃(q)` has zero chirality expectation
