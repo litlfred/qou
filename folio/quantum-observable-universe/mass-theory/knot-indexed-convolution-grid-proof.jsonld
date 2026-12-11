@@ -12,15 +12,17 @@
   ],
   "label": "prf:knot-indexed-convolution-grid",
   "kind": "proof",
-  "title": "Proof: the Markov trace and the interface coupling sit at depth 0",
+  "title": "Proof: the Markov trace, the interface coupling and the Hoefsmit pairing sit at depth 0",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
     "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
-    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
+    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "cites": [
-    "references/jones1987"
+    "references/jones1987",
+    "references/hoefsmit1974"
   ],
   "text": "knot-indexed-convolution-grid-proof.md",
   "provenance": "authored"
