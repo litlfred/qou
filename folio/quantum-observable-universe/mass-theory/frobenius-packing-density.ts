@@ -4,7 +4,6 @@ export default remark({
   label: "rem:frobenius-packing-density",
   title:
     "Frobenius packing interpretation of the $q$-density",
-  interprets: "conj:reeb-bundle-complement-equals-volume",
   tags: [
     "frobenius",
     "packing-density",

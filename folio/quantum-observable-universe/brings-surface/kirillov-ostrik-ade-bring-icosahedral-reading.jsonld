@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "The icosahedral symmetry of Bring's curve at $q = e^{\\pi i/30}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-kirillov-ostrik-ade-bring",
-    "papers/quantum-observable-universe/blocks/conj-klein-bring-icosahedral-bridge"
+    "papers/quantum-observable-universe/blocks/prop-kirillov-ostrik-ade-bring"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-kirillov-ostrik-ade-bring",
   "tags": [

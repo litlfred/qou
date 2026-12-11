@@ -19,8 +19,7 @@
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified",
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation",
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",
-    "papers/quantum-observable-universe/blocks/prop-atom-knot-exists",
-    "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume"
+    "papers/quantum-observable-universe/blocks/prop-atom-knot-exists"
   ],
   "cites": [
     "references/pachner1991",

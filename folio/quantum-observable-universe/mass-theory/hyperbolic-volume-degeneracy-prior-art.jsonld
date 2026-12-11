@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hyperbolic-knot-positive-volume-via-reeb"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume",
   "cites": [
     "references/hodgson2012"
   ],

@@ -24,7 +24,6 @@ export default conjecture({
   },
   uses: [
     "prop:shell-capacity-self-square",
-    "conj:orbital-space-normal-bundle",
   ],
   tags: [
     "shell-capacity",

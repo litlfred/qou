@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "Bring's curve as Kepler's small stellated dodecahedron",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-brings-surface",
-    "papers/quantum-observable-universe/blocks/conj-klein-bring-icosahedral-bridge"
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
   ],
   "cites": [
     "references/weber2005",

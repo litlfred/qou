@@ -9,7 +9,6 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:joint-galois-braid-action",
     "def:hq-bi-filtration",
   ],
   cites: [],

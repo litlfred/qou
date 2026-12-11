@@ -28,7 +28,6 @@ partial differential equation. Under this conjecture $\rho\cdot A$ is an
 
 **Anchors.** The series is referred to two body orders: the $n=2$ deuteron term
 (single inter-nucleon bond) and the $n=4$ magic-shell term
-[`magic-A-binding-formula`](#conj:magic-A-binding-formula),
 $B(^{4}\mathrm{He}) = \rho_F\,m_e\,A\,\mathrm{Vol}(\mathrm{L6a4})$ with
 $\rho_F = 2$, which lands $^{4}\mathrm{He}$ within $+5.87\%$. The conjecture
 asserts that these are the $n=2$ and $n=4$ members of one filtration, with the
@@ -50,8 +49,7 @@ that width. The count is unchanged if the $n=4$ anchor is instead read as pinnin
 the $n=4$ term alone, since nothing then mentions $w_3$ at all.
 
 Neither anchor is parameter-free as stated. The prefactor $\rho_F = 2$ is
-**consumed as an input hypothesis**, not derived — see
-[the doubly-magic binding context](#rem:magic-A-binding-formula-context). And the
+**consumed as an input hypothesis**, not derived. And the
 $w_2 = 4.353$ used across the $w_n$ probes is $B_{\mathrm{AME}}(^{2}\mathrm{H})$
 inverted, an extraction; the *derived* single $p$–$n$ bond gives
 $\alpha L_{pn} \approx 2.833\ \mathrm{MeV}$, $+27.3\%$ above the measured

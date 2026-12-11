@@ -6,7 +6,7 @@ $$
 
 *the second tensor factor being a copy of the first, tied to it by the coproduct. In particular $\dim_q \mathcal{O}_n = [n]_q^2$.*
 
-The spin labelling is the one used in [The orbital space at shell $n$ is the space of framing-$k$ sections of the normal bundle](#conj:orbital-space-normal-bundle): $V_\ell$ there is the sub-shell irrep of dimension $2\ell+1$, which is $V_j$ here at integer $j = \ell$.
+In the spin labelling, the sub-shell irrep of dimension $2\ell+1$ is $V_j$ at integer $j = \ell$.
 
 This is the one step of the $2n^2$ shell-capacity account that is not derived. Everything downstream of it is exact.
 
@@ -23,5 +23,3 @@ $$
 which is [Shell capacity $2n^2$ as the self-square of the angular $q$-dimension](#prop:shell-capacity-self-square) and, at $q = 1$, the periodic-table capacities $2n^2 = 2,8,18,32,\ldots$. Clearing the common denominator $(q - q^{-1})$ turns this into a polynomial identity over $\mathbb{Z}[q,q^{-1}]$, proved for every $n$.
 
 **Falsifiable content.** The conjecture asserts more than a coincidence of counts. It fixes the sub-shell multiplicities as the $q$-integers $[2\ell+1]_q$, and not only their $q \to 1$ values $2\ell+1$; a resolved sub-shell structure departing from $[2\ell+1]_q$ at $q \neq 1$ would refute it. The sub-shell decomposition is derived from the conjectural hypothesis rather than assumed alongside it, and a concrete counterexample shows that the hypothesis is not satisfied by an arbitrary dimension function.
-
-**Relation to the normal-bundle model.** [The orbital space at shell $n$ is the space of framing-$k$ sections of the normal bundle](#conj:orbital-space-normal-bundle) describes the same space $\mathcal{O}_n$ geometrically, as framing-$k$ sections of the trefoil's normal bundle in :refterm[Bring's surface]{#brings-surface} cut off by a $q$-Laplacian eigenvalue bound. The two are independent descriptions of one object: the present conjecture supplies its categorical structure, the normal-bundle conjecture its geometric realisation. Establishing an isomorphism between them would close both at once.

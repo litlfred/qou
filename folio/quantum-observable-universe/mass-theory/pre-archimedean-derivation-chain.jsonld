@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation",
     "papers/quantum-observable-universe/blocks/prop-x5-bring-weight-identification",
-    "papers/quantum-observable-universe/blocks/conj-canonical-knot-id-sdp",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
   "tags": [

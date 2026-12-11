@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume",
   "tags": [
     "frobenius",
     "packing-density",

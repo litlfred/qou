@@ -1,4 +1,4 @@
-The joint-action conjecture ([Joint motivic-Galois $\times$ braid-group action on the bi-filtration $\mathcal{H}_q^{(n, K)}$](#conj:joint-galois-braid-action)) predicts commutativity of the motivic-Galois action $G_{\mathrm{mot}}$ and the braid-group action $B_{n_K}$ on every $\mathcal{H}_q^{(n, K)}$ stratum. The following proves it on every cell that admits a central factorisation.
+The motivic-Galois action $G_{\mathrm{mot}}$ and the braid-group action $B_{n_K}$ both act on a stratum $\mathcal{H}_q^{(n, K)}$ of the :refterm[bi-filtration]{#hq-bi-filtration}. The following shows that they commute on every cell that admits a central factorisation.
 
 Fix $(n, K)$ and assume:
 
@@ -14,4 +14,4 @@ $$
   \beta \in B_{n_K}.
 $$
 
-Whether every cell admits the central factorisation is pending, so the conjecture is not discharged in general.
+Whether every cell admits the central factorisation is open.

@@ -4,4 +4,4 @@ The verification works because the bar and braid actions touch disjoint structur
 
 **Remaining (open)**: chiral-pair cases. For the trefoil case ($n = 3$), verification is possible by direct computation but technical.
 
-The joint-action conjecture is verified at the figure-8 row. The figure-8 row of the :refterm[bi-filtration]{#hq-bi-filtration} carries the full graded-Mikusiński structure as a theorem.
+Commutation of the two actions is verified at the figure-8 row. The figure-8 row of the :refterm[bi-filtration]{#hq-bi-filtration} carries the full graded-Mikusiński structure as a theorem.

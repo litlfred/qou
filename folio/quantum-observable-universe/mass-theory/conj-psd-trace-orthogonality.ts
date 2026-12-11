@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Orthogonality of trace-dominant and PSD-dominant Wedderburn blocks for canonical atom braids at $q_0$",
   lean: { ref: "qou:QOU.BraidKnot.PSDTraceOrthogonality.psd_trace_orthogonality_holds_for_all_atoms" },
-  uses: ["conj:atom-braid-exterior-algebra"],
+  uses: [],
   cites: [],
   authorNotes: [
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },

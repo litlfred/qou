@@ -15,7 +15,6 @@
   "title": "Physical content: the tower residual as $\\tau(C_{\\dim_q})$",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-frobenius-codim-universal",
-    "papers/quantum-observable-universe/blocks/conj-partition-sum-proton-residual",
     "papers/quantum-observable-universe/blocks/def-quantum-universe"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-frobenius-codim-universal",

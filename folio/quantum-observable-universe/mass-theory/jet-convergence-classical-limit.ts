@@ -7,7 +7,7 @@ export default conjecture({
   lean: { ref: "qou:BraidKnotOctonion.jet_convergence_classical_limit",
     validation: "not_checked",
   },
-  uses: ["conj:jet-filtered-knot-factor"],
+  uses: [],
   tags: [
     "convergence",
     "classical-limit",

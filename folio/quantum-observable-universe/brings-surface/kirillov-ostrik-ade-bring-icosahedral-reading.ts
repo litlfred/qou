@@ -6,7 +6,6 @@ export default remark({
   title: "The icosahedral symmetry of Bring's curve at $q = e^{\\pi i/30}$",
   uses: [
     "prop:kirillov-ostrik-ade-bring",
-    "conj:klein-bring-icosahedral-bridge",
   ],
   tags: ["icosahedral", "fibonacci", "conjectural-framing"],
 });
