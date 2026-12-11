@@ -1,4 +1,5 @@
 import QOU.Core.Basic
+import HeckeTemperleyLieb.SchurElementQFactorialProduct
 
 /-!
 # QOU.BraidKnot.KnotOperatorEnergy.exists
@@ -69,5 +70,115 @@ theorem KnotOperatorEnergy.exists {R : Type u} [CommRing R]
     (dualValue : List ℕ → R → R) (partition : List ℕ) (q : R) :
     Nonempty (KnotOperatorEnergy dualValue partition q) :=
   ⟨KnotOperatorEnergy.ofDualValue dualValue partition q⟩
+
+/-! ## The closed-form shadow price on the generic locus (2026-12-11)
+
+The record above carries the shadow price as a parameter. The block's
+statement is about the closed form
+`u_λ(q) = w_λ(q)/d_λ(q) − 1/[k]_q!`, with `w_λ = d_λ²/[k]_q!` and `d_λ` the
+quantum dimension given by the hook-length formula. This section formalises
+that closed form and the existence argument of the narrative proof, ring-first
+(`[CommRing R]`, `q` a unit, no `[Field]`):
+
+* the generic locus is `IsUnit [k]_Q!` (in a field: `[k]_Q! ≠ 0`);
+* every hook `q`-integer divides `[k]_Q!` (each hook length `h` has
+  `1 ≤ h ≤ k`), so it is a unit too (`hookQInt_isUnit`);
+* hence the Schur element `c_λ = Q^{−n(λ)} ∏_{b∈λ} [h(b)]_Q` and the quantum
+  dimension `d_λ = [k]_Q!/c_λ` are units (`qDim_isUnit`);
+* hence `u_λ = (d_λ − 1)/[k]_Q!` is an honest element of `R`
+  (`shadowPriceU_eq`), and `E = |u_λ|` lies in the image of the absolute value.
+
+Inverses are `Ring.inverse`, which is the true inverse on units; on the generic
+locus every inverse used is of a unit, so no junk value enters. Convention: the
+`q`-integers are the geometric ones `[n]_Q = 1 + Q + ⋯ + Q^{n−1}` (the Poincaré
+normalisation); the balanced `[n]_q` differs from `[n]^{geo}_{q²}` by the unit
+`q^{−(n−1)}`, which changes neither the generic locus nor any unit statement. -/
+
+namespace KnotOperatorEnergy
+
+open QOU.Hecke.SchurElementQFactorialProduct
+open QOU.QBeta.WenzlWeight (hook)
+open QOU.QInteger (qIntGeo)
+
+variable {R : Type u} [CommRing R]
+
+/-- `[h]_Q` divides `[k]_Q!` whenever `1 ≤ h ≤ k`: it is one of the factors. -/
+theorem qIntGeo_dvd_qFactGeo (Q : R) {h k : ℕ} (h1 : 1 ≤ h) (hk : h ≤ k) :
+    qIntGeo Q h ∣ qFactGeo Q k := by
+  unfold qFactGeo
+  have hmem : h - 1 ∈ Finset.range k := Finset.mem_range.mpr (by omega)
+  have hd := Finset.dvd_prod_of_mem (fun j => qIntGeo Q (j + 1)) hmem
+  simpa [Nat.sub_add_cancel h1] using hd
+
+/-- On the generic locus every hook `q`-integer of `λ ⊢ k` is a unit. -/
+theorem hookQInt_isUnit (Q : R) (μ : YoungDiagram)
+    (hgen : IsUnit (qFactGeo Q μ.cells.card)) {x : ℕ × ℕ} (hx : x ∈ μ.cells) :
+    IsUnit (qIntGeo Q (hook μ x)) := by
+  obtain ⟨h1, h2⟩ := hook_bounds_of_mem_cells hx
+  exact isUnit_of_dvd_unit (qIntGeo_dvd_qFactGeo Q h1 h2) hgen
+
+/-- On the generic locus the Schur element `c_λ(Q)` is a unit. -/
+theorem schurLaurent_isUnit (Q : Rˣ) (μ : YoungDiagram)
+    (hgen : IsUnit (qFactGeo (Q : R) μ.cells.card)) :
+    IsUnit (schurLaurent Q μ) := by
+  unfold schurLaurent schurHookProd
+  refine IsUnit.mul ((Units.isUnit _).pow _) ?_
+  exact Finset.prod_induction _ IsUnit (fun _ _ ha hb => ha.mul hb) isUnit_one
+    (fun x hx => hookQInt_isUnit (Q : R) μ hgen hx)
+
+/-- Quantum dimension `d_λ(Q) = [k]_Q! / c_λ(Q)` (generic degree; hook-length
+    formula). -/
+noncomputable def qDim (Q : Rˣ) (μ : YoungDiagram) : R :=
+  qFactGeo (Q : R) μ.cells.card * Ring.inverse (schurLaurent Q μ)
+
+/-- Wedderburn weight `w_λ = d_λ² / [k]_Q!`. -/
+noncomputable def wedderburnWeight (Q : Rˣ) (μ : YoungDiagram) : R :=
+  qDim Q μ ^ 2 * Ring.inverse (qFactGeo (Q : R) μ.cells.card)
+
+/-- Shadow price `u_λ = w_λ / d_λ − 1 / [k]_Q!`. -/
+noncomputable def shadowPriceU (Q : Rˣ) (μ : YoungDiagram) : R :=
+  wedderburnWeight Q μ * Ring.inverse (qDim Q μ) -
+    Ring.inverse (qFactGeo (Q : R) μ.cells.card)
+
+/-- Knot operator energy `E(λ, q) = |u_λ(q)|` for an absolute value `abv`. -/
+noncomputable def energyAbs {S : Type*} [Semiring S] [PartialOrder S]
+    (abv : AbsoluteValue R S) (Q : Rˣ) (μ : YoungDiagram) : S :=
+  abv (shadowPriceU Q μ)
+
+/-- On the generic locus the quantum dimension is a unit. -/
+theorem qDim_isUnit (Q : Rˣ) (μ : YoungDiagram)
+    (hgen : IsUnit (qFactGeo (Q : R) μ.cells.card)) : IsUnit (qDim Q μ) := by
+  obtain ⟨c, hc⟩ := schurLaurent_isUnit Q μ hgen
+  unfold qDim
+  rw [← hc, Ring.inverse_unit]
+  exact hgen.mul (Units.isUnit _)
+
+/-- On the generic locus `u_λ = (d_λ − 1) / [k]_Q!`: the two inverses in the
+    definition are inverses of units, and `w_λ/d_λ = d_λ/[k]_Q!`. -/
+theorem shadowPriceU_eq (Q : Rˣ) (μ : YoungDiagram)
+    (hgen : IsUnit (qFactGeo (Q : R) μ.cells.card)) :
+    shadowPriceU Q μ = (qDim Q μ - 1) * Ring.inverse (qFactGeo (Q : R) μ.cells.card) := by
+  obtain ⟨d, hd⟩ := qDim_isUnit Q μ hgen
+  obtain ⟨f, hf⟩ := hgen
+  unfold shadowPriceU wedderburnWeight
+  rw [← hd, ← hf, Ring.inverse_unit, Ring.inverse_unit]
+  have h1 : (d : R) * ((d⁻¹ : Rˣ) : R) = 1 := Units.mul_inv d
+  linear_combination ((d : R) * ((f⁻¹ : Rˣ) : R)) * h1
+
+/-- **Existence of the knot operator energy** (`prop:knot-operator-energy-exists`).
+    For `λ ⊢ k`, `q` a unit and `[k]_q!` a unit (the generic locus), the
+    quantum dimension `d_λ(q)` is a unit (in particular nonzero in a nontrivial
+    ring), the shadow price is the honest element `u_λ = (d_λ − 1)/[k]_q!` of
+    `R`, and `E(λ, q) = |u_λ(q)|` is an element of the image `|R|` of the
+    absolute value. -/
+theorem energy_exists {S : Type*} [Semiring S] [PartialOrder S]
+    (abv : AbsoluteValue R S) (Q : Rˣ) (μ : YoungDiagram)
+    (hgen : IsUnit (qFactGeo (Q : R) μ.cells.card)) :
+    IsUnit (qDim Q μ) ∧
+      shadowPriceU Q μ = (qDim Q μ - 1) * Ring.inverse (qFactGeo (Q : R) μ.cells.card) ∧
+      energyAbs abv Q μ ∈ Set.range abv :=
+  ⟨qDim_isUnit Q μ hgen, shadowPriceU_eq Q μ hgen, ⟨_, rfl⟩⟩
+
+end KnotOperatorEnergy
 
 end QOU.BraidKnot

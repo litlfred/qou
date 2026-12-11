@@ -1170,6 +1170,7 @@ import QOU.Core.QIntegralTransforms
 import QOU.Core.QLiouville
 import QOU.Core.QPochhammerHornSplit
 import QOU.Core.QPochhammerThetaTerm
+import QOU.Core.QPowDoubleRootIdentity
 import QOU.Core.QReebEigenphaseCompact
 import QOU.Core.QStep
 import QOU.Core.QStepIdentities
@@ -2653,6 +2654,7 @@ import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryFibreTowerBound
 import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound
 import QOU.Transcendental.BraidsAndKnots.BondCutSymmetryNoSignDefiniteLogBound
 import QOU.Transcendental.BraidsAndKnots.BringFiberActionInstance
+import QOU.Transcendental.BraidsAndKnots.ChiralityWritheRibbonFirstOrder
 import QOU.Transcendental.BraidsAndKnots.Cl3Zeta5PslqIndependence
 import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal
 import QOU.Transcendental.BraidsAndKnots.DeltaLambdaSignRuleReal

@@ -1375,6 +1375,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "md states that E(lambda,q) = |u_lambda(q)| exists as an element of the absolute-value image |R| on the generic locus [k]_q! != 0, proved via the quantum hook-length formula. Lean: theorem KnotOperatorEnergy.exists (knot-operator-energy-exists.lean:68) concludes Nonempty (KnotOperatorEnergy dualValue partition q) from the term ofDualValue, where dualValue : List N -> R -> R is an arbitrary parameter. The record is inhabited by construction (A2 Nonempty kernel); u_lambda's closed form, [k]_q!, d_lambda and |.| never appear, so the narrative proof's argument is not tracked."
+      },
+      {
+        "field_hash": {
+          "md": "890de05dc4bd",
+          "ts": "020e71b7aa86",
+          "lean": "742a8602848f"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new KnotOperatorEnergy.energy_exists formalises the closed form over any CommRing with q a unit: on the generic locus (IsUnit [k]_Q!) each hook q-integer divides [k]_Q! (hook_bounds_of_mem_cells) and is a unit, so the Schur element and d_lambda = [k]_Q!/c_lambda are units, u_lambda = (d_lambda - 1)/[k]_Q!, and E = |u_lambda| lies in the image of the absolute value. Matches the narrative proof step by step; ref repointed; old Nonempty theorem kept. Lean uses geometric q-integers (unit-equivalent to balanced; noted in .ts and proof).",
+        "reviewed_at": "2026-12-11T19:15:22.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-exists.lean: energy_exists, qDim_isUnit, shadowPriceU_eq, hookQInt_isUnit"
       }
     ],
     "proof-rater-strategy-clarity": [

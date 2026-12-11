@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
   lean: {
-    ref: "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
+    ref: "qou:QOU.Transcendental.BraidsAndKnots.ChiralityWritheRibbonFirstOrder.chirality_writhe_ribbon_first_order",
     validation: "not_checked",
   },
   uses: [],
@@ -31,6 +31,11 @@ export default proposition({
     "term-5",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Lean ref moved to `chirality_writhe_ribbon_first_order` (lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean; axioms propext, Classical.choice, Quot.sound). The old `chirality_writhe_ribbon` works at one fixed $q$ with remainder $(\\text{residual})/h^2$, which exists for any first-order coefficient, so it did not carry the $O(h^2)$ claim; it is kept. The new theorem takes channel weights $y_\\lambda\\chi^\\lambda(\\beta)$ continuous at $q = 1$ with $\\mathrm{tr}_M(\\beta) \\ne 0$ at $q = 1$, and proves the expansion on a neighbourhood of $q = 1$ with a remainder continuous at $q = 1$. The key step is the double-root identity $q(q^{2n} - 1) - n(q^2 - 1) = (q-1)^2(S_n(q) - n)$, proved over any commutative ring in `QOU.Core.QPowDoubleRoot.double_root_identity` (lean/QOU/Core/QPowDoubleRootIdentity.lean). The framing eigenvalue $q^{2w\\kappa_\\lambda}$ stays cited (`provedIn`).",
+    },
     {
       kind: "status",
       date: "2026-12-09",

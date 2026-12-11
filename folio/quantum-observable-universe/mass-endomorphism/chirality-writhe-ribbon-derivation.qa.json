@@ -86,6 +86,46 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "The .md claims a^fr_K(β) = 1 + w(β)⟨c⟩_β h + O(h²) as q → 1, and the -proof.md (Step 2-3) gets the O(h²) from real-analytic ρ_m bounded near h = 0. Library theorem chirality_writhe_ribbon (lean/QOU/BraidsAndKnots/ChiralityWritheRibbon.lean:277) takes a fixed q : ℝ and concludes '∃ (c_avg R : ℝ), c_avg = Kw/U ∧ chiralityFactor ... = 1 + writhe * (q - q⁻¹) * c_avg + R * (q - q⁻¹) ^ 2', proving it with R := Σ y χ (q^{2wκ} − 1 − wκh)/h² / U. With q fixed and h ≠ 0, such an R exists for every value of c_avg, so the statement carries no first-order content; no limit or bound in q appears. The framing eigenvalue q^{2wκ} is a field of class RibbonTwistEigenvalue (line 156), cited to Mathas/Kassel. The narrative proof is explanatory and correct, but the Lean does not match it."
+      },
+      {
+        "field_hash": {
+          "md": "0243d9907e5e",
+          "ts": "22e5048e09b2",
+          "lean": "adf9f7cc1a02",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(a)+(c): new chirality_writhe_ribbon_first_order states the O(h^2) claim as q -> 1: with channel weights continuous at q=1 and tr_M(beta) != 0 at q=1, a^fr = 1 + w h <c> + R(q) h^2 on a neighbourhood of 1 with R continuous at 1. Key step: double-root identity q(q^{2n}-1) - n(q^2-1) = (q-1)^2(S_n - n) over any CommRing; negative exponents via q -> 1/q. Narrative Step 2 rewritten to explain this route (was e^t/arsinh). Framing eigenvalue q^{2 w kappa} remains cited (provedIn Mathas).",
+        "reviewed_at": "2026-12-11T19:15:22.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean: chirality_writhe_ribbon_first_order, double_root_identity, zpow_two_mul_eq"
+      },
+      {
+        "field_hash": {
+          "md": "0243d9907e5e",
+          "ts": "f388bb8b09a7",
+          "lean": "5be177187faf",
+          "lean_path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean"
+        },
+        "result": "pass",
+        "notes": "Re-record after moving the algebraic lemma to Core (strangler): chirality_writhe_ribbon_first_order proves a^fr = 1 + w h <c> + R(q) h^2 near q=1 with R continuous at 1, for channel weights continuous at 1 and tr_M(beta) != 0 at 1. Key step QOU.Core.QPowDoubleRoot.double_root_identity (any CommRing); negative exponents via q -> 1/q. Narrative Step 2 explains this route. Framing eigenvalue q^{2 w kappa} stays cited (provedIn Mathas).",
+        "reviewed_at": "2026-12-11T19:22:58.000Z",
+        "reviewed_sha": "66c411712977f45404b9424f47d78574cedc41ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/ChiralityWritheRibbonFirstOrder.lean: chirality_writhe_ribbon_first_order; folio/quantum-observable-universe/lean/QOU/Core/QPowDoubleRootIdentity.lean: double_root_identity"
       }
     ],
     "proof-statement-integrity": [

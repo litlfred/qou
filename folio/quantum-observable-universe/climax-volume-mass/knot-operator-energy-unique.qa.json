@@ -1259,6 +1259,25 @@
           "agent_date": "2026-12-11"
         },
         "evidence": "md: E(lambda,q) is 'uniquely determined' by lambda, q and |.|_v, and that equivalent absolute values |.|_{v'} = |.|_v^s give E_{v'} = E_v^s. Lean: theorem KnotOperatorEnergy.shadowPrice_unique (knot-operator-energy-unique.lean:64) shows E1.shadowPrice = E2.shadowPrice by rw [E1.shadowPrice_eq, E2.shadowPrice_eq], both fields pinning to the same caller-supplied dualValue partition q. Nothing about w_lambda/d_lambda - 1/[k]_q!, absolute values, or the s-power relation between equivalent absolute values is stated; the Lean is near-tautological relative to the claim."
+      },
+      {
+        "field_hash": {
+          "md": "49eaaf9223f5",
+          "ts": "4ca3c44d34f4",
+          "lean": "20fd5adb5ecc"
+        },
+        "result": "pass",
+        "notes": "Fix (b)+(c): new KnotOperatorEnergy.energy_unique: on the generic locus u_lambda is the unique u with u*[k]_Q! = d_lambda - 1 (shadowPriceU_unique), so E = |u|_v is determined by lambda, q and the absolute value; and abv' = abv^s gives E_v' = E_v^s. Narrative proof updated with the cleared-equation sentence; ref repointed; old shadowPrice_unique kept.",
+        "reviewed_at": "2026-12-11T19:15:22.000Z",
+        "reviewed_sha": "1e07de282ce0e25bcd99dd853898f168fa1320d9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fail-drain-2026-12-11",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-11"
+        },
+        "evidence": "folio/quantum-observable-universe/climax-volume-mass/knot-operator-energy-unique.lean: energy_unique, shadowPriceU_unique"
       }
     ],
     "proof-rater-strategy-clarity": [

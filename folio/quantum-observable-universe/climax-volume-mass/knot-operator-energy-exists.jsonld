@@ -22,7 +22,7 @@
     "shadow-price",
     "lp-dual"
   ],
-  "leanRef": "qou:QOU.BraidKnot.KnotOperatorEnergy.exists",
+  "leanRef": "qou:QOU.BraidKnot.KnotOperatorEnergy.energy_exists",
   "text": "knot-operator-energy-exists.md",
   "leanSource": "knot-operator-energy-exists.lean",
   "provenance": "authored"
