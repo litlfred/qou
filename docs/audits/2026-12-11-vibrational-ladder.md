@@ -131,3 +131,9 @@ No Wang curve: range from the exact exchange decay e^(-2R), depth 4.50243 eV (Co
 A Morse fixed exactly by the measured E0, E1, E2 (M3; interpolation, so data-built) inverts the measured H2 levels v = 0..6 to within 0.024 of a quantum (D2: 0.015). R15 and R20 drift by 0.54-0.60 (H2) and 0.43-0.49 (D2) in the same anchor-free test.
 - Shape share 0.03-0.04 by the preregistered rule: the drift is mainly SCALE. The Morse family (the braid's claim) holds to a few hundredths of a quantum up to v = 6; the miss is in omega (Wang curvature, or QOU depth and a = 1/a0), which compounds level by level.
 - Model-free: third differences D3/|D2(0)| = +0.021 ... −0.006 (H2), so a cubic Dunham term is small (wy 0.81 cm^-1 H2, 0.35 D2).
+
+## Addendum N: R22, QOU depth read as D0 (preregistered, Carl tap 20:52Z)
+The corpus compares E_cov,0 = 2 E_Ry/([3]_q0+3) = 4.50243 eV with D0(H2) = 4.478 eV (kutzelnigg-...-comparison.md), so it is a D0, not a well depth. R14-R20 used it as De: a reading error in this thread. Corrected: De = E_cov,0 + ZPE(H2), solved with the Morse ZPE (no new parameter); BO gives D2.
+- Frame A (a = 1/a0): De 4.764 eV; nu1 −2.7 % (H2 and D2) PASS; D0(D2) +0.49 % PASS (new, mass-dependent test); VQD spread unchanged 0.33/0.26 FAIL. In frame A the VQD spread does not depend on the depth at all (depth only shifts delta by a constant), so the remaining drift is the range a = 1/a0.
+- Frame B (Wang omega): De 4.760 eV; nu1 −4.5 %, omega x −2.1/−3.2 %, D0(D2) +0.46 % PASS; VQD 0.44/0.37 FAIL.
+- Info: R15 Delta with the corrected De = 1.927 vs 1.994 (−3.4 %), still inside the band.
