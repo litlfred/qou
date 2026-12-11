@@ -9,17 +9,20 @@ $$
 *when, for each generator $i = 0, \ldots, A-2$, the traced volume is positive,*
 
 $$
-  \hat{V}_i(q) = 
-  c_+^{(i)}\lambda_+^{k_i}
-  + 
-  c_-^{(i)}\lambda_-^{k_i}
-   >  0
+  \hat{V}_i(q)  >  0
   \qquad (i = 0, \ldots, A-2),
 $$
 
-*where $\hat{V}_i = z \cdot M_{21}^{(i)} + M_{22}^{(i)}$ is the traced volume of generator $\sigma_i$ ([transfer matrix](#prop:skein-polynomial-transfer-matrix)), $P = \prod_i \hat{V}_i$, the transfer-matrix eigenvalues $\lambda_\pm$ are real and opposite in sign ($\det T < 0$), and $k_i = A-1-i$.*
+*where $\hat{V}_i = z \cdot M_{21}^{(i)} + M_{22}^{(i)}$ is the traced volume of generator $\sigma_i$ ([transfer matrix](#prop:skein-polynomial-transfer-matrix)), $P = \prod_i \hat{V}_i$, and $k_i = A-1-i$. For a chain of one crossing type, $M^{(i)} = T^{k_i}$ is a power of a single crossing matrix $T$, whose eigenvalues $\lambda_\pm$ are real and opposite in sign ($\det T < 0$), and the traced volume is a sum of two eigenvalue powers,*
 
-Positivity of every $\hat{V}_i$ is sufficient for $P > 0$ but not necessary, and it is not automatic: it is a condition on the coefficients $c_\pm^{(i)}$. Separately from $P$, the trace of the full nuclear normal form, a sum over reduced words, can change sign through Yang--Baxter cross-terms. That sign flip is compared, heuristically, with the $q$-deformed finiteness inequality
+$$
+  \hat{V}_i(q) = 
+  c_+^{(i)}\lambda_+^{k_i}
+  + 
+  c_-^{(i)}\lambda_-^{k_i}.
+$$
+
+Positivity of every $\hat{V}_i$ is sufficient for $P > 0$ but not necessary, and it is not automatic: for a chain of one crossing type it is a condition on the coefficients $c_\pm^{(i)}$. Separately from $P$, the trace of the full nuclear normal form, a sum over reduced words, can change sign through Yang--Baxter cross-terms. That sign flip is compared, heuristically, with the $q$-deformed finiteness inequality
 
 $$
   \boxed{[A-1]_q!  >  [2]_q^{A-1}},

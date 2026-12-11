@@ -12,4 +12,4 @@ Let $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional d
 
    with $H, E_\pm$ the standard generators of $\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}$ (the decomposition uses the complexified form) and complex-valued $1$-forms $A^0, A^\pm$. Because $A$ takes values in $\mathfrak{su}(2)$, $A^0$ is purely imaginary, a $\mathfrak{u}(1)$-valued $1$-form, and $A^- = -\overline{A^+}$.
 
-The triviality assumed here holds for every principal $\mathrm{SU}(2)$-bundle over the sphere, and the Cartan component $A^0$ is related to the Seiberg--Witten differential under a further hypothesis; both are discussed in [the Cartan reduction remark](#rem:mi-sw-cartan-seiberg-witten).
+The triviality assumed here holds for every principal $\mathrm{SU}(2)$-bundle over the sphere, and the Seiberg--Witten differential can be the Cartan component only of a complexified, $\mathfrak{sl}_2(\mathbb{C})$-valued connection, under a further hypothesis, since $A^0$ itself is purely imaginary; both are discussed in [the Cartan reduction remark](#rem:mi-sw-cartan-seiberg-witten).
