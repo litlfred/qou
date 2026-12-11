@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-categorical-connection",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
   "cites": [

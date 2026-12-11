@@ -28,7 +28,10 @@
     "references/zagier1986",
     "references/bloch2000",
     "references/suslin1991",
-    "references/neumann-zagier1985"
+    "references/neumann-zagier1985",
+    "references/gangl2016-weight4",
+    "references/lewin1981",
+    "references/goncharov1995"
   ],
   "tags": [
     "tier:keystone",

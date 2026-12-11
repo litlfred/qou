@@ -2220,6 +2220,7 @@ import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
 import QOU.Nuclear.SpinIsospinEdgeChannelSplit
 import QOU.Nuclear.UqSU4CasimirContentIdentity
+import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
 import QOU.Nuclear.VertexAverageIdentities
 import QOU.Nuclear.WeakVertexTwoTerm
@@ -2475,6 +2476,7 @@ import QOU.StandardModel.Su3StructureConstants
 import QOU.StandardModel.Su3Su2U1Z6GroupAndCommutant
 import QOU.StandardModel.ThetaQcdFramingCp
 import QOU.StandardModel.TorusLinkElectroweakSchurRatio
+import QOU.StandardModel.TransferChannelAndQuantumPressureCalculus
 import QOU.StandardModel.TwistBatteryVacuity
 import QOU.StandardModel.TwistChargeAnomalyReduction
 import QOU.StandardModel.TwistSeparationContent

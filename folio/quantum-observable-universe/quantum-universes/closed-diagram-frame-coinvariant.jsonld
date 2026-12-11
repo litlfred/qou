@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-closed-diagram-frame-coinvariant",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:closed-diagram-frame-coinvariant",
+  "kind": "corollary",
+  "title": "Closed diagrams are frame-coinvariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/prop-closed-diagram-observer-independence"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-closed-diagram-frame-coinvariant"
+  ],
+  "cites": [
+    "references/lyubashenko1995",
+    "references/majid1995"
+  ],
+  "tags": [
+    "frame-coaction",
+    "closed-diagram",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T0FrameCoinvariance.closed_frame_coinvariant",
+  "text": "closed-diagram-frame-coinvariant.md",
+  "provenance": "authored"
+}
