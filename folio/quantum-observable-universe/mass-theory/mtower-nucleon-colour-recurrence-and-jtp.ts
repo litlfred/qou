@@ -3,10 +3,10 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:mtower-nucleon-colour-recurrence-and-jtp",
   title:
-    "Symbolic nucleon coloured Jones polynomials, $q$-Askey degree-span obstructions, and $q$-holonomic recurrence bounds",
+    "Colour-tower recurrences and the $q$-Askey degree-span obstruction for the nucleon coloured Jones polynomials",
   lean: {
-    ref: "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_not_qAskey_or_torus_span",
-    validation: "validated",
+    ref: "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_recurrence_items",
+    validation: "not_checked",
   },
   computation: {
     engine: "mpmath",
@@ -29,6 +29,11 @@ export default proposition({
   ],
   tags: ["mass-tower", "coloured-jones", "q-holonomic", "q-bessel", "little-q-jacobi"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, rules 3 and 4): narrowed to the proved items. Former item 2 (the colour-one polynomials of the five closures, which Lean only writes down as definitions) and the closing paragraph (NTT reconstruction, Garoufalidis-Le, order bounds, the $q_0$ ratio statements) moved to `rem:mtower-nucleon-colour-symbolic-data`; former item 3 is now item 2, with the comparison stated as 'unequal to every integer at most 6'. `lean.ref` moved from `nucleon_not_qAskey_or_torus_span` (item 3 only) to the bundle `nucleon_colour_recurrence_items` in the sibling `.lean`, which states items 1 and 2.",
+    },
     {
       kind: "status",
       date: "2026-12-02",

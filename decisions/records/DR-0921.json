@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0921",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Cabibbo: keep the 2×2 Cayley | V_ud | , | V_us | row as the scored row; add the 3×3 skew-Cayley | V_us* | as its own row labelled Selected, and relabel the rows built on the same…",
+  "decides": "Which | V_us | should the scorecard score?",
+  "statement": "Cabibbo: keep the 2×2 Cayley | V_ud | , | V_us | row as the scored row; add the 3×3 skew-Cayley | V_us* | as its own row labelled Selected, and relabel the rows built on the same 3×3 matrix (Ft*, τ_n*) Selected: they use the kaon–pion contrast R_K/π = [3]_q[4]_q, the pair (3,4) selected in the kaon-to-pion row, and one selected ingredient makes the estimate selected.",
+  "topics": [
+    "decision-cards",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep 2×2, add | V_us* | as Selected (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L27",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L27",
+      "quote": "Keep 2×2, add | V_us* | as Selected (Recommended) … Also fixes the triangle row's label"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`scripts/generate-accuracy-scorecard.py` (`ew_sel`); ACCURACY.md Table 3.4a; `folio/quantum-observable-universe/notation/glossary-estimate-status.md`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 27"
+    }
+  ],
+  "summary": "Cabibbo: keep the 2×2 Cayley | V_ud | , | V_us | row as the scored row; add the 3×3 skew-Cayley | V_us* | as its own row labelled Selected, and relabel the rows built on the same…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L27",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

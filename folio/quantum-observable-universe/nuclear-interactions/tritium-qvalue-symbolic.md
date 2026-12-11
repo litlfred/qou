@@ -1,6 +1,8 @@
-The $Q$-value for tritium :refterm[beta decay]{#beta-decay-skein} ${}^3\mathrm{H} \to {}^3\mathrm{He} + e^- + \bar\nu_e$ admits an exact closed form as a rational function of $q$.
+The $Q$-value for tritium :refterm[beta decay]{#beta-decay-skein} ${}^3\mathrm{H} \to {}^3\mathrm{He} + e^- + \bar\nu_e$ has a closed form as a rational function of $q$, once the $Q$-value is identified with the configuration sum of the branching factorisation.
 
 ## Statement
+
+*Let $q > 1$ be real, $h = q - q^{-1}$, and let $a = -h/2$ and $b = -3(q^2-1)(q^2+1)^2/(4q^3)$ be the proton and neutron channel sums of the [spectator normalisation](#def:spectator-normalization). Assume that the tritium $Q$-value is the branching configuration sum at $(Z, N) = (1, 2)$ times $m_e$, $Q = a\,b\,(a - b)\,m_e$, which is the [parity offset](#rem:positron-correction) identification $Q = (\Sigma_{\mathrm{char}} + \delta_A)\,m_e$ with $\delta_3 = 0$, a modelling input that is not derived (tracked in bean `qou-ue9e`). Then*
 
 $$
   Q({}^3\mathrm{H} \to {}^3\mathrm{He})
@@ -8,7 +10,7 @@ $$
     \times m_e
 $$
 
-This follows from the branching factorization with $(Z, N) = (1, 2)$ and $A = 3$ (the odd regime).
+The configuration sum $ab(a-b)$ is the branching factorization with $(Z, N) = (1, 2)$ and $A = 3$ (the odd regime).
 
 ## Derivation
 
@@ -22,13 +24,4 @@ $$
 
 Substituting the channel sums yields the stated closed form.
 
-## Numerical evaluation
-
-At the aether parameter $q_0$:
-
-$$
-  Q({}^3\mathrm{H} \to {}^3\mathrm{He})
-  \approx 0.0179 \;\text{MeV}.
-$$
-
-The experimental value is $Q_{\mathrm{exp}} = 0.0186$ MeV. The error is $-3.64\%$. The computation uses exactly three CODATA \cite{codata2022} inputs to fix $q_0$, with zero additional fitting.
+The evaluation at the aether parameter and the comparison with experiment are in [Tritium Q-value at the aether parameter](#rem:tritium-qvalue-evaluation).

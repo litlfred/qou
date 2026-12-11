@@ -55,6 +55,8 @@ satisfies the general request-for-input contract.
 | `question`, `reversible`, `othersPending` | | same |
 | `branch` | commands from `~/space_cats` | (qou only) |
 
+**After the answer.** The card is the question; the answer is a decision record. Write it to the decision log in the same turn ([`decision-log`](decision-log.md)): the card id as source, every option, the chosen one marked, `authority: own-tap`.
+
 ## Steps
 
 0. **Check the decision is still open.** Read

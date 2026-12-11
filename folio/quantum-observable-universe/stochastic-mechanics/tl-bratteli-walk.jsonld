@@ -19,6 +19,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-tl-bratteli-walk"
   ],
+  "cites": [
+    "references/mathlib2020"
+  ],
   "tags": [
     "temperley-lieb",
     "bratteli",
