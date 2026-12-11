@@ -23,10 +23,16 @@ coefficient ring; no reality / archimedean assumption):
    Hence "fold then delta = delta then fold" — the fold can be applied
    either side of the categorical subtraction.
 
-2. **The archimedean realisation is NONLINEAR**, so it does NOT commute
-   with the delta: in general `τ(x_n) − τ(x_p) ≠ τ(x_n − x_p)`. We
-   witness this with a concrete nonlinear `τ` (squaring) for which the
-   two orders differ — `archimedean_does_not_commute_sub`.
+2. **Commuting with every subtraction is additivity**
+   (`map_sub_iff_map_add`, any map between additive groups), so a map
+   that is not additive fails `τ(x_n − x_p) = τ(x_n) − τ(x_p)` for some
+   pair (`exists_map_sub_ne_of_not_additive`). The archimedean
+   realisation, the `Li₂^q` tower `τ(z) = Σ zⁿ/(n [n]_q)`, is real-valued,
+   so its non-additivity is proved behind the transcendental boundary:
+   `li2q_tower_not_additive` in
+   `QOU.Transcendental.Confinement.DeltaPreArchimedeanLi2qTower`.
+   `archimedean_does_not_commute_sub` (squaring over `ℤ`) is only an
+   illustration of the phenomenon.
 
 Together: **fold/unfold is valid for binding because binding is a
 pre-archimedean delta** (fold commutes with `−`), whereas the
@@ -86,5 +92,40 @@ theorem archimedean_does_not_commute_sub :
       τ xn - τ xp ≠ τ (xn - xp) := by
   refine ⟨fun x => x ^ 2, 2, 1, ?_⟩
   norm_num
+
+/-- **Commuting with every subtraction is the same as additivity.** For any map
+    `f : G → H` between additive groups,
+    `(∀ a b, f (a − b) = f a − f b) ↔ (∀ a b, f (a + b) = f a + f b)`.
+
+    (→) `a = b` gives `f 0 = 0`; `a = 0` gives `f (−b) = −f b`; then
+    `f (a + b) = f (a − (−b)) = f a − f (−b) = f a + f b`.
+    (←) an additive map is a group homomorphism, so it preserves `−`.
+
+    This is the step the narrative uses in both directions: a fold, being
+    additive, passes through the delta; a map that is not additive fails on
+    some difference. -/
+theorem map_sub_iff_map_add {G H : Type*} [AddGroup G] [AddGroup H] (f : G → H) :
+    (∀ a b, f (a - b) = f a - f b) ↔ (∀ a b, f (a + b) = f a + f b) := by
+  constructor
+  · intro h a b
+    have h0 : f 0 = 0 := by simpa using h 0 0
+    have hneg : f (-b) = -f b := by simpa [h0] using h 0 b
+    simpa [sub_neg_eq_add, hneg] using h a (-b)
+  · intro h a b
+    exact (AddMonoidHom.mk' f h).map_sub a b
+
+/-- **A non-additive map does not commute with subtraction.** If `f` fails
+    additivity somewhere, it fails `f (a − b) = f a − f b` for some `a, b`.
+    Contrapositive of `map_sub_iff_map_add`. -/
+theorem exists_map_sub_ne_of_not_additive {G H : Type*} [AddGroup G] [AddGroup H]
+    (f : G → H) (hf : ¬ ∀ a b, f (a + b) = f a + f b) :
+    ¬ ∀ a b, f (a - b) = f a - f b :=
+  fun h => hf ((map_sub_iff_map_add f).mp h)
+
+/-- `fold_commutes_sub` recovered from `map_sub_iff_map_add`: a fibre fold is
+    additive, hence commutes with every subtraction. -/
+theorem FibreFold.commutes_sub_all (f : FibreFold R) :
+    ∀ a b : R, f.toFun (a - b) = f.toFun a - f.toFun b :=
+  (map_sub_iff_map_add f.toFun).mpr f.map_add
 
 end QOU.ParticleInteractions
