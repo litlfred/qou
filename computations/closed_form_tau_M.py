@@ -445,6 +445,30 @@ def closed_form_tau_M(
     return constit_part * interface_part
 
 
+def _y_lambda_ball(n: int, q):
+    """Convention-D y_λ(q) at H_n as exact rational functions of q
+    (`y_lambda_su_n.y_lambda_su_n_symbolic`), evaluated on an Arb ball q.
+
+    Numerator and denominator are integer polynomials in q (sympy `cancel`), so the
+    evaluation is ring arithmetic on the ball: certified, no working precision."""
+    import sympy as sp
+    from y_lambda_su_n import y_lambda_su_n_symbolic
+    qs = sp.Symbol("q")
+    out = {}
+    for lam, expr in y_lambda_su_n_symbolic(n, qs).items():
+        num, den = sp.fraction(sp.cancel(sp.together(expr)))
+
+        def _horner(poly_expr):
+            coeffs = sp.Poly(poly_expr, qs).all_coeffs()
+            acc = type(q)(0)
+            for c in coeffs:
+                c = sp.Rational(c)
+                acc = acc * q + type(q)(int(c.p)) / int(c.q)
+            return acc
+        out[tuple(lam)] = _horner(num) / _horner(den)
+    return out
+
+
 def compute_tau_M_nucleon_H3(
     nucleon: Literal["p", "n"],
     q_val: mp.mpf,
@@ -565,6 +589,23 @@ def compute_tau_M_nucleon_H3(
         from hecke_exact import Ring
         word = atom_braid_word_3A(*((1, 0) if nucleon == "p" else (0, 1)), q=q_val)
         return Ring(q_val).tr(3, word)
+
+    if type(q_val).__name__ == "arb" and intra_order == "borromean":
+        # BALL PATH (bean qou-sdx10): an Arb-ball q gives a certified ball. Same
+        # trace as below, Σ_λ y_λ(q)·χ_λ(word) at H_3, with χ from the transfer in
+        # ball arithmetic (chi_general_word at a ball q) and y_λ the exact convention-D
+        # rational functions of q (y_lambda_su_n_symbolic) evaluated on the ball.
+        # No working precision is involved; the ball's width is the error.
+        from mass_at_3A_proper import atom_braid_word_3A
+        from chi_general_word import chi_all_lambda_any as _chi_any
+        word = atom_braid_word_3A(*((1, 0) if nucleon == "p" else (0, 1)))
+        chi = _chi_any(word, 3, q=q_val)
+        y = _y_lambda_ball(3, q_val)
+        total = type(q_val)(0)
+        for lam, yl in y.items():
+            if lam in chi:
+                total += yl * chi[lam]
+        return total
 
     q_mp = mp.mpf(q_val)
     if intra_order == "borromean":
