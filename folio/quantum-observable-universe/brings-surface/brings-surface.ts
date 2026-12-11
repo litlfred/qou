@@ -123,6 +123,8 @@ export default chapter({
         "sw-periods-descartes-elliptic-intro",
         "sw-period-residue-sum",
         "sw-period-residue-sum-proof",
+        "sw-period-residue-sum-circle",
+        "sw-period-residue-sum-circle-proof",
         "sw-period-residue-sum-body-order-remark",
         "sw-classical-jet-exactness",
         "sw-classical-jet-exactness-proof",

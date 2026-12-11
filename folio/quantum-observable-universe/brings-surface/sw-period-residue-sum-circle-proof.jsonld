@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sw-period-residue-sum-circle",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sw-period-residue-sum-circle",
+  "kind": "proof",
+  "title": "Proof of the residue sum on a circle and of the branch-locus algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum-circle"
+  ],
+  "text": "sw-period-residue-sum-circle-proof.md",
+  "provenance": "authored"
+}
