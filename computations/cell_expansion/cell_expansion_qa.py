@@ -63,6 +63,7 @@ PRODUCERS = {
     "trace_bond_count_cells.py": ["trace_bond_count_cells.out.md", "trace_bond_count_cells.out.json"],
     "trace_cells_a4.py": ["trace_cells_a4.out.md", "trace_cells_a4.out.json"],
     "trace_single_bond_labels.py": ["trace_single_bond_labels.out.md", "trace_single_bond_labels.out.json"],
+    "literal_cells_a4.py": ["literal_cells_a4.out.md", "literal_cells_a4.out.json"],
 }
 LIBRARIES = {"mobius_cells.py", "fcc_shapes.py", "cell_expansion_qa.py"}
 
@@ -204,6 +205,16 @@ def check_invariants(rep, D=None):
               abs(a4["b2"] - 2.9532388) < 1e-6 and abs(a4["over"]["b4_4He"] + 0.4603) < 5e-4
               and abs(a4["under"]["b4_4He"] + 0.4187) < 5e-4)
 
+    lc = json.loads((D / "literal_cells_a4.out.json").read_text())
+    ok = True
+    for var in ("over", "under"):
+        r = lc["missing"][var + "_4He_by_rank"]
+        tr = lc["trace"][var]
+        tot_trace = 4 * tr["pn"] + tr["pp"] + tr["nn"] + 2 * tr["pnn"] + 2 * tr["ppn"] + tr["ppnn"]
+        d = lc["data"]
+        tot_data = 4 * d["pn"] + d["pp"] + d["nn"] + 2 * d["pnn"] + 2 * d["ppn"] + d["ppnn"]
+        ok &= abs(sum(r.values()) - (tot_data - tot_trace)) < 1e-9
+    rep.check("invariants", "literal cells: 4He missing by rank sums to data − trace", ok)
     sb = json.loads((D / "trace_single_bond_labels.out.json").read_text())
     rep.check("invariants", "trace: one bond reads exactly 1 for all labels, ports, mirror bits",
               sb["words"] == 90 and sb["max_abs_dev_upper"] < 1e-40, f"{sb['max_abs_dev_upper']:.1e}")

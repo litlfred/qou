@@ -136,6 +136,16 @@ Premise (stated, not derived): the ground state takes a P1 routing with the most
 
 Card cmsg_01CLiYvjTLE97k3bqmy2GDQMNNNCfUn5cATJT4fqpbZx1r (recommended: dressed bonds with max-weight routing). Exact single-bond traces on two nucleons (`trace_single_bond_labels.py`; 90 words: orders bare, pn, np, pp, nn; all 9 port pairs; both mirror bits; arb at 200 bits) read **exactly one bond** in every case, |value − 1| ≤ 3e-57. So a single bond does not see labels, ports or the mirror bit, the "dressed bond" reading is identical to ν3, and max-weight routing changes nothing. The trace's label dependence starts at closed cycles: the triangle cells of §5 (³H +0.031/+0.081, ³He +0.056/+0.096 MeV), both positive and differing by ≤ 0.025 MeV between charge types. An octahedron's sub-leading label dependence is therefore carried by its cycle cells, of order tenths of an MeV, against the 125.6 MeV the charge rule assigns ²⁰⁸Pb's octahedra. Conclusion: the trace supplies no label rule at the MeV scale; the 2p2n-vs-quartet question has to be settled outside the trace (Wigner / qou-h1e0). The exact trace on the octahedron itself would need a canonical port and route rule and thousands of words at A = 6 (the dense engine takes 13 s per word at A = 4 and > 10 min at A = 5); not run.
 
+### 8.2 The missing ⁴He binding, rank by rank, read literally (owner "keep going")
+
+def:cell-term read literally takes O(T) = binding of the isolated sub-nucleus T, so the data's pp and nn pair cells are 0 (no bound system), not the deuteron value. The trace's pp and nn pair cells equal its pn cell exactly (§8.1), so its §5 cells are already literal. `literal_cells_a4.py` (production's two-body Coulomb subtracted from the trace's pp pair) gives, in MeV (data / trace / missing; over bit, under within 0.05):
+
+- pn 2.225 / 2.953 / −0.729; pp 0 / 2.798 / −2.798; nn 0 / 2.953 / −2.953
+- pnn (³H) 4.033 / 0.031 / +4.002; ppn (³He) 3.269 / 0.056 / +3.213
+- ppnn (⁴He) 4.794 / −0.460 / +5.255
+
+Inside ⁴He (4 pn, 1 pp, 1 nn, 2+2 triangles, 1 tetrahedron) the missing 11.0 MeV is **pairs −8.67, triangles +14.43, tetrahedron +5.25** (under: −8.67 / +14.25 / +5.21; total 10.80). So, read literally, the gap is not one tetrahedral cell: it is mostly rank three, plus a rank-four cell about half as large, offset by the trace binding the unbound pp and nn pairs. The trace's bond is blind to labels and to the pair's spin–isospin channel, while the data bind only the T = 0 pn pair; that difference is the whole pair-rank discrepancy. The 9.7 MeV tetrahedron of §5 is the same total redistributed by the uniform convention.
+
 ## 9. QA review (owner "make sure all compute is updated and complete … set up QA")
 
 `computations/cell_expansion/cell_expansion_qa.py` is the standing check, registered as compute-qa gates `cell-expansion` (warn, with self-test; step in `witness-staleness.yml`) and `cell-expansion-rerun` (advisory). It checks:
