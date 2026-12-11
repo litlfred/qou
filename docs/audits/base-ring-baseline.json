@@ -2576,11 +2576,11 @@
    "field-tactic": 1
   },
   "QOU/FluidDynamics/DECNavierStokes.lean": {
-   "field-class": 8,
+   "field-class": 7,
    "field-tactic": 3
   },
   "QOU/FluidDynamics/QArithmetic.lean": {
-   "field-class": 20
+   "field-class": 12
   },
   "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
    "field-class": 1
@@ -3512,7 +3512,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/A3OffBlockDerivation.lean": {
-   "field-class": 11,
+   "field-class": 9,
    "field-tactic": 1
   },
   "QOU/Nuclear/AdmissibleAgreementDeterminesClass.lean": {
@@ -3747,7 +3747,7 @@
    "field-tactic": 6
   },
   "QOU/Nuclear/GramSignature.lean": {
-   "field-class": 9,
+   "field-class": 6,
    "field-tactic": 3
   },
   "QOU/Nuclear/GreedyLadderTermination.lean": {
