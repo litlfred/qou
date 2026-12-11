@@ -50,8 +50,7 @@ theorem sort_eq_list {n : ℕ} (p : Nat.Partition n) (l : List ℕ)
     p.parts.sort (· ≥ ·) = l := by
   have hq : ((p.parts.sort (· ≥ ·) : List ℕ) : Multiset ℕ) = (l : Multiset ℕ) := by
     rw [Multiset.sort_eq]; exact hm
-  exact List.eq_of_perm_of_sorted (Quotient.exact hq)
-    (Multiset.sort_sorted _ _) hs
+  exact List.Perm.eq_of_pairwise' (Multiset.pairwise_sort _ _) hs (Quotient.exact hq)
 
 /-- `seminormalDim` from a pinned part list, via the hook-length formula. -/
 theorem seminormalDim_eq_dimHLF {n : ℕ} (p : Nat.Partition n) (l : List ℕ)

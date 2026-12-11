@@ -170,7 +170,7 @@ theorem hookLengthProduct_eq_prodHooks (μ : YoungDiagram) :
     the tracked next step — a Mathlib-upstream-scale contribution. -/
 theorem numStandardYoungTableaux_mul_hookLengthProduct (μ : YoungDiagram) :
     numStandardYoungTableaux μ * μ.hookLengthProduct = (μ.cells.card).factorial := by
-  have hl : (μ.rowLens).Pairwise (· ≥ ·) := μ.rowLens_sorted
+  have hl : (μ.rowLens).Pairwise (· ≥ ·) := μ.rowLens_sorted.pairwise
   have hpos : ∀ a ∈ μ.rowLens, 0 < a := μ.pos_of_mem_rowLens
   -- the count bridge: the genuine #SYT equals the brute-force list count of `μ`'s row lengths
   have hcount : numStandardYoungTableaux μ = SYTEnum.numSYTenum μ.rowLens := by

@@ -196,11 +196,11 @@ theorem transProj_sum (e : A ≃ₗ[R] (∀ j, B j)) :
     (∑ i, transProj e i) = LinearMap.id := by
   have hsum : (∑ i, coordProj (R := R) (B := B) i) = LinearMap.id := coordProj_sum
   ext x
-  simp only [LinearMap.coeFn_sum, Finset.sum_apply, transProj, LinearMap.comp_apply,
+  simp only [LinearMap.sum_apply, transProj, LinearMap.comp_apply,
     LinearEquiv.coe_coe, LinearMap.id_coe, id_eq]
   rw [← map_sum]
   have : (∑ i, coordProj (R := R) (B := B) i (e x)) = (∑ i, coordProj (R := R) (B := B) i) (e x) := by
-    rw [LinearMap.coeFn_sum, Finset.sum_apply]
+    rw [LinearMap.sum_apply]
   rw [this, hsum]
   simp
 
@@ -404,7 +404,7 @@ theorem mulLeft_blockScalar (γ : ι → R) :
   have hL : (LinearMap.mulLeft R (fun i => (γ i) • (1 : B i)) v) k = γ k • v k := by
     simp [LinearMap.mulLeft_apply, Pi.mul_apply]
   have hR : (∑ i, (γ i) • (coordProj (R := R) (B := B) i)) v k = γ k • v k := by
-    rw [LinearMap.coeFn_sum, Finset.sum_apply, Finset.sum_apply]
+    rw [LinearMap.sum_apply, Finset.sum_apply]
     simp only [LinearMap.smul_apply, Pi.smul_apply, coordProj, LinearMap.comp_apply,
       LinearMap.single_apply, LinearMap.proj_apply]
     rw [Finset.sum_eq_single k]
@@ -436,7 +436,7 @@ theorem mulLeft_eq_sum_transProj
     rw [← map_mul, AlgEquiv.symm_apply_apply]
   rw [hconj, hz, mulLeft_blockScalar]
   ext a
-  simp only [LinearMap.comp_apply, LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply,
+  simp only [LinearMap.comp_apply, LinearMap.sum_apply, LinearMap.smul_apply,
     AlgEquiv.toLinearMap_apply]
   rw [map_sum]
   apply Finset.sum_congr rfl
