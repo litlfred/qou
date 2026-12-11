@@ -1,51 +1,46 @@
-"""M1 rank-4 cell candidates, C1: Racah-Wigner q-6j {j j j; j j j} at the proton pin q0 (preregistered in PREREGISTRATION.md).
-Racah formula (Kirillov-Reshetikhin) with [n] = (q^n - q^-n)/(q - q^-1), spins j (integer here). Unit: E0 with
-E0 ln[2]_q0 = 2.953 MeV (PR 13472), i.e. the cell term is E0 * ln|6j|. Exact rational check at q = 1 (classical 1/6).
-Run from computations/: python3 -I probes/m1_rank4_cell/probe.py"""
-import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mtower"))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-import mtower_colour_fidelity as MC  # noqa: E402
-from mpmath import mp, mpf, sqrt, log, nstr  # noqa: E402
-mp.dps = 50
-q0 = mpf(MC.load_q_50dps()[0])
+"""M1 rank-4 cell candidates, C1: Racah-Wigner q-6j {j j j; j j j} (preregistered in PREREGISTRATION.md).
+Exact: the symbol is computed as a rational function of q with sympy (for equal spins the four Delta factors pair into
+a rational square), then evaluated at the proton pin q0 in ball arithmetic (flint arb), with the energy unit E0 of
+PR 13472 (bond_word_cupcap_probe.E0T). Classical check at q = 1: {1 1 1;1 1 1} = 1/6 exactly.
+Run from repo root: python3 -I computations/probes/m1_rank4_cell/probe.py"""
+import sys
+from pathlib import Path
+import sympy as sp
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "bond_word_cupcap"))
+import bond_word_cupcap_probe as B  # noqa: E402
+from flint import arb  # noqa: E402
+
+Q = sp.symbols("q", positive=True)
 
 
-def qint(n, q):
-    return mpf(n) if q == 1 else (q ** n - q ** (-n)) / (q - 1 / q)
+def qint(n):
+    return sp.cancel((Q ** n - Q ** (-n)) / (Q - 1 / Q)) if n else sp.Integer(0)
 
 
-def qfact(n, q):
-    out = mpf(1)
+def qfact(n):
+    out = sp.Integer(1)
     for i in range(1, n + 1):
-        out *= qint(i, q)
+        out *= qint(i)
     return out
 
 
-def delta(a, b, c, q):
-    return sqrt(qfact(a + b - c, q) * qfact(a - b + c, q) * qfact(-a + b + c, q) / qfact(a + b + c + 1, q))
+def sixj_equal(j):
+    """{j j j; j j j}_q, integer spin j: the four Delta factors are equal, so their product is Delta^4 (rational)."""
+    delta_sq = qfact(j) ** 3 / qfact(3 * j + 1)
+    s = sp.Integer(0)
+    for z in range(3 * j, 4 * j + 1):
+        s += (-1) ** z * qfact(z + 1) / (qfact(z - 3 * j) ** 4 * qfact(4 * j - z) ** 3)
+    return sp.factor(sp.cancel(delta_sq ** 2 * s))
 
 
-def sixj(j1, j2, j3, j4, j5, j6, q):
-    tri = [(j1, j2, j3), (j1, j5, j6), (j4, j2, j6), (j4, j5, j3)]
-    pre = 1
-    for t in tri:
-        pre *= delta(*t, q)
-    lo = max(sum(t) for t in tri)
-    hi = min(j1 + j2 + j4 + j5, j2 + j3 + j5 + j6, j3 + j1 + j6 + j4)
-    s = mpf(0)
-    for z in range(lo, hi + 1):
-        den = 1
-        for t in tri:
-            den *= qfact(z - sum(t), q)
-        den *= qfact(j1 + j2 + j4 + j5 - z, q) * qfact(j2 + j3 + j5 + j6 - z, q) * qfact(j3 + j1 + j6 + j4 - z, q)
-        s += (-1) ** z * qfact(z + 1, q) / den
-    return pre * s
-
-
-E0 = mpf("2.953") / log(qint(2, q0))
-print(f"q0 = {nstr(q0, 20)}  [2] = {nstr(qint(2, q0), 15)}  E0 = 2.953/ln[2] = {nstr(E0, 10)} MeV")
-print(f"classical check {{1 1 1;1 1 1}}_(q=1) = {nstr(sixj(1,1,1,1,1,1,1), 15)} (expect 1/6 = 0.1666...)")
+E0 = B.E0T
 for j in (0, 1):
-    v = sixj(j, j, j, j, j, j, q0)
-    print(f"C1 j={j}: 6j_RW = {nstr(v, 20)}   cell term E0*ln|6j| = {nstr(E0 * log(abs(v)), 10)} MeV   sign {'+' if v > 0 else '-'}")
+    expr = sixj_equal(j)
+    classical = sp.nsimplify(sp.limit(expr, Q, 1))
+    num, den = sp.fraction(sp.together(expr))
+    pn, pd = sp.Poly(num, Q), sp.Poly(den, Q)
+    ev = lambda p: sum((arb(int(c)) * B.q ** int(e[0]) for e, c in p.terms()), arb(0))
+    v = ev(pn) / ev(pd)
+    print(f"C1 j={j}: 6j_q = {expr}   (q=1: {classical})")
+    print(f"     at q0: {v.str(15)}   cell term E0*ln|6j| = {(E0 * abs(v).log()).str(10)} MeV")
