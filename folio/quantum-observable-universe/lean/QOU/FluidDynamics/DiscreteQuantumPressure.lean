@@ -37,13 +37,17 @@ What is proved (sorry-free):
   given by quantum dimensions, `Σ_B N_AB d_B = d_X d_A` gives `Q_A = deg(A) − d_X`.
 * `qp_starMesh` — eliminating a vertex with zero Laplacian by the star–mesh (one-vertex Kron)
   step leaves the pressure at every other vertex unchanged.
-* `qp_chain_bulk`, `two_sub_qtwo` — for `U_q(sl₂)` with `X` the fundamental object, the
-  bulk pressure is `2 − [2]_q = −(s − s⁻¹)²` where `s² = q`.
+* `qp_chain_bulk`, `two_sub_qtwo`, `chainQp_profile` — for `U_q(sl₂)` with `X` the
+  fundamental object, the bulk pressure is `2 − [2]_q = −(s − s⁻¹)²` where `s² = q`, the
+  pressure at `V₀` is `1 − [2]_q`, and the only nonzero gradient step is at `V₀`.
 * Tower (`qp_levelGauge`, `qp_force_eq_deg_sub`, `qp_up_sub_down`,
   `plancherel_mass_conserved`) — on the induction / restriction graph of a tower of
   algebras the level offset of the pressure is a normalisation, the intra-level force is a
   degree difference, induction and restriction pressures differ by a degree difference, and
   the Plancherel mass `∑ f ω` is the same on adjacent levels.
+* `discrete_quantum_pressure`, `tower_quantum_pressure` — the parts above bundled as the
+  statements of `prop:discrete-quantum-pressure` (a)–(g) and `prop:tower-quantum-pressure`
+  (a)–(d).
 
 What is NOT claimed: no physical identification, no scale, no numerical value of any
 observable. The amplitude used by a given application (for example quantum dimensions, or
@@ -203,6 +207,34 @@ theorem two_sub_qtwo (s : K) (hs : IsUnit s) :
   rw [← Ring.inverse_pow]
   linear_combination (-2 : K) * e
 
+/-- Quantum pressure on the half-line graph `0 — 1 — 2 — ⋯` with unit weights (the fusion
+graph of `− ⊗ V₁` on `Rep U_q(sl₂)`): vertex `0` has the single neighbour `1`, vertex
+`n + 1` has the neighbours `n` and `n + 2`. -/
+noncomputable def chainQp (d : ℕ → K) : ℕ → K
+  | 0 => -(d 1 - d 0) * Ring.inverse (d 0)
+  | n + 1 => -((d n - d (n + 1)) + (d (n + 2) - d (n + 1))) * Ring.inverse (d (n + 1))
+
+/-- Boundary vertex of the chain: if `d₁ = t·d₀`, the pressure at `0` is `1 − t`. -/
+theorem chainQp_zero (d : ℕ → K) (t : K) (h0 : IsUnit (d 0)) (hrec0 : d 1 = t * d 0) :
+    chainQp d 0 = 1 - t := by
+  have e : d 0 * Ring.inverse (d 0) = 1 := Ring.mul_inverse_cancel _ h0
+  show -(d 1 - d 0) * Ring.inverse (d 0) = 1 - t
+  rw [hrec0]
+  linear_combination (1 - t) * e
+
+/-- The chain pressure: `1 − t` at vertex `0`, `2 − t` at every bulk vertex, so the
+gradient `Q_{n+2} − Q_{n+1}` vanishes between bulk vertices and the only nonzero step is
+`Q₁ − Q₀ = 1`, at `V₀`. -/
+theorem chainQp_profile (d : ℕ → K) (t : K) (hd : ∀ n, IsUnit (d n))
+    (hrec0 : d 1 = t * d 0) (hrec : ∀ n, d n + d (n + 2) = t * d (n + 1)) :
+    chainQp d 0 = 1 - t ∧ (∀ n, chainQp d (n + 1) = 2 - t) ∧
+      (∀ n, chainQp d (n + 2) - chainQp d (n + 1) = 0) ∧ chainQp d 1 - chainQp d 0 = 1 := by
+  have h0 := chainQp_zero d t (hd 0) hrec0
+  have hb : ∀ n, chainQp d (n + 1) = 2 - t := fun n => qp_chain_bulk d t n (hd (n + 1)) (hrec n)
+  refine ⟨h0, hb, fun n => ?_, ?_⟩
+  · rw [hb (n + 1), hb n]; ring
+  · rw [hb 0, h0]; ring
+
 end Sl2
 
 section StarMesh
@@ -327,5 +359,80 @@ theorem plancherel_mass_conserved (κ : V → V → K) (ω f : V → K) (s t : F
   exact Finset.sum_congr rfl fun B _ => Finset.sum_congr rfl fun A _ => by ring
 
 end Tower
+
+section Bundle
+
+/-- **`prop:discrete-quantum-pressure`, parts (a)–(g).** (a) scale invariance; (b) additivity
+on the Cartesian product graph; (c) the Dirichlet identity for symmetric weights; (d) Bohm's
+stationary balance; (e) the fusion-graph value `deg(A) − d_X`; (f) the `U_q(sl₂)` chain:
+`1 − t` at `V₀`, `2 − t` in the bulk, the only nonzero gradient step at `V₀`, and
+`2 − (s² + s⁻²) = −(s − s⁻¹)²`; (g) invariance under star–mesh elimination of a vertex with
+zero Laplacian. -/
+theorem discrete_quantum_pressure {V W : Type*} [Fintype V] [Fintype W] [DecidableEq V]
+    [DecidableEq W] :
+    -- (a)
+    (∀ (κ : V → V → K) (a : V → K) (c : K) (A : V), IsUnit c →
+      qp κ (fun B => c * a B) A = qp κ a A) ∧
+    -- (b)
+    (∀ (κ : V → V → K) (μ : W → W → K) (a : V → K) (b : W → K) (A : V) (A' : W),
+      IsUnit (a A) → IsUnit (b A') →
+      qp (boxProd κ μ) (fun p => a p.1 * b p.2) (A, A') = qp κ a A + qp μ b A') ∧
+    -- (c)
+    (∀ (κ : V → V → K), (∀ A B, κ A B = κ B A) → ∀ (a : V → K), (∀ A, IsUnit (a A)) →
+      2 * ∑ A, a A ^ 2 * qp κ a A = ∑ A, ∑ B, κ A B * (a A - a B) ^ 2) ∧
+    -- (d)
+    (∀ (κ : V → V → K) (a U : V → K) (E : K) (A : V), IsUnit (a A) →
+      -lap κ a A + U A * a A = E * a A → qp κ a A = E - U A) ∧
+    -- (e)
+    (∀ (N : V → V → K) (d : V → K) (dX : K) (A : V), IsUnit (d A) →
+      ∑ B, N A B * d B = dX * d A → qp N d A = (∑ B, N A B) - dX) ∧
+    -- (f)
+    (∀ (d : ℕ → K) (t : K), (∀ n, IsUnit (d n)) → d 1 = t * d 0 →
+      (∀ n, d n + d (n + 2) = t * d (n + 1)) →
+      chainQp d 0 = 1 - t ∧ (∀ n, chainQp d (n + 1) = 2 - t) ∧
+        (∀ n, chainQp d (n + 2) - chainQp d (n + 1) = 0) ∧ chainQp d 1 - chainQp d 0 = 1) ∧
+    (∀ s : K, IsUnit s → 2 - (s ^ 2 + Ring.inverse (s ^ 2)) = -(s - Ring.inverse s) ^ 2) ∧
+    -- (g)
+    (∀ (κ : V → V → K) (a : V → K) (v A : V), κ v v = 0 → IsUnit (∑ C, κ v C) →
+      lap κ a v = 0 →
+      -(lapOn (Finset.univ.erase v) (starMesh κ v) a A) * Ring.inverse (a A) = qp κ a A) :=
+  ⟨fun κ a c A hc => qp_smul κ a c hc A,
+   fun κ μ a b A A' hA hA' => qp_boxProd κ μ a b A A' hA hA',
+   fun κ hsym a ha => two_mul_sum_sq_qp κ hsym a ha,
+   fun κ a U E A hA h => qp_eq_of_stationary κ a U E A hA h,
+   fun N d dX A hA h => qp_fusion N d dX A hA h,
+   fun d t hd h0 h => chainQp_profile d t hd h0 h,
+   fun s hs => two_sub_qtwo s hs,
+   fun κ a v A hvv hD hh => qp_starMesh κ a v A hvv hD hh⟩
+
+/-- **`prop:tower-quantum-pressure`, parts (a)–(d).** On a level-graded graph: (a) the level
+gauge changes the pressure only through the ratio `g_{ℓ(A)+1}/g_{ℓ(A)}`; (b) the intra-level
+force is a difference of up-degrees; (c) induction and restriction pressures differ by the
+degree difference minus `c − c'`; (d) the Plancherel mass is the same on adjacent levels. -/
+theorem tower_quantum_pressure {V : Type*} [Fintype V] :
+    -- (a)
+    (∀ (κ : V → V → K) (a : V → K) (lvl : V → ℕ) (g : ℕ → K) (c : K) (A : V),
+      (∀ B, κ A B ≠ 0 → lvl B = lvl A + 1) → IsUnit (a A) → IsUnit (g (lvl A)) →
+      ∑ B, κ A B * a B = c * a A →
+      qp κ (fun B => g (lvl B) * a B) A =
+        (∑ B, κ A B) - g (lvl A + 1) * Ring.inverse (g (lvl A)) * c) ∧
+    -- (b)
+    (∀ (κ : V → V → K) (a : V → K) (c : K) (A B : V), IsUnit (a A) → IsUnit (a B) →
+      ∑ C, κ A C * a C = c * a A → ∑ C, κ B C * a C = c * a B →
+      qp κ a B - qp κ a A = (∑ C, κ B C) - (∑ C, κ A C)) ∧
+    -- (c)
+    (∀ (κ : V → V → K) (ω f : V → K) (c c' : K) (A : V), IsUnit (ω A) → IsUnit (f A) →
+      ∑ B, κ A B * ω B = c * ω A → ∑ B, κ B A * f B = c' * f A →
+      qp κ ω A - qp (fun X Y => κ Y X) f A = ((∑ B, κ A B) - (∑ B, κ B A)) - (c - c')) ∧
+    -- (d)
+    (∀ (κ : V → V → K) (ω f : V → K) (s t : Finset V),
+      (∀ A ∈ s, ∑ B ∈ t, κ A B * ω B = ω A) → (∀ B ∈ t, ∑ A ∈ s, κ A B * f A = f B) →
+      ∑ A ∈ s, f A * ω A = ∑ B ∈ t, f B * ω B) :=
+  ⟨fun κ a lvl g c A hgr hA hg heig => qp_levelGauge κ a lvl g c A hgr hA hg heig,
+   fun κ a c A B hA hB heA heB => qp_force_eq_deg_sub κ a c A B hA hB heA heB,
+   fun κ ω f c c' A hω hf hup hdn => qp_up_sub_down κ ω f c c' A hω hf hup hdn,
+   fun κ ω f s t hup hdn => plancherel_mass_conserved κ ω f s t hup hdn⟩
+
+end Bundle
 
 end QOU.FluidDynamics.DiscreteQuantumPressure

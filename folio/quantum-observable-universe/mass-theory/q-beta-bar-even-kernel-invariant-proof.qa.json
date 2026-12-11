@@ -98,6 +98,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "999c7315f712",
+          "ts": "8454e2b7729f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:26:57.000Z",
+        "reviewed_sha": "a764ff19e00191e67347b4e185db90b4fbeea548",
+        "evidence": "No sorry/admit/TODO in the proof; the claims checked step by step (hbar_{q^{-1}} = -q hbar_q; t-expansion including b^2'(1) = 0 from bar-evenness). The earlier entry was a generic drain placeholder."
       }
     ],
     "da-vacuous": [
@@ -254,6 +271,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "proof:11-18 'Both factors are bar-even … ħ_q⁴ = t⁴ + O(t⁵) — the odd-in-t content … which the bar-even ladder absorbs trivially'; the same .lean `bar_even_test_n2` gives (1 − b²ħ⁴) − (1 − b²q⁴ħ⁴) = b²ħ⁴(q⁴ − 1) ≠ 0 for q>1; the iff (md:7) is never proved",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "999c7315f712",
+          "ts": "8454e2b7729f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:26:57.000Z",
+        "reviewed_sha": "a764ff19e00191e67347b4e185db90b4fbeea548",
+        "evidence": "The statement was restated (the unproved 'iff' is gone; items 1-3 now claim bar-evenness of H, failure of bar-evenness of 1 - b^2 hbar^4 with the exact difference, and failure of evenness in t). The proof derives each: item 1 from bar-invariance of [2]_q and h^2; item 2 from hbar_{q^{-1}} = -q hbar_q, giving the displayed difference -b^2 hbar^4 (q^4 - 1); item 3 now also accounts for the t-dependence of b^2 (bar-even, so b^2 = 3/4 + O(t^2)), giving t^5 coefficient -3. A key-idea opening was added. Lean divergence: QOU.QBeta.BarEvenInvariant.bar_even_quadratic_term_in_t_squared proves only the ring identity 1 - b^2 hbar^4 = 1 - (b hbar^2)^2."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -451,6 +485,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "999c7315f712",
+          "ts": "8454e2b7729f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:26:57.000Z",
+        "reviewed_sha": "a764ff19e00191e67347b4e185db90b4fbeea548",
+        "evidence": "Statement and proof now agree: three elementary, fully argued items with the key contrast (symmetric quantum integers vs the asymmetric hbar_q) stated up front. No measured value enters."
       }
     ],
     "expo-milnor-clarity": [
@@ -645,6 +696,23 @@
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-invariant-proof.md:18: and higher, which the bar-even ladder absorbs trivially). $\\blacksquare$"
+      },
+      {
+        "field_hash": {
+          "md": "999c7315f712",
+          "ts": "8454e2b7729f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:26:57.000Z",
+        "reviewed_sha": "a764ff19e00191e67347b4e185db90b4fbeea548",
+        "evidence": "Re-read: no editorial asides, evaluations or audit narration; the proof states the contrast and the three computations."
       }
     ],
     "voice-scholarly-default": [
@@ -1160,7 +1228,7 @@
           "in_degree": 0,
           "cone_size": 132,
           "depth": 46,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1704,6 +1772,23 @@
         "severity": "minor",
         "evidence": "Sweep damage inside the proof's one citation: 'b^2(q) is a manifest q-rational that satisfies b^2(q^{-1}) = b^2(q) exactly (verified in the canonical formalism chain)'. 'the canonical formalism' is this chapter's token substitution for a script or block name (86 occurrences across 54 mass-theory .md files), so the parenthesis names nothing and the sentence does not parse as English.",
         "notes": "PROPOSED (not applied - restoring the erased reference is a sweep-repair task and I will not guess the name): restore the object. The claim itself needs no citation to stand - it is exact and one line to check - so an acceptable alternative is to delete the parenthesis and give the substitution instead."
+      },
+      {
+        "field_hash": {
+          "md": "999c7315f712",
+          "ts": "8454e2b7729f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:26:57.000Z",
+        "reviewed_sha": "a764ff19e00191e67347b4e185db90b4fbeea548",
+        "evidence": "The flagged parenthesis 'verified in the canonical formalism chain' no longer appears; every sentence names a mathematical object."
       }
     ],
     "wall-base-ring-minimal": [

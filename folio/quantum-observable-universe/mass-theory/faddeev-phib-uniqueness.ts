@@ -8,6 +8,7 @@ export default proposition({
     ref: "qou:QOU.Transcendental.Nuclear.PhiBProdUniquenessMeromorphic.phiBProd_uniqueUpToScalar_of_meromorphic",
   },
   uses: [],
+  proofs: ["prf:faddeev-phib-uniqueness"],
   cites: [
     "faddeev1995",
     "faddeev1994",

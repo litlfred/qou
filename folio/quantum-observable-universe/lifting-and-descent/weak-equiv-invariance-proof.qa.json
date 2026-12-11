@@ -265,6 +265,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] library ref: `impl_weak_equiv_invariance` + `invariance_active` are class fields (self-assuming); the hashed sibling carries `invariance` as a structure field and proves only transitivity of an assumed equality. S↔P: the chain τ^{(n)}(a | _n) = τ^{(m)}(a"
+      },
+      {
+        "field_hash": {
+          "md": "cfa5b08b4566",
+          "ts": "7080ff98d2b0"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:27:43.000Z",
+        "reviewed_sha": "619ffc9fe0d7196a637e1d20efc4deb9d6f961ec",
+        "notes": "Chain tau^(n)(a|_n) = tau^(m)(a|_m) now derived step by step: the vacuum family satisfies tau^(n).d_{n+1} = tau^(n+1) (unit/counit preserved by Hopf ascent and restriction), a|_n = d_{n+1}(a|_{n+1}), and a zigzag changes level one step at a time; the Haar-averaging and 'adjoint preserves Haar state' steps are gone. Warn: conditional on A = O(G) for the vacuum family and on the unverified cosimplicial structure; Lean weak_equiv_invariance assumes the conclusion via class fields, as the proof says."
       }
     ],
     "da-lean-narrative-divergence": [

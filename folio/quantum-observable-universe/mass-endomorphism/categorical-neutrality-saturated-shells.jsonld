@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-neutrality-saturated-shells",
+  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:categorical-neutrality-saturated-shells",
-  "kind": "proposition",
+  "label": "conj:categorical-neutrality-saturated-shells",
+  "kind": "conjecture",
   "title": "Categorical neutrality of saturated shells: full-twist identity action on $\\Phi_n$ at magic $n$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-mass-endomorphism"

@@ -12,6 +12,7 @@ PRECISION: radial and angular 1D tables are computed in mpmath at set_compute_dp
 float64 interpolation of those tables, for rendering only. No number here is a result.
 """
 import sys, os, json
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import mpmath as mp
 import numpy as np
 try:
@@ -93,4 +94,4 @@ def main(path):
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "ho_shell_orbitals.png"
-    info = main(out); print(json.dumps({k: v for k, v in info.items() if k != "panels"}))
+    info = main(out); print(json.dumps({k: v for k, v in info.items() if k != "panels"}, default=_mpfj))

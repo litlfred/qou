@@ -1,14 +1,7 @@
-The saturation condition selects torus knots whose Seifert genus matches the ambient surface's geometric genus. By the genus-$4$ uniqueness proposition, the only such torus knots are $T_{2,9}$ (crossing number $9$) and $T_{3,5}$ (crossing number $10$).
+The content of the proposition is arithmetic once the selection rule is fixed. The rule asks a force-carrier knot to use the whole genus of Bring's surface, so its Seifert genus must be $4$. Torus knots of genus $4$ are few because the genus of $T_{m,n}$ is a product formula, and a product equal to $8$ has only two factorisations that give a knot.
 
-**Corollary (categorical complexity of the force-carrier sector).**
-*Working over $R = \mathbb{Z}[q^{\pm 1/2}, (q - q^{-1})^{-1}]$, the categorical $q$-dimensions assigned to the two force-carrier objects are $\dim_q T_{2,9} = [9]_q$ and $\dim_q T_{3,5} = [10]_q$ (the $q$-deformed crossing numbers). The total complexity of the force-carrier sector is*
+**The selection rule is a hypothesis.** The statement requires $g(K) = g(\Sigma_4) = 4$ for a torus knot to saturate $H_1(\Sigma_4, \mathbb{Z}) \cong \mathbb{Z}^8$. This equality serves as the definition of a saturating force carrier and is not derived from the geometry of $\Sigma_4$. What follows is the classification of the knots that meet it.
 
-$$
-  \dim_q\bigl(T_{2,9}\bigr)
-  \cdot
-  \dim_q\bigl(T_{3,5}\bigr)
-  \;=\;
-  [9]_q \cdot [10]_q \,\in\, R.
-$$
+**Solving the genus equation.** For $2 \leq m \leq n$ with $\gcd(m, n) = 1$ the torus knot $T_{m,n}$ has genus $(m-1)(n-1)/2$ ([genus-$4$ classification](#prop:torus-knot-genus-four-unique)). Genus $4$ means $(m-1)(n-1) = 8$. With $m - 1 \leq n - 1$ the factorisations of $8$ are $1 \cdot 8$ and $2 \cdot 4$, giving $(m, n) = (2, 9)$ and $(3, 5)$. Both pairs are coprime, so both are knots. No other factorisation exists, so the force-carrier sector is exactly $\{T_{2,9}, T_{3,5}\}$.
 
-$\square$
+**Crossing numbers.** The crossing number of $T_{m,n}$ is $\min\bigl(m(n-1),\, n(m-1)\bigr)$, which is $n(m-1)$ when $m \leq n$. This gives $9$ for $T_{2,9}$ and $10$ for $T_{3,5}$, so the two force carriers are told apart by their crossing numbers. $\square$

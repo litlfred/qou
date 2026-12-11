@@ -6,7 +6,7 @@ Let $\mathfrak{S}_q$ be the :refterm[categorical action]{#categorical-action}. T
    $$
    where $T_q$ is the stress-energy endomorphism constructed from the gauge and matter terms. The equation remains a hypothesis; its trace coefficient $-\tfrac12$ is derived, given that the gravity term is the Palatini four-form, in [the trace-reversal contraction](#prop:palatini-trace-reversal). That follows from named choice N28, which identifies the categorical gravity term $\mathrm{tr}(q \cdot R_{\int})$ with that four-form; then the left-hand side is the variation of the gravity term in the frame rather than in $\int_A$; the source $T_q$ is not yet defined as a variation of the gauge and matter terms.
 
-2. **Vary $\nabla$ (gauge reading)**: $\delta\mathfrak{S}_q / \delta\nabla = 0$ yields the *categorical Yang--Mills equation*:
+2. **Vary $\nabla$ (gauge reading)**: assume that $\int_A \circ \mathrm{tr}_A$ vanishes on covariantly exact forms (the Stokes property). Then $\delta\mathfrak{S}_q / \delta\nabla = 0$ yields the *categorical Yang--Mills equation*:
    $$
      d_\nabla \star_q F_\nabla =  \star_q J_\psi,
    $$

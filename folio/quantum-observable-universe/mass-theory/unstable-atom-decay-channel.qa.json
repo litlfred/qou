@@ -1998,6 +1998,24 @@
         "reviewed_sha": "a5b6a61db09f7c8c21533bc71258f15761f886db",
         "evidence": "Full read of the proposition as restated in #8888 (head a5b6a61d) against decay_channel in the sibling .lean. The STATEMENT now matches the Lean. The PROOF block (unstable-atom-decay-channel-proof.md, untouched by this PR) still argues the old, stronger claim: it derives lambda* from an LP relaxation (\"the relaxation is the convex hull of integer solutions\", \"the unique optimal vertex\" of a cone with no objective) and asserts generic uniqueness, none of which is the Lean argument (selection is a hypothesis). Narrative and Lean still prove different things; pre-existing fail on main, not introduced by this PR, but not resolved by the restatement.",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "0f9fc90dfa33",
+          "ts": "6f3edb125a8f",
+          "lean": "82458b96ae28",
+          "lean_statement": "51981c205027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:16.125Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref corrected to QOU.BraidKnot.UnstableAtom.decay_channel (mass-theory sibling .lean, sorry-free): with the LP-duality selection input as hypothesis (as the statement assumes), any two minimisers coincide; and IVT gives E(lambda*,q*)=0 on [q1,q2]. Matches the two numbered claims; existence excluded as in the statement."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -4181,6 +4199,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T10:22:28.283Z",
+  "updated_at": "2026-12-07T18:40:16.125Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

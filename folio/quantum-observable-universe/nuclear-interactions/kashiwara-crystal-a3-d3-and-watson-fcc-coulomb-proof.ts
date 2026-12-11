@@ -9,7 +9,7 @@ export default proof({
     "prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb",
   ],
   lean: {
-    ref: "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.watson_cserti_harmonic_nn_identity",
+    ref: "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_package",
   },
   authorNotes: [
     {

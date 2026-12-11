@@ -1,4 +1,4 @@
-In the unrescaled [q-NS system](#def:q-navier-stokes), taking $q \to 1^+$ sends both the :refterm[quantum pressure]{#quantum-pressure} $Q_q$ and the induced viscosity $\nu_q = (q - 1)/(2q)$ to zero, so the formal unrescaled limit is the inviscid Euler equation; recovering a fixed kinematic viscosity $\nu > 0$ requires rescaling space and time by $c_q = 1/(q - 1)$ or adjoining an independent viscosity. On $\mathbb{R}^3$, the classical unforced incompressible Navier--Stokes equation takes the form
+In the unrescaled [q-NS system](#def:q-navier-stokes), taking $q \to 1^+$ sends both the [Madelung quantum potential](#rem:madelung-fluid) $Q_q$ and the induced viscosity $\nu_q = (q - 1)/(2q)$ to zero, so the formal unrescaled limit is the inviscid Euler equation; recovering a fixed kinematic viscosity $\nu > 0$ requires rescaling space and time by $c_q = 1/(q - 1)$ or adjoining an independent viscosity. On $\mathbb{R}^3$, the classical unforced incompressible Navier--Stokes equation takes the form
 
 $$
   \partial_t v + (v \cdot \nabla)v = -\nabla p + \nu\Delta v,

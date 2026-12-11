@@ -40,12 +40,11 @@ theorem n4_iff {κ : Type} (W : κ → Opens X) (i j k l : κ) :
     N4 W i j k l ↔ ∃ t, t ∈ W i ∧ t ∈ W j ∧ t ∈ W k ∧ t ∈ W l := by
   simp only [N4, Set.Nonempty, Opens.coe_inf, Set.mem_inter_iff, SetLike.mem_coe, and_assoc]
 
-variable {ι : Type}
+variable {ι : Type} [DecidableEq ι]
 
-open Classical in
 /-- The family obtained by cutting `U v` into `A` (index `none`) and `B`
 (index `some v`). -/
-noncomputable def splitFam (U : ι → Opens X) (v : ι) (A B : Opens X) : Option ι → Opens X
+def splitFam (U : ι → Opens X) (v : ι) (A B : Opens X) : Option ι → Opens X
   | none => A
   | some i => if i = v then B else U i
 

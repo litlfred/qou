@@ -12,11 +12,11 @@ closure permutation `QOU.Knot.BraidClosure.closurePerm`. No measured value enter
 
 | term | word | closure | source of the word |
 |---|---|---|---|
-| antiparticle | same word, dual strand weights | same closure | `def:antiparticle`, owner 2026-12-05 (Route A) |
-| crossing reversal | reverse every crossing | same components | named choice N29; equals time reversal (braid inversion) on traces and on palindromic words, owner 2026-12-05 |
+| antiparticle | mirror word, dual strand weights (the CP image) | mirror closure | `def:antiparticle`, owner 2026-12-07 |
+| crossing reversal | reverse every crossing | mirror closure, same components | the mirror, parity P; time reversal T is word reversal, braid inversion is PT, owner 2026-12-07 |
 | muon | `σ₀⁴σ₁⁻¹ ∈ B₃` | `T(2,4)`, lk 2 | owner 2026-11-28 (least-crossing ladder) |
 | tau lepton | `σ₀⁶σ₁⁻¹ ∈ B₃` | `T(2,6)`, lk 3 | owner 2026-11-29 (the `T(2,6)` class) |
-| lepton | `e, μ, τ` or the neutrino | | the ladder plus the unknot |
+| lepton | `e, μ, τ` or the neutrino `σ₁ ∈ B₂` | neutrino: unknot, framing +1 | the ladder plus N8, owner 2026-12-07 |
 | W boson | `σ₀⁴ ∈ B₂` | `T(2,4)` | dictionary Table 2 |
 | Z boson | `σ₀⁶ ∈ B₂` | `T(2,6)` | dictionary Table 2, owner 2026-12-01 |
 | Higgs boson | `σ₀⁸ ∈ B₂` | `T(2,8)` | dictionary Table 2, owner 2026-11-29 |
@@ -38,10 +38,12 @@ open QOU.BraidKnot QOU.Knot.BraidClosure
 /-! ## Crossing reversal -/
 
 /-- **Crossing reversal** (the mirror). Reverse every crossing and keep the letters in order: `σᵢ ↦ σᵢ⁻¹`,
-`σᵢ⁻¹ ↦ σᵢ`. The positive crossing is the forward direction of time (named choice N29), so this
-sends a word to its mirror. Time reversal `T` is braid inversion `β ↦ β⁻¹` (owner card 2026-12-05, option A); crossing reversal equals it on every Markov trace and on palindromic words such as the electron and the pion (`QOU.BraidsAndKnots.TwoTimeReversals`). Until the same day this map was called `timeReversal`. It is *not* the antiparticle map (owner card
-2026-12-05, Route A: "weights flip"); see `antiparticle` below. Until 2026-12-05 this map was
-called `antiparticle`. -/
+`σᵢ⁻¹ ↦ σᵢ`. This sends a word to its mirror, and the mirror is parity `P` (owner ruling
+2026-12-07): it is the word part of the antiparticle map `antiparticleCP`, whose weight part is the
+dual weight (`C`). Time reversal `T` is the reversal of the word, which leaves every Markov trace
+unchanged, and braid inversion `β ↦ β⁻¹` is `PT` (owner rulings 2026-12-07;
+`QOU.BraidsAndKnots.TwoTimeReversals`). Until 2026-12-05
+this map was called `timeReversal`, and before that `antiparticle`. -/
 def crossingReversal {n : ℕ} (w : BraidWord n) : BraidWord n := w.map flipSign
 
 @[deprecated crossingReversal (since := "2026-12-05")]
@@ -151,46 +153,105 @@ structure WeightedWord (n : ℕ) where
   /-- The weight of each strand. -/
   weight : Fin n → StrandWeight
 
-/-- **Antiparticle** (`def:antiparticle`; owner card 2026-12-05, Route A). The antiparticle keeps
-the word and replaces every strand weight by its dual, `λᵢ ↦ -λᵢ`, where `λᵢ` is the whole weight
-of the strand (`T₃`, `B` and `Y` together). Crossing reversal is `crossingReversal`, a different
-involution. -/
+/-- **The Route A map** (owner card 2026-12-05, Route A: "weights flip"; superseded 2026-12-07).
+It keeps the word and replaces every strand weight by its dual, `λᵢ ↦ -λᵢ`, where `λᵢ` is the whole
+weight of the strand (`T₃`, `B` and `Y` together). This is the Route A form of `def:antiparticle`.
+Since the owner rulings of 2026-12-07 the antiparticle is the CP image `antiparticleCP`: the mirror
+word with the dual weights. This map is now only the charge-conjugation (`C`) part of it
+(`antiparticleCP_eq`). -/
 def antiparticle {n : ℕ} (x : WeightedWord n) : WeightedWord n :=
   ⟨x.word, fun i => -x.weight i⟩
 
-/-- The antiparticle has the particle's word. -/
-@[simp] theorem antiparticle_word {n : ℕ} (x : WeightedWord n) :
+/-- The Route A map keeps the word. (Not true of the antiparticle since 2026-12-07; see
+`antiparticleCP_word`.) Until 2026-12-07 this was called `antiparticle_word`. -/
+@[simp] theorem antiparticleRouteA_word {n : ℕ} (x : WeightedWord n) :
     (antiparticle x).word = x.word := rfl
+
+@[deprecated antiparticleRouteA_word (since := "2026-12-07")]
+alias antiparticle_word := antiparticleRouteA_word
 
 @[simp] theorem antiparticle_weight {n : ℕ} (x : WeightedWord n) (i : Fin n) :
     (antiparticle x).weight i = -x.weight i := rfl
 
-/-- Taking the antiparticle twice gives the particle back. -/
+/-- Taking the Route A map twice gives the particle back. -/
 theorem antiparticle_antiparticle {n : ℕ} (x : WeightedWord n) :
     antiparticle (antiparticle x) = x := by
   cases x; simp [antiparticle]
 
-/-- The antiparticle has the particle's writhe and closure: every function of the word, the
-Markov traces included, agrees on a particle and its antiparticle. -/
-theorem writhe_antiparticle {n : ℕ} (x : WeightedWord n) :
+/-- The Route A map keeps the writhe and the closure: every function of the word agrees on a
+word and its Route A image. This is false of the antiparticle since 2026-12-07, whose writhe is
+negated (`writhe_antiparticleCP`). Until 2026-12-07 this was called `writhe_antiparticle`. -/
+theorem writhe_antiparticleRouteA {n : ℕ} (x : WeightedWord n) :
     BraidWord.writhe (antiparticle x).word = BraidWord.writhe x.word := rfl
 
-theorem components_antiparticle {n : ℕ} (x : WeightedWord n) :
+@[deprecated writhe_antiparticleRouteA (since := "2026-12-07")]
+alias writhe_antiparticle := writhe_antiparticleRouteA
+
+/-- The Route A map keeps the number of closure components. Until 2026-12-07 this was called
+`components_antiparticle`; for the antiparticle see `components_antiparticleCP`. -/
+theorem components_antiparticleRouteA {n : ℕ} (x : WeightedWord n) :
     components (antiparticle x).word = components x.word := rfl
+
+@[deprecated components_antiparticleRouteA (since := "2026-12-07")]
+alias components_antiparticle := components_antiparticleRouteA
 
 /-- The total charge of a weighted word, the sum of its strand charges. -/
 def WeightedWord.charge {n : ℕ} (x : WeightedWord n) : ℚ :=
   ∑ i, (x.weight i).charge
 
-/-- The antiparticle has the opposite total charge. -/
+/-- The Route A map gives the opposite total charge. -/
 theorem charge_antiparticle {n : ℕ} (x : WeightedWord n) :
     (antiparticle x).charge = - x.charge := by
   simp [WeightedWord.charge, StrandWeight.charge_neg, Finset.sum_neg_distrib]
 
-/-- The antiparticle commutes with crossing reversal of the word. -/
+/-- The Route A map commutes with crossing reversal of the word. -/
 theorem antiparticle_crossingReversal {n : ℕ} (x : WeightedWord n) :
     antiparticle ⟨crossingReversal x.word, x.weight⟩ = ⟨crossingReversal x.word, (antiparticle x).weight⟩ :=
   rfl
+
+/-! ## The antiparticle as the CP image (owner rulings 2026-12-07) -/
+
+/-- **Antiparticle** (`def:antiparticle`; owner rulings 2026-12-07). The antiparticle is the CP
+image of the particle: the mirror word `crossingReversal x.word` (parity `P`) with every strand
+weight replaced by its dual, `λᵢ ↦ -λᵢ` (charge conjugation `C`), where `λᵢ` is the whole weight of
+the strand. On the mass it acts as `q ↦ q⁻¹`
+(`QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`), so equal particle and antiparticle
+masses are the readout rule N32 (`QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout`),
+not a consequence of this definition. -/
+def antiparticleCP {n : ℕ} (x : WeightedWord n) : WeightedWord n :=
+  ⟨crossingReversal x.word, fun i => -x.weight i⟩
+
+/-- The antiparticle's word is the mirror word. -/
+@[simp] theorem antiparticleCP_word {n : ℕ} (x : WeightedWord n) :
+    (antiparticleCP x).word = crossingReversal x.word := rfl
+
+@[simp] theorem antiparticleCP_weight {n : ℕ} (x : WeightedWord n) (i : Fin n) :
+    (antiparticleCP x).weight i = -x.weight i := rfl
+
+/-- The CP image is the Route A map (`C`) applied to the mirror word (`P`). -/
+theorem antiparticleCP_eq {n : ℕ} (x : WeightedWord n) :
+    antiparticleCP x = antiparticle ⟨crossingReversal x.word, x.weight⟩ := rfl
+
+/-- Taking the antiparticle twice gives the particle back. -/
+theorem antiparticleCP_antiparticleCP {n : ℕ} (x : WeightedWord n) :
+    antiparticleCP (antiparticleCP x) = x := by
+  cases x
+  simp only [antiparticleCP, crossingReversal_crossingReversal, StrandWeight.neg_neg]
+
+/-- The antiparticle has the negated writhe: the mirror negates the framing. -/
+theorem writhe_antiparticleCP {n : ℕ} (x : WeightedWord n) :
+    BraidWord.writhe (antiparticleCP x).word = - BraidWord.writhe x.word :=
+  writhe_crossingReversal x.word
+
+/-- The antiparticle closes to the same number of components (the mirror closure). -/
+theorem components_antiparticleCP {n : ℕ} (x : WeightedWord n) :
+    components (antiparticleCP x).word = components x.word :=
+  components_crossingReversal x.word
+
+/-- The antiparticle has the opposite total charge. -/
+theorem charge_antiparticleCP {n : ℕ} (x : WeightedWord n) :
+    (antiparticleCP x).charge = - x.charge := by
+  simp [WeightedWord.charge, StrandWeight.charge_neg, Finset.sum_neg_distrib]
 
 /-! ## Linking -/
 
@@ -243,8 +304,8 @@ def muonWord : BraidWord 3 :=
 def tauWord : BraidWord 3 :=
   [⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨1, false⟩]
 
-/-- **W boson** `W⁺`: the word `σ₀⁴ ∈ B₂`, closure `T(2,4)`; `W⁻` is its antiparticle (same word,
-dual weights). -/
+/-- **W boson** `W⁺`: the word `σ₀⁴ ∈ B₂`, closure `T(2,4)`; `W⁻` is its antiparticle, the mirror word
+`σ₀⁻⁴` with dual weights (`antiparticleCP`). -/
 def wBosonWord : BraidWord 2 := torusWord2 4 true
 
 /-- **Z boson**: the word `σ₀⁶ ∈ B₂`, closure `T(2,6)`. -/
@@ -255,19 +316,20 @@ figure-eight knot `4₁`, a different object.) -/
 def higgsBosonWord : BraidWord 2 := torusWord2 8 true
 
 /-- **Pion** `π⁺`: the meson word `σ₀² ∈ B₂` (`def:categorical-meson`); `π⁻` is its antiparticle,
-the same word with dual weights. -/
+the mirror word `σ₀⁻²` with dual weights (`antiparticleCP`). -/
 def pionPlusWord : BraidWord 2 := torusWord2 2 true
 
-/-- The time-reversed pion word `σ₀⁻²`. Until 2026-12-05 this was called `pionMinusWord`; under
-Route A the `π⁻` word is `σ₀²` itself, with dual weights. -/
+/-- The mirror pion word `σ₀⁻²`. Until 2026-12-05 this was called `pionMinusWord`. Under the CP
+image (owner rulings 2026-12-07) it is again the word of `π⁻`, which carries the dual weights; the
+name records the Route A reading (2026-12-05), when `π⁻` was `σ₀²` with dual weights. -/
 def pionTimeReversedWord : BraidWord 2 := crossingReversal pionPlusWord
 
-/-- The time-reversed electron word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, the mirror of the electron. Until 2026-12-05
-the corpus called this word the positron; under Route A the positron is `electronWord` with dual
-weights. -/
+/-- The mirror electron word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`. Under the CP image (owner rulings 2026-12-07) it is
+the positron's word, which carries the dual weights. The name records the Route A reading
+(2026-12-05), when the positron was `electronWord` with dual weights. -/
 def electronTimeReversedWord : BraidWord 3 := crossingReversal electronWord
 
-/-- The time-reversed electron is a different word from the electron: its writhe is `-3`. -/
+/-- The mirror electron word is a different word from the electron: its writhe is `-3`. -/
 theorem writhe_electronTimeReversedWord : BraidWord.writhe electronTimeReversedWord = -3 := by
   decide
 
@@ -278,9 +340,11 @@ def chargedLeptonWord : Fin 3 → BraidWord 3
   | 2 => tauWord
 
 /-- **Lepton.** A lepton is a charged lepton of generation `g` (word `chargedLeptonWord g`), or the
-neutrino (the unknot, the empty word on one strand). The neutrino carries no generation: its
-flavour is open (owner ruling 2026-11-29, option F). Antileptons are their antiparticles: the same
-words with dual weights. -/
+neutrino: the closure of `σ₁ ∈ B₂`, the unknot with framing `+1` (named choice N8, owner ruling
+2026-12-07). `B₂` has one generator, which `BraidWord 2` indexes as `0`; the paper's N8 names it
+`σ₁`. Until 2026-12-07 the neutrino was the empty word on one strand. The neutrino carries no generation: its
+flavour is open (owner ruling 2026-11-29, option F). Antileptons are their antiparticles: the mirror
+words with dual weights (`antiparticleCP`). -/
 inductive Lepton
   | charged (g : Fin 3)
   | neutrino
@@ -289,12 +353,12 @@ inductive Lepton
 /-- The strand count of a lepton word. -/
 def Lepton.strands : Lepton → ℕ
   | .charged _ => 3
-  | .neutrino => 1
+  | .neutrino => 2
 
 /-- The braid word of a lepton. -/
 def Lepton.word : (l : Lepton) → BraidWord l.strands
   | .charged g => chargedLeptonWord g
-  | .neutrino => []
+  | .neutrino => torusWord2 1 true
 
 /-! ## What the words are -/
 
@@ -358,7 +422,10 @@ theorem components_bosons :
     components_two_of_one _ (by decide), components_two_of_one _ (by decide)⟩
 
 /-- The neutrino closes to one component (the unknot). -/
-theorem components_neutrino : components Lepton.neutrino.word = 1 := by
-  simp [Lepton.word, Lepton.strands]
+theorem components_neutrino : components Lepton.neutrino.word = 1 :=
+  components_two_one_crossing _
+
+/-- The neutrino word has writhe `+1`: its closure is the unknot with framing `+1` (N8). -/
+theorem writhe_neutrino : BraidWord.writhe Lepton.neutrino.word = 1 := by decide
 
 end QOU.StandardModel.Particles

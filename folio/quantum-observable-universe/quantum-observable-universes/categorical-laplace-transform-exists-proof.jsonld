@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of existence of the categorical Laplace transform",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-exists",
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-exists",
+    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
   ],
   "text": "categorical-laplace-transform-exists-proof.md",
   "provenance": "authored"

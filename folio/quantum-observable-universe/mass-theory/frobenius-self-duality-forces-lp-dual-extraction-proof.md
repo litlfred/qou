@@ -1,3 +1,5 @@
+The argument has one idea: once the trace pairing is non-degenerate, the map $a \mapsto \tau(a \cdot -)$ identifies the algebra with its dual, so extracting an observable with $\tau$ is the same as producing a dual vector. For the operator-selection programme, the dual vectors that matter are the dual variables of its constraints, so under strong duality the extracted coefficients are shadow prices. Since the Markov trace is degenerate on $H_n$ for $n \ge 3$, the argument is run on the quotient where it is not.
+
 **Step 1: :refterm[Frobenius pairing]{#frobenius-pairing}.** The Markov trace
 $\tau : H_n(R,q) \to R$ satisfies
 $\tau(ab) = \tau(ba)$ for all $a,b \in H_n$, and
@@ -13,7 +15,7 @@ $y_{(3)} = (q^4+1)/(q^2+1)^2$, $y_{(2,1)} = q^2/(q^2+1)^2$ and
 $y_{(1^3)} = 0$ at $n = 3$, and in general every shape with three or
 more rows has $y_\lambda = 0$; so $\tau$ is degenerate on $H_n$ for
 $n \ge 3$. It descends to a non-degenerate symmetric pairing on
-$TL_n(q) = H_n/I_n$, making $(TL_n(q), \tau)$ a **Frobenius algebra**
+$TL_n(q) = H_n/I_n$, making $(TL_n(q), \tau)$ a Frobenius algebra
 in the sense of Frobenius (1903) and Nakayama (1939). Steps 2–5 are
 carried out on $TL_n(q)$; read $H_n$ there as $TL_n$.
 
@@ -62,8 +64,8 @@ $\Phi_\tau$-isomorphic to the dual feasible cone
 $D = \{u : u \succeq_\tau 0\}$. The cost functional
 $x \mapsto \tau(\Theta \cdot x)$ is, under $\Phi_\tau$,
 identified with the dual objective $u \mapsto \langle u, \Theta
-\rangle$. **Strong duality holds whenever the standard finite-
-dimensional LP regularity conditions are met** — primal
+\rangle$. Strong duality holds whenever the standard finite-
+dimensional LP regularity conditions are met: primal
 feasibility and primal boundedness (or, equivalently for the
 canonical operator-selection LP of
 [Knot operator selection as linear program with LP duality](#prop:operator-selection-lp),
@@ -71,7 +73,7 @@ existence of a strictly feasible point, i.e. Slater's
 condition). For the per-atom operator-selection LP these
 hypotheses are verified by direct construction in
 [Knot operator selection as linear program with LP duality](#prop:operator-selection-lp);
-the proposition above adds *structurally* that the primal-
+the proposition adds that the primal-
 dual identification itself does not require additional
 analytic argument because the Frobenius pairing is non-
 degenerate. Strong duality + the Frobenius identification
@@ -86,16 +88,14 @@ is, by definition, a dual-space element.
 **Corollary.** Every coefficient
 $c_\lambda \in \mathbb{R}$ that arises as a τ-extracted
 observable from a Frobenius-positivity-constrained LP is a
-**shadow price** $u_\lambda^*$ of the corresponding constraint.
-This is not a derivation; it is the structure of the
-observation frame in a Frobenius-self-dual category.
+shadow price $u_\lambda^*$ of the corresponding constraint,
+since by Step 5 such an observable is an element of the dual space.
 
 **Corollary (mass-formula coefficients are LP-dual variables).**
-By [mass-coefficient-shadow-price](#prop:mass-coefficient-shadow-price),
+Conditionally on the [mass-coefficient shadow-price conjecture](#conj:mass-coefficient-shadow-price),
 every QOU mass-formula coefficient $C_\lambda$ at every
-Hecke level $k$ is the τ-extraction of a shadow price; by the
-proposition above, this is the *only* form a τ-extracted
-observable can take in a Frobenius-self-dual category. The
+Hecke level $k$ is the τ-extraction of a shadow price; by Step 5,
+every τ-extracted observable is a dual-space element. The
 mass formula is therefore canonically a sum of LP-dual
 variables:
 

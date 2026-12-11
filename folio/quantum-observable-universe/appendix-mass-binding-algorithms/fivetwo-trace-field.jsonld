@@ -12,7 +12,10 @@
   ],
   "label": "prop:fivetwo-trace-field",
   "kind": "proposition",
-  "title": "The $5_2$ saddle cubic has discriminant $-23$: the invariant trace field is the cubic field of discriminant $-23$, and its only quadratic is $\\mathbb{Q}(\\sqrt{-23})$",
+  "title": "The $5_2$ saddle cubic is irreducible over $\\mathbb{Q}$ with discriminant $-23$, a non-square",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
+  ],
   "tags": [
     "five-two",
     "trace-field",
@@ -21,7 +24,7 @@
     "bar-odd",
     "quadratic-resolvent"
   ],
-  "leanRef": "qou:FiveTwo.disc_eq_neg_23",
+  "leanRef": "qou:FiveTwo.fiveTwo_trace_field",
   "text": "fivetwo-trace-field.md",
   "provenance": "authored"
 }

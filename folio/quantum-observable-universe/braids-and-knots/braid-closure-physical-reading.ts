@@ -10,7 +10,7 @@ export default remark({
     "prop:closure-unseen-subword",
     "rem:categorical-trace-is-the-markov-trace",
     "rem:observation-braid",
-    "prop:helicity-conservation",
+    "conj:helicity-conservation",
   ],
   cites: ["reshetikhin-turaev1990", "komendarczyk2008"],
   tags: [

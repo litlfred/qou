@@ -1,0 +1,82 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4501918e795e",
+          "ts": "9bd58813a490",
+          "lean": "38ad6e2cfc66",
+          "lean_statement": "65dc2a4cef79"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:27.463Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "grothendieck-period-proton-pin-bridge.md:31 '2. ***Unconditional Artin, prime-logarithm, pure-Tate, and formal-jet special cases.***' and :47 '3. ***Conditional four-period discharge.***' vs lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean:252-253 conclusion '(IsAlgebraic ℚ V ↔ IsAlgebraic ℚ q₀) ∧ (Transcendental ℚ V ↔ Transcendental ℚ q₀)'",
+        "notes": "lean.ref unconditional_cds1_transcendental_iff faithfully proves part 1's equivalence (IsAlgebraic Q V <-> IsAlgebraic Q q0 and the Transcendental form, over any field K with Algebra Q K, same hypotheses incl. the nonzero cleared polynomial; sorry-free, standard axioms). But the block is a three-part theorem and the ref'd declaration states none of part 1's exclusion corollaries, part 2 (weight-0, prime logs, pure Tate trdeg 1, formal-jet independence of X, -ln(1-X), Li2) or part 3 (GPC four-period discharge, Schanuel n=1); those live in separate declarations or were not located, so the ref'd Lean claims strictly less than the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "4501918e795e",
+          "ts": "9bd58813a490",
+          "lean": "38ad6e2cfc66",
+          "lean_statement": "65dc2a4cef79"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:55:35.942Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "grothendieck-period-proton-pin-bridge.md:25 '2. ***Unconditional Artin, prime-logarithm, pure-Tate, and formal-jet special cases.***' and :37 '3. ***Conditional four-period discharge.***' vs lean/QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean:252-253 conclusion '(IsAlgebraic ℚ V ↔ IsAlgebraic ℚ q₀) ∧ (Transcendental ℚ V ↔ Transcendental ℚ q₀)'",
+        "notes": "lean.ref unconditional_cds1_transcendental_iff faithfully proves part 1's equivalence (IsAlgebraic Q V <-> IsAlgebraic Q q0 and the Transcendental form, over any field K with Algebra Q K, same hypotheses incl. the nonzero cleared polynomial; sorry-free, standard axioms). But the block is a three-part theorem and the ref'd declaration states none of part 1's exclusion corollaries, part 2 (weight-0, prime logs, pure Tate trdeg 1, formal-jet independence) or part 3 (GPC four-period discharge, Schanuel n=1), so the ref'd Lean claims strictly less than the narrative. (Re-recorded to correct evidence line numbers.)"
+      },
+      {
+        "field_hash": {
+          "md": "4501918e795e",
+          "ts": "a8a438dcc48e",
+          "lean": "d5e8a96ad226",
+          "lean_statement": "edfb0f504120"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:37.419Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "severity": "minor",
+        "evidence": "grothendieck-period-proton-pin-bridge.md:27 'Across pure Tate periods, $5 A_0 - \\pi^2 = 0$, $6\\zeta(2) - \\pi^2 = 0$, and $125 S_3(2\\pi/5) - 4\\pi^3 = 0$' vs grothendieck-period-proton-pin-bridge.lean:71 '6 * (Real.pi ^ 2 / 6) - Real.pi ^ 2 = 0 ∧' (proved by ring in GrothendieckPeriodDischarge.lean:308); -proof.md:15 'Parts 1 and 2 are proved in Lean without `sorry`'",
+        "notes": "The bundle now covers parts 1-3 (sorry-free, standard axioms; part 3 via uninstantiated GPC/Schanuel classes, as stated). But the three pure-Tate relations are Lean tautologies with the periods replaced by their values, so 6 zeta(2) = pi^2 and 125 S_3(2pi/5) = 4 pi^3 (and A_0 = pi^2/5) are not proved, while the proof says 'Parts 1 and 2 are proved in Lean'. Fix: state them for riemannZeta 2 / the sine series / habiroAction (Mathlib has hasSum_zeta_two and hasSum_one_div_nat_pow_mul_sin), or say in the statement and proof that these evaluations are cited inputs."
+      },
+      {
+        "field_hash": {
+          "md": "4501918e795e",
+          "ts": "a8a438dcc48e",
+          "lean": "d5e8a96ad226",
+          "lean_statement": "edfb0f504120"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview2-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:29:03.554Z",
+        "reviewed_sha": "dc42b9ec6868fde3f231f031d8b77ba9f1eca110",
+        "notes": "'Unconditional' in part 2 means no conjecture: the three pure-Tate evaluations are classical cited results (Euler, Bernoulli formula, prop:habiro-tail-archimedean-action), and the proof now states they enter the Lean by value so only the Q[pi] collapse and trdeg 1 are formally checked; parts 1 and 3 match the Lean with conditionality disclosed."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T01:29:03.554Z"
+}

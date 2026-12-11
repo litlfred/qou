@@ -12,6 +12,7 @@ export default theorem({
   ],
   proofs: ["prf:qu-to-qou"],
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-07", body: "Item 1 made conditional (owner: \"Fix all as proposed\", 2026-12-07): the strict drop in Krull dimension and the finiteness of $d_0$ are now hypotheses, since observability does not by itself supply them. The previous text read: \"*Descent terminates.* The geometric descent tower has finite length, bounded by $\\mathrm{Krulldim} Z(\\mathrm{End}_{\\mathbf{C}}(A))$. Observability ensures each step is a strict reduction because the $G_q$-action is faithful.\" The Lean field `BranchData.riemann_hurwitz` was corrected the same day from $R_{\\mathrm{tot}} = 2d + |\\chi|$ to $R_{\\mathrm{tot}} = 2d - \\chi(S)$, matching item 4." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration qu_to_qou proves only that the Euler characteristic of the tower stays 2 − 2g, from the stability field of EulerCharStability; termination of descent, the Euler-class obstruction, Kummer persistence and the branch-point formula are not formalised." },
     {
       kind: "refined-framing",

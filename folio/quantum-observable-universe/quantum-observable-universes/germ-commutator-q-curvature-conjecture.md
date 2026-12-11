@@ -1,0 +1,3 @@
+For generic $q$, the non-cocommutativity of the Hopf structure forces the $q$-curvature $F_q$ of two independent fermionic observations at the same point to be nonzero: such observations necessarily disagree, $[\delta q_1, \delta q_2] \neq 0$.
+
+By [germ commutator and $q$-curvature](#prop:germ-commutator-q-curvature), $F_q$ is the commutator of the two increments, so the conjecture asks that the increments of two independent fermionic [observations](#def:observation) fail to commute in $H_n(R[[h]], q)$. Settling it requires identifying those increments inside the Hecke algebra and showing that their commutator survives for generic $q$.

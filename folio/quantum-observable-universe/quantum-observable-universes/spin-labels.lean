@@ -77,3 +77,24 @@ theorem SpinLabels.adjoint_dim : (SpinLabels.mk 2).cat_dim = 3 := rfl
 theorem SpinLabels.trivial_dim : (SpinLabels.mk 0).cat_dim = 1 := rfl
 
 end QOU
+
+namespace QOU.SpinLabels
+
+/-- **Spin labels.** The fibre dimension `2j + 1` determines the label: the
+map `j ↦ 2j + 1` is injective, so `V_{1/2}` is the only simple object of
+dimension `2`; the adjoint label `j = 1` has dimension `3`; and the dimensions
+of `V_{1/2} ⊗ V_{1/2} ≅ V_0 ⊕ V_1` agree. The classification of simple
+type-1 modules by `j` is cited [kassel1995, Ch. VI]. -/
+theorem spin_labels :
+    Function.Injective QOU.SpinLabels.cat_dim ∧
+      (∀ j : QOU.SpinLabels, j.cat_dim = 2 ↔ j.twice_j = 1) ∧
+      (QOU.SpinLabels.mk 2).cat_dim = 3 ∧
+      (QOU.SpinLabels.mk 1).cat_dim * (QOU.SpinLabels.mk 1).cat_dim
+        = (QOU.SpinLabels.mk 0).cat_dim + (QOU.SpinLabels.mk 2).cat_dim := by
+  refine ⟨fun a b h => ?_, fun j => ?_, rfl, rfl⟩
+  · cases a; cases b; simp only [QOU.SpinLabels.cat_dim, add_left_inj] at h; rw [h]
+  · simp [QOU.SpinLabels.cat_dim]
+
+-- Ref: [kassel1995] classification of simple U_q(sl₂)-modules
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/spin-labels.ts
+end QOU.SpinLabels

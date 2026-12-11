@@ -960,6 +960,36 @@
         "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: label references replaced by titles and the sentence naming the Lean witness reworded; the argument is the same. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Lean derives τ(MI∫) = Σ_{n<maxOrder} period n from two hypothesis fields (`tau_additive`, `graded_eq_period`) that together are the claim; the md's sum is over all n ≥ 0 (convergence is part of the claim) but the Lean truncates at a free `maxOrder`. `.ts` says `validation: \"validated\"`. S↔P: prop:mi-sw-abelianisation gives a **norm** equality ‖MI∫‖_{Jⁿ} = | a_D^{(n)}"
+      },
+      {
+        "field_hash": {
+          "md": "8cdf81973612",
+          "ts": "e30b581f7ff1"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:21:24.000Z",
+        "reviewed_sha": "ba2ae34a145f4bebb0659b88a64501c445e8b8c2",
+        "notes": "Rewritten as conditional: the jet splitting (and, for the infinite sum, convergence and continuity of tau) and the signed per-piece identity tau(n-jet piece) = a_D^(n) are named hypotheses; the proof now says the abelianisation gives only absolute values, so the signed identity is an extra phase assumption, and that the Lean covers only a finite truncation. The closed-surface integral is read as a period over a pole-enclosing cycle; the electron reading is excluded from what is proved. Hypotheses remain, so warn."
+      },
+      {
+        "field_hash": {
+          "md": "1cd7f3ffd949",
+          "ts": "e30b581f7ff1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "The statement now carries the two hypotheses (finite jet splitting, signed per-piece identification) and a bounding cycle gamma with a fixed pole set E, with the full tower conditional on convergence and continuity; the proof derives the finite identity by linearity of tau and the residue interchange from exactly these."
       }
     ],
     "da-lean-narrative-divergence": [

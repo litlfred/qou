@@ -30,7 +30,7 @@
     "mass",
     "observation"
   ],
-  "leanRef": "qou:QOU.Experimental.LocalAetherQ",
+  "leanRef": "qou:QOU.Experimental.local_aether_q_unique_root",
   "text": "local-substrate-q.md",
   "leanSource": "local-substrate-q.lean",
   "provenance": "authored"

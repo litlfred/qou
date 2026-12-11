@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-z-habiro-ring",
     "papers/quantum-observable-universe/blocks/def-habiro-ring",
-    "papers/quantum-observable-universe/blocks/cor-quantum-dilogarithm"
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
   ],
   "tags": [
     "tier:S",

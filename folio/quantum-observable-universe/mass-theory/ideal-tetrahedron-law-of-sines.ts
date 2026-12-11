@@ -17,6 +17,7 @@ export default theorem({
     validation: "leanok",
   },
   uses: ["thm:rivin-concavity-one-tetrahedron"],
+  proofs: ["prf:ideal-tetrahedron-law-of-sines"],
   cites: ["thurston1978", "neumann-zagier1985", "milnor1982"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): which needs a theory of hyperbolic $3$-manifolds that neither Mathlib nor this corpus has." },

@@ -9,7 +9,16 @@ $\sum_i \Phi_q(z_i)$ attached to $\mathfrak{H}$; it prescribes
 (ii) which operator data feed the tower argument. The only
 quantity in the definition of $\Delta_{F,G}$ that could
 conceivably depend on such a rule is $\tau(\beta_{\mathfrak{H}})$.
-The proof factors into three steps.
+
+The idea is that a convention can only change how the divergent tower is
+regularised, while the braid itself is always evaluated by a functional
+obeying the Markov axioms; since such a functional is unique, every
+convention feeds the same number into $G$. The proof has three steps:
+uniqueness of the trace, a check that each convention leaves the trace
+functional alone, and substitution into $\Delta_{F,G}$. The convention
+families are taken from their definitions in
+[Brane tower lives in the $z$-Habiro ring](#conj:brane-tower-z-habiro);
+only those definitions are used, not the conjecture stated there.
 
 **Step 1: uniqueness of the Markov trace.**  For $H_n(q)$ at
 generic $q$, the functional satisfying M1 ($\mathrm{tr}(1) = 1$),
@@ -18,9 +27,9 @@ $\mathrm{tr}^{(n)}(x \cdot \sigma_{n-1}) = z \cdot \mathrm{tr}^{(n-1)}(x)$
 with the framework parameter $z = q^{3}/(q^{2}+1)$) is unique
 ([Markov-trace uniqueness](#prop:markov-trace-frobenius-selection);
 Jones \cite{jones1987}, Wenzl \cite{wenzl1988}). Consequently any
-two evaluation routes that compute a functional obeying M1–M3 —
-seminormal-form evaluation, recursive Markov peeling, or the Wenzl
-bridge — return the *same* value $\tau(\beta)$ on any given braid
+two evaluation routes that compute a functional obeying M1–M3, such as
+seminormal-form evaluation, recursive Markov peeling or the Wenzl
+bridge, return the same value $\tau(\beta)$ on any given braid
 $\beta$, and in particular the same magnitude $|\tau(\beta)|$.
 
 **Step 2: each of the six conventions factors through the same
@@ -55,13 +64,14 @@ same categorical evaluation: none of the six prescriptions modifies
 the functional applied to $\beta_{\mathfrak{H}}$, which in each
 family obeys M1–M3 and therefore, by Step 1, equals the canonical
 Markov trace. The conventions differ only in how the divergent
-tower — a quantity that does not appear in the definition of
-$\Delta_{F,G}$ — is regularized.
+tower is regularized, and the tower does not appear in the definition of
+$\Delta_{F,G}$.
 
 **Step 3: convention-independence of $\Delta_{F,G}$.**
 Let $c$ and $c'$ be any two of these conventions. By Steps 1 and 2,
 the categorical factor computed under either convention is the
-canonical value, so
+canonical value: Step 2 says each convention applies an M1–M3 functional
+to $\beta_{\mathfrak{H}}$, and Step 1 says there is only one. Hence
 $|\tau(\beta_{\mathfrak{H}})|_c = |\tau(\beta_{\mathfrak{H}})|_{c'}$.
 The remaining ingredients $F$ and $G$ make no reference to the convention. Substituting into
 the defining formula,

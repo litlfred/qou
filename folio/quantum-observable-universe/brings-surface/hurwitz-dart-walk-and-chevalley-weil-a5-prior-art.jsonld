@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hurwitz-dart-walk-and-chevalley-weil-a5-prior-art",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hurwitz-dart-walk-and-chevalley-weil-a5-prior-art",
+  "kind": "remark",
+  "title": "Voltage-dart braid curves and non-circular cellular Chevalley–Weil theory on Bring's map",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hurwitz-dart-walk-and-chevalley-weil-a5"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-hurwitz-dart-walk-and-chevalley-weil-a5",
+  "cites": [
+    "references/hurwitz1891",
+    "references/gross-tucker1987",
+    "references/edge1978",
+    "references/ohara1991",
+    "references/thiem-vinroot2007",
+    "references/lewis-vinroot2026",
+    "references/chevalley-weil1934",
+    "references/broughton1991",
+    "references/candelori2018-chevalley-weil",
+    "references/broughton-paulhus-wootton2022",
+    "references/radhakrishnan2024",
+    "references/paulhus-wootton2025"
+  ],
+  "tags": [
+    "brings-surface",
+    "voltage-graph",
+    "hurwitz-monodromy",
+    "chevalley-weil",
+    "prior-art"
+  ],
+  "text": "hurwitz-dart-walk-and-chevalley-weil-a5-prior-art.md",
+  "provenance": "authored"
+}

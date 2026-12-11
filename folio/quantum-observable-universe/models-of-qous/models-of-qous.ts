@@ -67,16 +67,13 @@ export default chapter({
         "crossing-energy-gap-intro",
         "crossing-energy-gap",
         "crossing-energy-gap-proof",
-        "gr-substrate-geometry",
       ],
     }),
 
     // ── The symmetric point q = 1 (2026-06-11) ──────────────────────
     // Centralises the q = 1 degeneration findings adjacent to the
-    // mass-gap conjecture they interpret: channel collapse (prop),
-    // linear vanishing of the physically normalised gap (prop), the
-    // resolution-loss / ε-stratification reading (remark), and the
-    // unit-circle photonic split (remark).
+    // mass-gap conjecture they interpret: channel collapse (prop) and
+    // linear vanishing of the physically normalised gap (prop).
     section({
       title: "The symmetric point $q = 1$",
       label: "sec:symmetric-point",
@@ -84,61 +81,34 @@ export default chapter({
         "symmetric-point-intro",
         "symmetric-point-channel-collapse",
         "symmetric-point-channel-collapse-proof",
-        "symmetric-point-channel-collapse-remark",
         "physical-units-gap-linear",
         "physical-units-gap-linear-proof",
-        "symmetric-point-resolution-loss",
-        "unit-circle-photonic-sector",
       ],
     }),
 
     // ── Archimedean witnesses (R1: split from the former Archimedean specialisations section) ───
-    // The catalogue of archimedean realisations — explicit examples,
-    // not bridge/wall material.  After Rec 2 (4 Descartes-coded blocks
-    // moved out), this section holds: the intro + 6 explicit witnesses
-    // + cosmological-limits (kept here per audit minor pattern as a
-    // separate physical-limits cluster).
     section({
       title: "Archimedean witnesses",
       label: "sec:archimedean-witnesses",
       blocks: [
         "archimedean-models-intro",
-        "calabi-yau",
-        "ale",
         "instanton",
-        "irreducible-connection",
-        "self-dual-curvature",
         "reeb-decomposition",
-        "cosmological-limits",
       ],
     }),
 
     // ── Categorical-differential bridge (R1: split from the former Archimedean specialisations section) ──
-    // The "bridge" sub-section: how the categorical machinery (Levi
-    // substrate, Tanaka–Webster inner product, Heisenberg commutator, spatial-
-    // realisation functor, categorical-archimedean bridge) connects to
-    // differential-geometric witnesses on the archimedean side.
+    // Note: heisenberg-commutator-prop + heisenberg-commutator relocated to
+    // quantum-observable-universes/ (Phase 3 of chapter-restructure-2026-05-25).
     section({
       title: "Categorical-differential bridge",
       label: "sec:categorical-differential-bridge",
       blocks: [
         "categorical-differential-bridge-intro",
-        "c-substrate-via-levi",
         "webster-inner-product",
-        // heisenberg-commutator-prop + heisenberg-commutator relocated to
-        // quantum-observable-universes/ (Phase 3 of chapter-restructure-
-        // 2026-05-25). Heisenberg commutator emerges from QOU's fibre
-        // structure (uses def:quantum-planck-constant, also in QOU); the
-        // models-of-qous chapter is being repurposed as a short framing
-        // chapter and shouldn't host this depth of content.
-        "observation-archimedean",
         "spatial-realization-functor",
-        "spatial-realization-functor-remark",
-        "spatial-realization-base-generality",
         "categorical-archimedean-bridge",
         "categorical-archimedean-bridge-proof",
-        "physicist-translation",
-        "categorical-action-vs-chern-simons",
       ],
     }),
 
@@ -149,23 +119,16 @@ export default chapter({
     // retained because 3 sibling chapters (kronheimer-mrowka, reducible-
     // reps, first-order-taylor) cross-reference sec:enveloping-algebras.
     section({
-      title: "Non-Archimedean models",
-      label: "sec:non-archimedean-models",
+      title: "Non-Archimedean models, formal groups, and Witt-vector lifting",
+      label: "sec:witt-vector-lifting",
+      renamedFrom: ["sec:non-archimedean-models"],
       blocks: [
         "non-archimedean-models-intro",
         "enveloping-algebras",
-        "p-adic-realisation",
-      ],
-    }),
-    section({
-      title: "Lifting via Formal Groups and Witt Vectors",
-      label: "sec:witt-vector-lifting",
-      blocks: [
         "witt-vector-lifting-intro",
         "witt-vector-lift",
         "skew-poisson-integration",
         "skew-poisson-integration-proof",
-        "witt-lift-qou",
       ],
     }),
 
@@ -173,26 +136,46 @@ export default chapter({
     // R3 (Rec 3): Removed `finite-fields-outlook` (sec:finite-fields)
     // — was a TODO bullet outline redundant with finite-fields-intro.
     section({
-      title: "Finite fields and Jones polynomials",
+      title: "Finite-field Jones invariants, Mostow confinement, and the Archimedean wall",
       label: "sec:finite-fields",
+      renamedFrom: ["sec:archimedean-encounter"],
       blocks: [
         "finite-fields-intro",
-        "finite-field-realisation",
         "jones-polynomials",
+        "archimedean-encounter-intro",
+        "outro-models-of-qous",
       ],
     }),
 
-    // ── Mostow confinement and the Archimedean wall (narrative bridge) ─
-    // Absorbed from former Ch `encounter` (now dissolved). These blocks
-    // narrate the archimedean wall that the Archimedean-witnesses + bridge sections above
-    // specifies formally: Mostow confinement, the algebraic↔geometric
-    // rigidity pairing, and the literature bridge.
     section({
-      title: "Mostow confinement and the Archimedean wall",
-      label: "sec:archimedean-encounter",
+      title: "Задачи: Worked Problems",
+      label: "sec:models-qou-zadachi",
       blocks: [
-        "archimedean-encounter-intro",
-        "outro-models-of-qous",
+        "calabi-yau",
+        "ale",
+        "irreducible-connection",
+        "self-dual-curvature",
+        "cosmological-limits",
+        "p-adic-realisation",
+        "finite-field-realisation",
+      ],
+    }),
+
+    section({
+      title: "Notes et remarques: Notes and Remarks",
+      label: "sec:models-qou-complements",
+      blocks: [
+        "gr-substrate-geometry",
+        "symmetric-point-channel-collapse-remark",
+        "symmetric-point-resolution-loss",
+        "unit-circle-photonic-sector",
+        "c-substrate-via-levi",
+        "observation-archimedean",
+        "spatial-realization-functor-remark",
+        "spatial-realization-base-generality",
+        "physicist-translation",
+        "categorical-action-vs-chern-simons",
+        "witt-lift-qou",
       ],
     }),
 

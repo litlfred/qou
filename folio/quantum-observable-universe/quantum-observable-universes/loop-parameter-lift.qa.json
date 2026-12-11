@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fadbc42c089e",
+          "ts": "1e617602e7aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:31:01.298Z",
+        "reviewed_sha": "8fec1fea7777c2abbd4efc9c187b6f9998585c7f",
+        "notes": "Items 1-4 match loop_parameter_lift over CommRing S with q*q + d*q + 1 = 0: q*(-(q+d)) = 1; (2q+d)^2 = d^2-4; IsUnit(d^2-4) → ∀δ ∃! η, IsLoopRoot (d+δε) (q+ηε) in DualNumber S; 2q+d = 0 → any lift forces δ = 0. isLoopRoot_iff gives the coordinatewise Newton condition (2q+d)η + qδ = 0, as in the proof. Compiled v4.24.0; axioms propext/Classical.choice/Quot.sound."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "fadbc42c089e",
+          "ts": "1e617602e7aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:31:04.192Z",
+        "reviewed_sha": "8fec1fea7777c2abbd4efc9c187b6f9998585c7f",
+        "notes": "Genuine existence-uniqueness in dual numbers and branch-point obstruction; ring-first, no sorry/axiom."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T00:31:04.192Z"
+}

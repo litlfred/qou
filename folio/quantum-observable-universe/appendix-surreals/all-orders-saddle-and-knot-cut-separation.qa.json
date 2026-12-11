@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "78682c6bd4f8",
+          "ts": "b7b4960a5bdd",
+          "lean": "32582d3fc6a3",
+          "lean_statement": "c1326ce7db42"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:49:51.298Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "minor",
+        "evidence": "appendix-surreals/all-orders-saddle-and-knot-cut-separation.md:21 'On any commutative ring $R$, the Planck-sign reflection $\\hbar \\mapsto -\\hbar$ splits formal conjugate-saddle sums' vs lean/QOU/Core/AllOrdersSaddleAndGenericKnotCuts.lean:816 '(∀ (Φ : PowerSeries ℚ) (m : ℕ),' (and :411 'theorem amphichiral_conjugate_saddle_split (Φ : PowerSeries ℚ)')",
+        "notes": "Lean all_orders_saddle_and_knot_cut_separation (QOU/Core/AllOrdersSaddleAndGenericKnotCuts.lean:803, sorry-free, std axioms) matches parts 1 and 3 and the 4_1 parity/quadratic relation of part 2, by the same routes as the narrative proof; but the reflection split is proved only over Q while the statement claims it on any commutative ring. Fix: generalise amphichiral_conjugate_saddle_split and the bundled conjunct to (R) [CommRing R] (reflectSeries is already generic), or narrow the .md clause to Q."
+      },
+      {
+        "field_hash": {
+          "md": "78682c6bd4f8",
+          "ts": "b7b4960a5bdd",
+          "lean": "bf339129f635",
+          "lean_statement": "cb2856feb1cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-agreement-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:25:13.631Z",
+        "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
+        "notes": "all_orders_saddle_and_knot_cut_separation (QOU/Core/AllOrdersSaddleAndGenericKnotCuts.lean:803) now states the reflection split over any CommRing R (Type 0), plus the tier implications, uniqueness of V, c0, omega_k, 4_1 Galois parity and 288 w1^2=121 w2, the slope-gap obstruction and five-cut non-isomorphism, by the narrative's routes; checks sorry-free with propext/Classical.choice/Quot.sound only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T01:25:13.631Z"
+}

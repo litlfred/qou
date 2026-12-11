@@ -126,7 +126,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
-from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
+from canonical_braid_crossings import atom_canonical_crossings, sign_for_ctype  # noqa: E402
 
 ISOTOPES = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He"),
             (3, 3, "6Li"), (4, 4, "8Be"), (6, 6, "12C")]
@@ -153,7 +153,9 @@ def linking(Z: int, N: int, avg_sign: int) -> tuple[int, dict]:
     pos = list(range(n))
     for g, kind in word:
         a, b = comp[pos[g]], comp[pos[g + 1]]
-        sign = 1 if kind == "sigma" else (-1 if kind == "sigma_inv" else avg_sign)
+        # canonical sign, 0 for both averaged kinds, resolved to avg_sign
+        # (bean qou-odkf: raises on an unknown ctype instead of resolving it)
+        sign = sign_for_ctype(kind) or avg_sign
         if a != b:
             k = (min(a, b), max(a, b))
             twice_lk[k] = twice_lk.get(k, 0) + sign

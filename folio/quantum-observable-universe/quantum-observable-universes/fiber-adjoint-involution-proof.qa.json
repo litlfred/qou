@@ -1037,6 +1037,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes ('we' to impersonal) and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The ref is a structure, never asserted. The statement is ill-typed: σ: P(V) ↪ Ad(A) cannot be an involution (the proof's involution is 2σ(ρ) ∈ End V), and ∫_A: Ad(A) ≅ A^∨ in the diagram does not typecheck. Observability is proved by Schur, not by the non-degeneracy the statement credits."
+      },
+      {
+        "field_hash": {
+          "md": "4985f8c11411",
+          "ts": "c56ec9fc6777"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:16:35.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Rewritten: involution is now 2 sigma(rho) in End V with the one-line check (2 rho - 1)^2 = 1; observability is credited to Schur's lemma, not to non-degeneracy. Warn: Schur needs G to act irreducibly on Ad(A), while thm:su2-emergence gives only containment G in SU(2); the proof now says the vanishing holds under that extra hypothesis. Statement's diagram (int_A : Ad(A) iso A-dual) is an owner item."
+      },
+      {
+        "field_hash": {
+          "md": "c4a6d1ae26f0",
+          "ts": "c56ec9fc6777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now assumes G acts irreducibly on Ad(A); step (3) is Schur's lemma under that hypothesis. The diagram's right arrow is relabelled as the injective restriction a -> int_A mu(a x -) of the step-(1) isomorphism to Ad(A), which the proof explains."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1638,6 +1668,36 @@
         "severity": "major",
         "evidence": "The proof reaches its conclusion at 'Hence Hom(1, Ad(A)) = 0.' The next and final sentence - 'The non-degeneracy of int_A excludes any hidden global symmetry: there is no non-trivial invariant section of the adjoint bundle.' - proves nothing further; its second clause is the displayed equation restated in prose, and its first clause is interpretation. Worse, it MIS-ATTRIBUTES the result: the vanishing was derived from the SU(2) emergence theorem plus Schur's lemma, not from non-degeneracy of int_A (non-degeneracy was used only for the Frobenius isomorphism A = A-dual in the opening paragraph).",
         "notes": "NOT FIXED (structural: the fix has to choose between deleting and re-attributing, and the mis-attribution is a mathematical judgement). PROPOSED: end the proof at 'Hence Hom(1, Ad(A)) = 0. square' and move the interpretation to a follow-on remark, e.g. 'Vanishing of Hom(1, Ad(A)) says the adjoint object admits no non-trivial invariant section, i.e. no hidden global symmetry.' - stated without crediting it to int_A."
+      },
+      {
+        "field_hash": {
+          "md": "4985f8c11411",
+          "ts": "c56ec9fc6777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:16:35.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Closing interpretive sentence and the mis-attribution to non-degeneracy are gone; the proof ends with what is assumed."
+      },
+      {
+        "field_hash": {
+          "md": "c4a6d1ae26f0",
+          "ts": "c56ec9fc6777"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Closing paragraph explains why the irreducibility hypothesis is needed and what Lean assumes; no restatement of the result."
       }
     ],
     "trap-performed-warmth": [

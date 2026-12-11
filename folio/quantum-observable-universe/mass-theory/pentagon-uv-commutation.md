@@ -2,10 +2,10 @@ The pentagon identity of the quantum dilogarithm
 (:refterm[quantum Bloch group]{#quantum-bloch-group})
 
 $$
-  \Phi_q(v)\,\Phi_q(u) \;=\; \Phi_q(u)\,\Phi_q(uv)\,\Phi_q(v)
+  \Phi_q(v)\,\Phi_q(u) \;=\; \Phi_q(u)\,\Phi_q(-vu)\,\Phi_q(v)
 $$
 
-requires the quantum-torus relation $uv = q\,vu$ on its operator arguments. This remark places that relation in the brane-tower formalism and how it drives the jet-tower mass ascension.
+requires the quantum-torus relation $uv = q\,vu$ on its operator arguments; the middle argument $-vu = -q^{-1}uv$ carries the non-commutative factor ([the Faddeev–Kashaev pentagon in the quantum plane](#prop:faddeev-kashaev-pentagon-quantum-plane)). This remark places that relation in the brane-tower formalism and how it drives the jet-tower mass ascension.
 
 ## Within a single jet level — trivial commutation
 
@@ -41,12 +41,12 @@ $$
 $$
 
 on the transient summand $\ker \hat\tau_n$ between the two
-levels, where the :refterm[descent]{#descent} involution $\hat\tau_n$ separates the
+levels, where the :refterm[descent projection]{#descent-involution} $\hat\tau_n$ separates the
 descended part (where the residual $R_q$ lives) from the
 transient part (where the pentagon $q$-factor is exact).
 
 The pentagon identity
-$\Phi_q(v)\,\Phi_q(u) = \Phi_q(u)\,\Phi_q(uv)\,\Phi_q(v)$
+$\Phi_q(v)\,\Phi_q(u) = \Phi_q(u)\,\Phi_q(-vu)\,\Phi_q(v)$
 applies to the operator lift $u = \widehat U_i$, $v = \widehat
 V_j$ at adjacent jet levels $n, n+1$, and supplies the
 *inter-level ascension rule* for the jet-tower mass formula
@@ -54,7 +54,7 @@ V_j$ at adjacent jet levels $n, n+1$, and supplies the
 
 a triple product at jet level $n$ rewrites via pentagon as a
 pair plus a singleton at level $n$, leaving a residual
-$\Phi_q(uv)$ that ascends to level $n+1$.
+$\Phi_q(-vu)$ that ascends to level $n+1$.
 
 ## Proof
 
@@ -64,7 +64,7 @@ $q$-graded jet stratification, not of the scalar $\hat V_i$'s:
 1. **Hecke braid relation** at the operator level (before
    :refterm[descent]{#descent} to scalars): $\sigma_s \sigma_{s+1} \sigma_s =
    \sigma_{s+1} \sigma_s \sigma_{s+1}$ in $H_n(R, q)$.
-2. **:refterm[Descent]{#descent} involution split**: $\hat\tau_n$ separates
+2. **:refterm[Descent projection]{#descent-involution} split**: $\hat\tau_n$ separates
    $H_n(R, q)$ into $\mathrm{im}\,\hat\tau_n$ (descended,
    level-$n$ contribution) and $\ker\,\hat\tau_n$ (transient,
    ascends to level $n+1$).

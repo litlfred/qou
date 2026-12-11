@@ -32,7 +32,7 @@
     "asymptotic-expansion",
     "cumulants"
   ],
-  "leanRef": "qou:QOU.Core.GaroufalidisZagierTorsionDenominators.oeis_A301732_A301733_bridge",
+  "leanRef": "qou:QOU.Core.GaroufalidisZagierTorsionDenominators.garoufalidis_zagier_torsion_denominators",
   "text": "garoufalidis-zagier-torsion-denominators.md",
   "provenance": "authored"
 }

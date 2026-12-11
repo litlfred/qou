@@ -1,7 +1,11 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic
 import HeckeTemperleyLieb.QIntegerCanonical
+import QOU.MassTheory.skein_finiteness_bound
 
 
 /-!
@@ -73,17 +77,17 @@ theorem qInt_small_closed (q : ℝ) (hq : 1 < q) :
     have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
     linarith
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    (show (q ^ _ - q⁻¹ ^ _) / (q - q⁻¹) = _
+    (simp only [qInt, QOU.QInteger.qIntBal_def]
      rw [div_eq_iff hd]; field_simp; try ring)
 
 /-- The critical condition: [A-1]_q! > [2]_q^{A-1}.
-    At A = 5: [4]_q! > [2]_q⁴.  Proved for every `q > 1`
-    (the hypothesis `q < 2` is not used): with `b = q⁻¹`,
+    At A = 5: [4]_q! > [2]_q⁴.  Proved for every `q > 1` (the former
+    unused hypothesis `q < 2` was dropped 2026-12-07): with `b = q⁻¹`,
     `[3]_q[4]_q − [2]_q³ = [6]_q − [2]_q = q⁵ + q³ + b³ + b⁵ > 0`.
     (Was an `axiom` citing a numerical evaluation until 2026-12-05,
     bean `qou-i6cn`; owner card, option 2.) -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
-theorem q_factorial_exceeds_at_5 (q : ℝ) (hq : 1 < q) (_hq2 : q < 2) :
+theorem q_factorial_exceeds_at_5 (q : ℝ) (hq : 1 < q) :
     qFactorial q 4 > (qInt q 2) ^ 4 := by
   obtain ⟨h1, h2, h3, h4⟩ := qInt_small_closed q hq
   have hq0 : q ≠ 0 := by positivity
@@ -100,10 +104,11 @@ theorem q_factorial_exceeds_at_5 (q : ℝ) (hq : 1 < q) (_hq2 : q < 2) :
   simpa [mul_assoc] using this
 
 /-- Below A = 5: [A-1]_q! < [2]_q^{A-1}, i.e. `[3]_q < [2]_q² = [3]_q + 1`.
-    Proved for every `q > 1` (`q < 2` unused). (Was an `axiom` until
+    Proved for every `q > 1` (the unused hypothesis `q < 2` was dropped
+    2026-12-07). (Was an `axiom` until
     2026-12-05, bean `qou-i6cn`.) -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
-theorem q_factorial_bounded_below_5 (q : ℝ) (hq : 1 < q) (_hq2 : q < 2) :
+theorem q_factorial_bounded_below_5 (q : ℝ) (hq : 1 < q) :
     qFactorial q 3 < (qInt q 2) ^ 3 := by
   obtain ⟨h1, h2, h3, _⟩ := qInt_small_closed q hq
   have hq0 : q ≠ 0 := by positivity
@@ -115,33 +120,143 @@ theorem q_factorial_bounded_below_5 (q : ℝ) (hq : 1 < q) (_hq2 : q < 2) :
   have : (q + q⁻¹) * (q ^ 2 + 1 + q⁻¹ ^ 2) < (q + q⁻¹) ^ 3 := by nlinarith [hb2, e]
   simpa [mul_assoc] using this
 
-/-- The closed-form bound A_max(q) ~ π / √(4 ln q) — axiomatized as an
-    opaque approximation function (its asymptotics are the content of the
-    divergence/vanishing axioms below). -/
--- Ref: [leitner2026] §6/skein-finiteness-bound
-opaque A_max_approx (q : ℝ) : ℝ := 0
+/-- The closed-form bound `A_max(q) = π / √(4 ln q)`.
 
-/-- **External axiom (manuscript §6/skein-finiteness-bound):
-    A_max diverges as q → 1⁺.** -/
+    Until 2026-12-07 this was `opaque A_max_approx (q : ℝ) : ℝ := 0`, with its two
+    limits declared as axioms (`A_max_diverges_classical_axiom`,
+    `A_max_vanishes_strong_deformation_axiom`). Those axioms spoke about a hidden
+    symbol, so they said nothing about the closed form. The closed form is now the
+    definition, and both limits are theorems (owner card 2026-12-07, "Restate on real
+    definitions"; bean qou-zfhp). For `q ≤ 1` the logarithm is `≤ 0`, `Real.sqrt`
+    returns `0` and the quotient is `0` by Lean's convention; neither theorem uses
+    that range. -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
-axiom A_max_diverges_classical_axiom :
-    ∀ M : ℝ, ∃ q : ℝ, 1 < q ∧ A_max_approx q > M
+noncomputable def A_max_approx (q : ℝ) : ℝ := Real.pi / Real.sqrt (4 * Real.log q)
 
+/-- **A_max diverges as q → 1⁺.** Witness `q = exp t` with `t = (π / (2(|M|+1)))²`. -/
+-- Ref: [leitner2026] §6/skein-finiteness-bound
 theorem A_max_diverges_classical :
-    ∀ M : ℝ, ∃ q : ℝ, 1 < q ∧ A_max_approx q > M :=
-  A_max_diverges_classical_axiom
+    ∀ M : ℝ, ∃ q : ℝ, 1 < q ∧ A_max_approx q > M := by
+  intro M
+  set c : ℝ := |M| + 1 with hc
+  have hc0 : 0 < c := by positivity
+  set t : ℝ := (Real.pi / (2 * c)) ^ 2 with ht
+  have ht0 : 0 < t := by positivity
+  refine ⟨Real.exp t, by simpa using Real.one_lt_exp_iff.mpr ht0 |>.trans_eq' rfl, ?_⟩
+  have hsq : Real.sqrt (4 * t) = Real.pi / c := by
+    rw [show 4 * t = (Real.pi / c) ^ 2 by rw [ht]; field_simp; ring]
+    exact Real.sqrt_sq (by positivity)
+  simp only [A_max_approx, Real.log_exp, hsq]
+  rw [div_div_eq_mul_div, mul_div_assoc, mul_div_cancel₀ c Real.pi_ne_zero]
+  have := le_abs_self M; linarith
 
-/-- **External axiom (manuscript §6/skein-finiteness-bound):
-    A_max vanishes as q → ∞.** -/
+/-- **A_max vanishes as q → ∞.** Threshold `Q = exp((π/ε)²/4)`. -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
-axiom A_max_vanishes_strong_deformation_axiom :
-    ∀ ε : ℝ, 0 < ε →
-    ∃ Q : ℝ, ∀ q : ℝ, q > Q → A_max_approx q < ε
-
 theorem A_max_vanishes_strong_deformation :
     ∀ ε : ℝ, 0 < ε →
-    ∃ Q : ℝ, ∀ q : ℝ, q > Q → A_max_approx q < ε :=
-  A_max_vanishes_strong_deformation_axiom
+    ∃ Q : ℝ, ∀ q : ℝ, q > Q → A_max_approx q < ε := by
+  intro ε hε
+  refine ⟨Real.exp ((Real.pi / ε) ^ 2 / 4), fun q hq => ?_⟩
+  have hQ0 : 0 < Real.exp ((Real.pi / ε) ^ 2 / 4) := Real.exp_pos _
+  have hq0 : 0 < q := hQ0.trans hq
+  have hlog : (Real.pi / ε) ^ 2 / 4 < Real.log q := by
+    rw [Real.lt_log_iff_exp_lt hq0]; exact hq
+  have h4 : (Real.pi / ε) ^ 2 < 4 * Real.log q := by linarith
+  have hs : Real.pi / ε < Real.sqrt (4 * Real.log q) := by
+    rw [show Real.pi / ε = Real.sqrt ((Real.pi / ε) ^ 2) from
+      (Real.sqrt_sq (by positivity)).symm]
+    exact Real.sqrt_lt_sqrt (by positivity) h4
+  have hpe : 0 < Real.pi / ε := by positivity
+  unfold A_max_approx
+  rw [div_lt_iff₀ (hpe.trans hs)]
+  calc Real.pi = ε * (Real.pi / ε) := by field_simp
+    _ < ε * Real.sqrt (4 * Real.log q) := by gcongr
+
+/-! ### The boxed inequality for every `A` (`prop:skein-finiteness-bound`)
+
+`[A−1]_q! > [2]_q^{A−1}` holds exactly when `A ≥ 5`, for every `q > 1`:
+the cases `A = 2, 3, 4` fail, `A = 5` holds (`q_factorial_exceeds_at_5`), and
+each further step multiplies the left side by `[A]_q` and the right side by
+`[2]_q < [A]_q`. -/
+
+theorem qFactorial_succ (q : ℝ) (n : ℕ) :
+    qFactorial q (n + 1) = qFactorial q n * qInt q (n + 1) := by
+  simp [qFactorial, List.range_succ, List.foldl_append]
+
+/-- `[n]_q` is strictly increasing in `n` for `q > 1`. -/
+theorem qInt_lt_succ (q : ℝ) (hq : 1 < q) (n : ℕ) : qInt q n < qInt q (n + 1) := by
+  have hq0 : 0 < q := by linarith
+  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0
+  have hd : 0 < q - q⁻¹ := by linarith
+  simp only [qInt, QOU.QInteger.qIntBal_def]
+  rw [div_lt_div_iff_of_pos_right hd]
+  have h1 : q ^ n ≤ q ^ (n + 1) := pow_le_pow_right₀ hq.le (Nat.le_succ n)
+  have h1' : q ^ n < q ^ (n + 1) := by
+    rw [pow_succ]; nlinarith [pow_pos hq0 n]
+  have h2 : q⁻¹ ^ (n + 1) < q⁻¹ ^ n := by
+    rw [pow_succ]; nlinarith [pow_pos hqi0 n]
+  simp only [inv_pow] at h2 ⊢
+  linarith
+
+theorem qInt_two_lt (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 3 ≤ A) : qInt q 2 < qInt q A := by
+  induction A, hA using Nat.le_induction with
+  | base => exact qInt_lt_succ q hq 2
+  | succ n hn ih => exact ih.trans (qInt_lt_succ q hq n)
+
+theorem qInt_two_pos (q : ℝ) (hq : 1 < q) : 0 < qInt q 2 := by
+  rw [(qInt_small_closed q hq).2.1]; have : 0 < q := by linarith
+  positivity
+
+/-- For `A ≥ 5`, `[A−1]_q! > [2]_q^{A−1}`. -/
+theorem q_factorial_exceeds (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 5 ≤ A) :
+    qFactorial q (A - 1) > qInt q 2 ^ (A - 1) := by
+  obtain ⟨m, rfl⟩ : ∃ m, A = m + 5 := ⟨A - 5, by omega⟩
+  induction m with
+  | zero => exact q_factorial_exceeds_at_5 q hq
+  | succ k ih =>
+    have e : k + 1 + 5 - 1 = (k + 5 - 1) + 1 := by omega
+    rw [e, qFactorial_succ, pow_succ]
+    have h2 := qInt_two_pos q hq
+    have hlt : qInt q 2 < qInt q (k + 5 - 1 + 1) := qInt_two_lt q hq _ (by omega)
+    have hp : 0 < qInt q 2 ^ (k + 5 - 1) := pow_pos h2 _
+    calc qInt q 2 ^ (k + 5 - 1) * qInt q 2
+        < qFactorial q (k + 5 - 1) * qInt q 2 := by gcongr; exact ih (by omega)
+      _ < qFactorial q (k + 5 - 1) * qInt q (k + 5 - 1 + 1) := by
+          gcongr; exact hp.trans (ih (by omega))
+
+/-- **`prop:skein-finiteness-bound`, the boxed inequality.** For `q > 1` and
+    `A ≥ 2`, `[A−1]_q! > [2]_q^{A−1}` iff `A ≥ 5`. -/
+theorem q_factorial_exceeds_iff (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 2 ≤ A) :
+    qFactorial q (A - 1) > qInt q 2 ^ (A - 1) ↔ 5 ≤ A := by
+  refine ⟨fun h => ?_, q_factorial_exceeds q hq A⟩
+  by_contra hlt
+  have h1 := (qInt_small_closed q hq).1
+  have h2gt : 1 < qInt q 2 := by
+    rw [h1.symm]; exact qInt_lt_succ q hq 1
+  have f0 : qFactorial q 0 = 1 := by simp [qFactorial]
+  have f1 : qFactorial q 1 = 1 := by rw [qFactorial_succ, f0, h1, one_mul]
+  have f2 : qFactorial q 2 = qInt q 2 := by rw [qFactorial_succ, f1, one_mul]
+  interval_cases A
+  · have h' : qInt q 2 ^ 1 < qFactorial q 1 := h
+    rw [f1, pow_one] at h'
+    linarith
+  · have h' : qInt q 2 ^ 2 < qFactorial q 2 := h
+    rw [f2] at h'
+    nlinarith
+  · exact absurd h (not_lt.mpr (q_factorial_bounded_below_5 q hq).le)
+
+/-- **Statement of `prop:skein-finiteness-bound`.** For `q > 1` and `A ≥ 2`:
+    (i) the Skein polynomial is the product of the traced volumes, `P = ∏ᵢ V̂ᵢ`;
+    (ii) positivity of every traced volume `V̂ᵢ` (`i = 0, …, A−2`) gives `P > 0`;
+    (iii) the boxed inequality `[A−1]_q! > [2]_q^{A−1}` holds exactly when `A ≥ 5`.
+    The comparison with the sign change of the trace of the full normal form is
+    heuristic and is not part of this statement. -/
+theorem skein_finiteness_bound_statement (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 2 ≤ A) :
+    (∀ V : Fin (A - 1) → ℝ, skeinPoly V = Finset.univ.prod V) ∧
+    (∀ V : Fin (A - 1) → ℝ, (∀ i, 0 < V i) → 0 < skeinPoly V) ∧
+    (qFactorial q (A - 1) > qInt q 2 ^ (A - 1) ↔ 5 ≤ A) :=
+  ⟨skeinPoly_eq_prod, skeinPoly_pos, q_factorial_exceeds_iff q hq A hA⟩
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Transfer matrix eigenvalue ratio = q²

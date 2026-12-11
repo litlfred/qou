@@ -15,7 +15,8 @@ res['Q1_gibbs']=ok(p-(1+(q-1/q)/(q+1/q))/2) and ok((1/(1+q**-2))-p)
 from qou_substrate.precision import set_compute_dps
 import mpmath as mp
 set_compute_dps()
-qv=mp.mpf('1.109978582751380808')
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
+qv=Q_MP
 def fnum(w): return ((qv**w+qv**-w)/2)/qv**w
 fw={w:fnum(w) for w in (1,2,3,-1,-2,-3)}
 print('f_w at q0',{w:mp.nstr(v,12) for w,v in fw.items()})

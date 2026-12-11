@@ -14,7 +14,7 @@ namespace QOU.FluidDynamics
 
     The proposition is conditional on the q-NS conjecture cone
     (`conj:q-aubin-lions`, `conj:ns-counterexample`,
-    `conj:critical-exponent`, `prop:blowup-yekutieli`,
+    `conj:critical-exponent`, `def:blowup-yekutieli`,
     `conj:regularity-breakdown`).  Rather than concluding the vacuous
     `True`, this class carries the three analytic facts the
     proposition actually asserts as **explicit hypotheses**, and

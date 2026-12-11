@@ -12,9 +12,9 @@
  * Exit 0 iff every named block passes.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { checkWallSide } from "../folio-assistant/folio-assistant-sci/pipeline/qa-checkers-wall.ts";
-import { resolveCanonicalLean } from "../folio-assistant/cat-harness-tools/pipeline/qa-utils.ts";
-import { configureLeanPackages } from "../folio-assistant/folio-assistant-sci/pipeline/lean-formal-ref";
+import { checkWallSide } from "../folio-assistant-sci/pipeline/qa-checkers-wall.ts";
+import { resolveCanonicalLean } from "../cat-harness-tools/pipeline/qa-utils.ts";
+import { configureLeanPackages } from "../folio-assistant-sci/pipeline/lean-formal-ref";
 import { LEAN_PACKAGES } from "../schemas/lean-packages";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

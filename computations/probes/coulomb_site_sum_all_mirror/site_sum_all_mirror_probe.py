@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj  # noqa: E402,F401
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
@@ -110,7 +111,7 @@ def main() -> int:
     print("median |err| A>=7:", {k: n(100 * v, 4) for k, v in med.items()})
     print("Spearman rho(err, A) A>=11:", {k: n(v, 4) for k, v in rho.items()})
     print("B_fcc median signed A>=11:", n(100 * bfcc_med_signed, 4), "%")
-    print(json.dumps({k: bool(v) for k, v in checks.items()}, indent=1))
+    print(json.dumps({k: bool(v) for k, v in checks.items()}, indent=1, default=_mpfj))
     out = {"id": "coulomb-site-sum-all-mirror", "issue": 12608, "prereg": "PREREGISTRATION.md",
            "q0_anchor": "proton", "lambda_pi_fm": n(lam, 30), "d_fm": n(d, 30), "c_fcc": n(c_fcc, 30),
            "d_sphere_density_fm": n(d_sph, 30),
@@ -124,8 +125,7 @@ def main() -> int:
            "b_fcc_median_signed_A11plus": n(bfcc_med_signed, 12),
            "checks": {k: bool(v) for k, v in checks.items()},
            "allPassed": True}
-    (_HERE / "site-sum-all-mirror.witness.json").write_text(
-        json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    _awj(_HERE / "site-sum-all-mirror.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=False)
     return 0
 
 

@@ -588,6 +588,23 @@
         "severity": "minor",
         "evidence": "12 spaced em-dashes in 854 words (1.4 pct), several appending afterthoughts rather than punctuating: 'The equality is algebraic - it follows from the Hoefsmit seminormal form ...'; 'was a product-volume artifact - the simple convention ... does NOT respect ...'; 'proton/neutron distinction enters only through the inter-nucleon crossings, which are outside ...'.",
         "notes": "STRUCTURAL (spans 4 paragraphs). Proposed: convert the two appending dashes to full stops or colons; keep the genuine parentheticals."
+      },
+      {
+        "field_hash": {
+          "md": "c3d8244f53b1",
+          "ts": "24f30f1ee451"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:25:25.000Z",
+        "reviewed_sha": "8a3d9a57be5da9f8731760317ba3fe355b4ab72e",
+        "evidence": "All spaced em-dashes removed (step headers now use parentheses; the strong-duality aside uses a semicolon)."
       }
     ],
     "trap-triples": [
@@ -658,6 +675,23 @@
         "severity": "minor",
         "evidence": "Block-final closer restates the thesis after the substantive claim: 'This is the operator-level signature of Z=2/N=2 closed-shell structure in the substrate algebra; the spin-involution corollary gives the structural symmetry that pins it down.'",
         "notes": "NOT FIXED (math-adjacent, and the surrounding paragraph carries sweep damage - see trap-nonspeakable). Proposed: drop the clause after the semicolon."
+      },
+      {
+        "field_hash": {
+          "md": "c3d8244f53b1",
+          "ts": "24f30f1ee451"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:25:25.000Z",
+        "reviewed_sha": "8a3d9a57be5da9f8731760317ba3fe355b4ab72e",
+        "evidence": "The closed-shell closing restatement is gone; an opening paragraph states the symmetry-plus-duality idea once and the proof ends on the corollary's own argument."
       }
     ],
     "trap-performed-warmth": [
@@ -712,6 +746,23 @@
         "severity": "minor",
         "evidence": "Sweep damage renders a sentence ungrammatical: 'Operator-level signature. The / the canonical formalism / (per prop:operator-selection-lp) confirms that ...' reads 'The the canonical formalism confirms'. Two further standalone 'in the canonical formalism' lines stand in for a script name (3 occurrences in this block).",
         "notes": "NOT FIXED - the original script name is unrecoverable from the block. Proposed: restore the producer name and cite its witness. See also the dead witness path in the report."
+      },
+      {
+        "field_hash": {
+          "md": "c3d8244f53b1",
+          "ts": "24f30f1ee451"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:25:25.000Z",
+        "reviewed_sha": "8a3d9a57be5da9f8731760317ba3fe355b4ab72e",
+        "evidence": "All 'the canonical formalism' placeholders removed ('The the canonical formalism confirms' gone); capitalised 'NOT established' and bold emphasis replaced by plain wording."
       }
     ]
   }

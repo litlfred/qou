@@ -644,7 +644,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -991,6 +991,40 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Diff added a 'Scope of the LP-relaxation argument' paragraph (prf:1) that concedes the earlier root defect: the existential form of stability is satisfied by x = 0, so every atom is stable under it and the ILP-infeasibility premise of the proof body never holds. It says that under the universal form the violated constraint is read as argmin_gamma (G(q) x(K,q))_gamma for a non-negative NF vector, and that the signed case and generic uniqueness 'remain open'. That is an improvement in honesty, but the proof body is unchanged and still rests on the conceded existential form, with the same false steps: 'the relaxation is the convex hull of integer solutions' and 'the unique optimal vertex' of the cone {x >= 0 : Gx >= 0}, which has no objective; uniqueness only 'generically, off the boundary variety'. The statement (unstable-atom-decay-channel.md:1) still claims lambda* is well-defined and unique for every unstable K, which the new scope paragraph itself says is open. The proof does not establish the statement. No photon/electron/quark ruling conflict."
+      },
+      {
+        "field_hash": {
+          "md": "4b2434f839f5",
+          "ts": "63fa7ec9fa8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:58.000Z",
+        "reviewed_sha": "6c4dbc83add1087b56a4c86d6084d0dd0995cd5f",
+        "evidence": "The statement was restated (2026-11-21) to uniqueness under the assumed LP-duality selection input plus an IVT clause, with existence excluded. The proof was stale (LP relaxation, 'unique optimal vertex', x = 0 concession); it is rewritten to prove exactly the restated statement: (1) two minimisers both equal lambda* by the selection hypothesis off the boundary variety; (2) intermediate value theorem. It states plainly that it is conditional on the selection input of prop:mass-coefficient-shadow-price and proves no existence. Matches Lean decay_channel (hsel hypothesis + IVT)."
+      },
+      {
+        "field_hash": {
+          "md": "5c577ec1d7da",
+          "ts": "63fa7ec9fa8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T17:33:43.000Z",
+        "reviewed_sha": "fd6edde87bb271b6a16867e3e92746bc2dcf6449",
+        "evidence": "Re-stamped after merging main: the cited result is now conj:mass-coefficient-shadow-price, and the proof says it is conditional on it; argument otherwise unchanged."
       }
     ],
     "da-lean-narrative-divergence": [

@@ -12,13 +12,13 @@ $$
   Q_q =  -\frac{\hbar_q^2}{2}\frac{\Delta_q\sqrt{\rho}}{\sqrt{\rho}},
 $$
 
-where $Q_q$ is the $q$-deformed :refterm[quantum pressure]{#quantum-pressure}.
+where $Q_q$ is the $q$-deformed Bohm quantum potential, called the quantum pressure term in Madelung hydrodynamics. It is a scalar potential in the Euler equation, not the thermodynamic :refterm[quantum pressure]{#quantum-pressure} $P_q = -\partial F_q/\partial V_q$ of the information-theory chapter. Its discrete form is the discrete quantum pressure.
 
 **$|\psi|^2$ as fluid density; $q$ as :refterm[brane]{#brane} thickness.**
-The [aether parameter](#def:aether-parameter) $q$ modulates the effective thickness of the quantum fluid. Near $q \approx 1$, the quantum pressure vanishes ($Q_q \approx 0$) and the system reduces to ordinary inviscid flow. At $q \gg 1$, $Q_q$ dominates; the fluid strongly resists compression. This resistance acts as the inertial mass of the brane.
+The [aether parameter](#def:aether-parameter) $q$ modulates the effective thickness of the quantum fluid. The prefactor of $Q_q$ is $\hbar_q^2/2$ with $\hbar_q = 1 - q^{-1}$. As $q \to 1$ it tends to $0$ and the Euler equation loses the $Q_q$ term; as $q \to \infty$ it increases to $1/2$. No relation between $Q_q$ and inertial mass is derived.
 
-**Zero-information state $|\psi|^2 = 0$.**
-The vacuum $\psi = 0$ carries no medium, no vortex, and no fermion. It lies outside the support of all harmonic modes filtered by the [algebraic filter](#rem:algebraic-filter). As $q \to 1$, $\hbar_q \to 0$: the vacuum represents the state of maximal classical certainty.
+**The state $\psi = 0$.**
+At $\psi = 0$ the density is $\rho = 0$, the phase $S$ is undefined, and $Q_q$ is undefined because it divides by $\sqrt{\rho}$. The Madelung variables $(\rho, v)$ therefore do not cover $\psi = 0$, and the quantum potential assigns it no value. The discrete form requires the same: the discrete quantum pressure is defined only where the amplitude is nonzero.
 
 **Geodesics as stable vortex filaments.**
 Bosonic modes follow straight null geodesics of the acoustic metric $g_{\mathrm{ac}}$. Fermionic modes spiral around the zeros of $\psi$, forming stable vortex filaments $\varrho$ whose mass follows

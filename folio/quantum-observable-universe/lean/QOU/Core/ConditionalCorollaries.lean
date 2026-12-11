@@ -19,7 +19,7 @@
     - conj:q-aubin-lions
     - conj:ns-counterexample
     - conj:critical-exponent
-    - prop:blowup-yekutieli  (no `conj:` label exists; see ConditionalClasses)
+    - def:blowup-yekutieli  (no `conj:` label exists; see ConditionalClasses)
     - conj:regularity-breakdown
 -/
 import Mathlib.Data.Real.Basic

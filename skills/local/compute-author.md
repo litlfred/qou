@@ -698,7 +698,7 @@ progress and should be committed. When in doubt, re-run unscoped.
 
 ## §6. CI / merge etiquette
 
-- **CI is billing.** Don't churn commits. Squash where possible.
+- **CI is billing.** Don't churn commits: group a change into a few coherent commits before you push. Never squash-merge.
 - **Combine related PRs** per AGENTS.md "minimize PR creation".
 - **Branch naming:** `claude/<theme>-<utc-ymd>`. Pattern is load-bearing
   for `coordinate.md` + upload-branch idempotency.

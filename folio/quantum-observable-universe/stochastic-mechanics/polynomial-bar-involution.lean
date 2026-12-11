@@ -263,11 +263,10 @@ theorem barPoly_even_finset_sum
     {ι : Type*} (s : Finset ι) (c : ι → R) (k : ι → ℕ) :
     barPoly (∑ i ∈ s, C (c i) * X ^ (2 * k i))
       = ∑ i ∈ s, C (c i) * X ^ (2 * k i) := by
-  classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty => simp [barPoly_zero]
-  | @insert a t ha ih =>
-    rw [Finset.sum_insert ha, barPoly_add, barPoly_mul,
+  | cons a t ha ih =>
+    rw [Finset.sum_cons, barPoly_add, barPoly_mul,
         barPoly_C, barPoly_X_pow_even, ih]
 
 /-- **Constant-plus-even-truncation is bar-symmetric**: a more

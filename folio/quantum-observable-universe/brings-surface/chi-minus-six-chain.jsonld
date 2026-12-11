@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-motivic-base-ring",
     "papers/quantum-observable-universe/blocks/prop-euler-char-stability",
     "papers/quantum-observable-universe/blocks/rem-kummer-tower",
-    "papers/quantum-observable-universe/blocks/thm-motivic-perpetual-obstruction",
+    "papers/quantum-observable-universe/blocks/conj-motivic-perpetual-obstruction-euler",
     "papers/quantum-observable-universe/blocks/rem-three-euler-characteristics"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-archimedean-condition",

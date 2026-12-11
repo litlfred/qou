@@ -20,7 +20,7 @@
     "phase-collapse",
     "convention-c"
   ],
-  "leanRef": "qou:QOU.MassTheory.spectrahedral_phase_collapse",
+  "leanRef": "qou:QOU.Archimedean.spectrahedral_phase_collapse_statement",
   "text": "spectrahedral-phase-collapse.md",
   "leanSource": "spectrahedral-phase-collapse.lean",
   "provenance": "authored"

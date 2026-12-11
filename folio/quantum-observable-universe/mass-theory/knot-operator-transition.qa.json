@@ -797,7 +797,7 @@
           "in_degree": 0,
           "cone_size": 7,
           "depth": 6,
-          "pagerank": 7.6e-05,
+          "pagerank": 0.000076,
           "edge_span_max": 0,
           "edge_span_mean": 0,
           "worst_target": ""
@@ -1270,6 +1270,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "04139c786388",
+          "ts": "122f9b9226d7",
+          "lean": "43336875b0cf",
+          "lean_statement": "eb60d66a7db1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:47:30.993Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Ref does not resolve; actual decl QOU.BraidKnot.knot_operator_transition is rfl on a lookup table that also disagrees with the statement (trefoil at A>=3; the statement says Hopf link). Partial Lean Backing.KnotOperatorTransition.knot_operator_nf proves the five NF expansions (dominant coefficient 1, others in hR) for any shift c; the knot types of the closures are topological and not formalisable with Mathlib."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2512,6 +2530,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-26T07:21:03.187Z",
+  "updated_at": "2026-12-07T18:47:30.993Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

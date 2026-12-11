@@ -250,7 +250,7 @@ theorem direct_limit_terminates (n : ℕ) (w : List ℕ)
     level-`n` generators.  It is **transient** if the leading
     monomial contains at least one new generator.
 
-    The descent involution `τ̂ₙ` projects transient rules to zero
+    The descent projection `τ̂ₙ` projects transient rules to zero
     and fixes descended rules (vertex-algebra-jet-relations, D-1/D-2). -/
 inductive RuleClass where
   | descended : RuleClass

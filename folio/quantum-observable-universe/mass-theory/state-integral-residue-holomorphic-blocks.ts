@@ -15,7 +15,7 @@ export default theorem({
     "q-pochhammer",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks.holomorphicBlockPairing_naStokes_invariant",
+    ref: "qou:QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks",
     validation: "leanok",
   },
   computation: {
@@ -26,6 +26,7 @@ export default theorem({
     status: "verified",
   },
   uses: ["thm:ideal-tetrahedron-law-of-sines"],
+  proofs: ["prf:state-integral-residue-holomorphic-blocks"],
   cites: [
     "andersen-kashaev2014",
     "garoufalidis-kashaev2015",

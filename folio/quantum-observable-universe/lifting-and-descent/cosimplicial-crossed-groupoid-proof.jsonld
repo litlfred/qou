@@ -16,7 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid",
     "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities",
-    "papers/quantum-observable-universe/blocks/lem-ccg-crossed-module-structure"
+    "papers/quantum-observable-universe/blocks/lem-ccg-crossed-module-structure",
+    "papers/quantum-observable-universe/blocks/def-yekutieli-triple",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
+    "papers/quantum-observable-universe/blocks/lem-descent"
   ],
   "text": "cosimplicial-crossed-groupoid-proof.md",
   "provenance": "authored"

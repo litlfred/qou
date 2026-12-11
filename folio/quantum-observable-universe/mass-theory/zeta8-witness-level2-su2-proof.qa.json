@@ -152,6 +152,40 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "zeta8-witness-level2-su2.md:15-19 negligibility claimed, proof.md:1-19 covers items 1-3 only; md:26-34 'observed empirically' / 'observed across all three pair classes'",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
+      },
+      {
+        "field_hash": {
+          "md": "db941434373f",
+          "ts": "a0b7f7b9971e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:19:23.000Z",
+        "reviewed_sha": "6c4dbc83add1087b56a4c86d6084d0dd0995cd5f",
+        "evidence": "Items (1)-(3) are now proved in full for any primitive 8th root in a field (order 8 justified by sigma^8 = 1 from the distinct roots zeta, zeta^3 of X^8-1 and a 1-dim rep showing no smaller power is 1). The remaining gap is in the statement: the negligibility of the listed irreducibles (Wenzl projector kernel, level-2 Verlinde truncation) is asserted in the italic statement but not derived from items (1)-(3); the proof now says so. The 'Categorical content' section of the statement also reports empirical observations. Owner: restrict the proposition to items (1)-(3) and move the truncation reading and the observations to a remark, or supply a negligibility proof (note the usual SU(2)_k criterion is on lambda_1 - lambda_2 for two-row shapes, not first-column length >= 4)."
+      },
+      {
+        "field_hash": {
+          "md": "f6cc6d589ec2",
+          "ts": "a0b7f7b9971e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:51:37.000Z",
+        "reviewed_sha": "6630b7aebd0c23017c6d5ccb039b6e943af4f30b",
+        "evidence": "Owner-approved restriction applied: the statement now holds items 1-3 only, and the negligibility reading moved to rem:zeta8-level2-verlinde-reading. Each item is proved from primitivity: (1) X^7+...+1 at X = 1, (2) eigenvalues zeta and zeta^3 divide X^8-1 and the 1-d rep gives minimality, (3) zeta^4 = -1. Nothing in the proof is left unsupported."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -961,7 +995,7 @@
           "in_degree": 0,
           "cone_size": 276,
           "depth": 58,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

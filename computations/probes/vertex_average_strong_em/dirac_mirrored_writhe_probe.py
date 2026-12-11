@@ -1,7 +1,9 @@
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import mpmath as mp, random, json
 set_compute_dps()
-q=mp.mpf('1.109978582751380808')
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
+q=Q_MP
 f=lambda w:((q**w+q**-w)/2)/q**w
 H=[mp.mpf(i)/2 for i in range(1,8,2)]
 c={}
@@ -20,4 +22,4 @@ null=sum(any(abs(v/t-1)<mp.mpf('0.01') for v in c.values()) for t in dec)/mp.mpf
 print('candidates',len(c),'null',mp.nstr(null,4))
 for n,h in hit.items(): print(n,len(h),h[:6])
 print('dimavg',{str(j):mp.nstr(c[('dimavg',str(j))],6) for j in H})
-json.dump({'null':mp.nstr(null,4),'hits':{n:len(h) for n,h in hit.items()}},open('dirac_result.json','w'))
+_awj('dirac_result.json', {'null':mp.nstr(null,4),'hits':{n:len(h) for n,h in hit.items()}})

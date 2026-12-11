@@ -1,7 +1,7 @@
 {
   "engine": "python-int",
   "engineVersion": "python-stdlib",
-  "computedAt": "2026-09-05T08:39:00.068988+00:00",
+  "computedAt": "2026-12-10T20:54:11.464282+00:00",
   "computation": "aomega-bps-sector-nondegeneracy",
   "scriptFile": "aomega_bps_sector_nondegeneracy.py",
   "contentBlock": "conj:stokes-dt-bps-bridge",
@@ -80,9 +80,9 @@
     }
   },
   "discipline": "Honest non-degeneracy gate. The owner-named Gukov\u2013Sto\u0161i\u0107 OPEN-HOMFLY bridge does NOT reproduce the GGM resurgent-Stokes spectrum {3,4}: the 4_1 open-BPS/quiver count is det(4_1)=5, a DISTINCT BPS sector. The conditional A_\u03c9=3 is therefore adopted on the CLOSED-sector bridge (GGM Conj 3(d) + GPPV), which reproduces {3,4}/reduced-3. No fit; no production wiring (L2/Q_\u03b2 untouched); conditional (theorem for 4_1), internal QOU-driver derivation still open (qou-qnnq).",
-  "scriptHash": "2b8920784b28",
-  "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0",
-  "commitSha": "d92b8592151fda5920b439789976f853dc60e1c0",
+  "scriptHash": "9daccacc4789",
+  "scriptCommitSha": "a857cf140b5b8e52c25e55f82deddbc5986b7ce4",
+  "commitSha": "a857cf140b5b8e52c25e55f82deddbc5986b7ce4",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

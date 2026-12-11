@@ -12,7 +12,7 @@ export default proposition({
     "proof-reuse",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.BarApplyTransfer.bar_apply_transfer",
+    ref: "qou:QOU.Archimedean.BarApplyTransfer.bar_apply_transfer_statement",
     validation: "not_checked",
   },
   uses: ["prop:bar-t-duality-aether"],

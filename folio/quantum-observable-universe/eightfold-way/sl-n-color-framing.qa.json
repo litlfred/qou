@@ -486,6 +486,42 @@
         "reviewed_at": "2026-11-15T08:44:35.808Z",
         "reviewed_sha": "63d217cb5e08a08c6dd6a2a354d98f24ba7131a2",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "24bf8b9f4ab9",
+          "ts": "42b689318a49",
+          "lean": "87e5fb215ff5",
+          "lean_statement": "75c3bdfd2e54"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:48.465Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] Statement items 1, 2, 4 are claims about the Jimbo braiding operator (eigenvalues of q^{-1/N} sigma_i on Sym^2 V and Λ^2 V; monodromy of V around Λ^N V). Lean forced_framing_eq_inv: '(hc : 0 < c) (hx : 0 < x) (h : c ^ (2 * n) * (x ^ n) ^ 2 = 1) : c = x⁻¹' — only the last arithmetic step; the monodromy = q^2 (the content of item 4, via contents of (2,1^{N-1}) and (1^N)) is assumed as the hypothesis shape and, per the .ts, checked only in a Python probe. Items 1-3 exist in the same file only as rational-function identities (slExp_sym_eq, slExp_anti_eq, glExp_*_eq, sl_ratio_eq_two_iff) on defined Casimir values; the ts caveat (2026-11-29) concedes 'their reading as eigenvalues of the Jimbo braiding ... is not formalised'. The .md statement does not carry that scope. Math checks: ct(2,1^{N-1}) - ct(1^N) = 1 so monodromy q^2 is right; ratio −(N+1)/(N−1) = −2 iff N = 3 matches sl_ratio_eq_two_iff. Proof is terse ('Items 1--3 are identities in Q(N)') without showing the key cancellation, but explains item 4's mechanism.",
+        "notes": "Proposed fix: Scope the statement: 'items 1-3 are the stated identities of exponents; their reading as Jimbo eigenvalues is the cited ribbon formula; item 4 assumes the monodromy q^2 (cited content formula) and proves uniqueness of the positive scalar'. Optionally add a Lean lemma computing the monodromy on the explicit N = 2, 3 Jimbo matrices. Show one line of the C_2 - 2C_F cancellation for item 1."
+      },
+      {
+        "field_hash": {
+          "md": "61d9ec7d02ac",
+          "ts": "1dc2046bb21a",
+          "lean": "87e5fb215ff5",
+          "lean_statement": "75c3bdfd2e54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:03:13.618Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. The new Scope (.md:16-24) says items 1-3 are exponent arithmetic, and that the reading as Jimbo eigenvalues and the monodromy q² are cited (kassel1995). Matches slExp_sym_eq/slExp_anti_eq (:57, :65), glExp_*_eq (:72, :77), sl_ratio_eq_two_iff (:91) and forced_framing_eq_inv (:136: c^(2n)(x^n)² = 1 with c, x > 0 forces c = x⁻¹). Checked by hand: 2c_S = (N-1)/N and 2c_A = -(N+1)/N; -(N+1)/(N-1) = -2 iff N = 3; ct(2,1^{N-1}) - ct(1^N) = 1, so the monodromy is q²; and 2N crossings. The inline proof explains the key cancellation (the common factor N ∓ 1). Nit outside the brief: the .ts comment (lin"
       }
     ],
     "proof-substantive": [
@@ -1945,5 +1981,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T08:47:10.302Z"
+  "updated_at": "2026-12-08T00:03:13.618Z"
 }

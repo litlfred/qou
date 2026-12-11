@@ -23,7 +23,7 @@
     "atom-knot",
     "borromean"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.AtomKnot.exists",
+  "leanRef": "qou:QOU.BraidKnot.AtomKnotExists.atom_knot_exists_borromean",
   "text": "atom-knot-exists.md",
   "leanSource": "atom-knot-exists.lean",
   "provenance": "authored"

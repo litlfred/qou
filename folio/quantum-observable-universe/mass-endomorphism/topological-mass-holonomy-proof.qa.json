@@ -265,6 +265,57 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Concludes MI∫_Σ τ̂α = MI∫_{Σ₀} α after showing only that the transient part vanishes on Σ₀. Nothing shows τ̂α is trivial on the discs D_i, so the integral over Σ is not reduced to Σ₀. \"Since ϱ₀ has trivial topology all sections factor through level n\" is asserted"
+      },
+      {
+        "field_hash": {
+          "md": "c82822f1f79b",
+          "ts": "310c4a6ac144"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:21:54.000Z",
+        "reviewed_sha": "dfefa1f059fbedd218b1f50f37b47f2885daedf0",
+        "evidence": "Rewritten so the inference chain is explicit: the passage from Σ to Σ_0 now rests on two named premises, (a) factorisation of the multiplicative integral over Σ = Σ_0 ∪ ⋃D_i and (b) triviality of the descended integrand on each D_i, and the proof says it is conditional on them. Neither is proved in the corpus (the old text reduced Σ to Σ_0 using only vanishing on Σ_0). Also the Stokes step needs the Kapranov–Yekutieli hypotheses as in cor:mass-identity-C. Not fixable without new mathematics; statement should carry (a), (b) as hypotheses (owner card)."
+      },
+      {
+        "field_hash": {
+          "md": "084a7b2095f4",
+          "ts": "310c4a6ac144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:26.000Z",
+        "reviewed_sha": "dbb32b5ee86105680bddc16344700146a56f1233",
+        "evidence": "Statement now carries (a) factorisation over Sigma_0 and the D_i, (b) trivial descended contribution on each D_i, (c) nonabelian Stokes hypotheses on Sigma_0. Proof: (a)+(b) reduce Sigma to Sigma_0; transient part is supported at blow-up centres, which lie in the D_i, so tau alpha = alpha on Sigma_0; (c) gives the holonomy."
+      },
+      {
+        "field_hash": {
+          "md": "4ea23966579e",
+          "ts": "310c4a6ac144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:39.000Z",
+        "reviewed_sha": "dbb32b5ee86105680bddc16344700146a56f1233",
+        "evidence": "Statement now carries (a) factorisation over Sigma_0 and the D_i, (b) trivial descended contribution on each D_i, (c) localisation of the transient part at the blow-up centres, (d) nonabelian Stokes hypotheses on Sigma_0. Proof: (a)+(b) reduce Sigma to Sigma_0; by (c) tau alpha = alpha on Sigma_0 since no centre lies in Sigma_0; (d) gives the holonomy. Every step cites its hypothesis."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -349,6 +400,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "751ee6d6e969",
+          "ts": "310c4a6ac144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:11:04.000Z",
+        "reviewed_sha": "c0fe20c5774bbae3c7a18feec1a1be8eccea7e8f",
+        "notes": "Terminology only: tau_n = l_n o d_{n+1} is called the descent projection, matching def:descent-involution (idempotent); the argument is unchanged."
       }
     ],
     "da-empirical-fragility": [
@@ -1168,7 +1234,7 @@
           "in_degree": 0,
           "cone_size": 40,
           "depth": 20,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

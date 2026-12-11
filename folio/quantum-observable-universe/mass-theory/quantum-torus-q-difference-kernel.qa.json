@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e628f3aacda3",
+          "ts": "b102373252ce",
+          "lean": "b578196be0bd",
+          "lean_statement": "9a98eef58677"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:52.934Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "notes": "Agree. First claim (L a - a L) L^-1 = sigma(a) - a for a in A is QuantumTorus.twistedComm_emb, over a general commutative R-algebra A with automorphism sigma, by the defining relation L a = sigma(a) L as the proof says. Second claim: over a domain, A = R[M^+-1], sigma(M) = uM, u not a root of unity (hu : n != 0 -> u^n != 1), L f = f L iff f = C (f 0) is twistedComm_eq_zero_iff_const (lean.ref) via twistedComm_emb_eq_zero_iff and sigma_eq_self_iff, whose proof is the coefficientwise (u^n - 1) f_n = 0 argument of the narrative. Sorry-free. The narrative proof is brief; an exposition pass may want one more sentence on why sigma(f) = f is the commuting condition."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:36:52.934Z"
+}

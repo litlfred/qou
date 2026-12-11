@@ -944,6 +944,21 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] \"rank H₁(F_p) = (p−1)/2\" is wrong: a genus-g Seifert surface with one boundary component has rank H₁ = 2g = p−1 (same error as prop:cohomological-embedding). The bound (p−1)/2 ≤ 4 still follows, from 2g_F ≤ 2·4. \"Each degree u^k in a_p corresponds to the k-th Seifert cycle γ_k\" is asserted with no map defined, and it carries the whole identification of (u⁵) with \"cycles with no target\"."
+      },
+      {
+        "field_hash": {
+          "md": "52f3729c474b",
+          "ts": "6521bac3ad35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:23:26.000Z",
+        "reviewed_sha": "71d88d1cd2be50eebc4b23e0a5eb96fcebbc661a",
+        "notes": "The Seifert-rank and cycle-correspondence steps the review objected to are no longer in the proof or the restated lemma. The proof shows ker pi_4 = (u^5) and its coefficient description (terms of degree >= 5), matching the Lean Ideal.mk_ker, and says the Seifert-cycle reading is not claimed."
       }
     ],
     "da-lean-narrative-divergence": [

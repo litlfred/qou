@@ -15,6 +15,7 @@ for p in ("computations", "computations/substrate", "tools/qou-substrate/python"
 import sympy as sp
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
 
 # ---------- Step 0: H_3(q), T_s^2 = h T_s + 1 ----------
@@ -105,7 +106,7 @@ out = {"step0": step0, "P_at_q0": mp.nstr(P, 12), "F_req": mp.nstr(Fr, 12),
        "kappa_needed": mp.nstr((Fr * q0**2 - 1) / P, 8), "step3": s3,
        "beta_median_spread_pts": max(med) - min(med),
        "dlnf_dlnDelta": mp.nstr(mp.diff(lambda x: mp.log(fermi(x)), Dexp) * Dexp, 6)}
-(HERE / "result.json").write_text(json.dumps(out, indent=1, default=str))
+_awj(HERE / "result.json", out, indent=1, default=str)
 print(json.dumps(out, indent=1, default=str))
 
 # ---------- Step 0b (added after the run; reported as found): where the electron word sits term by term ----------
@@ -116,5 +117,5 @@ lower2 = {k: sp.factor(h**2 * v) for k, v in mul(T0, T0).items()}
 out["step0b_V2_terms"] = {"raise^2 (T01 T01)": show(raise2), "mixed -h(T01 T0 + T0 T01)": show(mixed),
                           "lower^2 h^2 T0 T0": show(lower2),
                           "electron coef: raise^2, mixed, lower^2": [str(raise2.get(eword, 0)), str(mixed.get(eword, 0)), str(lower2.get(eword, 0))]}
-(HERE / "result.json").write_text(json.dumps(out, indent=1, default=str))
-print(json.dumps(out["step0b_V2_terms"], indent=1))
+_awj(HERE / "result.json", out, indent=1, default=str)
+print(json.dumps(out["step0b_V2_terms"], indent=1, default=_mpfj))

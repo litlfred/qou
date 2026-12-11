@@ -1,25 +1,13 @@
-**Proof sketch.** Here $g = 4$ is the genus of $\Sigma_4$, not the Seifert genus of the knot. The identification of the obstruction class $\kappa(T_{2,p})$ with the Chebyshev coefficient $c_{(p-1)/2}$ is asserted below, not derived; the non-vanishing of the level-$5$ obstruction for $q \neq 1$ is the part that is computed.
+**Proof.** The obstruction $\kappa(T_{2,p})$ is a cohomology class, and the lemma compares it with a number through one coordinate, its genus coordinate. Two separate facts then meet. The $d_q^2$ curvature formula computes a raw value and shows it is nonzero when $q\neq1$; and the monic Chebyshev recurrence shows that the genus-filtration basis has leading coefficient $1$. What links them is the non-abelian Stokes expansion, which is the hypothesis of the statement. Throughout, $g=4$ is the genus of $\Sigma_4$, not the Seifert genus of the knot.
 
-The :refterm[brane]{#brane} tower $A_n \hookrightarrow A_{n+1}$
-([quantum characteristic classes](#def:quantum-characteristic-classes))
-provides a central extension of gerbes at each level.  For a
-torus knot $T_{2,p}$, the Seifert cycles index the tower levels.
+*The level-$5$ cycle.* The :refterm[brane]{#brane} tower $A_n\hookrightarrow A_{n+1}$ ([quantum characteristic classes](#def:quantum-characteristic-classes)) gives a central extension of gerbes at each level, and the obstruction at level $n$ is the class that must vanish for the level-$n$ object to lift. For $T_{2,p}$ the Seifert cycles index the tower levels, as the statement stipulates. With $p\ge11$ the Seifert genus $(p-1)/2$ is at least $5=g+1$, so there is a fifth cycle $\gamma_5$ and the question at level $5$ is whether it lifts.
 
-The obstruction $\kappa(T_{2,p}) \in H^2(\mathcal{S}, \mathcal{B})$
-at level $n = g + 1 = 5$ is nonzero if and only if the $5$th
-Seifert cycle has no lift.  Via the $d_q^2$ formula:
-
+*The raw curvature is nonzero for $q\neq1$.* By [categorical $d_q^2$](#prop:categorical-dq-squared), $d_q^2\alpha=q^{-1}(1-q^{-1})\,\omega_V\wedge_q[\xi,\alpha]$. Applied to the pullback along $\gamma_5$, the Lie derivative multiplies by the $T$-weight of $\gamma_5$, which is $5$, so
 $$
-  d_q^2(\gamma_5^* \omega_T)
-  = 
-  q^{-1}(1 - q^{-1}) \cdot 5 \cdot \omega_V \wedge_q \omega_T
+  \kappa_{\mathrm{raw}}=q^{-1}(1-q^{-1})\cdot5\cdot\nu,\qquad\nu=\omega_V\wedge_q\omega_T .
 $$
+Over an integral domain with $q$ a unit, $5\neq0$ and $\nu\neq0$, as the statement assumes, this vanishes exactly when $q=1$. This is the step at which the hypothesis $q\neq1$ is used.
 
-which is nonzero for $q \neq 1$.  The integer coefficient $5$
-is the weight of $\gamma_5$ under the $T$-action, and the factor
-$q^{-1}(1 - q^{-1})$ is the universal $d_q^2$ obstruction
-coefficient ([categorical $d_q^2$](#prop:categorical-dq-squared)).
+*The leading Chebyshev coefficient is $1$.* The genus-filtration basis is the monic Chebyshev family $p_0=1$, $p_1=X$, $p_{n+2}=X\,p_{n+1}-p_n$. Each step multiplies the top term by $X$ and adds something of lower degree, so by induction $p_n$ is monic of degree $n$, and $c_{(p-1)/2}=1$ (the Hecke coefficients of [Chebyshev degree = Seifert genus](#lem:chebyshev-degree-genus) are monic for the same reason). This holds for every $q$; it carries no $q$-dependence.
 
-This identifies $\kappa(T_{2,p})$ with the leading Chebyshev
-coefficient $c_{(p-1)/2} = 1$ (nonzero), completing the proof
-that both characterisations agree.  $\square$
+*Putting them together.* By the hypothesis of the statement, the non-abelian Stokes expansion of \cite{yekutieli2015}, the genus generating polynomial of $\kappa(T_{2,p})$ is $\kappa_{\mathrm{raw}}\cdot p_{(p-1)/2}$. Since $p_{(p-1)/2}$ is monic, the leading coefficient of this product is $\kappa_{\mathrm{raw}}$; so the genus coordinate of the obstruction is $\kappa_{\mathrm{raw}}$, nonzero for $q\neq1$, and the class does not vanish, which is item 1. If moreover $\nu$ is normalised so that $\kappa_{\mathrm{raw}}=1$, the coordinate equals $1=c_{(p-1)/2}$, which is item 2. The normalisation fixes the scale and the sign of the coordinate; the non-vanishing for $q\neq1$ comes from the raw value before normalisation, not from the coefficient $1$. $\square$

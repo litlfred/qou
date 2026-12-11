@@ -266,6 +266,21 @@
         "severity": "major",
         "evidence": "Lean rewrites with the fields `chartSwap_eq_torus` and `reebFlow_eq_torus`, so it is self-assuming. The proof contradicts itself. ξ = ½diag(1,−1) is Hermitian, not in su(2), so exp(tξ) = diag(e^{t/2}, e^{−t/2}) is not unitary. The proof's own corollary has φ_t act by the real scaling e^{−t}, so ⟨φ_t⟩ ≅ ℝ_{>0}, not U(1) = T_q.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "95cd490b120f",
+          "ts": "58f1161661db"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:15:27.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Both objections addressed. The generator is now xi = (i/2)diag(1,-1) in su(2), so exp(t xi) is the circle T_q and its action on Z is the rotation e^{-it}; the Hermitian element is named separately as a dilation outside T_q. The last paragraph states that Lean's ChartSwapReebData takes Steps 2 and 3 as fields and eqReeb proves only the transitivity of Step 4."
       }
     ],
     "da-lean-narrative-divergence": [

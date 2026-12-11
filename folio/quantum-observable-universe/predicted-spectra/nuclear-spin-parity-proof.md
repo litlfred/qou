@@ -1,19 +1,15 @@
-Each nucleon—:refterm[proton]{#categorical-proton} $\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ or :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$—is a knot (a single-component link closure of the Borromean braid). Knots carry half-integral spin; links carry integral spin.
+The reason is a counting of half-units. Each nucleon contributes spin $\tfrac{1}{2}$, and coupling one more spin $\tfrac{1}{2}$ to a total $J$ gives $J + \tfrac{1}{2}$ or $J - \tfrac{1}{2}$, so each added nucleon moves the total by one half-unit. After $A$ nucleons the total differs from $0$ by $A$ half-units up to whole units, so it is a whole number exactly when $A$ is even. The argument takes place in the representation theory of $U_q(\mathfrak{sl}_2)$, for $q > 0$ with $q \neq 1$ (and classically at $q = 1$), where finite-dimensional modules are semisimple and decompose by weight.
 
-The nuclear link $\mathcal{N}(Z, N)$ is a satellite of $A$ Borromean knots joined by Hopf links. In $\mathrm{SU}_q(2)$ representation theory, the tensor product of $A$ spin-$\tfrac{1}{2}$ representations decomposes as:
+**The input.** The premise of the proposition is that each nucleon, the :refterm[proton]{#categorical-proton} $\mathfrak{p} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{u}, \mathfrak{d})$ or the :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = \mathcal{B}_3(\mathfrak{u}, \mathfrak{d}, \mathfrak{d})$, carries the spin-$\tfrac{1}{2}$ representation $V_{1/2}$. This assignment is an input: it is the nucleon's assignment as a fermion. The nuclear state space is then $V_{1/2}^{\otimes A}$, and its total spin $J$ ranges over the summands $V_J$ that occur in it.
+
+**Weights.** The module $V_{1/2}$ has the two weights $+\tfrac{1}{2}$ and $-\tfrac{1}{2}$. A weight of the tensor product is a sum of one weight from each factor, so every weight of $V_{1/2}^{\otimes A}$ is a sum of $A$ terms $\pm\tfrac{1}{2}$, which is congruent to $A/2$ modulo $1$. Each summand $V_J$ has highest weight $J$, which is one of these weights. Hence $J \equiv A/2 \pmod 1$ for every summand: $J$ is an integer when $A$ is even and a half-integer when $A$ is odd.
+
+**Both values occur.** The highest weight $A/2$ occurs, so $V_{A/2}$ is a summand. Repeated use of the $q$-Clebsch--Gordan rule $V_{1/2} \otimes V_J \cong V_{J+1/2} \oplus V_{J-1/2}$ (for $J \geq \tfrac{1}{2}$) shows that the summands run from $A/2$ down to $0$ for even $A$ and down to $\tfrac{1}{2}$ for odd $A$:
 
 $$
-  \left(\tfrac{1}{2}\right)^{\otimes A}
-  = 
-  \bigoplus_{J = J_{\min}}^{A/2} V_J^{\oplus m_J}
+  V_{1/2}^{\otimes A} \cong \bigoplus_{J = J_{\min}}^{A/2} V_J^{\oplus m_J}.
 $$
 
-Here, $J_{\min} = 0$ for even $A$ and $J_{\min} = \tfrac{1}{2}$ for odd $A$. Every summand $V_J$ shares the parity ($J \bmod 1$) of $A/2 \bmod 1$. This standard result holds for all $q > 0$. The $q$-deformation preserves the spin parity of tensor products.
+So every allowed $J$ has the parity of $A/2$, and the converse directions of the two equivalences hold too: an integral $J$ forces $A$ even, a half-integral $J$ forces $A$ odd.
 
-Explicitly, the $q$-Clebsch--Gordan decomposition $V_{1/2} \otimes V_J = V_{J+1/2} \oplus V_{J-1/2}$ (for $J \geq 1/2$) adds $\tfrac{1}{2}$ at each step. After $A$ tensor factors, the spin parity equals $A/2 \bmod 1$.
-
-**The :refterm[braid group]{#braid-group} perspective.**
-The braid group $B_A$ acts on $V_{1/2}^{\otimes A}$ by $\mathrm{SU}_q(2)$-module endomorphisms, so it preserves each isotypic summand $V_J^{\oplus m_J}$ and cannot change the parity of $J$. The parity is therefore fixed by the number $A$ of strands, not by the writhe of a braid representative: braids of either writhe parity act on the same module, whose summands all satisfy $J \equiv A/2 \pmod 1$.
-
-**The Jones--Wenzl projector.**
-In the Temperley--Lieb algebra $TL_A(\delta)$ with $\delta = -(q^{1/2} + q^{-1/2})$, the Jones--Wenzl projector $p_A$ projects onto the highest-weight irreducible representation $V_{A/2}$. The embedding of the nuclear link in the TL algebra and the action of $p_A$ determine the ground state spin. $\square$
+**Braiding does not change the parity.** The :refterm[braid group]{#braid-group} $B_A$ acts on $V_{1/2}^{\otimes A}$ through the $R$-matrix by module endomorphisms. A module endomorphism maps each isotypic summand $V_J^{\oplus m_J}$ to itself, so no braid, and hence no choice of how the nucleons are linked, can move a state between integral and half-integral $J$. The parity is fixed by the number of strands $A$ alone. $\square$

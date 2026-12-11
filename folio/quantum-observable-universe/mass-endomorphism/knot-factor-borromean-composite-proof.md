@@ -1,0 +1,3 @@
+*Proof.* The corollary is arithmetic once its two hypotheses are separated: decoupling says how the composite factor depends on the components, and uniformity says what each component contributes. Neither is derived from the link here; the Brunnian property motivates decoupling but is not used to prove it.
+
+By the decoupling hypothesis $a_{\mathrm{Bor}_k} = \prod_{i=1}^{k} a_i$, since without cross-terms the composite factor is just the product of its component factors. If $a_i = a$ for every $i$, this product has $k$ equal factors and equals $a^k$. Taking $a = a_{4_1} = 1 - h^2$, the hypothesised per-component value, gives $a_{\mathrm{Bor}_k} = (1 - h^2)^k$. $\square$

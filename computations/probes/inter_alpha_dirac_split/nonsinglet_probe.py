@@ -1,10 +1,13 @@
 """Junction J_jf(m,m)/b for total-spin sectors jf (PREREGISTRATION-nonsinglet.md). Arb-exact, no AME."""
 import sys, os, json
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # before the module-scope mpf reads below
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import transfer_engine_signed as TS
 from flint import ctx, arb
 from qou_substrate.exact import ball_to_mpf
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj  # noqa: E402,F401
 from qou_substrate.witness import _mpf_strict_json_default as _j, q0_stamped
 E = TS.E; ns = TS.ns
 Q = os.path.join(HERE, "..", "quartet_junction_weight")
@@ -35,5 +38,4 @@ with ctx.workprec(E.PREC):
             if m in M and 2*m in M and M[m] is not None and M[2*m] is not None:
                 J[m] = mp.nstr(ball_to_mpf(2*M[m] - M[2*m], 30) / b, 10)
         out[f"jf={jf//2}"] = J; print("2j=", jf, J, flush=True)
-json.dump(q0_stamped(dict(probe="inter_alpha_dirac_split/nonsinglet", result=out), "proton"),
-          open(os.path.join(HERE, "nonsinglet.witness.json"), "w"), indent=1, default=_j)
+_awj(os.path.join(HERE, "nonsinglet.witness.json"), q0_stamped(dict(probe="inter_alpha_dirac_split/nonsinglet", result=out), "proton"), indent=1, default=_j)
