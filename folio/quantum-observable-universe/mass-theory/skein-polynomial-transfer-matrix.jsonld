@@ -26,7 +26,7 @@
     "q-variable",
     "factored-form"
   ],
-  "leanRef": "qou:QOU.MassTheory.skein_polynomial_transfer_matrix",
+  "leanRef": "qou:QOU.Archimedean.SkeinTransfer.skein_transfer_matrix_product",
   "text": "skein-polynomial-transfer-matrix.md",
   "leanSource": "skein-polynomial-transfer-matrix.lean",
   "provenance": "authored"

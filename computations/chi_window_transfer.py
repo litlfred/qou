@@ -60,6 +60,8 @@ NO float64: mpmath at the 50-dps floor throughout.
 """
 from __future__ import annotations
 
+from fractions import Fraction
+
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -72,7 +74,7 @@ import _path_bridge  # noqa: F401, E402
 
 import mpmath as mp  # noqa: E402
 
-from chi_monotone_transfer import _addable, _add, word_to_mpfr  # noqa: E402
+from chi_monotone_transfer import _addable, _add, word_to_mpfr, _is_exact, _ring_const  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 # A word whose live window exceeds this many levels is not block-monotone in any
@@ -124,7 +126,9 @@ def chi_all_lambda_window(word, n: int, *, dps: int = 50, q=None):
     # removes an int->mpf coercion on the FIRST write to every key. Profiled at
     # 7Li: `mpmath.ctx_mp_python.convert` was called 3.77 million times for
     # exactly that, ~3 s of a 58 s run.
-    _zero = mp.mpf(0)
+    # An exact rational q (bean qou-sdx10) keeps the whole transfer in Q: same
+    # recursion, exact zero, no working precision involved.
+    _zero = _ring_const(q, Fraction(0)) if _is_exact(q) else mp.mpf(0)
 
     for idx, (d_mp, g) in enumerate(letters):
         # 1. extend the chain until both levels this letter needs exist
