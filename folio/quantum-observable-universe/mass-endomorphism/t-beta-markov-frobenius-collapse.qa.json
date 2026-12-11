@@ -122,6 +122,40 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Old Lean assumes non-degeneracy, which fails at z=q^3/(q^2+1) where the statement says the radical is nonzero. Partial Backing/TBetaMarkovFrobeniusCollapse proves min-norm S^2 at S.1, unique up to the null cone, but takes positivity of the twisted Markov form as a hypothesis and does not identify the radical with the >=3-row blocks."
+      },
+      {
+        "field_hash": {
+          "md": "5224ac9f9472",
+          "ts": "b884ecc388cc",
+          "lean": "9d4ef92a4224",
+          "lean_statement": "564a245a8ce1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:25:25.138Z",
+        "reviewed_sha": "d5d69adea8ea3109a4150bfd1f6218bba6c09849",
+        "evidence": "t_beta_collapse_mod_radical (TBetaMarkovFrobeniusCollapse.lean:49-57) proves, for any unital R-algebra H over an ordered comm ring with linear tau (tau 1=1), linear dag (dag 1=1), (I) tau(dag X)=tau X and (P) 0<=tau(Y dag Y): tau(S.1)=S, ||S.1||^2=S^2, S^2<=||X||^2 for tau X=S, and equality iff X-S.1 is in the null cone - exactly the conclusion of t-beta-markov-frobenius-collapse.md:6-10, with (I),(P) stated as explicit hypotheses (md:3-4), so nothing is hidden. Lean is strictly more general (dag need not be multiplicative/involutive; tau need not be a trace); H_n(R,q) is an instance, and the statement does not claim (P) is proved. Not vacuous: hypotheses do not assume the conclusion. Proof narrative (proof.md:1-32) is the completing_the_square argument (:31-46) step for step, identity checked by hand, and correctly states which hypotheses are used. Note: .ts authorNotes caveat dated 2026-11-29 refers to the old t_beta_collapse and is stale."
+      },
+      {
+        "field_hash": {
+          "md": "5224ac9f9472",
+          "ts": "bb017e91d7a2",
+          "lean": "9d4ef92a4224",
+          "lean_statement": "564a245a8ce1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:30:02.021Z",
+        "reviewed_sha": "d5d69adea8ea3109a4150bfd1f6218bba6c09849",
+        "evidence": "t_beta_collapse_mod_radical (TBetaMarkovFrobeniusCollapse.lean:49-67) proves, over a CommRing with PartialOrder+IsOrderedRing (ordered commutative ring) and any unital R-algebra H, for R-linear tau with tau 1 = 1 and R-linear dag with dag 1 = 1, hypothesis (I) hτdag :52 and (P) hpos :53: tau(S.1)=S, ||S.1||^2 = S*S, S*S <= ||X||^2 for tau X = S, and equality iff tau((X-S.1)(X-S.1)^dag)=0 (:54-57). These are exactly the statement's constraint, boxed bound, and null-cone equality clause; Lean hypotheses are weaker (dag need only be linear with 1^dag=1, tau any linear functional), so the Hecke case is an instance. Not vacuous (H=R, dag=id, tau=id satisfies all hypotheses). Proof .md lines 9-26 reproduce completing_the_square (:31-46): same expansion, same use of (I), tr(1)=1 and constraint, giving ||X||^2 = ||X-S.1||^2 + S^2; line 34 correctly lists exactly the hypotheses used. Only nit: proof line 7 calls the twisted form the 'Frobenius norm-squared'; harmless."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2625,6 +2659,6 @@
       }
     ]
   },
-  "updated_at": "2026-12-07T18:58:12.523Z",
+  "updated_at": "2026-12-11T14:30:02.021Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

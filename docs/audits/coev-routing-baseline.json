@@ -50,11 +50,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/JonquiereCyclotomicTateRationalityReal.lean": {
-   "polylogSeries": [
-    "limit-existence"
-   ]
-  },
   "BraidKnotOctonion/LinkingWellDefinedReal.lean": {
    "Near": [
     "classical-choice"
@@ -132,15 +127,7 @@
     "limit-existence"
    ]
   },
-  "MassTheory/HyperbolicVolumeTranscendence.lean": {
-   "catalan_G": [
-    "limit-existence"
-   ]
-  },
   "MassTheory/MTower/ColourFidelityReal.lean": {
-   "slotF": [
-    "limit-existence"
-   ],
    "towerMass": [
     "limit-existence"
    ],
@@ -153,9 +140,6 @@
   },
   "MassTheory/MTower/SuqHaarReal.lean": {
    "IsWoronowiczHaarSpectral": [
-    "limit-existence"
-   ],
-   "towerSum": [
     "limit-existence"
    ]
   },
@@ -177,17 +161,6 @@
   },
   "MassTheory/MobiusRegulator.lean": {
    "regEnergy": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/BesselAiryReal.lean": {
-   "airyF": [
-    "limit-existence"
-   ],
-   "airyG": [
-    "limit-existence"
-   ],
-   "besselSeries": [
     "limit-existence"
    ]
   },
@@ -232,17 +205,6 @@
   },
   "Nuclear/PressureRadiusGrowth.lean": {
    "lam0": [
-    "limit-existence"
-   ]
-  },
-  "Nuclear/QHankelOrthogonalityAndInversionReal.lean": {
-   "hahnExtonPhi": [
-    "limit-existence"
-   ],
-   "hahnExtonSeries": [
-    "limit-existence"
-   ],
-   "qExpEuler": [
     "limit-existence"
    ]
   },
