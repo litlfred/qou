@@ -106,23 +106,18 @@ theorem quotient_factorization :
 inside `D_R` via `εIso P.transcribe` and `P.target.unitEndEquiv.symm` (requiring zero Stage `T3` fibre). -/
 def closedEval : End (𝟙_ P.base.C) →* R where
   toFun e :=
-    P.target.unitEndEquiv.symm
+    P.target.unitEndEquiv.symm (End.of
       ((Functor.Monoidal.εIso P.transcribe).hom ≫
-        P.transcribe.map e ≫
-        (Functor.Monoidal.εIso P.transcribe).inv)
+        P.transcribe.map e.asHom ≫
+        (Functor.Monoidal.εIso P.transcribe).inv))
   map_one' := by
-    change P.target.unitEndEquiv.symm (_ ≫ P.transcribe.map (𝟙 (𝟙_ P.base.C)) ≫ _) = 1
-    rw [P.transcribe.map_id, Category.id_comp, Iso.hom_inv_id]
+    rw [End.one_asHom, P.transcribe.map_id, Category.id_comp, Iso.hom_inv_id]
     exact P.target.unitEndEquiv.symm.map_one
   map_mul' e₁ e₂ := by
-    change P.target.unitEndEquiv.symm (_ ≫ P.transcribe.map (e₂ ≫ e₁) ≫ _) =
-      P.target.unitEndEquiv.symm _ * P.target.unitEndEquiv.symm _
     rw [← P.target.unitEndEquiv.symm.map_mul]
     congr 1
-    change _ ≫ P.transcribe.map (e₂ ≫ e₁) ≫ _ =
-      (_ ≫ P.transcribe.map e₂ ≫ _) ≫ (_ ≫ P.transcribe.map e₁ ≫ _)
-    rw [P.transcribe.map_comp]
-    simp only [Category.assoc, Iso.inv_hom_id_assoc]
+    ext1
+    simp only [End.mul_asHom, P.transcribe.map_comp, Category.assoc, Iso.inv_hom_id_assoc]
 
 end PreFibreTranscription
 

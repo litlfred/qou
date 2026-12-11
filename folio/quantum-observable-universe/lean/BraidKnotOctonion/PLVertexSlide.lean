@@ -82,6 +82,7 @@ def rot (r : ℕ) : Polygon 𝕜 E where
 
 lemma rot_v (r : ℕ) (i : Fin (P.n + 1)) : (P.rot r).v i = P.v (sh P.n r i) := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem rotate_rot (r : ℕ) : (P.rot r).rotate = P.rot (r + 1) := by
   simp only [rotate, rot, Polygon.mk.injEq, heq_eq_eq, true_and]
   funext i
@@ -135,6 +136,7 @@ lemma setLast_rot_v_last (c : E) :
   simp [penult] at this
   omega
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The index identity behind the slide**: inserting `c` after the last vertex and
 re-indexing to start at `c` is the same as replacing the last vertex by `c`, re-indexing to
 start at `c`, and then inserting the old last vertex after the new last vertex. -/
@@ -212,6 +214,7 @@ def rotateComp (m : Fin L.k) (r : ℕ) : PolygonalLink 𝕜 E :=
   L.replaceComp m ((L.comp m).rotateBy r) ((L.comp m).isSimple_rotateBy (L.simple m) r)
     ((L.comp m).carrier_rotateBy r)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Re-indexing one component is a move.** -/
 theorem move_rotateComp (m : Fin L.k) (r : ℕ) : Move L (L.rotateComp m r) := by
   refine Move.relabel L _ (Equiv.refl _) (Function.update 0 m r) fun i => ?_
@@ -224,6 +227,7 @@ theorem move_rotateComp (m : Fin L.k) (r : ℕ) : Move L (L.rotateComp m r) := b
 lemma rotateComp_carrier (m : Fin L.k) (r : ℕ) : (L.rotateComp m r).carrier = L.carrier :=
   replaceComp_carrier _ _ _ _ _
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The vertex slide lemma.** Let `P = L.comp m` have last vertex `b`, first vertex `d` and
 penultimate vertex `a`, and let `L'` be `L` with `b` replaced by `c` (up to relabelling). If
 
