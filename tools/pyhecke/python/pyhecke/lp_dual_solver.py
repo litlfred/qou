@@ -118,6 +118,11 @@ class LpDualResult:
     # `precision_bits = 53`. Always emitted by `to_dict()`.
     backend: Optional[str] = None
     precision_bits: Optional[int] = None
+    #: Exact backend only (bean qou-lpdr): the four KKT checks of the exact
+    #: rational simplex, each verified in Q (a failed check raises instead),
+    #: and the solver status when the LP is infeasible / unbounded.
+    exact_certificate: Optional[dict] = None
+    exact_status: Optional[str] = None
 
     def to_dict(self) -> dict:
         """Serialize both sides of the LP.
@@ -154,6 +159,10 @@ class LpDualResult:
             d["rescaled_by_pow2"] = int(self.rescaled_by_pow2)
         if self.loosened_status is not None:
             d["loosened_status"] = str(self.loosened_status)
+        if self.exact_certificate is not None:
+            d["exact_certificate"] = dict(self.exact_certificate)
+        if self.exact_status is not None:
+            d["exact_status"] = str(self.exact_status)
         for key, val in (
             ("x_star_str", self.x_star_str),
             ("y0_star_str", self.y0_star_str),
@@ -238,6 +247,65 @@ def provenance(res) -> dict:
     return out
 
 
+#: Backend label of the exact rational simplex (bean qou-lpdr). Replaces the
+#: scipy-HiGHS float64 solves this module used to fall back to.
+EXACT_BACKEND = "exact-rational-simplex"
+
+
+def _exact_lp_result(res: dict, d: int, *, y0, y, x_dual_obj, active_set,
+                     certificate) -> LpDualResult:
+    """Wrap an exact `simplex_lp` solve as an `LpDualResult`.
+
+    The float fields are the f64 VIEW of exact rationals (callers do f64
+    arithmetic on them); the `*_str` companions carry 60 significant digits
+    of the same exact values.
+    """
+    from .exact_simplex import frac_str
+    x = res["x"]
+    primal = res["fun"]
+    gap = abs(primal - x_dual_obj)
+    out = LpDualResult(
+        x_star=[float(v) for v in x],
+        y0_star=float(y0),
+        y_star=[float(v) for v in y],
+        active_set=active_set,
+        primal_obj=float(primal),
+        dual_obj=float(x_dual_obj),
+        duality_gap=float(gap),
+        feasible=True,
+        x_star_str=[frac_str(v) for v in x],
+        y0_star_str=frac_str(y0),
+        y_star_str=[frac_str(v) for v in y],
+        primal_obj_str=frac_str(primal),
+        dual_obj_str=frac_str(x_dual_obj),
+        duality_gap_str=frac_str(gap),
+        backend=EXACT_BACKEND,
+        precision_bits=None,
+    )
+    out.exact_certificate = dict(certificate)
+    return out
+
+
+def _infeasible_result(d: int, backend: str, why: str = "") -> LpDualResult:
+    out = LpDualResult(
+        x_star=[float("nan")] * d, y0_star=float("nan"),
+        y_star=[float("nan")] * d, active_set=[],
+        primal_obj=float("nan"), dual_obj=float("nan"),
+        duality_gap=float("nan"), feasible=False,
+        backend=backend, precision_bits=None,
+    )
+    if why:
+        out.exact_status = why
+    return out
+
+
+def _as_rows(t, G):
+    """`t`, `G` as plain nested lists (keeps strings / mpf / Fraction intact)."""
+    t_l = t.tolist() if hasattr(t, "tolist") else list(t)
+    G_l = G.tolist() if hasattr(G, "tolist") else [list(r) for r in G]
+    return t_l, G_l
+
+
 def solve_frobenius_dual_lp(
     t: np.ndarray,
     G: np.ndarray,
@@ -267,67 +335,38 @@ def solve_frobenius_dual_lp(
 
     Both y_0 and the y vector are returned; strong duality verified.
     """
-    from scipy.optimize import linprog
+    # Exact rational simplex with a verified KKT certificate (bean qou-lpdr);
+    # was scipy `linprog(method="highs")` in float64. Inputs are read without
+    # rounding (`exact_simplex.to_fraction`: a float64 as its repr decimal,
+    # as the clarabel path reads it), so an equality system that is
+    # consistent only up to rounding is reported INFEASIBLE here rather than
+    # accepted within HiGHS's 1e-7 tolerance. Compute a derived right-hand
+    # side from the same rationals (see phase_b_lr_branching_constraint_probe).
+    from .exact_simplex import simplex_lp, to_fraction
 
-    t = np.asarray(t, dtype=float)
-    G = np.asarray(G, dtype=float)
-    u = np.asarray(u_demand, dtype=float)
-    n_target_f = float(n_target)
-    m_bound_f = float(M_bound)
-    dual_tol_f = float(dual_tol)
-    d = len(t)
-
-    c = t.copy()
-    # Combined equalities: net + Frobenius-dual demand
-    A_eq = np.vstack([np.ones((1, d)), G])
-    b_eq = np.concatenate([[n_target_f], u])
-    res = linprog(
-        c=c, A_eq=A_eq, b_eq=b_eq,
-        bounds=[(-m_bound_f, None)] * d,
-        method="highs",
+    t_l, G_l = _as_rows(t, G)
+    u_l = u_demand.tolist() if hasattr(u_demand, "tolist") else list(u_demand)
+    d = len(t_l)
+    # The net row goes LAST: when it is implied by G x = u (e.g. G diagonal
+    # and n_target = Σ u_j/G_jj), the equality duals form a one-parameter
+    # family, and the simplex then leaves the LAST dependent row's artificial
+    # basic, i.e. reports the dual point with y0 = 0 (what HiGHS's presolve
+    # reported too). The certificate holds for any point of the family.
+    res = simplex_lp(
+        t_l, A_eq=G_l + [[1] * d], b_eq=u_l + [n_target],
+        bounds=[(-to_fraction(M_bound), None)] * d,
     )
-    if not res.success:
-        return LpDualResult(
-            x_star=[float("nan")] * d,
-            y0_star=float("nan"),
-            y_star=[float("nan")] * d,
-            active_set=[],
-            primal_obj=float("nan"),
-            dual_obj=float("nan"),
-            duality_gap=float("nan"),
-            feasible=False,
-            backend="scipy-highs",
-            precision_bits=53,
-        )
-
-    x_star = np.asarray(res.x)
-    primal_obj = float(c @ x_star)
-    # eq.marginals: first is y_0, remaining d are y_i
-    eq_marginals = np.asarray(res.eqlin.marginals)
-    y0_star = float(eq_marginals[0])
-    y_star = eq_marginals[1:].tolist()
-    active_set = [i for i, y in enumerate(y_star) if abs(y) > dual_tol_f]
-    dual_obj = float(n_target_f * y0_star + u @ np.asarray(y_star))
-    duality_gap = abs(primal_obj - dual_obj)
-
-    return LpDualResult(
-        x_star=list(x_star),
-        y0_star=y0_star,
-        y_star=y_star,
-        active_set=active_set,
-        primal_obj=primal_obj,
-        dual_obj=dual_obj,
-        duality_gap=duality_gap,
-        feasible=True,
-        # This is the SUCCESS path and it recorded nothing until 2026-08-23,
-        # while the infeasible branch above already set `backend`. So a
-        # successful f64 solve through this entry point was invisible to the
-        # float64 gate and only a FAILED one was caught — an absent check
-        # indistinguishable from a passing one, in the gate itself.
-        # `solve_frobenius_dual_lp` is public and has live callers
-        # (`frobenius_repose_probe.py`, `all_nuclides_sdp_admissibility.py`).
-        backend="scipy-highs",
-    )
+    if not res["success"]:
+        return _infeasible_result(d, EXACT_BACKEND, res["status"])
+    y0 = res["eqlin"][d]
+    y = res["eqlin"][:d]
+    tol = to_fraction(dual_tol)
+    active_set = [i for i, v in enumerate(y) if abs(v) > tol]
+    dual_obj = to_fraction(n_target) * y0 + sum(
+        (to_fraction(u_l[i]) * y[i] for i in range(d)), 0)
+    return _exact_lp_result(res, d, y0=y0, y=y, x_dual_obj=dual_obj,
+                            active_set=active_set,
+                            certificate=res["certificate"])
 
 
 def _find_qou_gg_cli_bin(explicit: Optional[str] = None) -> Optional[str]:
@@ -1200,17 +1239,19 @@ def solve_operator_selection_lp(
       M_bound: large bound on x_i for boundedness
       dual_tol: threshold for "active" dual variable
       backend: "auto" (default — clarabel MPFR at ~50 dps when its binary
-        or wheel is available, else scipy HiGHS f64), "scipy", or "clarabel"
-        (force MPFR; raises if unavailable). The clarabel path is
-        cross-checked equivalent to scipy to ~1e-12 (clarabel_lp_crosscheck.py).
+        or wheel is available, else the exact rational simplex), "exact"
+        (exact rational simplex with a verified KKT certificate, bean
+        qou-lpdr; "scipy" is kept as an alias — the scipy-HiGHS float64
+        solve it used to name is gone), or "clarabel" (force MPFR; raises if
+        unavailable).
       prec_bits: MPFR precision for the clarabel backend (167 ≈ 50 dps).
       clarabel_bin: explicit path to the clarabel LP binary (else autodetect).
 
     Returns LpDualResult with BOTH primal coefficients AND dual shadow
     prices.  Strong duality is verified; mismatch raises ValueError.
     """
-    if backend not in ("auto", "scipy", "clarabel"):
-        raise ValueError(f"unknown backend {backend!r}; use 'auto', 'scipy', or 'clarabel'")
+    if backend not in ("auto", "exact", "scipy", "clarabel"):
+        raise ValueError(f"unknown backend {backend!r}; use 'auto', 'exact', or 'clarabel'")
     if backend in ("auto", "clarabel"):
         try:
             _res = _solve_operator_selection_lp_clarabel(
@@ -1221,114 +1262,61 @@ def solve_operator_selection_lp(
             if backend == "clarabel":
                 raise
             # clarabel unavailable. In strict mode (QOU_REQUIRE_CLARABEL=1)
-            # do NOT silently downgrade to scipy float64 — raise so the
-            # missing MPFR binary surfaces instead of producing low-precision
-            # duals. Otherwise fall through to scipy.
+            # raise so the missing MPFR binary surfaces. Otherwise fall
+            # through to the exact rational simplex.
             if os.environ.get("QOU_REQUIRE_CLARABEL") == "1":
                 raise RuntimeError(
                     "QOU_REQUIRE_CLARABEL=1 but the clarabel-MPFR binary is "
-                    "unavailable; refusing to fall back to scipy float64. "
+                    "unavailable; refusing to fall back to the exact simplex. "
                     f"Build it (see _find_clarabel_lp_bin). Cause: {_e!r}"
                 ) from _e
-            # Not strict — but say so. The downgrade is ~28 orders of
-            # magnitude in residual (3.6e-44 -> 1.07e-10 on H_3), and it used
-            # to happen with nothing printed, so a CI run and a local run
-            # could write materially different witnesses and look identical
-            # in the log. The result records `backend` either way; this makes
-            # it visible at the moment it happens too.
+            # Not strict — but say so: on a degenerate optimal face the two
+            # backends may return different optimal vertices / dual points,
+            # so the witness records `backend` and this makes the switch
+            # visible at the moment it happens too.
             warnings.warn(
-                "clarabel-MPFR unavailable — falling back to scipy float64. "
-                "Duals will carry ~16 digits instead of ~46, and the witness "
-                'will record backend="scipy-highs". Build the binary, or set '
-                "QOU_REQUIRE_CLARABEL=1 to make this an error. "
+                "clarabel-MPFR unavailable — falling back to the exact "
+                'rational simplex (backend="exact-rational-simplex"). Build '
+                "the binary, or set QOU_REQUIRE_CLARABEL=1 to make this an "
+                "error. "
                 f"Cause: {_e!r}",
                 RuntimeWarning,
                 stacklevel=2,
             )
         else:
             # Return clarabel when forced, or in auto mode when it actually
-            # solved; otherwise (auto + infeasible/error) fall back to scipy.
+            # solved; otherwise (auto + infeasible/error) fall back to the
+            # exact simplex.
             if backend == "clarabel" or _res.feasible:
                 return _attach_residuals(_res, t, G, n_target)
 
-    from scipy.optimize import linprog  # SciPy is required for LP duals.
+    # Exact rational simplex with a verified KKT certificate (bean qou-lpdr);
+    # this was the scipy-HiGHS float64 fallback. `dual_obj` keeps this
+    # module's convention `n_target * y0` (the box term is deliberately left
+    # out; see `duality_gap_residuals`), while the exact certificate, which
+    # does include the bound multipliers, is checked inside `simplex_lp`.
+    from .exact_simplex import simplex_lp, to_fraction
 
-    # Keep original caller inputs (which may be decimal strings such as
-    # `n_target="208"` from `all_nuclides_sdp_admissibility_mp.py`) for
-    # `_attach_residuals`, while casting scalars cleanly to float for HiGHS.
-    t_in, G_in, n_target_in = t, G, n_target
-    t = np.asarray(t, dtype=float)
-    G = np.asarray(G, dtype=float)
-    n_target_f = float(n_target)
-    m_bound_f = float(M_bound)
-    dual_tol_f = float(dual_tol)
-    d = len(t)
-    assert G.shape == (d, d), f"Gram matrix shape {G.shape} ≠ ({d},{d})"
-
-    # Use bounds=[(-M, None)] directly to keep x in the original variable
-    # — avoids the substitution sign ambiguity for dual extraction.
-    c = t.copy()  # objective: min c·x
-
-    # Equality (net): Σ x_i = n_target
-    A_eq = np.ones((1, d))
-    b_eq = np.array([n_target_f], dtype=float)
-
-    # Inequality (Frobenius positivity, in linprog ≤ form):  -Gx ≤ 0
-    A_ub = -G
-    b_ub = np.zeros(d)
-
-    res = linprog(
-        c=c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq,
-        bounds=[(-m_bound_f, None)] * d,
-        method="highs",
+    t_l, G_l = _as_rows(t, G)
+    d = len(t_l)
+    assert len(G_l) == d and all(len(r) == d for r in G_l), \
+        f"Gram matrix shape ≠ ({d},{d})"
+    res = simplex_lp(
+        t_l, A_ub=[[-v for v in (to_fraction(c) for c in row)] for row in G_l],
+        b_ub=[0] * d, A_eq=[[1] * d], b_eq=[n_target],
+        bounds=[(-to_fraction(M_bound), None)] * d,
     )
-
-    if not res.success:
-        return LpDualResult(
-            x_star=[float("nan")] * d,
-            y0_star=float("nan"),
-            y_star=[float("nan")] * d,
-            active_set=[],
-            primal_obj=float("nan"),
-            dual_obj=float("nan"),
-            duality_gap=float("nan"),
-            feasible=False,
-            # Which solver returned the infeasible verdict is part of the
-            # verdict: the two backends disagree on badly-conditioned costs.
-            backend="scipy-highs",
-        )
-
-    x_star = np.asarray(res.x)
-    primal_obj = float(c @ x_star)
-
-    # Extract dual variables. linprog ('highs') returns marginals with
-    # convention: ∂(opt obj)/∂(rhs). For our MIN primal:
-    #   ∂primal/∂b_eq[0] = y0  (the y_0 of operator-selection LP)
-    #   ∂primal/∂b_ub[i] = -y_i  (since A_ub = -G, increasing b_ub[i]
-    #     loosens the Frobenius constraint, decreasing optimum →
-    #     marginal is negative)
-    # In linprog 'highs' terms (gradient of LP value w.r.t. RHS):
-    y0_star = float(res.eqlin.marginals[0])
-    y_star = (-np.asarray(res.ineqlin.marginals)).tolist()
-    active_set = [i for i, y in enumerate(y_star) if y > dual_tol_f]
-
-    dual_obj = float(n_target_f * y0_star)
-    duality_gap = abs(primal_obj - dual_obj)
-
+    if not res["success"]:
+        return _infeasible_result(d, EXACT_BACKEND, res["status"])
+    y0 = res["eqlin"][0]
+    y = [-v for v in res["ineqlin"]]
+    tol = to_fraction(dual_tol)
     return _attach_residuals(
-        LpDualResult(
-            x_star=list(x_star),
-            y0_star=y0_star,
-            y_star=y_star,
-            active_set=active_set,
-            primal_obj=primal_obj,
-            dual_obj=dual_obj,
-            duality_gap=duality_gap,
-            feasible=True,
-            backend="scipy-highs",
-            precision_bits=53,
-        ),
-        t_in, G_in, n_target_in,
+        _exact_lp_result(
+            res, d, y0=y0, y=y, x_dual_obj=to_fraction(n_target) * y0,
+            active_set=[i for i, v in enumerate(y) if v > tol],
+            certificate=res["certificate"]),
+        t, G, n_target,
     )
 
 
@@ -1494,6 +1482,7 @@ class SdpDualResult:
     # solved the other way.
     backend: Optional[str] = None
     precision_bits: Optional[int] = None
+    exact_certificate: Optional[dict] = None
 
     def to_dict(self) -> dict:
         """Serialize the SDP, f64 fields verbatim plus `*_str` companions.
@@ -1533,6 +1522,8 @@ class SdpDualResult:
         ):
             if val is not None:
                 out[key] = val
+        if self.exact_certificate is not None:
+            out["exact_certificate"] = dict(self.exact_certificate)
         return out
 
 
@@ -1642,8 +1633,10 @@ def solve_psd_operator_selection_sdp(
 
     Args:
       backend: "auto" (default — clarabel MPFR via the diagonal-lift LP when
-        available, else cvxpy/SCS f64; falls back to cvxpy if clarabel is
-        unavailable or infeasible), "cvxpy", or "clarabel" (force; raises if
+        available, else the exact rational simplex of the same diagonal-lift
+        LP; falls back to it if clarabel is unavailable or infeasible),
+        "exact" ("cvxpy" kept as an alias; the cvxpy/SCS float64 solve is
+        gone, bean qou-lpdr), or "clarabel" (force; raises if
         unavailable). For the current diagonal lift clarabel is EXACT. The
         genuine dense-PSD cone is `operator_selection_sdp.rs`
         (Rust, clarabel-sdp) — not yet wired into this Python entry point.
@@ -1652,8 +1645,8 @@ def solve_psd_operator_selection_sdp(
 
     Returns SdpDualResult with both X*, Z* and strong-duality gap.
     """
-    if backend not in ("auto", "cvxpy", "clarabel"):
-        raise ValueError(f"unknown SDP backend {backend!r}; use 'auto', 'cvxpy', or 'clarabel'")
+    if backend not in ("auto", "exact", "cvxpy", "clarabel"):
+        raise ValueError(f"unknown SDP backend {backend!r}; use 'auto', 'exact', or 'clarabel'")
     if backend in ("auto", "clarabel"):
         try:
             _res = _solve_psd_via_clarabel_lp(
@@ -1662,72 +1655,62 @@ def solve_psd_operator_selection_sdp(
         except (ImportError, FileNotFoundError) as _e:
             if backend == "clarabel":
                 raise
-            # clarabel unavailable. Strict mode refuses the cvxpy float64
-            # downgrade so the missing MPFR binary surfaces.
+            # clarabel unavailable. Strict mode refuses the fallback so the
+            # missing MPFR binary surfaces.
             if os.environ.get("QOU_REQUIRE_CLARABEL") == "1":
                 raise RuntimeError(
                     "QOU_REQUIRE_CLARABEL=1 but the clarabel-MPFR binary is "
-                    "unavailable; refusing to fall back to cvxpy float64. "
+                    "unavailable; refusing to fall back to the exact simplex. "
                     f"Build it (see _find_clarabel_lp_bin). Cause: {_e!r}"
                 ) from _e
         else:
             # Return clarabel when forced, or in auto mode when it solved;
-            # otherwise (auto + infeasible/error) fall back to cvxpy.
+            # otherwise (auto + infeasible/error) fall back to the exact LP.
             if backend == "clarabel" or _res.feasible:
                 return _res
 
-    try:
-        import cvxpy as cp
-    except ImportError as e:
-        raise ImportError(
-            "SDP requires cvxpy. Install via `pip install cvxpy`."
-        ) from e
+    # The diagonal lift IS the LP  min t.x, sum x = n_target, Gx >= 0 (x
+    # free), so it is solved exactly by the rational simplex with a verified
+    # KKT certificate (bean qou-lpdr). This was a cvxpy/SCS float64 solve.
+    from .exact_simplex import simplex_lp, frac_str, to_fraction
 
-    t = np.asarray(t, dtype=float)
-    G = np.asarray(G, dtype=float)
-    d = len(t)
-
-    x = cp.Variable(d)
-    constraints = [
-        cp.sum(x) == n_target,
-        G @ x >= 0,  # Frobenius positivity (componentwise; LP-equivalent)
-    ]
-    objective = cp.Minimize(t @ x)
-    prob = cp.Problem(objective, constraints)
-    prob.solve(solver="SCS")
-
-    feasible = prob.status in ("optimal", "optimal_inaccurate")
-    if not feasible:
+    t_l, G_l = _as_rows(t, G)
+    d = len(t_l)
+    res = simplex_lp(
+        t_l, A_ub=[[-to_fraction(c) for c in row] for row in G_l],
+        b_ub=[0] * d, A_eq=[[1] * d], b_eq=[n_target],
+        bounds=[(None, None)] * d,
+    )
+    if not res["success"]:
         return SdpDualResult(
             X_star=[float("nan")] * d, Z_star=[],
             primal_obj=float("nan"), dual_obj=float("nan"),
             duality_gap=float("nan"), eigenvalues=[], feasible=False,
+            backend=EXACT_BACKEND,
         )
-
-    x_star = np.asarray(x.value)
-    primal_obj = float(prob.value)
-
-    # Dual variables (CVXPY exposes via .dual_value on each constraint).
-    # CVXPY sign convention for `Minimize` + `==`: dual_value is the
-    # negative of scipy's marginal — flip to match the operator-
-    # selection LP's stated dual program (max n_target · y_0).
-    y_eq = -float(constraints[0].dual_value)
-    y_ineq = np.asarray(constraints[1].dual_value)
-    dual_obj = float(float(n_target) * y_eq)
-    duality_gap = abs(primal_obj - dual_obj)
-
-    # PSD eigenvalues (here Gx is a vector; treat as diag PSD matrix)
-    Gx = G @ x_star
-    eigenvalues = sorted(Gx.tolist())
-
+    x = res["x"]
+    y0 = res["eqlin"][0]
+    y = [-v for v in res["ineqlin"]]
+    dual_obj = to_fraction(n_target) * y0
+    gap = abs(res["fun"] - dual_obj)
+    Gx = sorted(sum((to_fraction(G_l[i][j]) * x[j] for j in range(d)), 0)
+                for i in range(d))
     return SdpDualResult(
-        X_star=x_star.tolist(),
-        Z_star=[float(y_eq), *y_ineq.tolist()],
-        primal_obj=primal_obj,
-        dual_obj=dual_obj,
-        duality_gap=duality_gap,
-        eigenvalues=eigenvalues,
+        X_star=[float(v) for v in x],
+        Z_star=[float(y0), *(float(v) for v in y)],
+        primal_obj=float(res["fun"]),
+        dual_obj=float(dual_obj),
+        duality_gap=float(gap),
+        eigenvalues=[float(v) for v in Gx],
         feasible=True,
+        X_star_str=[frac_str(v) for v in x],
+        Z_star_str=[frac_str(y0), *(frac_str(v) for v in y)],
+        primal_obj_str=frac_str(res["fun"]),
+        dual_obj_str=frac_str(dual_obj),
+        duality_gap_str=frac_str(gap),
+        eigenvalues_str=[frac_str(v) for v in Gx],
+        backend=EXACT_BACKEND,
+        exact_certificate=dict(res["certificate"]),
     )
 
 
@@ -1757,8 +1740,8 @@ def solve_operator_selection_lp_batch(
     any unconstrained zero-row Gram block and ``< 10^-76`` KKT/duality-gap residuals
     at ``prec_bits = 320`` (`out_dps = 80`).
     """
-    if backend not in ("auto", "scipy", "clarabel"):
-        raise ValueError(f"unknown backend {backend!r}; use 'auto', 'scipy', or 'clarabel'")
+    if backend not in ("auto", "exact", "scipy", "clarabel"):
+        raise ValueError(f"unknown backend {backend!r}; use 'auto', 'exact', or 'clarabel'")
 
     def _s(x) -> str:
         return x if isinstance(x, str) else repr(float(x))
@@ -1778,7 +1761,7 @@ def solve_operator_selection_lp_batch(
     dt_str = _s(dual_tol)
     targets_list = list(n_targets)
 
-    gg_cli = _find_qou_gg_cli_bin(qou_gg_cli_bin) if backend != "scipy" else None
+    gg_cli = _find_qou_gg_cli_bin(qou_gg_cli_bin) if backend not in ("scipy", "exact") else None
     if gg_cli is not None:
         import subprocess as _subp
 
@@ -1850,7 +1833,7 @@ def solve_operator_selection_lp_batch(
             "build via `cargo build --release -p qou-gg-cli`."
         )
 
-    # Fallback loop when `backend == "scipy"` or `qou-gg-cli` is not built
+    # Fallback loop when `backend` is "exact"/"scipy" or `qou-gg-cli` is not built
     results_fb = [
         solve_operator_selection_lp(
             item.get("t", t) if isinstance(item, dict) else t,

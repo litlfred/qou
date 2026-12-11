@@ -153,7 +153,9 @@ def test_infeasible_results_still_name_their_solver():
     Previously the scipy SUCCESS path recorded nothing, which meant only a
     FAILED f64 solve was visible to the float64 gate."""
     d, M = 4, 1.0
-    for backend, expected in (("scipy", "scipy-highs"), ("clarabel", "clarabel-mpfr")):
+    for backend, expected in (("scipy", "exact-rational-simplex"),
+                              ("exact", "exact-rational-simplex"),
+                              ("clarabel", "clarabel-mpfr")):
         got = solve_operator_selection_lp(
             np.ones(d), np.eye(d), -d * M - 100.0, backend=backend, M_bound=M,
         )
@@ -162,12 +164,16 @@ def test_infeasible_results_still_name_their_solver():
 
 
 def test_successful_scipy_solve_names_its_backend():
-    """`solve_operator_selection_lp`'s scipy path already named itself."""
+    """`solve_operator_selection_lp`'s non-clarabel path names itself. Since
+    bean qou-lpdr that path is the exact rational simplex (`"scipy"` is an
+    alias), and it carries its verified KKT certificate."""
     got = solve_operator_selection_lp(
         np.array([2.0, 1.0]), np.eye(2), 1.0, backend="scipy",
     )
     assert got.feasible
-    assert got.backend == "scipy-highs"
+    assert got.backend == "exact-rational-simplex"
+    assert got.exact_certificate and all(got.exact_certificate.values())
+    assert got.x_star == [0.0, 1.0] and got.primal_obj == 1.0 and got.duality_gap == 0.0
 
 
 def test_frobenius_dual_lp_success_names_its_backend():
@@ -189,9 +195,10 @@ def test_frobenius_dual_lp_success_names_its_backend():
         np.array([1.0, 2.0, 3.0]), np.eye(d), float(u_demand.sum()), u_demand,
     )
     assert got.feasible, "fixture must reach the SUCCESS branch to test it"
-    assert got.backend == "scipy-highs", (
-        "successful f64 solve is anonymous — the float64 gate cannot see it"
+    assert got.backend == "exact-rational-simplex", (
+        "successful solve is anonymous — the float64 gate cannot see it"
     )
+    assert all(got.exact_certificate.values())
 
 
 
@@ -352,7 +359,7 @@ def test_scipy_fallback_accepts_string_n_target_and_string_inputs(monkeypatch):
         t_str, G_str, "208", backend="scipy", M_bound="1e6", dual_tol="1e-9"
     )
     assert res_direct.feasible is True
-    assert res_direct.backend == "scipy-highs"
+    assert res_direct.backend == "exact-rational-simplex"
     assert res_direct.dual_obj == pytest.approx(208.0 * res_direct.y0_star, rel=1e-12, abs=1e-12)
     assert res_direct.gap_recomputed_str is not None
 
@@ -363,14 +370,14 @@ def test_scipy_fallback_accepts_string_n_target_and_string_inputs(monkeypatch):
         "_solve_operator_selection_lp_clarabel",
         lambda *a, **kw: (_ for _ in ()).throw(FileNotFoundError("no clarabel binary")),
     )
-    with pytest.warns(RuntimeWarning, match="falling back to scipy float64"):
+    with pytest.warns(RuntimeWarning, match="falling back to the exact"):
         res_auto = lds.solve_operator_selection_lp(t_str, G_str, "208", backend="auto")
     assert res_auto.feasible is True
-    assert res_auto.backend == "scipy-highs"
+    assert res_auto.backend == "exact-rational-simplex"
     assert res_auto.dual_obj == pytest.approx(res_direct.dual_obj, rel=1e-12, abs=1e-12)
 
     # Frobenius-dual LP also accepts string n_target
     u_demand = [float(x) for x in t_str]
     res_frob = lds.solve_frobenius_dual_lp(t_str, G_str, "3", u_demand)
-    assert res_frob.backend == "scipy-highs"
+    assert res_frob.backend == "exact-rational-simplex"
 
