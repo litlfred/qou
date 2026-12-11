@@ -1593,8 +1593,24 @@
         "reviewed_at": "2026-12-07T18:50:30.416Z",
         "reviewed_sha": "bac44736cb40de00ededaa1672cd7faef4bcc800",
         "notes": "Proof block added with verified lean.ref (PR #13037)."
+      },
+      {
+        "field_hash": {
+          "md": "b58ed65c25e2",
+          "ts": "8e2b415ed701"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:07.040Z",
+        "reviewed_sha": "14b428b4b00ed8003b14a3ac69a14d9eb53ca85e",
+        "evidence": "Statement unchanged; the inline proof moved to the prf block interface-never-realises-isospin-weight-proof, which argues exactly as the Lean: interface_never_equals_isospin_weight takes the two reduced inequalities and -h ≤ d ≤ 0, gets μ₋ < z + d < μ₊ from band_strictly_between, and closes with ne_of_gt / ne_of_lt.",
+        "notes": "Re-review for PR #13037 (one proof per block), 2026-12-11."
       }
     ]
   },
-  "updated_at": "2026-12-07T18:50:30.416Z"
+  "updated_at": "2026-12-11T19:05:07.040Z"
 }
