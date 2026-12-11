@@ -79,6 +79,23 @@
       },
       {
         "field_hash": {
+          "md": "7c0e007b8160",
+          "ts": "0814267da730",
+          "lean": "d009f7ad8dbe",
+          "lean_statement": "b29bbfe1f30f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol4b-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:56.248Z",
+        "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
+        "evidence": "gauge-coupling-uniqueness.lean:107 gauge_coupling_uniqueness_two_strand on E = R x R (coordinates (x+,x-) of thm:em-spectral-completeness): with phi(1,0)=0 (vanishes on e+E) and t = tr(e-) a unit, phi x = (phi(0,1) t^-1) * (t x-) and any lambda with that form equals phi(0,1) t^-1. Narrowed statement names both hypotheses and the functional reading; proof .md is the same two-line argument and says braid invariance is not used beyond the basis. Axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
           "md": "3ab837e7f5c9",
           "ts": "e31cd2c8bc7f",
           "lean": "b27dcac64e86",

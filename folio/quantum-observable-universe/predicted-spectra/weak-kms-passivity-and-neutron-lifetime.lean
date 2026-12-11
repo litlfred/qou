@@ -61,3 +61,50 @@ theorem weak_kms_passivity_and_neutron_lifetime
     htau⟩
 
 end QOU.PredictedSpectra
+
+namespace QOU.PredictedSpectra
+open QOU.StandardModel
+
+/-- **prop:weak-kms-passivity-and-neutron-lifetime, full statement.** The bundle above together
+with the identities the statement also names: the skein excess `4[3]_q − 3[2]_q² = h_A²`; over the
+ordered field `K`, `g_A^{(0)}(q) = (5/3)[3]_q/[2]_q²` and its bar invariance
+`g_A^{(0)}(q⁻¹) = g_A^{(0)}(q)`; and the cleared Cayley normalisation and Padé inversion of
+`V_{ud}(q)²`. Item 4 carries the radiative factor `radCorr > 0` of the rate law. -/
+theorem weak_kms_passivity_and_neutron_lifetime_full
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    [DecidableRel ((· < ·) : R → R → Prop)]
+    (qU : Rˣ) {m : ℕ} (E : Fin (m + 1) → R) (hord : Monotone E)
+    (W : Fin (m + 1) → Fin (m + 1) → R) (hW : IsDoublyStochastic W)
+    (γ : Fin (m + 1) → R)
+    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (p : K) (qK : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
+    [ElectroweakVevFixedPointClassP p (qK : K) α_v]
+    [NeutronLifetimeWeakBridgeClass K p qK α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n] :
+    (((qTwoUnit qU) ^ 2 - 1 = qThreeUnit qU ∧
+      4 * qThreeUnit qU - 3 * (qTwoUnit qU) ^ 2 = (hSkeinUnit qU) ^ 2 ∧
+      3 * (spinFlavourAxialSum : R) * ((qTwoUnit qU) ^ 2 - 1) =
+        5 * (spinFlavourNormSq : R) * qThreeUnit qU) ∧
+      (gAZero qK = (5 / 3 : K) * (qThreeUnit qK / (qTwoUnit qK) ^ 2) ∧
+        gAZero qK⁻¹ = gAZero qK)) ∧
+    (cabibboCayleyDen (qTwoUnit qK) (hSkeinUnit qK) * vUdSq qK = (qTwoUnit qK) ^ 2 ∧
+      vUdSq qK * (1 + 4 * pColl qK) = 1 ∧
+      0 < vUdSq qK ∧ vUdSq qK ≤ 1 ∧ vUdSq qK + vUsSq qK = 1) ∧
+    (0 ≤ ∑ i : Fin (m + 1), W i 0 * (E i - E 0) ∧
+      openDecayChannels E = ∅ ∧ groundDecayWidth E γ = 0) ∧
+    (ewFixedPointCubicP p (qK : K) α_v = 0 ∧
+      0 < gamma_n ∧ 0 < tau_n ∧
+      tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq qK * (1 + 3 * (gAZero qK) ^ 2) * phaseSpace * radCorr) =
+        4 * p ^ 3 * hbar * m_p ^ 4) := by
+  have base := weak_kms_passivity_and_neutron_lifetime qU E hord W hW γ p qK α_v m_e m_p
+    phaseSpace radCorr hbar tau_n gamma_n
+  have hqK_pos : 0 < (qK : K) :=
+    NeutronLifetimeWeakBridgeClass.q_pos (K := K) (p := p) (q := qK)
+      (α_v := α_v) (m_e := m_e) (m_p := m_p) (phaseSpace := phaseSpace) (radCorr := radCorr)
+      (hbar := hbar) (tau_n := tau_n) (gamma_n := gamma_n)
+  have hord' := cabibbo_cayley_ordered_unitarity qK hqK_pos
+  have hcab := cabibbo_cayley_unitarity qK hord'.2.1.ne' hord'.1.ne'
+  exact ⟨⟨⟨base.1.1, four_qThreeUnit_sub_three_qTwoUnit_sq qU, base.1.2⟩,
+      ⟨gAZero_eq_five_thirds_qThree_div_qTwo_sq qK hord'.1.ne', gAZero_inv_eq qK⟩⟩,
+    ⟨hcab.1, hcab.2.2, base.2.1⟩, base.2.2.1, base.2.2.2⟩
+
+end QOU.PredictedSpectra

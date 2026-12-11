@@ -7,7 +7,7 @@ export default proof({
   uses: [
     "prop:em-coupling-fixed-point",
     "prop:em-coupling-projection",
-    "prop:photon-ir-zero-mode-bring",
+    "conj:photon-ir-zero-mode-bring",
   ],
   lean: {
     ref: "qou:QOU.ArchimedeanUniverse.alpha_em_is_fixed_point_root",
