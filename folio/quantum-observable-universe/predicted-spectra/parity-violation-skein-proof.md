@@ -1,45 +1,17 @@
-The Skein relation assigns coefficient $q$ to $[L_+]$ and $q^{-1}$ to $[L_-]$. Parity exchanges $L_+ \leftrightarrow L_-$ but preserves $q$. The relation is $\mathcal{P}$-invariant if and only if $q = q^{-1}$. Since $q > 0$, this requires $q = 1$.
+Parity reflects a diagram in a mirror, which turns every positive crossing into a negative one. The Skein relation weights the two kinds of crossing differently, by $q$ and $q^{-1}$, so the mirror image of the relation is the relation at $q^{-1}$. The relation is therefore parity invariant exactly when $q$ and $q^{-1}$ coincide, which for $q > 0$ means $q = 1$. Throughout, $q > 0$ lies on the aether ray.
 
-## Origin: Hecke eigenvalue asymmetry
+**The mirror in the algebra.** In the :refterm[braid group]{#braid-group} $B_n$ the mirror is the involution $\sigma_i \mapsto \sigma_i^{-1}$. The Hecke generator satisfies $(\sigma - q)(\sigma + q^{-1}) = 0$, so it has eigenvalues $q$ and $-q^{-1}$. Its inverse has eigenvalues $q^{-1}$ and $-q$, which are the eigenvalues of a Hecke generator at parameter $q^{-1}$. So the mirror carries the relations of $H_n(q)$ to those of $H_n(q^{-1})$. The two eigenvalue pairs $\{q, -q^{-1}\}$ and $\{q^{-1}, -q\}$ agree exactly when $q = q^{-1}$.
 
-Parity violation follows directly from the categorical origin of the crossing energy. The Hecke generator $\sigma = P \circ R$ has eigenvalues $(q, -q^{-1})$ on $S^{2} V \oplus \Lambda^{2} V$. The relation $\lvert q \rvert \neq \lvert {-q^{-1}} \rvert$ holds for $q \neq 1$. A positive crossing $L_{+}$ carries the eigenvalue $q$. A negative crossing $L_{-}$ carries $-q^{-1}$. Parity $\mathcal{P}$ exchanges $L_{+} \leftrightarrow L_{-}$ but does not change $q$. Hence $\mathcal{P}$-invariance forces $q = -q^{-1}$, giving $q^{2} = -1$. This is impossible on the aether ray. The sign-asymmetry of the eigenvalue pair is the algebraic source of P-violation. It is inherited from $P|_{\Lambda^{2} V} = -\mathrm{id}$. It is not a physical postulate added to the framework.
-
-The detailed Skein derivation below rederives the same conclusion from the Skein relation. Both are consequences of the same eigenvalue structure.
-
-## Skein derivation
-
-The parity operation $\mathcal{P}$ on a link is the mirror. It reverses all crossings ($L_+ \leftrightarrow L_-$). In the braid group $B_n$, this is the involution $\sigma_i \mapsto \sigma_i^{-1}$.
-
-The Skein relation at a single crossing:
+**The Skein relation.** At a single crossing the relation reads
 
 $$
-  q  [L_+] -  q^{-1} [L_-]
-  = 
-  (q^{1/2} - q^{-1/2})  [L_0]
+  q\,[L_+] - q^{-1}\,[L_-] = (q^{1/2} - q^{-1/2})\,[L_0].
 $$
 
-Apply the mirror $\mathcal{P}$. This sends $L_+ \mapsto L_-$, $L_- \mapsto L_+$, and $L_0 \mapsto \mathcal{P}(L_0)$. The mirrored Skein relation reads:
+The mirror exchanges $L_+$ and $L_-$ and leaves the smoothing $L_0$, which has no crossing at that site, in the same local form. The mirrored relation is
 
 $$
-  q  [L_-] -  q^{-1} [L_+]
-  = 
-  (q^{1/2} - q^{-1/2})  [\mathcal{P}(L_0)]
+  -q^{-1}\,[L_+] + q\,[L_-] = (q^{1/2} - q^{-1/2})\,[L_0].
 $$
 
-Rearranging:
-
-$$
-  q^{-1} [L_+] -  q  [L_-]
-  = 
-  -(q^{1/2} - q^{-1/2})  [\mathcal{P}(L_0)]
-$$
-
-Compare this with the original:
-
-$$
-  q  [L_+] -  q^{-1} [L_-]
-  = 
-  (q^{1/2} - q^{-1/2})  [L_0]
-$$
-
-These are the same equation if and only if $q = q^{-1}$, meaning $q = 1$. $\square$
+The relation is parity invariant when the mirrored relation is a consequence of the original, that is, when the two are proportional. Matching the coefficients of $[L_+]$ and $[L_-]$ with a common factor $c$ gives $-q^{-1} = cq$ and $q = -cq^{-1}$, so $c = -q^{-2}$ and $c = -q^{2}$. These agree only if $q^4 = 1$, and for $q > 0$ that means $q = 1$. Conversely, at $q = 1$ the right-hand side vanishes and both relations reduce to $[L_+] = [L_-]$, so they are the same. Hence the Skein relation is parity invariant if and only if $q = 1$. $\square$

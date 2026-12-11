@@ -11,7 +11,7 @@ set_option autoImplicit false
 # Interface-Multiplicity Parity & Cycle-Merge Derivation of the Classical Trace Floor
 
 Bean `qou-zrx2` (epic `qou-v2om`). Companion to `QOU.MassTheory.ClassicalTraceFloor` and
-`QOU.RiemannSurface.CycleCountSwap`.
+`CycleCountSwap`.
 
 ## Mathematical Content
 
@@ -26,7 +26,7 @@ multiplicity `m : ℕ` degenerates at `q = 1` to `(swap a b) ^ m`:
    `numCycles_mul_swap_pow_of_odd_not_sameCycle`):**
    Composing with an even-multiplicity interface preserves `numCycles`, whereas composing with an
    odd-multiplicity interface joining two distinct cycles merges them (`numCycles` drops by `1`
-   via `QOU.RiemannSurface.CycleCountSwap.numCycles_mul_swap_of_not_sameCycle`). Inducting along a
+   via `CycleCountSwap.numCycles_mul_swap_of_not_sameCycle`). Inducting along a
    chain of interfaces (`DisjointInterfaceChain`) discharges follow-up (5) of `qou-zrx2`:
    `numCycles (applyInterfaceChain π L) + oddMultiplicityCount L = numCycles π`.
 3. **General interface-parity classical trace floor (`classicalTraceFloorParityField`):**
@@ -51,8 +51,8 @@ archimedean specialisation (`§3`). Zero empirical literals.
 namespace QOU.MassTheory
 
 open Equiv Equiv.Perm
-open QOU.RiemannSurface.CombinatorialMapEuler
-open QOU.RiemannSurface.CycleCountSwap
+open CombinatorialMapEuler
+open CycleCountSwap
 
 /-! ## §1. Transposition Multiplicity Parity and Cycle-Merge Induction -/
 

@@ -1,4 +1,4 @@
-| Isotope | $M_{\text{pred}}$ (MeV) | CODATA (MeV) | Atomic mass error |
+| Isotope | $M_{\text{pred}}$ (MeV) | CODATA \cite{codata2022} (MeV) | Atomic mass error |
 |---|---|---|---|
 | $^1$H | 938.78 | 938.78 | 0.000% (exact, $\Phi = 0$) |
 | n | 939.57 | 939.57 | 0.000% (exact, $\Phi = 0$) |

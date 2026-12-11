@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kubert1979",
+  "type": "article-journal",
+  "title": "The universal ordinary distribution",
+  "author": [
+    {
+      "family": "Kubert",
+      "given": "Daniel S."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "container-title": "Bulletin de la Société Mathématique de France",
+  "volume": "107",
+  "page": "179-202"
+}

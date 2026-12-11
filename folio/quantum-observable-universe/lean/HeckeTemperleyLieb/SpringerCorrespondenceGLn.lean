@@ -125,12 +125,12 @@ theorem hasJordanType_conj (g : GL (Fin n) k) {x : Unipotent k n} {μ : YoungDia
     rank_mul_eq_right_of_isUnit_det _ _ (Matrix.isUnits_det_units _)]
 
 /-- Two representations of one group are isomorphic. -/
-def RepEquivalent {C G V W : Type} [Field C] [Group G] [AddCommGroup V] [Module C V]
+def RepEquivalent {C G V W : Type} [CommRing C] [Group G] [AddCommGroup V] [Module C V]
     [AddCommGroup W] [Module C W] (ρ : Representation C G V) (σ : Representation C G W) : Prop :=
   ∃ e : V ≃ₗ[C] W, ∀ g v, e (ρ g v) = σ g (e v)
 
 /-- Irreducible: non-zero, and no stable subspace but `0` and the whole space. -/
-def IsIrreducibleRep {C G V : Type} [Field C] [Group G] [AddCommGroup V] [Module C V]
+def IsIrreducibleRep {C G V : Type} [CommRing C] [Group G] [AddCommGroup V] [Module C V]
     (ρ : Representation C G V) : Prop :=
   Nontrivial V ∧ ∀ U : Submodule C V, (∀ g, ∀ v ∈ U, ρ g v ∈ U) → U = ⊥ ∨ U = ⊤
 

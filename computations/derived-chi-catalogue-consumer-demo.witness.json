@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T07:03:39.675005+00:00",
-  "commitSha": "8caaf3a73055a704de0a178b562bfda3f12ccce5",
+  "computedAt": "2026-12-07T03:52:20.890787+00:00",
+  "commitSha": "ff94afa3721669f6a4699e8b7772f488e32aad0a",
   "assertions": [
     {
       "name": "catalogue_reachable_and_schur_weyl_consistent",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 19,
   "computation": "derived-chi-catalogue-consumer-demo",
   "scriptFile": "derived_chi_catalogue_consumer_demo.py",
   "scriptHash": "55623922041d",
-  "scriptCommitSha": "a4d9906659a83d4afe10bab1ccd55d9d0da1224f",
+  "scriptCommitSha": "a45a9cb256e0820e17514f0879c80ba2585cfafb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,14 +32,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [

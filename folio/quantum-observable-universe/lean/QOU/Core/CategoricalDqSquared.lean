@@ -69,7 +69,7 @@ open scoped CategoryTheory CategoryTheory.MonoidalCategory
 --            contains 'QOU.q_param' from QOU.BraidKnot.CasimirShared
 --
 -- Bean `qou-kfcl`.
-open QOU.GroundRing
+open GroundRing
 
 namespace QOU
 
@@ -80,7 +80,7 @@ universe u v
 /-- **Scalar-generic core of `d_q² = 0` at `q = 1`** (pre-archimedean, §7c).
 
     In the `.md` notation `a = q⁻¹`, `b = 1 - q⁻¹`, the q-exterior
-    derivative is `d_q = a·d + b·(π_V ≫ d)`.  The classical-limit
+    derivative was written `d_q = a·d + b·(π_V ≫ d)` (input-projection order).  The classical-limit
     vanishing uses no property of the scalar ring beyond `1 - 1 = 0`:
     `a = 1` forces `b = 0`, hence `d_q = d` and `d_q ≫ d_q = d ≫ d = 0`.
 
@@ -88,12 +88,31 @@ universe u v
     category, so the argument is available over the Laurent ground ring
     `R_q = ℤ[q, q⁻¹]` above.  `Ring` is the weakest class that admits the
     construction: `CategoryTheory.Linear` needs a `Semiring`, and the
-    coefficient `1 - a` needs subtraction; commutativity is never used. -/
+    coefficient `1 - a` needs subtraction; commutativity is never used.
+
+    **Order.** `πV ≫ d` is the paper's `d ∘ π_V` (projection of the *input*),
+    the order `CategoricalQExtDeriv.dq` used before the owner's 2026-12-07
+    flip. This lemma is kept for that input-projection operator; the paper's
+    `d_q` (`π_V ∘ d`, i.e. `d ≫ πV`) is `dq_sq_eq_zero_of_scalar_one_comp`. -/
 theorem dq_sq_eq_zero_of_scalar_one {R : Type*} [Ring R] {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C]
     [CategoryTheory.Linear R C] {X : C} (d πV : X ⟶ X) (a : R) (ha : a = 1)
     (hd_sq : d ≫ d = 0) :
     (a • d + (1 - a) • (πV ≫ d)) ≫ (a • d + (1 - a) • (πV ≫ d)) = 0 := by
+  subst ha
+  simpa using hd_sq
+
+/-- **Scalar-generic core of `d_q² = 0` at `q = 1`, paper order.**
+
+    As `dq_sq_eq_zero_of_scalar_one`, with the projection on the *output* of
+    `d`: `d_q = a·d + b·(d ≫ πV)`, the paper's `q⁻¹ d + (1 − q⁻¹) π_V ∘ d`.
+    This is the order of `CategoricalQExtDeriv.dq` since the owner's
+    2026-12-07 decision. -/
+theorem dq_sq_eq_zero_of_scalar_one_comp {R : Type*} [Ring R] {C : Type u}
+    [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C]
+    [CategoryTheory.Linear R C] {X : C} (d πV : X ⟶ X) (a : R) (ha : a = 1)
+    (hd_sq : d ≫ d = 0) :
+    (a • d + (1 - a) • (d ≫ πV)) ≫ (a • d + (1 - a) • (d ≫ πV)) = 0 := by
   subst ha
   simpa using hd_sq
 
@@ -123,7 +142,7 @@ theorem categorical_dq_squared {C : Type u} [CategoryTheory.Category.{v} C]
     rw [hq, one_mul] at h
     exact h
   unfold CategoricalQExtDeriv.dq
-  exact dq_sq_eq_zero_of_scalar_one cqd.d_classical cqd.proj_V cqd.qinv
+  exact dq_sq_eq_zero_of_scalar_one_comp cqd.d_classical cqd.proj_V cqd.qinv
     hqinv hd_sq
 
 end

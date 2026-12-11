@@ -1,0 +1,20 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shi2023many-particle",
+  "type": "book",
+  "title": "Quantum theory of many particle systems (lecture notes)",
+  "author": [
+    {
+      "family": "Shi",
+      "given": "Junren"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "note": "ACCESS: light ingest, PDF owner-supplied 2026-12-06, not committed. Lecture notes by Junren Shi (Peking University), dated 28 March 2023, 109 pages. NOT the Fetter-Walecka textbook, despite the file name; Fetter-Walecka is not held by this upload. Informal notes, not a citable publication. Held only as background."
+}

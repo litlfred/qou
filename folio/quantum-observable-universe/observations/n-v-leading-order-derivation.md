@@ -5,7 +5,7 @@ $$
         \;=\; 120 \cdot q_0^{90}.
 $$
 
-*The corresponding electroweak scale prediction is $v = 244.79 \;\mathrm{GeV}$, matching CODATA to $-0.58\%$.*
+*The corresponding electroweak scale prediction is $v = 244.79 \;\mathrm{GeV}$, matching CODATA \cite{codata2022} to $-0.58\%$.*
 
 ## Derivation sketch, conditional on the two conjectures in `uses[]`
 

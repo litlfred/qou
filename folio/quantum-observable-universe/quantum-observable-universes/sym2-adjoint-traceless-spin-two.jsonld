@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/thm-su2-emergence",
     "papers/quantum-observable-universe/blocks/prop-spin-labels",
     "papers/quantum-observable-universe/blocks/ex-spin-labels-su2",
-    "papers/quantum-observable-universe/blocks/thm-ew-triplet-charge-spin-from-involution"
+    "papers/quantum-observable-universe/blocks/thm-ew-triplet-charge-spin-from-involution",
+    "papers/quantum-observable-universe/blocks/prop-su2-clebsch-gordan"
   ],
   "cites": [
     "references/fulton-harris1991"

@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Exact factorization of the branching Q-value",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization"
+    "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization",
+    "papers/quantum-observable-universe/blocks/def-per-nucleon-channel-decomposition"
   ],
   "text": "branching-qvalue-factorization-proof.md",
   "provenance": "authored"

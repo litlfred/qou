@@ -1,0 +1,1 @@
+Categories, functors, and natural transformations organize mathematical structures by their structure-preserving morphisms rather than by elementwise encodings. Limits, colimits, adjunctions, chain complexes, and derived cohomology functors provide the homological language for exact sequences, localization kernels, and obstruction classes.

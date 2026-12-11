@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d5398b757fb8",
+          "ts": "688bdec2fe8e",
+          "lean": "e08b59821984",
+          "lean_statement": "b4308724ec05"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:44.092Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "norm_eq_sin_div_sin: for every z with 0 < Im z, ‖z‖ = sin(arg(1/(1-z))) / sin(arg(1-1/z)), proved via sin(arg x) = Im x/‖x‖; exactly the italic claim. Sorry-free; #print axioms shows only the standard three (checked on the cached olean)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:13:44.092Z"
+}

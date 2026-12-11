@@ -19,6 +19,16 @@ export default conjecture({
   uses: [],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Tracked by bean qou-5zjp: what proves, refutes or supersedes this conjecture.",
+    },
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS (unfalsifiable); ALREADY-RETIRED in substance.** \"Some functional of the Hoefsmit data carries shell structure\" is trivially true (the indicator of 𝔐 is such a functional). The block's own scope refutes the specific functional. Lean `Phi_signal` ignores q and returns tabulated values. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
       kind: "caveat",
       date: "2026-09-03",
       body:

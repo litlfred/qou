@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-wedderburn-bratteli-recursion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:wedderburn-bratteli-recursion",
+  "kind": "proof",
+  "title": "Proof of the Wedderburn–Bratteli recursion for the Jones–Markov weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-bratteli-recursion",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/wenzl1988"
+  ],
+  "text": "wedderburn-bratteli-recursion-full-proof.md",
+  "provenance": "authored"
+}

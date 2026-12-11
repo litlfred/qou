@@ -1,39 +1,29 @@
-/-
-# Categorical mass at q = 1, and the energy-to-mass reading of the n–p cell
-
-Two results, both used in
-`docs/audits/2026-11-22-np-gap-at-q-one-unit-map.md`.
-
-**Part A (combinatorial core of `def:mass-identity` at q = 1).**
-At q = 1 the Jimbo braiding `Ř` on `V ⊗ V`, `V = R²`, is the swap, `K = 1`, and
-the framing factor `(1 + q²)^n q^(-n-2w)` is `2^n`. A braid on `n` strands then acts
-on `V^{⊗n}` as the permutation operator of its image `π ∈ S_n`; that operator
-permutes the basis vectors `e_f`, `f : Fin n → Fin 2`, so its trace is the number
-of colourings `f` fixed by `π`. We prove that number is `2^c`, where `c` is the
-number of orbits of `⟨π⟩` on the strands, i.e. the number of components of the
-braid closure. Since the normalised trace divides by `Tr 1 = 2^n`, the
-framing-corrected mass at q = 1 is `2^n · 2^c / 2^n = 2^c`.
-
-Consequence: at q = 1 the categorical mass of a braid class depends only on the
-number of components of its closure. Two nucleons closing to three-component
-links (the Borromean rings and its mirror) have equal mass at q = 1.
-
-The identification "braid at q = 1 acts by the permutation operator" is the
-bridge lemma of `FlipSymmetryAtOneBridge` (PR #8804) and is not re-proved here.
-
-**Part B (the E₀ pole).** With `c_q = 1/(q-1)`, `ℏ_q = 1 - 1/q`,
-`E₀ = m c_q² ℏ_q = m/(q(q-1))`. The cell energy `2 E₀ log q` divided by `m` is
-bounded below by `2/q²` for `q > 1` (so it does not vanish as `q → 1`), while the
-same cell read as a mass through `def:mass-energy` (`𝔈 = 𝔪 c_q²`), i.e. divided by
-`c_q²`, equals `2 m ℏ_q log q`, which lies in `[0, 2 m (q-1)²]`.
-
-No empirical input enters any statement here.
--/
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-!
+# Categorical mass at `q = 1`, and the cut-based energy-to-mass reading of the `n`–`p` cell
+
+Pure combinatorial and `[CommRing K]` / strict-ordered-ring layer (§7c, owner ruling 2026-11-27;
+division is `Ring.inverse`, with the divisors assumed units) (`0` `ℝ`/`ℂ` imports, `0 sorry`)
+used in `docs/audits/2026-11-22-np-gap-at-q-one-unit-map.md`:
+
+* **Part A:** `FixedColouring`, `Components`, `fixedColouringEquiv`, `card_fixedColouring`,
+  `mass_at_one`, `mass_at_one_eq_of_components`, and `[CommRing K]` `framing_factor_at_one`.
+* **Part B (algebraic & cut-based over strict ordered commutative rings `K`):** `e0_eq`, `cell_mass_eq_of_cut`,
+  `hbar_cut_bounds`, and `cell_energy_ratio_ge_of_cut` for any symbol `L : K` satisfying the
+  convexity cut `(q - 1) q⁻¹ ≤ L ≤ q - 1`. The `Real.log q` instantiation lives behind
+  `QOU/Transcendental/MassTheory/CategoricalMassAtOneReal.lean`.
+* **Part C:** `onesCount`, `zerosCount`, `fixedColouringSwap`, `card_fixed_ones_eq_zeros`.
+-/
 
 namespace QOU.MassTheory.CategoricalMassAtOne
 
@@ -43,14 +33,11 @@ open scoped Classical
 
 variable {n : ℕ}
 
-/-- Colourings of the strands by the two basis vectors of `V = R²` that are fixed
-by the strand permutation `π`. These index the fixed basis vectors of the
-permutation operator on `V^{⊗n}`. -/
+/-- Colourings of `n` strands by `Fin 2` fixed by `π ∈ S_n`. -/
 def FixedColouring (π : Equiv.Perm (Fin n)) : Type :=
   {f : Fin n → Fin 2 // ∀ i, f (π i) = f i}
 
-/-- The components of the closure of a braid with permutation `π`: the orbits of
-`⟨π⟩` on the strands. -/
+/-- Orbits of `⟨π⟩` on the strands (components of the braid closure). -/
 abbrev Components (π : Equiv.Perm (Fin n)) : Type :=
   Quotient (MulAction.orbitRel (Subgroup.zpowers π) (Fin n))
 
@@ -66,7 +53,7 @@ lemma fixed_zpow {π : Equiv.Perm (Fin n)} (f : Fin n → Fin 2)
       simp only [Equiv.Perm.apply_inv_self] at h
       exact h.symm
 
-/-- A fixed colouring is the same thing as a colouring of the components. -/
+/-- A fixed colouring is equivalent to a colouring of the closure components. -/
 noncomputable def fixedColouringEquiv (π : Equiv.Perm (Fin n)) :
     FixedColouring π ≃ (Components π → Fin 2) where
   toFun f := Quotient.lift f.1 (by
@@ -80,22 +67,19 @@ noncomputable def fixedColouringEquiv (π : Equiv.Perm (Fin n)) :
     have h : π i ∈ MulAction.orbit (Subgroup.zpowers π) i :=
       ⟨⟨π, Subgroup.mem_zpowers π⟩, rfl⟩
     exact congrArg g (Quotient.sound h)⟩
-  left_inv f := by
-    rfl
+  left_inv _ := rfl
   right_inv g := by
     funext x
     induction x using Quotient.inductionOn
     rfl
 
-/-- **Fixed-colouring count.** The trace of the permutation operator of `π` on
-`(R²)^{⊗n}` (the number of fixed basis vectors) is `2 ^ (number of components)`. -/
+/-- **Fixed-colouring count:** `Nat.card (FixedColouring π) = 2 ^ Nat.card (Components π)`. -/
 theorem card_fixedColouring (π : Equiv.Perm (Fin n)) :
     Nat.card (FixedColouring π) = 2 ^ Nat.card (Components π) := by
   rw [Nat.card_congr (fixedColouringEquiv π), Nat.card_fun, Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
-/-- **Mass at q = 1.** Framing factor `2^n` times the normalised trace
-`(fixed count) / 2^n` is `2 ^ (number of components)`. -/
+/-- **Mass at `q = 1`:** framing factor `2^n` times `(fixed count) / 2^n` equals `2^c`. -/
 theorem mass_at_one (π : Equiv.Perm (Fin n)) :
     (2 : ℚ) ^ n * ((Nat.card (FixedColouring π) : ℚ) / 2 ^ n)
       = 2 ^ Nat.card (Components π) := by
@@ -103,82 +87,82 @@ theorem mass_at_one (π : Equiv.Perm (Fin n)) :
   push_cast
   exact mul_div_cancel₀ _ (pow_ne_zero _ two_ne_zero)
 
-/-- **Equal masses at q = 1.** Two braids (possibly on different numbers of strands)
-whose closures have the same number of components have equal categorical mass at
-q = 1. -/
+/-- **Equal masses at `q = 1`:** braids with equal closure component counts have equal mass at `q = 1`. -/
 theorem mass_at_one_eq_of_components {m : ℕ} (π : Equiv.Perm (Fin n))
     (π' : Equiv.Perm (Fin m)) (h : Nat.card (Components π) = Nat.card (Components π')) :
     (2 : ℚ) ^ n * ((Nat.card (FixedColouring π) : ℚ) / 2 ^ n)
       = (2 : ℚ) ^ m * ((Nat.card (FixedColouring π') : ℚ) / 2 ^ m) := by
   rw [mass_at_one, mass_at_one, h]
 
-/-- The framing factor `(1 + q²)^n q^(-n-2w)` of `def:mass-identity` is `2^n` at
-q = 1, for every writhe. -/
-theorem framing_factor_at_one (w : ℤ) :
-    ((1 : ℝ) + 1 ^ 2) ^ n * (1 : ℝ) ^ (-(n : ℤ) - 2 * w) = 2 ^ n := by
+/-- Framing factor `(1 + q²)^n q^(-n-2w)` at `q = 1` (`q` a unit) equals `2^n` over any
+commutative ring `K`. -/
+theorem framing_factor_at_one {K : Type*} [CommRing K] (w : ℤ) :
+    ((1 : K) + 1 ^ 2) ^ n * (((1 : Kˣ) ^ (-(n : ℤ) - 2 * w) : Kˣ) : K) = 2 ^ n := by
   norm_num
 
-/-! ## Part B -/
+/-! ## Part B (Algebraic & Cut-Based over `[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`) -/
 
-/-- `E₀ = m c_q² ℏ_q = m / (q (q - 1))` (`energy-scale-planck`). -/
-theorem e0_eq (m q : ℝ) (hq : 1 < q) :
-    m * (1 / (q - 1)) ^ 2 * (1 - 1 / q) = m / (q * (q - 1)) := by
-  have h1 : q - 1 ≠ 0 := by linarith
-  have h2 : q ≠ 0 := by linarith
-  field_simp
+/-- `E₀ = m c_q² ℏ_q = m / (q (q - 1))` over any commutative ring `K` (`q`, `q - 1` units). -/
+theorem e0_eq {K : Type*} [CommRing K] (m q : K) (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) :
+    m * Ring.inverse (q - 1) ^ 2 * (1 - Ring.inverse q) = m * Ring.inverse (q * (q - 1)) := by
+  have e0 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq0
+  have e1 : (q - 1) * Ring.inverse (q - 1) = 1 := Ring.mul_inverse_cancel _ hq1
+  rw [Ring.mul_inverse_rev]
+  · linear_combination (-m*Ring.inverse (q - 1)*(q*Ring.inverse q*Ring.inverse (q - 1)
+      - Ring.inverse q*Ring.inverse (q - 1) - Ring.inverse q + Ring.inverse (q - 1))) * e0
+      + (q*m*Ring.inverse q^2*Ring.inverse (q - 1)) * e1
 
-/-- **The cell read as a mass.** Dividing the cell energy `2 E₀ log q` by `c_q²`
-(`def:mass-energy`, `𝔈 = 𝔪 c_q²`) gives `2 m ℏ_q log q`. -/
-theorem cell_mass_eq (m q : ℝ) (hq : 1 < q) :
-    (2 * (m * (1 / (q - 1)) ^ 2 * (1 - 1 / q)) * Real.log q) / (1 / (q - 1)) ^ 2
-      = 2 * m * (1 - 1 / q) * Real.log q := by
-  have h1 : q - 1 ≠ 0 := by linarith
-  field_simp
+/-- Dividing `2 E₀ L` by `c_q² = ((q - 1)⁻¹)²` gives `2 m (1 - q⁻¹) L` (`q - 1` a unit). -/
+theorem cell_mass_eq_of_cut {K : Type*} [CommRing K] (m q L : K) (hq1 : IsUnit (q - 1)) :
+    (2 * (m * Ring.inverse (q - 1) ^ 2 * (1 - Ring.inverse q)) * L) *
+        Ring.inverse (Ring.inverse (q - 1) ^ 2)
+      = 2 * m * (1 - Ring.inverse q) * L := by
+  have e1 : (q - 1) * Ring.inverse (q - 1) = 1 := Ring.mul_inverse_cancel _ hq1
+  have hy : Ring.inverse (q - 1) ^ 2 * (q - 1) ^ 2 = 1 := by
+    linear_combination (Ring.inverse (q - 1) * (q - 1) + 1) * e1
+  have hinv : Ring.inverse (Ring.inverse (q - 1) ^ 2) = (q - 1) ^ 2 := by
+    have := Ring.inverse_mul_cancel_left (Ring.inverse (q - 1) ^ 2) ((q - 1) ^ 2)
+      (hq1.ringInverse.pow 2)
+    rwa [hy, mul_one] at this
+  rw [hinv]
+  linear_combination (2 * m * (1 - Ring.inverse q) * L) * (Ring.inverse (q - 1) * (q - 1) + 1) * e1
 
-/-- **The mass reading vanishes at q = 1, to second order.** For `q ≥ 1`,
-`0 ≤ ℏ_q log q ≤ (q - 1)²`. -/
-theorem hbar_log_bounds (q : ℝ) (hq : 1 ≤ q) :
-    0 ≤ (1 - 1 / q) * Real.log q ∧ (1 - 1 / q) * Real.log q ≤ (q - 1) ^ 2 := by
+/-- In a strict ordered ring the inverse of a positive unit is positive. -/
+theorem inverse_pos_of_unit {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x : K} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel _ hu
+  by_contra hn; push_neg at hn; nlinarith
+
+/-- Over any strict ordered commutative ring `K`, if `1 ≤ q` (`q` a unit) and `0 ≤ L ≤ q - 1`,
+then `0 ≤ (1 - q⁻¹) * L ≤ (q - 1)²`. -/
+theorem hbar_cut_bounds {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q L : K} (hq : 1 ≤ q) (hu : IsUnit q) (hL0 : 0 ≤ L) (hL1 : L ≤ q - 1) :
+    0 ≤ (1 - Ring.inverse q) * L ∧ (1 - Ring.inverse q) * L ≤ (q - 1) ^ 2 := by
   have hq0 : 0 < q := by linarith
-  have hlog0 : 0 ≤ Real.log q := Real.log_nonneg hq
-  have hlog1 : Real.log q ≤ q - 1 := Real.log_le_sub_one_of_pos hq0
-  have hh0 : 0 ≤ 1 - 1 / q := by
-    rw [sub_nonneg, div_le_one hq0]; exact hq
-  have hh1 : 1 - 1 / q ≤ q - 1 := by
-    have : 1 - 1 / q = (q - 1) / q := by field_simp
-    rw [this, div_le_iff₀ hq0]
-    nlinarith
-  refine ⟨mul_nonneg hh0 hlog0, ?_⟩
-  calc (1 - 1 / q) * Real.log q ≤ (q - 1) * (q - 1) :=
-        mul_le_mul hh1 hlog1 hlog0 (by linarith)
+  have hi := inverse_pos_of_unit hq0 hu
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hu
+  have hh0 : 0 ≤ 1 - Ring.inverse q := by nlinarith
+  have hh1 : 1 - Ring.inverse q ≤ q - 1 := by nlinarith
+  refine ⟨mul_nonneg hh0 hL0, ?_⟩
+  calc (1 - Ring.inverse q) * L ≤ (q - 1) * (q - 1) :=
+        mul_le_mul hh1 hL1 hL0 (by linarith)
     _ = (q - 1) ^ 2 := by ring
 
-/-- **The energy reading does not vanish at q = 1.** For `q > 1`, the cell energy
-in units of `m`, `2 log q / (q (q - 1))`, is at least `2 / q²`. -/
-theorem cell_energy_ratio_ge (q : ℝ) (hq : 1 < q) :
-    2 / q ^ 2 ≤ 2 * Real.log q / (q * (q - 1)) := by
-  have hq0 : 0 < q := by linarith
-  have hq1 : 0 < q - 1 := by linarith
-  -- log q ≥ 1 - 1/q = (q - 1)/q
-  have hlog : (q - 1) / q ≤ Real.log q := by
-    have h := Real.add_one_le_exp (-Real.log q)
-    rw [Real.exp_neg, Real.exp_log hq0] at h
-    have : (q - 1) / q = 1 - q⁻¹ := by field_simp
-    rw [this]; linarith
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  have : 2 * (q * (q - 1)) = 2 * q ^ 2 * ((q - 1) / q) := by field_simp
-  rw [this]
-  have hq2 : 0 < 2 * q ^ 2 := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left hlog hq2.le]
+/-- Over any strict ordered commutative ring `K`, if `1 < q` (`q`, `q - 1` units) and
+`(q - 1) q⁻¹ ≤ L`, then `2 q⁻² ≤ 2 L (q (q - 1))⁻¹`. -/
+theorem cell_energy_ratio_ge_of_cut {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q L : K} (hq : 1 < q) (hu : IsUnit q) (hu1 : IsUnit (q - 1))
+    (hL : (q - 1) * Ring.inverse q ≤ L) :
+    2 * Ring.inverse (q ^ 2) ≤ 2 * L * Ring.inverse (q * (q - 1)) := by
+  have ha := inverse_pos_of_unit (by linarith : (0 : K) < q) hu
+  have hb := inverse_pos_of_unit (by linarith : (0 : K) < q - 1) hu1
+  have eb : (q - 1) * Ring.inverse (q - 1) = 1 := Ring.mul_inverse_cancel _ hu1
+  rw [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  have key := mul_le_mul_of_nonneg_right hL
+    (by positivity : (0 : K) ≤ 2 * Ring.inverse q * Ring.inverse (q - 1))
+  linear_combination key - 2 * Ring.inverse q ^ 2 * eb
 
-/-! ## Part C: the weight grading at q = 1
-
-The two nucleon weight spaces of `V^{⊗3}` are the colourings with one strand of colour `1`
-(proton, `K = q`) and with two (neutron, `K = q⁻¹`). The swap of the two basis vectors of
-`V = R²` exchanges them. Fixed colourings are graded the same way, and the swap preserves
-fixedness, so at q = 1 a closure has as many fixed colourings in each graded piece as in its
-mirror piece. Within the closure trace the only `n`–`p` asymmetry is therefore the `K`-eigenvalue
-`q^{±1}` of the piece, which is `1` at q = 1. -/
+/-! ## Part C: Weight Grading at `q = 1` -/
 
 /-- Number of strands coloured `1`. -/
 def onesCount (f : Fin n → Fin 2) : ℕ := (Finset.univ.filter (fun i => f i = 1)).card
@@ -194,9 +178,7 @@ lemma onesCount_rev (f : Fin n → Fin 2) : onesCount (fun i => Fin.rev (f i)) =
   have h : ∀ a : Fin 2, Fin.rev a = 1 ↔ a = 0 := by decide
   exact h (f i)
 
-/-- **Weight symmetry of fixed colourings.** Swapping the two colours is a bijection between
-fixed colourings with `k` strands of colour `1` and fixed colourings with `k` strands of
-colour `0`. -/
+/-- Swapping colours is a bijection between fixed colourings with `k` ones and `k` zeros. -/
 def fixedColouringSwap (π : Equiv.Perm (Fin n)) (k : ℕ) :
     {f : FixedColouring π // onesCount f.1 = k} ≃ {f : FixedColouring π // zerosCount f.1 = k} where
   toFun f := ⟨⟨fun i => Fin.rev (f.1.1 i), fun i => by show Fin.rev (f.1.1 (π i)) = Fin.rev (f.1.1 i); rw [f.1.2 i]⟩, by

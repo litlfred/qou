@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-coupled-qou-beyond-sm-predictive-system",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coupled-qou-beyond-sm-predictive-system",
+  "kind": "proof",
+  "title": "Proof of coupled three-stage beyond-Standard-Model threshold algebra and opposite-sign neutral-atomic decay rearrangement dichotomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-coupled-qou-beyond-sm-predictive-system",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "leanRef": "qou:QOU.StandardModel.CoupledBeyondSmPredictiveSystem.coupled_beyond_sm_predictive_system_package",
+  "text": "coupled-qou-beyond-sm-predictive-system-proof.md",
+  "provenance": "authored"
+}

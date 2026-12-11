@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Iterated $\\gamma\\gamma$ tower descent, linking-neutral chiral-vertex reduction, and the $H_{12} \\to H_6 \\to H_3$ two-nucleon Ocneanu factorisation",
   lean: {
-    ref: "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.two_nucleon_H12_to_H6_descent",
+    ref: "qou:QOU.NuclearInteractions.GammaGammaTwoNucleonTowerVertex.gamma_gamma_two_nucleon_tower_vertex_complete",
     validation: "validated",
   },
   uses: [
@@ -15,7 +15,6 @@ export default proposition({
     "def:photon",
     "prop:borromean-two-photon-factorisation",
     "prop:h3-markov-wenzl-weights",
-    "conj:symmetric-crystal-pair-production",
   ],
   proofs: ["prf:gamma-gamma-two-nucleon-tower-vertex"],
   cites: [
@@ -33,6 +32,7 @@ export default proposition({
     "chiral-vertex",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:symmetric-crystal-pair-production` from uses: the four identities are proved from the Hecke relation, writhe additivity and Ocneanu conditional expectations; the symmetric-crystal pairing named in item 4 is context, and the proof does not invoke it." },
     {
       kind: "note",
       body: "Establishes the pre-registered multi-strand gamma-gamma tower vertex algebra across H_12 -> H_6 -> H_3 over arbitrary commutative rings [CommRing R]: linking-neutral reduction to chiral vertices V_i, cabled writhe exclusion, +1 staircase telescoping, Hecke V-basis trace, and iterated Ocneanu conditional-expectation factorisation on one- and two-nucleon blocks.",

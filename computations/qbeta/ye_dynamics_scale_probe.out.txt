@@ -1,0 +1,20 @@
+q0 = 1.1099785827513808  h = 0.209060298796
+eigenvalues: 1.10997858275138 -0.900918283955741 = q, -1/q: True
+evanescent pole  omega*tau = -i*0.10434072032
+Nyquist mode     omega*tau = pi + i*0.10434072032 ; Gamma/E = ln q/pi = 0.0332126828092
+real-axis resonance exists: False
+e_E = q(q-1) = 0.122073871415  resolvent sum_{k>=2} q^-k = 8.19176117219  1/(q(q-1)) = 8.19176117219
+candidates within 1% of e_E: none
+  ln q           0.1043407203  ratio to e_E 0.85473426
+  ln q/pi        0.03321268281  ratio to e_E 0.27207037
+  gamma          0.950459142  ratio to e_E 7.7859343
+  1/gamma        1.05212308  ratio to e_E 8.618741
+  c_q            9.092679456  ratio to e_E 74.485059
+  1/c_q          0.1099785828  ratio to e_E 0.90091828
+  h              0.2090602988  ratio to e_E 1.712572
+  hbar_q         0.09908171604  ratio to e_E 0.81165375
+  pi/ln q        30.10897993  ratio to e_E 246.64557
+  ln q/(2pi)     0.0166063414  ratio to e_E 0.13603518
+  sqrt q (q-1)   0.115868509  ratio to e_E 0.94916715
+  q/(q-1)        10.09267946  ratio to e_E 82.67682
+P1 scale-covariant: True | P2: True | P3 none selects U-1: True | P4 equals T2: True

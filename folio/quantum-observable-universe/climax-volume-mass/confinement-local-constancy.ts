@@ -6,7 +6,11 @@ export default proposition({
   lean: { ref: "qou:QOU.BraidKnot.ConfinementLocalConstancy",
     validation: "not_checked",
   },
-  uses: ["def:local-shadow-ordering", "prop:phase-boundary-variety"],
+  uses: ["def:local-shadow-ordering", "prop:phase-boundary-variety", "def:confinement-level", "prop:shadow-price-continuity"],
+  proofs: ["prf:confinement-local-constancy"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "The statement's Z_K is the set of isolated q at which a block component e_lambda(q) T_w that is not identically zero vanishes; there the level can drop although q is not in B. The converse (every categorical phase boundary lies in B) is not proved. Lean matches the statement: ConfinementLocalConstancy works on an open $Q \\subseteq \\mathbb{R}$ with finitely many blocks, shadow prices $u_\\lambda$ and block-component sizes $\\lVert e_\\lambda(q) T_w \\rVert$ continuous on $Q$ (no poles, semisimple), defines $\\ell(K, q)$ (levelAt) as the number of distinct nonzero energies up to the largest energy of a block carrying $T_w$, and proves that at every $q \\in Q \\setminus (\\mathcal{B} \\cup \\mathcal{Z}_K)$ there is an open $U \\ni q$ on which the level is constant; $\\mathcal{B}$ (phaseBoundaryCont) and $\\mathcal{Z}_K$ (blockZeroSet) use 'not identically tied / zero on $Q$', which for rational shadow prices is the statement's $\\not\\equiv$." },
+  ],
   tags: [
     "confinement-level",
     "local-constancy",

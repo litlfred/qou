@@ -1,89 +1,77 @@
 /-
-  THE TILTED GAUSSIAN OVER A FINITE WINDOW.
-
-      | ∑_{|n|≤W} e^{−an² + 2Ln}  −  e^{L²/a}√(π/a) |
-          ≤  e^{L²/a}·( √(π/a)·(theta error)  +  (tail beyond W) ).
-
-  Steps 12 and 13 combined.  This is what the Kashaev assembly actually
-  consumes: the sum it can control is over a WINDOW (outside it the ratio
-  expansion's cubic remainder is out of hand), while the closed form
-  `e^{L²/a}√(π/a)` is for the whole of `ℤ`.  Two errors separate them and they
-  are of completely different kinds:
-
-    * `√(π/a)·2q/(1−q)`, `q = e^{−π²/a}` — the sum-versus-integral discrepancy,
-      exponentially small in `1/a`.  Nothing to do with the window.
-    * the tail beyond `±W` — exponentially small in `aW²`.  Nothing to do with
-      the sum-versus-integral question.
-
-  Keeping them separate is deliberate: they are optimised by opposite choices
-  of `W`, and a single lumped constant would hide that.
-
-  -- Ref: [leitner2026] QOU/MathlibExt/GaussianTiltedSum.lean
-  -- Ref: [leitner2026] QOU/MathlibExt/GaussianTailBound.lean
+Copyright (c) 2026 QOU Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import MathlibExt.GaussianTiltedSum
-import MathlibExt.GaussianTailBound
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Int.Interval
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
 
-namespace QOU.MathlibExt
+/-!
+# Discrete Symmetric Window Reindexing and Quadratic Completion of the Square
 
-open Real
+Pure algebraic combinatorics for symmetric integer windows `Finset.Icc (-W) W` and symmetric
+natural-number windows `Finset.Icc (k - W) (k + W)` (`W ≤ k`) over any `AddCommMonoid`, together
+with the exact algebraic completion of the square `-a x² + 2 L x = L²/a - a (x - L/a)²` over any
+`Field`.
 
-/-- The window sum of the tilted family, refactored through the shift. -/
-theorem sum_Icc_tilted_eq {a L : ℝ} (ha : a ≠ 0) (W : ℕ) :
-    (∑ n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ),
-        Real.exp (-a * (n : ℝ) ^ 2 + 2 * L * (n : ℝ)))
-      = Real.exp (L ^ 2 / a)
-        * ∑ n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ),
-            Real.exp (-a * ((n : ℝ) - L / a) ^ 2) := by
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun n _ => exp_quadratic_eq ha
+The analytic `ℝ` tilted-Gaussian window bounds (`sum_Icc_tilted_eq`, `abs_sum_Icc_tilted_sub_le`)
+live behind the analytic boundary in `QOU.Transcendental.MathlibExt.GaussianWindowSumReal`.
 
-/-- **The window sum against the closed form.**  Both errors explicit and
-kept apart. -/
-theorem abs_sum_Icc_tilted_sub_le {a L : ℝ} (ha : 0 < a) (W : ℕ) :
-    |(∑ n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ),
-        Real.exp (-a * (n : ℝ) ^ 2 + 2 * L * (n : ℝ)))
-        - Real.exp (L ^ 2 / a) * Real.sqrt (π / a)|
-      ≤ Real.exp (L ^ 2 / a)
-        * (Real.sqrt (π / a)
-             * (2 * Real.exp (-(π ^ 2 / a)) / (1 - Real.exp (-(π ^ 2 / a))))
-           + Real.exp (a * (L / a) ^ 2)
-             * Real.exp (-a * ((W : ℝ) + 1) ^ 2 / 4)
-             * (1 + 2 * Real.exp (-a / 4) / (1 - Real.exp (-a / 4)))) := by
-  have hE : (0 : ℝ) < Real.exp (L ^ 2 / a) := Real.exp_pos _
-  rw [sum_Icc_tilted_eq (ne_of_gt ha) W]
-  have hfac : Real.exp (L ^ 2 / a)
-        * (∑ n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ),
-            Real.exp (-a * ((n : ℝ) - L / a) ^ 2))
-        - Real.exp (L ^ 2 / a) * Real.sqrt (π / a)
-      = Real.exp (L ^ 2 / a)
-        * ((∑ n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ),
-              Real.exp (-a * ((n : ℝ) - L / a) ^ 2)) - Real.sqrt (π / a)) := by
-    ring
-  rw [hfac, abs_mul, abs_of_pos hE]
-  refine mul_le_mul_of_nonneg_left ?_ hE.le
-  -- the window sum is under the `ℤ` sum, and over it by at most the tail
-  have hsumm := (hasSum_gaussian_theta_real a (L / a) ha).summable
-  have hle : (∑ n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ),
-        Real.exp (-a * ((n : ℝ) - L / a) ^ 2))
-      ≤ ∑' n : ℤ, Real.exp (-a * ((n : ℝ) - L / a) ^ 2) :=
-    hsumm.sum_le_tsum _ (fun _ _ => (Real.exp_pos _).le)
-  have htail := tsum_gaussian_sub_sum_Icc_le (a := a) (c := L / a) ha W
-  have hbase := abs_tsum_gaussian_sub_sqrt_le a (L / a) ha
-  have hb := abs_le.mp hbase
-  rw [abs_le]
-  constructor
-  · -- from below: window ≥ ℤ-sum − tail ≥ √(π/a) − (theta error) − tail
-    linarith [hb.1, htail]
-  · -- from above: window ≤ ℤ-sum ≤ √(π/a) + (theta error)
-    have hnn : (0 : ℝ) ≤ Real.exp (a * (L / a) ^ 2)
-        * Real.exp (-a * ((W : ℝ) + 1) ^ 2 / 4)
-        * (1 + 2 * Real.exp (-a / 4) / (1 - Real.exp (-a / 4))) := by
-      have hσ1 : Real.exp (-a / 4) < 1 := by
-        rw [Real.exp_lt_one_iff]; linarith
-      have hσ0 : 0 < Real.exp (-a / 4) := Real.exp_pos _
-      have : (0 : ℝ) < 1 - Real.exp (-a / 4) := by linarith
-      positivity
-    linarith [hb.2, hle]
+TODO upstream: `Mathlib.Algebra.BigOperators.Intervals` — symmetric `ℕ`-to-`ℤ` `Finset.Icc`
+shift reindexing.
+-/
 
-end QOU.MathlibExt
+set_option autoImplicit false
+
+namespace MathlibExt
+
+/-- Membership in the symmetric integer window `[-W, W]` is boundedness of `Int.natAbs`. -/
+theorem mem_Icc_neg_iff_natAbs_le (W : ℕ) (n : ℤ) :
+    n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ) ↔ n.natAbs ≤ W := by
+  rw [Finset.mem_Icc]
+  omega
+
+/-- Cardinality of the symmetric integer window `[-W, W]` is `2W + 1`. -/
+theorem card_Icc_neg_nat (W : ℕ) :
+    (Finset.Icc (-(W : ℤ)) (W : ℤ)).card = 2 * W + 1 := by
+  rw [Int.card_Icc]
+  omega
+
+/-- Reindexing a symmetric `ℕ`-window `[k - W, k + W]` (`W ≤ k`) as a symmetric `ℤ`-window
+`[-W, W]` in any `AddCommMonoid`. -/
+theorem sum_Icc_shift_nat_to_int {M : Type*} [AddCommMonoid M] {W k : ℕ}
+    (hW : W ≤ k) (F : ℕ → M) :
+    ∑ j ∈ Finset.Icc (k - W) (k + W), F j
+      = ∑ n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ), F ((k : ℤ) + n).toNat := by
+  refine Finset.sum_nbij' (fun j => (j : ℤ) - (k : ℤ))
+    (fun n => ((k : ℤ) + n).toNat) ?_ ?_ ?_ ?_ ?_
+  · intro j hj
+    simp only [Finset.mem_Icc] at hj ⊢
+    omega
+  · intro n hn
+    simp only [Finset.mem_Icc] at hn ⊢
+    omega
+  · intro j hj
+    simp only [Finset.mem_Icc] at hj
+    simp only []
+    omega
+  · intro n hn
+    simp only [Finset.mem_Icc] at hn
+    simp only []
+    omega
+  · intro j hj
+    simp only [Finset.mem_Icc] at hj
+    simp only []
+    congr 1
+    omega
+
+/-- Algebraic completion of the square for the tilted quadratic exponent `-a x² + 2 L x` over any
+field with `a ≠ 0`. -/
+theorem tilted_quadratic_complete_sq {K : Type*} [Field K] {a L x : K} (ha : a ≠ 0) :
+    -a * x ^ 2 + 2 * L * x = L ^ 2 / a - a * (x - L / a) ^ 2 := by
+  field_simp [ha]
+  ring
+
+end MathlibExt

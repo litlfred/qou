@@ -281,6 +281,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice only. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] `cosimplicial_crossed_groupoid_exists` is discharged by a degenerate witness: every crossed module is `PUnit`, every triple has constant 1-/2-morphisms `1`, and the \"cosimplicial identities\" are equalities of the `level : ℕ` field only. Gerbes, the Čech nerve, jet prolongation and descent do not appear. S↔P: \"the coface and codegeneracy maps satisfy the four cosimplicial identities\" is asserted with a link to a definition, not checked; compatibility with the crossed structure is argued from lem:descent and prop:jet-prolongation, both of which fail above. Mixed variance: codegeneracies σʲ : 𝔊_{n+1}→𝔊_n are said to be the descent homomorphism 𝔡_{n+1}, a single map, but there are n+1 of them per level"
+      },
+      {
+        "field_hash": {
+          "md": "7b50b70cca4e",
+          "ts": "5a5e8876878d"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:21:42.000Z",
+        "reviewed_sha": "36e67cd7263240b5b53e541c50b5df2d1f0830cc",
+        "notes": "Proof now says plainly what is established (crossed module at each level, cofaces/codegeneracies as prolongation or descent composed with Cech face/degeneracy maps, which resolves the one-map-vs-n+1-maps objection) and that the cosimplicial identities for these composites are not verified, so the proposition is conditional on them. Lean cosimplicial_crossed_groupoid_exists is described as a degenerate witness. Gap not closable without new mathematics."
+      },
+      {
+        "field_hash": {
+          "md": "afd380ac25ba",
+          "ts": "5a5e8876878d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:27.000Z",
+        "reviewed_sha": "a9d2b5e64b248b908059f976041559128081a879",
+        "notes": "The cosimplicial identities for the prolongation/descent composites are now a hypothesis of the statement; the proof supplies the level-wise crossed modules and the structure maps and assembles them under that hypothesis, noting which identity (sigma^j delta^j = id) follows from r.l = id."
       }
     ],
     "da-lean-narrative-divergence": [

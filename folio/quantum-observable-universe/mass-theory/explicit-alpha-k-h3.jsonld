@@ -14,8 +14,10 @@
   "kind": "proposition",
   "title": "Explicit $\\alpha_k$ at $H_3(R, q)$: closed-form structural prefactors",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-h3-explicit",
-    "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula"
+    "papers/quantum-observable-universe/blocks/prop-spectral-sequence-h3-explicit"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-explicit-alpha-k-h3"
   ],
   "tags": [
     "spectral-sequence",
@@ -27,7 +29,7 @@
     "structural-derivation",
     "q-algebraic"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.explicit_alpha_k_h3",
+  "leanRef": "qou:QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3",
   "text": "explicit-alpha-k-h3.md",
   "leanSource": "explicit-alpha-k-h3.lean",
   "provenance": "authored"

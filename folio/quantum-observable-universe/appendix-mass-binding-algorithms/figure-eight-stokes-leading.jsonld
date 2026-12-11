@@ -27,7 +27,7 @@
     "q-series",
     "resurgence"
   ],
-  "leanRef": "qou:QCalculus.FigureEightStokesQSeries.stokesPlus_zero",
+  "leanRef": "qou:QCalculus.FigureEightStokesQSeries.figureEight_stokes_leading",
   "text": "figure-eight-stokes-leading.md",
   "provenance": "authored"
 }

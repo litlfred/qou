@@ -15,7 +15,7 @@
   "title": "Why a one-dimensional source $HH^2 \\cong k$ does not link verdicts across open problems",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
-    "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
+    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
   "tags": [

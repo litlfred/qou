@@ -76,7 +76,10 @@ def embeddings(poly, dps=50):
     """All complex roots, mpmath at dps, sorted real-first then by imaginary part."""
     x = sp.symbols("x")
     coeffs = [int(c) for c in sp.Poly(poly, x).all_coeffs()]
-    roots = mp.polyroots(coeffs, maxsteps=200, extraprec=200)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp(coeffs, multiplicity=True)
     roots = [mp.mpc(r) for r in roots]
     # clean exact reals
     out = []

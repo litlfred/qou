@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "muger2000-galois",
+  "type": "article-journal",
+  "title": "Galois theory for braided tensor categories and the modular closure",
+  "author": [
+    {
+      "family": "Müger",
+      "given": "Michael"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "150",
+  "issue": "2",
+  "page": "151-201",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/9812040",
+  "note": "arXiv:math/9812040. Crossed product C ⋊ S by a full symmetric subcategory S; Galois group = Doplicher-Roberts group of S; modular closure when S is the Müger centre. arXiv id and abstract verified 2026-12-07 (issue #12647); journal volume and page range from the citing literature, not re-checked against the publisher."
+}

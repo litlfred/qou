@@ -20,7 +20,7 @@ export default remark({
     "def:hyperelliptic-quintic",
     "rem:u1-phase-tube",
   ],
-  cites: ["satula1997"],
+  cites: ["satula1997", "ame2020"],
   computation: {
     engine: "python",
     script: "computations/isospin_mass_tower_collapse.py",

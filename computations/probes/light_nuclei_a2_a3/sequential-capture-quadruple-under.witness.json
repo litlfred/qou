@@ -1,0 +1,33 @@
+{
+ "q0Anchor": "proton",
+ "q0Source": "qou_substrate.constants.Q_50_DIGIT_STR",
+ "description": "sequential_capture_quadruple_probe.py: size-4 same-receiver cumulant and the shape of the\nall-orders Kotecký–Preiss bound (exploratory; preregistered round 9 in\n/mnt/project-files/sequential-capture/preregistration.md, 2026-12-04).\n\nA = 5, order pnpnp, both transports. T4 = {(0,4),(1,4),(2,4),(3,4)}: all 16 subset traces evaluated at\nthe proton-pin q0 with z = z_D, mpmath at 80 digits (hecke_numeric_mp.PointTrace). The exact polynomial\ntrace of the four-bond word ran out of memory (14 GB, OOM kill); the point evaluation agrees with the\nexact one to 1e-79 on two smaller words (checked before this run). K(T) as in the cluster probe.\n  Q1  |K(T4)-1| < max over the four triples of |K-1|\n  Q2  c4/c3 <= c3/c2\n  Q3  geometric model S(A) = ctri 2(A-2) + (c2/rho)(exp(rho(A-2)) - 1), rho = max(c3/c2, c4/c3);\n      A_max (S <= 1/(3e)) is below round 5's 452\nctri is taken from round 5 (A = 4 triangle maximum, sequential-capture-smallness.witness.json).",
+ "engine": "mpmath point evaluation at 80 digits (hecke_numeric_mp.PointTrace); traces missing from the cache computed with FixedPointTrace (2**-400 fixed point, agrees with PointTrace to 5e-76 on two cached under traces)",
+ "exploratory": true,
+ "results": {
+  "under": {
+   "c2": "4.75004e-5",
+   "c3": "7.40575e-7",
+   "c4": "7.24196e-9",
+   "c3_over_c2": "0.0155909",
+   "c4_over_c3": "0.00977884",
+   "Q1": true,
+   "Q2": true,
+   "A_max_KP_geometric": 235,
+   "Q3": true,
+   "K_minus_1_signed": {
+    "[[0, 4], [1, 4]]": "4.750044675e-5",
+    "[[0, 4], [2, 4]]": "4.750044675e-5",
+    "[[0, 4], [3, 4]]": "4.750044675e-5",
+    "[[1, 4], [2, 4]]": "4.750044675e-5",
+    "[[1, 4], [3, 4]]": "4.750044675e-5",
+    "[[2, 4], [3, 4]]": "4.750044675e-5",
+    "[[0, 4], [1, 4], [2, 4]]": "-7.405748393e-7",
+    "[[0, 4], [1, 4], [3, 4]]": "-7.405748393e-7",
+    "[[0, 4], [2, 4], [3, 4]]": "-7.405748393e-7",
+    "[[1, 4], [2, 4], [3, 4]]": "-7.405748393e-7",
+    "[[0, 4], [1, 4], [2, 4], [3, 4]]": "7.241964338e-9"
+   }
+  }
+ }
+}

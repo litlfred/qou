@@ -8,6 +8,8 @@ description: >
   sorry-bridged proofs citing the original source. Integrates with proof-writer skills
   so imported theorems can inform and accelerate formalization of the main paper.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Paper Importer
@@ -32,9 +34,13 @@ allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
 > copyrighted `.pdf` binaries are **not** committed to `library/` in the public
 > repository. After local extraction (`structure.json`, `manifest.jsonld` with its summary `narrative`,
 > `sections/*.md`, `ocr/`, `candidates.json`, `blocks/*.jsonld`), remove the
-> third-party `.pdf` binary (`git rm` if tracked) before opening a PR while
+> third-party `.pdf` binary (`git rm` if tracked) before opening a PR, while
 > keeping 100% of the derived `library/<paper-id>/` metadata, summaries, and
-> sections intact. **Exception:** works authored or co-authored by Frederick
+> sections intact. The Recycle Bin is in the same repository, so such a PDF
+> does not go there; a tracked one is deleted only under an owner consent
+> entry in `docs/coordination/deletion-consent.json` (owner, 2026-12-03,
+> [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)). A PDF that was never
+> committed is not a KG deletion. **Exception:** works authored or co-authored by Frederick
 > Leitner (**Leitner**, **Leitner–Pawloski**, **Foth–Leitner** — e.g.
 > `library/arxiv-math-0104104v3/0104104v3.pdf`,
 > `library/arxiv-math-0409565v2/0409565v2.pdf`, and
@@ -70,7 +76,13 @@ content objects (.ts + .md triples), ready for formalization.
 | LaTeX file(s) | Store in `library/<paper-id>/` preserving structure |
 | arXiv ID | Fetch metadata via API, extract sections/candidates to `library/<paper-id>/` |
 
-**Preferred fetch path (added 2026-05-22):** when the session
+**Sandboxed cloud sessions: fetch arXiv through `export.arxiv.org` (owner, 2026-11-30).**
+It is reachable where `arxiv.org` is not; see
+[`sandbox-egress.md §arXiv via export.arxiv.org`](sandbox-egress.md#arxiv-via-exportarxivorg-owner-2026-11-30)
+for the recipe (API metadata, `/pdf/`, `/src/`, 3 s between requests).
+Use it before queueing anything on a normal-network machine.
+
+**MCP fetch path (added 2026-05-22):** when the session
 network allows `arxiv.org`, use the `paper-search-mcp` MCP server
 rather than raw `curl` / `WebFetch`:
 
@@ -83,7 +95,8 @@ rather than raw `curl` / `WebFetch`:
 
 Sandboxed sessions (Claude-Code-on-the-web with the github-only
 allowlist) cannot reach `arxiv.org` / `api.openalex.org`; the MCP
-servers stay configured but fail soft. In those sessions, queue
+servers stay configured but fail soft. In those sessions, fetch arXiv
+papers from `export.arxiv.org` (above); for non-arXiv sources only, queue
 the actual fetch onto `scripts/upload-bib-papers.sh` running on a
 normal-network machine (handoff documented in
 [`bib-qa.md §Batch intake pipeline`](bib-qa.md#batch-intake-pipeline)).
@@ -308,8 +321,10 @@ Returns Atom XML with title, authors, abstract, categories.
 ### Source download
 
 ```
-GET https://arxiv.org/e-print/2301.12345
+GET https://export.arxiv.org/src/2301.12345
 ```
+
+(`/e-print/` on export.arxiv.org redirects to `/src/`; `arxiv.org` is blocked in cloud sessions.)
 
 Returns `.tar.gz` of LaTeX source (when available).
 
@@ -381,3 +396,51 @@ Before completing an import:
 - [ ] Todo suggestions presented to user (NOT auto-created)
 - [ ] Chapter manifest references all blocks in order
 - [ ] Paper manifest added to `folio/folio.ts` (or existing paper updated)
+
+## Paper → Lean: steps proved on Foth–Leitner 2003 (2026-12-04, issue #11246)
+
+Owner request: take one paper fully into Lean, with every external citation a
+cited `sorry`, and the Lean in its own package and Lean sub-KG. The run that did
+it, and what to repeat.
+
+**Input:** a `library/<doc-id>/` entry, its TeX source if held, and the author's
+permission to publish the PDF if the author is the requester (record it in
+the `note` field of `library/<doc-id>/licence.json` and `docs/coordination/owner-rulings.md`;
+a permission note, never a licence change). **Output:** a Lake package
+`folio/<key>-<slug>/lean/`, bibliography entries for every cited work, and a list
+of proposed errata for the author.
+
+1. **Check mechanically before formalising.** Recompute every table, sign and
+   small example numerically (a short script is enough). On this paper that found
+   two sign errors in the 𝔰𝔭(2) commutator table and a counterexample to Lemma 3.6
+   before any Lean was written.
+2. **State errata as theorems.** Prove the corrected statement, and prove the
+   printed one false under an explicit hypothesis (`(4 : R) ≠ 0`), e.g.
+   `paper_comm_S_E_false`. Never silently correct the paper in Lean; the author
+   adjudicates.
+3. **One `Cited` module holds every `sorry`.** Each states the cited result
+   exactly as the paper uses it, with `-- Ref: [key]`. A claim the paper makes
+   without proof or citation is cited to the paper itself and flagged. Check
+   `#print axioms`: `sorryAx` must appear only under `Cited`.
+4. **Generic base ring (§7c).** Matrix algebra over any `Ring R`; quaternion
+   identities over `ℍ[R]` with `[CommRing R]`; `ℝ` only where the paper needs it.
+   Mathlib's `Matrix.unitaryGroup` needs a commutative ring, so `Sp(n)` is
+   `unitary (Matrix n n ℍ[ℝ])`.
+5. **Register the package** in four places: root `lakefile.toml` `[[require]]`,
+   `lake-manifest.json` path entry, `schemas/lean-packages.ts`, and a
+   `lean-<key>` subgraph in `qou.json` (one Lean sub-KG per package, owner
+   2026-11-24).
+6. **Verify lean-direct**, never `lake build` (it evicts the cache). Missing
+   Mathlib oleans are built from source one module cone at a time.
+
+**Defects found in the upstream ingestion tools** (not in this repo; recorded
+on #11246 for the owning repos):
+
+- `cat-harness-tools/scripts/pdf-structure.py` keeps only the **first** byline
+  line (`author_lines.append(l); break`), so a paper with one author per line
+  records one author. Here `authors_raw` is "Philip Foth"; Leitner is missing.
+- `folio-assistant-sci/scripts/extractors/math-environments.py` matches only
+  PDF-style "Proposition 3.1." paragraph heads. When sections are TeX source it
+  misses `\begin{prop}` and every other `\newtheorem` environment: 17 such
+  environments here, 0 candidates extracted. A fix reads the source's
+  `\newtheorem{env}{Name}` declarations and maps each `env` to its kind.

@@ -17,7 +17,7 @@
     "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
     "papers/quantum-observable-universe/blocks/conj-wigner-axiom",
     "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
-    "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
+    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
   ],
   "cites": [
     "references/jaeger1990",

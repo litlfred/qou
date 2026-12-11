@@ -1,0 +1,18 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jackson1957",
+  "type": "article-journal",
+  "title": "Possible Tests of Time Reversal Invariance in Beta Decay",
+  "author": [
+    { "family": "Jackson", "given": "J. D." },
+    { "family": "Treiman", "given": "S. B." },
+    { "family": "Wyld", "given": "H. W." }
+  ],
+  "container-title": "Physical Review",
+  "volume": "106",
+  "issue": "3",
+  "page": "517-521",
+  "DOI": "10.1103/PhysRev.106.517",
+  "note": "Spin-summed beta-decay rate with the nucleon factor |C_V|^2 + 3|C_A|^2 (Fermi plus Gamow-Teller). Cited by QOU/Core/BetaSpinSum.lean (bean qou-g0jn).",
+  "issued": { "date-parts": [[1957]] }
+}

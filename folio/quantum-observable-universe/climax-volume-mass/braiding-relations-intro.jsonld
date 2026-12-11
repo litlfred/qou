@@ -13,5 +13,8 @@
   "label": "sec:braiding-relations-intro",
   "kind": "prose",
   "text": "braiding-relations-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shcherbak1988",
+  "type": "article-journal",
+  "title": "Wavefronts and reflection groups",
+  "author": [
+    {
+      "family": "Shcherbak",
+      "given": "O. P."
+    }
+  ],
+  "container-title": "Russian Mathematical Surveys",
+  "volume": "43",
+  "issue": "3",
+  "page": "149-194",
+  "issued": {
+    "date-parts": [
+      [
+        1988
+      ]
+    ]
+  },
+  "DOI": "10.1070/RM1988v043n03ABEH001741"
+}

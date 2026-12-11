@@ -57,6 +57,8 @@ Everything here is archimedean (an ordering and a `Real.sqrt`), so it lives on
 the ℝ side of the AGENTS.md §7c wall by necessity, not by accident: the
 separation *is* an inequality, and there is nothing to state over a generic
 commutative ring.
+
+Archimedean step: T2 markovZC_eq_kernel_sqrt (the real square root `√q`; the kernel separation itself is ordered-field algebra).
 -/
 
 namespace QOU.BraidKnot

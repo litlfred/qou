@@ -12,7 +12,7 @@ export default conjecture({
     "conj:bond-order-eq-jet-degree",
     "prop:sw-period-residue-sum",
     "prop:mi-sw-abelianisation",
-    "prop:magic-A-binding-formula",
+    "conj:magic-A-binding-formula",
   ],
   tags: [
     "binding",

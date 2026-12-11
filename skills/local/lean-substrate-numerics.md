@@ -8,6 +8,8 @@ description: >
   whenever a Lean goal mentions `Real.sqrt substrate_q`,
   `substrate_q ^ (1/2 : ℝ)`, or related half-power expressions.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # QOU Substrate Numerics Skill

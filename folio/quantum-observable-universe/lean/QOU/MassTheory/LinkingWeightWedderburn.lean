@@ -72,17 +72,16 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Algebra.BigOperators.Fin
+import QOU.Core.QStep
 
 namespace QOU.Mass.LinkingWeightWedderburn
 
 variable {R : Type*} [Field R]
 
 /-- `h = q - q⁻¹`, the bar-odd deformation parameter. -/
-noncomputable def hDef (q : R) : R := q - q⁻¹
-
+noncomputable def hDef (q : R) : R := QStep.stepTwo q q⁻¹
 /-- `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarQ (q : R) : R := 1 - q⁻¹
-
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 /-- Quantum dimensions of the five irreducibles of `H_4(q)`, SYMMETRIC convention. -/
 noncomputable def dimQ (q : R) : Fin 5 → R
   | 0 => 1                      -- (4)

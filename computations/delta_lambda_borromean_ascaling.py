@@ -21,6 +21,9 @@ no 7th ansatz proposed; this positions the per-braid kernel among the
 magnitude-side levers (z2bn/w5tg/thb7/PROBE-2) with a derive-or-refute signature.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -35,8 +38,8 @@ from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDA
 
 # AME2020 totals (MeV) — comparison target only.
 AME = {"D": (1, 1, float(AME_B_DEUTERON_MEV_VALIDATION)), "T": (1, 2, float(AME_B_TRITIUM_MEV_VALIDATION)), "3He": (2, 1, float(AME_B_HE3_MEV_VALIDATION)),
-       "4He": (2, 2, AME_B_HE4_MEV_VALIDATION), "6Li": (3, 3, 31.994564),
-       "12C": (6, 6, 92.161728), "16O": (8, 8, 127.619), "56Fe": (26, 30, 492.254)}
+       "4He": (2, 2, AME_B_HE4_MEV_VALIDATION), "6Li": (3, 3, _NI.AME2020_B_Li6_MEV),
+       "12C": (6, 6, _NI.AME2020_B_C12_MEV), "16O": (8, 8, _NI.AME2020_B_O16_MEV), "56Fe": (26, 30, _NI.AME2020_B_Fe56_MEV)}
 
 # canonical flat sgn(w₀)·dim net/target (classic q-dim), read from the
 # 2026-06-28 cancellation/A-scaling witness (D/T/³He/⁴He only).
@@ -144,7 +147,7 @@ def main() -> int:
     # ---- the bulk is EXTENSIVE (A-linear), not the A² pair tower. Compare the
     #   tower's A² net/target to the extensive shell term 2·m_e·8G per nucleon
     #   (8G = Vol(L6a4), the Borromean shell residue). A-linear ⇒ flat ~1 for A≥4.
-    G = float(__import__("mpmath").catalan); per_nuc = 2 * 0.51099895069 * 8 * G
+    G = float(__import__("mpmath").catalan); per_nuc = 2 * _NI.M_E_MEV_11DP * 8 * G
     mag = [(Z + N) * per_nuc / B for _, (Z, N, B) in AME.items()]
     mag_heavy = [(Z + N) * per_nuc / B for nm, (Z, N, B) in AME.items()
                  if Z + N >= 4]

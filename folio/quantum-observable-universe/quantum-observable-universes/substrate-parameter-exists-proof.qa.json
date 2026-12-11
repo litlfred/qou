@@ -951,6 +951,51 @@
         "severity": "major",
         "evidence": "q₀ and its non-root-of-unity property are hypotheses, and nothing is built from C. Three steps are asserted: λ₊λ₋ = −1 (c on V⊗V is 4-dimensional, with det λ₊³λ₋), \"transcendence\" (never established), and q ≥ 1 (the inverse braiding gives q⁻¹ < 1).",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "53fe20e01c49",
+          "ts": "b06925d6dd56"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:17:50.000Z",
+        "reviewed_sha": "1dedb5ce616518ca38c918c0bb40458c6cc3dd4c",
+        "notes": "Rewritten: lambda_+ lambda_- = -1 is now stated as the Hecke normalisation convention (Kassel), not a determinant; simplicity of S^2 V and positivity of q are named as inputs; q >= 1 is explained as the choice between c and c^{-1}. Warn because the statement asserts these for every QOU without these hypotheses; owner item. Lean takes q_0 as input."
+      },
+      {
+        "field_hash": {
+          "md": "a995dfaf4184",
+          "ts": "b06925d6dd56"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:17:56.000Z",
+        "reviewed_sha": "1dedb5ce616518ca38c918c0bb40458c6cc3dd4c",
+        "notes": "Rewritten: lambda_+ lambda_- = -1 is now stated as the Hecke normalisation convention (Kassel), not a determinant; simplicity of S^2 V and positivity of q are named as inputs; q >= 1 is explained as the choice between c and c^{-1}. Warn because the statement asserts these for every QOU without these hypotheses; owner item. Lean takes q_0 as input."
+      },
+      {
+        "field_hash": {
+          "md": "24bce0ef30ef",
+          "ts": "b06925d6dd56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:25.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now carries the hypotheses the proof uses (S^2 V simple, Hecke normalisation lambda_+ lambda_- = -1, q positive real for the root-of-unity clause) and presents q >= 1 as a choice between c and c^-1; the interpolation with d_q moved to rem:aether-parameter-interpolation."
       }
     ],
     "da-lean-narrative-divergence": [

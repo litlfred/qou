@@ -294,7 +294,7 @@ theorem plIsotopicToId_of_eq_outside [FiniteDimensional ℝ E] (h : E ≃ₜ E) 
 
 /-- **A compactly supported PL homeomorphism carrying `L` onto `L'` gives a PL ambient
 isotopy.** -/
-theorem PLAmbientIsotopic.of_eq_outside [FiniteDimensional ℝ E] {L L' : PolygonalLink E}
+theorem PLAmbientIsotopic.of_eq_outside [FiniteDimensional ℝ E] {L L' : PolygonalLink ℝ E}
     (h : E ≃ₜ E) (hPL : IsPL ℝ h) (R : ℝ) (hR : ∀ y, R ≤ ‖y‖ → h y = y)
     (e : Fin L.k ≃ Fin L'.k)
     (hfin : ∀ i, ∃ φ : ℝ → ℝ, OrientedReparam φ ∧

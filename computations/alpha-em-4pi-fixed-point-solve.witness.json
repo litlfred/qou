@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:01:09.481904+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T19:35:02.270179+00:00",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
   "assertions": [
     {
       "name": "fixed_point_forms_solved",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 214,
   "computation": "alpha-em-4pi-fixed-point-solve",
   "scriptFile": "alpha_em_4pi_fixed_point_solve.py",
-  "scriptHash": "a2e8d77f96c9",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "8d2082170043",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -62,7 +59,7 @@
       },
       "B_cubic_schwinger": {
         "label": "Form B — cubic with -h²·α correction (Schwinger)",
-        "formula": "α³·h²·H - α²·H - T·α + 1 = 0  ⇒  α from polyroots",
+        "formula": "α³·h²·H - α²·H - T·α + 1 = 0  ⇒  α on the perturbative branch (certified cut)",
         "alpha_solved": "0.00729735256699660673373929531974",
         "alpha_inv_solved": "137.035999126950912420172700496",
         "residual_ppb": 0.31342795110243077,
@@ -71,7 +68,7 @@
       },
       "C_quartic_schwinger_extended": {
         "label": "Form C — quartic with -h²·α + h⁴·α² correction",
-        "formula": "h⁴·H·α⁴ - h²·H·α³ + H·α² + T·α - 1 = 0  ⇒  α from polyroots",
+        "formula": "h⁴·H·α⁴ - h²·H·α³ + H·α² + T·α - 1 = 0  ⇒  α on the perturbative branch (certified cut)",
         "alpha_solved": "0.00729735256699344401186199957698",
         "alpha_inv_solved": "137.03599912701030474751840449",
         "residual_ppb": 0.3138613578549827,
@@ -81,7 +78,7 @@
     },
     "best": {
       "label": "Form B — cubic with -h²·α correction (Schwinger)",
-      "formula": "α³·h²·H - α²·H - T·α + 1 = 0  ⇒  α from polyroots",
+      "formula": "α³·h²·H - α²·H - T·α + 1 = 0  ⇒  α on the perturbative branch (certified cut)",
       "alpha_solved": "0.00729735256699660673373929531974",
       "alpha_inv_solved": "137.035999126950912420172700496",
       "residual_ppb": 0.31342795110243077,

@@ -1,0 +1,46 @@
+II, 5. Die allgemeinen Gleichungen fünften Grades. 251
+
+seinen Ansatz so, dass die A,, A,, A, einen linear vorkommenden Para-
+meter v enthalten, der dann hinterher derart bestimmt wird, dass
+AHA, A, = 4 zu Null wird. — Wir können diesen Gedanken natür-
+lich auch mit unseren Formeln verbinden, indem wir nämlich die c+”
+selbst [Formel (14)] zuvörderst mit einem linear vorkommenden Para-
+meter v versehen. Statt dann die beiden Erzeugenden erster Art, welche
+der betreffende lineare Complex bei beliebigen v mit derHauptfläche gemein
+hat, durch eine accessorische Quadratwurzel zu trennen, verfahren wir so,
+dass wir den Complex zunächst in einem linearen Büschel beweglich
+sein lassen und nun durch die Forderung fixiren, er solle von den
+Erzeugenden erster Art der Hauptfliche zwei zusanımenfallende ent-
+halten. Eben diese Forderung bringt dann ihrerseits eine accesso-
+rische Quadratwurzel mit sich. — Ich habe die hiermit angedeutete
+Formulirung im Vorangehenden vermieden, weil sie nur anwendbar
+ist, wenn wir das Problem der A als Resolvente der vorgegebenen
+Gleichung fünften Grades behandeln, ich aber das Problem der A zunächst
+unabhängig von jedem solchen Zusanmenhange betrachten wollte. —
+
+Wir bemerken ferner, dass die allgemeinen Formeln, welche Hr.
+‚Brioschi für die Durchführung der Kronecker’schen Methode gegeben hat,
+— Formeln, über die wir in II, 1, $ 6 ausführlich Bericht erstatteten, —
+von unseren Formeln (18) durchaus verschieden sind. Hr. Brioschi be-
+nutzt zur Bildung seiner A,, A,, A, sechs linear unabhängige Grössen
+Un, U, '' Uy, während wir zwanzig Grössen qa;, gebrauchen, zwischen
+denen die Relationen «= — @:, Zaı = Zar — 0 bestehen. Dafür
+wieder reichen wir, wenn wir neben den A die A’ in Betracht ziehen
+wollen, mit denselben Grössen a;, aus, während Hr. Brioschi sechs neue
+Grössen U@, U, ty würde heranziehen müssen. Ich will diesen Ver-
+gleich, der nur den äusseren Aufbau der Formeln betrifft, nicht weiter
+fortsetzen. Bemerken wir vor Allem, dass unsere Formeln (gleich den
+Brioschi’schen) jedenfalls so allgemein als möglich sind. Giebt man näm-
+lich die A, A’ beliebig, so können wir rückwärts aus ihnen die zu-
+gehörigen a;x, resp. c»” [Formel (14)] bestimmen. Wir haben nur die
+Coordinatenverwandlung des $ 4 im umgekehrten Sinne zu wiederholen.
+
+Die betreffende Rechnung stellt sich folgendermasseu. Wir haben zu-
+vörderst, indem wir von (18),(19) zu den Coordinaten’ A,,(16) zurückgehen:
+
+4, = Ay, Ay=A,,
+(26) As=—A, An=A,
+| Au=- AA, Ay = Ay — Ay.
+
+Wir ersetzen sodann die Formeln (13) durch ihre Umkehr:
+7) ernten tet mt

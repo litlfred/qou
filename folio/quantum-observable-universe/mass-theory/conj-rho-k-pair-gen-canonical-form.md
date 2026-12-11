@@ -16,7 +16,7 @@ m_e \cdot |\mathrm{tr}_M(\mathcal{B}_K)| \cdot \left(\rho_K^{\text{LO}} + \rho_K
 \;+\; O(\hbar_q^{6})
 $$
 
-*matches CODATA to sub-percent accuracy across $Z = 1..20$. Here, $\hat V_i^{\text{full}}$ denotes the Wedderburn-traced per-generator volumes, and $z = q^{3}/(q^{2}+1)$ forms the Markov parameter.*
+*matches CODATA \cite{codata2022} to sub-percent accuracy across $Z = 1..20$. Here, $\hat V_i^{\text{full}}$ denotes the Wedderburn-traced per-generator volumes, and $z = q^{3}/(q^{2}+1)$ forms the Markov parameter.*
 
 ## Empirical evidence
 
@@ -53,7 +53,7 @@ w_{\text{alt}}\, \lambda_i^{\text{alt}} \lambda_j^{\text{alt}},
 $$
 
 where:
-- $w_{\text{sym}}, w_{\text{std}}, w_{\text{alt}}$ denote Wedderburn–Markov weights from [Three-invariant atomic mass formula](../mass-theory/wedderburn-mass-formula.md).
+- $w_{\text{sym}}, w_{\text{std}}, w_{\text{alt}}$ denote Wedderburn–Markov weights from [three-invariant Wedderburn functional](../mass-theory/wedderburn-mass-formula.md).
 - $\lambda_i^\bullet$ denote per-generator eigenvalues within each Wedderburn channel.
 - $M_i$ denotes the per-generator $2 \times 2$ standard-representation transfer matrix.
 

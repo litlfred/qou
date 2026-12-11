@@ -14,9 +14,11 @@
   "kind": "example",
   "title": "Reeb decomposition",
   "uses": [
-    "papers/quantum-observable-universe/blocks/ex-c-quantum-universe"
+    "papers/quantum-observable-universe/blocks/ex-c-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb",
+    "papers/quantum-observable-universe/blocks/def-weight-decomposition"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-weight-decomposition",
+  "interprets": "papers/quantum-observable-universe/blocks/def-categorical-reeb",
   "tags": [
     "reeb",
     "archimedean"

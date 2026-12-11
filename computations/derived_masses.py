@@ -59,7 +59,7 @@ LEGACY typed-crossings form (kept for cross-check only):
 
     E_0 = m_e / (q_0 · (q_0 - 1)) = m_e · c_q² · ℏ_q   ≈ 4.186 MeV
     Q_β = |Δ(net)| · E_0                              ≈ 0.788 MeV
-                                                  (vs CODATA 0.78233341; 0.75% err)
+                                                  (vs CODATA 0.78233356; 0.75% err)
 
 with Δ(net) = net(n) - net(p) the difference of GS-NF coefficient
 sums between the canonical neutron and proton braids
@@ -136,6 +136,7 @@ _deprecated/ and is recorded in docs/audits/2026-10-11-retired-label-records.md 
 with the statement it carried and the command to recover its content.
 """
 from __future__ import annotations
+from fractions import Fraction  # noqa: E402 (exact-rational pass-through, qou-sdx10)
 
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
@@ -296,7 +297,7 @@ def li2q_symmetric(z, q, terms: int | None = None):
     """Symmetric q-dilogarithm Li_2^q(z) = Σ_{n≥1} z^n / (n · [n]_q).
 
     With symmetric q-integer [n]_q = (q^n − q^{-n})/(q − q^{-1}).
-    Per [`prop:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183 (the bounded Kashaev specialisation, distinct from
     the divergent compact q-dilog Φ_q). Series converges for |z| < 1.
 
@@ -379,10 +380,16 @@ def e_0_full_mev() -> mp.mpf:
     `e_0_full_li2q_mev`) gives a numerically close value — the two
     candidates differ at higher correction orders, and the
     categorical resolution awaits the conjecture above.
+
+    **Owner ruling 2026-12-04 (U-1 on the braid class).** The scale is now m_e/f with
+    f = q²(q²−1)/(q⁴+1) the rewrite share of the electron's class mass, tower-summed:
+    E_0^{full}/u, u = q(q+1)/(q⁴+1) (Lean `QOU.Observations.E0BraidClassUnit`). The
+    E_0 form above is the u → 1 truncation, kept as the backup (`qbeta_e0.tower_summed`).
     """
     q0 = _q_0()
     hbar_q = (q0 - 1) / q0
-    return e_0_n0_mev() / (1 - hbar_q ** 2)
+    u = q0 * (q0 + 1) / (q0 ** 4 + 1)
+    return e_0_n0_mev() / (1 - hbar_q ** 2) / u
 
 
 @lru_cache(maxsize=None)
@@ -391,7 +398,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
 
     E_0^{full,Li2q} := E_0^{(N=0)} · (1 + (−Li_2^q(−ℏ_q²)))
 
-    Per [`prop:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183, the **bounded** Kashaev specialisation of the
     brane-tower integral is $-\\mathrm{Li}_2^q(-V)$, not the
     divergent $\\Phi_q(V)$ — the 2026-05-03 audit verified the
@@ -413,7 +420,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
     calibrated 4.155 MeV by ≈ +1.74% (Li_2^q) vs +1.75% (geometric).
     The bounded substrate form **does not** close CAL-3 in the
     correct direction at this level. The per-atom Li_2^q evaluation
-    from `prop:mass-endomorphism-tower` (summing
+    from `conj:mass-endomorphism-tower` (summing
     $-\\mathrm{Li}_2^q(-|\\hat V_i|)$ over generators with proper
     $|\\hat V_i|$ values) requires atomic-braid input; see
     [`conj:alpha-k-categorical-closure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-categorical-closure.md)
@@ -453,8 +460,8 @@ def _resolve_q(q=None, anchor: str = "proton") -> mp.mpf:
         if anchor != "proton":
             raise ValueError(f"unknown anchor {anchor!r} (use 'proton' or 'muon')")
         return _q_0()
-    if isinstance(q, mp.mpf):
-        return q
+    if isinstance(q, (mp.mpf, Fraction)):
+        return q  # an exact rational passes through (certified cuts, bean qou-sdx10)
     with mp.workdps(max(50, mp.mp.dps)):
         return mp.mpf(str(q))
 
@@ -622,13 +629,48 @@ def eps_flavour_v3(q=None) -> mp.mpf:
         return (q0 ** 2 - 1) * P / (q0 ** 4 * (q0 ** 2 + 1) ** 3)
 
 
-def q_beta_scored_mev(q=None, m_e=None) -> mp.mpf:
-    """The SCORED Q_β (owner ruling D1 = A, 2026-11-20): |ε_flavour(V³)|·E₀.
+def eps_flavour_v3_per_state(q=None) -> mp.mpf:
+    """Per-state β functional: ``([2]³/3)·ε_flavour(V³)``.
+
+    Owner ruling 2026-12-05 (card ``cmsg_01CLiYvjTLE97k3bqmy2GDQME7M5jDmrTtdWQQQr6e6fNF``,
+    *"Per-state expectation (÷ dim W)"*): sector masses are per-state expectations
+    ``Tr_s(K^{⊗3}β)/dim W_s``, so the β functional divides each sector's K-weighted trace by
+    ``dim W = 3`` instead of the Markov normalisation ``[2]³``. ``[2]³ = (q²+1)³/q³``.
+    Classical value 2 (``QBetaGapClassicalLocalization.classical_value_sector_normalised``);
+    Lean ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``.
+    """
+    with mp.workdps(max(50, mp.mp.dps)):
+        q0 = _q_0() if q is None else _resolve_q(q)
+        return (q0 ** 2 + 1) ** 3 / (3 * q0 ** 3) * eps_flavour_v3(q0)
+
+
+def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state",
+                      reading: str = "R2", unit: str = "covariant") -> mp.mpf:
+    """The SCORED Q_β.
+
+    ``unit="covariant"`` (default, owner rulings 2026-12-07: premise H, 20:15Z, and *"Wire K2,
+    quantum [2]²"*, 21:02Z): Λ = m_e·[2]²/m_rw·tower (``qbeta_e0.covariant_np_unit``), the
+    electron's rewrite channel read per state with the quantum count [2]². At the proton q₀:
+    m_n − m_p = 1.276089 MeV (−1.33 %), Q_β = 0.765090 MeV (−2.20 %). ``unit="u1"`` (backup):
+    the U-1 class unit ``qbeta_e0.canonical`` (m_n − m_p 0.948344 MeV, −26.7 %), which is degree 1
+    in class masses (Lean ``QOU.Nuclear.NPU1UnitCovariance.u1_degree_one``).
+
+    ``reading="R2"`` (default, owner card 2026-12-07 17:10Z, *"R2: it is m_n − m_p"*):
+    under N33 the functional ε is a difference of sector masses, so ``|ε|·Λ`` is
+    ``m_n − m_p`` and ``Q_β = |ε|·Λ − m_e``. Then ``m_n = m_p + Q_β + m_e = m_p + |ε|·Λ``.
+    Audit ``docs/audits/2026-12-07-weak-amplitude-e0-narrowing.md`` §3–§4.
+    ``reading="R1"`` (backup, the 2026-11-20 reading D1 = A): ``Q_β = |ε|·E₀``, kept
+    labelled for comparison. Below, "this number" is ``|ε|·Λ``.
+
+    ``normalisation="per-state"`` (default, owner ruling 2026-12-05, PR #11699):
+    ``ε = ([2]³/3)·ε_flavour(V³)`` (``eps_flavour_v3_per_state``).
+    ``normalisation="markov"`` (backup, the 2026-11-20 form): ``ε = ε_flavour(V³)``,
+    the whole-space ``÷[2]³`` share. Kept labelled for comparison.
 
     E₀ is the canonical tower-summed scale (``qbeta/qbeta_e0.canonical``,
-    canonical by the 2026-09-03 full-tower ruling; its series is open, bean
-    ``qou-y3bm``). At the proton q₀ this is 0.325433929 MeV (−58.4 % vs
-    CODATA), CONDITIONAL on conjectures C1–C3 (``QOU.QBeta.DecayConjectures``),
+    canonical by the 2026-09-03 full-tower ruling; the tower is derived from the Frobenius
+    dual, PR #11633). At the proton q₀ (U-1 unit): per-state 0.9483442 MeV (+21.2 % vs
+    CODATA); Markov backup 0.3498790 MeV (−55.3 %). Both CONDITIONAL on conjectures C1–C3 (``QOU.QBeta.DecayConjectures``),
     none proved. D2 (owner 2026-11-20): this number is Q_β, so
     m_n = m_p + Q_β + m_e.
 
@@ -639,7 +681,24 @@ def q_beta_scored_mev(q=None, m_e=None) -> mp.mpf:
     with mp.workdps(max(50, mp.mp.dps)):
         q0 = _q_0() if q is None else _resolve_q(q)
         me = M_E_MEV if m_e is None else m_e
-        return abs(eps_flavour_v3(q0)) * _qbeta_e0.canonical(q=q0, m_e=me)
+        if normalisation == "per-state":
+            eps = eps_flavour_v3_per_state(q0)
+        elif normalisation == "markov":
+            eps = eps_flavour_v3(q0)
+        else:
+            raise ValueError(f"unknown normalisation {normalisation!r}")
+        if unit == "covariant":
+            lam = _qbeta_e0.covariant_np_unit(q=q0, m_e=me)
+        elif unit == "u1":
+            lam = _qbeta_e0.canonical(q=q0, m_e=me)
+        else:
+            raise ValueError(f"unknown unit {unit!r}")
+        cell = abs(eps) * lam
+        if reading == "R2":
+            return cell - me
+        if reading == "R1":
+            return cell
+        raise ValueError(f"unknown reading {reading!r}")
 
 
 class RetiredMixedBaseWarning(UserWarning):
@@ -853,7 +912,7 @@ def neutron_mass_mev() -> mp.mpf:
         "Neutron-specific blocker: same as proton, plus the n/p "
         "split should reproduce Q_β + m_e to <1 ppb under the "
         "FULL chain (currently checked only via |Δ(net)| · E_0 = "
-        "0.788 MeV vs CODATA 0.78233341 MeV at 0.75%).",
+        "0.788 MeV vs CODATA 0.78233356 MeV at 0.75%).",
     )
 
 

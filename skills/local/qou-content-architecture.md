@@ -2,11 +2,69 @@
 name: qou-content-architecture
 description: "How qou's content is laid out: content-object triples, type system, pipeline, key files, bibliography, dependency graph, cross-paper references, markdown and TeX authoring patterns, formalization status and to-dos, authorNotes, and the project structure."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU content-object architecture
 
 > Moved verbatim from qou `AGENTS.md` (issue #10342, 2026-11-29). Relative links are rebased to this file location.
+
+### 3. Every result block is exactly one of three things (owner, 2026-12-07) — STRICT
+
+A result block (`thm:`, `prop:`, `lem:`, `cor:`, and any block that asserts a
+result) is exactly one of:
+
+1. **Proved:** a narrative statement, a narrative proof, and a Lean proof that
+   is consistent with both and not vacuous (no `sorry`, no self-assumption, no
+   `True`, no hypothesis that restates the claim). The narrative proof explains
+   (`req-narrative-proof-exposition`; skill
+   [`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md)).
+2. **Conjecture:** stated as a `conj:` block, with tracking beans (the owner's
+   "stories") for the work that would prove or refute it.
+3. **Cited:** a citation to an external paper that proves it (a `sorry` in its
+   Lean sibling carries that citation, `qou-lean-rules` §1).
+   A citation counts as a proof, and it must carry a bean to formalise the
+   cited result in Lean (owner, 2026-12-11, verbatim: *"external citation
+   counts as a proof.... but then needs bean to formalize in lean"*): name the
+   bean in `tracking: [...]` or in the block's status author note.
+
+A block that claims a result and is none of the three is a defect; the fix is
+to prove it, restate it as a conjecture with beans, or cite the external proof.
+The existing backlog is never gated, and the commit hook only warns. A NEW
+structural gap, or a new missing, stale or disagreeing narrative–Lean agreement
+verdict, blocks in the merge queue through `strangler-ratchet-diff.py` (owner card
+18:47:39Z, *"Three-way check plus agreement ratchet"*).
+Owner, verbatim (18:08–18:09Z): *"we need to start putting in a commit check
+that a results schema has all of the narrative statement, the narrative proof
+and a lean proof and that they are consistent"*; *"It can't be an explicit gate
+because we might not have approved, but in that case, there should be proper
+stories and it should be stated as a conjecture or there should be a citation to
+an external paper"*; *"This is for offering, review/post publication QA"*.
+
+The rule applies at all three stages:
+
+| Stage | Where | Skill |
+|---|---|---|
+| Authoring | writing or changing a block and its Lean | [`md-authoring`](md-authoring.md), [`formalizer`](formalizer.md) |
+| Review | PR review of a changed block | [`content-block-review`](content-block-review.md), [`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md) |
+| Post-publication QA | the QA run on `main` after merge | [`proof-integration-watcher`](proof-integration-watcher.md), [`qou-qa-gates`](qou-qa-gates.md) |
+
+Illustrations are one more content type in the same authoring, review and
+adjudication cycle (owner, 2026-12-07): requirements first (`need`,
+`spec.mustShow`, `spec.claims`), a blind critical review by a reviewer panel and a
+cold reader, feedback rounds, and the author's choice among mock-ups on a card.
+The process is core `visual-development` (`visual-development.bpmn`); a figure's
+caption claims obey the trichotomy above (`proved`, `cited` or `conditional`). No
+parallel qou process.
+
+The checker is `scripts/result-completeness-ratchet.py`, with its skill
+`result-completeness`, in PR #13040 (a strict row of `scripts/lean-qa.py`; a
+conjecture names its beans in a `tracking: [...]` field or a bean id in its notes). It runs
+at authoring (`--paths <block files>`, and `lean-qa.py --fast` through
+`check-sidecars.sh`), at commit (warn only), in the merge queue
+(`strangler-ratchet-diff.py`, blocking on new violations) and after publication (`lean-qa.py --all` on
+`main`). Until it lands, apply the rule by hand at each stage.
 
 ### 4. Formalization status is derived, not stored
 
@@ -51,6 +109,19 @@ closing is always a human action.
 
 ### 4d. Author notes vs. scholarly prose — `authorNotes` field (STRICT)
 
+> **The paper keeps no history of its own construction (owner, 2026-12-07).**
+> Verbatim (15:40:42Z): *"We don't need things in the paper that were historical
+> only relative to the construction of the paper itself. Those are more like
+> audit logs. It's only historical if it's referencing external as prior art or
+> something like that"*. A superseded reading, an "old wording" or
+> "earlier drafts said" note, or a `refined-framing` note that records how a
+> statement changed is **not** kept in the block or its `authorNotes`: retire the
+> old text to fsh-guts ([`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md)) and
+> let the git history and the audit doc carry it. A historical remark stays only
+> when it cites external prior art. `authorNotes` remain for the block's
+> current status and caveats. Older rulings that say "old wording kept in an
+> author note" now mean "old wording retired to fsh-guts".
+
 > **Implementation tracking note.** The `authorNotes` schema field,
 > the `WITH_AUTHOR_NOTES=1` render flag, and the `one-voice-audit`
 > Category H "Banner-in-prose" rule described below are introduced
@@ -61,8 +132,8 @@ closing is always a human action.
 > before authoring against this convention. Once both PRs are on
 > main, this note can be removed in a follow-up.
 
-Author-tracking notes (status, caveats, refined-framing comments,
-deprecation pointers) belong in the **`authorNotes`** metadata field
+Author-tracking notes (status, caveats,
+deprecation pointers; not construction history, see the box above) belong in the **`authorNotes`** metadata field
 on the block's `.ts` manifest — NOT in the scholarly prose of the
 `.md`. Per AGENTS.md "User accessibility" + `local/one-voice-audit`
 Category H ("Banner-in-prose"): status leaks in prose are a one-voice
@@ -269,7 +340,7 @@ appendix at the end of each block. Useful for working drafts.
 |---------------------|--------|
 | `> **Status: theorem (sorry-free)...**` | **Migrate** to `authorNotes: [{ kind: "status", body }]` |
 | `> **Caveat (over-permissive pentagon)...**` | **Migrate** to `authorNotes: [{ kind: "caveat", body }]` |
-| `> **Refined-framing note (added when promoting...)**` | **Migrate** to `authorNotes: [{ kind: "refined-framing", body }]` |
+| `> **Refined-framing note (added when promoting...)**` | **Retire** to fsh-guts (construction history, owner 2026-12-07); not to `authorNotes` |
 | `> **Status (May 2026):** ...` (dated) | **Migrate** with ISO date e.g. `date: "2026-05-24"` (full YYYY-MM-DD preferred per `AuthorNote.date` schema doc) |
 | `> **Status: DEPRECATED — superseded by ...**` | **Migrate** to `authorNotes: [{ kind: "deprecated", body, see: "..." }]` |
 | `> **Theorem (conditional on [conj:X]).**` | **KEEP IN PROSE** — §3b-cond structural banner, part of the theorem statement, not an author note. |
@@ -305,6 +376,27 @@ author approval per the skill's §3 "Apply mechanical fixes").
 **History**: this convention was established 2026-05-24 (PR #1098).
 Prior to that, banners lived in prose; the migration is gradual —
 new authoring should use `authorNotes` from the start.
+
+## Highlighting key results (owner, 2026-12-03) — STRICT
+
+- **Key results are named in the chapter introduction.** Tag a chapter's key
+  results `key-result` in their `.ts` manifest and link each from the
+  chapter's introduction block (the first block of the chapter manifest's
+  first section) with `[text](#<label>)`.
+- **A classical recovery gets a remark.** Where a result derives or recovers a
+  classical formula (for example q₀² acting as a spring constant in all but
+  name), write a `remark` tagged `classical-recovery` whose `interprets` names
+  the result, saying which classical formula is recovered and in what sense.
+  Classical recoveries count as key results: the chapter intro links the remark
+  or the result it interprets.
+- **Checked** by
+  [`scripts/chapter-intro-highlight-check.py`](../../scripts/chapter-intro-highlight-check.py)
+  (in `scripts/check-sidecars.sh`): a tagged block not linked from its chapter
+  intro, a `classical-recovery` tag on a non-remark, or a recovery remark with
+  no `interprets` is a finding.
+- Tagging existing results and rewriting intros is a content change; put the
+  proposed list to the owner first
+  ([`ask-owner-before-changing`](ask-owner-before-changing.md)).
 
 ## Content-object architecture
 
@@ -514,7 +606,7 @@ and alignments). Only `&` in prose text causes LaTeX errors.
 | `simulators/` | Interactive HTML simulators |
 | `computations/` | Computation scripts and witness data (Layer 3 in-repo path; see `docs/ARCHITECTURE.md`) |
 | `qou-mass/` | `qou-mass` package — external-researcher facade (`predict()`, `compute_tr_M()`, `canonical_braid()`). **v1.0.0; NOT on PyPI** (`pypi.org/pypi/qou-mass/json` → 404). 5 in-repo importers. Its `_internal/` is **generated** — see the note below. |
-| `Cargo.toml`, `crates/` | **Top-level Rust Cargo workspace** (owner rulings A1/A2/A3, 2026-11-28; skill [`.claude/skills/local/rust-crates-and-values.md`](../../.claude/skills/local/rust-crates-and-values.md), process [`processes/tools/rust-crates-and-values.bpmn`](../../processes/tools/rust-crates-and-values.bpmn)): general domain-neutral math (`crates/gs-basis`, reusable by `folio-assistant-sci`), QOU $\gamma\gamma$ / atomic-chart / Clarabel / 80-dps proton-pinned witnessed-value crates (`crates/qou-gg-core`, `crates/qou-gg-eval`, `crates/qou-clarabel`, `crates/qou-values`), `crates/hecke-engine`, `crates/pyhecke-native`, `crates/borromean-recurrence-crt`, and `crates/hecke-engine-{c,wasm,node,jvm}`. Always build with `CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15`. Every crate under `crates/*` is registered in `tool-defs/` via `bun run scripts/gen-crate-tools.ts` (`bun run cat check:tools`). |
+| `Cargo.toml`, `crates/` | **Top-level Rust Cargo workspace** (owner rulings A1/A2/A3, 2026-11-28; skill [`.claude/skills/local/rust-crates-and-values.md`](rust-crates-and-values.md), process [`processes/tools/rust-crates-and-values.bpmn`](../../processes/tools/rust-crates-and-values.bpmn)): general domain-neutral math (`crates/gs-basis`, reusable by `folio-assistant-sci`), QOU $\gamma\gamma$ / atomic-chart / Clarabel / 80-dps proton-pinned witnessed-value crates (`crates/qou-gg-core`, `crates/qou-gg-eval`, `crates/qou-clarabel`, `crates/qou-values`), `crates/hecke-engine`, `crates/pyhecke-native`, `crates/borromean-recurrence-crt`, and `crates/hecke-engine-{c,wasm,node,jvm}`. Always build with `CARGO_TARGET_DIR=/tmp/qou-shared-cargo-target CARGO_BUILD_JOBS=2 nice -n 15`. Every crate under `crates/*` is registered in `tool-defs/` via `bun run scripts/gen-crate-tools.ts` (`bun run cat check:tools`). |
 | `tools/qou-substrate/` | `qou-substrate` package — Layer 2a (q₀, mpmath precision, `WitnessBuilder`). **Not on PyPI** (404). 309 in-repo importers. |
 | `tools/pyhecke/` | `pyhecke` — Layer 2b (Hecke / Gram / Markov trace). **Not on PyPI** (404). 70 in-repo importers. |
 | `crates/pyhecke-native/` | `pyhecke-native` — PyO3 bindings into `hecke-engine` (moved from `tools/pyhecke-native/` on 2026-11-28, ruling A2). **Not on PyPI** (404); [`pyhecke-native-wheel.yml`](../../.github/workflows/pyhecke-native-wheel.yml) builds a wheel (`--out target/wheels`) and `scripts/build-pyhecke-native.sh` restores/builds from `wheel-cache`. 89 in-repo importers. |

@@ -18,7 +18,7 @@ statement is a `Summable` over `ℂ`; no enumeration of the zeros is chosen.
 
 Proof:
 
-* `count_le_rpow` — from `zero_count_le` (Jensen, `QOU.Mathlib.JensenZeroCounting`) and the
+* `count_le_rpow` — from `zero_count_le` (Jensen, `JensenZeroCounting`) and the
   growth bound on the circle `‖z‖ = 2r`: `n(r) ≤ K · r^ρ` for `r ≥ 1`.
 * `sum_divisor_le_count` — a finite partial sum of orders over points of `‖u‖ ≤ r` is at
   most `n(r)`.
@@ -43,10 +43,10 @@ this eps-form hypothesis is standard but is not proved here.
 
 open Real Metric Set Function
 
-namespace QOU.Mathlib.ExponentOfConvergence
+namespace ExponentOfConvergence
 
-open QOU.Mathlib.JensenZeroCounting
-open QOU.Mathlib.HadamardFactorization (IsEntireOfOrderLE)
+open JensenZeroCounting
+open HadamardFactorization (IsEntireOfOrderLE)
 
 /-- The zero divisor of `f` on all of `ℂ`. -/
 noncomputable abbrev zeroDivisor (f : ℂ → ℂ) := MeromorphicOn.divisor f univ
@@ -235,4 +235,4 @@ theorem summable_divisor_floor_genus {f : ℂ → ℂ} {ρ : ℝ} (hf : IsEntire
       Summable fun u : ℂ => (zeroDivisor f u : ℝ) * ‖u‖ ^ (-((⌊ρ⌋₊ : ℝ) + 1)) :=
   ⟨Nat.floor_le hρ, summable_divisor_mul_rpow_neg hf hf0 hρ (Nat.lt_floor_add_one ρ)⟩
 
-end QOU.Mathlib.ExponentOfConvergence
+end ExponentOfConvergence

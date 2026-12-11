@@ -19,7 +19,10 @@
     "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
     "papers/quantum-observable-universe/blocks/prop-fermi-pair-wedge",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
-    "papers/quantum-observable-universe/blocks/prop-strand-slot-separates-gen1"
+    "papers/quantum-observable-universe/blocks/prop-strand-slot-separates-gen1",
+    "papers/quantum-observable-universe/blocks/prop-slot-from-even-shape",
+    "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "tags": [
     "introduction",

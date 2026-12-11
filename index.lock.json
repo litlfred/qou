@@ -1,43 +1,43 @@
 {
   "$schema": "cat-harness-mount-lock/v1",
-  "pinnedAt": "2026-11-29T20:49:50Z",
+  "pinnedAt": "2026-12-11T13:56:25Z",
   "mounts": [
     {
       "harness": "folio-assistant-sci",
       "repository": "litlfred/folio-assistant-sci",
-      "ref": "31cb0cb90d844aec70316dffd775af949a0ad7fe"
+      "ref": "1f1f33518578e6a441bd3d7a2626972b477c390d"
     },
     {
       "harness": "folio-assistant-core",
       "repository": "litlfred/folio-assistant-core",
-      "ref": "29dd5b166a9d4943e970c4128157a8bf7a9ba9f4"
+      "ref": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da"
     },
     {
       "harness": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "ref": "04c352cf0899c27b299be5d249eb18bb30c9769b"
+      "ref": "b323c0dc4506b8066b3ee62734d1785218309014"
     },
     {
       "harness": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "ref": "c9d9c21db87a74ae69ae6392c6f522a68ce76c98"
+      "ref": "3641e0f0d50c074c921017ab540351c1f36229f0"
     },
     {
       "harness": "bootstrap",
       "repository": "litlfred/bootstrap",
-      "ref": "417192bef3ca2b9d6f3481b41c39f1f747cae57f"
+      "ref": "c9be9e650d45dfc779d8dff2738ce6d40d2d2f6c"
     },
     {
       "harness": "bootstrap-tools",
       "repository": "litlfred/bootstrap-tools",
-      "ref": "60e5ffc23b88137c0d9eaef00601da89237df094"
+      "ref": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b"
     }
   ],
   "instances": [
     {
       "instance": "bootstrap",
       "repository": "litlfred/bootstrap",
-      "sha": "417192bef3ca2b9d6f3481b41c39f1f747cae57f",
+      "sha": "c9be9e650d45dfc779d8dff2738ce6d40d2d2f6c",
       "upstreamRoot": "",
       "path": "bootstrap",
       "via": "bootstrap",
@@ -51,22 +51,22 @@
           "id": "*",
           "path": "bootstrap",
           "upstreamPath": ".",
-          "treeDigest": "3126ca0e2d5074ae36fb2a12bcddca63a64525cc8ce1be7d8f92a35c595375a2",
-          "files": 51
+          "treeDigest": "ea2d4962095c0e0ad8686aea7e5a5d1605d6889d2df5ed4bce004b53ad307781",
+          "files": 52
         }
       ],
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-24",
-        "ref": "417192bef3ca2b9d6f3481b41c39f1f747cae57f",
+        "on": "2026-12-05",
+        "ref": "c9be9e650d45dfc779d8dff2738ce6d40d2d2f6c",
         "approver": "declared"
       }
     },
     {
       "instance": "bootstrap-tools",
       "repository": "litlfred/bootstrap-tools",
-      "sha": "60e5ffc23b88137c0d9eaef00601da89237df094",
+      "sha": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
       "upstreamRoot": "",
       "path": "bootstrap-tools",
       "via": "bootstrap-tools",
@@ -80,22 +80,22 @@
           "id": "*",
           "path": "bootstrap-tools",
           "upstreamPath": ".",
-          "treeDigest": "38e9a325f507f96512a3c6cccdcef6cb0ff769a92969321b1966544692bb6b0f",
-          "files": 133
+          "treeDigest": "0ec5c0054a7fec1a354c0044b713c768ad1cf091c3b9466d6c44f97a5341242e",
+          "files": 139
         }
       ],
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-24",
-        "ref": "60e5ffc23b88137c0d9eaef00601da89237df094",
+        "on": "2026-12-05",
+        "ref": "263a19fa930f0e9a8d41e8e9020aa9a9806aab8b",
         "approver": "declared"
       }
     },
     {
       "instance": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "sha": "04c352cf0899c27b299be5d249eb18bb30c9769b",
+      "sha": "b323c0dc4506b8066b3ee62734d1785218309014",
       "upstreamRoot": "",
       "path": "cat-harness",
       "via": "cat-harness",
@@ -109,8 +109,8 @@
           "id": "*",
           "path": "cat-harness",
           "upstreamPath": ".",
-          "treeDigest": "443f417bd3413fa68748c5f802c822dbfdd7eadfe0d3519710879ac1243563b1",
-          "files": 2666,
+          "treeDigest": "4fdfb5ce6fdf000f6aba96abc3411add85200e42fcbf805ed0b372fa320a9e29",
+          "files": 2727,
           "except": [
             "docs/proposals",
             "docs/wireframes",
@@ -128,59 +128,59 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-29",
-        "ref": "04c352cf0899c27b299be5d249eb18bb30c9769b",
+        "on": "2026-12-05",
+        "ref": "b323c0dc4506b8066b3ee62734d1785218309014",
         "approver": "declared"
       }
     },
     {
       "instance": "cat-harness-tools",
       "repository": "litlfred/cat-harness-tools",
-      "sha": "c9d9c21db87a74ae69ae6392c6f522a68ce76c98",
+      "sha": "3641e0f0d50c074c921017ab540351c1f36229f0",
       "upstreamRoot": "",
       "path": "cat-harness-tools",
       "via": "cat-harness-tools",
       "pinnedBy": "declared",
       "declaration": {
         "file": "cat-harness-tools.json",
-        "sha256": "a90c338784cf7552501275b2e5c9bf6bd1e469cba38e0172728dece7a25c2051"
+        "sha256": "6eb7c7e027ab3b0aa989d8f09a63dfa25d8eaf61f66c5b9ee60d303311d1463f"
       },
       "directories": [
         {
           "id": "*",
           "path": "cat-harness-tools",
           "upstreamPath": ".",
-          "treeDigest": "cb0e167d86c15d693db657982796bb43ae7bf54c9ae40bbdb188847f09b5db0d",
-          "files": 5119
+          "treeDigest": "e26e5a755ee15ae22a1b6b84a3e82195e56da3f0cdfe528e176c2017ec6ade4a",
+          "files": 5134
         }
       ],
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-29",
-        "ref": "c9d9c21db87a74ae69ae6392c6f522a68ce76c98",
+        "on": "2026-12-06",
+        "ref": "3641e0f0d50c074c921017ab540351c1f36229f0",
         "approver": "declared"
       }
     },
     {
       "instance": "folio-assistant-core",
       "repository": "litlfred/folio-assistant-core",
-      "sha": "29dd5b166a9d4943e970c4128157a8bf7a9ba9f4",
+      "sha": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da",
       "upstreamRoot": "",
       "path": "folio-assistant-core",
       "via": "folio-assistant-core",
       "pinnedBy": "declared",
       "declaration": {
         "file": "folio-assistant-core.json",
-        "sha256": "2ca5e476791cbd40bc0d0ddf0656dbbe2bda078d7d5c74a93f566a0b98b69e87"
+        "sha256": "624fd0d71c67d33f224635f4e573c14d65ef015d48f2aaab1bd9f20d51efe1c7"
       },
       "directories": [
         {
           "id": "*",
           "path": "folio-assistant-core",
           "upstreamPath": ".",
-          "treeDigest": "23bd6687d69a934376a46ef227fba213ff798a07b312c22336a516a3ecb30cd2",
-          "files": 1623,
+          "treeDigest": "12072dc9c8335ee520f551c666450323d23b0a974d62c05bdc8ec193bc93f094",
+          "files": 1695,
           "except": [
             "board",
             "collab",
@@ -193,30 +193,30 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-29",
-        "ref": "29dd5b166a9d4943e970c4128157a8bf7a9ba9f4",
+        "on": "2026-12-10",
+        "ref": "7b40fdc2d98dc18faf2f610c0ab9c8b8af7258da",
         "approver": "declared"
       }
     },
     {
       "instance": "folio-assistant-sci",
       "repository": "litlfred/folio-assistant-sci",
-      "sha": "31cb0cb90d844aec70316dffd775af949a0ad7fe",
+      "sha": "1f1f33518578e6a441bd3d7a2626972b477c390d",
       "upstreamRoot": "",
       "path": "folio-assistant-sci",
       "via": "folio-assistant-sci",
       "pinnedBy": "declared",
       "declaration": {
         "file": "folio-assistant-sci.json",
-        "sha256": "843585e1ee541186b201da3a541ae5b7df5dfcbc0d7781b4dd554d1d9e3e04d6"
+        "sha256": "e67a52d09e36f39c5d76b8055f1ca14fe355afd40b2ec12bf0523f0262b6b99f"
       },
       "directories": [
         {
           "id": "*",
           "path": "folio-assistant-sci",
           "upstreamPath": ".",
-          "treeDigest": "6303cb673081906483249e991da7adb9c558d07c0003fe85156efc391e1d0cc5",
-          "files": 1568,
+          "treeDigest": "7c2df1633f7fb8b5dbd93f9d98a95f962a7d05fc32e3c19d3203beab0fbc39f1",
+          "files": 1599,
           "except": [
             "collab"
           ]
@@ -225,8 +225,8 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-11-29",
-        "ref": "31cb0cb90d844aec70316dffd775af949a0ad7fe",
+        "on": "2026-12-05",
+        "ref": "1f1f33518578e6a441bd3d7a2626972b477c390d",
         "approver": "declared"
       }
     }

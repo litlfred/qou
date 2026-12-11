@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jaco-rubinstein2002-0efficient",
+  "type": "article-journal",
+  "title": "0-efficient triangulations of 3-manifolds",
+  "author": [
+    {
+      "family": "Jaco",
+      "given": "William"
+    },
+    {
+      "family": "Rubinstein",
+      "given": "J. Hyam"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0207158",
+  "note": "Referenced source (text withheld, fair use): library/jaco-rubinstein2002-0efficient/. Uploaded copy: 0207158v1.pdf. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

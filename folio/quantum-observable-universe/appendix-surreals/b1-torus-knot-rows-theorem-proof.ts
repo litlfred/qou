@@ -1,0 +1,11 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:b1-torus-knot-rows-theorem",
+  of: "conj:b1-torus-knot-rows-theorem",
+  title: "Argument for the depth correspondence at the torus-knot rows",
+  uses: ["conj:b1-torus-knot-rows-theorem", "conj:b1-figure-8-row-theorem"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): The Lean declaration takes a context record whose fields are the Bloch--Suslin input, the torus-knot volume-conjecture input (named after Garoufalidis--L\u00ea in Lean) and an implication from both to the row statement for every coprime pair; the theorem applies that implication, so the row statement enters Lean as an assumption." },
+  ],
+});

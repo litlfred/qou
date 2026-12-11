@@ -55,7 +55,7 @@ The conjecture is falsifiable by computation:
 1. Pick a candidate $n_\star$ rule.
 2. Compute the projection at $q_0$ for each isotope.
 3. Form the binding $B(\mathfrak{H})$.
-4. Compare with the AME values $\{2.224566, 8.481798, 7.71806\}$ MeV.
+4. Compare with the AME \cite{ame2020} values $\{2.224566, 8.481798, 7.71806\}$ MeV.
 
 A candidate rule closing all three to within $\sim 5\%$ without per-atom retuning constitutes the empirical signature.
 

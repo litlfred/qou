@@ -79,7 +79,11 @@ by parity: the linear part `e₁` is bar-**odd** and the quadratic part `e₂` i
 the exact structure the #4158 Magnus route found for the deuteron `−9.21%`: a bar-odd linear
 impurity `t = (v−v⁻¹)/[2]_v` ⊕ a bar-even quadratic gap `h² = (v−v⁻¹)²[2]_v²`. The two routes
 converge on this parity split (`octahedral_barsplit_convergence_probe.py`); the bar-even `e₂`
-coefficient (`≈ 1.0·h²`) is the shared remaining open. -/
+coefficient (`≈ 1.0·h²`) is the shared remaining open.
+
+**Update 2026-12-04:** `DeuteronConwaySkeinJet.lean` derives the coefficient as exactly `1` with no
+higher terms, from the counit skein through the deuteron word `σ³` (`σ³ = h + (1 + h²)σ`,
+`1 + h² = ∇_{3₁}(h)`), under the counit-skein reading (an owner choice; not wired). -/
 
 /-- The **linear order** `e₁` of the octahedral expansion (the first-order tetrahedron sum). -/
 def e1 (a b c d : R) : R := a + b + c + d

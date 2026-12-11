@@ -1,0 +1,8 @@
+PASS S0 Murnaghan–Nakayama: sum f^2 = n! and sign(transposition) = -1, n=1..7
+PASS H1 sum_l s_l(1^t) chi_l(mu) = t^{l(mu)} for n=2..7, character table invertible (weights unique)
+PASS H1b t=2 weights s_l(1^2) vanish exactly on partitions with >= 3 rows (n=2..7)
+PASS H2 unit weights: sum_l chi_l(pi) = #sqrt(pi) (n<=6), = 0 at a transposition (n=2..7)
+PASS H2b unit weights at identity = involution number I(n); I(4)/4 = 5/2 = lw(1)
+PASS H3 r(1,1)-r(1,2) numerator = x(x-1)^2 up to sign — -x*(x - 1)**2/((x + 1)**2*(x**2 + 1))
+PASS H3b at x=1 every merge factor r(a,b) = 1/2 (a,b <= 5)
+7/7 checks pass

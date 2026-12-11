@@ -452,6 +452,8 @@ fn hahn_exton_half_unnorm_on_lattice(k: i32, step: &Float, base_work: u32) -> Fl
 /// Derived s-shell (`A <= 4`) Coulomb shape factor `f_qhankel(q_0)` on the full Jackson
 /// lattice `p^\mathbb{Z}` (`p = 1/q_0`, `\nu = 1/2`; `QOU.Nuclear.CoulombShellShapeFactor`,
 /// `coulomb_shape_factor_qbessel_probe.py`), computed directly in MPFR (`~0.52001056299485...`).
+///
+/// lean-ref: qou:QOU.Nuclear.CoulombShellShapeFactor
 pub fn qhankel_coulomb_shape_factor(q0: &Float, prec: u32) -> Float {
     let work = prec + 32;
     let one = f_i64(work, 1);

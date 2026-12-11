@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-transcription-naturality-tannakian-comparison",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:transcription-naturality-tannakian-comparison",
+  "kind": "proposition",
+  "title": "Transcription naturality and Tannakian comparison",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-closed-diagram-observer-independence",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-tannaka-dual"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-transcription-naturality-tannakian-comparison"
+  ],
+  "cites": [
+    "references/lawvere1963",
+    "references/ulbrich1990",
+    "references/deligne1990",
+    "references/lusztig1993"
+  ],
+  "tags": [
+    "category-theory",
+    "quantum",
+    "tannaka-krein"
+  ],
+  "leanRef": "qou:QOU.Core.FunctorialModels.tannakian_gauge_and_baseChange_naturality",
+  "text": "transcription-naturality-and-tannakian-comparison.md",
+  "leanSource": "transcription-naturality-and-tannakian-comparison.lean",
+  "provenance": "authored"
+}

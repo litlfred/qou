@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Closed $q$-rational form of $G(q)$ and Planck-unit consistency",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-gravity-spectral-prefactor",
+    "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor",
     "papers/quantum-observable-universe/blocks/def-gravitational-constant",
     "papers/quantum-observable-universe/blocks/rem-regime-table"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-gravity-spectral-prefactor",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor",
   "tags": [
     "gravity",
     "newton-constant",

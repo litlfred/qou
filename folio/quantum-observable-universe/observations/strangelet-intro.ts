@@ -1,12 +1,12 @@
-import { prose } from "../../schema/builders";
+import { introduction } from "../../schema/builders";
 
-export default prose({
+export default introduction({
   label: "sec:strangelet-intro",
   uses: [
     "rem:golden-ratio-degeneration",
     "sec:confinement-selection-intro",
     "prop:nuclear-chamber-groebner-basis",
-    "conj:borromean-quark",
+    "def:borromean-quark",
     "def:crossing-energy",
   ],
   meta: { position: "opening" },

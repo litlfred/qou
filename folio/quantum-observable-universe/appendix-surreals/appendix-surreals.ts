@@ -1,19 +1,11 @@
-import { chapter } from "../../schema/builders";
+import { chapter, section } from "../../schema/builders";
 
-/**
- * Annex D: Surreal and Non-Archimedean Substrate Lift and Continuum Boundary.
- *
- * Unifies the pre-Archimedean categorical surreal-number lift (Conway normal
- * form, birthday grading, Goncharov depth correspondence, Millennium surreal
- * bounds) with the post-wall Archimedean standard-part and Écalle–Borel
- * resummation blocks evaluated at q_0.
- */
 export default chapter({
   tabLabel: "D",
+  title: "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
   label: "app:surreals",
-  title: "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
   sections: [
-    {
+    section({
       title: "Motivation, scope, and survival across the lift",
       label: "sec:surreal-survives-breaks",
       blocks: [
@@ -21,72 +13,73 @@ export default chapter({
         "surreal-survives-breaks-intro",
       ],
       subsections: [
-        {
+        section({
           title: "Transcendental accounting and discharge",
           label: "sec:surreal-transcendental-discharge",
           blocks: [
+            "intro-surreal-transcendental-discharge",
             "transcendental-accounting",
             "transcendental-accounting-table-data",
             "grothendieck-period-proton-pin-bridge",
+            "grothendieck-period-proton-pin-bridge-proof",
             "k-theory-period-rosetta",
             "borel-partial-resolution",
+            "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",
             "borel-partial-resolution-table1-data",
+            "borel-partial-resolution-depth-rows",
             "depth-2-identification-bloch-suslin",
             "depth-2-identification-bloch-suslin-proof",
             "qou-infra-discharges-goncharov-zeta5",
             "qou-infra-discharges-goncharov-zeta5-table2-data",
             "qou-infra-discharges-goncharov-zeta5-table1-data",
           ],
-        },
-        {
+        }),
+        section({
           title: "Theorem-level rows of the depth correspondence",
           label: "sec:surreal-b1-theorem-rows",
           blocks: [
+            "intro-surreal-b1-theorem-rows",
             "b1-soft-sharpness-theorem",
             "b1-soft-sharpness-theorem-proof",
-            "b1-soft-sharpness-significance",
             "b1-figure-8-row-theorem",
             "b1-figure-8-row-theorem-proof",
             "b1-torus-knot-rows-theorem",
+            "b1-torus-knot-rows-theorem-proof",
             "b1-torus-knot-rows-theorem-table-data",
             "b1-hyperbolic-rows-theorem",
             "b1-hyperbolic-rows-theorem-table2-data",
             "b1-hyperbolic-rows-theorem-table1-data",
           ],
-        },
-        {
+        }),
+        section({
           title: "Status of the depth correspondence",
           label: "sec:surreal-b1-status",
           blocks: [
+            "intro-surreal-b1-status",
             "b1-current-status",
             "b1-current-status-table1-data",
             "b1-current-status-table2-data",
             "calculus-up-to-epsilon",
             "calculus-up-to-epsilon-table-data",
           ],
-        },
+        }),
       ],
-    },
-    {
+    }),
+    section({
       title: "Surreal construction as a grading",
       label: "sec:surreal-construction-grading",
       blocks: [
         "surreal-construction-grading-intro",
         "birthday-grading",
-        "birthday-grading-remark",
-        "birthday-grading-archimedean",
-        "birthday-grading-substrate",
         "sign-sequence-of-braid",
-        "sign-sequence-of-braid-remark",
-        "sign-sequence-of-braid-invariant",
         "hoefsmit-is-surreal-construction",
         "jones-birthday",
         "hoefsmit-is-surreal-construction-context",
         "hoefsmit-is-surreal-construction-proof",
       ],
-    },
-    {
+    }),
+    section({
       title: "Standard-part replaces classical limits",
       label: "sec:standard-part-classical-limits",
       blocks: [
@@ -94,21 +87,40 @@ export default chapter({
         "valuation-ring-finite-surreals",
         "classical-limit-stpart",
         "archimedean-stpart",
-        "archimedean-stpart-strategy",
         "hyperreal-limit-transfer",
+        "hyperreal-limit-transfer-proof",
         "birthday-axioms-do-not-pin-the-birthday",
+        "birthday-axioms-do-not-pin-the-birthday-proof",
         "staged-surreal-lawvere-cuts",
+        "staged-surreal-lawvere-cuts-proof",
+        "stern-brocot-lawvere-cuts",
+        "stern-brocot-lawvere-cuts-proof",
+        "homogeneous-lawvere-eudoxus-surreal-cuts",
+        "homogeneous-lawvere-eudoxus-surreal-cuts-proof",
+      ],
+    }),
+    section({
+      title: "Saddle cut separation, torsion denominators, and divided-power Borel recurrences",
+      label: "sec:divided-power-saddle-and-borel-cuts",
+      blocks: [
+        "intro-divided-power-saddle-and-borel-cuts",
         "all-orders-saddle-and-knot-cut-separation",
+        "all-orders-saddle-and-knot-cut-separation-proof",
         "garoufalidis-zagier-torsion-denominators",
+        "garoufalidis-zagier-torsion-denominators-proof",
         "denominator-free-commring-formulations",
+        "denominator-free-commring-formulations-proof",
         "divided-power-exp-log",
         "divided-power-exp-log-proof",
         "divided-power-generating-functions",
         "divided-power-generating-functions-proof",
-        "divided-power-jackson-chart",
+        "divided-power-corpus-bridges-and-recurrences",
+        "divided-power-corpus-bridges-and-recurrences-proof",
+        "formal-borel-divided-power-basis",
+        "formal-borel-divided-power-basis-proof",
       ],
-    },
-    {
+    }),
+    section({
       title: "Conway normal form and asymptotic notation",
       label: "sec:conway-normal-form",
       blocks: [
@@ -121,29 +133,21 @@ export default chapter({
         "body-asymptotics-catalog-table2-data",
         "body-asymptotics-catalog-table1-data",
       ],
-    },
-    {
-      title: "Named surreals for singular objects",
-      label: "sec:named-surreals-singular",
-      blocks: [
-        "surreal-blowup-literal",
-        "surreal-blowup-examples",
-        "mobius-surreal-renormalization",
-        "bigbang-heatdeath",
-        "cosmological-cone-visualization",
-      ],
-    },
-    {
-      title: "Relaxing strict equalities to $1 + \\varepsilon$",
+    }),
+    section({
+      title: "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities",
       label: "sec:relaxing-strict-equalities",
+      renamedFrom: ["sec:named-surreals-singular"],
       blocks: [
+        "intro-relaxing-strict-equalities",
+        "bigbang-heatdeath",
         "infinitesimal-observability",
         "vacuum-epsilon",
         "casimir-epsilon-vacuum",
         "casimir-first-q-correction",
       ],
-    },
-    {
+    }),
+    section({
       title: "Speculative reformulations",
       label: "sec:surreal-speculative",
       blocks: [
@@ -151,57 +155,47 @@ export default chapter({
         "local-infinitesimal-field",
         "spectral-normal-form",
         "kashaev-surreal",
-        "perpetual-obstruction-depth-omega",
       ],
-    },
-    {
+    }),
+    section({
       title: "Surreal rate calculus and the squeeze inequality",
       label: "sec:surreal-rate-calculus",
       blocks: [
+        "intro-surreal-rate-calculus",
         "surreal-squeeze",
         "surreal-squeeze-proof",
         "surreal-rate-calculus",
-        "surreal-rate-calculus-setup",
         "surreal-rate-calculus-proof",
-        "surreal-rate-calculus-interpretation",
-        "surreal-squeeze-interpretation",
       ],
-    },
-    {
-      title: "Categorical Hom invariants and affine $[2]_q$-division dynamics",
+    }),
+    section({
+      title: "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$",
       label: "sec:categorical-hom-laurent-dynamics",
-      blocks: [],
-      subsections: [
-        {
-          title: "Categorical Hom groups and localisation kernel",
-          label: "sec:categorical-hom-localisation",
-          blocks: [
-            "categorical-mordell-weil",
-            "categorical-sha-local-global",
-          ],
-        },
-        {
-          title: "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$",
-          label: "sec:laurent-syracuse-dynamics",
-          blocks: [
-            "laurent-syracuse-intro",
-            "two-q-adic-valuation",
-            "balanced-holonomy-exclusion",
-            "balanced-holonomy-exclusion-proof",
-            "q-syracuse-lift",
-            "q-syracuse-lift-proof",
-            "laurent-bounded-window",
-            "laurent-bounded-window-proof",
-          ],
-        },
+      renamedFrom: [
+        "sec:categorical-hom-localisation",
+        "sec:laurent-syracuse-dynamics",
       ],
-    },
-    {
+      blocks: [
+        "intro-categorical-hom-laurent-dynamics",
+        "categorical-mordell-weil",
+        "laurent-syracuse-intro",
+        "two-q-adic-valuation",
+        "balanced-holonomy-exclusion",
+        "balanced-holonomy-exclusion-proof",
+        "q-syracuse-lift",
+        "q-syracuse-lift-proof",
+        "laurent-bounded-window",
+        "laurent-bounded-window-proof",
+      ],
+    }),
+    section({
       title: "Archimedean specialisation: Écalle--Borel resummation and standard-part functor at $q_0$",
       label: "sec:surreals-archimedean-algebraic",
       blocks: [
+        "intro-surreals-archimedean-algebraic",
         "algebraic-core-survives",
         "tarski-sign-decision-depth",
+        "tarski-sign-decision-depth-proof",
         "ecalle-borel-resummation",
         "analytic-obstructions",
         "analytic-obstructions-table1-data",
@@ -209,35 +203,68 @@ export default chapter({
         "ecalle-borel-resurgence-vocabulary",
         "depth-one-transseries",
         "transseries-instanton-beyond-all-orders",
+        "transseries-instanton-beyond-all-orders-proof",
         "transseries-sign-rule",
+        "transseries-sign-rule-proof",
         "habiro-tail-archimedean-action",
+        "habiro-tail-archimedean-action-proof",
         "standard-part-functor",
         "st-is-median-resummation",
-        "standard-part-classical-limit",
-        "archimedean-functor-trace-commutativity",
       ],
-    },
-    {
+    }),
+    section({
       title: "Archimedean specialisation: Diophantine birthday and characteristic-$p$ companions",
       label: "sec:surreals-archimedean-speculative",
       blocks: [
+        "intro-surreals-archimedean-speculative",
         "diophantine-birthday",
         "diophantine-birthday-trajectory",
+        "diophantine-birthday-trajectory-proof",
         "infinitesimal-frobenius",
         "surreal-limit-transfer",
         "on-p-modular-hecke",
         "on-p-modular-hecke-table-data",
-        "on-p-modular-hecke-significance",
       ],
-    },
-    {
+    }),
+    section({
       title: "Archimedean specialisation: reflection positivity, Wenzl unitarity, and outlook",
       label: "sec:surreals-archimedean-positivity",
       blocks: [
+        "intro-surreals-archimedean-positivity",
         "os-reflection-positivity-from-reeb",
         "wenzl-positivity-implies-substrate-positivity",
         "surreal-appendix-conclusion",
       ],
-    },
+    }),
+    section({
+      title: "Задачи: Worked Problems",
+      label: "sec:surreals-zadachi",
+      blocks: [
+        "birthday-grading-substrate",
+      ],
+    }),
+    section({
+      title: "Notes et remarques: Notes and Remarks",
+      label: "sec:surreals-complements",
+      blocks: [
+        "birthday-grading-remark",
+        "birthday-grading-archimedean",
+        "sign-sequence-of-braid-remark",
+        "sign-sequence-of-braid-invariant",
+        "divided-power-commring-recurrence-evaluation",
+        "divided-power-jackson-chart",
+        "surreal-blowup-literal",
+        "surreal-blowup-examples",
+        "mobius-surreal-renormalization",
+        "cosmological-cone-visualization",
+        "perpetual-obstruction-depth-omega",
+        "surreal-rate-calculus-setup",
+        "surreal-rate-calculus-interpretation",
+        "surreal-squeeze-interpretation",
+        "categorical-sha-local-global",
+        "standard-part-classical-limit",
+        "archimedean-functor-trace-commutativity",
+      ],
+    }),
   ],
 });

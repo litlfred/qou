@@ -54,7 +54,7 @@ namespace MathlibExt.Electrical
 open Finset
 
 /-- A finite resistor network: symmetric nonnegative conductances on `V`. -/
-structure Network (V K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+structure Network (V K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- The conductance between two vertices (`0` means no edge). -/
   c : V → V → K
   symm : ∀ x y, c x y = c y x

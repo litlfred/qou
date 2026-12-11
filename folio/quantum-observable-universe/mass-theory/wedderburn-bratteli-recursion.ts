@@ -1,17 +1,17 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:wedderburn-bratteli-recursion",
+export default proposition({
+  label: "prop:wedderburn-bratteli-recursion",
   title:
     "Wedderburn--Bratteli recursion for Jones--Markov weights $y_\\lambda$ at $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.wedderburn_bratteli_recursion",
+    ref: "qou:QOU.MassTheory.Backing.WedderburnBratteliRecursion.wedderburn_bratteli_recursion_full",
     validation: "not_checked",
   },
   uses: [
-    "conj:alpha-k-derivation-procedure",
     "prop:explicit-alpha-k-h3",
   ],
+  proofs: ["prf:wedderburn-bratteli-recursion"],
   tags: [
     "wedderburn",
     "bratteli",
@@ -23,6 +23,16 @@ export default conjecture({
     "structural-derivation",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-04",
+      body: "**Promoted to `proposition` (Carl's tap, 2026-12-04, conjecture audit M2).** The Lean sibling proves the convention-D Bratteli sum rule and single-edge relations sorry-free over a generic field, and the normalisation checks at $n = 3$. Removed `conj:alpha-k-derivation-procedure` from uses: the recursion is a statement about Ocneanu weights alone and does not depend on the alpha_k procedure. The demotion of 2026-11-20 came only from that citational edge (full cascade, bean `qou-6qbv`). Label prefix changed back to `prop:`.",
+    },
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict KNOWN-THEOREM. Proved sorry-free in Lean and the normalisation checks at n = 3; demoted only by cascade. Promotion back to a proposition is Carl's call.",
+    },
     {
       kind: "refined-framing",
       date: "2026-11-20",

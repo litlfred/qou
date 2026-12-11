@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-0706.3077v2",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "9dbd98ab032303253d0cc71185b30a4d563d845ea33e043e9d101df0ac904817",
+  "file": "arxiv-0706.3077v2.pdf"
+ },
+ "provenance": {
+  "title": "Exact solution of the Faddeev-Volkov model",
+  "authors": "Vladimir V. Bazhanov, Vladimir V. Mangazeev, and Sergey M. Sergeev",
+  "arxiv": {
+   "id": "0706.3077",
+   "version": "2",
+   "primary_class": "cond-mat.stat-mech",
+   "stamp_date": "10 Jul 2007"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

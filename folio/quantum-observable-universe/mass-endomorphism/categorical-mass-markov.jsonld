@@ -21,7 +21,7 @@
     "nakayama",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.MassTheory.CategoricalMassMarkov",
+  "leanRef": "qou:QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov",
   "text": "categorical-mass-markov.md",
   "leanSource": "categorical-mass-markov.lean",
   "provenance": "authored"

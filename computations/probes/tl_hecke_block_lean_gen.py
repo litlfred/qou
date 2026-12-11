@@ -1,4 +1,4 @@
-"""Generate `QOU/MassTheory/TLHecke{51,33,32,41}.lean`: each TL standard module is its Hecke block.
+"""Generate `QOU/Core/HeckeBlockTLHecke{51,33,32,41}.lean` (`hecke_block_core.to_core`, bean qou-tnz3): each TL standard module is its Hecke block.
 
 Thread "Model JWST little red dots as aeon relics", owner 2026-11-29 ("lean prove what you can");
 coordinator 2026-11-29: do the remaining blocks (5,1), (3,3), (3,2) and (4,1).
@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import hoefsmit_orth42_lean_gen as H  # noqa: E402
 import young_tl6_lean_gen as Y  # noqa: E402
+import hecke_block_core as HC  # noqa: E402
 
 G = Y.G
 q, qi = Y.q, Y.qi
@@ -427,8 +428,8 @@ def main():
     tags = [a for a in sys.argv[1:] if not a.startswith("--")] or list(BLOCKS)
     bad = 0
     for tag in tags:
-        out = OUTDIR / f"TLHecke{tag}.lean"
-        src = render(tag)
+        out = HC.CORE / f"HeckeBlockTLHecke{tag}.lean"
+        src = HC.to_core(render(tag))
         if "--check" in sys.argv:
             ok = out.exists() and out.read_text() == src
             print(out.name, "is current" if ok else "is STALE")

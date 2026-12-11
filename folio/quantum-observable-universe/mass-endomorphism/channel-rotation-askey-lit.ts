@@ -12,6 +12,7 @@ export default remark({
   uses: [
     "conj:binding-qbeta-complex-volume",
     "prop:q-gaussian-obstruction-at-q0",
+    "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
   ],
   cites: [
     "terashima-yamazaki2013",
@@ -19,6 +20,9 @@ export default remark({
     "ismail-masson1994",
     "zhedanov1991",
     "terwilliger2001",
+    "hartwig-terwilliger2007",
+    "ito-terwilliger2007",
+    "ito-rosengren-terwilliger2014",
     "ponsot-teschner2001",
     "creutzig-milas2014",
     "garoufalidis-zagier-2024",

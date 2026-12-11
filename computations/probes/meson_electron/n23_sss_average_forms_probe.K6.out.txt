@@ -1,0 +1,18 @@
+G k=1: x spread [0.99686474, 0.99686474]  mean x 0.99686474  class-sum x 0.99999788  [0s]
+G k=2: x spread [0.92433422, 0.92433422]  mean x 0.92433422  class-sum x 0.99932068  [0s]
+G k=3: x spread [0.47554068, 0.47554068]  mean x 0.47554068  class-sum x 0.92426139  [0s]
+G k=4: x spread [0.011947425, 0.011947425]  mean x 0.011947425  class-sum x 0.036589772  [1s]
+G k=5: x spread [9.9772932e-5, 9.9772932e-5]  mean x 9.9772932e-5  class-sum x 0.00051318617  [1s]
+G k=6: x spread [1.2758486e-6, 1.2758486e-6]  mean x 1.2758486e-6  class-sum x 4.3150879e-6  [1s]
+G M (a) mean-of-mass -0.7552025718  (b) mean-of-fidelity -0.7552025718  (c) Hecke class sum -0.5331147411
+bond.G k=1: x spread [0.99290418, 0.99356952]  mean x 0.99312596  class-sum x 0.99999185  [1s]
+bond.G k=2: x spread [0.80707451, 0.84119925]  mean x 0.81868039  class-sum x 0.99693869  [2s]
+bond.G k=3: x spread [0.099258436, 0.17012518]  mean x 0.126342  class-sum x 0.53975919  [3s]
+bond.G k=4: x spread [3.3778638e-5, 0.00023215325]  mean x 0.00010953906  class-sum x 0.00079802177  [5s]
+bond.G k=5: x spread [2.0521506e-6, 5.4728769e-5]  mean x 2.1480169e-5  class-sum x 4.6125506e-5  [13s]
+bond.G k=6: x spread [4.5929821e-7, 3.8016075e-5]  mean x 1.3952166e-5  class-sum x 1.4203984e-5  [30s]
+bond.G M (a) mean-of-mass -0.973673768  (b) mean-of-fidelity -0.9735488158  (c) Hecke class sum -0.6919703891
+b(G) (a) mean of mass 0.2184711962
+b(G) (b) mean of fidelity 0.218346244
+b(G) (c) Hecke class sum 0.158855648
+b(G) production 0.1608843586 (K=6)

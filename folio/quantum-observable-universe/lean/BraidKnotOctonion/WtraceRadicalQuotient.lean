@@ -12,7 +12,7 @@ import MathlibExt.RingConLiftAlgHom
 (`traceRadicalIdeal_eq_ker` and `twoRowProduct_surjective`); this file turns them into an
 `≃ₐ`, which the pinned Mathlib cannot do for a `RingCon` quotient.
 
-The generic lift that gap calls for now lives in `QOU.MathlibExt.RingConLiftAlgHom`, split
+The generic lift that gap calls for now lives in `RingConLiftAlgHom`, split
 out under §7c because it mentions no `ℝ`.  🛑 **`traceQuotEquiv` below does not use it** —
 see `twoRowQuotHom`'s docstring for the instance collision that forces an inlined
 construction.  Do not read the split as a dependency.
@@ -20,7 +20,7 @@ construction.  Do not read the split as a dependency.
 
 namespace QOU.SchurWeyl.WtraceRadicalQuotient
 
-open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.SchurWeyl.WtraceRadicalTwoRow QOU.SchurWeyl.WtraceRadicalIdeal
 open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 
@@ -54,7 +54,7 @@ different `AlgHom` types and do not unify.  Spelling the type as `.ringCon.Quoti
 not help: `instAlgebraTraceQuot` matches whenever the ideal *is* a `traceRadicalIdeal`.
 `TwoRowBlocks` adds a second, smaller mismatch of the same kind (`Pi.semiring` against
 `Pi.ring.toSemiring`).  So this is inlined against the corpus's instances; `liftAlgHom`
-stays as the general-purpose piece in `QOU.MathlibExt.RingConLiftAlgHom`, which is
+stays as the general-purpose piece in `RingConLiftAlgHom`, which is
 what would go upstream.
 
 That duplication is a defect in its own right and is **not fixed here** — changing which
@@ -102,7 +102,7 @@ piece was a lift out of a `RingCon` quotient.
 🛑 **Corrected:** an earlier version of this line credited `liftAlgHom` for supplying that
 piece.  It does not — `twoRowQuotHom`, which this is `AlgEquiv.ofBijective` of, is inlined
 against the corpus's algebra instances for the reason its own docstring gives, and
-`liftAlgHom` (now `QOU.MathlibExt.RingConLiftAlgHom.liftAlgHom`) is on no critical path
+`liftAlgHom` (now `RingConLiftAlgHom.liftAlgHom`) is on no critical path
 here.  The two statements contradicted each other fifty lines apart. -/
 noncomputable def traceQuotEquiv {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (hq21 : q ^ 2 + 1 ≠ 0)

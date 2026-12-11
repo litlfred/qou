@@ -13,7 +13,7 @@ LP active set.
 
 Structure:
   H_3 level (3 blocks: sym, std, alt):
-      m_π = m_e · Σ_{λ⊢3} y_λ · χ^λ(M+) · Δ_λ^{meson}
+      m_π = m_e · Σ_{λ⊢3} y_λ · χ^λ(π+) · Δ_λ^{meson}
 
   H_6 level (11 blocks for deuteron):
       m_D - (m_p + m_n) = m_e · Σ_{λ⊢6} y_λ · χ^λ(β_D) · Δ_λ^{atom}
@@ -25,7 +25,7 @@ Structure:
 References:
   - rho_k_h3a_lp_dual.py (existing Δ_λ LP for deuteron)
   - three-parameters-wedderburn-probe.witness.json (H_3 block structure)
-  - categorical-meson.md (meson braid M+ in H_3)
+  - categorical-meson.md (meson word pi+ = sigma_0^2 (Hopf class))
   - a-K-via-lp-dual.witness.json (proton H_3 shadow prices)
 """
 
@@ -70,22 +70,23 @@ y_lam_h3 = {
     (1, 1, 1): mpf('0.022744945705705281302'),
 }
 
-# Meson braid M+ NF in H_3: h·σ₁ + (h²+1)·L+ + h²·L- + (h³+h)·e⁻
+# Meson word: the Hopf class pi+ = sigma_0^2 (def:categorical-meson, #10764).
+# Hecke relation sigma^2 = h*sigma + 1 gives NF(pi+) = 1 + h*sigma_0.
+# (Former word M+ = (sigma_0 sigma_1)^2 sigma_1 sigma_0 had net ~1.515.)
 h = h_q
-h2, h3 = h*h, h*h*h
-meson_net = h + (h2 + 1) + h2 + (h3 + h)
+meson_net = 1 + h
 
-# Characters χ^λ(M+) for the meson braid in each H_3 block
-# For the universal meson M+ = (σ₀σ₁)²·σ₁σ₀:
-# sym block λ=(3): σᵢ eigenvalue = +q, so χ^(3)(σ^6) = q^6
-# alt block λ=(1³): σᵢ eigenvalue = -q⁻¹, so χ^(1³)(σ^6) = q⁻⁶
-# std block λ=(2,1): 2×2 matrix trace, mixed eigenvalues
-chi_meson_sym = q0**6
-chi_meson_alt = 1/q0**6
-chi_meson_std = (q0**6 + 1/q0**6) / 2  # trace of 2×2 = avg of eigenvalue powers
+# Characters of pi+ = sigma_0^2 in each H_3 block (sigma_0 in H_2 inside H_3):
+# sym block (3):    sigma_0 acts by +q,      so chi^(3)   = q^2
+# alt block (1^3):  sigma_0 acts by -q^{-1}, so chi^(1^3) = q^{-2}
+# std block (2,1):  sigma_0 = diag(q, -q^{-1}), sigma_0^2 = diag(q^2, q^{-2});
+#                   normalised trace (same convention as before) = (q^2+q^{-2})/2
+chi_meson_sym = q0**2
+chi_meson_alt = 1/q0**2
+chi_meson_std = (q0**2 + 1/q0**2) / 2
 
 # H_3 meson mass equation (Frobenius pairing):
-# m_π / m_e = Σ_λ y_λ · χ^λ(M+) · Δ_λ^{meson}
+# m_π / m_e = Σ_λ y_λ · χ^λ(π+) · Δ_λ^{meson}
 # This is 1 equation with 3 unknowns (Δ_sym, Δ_std, Δ_alt)
 m_pi_target = mpf(M_PI_PM_MEV_VALIDATION) / m_e  # m_π/m_e ≈ 273.13
 
@@ -111,7 +112,7 @@ for lam, y in y_lam_h3.items():
     else:
         chi = chi_meson_alt
     coeffs_h3[lam] = y * chi
-    print(f"  λ={str(lam):12s}  y_λ={float(y):.6f}  χ^λ(M+)={float(chi):.6f}  y·χ={float(y*chi):.6f}")
+    print(f"  λ={str(lam):12s}  y_λ={float(y):.6f}  χ^λ(π+)={float(chi):.6f}  y·χ={float(y*chi):.6f}")
 
 coeff_sum = sum(coeffs_h3.values())
 print(f"  Σ y·χ = {float(coeff_sum):.6f}")

@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Pauli factor $F_{\\mathrm{Pauli}}$ is the alt/sym Wedderburn-block trace ratio",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-confinement-categorical",
-    "papers/quantum-observable-universe/blocks/rem-gram-matrix-spectral-connection"
+    "papers/quantum-observable-universe/blocks/prop-confinement-categorical"
   ],
   "tags": [
     "pauli-factor",
@@ -25,7 +24,7 @@
     "trace-ratio",
     "fermion-statistics"
   ],
-  "leanRef": "qou:QOU.BraidKnot.pauli_factor_wedderburn",
+  "leanRef": "qou:QOU.MassTheory.Backing.PauliFactorWedderburn.pauli_factor_wedderburn",
   "text": "pauli-factor-wedderburn.md",
   "leanSource": "pauli-factor-wedderburn.lean",
   "provenance": "authored"

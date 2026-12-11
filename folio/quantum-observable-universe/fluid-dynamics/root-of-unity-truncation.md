@@ -2,7 +2,7 @@
 [q-deformed Aubin--Lions lemma: compactness of the solution family as $q \to 1$](#conj:q-aubin-lions),
 [Conjectural anti-parallel vortex-collision singularity in the $q \to 1^+$ limit](#conj:ns-counterexample),
 [Critical exponent of the enstrophy divergence at $q = 1$](#conj:critical-exponent),
-[Blowup mechanism as Yekutieli lifting obstruction in the brane tower](#prop:blowup-yekutieli),
+[Smoothness through the brane tower and obstruction level](#def:blowup-yekutieli),
 [Vorticity lower bound for anti-parallel filament collision as $q \to 1$](#conj:vorticity-lower-bound),
 and
 [Regularity breakdown at $q = 1$ and a discretely self-similar blow-up scenario](#conj:regularity-breakdown).**
@@ -26,7 +26,7 @@ The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa
 **Three regimes of $\mathrm{SU}_q(2)$ representations.**
 
 1. **Generic $q > 1$ (QOU regime).**
- Contains infinitely many simple objects $V_j$, $j = 0, 1/2, 1, \ldots$, with quantum dimensions $[2j+1]_q > 0$ and eigenvalues $[k]_q^2 \sim q^{2k}$ growing exponentially. Conditional [global regularity](#thm:q-ns-wellposedness) models smooth evolution in this regime.
+ Contains infinitely many simple objects $V_j$, $j = 0, 1/2, 1, \ldots$, with quantum dimensions $[2j+1]_q > 0$ and $q$-Laplacian tower values $[k]_q^2 \sim q^{2k}$ growing exponentially. Conditional [global regularity](#conj:q-ns-wellposedness) models smooth evolution in this regime.
 2. **Root of unity $q = e^{i\pi/\kappa}$, bounded $\kappa \in \mathbb{Z}_{\geq 2}$.**
  Contains **finitely many** simple objects, $j = 0, 1/2, \ldots, (\kappa-2)/2$, since $[2j+1]_q = 0$ at $j = (\kappa-1)/2$. The Verlinde formula governs fusion:
 

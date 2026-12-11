@@ -1,4 +1,4 @@
-**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#conj:borromean-quark).**
+**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark).**
 The topological mass formula is a knot invariant (R-I, R-II,
 R-III).  The binding energy of linked particles is an
 embedding invariant (R-II, R-III but not R-I).  Shell
@@ -21,33 +21,23 @@ of three local moves:
 
 **Topological mass: invariant under all three.**
 
-The bare mass of a particle is determined by the hyperbolic
-volume of its knot complement and the per-block density:
+On a hyperbolic knot complement, the topological mass carrier divides the complement volume by $\hbar_q^2$,
 
 $$
-  m_{\mathrm{bare}}(K) = 
-  m_e \cdot \frac{\mathrm{Vol}(S^3 \setminus K) \, \rho(K)}{\hbar_q^2}.
+  \frac{m_{\mathrm{top}}(K)}{m_e} =
+  \frac{\mathrm{Vol}(S^3 \setminus K)}{\hbar_q^2},
 $$
 
-The hyperbolic volume is a **topological invariant** of the
-knot type — it does not depend on the diagram — and the
-per-block density $\rho(K)$ is computed from the Markov trace
-of the braid closure, itself a knot invariant.  Since
-Reidemeister's theorem states that two diagrams represent the
-same knot if and only if they are related by a finite sequence
-of R-I, R-II, R-III moves:
+anchored on the figure-eight complement $\mathrm{Vol}(4_1)/\hbar_q^2$ and dressed on the Borromean nucleon by the dimensionless Markov-trace observable $F_{\mathrm{Bor}}(q)$, while scale-cancelling relative binding ratios weight hyperbolic piece volumes by the per-block Markov-trace density $\mathrm{Vol}(S^3 \setminus K)\,\rho(K)$.
+
+Both the hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$ and the normalised Markov trace of a braid closure are **topological invariants** of the knot or link type — neither depends on the chosen planar diagram. Since Reidemeister's theorem states that two diagrams represent the same knot or link if and only if they are related by a finite sequence of R-I, R-II, and R-III moves:
 
 $$
   m_{\mathrm{bare}}
-   \text{is invariant under R-I, R-II, R-III.}
+   \text{ is invariant under R-I, R-II, R-III.}
 $$
 
-The :refterm[electron]{#electron-knot} mass $\mathfrak{m}_e \approx 0.511$ MeV (from vacuum drag, since
-$\mathrm{Vol}(T_{2,3}) = 0$) does not change when the electron
-is excited.  The :refterm[proton]{#categorical-proton} mass $\mathfrak{m}_{\mathfrak{p}} \approx 938$ MeV
-(from $\mathrm{Vol}(\mathcal{B}_3)$) does not change when the
-atom is ionised.  Mass is a property of the **knot type**, not
-the diagram.
+The :refterm[electron]{#electron-knot} mass $\mathfrak{m}_e \approx 0.511$ MeV (setting the overall mass scale, since torus closures have zero hyperbolic volume) does not change when the electron is excited. The :refterm[proton]{#categorical-proton} mass $\mathfrak{m}_{\mathfrak{p}} \approx 938$ MeV (from $\mathrm{Vol}(4_1)/\hbar_q^2$ dressed by the Borromean trace observable $F_{\mathrm{Bor}}(q)$) does not change when the atom is ionised. Mass is a property of the **knot or link type**, not the diagram.
 
 **Binding energy: invariant under R-II and R-III only.**
 

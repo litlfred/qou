@@ -125,8 +125,11 @@ The hypothesis is not decoration — swap the two dimensions and the statement i
 false, since `K⁷ → K⁸` admits plenty of injections. -/
 theorem no_faithful_generator_identification {K : Type*} [DivisionRing K]
     (f : (Fin 8 → K) →ₗ[K] (Fin 7 → K)) : ¬ Function.Injective f := by
-  refine no_injective_of_finrank_lt f ?_
-  rw [Module.finrank_fin_fun, Module.finrank_fin_fun]
-  norm_num
+  -- The strong rank condition counts the standard bases `Fin 8` and `Fin 7`
+  -- directly, so the proof does not go through `Module.finrank` (which is
+  -- defined via `Cardinal` and reaches Zorn's lemma; bean qou-wb9b).
+  intro hf
+  have := le_of_fin_injective K f hf
+  omega
 
 end QOU.Eightfold

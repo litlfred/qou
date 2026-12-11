@@ -3,7 +3,7 @@ import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.Tactic
 
 /-!
-# QOU.MathlibExt.MatrixSemisimple — matrix rings over a division ring are semisimple
+# MatrixSemisimple — matrix rings over a division ring are semisimple
 
 Fills (the division-ring case of) Mathlib's `proof_wanted
 IsSemisimpleRing.matrix` (`RingTheory/SimpleModule/Basic.lean`), the
@@ -35,7 +35,7 @@ the content can be PR'd against the `proof_wanted` upstream.
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 -/
 
-namespace QOU.MathlibExt.MatrixSemisimple
+namespace MatrixSemisimple
 
 open Matrix
 
@@ -142,4 +142,4 @@ instance instIsSemisimpleRing_matrix : IsSemisimpleRing (Matrix n n K) := by
   | inl h => exact isSemisimpleRing_of_isEmpty
   | inr h => exact isSemisimpleRing_of_nonempty
 
-end QOU.MathlibExt.MatrixSemisimple
+end MatrixSemisimple

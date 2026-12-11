@@ -51,7 +51,7 @@ The 5_2 sum rule remains **verified to 80 dps, unproved**.
 import json
 import pathlib
 
-from mpmath import fabs, log, mp, mpf, nstr, pi, polylog, polyroots, re
+from mpmath import fabs, log, mp, mpf, nstr, pi, polylog, re
 
 TOL = mpf(10) ** -40
 
@@ -102,7 +102,10 @@ def main() -> int:
     gates = []
 
     # ---- G1: the roots, and which arguments leave the disc of convergence ----
-    rts = sorted(re(r) for r in polyroots([1, -2, -1, 1], maxsteps=300, extraprec=300))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import real_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    rts = real_roots_mp([1, -2, -1, 1])  # ascending
     w3, w2, w1 = rts
     l1 = pi ** 2 / 6
     outside = [nm for nm, v in [("w1", w1), ("-w1", -w1), ("w2", w2), ("-w2", -w2),

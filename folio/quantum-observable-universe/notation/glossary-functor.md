@@ -1,0 +1,1 @@
+**:defterm[Functor]{#functor}.** A functor $F \colon \mathbf{C} \to \mathbf{D}$ sends each object $X$ to $F(X)$ and each morphism $f \colon X \to Y$ to $F(f) \colon F(X) \to F(Y)$, preserving identities and composition.

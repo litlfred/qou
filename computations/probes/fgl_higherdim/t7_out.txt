@@ -1,0 +1,80 @@
+conv_d2_R_intertwines_Delta_Delta_op PASS
+conv_d2_braid_relation PASS
+conv_d2_commutation_[E,F]=[H] PASS
+conv_d3_R_intertwines_Delta_Delta_op PASS
+conv_d3_braid_relation PASS
+conv_d3_commutation_[E,F]=[H] PASS
+   partial trace with K = [[s**3, 0], [0, s**3]]
+   partial trace with K^-1 = [[1/s, 0], [0, (s**8 + s**4 - 1)/s**5]]
+pivotal_choice_gives_scalar_partial_trace PASS
+   pivotal element used: K
+D0_qdim_[n]=Tr_Vn(K)_n=1..5 PASS
+D1_cartan_coproduct_changes_Delta_J(E)!=Delta(E)_on_V2xV2 PASS
+D1_E_coproduct_changes_Delta_J(E)!=Delta(E)_on_V2xV2 PASS
+D1_EF_coproduct_changes_Delta_J(E)!=Delta(E)_on_V2xV2 PASS
+D4a_cartan_RJ_intertwines_DeltaJ_with_DeltaJ_op PASS
+D4b_cartan_YBE_RJ PASS
+D4a_E_RJ_intertwines_DeltaJ_with_DeltaJ_op PASS
+D4b_E_YBE_RJ PASS
+D4a_EF_RJ_intertwines_DeltaJ_with_DeltaJ_op PASS
+D4b_EF_YBE_RJ PASS
+cocycle_cartan_twist_2dim PASS
+decoy_J=1+cE(x)F_is_NOT_a_cocycle_(residual_nonzero) PASS
+   [V2 symbolic s cartan plain K] words=12 changed=0
+D2_cartan_V2_traces_unchanged_plain_pivot PASS
+   [V2 symbolic s E plain K] words=12 changed=0
+D2_E_V2_traces_unchanged_plain_pivot PASS
+   [V2 s=2 EF plain K] words=12 changed=12
+      CHANGED ('n2', (1,))  untwisted= 34  twisted= 141499/3136
+      CHANGED ('n2', (1, 1))  untwisted= 4369/64  twisted= 2235773/25088
+      CHANGED ('n2', (1, 1, 1))  untwisted= 69887/512  twisted= 35800579/200704
+      CHANGED ('n2', (-1,))  untwisted= 17/32  twisted= 70583/1568
+      CHANGED ('n2', (1, 1, -1, 1))  untwisted= 4369/64  twisted= 2235773/25088
+      CHANGED ('n3', (1, 2))  untwisted= 272  twisted= 12159811/25088
+      CHANGED ('n3', (1, -2))  untwisted= 17/4  twisted= 1793857/3584
+      CHANGED ('n3', (1, 1, 1, -2))  untwisted= 69887/4096  twisted= 3170226079/1605632
+      CHANGED ('n3', (1, 2, 1, 2))  untwisted= 69887/64  twisted= 203849941/100352
+      CHANGED ('n3', (1, 1, -2, -2))  untwisted= 1122833/1024  twisted= -337311977/57344
+      CHANGED ('n3', (1, 2, 1, 2, 1, 2))  untwisted= 559249/128  twisted= 57997319/7168
+      CHANGED ('n3', (1, -2, 1, -2))  untwisted= 1048577/1024  twisted= -313012313/57344
+D3a_EF_V2_s=2_plain_pivot_traces_CHANGE_(prediction) PASS
+   [V2 s=2 EF transported pivot g=uKu^-1] words=12 changed=0
+D3b_EF_V2_s=2_transported_pivot_traces_unchanged PASS
+   [V2 s=3/2 EF plain K] words=12 changed=12
+      CHANGED ('n2', (1,))  untwisted= 291/32  twisted= 313403647/30862944
+      CHANGED ('n2', (1, 1))  untwisted= 661249/46656  twisted= 25748819279/1666598976
+      CHANGED ('n2', (1, 1, 1))  untwisted= 53163857/2519424  twisted= 2079844379647/89996344704
+      CHANGED ('n2', (-1,))  untwisted= 194/243  twisted= 21847331/6858432
+      CHANGED ('n2', (1, 1, -1, 1))  untwisted= 661249/46656  twisted= 25748819279/1666598976
+      CHANGED ('n3', (1, 2))  untwisted= 7857/256  twisted= 274476227413/6666395904
+      CHANGED ('n3', (1, -2))  untwisted= 97/36  twisted= 35305432313/1904684544
+      CHANGED ('n3', (1, 1, 1, -2))  untwisted= 53163857/8503056  twisted= 1542969701454191/38878420912128
+      CHANGED ('n3', (1, 2, 1, 2))  untwisted= 53163857/746496  twisted= 23577280760573/239990252544
+      CHANGED ('n3', (1, 1, -2, -2))  untwisted= 4507734433/60466176  twisted= 56541280727167/2468471169024
+      CHANGED ('n3', (1, 2, 1, 2, 1, 2))  untwisted= 4351168673/26873856  twisted= 30049088800819/137137287168
+      CHANGED ('n3', (1, -2, 1, -2))  untwisted= 3487832977/60466176  twisted= 54009505537423/2468471169024
+D3a_EF_V2_s=3/2_plain_pivot_traces_CHANGE_(prediction) PASS
+   [V2 s=3/2 EF transported pivot g=uKu^-1] words=12 changed=0
+D3b_EF_V2_s=3/2_transported_pivot_traces_unchanged PASS
+decoy_pivot_K^2_changes_trace_sigma1 PASS
+decoy_wrong_q_in_braiding_changes_trace_sigma1 PASS
+   [V3 s=2 cartan plain K] words=6 changed=0
+D2_cartan_V3_s=2_traces_unchanged_plain_pivot PASS
+   [V3 s=2 E plain K] words=6 changed=0
+D2_E_V3_s=2_traces_unchanged_plain_pivot PASS
+   [V3 s=2 EF plain K] words=6 changed=6
+      CHANGED ('n2', (1,))  untwisted= 4368  twisted= 1164651070035063/40282095616
+      CHANGED ('n2', (1, 1))  untwisted= 4581298449/65536  twisted= 4762167293669931639/10312216477696
+      CHANGED ('n2', (1, 1, -1, 1))  untwisted= 4581298449/65536  twisted= 4762167293669931639/10312216477696
+      CHANGED ('n3', (1, -2))  untwisted= 273/16  twisted= 32783201628028462405587/505298607407104
+      CHANGED ('n3', (1, 2, 1, 2))  untwisted= 18764980481793/65536  twisted= 509906965930356383764930581/64678221748109312
+      CHANGED ('n3', (1, 1, -2, -2))  untwisted= 76880203219083537/268435456  twisted= 330611484652371538097553469593/2069703095939497984
+   (V3 EF plain pivot changed words: 6 of 6; reported, not a pass criterion)
+   [V3 s=2 EF transported pivot] words=6 changed=0
+D3b_EF_V3_s=2_transported_pivot_unchanged PASS
+D1_cartan_V3_s=2_coproduct_changes PASS
+D1_E_V3_s=2_coproduct_changes PASS
+D1_EF_V3_s=2_coproduct_changes PASS
+D0_[3]_exact PASS
+SUMMARY {'conv_d2_R_intertwines_Delta_Delta_op': True, 'conv_d2_braid_relation': True, 'conv_d2_commutation_[E,F]=[H]': True, 'conv_d3_R_intertwines_Delta_Delta_op': True, 'conv_d3_braid_relation': True, 'conv_d3_commutation_[E,F]=[H]': True, 'pivotal_choice_gives_scalar_partial_trace': True, 'D0_qdim_[n]=Tr_Vn(K)_n=1..5': True, 'D1_cartan_coproduct_changes_Delta_J(E)!=Delta(E)_on_V2xV2': True, 'D1_E_coproduct_changes_Delta_J(E)!=Delta(E)_on_V2xV2': True, 'D1_EF_coproduct_changes_Delta_J(E)!=Delta(E)_on_V2xV2': True, 'D4a_cartan_RJ_intertwines_DeltaJ_with_DeltaJ_op': True, 'D4b_cartan_YBE_RJ': True, 'D4a_E_RJ_intertwines_DeltaJ_with_DeltaJ_op': True, 'D4b_E_YBE_RJ': True, 'D4a_EF_RJ_intertwines_DeltaJ_with_DeltaJ_op': True, 'D4b_EF_YBE_RJ': True, 'cocycle_cartan_twist_2dim': True, 'decoy_J=1+cE(x)F_is_NOT_a_cocycle_(residual_nonzero)': True, 'D2_cartan_V2_traces_unchanged_plain_pivot': True, 'D2_E_V2_traces_unchanged_plain_pivot': True, 'D3a_EF_V2_s=2_plain_pivot_traces_CHANGE_(prediction)': True, 'D3b_EF_V2_s=2_transported_pivot_traces_unchanged': True, 'D3a_EF_V2_s=3/2_plain_pivot_traces_CHANGE_(prediction)': True, 'D3b_EF_V2_s=3/2_transported_pivot_traces_unchanged': True, 'decoy_pivot_K^2_changes_trace_sigma1': True, 'decoy_wrong_q_in_braiding_changes_trace_sigma1': True, 'D2_cartan_V3_s=2_traces_unchanged_plain_pivot': True, 'D2_E_V3_s=2_traces_unchanged_plain_pivot': True, 'D3b_EF_V3_s=2_transported_pivot_unchanged': True, 'D1_cartan_V3_s=2_coproduct_changes': True, 'D1_E_V3_s=2_coproduct_changes': True, 'D1_EF_V3_s=2_coproduct_changes': True, 'D0_[3]_exact': True}
+ALL PASS

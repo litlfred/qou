@@ -484,6 +484,8 @@ dependencies = [
  "num-integer",
  "num-rational",
  "num-traits",
+ "qou-constants",
+ "qou-named-inputs",
  "rayon",
  "rug",
  "rustc-hash",
@@ -833,6 +835,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "qou-constants"
+version = "0.1.0"
+dependencies = [
+ "rug",
+]
+
+[[package]]
 name = "qou-gg-cli"
 version = "0.1.0"
 dependencies = [
@@ -860,9 +869,61 @@ dependencies = [
 name = "qou-gg-eval"
 version = "0.1.0"
 dependencies = [
+ "qou-constants",
  "rug",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "qou-mesh"
+version = "0.1.0"
+dependencies = [
+ "gs-basis",
+ "num-rational",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "qou-modular"
+version = "0.1.0"
+dependencies = [
+ "gs-basis",
+ "num-bigint",
+ "num-integer",
+ "num-rational",
+ "num-traits",
+]
+
+[[package]]
+name = "qou-named-inputs"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "qou-scene"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "qou-shaders"
+version = "0.1.0"
+
+[[package]]
+name = "qou-tower"
+version = "0.1.0"
+dependencies = [
+ "gs-basis",
+ "num-bigint",
+ "num-rational",
+ "num-traits",
+ "qou-modular",
 ]
 
 [[package]]
@@ -871,15 +932,8 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "clap",
+ "qou-constants",
  "rug",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "qou-visualizer-core"
-version = "0.1.0"
-dependencies = [
  "serde",
  "serde_json",
 ]

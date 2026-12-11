@@ -1,6 +1,8 @@
 ---
 name: glossary-build
 roles: [reader, collaborator, owner]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Glossary Build Skill
@@ -11,6 +13,10 @@ Maintain the paper-wide glossary of defined terms. Builds the
 `glossary.json` index from every block's `defines: [...]` field,
 generates the `chapters/glossary.tex` chapter, and gates CI with
 `--check` mode.
+
+> **Coverage.** Whether every mathematical term a paper uses has a glossary entry, and every
+> entry a Lean link (qou, Mathlib or litlfred/mathlib4), is skill
+> [`glossary-coverage`](glossary-coverage.md) and `scripts/glossary-coverage-qa.py`.
 
 ## When to invoke
 

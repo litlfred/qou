@@ -25,7 +25,7 @@
     "q-value",
     "mass-number"
   ],
-  "leanRef": "qou:QOU.Confinement.parity_regime_selection",
+  "leanRef": "qou:QOU.ParticleInteractions.parity_regime_selection",
   "text": "parity-regime-selection.md",
   "provenance": "authored"
 }

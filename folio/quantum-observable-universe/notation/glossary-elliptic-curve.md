@@ -1,0 +1,1 @@
+**:defterm[Elliptic curve]{#elliptic-curve}.** An elliptic curve over a commutative ring $R$ is a Weierstrass curve $y^2 + a_1 xy + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6$ whose discriminant is a unit in $R$.

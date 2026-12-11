@@ -1,0 +1,741 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1511.09168v2",
+ "source": {
+  "file": "arxiv-1511.09168v2.pdf",
+  "sha256": "9523f56c49eba4c789be63a4e3d724ecf7eb4e4d7f7169f543d6652b4b169f66",
+  "bytes": 375971,
+  "pages": 25,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T13:48:28Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1511.09168",
+   "version": "2",
+   "primary_class": "math-ph",
+   "stamp_date": "11 Oct 2016"
+  },
+  "doi": null,
+  "title": "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS",
+  "authors_raw": "I. MUL TILINE PROCESS AND COMBINATORIAL R",
+  "title_lines": [
+   "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS:"
+  ],
+  "abstract": "We introduce an n-species totally asymmetric zero range process ( n-TAZRP) on one-dimensional periodic lattice with L sites. It is a continuous time Markov process in which n species of particles hop to the adjacent site only in one direction under the condition tha t smaller species ones have the priority to do so. Also introduced is an n-line process, a companion stochastic system having the uniform steady state from which the n-TAZRP is derived as the image by a certain projection \u03c0. We construct the \u03c0 by a combinatorial R of the quantum a\ufb03ne algebra Uq( \u02c6slL) and establish a matrix product formula of the steady state probability of the n-TAZRP in terms of corner transfer matrices of a q = 0-oscillator valued vertex model. These results parallel the recen t reformulation of the n-species totally asymmetric simple exclusion process ( n-TASEP) by the authors, demonstrating that n-TAZRP and n-TASEP are the canonical sister models associated with the symmet ric and the antisymmetric tensor representations of Uq( \u02c6slL) at q = 0, respectively.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20220531093733-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS:",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "MULTISPECIES TOTALLY ASYMMETRIC ZERO RANGE PROCESS",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "n-TAZRP",
+   "page": 3,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Definition of n-TAZRP",
+   "page": 3,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Steady state",
+   "page": 4,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "n-line process",
+   "page": 6,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "n-line states",
+   "page": 6,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Auxiliary sets A and B",
+   "page": 7,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Bijection between A and B",
+   "page": 8,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Stochastic dynamics",
+   "page": 9,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Steady state",
+   "page": 10,
+   "source": "outline",
+   "number": "3.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Projection from n-line process to n-TAZRP",
+   "page": 10,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Combinatorial R",
+   "page": 10,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "B+(m) and elementary bijection",
+   "page": 12,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Projection",
+   "page": 13,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Queueing type algorithm for and TAZRP embedding",
+   "page": 15,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Induced dynamics",
+   "page": 16,
+   "source": "outline",
+   "number": "4.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Formulae for steady state probability",
+   "page": 18,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Crystalline corner transfer matrix",
+   "page": 18,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Factorization of combinatorial R",
+   "page": 19,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Matrix product formula for steady state probability",
+   "page": 22,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgments",
+   "page": 24,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 24,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1254,
+   "n_words": 204,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 6641,
+   "n_words": 1152,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-2-n-tazrp",
+   "number": "2",
+   "title": "n-TAZRP",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 144,
+   "n_words": 26,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-21-definition-of-n-tazrp",
+   "number": "2.1",
+   "title": "Definition of n-TAZRP",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 5032,
+   "n_words": 1083,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-22-steady-state",
+   "number": "2.2",
+   "title": "Steady state",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 4450,
+   "n_words": 885,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-3-n-line-process",
+   "number": "3",
+   "title": "n-line process",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 305,
+   "n_words": 49,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-31-n-line-states",
+   "number": "3.1",
+   "title": "n-line states",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 1532,
+   "n_words": 345,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-32-auxiliary-sets-a-and-b",
+   "number": "3.2",
+   "title": "Auxiliary sets A and B",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 1729,
+   "n_words": 440,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-33-bijection-between-a-and-b",
+   "number": "3.3",
+   "title": "Bijection between A and B",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 3593,
+   "n_words": 977,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-34-stochastic-dynamics",
+   "number": "3.4",
+   "title": "Stochastic dynamics",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 1080,
+   "n_words": 248,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-35-steady-state",
+   "number": "3.5",
+   "title": "Steady state",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 838,
+   "n_words": 177,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-4-projection-from-n-line-process-to-n-tazrp",
+   "number": "4",
+   "title": "Projection from n-line process to n-TAZRP",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-011-41-combinatorial-r",
+   "number": "4.1",
+   "title": "Combinatorial R",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 12,
+   "n_chars": 4278,
+   "n_words": 914,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-012-42-bm-and-elementary-bijection",
+   "number": "4.2",
+   "title": "B+(m) and elementary bijection",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 1377,
+   "n_words": 324,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-013-43-projection",
+   "number": "4.3",
+   "title": "Projection",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 3649,
+   "n_words": 740,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-014-44-queueing-type-algorithm-for-and-tazrp-embeddi",
+   "number": "4.4",
+   "title": "Queueing type algorithm for and TAZRP embedding",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 4027,
+   "n_words": 802,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-015-45-induced-dynamics",
+   "number": "4.5",
+   "title": "Induced dynamics",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 18,
+   "n_chars": 6935,
+   "n_words": 1464,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-016-5-formulae-for-steady-state-probability",
+   "number": "5",
+   "title": "Formulae for steady state probability",
+   "level": 1,
+   "page_start": 18,
+   "page_end": 18,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-017-51-crystalline-corner-transfer-matrix",
+   "number": "5.1",
+   "title": "Crystalline corner transfer matrix",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 19,
+   "n_chars": 2452,
+   "n_words": 576,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-018-52-factorization-of-combinatorial-r",
+   "number": "5.2",
+   "title": "Factorization of combinatorial R",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 22,
+   "n_chars": 5843,
+   "n_words": 1293,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-019-53-matrix-product-formula-for-steady-state-proba",
+   "number": "5.3",
+   "title": "Matrix product formula for steady state probability",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 24,
+   "n_chars": 4429,
+   "n_words": 921,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-020-acknowledgments",
+   "number": null,
+   "title": "Acknowledgments",
+   "level": 1,
+   "page_start": 24,
+   "page_end": 24,
+   "n_chars": 117,
+   "n_words": 18,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-021-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 24,
+   "page_end": 25,
+   "n_chars": 4130,
+   "n_words": 641,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 22,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 23,
+  "chars_total": 63835,
+  "furniture_lines_stripped": 1
+ }
+}

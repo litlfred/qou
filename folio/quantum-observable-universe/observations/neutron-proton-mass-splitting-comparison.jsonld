@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the neutron-proton mass splitting with measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-neutron-proton-mass-splitting"
+    "papers/quantum-observable-universe/blocks/def-neutron-proton-mass-splitting"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-neutron-proton-mass-splitting",
+  "interprets": "papers/quantum-observable-universe/blocks/def-neutron-proton-mass-splitting",
   "text": "neutron-proton-mass-splitting-comparison.md",
   "provenance": "authored"
 }

@@ -1,0 +1,63 @@
+{
+  "schema": "witness/v1",
+  "probe": "qbeta_gamow_teller_spin_flavour_probe",
+  "issue": 10943,
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874",
+  "preregistered": "module docstring, written before running",
+  "G1_multiplicity": {
+    "R_q": "(4*q**6 - 2*q**4*sqrt(q**4/(q**2 - 1) - 1/(q**2 - 1))*sqrt(q**6/(q**4 - 2*q**2 + 1) - q**4/(q**4 - 2*q**2 + 1) - q**2/(q**4 - 2*q**2 + 1) + 1/(q**4 - 2*q**2 + 1)) + 5*q**4 + 3*q**2 + 1)/(q**2*(3*q**4 - 2*q**2*sqrt(q**4/(q**2 - 1) - 1/(q**2 - 1))*sqrt(q**6/(q**4 - 2*q**2 + 1) - q**4/(q**4 - 2*q**2 + 1) - q**2/(q**4 - 2*q**2 + 1) + 1/(q**4 - 2*q**2 + 1)) + 3*q**2 + 1))",
+    "R_q_minus_[3]_q": "(-3*q**6 + 2*q**4*sqrt((q**4 - 1)/(q**2 - 1))*sqrt((q**6 - q**4 - q**2 + 1)/(q**4 - 2*q**2 + 1)) - 2*q**4 - 2*q**2 + 2*sqrt((q**4 - 1)/(q**2 - 1))*sqrt((q**6 - q**4 - q**2 + 1)/(q**4 - 2*q**2 + 1)) - 1)/(3*q**4 - 2*q**2*sqrt((q**4 - 1)/(q**2 - 1))*sqrt((q**6 - q**4 - q**2 + 1)/(q**4 - 2*q**2 + 1)) + 3*q**2 + 1)",
+    "R_q_at_q0": "2.8116537543657580581",
+    "R_at_q1": "3",
+    "qCG": {
+      "(1/2, 0, 1/2)": "-q**2*sqrt(q**2 + 1)/sqrt((q**10 - q**6 - q**4 + 1)/(q**4 - 2*q**2 + 1))",
+      "(-1/2, 1, 1/2)": "sqrt(q**2 + 1)/sqrt(q**4 + q**2 + 1)",
+      "(1/2, -1, -1/2)": "-q*sqrt((q**10 + 2*q**8 + q**6 - q**4 - 2*q**2 - 1)/(q**2 - 1))/(sqrt((q**10 - q**6 - q**4 + 1)/(q**4 - 2*q**2 + 1))*sqrt(3*q**4 - 2*q**2*sqrt((q**4 - 1)/(q**2 - 1))*sqrt((q**6 - q**4 - q**2 + 1)/(q**4 - 2*q**2 + 1)) + 3*q**2 + 1))",
+      "(-1/2, 0, -1/2)": "(-q**2 + sqrt((q**4*(q**2 - 1) - q**2 + 1)/(q**2 - 1)**2)*sqrt((q**4 - 1)/(q**2 - 1)))*sqrt(q**6 + 2*q**4 + 2*q**2 + 1)/(sqrt((q**4*(q**2 - 1) - q**2 + 1)/(q**2 - 1)**2)*sqrt(q**4 + q**2 + 1)*sqrt(3*q**4 - 2*q**2*sqrt((q**4 - 1)/(q**2 - 1))*sqrt((q**6 - q**4 - q**2 + 1)/(q**4 - 2*q**2 + 1)) + 3*q**2 + 1))"
+    },
+    "closed_forms_checked": {
+      "R_plus": {
+        "closed_form": "2 + q**(-2)",
+        "max_abs_diff_at_4_rational_q": "0"
+      },
+      "R_minus": {
+        "closed_form": "q**2 + 2",
+        "max_abs_diff_at_4_rational_q": "0"
+      },
+      "R_spin_averaged": {
+        "closed_form": "(2*q**2 + 2 + 2/q**2)/(q**2 + q**(-2))",
+        "max_abs_diff_at_4_rational_q": "0"
+      },
+      "sum_over_initial_spins_of_rate": {
+        "closed_form": "2",
+        "max_abs_diff_at_4_rational_q": "0"
+      }
+    },
+    "R_spin_averaged_at_q0": "2.9786142409559419401",
+    "tau_bare_if_q_Wigner_Eckart_s": "965.390319985568",
+    "tau_bare_classical_s": "959.711294342125"
+  },
+  "G2_classical_SU6": {
+    "fermi": "1",
+    "g_A_SU6": "5/3"
+  },
+  "G3_braid_eigenvalues_on_spin_flavour_pairs": {
+    "sym(x)sym": {
+      "expr": "q**2",
+      "at_q0": "1.2320524541667639313"
+    },
+    "antisym(x)antisym": {
+      "expr": "q**(-2)",
+      "at_q0": "0.81165375436575805813"
+    },
+    "sym(x)antisym": {
+      "expr": "-1",
+      "at_q0": "-1.0"
+    },
+    "antisym(x)sym": {
+      "expr": "-1",
+      "at_q0": "-1.0"
+    }
+  }
+}

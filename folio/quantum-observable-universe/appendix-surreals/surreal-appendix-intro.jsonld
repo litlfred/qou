@@ -26,5 +26,8 @@
     "nonstandard-analysis"
   ],
   "text": "surreal-appendix-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

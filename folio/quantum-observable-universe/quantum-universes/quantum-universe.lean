@@ -14,80 +14,80 @@ import Mathlib.CategoryTheory.NatTrans
 import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 import Mathlib.CategoryTheory.Linear.LinearFunctor
-import Mathlib.CategoryTheory.Types.Basic
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Ring.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Basic
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
-
 
 /-!
 # QOU.QuantumUniverse
 
-Extracted from folio/quantum-observable-universe/lean/ for content-block co-location.
-Source: folio/quantum-observable-universe/lean/QOU/QuantumUniverse.lean (monolithic).
-That file no longer exists — the library was split, and `QuantumUniverse` now lives at
-  folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/CategoricalFoundations.lean
+Content-block co-located formalization for `#def:quantum-universe`, synced with
+`folio/quantum-observable-universe/lean/QOU/Core/CategoricalFoundations.lean` and
+`folio/quantum-observable-universe/lean/QOU/Core/FunctorialQOUModelsAndNaturality.lean`:
+- `HopfHaarData` & `RingFreeQuantumUniverse`: ring-free pair `(C, A)` with invariant Haar integral,
+  natural frame coaction `δ_X : X ⟶ A ⊗ X`, and derived convolution action `▷_X : A ⊗ X ⟶ X`.
+- `QUModel R` & `QuantumUniverse R`: clean, light transcribed `R`-linear models over `[CommRing R]`
+  carrying unit simplicity `R ≃+* End(𝟙_ D)` and universal differentials `Ω¹(τ A) = ker τ(μ)`.
+
+-- Ref: [lawvere1963] F. W. Lawvere, Proc. Natl. Acad. Sci. USA 50 (1963), 869–872.
+-- Ref: [pareigis1971] B. Pareigis, J. Algebra 18 (1971), 588–596.
+-- Ref: [vandaele1998] A. Van Daele, Adv. Math. 140 (1998), 323–366.
+-- Ref: [kock2004] J. Kock, Frobenius Algebras and 2D TQFTs, CUP (2004).
+-- Ref: [lusztig1993] G. Lusztig, Introduction to Quantum Groups, Birkhäuser (1993).
 -/
 
-open scoped Topology Manifold CategoryTheory CategoryTheory.MonoidalCategory
+set_option autoImplicit false
+
+open scoped CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace QOU
 
-universe u v w
+universe u v u' v' w
 
-/-- **Frobenius–Hopf data** in a monoidal category.
+/-- **Pre-Archimedean Hopf–Haar Data** in a braided monoidal category (`#def:quantum-universe`).
+Carries `haarIntegral : A ⟶ 𝟙_ C` with zero global `coevaluation` and zero `Δ_Hopf = Δ_Frob`.
+Ref: [pareigis1971], [vandaele1998] -/
+structure HopfHaarData (C : Type u) [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] where
+  obj : C
+  mul : (obj ⊗ obj) ⟶ obj
+  unit : (𝟙_ C) ⟶ obj
+  comul : obj ⟶ (obj ⊗ obj)
+  counit : obj ⟶ (𝟙_ C)
+  antipode : obj ⟶ obj
+  haarIntegral : obj ⟶ (𝟙_ C)
+  haar_left_invariant :
+    comul ≫ (obj ◁ haarIntegral) ≫ (ρ_ obj).hom = haarIntegral ≫ unit
+  haar_right_invariant :
+    comul ≫ (haarIntegral ▷ obj) ≫ (λ_ obj).hom = haarIntegral ≫ unit
 
-    An object `A` equipped with a Hopf algebra structure `(μ, η, Δ, ε, S)` and
-    a Frobenius form `λ : A → 𝟙` such that the pairing `A ⊗ A → μ → A → λ → 𝟙`
-    is non-degenerate and the Frobenius relation holds.
+namespace HopfHaarData
 
-    LaTeX: used in `\label{def:quantum-universe}`, item (ii).
-    Ref: [kock2004] -/
+variable {C : Type u} [CategoryTheory.Category.{v} C]
+  [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (H : HopfHaarData C)
+
+/-- Haar bilinear pairing `ev := μ ≫ ∫_A : A ⊗ A ⟶ 𝟙_ C`. -/
+def ev : (H.obj ⊗ H.obj) ⟶ (𝟙_ C) := H.mul ≫ H.haarIntegral
+
+end HopfHaarData
+
+/-- **Frobenius–Hopf data** on finite-rank Peter–Weyl truncations `A_{≤ J}`
+(`#def:frobenius-hopf-aether`). Ref: [kock2004] -/
 structure FrobeniusHopfData (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] where
-  /-- The underlying object in `C`. -/
   obj : C
-  /-- Multiplication morphism `μ : A ⊗ A → A`. -/
   mul : (obj ⊗ obj) ⟶ obj
-  /-- Unit morphism `η : 𝟙 → A`. -/
   unit : (𝟙_ C) ⟶ obj
-  /-- Comultiplication morphism `Δ : A → A ⊗ A`. -/
   comul : obj ⟶ (obj ⊗ obj)
-  /-- Counit morphism `ε : A → 𝟙`. -/
   counit : obj ⟶ (𝟙_ C)
-  /-- Antipode morphism `S : A → A`. -/
   antipode : obj ⟶ obj
-  /-- Frobenius form `λ : A → 𝟙`. -/
   frobeniusForm : obj ⟶ (𝟙_ C)
-  /-- Coevaluation morphism `η̃ : 𝟙 → A ⊗ A`, the dual datum to the
-      evaluation `ev = μ ≫ λ : A ⊗ A → 𝟙`.  Together with `ev`, this
-      exhibits `A` as self-dual in the monoidal category `C`. -/
   coevaluation : (𝟙_ C) ⟶ (obj ⊗ obj)
-  /-- **Snake identity (left).**  The composite
-      `A →[ρ⁻¹] A ⊗ 𝟙 →[A ◁ coev] A ⊗ (A ⊗ A) →[α⁻¹] (A ⊗ A) ⊗ A
-       →[ev ▷ A] 𝟙 ⊗ A →[λ_] A`
-      equals `id_A`, where `ev = μ ≫ λ`.  This is one half of the exact
-      self-pairing making `A` self-dual. -/
   pairing_snake_left :
     (ρ_ obj).inv ≫ (obj ◁ coevaluation) ≫ (α_ obj obj obj).inv ≫
       ((mul ≫ frobeniusForm) ▷ obj) ≫ (λ_ obj).hom = 𝟙 obj
-  /-- **Snake identity (right).**  The composite
-      `A →[λ_⁻¹] 𝟙 ⊗ A →[coev ▷ A] (A ⊗ A) ⊗ A →[α] A ⊗ (A ⊗ A)
-       →[A ◁ ev] A ⊗ 𝟙 →[ρ_] A`
-      equals `id_A`. -/
   pairing_snake_right :
     (λ_ obj).inv ≫ (coevaluation ▷ obj) ≫ (α_ obj obj obj).hom ≫
       (obj ◁ (mul ≫ frobeniusForm)) ≫ (ρ_ obj).hom = 𝟙 obj
-  /-- **Frobenius relation**: `μ ≫ Δ = (Δ ▷ A) ≫ α ≫ (A ◁ μ)`.
-      Comultiplication is a bimodule map — the defining axiom of a
-      Frobenius object in a monoidal category. -/
   frobenius_relation :
     mul ≫ comul = (comul ▷ obj) ≫ (α_ obj obj obj).hom ≫ (obj ◁ mul)
 
@@ -96,142 +96,127 @@ namespace FrobeniusHopfData
 variable {C : Type u} [CategoryTheory.Category.{v} C]
   [CategoryTheory.MonoidalCategory C] (F : FrobeniusHopfData C)
 
-/-- **Evaluation** `ev = μ ≫ ∫_A : A ⊗ A → 𝟙`.  Together with `coevaluation`
-    and the two snake identities, this exhibits `A` as self-dual. -/
 def ev : (F.obj ⊗ F.obj) ⟶ (𝟙_ C) := F.mul ≫ F.frobeniusForm
 
-/-- **Left categorical trace** of `f : A → A`, obtained by closing the loop on
-    the left: `𝟙 →[coev] A ⊗ A →[f ▷ A] A ⊗ A →[ev] 𝟙`. -/
 def leftTrace (f : F.obj ⟶ F.obj) : (𝟙_ C) ⟶ (𝟙_ C) :=
   F.coevaluation ≫ (f ▷ F.obj) ≫ F.ev
 
-/-- **Right categorical trace** of `f : A → A`, closing the loop on the right:
-    `𝟙 →[coev] A ⊗ A →[A ◁ f] A ⊗ A →[ev] 𝟙`. -/
 def rightTrace (f : F.obj ⟶ F.obj) : (𝟙_ C) ⟶ (𝟙_ C) :=
   F.coevaluation ≫ (F.obj ◁ f) ≫ F.ev
 
 end FrobeniusHopfData
 
-/-- **Quantum Universe** over a commutative ring `R`.
-
-    A triple `(C, A, ω)` where `C` is a `k`-linear **braided** monoidal
-    category, `A` is a Frobenius–Hopf object in `C`, and `ω` is a fibre
-    functor.  The deformation parameter `q` is not part of the base
-    definition; it enters via the substrate parameter
-    (Definition 1.x, `AetherParameter`).
-
-    **Rigidity is deliberately absent here.**  A quantum universe is
-    braided but need not have duals; duals are imposed one level up, on
-    `QuantumObservableUniverse`, where they carry the antiparticles and
-    permit a strand to close into a knot.  Do not add a `RigidCategory`
-    instance to this structure.
-
-    LaTeX: `\label{def:quantum-universe}` -/
-structure QuantumUniverse (R : Type w) [CommRing R] where
-  /-- The monoidal category `C`. Represented as an opaque type with
-      `Category` and `MonoidalCategory` instances. -/
+/-- **Ring-Free Quantum Universe `(C, A)`** (`#def:quantum-universe`):
+`C` is a balanced braided monoidal category with zero ring, preadditive, or kernel assumptions,
+equipped with a `HopfHaarData` object `A` and a natural **frame coaction**
+`δ : 𝟭 C ⟶ A ⊗ -` (`δ_X : X ⟶ A ⊗ X`). -/
+structure RingFreeQuantumUniverse where
   C : Type u
   [catInst : CategoryTheory.Category.{v} C]
   [monInst : CategoryTheory.MonoidalCategory C]
-  /-- **Hom-sets are abelian groups.**  Carried because the paper's
-      `R`-linearity (below) presupposes it, and because two axiom-4 fields
-      need it: the zero morphism for block orthogonality, and a finite sum
-      for block completeness.
-
-      Note this REPLACES a bare `HasZeroMorphisms` field.  `Preadditive`
-      supplies zero morphisms already, so carrying both would put two
-      `HasZeroMorphisms` instances on `C` and make `p_b ≫ p_b' = 0`
-      ambiguous. -/
-  [preInst : @CategoryTheory.Preadditive C catInst]
-  /-- **`C` is `R`-linear.**  Every hom-set is an `R`-module and composition
-      is `R`-bilinear — verbatim `def:rigid-monoidal-category`, and what
-      `def:quantum-universe` means by "an `R`-linear braided monoidal
-      category".
-
-      This is `CategoryTheory.Linear`, which takes `Preadditive` as a
-      prerequisite; the two are a stack, not alternatives. -/
-  [linInst : @CategoryTheory.Linear R _ C catInst preInst]
-  /-- **Temporal braiding.**  The exchange of two adjacent systems is a
-      process with a direction: `c_{V,W} : V ⊗ W ≅ W ⊗ V`, not required to
-      be symmetric.  The hexagon identities are part of the class, and are
-      what make an interaction independent of the order in which its
-      pairwise crossings are written. -/
   [braidedInst : @CategoryTheory.BraidedCategory C catInst monInst]
-  /-- **The balancing twist** `θ_X : X ⟶ X` (axiom 1, categorical half).
-
-      This is what makes the substrate parameter `q` *derivable rather than
-      carried*.  On the defining representation the twist axiom forces
-      `θ_V = q^{1/2} · id_V` (`rem:sqrt-q-ribbon-structure`), so `q` is read
-      off the structure; there is deliberately **no `q` field**, since a
-      distinguished element would smuggle in as data the thing the framework
-      claims to derive.
-
-      Three further things it supplies, none of which the previous
-      `[BraidedCategory]` alone gave:
-
-      1. **Framing.**  Without a twist a braid closure is only a *framed* link
-         invariant — `tr_M(β)` depends on the writhe of the braid word rather
-         than on the knot.  Since masses are read off knots, that dependence
-         would be fatal.
-      2. **Sphericality on all of `C`.**  Axiom 3 gives left-trace =
-         right-trace on `End(A)` only, but the Markov trace closes strands of
-         `V^{⊗n}`, not of `A`.  Ribbon = braided + spherical extends it to the
-         objects the knot theory actually uses.
-      3. **A legible classical boundary.**  `BalancedCategory.ofSymmetric`
-         proves every symmetric category is balanced with `θ = 𝟙`, so the
-         classical case is `θ = 𝟙`, i.e. `q = 1` — a *describable member*, not
-         an excluded one.  This is why the fix is "add the twist", not "forbid
-         symmetric": `q → 1` must stay inside the category it is a limit of.
-
-      Uses the in-repo `BalancedCategory` (bean `rtrb`, sorry-free) since
-      Mathlib has no ribbon layer. -/
   [balancedInst : @QOU.BraidKnot.Balanced.BalancedCategory C catInst monInst braidedInst]
-  /-- The Frobenius–Hopf object `A` in `C`. -/
+  hopfHaar : @HopfHaarData C catInst monInst braidedInst
+  aetherCoaction :
+    @CategoryTheory.NatTrans C catInst C catInst (𝟭 C)
+      (@CategoryTheory.MonoidalCategory.tensorLeft C catInst monInst hopfHaar.obj)
+
+namespace RingFreeQuantumUniverse
+
+attribute [instance] RingFreeQuantumUniverse.catInst RingFreeQuantumUniverse.monInst
+  RingFreeQuantumUniverse.braidedInst RingFreeQuantumUniverse.balancedInst
+
+variable (U : RingFreeQuantumUniverse.{u, v})
+
+/-- Frame coaction component `δ_X : X ⟶ A ⊗ X`. -/
+def coactionApp (X : U.C) : X ⟶ (U.hopfHaar.obj ⊗ X) :=
+  U.aetherCoaction.app X
+
+/-- Derived Haar-dual **convolution action** `▷_X : A ⊗ X ⟶ X`. -/
+def convActionApp (X : U.C) : (U.hopfHaar.obj ⊗ X) ⟶ X :=
+  (U.hopfHaar.obj ◁ U.coactionApp X) ≫
+    (α_ U.hopfHaar.obj U.hopfHaar.obj X).inv ≫
+    (U.hopfHaar.ev ▷ X) ≫
+    (λ_ X).hom
+
+/-- Naturality `(A ◁ f) ≫ ▷_Y = ▷_X ≫ f` proved from `aetherCoaction.naturality`. -/
+theorem convActionApp_naturality {X Y : U.C} (f : X ⟶ Y) :
+    (U.hopfHaar.obj ◁ f) ≫ U.convActionApp Y = U.convActionApp X ≫ f := by
+  unfold convActionApp coactionApp
+  let A := U.hopfHaar.obj
+  have hnat : f ≫ U.aetherCoaction.app Y = U.aetherCoaction.app X ≫ (A ◁ f) :=
+    U.aetherCoaction.naturality f
+  have h1 : (A ◁ f) ≫ (A ◁ U.aetherCoaction.app Y) =
+      (A ◁ U.aetherCoaction.app X) ≫ (A ◁ (A ◁ f)) := by
+    rw [← CategoryTheory.MonoidalCategory.whiskerLeft_comp, hnat,
+      CategoryTheory.MonoidalCategory.whiskerLeft_comp]
+  have h2 : (A ◁ (A ◁ f)) ≫ (α_ A A Y).inv = (α_ A A X).inv ≫ ((A ⊗ A) ◁ f) :=
+    CategoryTheory.MonoidalCategory.associator_inv_naturality_right A A f
+  have h3 : ((A ⊗ A) ◁ f) ≫ (U.hopfHaar.ev ▷ Y) = (U.hopfHaar.ev ▷ X) ≫ ((𝟙_ U.C) ◁ f) :=
+    CategoryTheory.MonoidalCategory.whisker_exchange U.hopfHaar.ev f
+  have h4 : ((𝟙_ U.C) ◁ f) ≫ (λ_ Y).hom = (λ_ X).hom ≫ f :=
+    CategoryTheory.MonoidalCategory.leftUnitor_naturality f
+  calc (A ◁ f) ≫ (A ◁ U.aetherCoaction.app Y) ≫ (α_ A A Y).inv ≫ (U.hopfHaar.ev ▷ Y) ≫ (λ_ Y).hom
+      = ((A ◁ f) ≫ (A ◁ U.aetherCoaction.app Y)) ≫ (α_ A A Y).inv ≫ (U.hopfHaar.ev ▷ Y) ≫ (λ_ Y).hom := by
+          simp only [CategoryTheory.Category.assoc]
+    _ = (A ◁ U.aetherCoaction.app X) ≫ ((A ◁ (A ◁ f)) ≫ (α_ A A Y).inv) ≫ (U.hopfHaar.ev ▷ Y) ≫ (λ_ Y).hom := by
+          rw [h1]; simp only [CategoryTheory.Category.assoc]
+    _ = (A ◁ U.aetherCoaction.app X) ≫ (α_ A A X).inv ≫ (((A ⊗ A) ◁ f) ≫ (U.hopfHaar.ev ▷ Y)) ≫ (λ_ Y).hom := by
+          rw [h2]; simp only [CategoryTheory.Category.assoc]
+    _ = (A ◁ U.aetherCoaction.app X) ≫ (α_ A A X).inv ≫ (U.hopfHaar.ev ▷ X) ≫ (((𝟙_ U.C) ◁ f) ≫ (λ_ Y).hom) := by
+          rw [h3]; simp only [CategoryTheory.Category.assoc]
+    _ = ((A ◁ U.aetherCoaction.app X) ≫ (α_ A A X).inv ≫ (U.hopfHaar.ev ▷ X) ≫ (λ_ X).hom) ≫ f := by
+          rw [h4]; simp only [CategoryTheory.Category.assoc]
+
+end RingFreeQuantumUniverse
+
+/-- **Transcribed Quantum Universe** over a commutative counting ring `R`
+(`QOU.QuantumUniverse` in `QOU/Core/CategoricalFoundations.lean`). -/
+structure QuantumUniverse (R : Type w) [CommRing R] where
+  C : Type u
+  [catInst : CategoryTheory.Category.{v} C]
+  [monInst : CategoryTheory.MonoidalCategory C]
+  [preInst : @CategoryTheory.Preadditive C catInst]
+  [linInst : @CategoryTheory.Linear R _ C catInst preInst]
+  [braidedInst : @CategoryTheory.BraidedCategory C catInst monInst]
+  [balancedInst : @QOU.BraidKnot.Balanced.BalancedCategory C catInst monInst braidedInst]
   frobHopf : @FrobeniusHopfData C catInst monInst
-  /-- The **transcription functor** (fibre functor) `τ : C ⥤ R-Mod` of
-      `def:quantum-universe` item 3: it transcribes each system of `C` into an
-      `R`-module and each process into a linear map.  Monoidal, faithful,
-      additive and `R`-linear, carried as the instance fields below; exactness
-      is not carried (`C` is not assumed abelian).  Kept field-for-field in sync
-      with `QOU.QuantumUniverse` in `QOU/Core/CategoricalFoundations.lean`. -/
   fibreFunctor : @CategoryTheory.Functor C catInst (ModuleCat.{w} R) inferInstance
-  /-- `τ` is (strong) monoidal: `τ(X ⊗ Y) ≅ τX ⊗_R τY`, `τ𝟙 ≅ R`, coherently. -/
   [fibreMonoidal : @CategoryTheory.Functor.Monoidal C catInst monInst (ModuleCat.{w} R)
     inferInstance inferInstance fibreFunctor]
-  /-- `τ` is faithful: it loses no process. -/
   [fibreFaithful : @CategoryTheory.Functor.Faithful C catInst (ModuleCat.{w} R) inferInstance
     fibreFunctor]
-  /-- `τ` is additive. -/
   [fibreAdditive : @CategoryTheory.Functor.Additive C (ModuleCat.{w} R) catInst inferInstance
     preInst inferInstance fibreFunctor]
-  /-- `τ` is `R`-linear. -/
   [fibreLinear : @CategoryTheory.Functor.Linear R _ C (ModuleCat.{w} R) catInst inferInstance
     preInst inferInstance linInst inferInstance fibreFunctor]
-  /-- **Symmetric Frobenius** (axiom 3 — untwisted `ν = id` / centralizer specialization).
-      Closing a worldline on the left and closing it on the right compute the
-      same endomorphism of the unit (`ν = id`). Holds on `O(G)` at `q = 1` and
-      on the Cartan weight centralizer `[K^{⊗n}, -] = 0`; on full `O_q(SU(2))`
-      at `q ≠ ±1`, the Haar state satisfies `h_q(ab) = h_q(b ν(a))` with
-      non-trivial modular Nakayama automorphism `ν` (`TwistedQuantumUniverse` in
-      `QOU.QuantumObservableUniverse.CategoricalFoundations`). -/
   frobenius_symmetric : ∀ f : frobHopf.obj ⟶ frobHopf.obj,
     frobHopf.leftTrace f = frobHopf.rightTrace f
-  /-- **The ground ring is `End(𝟙_C)`.**  Scalar invariants of morphisms and
-      objects (categorical traces, ribbon twist scalars, and `SemisimpleBlockData`
-      weights) land in `R` rather than in `End(𝟙_C)` via this isomorphism. -/
   unitEndEquiv : R ≃+* CategoryTheory.End (𝟙_ C)
-  /-- **`A` admits a universal first-order calculus.**  `Ω¹(A)` is a
-      kernel of the multiplication `μ : A ⊗ A ⟶ A` in `C`: an object with a
-      morphism `ι : Ω¹(A) ⟶ A ⊗ A` such that `ι ≫ μ = 0`, universal among
-      such.  This is the noncommutative universal calculus, not Mathlib's
-      `KaehlerDifferential` (commutative only, and the quotient `I/I²` of
-      this kernel).  In `ModuleCat R` it is realised by
-      `QOU.MathlibExt.UniversalDifferentials.Ω1`.  Carried as a fork plus
-      its universal property rather than a `HasKernels C` instance: the
-      paper needs this one kernel, not every kernel in `C`. -/
   differentialForms : CategoryTheory.Limits.KernelFork frobHopf.mul
-  /-- The fork `differentialForms` is a limit: `Ω¹(A)` *is* the kernel of
-      `μ`. -/
+  differentialForms_isLimit : CategoryTheory.Limits.IsLimit differentialForms
+
+/-- **Clean, Light Model `(C, A, τ)` of a Quantum Universe** over `[CommRing R]`. -/
+structure QUModel (R : Type w) [CommRing R] where
+  base : RingFreeQuantumUniverse.{u, v}
+  D : Type u'
+  [dCatInst : CategoryTheory.Category.{v'} D]
+  [dMonInst : CategoryTheory.MonoidalCategory D]
+  [dPreInst : @CategoryTheory.Preadditive D dCatInst]
+  [dLinInst : @CategoryTheory.Linear R _ D dCatInst dPreInst]
+  [dBraidedInst : @CategoryTheory.BraidedCategory D dCatInst dMonInst]
+  [dBalancedInst : @QOU.BraidKnot.Balanced.BalancedCategory D dCatInst dMonInst dBraidedInst]
+  transcribe : @CategoryTheory.Functor base.C base.catInst D dCatInst
+  [transcribeMonoidal : @CategoryTheory.Functor.Monoidal base.C base.catInst base.monInst D dCatInst dMonInst transcribe]
+  fibre : @CategoryTheory.Functor D dCatInst (ModuleCat.{w} R) inferInstance
+  [fibreMonoidal : @CategoryTheory.Functor.Monoidal D dCatInst dMonInst (ModuleCat.{w} R) inferInstance inferInstance fibre]
+  [fibreFaithful : @CategoryTheory.Functor.Faithful D dCatInst (ModuleCat.{w} R) inferInstance fibre]
+  [fibreAdditive : @CategoryTheory.Functor.Additive D (ModuleCat.{w} R) dCatInst inferInstance dPreInst inferInstance fibre]
+  [fibreLinear : @CategoryTheory.Functor.Linear R _ D (ModuleCat.{w} R) dCatInst inferInstance dPreInst inferInstance dLinInst inferInstance fibre]
+  transcribedHopfHaar : @HopfHaarData D dCatInst dMonInst dBraidedInst
+  transcribedObjIso : transcribedHopfHaar.obj ≅ transcribe.obj base.hopfHaar.obj
+  unitEndEquiv : R ≃+* CategoryTheory.End (𝟙_ D)
+  differentialForms : CategoryTheory.Limits.KernelFork transcribedHopfHaar.mul
   differentialForms_isLimit : CategoryTheory.Limits.IsLimit differentialForms
 
 section SemisimpleBlocks

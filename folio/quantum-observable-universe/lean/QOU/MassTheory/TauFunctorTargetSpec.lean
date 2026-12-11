@@ -43,7 +43,7 @@ import QOU.MassTheory.LiftFromReality
 namespace QOU.Archimedean.TauFunctorTargetSpec
 
 open Matrix
-open QOU.Archimedean.TauRhoHodgeLiftInterface
+open TauRhoHodgeLiftInterface
 open QOU.Archimedean.LiftFromReality
 
 /-- The interface data the measure derivation needs from the archimedean

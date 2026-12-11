@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Core.MinAbsLeHalf
 import QOU.Transcendental.BraidKnotOctonion.PLParamSample
 import BraidKnotOctonion.PLInscribed
 
@@ -45,7 +46,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Polygon
 
-variable {Q : Polygon E}
+variable {Q : Polygon ℝ E}
 
 /-- At each vertex the two incident edges do not point the same way. -/
 lemma IsSimple.not_sameRay (hQ : Q.IsSimple) (i : Fin (Q.n + 1)) :
@@ -85,11 +86,6 @@ lemma param_local (i : Fin (Q.n + 1)) {a : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) 
   congr 2
   field_simp
   ring
-
-lemma min_abs_le_half (x : ℝ) : min |x| (1 - |x|) ≤ 1 / 2 := by
-  rcases le_total |x| (1 / 2) with h | h
-  · exact (min_le_left _ _).trans h
-  · exact (min_le_right _ _).trans (by linarith)
 
 /-- **The parametrization of a simple polygon is bi-Lipschitz** for the circle distance. -/
 theorem IsSimple.exists_param_lower (hQ : Q.IsSimple) :

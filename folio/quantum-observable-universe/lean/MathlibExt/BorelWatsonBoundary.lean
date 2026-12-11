@@ -34,7 +34,7 @@
 
 import Mathlib.Analysis.Complex.Basic
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Set
 
@@ -61,4 +61,4 @@ theorem rhp_eq_iUnion_shifted :
   · rintro ⟨ε, hε, hz⟩
     exact lt_of_lt_of_le hε hz
 
-end QOU.Mathlib.Borel
+end Borel

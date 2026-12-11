@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "rouquier2005-qschur",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0509252v2.pdf",
+  "sha256": "80ebfd0238ed850647b44d8dabc03ca2535ebf1f948ff3b161eaaa578d5a0d8e"
+ },
+ "provenance": {
+  "title": "q-Schur algebras and complex reflection groups",
+  "year": 2005
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

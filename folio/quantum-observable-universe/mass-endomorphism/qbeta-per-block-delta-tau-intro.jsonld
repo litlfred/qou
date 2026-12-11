@@ -13,5 +13,8 @@
   "label": "sec:qbeta-per-block-delta-tau-intro",
   "kind": "prose",
   "text": "qbeta-per-block-delta-tau-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

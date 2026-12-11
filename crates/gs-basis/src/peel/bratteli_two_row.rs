@@ -1,6 +1,6 @@
 //! Monotone fine-Bratteli $1\times 1$ / $2\times 2$ Gelfand–Tsetlin edge transfer sweep.
 //!
-//! For a monotone product $\beta = \prod_{t} (c_t\,\sigma_{g_t} + d_t\,\mathbf{1}) \in H_n(q)$
+//! For a monotone product $\beta = \prod_{t} (c_t\\,\sigma_{g_t} + d_t\\,\mathbf{1}) \in H_n(q)$
 //! with non-decreasing generator indices $0 \le g_0 \le g_1 \le \dots \le n - 2$ and balanced
 //! Hecke relation $\sigma_g^2 = (q - q^{-1})\sigma_g + \mathbf{1}$:
 //! 1. Factors sharing generator $g$ collapse via [`transfer_step`] to $O_g = \alpha_g\sigma_g + \beta_g\mathbf{1}$.
@@ -16,7 +16,7 @@
 //! 3. Restricting to `max_rows = Some(2)` evaluates all two-row characters $\chi^{(n-k, k)}(\beta)$
 //!    ($0 \le k \le \lfloor n/2 \rfloor$) in $\mathcal{O}(|E_{\mathrm{Bratteli}}^{(2)}(n)|)$
 //!    Catalan-bounded operations, assembling the Temperley–Lieb / Jones–Markov trace
-//!    $$\tau_{TL}(\beta) = \sum_{k=0}^{\lfloor n/2 \rfloor} \frac{[n - 2k + 1]_q}{(q + q^{-1})^n}\,\chi^{(n-k, k)}(\beta)$$
+//!    $$\tau_{TL}(\beta) = \sum_{k=0}^{\lfloor n/2 \rfloor} \frac{[n - 2k + 1]_q}{(q + q^{-1})^n}\\,\chi^{(n-k, k)}(\beta)$$
 //!    without constructing representation matrices.
 
 use std::collections::BTreeMap;

@@ -2,9 +2,9 @@
 
 | Calibration | Canonical observable | What it fixes | Numerical proxy (source) |
 | ------------------------------- | -------------- | ------------- | ------ |
-| CAL-1 | $m_e$ (leptonic mass scale) | the dimensional unit (scale) | $m_e$, CODATA (:refterm[electron]{#electron-knot} mass) |
+| CAL-1 | $m_e$ (leptonic mass scale) | the dimensional unit (scale) | $m_e$, CODATA \cite{codata2022} (:refterm[electron]{#electron-knot} mass) |
 | CAL-2 | $P_{\mathrm{skew}}^{\beta}$ (:refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel) | $q_0$ via $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ | $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; modulus pinned most precisely by $m_\mu/m_e$ (CODATA muon mass) |
-| CAL-3 | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel) | the :refterm[meson]{#categorical-meson} scale, not fixed by the volume normalisation or the Hecke character ratios ([meson scale independence](#prop:meson-scale-independence)) | $m_\pi$, PDG (charged-pion mass) |
+| CAL-3 | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel) | the :refterm[meson]{#categorical-meson} scale, not fixed by the volume normalisation or the Hecke character ratios ([meson scale independence](#prop:meson-scale-independence)) | $m_\pi$, PDG \cite{pdg2024} (charged-pion mass) |
 
 **:defterm[Definition (calibrated aether parameter).]{#three-calibration-discipline}** Let $r = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, where $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ is the hyperbolic volume of the figure-eight knot. Since $0 < r < 1$, the equation
 

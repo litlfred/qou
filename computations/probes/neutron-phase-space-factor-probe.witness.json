@@ -1,0 +1,117 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T15:35:56.536234+00:00",
+  "commitSha": "abcb62b7762422aad9fb429ca974d7666aa55291",
+  "assertions": [
+    {
+      "name": "closed_form_matches_quadrature",
+      "computed": "1.6298959564160089566138621527893793",
+      "expected": "1.6298959564160089566138621527893793",
+      "passed": true,
+      "tolerance": "1e-30",
+      "source": "NeutronPhaseSpaceIntegral.integral_eq_f0"
+    },
+    {
+      "name": "endpoint_gap_matches_lean_identity",
+      "computed": "0.0014700471097221545947127719863758996",
+      "expected": "0.0014700471097221545947127719863758996",
+      "passed": true,
+      "tolerance": "1e-30",
+      "source": "QOU.Core.BetaRecoilEndpoint.massDiff_sub_recoilEndpoint"
+    },
+    {
+      "name": "mass_difference_f0_matches_tau_n_producer",
+      "computed": "1.63609918204828090784127368744",
+      "expected": "1.63609918204828090784127368744",
+      "passed": true,
+      "tolerance": "1e-30",
+      "source": "weak_kms_passivity_couplings_and_tau_n_probe.f0_phase_space"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 1570,
+  "computation": "neutron-phase-space-factor-probe",
+  "scriptFile": "neutron_phase_space_factor_probe.py",
+  "scriptHash": "ba5a951259c0",
+  "scriptCommitSha": "b0c6387622edea4dff3816ee9d14b859d0eb2abc",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/neutron_phase_space_factor_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/neutron_phase_space_factor_probe.py"
+  },
+  "description": "Neutron phase-space factor f computed term by term (recoil endpoint, Fermi function, finite size, recoil shape and weak magnetism) against the literature value 1.6887 used by the tau_n producer; closed form of the bare integral proved in Lean.",
+  "parameters": {
+    "compute_dps": 40,
+    "q0_anchor": "proton",
+    "zero_fitting": true
+  },
+  "data": {
+    "inputs": {
+      "W0_mass_difference": "2.530988582762484889438394",
+      "W0_recoil": "2.529518535652762734843681",
+      "alpha_codata": "0.0072973525643",
+      "alpha_model_form_b": "0.007297352566996606733739295",
+      "R_charge_radius_over_lambda_e": "0.002177210469591106286670865",
+      "R_compton_proton_over_lambda_e": "0.0005446170214872657058868089",
+      "kappa_p_minus_kappa_n": "3.70589010463",
+      "g_A_zero_model": "1.254503522086609002656299",
+      "lambda_pdg": "1.2754",
+      "labels": "masses, charge radius, kappa: measured (comparison side); alpha_model, g_A_zero, hbar/m_p c: model side."
+    },
+    "f_term_by_term_literature_check": {
+      "f0_mass_difference_endpoint": "1.636099182048280907841274",
+      "f0_recoil_endpoint": "1.629895956416008956613862",
+      "times_F0_mass_difference_endpoint": "1.692341748857534982670132",
+      "times_F0": "1.685943610647302233544052",
+      "times_F0_L0": "1.68591170828634851426952",
+      "times_F0_L0_NLO": "1.688812852584421448427546",
+      "literature_f": "1.6887",
+      "rel_vs_literature": "6.68280833904e-5",
+      "step_endpoint_rel": "-0.00379147285222",
+      "step_fermi_rel": "0.0343872588987",
+      "step_finite_size_rel": "-1.89225551509e-5",
+      "step_recoil_shape_weak_magnetism_rel": "0.0017208162704"
+    },
+    "f_model": {
+      "f_model": "1.68897595069813772733658",
+      "rel_vs_literature": "0.000163410136873",
+      "sensitivity_radius_hbar_mpc_vs_charge_radius": "9.66423547463e-5",
+      "sensitivity_alpha_model_vs_codata": "1.25878445653e-11",
+      "sensitivity_gA_model_vs_lambda": "-6.67613628722e-8"
+    },
+    "preregistered_predictions": {
+      "P1_endpoint_share_of_point_dirac_gap": "1.756886172",
+      "P1_holds": true,
+      "P2_literature_within_2e-4": true,
+      "P3_radius_sensitivity_below_1e-3": true,
+      "P4_alpha_sensitivity_below_1e-5": true,
+      "point_dirac_gap_to_literature": "0.00385671225769",
+      "note": "P1 overshoots: the endpoint alone takes f below 1.6887; recoil shape and weak magnetism add it back."
+    },
+    "tau_n_effect": {
+      "tau_n_with_literal_f_s": "929.817530452802",
+      "tau_n_with_computed_model_f_s": "929.665613667627",
+      "rel_vs_pdg_before_pct": "5.853544",
+      "rel_vs_pdg_after_pct": "5.8362493",
+      "note": "Same G_F, V_ud, g_A^(0) and no radiative factor as the producer's f_C row."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744953038773"
+}

@@ -176,7 +176,7 @@ group-like modulo `FF2 6`. -/
 theorem exists_assoc_GL_six : ∃ Φ : F2, AssocU4 6 (expHalfTrunc 6) Φ ∧ GL 6 Φ :=
   ⟨phi5Poly, assocU4_six, GL_six⟩
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- **The KZ hypothesis at level `6`.** Over every field `K` there is a group-like
 `K`-associator modulo `6` for `expHalfTrunc 6`: the base change of `Φ₅`. -/

@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "ito-terwilliger2007",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0602199v1.pdf",
+  "sha256": "74132638321db292567b9eec0ca9d2b0e6d01e3f73962842ae8624ecb6542b6c"
+ },
+ "provenance": {
+  "title": "The $q$-tetrahedron algebra and its finite-dimensional irreducible modules",
+  "year": 2007
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

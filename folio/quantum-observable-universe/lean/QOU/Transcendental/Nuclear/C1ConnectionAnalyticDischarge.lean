@@ -2,9 +2,9 @@
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.Basic
 import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
-import QOU.Nuclear.C1ThetaZeroLocus
-import QOU.Nuclear.C1SeriesConvergence
-import QOU.Nuclear.C1ConnectionAlgebraicIdentities
+import QOU.Transcendental.Nuclear.C1ThetaZeroLocus
+import QOU.Transcendental.Nuclear.C1SeriesConvergence
+import QOU.Transcendental.Nuclear.C1ConnectionAlgebraicIdentities
 
 /-!
 # Analytic Discharge of the Ramified C1 Connection Matrix, Pole Divisor, and Cross-Ratio Closed Form
@@ -68,7 +68,7 @@ open scoped Matrix
 open QOU.QBeta.C1Poles
 open QOU.QBeta.C1Series
 open QOU.QBeta.C1ConnectionAlgebra
-open QOU.Mathlib.MultiplicativeEllipticLiouville
+open MultiplicativeEllipticLiouville
 
 namespace QOU.QBeta.C1Analytic
 
@@ -94,15 +94,6 @@ noncomputable def infSideSeries (p T u : ℂ) : ℂ :=
   · simp [infSideCoeff]
   · intro k hk; simp [zero_pow hk]
 
-/-- Odd coefficients of the `0`-side recursion vanish identically (`g_{2m+1} = 0`). -/
-theorem zeroSideCoeff_two_mul_add_one (p q t : ℂ) (m : ℕ) :
-    zeroSideCoeff p q t (2 * m + 1) = 0 := by
-  induction m with
-  | zero => rfl
-  | succ n ih =>
-    have hstep : 2 * (n + 1) + 1 = (2 * n + 1) + 2 := by omega
-    rw [hstep, zeroSideCoeff, ih, mul_zero]
-
 /-- Deck evenness `G_t(-z) = G_t(z)` of the `0`-side series. -/
 theorem zeroSideSeries_neg (p q t z : ℂ) :
     zeroSideSeries p q t (-z) = zeroSideSeries p q t z := by
@@ -112,25 +103,6 @@ theorem zeroSideSeries_neg (p q t z : ℂ) :
   rcases Nat.even_or_odd' k with ⟨m, rfl | rfl⟩
   · rw [pow_mul, neg_sq, ← pow_mul]
   · rw [zeroSideCoeff_two_mul_add_one, zero_mul, zero_mul]
-
-/-- Deck sign alternation `h_k(-T) = (-1)^k h_k(T)` of the `∞`-side coefficients. -/
-theorem infSideCoeff_neg_T (p T : ℂ) (k : ℕ) :
-    infSideCoeff p (-T) k = (-1 : ℂ) ^ k * infSideCoeff p T k := by
-  have hden : ∀ n : ℕ, infSideDen p (-T) n = infSideDen p T n := by
-    intro n; simp [infSideDen]
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-    match k with
-    | 0 => simp [infSideCoeff]
-    | 1 =>
-      simp only [infSideCoeff, hden, pow_one]
-      ring
-    | n + 2 =>
-      have ih1 := ih (n + 1) (by omega)
-      have ih0 := ih n (by omega)
-      simp only [infSideCoeff, hden, ih1, ih0]
-      rw [pow_add (-1 : ℂ) n 2, pow_add (-1 : ℂ) n 1]
-      ring
 
 /-- Simultaneous sign flip `H_{-T}(-u) = H_T(u)` under the ramified deck involution. -/
 theorem infSideSeries_neg_T (p T u : ℂ) :
@@ -294,23 +266,6 @@ theorem zeroSideDen_ne_zero {P : ℝ} (hP1 : 1 < P) (hP5 : P ^ 4 < 5) {t : ℂ}
       mul_pow, htnorm]
   nlinarith
 
-/-- Every `zeroSideCoeff` term satisfies `zeroCoeffAt = 0` when `t` solves the indicial equation. -/
-theorem zeroSideCoeff_zeroCoeffAt_eq_zero {P : ℝ} (hP1 : 1 < P) (hP5 : P ^ 4 < 5) {t : ℂ}
-    (ht : C1ZeroSide.zeroSideIndicial ((P ^ 4 : ℝ) : ℂ) t = 0) (k : ℕ) :
-    zeroCoeffAt ((P ^ 2 : ℝ) : ℂ) t
-      (zeroSideCoeff ((P ^ 2 : ℝ) : ℂ) ((P ^ 4 : ℝ) : ℂ) t) k = 0 := by
-  set p : ℂ := ((P ^ 2 : ℝ) : ℂ)
-  set q : ℂ := ((P ^ 4 : ℝ) : ℂ)
-  have hqp : q = p ^ 2 := by dsimp [p, q]; push_cast; ring
-  rw [zeroCoeffAt_eq_zero_iff]
-  have hden : t ^ 2 * p ^ (2 * (k + 2)) + (q - 1) * t * p ^ (k + 2) + (q - 1) ≠ 0 :=
-    zeroSideDen_ne_zero hP1 hP5 ht (by omega)
-  have hrec : zeroSideCoeff p q t (k + 2) =
-      (t ^ 2 * p ^ (2 * (k + 2)) /
-        (t ^ 2 * p ^ (2 * (k + 2)) + (q - 1) * t * p ^ (k + 2) + (q - 1))) *
-        zeroSideCoeff p q t k := rfl
-  rw [← hqp, hrec, ← mul_assoc, mul_div_cancel₀ _ hden]
-
 /-- **Exact analytic `0`-side operator bracket (`qou-c1ln` Row 4a):**
 For `1 < P`, `P ^ 4 < 5`, indicial root `t`, and `‖z‖ < (P ^ 2)⁻¹ ^ 2`, `zeroSideSeries` solves
 `(p⁴ z² - 1) t² G(p² z) = (p² - 1) t G(p z) + (p² - 1) G(z)` (`p = P²`, `q = P⁴`). -/
@@ -414,7 +369,8 @@ theorem zeroSideSeries_bracket_eq_zero {P : ℝ} (hP1 : 1 < P) (hP5 : P ^ 4 < 5)
           (p ^ 2 - 1) * t * p ^ (k + 2) * g (k + 2) * z ^ (k + 2) -
           (p ^ 2 - 1) * g (k + 2) * z ^ (k + 2) = 0 := by
       intro k
-      have hk0 := zeroSideCoeff_zeroCoeffAt_eq_zero hP1 hP5 ht k
+      have hk0 := zeroSideCoeff_zeroCoeffAt_eq_zero p q t hqp k
+        (zeroSideDen_ne_zero hP1 hP5 ht (by omega)).isUnit
       unfold zeroCoeffAt at hk0
       linear_combination hk0 * z ^ (k + 2)
     simp [hzero]
@@ -452,6 +408,7 @@ theorem infSideDen_ne_zero {p T : ℂ} (hp : 1 < ‖p‖) (hT : T ^ 2 * p ^ 3 = 
     nlinarith
   have hfac : infSideDen p T k = (p ^ 2 - 1) * ((p⁻¹) ^ (2 * k) - 1) := by
     unfold infSideDen
+    rw [Ring.inverse_eq_inv']
     linear_combination hT * (p⁻¹) ^ (2 * k)
   rw [hfac]
   refine mul_ne_zero hp2_ne (sub_ne_zero.mpr fun h1 => ?_)
@@ -461,20 +418,6 @@ theorem infSideDen_ne_zero {p T : ℂ} (hp : 1 < ‖p‖) (hT : T ^ 2 * p ^ 3 = 
   have hi1 : ‖p‖⁻¹ < 1 := inv_lt_one_of_one_lt₀ hp
   have hlt : (‖p‖⁻¹) ^ (2 * k) < 1 := pow_lt_one₀ hi0.le hi1 (by omega)
   linarith
-
-/-- Every `infSideCoeff` term satisfies `infCoeffAt = 0` when `T² p³ = p² - 1`. -/
-theorem infSideCoeff_infCoeffAt_eq_zero {p T : ℂ} (hp : 1 < ‖p‖)
-    (hT : T ^ 2 * p ^ 3 = p ^ 2 - 1) (k : ℕ) :
-    infCoeffAt p T (infSideCoeff p T) k = 0 := by
-  rw [infCoeffAt_eq_zero_iff]
-  have hden_eq : T ^ 2 * p ^ 3 * (p⁻¹) ^ (2 * (k + 2)) - (p ^ 2 - 1) = infSideDen p T (k + 2) := by
-    unfold infSideDen; ring
-  have hden_ne : infSideDen p T (k + 2) ≠ 0 := infSideDen_ne_zero hp hT (by omega)
-  have hrec : infSideCoeff p T (k + 2) =
-      (-T * (1 - p ^ 2) * (p⁻¹) ^ (k + 1) * infSideCoeff p T (k + 1) +
-        T ^ 2 / p * (p⁻¹) ^ (2 * k) * infSideCoeff p T k) / infSideDen p T (k + 2) := rfl
-  rw [hden_eq, hrec, mul_div_cancel₀ _ hden_ne]
-  ring
 
 /-- **Exact analytic `∞`-side operator bracket (`qou-c1ln` Row 4a):**
 For `1 < ‖p‖`, `T² p³ = p² - 1`, and **every** `u : ℂ`, `infSideSeries p T` solves
@@ -499,9 +442,11 @@ theorem infSideSeries_bracket_eq_zero {p T : ℂ} (hp : 1 < ‖p‖)
   have hh0 : h 0 = 1 := rfl
   have hh1_eq : (T ^ 2 * p ^ 3 * (p⁻¹) ^ 2 - (p ^ 2 - 1)) * h 1 - (p ^ 2 - 1) * T = 0 := by
     have hden1 : T ^ 2 * p ^ 3 * (p⁻¹) ^ 2 - (p ^ 2 - 1) = infSideDen p T 1 := by
-      unfold infSideDen; ring
+      unfold infSideDen; rw [Ring.inverse_eq_inv']; ring
     have hden1_ne : infSideDen p T 1 ≠ 0 := infSideDen_ne_zero hp hT (le_refl 1)
-    have hr1 : h 1 = (-T * (1 - p ^ 2)) / infSideDen p T 1 := rfl
+    have hr1 : h 1 = (-T * (1 - p ^ 2)) / infSideDen p T 1 := by
+      show infSideCoeff p T 1 = _
+      rw [infSideCoeff, Ring.inverse_eq_inv', div_eq_mul_inv]
     rw [hden1, hr1, mul_div_cancel₀ _ hden1_ne]
     ring
   have hA : T ^ 2 * p ^ 3 * (∑' k : ℕ, h (k + 2) * (u * (p⁻¹) ^ 2) ^ (k + 2)) =
@@ -554,8 +499,9 @@ theorem infSideSeries_bracket_eq_zero {p T : ℂ} (hp : 1 < ‖p‖)
           (p ^ 2 - 1) * T * (p⁻¹) ^ (k + 1) * h (k + 1) * u ^ (k + 2) -
           (p ^ 2 - 1) * h (k + 2) * u ^ (k + 2) = 0 := by
       intro k
-      have hk0 := infSideCoeff_infCoeffAt_eq_zero hp hT k
+      have hk0 := infSideCoeff_infCoeffAt_eq_zero p T k (infSideDen_ne_zero hp hT (by omega)).isUnit
       unfold infCoeffAt at hk0
+      simp only [Ring.inverse_eq_inv'] at hk0
       linear_combination hk0 * u ^ (k + 2)
     rw [tsum_congr hzero, tsum_zero]
   rw [← sub_eq_zero]
@@ -1075,7 +1021,8 @@ theorem fundMat2_step_of_satisfiesRamifiedC1 {p z : ℂ} {y₁ y₂ : ℂ → �
   unfold SatisfiesRamifiedC1At at h1 h2
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [fundMat2, ramifiedCompanion, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [fundMat2, ramifiedCompanion, Matrix.mul_apply, Fin.sum_univ_two, Ring.inverse_eq_inv,
+      ← div_eq_mul_inv]
   · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hden]
     linear_combination h1
   · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hden]
@@ -1117,7 +1064,7 @@ theorem c1ConnMatrix_elliptic {P : ℝ} (hP1 : 1 < P) (hP5 : P ^ 4 < 5) {t₁ t�
   have hY0 := fundMat2_step_of_satisfiesRamifiedC1 hy01 hy02 hden
   have hYi := fundMat2_step_of_satisfiesRamifiedC1 hyi1 hyi2 hden
   have hdetA : IsUnit (ramifiedCompanion p z).det := by
-    rw [det_ramifiedCompanion]
+    rw [det_ramifiedCompanion, Ring.inverse_eq_inv, ← div_eq_mul_inv]
     exact Ne.isUnit (div_ne_zero (neg_ne_zero.mpr hp2_ne) hden)
   exact connectionMatrix2_elliptic p z (ramifiedCompanion p) (c1FundZero P t₁ t₂)
     (c1FundInf P T) hY0 hYi hdetA
@@ -1785,7 +1732,7 @@ theorem connChi_c1ConnMatrix_eq_closedForm {P : ℝ} (hP1 : 1 < P) (hP5 : P ^ 4 
   have hz0 : z ≠ 0 := by simpa using hzD.2
   obtain ⟨h00, h01, h10, h11⟩ := hcf z hzD hθz hθ₁ hθ₂
   unfold connChi c1ChiClosedForm
-  rw [h00, h01, h10, h11]
+  rw [Ring.inverse_eq_inv, ← div_eq_mul_inv, h00, h01, h10, h11]
   have ha1 : (t₁ / T) * z = p ^ 3 * (z / α) := by rw [hrel1]; ring
   have ha2 : -(t₁ / T) * z = p ^ 3 * (-z / α) := by rw [hrel1]; ring
   have hb1 : t₂ / T * z = p ^ 3 * (z / (starRingEnd ℂ) α) := by rw [hrel2]; ring

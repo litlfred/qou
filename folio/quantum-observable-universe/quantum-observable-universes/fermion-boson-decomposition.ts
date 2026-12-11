@@ -2,13 +2,13 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:fermion-boson-decomposition",
-  defines: ["fermion-boson-decomposition"],
+  defines: ["fermion-boson-decomposition", "boson", "fermion"],
   title: "Fermion--Boson decomposition",
   tags: ["fermion", "boson", "particle"],
   lean: { ref: "qou:QOU.Fermion",
     validation: "leanok",
   },
-  uses: ["def:q-harmonic-form"],
+  uses: ["def:q-harmonic-form", "def:weight-decomposition", "def:maximal-torus", "def:categorical-reeb"],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/fermion-boson-decomposition-0.svg", blockIndex: 0, hash: "e2cd03af6567" },
     { mime: "image/svg+xml", url: "rendered/fermion-boson-decomposition-1.svg", blockIndex: 1, hash: "468ace28c05e" },

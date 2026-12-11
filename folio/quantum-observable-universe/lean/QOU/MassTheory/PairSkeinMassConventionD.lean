@@ -1,6 +1,8 @@
 import HeckeTemperleyLieb.HeckeH2AlgebraInstance
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 /-!
 # The pair Skein mass formula under convention D, derived
@@ -48,26 +50,26 @@ and `q·κ = trace₂ z_D (σ²)` is the Hopf-link trace (`q_mul_kappaD`). The
 difference uses only linearity of the trace, so it holds for every strand
 order that puts the odd flavour last.
 
-Base ring (§7c): a generic field `R`.
+Base ring (§7c, owner ruling 2026-11-27): any commutative ring `R`; `q⁻¹` and `/` are
+`Ring.inverse`, with `q` and `q² + 1` (and `2` at `q = 1`) assumed units.
 -/
 
 namespace QOU.MassTheory.PairSkeinD
 
 open QOU.Machinery.H3
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- The Hecke parameter `h = q − q⁻¹`. -/
-def hD (q : R) : R := q - q⁻¹
-
+noncomputable def hD (q : R) : R := QStep.stepTwo q (Ring.inverse q)
 /-- The convention-D Markov parameter `z_D = q³/(q² + 1)`. -/
-def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+noncomputable def zD (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
 /-- The crossing generator `σ ∈ H₂(q)`. -/
 def sig (q : R) : H2A R (hD q) := ⟨0, 1⟩
 
 /-- The inverse crossing `σ⁻¹ = σ − h`. -/
-def sigInv (q : R) : H2A R (hD q) := ⟨-(hD q), 1⟩
+noncomputable def sigInv (q : R) : H2A R (hD q) := ⟨-(hD q), 1⟩
 
 /-- `σ · σ⁻¹ = 1` in `H₂(q)`. -/
 theorem sig_mul_sigInv (q : R) : sig q * sigInv q = 1 := by
@@ -75,7 +77,7 @@ theorem sig_mul_sigInv (q : R) : sig q * sigInv q = 1 := by
 
 /-- The pair mass: the convention-D Markov trace of one positive crossing
 weighted by `μ_a` and one negative crossing weighted by `μ_b`. -/
-def pairMassD (q μa μb : R) : R :=
+noncomputable def pairMassD (q μa μb : R) : R :=
   H2A.trace₂ (h := hD q) (zD q) (μa • sig q + μb • sigInv q)
 
 /-- The pair mass is linear in the weights: `S_ab = μ_a·z_D + μ_b·(z_D − h)`. -/
@@ -85,56 +87,68 @@ theorem pairMassD_eq (q μa μb : R) :
   ring
 
 /-- `trace₂ z_D σ⁻¹ = z_D − h = 1/(q(q² + 1))`. -/
-theorem zD_sub_hD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    zD q - hD q = q⁻¹ / (q ^ 2 + 1) := by
+theorem zD_sub_hD (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    zD q - hD q = Ring.inverse q * Ring.inverse (q ^ 2 + 1) := by
+  have e1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have e2 : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2
   unfold zD hD
-  field_simp
-  ring
+  simp only [QStep.stepTwo]
+  · linear_combination (-q^3*Ring.inverse (q ^ 2 + 1) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) + q + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - Ring.inverse q) * e1
+      + (q*Ring.inverse q*(q - Ring.inverse q)) * e2
 
 /-- **The convention-D pair Skein mass formula (derived).**
 
     S_ab = (q³·μ_a + q⁻¹·μ_b) / (q² + 1). -/
-theorem pairMassD_closed (q μa μb : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    pairMassD q μa μb = (q ^ 3 * μa + q⁻¹ * μb) / (q ^ 2 + 1) := by
+theorem pairMassD_closed (q μa μb : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    pairMassD q μa μb = (q ^ 3 * μa + Ring.inverse q * μb) * Ring.inverse (q ^ 2 + 1) := by
   rw [pairMassD_eq, zD_sub_hD q hq hq2]
   unfold zD
-  field_simp
+  ring
 
 /-- **Classical limit.** At `q = 1` the pair mass is the mean of the two
 weights. -/
-theorem pairMassD_at_one (μa μb : R) (h2 : (2 : R) ≠ 0) :
-    pairMassD (1 : R) μa μb = (μa + μb) / 2 := by
-  rw [pairMassD_closed 1 μa μb one_ne_zero (by norm_num; exact h2)]
-  norm_num
+theorem pairMassD_at_one (μa μb : R) (h2 : IsUnit (2 : R)) :
+    pairMassD (1 : R) μa μb = (μa + μb) * Ring.inverse 2 := by
+  rw [pairMassD_closed 1 μa μb isUnit_one (by norm_num; exact h2)]
+  norm_num [Ring.inverse_one]
 
 /-- The nucleon mass: the sum of the pair masses of its three strands, in
 strand order `(x₁, x₂, x₃)`. -/
-def nucleonMassD (q μ₁ μ₂ μ₃ : R) : R :=
+noncomputable def nucleonMassD (q μ₁ μ₂ μ₃ : R) : R :=
   pairMassD q μ₁ μ₂ + pairMassD q μ₁ μ₃ + pairMassD q μ₂ μ₃
 
 /-- The splitting constant `κ = trace₂ z_D (σ + σ⁻¹) = 2·z_D − h`. -/
-def kappaD (q : R) : R := H2A.trace₂ (h := hD q) (zD q) (sig q + sigInv q)
+noncomputable def kappaD (q : R) : R := H2A.trace₂ (h := hD q) (zD q) (sig q + sigInv q)
 
 theorem kappaD_eq (q : R) : kappaD q = 2 * zD q - hD q := by
   simp [kappaD, H2A.trace₂, sig, sigInv]
   ring
 
 /-- `κ = (q⁴ + 1)/(q(q² + 1))`. -/
-theorem kappaD_closed (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    kappaD q = (q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
-  rw [kappaD_eq]
+theorem kappaD_closed (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    kappaD q = (q ^ 4 + 1) * Ring.inverse (q * (q ^ 2 + 1)) := by
+  have e1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have e2 : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2
+  rw [kappaD_eq, Ring.mul_inverse_rev]
   unfold zD hD
-  field_simp
-  ring
+  simp only [QStep.stepTwo]
+  · linear_combination (-2*q^3*Ring.inverse (q ^ 2 + 1) + q^2*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) + q + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - Ring.inverse q) * e1
+      + (q*Ring.inverse q*(q - Ring.inverse q)) * e2
 
 /-- `q·κ` is the convention-D Hopf-link trace `trace₂ z_D (σ²)`. -/
-theorem q_mul_kappaD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem q_mul_kappaD (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     q * kappaD q = H2A.trace₂ (h := hD q) (zD q) (sig q * sig q) := by
+  have e1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have e2 : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2
   rw [kappaD_eq]
   simp [H2A.trace₂, sig]
   unfold zD hD
-  field_simp
-  ring
+  simp only [QStep.stepTwo]
+  · linear_combination (-q^4*Ring.inverse (q ^ 2 + 1) + q^3*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) + q^2 + q*Ring.inverse q*Ring.inverse (q ^ 2 + 1) - q*Ring.inverse q + 1) * e1
+      + (q*Ring.inverse q*(q^2 - q*Ring.inverse q + 1)) * e2
 
 /-- **Nucleon split under convention D (derived).** For the proton strand
 order `(u, u, d)` and the neutron strand order `(u, d, d)`,
@@ -149,12 +163,13 @@ theorem neutron_sub_proton (q μu μd : R) :
 /-- The nucleon split with denominators cleared:
 
     (m_n − m_p) · q(q² + 1) = (q⁴ + 1) · (μ_d − μ_u). -/
-theorem neutron_sub_proton_cleared (q μu μd : R) (hq : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem neutron_sub_proton_cleared (q μu μd : R) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) :
     (nucleonMassD q μu μd μd - nucleonMassD q μu μu μd) * (q * (q ^ 2 + 1))
       = (q ^ 4 + 1) * (μd - μu) := by
   rw [neutron_sub_proton, kappaD_closed q hq hq2]
-  have : q * (q ^ 2 + 1) ≠ 0 := mul_ne_zero hq hq2
-  field_simp
+  have e : q * (q ^ 2 + 1) * Ring.inverse (q * (q ^ 2 + 1)) = 1 :=
+    Ring.mul_inverse_cancel _ (hq.mul hq2)
+  linear_combination (q ^ 4 + 1) * (μd - μu) * e
 
 end QOU.MassTheory.PairSkeinD

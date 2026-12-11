@@ -40,7 +40,7 @@ namespace QOU.Hecke.TwBasis
 
 open QOU.Hecke.IwahoriHecke (σ)
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-- The basis coordinates of a basis vector: `⟨T_v⟩_w = δ_{v,w}`. -/
 theorem repr_Tw (v w : Equiv.Perm (Fin (n + 1))) :

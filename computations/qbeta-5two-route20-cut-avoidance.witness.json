@@ -100,5 +100,14 @@
     "cause_of_the_recurring_2pi": "G6. Rising through the endpoint the principal branch is continuous; descending through it, it jumps by 2*pi*i. qou-trns records three spurious 2*pi's and calls them the most reliable false alarm in this work; this is their mechanism, and it is structural.",
     "still_not_proved": "hcont is MEASURED, not proved. Proving it means showing from the curve that no factor 1 - x*y_j meets (-inf, 0] for phi in [0, pi), a real-algebraic statement, plus the one-sided limit at the endpoint. NOT written. Until it is, hcont is an assumption and the transport is open.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route20_cut_avoidance_probe.py",
+  "scriptHash": "d60aa8c6f637",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "engine": "python",
+  "computedAt": "2026-12-04T19:28:37.579566+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

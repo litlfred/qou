@@ -16,7 +16,7 @@ witnesses (no Hecke recompute):
 
   physical z_i = |V̂_i^full| = the additive Wedderburn traced volume per
   generator (`def:algebraic-quantum-volume`), the argument of the dilog in
-  `prop:mass-endomorphism-tower`.
+  `conj:mass-endomorphism-tower`.
 
 Sources (exact, 50 dps):
   - q₀                         terms-2-3-atom-per-gen-mpfr-50dps.witness.json
@@ -26,7 +26,7 @@ Two evaluators are compared at each physical z_i:
   - Φ_q(z)   = ∏_{k≥1} (1 − q^{−k} z)^{−1}          (compact-q-dilog — SUPERSEDED
                `brane-legacy` tower mode; the −737 MeV isospin pathology)
   - −Li₂^q(−z) = Σ_{n≥1} (−1)^{n+1} z^n /(n·[n]_q)   (symmetric — the
-               PRODUCTION `li2q` tower mode in prop:mass-endomorphism-tower)
+               PRODUCTION `li2q` tower mode in conj:mass-endomorphism-tower)
   with [n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹).
 
 Verdict
@@ -265,7 +265,7 @@ def main() -> None:
         "computation": "zhabiro-physical-z-pin",
         "scriptFile": self_path.name,
         "scriptHash": script_hash,
-        "contentBlock": "prop:mass-endomorphism-tower",
+        "contentBlock": "conj:mass-endomorphism-tower",
         "description": (
             "Pins the physical brane-tower variable z = |V̂_i^full| (additive "
             "Wedderburn traced volume per generator) from production witnesses "

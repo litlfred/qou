@@ -193,12 +193,11 @@ theorem bondSum_tower {ι : Type*} (s : Finset ι) (c epp epn enn : ι → R)
     bondSum (∑ k ∈ s, c k * epp k) (∑ k ∈ s, c k * epn k) (∑ k ∈ s, c k * enn k)
         npp npn nnn
       = ∑ k ∈ s, c k * bondSum (epp k) (epn k) (enn k) npp npn nnn := by
-  classical
-  refine Finset.induction_on s ?_ ?_
+  refine Finset.cons_induction_on s ?_ ?_
   · simp [bondSum]
   · intro a t ha ih
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, Finset.sum_insert ha,
-      Finset.sum_insert ha, bondSum_add_energies, bondSum_mul_energies, ih]
+    rw [Finset.sum_cons ha, Finset.sum_cons ha, Finset.sum_cons ha,
+      Finset.sum_cons ha, bondSum_add_energies, bondSum_mul_energies, ih]
 
 /-! ## Part 3 — the affine-offset identity: convexity is a ring identity -/
 
@@ -311,12 +310,11 @@ theorem energySlope_tower {ι : Type*} (s : Finset ι) (c epp epn enn : ι → K
     energySlope (∑ k ∈ s, c k * epp k) (∑ k ∈ s, c k * epn k)
         (∑ k ∈ s, c k * enn k)
       = ∑ k ∈ s, c k * energySlope (epp k) (epn k) (enn k) := by
-  classical
-  refine Finset.induction_on s ?_ ?_
+  refine Finset.cons_induction_on s ?_ ?_
   · simp [energySlope]
   · intro a t ha ih
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, Finset.sum_insert ha,
-      Finset.sum_insert ha, energySlope_add, energySlope_mul, ih]
+    rw [Finset.sum_cons ha, Finset.sum_cons ha, Finset.sum_cons ha,
+      Finset.sum_cons ha, energySlope_add, energySlope_mul, ih]
 
 /-- **The corpus's offset ratio.** `SymmetrySignAmGm.weight_of_convention`
 derives the p–n interface letter as `σ - h·(1/2 - δ_f/4)` with `δ_f =

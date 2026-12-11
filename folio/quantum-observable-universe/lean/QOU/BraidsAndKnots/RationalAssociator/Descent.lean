@@ -40,7 +40,7 @@ theorem exists_retraction : ∃ π : K →ₗ[k] k, π 1 = 1 := by
   simpa using LinearMap.congr_fun hπ 1
 
 /-- Contract `K ⊗ M → M` along a functional `π : K → k`: `a ⊗ m ↦ π a • m`. -/
-noncomputable def contract (π : K →ₗ[k] k) (M : Type*) [AddCommGroup M] [Module k M] :
+def contract (π : K →ₗ[k] k) (M : Type*) [AddCommGroup M] [Module k M] :
     K ⊗[k] M →ₗ[k] M :=
   TensorProduct.lift ((LinearMap.lsmul k M).comp π)
 

@@ -10,6 +10,9 @@ The compute-integration-watcher I9 audit therefore classifies this
 script as `ok_acknowledged_anchor` rather than as a registry-bypass
 violation.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 #!/usr/bin/env python3
@@ -374,7 +377,7 @@ ELEMENTS = {
 
 # AME2020 observed atomic masses (MeV)
 AME2020_MASS = {
-    (1, 0): 938.783,     (2, 2): float(M_HE4_ATOMIC_MEV_VALIDATION),   (3, 4): 6535.367,
+    (1, 0): _NI.M_H1_MEV_VALIDATION,     (2, 2): float(M_HE4_ATOMIC_MEV_VALIDATION),   (3, 4): 6535.367,
     (4, 5): 8394.794,    (5, 6): 10255.103,  (6, 6): 11177.930,
     (7, 7): 13043.781,   (8, 8): 14899.169,  (9, 10): 17696.901,
     (10, 10): 18622.835,

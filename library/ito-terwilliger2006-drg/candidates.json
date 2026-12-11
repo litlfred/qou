@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "ito-terwilliger2006-drg",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0608694v1.pdf",
+  "sha256": "1554c7bba220dc3958666c108849af250b0a14b8e8b8c10bd0eac242cd7ff68a"
+ },
+ "provenance": {
+  "title": "Distance-regular graphs and the q-tetrahedron algebra",
+  "year": 2006
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

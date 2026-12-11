@@ -24,7 +24,7 @@ namespace QOU.Mass.KohnoWeightedClass
 
 open QOU.IwahoriHecke.BraidGroup QOU.IwahoriHecke.JonesNormalisation QOU.IwahoriHecke.TensorEmbed
 open QOU.Mass.KohnoWeighted QOU.Torsion.MassTraceMarkovClass QOU.IwahoriHecke.Balanced
-open QOU.Mass.KohnoAssembly QOU.SchurWeyl QOU.Mass.KZHolonomy QOU.Mass.BraidHeckeFactor
+open QOU.Mass.KohnoAssembly QOU.SchurWeyl _root_.KZHolonomy QOU.Mass.BraidHeckeFactor
 
 /-- **The mass identity on braid classes, KZ form.** For a complex coupling `κ` with
 `q = e^{2πiκ}` not a root of unity, the mass of the class of a braid `β` on `m+1` strands is the

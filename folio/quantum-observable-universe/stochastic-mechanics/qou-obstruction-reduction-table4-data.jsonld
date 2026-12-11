@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Comparison of $q$-deformed regularity and classical assembly obstructions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
+    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
   ],
   "tags": [
     "extracted-table"

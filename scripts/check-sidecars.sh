@@ -125,7 +125,7 @@ for f in "${files[@]}"; do
         else
           echo "    ⚠ NO sidecar yet"; action=1
         fi
-        echo "    → refresh: bun run folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts $base"
+        echo "    → refresh: bun run cat-harness-tools/pipeline/qa-sweep.ts $base"
       else
         # STANDALONE library Lean — covered by the per-block checker ONLY if some content
         # block's `lean.ref` resolves here (candidate-2); a library file referenced by NO
@@ -332,7 +332,7 @@ for f in "${files[@]}"; do
       else
         echo "    (no sidecar yet)"
       fi
-      echo "    → bun run folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts $base   (refresh stale criteria)"
+      echo "    → bun run cat-harness-tools/pipeline/qa-sweep.ts $base   (refresh stale criteria)"
       ;;
     computations/*.py)
       echo "▸ $f  [compute producer]"
@@ -425,7 +425,85 @@ if command -v bun >/dev/null 2>&1 && [ -e "$(dirname "$0")/../folio-assistant" ]
     echo "    → bun run scripts/refresh-authors-note.ts   (rewrites note + lean-coverage.json; commit both)"
   fi
 else
-  echo "  (authors-note drift check skipped: bun or folio-assistant/ missing — scripts/setup-folio-assistant.sh)"
+  echo "  (authors-note drift check skipped: bun or the root-mounted platform missing — scripts/mount-fsh-guts.sh)"
+fi
+
+echo
+# The strict Lean ratchets (owner, 2026-12-03: "three should be LOTS of lean
+# audits"; scripts/lean-qa.py --fast). Each is a drain-only baseline, so a red
+# gate means this tree added something across a line that only drains:
+#   transcendental-boundary  analysis only inside QOU/Transcendental/
+#   divided-power            no factorial inverted before the archimedean layer;
+#                            restate over a CommRing with `DividedPowers I`
+#   base-ring                generic R, not ℝ, on the algebraic side (§7c)
+#   mathlibext-namespace     MathlibExt files carry no QOU namespace
+# Fix at the source; never widen a baseline. The full table (vacuity, axioms,
+# conventions, ...) is `python3 scripts/lean-qa.py --all`, run on publish.
+if command -v python3 >/dev/null 2>&1; then
+  lq="$(dirname "$0")/lean-qa.py"
+  if [ -f "$lq" ]; then
+    lq_out=$(python3 "$lq" --fast 2>&1); lq_rc=$?
+    if [ "$lq_rc" -ne 0 ]; then
+      action=1
+      echo "🛑 Lean ratchet gate (scripts/lean-qa.py --fast):"
+      printf '%s\n' "$lq_out" | grep "^✗" | sed 's/^/    /'
+      for g in $(printf '%s\n' "$lq_out" | awk '/^✗/{print $2}'); do
+        python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['output_head'])" \
+          "$(dirname "$0")/../test/results/lean-qa/$g.json" 2>/dev/null | tail -6 | sed "s/^/      $g: /"
+      done
+    fi
+  fi
+fi
+
+echo
+# Recycle Bin rule (owner, 2026-12-03: "Fsh-guts =Recycle Bin, default for
+# getting rid of old content.  do not delte." and "agent should not delte
+# anything from a KG w/o epxliect conseng of user"). Every staged
+# deletion vs HEAD must have a byte-identical copy on the fsh-guts branch or a
+# consent entry in docs/coordination/deletion-consent.json.
+# Move content with scripts/retire-to-fsh-guts.sh.
+if command -v python3 >/dev/null 2>&1; then
+  fg="$(dirname "$0")/fsh-guts-deletion-guard.py"
+  if [ -f "$fg" ]; then
+    fg_out=$(python3 "$fg" --staged 2>&1); fg_rc=$?
+    if [ "$fg_rc" -eq 1 ]; then
+      # Warn only (owner card 2026-12-03): report, do not set action.
+      echo "  ⚠ Recycle Bin (scripts/fsh-guts-deletion-guard.py):"
+      printf '%s\n' "$fg_out" | sed 's/^/    /'
+    elif [ "$fg_rc" -eq 2 ]; then
+      echo "  ⚠ Recycle Bin gate could not run (deletions UNCHECKED): $fg_out"
+    fi
+  fi
+  # Auditable events (owner, 2026-12-03): every executed delete, supersession,
+  # rename, merge ruling or promotion in docs/coordination/audit-events.jsonl
+  # carries the steps its kind needs. Warn only, like the deletion guard.
+  ae="$(dirname "$0")/audit-event.py"
+  if [ -f "$ae" ]; then
+    ae_out=$(python3 "$ae" check 2>&1); ae_rc=$?
+    if [ "$ae_rc" -ne 0 ]; then
+      echo "  ⚠ Auditable events (scripts/audit-event.py check):"
+      printf '%s\n' "$ae_out" | sed 's/^/    /'
+    fi
+  fi
+  # Literature first (owner, 2026-12-03): a new audit doc names what
+  # literature it checked before deriving. Advisory here (new docs only).
+  lf="$(dirname "$0")/literature-first-check.py"
+  if [ -f "$lf" ]; then
+    lf_out=$(python3 "$lf" --staged 2>&1); lf_rc=$?
+    if [ "$lf_rc" -eq 1 ]; then
+      echo "  ⚠ Literature-first (scripts/literature-first-check.py):"
+      printf '%s\n' "$lf_out" | sed 's/^/    /'
+    fi
+  fi
+  ch="$(dirname "$0")/chapter-intro-highlight-check.py"
+  if [ -f "$ch" ]; then
+    ch_out=$(python3 "$ch" 2>&1); ch_rc=$?
+    if [ "$ch_rc" -eq 1 ]; then
+      action=1
+      echo "🛑 Chapter-intro highlight check (scripts/chapter-intro-highlight-check.py):"
+      printf '%s\n' "$ch_out" | sed 's/^/    /'
+    fi
+  fi
 fi
 
 echo
@@ -578,6 +656,18 @@ if printf '%s\n' "${files[@]}" | grep -qE '\.(ts|lean)$'; then
     echo "  bibliography (folio/references/<key>.json + ORDER in folio/schema/references.ts),"
     echo "  or use a documented convention."
     printf '%s\n' "$cite_out" | grep -A1 -E '^\s+[0-9]+\s+(ts-cites|lean-ref|md-cite)' | sed 's/^/    /'
+  fi
+fi
+
+# ── Data-source citations (issue #11025) ──
+# A block naming CODATA, AME, PDG, NUBASE or ENSDF in prose must \cite the
+# evaluation it means. Advisory: --fix inserts the citation.
+mapfile -t dsblocks < <(printf '%s\n' "${files[@]}" | grep -E '^folio/.*\.(md|ts)$' || true)
+if [ "${#dsblocks[@]}" -gt 0 ]; then
+  echo
+  if ! python3 "$ROOT/scripts/data-source-cite-audit.py" --check "${dsblocks[@]}"; then
+    echo "⚠ uncited data-source mentions — run: python3 scripts/data-source-cite-audit.py --fix <files>"
+    action=1
   fi
 fi
 

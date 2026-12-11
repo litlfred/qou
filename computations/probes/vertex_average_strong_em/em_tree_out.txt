@@ -1,0 +1,4 @@
+tree q[9][10]= 136.823208853583
+with symmetric avg in place of q= 123.938140001982
+ratio 0.905826877182879 f1 0.905826877182879 equal True
+tree term alone vs measured 1/alpha 137.035999:  -0.155281 % ; with avg: -9.55797 %

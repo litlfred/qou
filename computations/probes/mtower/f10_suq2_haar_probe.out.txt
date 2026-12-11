@@ -1,0 +1,107 @@
+q = 1.109978582751380807591669  h = 0.20906029879563931543  z = 0.6126880371464652516  dps = 70
+== S1: Haar moments H(zeta^n) = (1 - q^-2)/(1 - q^-2(n+1)) = 1/[n+1]_{q^-2} ==
+  n = 0: H = 1.0   closed form = 1.0
+  n = 1: H = 0.55198185502620507284   closed form = 0.55198185502620507284
+  n = 2: H = 0.40478691757861210652   closed form = 0.40478691757861210652
+  n = 3: H = 0.3327633865871953342   closed form = 0.3327633865871953342
+  n = 4: H = 0.2907710612496629201   closed form = 0.2907710612496629201
+  n = 5: H = 0.26375591072606797182   closed form = 0.26375591072606797182
+  max diff 4.53e-72  (corpus: haarMoment q k = (-q)^k/[k+1]_{q^2}, OqSU2HaarState.lean, same moments up to the q <-> 1/q and beta-gamma normalisation)
+
+== S2: which object is the code's f = -Li_2^q(-x)? ==
+  x = 0.3
+    code f                         = 0.28016353524083985815
+    h Sum ln(1 + x q^-(2m+1))      = 0.28016353524083985815   diff 1.27e-66
+    symmetric Jackson of ln(1+t)/t = 0.28016353524083985815   diff 1.27e-66
+    q H(zeta^-1 ln(1 + x zeta/q))  = 0.28016353524083985815   diff 1.27e-66
+    f(qx) - f(x/q) - h ln(1+x)     = 3.35e-67
+    paste Sum_k ln(1 + x q^-2k)    = 1.4773082721334306396   (x h: 0.30884650878548464759)   NOT f
+    Haar-weighted H(ln(1 + x zeta)) = 0.14988938966505463707   NOT f
+  x = 1.0
+    code f                         = 0.8230513145803342989
+    h Sum ln(1 + x q^-(2m+1))      = 0.8230513145803342989   diff 8.48e-66
+    symmetric Jackson of ln(1+t)/t = 0.8230513145803342989   diff 8.48e-66
+    q H(zeta^-1 ln(1 + x zeta/q))  = 0.8230513145803342989   diff 8.48e-66
+    f(qx) - f(x/q) - h ln(1+x)     = 2.51e-70
+    paste Sum_k ln(1 + x q^-2k)    = 4.2965249062798025737   (x h: 0.89823278068976173261)   NOT f
+    Haar-weighted H(ln(1 + x zeta)) = 0.41782831913646636737   NOT f
+  x = 2.5
+    code f                         = 1.700681537955528899
+    h Sum ln(1 + x q^-(2m+1))      = 1.700681537955528899   diff 7.47e-66
+    symmetric Jackson of ln(1+t)/t = 1.700681537955528899   diff 7.47e-66
+    q H(zeta^-1 ln(1 + x zeta/q))  = 1.700681537955528899   diff 7.47e-66
+    f(qx) - f(x/q) - h ln(1+x)     = -2.58e-70
+    paste Sum_k ln(1 + x q^-2k)    = 8.779901064176854292   (x h: 1.8355287398729647552)   NOT f
+    Haar-weighted H(ln(1 + x zeta)) = 0.80481673093754470339   NOT f
+  coefficients: 1/(n [n]_q) vs q^(1-n) H(zeta^(n-1))/n
+    max diff n < 30: 3.4e-72
+  uniqueness: a power series f with f(0) = 0 solving f(qx) - f(x/q) = h ln(1+x) has
+  a_n (q^n - q^-n) = h (-1)^(n+1)/n, so a_n = (-1)^(n+1)/(n [n]_q): forced, = the code's f.
+  classical limit: the symmetric q-derivative D f(x) = (f(qx) - f(x/q))/((q - 1/q) x)
+  -> d/dx, so f -> int_0^x ln(1+t)/t dt = -Li_2(-x). Nodes x q^-(2m+1) are the geometric
+  midpoints of the right-endpoint Jackson cells [x q^-2(m+1), x q^-2m]; weight
+  (cell width)/(node) = q (1 - q^-2) = h.
+  contrast: right-endpoint Jackson J(1) = 0.80923433537181403395; q J(1/q) = 0.8230513145803342989 = f(1) = 0.8230513145803342989
+
+== S3: Markov weights as quantum dimensions (convention D) ==
+  z - (q - 1/[2]) = 0.0
+  tau(P-) = 0.24729788674803459841   1/[2]^2 = 0.24729788674803459841
+  tau(P+) = 0.75270211325196540159   [3]/[2]^2 = 0.75270211325196540159
+  tau(Sym_3) = 0.50540422650393080319   [4]/[2]^3 = 0.50540422650393080319
+  tau(Alt_3) = -2.02e-72  (0: the fundamental of SU_q(2) has no Lambda^3)
+
+== S12 control: pentagon for E on a q-Weyl pair (U nilpotent shift, V = diag(r^k)) ==
+  V U = q^-2 U V, c = q^-1  : |E(U)E(V) - E(V)E(cUV)E(U)| = 1.96e-70
+  V U = q^-2 U V, c = q     : |E(U)E(V) - E(V)E(cUV)E(U)| = 0.673
+  V U = q^-2 U V, c = 1     : |E(U)E(V) - E(V)E(cUV)E(U)| = 0.316
+  V U = q^-2 U V, c = -q^-1 : |E(U)E(V) - E(V)E(cUV)E(U)| = 4.82
+  V U = q^2 U V, c = q^-1  : |E(U)E(V) - E(V)E(cUV)E(U)| = 88.6
+  V U = q^2 U V, c = q     : |E(U)E(V) - E(V)E(cUV)E(U)| = 109.0
+  V U = q^2 U V, c = 1     : |E(U)E(V) - E(V)E(cUV)E(U)| = 97.8
+  V U = q^2 U V, c = -q^-1 : |E(U)E(V) - E(V)E(cUV)E(U)| = 12.1
+  -> pentagon holds for VU = q^-2 UV with c = q^-1 (defect 1.96e-70)
+
+== S12: two adjacent Hecke letters in H_3 (s_0, s_1 do not q-commute) ==
+  X_i = x s_i: |X1 X0 - r X0 X1| = 1.0  (r = q^-2; 0 needed)
+    x = 0.1: pentagon defect |L - R| = 0.265388
+      connected ln tau, LHS E(U)E(V)        = -9.05568e-72  (F2: 0)
+      connected ln tau, pentagon RHS        = 0.0298594  (what the paste would force)
+      word order: ln tau(EUEVEUEV) - ln tau(EU^2 EV^2) = -0.01072385722
+    x = 0.5: pentagon defect |L - R| = 71.1486
+      connected ln tau, LHS E(U)E(V)        = 0.0  (F2: 0)
+      connected ln tau, pentagon RHS        = 1.112  (what the paste would force)
+      word order: ln tau(EUEVEUEV) - ln tau(EU^2 EV^2) = -0.08191608659
+  X_i = x P+_i: |X1 X0 - r X0 X1| = 0.247298  (r = q^-2; 0 needed)
+    x = 0.1: pentagon defect |L - R| = 0.0961623
+      connected ln tau, LHS E(U)E(V)        = 0.0  (F2: 0)
+      connected ln tau, pentagon RHS        = 0.0293892  (what the paste would force)
+      word order: ln tau(EUEVEUEV) - ln tau(EU^2 EV^2) = -0.001235377078
+    x = 0.5: pentagon defect |L - R| = 34.1125
+      connected ln tau, LHS E(U)E(V)        = 0.0  (F2: 0)
+      connected ln tau, pentagon RHS        = 0.925257  (what the paste would force)
+      word order: ln tau(EUEVEUEV) - ln tau(EU^2 EV^2) = -0.05019882918
+  kappa_4 = tau(s0 s1 s0 s1) - tau(s0^2) tau(s1^2) = -0.75270211325196540159;  -tau(P+) = -0.75270211325196540159
+  word-order connected / x^4 at x = 1e-8: -394.03683780285691598;  e1^4 kappa_4 = -394.03687693320973262
+  pentagon-RHS connected / x^2 at x = 1e-8: 1.6176802625458950754;  c e1 z^2 = 1.6176800724228397756
+
+== S9: little q-Jacobi (a = b = 1, base P = q^-2) under H, degrees <= 3 ==
+  max |<p_i, p_j>_H|, i != j: 1.21e-294;  norms: 1.0, 0.328546821371, 0.191554688054, 0.131141658319
+  (general n: Lean haarState_jacobiPoly_orthogonal, OqSU2LittleQJacobiBasis.lean:307)
+
+== Lead synthesis (1)-(3) ==
+  (1) Tr_M(-1) K = Sum q^-(2m+1) = 4.78330895804143231025950467288;  1/h = 4.78330895804143231025950467288;  diff 0.0
+      x = 0.3: Tr ln(1+xK)/Tr K = 0.28016353524083985815  f = 0.28016353524083985815  diff 1.27e-66
+      x = 1.0: Tr ln(1+xK)/Tr K = 0.8230513145803342989  f = 0.8230513145803342989  diff 8.48e-66
+      x = 2.5: Tr ln(1+xK)/Tr K = 1.700681537955528899  f = 1.700681537955528899  diff 7.47e-66
+  (2) dot action w.l = -l - 2: fixed point l = -1 = -rho (Lean dot_action_fixed_iff).
+      Lowest weight -1 <=> nodes x q^-(2m+1) <=> geometric midpoints <=> symmetric q-derivative;
+      the right-endpoint (Woronowicz) nodes q^-2k are lowest weight 0 (M(0)).
+  (3) U(x) = Sum_k ln(1 + x p^k) (dzeta/zeta, unweighted), W(x) = H(ln(1 + x zeta)) (dzeta, Haar):
+      x = 0.3: x W = 0.044966816899516391121 (= int ln(1+t) d_p t, diff 5.66e-73);  (1-p) U = 0.27824546670074066719 (= int ln(1+t) d_p t/t, diff 0.0)
+        D_p[x W] = 0.26236426446749105204   x D_p[(1-p) U] = 0.26236426446749105204   ln(1+x) = 0.26236426446749105204
+      x = 1.0: x W = 0.41782831913646636737 (= int ln(1+t) d_p t, diff 0.0);  (1-p) U = 0.80923433537181403395 (= int ln(1+t) d_p t/t, diff 0.0)
+        D_p[x W] = 0.69314718055994530942   x D_p[(1-p) U] = 0.69314718055994530942   ln(1+x) = 0.69314718055994530942
+      x = 2.5: x W = 2.0120418273438617585 (= int ln(1+t) d_p t, diff 0.0);  (1-p) U = 1.6536614024777960222 (= int ln(1+t) d_p t/t, diff 0.0)
+        D_p[x W] = 1.2527629684953679957   x D_p[(1-p) U] = 1.2527629684953679957   ln(1+x) = 1.2527629684953679957
+      => both are Jackson antiderivatives of ln(1+x): W against dt (Haar = area measure),
+         U against dt/t (dilation-invariant). Not Legendre duals. f = symmetric-node U, x -> x/q, times h.

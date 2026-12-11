@@ -16,6 +16,8 @@ description: >
   flake, post-completion one-voice, sibling-PR comment protocol)
   from `local/integration-watcher`.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /proof-integration-watcher
@@ -448,3 +450,9 @@ parent §6).
 - [ ] Conditional-class violations (Slot D
       `conditional-class-violation`) block the commit per
       Slot I invariants
+- [ ] Post-publication QA: every result block on `main` is proved
+      (explanatory narrative proof plus consistent, non-vacuous Lean), a
+      `conj:` with tracking beans, or cited to an external paper; each block
+      that is none of the three becomes a bean
+      ([`qou-content-architecture`](qou-content-architecture.md) §3, owner
+      2026-12-07)

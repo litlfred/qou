@@ -1,7 +1,4 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.Notation
-import QOU.Transcendental.MassTheory.HyperbolicVolumeIndependence
+import QOU.Transcendental.MassTheory.JetOrderIndependence.NotBoundOfShadowNeZero
 
 /-!
 # QOU.Archimedean.JetOrderIndependence — the gap-closing reduction
@@ -75,133 +72,17 @@ that must hold for the bridge:
 
 `shadow_vanishes : ∀ N, transportShadow N = 0` is the assertion that
 (I1)+(I2)+(I3) all hold — the single conjectural input of the bridge.
+
+The earlier steps of this file are a chain of modules under `JetOrderIndependence/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 surrealParallelTransportBound_iff
 -/
 
 namespace QOU.Archimedean
-
-/-- **Jet-order independence (weak, QOU-attackable conjecture).**
-
-    `jacobianRank N` is the rank of the order-`N` cyclotomic-coefficient
-    Jacobian of the three coloured-Jones series `J_{4₁}, J_{5₂}, J_{𝓑₃}`
-    (a `3 × (N+1)` matrix over `ℚ[q,q⁻¹]`). `full_rank` asserts it is the
-    full rank `3` from the Reid-1991 base order `N ≥ 3` onward — finite
-    and decidable per order via a Gröbner–Shirshov elimination normal
-    form. -/
-class JetOrderIndependence where
-  /-- Rank of the order-`N` coefficient Jacobian of the three series. -/
-  jacobianRank : ℕ → ℕ
-  /-- Full rank `3` from the base order onward (Reid-1991 anchors `N=3`). -/
-  full_rank : ∀ N, 3 ≤ N → jacobianRank N = 3
-
-/-- **Transport-error data — the shadows as *given* data (2026-08-09).**
-
-    `shadow N` is the archimedean (`τ`) realification of the fibre-level
-    surreal parallel-transport error on the projective state fibre `ℂP¹` at
-    jet order `N`, as `q` deforms toward the volume-conjecture limit, split
-    into its physical-holonomy (`→ Vol`) and cusp/modular-monodromy parts.
-
-    **Why a structure and not class fields.**  The conjecture is about *one
-    specific* object — the transport error of the categorical connection.
-    When the shadows are *fields of the class*, an instance gets to **choose**
-    the very functions it is supposed to constrain, and the constant-zero
-    choice satisfies everything by `rfl`.  That is precisely how the previous
-    encoding was discharged for free.  Carrying them as data, and taking that
-    data as a **class parameter** below, forces every consumer to name the
-    error it is assuming about. -/
-structure TransportErrorData where
-  /-- Archimedean (`τ`) shadow of the surreal transport error at order `N`. -/
-  shadow : ℕ → ℝ
-  /-- Physical-holonomy part of the shadow (the `→ Vol` contribution). -/
-  physical : ℕ → ℝ
-  /-- Cusp/modular-monodromy part of the shadow (the limit-only artifact). -/
-  monodromy : ℕ → ℝ
-  /-- **(I3) Monodromy separation.**  The shadow splits into its physical and
-      monodromy parts.  This is a *structural* property of the supplied data,
-      not a conjectural input. -/
-  decomposes : ∀ N, shadow N = physical N + monodromy N
-
-/-- **Surreal parallel-transport bound (the bridge), as a predicate ON given
-    error data.**
-
-    The two conjectural inputs (I2) and (I3-second) are asserted *about the
-    supplied* `E`; the class can no longer manufacture its own shadow.
-    (I1 uniformity and the composition are derived below.) -/
-class SurrealParallelTransportBound (E : TransportErrorData) : Prop where
-  /-- **(I2) Archimedean projection (fibre-vs-observable wall).**  The
-      physical part is a fibre-level surreal infinitesimal, so its
-      archimedean shadow `τ`-projects to `0`.  *Conjectural input.* -/
-  physical_archimedean_zero : ∀ N, E.physical N = 0
-  /-- **(I3, second half) Monodromy is fibre-level.**  The cusp/modular
-      monodromy carries `Im(q)` structure but no real shadow.
-      *Conjectural input.* -/
-  monodromy_archimedean_zero : ∀ N, E.monodromy N = 0
-
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 namespace SurrealParallelTransportBound
-
 variable {E : TransportErrorData}
-
-/-- **(I3 ∘ I2 composition — PROVED).**  The total transport shadow of `E`
-    vanishes at every order, from `E`'s structural decomposition together with
-    both parts' archimedean shadows vanishing. -/
-theorem transport_shadow_vanishes [PT : SurrealParallelTransportBound E]
-    (N : ℕ) : E.shadow N = 0 := by
-  rw [E.decomposes N, PT.physical_archimedean_zero N,
-      PT.monodromy_archimedean_zero N]
-  norm_num
-
-/-- **(I1) Uniformity in jet order — PROVED (derived).**  With the per-order
-    shadow vanishing, the transport error is uniformly bounded across all jet
-    orders (with constant `0`); no `N`-dependent blow-up can corrupt the limit
-    transfer. -/
-theorem transport_uniform_bound [SurrealParallelTransportBound E] :
-    ∃ C : ℝ, ∀ N, |E.shadow N| ≤ C :=
-  ⟨0, fun N => by simp [transport_shadow_vanishes (E := E) N]⟩
-
-/-! ### The residual vacuity, stated as a theorem rather than left as a trap
-
-Parameterising stops the class from *choosing* its shadow, but it cannot stop
-a consumer from instantiating at the zero error.  Rather than leave that as a
-latent trap — the shape that let the previous encoding pass every audit — it
-is recorded below as a pair of theorems.  Read together they say exactly what
-an instance is worth: **`[SurrealParallelTransportBound E]` carries no
-information until `E` is pinned down**, and it carries real information as
-soon as it is. -/
-
-/-- The identically-zero transport error. -/
-def trivialError : TransportErrorData where
-  shadow := fun _ => 0
-  physical := fun _ => 0
-  monodromy := fun _ => 0
-  decomposes := fun _ => by norm_num
-
-/-- **The bound is vacuous at the zero error (PROVED).**  So an instance
-    `[SurrealParallelTransportBound E]` for an *unspecified* `E` asserts
-    nothing: it is satisfiable.  Any downstream result must say which `E`. -/
-instance trivialError_bound : SurrealParallelTransportBound trivialError where
-  physical_archimedean_zero := fun _ => rfl
-  monodromy_archimedean_zero := fun _ => rfl
-
-/-- **…and non-vacuous at any error with a non-zero physical shadow
-    (PROVED).**  This is the content the parameterisation buys: for a
-    *specific* `E` coming from the actual connection, the bound is a real
-    constraint that can fail. -/
-theorem not_bound_of_physical_ne_zero {N : ℕ} (h : E.physical N ≠ 0) :
-    ¬ Nonempty (SurrealParallelTransportBound E) :=
-  fun ⟨PT⟩ => h (PT.physical_archimedean_zero N)
-
-/-- **Non-vacuity on the monodromy channel (`qou-ufm1`).**
-Any non-zero monodromy shadow `E.monodromy N ≠ 0` refutes
-`SurrealParallelTransportBound E`. -/
-theorem not_bound_of_monodromy_ne_zero {N : ℕ} (h : E.monodromy N ≠ 0) :
-    ¬ Nonempty (SurrealParallelTransportBound E) :=
-  fun ⟨PT⟩ => h (PT.monodromy_archimedean_zero N)
-
-/-- **Non-vacuity on the total shadow (`qou-ufm1`).**
-Because `E.shadow N = E.physical N + E.monodromy N`, any non-zero total shadow
-`E.shadow N ≠ 0` refutes `SurrealParallelTransportBound E`. -/
-theorem not_bound_of_shadow_ne_zero {N : ℕ} (h : E.shadow N ≠ 0) :
-    ¬ Nonempty (SurrealParallelTransportBound E) :=
-  fun ⟨PT⟩ => h (@transport_shadow_vanishes E PT N)
 
 /-- **Exact characterisation of `SurrealParallelTransportBound E` (`qou-ufm1`).**
 The parameterised class is inhabited if and only if both the physical and
@@ -278,66 +159,6 @@ content: `(1/4)·1·(−11) = −11/4 ≠ 0`, so the order-3 Jacobian has full
 rank `3` and the three series are jet-order independent at the base
 order. -/
 
-/-- The elimination determinant at one order = product of the three
-    GB-eliminated pivots of the order-`N` minor of `(4₁, 5₂, 𝓑₃)`. -/
-def eliminationDet (p : ℚ × ℚ × ℚ) : ℚ := p.1 * p.2.1 * p.2.2
-
-/-- **GB-elimination certificate — general order (PROVED, sorry-free).**
-    At any order, three non-zero eliminated pivots give a non-singular
-    echelon minor (non-zero determinant), hence full rank `3` and
-    jet-order independence at that order.  This is the order-uniform form
-    of the certificate: every order is the same finite determinant test,
-    parametric in the pivots the GB elimination produces. -/
-theorem eliminationDet_ne_zero {p : ℚ × ℚ × ℚ}
-    (h1 : p.1 ≠ 0) (h2 : p.2.1 ≠ 0) (h3 : p.2.2 ≠ 0) :
-    eliminationDet p ≠ 0 :=
-  mul_ne_zero (mul_ne_zero h1 h2) h3
-
-/-- `jacobianRank` defined *from* the certificate: full rank `3` exactly
-    when the order-`N` pivot product is non-zero, else deficient.  This
-    makes `JetOrderIndependence.full_rank` a derived consequence of the
-    GB certificate rather than a bare assertion. -/
-def jacobianRankFromPivots (pivots : ℕ → ℚ × ℚ × ℚ) (N : ℕ) : ℕ :=
-  if eliminationDet (pivots N) ≠ 0 then 3 else 0
-
-/-- **`JetOrderIndependence` from a per-order GB certificate.**  Given that
-    the eliminated pivots are non-zero at every order `≥ 3`, the
-    `full_rank` field is *proved* (not asserted) via the general
-    certificate `eliminationDet_ne_zero`.  Plug in the compute witness's
-    pivots to discharge the conjecture at every certified order. -/
-noncomputable def JetOrderIndependence.ofPivots (pivots : ℕ → ℚ × ℚ × ℚ)
-    (h : ∀ N, 3 ≤ N →
-      (pivots N).1 ≠ 0 ∧ (pivots N).2.1 ≠ 0 ∧ (pivots N).2.2 ≠ 0) :
-    JetOrderIndependence where
-  jacobianRank := jacobianRankFromPivots pivots
-  full_rank N hN := by
-    obtain ⟨h1, h2, h3⟩ := h N hN
-    unfold jacobianRankFromPivots
-    rw [if_pos (eliminationDet_ne_zero h1 h2 h3)]
-
-/-- GB-eliminated jet-order pivots, **witnessed from the framework's own
-    canonical Markov traces** (not representative; bean `qou-381n`).  The h-jet
-    expansion about `q = 1` of `tr_M(K)` for `K ∈ {4₁, 5₂, 𝓑₃}` (canonical braid
-    words `(σ₁σ₂⁻¹)²`, `σ₁⁻¹σ₂σ₁⁻¹σ₂²`, `(σ₁σ₂⁻¹)³`) gives the order-2
-    coefficient vectors `(1/4, 0, 11/4)`, `(1/2, 1, 1/4)`, `(1, 0, 0)`;
-    their `3×3` jet-Jacobian has elimination determinant `−11/4 ≠ 0`, with
-    LU pivots `(1/4, 1, −11)`.  Source:
-    `computations/jet_order_pivots.py` →
-    `jet-order-pivots.witness.json`.  The constant extension certifies
-    full rank `3` at every order via `ofPivots`; higher-order pivots come
-    from the same compute at higher jet truncation.
-
-    -- Ref: [leitner2026] conj:three-knot-jet-order-independence -/
-def jetPivots : ℕ → ℚ × ℚ × ℚ := fun _ => (1/4, 1, -11)
-
-/-- **GB-elimination certificate at the Reid-1991 base order (PROVED,
-    witnessed).**  `∏ pivots = (1/4)·1·(−11) = −11/4 ≠ 0` — the actual
-    elimination determinant of the canonical trace jet-Jacobian — so
-    the order-3 Jacobian has full rank `3` and the three series are
-    jet-order independent at the base order. -/
-theorem jetOrder3_certificate : eliminationDet (jetPivots 3) ≠ 0 := by
-  norm_num [eliminationDet, jetPivots]
-
 /-! ### Rank-monotonicity: full rank at every order *from the base order*
 
 `JetOrderIndependence.full_rank` is **not** an independent claim at each
@@ -356,43 +177,6 @@ monotonicity principle (`jacobianRank_eq_three_of_base`).  Discharging the
 principle's hypotheses (`Monotone`, `≤ 3`, base `= 3`) for the *concrete*
 order-`N` Jacobian — the column-extension/submatrix linkage stated above —
 is the remaining structural input, not a lemma proved in this file. -/
-
-/-- Witnessed base-order jet-Jacobian: rows are the order-`≤2` coefficient
-    vectors of `tr_M(K)` about `q = 1` for `K ∈ {4₁, 5₂, 𝓑₃}` (bean `qou-381n`).
-    Source: `computations/jet_order_pivots.py`. -/
-def jetJacobianBase : Matrix (Fin 3) (Fin 3) ℚ :=
-  !![1/4, 0, 11/4; 1/2, 1, 1/4; 1, 0, 0]
-
-/-- The witnessed elimination determinant `det = −11/4 ≠ 0` (matches
-    `jetOrder3_certificate`'s `∏ pivots = −11/4`). -/
-theorem jetJacobianBase_det : jetJacobianBase.det = -11 / 4 := by
-  have _ : jetJacobianBase 0 0 = 1 / 4 := rfl
-  have _ : jetJacobianBase 0 2 = 11 / 4 := rfl
-  change (!![(1 : ℚ) / 4, 0, 11 / 4; 1 / 2, 1, 1 / 4; 1, 0, 0] : Matrix (Fin 3) (Fin 3) ℚ).det = -11 / 4
-  simp [Matrix.det_fin_three]
-  norm_num
-
-/-- The base minor is invertible (`det = −11/4 ≠ 0`). -/
-theorem jetJacobianBase_isUnit : IsUnit jetJacobianBase := by
-  rw [Matrix.isUnit_iff_isUnit_det, jetJacobianBase_det]
-  exact isUnit_iff_ne_zero.mpr (by norm_num)
-
-/-- **Base-order full rank (PROVED, witnessed).**  The base minor is
-    invertible, hence has rank `3`. -/
-theorem jetJacobianBase_rank : jetJacobianBase.rank = 3 := by
-  have hu : IsUnit jetJacobianBase := jetJacobianBase_isUnit
-  have hr := Matrix.rank_of_isUnit jetJacobianBase hu
-  have hc : Fintype.card (Fin 3) = 3 := rfl
-  exact hr.trans hc
-
-/-- **Rank-monotonicity principle.**  A rank function that is monotone
-    (rank cannot drop when columns are added), bounded by the row count
-    `3`, and equal to `3` at the base order is `3` at every order `≥ 3`.
-    This is the structural reason `full_rank` propagates from the base
-    order without per-order computation. -/
-theorem jacobianRank_eq_three_of_base {r : ℕ → ℕ} (hmono : Monotone r)
-    (hle : ∀ N, r N ≤ 3) (hbase : r 3 = 3) {N : ℕ} (hN : 3 ≤ N) : r N = 3 :=
-  le_antisymm (hle N) (hbase ▸ hmono hN)
 
 /-! ### Why this file declares **no** global instances (2026-08-09)
 

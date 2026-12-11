@@ -75,14 +75,14 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
+import QOU.Core.QStep
 
 namespace QOU.Hecke.FlavourSplitThreeChannelWeight
 
 variable {R : Type*} [Field R]
 
 /-- `h = q - q⁻¹`. -/
-noncomputable def hOf (q : R) : R := q - q⁻¹
-
+noncomputable def hOf (q : R) : R := QStep.stepTwo q q⁻¹
 /-- The convention-D Markov parameter `z_D = q³/(q²+1)`. -/
 noncomputable def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
 

@@ -20,7 +20,7 @@
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-namespace QOU.QBeta.CuspWindingLattice
+namespace CuspWindingLattice
 
 /-- The cusp winding lattice norm form G(m,ℓ) = (2m+ℓ)² - 3ℓ²
     At the longitude winding (m,ℓ) = (0,1), G(0,1) = -2 (the q→1 shadow of c₃) -/
@@ -38,4 +38,4 @@ theorem G_meridian : G 1 0 = 4 := by
 theorem G_is_norm_form (m ℓ : ℤ) : G m ℓ = (2 * m + ℓ) ^ 2 - 3 * ℓ ^ 2 := by
   rfl
 
-end QOU.QBeta.CuspWindingLattice
+end CuspWindingLattice

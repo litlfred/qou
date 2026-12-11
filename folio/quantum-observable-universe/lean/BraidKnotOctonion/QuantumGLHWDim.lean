@@ -29,7 +29,7 @@ whose complete-reducibility step uses an anisotropic dot product. The any-field 
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.SchurWeyl.JimboGL QOU.Mathlib YoungDiagram
+open QOU.SchurWeyl.JimboGL QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion YoungDiagram
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
 

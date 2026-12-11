@@ -25,6 +25,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevRatioExpansion.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianThetaBound.lean
+
+Archimedean step: T2 sum_kashaevProd_window_sandwich (the window sum sandwiched by its log bounds).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze

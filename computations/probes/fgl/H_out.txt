@@ -1,0 +1,12 @@
+ln H_q  = -lam**3 + lam**2 - 2*lam
+ln(1+o)^-2 = lam**2 - 2*lam
+H1a PASS
+H1b PASS
+H2a PASS
+H2b_linear_coeff_same_-2 PASS
+H2c_PREREG_FAILED_quad_agree_cubic_differs PASS
+H3_grouplike_(1+o)/(1-o) PASS
+H3_decoy_(1+o)_not_grouplike PASS
+H4_not_bar_even PASS
+H4_LR_bar_even PASS
+REPORT ONLY (not scored, no target) at q0=1.1099785827513808: H_q = 0.819760321364  (1+o)^-2 = 0.820522331427

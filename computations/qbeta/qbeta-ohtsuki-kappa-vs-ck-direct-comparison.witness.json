@@ -3,12 +3,12 @@
   "description": "Direct \u03ba_n (4\u2081 Ohtsuki/CS saddle) vs c_k (Q_\u03b2 ladder) comparison: independent \u03ba\u2081,\u03ba\u2082 reproduction + four obstructions (sign, no-rescale, field, convergence) + Deliverable-1 SP1 smoothness wall on Route A's 4.075. Honest negative: c_k is NOT the figure-eight CS series.",
   "audit_only": true,
   "tier": "numerical-exact (closed-form \u03ba + structural obstructions)",
-  "computedAt": "2026-08-01T19:56:38.911153+00:00",
-  "commitSha": "3481f90c52d518ef41cbc4d07332ed09f7e351b8",
+  "computedAt": "2026-12-06T04:48:53.297688+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "engine": "mpmath",
-  "engineVersion": "1.3.0",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_ohtsuki_kappa_vs_ck_direct_comparison.py",
-  "scriptHash": "19505c374bd4",
+  "scriptHash": "52ec0ff1ebbb",
   "assertions": [
     {
       "name": "kappa1_reproduced_geometrically",
@@ -60,7 +60,7 @@
       "kappa4": "13.09477492638167"
     },
     "c2": "-1 (Taylor-exact, Lean-proved)",
-    "c3_extract_at_q0": "-2.069342577115168",
+    "c3_extract_at_q0": "-1.760454858332441",
     "u_ladder_q0": "0.008517234550156142",
     "rescale_lambda": "-1.80434911229",
     "rescale_predicts_c3": "2.38016528926",
@@ -70,7 +70,7 @@
       "3.63096",
       "4.933"
     ],
-    "qstar_S_zero": "1.1099785930315232884",
+    "qstar_S_zero": "1.1099785125586238396",
     "magnitude_offset_ratio": "4.0873015873",
     "verdict": "HONEST NEGATIVE (a win). The Q_\u03b2 c_k ladder is NOT the figure-eight Ohtsuki/Chern\u2013Simons perturbative series. Four independent obstructions: (B0/B1) raw SIGN \u2014 all \u03ba_n > 0 (\u03ba\u2081..\u2084 = 0.554, 0.731, 2.655, 13.09), both c_2 = \u22121 and c_3 \u2248 \u22122.07 < 0; (B2) NO real rescaling u\u21a6\u03bbu aligns them (\u03ba\u2081>0,c\u2082<0 force \u03bb<0, then \u03ba\u2082\u03bb\u00b2>0 \u2260 c\u2083<0); (B3) FIELD \u2014 \u03ba_n carry \u03c0^n (transcendental, \u211a(\u221a3)\u00b7\u03c0^\u2308n/2\u2309) while c_2 = \u22121 \u2208 \u211a; (B4) CONVERGENCE \u2014 \u03ba_n is a divergent Gevrey-1 asymptotic series, the c_k ladder is convergent at u\u22480.0085. (C) The geometric saddle Im \ud835\udd19\u2084\u2081 is SMOOTH (\u2248+0.055) and provably (SP1 wall) cannot produce Route A's 4.075, which is anchor-offset arithmetic near the S-zero q*, not a saddle period. This CONFIRMS the standing corpus position (the 4\u2081 resurgence action \u2192 Q_\u03b2 observable action bridge is OPEN) from the direct-comparison side, and reproduces \u03ba\u2081, \u03ba\u2082 independently. No c_k wired; no instance; u(q\u2080) and S_eq stay OPEN."
   },
@@ -81,5 +81,9 @@
     "ck_source": "Q_\u03b2 Taylor ladder in u=b\u00b7\u210f_q\u00b2 at q\u2080 (c_2 Taylor-exact, c_3 q\u2080-extract)",
     "route_a": "docs/audits/2026-08-01-bring-embedding-magnitude.md (4.075 = anchor-offset ratio, SP1 smoothness wall)",
     "anti_fit": "\u03ba_n never tuned to c_k or 4.075; no c_k wired; SDeformedVolumeChannel + u(q\u2080) stay OPEN"
-  }
+  },
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

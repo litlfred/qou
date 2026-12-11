@@ -1,0 +1,47 @@
+II, 5. Die allgemeinen Gleichungen fünften Grades. 253
+
+collineation eine lineare Transformation der Linieneoordinaten ent-
+spricht. Die Möglichkeit, unsere Gleichung der a; auf ein ternäres
+Formenproblem zu reduciren, erscheint so als ein unmittelbarer Ausfluss
+der elementaren Anschauungen der Liniengeometrie. Dies ist der eigent-
+liche Gesichtspunkt, unter welchem ich die zweite Methode betrachtet
+sehen möchte. —
+
+$ 8. Vergleich unserer beiden Methoden.
+
+Die beiden Methoden zur Auflösung der Gleichung fünften Grades,
+welche wir einander gegenüberstellten, sind jedenfalls, wie schon aus
+den Betrachtungen von $ 1 des gegenwärtigen Kapitels hervorgeht,
+auf das Engste verwandt: wir wollen hier zeigen, dass sie überhaupt
+nur unwesentlich verschieden sind, indem jede Ikosaedergleichung,
+welche einer vorgegebenen Gleichung fünften Grades vermöge der
+einen Methode zugeordnet wird, immer auch durch die andere Me-
+thode abgeleitet werden kann.
+
+Der Uebergang, welcher in diesem Sinne von der ersten Methode
+zur zweiten führt, ist ohne Weiteres deutlich. Um einen Punkt y der
+Hauptfläche dem Punkte & covariant zuzuordnen, haben wir soeben
+(in $ 2) zuvörderst eine zu x covariante Gerade construirt, mit der
+wir dann die Hauptfläche geschnitten haben. Eben diese Gerade
+können wir jetzt als speciellen linearen Complex der zweiten Methode zu
+Grunde legen: wir haben uns nur die zugehörigen Coordinaten a; zu
+berechnen. Bilden wir dann das entsprechende Problem der A, so
+wird die eine der zwei Ikosaedergleichungen, durch welche wir dieses
+Problem erledigen können, mit der Ikosaedergleichung, zu der die Be-
+stimmung der y, führt, ohne Weiteres identisch sein.
+
+Die Umkehr dieser Betrachtung ist nicht viel complieirter. Wir
+nehmen an, wir haben vermöge unserer zweiten Methode der Gleichung
+fünften Grades eine Ikosaedergleichung, also dem Punkte x eine Er-
+zeugende A der Hauptfläche coordinirt. Dann können wir jedesmal auf
+rationalem Wege (und zwar auf mannigfache Weise) einen Punkt y an-
+geben, der auf der Erzeugenden A liegt: wir brauchen z. B. die y, nur
+den W,(A) oder den anderen in der Hauptresolvente der Ikosaeder-
+gleichung auftretenden Ausdrücken proportional zu setzen. Dieser
+Punkt y ist aber dem Punkte x jedenfalls in covarianter Weise zugeordnet;
+wir haben also ohne Weiteres eine Tschirnhaustransformation, welche dem
+Punkte x einen Punkt y der Hauptfläche coordinirt. Legen wir jetzt
+diese Tschirnhaustransformation unserer ersten Methode zu Grunde,
+so kommen wir natürlich zur anfänglichen Ikosaedergleichung zurück.
+
+Wir können in diesem Sinne sagen, dass im Grunde nur eine

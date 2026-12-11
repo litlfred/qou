@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ueda-k3-mirror",
+  "type": "article-journal",
+  "title": "Mirror symmetry and K3 surfaces",
+  "author": [
+    {
+      "family": "Ueda",
+      "given": "Kazushi"
+    }
+  ],
+  "container-title": "survey",
+  "note": "Table of the 14 exceptional unimodal singularities with weights, Dolgachev and Gabrielov numbers (W12: (4,5,10;20), (2,5,5)/(2,5,5); E13: (2,4,5)/(2,3,8), dual Z11). Venue/year UNVERIFIED. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

@@ -6,6 +6,9 @@ Applies Hopf linking, color-tube threading, and Skein crossing changes
 to torus knot generators, computing masses relative to q ≈ 1.10997.
 Compares results against CODATA/AME2020 atomic masses.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import math
 import sys
@@ -44,55 +47,55 @@ q_inv_half = 1.0 / q_half
 # means 2.029883212819307 in every other file in the corpus. Removed rather
 # than corrected: the canonical constant is already imported.
 VOL_4_1 = VOL_4_1_CANONICAL  # figure-eight knot (2.029883212819307)
-VOL_5_2 = 2.8281220883      # three-twist knot (from SnapPy)
+VOL_5_2 = _NI.VOL_THREE_TWIST_10DP      # three-twist knot (from SnapPy)
 VOL_5_1 = 0.0               # cinquefoil (torus knot, zero volume)
 VOL_TREFOIL = 0.0            # trefoil (torus knot, zero volume)
 
 # ── CODATA 2022 / PDG 2024 / AME2020 reference values (MeV/c²) ──────
 CODATA = {
     "electron":    float(M_E_MEV),
-    "muon":      105.6583755,
-    "tau":      1776.86,
+    "muon":      _NI.M_MU_MEV,
+    "tau":      _NI.M_TAU_MEV_PDG2018,
     "proton":    float(M_P_MEV_VALIDATION),
     "neutron":   float(M_N_MEV_VALIDATION),
     "deuteron": float(M_DEUTERON_MEV_VALIDATION),
     "He-3":     float(M_HE3_MEV_VALIDATION),
     "He-4":     float(M_HE4_MEV_VALIDATION),
-    "Li-6":     5601.518,
-    "Li-7":     6533.833,
-    "Be-9":     8392.750,
-    "B-10":     9324.436,
-    "B-11":    10252.547,
-    "C-12":    11174.862,
-    "C-13":    12109.482,
-    "N-14":    13040.203,
-    "N-15":    13968.935,
-    "O-16":    14895.079,
-    "F-19":    17692.300,
-    "Ne-20":   18617.728,
-    "Na-23":   21409.175,
-    "Mg-24":   22335.795,
-    "Al-27":   25126.507,
-    "Si-28":   26053.195,
+    "Li-6":     _NI.AME2020_NUCLEAR_MASS_Li6_MEV,
+    "Li-7":     _NI.AME2020_NUCLEAR_MASS_Li7_MEV,
+    "Be-9":     _NI.AME2020_NUCLEAR_MASS_Be9_MEV,
+    "B-10":     _NI.AME2020_NUCLEAR_MASS_B10_MEV,
+    "B-11":    _NI.AME2020_NUCLEAR_MASS_B11_MEV,
+    "C-12":    _NI.AME2020_NUCLEAR_MASS_C12_MEV,
+    "C-13":    _NI.AME2020_NUCLEAR_MASS_C13_MEV,
+    "N-14":    _NI.AME2020_NUCLEAR_MASS_N14_MEV,
+    "N-15":    _NI.AME2020_NUCLEAR_MASS_N15_MEV,
+    "O-16":    _NI.AME2020_NUCLEAR_MASS_O16_MEV,
+    "F-19":    _NI.AME2020_NUCLEAR_MASS_F19_MEV,
+    "Ne-20":   _NI.AME2020_NUCLEAR_MASS_Ne20_MEV,
+    "Na-23":   _NI.AME2020_NUCLEAR_MASS_Na23_MEV,
+    "Mg-24":   _NI.AME2020_NUCLEAR_MASS_Mg24_MEV,
+    "Al-27":   _NI.AME2020_NUCLEAR_MASS_Al27_MEV,
+    "Si-28":   _NI.AME2020_NUCLEAR_MASS_Si28_MEV,
     "P-31":    28844.002,
     "S-32":    29770.773,
-    "Fe-56":   52089.801,
+    "Fe-56":   _NI.AME2020_NUCLEAR_MASS_Fe56_MEV,
 }
 
 # Nuclear binding energies B/A (MeV per nucleon) from AME2020
 BINDING_PER_A = {
-    "D":    1.1122,  # deuteron
-    "He-3": 2.5727,
-    "He-4": 7.0739,
-    "Li-6": 5.3325,
-    "Li-7": 5.6063,
-    "Be-9": 6.4628,
-    "B-10": 6.4752,
-    "B-11": 6.9277,
-    "C-12": 7.6801,
-    "N-14": 7.4756,
-    "O-16": 7.9762,
-    "Fe-56": 8.7903,
+    "D":    _NI.AME2020_BA_H2_MEV,  # deuteron
+    "He-3": _NI.AME2020_BA_He3_MEV,
+    "He-4": _NI.AME2020_BA_He4_MEV,
+    "Li-6": _NI.AME2020_BA_Li6_MEV,
+    "Li-7": _NI.AME2020_BA_Li7_MEV,
+    "Be-9": _NI.AME2020_BA_Be9_MEV,
+    "B-10": _NI.AME2020_BA_B10_MEV,
+    "B-11": _NI.AME2020_BA_B11_MEV,
+    "C-12": _NI.AME2020_BA_C12_MEV,
+    "N-14": _NI.AME2020_BA_N14_MEV,
+    "O-16": _NI.AME2020_BA_O16_MEV,
+    "Fe-56": _NI.AME2020_BA_Fe56_MEV,
 }
 
 
@@ -262,9 +265,9 @@ nuclei = [
     Nucleus("Nitrogen-14", "¹⁴N",  7, 7,  "7𝔭 ⋈ 7𝔫 ⋈ 7T_{2,3}",           BINDING_PER_A["N-14"]),
     Nucleus("Oxygen-16",   "¹⁶O",  8, 8,  "8𝔭 ⋈ 8𝔫 ⋈ 8T_{2,3}",           BINDING_PER_A["O-16"]),
     Nucleus("Neon-20",     "²⁰Ne", 10, 10, "10𝔭 ⋈ 10𝔫 ⋈ 10T_{2,3}",       7.0221),
-    Nucleus("Sodium-23",   "²³Na", 11, 12, "11𝔭 ⋈ 12𝔫 ⋈ 11T_{2,3}",       8.1115),
-    Nucleus("Magnesium-24","²⁴Mg", 12, 12, "12𝔭 ⋈ 12𝔫 ⋈ 12T_{2,3}",       8.2607),
-    Nucleus("Silicon-28",  "²⁸Si", 14, 14, "14𝔭 ⋈ 14𝔫 ⋈ 14T_{2,3}",       8.4477),
+    Nucleus("Sodium-23",   "²³Na", 11, 12, "11𝔭 ⋈ 12𝔫 ⋈ 11T_{2,3}",       _NI.AME2020_BA_Na23_MEV),
+    Nucleus("Magnesium-24","²⁴Mg", 12, 12, "12𝔭 ⋈ 12𝔫 ⋈ 12T_{2,3}",       _NI.AME2020_BA_Mg24_MEV),
+    Nucleus("Silicon-28",  "²⁸Si", 14, 14, "14𝔭 ⋈ 14𝔫 ⋈ 14T_{2,3}",       _NI.AME2020_BA_Si28_MEV),
     Nucleus("Iron-56",     "⁵⁶Fe", 26, 30, "26𝔭 ⋈ 30𝔫 ⋈ 26T_{2,3}",       BINDING_PER_A["Fe-56"]),
 ]
 

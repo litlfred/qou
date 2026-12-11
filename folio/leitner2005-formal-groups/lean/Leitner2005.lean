@@ -5,8 +5,11 @@ import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.DistPresentation
+import Leitner2005.Thesis.Errata
+import Leitner2005.Thesis.ErrataFormalGroupLaw
 import Leitner2005.Thesis.FormalGroups
 import Leitner2005.Thesis.Items
+import Leitner2005.Thesis.Multiplicative
 import Leitner2005.Thesis.Pending
 
 /-!
@@ -34,6 +37,7 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 `Leitner2005`, `Leitner2005.DistPresentation`):
 * `Thesis.Basic`: the thesis's definitions and erratum E3.9;
 * `Thesis.Items`: thesis-numbered aliases of the general results;
+* `Thesis.Multiplicative` (imports `QOU`): the multiplicative law `x + y + xy` (Ex. 4.1.9);
 * `Thesis.Pending`: Prop. 2.2.5, statement formalized, proof pending (`sorry`);
 * `Thesis.DistPresentation`, `Thesis.FormalGroups` (import `QOU`): the presentation of `Dist(G)`
   (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13).

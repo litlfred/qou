@@ -30,7 +30,11 @@ $$
 
 *where $\Phi_1^{\mathrm{separated}} = 2 \times \Phi_1^{H}$ is the $\Phi_1$ of two isolated hydrogen atoms.*
 
-*Strong duality holds. The optimal $y_{\mathrm{cov}}^*$ equals the binding energy per shared electron. At $q_0$:*
+*The optimal $y_{\mathrm{cov}}^*$ is the binding energy per shared electron, and it is positive.*
+
+**What is proved and what is conjectured.** The dual has one upper bound on $y_{\mathrm{cov}}$ for each ordering $\pi$, so its optimum is the least of them, $y_{\mathrm{cov}}^* = \Phi_1^{\mathrm{separated}} - \min_{\pi} \Phi_1^{H_2}(\pi)$, for any values of $\Phi_1$. This part is unconditional. The conjecture is that the minimum over $\pi$ is attained at the interleaved ordering and that $y_{\mathrm{cov}}^* > 0$.
+
+The ingredients at $q_0$ evaluate as follows.
 
 ### Numerical evaluation
 

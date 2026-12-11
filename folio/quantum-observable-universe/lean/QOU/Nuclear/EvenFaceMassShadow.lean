@@ -46,6 +46,7 @@ Sorry-free.
 import QOU.Nuclear.OddDecayWeightParity
 
 namespace QOU.QBeta.EvenFaceMassShadow
+open _root_.ZBarParity
 
 variable {R : Type*} [CommRing R] (σ : R →+* R)
 
@@ -65,7 +66,7 @@ theorem evenFace_carries_shadow {S : Type*} [Field S]
     (qCubic e o : R) (hsplit : qCubic = e + o)
     (he : IsEvenFace σ e) (ho : σ o = -o) (h2 : (2 : S) ≠ 0) :
     φ qCubic = φ e :=
-  QOU.QBeta.shadow_carried_by_even_part σ φ hcomm qCubic e o hsplit he ho h2
+  ZBarParity.shadow_carried_by_even_part σ φ hcomm qCubic e o hsplit he ho h2
 
 /-- **The odd face is classically inert.** The bar-odd decay face `o` is
     annihilated by every bar-compatible evaluation into a characteristic-`≠ 2`
@@ -75,7 +76,7 @@ theorem oddFace_shadow_null {S : Type*} [Field S]
     (φ : R →+* S) (hcomm : φ.comp σ = φ)
     (o : R) (ho : σ o = -o) (h2 : (2 : S) ≠ 0) :
     φ o = 0 := by
-  have h := QOU.QBeta.fixed_eval_two_mul_kills_bar_odd σ φ hcomm o ho
+  have h := ZBarParity.fixed_eval_two_mul_kills_bar_odd σ φ hcomm o ho
   exact (mul_eq_zero.mp h).resolve_left h2
 
 /-- **The graded split is canonical (unique).** Over a characteristic-`≠ 2`
@@ -102,7 +103,7 @@ theorem parity_decomposition_unique {F : Type*} [Field F] (σF : F →+* F)
     rw [hd, map_sub, ho', ho]; ring
   -- Both parities force d = 0 in characteristic ≠ 2.
   have hde : e - e' = 0 :=
-    QOU.QBeta.bar_even_ne_bar_odd_of_ne_zero σF (e - e') hd_even hd_odd h2
+    ZBarParity.bar_even_ne_bar_odd_of_ne_zero σF (e - e') hd_even hd_odd h2
   have hee : e = e' := by linear_combination hde
   refine ⟨hee, ?_⟩
   -- With the even parts equal, the odd parts agree by cancelling in the split.

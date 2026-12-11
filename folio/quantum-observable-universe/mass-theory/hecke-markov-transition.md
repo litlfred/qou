@@ -11,7 +11,7 @@ $$
 *satisfy $e_+^{(i)} + e_-^{(i)} = 1$, $(e_\pm^{(i)})^2 = e_\pm^{(i)}$, and $e_+^{(i)} e_-^{(i)} = 0$. They reconstruct the generator as $\sigma_i = q \cdot e_+^{(i)} - q^{-1} \cdot e_-^{(i)}$.*
 
 **(ii)** *Transition probabilities.*
-*The symmetric and antisymmetric transition probabilities are $p_+ = q^2/(q^2 + 1)$ and $p_- = 1/(q^2 + 1)$. The stochastic transition operator at generator $i$ is $K_i = p_+ \cdot \mathrm{id} + p_- \cdot s_i$, a row-stochastic matrix. The system stays in its configuration with probability $p_+$ or transposes with probability $p_-$.*
+*The symmetric and antisymmetric transition probabilities are $p_+ = q^2/(q^2 + 1)$ and $p_- = 1/(q^2 + 1)$. The stochastic transition operator at generator $i$ is $K_i = p_+ \cdot \mathrm{id} + p_- \cdot s_i$, a row-stochastic matrix. The system stays in its configuration with probability $p_+$ or transposes with probability $p_-$. The operators $K_i$ do not satisfy the braid relation: $K_1K_2K_1 - K_2K_1K_2 = p_+^2\,p_-\,(s_1 - s_2) \neq 0$, so $\sigma_i \mapsto K_i$ is not a representation of $B_n$.*
 
 **(iii)** *Markov property as memorylessness.*
 *For every $x \in H_{n-1}(R, q)$, $\mathrm{tr}_M(x\,\sigma_n) = z \cdot \mathrm{tr}_M(x)$: the contribution of the generator $\sigma_n$ is the scalar $z$, independent of the element $x$ of $H_{n-1}(R, q)$ preceding it.*

@@ -61,8 +61,8 @@ theorem qBracket_eq_canonical (q : R) (n : ℕ) :
   unfold qBracket
   split_ifs with h
   · subst h
-    simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]
-  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg,
+    simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
+  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, zpow_neg,
       zpow_natCast, inv_pow]
 
 @[simp]

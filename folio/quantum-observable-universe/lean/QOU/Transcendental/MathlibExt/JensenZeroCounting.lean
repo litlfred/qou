@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic
 Bean `qou-bp5n`. Mathlib v4.24.0 already has Jensen's formula
 (`MeromorphicOn.circleAverage_log_norm`) and the Nevanlinna logarithmic counting
 function (`ValueDistribution.logCounting`). Nothing here rebuilds them. This file
-specialises them to the form the Hadamard factorization (`QOU.Mathlib.HadamardFactorization`,
+specialises them to the form the Hadamard factorization (`HadamardFactorization`,
 PI-4/PI-5) consumes.
 
 * `jensen_entire` — the classical Jensen formula for an entire `f` with `f 0 ≠ 0`:
@@ -33,7 +33,7 @@ PI-4/PI-5) consumes.
 
 open Real Metric Set Function
 
-namespace QOU.Mathlib.JensenZeroCounting
+namespace JensenZeroCounting
 
 /-- The divisor of an analytic function vanishes at a point where the function is nonzero. -/
 lemma divisor_eq_zero_of_ne_zero {f : ℂ → ℂ} {U : Set ℂ} (hf : AnalyticOnNhd ℂ f U)
@@ -158,4 +158,4 @@ theorem zero_count_le {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hf0 : f 0 �
     · rw [le_mul_inv_iff₀ (norm_pos_iff.mpr hu0)]
       linarith
 
-end QOU.Mathlib.JensenZeroCounting
+end JensenZeroCounting

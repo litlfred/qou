@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "cherednik1998-qzeta",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/9804099v3.pdf",
+  "sha256": "421a42ddce35d0d1fcaf7e6d517b61755ad2b525f64591db8972ef3a17c9358e"
+ },
+ "provenance": {
+  "title": "On q-analogues of Riemann's zeta",
+  "authors": "Ivan Cherednik",
+  "year": 1998
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

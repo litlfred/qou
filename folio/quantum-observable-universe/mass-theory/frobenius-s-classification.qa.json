@@ -66,6 +66,24 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "frobenius-s-classification.lean:84-91 `theorem frobenius_s_classification : let c : FrobeniusClassification := {} … termEigenvalue c.H_A2 c.Phi_3 = .odd := by … rfl` over default fields :66-69 `Phi_2 : SEigenvalue := .even`, `Phi_3 : SEigenvalue := .odd` — claimed eigenvalues are definitions; Φ₂/Φ₃ parity enter mass_S_difference only as hypotheses (:125-126)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "bd7aafe6889b",
+          "ts": "4677bc03a84a",
+          "lean": "29a525b275be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T18:23:58.000Z",
+        "reviewed_sha": "3fa167cfb114d465f6322c5e13bf43a3b63d71a3",
+        "evidence": "frobenius-s-classification.lean: frobenius_s_classification (σ : K →+* K) (hσ : σ q = q⁻¹) (Ps) (hscope : ∀ P ∈ Ps, NucleonPrimitive q P) proves χsym(SX)χalt(SX) = χsym(X)χalt(X) and χsym(SX)χsym(X) = χalt(SX)χalt(X) for X = chainProd Ps (Φ₂ even, Φ₃ odd via phi_parities); mass_S_difference gives the two S-odd channels; sigma_plus_one_ratio_not_inverted shows the scope is needed. Matches the statement's scope hypothesis and conclusions."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -402,6 +420,42 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "bd7aafe6889b",
+          "ts": "191070148da7",
+          "lean": "1d6a46c069af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:24.000Z",
+        "reviewed_sha": "488347a31cbabe6b446e6446481fcf2cdb1a43bc",
+        "evidence": "Scope hypothesis (chains of nucleon crossing primitives) now stated in the statement."
+      },
+      {
+        "field_hash": {
+          "md": "bd7aafe6889b",
+          "ts": "b803874a2b2c",
+          "lean": "1d6a46c069af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Scope hypothesis (chains of nucleon crossing primitives) now stated in the statement."
       }
     ],
     "da-non-sequitur": [

@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # Q_β precision ladder: the algebraic primitives
@@ -19,14 +20,13 @@ factor that uses an odd power of `b` stay in
 `QOU.BraidsAndKnots.QBetaCategoricalPrecisionLadder`. The convention-C framing
 of the ladder recorded there applies here unchanged.
 
-LaTeX label: `prop:q-beta-categorical-precision-ladder`
+LaTeX label: `rem:q-beta-categorical-precision-ladder`
 -/
 
 namespace QOU.BraidKnot
 
 /-- Quantum Planck constant `ℏ_q = 1 − q⁻¹` (canonical division-free form, `qou-6bla`). -/
-noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
-
+noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 /-- Markov-Jones parameter in **convention D**, `z = q³/(q² + 1)`.
 
     **Migrated from convention C 2026-08-26 (bean `qou-cxjq`).** This read
@@ -43,7 +43,7 @@ noncomputable def hbarQ (q : ℝ) : ℝ := 1 - q⁻¹
 noncomputable def markovZ' (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
 
 /-- Quantum-integer differential `h = q − q⁻¹`. -/
-noncomputable def heckeH' (q : ℝ) : ℝ := q - q⁻¹
+noncomputable def heckeH' (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 
 /-- Single-wrap eigenphase `α = (z − 1) h / 2`. -/
 noncomputable def alpha (q : ℝ) : ℝ := (markovZ' q - 1) * heckeH' q / 2

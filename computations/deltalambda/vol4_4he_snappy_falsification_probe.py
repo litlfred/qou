@@ -37,12 +37,15 @@ canonical-knot-ID at H₁₂, currently uncomputed), or the n=4 term is not a si
 link volume (consistent with binding_link_volumes.py: "A-dependence is not in a
 single binding-link volume"). Nothing wired; no tier change.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import json
 import datetime
 from pathlib import Path
 
 PRED_VOL4 = 8.048           # from theta_mn_bondcount_linearchain.py (pre-registered)
-CORPUS = {"L6a4": 7.327724753417752, "8_11": 8.286316817806593}
+CORPUS = {"L6a4": _NI.VOL_BORROMEAN_15DP, "8_11": _NI.VOL_8_11_15DP_ALT2}
 CANDIDATES = [
     ("L8n8", "4-component brunnian (Borromean analogue)"),
     ("L8a21", "4-chain (linear-chain closure)"),

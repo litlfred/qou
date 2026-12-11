@@ -2,6 +2,8 @@
 name: post-merge-rebuild
 description: Rebuild and publish qou's site after a merge to main, from an agent's checkout, because GitHub Actions is not enabled on push. Run after every merge to main.
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # post-merge-rebuild
@@ -60,11 +62,14 @@ it, then rebuild. Exit 3 means the root layer mounts are absent; run
 ## Lean ratchets (post-merge QA, run by hand)
 
 After a merge, on `main`, run `scripts/transcendental-boundary-audit.py --check`
-(analytic results stay in `QOU/Transcendental/`) and `scripts/base-ring-audit.py
+(analytic results stay in `QOU/Transcendental/`), `scripts/coev-routing-audit.py --check`
+(non-constructive content there routes through a rate, a resolution or a named `[Coev]`
+conjecture) and `scripts/base-ring-audit.py
 --check` (§7c: no new `[Field _]` / `[DivisionRing _]` binder or `field_simp` on the
-algebraic side; restate over a ring, with `q : Rˣ` for an invertible parameter).
-Both baselines only shrink. A red result becomes a bean and a follow-up PR; neither
-is a pre-merge gate, and neither stops the publish. They are not yet wired into
+algebraic side; restate over a ring, with `q : Rˣ` for an invertible parameter), and
+`scripts/mathlibext-namespace-audit.py --check` (no new MathlibExt file with a `QOU.*`
+namespace; bean `qou-lwoj`). All four baselines only shrink. A red result becomes a bean and a
+follow-up PR; none is a pre-merge gate, and none stops the publish. They are not yet wired into
 `publish-main-local.sh`: that file is fenced for the public release, and wiring it
 waits on the owner's card.
 

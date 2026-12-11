@@ -56,6 +56,7 @@ LaTeX label: `thm:cocasimir-markov-descent-forces-zd`
 -/
 
 namespace QOU.MassTheory.CoCasimirHecke
+open _root_.PiTensorMonomialBasis
 
 open Finset QOU.SchurWeyl QOU.MassTheory.CoCasimirSurviving
 open QOU.Mathlib (StandardYoungTableau partitionShape)
@@ -115,7 +116,7 @@ theorem markov_descends_forces_zD {z : K} (T : HeckeCoset.MarkovTraceFamily K q 
   have i0 : Fin (dim 2 col) := ⟨0, dim_pos 2 col⟩
   have hzero := hdesc _ (primIdem_offSurviving q hq0 hq2 2 col i0 (by omega))
   rw [markovZ_primIdem] at hzero
-  rw [ocneanuWeight, div_eq_zero_iff] at hzero
+  rw [ocneanuWeight_eq_div, div_eq_zero_iff] at hzero
   rcases hzero with hnum | hden
   swap
   · exact absurd hden (ocneanuDen_ne_zero hgen _)
@@ -138,7 +139,7 @@ theorem markov_descends_forces_zD {z : K} (T : HeckeCoset.MarkovTraceFamily K q 
     set lam := partitionTwoOne
     have j0 : Fin (dim 2 lam) := ⟨0, dim_pos 2 lam⟩
     apply hfaith lam (by rw [colLen_zero_partitionTwoOne]) j0
-    rw [markovZ_primIdem, ocneanuWeight, hz]
+    rw [markovZ_primIdem, ocneanuWeight_eq_div, hz]
     refine div_eq_zero_iff.mpr (Or.inl (Finset.prod_eq_zero (i := (1, 0)) ?_ ?_))
     · rw [YoungDiagram.mem_cells, YoungDiagram.mem_iff_lt_colLen, colLen_zero_partitionTwoOne]
       omega

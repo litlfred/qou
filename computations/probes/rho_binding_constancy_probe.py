@@ -13,6 +13,9 @@ atoms. The decisive discriminator is the T / ³He mirror pair (same n=9, same
 tr_M(β_atomic(Z,N)) = Σ_{λ⊢3A} y_λ(q0)·χ^λ_q(β) via the canonical Markov-axiom
 reducer (global_wedderburn_sum_q_hecke_seminormal). No fit; scale cancels.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import os
 import sys
 
@@ -39,8 +42,8 @@ Q0 = Q_MP
 # AME2020 binding energies (MeV).
 B_OBS = {
     "D":   (1, 1, AME_B_DEUTERON_MEV_VALIDATION),
-    "T":   (1, 2, 8.481821),
-    "He3": (2, 1, 7.718058),
+    "T":   (1, 2, _NI.AME2020_B_H3_MEV),
+    "He3": (2, 1, _NI.AME2020_B_He3_MEV),
 }
 
 

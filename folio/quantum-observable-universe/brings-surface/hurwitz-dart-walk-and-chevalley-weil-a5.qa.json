@@ -1,0 +1,38 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "98aba9aab99f",
+          "ts": "626f8fa39571"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:finish-pr13322",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T17:29:22.733Z",
+        "reviewed_sha": "37a0f92c0a3e83694b2e4244fac0d763f7ed31fe",
+        "notes": "Clauses 1-4 of thm:hurwitz-dart-walk-and-chevalley-weil-a5 and prf:hurwitz-dart-walk-and-chevalley-weil-a5 match QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5 (bring54_cellular_step_orders_and_reversal, optCost_global_minimum, fullClosedWalk_closes_on_every_dart, hurwitzEnergyR_separates_multiset_twins, a4HurwitzFixedCount_conj_invariant, a4HurwitzFixedCount_separates_closed_link_twins, cellH1Trace_eq_two_psiS5, a5_five_irrep_norms_and_h1_multiplicities_over_ring, a4_three_dim_piece_irreducible, and hurwitz_dart_walk_and_chevalley_weil_a5_master) with 0 sorry and 0 custom axioms."
+      },
+      {
+        "field_hash": {
+          "md": "7d4da1ae0c6b",
+          "ts": "626f8fa39571"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:finish-pr13322",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T17:33:50.747Z",
+        "reviewed_sha": "37a0f92c0a3e83694b2e4244fac0d763f7ed31fe",
+        "notes": "Clauses 1-4 of thm:hurwitz-dart-walk-and-chevalley-weil-a5 and prf:hurwitz-dart-walk-and-chevalley-weil-a5 match QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5 (bring54_cellular_step_orders_and_reversal, optCost_global_minimum, fullClosedWalk_closes_on_every_dart, hurwitzEnergyR_separates_multiset_twins, a4HurwitzFixedCount_conj_invariant, a4HurwitzFixedCount_separates_closed_link_twins, cellH1Trace_eq_two_psiS5, a5_five_irrep_norms_and_h1_multiplicities_over_ring, a4_three_dim_piece_irreducible, and hurwitz_dart_walk_and_chevalley_weil_a5_master) with 0 sorry and 0 custom axioms."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T17:33:50.747Z"
+}

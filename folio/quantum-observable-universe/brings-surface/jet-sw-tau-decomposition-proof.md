@@ -1,23 +1,9 @@
-By [Abelianisation of the MI integral on exceptional divisors](#prop:mi-sw-abelianisation), for each vertical
-degree $n\geq 0$ the Killing-norm projection of the surface-ordered
-multiplicative integral onto the $n$-jet component equals the prolonged
-Seiberg--Witten period, $\lVert\mathrm{MI}\!\int_{\mathcal{S}_c}\rVert_{J^n} =
-\lvert a_D^{(n)}\rvert$. The jet prolongation tower $\{J^n E\}_{n\geq 0}$ is
-exhaustive — every vertical component of the connection lives at some finite jet
-degree — so the surface-ordered integral is the (convergent) sum of its jet
-components.
+**Proof.** Once the realised integral is split by jet degree and each piece is matched with a period, the identity is linearity of $\tau$ followed by the residue theorem. The two hypotheses of the statement supply exactly those two inputs, and the argument below says where each one enters.
 
-The Archimedean realisation $\tau$ is additive on the graded pieces of the jet
-filtration (it is exact on the associated graded of the prolongation tower), so
-it commutes with the degree sum:
+*Splitting by jet degree.* The jet prolongation tower $\{J^nE\}_{n<N}$ grades the vertical components of the connection, and hypothesis 1 says that the multiplicative integral over $\mathcal{S}_c$ is the sum of its jet components: $\mathrm{MI}\!\int_{\mathcal{S}_c}=\sum_{n<N}(\text{$n$-jet component})$. Because the tower is truncated at $N$, this is a finite sum.
 
-$$
-\tau\!\left(\mathrm{MI}\!\!\int_{\mathcal{S}_c}\bigl(\nabla_A q,\,L\wedge F^+\bigr)\right)
-= \sum_{n\geq 0}\tau\bigl(\text{$n$-jet component}\bigr)
-= \sum_{n\geq 0} a_D^{(n)}.
-$$
+*Passing $\tau$ through the sum.* The realisation $\tau$ is linear, so on a finite sum it gives $\tau(\mathrm{MI}\!\int_{\mathcal{S}_c})=\sum_{n<N}\tau(\text{$n$-jet component})$. No convergence question arises here; it arises only for the full tower, which is why the statement adds convergence of the series and continuity of $\tau$ before passing to $n\ge0$, where the same argument then applies term by term to the partial sums and passes to the limit.
 
-Rewriting each period as its residue sum
-([The Seiberg–Witten period is an algebraic residue sum](#prop:sw-period-residue-sum)) gives the second
-equality. Exhaustiveness and additivity of the decomposition enter as hypotheses, from
-which the graded-sum identity follows. $\qquad\blacksquare$
+*Matching each piece with a period.* Hypothesis 2 says that $\tau$ of the $n$-jet component equals the prolonged period $a_D^{(n)}$. This is genuinely more than the [MI--SW abelianisation](#prop:mi-sw-abelianisation) supplies: that proposition gives only the absolute value, $\lVert\mathrm{MI}\!\int\rVert_{J^n}=\lvert a_D^{(n)}\rvert$, and a sum of complex numbers is not determined by their absolute values, so the phases have to be part of the hypothesis. Substituting it into the finite sum gives $\tau(\mathrm{MI}\!\int_{\mathcal{S}_c})=\sum_{n<N}a_D^{(n)}$.
+
+*Residue form.* By [the Seiberg--Witten residue sum](#prop:sw-period-residue-sum), each $a_D^{(n)}=\oint_\gamma\lambda_{\mathrm{SW}}^{(n)}$ is $2\pi i$ times the sum of the residues of $\lambda_{\mathrm{SW}}^{(n)}$ at the poles in $E$. Because $E$ is fixed independently of $n$, the double sum over $n<N$ and $p\in E$ is a finite sum over a product index set and can be taken in either order, which gives the last expression: $2\pi i$ times the sum over enclosed poles of the total residue $\sum_{n<N}\mathrm{Res}_p\lambda_{\mathrm{SW}}^{(n)}$. $\qquad\blacksquare$

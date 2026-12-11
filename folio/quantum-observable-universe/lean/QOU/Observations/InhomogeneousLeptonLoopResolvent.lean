@@ -160,7 +160,7 @@ theorem unit_ratio_eq_one_poly_obstruction (q : K) (hq : q ≠ 0) (hq1 : q ≠ 1
   have hh : hbarQ q ≠ 0 := hbar_ne_zero q hq1
   unfold tauElectron at heq
   rw [tau_electron q hq hq2] at heq
-  unfold hbarQ at heq
+  unfold hbarQ QStep.stepBwd at heq
   have hsub : 1 - q⁻¹ = (q - 1) / q := by field_simp
   rw [hsub] at heq
   have hq1' : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
@@ -184,7 +184,7 @@ theorem unit_ratio_gt_six {q : K} (hq : 1 < q) :
   rw [unit_ratio_split q hq0.ne' hq.ne' hq2 two_ne_zero]
   have hterm2 : 0 < q ^ 5 * (q + 1) ^ 2 / (2 * (q ^ 2 + 1) ^ 2) := by positivity
   have hterm1_eq : q ^ 3 / (2 * hbarQ q ^ 2) = q ^ 5 / (2 * (q - 1) ^ 2) := by
-    unfold hbarQ
+    unfold hbarQ QStep.stepBwd
     have he : 1 - q⁻¹ = (q - 1) / q := by field_simp
     rw [he]
     field_simp

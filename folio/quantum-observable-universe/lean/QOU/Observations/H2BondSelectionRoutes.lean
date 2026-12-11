@@ -24,7 +24,7 @@ neutral at both sites; `σ₅²`, `V₅V₄` and `V₅²V₄` are not.
 Which of these bonds pass reading 3 is a computation at the proton pin, recorded in the
 probe's witness, not here. No numerical value enters this file.
 
--- Ref: [leitner2026] prop:ilp-covalent-bond; issue #8879; PR #8835
+-- Ref: [leitner2026] rem:ilp-covalent-bond; issue #8879; PR #8835
 -/
 
 namespace QOU.Molecular.H2BondSelection

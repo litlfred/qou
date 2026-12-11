@@ -18,7 +18,9 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-mass-comparison-table",
   "cites": [
-    "references/kerov1996"
+    "references/kerov1996",
+    "references/ame2020",
+    "references/codata2022"
   ],
   "tags": [
     "mass",

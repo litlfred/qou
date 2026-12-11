@@ -1,0 +1,4 @@
+Fibonacci   : YB residual 6.17E-179; (F B1)^3 off-scalar 2.53E-175, scalar value -0.809016994375 - 0.587785252293*I; theta from R1^2: -0.8090169944 + 0.5877852523*I, from R_tau^2: -0.8090169944 + 0.5877852523*I, equal: True
+Fib mirror  : YB residual 6.17E-179; (F B1)^3 off-scalar 8.09E-174, scalar value -0.809016994375 + 0.587785252293*I; theta from R1^2: -0.8090169944 - 0.5877852523*I, from R_tau^2: -0.8090169944 - 0.5877852523*I, equal: True
+Yang-Lee    : YB residual 7.90E-177; (F B1)^3 off-scalar 1.29E-172, scalar value 0.309016994375 - 0.951056516295*I; theta from R1^2: 0.3090169944 + 0.9510565163*I, from R_tau^2: 0.3090169944 + 0.9510565163*I, equal: True
+YL mirror   : YB residual 7.90E-177; (F B1)^3 off-scalar 1.29E-172, scalar value 0.309016994375 + 0.951056516295*I; theta from R1^2: 0.3090169944 - 0.9510565163*I, from R_tau^2: 0.3090169944 - 0.9510565163*I, equal: True

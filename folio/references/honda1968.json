@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "honda1968",
+  "type": "article-journal",
+  "title": "Formal groups and zeta-functions",
+  "author": [
+    {
+      "family": "Honda",
+      "given": "Taira"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "container-title": "Osaka Journal of Mathematics",
+  "volume": "5",
+  "issue": "2",
+  "page": "199-213",
+  "URL": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/8997/ojm05_02_05.pdf",
+  "note": "Light-ingest 2026-12-06: open access. NOTE: the file honda68.pdf on the Ravenel page (sas.rochester.edu) is THIS Osaka J. Math. 5 paper, not the J. Math. Soc. Japan 22 paper (honda1970). Theorem 1: for every height h there is a formal group of height h over the prime field of characteristic p; formal groups of equal height are isomorphic over the algebraic closure (statement partly garbled in OCR; confirm on the page)."
+}

@@ -63,10 +63,12 @@ open QOU.Nuclear.CoulombIsospinChannel
 
 section Reading
 
-variable {M : Type*} [CommMonoid M] {K : Type*} [Field K]
+variable {M : Type*} [CommMonoid M] {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- A reading: a map from the multiplicative ring mass to an additive energy scale. -/
-structure Reading (M K : Type*) [CommMonoid M] [Field K] where
+structure Reading (M K : Type*) [CommMonoid M] [CommRing K] where
   /-- The reading map. -/
   toFun : M → K
   /-- The empty product reads `0`. -/
@@ -87,90 +89,88 @@ theorem reading_pow (ρ : Reading M K) (μ : M) (n : ℕ) : ρ.toFun (μ ^ n) = 
 pair. -/
 def ringMassEM (ms μ : M) (Z : ℕ) : M := ms * μ ^ (Z.choose 2)
 
-theorem cast_choose_two [CharZero K] (Z : ℕ) : ((Z.choose 2 : ℕ) : K) = (Z : K) * ((Z : K) - 1) / 2 := by
-  rw [Nat.choose_two_right]
-  rcases Nat.even_or_odd Z with h | h
-  · obtain ⟨k, rfl⟩ := h
-    rcases k with _ | k
+theorem cast_choose_two (h2 : IsUnit (2 : K)) (Z : ℕ) :
+    ((Z.choose 2 : ℕ) : K) = (Z : K) * ((Z : K) - 1) * inv 2 := by
+  have h : ((2 * Z.choose 2 : ℕ) : K) = (Z : K) * ((Z : K) - 1) := by
+    rcases Nat.eq_zero_or_pos Z with rfl | hZ
     · simp
-    · have : (k + 1 + (k + 1)) * (k + 1 + (k + 1) - 1) / 2 = (k + 1) * (2 * k + 1) := by
-        have e : k + 1 + (k + 1) - 1 = 2 * k + 1 := by omega
-        rw [e]
-        have e2 : (k + 1 + (k + 1)) * (2 * k + 1) = 2 * ((k + 1) * (2 * k + 1)) := by ring
-        rw [e2, Nat.mul_div_cancel_left _ (by norm_num)]
-      rw [this]
-      push_cast
-      field_simp
+    · rw [show 2 * Z.choose 2 = Z * (Z - 1) by
+        rw [Nat.choose_two_right]; exact Nat.mul_div_cancel' (Nat.even_mul_pred_self _).two_dvd]
+      push_cast [Nat.cast_sub hZ]
       ring
-  · obtain ⟨k, rfl⟩ := h
-    have : (2 * k + 1) * (2 * k + 1 - 1) / 2 = (2 * k + 1) * k := by
-      have e : 2 * k + 1 - 1 = 2 * k := by omega
-      rw [e]
-      have e2 : (2 * k + 1) * (2 * k) = 2 * ((2 * k + 1) * k) := by ring
-      rw [e2, Nat.mul_div_cancel_left _ (by norm_num)]
-    rw [this]
-    push_cast
-    field_simp
-    ring
+  push_cast at h
+  have e2 := Ring.mul_inverse_cancel _ h2
+  generalize ((Z.choose 2 : ℕ) : K) = c at h ⊢
+  · linear_combination (-c) * e2 + (Ring.inverse 2) * h
 
 /-- **The Coulomb term ledger on the ring.** For every reading `ρ`, the EM channel reads as the
 IMME polynomial with derived coefficients and the single pair weight `ε = ρ(μ)`. -/
-theorem reading_ledger [CharZero K] (ρ : Reading M K) (ms μ : M) (Z N : ℕ) :
+theorem reading_ledger (h2 : IsUnit (2 : K)) (ρ : Reading M K) (ms μ : M) (Z N : ℕ) :
     ρ.toFun (ringMassEM ms μ Z)
       = ρ.toFun ms + imme (ρ.toFun μ * emA ((Z : K) + N)) (ρ.toFun μ * emB ((Z : K) + N))
-          (ρ.toFun μ * emC) (((Z : K) - N) / 2) := by
-  rw [ringMassEM, ρ.map_mul, reading_pow, cast_choose_two]
-  have h := emEnergy_imme (ρ.toFun μ) (Z : K) (N : K) ((Z : K) + N) (((Z : K) - N) / 2) rfl rfl
+          (ρ.toFun μ * emC) (((Z : K) - N) * inv 2) := by
+  rw [ringMassEM, ρ.map_mul, reading_pow, cast_choose_two h2]
+  have h := emEnergy_imme h2 (ρ.toFun μ) (Z : K) (N : K) ((Z : K) + N) (((Z : K) - N) * inv 2) rfl rfl
   rw [emEnergy] at h
   rw [← h]
   ring
 
 /-- **The rank ratios do not depend on the reading or on `μ`.** -/
-theorem reading_ratio_invariant [CharZero K] (ρ : Reading M K) (μ : M) (A : K) :
+theorem reading_ratio_invariant (h2 : IsUnit (2 : K)) (ρ : Reading M K) (μ : M) (A : K) :
     ρ.toFun μ * emB A = (A - 1) * (ρ.toFun μ * emC)
-      ∧ ρ.toFun μ * emA A = A * (A - 2) / 4 * (ρ.toFun μ * emC) := by
+      ∧ ρ.toFun μ * emA A = A * (A - 2) * inv 4 * (ρ.toFun μ * emC) := by
   constructor
   · rw [emB_eq]; ring
-  · rw [emA_eq]; ring
+  · rw [emA_eq h2]; ring
 
 /-- **Two readings, one `μ`.** Under any two readings the EM ledger has the same shape, and the
 two pair weights are the two readings of the same ring element. -/
-theorem two_readings_one_mu [CharZero K] (ρ₁ ρ₂ : Reading M K) (ms μ : M) (Z N : ℕ) :
+theorem two_readings_one_mu (h2 : IsUnit (2 : K)) (ρ₁ ρ₂ : Reading M K) (ms μ : M) (Z N : ℕ) :
     ρ₁.toFun (ringMassEM ms μ Z) - ρ₁.toFun ms
         = imme (ρ₁.toFun μ * emA ((Z : K) + N)) (ρ₁.toFun μ * emB ((Z : K) + N))
-            (ρ₁.toFun μ * emC) (((Z : K) - N) / 2)
+            (ρ₁.toFun μ * emC) (((Z : K) - N) * inv 2)
       ∧ ρ₂.toFun (ringMassEM ms μ Z) - ρ₂.toFun ms
         = imme (ρ₂.toFun μ * emA ((Z : K) + N)) (ρ₂.toFun μ * emB ((Z : K) + N))
-            (ρ₂.toFun μ * emC) (((Z : K) - N) / 2) := by
+            (ρ₂.toFun μ * emC) (((Z : K) - N) * inv 2) := by
   constructor
-  · rw [reading_ledger]; ring
-  · rw [reading_ledger]; ring
+  · rw [reading_ledger h2]; ring
+  · rw [reading_ledger h2]; ring
 
 /-- **Mirror split on the ring.** For a mirror pair the strong factor is common (rank 0), so the
 reading difference is `ε·(A − 1)·T_z`, `ε = ρ(μ)`. -/
-theorem reading_mirror [CharZero K] (ρ : Reading M K) (μ : M) (A Tz : K) :
+theorem reading_mirror (h2 : IsUnit (2 : K)) (ρ : Reading M K) (μ : M) (A Tz : K) :
     imme (ρ.toFun μ * emA A) (ρ.toFun μ * emB A) (ρ.toFun μ * emC) Tz
         - imme (ρ.toFun μ * emA A) (ρ.toFun μ * emB A) (ρ.toFun μ * emC) (-Tz)
       = ρ.toFun μ * (A - 1) * Tz :=
-  emEnergy_mirror _ _ _
+  emEnergy_mirror h2 _ _ _
 
 end Reading
 
 section LogDer
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- The logarithmic derivative `D x / x` for a Leibniz map `D`. -/
-def logDer (D : K → K) (x : K) : K := D x / x
+noncomputable def logDer (D : K → K) (x : K) : K := D x * inv x
 
 /-- **The energy reading is a reading.** For any `D` with `D(xy) = x D y + y D x`,
 `D(xy)/(xy) = D x/x + D y/y` on nonzero `x, y`. -/
 theorem logDer_mul (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x) (x y : K)
-    (hx : x ≠ 0) (hy : y ≠ 0) : logDer D (x * y) = logDer D x + logDer D y := by
+    (hx : IsUnit x) (hy : IsUnit y) : logDer D (x * y) = logDer D x + logDer D y := by
   unfold logDer
   rw [hD]
-  field_simp
-  ring
+  have ex := Ring.mul_inverse_cancel _ hx
+  have ey := Ring.mul_inverse_cancel _ hy
+  have exy := Ring.mul_inverse_cancel _ (hx.mul hy)
+  · linear_combination (-x*y^2*(D x)*Ring.inverse x*Ring.inverse y*Ring.inverse (x * y)
+      - x*(D y)*Ring.inverse (x * y) - y*(D x)*Ring.inverse (x * y) + (D y)*Ring.inverse y
+      + (D x)*Ring.inverse x) * ex
+      + (-x*Ring.inverse x*(x*y*(D y)*Ring.inverse y*Ring.inverse (x * y)
+      + x*(D y)*Ring.inverse (x * y)
+      + y*(D x)*Ring.inverse (x * y) - (D y)*Ring.inverse y - (D x)*Ring.inverse x)) * ey
+      + (x*y*Ring.inverse x*Ring.inverse y*((D y)*Ring.inverse y + (D x)*Ring.inverse x)) * exy
 
 /-- `D 1 = 0` for a Leibniz map, so `logDer D 1 = 0`. -/
 theorem logDer_one (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x) : logDer D 1 = 0 := by
@@ -180,19 +180,19 @@ theorem logDer_one (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x) :
   simp [logDer, this]
 
 /-- The energy reading `U = −q·D/·` on the nonzero elements, as a `Reading`. -/
-def energyReading (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x) (q : K) :
+noncomputable def energyReading (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x) (q : K) :
     Reading Kˣ K where
   toFun x := -q * logDer D (x : K)
   map_one := by simp [logDer_one D hD]
   map_mul x y := by
     simp only [Units.val_mul]
-    rw [logDer_mul D hD _ _ x.ne_zero y.ne_zero]
+    rw [logDer_mul D hD _ _ x.isUnit y.isUnit]
     ring
 
 /-- **Monomial EM factor.** If `D q = 1` (so `q D` is the Euler operator `q ∂_q`) and
 `μ = q^s`, the energy reading of `μ` is `−s`. -/
 theorem monomial_reading (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * D x) (q : K)
-    (hq : q ≠ 0) (hDq : D q = 1) (s : ℕ) : -q * logDer D (q ^ s) = -(s : K) := by
+    (hq : IsUnit q) (hDq : D q = 1) (s : ℕ) : -q * logDer D (q ^ s) = -(s : K) := by
   have hpow : ∀ n : ℕ, D (q ^ n) = n * q ^ (n - 1) := by
     intro n
     induction n with
@@ -213,8 +213,9 @@ theorem monomial_reading (D : K → K) (hD : ∀ x y, D (x * y) = x * D y + y * 
   rcases s with _ | s
   · simp
   · simp only [Nat.add_sub_cancel]
-    rw [pow_succ]
-    field_simp
+    have e := Ring.mul_inverse_cancel _ (hq.pow (s + 1))
+    push_cast
+    linear_combination (-((s : K) + 1)) * e
 
 /-- **At `q = 1` a monomial EM factor leaves the mass unchanged.** -/
 theorem monomial_at_one {R : Type*} [CommRing R] (ms : R) (s Z : ℕ) :

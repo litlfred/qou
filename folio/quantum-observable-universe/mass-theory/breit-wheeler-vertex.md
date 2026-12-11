@@ -33,7 +33,7 @@ The product is the normal-form basis element $L_+$, a two-strand entangled state
 $$
   L_+ \cdot \sigma_0 = \sigma_0\sigma_1\sigma_0 = e^-.
 $$
-The positron $e^+$ is supplied by the mirror process $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$. The complete vertex pairs orthogonal photons to produce the chiral $e^\pm$ channels.
+The positron $e^+$ is the mirror word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ with dual strand weights ([antiparticle](#def:antiparticle)), so the Hecke computation must supply both $\sigma_0\sigma_1\sigma_0$ and its mirror. It supplies both with one amplitude: in the full product $\gamma(\varphi)\cdot\gamma(\psi)$ of two [photons](#def:photon) $\gamma(\varphi) = \mathbf 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1}$, the coefficient of $\sigma_0\sigma_1\sigma_0$ in the standard basis and the coefficient of $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ in the mirror basis are both $\varphi_{01}\psi_0 + \varphi_1\psi_{01}$, because the mirror basis is unitriangular over the standard basis \cite{kazhdan-lusztig1979}. The weights, which the Hecke algebra does not carry, decide the charges. The complete vertex pairs orthogonal photons to produce the $e^\pm$ channels.
 
 ## Polarisation selection rule (model statement)
 

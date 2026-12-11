@@ -30,15 +30,16 @@ namespace QOU.HeckeTemperleyLieb.TLPositiveLoop
 
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 
-variable {K : Type*} [Field K] {δ A : K} (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) {n : ℕ}
+variable {K : Type*} [CommRing K] {δ A : K} (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
+  {n : ℕ}
 
 variable (δ A) in
 /-- The positive-loop crossing `σᵢ = A·1 − A⁻¹·eᵢ`. -/
-noncomputable def crossing (i : Fin n) : TLFin K δ n := A • 1 - A⁻¹ • e K δ adjFin i
+noncomputable def crossing (i : Fin n) : TLFin K δ n := A • 1 - Ring.inverse A • e K δ adjFin i
 
 variable (δ A) in
 /-- Its inverse `A⁻¹·1 − A·eᵢ`. -/
-noncomputable def crossingInv (i : Fin n) : TLFin K δ n := A⁻¹ • 1 - A • e K δ adjFin i
+noncomputable def crossingInv (i : Fin n) : TLFin K δ n := Ring.inverse A • 1 - A • e K δ adjFin i
 
 include hA hδ in
 theorem crossing_mul_crossingInv (i : Fin n) :
@@ -46,7 +47,10 @@ theorem crossing_mul_crossingInv (i : Fin n) :
   unfold crossing crossingInv
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     e_sq']
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (1) * e
+  · linear_combination (A^2 + Ring.inverse A^2) * e
 
 include hA hδ in
 theorem crossingInv_mul_crossing (i : Fin n) :
@@ -54,7 +58,10 @@ theorem crossingInv_mul_crossing (i : Fin n) :
   unfold crossing crossingInv
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     e_sq']
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (1) * e
+  · linear_combination (A^2 + Ring.inverse A^2) * e
 
 theorem crossing_commute {i j : Fin n} (h : ¬ (i.val + 1 = j.val ∨ j.val + 1 = i.val)) :
     crossing δ A i * crossing δ A j = crossing δ A j * crossing δ A i := by
@@ -77,7 +84,12 @@ theorem crossing_braid {i j : Fin n} (h : i.val + 1 = j.val ∨ j.val + 1 = i.va
   unfold crossing
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     mul_assoc, hiji', hjij', hi, hj]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (Ring.inverse A*(A^2 + Ring.inverse A^2)) * e
+  · linear_combination (-Ring.inverse A*(A^2 + Ring.inverse A^2)) * e
+  · ring
+  · ring
 
 /-- The Jones–Wenzl projector absorbs a crossing as `A`. -/
 theorem jw_mul_crossing (hS : JWSpec δ n) (i : Fin n) :
@@ -120,8 +132,8 @@ theorem markov_curl {ε : K} (T : MarkovTower δ ε) (hε : δ * ε = 1) (x : TL
   rw [mul_sub, mul_smul_comm, mul_one, mul_smul_comm, map_sub, map_smul, map_smul, T.tr_incl,
     T.tr_markov, smul_eq_mul, smul_eq_mul]
   generalize T.τ n x = t
-  have hAA : A * A⁻¹ = 1 := mul_inv_cancel₀ hA
-  linear_combination (-A⁻¹ * t) * hε + (A * t) * hδ + (A⁻¹ * t) * hAA
+  have hAA : A * Ring.inverse A = 1 := Ring.mul_inverse_cancel _ hA
+  linear_combination (-Ring.inverse A * t) * hε + (A * t) * hδ + (Ring.inverse A * t) * hAA
 
 /-- **Matching `T`.** With `A = ω`, framing factor `(A³)^{n+1}` times the full-twist scalar
 `A^{n(n+1)}` is `ω⁻¹·T_{n+1,n+1}`: the twists equal `tMatrix` up to the global scalar `ω⁻¹`. -/

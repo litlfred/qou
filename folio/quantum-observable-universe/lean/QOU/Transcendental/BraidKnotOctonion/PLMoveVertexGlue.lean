@@ -23,6 +23,14 @@ Glue between the list form of `PolygonalLink.reaches_moveLast` and the vertex-fu
   is a Δ-equivalence**: near a simple configuration whose rest is a continuous finite family of
   segments, the component at `x₀` reaches the component at `x`. The vertices are moved one at
   a time through the hybrid configurations `hybrid V x₀ k x`.
+
+## Moved to Core
+
+`midList`, `ofFn_path`, `ofFn_split`, `rotFn` and its lemmas, `last_eq_neg_one'`, `hybrid` and its
+lemmas live in `QOU/Core/PL/VertexFunction.lean` under the same names (per-theorem strangler,
+bean qou-tnz4).
+
+Archimedean step: T3 eventually_reaches_polyOf
 -/
 
 namespace QOU.MathlibExt.PL
@@ -43,22 +51,6 @@ lemma pathCarrier_ofFn {n : ℕ} (f : Fin (n + 1) → E) :
 
 variable {N : ℕ}
 
-/-- The interior vertices `V 1, …, V N` of the path `b = V 0, …, a = V (N + 1)`. -/
-def midList (V : Fin (N + 3) → E) : List E :=
-  List.ofFn fun k : Fin N => V k.succ.castSucc.castSucc
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-lemma ofFn_path (V : Fin (N + 3) → E) :
-    List.ofFn (fun k : Fin (N + 2) => V k.castSucc) = V 0 :: (midList V ++ [V (iA N)]) := by
-  rw [List.ofFn_succ_last, List.ofFn_succ]
-  rfl
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-lemma ofFn_split (V : Fin (N + 3) → E) :
-    List.ofFn V = V 0 :: (midList V ++ [V (iA N), V (Fin.last (N + 2))]) := by
-  rw [List.ofFn_succ_last, ofFn_path]
-  simp
-
 lemma pathCarrier_path (V : Fin (N + 3) → E) :
     pathCarrier (V 0 :: (midList V ++ [V (iA N)])) = coreSet V := by
   rw [← ofFn_path, pathCarrier_ofFn]
@@ -68,40 +60,6 @@ lemma polyOf_eq_ofList (V : Fin (N + 3) → E) :
     polyOf V = Polygon.ofList (List.ofFn V) (by simp) :=
   (Polygon.ofList_ofFn (polyOf V)).symm
 
-
-/-- Re-indexing a vertex function: `rotFn V c i = V (i + c)`. -/
-def rotFn (V : Fin (N + 3) → E) (c : Fin (N + 3)) : Fin (N + 3) → E := fun i => V (i + c)
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-lemma ofFn_rotFn (V : Fin (N + 3) → E) (c : Fin (N + 3)) :
-    List.ofFn (rotFn V c) = (List.ofFn V).rotate c.val := by
-  apply List.ext_getElem (by simp)
-  intro i h1 h2
-  simp only [List.getElem_ofFn, List.getElem_rotate, List.length_ofFn, rotFn]
-  congr 1
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-lemma rotFn_rotFn_neg (V : Fin (N + 3) → E) (c : Fin (N + 3)) : rotFn (rotFn V c) (-c) = V := by
-  funext i; simp [rotFn]
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-lemma last_eq_neg_one' : (Fin.last (N + 2) : Fin (N + 3)) = -1 :=
-  eq_neg_of_add_eq_zero_left (Fin.last_add_one _)
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-lemma update_rotFn (V : Fin (N + 3) → E) (k : Fin (N + 3)) (w : E) :
-    Function.update (rotFn V (k + 1)) (Fin.last (N + 2)) w =
-      rotFn (Function.update V k w) (k + 1) := by
-  funext i
-  simp only [rotFn]
-  by_cases hi : i = Fin.last (N + 2)
-  · subst hi
-    have : Fin.last (N + 2) + (k + 1) = k := by rw [last_eq_neg_one']; abel
-    rw [Function.update_self, this, Function.update_self]
-  · have : i + (k + 1) ≠ k := fun h => hi (by
-      rw [last_eq_neg_one']; linear_combination (exp := 1) h)
-    rw [Function.update_of_ne hi, Function.update_of_ne this]
-    rfl
 
 lemma polyOf_rotFn (V : Fin (N + 3) → E) (c : Fin (N + 3)) :
     polyOf (rotFn V c) = (polyOf V).rotateBy c.val := by
@@ -119,7 +77,7 @@ lemma carrier_polyOf_rotFn (V : Fin (N + 3) → E) (c : Fin (N + 3)) :
 namespace PolygonalLink
 
 /-- **Moving the last vertex of a component, vertex-function form.** -/
-theorem reaches_polyOf_update (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → E)
+theorem reaches_polyOf_update (L : PolygonalLink ℝ E) (m : Fin L.k) (V : Fin (N + 3) → E)
     (hm : L.comp m = polyOf V) {w p q : E}
     (hc : MoveConds (coreSet V ∪ L.rest m) (V (iA N)) (V 0) (V (Fin.last (N + 2))) w p q) :
     L.Reaches m (polyOf (Function.update V (Fin.last (N + 2)) w)) := by
@@ -145,7 +103,7 @@ theorem reaches_polyOf_update (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 
   exact r.congr e
 
 /-- Re-indexing a component, vertex-function form. -/
-theorem reaches_rotFn (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → E)
+theorem reaches_rotFn (L : PolygonalLink ℝ E) (m : Fin L.k) (V : Fin (N + 3) → E)
     (hm : L.comp m = polyOf V) (c : Fin (N + 3)) : L.Reaches m (polyOf (rotFn V c)) := by
   have hm' : L.comp m = Polygon.ofList (List.ofFn V) (by simp) := by rw [hm, polyOf_eq_ofList]
   rw [polyOf_eq_ofList]
@@ -153,7 +111,7 @@ theorem reaches_rotFn (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → E
 
 /-- **Moving vertex `k` of a component.** Re-index so that `k` is last, move it, re-index back.
 The conditions are those of `reaches_polyOf_update` for the re-indexed vertex function. -/
-theorem reaches_moveAt (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → E)
+theorem reaches_moveAt (L : PolygonalLink ℝ E) (m : Fin L.k) (V : Fin (N + 3) → E)
     (hm : L.comp m = polyOf V) (k : Fin (N + 3)) {w p q : E}
     (hc : MoveConds (coreSet (rotFn V (k + 1)) ∪ L.rest m) (rotFn V (k + 1) (iA N))
       (rotFn V (k + 1) 0) (rotFn V (k + 1) (Fin.last (N + 2))) w p q) :
@@ -168,34 +126,6 @@ theorem reaches_moveAt (L : PolygonalLink E) (m : Fin L.k) (V : Fin (N + 3) → 
 section Hybrid
 
 variable {X : Type*} [TopologicalSpace X] {x₀ : X}
-
-/-- The configuration with vertices `i < k` at `x` and the others still at `x₀`. -/
-def hybrid (V : X → Fin (N + 3) → E) (x₀ : X) (k : ℕ) (x : X) : Fin (N + 3) → E :=
-  fun i => if i.val < k then V x i else V x₀ i
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X] in
-lemma hybrid_zero (V : X → Fin (N + 3) → E) (x : X) : hybrid V x₀ 0 x = V x₀ := by
-  funext i; simp [hybrid]
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X] in
-lemma hybrid_full (V : X → Fin (N + 3) → E) (x : X) : hybrid V x₀ (N + 3) x = V x := by
-  funext i; simp [hybrid, i.isLt]
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X] in
-lemma hybrid_base (V : X → Fin (N + 3) → E) (k : ℕ) : hybrid V x₀ k x₀ = V x₀ := by
-  funext i; simp [hybrid]
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X] in
-lemma hybrid_succ (V : X → Fin (N + 3) → E) (x : X) (k : Fin (N + 3)) :
-    hybrid V x₀ (k.val + 1) x = Function.update (hybrid V x₀ k.val x) k (V x k) := by
-  funext i
-  by_cases hi : i = k
-  · subst hi; simp [hybrid]
-  · rw [Function.update_of_ne hi]
-    have : i.val ≠ k.val := fun h => hi (Fin.ext h)
-    simp only [hybrid]
-    congr 1
-    exact propext ⟨fun h => by omega, fun h => by omega⟩
 
 omit [NormedSpace ℝ E] in
 lemma continuous_hybrid {V : X → Fin (N + 3) → E} (hV : Continuous V) (k : ℕ) :
@@ -216,7 +146,7 @@ theorem eventually_reaches_polyOf {V : X → Fin (N + 3) → E} (hV : Continuous
     {J : Type*} [Finite J] {s t : J → X → E} (hs : ∀ j, Continuous (s j))
     (ht : ∀ j, Continuous (t j))
     (hR : ∀ j, Disjoint (segment ℝ (s j x₀) (t j x₀)) (polyOf (V x₀)).carrier) :
-    ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink E) (m : Fin L.k), L.comp m = polyOf (V x₀) →
+    ∀ᶠ x in 𝓝 x₀, ∀ (L : PolygonalLink ℝ E) (m : Fin L.k), L.comp m = polyOf (V x₀) →
       L.rest m = (⋃ j, segment ℝ (s j x) (t j x)) → L.Reaches m (polyOf (V x)) := by
   -- one application of `eventually_moveConds` per vertex
   have step : ∀ k : Fin (N + 3), ∃ r : ℝ, ∀ᶠ x in 𝓝 x₀,
@@ -243,7 +173,7 @@ theorem eventually_reaches_polyOf {V : X → Fin (N + 3) → E} (hV : Continuous
   choose r hr using step
   filter_upwards [Filter.eventually_all.mpr hr] with x hx
   -- induction over the number of vertices already moved
-  have key : ∀ k, k ≤ N + 3 → ∀ (L : PolygonalLink E) (m : Fin L.k),
+  have key : ∀ k, k ≤ N + 3 → ∀ (L : PolygonalLink ℝ E) (m : Fin L.k),
       L.comp m = polyOf (V x₀) → L.rest m = (⋃ j, segment ℝ (s j x) (t j x)) →
       L.Reaches m (polyOf (hybrid V x₀ k x)) := by
     intro k

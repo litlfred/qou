@@ -20,9 +20,9 @@ gives the local form of the lift, which `LocalCocycle.transport_eq_of_local` rec
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
-open Set Metric QOU.MathlibExt
+open Set Metric _root_.MathlibExt
 
 variable {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
@@ -137,4 +137,4 @@ theorem transport_flatCocycle_eq (hD : IsOpen D) (hfl : IsFlatOn ω ω' D) {γ �
   rw [(flatCocycle hD hfl).transport_eq_of_local p v hv0 hloc, hvval]
   rfl
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

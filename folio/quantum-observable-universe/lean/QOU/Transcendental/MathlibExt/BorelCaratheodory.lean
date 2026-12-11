@@ -7,7 +7,7 @@
       ‖f z‖ ≤ 2 M r / (R - r)     for ‖z‖ ≤ r < R.
 
   That trade — real part in, modulus out — is what makes it load-bearing for
-  Hadamard factorization (PI-5 of `QOU.Mathlib.HadamardFactorization`, bean
+  Hadamard factorization (PI-5 of `HadamardFactorization`, bean
   qou-v4if). There, `f` is a branch of `log` of an entire function of finite
   order; the growth hypothesis bounds `Re log = log‖·‖` from above and says
   nothing about the modulus of the log itself, which is what the polynomial
@@ -50,7 +50,7 @@
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
-namespace QOU.Mathlib.BorelCaratheodory
+namespace BorelCaratheodory
 
 open Metric
 
@@ -165,4 +165,4 @@ example {z : ℂ} (hz : ‖z‖ ≤ 1 / 2) : ‖z‖ ≤ 2 * 1 * (1 / 2) / (1 - 
       exact le_trans (Complex.re_le_norm w) this.le) hz
   simpa using this
 
-end QOU.Mathlib.BorelCaratheodory
+end BorelCaratheodory

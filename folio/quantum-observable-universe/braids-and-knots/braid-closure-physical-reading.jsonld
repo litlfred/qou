@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-closure-unseen-subword",
     "papers/quantum-observable-universe/blocks/rem-categorical-trace-is-the-markov-trace",
     "papers/quantum-observable-universe/blocks/rem-observation-braid",
-    "papers/quantum-observable-universe/blocks/prop-helicity-conservation"
+    "papers/quantum-observable-universe/blocks/conj-helicity-conservation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-closure-unseen-subword",
   "cites": [

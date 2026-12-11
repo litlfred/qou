@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yamamoto1966",
+  "type": "article-journal",
+  "title": "On a conjecture of Hasse concerning multiplicative relations of Gaussian sums",
+  "author": [
+    {
+      "family": "Yamamoto",
+      "given": "Koichi"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "container-title": "Journal of Combinatorial Theory",
+  "volume": "1",
+  "page": "476-489"
+}

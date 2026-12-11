@@ -22,4 +22,7 @@ export default conjecture({
     "kill-switch",
     "computational-shortcut",
   ],
+  authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN, depends on a false upstream. Fields `inCemetery`, `tauImage` are free; `inCemetery := fun _ => False` satisfies the class. Upstream crystal-graph-realization is false as stated.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
+  ],
 });

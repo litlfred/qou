@@ -20,13 +20,12 @@
     "groebner-basis",
     "leading-term"
   ],
-  "leanRef": "ugb:QOU.GrobnerShirshov.ContentBlock.LeadingTermData",
+  "leanRef": "ugb:UGB.UnitalGroebner.Defs.LM",
   "text": "leading-term-data.md",
-  "leanSource": "leading-term-data.lean",
   "meta": {
     "paperNumber": "3.3",
     "paperLocation": "§2, p. 3",
-    "formalStatus": "placeholder"
+    "formalStatus": "states-definition"
   },
   "provenance": "authored"
 }

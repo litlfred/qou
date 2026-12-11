@@ -17,13 +17,16 @@
     "papers/quantum-observable-universe/blocks/def-q-deformed-commutator",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-heisenberg-commutator"
+  ],
   "tags": [
     "heisenberg",
     "uncertainty",
     "reeb",
     "commutator"
   ],
-  "leanRef": "qou:QOU.MassTheory.heisenberg_commutator",
+  "leanRef": "qou:QOU.ArchimedeanUniverse.qHeisenberg_relation",
   "text": "heisenberg-commutator-prop.md",
   "leanSource": "heisenberg-commutator-prop.lean",
   "provenance": "authored"

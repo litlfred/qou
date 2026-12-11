@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Identification of the six mass terms with spectral-sequence pages",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-knot-mass-formula-unified"
+    "papers/quantum-observable-universe/blocks/conj-knot-mass-formula-unified"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence",
   "tags": [

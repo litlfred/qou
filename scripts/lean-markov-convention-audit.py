@@ -149,7 +149,7 @@ KNOWN_C = [
     # Added 2026-08-31 with `RE_C_RATIONAL`. The first two are the actionable
     # pair: a neutrally-named `markov_parameter` valued at convention C, in the
     # library file and in its content-block twin.
-    ("QBetaPerBlockChiClosedForms", "markov_parameter", "C-plain"),
+    ("QBetaPerBlockChiClosedFormsReal", "markov_parameter", "C-plain"),
     ("qbeta-per-block-chi-closed-forms", "markov_parameter", "C-plain"),
     ("GroundStateOrderingRefutation", "zC", "C-plain"),
     ("MarkovConventionSeparation", "markovZC", "C-plain"),

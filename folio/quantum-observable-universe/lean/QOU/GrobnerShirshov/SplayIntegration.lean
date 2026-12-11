@@ -23,7 +23,7 @@ Results:
 * `Model.integrationBasis`: if `q` is surjective, the images of the ordered
   monomials are a `k`-basis of `A / J`.
 
-The relation `IntRel br` is written to match `QOU.FormalGroups.IntegrationRel`, so
+The relation `IntRel br` is written to match `FormalGroups.IntegrationRel`, so
 that `A / J` here is `IntegrationQuotient π` there.
 
 No `sorry`, no axiom beyond Lean's three.
@@ -165,7 +165,7 @@ theorem br_lift (X Y : MA G k) : M.Br X Y := by
 
 omit hs in
 /-- The composite `MA G k → A → A / J`. -/
-noncomputable def Q : MA G k →ₐ[k] RingQuot (IntRel M.br) :=
+def Q : MA G k →ₐ[k] RingQuot (IntRel M.br) :=
   (RingQuot.mkAlgHom k (IntRel M.br)).comp M.q
 
 theorem Q_surjective : Function.Surjective M.Q :=
@@ -379,7 +379,7 @@ variable {G : Type*} [DecidableEq G] {β : Type*} [LinearOrder β] [WellFoundedL
 
 /-- Deg-lex order on words with the letters compared through an injective rank in
 a well-founded linear order. -/
-noncomputable def degLexOrderWF (rank : G → β) (rank_inj : Function.Injective rank) :
+def degLexOrderWF (rank : G → β) (rank_inj : Function.Injective rank) :
     AdmissibleOrder G where
   lt := fun a b =>
     a.length < b.length ∨
@@ -452,7 +452,7 @@ noncomputable def degLexOrderWF (rank : G → β) (rank_inj : Function.Injective
           | rel h => exact List.Lex.rel h
 
 /-- Weight first, then `degLexOrderWF`. -/
-noncomputable def weightedOrderWF (wt : G → ℕ) (rank : G → β)
+def weightedOrderWF (wt : G → ℕ) (rank : G → β)
     (rank_inj : Function.Injective rank) : AdmissibleOrder G where
   lt a b := wsum wt a < wsum wt b ∨
     (wsum wt a = wsum wt b ∧ (degLexOrderWF rank rank_inj).lt a b)

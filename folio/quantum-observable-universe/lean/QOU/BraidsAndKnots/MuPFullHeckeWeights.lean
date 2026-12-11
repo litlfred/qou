@@ -19,7 +19,8 @@ Markov (Ocneanu) trace over all of `H₃` is kept with its parameter `z` symboli
 Convention D (owner ruling 2026-08-15) is `y₁₁₁ = 0`; this is a comparison
 family only, and no value of `z` is chosen to fit anything.
 
-Everything is a statement over a generic field `K`. No measured quantity enters
+Everything is a statement over a generic commutative ring `K` (`q`, `q² + 1`,
+`q⁴ + q² + 1` units; division is `Ring.inverse`). No measured quantity enters
 any statement.
 
 ## What is proved (sorry-free)
@@ -73,7 +74,9 @@ namespace QOU.BraidsAndKnots.MuPFullHeckeWeights
 open Matrix
 open QOU.BraidsAndKnots.MuPProjectorInsertionWOrder
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-! ## The Ocneanu trace on `H₃` with symbolic `z` -/
 
@@ -81,94 +84,107 @@ variable {K : Type*} [Field K]
 def den (q : K) : K := (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)
 
 /-- Weight of the trivial representation `(3)`, where `σ_i ↦ q`. -/
-def y3 (q z : K) : K := (q * z + 1) * (q ^ 3 * z + q * z + 1) / den q
+noncomputable def y3 (q z : K) : K := (q * z + 1) * (q ^ 3 * z + q * z + 1) * inv (den q)
 
 /-- Weight of the 2-dimensional representation `(2,1)`. -/
-def y21 (q z : K) : K := -(q * (z - q) * (q * z + 1) * (q ^ 2 + 1)) / den q
+noncomputable def y21 (q z : K) : K := -(q * (z - q) * (q * z + 1) * (q ^ 2 + 1)) * inv (den q)
 
 /-- Weight of the sign representation `(1,1,1)`, where `σ_i ↦ −q⁻¹`. -/
-def y111 (q z : K) : K := q ^ 2 * (z - q) * (q ^ 2 * z + z - q ^ 3) / den q
+noncomputable def y111 (q z : K) : K := q ^ 2 * (z - q) * (q ^ 2 * z + z - q ^ 3) * inv (den q)
 
 /-- A class function from the three weights: `χ_(3)` and `χ_(111)` are given,
 and `χ_(21) = tr₃ − χ_(3)` in the 3-dimensional representation `(3) ⊕ (2,1)`. -/
-def mtrace (q z : K) (M : Matrix (Fin 3) (Fin 3) K) (triv sgn : K) : K :=
+noncomputable def mtrace (q z : K) (M : Matrix (Fin 3) (Fin 3) K) (triv sgn : K) : K :=
   y3 q z * triv + y21 q z * (trace M - triv) + y111 q z * sgn
 
-theorem den_ne_zero (q : K) (h2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) : den q ≠ 0 :=
-  mul_ne_zero h2 h4
+theorem den_isUnit (q : K) (h2 : IsUnit (q ^ 2 + 1)) (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    IsUnit (den q) :=
+  h2.mul h4
 
-theorem trace_A1 (q : K) : trace (A1 q) = 2 * q - q⁻¹ := by
+/-- `inv (den q)` splits into the two factor inverses. -/
+private theorem inv_den (q : K) : inv (den q) = inv (q ^ 2 + 1) * inv (q ^ 4 + q ^ 2 + 1) := by
+  rw [den, Ring.mul_inverse_rev, mul_comm]
+
+theorem trace_A1 (q : K) : trace (A1 q) = 2 * q - inv q := by
   simp [trace, A1, Fin.sum_univ_three]; ring
 
-theorem trace_A1A2 (q : K) (hq : q ≠ 0) : trace (A1 q * A2 q) = q ^ 2 - 1 := by
+theorem trace_A1A2 (q : K) (hq : IsUnit q) : trace (A1 q * A2 q) = q ^ 2 - 1 := by
+  have e := Ring.mul_inverse_cancel _ hq
   simp [trace, A1, A2, Fin.sum_univ_three]
-  field_simp
+  linear_combination (-1 : K) * e
 
-theorem ocneanu_one (q z : K) (h2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+theorem ocneanu_one (q z : K) (h2 : IsUnit (q ^ 2 + 1)) (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     mtrace q z (1 : Matrix (Fin 3) (Fin 3) K) 1 1 = 1 := by
-  have hd := den_ne_zero q h2 h4
-  simp only [mtrace, trace_one, Fintype.card_fin, y3, y21, y111]
-  field_simp
-  unfold den
+  have eI := Ring.mul_inverse_cancel _ h2
+  have eJ := Ring.mul_inverse_cancel _ h4
+  simp only [mtrace, trace_one, Fintype.card_fin, y3, y21, y111, inv_den]
   push_cast
-  ring
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  generalize inv (q ^ 4 + q ^ 2 + 1) = J at *
+  grind
 
-theorem ocneanu_sigma1 (q z : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    mtrace q z (A1 q) q (-q⁻¹) = z := by
-  have hd := den_ne_zero q h2 h4
+theorem ocneanu_sigma1 (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    mtrace q z (A1 q) q (-inv q) = z := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have eI := Ring.mul_inverse_cancel _ h2
+  have eJ := Ring.mul_inverse_cancel _ h4
   rw [mtrace, trace_A1]
-  simp only [y3, y21, y111]
-  field_simp
-  unfold den
-  ring
+  simp only [y3, y21, y111, inv_den]
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  generalize inv (q ^ 4 + q ^ 2 + 1) = J at *
+  grind
 
-theorem ocneanu_sigma1sigma2 (q z : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    mtrace q z (A1 q * A2 q) (q ^ 2) (q⁻¹ ^ 2) = z ^ 2 := by
-  have hd := den_ne_zero q h2 h4
+theorem ocneanu_sigma1sigma2 (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    mtrace q z (A1 q * A2 q) (q ^ 2) (inv q ^ 2) = z ^ 2 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have eI := Ring.mul_inverse_cancel _ h2
+  have eJ := Ring.mul_inverse_cancel _ h4
   rw [mtrace, trace_A1A2 q hq]
-  simp only [y3, y21, y111]
-  field_simp
-  unfold den
-  ring
+  simp only [y3, y21, y111, inv_den]
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  generalize inv (q ^ 4 + q ^ 2 + 1) = J at *
+  grind
 
 /-- The sign weight factors through `(z − q)((q²+1)z − q³)`: it vanishes exactly at
 the trivial-only trace `z = q` and at the SU(2) point `z = q³/(q²+1)`. -/
 theorem y111_factor (q z : K) :
-    y111 q z = q ^ 2 * (z - q) * ((q ^ 2 + 1) * z - q ^ 3) / den q := by
+    y111 q z = q ^ 2 * (z - q) * ((q ^ 2 + 1) * z - q ^ 3) * inv (den q) := by
   unfold y111; ring
 
 /-- At the SU(2) point the weights are those of PR #9445 and `y₁₁₁ = 0`. -/
-theorem su2_weights (q : K) (h2 : q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    y3 q (q ^ 3 / (q ^ 2 + 1)) = MuPProjectorInsertionWOrder.y3 q ∧
-      y21 q (q ^ 3 / (q ^ 2 + 1)) = MuPProjectorInsertionWOrder.y21 q ∧
-      y111 q (q ^ 3 / (q ^ 2 + 1)) = 0 := by
-  have hd := den_ne_zero q h2 h4
+theorem su2_weights (q : K) (h2 : IsUnit (q ^ 2 + 1)) (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    y3 q (q ^ 3 * inv (q ^ 2 + 1)) = MuPProjectorInsertionWOrder.y3 q ∧
+      y21 q (q ^ 3 * inv (q ^ 2 + 1)) = MuPProjectorInsertionWOrder.y21 q ∧
+      y111 q (q ^ 3 * inv (q ^ 2 + 1)) = 0 := by
+  have eI := Ring.mul_inverse_cancel _ h2
+  have eJ := Ring.mul_inverse_cancel _ h4
   refine ⟨?_, ?_, ?_⟩
-  · simp only [y3, MuPProjectorInsertionWOrder.y3]
-    rw [div_eq_div_iff hd (pow_ne_zero 2 h2)]
-    field_simp
-    unfold den
-    ring
-  · simp only [y21, MuPProjectorInsertionWOrder.y21]
-    rw [div_eq_div_iff hd (pow_ne_zero 2 h2)]
-    field_simp
-    unfold den
-    ring
-  · simp only [y111]
-    rw [div_eq_zero_iff]
-    left
-    field_simp
-    ring
+  · simp only [y3, MuPProjectorInsertionWOrder.y3, inv_den, ← Ring.inverse_pow]
+    generalize inv (q ^ 2 + 1) = I at *
+    generalize inv (q ^ 4 + q ^ 2 + 1) = J at *
+    grind
+  · simp only [y21, MuPProjectorInsertionWOrder.y21, inv_den, ← Ring.inverse_pow]
+    generalize inv (q ^ 2 + 1) = I at *
+    generalize inv (q ^ 4 + q ^ 2 + 1) = J at *
+    grind
+  · simp only [y111, inv_den]
+    generalize inv (q ^ 2 + 1) = I at *
+    generalize inv (q ^ 4 + q ^ 2 + 1) = J at *
+    grind
 
 /-- At `z = −q⁻¹` only the sign representation survives. -/
-theorem sign_only_weights (q : K) (hq : q ≠ 0) :
-    y3 q (-q⁻¹) = 0 ∧ y21 q (-q⁻¹) = 0 := by
-  have h : q * -q⁻¹ + 1 = 0 := by field_simp; ring
+theorem sign_only_weights (q : K) (hq : IsUnit q) :
+    y3 q (-inv q) = 0 ∧ y21 q (-inv q) = 0 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have h : q * -inv q + 1 = 0 := by linear_combination (-1 : K) * e
   constructor
   · unfold y3; rw [h]; simp
-  · unfold y21; rw [show q * (-q⁻¹ - q) * (q * -q⁻¹ + 1) * (q ^ 2 + 1) = 0 by rw [h]; ring]
+  · unfold y21; rw [show q * (-inv q - q) * (q * -inv q + 1) * (q ^ 2 + 1) = 0 by rw [h]; ring]
     simp
 
 /-! ## `tr_M(4₁)` and the single insertion -/
@@ -183,81 +199,114 @@ def R (q z : K) : K :=
   q ^ 7 * z + q ^ 6 - 2 * q ^ 5 * z - 2 * q ^ 3 * z - 2 * q ^ 2 + q * z + 1
 
 /-- `tr_M(4₁)` for the full trace. `4₁` has exponent sum 0, so `χ_(3) = χ_(111) = 1`. -/
-def trM41Z (q z : K) : K := mtrace q z (word41 q) 1 1
+noncomputable def trM41Z (q z : K) : K := mtrace q z (word41 q) 1 1
 
-theorem trM41Z_eq (q z : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) : trM41Z q z = W q z / q ^ 3 := by
-  have hd := den_ne_zero q h2 h4
+theorem trM41Z_eq (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) : trM41Z q z = W q z * inv (q ^ 3) := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have eI := Ring.mul_inverse_cancel _ h2
+  have eJ := Ring.mul_inverse_cancel _ h4
   rw [trM41Z, mtrace, trace_word41 q hq]
-  simp only [y3, y21, y111]
-  field_simp
-  unfold den W
-  ring
+  simp only [y3, y21, y111, inv_den, W, ← Ring.inverse_pow]
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  generalize inv (q ^ 4 + q ^ 2 + 1) = J at *
+  grind
 
 /-- The bar-symmetric single insertion `⟨e₁⟩ + ⟨e₂⟩`, full trace, normalised by
 `tr_M(4₁)`. `e_i` kills `(3)` and is `1` on `(111)`. -/
-def pairCorrZ (q z : K) : K :=
-  (y21 q z * (trace (E1 q * word41 q) + trace (E2 q * word41 q)) + 2 * y111 q z) / trM41Z q z
+noncomputable def pairCorrZ (q z : K) : K :=
+  (y21 q z * (trace (E1 q * word41 q) + trace (E2 q * word41 q)) + 2 * y111 q z) *
+    inv (trM41Z q z)
 
-theorem pairCorrZ_num (q z : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
+theorem pairCorrZ_num (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     y21 q z * (trace (E1 q * word41 q) + trace (E2 q * word41 q)) + 2 * y111 q z =
-      -((z - q) * R q z) / (q ^ 3 * (q ^ 2 + 1)) := by
-  have hd := den_ne_zero q h2 h4
+      -((z - q) * R q z) * inv (q ^ 3 * (q ^ 2 + 1)) := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have eI := Ring.mul_inverse_cancel _ h2
+  have eJ := Ring.mul_inverse_cancel _ h4
   rw [trace_E1_word41 q hq h2, trace_E2_word41 q hq h2]
-  simp only [y21, y111]
-  field_simp
-  unfold den R
-  ring
+  simp only [y21, y111, inv_den, R, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  generalize inv (q ^ 4 + q ^ 2 + 1) = J at *
+  grind
+
+/-- `trM41Z` is a unit when `W` is. -/
+theorem trM41Z_isUnit (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) (hW : IsUnit (W q z)) : IsUnit (trM41Z q z) := by
+  rw [trM41Z_eq q z hq h2 h4]; exact hW.mul (hq.pow 3).ringInverse
 
 /-- Closed form in `K(q, z)`: `⟨e₁⟩+⟨e₂⟩ = −(z − q)·R / ((q²+1)·W)`. -/
-theorem pairCorrZ_eq (q z : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) (hW : W q z ≠ 0) :
-    pairCorrZ q z = -((z - q) * R q z) / ((q ^ 2 + 1) * W q z) := by
-  rw [pairCorrZ, pairCorrZ_num q z hq h2 h4, trM41Z_eq q z hq h2 h4]
-  field_simp
+theorem pairCorrZ_eq (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) (hW : IsUnit (W q z)) :
+    pairCorrZ q z = -((z - q) * R q z) * inv ((q ^ 2 + 1) * W q z) := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have eI := Ring.mul_inverse_cancel _ h2
+  have eW := Ring.mul_inverse_cancel _ hW
+  have hT := trM41Z_isUnit q z hq h2 h4 hW
+  have hinvT : inv (trM41Z q z) = q ^ 3 * inv (W q z) := by
+    have k := (Ring.inverse_mul_eq_iff_eq_mul (trM41Z q z) 1 (q ^ 3 * inv (W q z)) hT).mpr (by
+      rw [trM41Z_eq q z hq h2 h4, ← Ring.inverse_pow]
+      generalize inv (W q z) = V at *
+      generalize inv q = r at *
+      grind)
+    simpa using k
+  rw [pairCorrZ, pairCorrZ_num q z hq h2 h4, hinvT]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  generalize inv (W q z) = V at *
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  grind
 
 /-- The cofactor `F = −R/((q²+1)W)`, so that `⟨e₁⟩+⟨e₂⟩ = (z − q)·F`. -/
-def F (q z : K) : K := -R q z / ((q ^ 2 + 1) * W q z)
+noncomputable def F (q z : K) : K := -R q z * inv ((q ^ 2 + 1) * W q z)
 
-theorem pairCorrZ_eq_mul (q z : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) (hW : W q z ≠ 0) :
+theorem pairCorrZ_eq_mul (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) (hW : IsUnit (W q z)) :
     pairCorrZ q z = (z - q) * F q z := by
   rw [pairCorrZ_eq q z hq h2 h4 hW, F]; ring
 
 /-- `F(1,1) = 1`. So to leading order the single insertion *is* `z − q`: once its
 `O(1)` and `O(w)` terms vanish, its `w²` coefficient is the `h⁴` coefficient of
 `z − q` (`q = eʰ`), a property of the chosen trace, not of `4₁`. -/
-theorem F_one_one (htwo : (2 : K) ≠ 0) : F (1 : K) 1 = 1 := by
+theorem F_one_one (htwo : IsUnit (2 : K)) : F (1 : K) 1 = 1 := by
+  have e2 := Ring.mul_inverse_cancel _ htwo
   simp only [F, R, W]
   norm_num
-  field_simp
+  linear_combination e2
 
 /-- Trivial-only trace: every single insertion vanishes identically. -/
-theorem pairCorrZ_degenerate (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) : pairCorrZ q q = 0 := by
+theorem pairCorrZ_degenerate (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) : pairCorrZ q q = 0 := by
   rw [pairCorrZ, pairCorrZ_num q q hq h2 h4]
   simp
 
 /-- At `q = 1`: `W(1,z) = z²`, and the single insertion is `(z − 1)/z`. -/
 theorem W_at_one (z : K) : W 1 z = z ^ 2 := by unfold W; ring
 
-theorem pairCorrZ_at_one (z : K) (hz : z ≠ 0) (htwo : (2 : K) ≠ 0) (hthree : (3 : K) ≠ 0) :
-    pairCorrZ (1 : K) z = (z - 1) / z := by
-  have h2 : (1 : K) ^ 2 + 1 ≠ 0 := by norm_num; exact htwo
-  have h4 : (1 : K) ^ 4 + 1 ^ 2 + 1 ≠ 0 := by norm_num; exact hthree
-  have hW : W (1 : K) z ≠ 0 := by rw [W_at_one]; exact pow_ne_zero 2 hz
-  rw [pairCorrZ_eq 1 z one_ne_zero h2 h4 hW, W_at_one]
-  simp only [R]
-  field_simp
-  linear_combination (z ^ 2 - z) * inv_mul_cancel₀ htwo
+theorem pairCorrZ_at_one (z : K) (hz : IsUnit z) (htwo : IsUnit (2 : K))
+    (hthree : IsUnit (3 : K)) :
+    pairCorrZ (1 : K) z = (z - 1) * inv z := by
+  have h2 : IsUnit ((1 : K) ^ 2 + 1) := by norm_num; exact htwo
+  have h4 : IsUnit ((1 : K) ^ 4 + 1 ^ 2 + 1) := by norm_num; exact hthree
+  have hW : IsUnit (W (1 : K) z) := by rw [W_at_one]; exact hz.pow 2
+  have e2 := Ring.mul_inverse_cancel _ htwo
+  have ez := Ring.mul_inverse_cancel _ hz
+  rw [pairCorrZ_eq 1 z isUnit_one h2 h4 hW, W_at_one]
+  simp only [R, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  norm_num
+  generalize inv z = Z at *
+  generalize inv (2 : K) = T at *
+  grind
 
 /-- At the SU(2) point the full-trace correlator is PR #9445's `pairCorr`. -/
-theorem pairCorrZ_su2 (q : K) (h2 : q ^ 2 + 1 ≠ 0)
-    (h4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    pairCorrZ q (q ^ 3 / (q ^ 2 + 1)) = pairCorr q := by
+theorem pairCorrZ_su2 (q : K) (h2 : IsUnit (q ^ 2 + 1))
+    (h4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    pairCorrZ q (q ^ 3 * inv (q ^ 2 + 1)) = pairCorr q := by
   obtain ⟨h3, h21, h111⟩ := su2_weights q h2 h4
-  have hT : trM41Z q (q ^ 3 / (q ^ 2 + 1)) = trM41 q := by
+  have hT : trM41Z q (q ^ 3 * inv (q ^ 2 + 1)) = trM41 q := by
     rw [trM41Z, mtrace, h3, h21, h111, trM41]; ring
   rw [pairCorrZ, pairCorr, hT, h21, h111]
   ring

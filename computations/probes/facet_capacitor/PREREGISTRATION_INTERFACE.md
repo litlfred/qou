@@ -1,0 +1,5 @@
+# Preregistration 4 (issue 12162): does a linear facet-capacitor network reproduce the 0.9 % interface-twist drop? Committed before the run.
+Source numbers (PR 12113 audit tetra-stokes-conductance-reading): twist D2b across an interface gives G = 1.793448832 (open path) and 1.777686499 (closed cycle), ratio 0.99121; intra-node twist constant 1.440435034.
+Model: three node-cells, equal facet capacitances C; the interface twist multiplies that one facet's capacitance by f = G(open path). Observable: effective capacitance between the twisted facet's two nodes, with / without the twist. Open path: only that facet, ratio f. Closed triangle: C12 + (series C13,C23) = C + C/2.
+I1 prediction: the triangle ratio is (2f+1)/3 = 1.5290 and the context drop is 14.7 %, not 0.9 %: the linear network FAILS by about 16x. Held if |model drop - 0.88 %| < 0.5 %.
+I2: an intra-node twist is a series factor on a node, not on a facet, so it is context independent in the capacitor model by construction (not a test).

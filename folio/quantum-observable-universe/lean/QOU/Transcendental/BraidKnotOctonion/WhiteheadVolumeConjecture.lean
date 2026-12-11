@@ -174,11 +174,11 @@ theorem whiteheadInnerSum_pos {N n : ℕ} (hN : 2 ≤ N) (hn : n < N) :
     exact whiteheadS_pos hN hkn
   · exact ⟨0, Finset.mem_range.mpr (by omega)⟩
 
-/-- **Lower-envelope brick** (lower half of the E1 log-Σ≈max squeeze).  The
+/-- **Lower-envelope brick** (lower half of the E1 `log sup ≤ log Σ` squeeze).  The
     inner sum dominates any single term `S_{n,k}`, so `log` of the sum is at
-    least `log S_{n,k}` for the saddle index — this is the lower bound that,
-    at the saddle `k* ≈ N/4` (Whitehead `x* = k*/N = 1/4`), pushes the growth
-    up to the volume. -/
+    least `log S_{n,k}` for the discrete saddle index `k* = ⌊N / 4⌋` (Whitehead
+    closed-form critical point `x* = 1/4`, `y* = π/4` from
+    `WhiteheadChainVolume.whiteheadFunctional_le`), pushing the growth up to the volume. -/
 theorem whiteheadS_le_innerSum {N n k : ℕ} (hN : 2 ≤ N) (hk : k < N - n) :
     whiteheadS N n k ≤ whiteheadInnerSum N n := by
   unfold whiteheadInnerSum
@@ -294,7 +294,7 @@ theorem innerSum_saddle_scaledLog_diff_tendsto_zero
     → 0).  This isolates the single genuinely-open input (the saddle-value =
     `4G` identification, van der Veen's Clausen/Lobachevsky evaluation) as an
     explicit hypothesis rather than a `sorry`; discharging that hypothesis via
-    the landed `QOU.Infra.Clausen` machinery closes the Whitehead VC. -/
+    the landed `Clausen` machinery closes the Whitehead VC. -/
 theorem whitehead_vc_of_saddle_value
     (nseq kseq : ℕ → ℕ)
     (hvalid : ∀ N, 2 ≤ N →

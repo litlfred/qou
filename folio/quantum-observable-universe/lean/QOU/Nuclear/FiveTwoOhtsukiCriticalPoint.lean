@@ -81,9 +81,10 @@
 
   -- Ref: [ohtsuki2016] https://doi.org/10.4171/QT/83
 -/
-import MathlibExt.FiveTwoSaddleSumRule
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
-namespace QOU.QBeta.FiveTwo.Ohtsuki
+namespace FiveTwo.Ohtsuki
 
 /-! ### The elimination -/
 
@@ -152,4 +153,4 @@ theorem saddle_cubic_of_ohtsuki_system {R : Type*} [CommRing R] {x y : R}
     (1 - x) ^ 3 - 2 * (1 - x) ^ 2 + 3 * (1 - x) - 1 = 0 :=
   (ohtsuki_cubic_iff_saddle_cubic x).mp (ohtsuki_elim h1 h2)
 
-end QOU.QBeta.FiveTwo.Ohtsuki
+end FiveTwo.Ohtsuki

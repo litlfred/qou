@@ -4,7 +4,7 @@ Evaluating the single-level mass of [the Markov-trace formula](#prop:categorical
 |:---:|:---:|:---:|:---:|
 | $\gamma$ (photon) | $\mathbf{1}$ | $1$ | $1$ |
 | $\sigma_0$ (pol.) | $\sigma_0$ | $z \approx 0.613$ | $z$ |
-| $L_+$ (gluon) | $\sigma_0\sigma_1$ | $z^2 \approx 0.375$ | $z^2$ |
+| $L_+$ (:refterm[Coxeter step]{#coxeter-step}) | $\sigma_0\sigma_1$ | $z^2 \approx 0.375$ | $z^2$ |
 | $e^-$ (electron) | $\sigma_0\sigma_1\sigma_0$ | $\approx 0.691$ | $hz^2 + z$ |
 | $4_1$ (figure-eight) | $(\sigma_0\sigma_1^{-1})^2$ | $\approx 0.280$ | $\dfrac{q^8-q^6+q^4-q^2+1}{q^6+2q^4+q^2}$ |
 

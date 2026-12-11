@@ -56,7 +56,7 @@ import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 
 namespace QOU.MathlibExt
 
-open Real Complex QOU.Archimedean
+open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
 open scoped UpperHalfPlane
 
 /-! ### Ideal tetrahedra -/
@@ -156,8 +156,9 @@ theorem one_sub_shape_ne_zero : (1 : ℂ) - T.shape ≠ 0 :=
 
 /-- **`z · z′ · z″ = −1`** — pure algebra, and the source of the `π` in the angle
 sum. -/
-theorem param_prod : T.param 0 * T.param 1 * T.param 2 = -1 :=
-  tet_shape_prod _ T.shape_ne_zero T.one_sub_shape_ne_zero
+theorem param_prod : T.param 0 * T.param 1 * T.param 2 = -1 := by
+  simpa only [param_zero, param_one, param_two, Ring.inverse_eq_inv, one_div] using
+    tet_shape_prod (T.shape : ℂ) T.shape_ne_zero.isUnit T.one_sub_shape_ne_zero.isUnit
 
 /-- Every edge parameter lies in the upper half plane: the upper half plane is
 preserved by the two Möbius maps. -/

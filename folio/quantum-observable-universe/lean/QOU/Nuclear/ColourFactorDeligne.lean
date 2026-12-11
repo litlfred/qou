@@ -8,6 +8,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Data.Real.Basic
+import QOU.Core.QStep
 
 /-!
 # A colour tensor factor cannot enlarge the ruled Q_β cell
@@ -56,8 +57,7 @@ section Generic
 variable {R : Type*} [Field R]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : R) : R := q - q⁻¹
-
+def hh (q : R) : R := QStep.stepTwo q q⁻¹
 /-- `[3] = q² + 1 + q⁻²`. -/
 def q3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
 

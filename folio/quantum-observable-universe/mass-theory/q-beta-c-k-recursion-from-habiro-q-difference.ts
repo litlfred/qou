@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-beta-c-k-recursion-from-habiro-q-difference",
+export default conjecture({
+  label: "conj:q-beta-c-k-recursion-from-habiro-q-difference",
   title:
     "$c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation — depth-$d$ linear recursion on $c_k$ from the $q$-shift kernel $R(q,\\xi)$ acting on $F(\\xi)$",
   lean: {
@@ -14,9 +14,10 @@ export default proposition({
     "prop:t-beta-markov-frobenius-collapse",
     "prop:alpha-em-habiro-bar-involution",
     "rem:markov-trace-inductive-limit",
+    "prop:coloured-jones-q-holonomic",
   ],
   proofs: [
-    "prf:q-bessel-c-k-recurrence-cfinite",
+    "rem:q-bessel-c-k-recurrence-cfinite",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004", "koelink1994", "garoufalidis-le-2005"],
   computation: {

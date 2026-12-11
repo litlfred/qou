@@ -83,7 +83,7 @@ theorem conj_mul_of_commute {v w : Rˣ} {x : R} (h : Commute (v : R) x) :
 
 /-- The right action `φ̃ = φ ∘ g` at a pair, with `G = g(a, b)` supplied as a unit:
 `φ̃(a, b) = φ(G a G⁻¹, b) · G` (Drinfeld 1991, p. 852). -/
-noncomputable def actEval (φ : FreeAlgebra ℚ (Fin 2)) (a b : R) (G : Rˣ) : R :=
+def actEval (φ : FreeAlgebra ℚ (Fin 2)) (a b : R) (G : Rˣ) : R :=
   eval ((G : R) * a * ↑G⁻¹) b φ * G
 
 /-- `φ(G a G⁻¹, b) · G = G · φ(a, G⁻¹ b G)`. -/
@@ -101,7 +101,7 @@ theorem actEval_eq (φ : FreeAlgebra ℚ (Fin 2)) (a b : R) (G : Rˣ) :
 /-- The family `t` transported to `((12)3)4` coordinates along the constraints of `g`
 (given here by the units `Ga = g(t₁₂, t₂₃)`, `Gb = g(t₁₃ + t₂₃, t₃₄)`, `Gc = g(t₁₂, t₂₃ + t₂₄)`).
 Returns `(s₁₂, s₁₃, s₂₃, s₂₄, s₃₄)`. -/
-noncomputable def transported (t12 t13 t23 t24 t34 : R) (Ga Gb Gc : Rˣ) : R × R × R × R × R :=
+def transported (t12 t13 t23 t24 t34 : R) (Ga Gb Gc : Rˣ) : R × R × R × R × R :=
   let s23 := (↑Ga⁻¹ : R) * t23 * Ga
   (t12, t13 + t23 - s23, s23,
     (↑(Gc * Gb)⁻¹ : R) * (t23 + t24) * ↑(Gc * Gb) - s23, (↑Gb⁻¹ : R) * t34 * Gb)

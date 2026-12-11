@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "behrens-buhring1982",
+  "type": "book",
+  "title": "Electron Radial Wave Functions and Nuclear Beta-decay",
+  "author": [
+    {
+      "family": "Behrens",
+      "given": "Heinrich"
+    },
+    {
+      "family": "Bühring",
+      "given": "Wolfgang"
+    }
+  ],
+  "collection-title": "International Series of Monographs on Physics",
+  "collection-number": "67",
+  "publisher": "Clarendon Press",
+  "publisher-place": "Oxford",
+  "ISBN": "978-0-19-851297-4",
+  "URL": "https://global.oup.com/academic/product/electron-radial-wave-functions-and-nuclear-beta-decay-9780198512974",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "note": "Standard reference for Dirac electron radial wave functions, Fermi Coulomb enhancement F(Z, W), and nuclear beta-decay phase-space integrals f_0 and f_C."
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schiavilla1998",
+  "type": "article-journal",
+  "title": "Weak capture of protons by protons",
+  "author": [
+    {
+      "family": "Schiavilla",
+      "given": "R."
+    },
+    {
+      "family": "Stoks",
+      "given": "V. G. J."
+    },
+    {
+      "family": "Glöckle",
+      "given": "W."
+    },
+    {
+      "family": "Kamada",
+      "given": "H."
+    },
+    {
+      "family": "Nogga",
+      "given": "A."
+    },
+    {
+      "family": "Carlson",
+      "given": "J."
+    },
+    {
+      "family": "Machleidt",
+      "given": "R."
+    },
+    {
+      "family": "Pandharipande",
+      "given": "V. R."
+    },
+    {
+      "family": "Wiringa",
+      "given": "R. B."
+    },
+    {
+      "family": "Kievsky",
+      "given": "A."
+    },
+    {
+      "family": "Rosati",
+      "given": "S."
+    },
+    {
+      "family": "Viviani",
+      "given": "M."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "58",
+  "issue": "2",
+  "page": "1263-1277",
+  "issued": {
+    "date-parts": [
+      [
+        1998,
+        8
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevC.58.1263",
+  "URL": "https://doi.org/10.1103/PhysRevC.58.1263"
+}

@@ -7,7 +7,7 @@ export default conjecture({
     "Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether",
   lean: { ref: "qou:QOU.Core.GActionOnSubstrate", validation: "stub" },
   uses: [
-    "prop:lepton-meson-torus-knot-dictionary",
+    "def:lepton-meson-torus-knot-dictionary",
     "thm:ew-triplet-charge-spin-from-involution",
     "prop:weak-spectral-completeness",
     "def:frobenius-hopf-aether",
@@ -39,6 +39,7 @@ export default conjecture({
     status: "not_run",
   },
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: INCONSISTENT + EMPIRICAL-IN-STATEMENT. (G-1) asks for G-isotypic components A^(γ), A^(W⁺), A^(W⁻), A^(Z), A^(H) for G = SU(2)_L × U(1)_Y. But W⁺, W⁻ (with W³) lie in one G-irrep, the adjoint (3)₀, and γ, Z are mixtures of W³ and B, so they are U(1)_em eigenstates, not G-isotypic pieces. (G-3) puts the measured v ≈ 246 GeV into the defining condition tr(ρ*ρ) = v²/m_e².", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "note",
       date: "2026-11-21",

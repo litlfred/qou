@@ -43,7 +43,7 @@ Documented anchor values (50 dps, `computations/qbeta/qbeta_c3_barodd_sleak_prob
 |--------|------|-------------------------|
 | muon (CODATA 2022) | −2.01986031 | **+0.01002290** |
 | muon (CODATA 2018, superseded) | −2.02020024 | +0.00968298 |
-| proton | −2.06934258 | **−0.03945936** |
+| proton | −2.06934258 | **−0.03945936** |  <!-- AME-2020 Q; CODATA-2022: c_3 = −1.7605, so S_leak > 0 at both anchors -->
 
 > **🛑 THE MUON ROW IS ANCHOR-QUALIFIED, AND THAT IS LOAD-BEARING (2026-08-31,
 > beans `qou-cds1` / `qou-t39x`).** There is no single "muon `c₃`": the

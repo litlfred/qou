@@ -25,7 +25,7 @@ History (bean 5e79 / T1, incl. the factor-2 anchor fix): full record in
 `docs/coordination/s5-so3-keystone.md`.
 
 **Residual Mathlib gap (flagged, not faked).** No Clausen `Cl₃` evaluation
-exists in Mathlib or `Infra.Polylogarithm` (only the parametric predicted
+exists in Mathlib or `Polylogarithm` (only the parametric predicted
 closed form `cl3OrbitSumPredicted`), so the witnessed components live as
 class fields of `BringTrilogDepth3Witness`, not closed numbers.  The
 candidate-2 (torus-knot CS) sub-case was numerically refuted (PSLQ — CS of
@@ -35,7 +35,7 @@ of *some* geometric invariant pair realising the witnessed values.
 
 namespace QOU.BraidKnot
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- **Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$** — §3b DEPENDENT
     conjecture class (conditional on `BringTrilogDepth3Witness`),

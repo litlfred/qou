@@ -41,6 +41,7 @@ which is not a corollary of the generator case: the diagonal coefficient
 -/
 
 namespace QOU.Hecke.TwBasis
+open _root_.MathlibExt
 
 open QOU.Hecke.IwahoriHecke (σ σ_quadratic)
 

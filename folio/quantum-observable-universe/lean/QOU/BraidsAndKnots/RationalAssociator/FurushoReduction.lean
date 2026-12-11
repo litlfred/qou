@@ -178,7 +178,7 @@ theorem assocDefect_pent_eq_zero {N : ℕ} {E Φ : F2}
   simp only [assocDefect]
   exact sub_eq_zero.2 hp.symm
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- **The reduction step.** Let `d ≥ 1`, `E` a compatible family of exponentials, and
 `PentagonHexagonLie d`. If `Φ` satisfies the level invariant at degree `d` (some group-like

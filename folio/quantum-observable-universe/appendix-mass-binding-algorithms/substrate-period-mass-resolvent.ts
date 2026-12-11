@@ -8,7 +8,7 @@ export default algorithm({
   uses: [
     "def:mass-identity",
     "prop:mass-identity-unique",
-    "thm:knot-mass-formula-unified",
+    "conj:knot-mass-formula-unified",
     "def:three-calibration-discipline",
     "prop:borromean-markov-trace-closed-form",
   ],

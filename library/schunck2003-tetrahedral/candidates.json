@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "schunck2003-tetrahedral",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0310033v1.pdf",
+  "sha256": "0ada846f67f6067a0da8324a5fd476a9d7888642aa67566c7659df80159bf817"
+ },
+ "provenance": {
+  "title": "Nuclear tetrahedral symmetry",
+  "year": 2003
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

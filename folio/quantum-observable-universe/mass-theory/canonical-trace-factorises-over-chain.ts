@@ -25,6 +25,7 @@ export default remark({
     "prop:canonical-closure-torus-chain",
     "thm:markov-trace-factorization",
     "rem:ks-multiplicativity-via-markov",
+    "prop:connected-sum-multiplicativity",
   ],
   cites: ["birman1974", "lickorish1997"],
   tags: [

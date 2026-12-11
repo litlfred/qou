@@ -1,0 +1,3 @@
+# Preregistration C4 (single trial): Hermitian symmetrization of the one-orientation Reeb term (qou-jn4w). Pushed before running.
+
+V = -i b m alpha.r beta P, P = (1 + beta)/2; V_H = (V + V^dagger)/2. Rule: C4 hits iff the sigma.L coefficient of D_H^2 (D_H = alpha.(a p) + V_H + beta m) is exactly 1/2 of the unprojected one AND V_H is Hermitian (exact sympy). A hit is reported with the caveat that it is a candidate: it counts for the premise only if the corpus has the mechanism (an operator that selects one orientation and is then symmetrized), not as a choice made because it gives 1/2. Prediction written now, before running: V_H = (1/2)(-i b m alpha.r beta), so the hit is by construction equivalent to b -> b/2, which restates the factor rather than deriving it.

@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "salasnich2007",
+  "type": "article-journal",
+  "title": "Kirzhnits gradient expansion for a D-dimensional Fermi gas",
+  "author": [
+    {
+      "family": "Salasnich",
+      "given": "L."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0707.0833",
+  "note": "arXiv:0707.0833. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (J. Phys. A 40 (journal inferred from DOI ISSN)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1088/1751-8113/40/33/004"
+}

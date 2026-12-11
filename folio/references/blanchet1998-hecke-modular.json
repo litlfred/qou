@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blanchet1998-hecke-modular",
+  "type": "article",
+  "title": "Hecke algebras, modular categories and 3-manifolds quantum invariants",
+  "author": [
+    {
+      "family": "Blanchet",
+      "given": "Christian"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/9803114",
+  "note": "Referenced source (text withheld, fair use): library/blanchet1998-hecke-modular/. Uploaded copy: 9803114v1.pdf."
+}

@@ -14,9 +14,9 @@
   "kind": "definition",
   "title": "Invariant Hom-group, finite-place Euler product, and monoidal localisation kernel",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-tannaka-krein-isomorphism",
+    "papers/speculative-open-problems/blocks/conj-tannaka-krein-isomorphism",
     "papers/quantum-observable-universe/blocks/prop-descartes-elliptic-curve",
-    "papers/quantum-observable-universe/blocks/def-local-q-zeta-function"
+    "papers/speculative-open-problems/blocks/def-local-q-zeta-function"
   ],
   "cites": [
     "references/tate1974"

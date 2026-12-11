@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cap-gover2006",
+  "type": "article",
+  "title": "A holonomy characterisation of Fefferman spaces",
+  "author": [
+    {
+      "family": "Čap",
+      "given": "Andreas"
+    },
+    {
+      "family": "Gover",
+      "given": "A. Rod"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0611939",
+  "note": "arXiv:math/0611939. Restates Sparling's characterization (isotropic Killing field k with Ric(k, k) > 0) and gives a global holonomy version."
+}

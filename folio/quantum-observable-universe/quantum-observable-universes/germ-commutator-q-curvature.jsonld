@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-q-flat-connection",
     "papers/quantum-observable-universe/blocks/rem-two-observer-parallelogram"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-germ-commutator-q-curvature"
+  ],
   "tags": [
     "observation",
     "q-connection",
@@ -25,7 +28,7 @@
     "local-substrate",
     "substrate-parameter"
   ],
-  "leanRef": "qou:QOU.LocalQ.ObservationParallelogram.commutator_eq_curvature",
+  "leanRef": "qou:QOU.LocalQ.ObservationParallelogram.commutator_eq_qflat_curvature",
   "text": "germ-commutator-q-curvature.md",
   "leanSource": "germ-commutator-q-curvature.lean",
   "provenance": "authored"

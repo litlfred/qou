@@ -976,7 +976,7 @@ theorem geomCurlLeftNeg_eq (m : ℕ) (i : Fin (m + 1)) :
 
 /-- **Joyal–Street Ribbon Balancing Operator on `V ⊗ V` (`ribbonDoubleTwistTwo`):**
 The balanced 2-strand ribbon twist `θ_{V ⊗ V} = (σ_0 ∘ σ_0) ∘ (θ_V ⊗ θ_V)` as in
-`QOU.MathlibExt.BalancedCategory.twist_tensor` (`MathlibExt/Ribbon.lean`). -/
+`MathlibExt.BalancedCategory.twist_tensor` (`MathlibExt/Ribbon.lean`). -/
 def ribbonDoubleTwistTwo : Module.End R (TensorSpace R 2 2) :=
   (crossPosOp R A 0 0 * crossPosOp R A 0 0) *
     (twistPosOp R A 2 ⟨0, by decide⟩ * twistPosOp R A 2 ⟨1, by decide⟩)

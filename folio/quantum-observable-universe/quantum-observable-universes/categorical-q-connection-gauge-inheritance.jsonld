@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-q-connection-gauge-inheritance",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:categorical-q-connection-gauge-inheritance",
+  "kind": "conjecture",
+  "title": "The categorical $q$-connection inherits the gauge freedom of its base connection",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-q-connection",
+    "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-unique",
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-unique"
+  ],
+  "tags": [
+    "q-connection",
+    "gauge",
+    "conditional"
+  ],
+  "text": "categorical-q-connection-gauge-inheritance.md",
+  "provenance": "authored"
+}

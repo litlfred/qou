@@ -7,7 +7,7 @@
 //! preserving $A u$. Orienting a Conti–Traverso / Graver test set by a linear cost vector
 //! $c \in K^m$ (with lexicographic tie-breaking on cost ties) yields terminating normal-form
 //! reduction to fiber-optimal configurations, together with Dantzig–Wolfe reduced costs
-//! $\bar{c}_j(y) = c_j - (A^\top y)_j$ and functorial column promotion $A_{\text{next}} = A\,M$.
+//! $\bar{c}_j(y) = c_j - (A^\top y)_j$ and functorial column promotion $A_{\text{next}} = A\\,M$.
 
 use std::cmp::Ordering;
 use std::collections::BTreeSet;
@@ -165,7 +165,7 @@ impl BinomialRule {
         Some(Self { u_minus, u_plus })
     }
 
-    /// Orient a kernel vector $g \in \mathbb{Z}^m \setminus \{0\}$ so the step strictly decreases
+    /// Orient a kernel vector $g \in \mathbb{Z}^m \setminus \\{0\\}$ so the step strictly decreases
     /// linear objective $\sum_j c_j u_j$ (breaking exact cost ties by lexicographic decrease
     /// $u^- >_{\text{lex}} u^+$ to guarantee termination).
     pub fn orient_by_cost<K: RingScalar + Ord>(g: &[i64], costs: &[K]) -> Option<Self> {
@@ -294,9 +294,9 @@ fn conformal_le(u: &[i64], v: &[i64]) -> bool {
         .all(|(&uj, &vj)| (uj as i128) * (vj as i128) >= 0 && uj.abs() <= vj.abs())
 }
 
-/// Compute the symmetric Graver basis $\mathcal{G}(A) \subset \ker(A) \setminus \{0\}$ from a
+/// Compute the symmetric Graver basis $\mathcal{G}(A) \subset \ker(A) \setminus \\{0\\}$ from a
 /// lattice basis of $\ker_{\mathbb{Z}}(A)$ via Pottier's conformal S-vector algorithm, returning
-/// one canonical sign representative (first non-zero entry $> 0$) per $\{\pm g\}$ pair.
+/// one canonical sign representative (first non-zero entry $> 0$) per $\\{\pm g\\}$ pair.
 pub fn pottier_graver_basis(kernel_basis: &[Vec<i64>]) -> Vec<Vec<i64>> {
     let mut g_set: BTreeSet<Vec<i64>> = BTreeSet::new();
     for b in kernel_basis {

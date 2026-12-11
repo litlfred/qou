@@ -1,0 +1,160 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",
+    "version": "v3",
+    "document_number": "arXiv:1302.6298v3",
+    "date": "2013",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1302.6298v3.pdf",
+    "sha256": "ea50f3161eece08cfa27656697cc1bd0e576b9da9ff85b4f189469bdb399d347",
+    "bytes": 583848,
+    "mtime": "2026-12-04T16:44:21Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2 Quantized enveloping algebra Uq(g)",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "2.1 Definition",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "2.2 PBW basis",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "3 Quantized algebra of functions Aq(g)",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "3.1 Definition",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "3.2 Right quotient ring Aq(g)S",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "3.3 Realization by generators and relations",
+      "page": 8
+    },
+    {
+      "level": 3,
+      "title": "3.3.1 An-1 case",
+      "page": 8
+    },
+    {
+      "level": 3,
+      "title": "3.3.2 Cn case",
+      "page": 8
+    },
+    {
+      "level": 3,
+      "title": "3.3.3 G2 case",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "4 Representations of Aq(g)",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "4.1 General remarks",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "4.2 A2 case",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "4.3 C2 case",
+      "page": 11
+    },
+    {
+      "level": 2,
+      "title": "4.4 G2 case",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "5 Main theorem",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "5.1 Definitions of AB and AB",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "5.2 Proof of Theorem 5 for rank 2 cases",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "5.3 Explicit formulae for rank 2 cases: Proof of Proposition 2",
+      "page": 16
+    },
+    {
+      "level": 3,
+      "title": "5.3.1 A2 case",
+      "page": 16
+    },
+    {
+      "level": 3,
+      "title": "5.3.2 C2 case",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "5.4 G2 case",
+      "page": 18
+    },
+    {
+      "level": 1,
+      "title": "6 Discussion",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 22
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1302.6298"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld by the owner's fair-use ruling (Carl, 2026-12-04): 'this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source'. Licence not confirmed (export.arxiv.org refused). The KG holds identity, outline, and short excerpts of the results the folio formalises, each linked back to the source."
+  }
+}

@@ -1,0 +1,3 @@
+Two distinct involutions act on a Hecke algebra over a complexified base ring: Lusztig's algebraic bar map $q \mapsto q^{-1}$, which governs Kazhdan-Lusztig canonical bases, and the Hermitian star involution, which controls Hilbert-space unitarity. Keeping these two operations distinct allows the pre-Archimedean carrier to remain polymorphic across arbitrary commutative rings before specialization.
+
+Filtering the center $Z(H_n(q))$ by Gröbner-Shirshov normal-form length induces a cellular depth stratification measured by a two-cocycle curvature rank $r(T_w)$. Each increment in curvature rank marks a discrete jump in the algebraic complexity of the central characters.

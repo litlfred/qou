@@ -1,7 +1,6 @@
 import HeckeTemperleyLieb.MurphyProductTwist
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Field.Basic
@@ -58,7 +57,27 @@ namespace QOU.Observations.RydbergContentLadder
 
 open Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- `Ring.inverse a = b` once `a * b = 1`. -/
+private lemma inv_eq {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) : Ring.inverse a = b :=
+  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Rˣ)
+
+/-- `Ring.inverse` is injective at a unit (in a nontrivial ring). -/
+private lemma eq_of_inverse_eq {R : Type*} [CommRing R] [Nontrivial R] {a b : R} (hb : IsUnit b)
+    (h : Ring.inverse a = Ring.inverse b) : a = b := by
+  by_cases ha : IsUnit a
+  · obtain ⟨u, rfl⟩ := ha; obtain ⟨v, rfl⟩ := hb
+    rw [Ring.inverse_unit, Ring.inverse_unit] at h
+    exact congrArg _ (inv_inj.mp (Units.ext h))
+  · rw [Ring.inverse_non_unit _ ha] at h
+    exact absurd (h ▸ isUnit_ringInverse.mpr hb) not_isUnit_zero
+
+/-- The inverse of a positive unit is positive. -/
+private lemma inverse_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {a : R} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse a := by
+  have h : a * Ring.inverse a = 1 := Ring.mul_inverse_cancel a hu
+  exact (pos_iff_pos_of_mul_pos (h ▸ one_pos : 0 < a * Ring.inverse a)).mp ha
 
 /-- Content sum of the two-row Young diagram `(a, b)`: row 1 has contents
 `0, …, a-1`, row 2 has contents `-1, …, b-2`. -/
@@ -103,39 +122,42 @@ theorem every_n_occurs (n : ℕ) (hn : 1 ≤ n) : fourCasimir (n - 1) 0 + 1 = (n
 of the diagram `(n-1)` satisfies `E n · (4C + 1) = -κ`, then `E n = -κ / n²`. -/
 theorem rydberg_of_pauli (κ : K) (E : ℕ → K)
     (pauli : ∀ n, 1 ≤ n → E n * ((fourCasimir (n - 1) 0 : K) + 1) = -κ) :
-    ∀ n, 1 ≤ n → E n = -κ / (n : K) ^ 2 := by
-  intro n hn
+    ∀ n : ℕ, 1 ≤ n → IsUnit (n : K) → E n = -κ * Ring.inverse ((n : K) ^ 2) := by
+  intro n hn hu
   have h := pauli n hn
   have hc : ((fourCasimir (n - 1) 0 : K) + 1) = (n : K) ^ 2 := by
     exact_mod_cast every_n_occurs n hn
   rw [hc] at h
-  have hn0 : (n : K) ≠ 0 := by positivity
-  field_simp; linarith
+  rw [← h, mul_assoc, Ring.mul_inverse_cancel _ (hu.pow 2), mul_one]
 
 /-- The Rydberg ratio `E_n / E_1 = 1/n²` under the Pauli relation. -/
-theorem rydberg_ratio_of_pauli (κ : K) (hκ : κ ≠ 0) (E : ℕ → K)
+theorem rydberg_ratio_of_pauli (κ : K) (hκ : IsUnit κ) (E : ℕ → K)
     (pauli : ∀ n, 1 ≤ n → E n * ((fourCasimir (n - 1) 0 : K) + 1) = -κ) :
-    ∀ n, 1 ≤ n → E n / E 1 = 1 / (n : K) ^ 2 := by
-  intro n hn
-  rw [rydberg_of_pauli κ E pauli n hn, rydberg_of_pauli κ E pauli 1 le_rfl]
-  have hn0 : (n : K) ≠ 0 := by positivity
-  field_simp
-  simp
+    ∀ n : ℕ, 1 ≤ n → IsUnit (n : K) → E n * Ring.inverse (E 1) = Ring.inverse ((n : K) ^ 2) := by
+  intro n hn hu
+  rw [rydberg_of_pauli κ E pauli n hn hu, rydberg_of_pauli κ E pauli 1 le_rfl (by simp)]
+  have hk : κ * Ring.inverse κ = 1 := Ring.mul_inverse_cancel κ hκ
+  rw [show Ring.inverse (-κ * Ring.inverse (((1 : ℕ) : K) ^ 2)) = -Ring.inverse κ from
+    inv_eq (by push_cast; simp only [one_pow, Ring.inverse_one]; linear_combination hk)]
+  linear_combination Ring.inverse ((n : K) ^ 2) * hk
 
 /-- **No-go for the quantum-dimension route.**  The quantum-dimension ladder
 `E_n ∝ 1/[n]_q²` has `E_2/E_1 = 1/[2]_q² = 1/(q + q⁻¹)²`, which is the
 Rydberg `1/4` only at `q = 1`. -/
-theorem qdim_ladder_ne_rydberg (q : K) (hq : 0 < q) (hq1 : q ≠ 1) :
-    1 / (q + q⁻¹) ^ 2 ≠ 1 / 4 := by
+theorem qdim_ladder_ne_rydberg (q : K) (hq : 0 < q) (hq1 : q ≠ 1) (hqu : IsUnit q)
+    (h2 : IsUnit (2 : K)) :
+    Ring.inverse ((q + Ring.inverse q) ^ 2) ≠ Ring.inverse 4 := by
   intro h
-  have hq0 : q ≠ 0 := hq.ne'
-  field_simp at h
-  -- h : q ^ 2 * 4 = (q ^ 2 + 1) ^ 2, i.e. (q² - 1)² = 0
-  have h2 : (q ^ 2 - 1) ^ 2 = 0 := by nlinarith [h]
+  have h4 : IsUnit (4 : K) := by
+    rw [show (4 : K) = 2 * 2 by norm_num]; exact h2.mul h2
+  have he := eq_of_inverse_eq h4 h
+  have hi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hqu
+  have h2' : (q ^ 2 - 1) ^ 2 = 0 := by
+    linear_combination q ^ 2 * he + (-2 * q ^ 2 - q * Ring.inverse q - 1) * hi
   have h3 : q ^ 2 = 1 := by
-    have := pow_eq_zero_iff (n := 2) two_ne_zero |>.mp h2; linarith
-  have h4 : (q - 1) * (q + 1) = 0 := by ring_nf; linarith
-  rcases mul_eq_zero.mp h4 with h5 | h5
+    have := pow_eq_zero_iff (n := 2) two_ne_zero |>.mp h2'; linarith
+  have h4' : (q - 1) * (q + 1) = 0 := by ring_nf; linarith
+  rcases mul_eq_zero.mp h4' with h5 | h5
   · exact hq1 (by linarith)
   · linarith
 
@@ -147,54 +169,55 @@ The ground state `n = 1` has level `1`; the first excited state `n = 2` has leve
 `s = 1`.  So the ratio `E_2/E_1` is not the Rydberg `1/4` at any `q ≠ 1`. -/
 
 /-- `[k/2]_q` with `q = s²`. -/
-noncomputable def qHalfInt {F : Type*} [Field F] (s : F) (k : ℕ) : F :=
-  (s ^ k - s⁻¹ ^ k) / (s ^ 2 - s⁻¹ ^ 2)
+noncomputable def qHalfInt {F : Type*} [CommRing F] (s : F) (k : ℕ) : F :=
+  (s ^ k - Ring.inverse s ^ k) * Ring.inverse (s ^ 2 - Ring.inverse s ^ 2)
 
 /-- The Kibler–Négadi level `4 [j]_q [j+1]_q + 1`, `j = (n − 1)/2`. -/
-noncomputable def knLevel {F : Type*} [Field F] (s : F) (n : ℕ) : F :=
+noncomputable def knLevel {F : Type*} [CommRing F] (s : F) (n : ℕ) : F :=
   4 * qHalfInt s (n - 1) * qHalfInt s (n + 1) + 1
 
-theorem knLevel_one {F : Type*} [Field F] (s : F) : knLevel s 1 = 1 := by
+theorem knLevel_one {F : Type*} [CommRing F] (s : F) : knLevel s 1 = 1 := by
   simp [knLevel, qHalfInt]
 
 /-- **No-go.**  For `s > 0`, `s ≠ 1`, the Kibler–Négadi level at `n = 2` is not `4 = 2²`.
 Algebraically, `4[1/2]_q[3/2]_q + 1 − 4 = (s² − 1)⁴ / (s⁴ − 1)²`. -/
-theorem knLevel_two_ne_four (s : K) (hs : 0 < s) (hs1 : s ≠ 1) : knLevel s 2 ≠ 4 := by
+theorem knLevel_two_ne_four (s : K) (hs : 0 < s) (hs1 : s ≠ 1) (hsu : IsUnit s) :
+    knLevel s 2 ≠ 4 := by
   intro h
-  have hs0 : s ≠ 0 := hs.ne'
   have ht : s ^ 2 ≠ 1 := by
     intro h2
     have : (s - 1) * (s + 1) = 0 := by ring_nf; linarith
     rcases mul_eq_zero.mp this with h3 | h3
     · exact hs1 (by linarith)
     · linarith
-  have hd : s ^ 2 - s⁻¹ ^ 2 ≠ 0 := by
-    intro h0
-    have : s ^ 4 = 1 := by
-      field_simp at h0; nlinarith [h0]
-    have : (s ^ 2 - 1) * (s ^ 2 + 1) = 0 := by ring_nf; linarith
-    rcases mul_eq_zero.mp this with h3 | h3
-    · exact ht (by linarith)
-    · nlinarith
   unfold knLevel qHalfInt at h
   simp only [show (2:ℕ) - 1 = 1 from rfl, show (2:ℕ)+1 = 3 from rfl, pow_one] at h
-  field_simp at h
-  have h4 : s ^ 4 - 1 ≠ 0 := by
-    intro h0; apply hd; field_simp; rw [h0]; ring
-  rw [div_add_one (pow_ne_zero 2 h4), div_eq_iff (pow_ne_zero 2 h4)] at h
-  have key : (s ^ 2 - 1) ^ 4 = 0 := by linear_combination h
-  have : s ^ 2 - 1 = 0 := pow_eq_zero_iff (n := 4) (by norm_num) |>.mp key
-  exact ht (by linarith)
+  set si := Ring.inverse s with hsi_def
+  have hsi : s * si = 1 := Ring.mul_inverse_cancel s hsu
+  clear_value si
+  by_cases hdu : IsUnit (s ^ 2 - si ^ 2)
+  · set di := Ring.inverse (s ^ 2 - si ^ 2)
+    have hdi : (s ^ 2 - si ^ 2) * di = 1 := Ring.mul_inverse_cancel _ hdu
+    clear_value di
+    have h1 : 4 * (s - si) * (s ^ 3 - si ^ 3) = 3 * (s ^ 2 - si ^ 2) ^ 2 := by
+      linear_combination (s ^ 2 - si ^ 2) ^ 2 * h
+        - 4 * (s - si) ^ 2 * (s ^ 2 + s * si + si ^ 2) * (di * s ^ 2 - di * si ^ 2 + 1) * hdi
+    have key : (s ^ 2 - 1) ^ 4 = 0 := by
+      linear_combination s ^ 4 * h1
+        + (2 * s ^ 2 - s * si - 1) * (2 * s ^ 4 - 2 * s ^ 3 * si + s ^ 2 * si ^ 2 - 2 * s ^ 2 + 1)
+          * hsi
+    have : s ^ 2 - 1 = 0 := pow_eq_zero_iff (n := 4) (by norm_num) |>.mp key
+    exact ht (by linarith)
+  · rw [Ring.inverse_non_unit _ hdu] at h
+    norm_num at h
 
 /-- **Kibler–Négadi is not Rydberg.**  `E_2/E_1 = knLevel 1 / knLevel 2 ≠ 1/4` for `q ≠ 1`. -/
-theorem kn_ratio_ne_rydberg (s : K) (hs : 0 < s) (hs1 : s ≠ 1) :
-    knLevel s 1 / knLevel s 2 ≠ 1 / 4 := by
-  rw [knLevel_one]
+theorem kn_ratio_ne_rydberg (s : K) (hs : 0 < s) (hs1 : s ≠ 1) (hsu : IsUnit s)
+    (h4 : IsUnit (4 : K)) :
+    knLevel s 1 * Ring.inverse (knLevel s 2) ≠ Ring.inverse 4 := by
+  rw [knLevel_one, one_mul]
   intro h
-  apply knLevel_two_ne_four s hs hs1
-  have h0 : knLevel s 2 ≠ 0 := by
-    intro h0; rw [h0, div_zero] at h; norm_num at h
-  field_simp at h; linarith
+  exact knLevel_two_ne_four s hs hs1 hsu (eq_of_inverse_eq h4 h)
 
 /-- **The Hecke side of Pauli's `4C + 1 = n²`.**  For the two-row diagram `(a, b)` with
 `a + b = n + 1` cells, the Murphy product `L_0 ⋯ L_n ∈ H_{n+1}(q)` acts on the seminormal
@@ -286,12 +309,12 @@ theorem selfSquare_End_pauli {k R : Type*} [CommRing k] [Ring R] [Algebra k R]
       show (4 : k) * c = 2 * c + 2 * c by ring, add_smul, two_mul]
 
 /-- The three Pauli matrices over a field with `i² = −1`. -/
-def pauliMat {F : Type*} [Field F] (i : F) : Fin 3 → Matrix (Fin 2) (Fin 2) F
+def pauliMat {F : Type*} [CommRing F] (i : F) : Fin 3 → Matrix (Fin 2) (Fin 2) F
   | 0 => !![0, 1; 1, 0]
   | 1 => !![0, -i; i, 0]
   | 2 => !![1, 0; 0, -1]
 
-theorem pauliMat_sq_sum {F : Type*} [Field F] (i : F) (hi : i * i = -1) :
+theorem pauliMat_sq_sum {F : Type*} [CommRing F] (i : F) (hi : i * i = -1) :
     ∑ a, pauliMat i a * pauliMat i a = algebraMap F _ 3 := by
   rw [Fin.sum_univ_three]
   ext x y
@@ -302,8 +325,9 @@ theorem pauliMat_sq_sum {F : Type*} [Field F] (i : F) (hi : i * i = -1) :
 /-- **Spin `½`, an even `n`.**  On `End(V_{1/2}) = End(F²)` with `J_a = σ_a / 2`, the
 self-square has `L · M = 0` and `L² + M² + 1 = 2²`: Pauli's `4C + 1 = n²` at `n = 2`, checked
 on actual matrices. -/
-theorem spinHalf_selfSquare {F : Type*} [Field F] (i : F) (hi : i * i = -1) (h2 : (2 : F) ≠ 0) :
-    let J : Fin 3 → Matrix (Fin 2) (Fin 2) F := fun a => (2⁻¹ : F) • pauliMat i a
+theorem spinHalf_selfSquare {F : Type*} [CommRing F] (i : F) (hi : i * i = -1)
+    (h2 : IsUnit (2 : F)) :
+    let J : Fin 3 → Matrix (Fin 2) (Fin 2) F := fun a => Ring.inverse (2 : F) • pauliMat i a
     (∑ a, (LinearMap.mulLeft F (J a) + LinearMap.mulRight F (J a))
         * (LinearMap.mulLeft F (J a) - LinearMap.mulRight F (J a)) = 0)
     ∧ (∑ a, ((LinearMap.mulLeft F (J a) + LinearMap.mulRight F (J a))
@@ -312,19 +336,18 @@ theorem spinHalf_selfSquare {F : Type*} [Field F] (i : F) (hi : i * i = -1) (h2 
           * (LinearMap.mulLeft F (J a) - LinearMap.mulRight F (J a)))
         + 1 = ((2 : F) ^ 2) • (1 : Module.End F (Matrix (Fin 2) (Fin 2) F))) := by
   intro J
-  have hJ : ∑ a, J a * J a = algebraMap F _ (3 / 4 : F) := by
-    have : ∀ a, J a * J a = (4⁻¹ : F) • (pauliMat i a * pauliMat i a) := by
-      intro a; simp only [J, smul_mul_smul_comm]; congr 1; rw [← mul_inv]; norm_num
+  have ht : (2 : F) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  have hJ : ∑ a, J a * J a = algebraMap F _ (3 * Ring.inverse (2 : F) ^ 2 : F) := by
+    have : ∀ a, J a * J a = (Ring.inverse (2 : F) ^ 2) • (pauliMat i a * pauliMat i a) := by
+      intro a; simp only [J, smul_mul_smul_comm]; congr 1; ring
     rw [Finset.sum_congr rfl (fun a _ => this a), ← Finset.smul_sum, pauliMat_sq_sum i hi,
       Algebra.smul_def, ← map_mul]
     congr 1; ring
-  obtain ⟨h1, h3⟩ := selfSquare_End_pauli J (3 / 4 : F) hJ
+  obtain ⟨h1, h3⟩ := selfSquare_End_pauli J (3 * Ring.inverse (2 : F) ^ 2 : F) hJ
   refine ⟨h1, ?_⟩
   rw [h3]
-  have h4 : (4 : F) ≠ 0 := by
-    have : (4 : F) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
-  have : (4 : F) * (3 / 4) = 3 := mul_div_cancel₀ _ h4
+  have : (4 : F) * (3 * Ring.inverse (2 : F) ^ 2) = 3 := by
+    linear_combination 3 * (2 * Ring.inverse (2 : F) + 1) * ht
   rw [this]
   calc (3 : F) • (1 : Module.End F (Matrix (Fin 2) (Fin 2) F)) + 1
       = ((3 : F) + 1) • (1 : Module.End F (Matrix (Fin 2) (Fin 2) F)) := by rw [add_smul, one_smul]
@@ -341,43 +364,57 @@ the reciprocal in Pauli's relation is derived from the two degrees.  The inputs 
 degrees `−2, −1` and the identification of the degree `−2` coefficient with `4C + 1`. -/
 
 /-- The two-term scale functional `K / s² − κ / s`. -/
-def scaleEnergy {K' : Type*} [Field K'] (K κ s : K') : K' := K / s ^ 2 - κ / s
+noncomputable def scaleEnergy {K' : Type*} [CommRing K'] (K κ s : K') : K' :=
+  K * Ring.inverse (s ^ 2) - κ * Ring.inverse s
 
 /-- **Scale balance.**  For `K, κ > 0` and every `s > 0`,
 `K / s² − κ / s ≥ −κ² / (4K)`. -/
-theorem scaleEnergy_ge {K' : Type*} [Field K'] [LinearOrder K'] [IsStrictOrderedRing K']
-    (K κ s : K') (hK : 0 < K) (hs : 0 < s) :
-    -κ ^ 2 / (4 * K) ≤ scaleEnergy K κ s := by
+theorem scaleEnergy_ge {K' : Type*} [CommRing K'] [LinearOrder K'] [IsStrictOrderedRing K']
+    (K κ s : K') (hK : 0 < K) (hKu : IsUnit (4 * K)) (hsu : IsUnit s) :
+    -κ ^ 2 * Ring.inverse (4 * K) ≤ scaleEnergy K κ s := by
   unfold scaleEnergy
-  have key : K / s ^ 2 - κ / s + κ ^ 2 / (4 * K) = (2 * K - κ * s) ^ 2 / (4 * K * s ^ 2) := by
-    field_simp; ring
-  have hnn : 0 ≤ (2 * K - κ * s) ^ 2 / (4 * K * s ^ 2) := by positivity
-  have : -κ ^ 2 / (4 * K) = -(κ ^ 2 / (4 * K)) := by ring
+  rw [← Ring.inverse_pow]
+  have hk := Ring.mul_inverse_cancel _ hKu
+  have hsi := Ring.mul_inverse_cancel _ hsu
+  have hkp : 0 < Ring.inverse (4 * K) := inverse_pos (by positivity) hKu
+  set kI := Ring.inverse (4 * K)
+  set sI := Ring.inverse s
+  clear_value kI sI
+  have key : K * sI ^ 2 - κ * sI + κ ^ 2 * kI = (2 * K - κ * s) ^ 2 * kI * sI ^ 2 := by
+    linear_combination sI ^ 2 * (κ * s - K) * hk
+      - κ * (kI * κ * s * sI + kI * κ - sI) * hsi
+  have hnn : 0 ≤ (2 * K - κ * s) ^ 2 * kI * sI ^ 2 := by positivity
   linarith
 
 /-- The minimum is attained at `s = 2K/κ`. -/
-theorem scaleEnergy_at_min {K' : Type*} [Field K'] [LinearOrder K'] [IsStrictOrderedRing K']
-    (K κ : K') (hK : 0 < K) (hκ : 0 < κ) :
-    scaleEnergy K κ (2 * K / κ) = -κ ^ 2 / (4 * K) := by
+theorem scaleEnergy_at_min {K' : Type*} [CommRing K'] (K κ : K') (h2 : IsUnit (2 : K'))
+    (hK : IsUnit K) (hκ : IsUnit κ) :
+    scaleEnergy K κ (2 * K * Ring.inverse κ) = -κ ^ 2 * Ring.inverse (4 * K) := by
   unfold scaleEnergy
-  have hK0 : K ≠ 0 := hK.ne'
-  have hκ0 : κ ≠ 0 := hκ.ne'
-  field_simp; ring
+  have ht := Ring.mul_inverse_cancel _ h2
+  have hk := Ring.mul_inverse_cancel _ hK
+  have hc := Ring.mul_inverse_cancel _ hκ
+  set tI := Ring.inverse (2 : K')
+  set kI := Ring.inverse K
+  set cI := Ring.inverse κ
+  clear_value tI kI cI
+  rw [← Ring.inverse_pow,
+    inv_eq (b := κ * tI * kI) (by linear_combination K * cI * kI * κ * ht + cI * κ * hk + hc),
+    inv_eq (b := tI ^ 2 * kI) (by linear_combination K * kI * (2 * tI + 1) * ht + hk)]
+  linear_combination κ ^ 2 * tI ^ 2 * kI * hk + κ ^ 2 * tI * kI * ht
 
 /-- **Rydberg from scale balance.**  With the degree `−2` coefficient `τ (4C + 1)` of the
 one-row diagram `(n − 1)`, the minimum of the scale functional is `−κ² / (4τ n²)`. -/
-theorem rydberg_of_scale_balance {K' : Type*} [Field K'] [LinearOrder K'] [IsStrictOrderedRing K']
-    (τ κ : K') (hτ : 0 < τ) (hκ : 0 < κ) (n : ℕ) (hn : 1 ≤ n) :
+theorem rydberg_of_scale_balance {K' : Type*} [CommRing K']
+    (τ κ : K') (h2 : IsUnit (2 : K')) (hτ : IsUnit τ) (hκ : IsUnit κ) (n : ℕ) (hn : 1 ≤ n)
+    (hnu : IsUnit (n : K')) :
     scaleEnergy (τ * ((fourCasimir (n - 1) 0 : K') + 1)) κ
-        (2 * (τ * ((fourCasimir (n - 1) 0 : K') + 1)) / κ)
-      = -κ ^ 2 / (4 * τ * (n : K') ^ 2) := by
+        (2 * (τ * ((fourCasimir (n - 1) 0 : K') + 1)) * Ring.inverse κ)
+      = -κ ^ 2 * Ring.inverse (4 * τ * (n : K') ^ 2) := by
   have hc : ((fourCasimir (n - 1) 0 : K') + 1) = (n : K') ^ 2 := by
-    exact_mod_cast every_n_occurs n hn
-  have hn0 : (0 : K') < (n : K') ^ 2 := by
-    have : (0 : K') < n := by exact_mod_cast hn
-    positivity
-  rw [hc, scaleEnergy_at_min _ _ (by positivity) hκ]
-  ring
+    have := congrArg (Int.cast : ℤ → K') (every_n_occurs n hn); push_cast at this; exact this
+  rw [hc, scaleEnergy_at_min _ _ h2 (hτ.mul (hnu.pow 2)) hκ]
+  ring_nf
 
 /-! ## The Fock reading
 
@@ -388,21 +425,71 @@ with `ω² n² = 1`, i.e. `ω = 1/n`, and Fock's energy `E = −κ ω²` is `−
 
 /-- **Fock reading.**  If `ω > 0` and `ω² · (4C + 1) = 1` on the one-row diagram `(n − 1)`,
 then `ω = 1/n` and `−κ ω² = −κ/n²`. -/
-theorem fock_coulomb_eigenvalue {K' : Type*} [Field K'] [LinearOrder K'] [IsStrictOrderedRing K']
-    (κ ω : K') (n : ℕ) (hn : 1 ≤ n) (hω : 0 < ω)
+theorem fock_coulomb_eigenvalue {K' : Type*} [CommRing K'] [LinearOrder K']
+    [IsStrictOrderedRing K'] (κ ω : K') (n : ℕ) (hn : 1 ≤ n) (hω : 0 < ω)
     (h : ω ^ 2 * ((fourCasimir (n - 1) 0 : K') + 1) = 1) :
-    ω = 1 / (n : K') ∧ -κ * ω ^ 2 = -κ / (n : K') ^ 2 := by
+    ω = Ring.inverse (n : K') ∧ -κ * ω ^ 2 = -κ * Ring.inverse ((n : K') ^ 2) := by
   have hc : ((fourCasimir (n - 1) 0 : K') + 1) = (n : K') ^ 2 := by
     exact_mod_cast every_n_occurs n hn
   rw [hc] at h
   have hnpos : (0 : K') < n := by exact_mod_cast hn
-  have hn0 : (n : K') ≠ 0 := hnpos.ne'
   have h1 : (ω * n) ^ 2 = 1 := by rw [mul_pow]; exact h
   have h2 : ω * n = 1 := by
     have hp : 0 < ω * n := mul_pos hω hnpos
     nlinarith [h1, hp]
-  have hω' : ω = 1 / (n : K') := by field_simp; linarith
-  refine ⟨hω', ?_⟩
-  rw [hω']; field_simp
+  refine ⟨(inv_eq (by linear_combination h2)).symm, ?_⟩
+  rw [inv_eq (b := ω ^ 2) (by linear_combination (ω * n + 1) * h2)]
+
+/-- **Statement of `prop:rydberg-scale-balance`.**  Let `J : Fin 3 → R` in a `k`-algebra `R`
+(for instance `R = End(V_j)`) have Casimir `Σ J_a² = C = j(j+1)`, and let `n = 2j + 1`.
+With `A_a = mulLeft J_a`, `B_a = mulRight J_a`, `L = A + B`, `M = A − B`:
+
+1. `L · M = 0`;
+2. `L² + M² + 1 = n²` (as `(4C + 1) • 1`), and `4C + 1 = n²` is the ring identity
+   `4 j(j+1) + 1 = (2j+1)²`;
+3. for `τ > 0` and `K = τ n²` (the scalar of `τ (L² + M² + 1)`), every scale `s > 0` has
+   `K/s² − κ/s ≥ −κ²/(4τ n²)`;
+4. the value `−κ²/(4τ n²)` is attained at `s = 2K/κ`.
+
+This holds for every `n ≥ 1`, even `n` included. -/
+theorem rydberg_scale_balance_statement
+    {k R : Type*} [CommRing k] [Ring R] [Algebra k R]
+    {K' : Type*} [CommRing K'] [LinearOrder K'] [IsStrictOrderedRing K']
+    (J : Fin 3 → R) (j : k) (n : ℕ) (hjn : 2 * j + 1 = (n : k))
+    (hJ : ∑ a, J a * J a = algebraMap k R (j * (j + 1)))
+    (τ κ : K') (hτ : 0 < τ) (h2 : IsUnit (2 : K')) (hτu : IsUnit τ) (hκu : IsUnit κ)
+    (hnu : IsUnit (n : K')) :
+    (∑ a, (LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+        * (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a)) = 0)
+    ∧ (∑ a, ((LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+          * (LinearMap.mulLeft k (J a) + LinearMap.mulRight k (J a))
+        + (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a))
+          * (LinearMap.mulLeft k (J a) - LinearMap.mulRight k (J a))) + 1
+        = ((n : k) ^ 2) • (1 : Module.End k R))
+    ∧ 4 * (j * (j + 1)) + 1 = (n : k) ^ 2
+    ∧ (∀ s : K', 0 < s → IsUnit s →
+        -κ ^ 2 * Ring.inverse (4 * τ * (n : K') ^ 2) ≤ scaleEnergy (τ * (n : K') ^ 2) κ s)
+    ∧ scaleEnergy (τ * (n : K') ^ 2) κ (2 * (τ * (n : K') ^ 2) * Ring.inverse κ)
+        = -κ ^ 2 * Ring.inverse (4 * τ * (n : K') ^ 2) := by
+  obtain ⟨h1, h3⟩ := selfSquare_End_pauli J (j * (j + 1)) hJ
+  have hring : 4 * (j * (j + 1)) + 1 = (n : k) ^ 2 := by
+    rw [← hjn]; ring
+  have hK : IsUnit (τ * (n : K') ^ 2) := hτu.mul (hnu.pow 2)
+  have h4K : IsUnit (4 * (τ * (n : K') ^ 2)) := by
+    have : (4 : K') = 2 * 2 := by norm_num
+    rw [this]; exact (h2.mul h2).mul hK
+  have hnpos : (0 : K') < (n : K') ^ 2 := by
+    rcases (sq_nonneg (n : K')).lt_or_eq with h | h
+    · exact h
+    · exfalso
+      have := (hnu.pow 2)
+      rw [← h] at this
+      exact not_isUnit_zero this
+  refine ⟨h1, ?_, hring, ?_, ?_⟩
+  · rw [h3, ← hring, add_smul, one_smul]
+  · intro s _ hsu
+    have := scaleEnergy_ge (τ * (n : K') ^ 2) κ s (mul_pos hτ hnpos) h4K hsu
+    rwa [← mul_assoc] at this
+  · rw [scaleEnergy_at_min _ _ h2 hK hκu, mul_assoc]
 
 end QOU.Observations.RydbergContentLadder

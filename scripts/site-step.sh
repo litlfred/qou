@@ -27,8 +27,10 @@
 #              .docx (document-export.ts docx), plus an index.html listing them.
 #   accuracy   (site) the 80-dps accuracy scorecard QA gate + HTML, /en/accuracy/
 #              (no redirect from /accuracy/: owner, 2026-11-28, a clean break).
-#   beans      (site) the work plan, /beans/ (cat-harness-tools beans-board.ts).
-#   qa         (site) the integrated QA panel, /qa/ (qa-page-standalone.ts).
+#   beans      (site) the work plan, /en/beans/ (no redirect from /beans/: owner,
+#              2026-12-01, clean break; cat-harness-tools beans-board.ts).
+#   qa         (site) the integrated QA panel, /en/qa/ (no redirect from /qa/:
+#              owner, 2026-12-01, clean break; qa-page-standalone.ts).
 #   lean       (site) the Lean library render, one sub-KG per Lake package
 #              (owner, 2026-11-24, "separate qou, UGB and Leitner2005 into own
 #              lean sub-KGs"): /en/lean/qou/, /en/lean/ugb/, /en/lean/leitner2005/,
@@ -64,7 +66,21 @@
 #   simulations (site) the double-slit simulation, /en/simulations/double-slit/:
 #              a page plus facts.json, the values it needs read from the
 #              library entry's tables (scripts/build-double-slit-sim.py); and
-#              the photon double-slit simulator, /en/simulations/photon-double-slit/.
+#              the photon double-slit simulator, /en/simulations/photon-double-slit/;
+#              and every simulator page at /simulators/, listed on /simulators/.
+#   rust-api   (site) the Rust API, /en/rust-api/: rustdoc's pages for every
+#              library crate among the workspace's default members (cargo doc
+#              --no-deps --lib), and a hub listing every crate the tools graph
+#              registers (tool-defs/crates.json), each linked to its pages or
+#              with the reason it has none (scripts/build-rust-api-site.py).
+#              The landing links it because qou.json declares it as the crates
+#              directory's visualiser. Skipped, and said, without cargo.
+#   python-api (site) the Python API, /en/python-api/: pdoc's pages for every
+#              Python package the tools graph registers
+#              (tool-defs/python-packages.json, from scripts/gen-python-package-tools.py),
+#              and the rows of the API hub's "Python packages" table, which the
+#              rust-api step adds to the same hub (scripts/build-python-api-site.py).
+#              Runs before rust-api. Installs pdoc if absent. Issue #11252.
 #   repo-files (site) CONTRIBUTING (/contributing/) and LICENSE (/LICENSE.txt).
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
@@ -102,7 +118,20 @@ PLAT=$(qou_platform_root "$ROOT") || { echo "site-step: no platform (mount the l
 TOOLS="$PLAT/cat-harness-tools/scripts"
 mkdir -p "$DIR"
 DIR=$(cd "$DIR" && pwd)
-LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
+# One Lean sub-KG per Lake package. With folio-assistant-sci's lean-subkgs on the
+# pinned platform, the list is READ (root lakefile requires joined to qou.json's
+# `lean` directories), so a paper that gains Lean gains its viewer and a package
+# with no declared viewer fails here (owner, 2026-12-04: "make sure each paper in
+# a repo/folio gets its lean visualiser"; litlfred/folio-assistant-sci#268). On an
+# older pin it falls back to the hand list below.
+SUBKGS="$PLAT/folio-assistant-sci/adapters/paper/lean/lean-subkgs.ts"
+if [ -f "$SUBKGS" ]; then
+  bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --check >/dev/null \
+    || { echo "site-step: a Lean package has no sub-KG viewer declared in qou.json (lean-subkgs --check)" >&2; exit 1; }
+  LEAN_PACKAGES=$(bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --list | sed -E 's#^([^\t]+)\tfolio/([^/]+)/lean/\t.*#\1:\2#' | paste -sd' ')
+else
+  LEAN_PACKAGES="qou:quantum-observable-universe ugb:unital-groebner-bases leitner2005:leitner2005-formal-groups"
+fi
 
 # Stage the Lean sub-KGs under $1/en/lean/<package>/ from the mounted Lean store.
 # Returns 1 (and says so) when the store is not mounted.
@@ -121,6 +150,14 @@ lean_subkgs() {
   local repo ref pkg paper o roots sib
   repo=$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')
   ref=${SITE_COMMIT:-$(git rev-parse HEAD)}
+  if [ -f "$SUBKGS" ]; then
+    bun run "$SUBKGS" --instance qou.json --lakefile lakefile.toml --store lean --site "$dest" -- \
+      --repo "$repo" --ref "$ref" --content-prefix folio/ --content-root folio --paper-base ../../ "${lib[@]}" --no-rail | grep -v 'NOT railed' || true
+    for pair in $LEAN_PACKAGES; do
+      [ -f "$dest/en/lean/${pair%%:*}/index.html" ] || { echo "site-step: the ${pair%%:*} sub-KG was not written" >&2; exit 1; }
+    done
+    return 0
+  fi
   for pair in $LEAN_PACKAGES; do
     pkg=${pair%%:*}; paper=${pair#*:}
     roots=$(python3 -I scripts/site-extras.py --lean-roots "folio/$paper/lean/lakefile.toml")
@@ -222,21 +259,21 @@ accuracy)
 beans)
   BOARD="$TOOLS/beans-board.ts"
   if [ ! -f "$BOARD" ]; then
-    echo "== site-step beans SKIPPED: the mounted cat-harness-tools has no scripts/beans-board.ts (cat-harness-tools#2511; re-pin), so the site has no beans/."
+    echo "== site-step beans SKIPPED: the mounted cat-harness-tools has no scripts/beans-board.ts (cat-harness-tools#2511; re-pin), so the site has no en/beans/."
     exit 0
   fi
-  [ -d beans/defs ] || bun "$TOOLS/state-mount.ts" >/dev/null || true
-  set +e; bun run "$BOARD" --repo . --out "$DIR/beans" --title "Work plan"; rc=$?; set -e
+  [ -d beans/defs ] || bun "$TOOLS/branch-store.ts" mount --id beans >/dev/null 2>&1 || bun "$TOOLS/state-mount.ts" >/dev/null || true
+  set +e; bun run "$BOARD" --repo . --out "$DIR/en/beans" --title "Work plan"; rc=$?; set -e
   [ "$rc" = 3 ] && { echo "== site-step beans SKIPPED: no bean store is mounted."; exit 0; }
   exit "$rc"
   ;;
 qa)
   QAPAGE="$TOOLS/qa-page-standalone.ts"
   if [ ! -f "$QAPAGE" ]; then
-    echo "== site-step qa SKIPPED: the mounted cat-harness-tools has no scripts/qa-page-standalone.ts (cat-harness-tools#2512; re-pin), so the site has no qa/."
+    echo "== site-step qa SKIPPED: the mounted cat-harness-tools has no scripts/qa-page-standalone.ts (cat-harness-tools#2512; re-pin), so the site has no en/qa/."
     exit 0
   fi
-  bun run "$QAPAGE" --repo . --out "$DIR/qa"
+  bun run "$QAPAGE" --repo . --out "$DIR/en/qa"
   ;;
 lean)
   case "${QOU_LEAN_RENDERER:-store}" in
@@ -252,7 +289,11 @@ lean)
     for pair in $LEAN_PACKAGES; do
       pkg=${pair%%:*}; paper=${pair#*:}
       rm -rf "$DIR/en/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
-      n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
+      if [ -f "$DIR/en/lean/$pkg/data/index.json" ]; then
+        n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
+      else
+        n="not yet in the Lean store"
+      fi
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
       LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
       echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"
@@ -295,6 +336,61 @@ papers)
 relink)
   python3 -I scripts/site-extras.py --relink "$DIR"
   ;;
+rust-api)
+  # Owner, 2026-12-03: the Rust library's API rendered and linked from the
+  # landing as a generated page, found from what the KG declares (qou.json
+  # `crates` -> coverage.visualiser), not a hand-kept link.
+  if ! command -v cargo >/dev/null 2>&1; then
+    echo "== site-step rust-api SKIPPED: no cargo on PATH, so the site has no en/rust-api/ pages (the landing link will not resolve)."
+    exit 0
+  fi
+  TGT=${CARGO_TARGET_DIR:-/tmp/qou-shared-cargo-target}
+  rm -rf "$TGT/doc"
+  set +e
+  # Every crate gets pages (owner, 2026-12-04: "why not all crates linked?"):
+  # the whole workspace, libraries and binaries, then each crate the workspace
+  # excludes (a binding built for its own target), documented on the host from
+  # its own manifest into the same doc tree, so one search covers them all. A
+  # crate whose rustdoc fails is still listed by the hub, with that reason.
+  docrun() {
+    CARGO_TARGET_DIR="$TGT" CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2} nice -n 15 cargo doc --no-deps --keep-going "$@" 2>&1 \
+      | grep -E '^(warning: `[^`]+` \((lib|bin "[^"]+") doc\) generated|error|\s*Finished|\s*Generated)'
+    return "${PIPESTATUS[0]}"
+  }
+  docrun --workspace
+  rc=$?
+  [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc --workspace exited $rc; the hub lists every crate and links only the pages that were written"
+  for m in crates/*/Cargo.toml; do
+    d=${m%/Cargo.toml}
+    grep -q "\"$d\"" Cargo.toml && ! sed -n '/^exclude/,/\]/p' Cargo.toml | grep -q "\"$d\"" && continue
+    docrun --manifest-path "$m"
+    rc=$?
+    [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc for $d (outside the workspace) exited $rc"
+  done
+  set -e
+  # The functions and schema fields tied to Lean (issue #11069), from the
+  # lean-ref check's own report, linked into the site's Lean render.
+  python3 -I scripts/lean-ref-check.py --out "$TGT/lean-ref-check.json" >/dev/null \
+    || echo "::warning::site-step rust-api: lean-ref-check failed; the hub has no Lean table"
+  PYHUB="${TMPDIR:-/tmp}/qou-python-api-hub.json"
+  python3 -I scripts/build-rust-api-site.py --out "$DIR/en/rust-api" --doc "$TGT/doc" \
+    --lean-refs "$TGT/lean-ref-check.json" --lean-site "$DIR/en/lean" \
+    $( [ -f "$PYHUB" ] && printf -- '--python-packages %s' "$PYHUB" )
+  ;;
+python-api)
+  # Owner, 2026-12-04: the Python API rendered like the Rust API and listed
+  # on the same hub (issue #11252).
+  python3 -c "import pdoc" >/dev/null 2>&1 || python3 -m pip install --quiet pdoc
+  python3 -c "import mpmath" >/dev/null 2>&1 || python3 -m pip install --quiet mpmath
+  # Source-link chips on the pages (issue #11069), from the lean-ref check's report.
+  LRC="${TMPDIR:-/tmp}/qou-python-lean-ref-check.json"
+  python3 -I scripts/lean-ref-check.py --out "$LRC" >/dev/null \
+    || echo "::warning::site-step python-api: lean-ref-check failed; the pages have no source-link chips"
+  python3 scripts/build-python-api-site.py --out "$DIR/en/python-api" \
+    --hub-json "${TMPDIR:-/tmp}/qou-python-api-hub.json" \
+    $( [ -f "$LRC" ] && printf -- '--lean-refs %s --lean-site %s' "$LRC" "$DIR/en/lean" ) \
+    || echo "::warning::site-step python-api: the builder failed; the hub has no Python table"
+  ;;
 repo-files)
   mkdir -p "$DIR/contributing"
   cp LICENSE "$DIR/LICENSE.txt"
@@ -314,6 +410,10 @@ simulations)
   # slit quantum photon simulator"), sim:double-slit-analytical, copied as is.
   mkdir -p "$DIR/en/simulations/photon-double-slit"
   cp simulators/double_slit_simulator.html "$DIR/en/simulations/photon-double-slit/index.html"
+  # Every simulator page, with the files beside it (the ./pkg/ WebAssembly the
+  # visualizers load), at /simulators/, and a page listing them that the
+  # landing links (issue #11098 Stage 0 follow-up).
+  python3 -I scripts/site-extras.py --simulators "$DIR"
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac

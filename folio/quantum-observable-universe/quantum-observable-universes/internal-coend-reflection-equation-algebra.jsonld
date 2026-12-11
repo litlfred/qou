@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-internal-coend-reflection-equation-algebra",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:internal-coend-reflection-equation-algebra",
+  "kind": "remark",
+  "title": "The coend inside the category: the reflection equation algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-aether-as-observer-colimit"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-aether-as-observer-colimit",
+  "cites": [
+    "references/lyubashenko1995",
+    "references/majid1995",
+    "references/ben-zvi-brochier-jordan2018-character-varieties",
+    "references/ben-zvi-brochier-jordan2018-integrating"
+  ],
+  "tags": [
+    "coend",
+    "reflection-equation-algebra",
+    "braided-hopf-algebra",
+    "transmutation",
+    "factorization-homology",
+    "quantum-moment-map"
+  ],
+  "text": "internal-coend-reflection-equation-algebra.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,92 @@
+{
+  "probe": "bond_port_neutrality",
+  "beans": [
+    "qou-brng",
+    "qou-h1e0"
+  ],
+  "data": {
+    "rows_A_ge_5": 2542,
+    "Q2_rows": 78,
+    "Q2_spearman": "-0.28734",
+    "Q3_rows": 65,
+    "Q3_share_of_extra_on_bad_edges": "0.91626",
+    "Q3_mean_bad_node_fraction_A5_16": "0.56344",
+    "bad_node_fraction_5-16": "0.56344",
+    "extra_share_on_bad_edges_5-16": "0.91626",
+    "bad_node_fraction_17-56": "0.80182",
+    "extra_share_on_bad_edges_17-56": "0.94587",
+    "bad_node_fraction_57-150": "0.82227",
+    "extra_share_on_bad_edges_57-150": "0.96064",
+    "bad_node_fraction_151-400": "0.82656",
+    "extra_share_on_bad_edges_151-400": "0.96763",
+    "Q2_pass": false,
+    "Q2_fail": true,
+    "Q3_pass": true,
+    "Q3_fail": false,
+    "named": {
+      "4": {
+        "degrees": [
+          3
+        ],
+        "bad_frac": "0.0",
+        "err_W6": null
+      },
+      "6": {
+        "degrees": [
+          3,
+          5
+        ],
+        "bad_frac": "0.3333",
+        "err_W6": "0.3647"
+      },
+      "12": {
+        "degrees": [
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "bad_frac": "0.5",
+        "err_W6": "0.097977"
+      },
+      "16": {
+        "degrees": [
+          5,
+          9
+        ],
+        "bad_frac": "1.0",
+        "err_W6": "0.10472"
+      },
+      "28": {
+        "degrees": [
+          5,
+          7,
+          12
+        ],
+        "bad_frac": "1.0",
+        "err_W6": "0.1311"
+      },
+      "40": {
+        "degrees": [
+          5,
+          7,
+          9,
+          12
+        ],
+        "bad_frac": "1.0",
+        "err_W6": "0.090081"
+      }
+    }
+  },
+  "scriptFile": "bond_port_neutrality_probe.py",
+  "scriptHash": "7182985227e5",
+  "scriptCommitSha": "unknown",
+  "commitSha": "4dac080a39729ec3128ea9ea21a42f16f8fedfff",
+  "engine": "python",
+  "computedAt": "2026-12-05T11:10:03.214266+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reuses the base probe evaluator at q_at(85), the proton pin"
+}

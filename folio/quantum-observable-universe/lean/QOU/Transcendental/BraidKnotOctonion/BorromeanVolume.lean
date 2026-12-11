@@ -378,12 +378,12 @@ theorem borromeanFunctional_pi : borromeanFunctional π = 0 := by
 
 /-- The saddle value: `G(3π/4) = 4·Cl₂(π/2)` — B1 antisymmetry route. -/
 theorem borromeanFunctional_three_quarters :
-    borromeanFunctional (3 * π / 4) = 4 * QOU.Archimedean.Cl_2 (π / 2) := by
+    borromeanFunctional (3 * π / 4) = 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
   have hpi := Real.pi_pos
   unfold borromeanFunctional
   rw [show (2:ℝ) * (3 * π / 4) = 3 * π / 2 by ring,
     show (4:ℝ) * (3 * π / 4) - 2 * π = π by ring, clausen_pi]
-  have h32 : clausen (3 * π / 2) = QOU.Archimedean.Cl_2 (3 * π / 2) :=
+  have h32 : clausen (3 * π / 2) = ClausenFunctionMathlibFiller.Cl_2 (3 * π / 2) :=
     clausen_eq_series ⟨by linarith, by linarith⟩
   have hanti := Cl_2_two_pi_sub (π / 2)
   rw [show 2 * π - π / 2 = 3 * π / 2 by ring] at hanti
@@ -399,13 +399,13 @@ theorem borromeanFunctional_three_quarters :
     `sin a + cos a = 0`, hence `cos 2a = 0` with `2a ∈ (π, 2π)`, hence
     `a = 3π/4`. (bean qou-jor3) -/
 theorem borromeanFunctional_le {a : ℝ} (ha : a ∈ Set.Icc (π / 2) π) :
-    borromeanFunctional a ≤ 4 * QOU.Archimedean.Cl_2 (π / 2) := by
+    borromeanFunctional a ≤ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
   have hpi := Real.pi_pos
   obtain ⟨a₀, ha₀mem, hmax⟩ :=
     (isCompact_Icc (a := π / 2) (b := π)).exists_isMaxOn
       (Set.nonempty_Icc.mpr (by linarith))
       continuous_borromeanFunctional.continuousOn
-  have hval : 4 * QOU.Archimedean.Cl_2 (π / 2) ≤ borromeanFunctional a₀ := by
+  have hval : 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) ≤ borromeanFunctional a₀ := by
     have h := hmax (show (3 * π / 4 : ℝ) ∈ Set.Icc (π / 2) π from
       ⟨by linarith, by linarith⟩)
     simp only [Set.mem_setOf_eq] at h
@@ -486,7 +486,7 @@ theorem borromeanFunctional_le {a : ℝ} (ha : a ∈ Set.Icc (π / 2) π) :
   simp only [Set.mem_setOf_eq] at hfin
   calc borromeanFunctional a ≤ borromeanFunctional a₀ := hfin
     _ = borromeanFunctional (3 * π / 4) := by rw [ha3]
-    _ = 4 * QOU.Archimedean.Cl_2 (π / 2) := borromeanFunctional_three_quarters
+    _ = 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := borromeanFunctional_three_quarters
 
 /-- The Borromean grid-to-continuum slack: the vanishing corrections between
     the B3c deviation target and the B4 continuum functional (endpoint
@@ -581,7 +581,7 @@ theorem psi_le {N l : ℕ} (hN : 6 ≤ N) (hl1 : N / 2 ≤ l) (hl2 : l ≤ N - 1
     8 * (-clausen (2 * ((l : ℝ) * (π / N))) / 2)
       - 2 * (-clausen (2 * (((N - 1 : ℕ) : ℝ) * (π / N))) / 2)
       - 2 * (-clausen (2 * (((2 * l + 1 - N : ℕ) : ℝ) * (π / N))) / 2)
-      ≤ 4 * QOU.Archimedean.Cl_2 (π / 2) + borromeanSlack N := by
+      ≤ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + borromeanSlack N := by
   have hpi := Real.pi_pos
   have hNpos : (0:ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have hN0 : (N:ℝ) ≠ 0 := ne_of_gt hNpos
@@ -688,7 +688,7 @@ theorem psi_le {N l : ℕ} (hN : 6 ≤ N) (hl1 : N / 2 ≤ l) (hl2 : l ≤ N - 1
 theorem tendsto_two_pi_log_borromeanKashaev :
     Filter.Tendsto
       (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log (borromeanKashaev N))
-      Filter.atTop (nhds (8 * QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
   have hpi := Real.pi_pos
   -- (2π/N)·log N → 0
   have hlogN : Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N)
@@ -782,15 +782,15 @@ theorem tendsto_two_pi_log_borromeanKashaev :
       rw [h4]
       linarith [hprod, hh]
   -- clausen along the three moving angles
-  have hv32 : clausen (3 * π / 2) = -QOU.Archimedean.Cl_2 (π / 2) := by
-    have heq : clausen (3 * π / 2) = QOU.Archimedean.Cl_2 (3 * π / 2) :=
+  have hv32 : clausen (3 * π / 2) = -ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
+    have heq : clausen (3 * π / 2) = ClausenFunctionMathlibFiller.Cl_2 (3 * π / 2) :=
       clausen_eq_series ⟨by linarith, by linarith⟩
     have hanti := Cl_2_two_pi_sub (π / 2)
     rw [show 2 * π - π / 2 = 3 * π / 2 by ring] at hanti
     rw [heq, hanti]
   have hcA : Filter.Tendsto
       (fun N : ℕ => clausen (2 * ((↑(3 * N / 4) : ℝ) * (π / N))))
-      Filter.atTop (nhds (-QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (-ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
     have h := (continuous_clausen.tendsto (3 * π / 2)).comp hA
     rw [hv32] at h
     exact h
@@ -812,34 +812,34 @@ theorem tendsto_two_pi_log_borromeanKashaev :
           - 2 * (-clausen (2 * ((↑(N - 1) : ℝ) * (π / N))) / 2)
           - 2 * (-clausen (2 * ((↑(2 * (3 * N / 4) + 1 - N) : ℝ) * (π / N))) / 2))
         - 24 * masterErr N)
-      Filter.atTop (nhds (8 * QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
     have h1 := Filter.Tendsto.const_mul (8:ℝ) ((hcA.neg).div_const 2)
     have h2 := Filter.Tendsto.const_mul (2:ℝ) ((hcB.neg).div_const 2)
     have h3 := Filter.Tendsto.const_mul (2:ℝ) ((hcC.neg).div_const 2)
     have h4 := Filter.Tendsto.const_mul (2:ℝ) ((h1.sub h2).sub h3)
     have h5 := Filter.Tendsto.const_mul (24:ℝ) tendsto_masterErr
     have h6 := h4.sub h5
-    have hval : (2:ℝ) * (8 * (-(-QOU.Archimedean.Cl_2 (π / 2)) / 2)
+    have hval : (2:ℝ) * (8 * (-(-ClausenFunctionMathlibFiller.Cl_2 (π / 2)) / 2)
         - 2 * (-(0:ℝ) / 2) - 2 * (-(0:ℝ) / 2)) - 24 * 0
-        = 8 * QOU.Archimedean.Cl_2 (π / 2) := by ring
+        = 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by ring
     rw [hval] at h6
     exact h6
   -- upper envelope limit
   have hhlim : Filter.Tendsto
       (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N
-        + 8 * QOU.Archimedean.Cl_2 (π / 2)
+        + 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
         + 2 * borromeanSlack N + 24 * masterErr N)
-      Filter.atTop (nhds (8 * QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
     have h1 : Filter.Tendsto
         (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N
-          + 8 * QOU.Archimedean.Cl_2 (π / 2))
-        Filter.atTop (nhds ((0:ℝ) + 8 * QOU.Archimedean.Cl_2 (π / 2))) :=
+          + 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))
+        Filter.atTop (nhds ((0:ℝ) + 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) :=
       hlogN.add tendsto_const_nhds
     have h2 := Filter.Tendsto.const_mul (2:ℝ) tendsto_borromeanSlack
     have h3 := Filter.Tendsto.const_mul (24:ℝ) tendsto_masterErr
     have h4 := (h1.add h2).add h3
-    have hval : ((0:ℝ) + 8 * QOU.Archimedean.Cl_2 (π / 2)) + 2 * 0 + 24 * 0
-        = 8 * QOU.Archimedean.Cl_2 (π / 2) := by ring
+    have hval : ((0:ℝ) + 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)) + 2 * 0 + 24 * 0
+        = 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by ring
     rw [hval] at h4
     exact h4
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hglim hhlim ?_ ?_
@@ -915,10 +915,10 @@ theorem tendsto_two_pi_log_borromeanKashaev :
             + 12 * masterErr N) := by
           linarith [hdev.2]
       _ ≤ (2 * π / N) * Real.log N
-          + 2 * ((4 * QOU.Archimedean.Cl_2 (π / 2) + borromeanSlack N)
+          + 2 * ((4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + borromeanSlack N)
             + 12 * masterErr N) := by
           linarith [hpsi]
-      _ = (2 * π / N) * Real.log N + 8 * QOU.Archimedean.Cl_2 (π / 2)
+      _ = (2 * π / N) * Real.log N + 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
           + 2 * borromeanSlack N + 24 * masterErr N := by ring
 
 /-- **The Borromean volume-conjecture instance, machine-proved (B5).**
@@ -931,9 +931,9 @@ theorem tendsto_two_pi_log_borromeanKashaev :
 theorem tendsto_log_borromeanKashaev_vol :
     Filter.Tendsto
       (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log (borromeanKashaev N))
-      Filter.atTop (nhds QOU.Archimedean.Vol_Borromean) := by
-  have h : QOU.Archimedean.Vol_Borromean
-      = 8 * QOU.Archimedean.Cl_2 (π / 2) := rfl
+      Filter.atTop (nhds ClausenFunctionMathlibFiller.Vol_Borromean) := by
+  have h : ClausenFunctionMathlibFiller.Vol_Borromean
+      = 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := rfl
   rw [h]
   exact tendsto_two_pi_log_borromeanKashaev
 
@@ -947,7 +947,7 @@ class VolumeConjectureBorromean : Prop where
   limit_eq_vol :
     Filter.Tendsto
       (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log (borromeanKashaev N))
-      Filter.atTop (nhds QOU.Archimedean.Vol_Borromean)
+      Filter.atTop (nhds ClausenFunctionMathlibFiller.Vol_Borromean)
 
 /-- The proved instance — machine-checked (B1–B5), no sorry. -/
 instance volumeConjectureBorromean_proved : VolumeConjectureBorromean :=

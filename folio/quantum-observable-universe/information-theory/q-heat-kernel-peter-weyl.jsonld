@@ -12,8 +12,9 @@
   ],
   "label": "prop:q-heat-kernel-peter-weyl",
   "kind": "proposition",
-  "title": "Peter--Weyl decomposition of the $q$-heat kernel (archimedean)",
+  "title": "Content-Casimir eigenvalue of the $q$-heat kernel on Peter--Weyl components (archimedean)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-step",
     "papers/quantum-observable-universe/blocks/def-categorical-fourier",
     "papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat"
   ],
@@ -25,7 +26,7 @@
     "wedderburn",
     "archimedean"
   ],
-  "leanRef": "qou:QOU.qHeatKernelPeterWeyl",
+  "leanRef": "qou:QOU.qHeatKernel_reebLaplacian_block_eigenvalue",
   "text": "q-heat-kernel-peter-weyl.md",
   "leanSource": "q-heat-kernel-peter-weyl.lean",
   "provenance": "authored"

@@ -41,7 +41,7 @@ one-object, finite-free case at the level of the bialgebra and its points.
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.Coproduct
+namespace Coproduct
 
 open TensorProduct
 
@@ -312,4 +312,4 @@ theorem pointMatrix_counit : pointMatrix (coendCounit D) = (1 : Matrix n n R) :=
 
 end
 
-end QOU.Coproduct
+end Coproduct

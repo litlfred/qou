@@ -1,0 +1,91 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T14:31:17.441444+00:00",
+  "commitSha": "2c857ac5c129c43551ee61c9a21f0219ed653135",
+  "assertions": [
+    {
+      "name": "prediction_P5",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum"
+    },
+    {
+      "name": "prediction_P6",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 2,
+  "computation": "shell-coulomb-attribution-dirac-point",
+  "scriptFile": "dirac_point_probe.py",
+  "scriptHash": "996024bff9fc",
+  "scriptCommitSha": "d6f89607ad121849fbbb6399ce5226d222d4522e",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/dirac_point_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/dirac_point_probe.py"
+  },
+  "description": "D5: Strutinsky shell correction at the corpus Dirac spin-orbit point (Conditional on RadialSpinOrbitReductionHypothesis); nothing wired.",
+  "data": {
+    "class_dirac_woods_saxon": {
+      "C": "-0.109978582751",
+      "D": "-0.0274946456878",
+      "dE_magic": {
+        "28": "-0.077014813781",
+        "50": "-0.582608995107",
+        "82": "-0.839656768908",
+        "126": "0.0416725705716"
+      },
+      "rms_heavy_before": "10.308488765",
+      "rms_heavy_after": "11.1510960947",
+      "rms_light_before": "9.57493288016",
+      "rms_light_after": "10.4579837097",
+      "best_scale": "0.207013885074",
+      "pb208_dB": "4.00102623435"
+    },
+    "bare_dirac": {
+      "C": "-0.109978582751",
+      "D": "-0.012095288664",
+      "dE_magic": {
+        "28": "0.228174188211",
+        "50": "-0.115169827245",
+        "82": "-0.61662523512",
+        "126": "-1.06207639529"
+      },
+      "rms_heavy_before": "10.308488765",
+      "rms_heavy_after": "9.8436872368",
+      "rms_light_before": "9.57493288016",
+      "rms_light_after": "10.6373111078",
+      "best_scale": "0.709985030538",
+      "pb208_dB": "8.41687000435"
+    },
+    "predictions": {
+      "P5": false,
+      "P6": false
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

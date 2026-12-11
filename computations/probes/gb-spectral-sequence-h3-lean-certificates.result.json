@@ -1,0 +1,16 @@
+{
+ "HH1_NC3_dim": 2,
+ "L_in_Z2_witness": true,
+ "delta_in_Z4_witness": true,
+ "L_obstruction_Z3": "h**2 + 4",
+ "delta_obstruction_Z5": "2*(h**2 + 3)*(h**2 + 4)",
+ "delta_survives_E5_at_h2_eq_-3": true,
+ "delta_survives_E5_at_h2_eq_-4": true,
+ "bruhat_witness_in_Z2_at_h_7_3": {
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true
+ },
+ "conclusion": "n = 3, degree-one row: E_1^{*,1} = <L> (wt 0) + <delta> (wt -2); d_2 L != 0 iff [2]_q != 0; d_4 delta != 0 iff 2[2]_q[3]_q != 0; E_5^{*,1} = E_inf^{*,1} = 0 over Q(q). Formalised in QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean."
+}

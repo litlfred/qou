@@ -1,7 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:recursive-atom-knot-atlas",
+export default definition({
+  label: "def:recursive-atom-knot-atlas",
+  defines: ["recursive-atom-knot-atlas"],
+  renamedFrom: ["prop:recursive-atom-knot-atlas"],
   title:
     "Recursive atom-knot atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures",
   lean: {
@@ -21,7 +23,7 @@ export default proposition({
     // per-stable-isotope (252) granularities.
     "conj:canonical-knot-id-sdp",
   ],
-  cites: ["wenzl1988"],
+  cites: ["wenzl1988", "ame2020"],
   computation: {
     engine: "mpmath",
     script: "computations/q_pinning_50_digit.py",

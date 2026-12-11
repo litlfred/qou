@@ -22,7 +22,7 @@ coproduct and counit by the `transfer_*` lemmas, applied once to each `ιᵢ : A
 to the quotient map `T → U`.
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open TensorProduct LinearAlgebra
 
@@ -222,4 +222,4 @@ end Quotient
 
 end
 
-end QOU.FormalGroups
+end FormalGroups

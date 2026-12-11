@@ -43,6 +43,8 @@ No measured value enters; nothing is compared to data.
 -- Ref: [leitner2026] docs/audits/2026-11-28-np-coloured-invariant-survey.md
 -/
 
+noncomputable section
+
 namespace QOU.Nuclear.ColourTensorNucleonBlind
 
 open Matrix
@@ -140,6 +142,7 @@ theorem tauNc_eq (C : Fin 4 → Matrix m m R) (Kc : Matrix m m R) (q : R) (hq : 
     (hq2 : q ^ 2 + 1 ≠ 0) (x : FreeAlgebra R (Fin 4)) :
     q ^ 2 * tauNc C Kc q x = tauPc C Kc q x := by
   unfold tauNc tauPc Kp Kn
+  simp only [Ring.inverse_eq_inv']
   rw [kron_smul_one, kron_smul_one, Matrix.smul_mul, Matrix.smul_mul, trace_smul, trace_smul,
     trace_colour_insert_eq C Kc q hq hq2 x, smul_eq_mul, smul_eq_mul, ← mul_assoc]
   congr 1

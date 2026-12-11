@@ -2,6 +2,8 @@
 name: qou-subagents
 description: "The five subagents under .claude/agents/ with project memory, what each remembers, and how a session hands them context."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # QOU subagents with persistent memory
@@ -132,3 +134,14 @@ gitignored, for anything genuinely per-machine.
 The agents defer to `.claude/skills/local/*.md` as the source of truth on
 procedure. Memory summarises; the skill governs. Where the two disagree, the
 skill wins and the memory entry is wrong — fix it.
+
+## Cleanup ownership (owner, 2026-12-10)
+
+A dispatched sibling cleans up its own disk footprint (worktree, overlays,
+scratch, build outputs, any `tmp_pack_*` it left), checks `df -h /` before
+heavy steps and stops under 1 GB free, never runs `git gc`, and removes its
+worktree at the end. The coordinator manages only the shared caches (the one
+Lean/Mathlib cache restored from the cache branch, `node_modules`,
+`cat-mount`) and the shared repository's settings. Full rule:
+[`swarm-sibling-launch`](swarm-sibling-launch.md) §2 item 7.
+

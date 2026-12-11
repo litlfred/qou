@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zhang-na-jiao-chew2022",
+  "type": "article",
+  "title": "An A-Phi Formulation Solver in Electromagnetics Based on Discrete Exterior Calculus",
+  "author": [
+    {
+      "family": "Zhang",
+      "given": "Boyuan"
+    },
+    {
+      "family": "Na",
+      "given": "Dong-Yeop"
+    },
+    {
+      "family": "Jiao",
+      "given": "Dan"
+    },
+    {
+      "family": "Chew",
+      "given": "Weng Cho"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2207.02260",
+  "note": "arXiv:2207.02260 (submitted 2022-07-05). A-Phi (vector and scalar potential) Maxwell solver built on discrete exterior calculus. An ADS record (bibcode 2023IJMMC...8...11Z) suggests a 2023 journal version, vol. 8 art. 11, journal not confirmed. Area tag: Coulomb / bond length / geometry (capacitor thread). UNVERIFIED: journal, DOI. ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text."
+}

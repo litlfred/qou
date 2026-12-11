@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
+import QOU.Core.BlochRigidityAlgebra
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.NormedSpace.Connected
@@ -19,9 +20,16 @@ the `+i` and `-i` parts `(1 ∓ iJ)/2` of `d`; they are not primitive.
 Only three axioms are analytic: members are continuous (`cont`), Cauchy–Riemann at a point
 (`cauchyRiemann`), and a function with `d f = 0` on a connected open set is constant
 (`const`).
+The frame algebra and the derivation rules that use none of them live in
+`QOU.Core.BlochRigidityAlgebra` (`toFrame`, `toGerm`).
+
+Archimedean step: T1 `omegaS_eq_zero` (T1: analyticity in a continuous variable, here removable
+singularities and Liouville through `eq_zero_of_symm_growth`; the rest of the file is meant to
+be restated on cuts).
 -/
 
 open Complex Filter Topology
+open QOU.Core.BlochRigidityAlgebra (mem_compl_zero_one)
 
 namespace QOU.Archimedean.BlochRigidity
 
@@ -95,54 +103,28 @@ def dz (f : ℂ → ℂ) (z : ℂ) : ℂ := S.c₁ (S.d f z)
 /-- `∂̄f`, the `dz̄`-coordinate of `d f`. -/
 def dzb (f : ℂ → ℂ) (z : ℂ) : ℂ := S.c₂ (S.d f z)
 
-theorem smul_e_inj {a b : ℂ} (h : a • S.e = b • S.e) : a = b := by
-  have : (a - b) • S.e = 0 := by rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.1 this with h' | h'
-  · exact sub_eq_zero.1 h'
-  · exact absurd h' S.e_ne
+/-! The algebra of the frame and of the point derivation lives in
+`QOU.Core.BlochRigidityAlgebra`, over a commutative ring; `toFrame` and `toGerm` package `S`
+for it; callers use the Core names through `S.toFrame` and `S.toGerm`. Both are
+reducible, so the Core lemmas rewrite terms stated with `S.c₁`, `S.c₂`, `S.d`. -/
 
-theorem smul_ebar_inj {a b : ℂ} (h : a • S.ebar = b • S.ebar) : a = b := by
-  have : (a - b) • S.ebar = 0 := by rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.1 this with h' | h'
-  · exact sub_eq_zero.1 h'
-  · exact absurd h' S.ebar_ne
-
-theorem I_smul_I_smul (m : S.M) : I • I • m = -m := by
-  rw [smul_smul, I_mul_I, neg_one_smul]
-
-theorem c₁_e : S.c₁ S.e = 1 := by
-  apply S.smul_e_inj
-  rw [← S.proj₁, S.J_e, S.I_smul_I_smul, sub_neg_eq_add, ← two_smul ℂ, smul_smul, one_smul]
-  norm_num
-
-theorem c₂_e : S.c₂ S.e = 0 := by
-  apply S.smul_ebar_inj
-  rw [← S.proj₂, S.J_e, S.I_smul_I_smul, add_neg_cancel, smul_zero, zero_smul]
-
-theorem c₁_ebar : S.c₁ S.ebar = 0 := by
-  apply S.smul_e_inj
-  rw [← S.proj₁, S.J_ebar, smul_neg, S.I_smul_I_smul, neg_neg, sub_self, smul_zero, zero_smul]
-
-theorem c₂_ebar : S.c₂ S.ebar = 1 := by
-  apply S.smul_ebar_inj
-  rw [← S.proj₂, S.J_ebar, smul_neg, S.I_smul_I_smul, neg_neg, ← two_smul ℂ, smul_smul,
-    one_smul]
-  norm_num
-
-@[simp] theorem c₁_frame (a b : ℂ) : S.c₁ (a • S.e + b • S.ebar) = a := by
-  simp [S.c₁_e, S.c₁_ebar]
-
-@[simp] theorem c₂_frame (a b : ℂ) : S.c₂ (a • S.e + b • S.ebar) = b := by
-  simp [S.c₂_e, S.c₂_ebar]
-
-/-- Every covector is the sum of its `±i` parts. -/
-theorem decomp (m : S.M) : m = S.c₁ m • S.e + S.c₂ m • S.ebar := by
-  rw [← S.proj₁, ← S.proj₂, ← smul_add]
-  rw [show m - I • S.J m + (m + I • S.J m) = (2 : ℂ) • m by rw [two_smul]; abel, smul_smul]
-  norm_num
-
-theorem ext_coord {m m' : S.M} (h1 : S.c₁ m = S.c₁ m') (h2 : S.c₂ m = S.c₂ m') : m = m' := by
-  rw [S.decomp m, S.decomp m', h1, h2]
+/-- The `±i` frame of `S`, as a `DolbeaultFrame` over `ℂ` (with `i = I`, `½ = 1/2`). -/
+noncomputable abbrev toFrame : QOU.Core.BlochRigidityAlgebra.DolbeaultFrame ℂ S.M where
+  i := I
+  i_mul_i := I_mul_I
+  half := 1 / 2
+  two_mul_half := by norm_num
+  J := S.J
+  e := S.e
+  ebar := S.ebar
+  J_e := S.J_e
+  J_ebar := S.J_ebar
+  e_ne := S.e_ne
+  ebar_ne := S.ebar_ne
+  c₁ := S.c₁
+  c₂ := S.c₂
+  proj₁ := S.proj₁
+  proj₂ := S.proj₂
 
 /-! ### Derived rules -/
 
@@ -151,34 +133,28 @@ theorem mem_const (z c : ℂ) : S.mem z (fun _ => c) := S.mem_holo analyticAt_co
 theorem d_const (z c : ℂ) : S.d (fun _ => c) z = 0 := by
   rw [S.d_holo analyticAt_const, deriv_const, zero_smul]
 
-theorem mem_const_mul {z : ℂ} {f : ℂ → ℂ} (c : ℂ) (hf : S.mem z f) :
-    S.mem z (fun w => c * f w) := S.mem_mul (S.mem_const z c) hf
-
-theorem d_const_mul {z : ℂ} {f : ℂ → ℂ} (c : ℂ) (hf : S.mem z f) :
-    S.d (fun w => c * f w) z = c • S.d f z := by
-  rw [S.d_mul (S.mem_const z c) hf, S.d_const, smul_zero, add_zero]
-
-theorem mem_sub {z : ℂ} {f g : ℂ → ℂ} (hf : S.mem z f) (hg : S.mem z g) :
-    S.mem z (fun w => f w - g w) := by
-  have := S.mem_add hf (S.mem_const_mul (-1) hg)
-  simpa [← sub_eq_add_neg] using this
-
-theorem d_sub {z : ℂ} {f g : ℂ → ℂ} (hf : S.mem z f) (hg : S.mem z g) :
-    S.d (fun w => f w - g w) z = S.d f z - S.d g z := by
-  have e : (fun w => f w - g w) = fun w => f w + (-1) * g w := by funext w; ring
-  rw [e, S.d_add hf (S.mem_const_mul (-1) hg), S.d_const_mul (-1) hg, neg_one_smul,
-    ← sub_eq_add_neg]
+/-- The point derivation of `S`, as a `GermDerivation` (constants enter through `mem_holo`
+and `d_holo`). -/
+abbrev toGerm : QOU.Core.BlochRigidityAlgebra.GermDerivation ℂ ℂ S.M where
+  mem := S.mem
+  d := S.d
+  mem_const := S.mem_const
+  mem_add := S.mem_add
+  mem_mul := S.mem_mul
+  d_const := S.d_const
+  d_add := S.d_add
+  d_mul := S.d_mul
 
 theorem dz_comp {z : ℂ} {f g : ℂ → ℂ} (hg : AnalyticAt ℂ g z) (hf : S.mem (g z) f) :
     S.dz (fun w => f (g w)) z = deriv g z * S.dz f (g z) := by
-  simp [dz, S.d_comp hg hf]
+  simp [dz, S.d_comp hg hf, S.toFrame.c₁_frame]
 
 theorem dzb_comp {z : ℂ} {f g : ℂ → ℂ} (hg : AnalyticAt ℂ g z) (hf : S.mem (g z) f) :
     S.dzb (fun w => f (g w)) z = (starRingEnd ℂ) (deriv g z) * S.dzb f (g z) := by
-  simp [dzb, S.d_comp hg hf]
+  simp [dzb, S.d_comp hg hf, S.toFrame.c₂_frame]
 
 theorem dzb_holo {z : ℂ} {h : ℂ → ℂ} (hh : AnalyticAt ℂ h z) : S.dzb h z = 0 := by
-  simp [dzb, S.d_holo hh, S.c₂_e]
+  simp [dzb, S.d_holo hh, S.toFrame.c₂_e]
 
 theorem dzb_mul_holo {z : ℂ} {f h : ℂ → ℂ} (hf : S.mem z f) (hh : AnalyticAt ℂ h z) :
     S.dzb (fun w => f w * h w) z = h z * S.dzb f z := by
@@ -193,30 +169,12 @@ theorem dzb_of_real {z : ℂ} {f : ℂ → ℂ} (hf : S.mem z f)
   have e : (fun w => (starRingEnd ℂ) (f w)) = f := funext hr
   rw [e] at h
   have := congrArg S.c₂ h
-  simpa [dzb, dz] using this
+  simpa [dzb, dz, S.toFrame.c₂_frame] using this
 
 end DolbeaultStructure
 namespace DolbeaultStructure
 
 variable (S : DolbeaultStructure)
-
-theorem dz_five {z : ℂ} {A B C D E : ℂ → ℂ} (hA : S.mem z A) (hB : S.mem z B)
-    (hC : S.mem z C) (hD : S.mem z D) (hE : S.mem z E) :
-    S.dz (fun w => A w - B w + C w - D w + E w) z
-      = S.dz A z - S.dz B z + S.dz C z - S.dz D z + S.dz E z := by
-  simp only [dz]
-  rw [S.d_add (S.mem_sub (S.mem_add (S.mem_sub hA hB) hC) hD) hE,
-    S.d_sub (S.mem_add (S.mem_sub hA hB) hC) hD, S.d_add (S.mem_sub hA hB) hC, S.d_sub hA hB]
-  simp only [map_add, map_sub]
-
-theorem dzb_four {z : ℂ} {A B C D : ℂ → ℂ} (hA : S.mem z A) (hB : S.mem z B)
-    (hC : S.mem z C) (hD : S.mem z D) :
-    S.dzb (fun w => A w + B w - C w + D w) z
-      = S.dzb A z + S.dzb B z - S.dzb C z + S.dzb D z := by
-  simp only [dzb]
-  rw [S.d_add (S.mem_sub (S.mem_add hA hB) hC) hD, S.d_sub (S.mem_add hA hB) hC,
-    S.d_add hA hB]
-  simp only [map_add, map_sub]
 
 /-- The `∂`-form of a real function, `ω = ∂φ`. -/
 def omegaS (φ : ℂ → ℝ) (z : ℂ) : ℂ := S.dz (fun w => (φ w : ℂ)) z
@@ -276,8 +234,9 @@ theorem first_identityS (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => 
       + Φ ((1 - x) / (1 - y'))) y = 0 := by
     simp only [dz]
     rw [S.d_congr hev, S.d_const, map_zero]
-  rw [S.dz_five (S.mem_const y _) (hΦ y hy0 hy1) m1 m4 m5] at hz
-  simp only [dz, S.d_const, map_zero] at hz
+  simp only [dz] at hz
+  rw [S.toGerm.map_d_five S.c₁ (S.mem_const y (Φ x)) (hΦ y hy0 hy1) m1 m4 m5] at hz
+  simp only [S.d_const, map_zero] at hz
   simp only [dz] at e1 e4 e5
   simp only [omegaS, dz]
   rw [e1, e4, e5] at hz
@@ -289,7 +248,7 @@ theorem gammaS_conj (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => (φ 
   have hm := hΦ z h0 h1
   have hω := S.mem_dz hm
   have hc := congrArg S.c₁ (S.d_conj hω)
-  simp only [c₁_frame] at hc
+  simp only [S.toFrame.c₁_frame] at hc
   have hev : (fun w => (starRingEnd ℂ) (S.c₁ (S.d (fun w => (φ w : ℂ)) w)))
       =ᶠ[𝓝 z] fun w => S.c₂ (S.d (fun w => (φ w : ℂ)) w) := by
     filter_upwards [S.mem_nhds hm] with w hw
@@ -363,10 +322,12 @@ theorem mixed_identityS (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => 
       + ω ((1 - x') / (1 - y)) * ((1 - x') / (1 - y) ^ 2)) x = 0 := by
     simp only [dzb]
     rw [S.d_congr hev, S.d_const, map_zero]
-  rw [S.dzb_four (S.mem_const x _) (S.mem_mul m1 (S.mem_holo k1))
+  simp only [dzb] at hz
+  rw [S.toGerm.map_d_four S.c₂ (S.mem_const x (-ω y)) (S.mem_mul m1 (S.mem_holo k1))
     (S.mem_mul m4 (S.mem_holo k4)) (S.mem_mul m5 (S.mem_holo k5))] at hz
-  rw [t1, t4, t5, e1, e4, e5, S.dzb_holo analyticAt_const] at hz
-  simp only [gammaS]
+  simp only [dzb] at t1 t4 t5 e1 e4 e5
+  rw [t1, t4, t5, e1, e4, e5, S.toGerm.d_const, map_zero] at hz
+  simp only [gammaS, dzb]
   linear_combination hz
 
 /-- **D1, abstract.** `Re γ · |z|²|1-z|² = k · Im z`. -/
@@ -395,7 +356,7 @@ theorem omegaS_comp_of_eventuallyEq {g : ℂ → ℂ} {z : ℂ} {c : ℝ} (hg : 
     rw [hw]; push_cast; ring
   have h2 : S.dz (fun w => ((φ (g w) : ℝ) : ℂ)) z = c * S.omegaS φ z := by
     simp only [dz]
-    rw [S.d_congr hev', S.d_const_mul _ hmz, map_smul, smul_eq_mul]
+    rw [S.d_congr hev', congrArg S.c₁ (S.toGerm.d_const_mul (c : ℂ) hmz), map_smul, smul_eq_mul]
     rfl
   rw [← h2, h1]
   simp only [omegaS]
@@ -408,8 +369,8 @@ theorem omegaS_inv (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => (φ w
   have hi0 : z⁻¹ ≠ 0 := inv_ne_zero hz0
   have hi1 : z⁻¹ ≠ 1 := by rwa [ne_eq, inv_eq_one]
   have hev : (fun w : ℂ => φ w⁻¹) =ᶠ[𝓝 z] fun w => (-1 : ℝ) * φ w := by
-    filter_upwards [isOpen_U.mem_nhds (mem_U'.2 ⟨hz0, hz1⟩)] with w hw
-    obtain ⟨h0, h1⟩ := mem_U'.1 hw
+    filter_upwards [isOpen_U.mem_nhds (mem_compl_zero_one.2 ⟨hz0, hz1⟩)] with w hw
+    obtain ⟨h0, h1⟩ := mem_compl_zero_one.1 hw
     rw [hinv w h0 h1]; ring
   have ha : AnalyticAt ℂ (fun w : ℂ => w⁻¹) z := by fun_prop (disch := assumption)
   have := omegaS_comp_of_eventuallyEq (g := fun w => w⁻¹) ha (hΦ _ hi0 hi1) (hΦ _ hz0 hz1) hev
@@ -426,8 +387,8 @@ theorem omegaS_one_sub (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => (
   have h0 : 1 - z ≠ 0 := sub_ne_zero.2 (Ne.symm hz1)
   have h1 : 1 - z ≠ 1 := by intro h; apply hz0; linear_combination -h
   have hev : (fun w : ℂ => φ (1 - w)) =ᶠ[𝓝 z] fun w => (-1 : ℝ) * φ w := by
-    filter_upwards [isOpen_U.mem_nhds (mem_U'.2 ⟨hz0, hz1⟩)] with w hw
-    obtain ⟨h0, h1⟩ := mem_U'.1 hw
+    filter_upwards [isOpen_U.mem_nhds (mem_compl_zero_one.2 ⟨hz0, hz1⟩)] with w hw
+    obtain ⟨h0, h1⟩ := mem_compl_zero_one.1 hw
     rw [hone w h0 h1]; ring
   have ha : AnalyticAt ℂ (fun w : ℂ => 1 - w) z := by fun_prop
   have hd : HasDerivAt (fun w : ℂ => 1 - w) (-1) z := by
@@ -443,7 +404,7 @@ theorem omegaS_holo (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => (φ 
     (hγ : ∀ z : ℂ, z ≠ 0 → z ≠ 1 → S.gammaS φ z = 0) :
     DifferentiableOn ℂ (S.omegaS φ) {0, 1}ᶜ := by
   intro z hz
-  obtain ⟨h0, h1⟩ := mem_U'.1 hz
+  obtain ⟨h0, h1⟩ := mem_compl_zero_one.1 hz
   exact (S.cauchyRiemann (S.mem_dz (hΦ z h0 h1)) (hγ z h0 h1)).differentiableWithinAt
 
 theorem continuousAt_omegaS (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z (fun w => (φ w : ℂ)))
@@ -580,8 +541,8 @@ theorem eq_zero_of_gammaS_eq_zero (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z 
   have hd : ∀ z ∈ ({0, 1}ᶜ : Set ℂ), S.mem z (fun w => (φ w : ℂ))
       ∧ S.d (fun w => (φ w : ℂ)) z = 0 := by
     intro z hz
-    obtain ⟨h0, h1⟩ := mem_U'.1 hz
-    refine ⟨hΦ z h0 h1, S.ext_coord ?_ ?_⟩
+    obtain ⟨h0, h1⟩ := mem_compl_zero_one.1 hz
+    refine ⟨hΦ z h0 h1, S.toFrame.ext_coord ?_ ?_⟩
     · rw [map_zero]; exact hω z h0 h1
     · rw [map_zero]
       have := S.dzb_of_real (hΦ z h0 h1) (fun v => Complex.conj_ofReal _)
@@ -590,16 +551,16 @@ theorem eq_zero_of_gammaS_eq_zero (hΦ : ∀ z, z ≠ 0 → z ≠ 1 → S.mem z 
       have h' := hω z h0 h1
       simp only [omegaS] at h'
       rw [h', map_zero]
-  have h2 : (2 : ℂ) ∈ ({0, 1}ᶜ : Set ℂ) := mem_U'.2 ⟨by norm_num, by norm_num⟩
+  have h2 : (2 : ℂ) ∈ ({0, 1}ᶜ : Set ℂ) := mem_compl_zero_one.2 ⟨by norm_num, by norm_num⟩
   have hc : ∀ z ∈ ({0, 1}ᶜ : Set ℂ), φ z = φ 2 := fun z hz =>
     Complex.ofReal_injective (S.const isOpen_U hpc.isConnected.isPreconnected hd z hz 2 h2)
-  have hi : (2 : ℂ)⁻¹ ∈ ({0, 1}ᶜ : Set ℂ) := mem_U'.2 ⟨by norm_num, by norm_num⟩
+  have hi : (2 : ℂ)⁻¹ ∈ ({0, 1}ᶜ : Set ℂ) := mem_compl_zero_one.2 ⟨by norm_num, by norm_num⟩
   have h22 : φ 2 = 0 := by
     have e1 := hinv 2 (by norm_num) (by norm_num)
     rw [hc _ hi] at e1
     linarith
   intro z h0 h1
-  rw [hc z (mem_U'.2 ⟨h0, h1⟩), h22]
+  rw [hc z (mem_compl_zero_one.2 ⟨h0, h1⟩), h22]
 
 /-! ### Rigidity conditional on the structure -/
 
@@ -610,7 +571,7 @@ def InClass (S : DolbeaultStructure) (φ : ℂ → ℝ) : Prop :=
 theorem InClass.sub_mul {φ D : ℂ → ℝ} (hφ : InClass S φ) (hD : InClass S D) (c : ℝ) :
     InClass S (fun v => φ v - c * D v) := by
   intro z h0 h1
-  have := S.mem_sub (hφ z h0 h1) (S.mem_const_mul (c : ℂ) (hD z h0 h1))
+  have : S.mem z _ := S.toGerm.mem_sub (hφ z h0 h1) (S.toGerm.mem_const_mul (c : ℂ) (hD z h0 h1))
   convert this using 2 with w
   push_cast; ring
 
@@ -621,7 +582,8 @@ theorem omegaS_sub_mul {D : ℂ → ℝ} {w : ℂ} (c : ℝ) (hφ : S.mem w (fun
   have e : (fun v => (((φ v - c * D v : ℝ)) : ℂ)) = fun v => (φ v : ℂ) - (c : ℂ) * (D v : ℂ) := by
     funext v; push_cast; ring
   simp only [omegaS, dz]
-  rw [e, S.d_sub hφ (S.mem_const_mul _ hD), S.d_const_mul _ hD, map_sub, map_smul, smul_eq_mul]
+  rw [e, congrArg S.c₁ (S.toGerm.d_sub hφ (S.toGerm.mem_const_mul (c : ℂ) hD)), map_sub,
+    congrArg S.c₁ (S.toGerm.d_const_mul (c : ℂ) hD), map_smul, smul_eq_mul]
 
 /-- `γ` is linear in the function. -/
 theorem gammaS_sub_mul {D : ℂ → ℝ} (c : ℝ) (hφ : InClass S φ) (hD : InClass S D) {z : ℂ}
@@ -629,14 +591,14 @@ theorem gammaS_sub_mul {D : ℂ → ℝ} (c : ℝ) (hφ : InClass S φ) (hD : In
     S.gammaS (fun v => φ v - c * D v) z = S.gammaS φ z - c * S.gammaS D z := by
   have hev : S.omegaS (fun v => φ v - c * D v) =ᶠ[𝓝 z]
       fun v => S.omegaS φ v - (c : ℂ) * S.omegaS D v := by
-    filter_upwards [isOpen_U.mem_nhds (mem_U'.2 ⟨h0, h1⟩)] with v hv
-    obtain ⟨v0, v1⟩ := mem_U'.1 hv
+    filter_upwards [isOpen_U.mem_nhds (mem_compl_zero_one.2 ⟨h0, h1⟩)] with v hv
+    obtain ⟨v0, v1⟩ := mem_compl_zero_one.1 hv
     exact omegaS_sub_mul c (hφ v v0 v1) (hD v v0 v1)
   have mφ : S.mem z (S.omegaS φ) := S.mem_dz (hφ z h0 h1)
   have mD : S.mem z (S.omegaS D) := S.mem_dz (hD z h0 h1)
   simp only [gammaS, dzb]
-  rw [S.d_congr hev, S.d_sub mφ (S.mem_const_mul _ mD), S.d_const_mul _ mD, map_sub, map_smul,
-    smul_eq_mul]
+  rw [S.d_congr hev, congrArg S.c₂ (S.toGerm.d_sub mφ (S.toGerm.mem_const_mul (c : ℂ) mD)),
+    map_sub, congrArg S.c₂ (S.toGerm.d_const_mul (c : ℂ) mD), map_smul, smul_eq_mul]
 
 /-- A solution in the class with vanishing constant `k` vanishes. -/
 theorem eq_zero_of_kS_eq_zero (hφ : InClass S φ) (hs : BlochSymmetric φ) (h5 : SuslinFiveTerm φ)

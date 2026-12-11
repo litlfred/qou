@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a5e46b355e30",
+          "ts": "cff601dc76f1",
+          "lean": "db20180bce7b",
+          "lean_statement": "2c8dfcb4d34e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:29.197Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: for p_c(Y) = Y³ − 2cY² + (2c+1)Y − 1 at c = cos φ, the two non-(0,1) roots collide (Δ(φ) = 0) at the unique φ = arccos c*, with t* = (1 + √(8√2 − 11))/2. Lean collision_eq_arccos (φ ∈ (0,π), pairDisc φ = 0 ⇒ φ = arccos collCos) is the uniqueness half; existence is exists_collision and pairDisc_arccos_collCos in the same development, as the text says. Inline proof (E(t) = w² + 6w + 1 with w = t² − t, t > 1/2, linear solve for c) matches. Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:38:29.197Z"
+}

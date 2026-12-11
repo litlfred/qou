@@ -1,1 +1,0 @@
-Let $P$ be a :refterm[polygon]{#polygon} with last vertex $a$ and first vertex $b$, and let $c$ lie on the segment $[a, b]$. If the :refterm[polygon]{#polygon} $P'$ obtained by inserting $c$ between $a$ and $b$ is simple, then $P$ is simple and the one-component links $P'$ and $P$ are :refterm[Δ-equivalent]{#delta-equivalence}.

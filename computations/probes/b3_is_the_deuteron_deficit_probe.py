@@ -73,6 +73,9 @@ value is that it moves the question to a two-body quantity with known physics.
 Bean qou-edt7.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
 import sys  # noqa: E402
@@ -146,7 +149,7 @@ def main() -> int:
 
     # ---- Retraction 2 -----------------------------------------------------
     print("\nRETRACTION 2 -- the SEMF is not a valid standard at A <= 4\n")
-    aV, aS, aC, aA, aP = 15.75, 17.8, 0.711, 23.7, 11.18
+    aV, aS, aC, aA, aP = _NI.SEMF_A_V_MEV_LIT, 17.8, 0.711, 23.7, 11.18
     semf = {}
     for nm, Z, A in (("2H", 1, 2), ("3H", 1, 3), ("4He", 2, 4)):
         N = A - Z

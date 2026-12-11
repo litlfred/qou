@@ -32,6 +32,9 @@ directional stiffness (a separate, non-angle input).
 Refs: prop:symmetric-block-domain-weight; molecular_braid_angle_table.py.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -102,7 +105,7 @@ def main() -> None:
 
     # ── ITEM 1: group-16 trend = DISCRETE flip at n=2→3 ──
     print("\n  [1] sp³↔pure-p FLIP IS DISCRETE — group-16 hydrides:")
-    grp16 = {"H2O (O,n2)": (104.5, "sp³ hybrid."),
+    grp16 = {"H2O (O,n2)": (_NI.ANGLE_H2O_HOH_DEG_TEXTBOOK, "sp³ hybrid."),
              "H2S (S,n3)": (92.1, "pure-p"),
              "H2Se (Se,n4)": (91.0, "pure-p"),
              "H2Te (Te,n5)": (90.0, "pure-p")}
@@ -155,7 +158,7 @@ def main() -> None:
                {"single_q": q, "double_q2": q ** 2, "triple_q3": q ** 3})
     w.add_data("ethylene_HCH_control_equal_deg", hch_eq)
     w.add_data("ethylene_HCH_pred_deg", hch)
-    w.add_data("ethylene_HCH_obs_deg", 116.6)
+    w.add_data("ethylene_HCH_obs_deg", _NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK)
     w.add_data("ethylene_CCH_pred_deg", cch)
     w.add_data("group16_trend", {k: v[0] for k, v in grp16.items()})
     w.add_data("active_sets_by_size", {
@@ -171,7 +174,7 @@ def main() -> None:
     )
     w.add_assertion(
         "C=C double bond (weight q²) compresses H–C–H below 120° toward obs",
-        computed=bool(hch < 120.0 and abs(hch - 116.6) < 3.0), expected=True,
+        computed=bool(hch < 120.0 and abs(hch - _NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK) < 3.0), expected=True,
         source="heavier C=C(q²) vs C–H(q) on the trigonal base",
     )
     w.add_data(

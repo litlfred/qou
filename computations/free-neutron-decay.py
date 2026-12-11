@@ -10,6 +10,9 @@ The compute-integration-watcher I9 audit therefore classifies this
 script as `ok_acknowledged_anchor` rather than as a registry-bypass
 violation.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 #!/usr/bin/env python3
@@ -485,7 +488,7 @@ print()
 
 # Observed
 print(f"  Observed free neutron decay:")
-print(f"    Q = m_n − m_p − m_e ≈ 939.56542 − 938.27209 − 0.51100 = 0.78233341 MeV")  # noqa: P31 — narrative print of CODATA cross-check; live values from experimental_constants
+print(f"    Q = m_n − m_p − m_e ≈ 939.56542 − 938.27209 − 0.51100 = 0.78233356 MeV")  # noqa: P31 — narrative print of CODATA cross-check; live values from experimental_constants
 print(f"    τ = 878.4 ± 0.5 s")
 
 # ── Witness JSON ──────────────────────────────────────────────
@@ -555,7 +558,7 @@ witness = {
         "delta_net_float": float(net_n - net_p),  # legacy consumers
         "delta_nu": n_nu - p_nu,
         "delta_e": n_e - p_e,
-        "Q_observed_MeV": 0.78233,  # noqa: P31 — comparison-only snapshot in JSON output; live value from experimental_constants.Q_BETA_MEV
+        "Q_observed_MeV": _NI.Q_BETA_MEV_AME,  # noqa: P31 — comparison-only snapshot in JSON output; live value from experimental_constants.Q_BETA_MEV
     },
 }
 
@@ -623,21 +626,27 @@ witness["two_term_borromean_qed_dressing"] = {
 # tool resolving producer-from-witness therefore re-ran the wrong script.
 witness["scriptFile"] = Path(__file__).name
 out = Path(__file__).resolve().parent / "free-neutron-decay.witness.json"
-with open(out, "w") as f:
-    # Provenance stamp (bean qou-4un2): this producer writes its
-    # witness directly, so nothing else records which script made
-    # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-    #
-    # MERGE NOTE: main and this branch fixed the SAME qou-4un2 defect from
-    # different directions and BOTH halves are kept -- main's staleness/q0
-    # stamp, this branch's `auditOnly` above and ensure_ascii=False below.
-    import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
-    witness.setdefault("scriptFile", _os.path.basename(__file__))
-    _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=None)
-    # ensure_ascii=False: the braid relations are written with real
-    # sigma/subscript glyphs and the corpus stores them readable.
-    json.dump(witness, f, indent=2, default=str, ensure_ascii=False)
+# Provenance stamp (bean qou-4un2): this producer writes its
+# witness directly, so nothing else records which script made
+# it -- and a re-run of an unstamped producer DELETES the
+# scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+#
+# MERGE NOTE: main and this branch fixed the SAME qou-4un2 defect from
+# different directions and BOTH halves are kept -- main's staleness/q0
+# stamp, this branch's `auditOnly` above and ensure_ascii=False below.
+import os as _os  # noqa: E402 -- provenance stamp
+from qou_substrate.witness import WitnessBuilder as _WB
+witness.setdefault("scriptFile", _os.path.basename(__file__))
+_WB.stamp_staleness_metadata(
+    witness, script_path=__file__, engine=None, q0_anchor=None)
+# ensure_ascii=False: the braid relations are written with real
+# sigma/subscript glyphs and the corpus stores them readable.
+from qou_substrate.witness import atomic_write_json as _atomic_write_json
+_atomic_write_json(
+    out,
+    witness,
+    indent=2,
+    ensure_ascii=False,
+    default=str,
+)
 print(f"\nWitness: {out} (commit: {SHA[:8]})")

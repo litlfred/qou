@@ -1,0 +1,48 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-cond-mat-9802013v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "cbb27d7fcb803604b322a140daf78548556018642c16f117b5af7892d50fd832",
+  "file": "arxiv-cond-mat-9802013v1.pdf"
+ },
+ "provenance": {
+  "title": "arXiv:cond-mat/9802013v1 2 Feb 1998",
+  "authors": "Piotr Garbaczewski, Grzegorz Kondrat, Robert Olkiewicz",
+  "arxiv": {
+   "id": "cond-mat/9802013",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "2 Feb 1998"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "remark": 1
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": null,
+   "name": null,
+   "statement": "Strikingly, an investigation of typical nonconservative e.g. electromag-",
+   "section_file": "sections/sec-001-2-the-problem-of-nonconservative-forcing-of-burg.md",
+   "section_title": "The problem of nonconservative forcing of Burgers velocity \ufb01elds",
+   "pages": "9-13",
+   "evidence_location": "none",
+   "external_refs": [],
+   "proof_excerpt": null,
+   "formalization_candidate": false,
+   "formalization_note": null,
+   "route_to": null
+  }
+ ]
+}

@@ -12,13 +12,14 @@
   ],
   "label": "rem:lepton-word-gauge-ledger",
   "kind": "remark",
-  "title": "What a charged-lepton word carries",
+  "title": "Gauge content of a charged-lepton word",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
     "papers/quantum-observable-universe/blocks/prop-chirality-sign-is-hypercharge-sign",
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/def-electron-knot"
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-antiparticle-mass-readout"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
   "tags": [

@@ -7,6 +7,8 @@ description: >
   verification (`scripts/lean-overlay-env.sh` / `scripts/lean-direct-cone.sh -j 1`)
   and `scripts/lean-best-practices-lint.py --diff`. Never runs bare `lake build`.
 allowed-tools: Read Write Edit Bash Grep Glob
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Lean Build Fix Skill

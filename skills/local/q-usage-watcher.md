@@ -15,6 +15,8 @@ description: >
   idle sweep, author-ask, watch-prepared-PRs, witness-drift recovery,
   billing-quick-fail flake) from `local/integration-watcher`.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /q-usage-watcher

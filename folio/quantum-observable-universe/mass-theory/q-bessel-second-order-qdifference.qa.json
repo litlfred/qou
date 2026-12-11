@@ -1377,7 +1377,7 @@
         "metrics": {
           "formal_only_count": 2,
           "editorial_only_count": 0,
-          "formal_only_sample": "prf:q-bessel-c-k-recurrence-cfinite, prop:jackson-q-bessel-contiguity-recurrence"
+          "formal_only_sample": "rem:q-bessel-c-k-recurrence-cfinite, prop:jackson-q-bessel-contiguity-recurrence"
         }
       }
     ],
@@ -1611,6 +1611,23 @@
         "severity": "minor",
         "evidence": "Step 1 narrated its own importance: 'This factorisation into the (star) denominator is the algebraic heart of the argument: it is the reason the second-order operator collapses onto the first-order recurrence.'",
         "notes": "FIXED inline (deleted the announcement clause only; the explanatory clause is kept verbatim, no math and no meaning change): now reads 'This factorisation into the (star) denominator is the reason the second-order operator collapses onto the first-order recurrence.' $$ count re-checked even."
+      },
+      {
+        "field_hash": {
+          "md": "de527cfc13df",
+          "ts": "7e21377069e7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:30:45.000Z",
+        "reviewed_sha": "54f6e9af166a4e1b8b2b4849321a45dc399a39b8",
+        "evidence": "'is the algebraic heart of the argument' / 'is the reason ... collapses' replaced by a plain statement of where Step 3 uses the factorisation; 'genuine' intensifier and the closing 'fibre-level structural result' restatement removed; step headers no longer use em-dashes; opening sentence states the idea."
       }
     ],
     "trap-thesis-restatement": [

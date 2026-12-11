@@ -10,13 +10,19 @@
 // For molecular binding: same formula + bond crossings at boundary generator.
 
 const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
-const MASS_RATIO_MU_E: f64 = 206.7682830;
-const M_E_MEV: f64 = 0.51099895000;
-const M_P_MEV: f64 = 938.27208816;
-const M_N_MEV: f64 = 939.56542052;
+use std::sync::LazyLock;
+
+/// From the KG ([`qou_constants::codata::MMU_OVER_ME`], default CODATA edition), issue #11247.
+static MASS_RATIO_MU_E: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::MMU_OVER_ME));
+/// From the KG ([`qou_constants::codata::M_E_MEV`], default CODATA edition), issue #11247.
+static M_E_MEV: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV));
+/// From the KG ([`qou_constants::codata::M_P_MEV`], default CODATA edition), issue #11247.
+static M_P_MEV: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::M_P_MEV));
+/// From the KG ([`qou_constants::codata::M_N_MEV`], default CODATA edition), issue #11247.
+static M_N_MEV: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::M_N_MEV));
 
 fn compute_q0() -> f64 {
-    let hbar_q = (VOL_FIGURE_EIGHT / MASS_RATIO_MU_E).sqrt();
+    let hbar_q = (VOL_FIGURE_EIGHT / *MASS_RATIO_MU_E).sqrt();
     1.0 / (1.0 - hbar_q)
 }
 
@@ -125,73 +131,74 @@ fn main() {
     };
 
     // Energy scale: κ = m_e (from the paper)
-    let kappa = M_E_MEV;
+    let kappa = *M_E_MEV;
 
-    // AME2020 nuclear masses (MeV) = A×u + Δ/1000 - Z×m_e
-    // u = 931.494102 MeV, Δ = mass excess from AME2020 (keV)
-    // Most abundant stable isotope
-    let isotopes: Vec<(usize, usize, &str, f64)> = vec![
-        // Period 1
-        (1, 0, "H",    938.272),
-        (2, 2, "He",   3727.379),
-        // Period 2
-        (3, 4, "Li",   6533.833),
-        (4, 5, "Be",   8392.751),
-        (5, 6, "B",   10252.548),
-        (6, 6, "C",   11174.863),
-        (7, 7, "N",   13040.204),
-        (8, 8, "O",   14895.081),
-        (9, 10,"F",   17692.302),
-        (10,10,"Ne",  18617.730),
-        // Period 3
-        (11,12,"Na",  21409.214),
-        (12,12,"Mg",  22335.793),
-        (13,14,"Al",  25126.501),
-        (14,14,"Si",  26053.188),
-        (15,16,"P",   28844.211),
-        (16,16,"S",   29773.619),
-        (17,18,"Cl",  32564.593),
-        (18,22,"Ar",  37215.526),
-        // Period 4
-        (19,20,"K",   36284.754),
-        (20,20,"Ca",  37214.698),
-        // Period 4 (AME2020)
-        (21,24,"Sc",  41862.228),   // ⁴⁵Sc
-        (22,26,"Ti",  44563.636),   // ⁴⁸Ti
-        (23,28,"V",   47449.459),   // ⁵¹V
-        (24,28,"Cr",  48441.703),   // ⁵²Cr
-        (25,30,"Mn",  51147.752),   // ⁵⁵Mn
-        (26,30,"Fe",  52089.780),   // ⁵⁶Fe
-        (27,32,"Co",  54858.006),   // ⁵⁹Co
-        (28,30,"Ni",  53950.826),   // ⁵⁸Ni
-        (29,34,"Cu",  58604.360),   // ⁶³Cu
-        (30,34,"Zn",  59544.152),   // ⁶⁴Zn
-        (31,38,"Ga",  64076.449),   // ⁶⁹Ga
-        (32,42,"Ge",  68857.569),   // ⁷⁴Ge
-        (33,42,"As",  69717.389),   // ⁷⁵As
-        (34,46,"Se",  73521.019),   // ⁸⁰Se
-        (35,44,"Br",  74372.145),   // ⁷⁹Br
-        (36,48,"Kr",  78072.009),   // ⁸⁴Kr
-        // Period 5
-        (37,48,"Rb",  79361.984),   // ⁸⁵Rb
-        (38,50,"Sr",  81561.830),   // ⁸⁸Sr
-        (39,50,"Y",   82700.006),   // ⁸⁹Y
-        (40,52,"Zr",  83718.283),   // ⁹²Zr
-        (41,52,"Nb",  86490.485),   // ⁹³Nb
-        (42,54,"Mo",  89235.145),   // ⁹⁶Mo (approximate)
-        (44,58,"Ru",  94908.068),   // ¹⁰²Ru (approximate)
-        (46,60,"Pd",  98874.140),   // ¹⁰⁶Pd (approximate)
-        (50,70,"Sn", 111662.639),   // ¹²⁰Sn
-        // Period 6 (selected)
-        (56,82,"Ba", 127454.262),   // ¹³⁸Ba (approximate)
-        (74,110,"W", 171164.730),   // ¹⁸⁴W (approximate)
-        (78,117,"Pt",181651.090),   // ¹⁹⁵Pt (approximate)
-        (79,118,"Au",183473.176),   // ¹⁹⁷Au (approximate)
-        (82,126,"Pb",193687.122),   // ²⁰⁸Pb
-        // Radioactive
-        (90,142,"Th",215963.916),   // ²³²Th (approximate)
-        (92,146,"U", 221695.893),   // ²³⁸U
+    // AME2020 nuclear masses (MeV), A·u + Δ/1000 − Z·m_e, computed from the KG
+    // (hecke_engine::kg::ame_nuclear_mass_mev; library/ame-2020 + the default CODATA
+    // edition for u and m_e). They were typed by hand, several marked "approximate"
+    // (issue #11247). Most abundant stable isotope.
+    let table: &[(usize, usize, &str)] = &[
+        (1, 0, "H"),
+        (2, 2, "He"),   // Period 2
+        (3, 4, "Li"),
+        (4, 5, "Be"),
+        (5, 6, "B"),
+        (6, 6, "C"),
+        (7, 7, "N"),
+        (8, 8, "O"),
+        (9, 10, "F"),
+        (10, 10, "Ne"),   // Period 3
+        (11, 12, "Na"),
+        (12, 12, "Mg"),
+        (13, 14, "Al"),
+        (14, 14, "Si"),
+        (15, 16, "P"),
+        (16, 16, "S"),
+        (17, 18, "Cl"),
+        (18, 22, "Ar"),   // Period 4
+        (19, 20, "K"),
+        (20, 20, "Ca"),   // Period 4 (AME2020)
+        (21, 24, "Sc"),   // ⁴⁵Sc
+        (22, 26, "Ti"),   // ⁴⁸Ti
+        (23, 28, "V"),   // ⁵¹V
+        (24, 28, "Cr"),   // ⁵²Cr
+        (25, 30, "Mn"),   // ⁵⁵Mn
+        (26, 30, "Fe"),   // ⁵⁶Fe
+        (27, 32, "Co"),   // ⁵⁹Co
+        (28, 30, "Ni"),   // ⁵⁸Ni
+        (29, 34, "Cu"),   // ⁶³Cu
+        (30, 34, "Zn"),   // ⁶⁴Zn
+        (31, 38, "Ga"),   // ⁶⁹Ga
+        (32, 42, "Ge"),   // ⁷⁴Ge
+        (33, 42, "As"),   // ⁷⁵As
+        (34, 46, "Se"),   // ⁸⁰Se
+        (35, 44, "Br"),   // ⁷⁹Br
+        (36, 48, "Kr"),   // ⁸⁴Kr
+        (37, 48, "Rb"),   // ⁸⁵Rb
+        (38, 50, "Sr"),   // ⁸⁸Sr
+        (39, 50, "Y"),   // ⁸⁹Y
+        (40, 52, "Zr"),   // ⁹²Zr
+        (41, 52, "Nb"),   // ⁹³Nb
+        (42, 54, "Mo"),   // ⁹⁶Mo
+        (44, 58, "Ru"),   // ¹⁰²Ru
+        (46, 60, "Pd"),   // ¹⁰⁶Pd
+        (50, 70, "Sn"),   // ¹²⁰Sn
+        (56, 82, "Ba"),   // ¹³⁸Ba
+        (74, 110, "W"),   // ¹⁸⁴W
+        (78, 117, "Pt"),   // ¹⁹⁵Pt
+        (79, 118, "Au"),   // ¹⁹⁷Au
+        (82, 126, "Pb"),   // ²⁰⁸Pb
+        (90, 142, "Th"),   // ²³²Th
+        (92, 146, "U"),   // ²³⁸U
     ];
+    let isotopes: Vec<(usize, usize, &str, f64)> = table
+        .iter()
+        .map(|&(z, n, sym)| {
+            let m = hecke_engine::kg::ame_nuclear_mass_mev(z as u16, n as u16)
+                .unwrap_or_else(|| panic!("no AME2020 row for Z={z} N={n}"));
+            (z, n, sym, m)
+        })
+        .collect();
 
     println!("{{\"engine\":\"v19\",\"q0\":{:.15},\"w_s\":{:.10},\"w_d\":{:.10},\"w_a\":{:.10},\"kappa\":{:.10},\"gluon\":true}}", q0, w_s, w_d, w_a, kappa);
 
@@ -203,7 +210,7 @@ fn main() {
     let mut count = 0;
 
     for &(zz, nn, sym, m_obs) in &isotopes {
-        let m_const = zz as f64 * M_P_MEV + nn as f64 * M_N_MEV + zz as f64 * M_E_MEV;
+        let m_const = zz as f64 * *M_P_MEV + nn as f64 * *M_N_MEV + zz as f64 * *M_E_MEV;
         let binding = compute_binding(zz, nn, true);
         let m_pred = m_const + kappa * binding;
 

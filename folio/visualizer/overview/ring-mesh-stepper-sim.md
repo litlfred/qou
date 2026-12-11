@@ -1,0 +1,3 @@
+**Simulator (Ring Mesh Stepper).** A mesh carries one amplitude per site, a residue in the integers modulo $N$. A step replaces each amplitude by a ring expression in its neighbours and $q$; there is no clock, no decimal arithmetic and no measured constant. The scenes are a square grid, the fold ribbon of tetrahedra, a double slit, the tetrahedron and the Bring map graph. In the electrical model each scene is a Kirchhoff network over the same ring, and a site can be eliminated by the star-mesh (Kron) rule of [Kron reduction](#prop:kron-reduction). The two step rules offered are readings, not theorems.
+
+The page exports the canvas together with its provenance record. [Figure](#fig:ring-mesh-slit-steps) was made this way.

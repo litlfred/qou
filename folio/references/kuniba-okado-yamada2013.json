@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuniba-okado-yamada2013",
+  "library": {
+    "docId": "arxiv-1302.6298v3",
+    "dir": "library/arxiv-1302.6298v3",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",
+  "author": [
+    {
+      "family": "Kuniba",
+      "given": "Atsuo"
+    },
+    {
+      "family": "Okado",
+      "given": "Masato"
+    },
+    {
+      "family": "Yamada",
+      "given": "Yasuhiko"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "container-title": "SIGMA. Symmetry, Integrability and Geometry: Methods and Applications",
+  "volume": "9",
+  "page": "049",
+  "DOI": "10.3842/SIGMA.2013.049",
+  "URL": "https://arxiv.org/abs/1302.6298",
+  "note": "arXiv:1302.6298. Ingested at library/arxiv-1302.6298v3/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Journal data printed on the article. Thm 5: the transition matrix γ between PBW bases of U_q^+(g) for two reduced words of w_0 equals the intertwiner Φ between the irreducible A_q(g)-modules F_i ≅ F_j (γ = Φ); for A_2 this is the 3D R of the tetrahedron equation (Sergeev). ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

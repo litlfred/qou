@@ -52,9 +52,9 @@ volume holds for $e^{-1}\mu$, which is conjugate to $g$.
 
 **Bundle versus closure.** The figure-eight appears as the *mapping
 torus* of the connector, not as the closure of a lepton word. The braid
-closure of $g$ (or of $V$) is the unknot, which is cited (Markov
-destabilisation). The closure of $V^{2}$, which is conjugate to $g^{2}$,
-is the knot $4_1$ itself (a standard fact, not proved here). So the connector wraps into $4_1$ in two ways:
+closure of $g$ (or of $V$) is the unknot, by a destabilisation in
+[Markov's theorem](#prop:markov-theorem). The closure of $V^{2}$, which is conjugate to $g^{2}$,
+is the knot $4_1$ itself. So the connector wraps into $4_1$ in two ways:
 its mapping torus is the knot complement, and two passes of it close up
 to the knot.
 

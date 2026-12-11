@@ -1,0 +1,1 @@
+The corrected first line of $S_2$ in [Remark 5.2.3](#rem:s-polynomials) expands as $(\eta\zeta - \zeta\eta - \pi)\zeta^{n} - \eta(\zeta^{n+1} - R) = -\zeta\eta\zeta^{n} - \pi\zeta^{n} + \eta R$ in any ring.

@@ -10,6 +10,8 @@ description: >
   creating, moving, building, or wiring any crate under `crates/` or evaluating
   witnessed values from Rust.
 allowed-tools: Read Bash Grep Glob Edit Write Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Rust Crates Workspace & Witnessed Values (`crates/*` + `tool-defs/`)

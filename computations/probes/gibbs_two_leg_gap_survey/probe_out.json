@@ -1,0 +1,43 @@
+{
+ "T1_d2_ratio": "(q**2 + 1)**2/(4*q**4)",
+ "T1_d2_equals_(1+o)^-2": true,
+ "T1_d3_ratio": "(q**2 - q + 1)**2*(q**2 + q + 1)**2/(9*q**8)",
+ "T1_d3_is_square_of_perleg": true,
+ "T1_d3_equals_d2_form": false,
+ "T1_neutral_ratio": "(q**2 + 1)**2/(4*q**2)",
+ "T1_neutral_equals_1/(1-o^2)": true,
+ "T1_neutral_differs_from_charged": true,
+ "T1_K2_ratio_differs": true,
+ "T2_2zD_over_(1+o)": "q",
+ "T2_k_tests": {
+  "1": false,
+  "2": false,
+  "3": false
+ },
+ "T2_equals_q(1+o)": true,
+ "T3_r2": {
+  "pivotal": "q**2",
+  "pivotal_over_[r]": "q**3/(q**2 + 1)",
+  "pivotal_inv": null,
+  "uniform": null,
+  "pivotal_sq": null
+ },
+ "T3_r3": {
+  "pivotal": "q**3",
+  "pivotal_over_[r]": "q**5/((q**2 - q + 1)*(q**2 + q + 1))",
+  "pivotal_inv": null,
+  "uniform": null,
+  "pivotal_sq": null
+ },
+ "T3_r4": {
+  "pivotal": "q**4",
+  "pivotal_over_[r]": "q**7/((q**2 + 1)*(q**4 + 1))",
+  "pivotal_inv": null,
+  "uniform": null,
+  "pivotal_sq": null
+ },
+ "T4_Rinv_Kinv_scalar": null,
+ "T4_Rinv_K_scalar": "q**(-2)",
+ "T5_pp_plus_pm": true,
+ "T5_pp_minus_half": "(q - 1)*(q + 1)/(2*(q**2 + 1))"
+}

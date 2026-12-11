@@ -33,7 +33,7 @@ variable {F : Type*} [Field F]
 
 /-- The trefoil boundary-parabolic **coloring** `c(m) = −(m⁴ − m² + 1)/m²` — the off-diagonal entry of
 `ρ(v)` forced by the braid relation `uvu = vuv`, as a function of the meridian eigenvalue `m`. -/
-noncomputable def trefoilColoring (m : F) : F := -(m ^ 4 - m ^ 2 + 1) / m ^ 2
+def trefoilColoring (m : F) : F := -(m ^ 4 - m ^ 2 + 1) / m ^ 2
 
 /-- **The coloring's deviation from flat is an exact bar-even square:** `c(m) + 1 = −(m − m⁻¹)²`.
 Since `m − m⁻¹` is bar-odd (`m ↦ m⁻¹` negates it), the deviation is bar-**even** — the parity of the

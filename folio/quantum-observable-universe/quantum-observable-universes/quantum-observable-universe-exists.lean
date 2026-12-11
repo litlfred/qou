@@ -32,7 +32,7 @@ what the cited construction actually needs:
 |---|---|---|
 | `U_q(sl₂)` Hopf algebra | `q − q⁻¹` invertible in `R` | `prop:q-casimir-exists` |
 | `H_n(q)` semisimple | `6 ∈ R^×`, `q` not a root of unity | `descartes-knot-eigenbasis-derivation` (Jimbo) |
-| the same, formally | `WenzlGeneric q n` | `QOU.Information.WenzlGeneric` |
+| the same, formally | `WenzlGeneric q n` | `PNeqNpEquivalence.WenzlGeneric` |
 | the algebra's home | Lusztig integral form over `ℤ[q,q⁻¹]` | `substrate-parameter-limits-and-lusztig` |
 
 Every one is a **unit or genericity condition on a commutative ring**.  None
@@ -83,7 +83,7 @@ universe w
     Wenzl-generic at every rank (for semisimplicity of `H_n(q)` via Jimbo).
 
     `hgeneric` is `∀ n, WenzlGeneric q n` written out — that definition
-    (`QOU.Information.WenzlGeneric`, `∀ k, 2 ≤ k → k ≤ n → q ^ k ≠ 1`) is
+    (`PNeqNpEquivalence.WenzlGeneric`, `∀ k, 2 ≤ k → k ≤ n → q ^ k ≠ 1`) is
     already stated over a generic monoid, so it applies to `R` unchanged.
 
     Proved sorry-free in `QOU.QFaithfulWitness.nonempty_qFaithfulQOU`

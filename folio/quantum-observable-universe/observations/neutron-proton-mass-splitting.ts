@@ -1,7 +1,9 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
+export default definition({
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Re-kinded from proposition to definition (owner card 2026-12-07, verbatim: \"Definition plus comparison remark\"; thread \"Back knots, observation and fluid proofs with Lean\"). The block defines the model splitting Δm under (H_α); the evaluation at q₀, the measured value (an input) and the second model route are in rem:neutron-proton-mass-splitting-comparison. The proof block prf:neutron-proton-mass-splitting and the numeric Lean theorems splitting_value / splitting_of_scaleHypothesis (hard-coded rounded volumes, 50-digit q₀ pin, α = 3.7445) were retired to fsh-guts (retired-blocks/observations/, retired-lean/observations/). Lean is now symbolic in q: massSplitting, massSplitting_nonneg, massSplitting_smul, ScaleHypothesis; axioms propext, Classical.choice, Quot.sound." },
+    { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: (owner ruling 2026-12-05)" },
     {
       kind: "status",
       date: "2026-11-21",
@@ -73,10 +75,11 @@ export default proposition({
         "The scale (m_e, E_0, α_bind) and the four weightings were compared against targets. Measured in bean qou-99qc, 2026-11-19 00:10Z.",
     },
   ],
-  label: "prop:neutron-proton-mass-splitting",
-  title: "Neutron--proton mass splitting from quark crossing change",
-  lean: { ref: "qou:QOU.NeutronProtonSplitting.splitting_value",
+  label: "def:neutron-proton-mass-splitting",
+  renamedFrom: ["prop:neutron-proton-mass-splitting"],
+  title: "Model neutron--proton mass splitting from the quark crossing change",
+  lean: { ref: "qou:QOU.NeutronProtonSplitting.massSplitting",
     validation: "not_checked",
   },
-  uses: ["thm:wedderburn-mass-formula"],
+  uses: ["thm:wedderburn-mass-formula", "def:beta-decay-skein"],
 });

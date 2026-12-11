@@ -47,7 +47,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- The first row of a column-strict tableau bounds the second. -/
 theorem headD_tail_length_le {r : List ℕ} {T : List (List ℕ)} (hc : ColStrict (r :: T)) :
@@ -130,4 +131,4 @@ theorem insertWord_uninsertSteps_insertWord (w : List ℕ) :
     (insertWord_rowsSorted w) (insertWord_colStrict w) (insertWord_noEmptyRows w)
     (cornersAlong_insertWord w) (uninsertSteps_insertWord_fst w)
 
-end QOU.Mathlib.Schensted
+end Schensted

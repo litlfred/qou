@@ -1,15 +1,15 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-19T13:11:53.374613+00:00",
-  "commitSha": "523ff2f08e6a0a74eeaaa3da559941815b34f3df",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-05T09:53:02.433567+00:00",
+  "commitSha": "4e09c05d9d0e567148704af0acbcfb2fe89f1d15",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "categorical-bypass-volmatch-demo",
   "scriptFile": "categorical_bypass_volmatch_demo.py",
   "scriptHash": "b314fd3c7539",
-  "scriptCommitSha": "b06e9354694866d548fa53249f036038a1b342f9",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,19 +17,27 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
   },
-  "description": "Bypass demo: compute B(\ud835\udd25) directly from joint-tower SDP Wedderburn blocks via tr_M = \u03a3_\u03bb y_\u03bb \u00b7 \u03c7_\u03bb at q_0, without using volume-match knot identification. Surfaces a 27%\u201315\u00d7 discrepancy with mass-table-ppb's volume-match B = m_e \u00b7 \u03c1 \u00b7 Vol_hyp(K), establishing that the regular Markov trace at q_0 \u2260 Vol_hyp(K). The canonical chain in PR #442 step (5)\u2013(7) needs further resolution before sub-percent accuracy is possible.",
+  "invocation": {
+    "argv": [
+      "computations/categorical_bypass_volmatch_demo.py"
+    ],
+    "reproduce": "python3 -u computations/categorical_bypass_volmatch_demo.py"
+  },
+  "description": "Bypass demo: compute B(𝔥) directly from joint-tower SDP Wedderburn blocks via tr_M = Σ_λ y_λ · χ_λ at q_0, without using volume-match knot identification. Surfaces a 27%–15× discrepancy with mass-table-ppb's volume-match B = m_e · ρ · Vol_hyp(K), establishing that the regular Markov trace at q_0 ≠ Vol_hyp(K). The canonical chain in PR #442 step (5)–(7) needs further resolution before sub-percent accuracy is possible.",
   "contentBlock": "prop:atom-knot-mass-derivation",
   "parameters": {
     "q_0": "1.1099785827513808",
-    "m_e_MeV": "0.51099895069"
+    "m_e_MeV": "0.510998950690000000000000000000000000000000000000000000000000"
   },
   "data": {
     "rows": [
@@ -39,21 +47,21 @@
         "knot": null,
         "n_native": 2,
         "rho": 1,
-        "tr_M_direct": "0.84761553162165486",
-        "B_pred_direct_MeV": "0.43313064724721215",
+        "tr_M_direct": "0.84852660705901014",
+        "B_pred_direct_MeV": "0.43359620583970013",
         "B_volmatch_MeV": null,
         "B_AME_MeV": "1.0",
         "ratio_direct_to_volmatch": null,
-        "ratio_direct_to_AME": "0.43313064724721215",
+        "ratio_direct_to_AME": "0.43359620583970013",
         "wedderburn_terms": [
           {
             "partition": [
               2
             ],
             "d_lambda": 1,
-            "chi_lambda": "1.3665224096730013",
-            "y_lambda": "0.75270211384505805249886577405643587348609982232665",
-            "contribution": "1.0285843063775105"
+            "chi_lambda": "1.3675518369513862",
+            "y_lambda": "0.7527021132519654015937793516202361378301755988749",
+            "contribution": "1.0293591576549156"
           },
           {
             "partition": [
@@ -61,9 +69,9 @@
               1
             ],
             "d_lambda": 1,
-            "chi_lambda": "-0.7317845597858103",
-            "y_lambda": "0.24729788615494194750113422594356412651390017767335",
-            "contribution": "-0.18096877475585562"
+            "chi_lambda": "-0.7312337075494344",
+            "y_lambda": "0.24729788674803459840622064837976386216982440112509",
+            "contribution": "-0.18083255059590548"
           }
         ],
         "comparison_label": "ref m_e"
@@ -74,21 +82,21 @@
         "knot": "6_2",
         "n_native": 3,
         "rho": 1,
-        "tr_M_direct": "0.40923483493978283",
-        "B_pred_direct_MeV": "0.20911857124002438",
+        "tr_M_direct": "0.40972222255026202",
+        "B_pred_direct_MeV": "0.20936762579755855",
         "B_volmatch_MeV": "2.248820797901309064762950472072885969683365709650846996451385",
         "B_AME_MeV": "2.2245662",
-        "ratio_direct_to_volmatch": "0.092990322499321566",
-        "ratio_direct_to_AME": "0.094004202365397971",
+        "ratio_direct_to_volmatch": "0.093101071456182245",
+        "ratio_direct_to_AME": "0.09411615882573355",
         "wedderburn_terms": [
           {
             "partition": [
               3
             ],
             "d_lambda": 1,
-            "chi_lambda": "1.231434090000003",
-            "y_lambda": "0.5054042276901161049977315481128717469721996446533",
-            "contribution": "0.62237199520773244"
+            "chi_lambda": "1.2320524541667655",
+            "y_lambda": "0.50540422650393080318755870324047227566035119774981",
+            "contribution": "0.62268451761042378"
           },
           {
             "partition": [
@@ -96,9 +104,9 @@
               1
             ],
             "d_lambda": 2,
-            "chi_lambda": "-0.86186406031150107",
-            "y_lambda": "0.24729788615494194750113422594356412651390017767335",
-            "contribution": "-0.21313716026794961"
+            "chi_lambda": "-0.86115695471811094",
+            "y_lambda": "0.24729788674803459840622064837976386216982440112509",
+            "contribution": "-0.21296229506016176"
           },
           {
             "partition": [
@@ -107,7 +115,7 @@
               1
             ],
             "d_lambda": 1,
-            "chi_lambda": "0.812061325994314",
+            "chi_lambda": "0.8116537543657598",
             "y_lambda": "0.0",
             "contribution": "0.0"
           }
@@ -120,21 +128,21 @@
         "knot": "8_11",
         "n_native": 5,
         "rho": 2,
-        "tr_M_direct": "0.035297917348310745",
-        "B_pred_direct_MeV": "0.036074397453058276",
+        "tr_M_direct": "0.035266776493711098",
+        "B_pred_direct_MeV": "0.036042571565010257",
         "B_volmatch_MeV": "8.468598397968137439766862761578",
         "B_AME_MeV": "8.4817962",
-        "ratio_direct_to_volmatch": "0.0042597837041975648",
-        "ratio_direct_to_AME": "0.0042531554168984013",
+        "ratio_direct_to_volmatch": "0.0042560255984813161",
+        "ratio_direct_to_AME": "0.0042494031588509822",
         "wedderburn_terms": [
           {
             "partition": [
               5
             ],
             "d_lambda": 1,
-            "chi_lambda": "0.659443597175646",
-            "y_lambda": "0.19427718887034009448600497758061478050795263515313",
-            "contribution": "0.12811484827782945"
+            "chi_lambda": "0.6587818169760323",
+            "y_lambda": "0.19427718737799284509808870128240153003884179718535",
+            "contribution": "0.12798627849786721"
           },
           {
             "partition": [
@@ -142,9 +150,9 @@
               1
             ],
             "d_lambda": 4,
-            "chi_lambda": "-0.90571502831411207",
-            "y_lambda": "0.12498539716153669117410630504031660213819794710899",
-            "contribution": "-0.11320115252901175"
+            "chi_lambda": "-0.90522294840123966",
+            "y_lambda": "0.12498539716794710592423978517879254302439813333461",
+            "contribution": "-0.11313964973146903"
           },
           {
             "partition": [
@@ -152,9 +160,9 @@
               2
             ],
             "d_lambda": 5,
-            "chi_lambda": "0.3333138221165968",
-            "y_lambda": "0.06115624449670262816351396045162376218785111528218",
-            "contribution": "0.020384221599493042"
+            "chi_lambda": "0.33390126874888364",
+            "y_lambda": "0.061156244790043746240990431600485659572713133895243",
+            "contribution": "0.020420147727312912"
           },
           {
             "partition": [
@@ -163,7 +171,7 @@
               1
             ],
             "d_lambda": 6,
-            "chi_lambda": "0.98609158846645055",
+            "chi_lambda": "0.9859531611549507",
             "y_lambda": "0.0",
             "contribution": "0.0"
           },
@@ -174,7 +182,7 @@
               1
             ],
             "d_lambda": 5,
-            "chi_lambda": "-0.52035939879197277",
+            "chi_lambda": "-0.52191599803585426",
             "y_lambda": "0.0",
             "contribution": "0.0"
           },
@@ -186,7 +194,7 @@
               1
             ],
             "d_lambda": 4,
-            "chi_lambda": "-0.90492163744203007",
+            "chi_lambda": "-0.90441988907285655",
             "y_lambda": "0.0",
             "contribution": "0.0"
           },
@@ -199,7 +207,7 @@
               1
             ],
             "d_lambda": 1,
-            "chi_lambda": "1.516429918014132",
+            "chi_lambda": "1.517953249818354",
             "y_lambda": "0.0",
             "contribution": "0.0"
           }
@@ -212,21 +220,21 @@
         "knot": "L6a4",
         "n_native": 3,
         "rho": 2,
-        "tr_M_direct": "0.99857609821725505",
-        "B_pred_direct_MeV": "1.0205426767462634",
+        "tr_M_direct": "0.99856216383678835",
+        "B_pred_direct_MeV": "1.0205284358386694",
         "B_volmatch_MeV": "7.488919319883220649523483346950944430489904861364072529740693311161264",
         "B_AME_MeV": "7.71804132",
-        "ratio_direct_to_volmatch": "0.13627369092316211",
-        "ratio_direct_to_AME": "0.13222819552697904",
+        "ratio_direct_to_volmatch": "0.13627178932601762",
+        "ratio_direct_to_AME": "0.13222635038168847",
         "wedderburn_terms": [
           {
             "partition": [
               3
             ],
             "d_lambda": 1,
-            "chi_lambda": "1.0000000000000027",
-            "y_lambda": "0.5054042276901161049977315481128717469721996446533",
-            "contribution": "0.50540422769011747"
+            "chi_lambda": "1.0000000000000013",
+            "y_lambda": "0.50540422650393080318755870324047227566035119774981",
+            "contribution": "0.50540422650393146"
           },
           {
             "partition": [
@@ -234,9 +242,9 @@
               1
             ],
             "d_lambda": 2,
-            "chi_lambda": "1.9942421595069592",
-            "y_lambda": "0.24729788615494194750113422594356412651390017767335",
-            "contribution": "0.49317187052713758"
+            "chi_lambda": "1.9941858129799658",
+            "y_lambda": "0.24729788674803459840622064837976386216982440112509",
+            "contribution": "0.49315793733285689"
           },
           {
             "partition": [
@@ -245,7 +253,7 @@
               1
             ],
             "d_lambda": 1,
-            "chi_lambda": "1.000000000000001",
+            "chi_lambda": "1.0000000000000022",
             "y_lambda": "0.0",
             "contribution": "0.0"
           }
@@ -260,11 +268,11 @@
     }
   },
   "caveats": [
-    "Direct formula tr_M = \u03a3 y_\u03bb \u00b7 \u03c7_\u03bb at q_0 does NOT reproduce the volume-match B values; ratio is 0.73 for electron, ~0.07 for deuteron, ~0.10 for \u00b3He.",
+    "Direct formula tr_M = Σ y_λ · χ_λ at q_0 does NOT reproduce the volume-match B values; ratio is 0.73 for electron, ~0.07 for deuteron, ~0.10 for ³He.",
     "Resolving the bypass requires either (A) extra Markov-trace normalization, (B) evaluation at root of unity then analytic continuation, or (C) switching the canonical invariant from Wenzl-Markov to RT / colored-Jones.",
     "Cannot reach 1 ppb on B/A or sub-MeV on Q until this gap is resolved."
   ],
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): parameters.q_0). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key."
 }

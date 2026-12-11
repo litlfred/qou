@@ -1,4 +1,4 @@
-The :refterm[descent]{#descent} involution $\hat{\tau}_n$ ([:refterm[descent]{#descent} involution](#def:descent-involution)) decomposes the level-$(n{+}1)$ endomorphism algebra into a direct sum:
+The :refterm[descent projection]{#descent-involution} $\hat{\tau}_n$ ([descent projection](#def:descent-involution)) decomposes the level-$(n{+}1)$ endomorphism algebra into a direct sum:
 
 $$
   \mathrm{End}_{\mathbf{C}}(A_{n+1})

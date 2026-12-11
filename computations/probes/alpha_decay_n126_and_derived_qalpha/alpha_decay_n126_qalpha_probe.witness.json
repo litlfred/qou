@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-23T19:54:56.419820+00:00",
-  "commitSha": "d3c0b0d4a506f95bc47c2b175659ecd3741b626c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-04T18:44:59.966987+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "open_shell_heavy_gamow_accuracy_under_0p41_dex",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "alpha_decay_n126_qalpha_probe",
   "scriptFile": "alpha_decay_n126_qalpha_probe.py",
   "scriptHash": "683772c004eb",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -65,11 +64,11 @@
     "work_dps": 80,
     "output_dps": 50,
     "alpha_EM_inv_FormB": "137.03599912695091242017270049642000673995567550572",
-    "r_pi_CAL3_fm": "1.4138169310790238094570807398605500665195994008728",
-    "r0_FCC_fm": "1.1720601536921894095766601617671131844318515584697",
-    "E0_MeV": "4.1859813632944759699483604493380500149783894381461",
-    "E_osc_MeV": "42.247768109149954507265600449278963647193460857746",
-    "B_alpha_QOU_MeV": "29.955677279532883120519394501883424275214581063419"
+    "r_pi_CAL3_fm": "1.4138169310790237520357606522896518647491971868554",
+    "r0_FCC_fm": "1.1720601536921893619741454601766440137198277248107",
+    "E0_MeV": "4.1859813632944758969450621587590084101434868908796",
+    "E_osc_MeV": "42.247768109149953770466711560743542994359111037430",
+    "B_alpha_QOU_MeV": "29.955677279532882598093933387803777721959619445456"
   },
   "data": {
     "part_a_baseline_gamow_emitters": {
@@ -81,9 +80,9 @@
           "A": "8",
           "regime": "81.9 as (resonance)",
           "Q_alpha_AME_MeV": "0.091840260000000000000",
-          "R_touch_FCC_fm": "3.7210590418819820489",
-          "R_turn_fm": "62.716048381935337030",
-          "two_G_WKB": "12.801679997312548832",
+          "R_touch_FCC_fm": "3.7210590418819818977",
+          "R_turn_fm": "62.716048381935334482",
+          "two_G_WKB": "12.801679997312548844",
           "T_half_exp_s": "8.19000000000000e-17",
           "T_half_WKB_s": "6.28862278926321e-16",
           "log10_T_WKB_over_T_exp_dex": "0.885271643444",
@@ -97,9 +96,9 @@
           "A": "212",
           "regime": "294.4 ns (open shell, N=128)",
           "Q_alpha_AME_MeV": "8.9541951300000000000",
-          "R_touch_FCC_fm": "8.8049767154410901228",
-          "R_turn_fm": "26.373580466338390695",
-          "two_G_WKB": "33.052673459164313196",
+          "R_touch_FCC_fm": "8.8049767154410897652",
+          "R_turn_fm": "26.373580466338389624",
+          "two_G_WKB": "33.052673459164313227",
           "T_half_exp_s": "2.94400000000000e-7",
           "T_half_WKB_s": "1.31640956729885e-7",
           "log10_T_WKB_over_T_exp_dex": "-0.349546775700",
@@ -113,9 +112,9 @@
           "A": "214",
           "regime": "163.6 us (open shell, N=130)",
           "Q_alpha_AME_MeV": "7.8335411300000000000",
-          "R_touch_FCC_fm": "8.8271635984309235402",
-          "R_turn_fm": "30.146543160149380220",
-          "two_G_WKB": "39.788659574574765530",
+          "R_touch_FCC_fm": "8.8271635984309231817",
+          "R_turn_fm": "30.146543160149378995",
+          "two_G_WKB": "39.788659574574765568",
           "T_half_exp_s": "0.000163600000000000",
           "T_half_WKB_s": "0.000118839007545328",
           "log10_T_WKB_over_T_exp_dex": "-0.138824283092",
@@ -129,9 +128,9 @@
           "A": "222",
           "regime": "3.8215 d (open shell, N=136)",
           "Q_alpha_AME_MeV": "5.5903891300000000000",
-          "R_touch_FCC_fm": "8.9145286130639908018",
-          "R_turn_fm": "43.273203051952819526",
-          "two_G_WKB": "61.686482625794677785",
+          "R_touch_FCC_fm": "8.9145286130639904397",
+          "R_turn_fm": "43.273203051952817769",
+          "two_G_WKB": "61.686482625794677844",
           "T_half_exp_s": "330177.600000000",
           "T_half_WKB_s": "459989.108458983",
           "log10_T_WKB_over_T_exp_dex": "0.143999942255",
@@ -145,9 +144,9 @@
           "A": "210",
           "regime": "138.3763 d (magic N=126)",
           "Q_alpha_AME_MeV": "5.4075301300000000000",
-          "R_touch_FCC_fm": "8.7826471490808483610",
-          "R_turn_fm": "43.671358290212679202",
-          "two_G_WKB": "62.048009697907007388",
+          "R_touch_FCC_fm": "8.7826471490808480043",
+          "R_turn_fm": "43.671358290212677429",
+          "two_G_WKB": "62.048009697907007447",
           "T_half_exp_s": "11955712.3200000",
           "T_half_WKB_s": "661114.567411730",
           "log10_T_WKB_over_T_exp_dex": "-1.25729872966",
@@ -161,9 +160,9 @@
           "A": "226",
           "regime": "1600 y (open shell, N=138)",
           "Q_alpha_AME_MeV": "4.8707031300000000000",
-          "R_touch_FCC_fm": "8.9574111198025259909",
-          "R_turn_fm": "50.849722420156900059",
-          "two_G_WKB": "73.654802822431072144",
+          "R_touch_FCC_fm": "8.9574111198025256271",
+          "R_turn_fm": "50.849722420156897994",
+          "two_G_WKB": "73.654802822431072214",
           "T_half_exp_s": "50492160000.0000",
           "T_half_WKB_s": "78091356912.7081",
           "log10_T_WKB_over_T_exp_dex": "0.189379019439",
@@ -177,9 +176,9 @@
           "A": "238",
           "regime": "4.468 Gy (open shell, N=146)",
           "Q_alpha_AME_MeV": "4.2698581300000000000",
-          "R_touch_FCC_fm": "9.0830456555999090689",
-          "R_turn_fm": "60.703098472882617653",
-          "two_G_WKB": "88.913477990560575551",
+          "R_touch_FCC_fm": "9.0830456555999087000",
+          "R_turn_fm": "60.703098472882615187",
+          "two_G_WKB": "88.913477990560575634",
           "T_half_exp_s": "1.40999356800000e+17",
           "T_half_WKB_s": "3.58259050815747e+17",
           "log10_T_WKB_over_T_exp_dex": "0.404980039403",
@@ -195,9 +194,9 @@
         "0.0269510030083",
         "0.425357709504"
       ],
-      "Po210_empirical_S_alpha": "0.055296961796729689657",
-      "U238_exterior_q0_vs_q1_shift_dex": "-3.8260040880022029776",
-      "U238_exterior_q0_abs_miss_dex": "3.4210240485992788587"
+      "Po210_empirical_S_alpha": "0.055296961796729690697",
+      "U238_exterior_q0_vs_q1_shift_dex": "-3.8260040880022029812",
+      "U238_exterior_q0_abs_miss_dex": "3.4210240485992788431"
     },
     "part_b_n126_preformation_mechanisms": {
       "mayer_jensen_combinatorial": {
@@ -212,63 +211,63 @@
         "Po210_T_half_S_MJ_joint_dex_err": "0.0437312660073277"
       },
       "perdew_parr_shell_kink_wkb": {
-        "hbar_omega_QOU_210_MeV": "7.1077259164734464930",
-        "G1_QOU_HO_1quantum_MeV": "7.1077259164734464930",
-        "G2_QOU_MJ_1i13_2_spin_orbit_MeV": "9.1551938526937081720",
+        "hbar_omega_QOU_210_MeV": "7.1077259164734463690",
+        "G1_QOU_HO_1quantum_MeV": "7.1077259164734463690",
+        "G2_QOU_MJ_1i13_2_spin_orbit_MeV": "9.1551938526937080123",
         "S2n_Po210_N126_AME_MeV": "14.6264876000000",
         "S2n_Po212_N128_AME_MeV": "10.5589836000000",
         "G3_AME2020_Perdew_Parr_S2n_kink_MeV": "4.06750400000000",
         "grid_3x2": {
           "G1_QOU_HO_1quantum__M1_intra_alpha_2n_2p": {
-            "Delta_shell_MeV": "7.1077259164734464930",
-            "mu_int_MeV": "938.91831030328532412",
-            "two_kappa_r_pi": "1.6555066970635603503",
-            "S_alpha_kink": "0.19099525444849637862",
+            "Delta_shell_MeV": "7.1077259164734463690",
+            "mu_int_MeV": "938.91831030328531624",
+            "two_kappa_r_pi": "1.6555066970635603289",
+            "S_alpha_kink": "0.19099525444849638270",
             "log10_S_kink_over_S_emp_dex": "0.538321306368",
             "T_half_corrected_s": "3461418.81546071",
             "log10_T_corr_over_T_exp_dex": "-0.538321306368"
           },
           "G1_QOU_HO_1quantum__M2_alpha_206Pb": {
-            "Delta_shell_MeV": "7.1077259164734464930",
-            "mu_int_MeV": "3656.3315505469080469",
-            "two_kappa_r_pi": "3.2669299524367020476",
-            "S_alpha_kink": "0.038123287906374851298",
+            "Delta_shell_MeV": "7.1077259164734463690",
+            "mu_int_MeV": "3656.3315505469080538",
+            "two_kappa_r_pi": "3.2669299524367020222",
+            "S_alpha_kink": "0.038123287906374852267",
             "log10_S_kink_over_S_emp_dex": "-0.161510921451",
             "T_half_corrected_s": "17341488.7256139",
             "log10_T_corr_over_T_exp_dex": "0.161510921451"
           },
           "G2_QOU_MJ_1i13_2_spin_orbit__M1_intra_alpha_2n_2p": {
-            "Delta_shell_MeV": "9.1551938526937081720",
-            "mu_int_MeV": "938.91831030328532412",
-            "two_kappa_r_pi": "1.8788814468731786549",
-            "S_alpha_kink": "0.15276088138980367248",
+            "Delta_shell_MeV": "9.1551938526937080123",
+            "mu_int_MeV": "938.91831030328531624",
+            "two_kappa_r_pi": "1.8788814468731786307",
+            "S_alpha_kink": "0.15276088138980367619",
             "log10_S_kink_over_S_emp_dex": "0.441310885129",
             "T_half_corrected_s": "4327773.97850140",
             "log10_T_corr_over_T_exp_dex": "-0.441310885129"
           },
           "G2_QOU_MJ_1i13_2_spin_orbit__M2_alpha_206Pb": {
-            "Delta_shell_MeV": "9.1551938526937081720",
-            "mu_int_MeV": "3656.3315505469080469",
-            "two_kappa_r_pi": "3.7077313469979461913",
-            "S_alpha_kink": "0.024533117316259622767",
+            "Delta_shell_MeV": "9.1551938526937080123",
+            "mu_int_MeV": "3656.3315505469080538",
+            "two_kappa_r_pi": "3.7077313469979461625",
+            "S_alpha_kink": "0.024533117316259623475",
             "log10_S_kink_over_S_emp_dex": "-0.352948534724",
             "T_half_corrected_s": "26947841.9268622",
             "log10_T_corr_over_T_exp_dex": "0.352948534724"
           },
           "G3_AME2020_Perdew_Parr_S2n_kink__M1_intra_alpha_2n_2p": {
             "Delta_shell_MeV": "4.0675040000000000000",
-            "mu_int_MeV": "938.91831030328532412",
-            "two_kappa_r_pi": "1.2523611884561957327",
-            "S_alpha_kink": "0.28582910307530942627",
+            "mu_int_MeV": "938.91831030328531624",
+            "two_kappa_r_pi": "1.2523611884561957275",
+            "S_alpha_kink": "0.28582910307530942777",
             "log10_S_kink_over_S_emp_dex": "0.713405176160",
             "T_half_corrected_s": "2312971.49345055",
             "log10_T_corr_over_T_exp_dex": "-0.713405176160"
           },
           "G3_AME2020_Perdew_Parr_S2n_kink__M2_alpha_206Pb": {
             "Delta_shell_MeV": "4.0675040000000000000",
-            "mu_int_MeV": "3656.3315505469080469",
-            "two_kappa_r_pi": "2.4713740422154811583",
-            "S_alpha_kink": "0.084468715645716169216",
+            "mu_int_MeV": "3656.3315505469080538",
+            "two_kappa_r_pi": "2.4713740422154811606",
+            "S_alpha_kink": "0.084468715645716169019",
             "log10_S_kink_over_S_emp_dex": "0.183994620404",
             "T_half_corrected_s": "7826738.72045856",
             "log10_T_corr_over_T_exp_dex": "-0.183994620404"
@@ -277,7 +276,7 @@
       }
     },
     "part_c_derived_qalpha_benchmark": {
-      "B_alpha_QOU_magicA_MeV": "29.955677279532883121",
+      "B_alpha_QOU_magicA_MeV": "29.955677279532882598",
       "B_alpha_AME2020_MeV": "28.295662400000000000",
       "heavy_emitters": [
         {
@@ -307,7 +306,7 @@
               "delta_Q_alpha_MeV": "-6.86049795027408",
               "linearised_delta_log10_T_dex": "16.3999217422",
               "subbarrier_tunneling_regime": true,
-              "T_half_WKB_at_Q_QOU_s": "5.11344347273277e+41",
+              "T_half_WKB_at_Q_QOU_s": "5.11344347273262e+41",
               "log10_T_QOU_over_T_exp_dex": "48.2397756537"
             },
             "H2_FCC_k12_pauli": {
@@ -349,7 +348,7 @@
               "delta_Q_alpha_MeV": "-5.82303030359412",
               "linearised_delta_log10_T_dex": "17.3290733948",
               "subbarrier_tunneling_regime": true,
-              "T_half_WKB_at_Q_QOU_s": "4.37565631292256e+43",
+              "T_half_WKB_at_Q_QOU_s": "4.37565631292242e+43",
               "log10_T_QOU_over_T_exp_dex": "47.4272599036"
             },
             "H2_FCC_k12_pauli": {
@@ -376,7 +375,7 @@
           "models": {
             "H1_L4_qclt": {
               "B_parent_QOU_MeV": "-57.5471400249130",
-              "B_daughter_QOU_MeV": "-39.2228099634789",
+              "B_daughter_QOU_MeV": "-39.2228099634790",
               "Q_alpha_QOU_MeV": "48.2800073409669",
               "delta_Q_alpha_MeV": "42.6896182109669",
               "linearised_delta_log10_T_dex": "-222.950525627",
@@ -391,7 +390,7 @@
               "delta_Q_alpha_MeV": "-3.16923101411691",
               "linearised_delta_log10_T_dex": "16.5516055201",
               "subbarrier_tunneling_regime": true,
-              "T_half_WKB_at_Q_QOU_s": "3.77269578553165e+36",
+              "T_half_WKB_at_Q_QOU_s": "3.77269578553155e+36",
               "log10_T_QOU_over_T_exp_dex": "31.0579041805"
             },
             "H2_FCC_k12_pauli": {
@@ -417,7 +416,7 @@
           "d_log10_T_d_Qalpha_dex_per_MeV": "-5.36527223439642",
           "models": {
             "H1_L4_qclt": {
-              "B_parent_QOU_MeV": "-78.2338863334011",
+              "B_parent_QOU_MeV": "-78.2338863334012",
               "B_daughter_QOU_MeV": "-60.2100340816123",
               "Q_alpha_QOU_MeV": "47.9795295313217",
               "delta_Q_alpha_MeV": "42.5719994013217",
@@ -433,7 +432,7 @@
               "delta_Q_alpha_MeV": "-3.23006202481996",
               "linearised_delta_log10_T_dex": "17.3301620971",
               "subbarrier_tunneling_regime": true,
-              "T_half_WKB_at_Q_QOU_s": "7.56697200635937e+39",
+              "T_half_WKB_at_Q_QOU_s": "7.56697200635915e+39",
               "log10_T_QOU_over_T_exp_dex": "32.8013466709"
             },
             "H2_FCC_k12_pauli": {
@@ -475,7 +474,7 @@
               "delta_Q_alpha_MeV": "-1.87854136197463",
               "linearised_delta_log10_T_dex": "12.4631302044",
               "subbarrier_tunneling_regime": true,
-              "T_half_WKB_at_Q_QOU_s": "7.85618654097215e+28",
+              "T_half_WKB_at_Q_QOU_s": "7.85618654097200e+28",
               "log10_T_QOU_over_T_exp_dex": "18.1919878373"
             },
             "H2_FCC_k12_pauli": {
@@ -501,7 +500,7 @@
           "d_log10_T_d_Qalpha_dex_per_MeV": "-8.52156885230282",
           "models": {
             "H1_L4_qclt": {
-              "B_parent_QOU_MeV": "-95.7514208290890",
+              "B_parent_QOU_MeV": "-95.7514208290891",
               "B_daughter_QOU_MeV": "-76.0400173309637",
               "Q_alpha_QOU_MeV": "49.6670807776583",
               "delta_Q_alpha_MeV": "45.3972226476583",
@@ -514,17 +513,17 @@
               "B_parent_QOU_MeV": "2869.28866486368",
               "B_daughter_QOU_MeV": "2843.29860455745",
               "Q_alpha_QOU_MeV": "3.96561697330758",
-              "delta_Q_alpha_MeV": "-0.304241156692418",
+              "delta_Q_alpha_MeV": "-0.304241156692417",
               "linearised_delta_log10_T_dex": "2.59261196446",
               "subbarrier_tunneling_regime": true,
-              "T_half_WKB_at_Q_QOU_s": "1.98531100222342e+20",
+              "T_half_WKB_at_Q_QOU_s": "1.98531100222339e+20",
               "log10_T_QOU_over_T_exp_dex": "3.14861141784"
             },
             "H2_FCC_k12_pauli": {
               "B_parent_QOU_MeV": "698.158187381323",
               "B_daughter_QOU_MeV": "703.054993433919",
-              "Q_alpha_QOU_MeV": "34.8524833321286",
-              "delta_Q_alpha_MeV": "30.5826252021286",
+              "Q_alpha_QOU_MeV": "34.8524833321287",
+              "delta_Q_alpha_MeV": "30.5826252021287",
               "linearised_delta_log10_T_dex": "-260.611946344",
               "subbarrier_tunneling_regime": false,
               "T_half_WKB_at_Q_QOU_s": null,

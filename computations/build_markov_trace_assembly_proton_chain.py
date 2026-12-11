@@ -112,7 +112,10 @@ def _canonical_word():
     # "{σ: 4, σ⁻¹: 0, averaged: 7}", contradicting the recipe chain it claims to
     # agree with. Three tuple shapes for one object in one neighbourhood is a
     # trap; count the field that says what it is.
-    counts = {"sigma": 0, "sigma_inv": 0, "averaged": 0}
+    # Keyed by the canonical CTYPES, not a re-listed three (bean qou-odkf): a
+    # private key set cannot see a ctype added after it was written.
+    from canonical_braid_crossings import CTYPES  # noqa: PLC0415
+    counts = dict.fromkeys(CTYPES, 0)
     for c in cr:
         counts[c[1]] = counts.get(c[1], 0) + 1
     return cr, counts

@@ -9,7 +9,7 @@ export default proposition({
   title:
     "Closed form for Jones-Markov $y_\\lambda$ via Wenzl Schur-element bridge ($Q = q^2$, $z_{\\mathrm{GL}} = q z$)",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.y_lambda_closed_form_wenzl_bridge",
+    ref: "qou:QOU.MassTheory.Backing.YLambdaClosedFormWenzlBridge.y_lambda_closed_form_wenzl_bridge",
     validation: "not_checked",
   },
   uses: [

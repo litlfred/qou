@@ -73,6 +73,7 @@ def library_modules() -> list[str]:
 def scan_part(mods: list[str], out: str, tag: str) -> list[str]:
     """Scan `mods` in batches that import cleanly; return the modules that never did."""
     pending, failed, rnd = [mods], [], 0
+    defers: collections.Counter = collections.Counter()  # a module that keeps colliding is a failure
     while pending:
         batch, deferred = pending.pop(0), []
         while batch:
@@ -86,10 +87,19 @@ def scan_part(mods: list[str], out: str, tag: str) -> list[str]:
                 rnd += 1
                 break
             m = COLLIDE.search(p.stderr + p.stdout)
-            if m and m.group(1) in batch:
-                batch.remove(m.group(1)); deferred.append(m.group(1)); continue
-            if m and m.group(2) in batch:
-                batch.remove(m.group(2)); deferred.append(m.group(2)); continue
+            for g in (m.group(1), m.group(2)) if m else ():
+                if g in batch:
+                    batch.remove(g)
+                    defers[g] += 1
+                    # Without this cap, modules that clash with each other (the
+                    # QOU.Transcendental.*Real family, 2026-12-05) are deferred
+                    # forever and the scan never ends.
+                    (failed if defers[g] > 4 else deferred).append(g)
+                    break
+            else:
+                g = None
+            if g:
+                continue
             if len(batch) == 1:
                 failed.append(batch[0]); break
             half = len(batch) // 2
@@ -135,10 +145,22 @@ def read_rows(d: str) -> dict[str, dict]:
                 if not line:
                     continue
                 mod, rest = line.split(",", 1)
-                name, kind, bits, nc = rest.rsplit(",", 3)
+                # 4 columns (older scans), 7 (restbits, ncinherited, typenc)
+                # 8 (databits, bean qou-b18u) or 9 (bycontra).
+                n_commas = rest.count(",")
+                extra = 5 if n_commas >= 8 else 4 if n_commas >= 7 else 3 if n_commas >= 6 else 0
+                parts = rest.rsplit(",", 3 + extra)
+                name, kind, bits, nc = parts[:4]
                 if name in rows or name.startswith("_private") or AUTO.search(name):
                     continue
-                rows[name] = {"module": mod, "kind": kind, "b": int(bits), "nc": nc == "1"}
+                r = {"module": mod, "kind": kind, "b": int(bits), "nc": nc == "1"}
+                if extra:
+                    r.update(rb=int(parts[4]), inh=parts[5] == "1", tnc=parts[6] == "1")
+                if extra >= 4:
+                    r["db"] = int(parts[7])
+                if extra == 5:
+                    r["byc"] = parts[8] == "1"
+                rows[name] = r
     return rows
 
 
@@ -168,6 +190,77 @@ def summarize(d: str) -> dict:
         "project_axiom_dependents": sum(1 for r in rows.values() if r["b"] & 16),
         "sorry_dependents": sum(1 for r in rows.values() if r["b"] & 8),
         "zorn_entry_points": zf.most_common(15),
+        **extended(rows),
+    }
+
+
+def extended(rows: dict[str, dict]) -> dict:
+    """Counts that need the extra scanner columns (beans qou-4ljd, qou-8h7w, qou-b18u).
+
+    * local_classical_droppable: the declaration names a classical constant itself,
+      and nothing else it uses reaches choice, Zorn, sorry or a project axiom. These
+      are the only ones whose stratum falls when the local classical use goes.
+    * noncomputable_without_real_local: no constant in the value is noncomputable,
+      so the `noncomputable` marker is the only reason (often redundant).
+    * s2_*: S2 declarations that touch neither R nor C, split by whether the choice
+      is confined to proofs. A def counts when it is computable and its type names no
+      noncomputable or classical constant; a theorem when its statement does not.
+      This is a proxy for bean qou-b18u's S2p stratum, certified by the compiler for
+      defs; for theorems it checks the statement's constants one level deep only.
+    """
+    if not rows or "rb" not in next(iter(rows.values())):
+        return {}
+    R = rows.values()
+    s2 = [r for r in R if r["b"] & 2 and not r["b"] & (8 | 16 | 32 | 64)]
+    ncr = [r for r in R if r["nc"] and r["kind"] != "thm" and not r["b"] & 64]
+    return {
+        "local_classical_droppable": sum(1 for r in R if r["b"] & 128 and r["b"] & 2
+                                         and not r["rb"] & (2 | 8 | 16 | 32)),
+        "noncomputable_without_real_inherited": sum(1 for r in ncr if r["inh"]),
+        "noncomputable_without_real_local": sum(1 for r in ncr if not r["inh"]),
+        "s2_without_real": len(s2),
+        "s2_choice_in_proofs_defs": sum(1 for r in s2 if r["kind"] in ("def", "opaque")
+                                        and not r["nc"] and not r["tnc"]),
+        "s2_choice_in_proofs_thms": sum(1 for r in s2 if r["kind"] == "thm" and not r["tnc"]),
+        **data_walk(rows),
+    }
+
+
+def data_walk(rows: dict[str, dict]) -> dict:
+    """S2p from the scanner's sound data walk (bean qou-b18u, `databits` column).
+
+    `databits` repeats the transitive walk over data positions only: a theorem
+    contributes its statement, and theorem constants (proofs) are never entered.
+    The walk over-reports choice in data (an inline proof, or a def whose type is
+    a Prop, is walked as data), never under-reports it, so a declaration counted
+    here as choice-free in data is choice-free in data.
+
+    * s2p_*: S2 declarations without R or C whose choice is confined to proofs.
+    * s2_choice_in_data_without_real: the rest of that S2 population; this is what
+      qou could still make constructive, as opposed to Mathlib's proof-level floor.
+    * s3_zorn_only_in_proofs_without_real: S3 declarations without R or C where
+      Zorn sits only inside proofs (bean qou-wb99 reads this).
+    """
+    if not rows or "db" not in next(iter(rows.values())):
+        return {}
+    R = rows.values()
+    s2 = [r for r in R if r["b"] & 2 and not r["b"] & (8 | 16 | 32 | 64)]
+    s3 = [r for r in R if r["b"] & 32 and not r["b"] & (8 | 16 | 64)]
+    p = [r for r in s2 if not r["db"] & 2]
+    return {
+        "s2p_defs": sum(1 for r in p if r["kind"] in ("def", "opaque")),
+        "s2p_thms": sum(1 for r in p if r["kind"] == "thm"),
+        "s2p_other": sum(1 for r in p if r["kind"] not in ("def", "opaque", "thm")),
+        "s2_choice_in_data_without_real": len(s2) - len(p),
+        "s3_zorn_only_in_proofs_without_real": sum(1 for r in s3 if not r["db"] & 32),
+        "s3_zorn_only_in_proofs_choice_free_data_without_real":
+            sum(1 for r in s3 if not r["db"] & (2 | 32)),
+        # Droppable local classical use whose own term names Classical.byContradiction.
+        # `omega` on a goal it cannot decide emits exactly this; `by_contra` and
+        # `push_neg` can too, so this is an upper bound on the omega cases.
+        "local_classical_droppable_bycontradiction": sum(
+            1 for r in R if r.get("byc") and r["b"] & 128 and r["b"] & 2
+            and not r["rb"] & (2 | 8 | 16 | 32)),
     }
 
 

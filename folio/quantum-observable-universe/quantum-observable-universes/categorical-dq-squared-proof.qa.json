@@ -1110,6 +1110,51 @@
         "severity": "major",
         "evidence": "This is the same defect as prop:dq-squared. The \"iff [ξ,α] = 0\" claim fails (ω_V ∧ [ξ,α] can vanish with [ξ,α] ≠ 0), and the middle-term computation is asserted. It duplicates prop:dq-squared with a different formula (ω_V∧[ξ,α] here, dΘ∧ℒ_ξα there), so consolidate the two.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "d6e27796ce33",
+          "ts": "90ebbd113ac7"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:17:01.000Z",
+        "reviewed_sha": "8eff04488dbaa3375a74a5b85440893a105d5ef5",
+        "notes": "The old step claiming pi_V d pi_V d = 0 was invalid (pi_V d(Theta wedge g) = dg wedge Theta is nonzero in the classical contact model) and is removed. The proof now derives d_q^2 alpha = (1-q^-1)(q^-1 d beta + (1-q^-1) pi_V d beta) with beta = pi_V d alpha = Theta wedge [xi, alpha] on horizontal forms, proves both vanishing cases, and states that the closed omega_V formula and the converse of the iff are not derived. Statement still overclaims: owner item."
+      },
+      {
+        "field_hash": {
+          "md": "33a037bd6840",
+          "ts": "883789aadae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:48:54.000Z",
+        "reviewed_sha": "1878495ae1a70464ca6dd47cc0e290f515da64ea",
+        "notes": "The statement now claims the proved expansion d_q^2 alpha = (1-q^-1)(q^-1 d beta + (1-q^-1) pi_V d beta), beta = pi_V d alpha, the vanishing cases q = 1 and pi_V d alpha = 0, and, under the reading pi_V = Theta wedge iota_xi, the reduction on xi-invariant horizontal forms; the proof derives each. The closed curvature form and non-vanishing moved to conj:categorical-dq-squared-curvature, which the proof does not use."
+      },
+      {
+        "field_hash": {
+          "md": "3ebb1756eb48",
+          "ts": "883789aadae0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "Only the reading of pi_V changed: it is now the contact projection by definition (owner ruling 2026-12-07) rather than a case taken in the proof. The expansion, both vanishing cases and the xi-invariant horizontal reduction are derived as before; the curvature form stays in the conjecture."
       }
     ],
     "da-lean-narrative-divergence": [

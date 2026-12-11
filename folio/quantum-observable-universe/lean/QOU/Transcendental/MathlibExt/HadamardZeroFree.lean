@@ -9,7 +9,7 @@ import QOU.Transcendental.MathlibExt.HadamardFactorization
 # The zero-free step of Hadamard factorization
 
 **Proved here, sorry-free.** A zero-free entire function of order `≤ ρ` (in the sense of
-`QOU.Mathlib.HadamardFactorization.IsEntireOfOrderLE`, with `0 ≤ ρ`) is `exp` of a polynomial
+`HadamardFactorization.IsEntireOfOrderLE`, with `0 ≤ ρ`) is `exp` of a polynomial
 of degree `≤ ρ` (`exists_polynomial_of_zeroFree`).
 
 The proof has three sorry-free pieces, each stated separately:
@@ -22,13 +22,13 @@ The proof has three sorry-free pieces, each stated separately:
   integral of `f'/f` from `0` is a global primitive (Morera on every ball `ball 0 (‖z‖+1)`),
   and `f · exp(-h)` has zero derivative.
 * `exists_norm_le_of_norm_exp_le` — **growth transfer** by Borel–Carathéodory
-  (`QOU.Mathlib.BorelCaratheodory.norm_le_of_re_le`, applied to `h - h 0` on `ball 0 (2r)`):
+  (`BorelCaratheodory.norm_le_of_re_le`, applied to `h - h 0` on `ball 0 (2r)`):
   `Re h ≤ log A + C‖z‖^ρ` implies `‖h z‖ ≤ K (1 + ‖z‖)^ρ`.
 
 **Not proved here.** Nothing about functions with zeros: the canonical product, the
 quotient `f / P`, its zero-freeness, and the order estimate on `f / P` (which is the
 genuinely hard part of Hadamard: a lower bound on `|P|` off small discs) remain open in
-`QOU.Mathlib.HadamardFactorization.hadamard_factorization`.
+`HadamardFactorization.hadamard_factorization`.
 
 -- Ref: [leitner2026] standard: Conway, Functions of One Complex Variable I, XI §2–3; Titchmarsh, The Theory of Functions, §5.5, §8.24
 -/
@@ -36,7 +36,7 @@ genuinely hard part of Hadamard: a lower bound on `|P|` off small discs) remain 
 open Complex Metric Set Filter Topology
 open scoped NNReal ENNReal Real
 
-namespace QOU.Mathlib.HadamardZeroFree
+namespace HadamardZeroFree
 
 /-! ## Generalised Liouville -/
 
@@ -196,7 +196,7 @@ theorem exists_norm_le_of_norm_exp_le {h : ℂ → ℂ} (hh : Differentiable ℂ
     have := le_abs_self (Real.log A)
     rw [Complex.sub_re]
     linarith
-  have hBC := QOU.Mathlib.BorelCaratheodory.norm_le_of_re_le (R := R) (M := M) (r := r)
+  have hBC := BorelCaratheodory.norm_le_of_re_le (R := R) (M := M) (r := r)
     (f := fun w => h w - h 0) hRpos hMpos (by linarith) (hh.sub_const _).differentiableOn
     (sub_self _) hreF (show ‖z‖ ≤ r by linarith)
   have hRr : R - r = r := by rw [hR]; ring
@@ -217,7 +217,7 @@ theorem exists_norm_le_of_norm_exp_le {h : ℂ → ℂ} (hh : Differentiable ℂ
 /-- **Zero-free Hadamard.** A zero-free entire function of order `≤ ρ` (`0 ≤ ρ`) is the
 exponential of a polynomial of degree `≤ ρ`. -/
 theorem exists_polynomial_of_zeroFree {f : ℂ → ℂ} {ρ : ℝ}
-    (hf : QOU.Mathlib.HadamardFactorization.IsEntireOfOrderLE f ρ) (hρ : 0 ≤ ρ)
+    (hf : HadamardFactorization.IsEntireOfOrderLE f ρ) (hρ : 0 ≤ ρ)
     (hzero : ∀ z, f z ≠ 0) :
     ∃ g : Polynomial ℂ, (g.natDegree : ℝ) ≤ ρ ∧ ∀ z, f z = Complex.exp (g.eval z) := by
   obtain ⟨hd, A, C, hC, hb⟩ := hf
@@ -237,7 +237,7 @@ theorem exists_polynomial_of_zeroFree {f : ℂ → ℂ} {ρ : ℝ}
 /-- Non-vacuity: the hypotheses are satisfiable with a nonconstant exponent — `exp` itself,
 of order `≤ 1`, is zero-free. -/
 example : ∃ g : Polynomial ℂ, (g.natDegree : ℝ) ≤ 1 ∧ ∀ z, Complex.exp z = Complex.exp (g.eval z) :=
-  exists_polynomial_of_zeroFree QOU.Mathlib.HadamardFactorization.isEntireOfOrderLE_exp
+  exists_polynomial_of_zeroFree HadamardFactorization.isEntireOfOrderLE_exp
     zero_le_one (fun z => Complex.exp_ne_zero z)
 
-end QOU.Mathlib.HadamardZeroFree
+end HadamardZeroFree

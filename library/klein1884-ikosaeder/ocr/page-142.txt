@@ -1,0 +1,55 @@
+1, 5. Allgemeine Theoreme und Gesichtspunkte. 133
+
+also einen Ausdruck, der mit
+E
+. 1+9g
+übereinstimmt, sobald wir Terme mit q! vernachlässigen dürfen.
+
+Die Auflösung der Tetraedergleichung gestaltet sich ein wenig com-
+plieirter. Wir werden bei ihr das bisher gebrauchte z zuvörderst durch
+eine lineare Function von z ersetzen, welche in einer Ecke von W—0)
+verschwindet, in der gegenüberliegenden Ecke von B=0 unendlich
+wird. In diesem Sinne schreiben wir:
+
+= [68 + D) —:+(V3+1)
+
+wet)r2
+Für das so definirte & haben wir dann zunächst die Gleichung:
+eye
+(21a) i=7 64 Pets
+
+und des Ferneren die transcendente Lösung:
+
+Sera nat
+0
+
+(21b) a — =
+AN) *rr
+
+Wir haben hiermit für unsere dreierlei Gleichungen je eine Wurzel
+
+bestimmt; wir erhalten die übrigen zugehörigen Wurzeln, wenn wir
+x
+
+in ne.
+ing=e * für u die unendlich vielen Werthe substituiren:
+iK'
+“on +ß
+ik,
+Y E- +6
+
+wo «, ß, y, ö reelle ganze Zahlen von der Determinante Eins sind.
+Dabei liefern alle solche Werthsysteme a, ß, y, 6, welche modulo v, über-
+einstimmen, oder durch einen gleichförmigen Vorzeichenwechsel zur Ueber-
+einstimmung gebracht werden können, immer dieselbe Wurzel *).
+
+$ 8. Formel zur directen Lösung der einfachsten Resolvente
+sechsten Grades der Ikosaedergleichung.
+
+Bei der prineipiellen Bedeutung, die wir der Tkosaedergleichung
+beilegen, interessirt uns unter den Formeln (19) —(21) natürlich am
+meisten die zweite. Wir erwähnten bereits, dass die einfachste Resol-
+
+*) », ist beim Tetraeder = 3, beim Oktaeder = 4, beim Ikosaeder = 5. _
+Bei der besonderen hierhergehörigen Diedergleichung würde derselbe Satz für »,
+= 2 gelten. Man vergl. wegen derselben Math. Annalen XIV, p. 153. 156.

@@ -9,14 +9,17 @@ Extracted from folio/quantum-observable-universe/lean/ for content-block co-loca
 Source: folio/quantum-observable-universe/lean/QOU/PathIntegrals.lean (monolithic)
 
 The shared carrier structures (`SchurWeylDecomposition`, `AlexanderSurjectivity`,
-`MarkovTrace`, `HeckeAlgebra`, `BoundedPartition`) are promoted into the
-`QOU.Braiding` namespace by the library module `QOU.BraidKnot.CasimirShared`;
-they are opened below rather than re-declared.
+`MarkovTrace`, `BoundedPartition`) are promoted into the `QOU.Braiding`
+namespace by the library module `QOU.BraidKnot.CasimirShared`; they are opened
+below rather than re-declared.  The Hecke algebra is the canonical
+presentation `QOU.SchurWeyl.Hecke QOU.Braiding.R_q q qi (n - 1)`, i.e. `H_n(q)` on `n`
+strands.
 -/
 
 namespace QOU.PathIntegrals
 
 open QOU.Braiding
+open QOU.SchurWeyl (Hecke)
 
 /-- **Completeness of the knot-type eigenbasis** (Proposition 4.x).
 
@@ -35,27 +38,26 @@ open QOU.Braiding
 -- Ref: [chari1994guide] Chari–Pressley, *A Guide to Quantum Groups*, Ch. 10
 -- Ref: [alexander1923] J.W. Alexander, Proc. Natl. Acad. Sci. USA 9 (1923)
 -- Ref: [jones1987] V.F.R. Jones, Annals of Mathematics 126 (1987)
-structure KnotEigenbasisComplete where
+structure KnotEigenbasisComplete (q qi : QOU.Braiding.R_q) (n : ℕ) where
   /-- Part 1: the q-Schur–Weyl decomposition. -/
-  decomposition : SchurWeylDecomposition
+  decomposition : SchurWeylDecomposition q qi n
   /-- Part 2: Alexander surjectivity. -/
   alexander : AlexanderSurjectivity
-  /-- Part 3: the Markov trace detects every irreducible summand. -/
-  markov : MarkovTrace
-  /-- Consistency: the Markov trace is on the same Hecke algebra
-      as the decomposition. -/
-  consistent : markov.hecke = decomposition.hecke
+  /-- Part 3: the Markov trace detects every irreducible summand.
+      It is on the same Hecke algebra `Hecke QOU.Braiding.R_q q qi (n - 1)` as the
+      decomposition by its type (formerly a `consistent` field). -/
+  markov : MarkovTrace q qi n
   -- The braid-closure map labels irreducible summands: for each partition `λ`
   -- in the decomposition, there exists a braid `β` whose closure detects `λ` —
   -- the Markov trace of the Hecke-algebra image of `β`, restricted to the `S_λ`
   -- summand, is non-zero.  Encoded via the representation map `ρ` below.
   /-- Representation map: braid → Hecke algebra element. -/
-  braid_rep : alexander.Braid → decomposition.hecke.carrier
+  braid_rep : alexander.Braid → Hecke QOU.Braiding.R_q q qi (n - 1)
   /-- For each partition `λ`, there exists a braid whose trace on the
       corresponding Hecke-summand is non-zero. -/
   summands_detected : ∀ μ ∈ decomposition.partitions,
     ∃ (β : alexander.Braid),
-    markov.tr (consistent ▸ braid_rep β) ≠ 0
+    markov.tr (braid_rep β) ≠ 0
   /-- The algebraic direct-limit type `V_phys = colim V^{⊗n}`. -/
   V_phys : Type*
   /-- The level-`n` embedded subspace: `embed n` is the image of

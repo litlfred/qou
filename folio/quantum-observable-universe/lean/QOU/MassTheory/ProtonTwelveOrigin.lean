@@ -2,6 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # Where does the `−12 m_e` in the proton identity come from?
@@ -52,11 +53,9 @@ namespace QOU.MassTheory.ProtonTwelveOrigin
 variable {K : Type*} [Field K] [CharZero K]
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : K) : K := q - q⁻¹
-
+def hq (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `ℏ_q = 1 − q⁻¹`. -/
-def hbarQ (q : K) : K := 1 - q⁻¹
-
+def hbarQ (q : K) : K := QStep.stepBwd q⁻¹
 /-- The Lean-proved Borromean Markov trace, convention D
 (`BorromeanMarkovTrace.lean`, `PoincareCenteringOfQ3.trMBorromean`). -/
 def trMBor (q : K) : K :=

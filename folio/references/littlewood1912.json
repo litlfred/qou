@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "littlewood1912",
+  "type": "article-journal",
+  "title": "Quelques conséquences de l'hypothèse que la fonction $\\zeta(s)$ de Riemann n'a pas de zéros dans le demi-plan $\\mathrm{Re}(s) > 1/2$",
+  "author": [
+    {
+      "family": "Littlewood",
+      "given": "John Edensor"
+    }
+  ],
+  "container-title": "Comptes Rendus de l'Académie des Sciences Paris",
+  "volume": "154",
+  "page": "263-266",
+  "issued": {
+    "date-parts": [
+      [
+        1912
+      ]
+    ]
+  },
+  "note": "RH is equivalent to M(x) = O(x^{1/2+eps}) for the Mertens function. Cited by rem:rh-mertens-convolution-form (thread \"Restate RH inside QOU in Lean\", 2026-12-04); the equivalence is recorded as the conditional class LittlewoodMertens, not formalised."
+}

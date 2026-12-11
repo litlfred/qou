@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-27T18:57:38.137482+00:00",
-  "commitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "computedAt": "2026-12-04T19:14:10.083028+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "coulomb_charge_pp_eq_writhe_half",
@@ -68,7 +68,7 @@
       "computed": "1",
       "expected": "1.0",
       "passed": true,
-      "tolerance": "0.000000000000001",
+      "tolerance": "0.00000000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "theta_0 = q^0 = 1"
     },
     {
@@ -76,16 +76,16 @@
       "computed": "1.2320524541667639313",
       "expected": "1.2320524541667639313",
       "passed": true,
-      "tolerance": "0.000000000000001",
+      "tolerance": "0.00000000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "theta_1 = q^2"
     }
   ],
   "allPassed": true,
-  "durationMs": 24,
+  "durationMs": 16,
   "computation": "u1-hypercharge-assignment",
   "scriptFile": "u1_hypercharge_assignment.py",
   "scriptHash": "1952db3016ad",
-  "scriptCommitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -95,8 +95,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

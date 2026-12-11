@@ -111,8 +111,8 @@ an instantiation here. -/
 example : secondMomentKernel 25 = 0 := secondMomentKernel_eq_zero 25
 
 /-- **`mean_zero`, at every `k`** — `E₂[ω₃] = 0`, where the corpus had `3 ≤ k ≤ 20`. -/
-theorem tiltedMean_zero (k : ℕ) : tiltedMean k 0 = 0 :=
-  tiltedMean_zero_of_secondMomentKernel_eq_zero k (secondMomentKernel_eq_zero k)
+theorem tiltedMean_zero (k : ℕ) : tiltedMeanZero k = 0 :=
+  tiltedMeanZero_of_secondMomentKernel_eq_zero k (secondMomentKernel_eq_zero k)
 
 /-! ## The caps this lifts
 

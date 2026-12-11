@@ -15,7 +15,8 @@
   "title": "Proof of Abelianisation of the MI integral on exceptional divisors",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
-    "papers/quantum-observable-universe/blocks/lem-mi-sw-abelianisation-cartan"
+    "papers/quantum-observable-universe/blocks/lem-mi-sw-abelianisation-cartan",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
   "text": "mi-sw-abelianisation-proof.md",
   "provenance": "authored"

@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T08:56:56.924056+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T20:00:19.500134+00:00",
+  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
   "assertions": [],
   "allPassed": true,
   "durationMs": 0,
   "computation": "bw-chirality-isotopes",
   "scriptFile": "bw_chirality_isotopes.py",
-  "scriptHash": "c0b9bb7e6f02",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "554c973e9fde",
+  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +17,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -33,7 +31,7 @@
     "reproduce": "python3 -u computations/bw_chirality_isotopes.py"
   },
   "description": "Paper's full BW formula with chirality factors (derived in six-term-mass-formula-complete.md) applied to light isotopes. Coefficients from q-integer-mass-formula.md.  Verifies quoted errors for T (~0.5%), ³He (~0.9%), and extends to A≥5 where chirality limit → 1.",
-  "timestamp": "2026-08-23T08:56:56.913463+00:00",
+  "timestamp": "2026-12-04T20:00:19.491752+00:00",
   "q_0": 1.1099785827513808,
   "coefficients_MeV": {
     "lambda_V": 15.67108731129087,
@@ -112,8 +110,8 @@
       "B_shell": 3.539519162797585,
       "chirality_factor": 1.0,
       "B_pred_MeV": 34.00806381140581,
-      "B_AME_MeV": 31.993987199999996,
-      "err_pct": 6.295172273513369
+      "B_AME_MeV": 31.9939872,
+      "err_pct": 6.295172273513357
     },
     {
       "isotope": "7Li",
@@ -125,8 +123,8 @@
       "B_shell": 2.882706950708514,
       "chirality_factor": 1.0,
       "B_pred_MeV": 46.94211881256327,
-      "B_AME_MeV": 39.24452,
-      "err_pct": 19.614455247670936
+      "B_AME_MeV": 39.2450807,
+      "err_pct": 19.612746299087796
     },
     {
       "isotope": "9Be",
@@ -138,8 +136,8 @@
       "B_shell": 2.042808939312197,
       "chirality_factor": 1.0,
       "B_pred_MeV": 65.0978571185833,
-      "B_AME_MeV": 58.16505,
-      "err_pct": 11.919197384998904
+      "B_AME_MeV": 58.1640237,
+      "err_pct": 11.921172191158611
     },
     {
       "isotope": "11B",
@@ -151,8 +149,8 @@
       "B_shell": 1.7870126734378018,
       "chirality_factor": 1.0,
       "B_pred_MeV": 84.4301459668953,
-      "B_AME_MeV": 76.20546,
-      "err_pct": 10.792777796886591
+      "B_AME_MeV": 76.20505529999998,
+      "err_pct": 10.793366180911772
     },
     {
       "isotope": "12C",
@@ -164,8 +162,8 @@
       "B_shell": 1.7953273183771716,
       "chirality_factor": 1.0,
       "B_pred_MeV": 97.49082482425241,
-      "B_AME_MeV": 92.16175,
-      "err_pct": 5.7823064603834196
+      "B_AME_MeV": 92.1617352,
+      "err_pct": 5.782323447673562
     },
     {
       "isotope": "16O",
@@ -177,8 +175,8 @@
       "B_shell": 2.0041093199279127,
       "chirality_factor": 1.0,
       "B_pred_MeV": 137.66534613919666,
-      "B_AME_MeV": 127.61931,
-      "err_pct": 7.871877805323237
+      "B_AME_MeV": 127.6193152,
+      "err_pct": 7.871873409955936
     }
   ],
   "q0Anchor": "proton",

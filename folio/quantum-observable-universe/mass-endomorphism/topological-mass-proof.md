@@ -1,13 +1,13 @@
 **Proof sketch.** The argument below proves the archimedean inequality $\mathfrak{m}(\varrho) \le \lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert + \sum_i \lVert \mathrm{MI}\!\int_{E_i} (\nabla_A q, L \wedge F^+) \rVert$. What is missing, mathematically, is the passage to the stated categorical form: the identities $\lVert \mathrm{tr}_{\mathrm{desc}}(\varrho) \rVert = \lVert \mathrm{Hol}_{\nabla_A}(\varrho_0; \mathfrak{G}) \rVert$ and $\lVert \mathrm{MI}\!\int_{E_i}(\cdots) \rVert \le \lVert \mathrm{tr}_{\mathrm{trans}}(\varrho, p_i) \rVert$ are not proved.
 
 The proof proceeds in four steps: decomposition of the mass integral
-using the :refterm[descent]{#descent} involution, identification of the descended term
+using the :refterm[descent projection]{#descent-involution}, identification of the descended term
 with the unknot-core holonomy, localisation of the transient terms to
 exceptional divisors, and evaluation via the symmetric $q$-dilogarithm.
 
 By
 ([eigenspace decomposition of the mass integrand](#lem:topological-mass-eigenspace-decomp)),
-the :refterm[descent]{#descent} involution $\hat{\tau}_n$ produces an orthogonal
+the :refterm[descent projection]{#descent-involution} $\hat{\tau}_n$ produces an orthogonal
 Killing-form decomposition of the multiplicative integral. Orthogonality makes
 squared norms add, not norms; for the norms themselves the triangle inequality gives
 

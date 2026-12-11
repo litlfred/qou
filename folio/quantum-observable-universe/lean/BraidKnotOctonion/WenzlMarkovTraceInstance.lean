@@ -85,7 +85,7 @@ open YoungDiagram Finset
 
 namespace SeminormalRep
 
-open QOU.Mathlib QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
+open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
 /-- The seminormal trace weighted by an arbitrary `w`.
 

@@ -73,8 +73,8 @@ open Finset Matrix
 open QOU.BringTriangle
 open QOU.BringsSurface.BringFourValentUqLatticeGauge
 open QOU.QBeta.TetraplecticYoungStateSum
-open QOU.MathlibExt.MotivicPeriodFiltration
-open QOU.MathlibExt.MotivicPeriodFiltration.NumberFieldSignature
+open MotivicPeriodFiltration
+open MotivicPeriodFiltration.NumberFieldSignature
 
 /-! ## §1 Universal `Δ(2, 4, 5)` Quaternion-Order Decomposition & `ℤ[φ]` Trace Closure (`qou-oqpc`) -/
 

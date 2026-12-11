@@ -27,7 +27,7 @@ is exactly the thing bean `qou-n1dj` is open on.
 | link | statement | status |
 |---|---|---|
 | 1 | `dim V = 2` — the gauge group of tensor automorphisms is `SU(2)`, fibre `ℂ²` | `thm:su2-emergence` (corpus); enters here as the **explicit hypothesis** `hN : N = 2` |
-| 2 | at `N = 2` the alternating Schur–Weyl channel `λ = (1³)` is **absent** from `V^{⊗3}` | **proved**, `QOU.Eightfold.RowCapObstruction.weyl_dim_alt_eq_zero_iff` (`C(N,3) = 0 ↔ N < 3`) |
+| 2 | at `N = 2` the alternating Schur–Weyl channel `λ = (1³)` is **absent** from `V^{⊗3}` | **proved**, `RowCapObstruction.weyl_dim_alt_eq_zero_iff` (`C(N,3) = 0 ↔ N < 3`) |
 | 3 | a trace that is the categorical trace of the fibre action puts **no weight** on an absent channel, and **does** carry a present one | **the premise** — `MassTraceIsFibreCategorical` below |
 | 4 | `y_(1³) = 0` together with faithfulness on `TL₃` forces `y = ([4]_q/[2]_q³, 1/[2]_q², 0)` and `z·[2]_q = q²` | **proved**, `QOU.BraidsAndKnots.markovWeights_eq_jones_of_threeRow_eq_zero` |
 
@@ -105,7 +105,7 @@ import MathlibExt.RowCapObstruction
 
 namespace QOU.BraidsAndKnots
 
-open QOU.Eightfold.RowCapObstruction
+open RowCapObstruction
 
 variable {R : Type*} [CommRing R]
 

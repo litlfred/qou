@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-crossing-energy"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-brunnian-binding-channel"
+  ],
   "cites": [
     "references/kassel1995"
   ],
@@ -28,7 +31,7 @@
     "bar-parity",
     "many-body"
   ],
-  "leanRef": "qou:QOU.Mass.BrunnianBindingChannel.brunnian_energy_is_count_channel",
+  "leanRef": "qou:QOU.MassTheory.Backing.BrunnianBindingChannel.brunnian_binding_channel",
   "text": "brunnian-binding-channel.md",
   "provenance": "authored"
 }
