@@ -1,0 +1,7 @@
+n=1: 1 diagrams; diagonal nonzero=True; key violations=0
+n=2: 2 diagrams; diagonal nonzero=True; key violations=0
+n=3: 5 diagrams; diagonal nonzero=True; key violations=0
+n=4: 14 diagrams; diagonal nonzero=True; key violations=0
+n=5: 42 diagrams; diagonal nonzero=True; key violations=0
+n=6: 132 diagrams; diagonal nonzero=True; key violations=0
+n=7: 429 diagrams; diagonal nonzero=True; key violations=0

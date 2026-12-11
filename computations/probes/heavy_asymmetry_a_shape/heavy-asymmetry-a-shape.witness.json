@@ -1,0 +1,203 @@
+{
+  "probe": "heavy_asymmetry_a_shape",
+  "data": {
+    "a_kin_MeV": "11.67321301",
+    "eps_F_MeV": "35.01963902",
+    "n_chains": 121,
+    "cells": {
+      "q0sq": "1.2320525",
+      "one": "1.0",
+      "fcc0.829": "0.829"
+    },
+    "D1_D3_bands": {
+      "16-40": {
+        "n": 12,
+        "medA": 29,
+        "edge": "-3.0313",
+        "face": "-21.315",
+        "tet": "-18.329",
+        "hinge": "-3.8651",
+        "S": "-44.177",
+        "negC": "-4.464",
+        "ame_q0sq": "-75.169",
+        "ame_one": "-74.027",
+        "ame_fcc0.829": "-72.628",
+        "negC_q0sq": "-4.464",
+        "negC_one": "-5.4999",
+        "negC_fcc0.829": "-6.6343",
+        "post_ladder_leftover_q0sq": "20.879",
+        "leftover_q0sq": "20.879",
+        "leftover_one": "21.699",
+        "leftover_fcc0.829": "22.597"
+      },
+      "41-90": {
+        "n": 25,
+        "medA": 65,
+        "edge": "-3.2688",
+        "face": "-18.361",
+        "tet": "-9.0521",
+        "hinge": "-1.751",
+        "S": "-30.302",
+        "negC": "-8.0184",
+        "ame_q0sq": "-78.793",
+        "ame_one": "-76.692",
+        "ame_fcc0.829": "-74.418",
+        "negC_q0sq": "-8.0184",
+        "negC_one": "-9.8791",
+        "negC_fcc0.829": "-11.917",
+        "post_ladder_leftover_q0sq": "-9.5394",
+        "leftover_q0sq": "-9.5394",
+        "leftover_one": "-7.4924",
+        "leftover_fcc0.829": "-5.2507"
+      },
+      "91-150": {
+        "n": 30,
+        "medA": 121,
+        "edge": "-1.1036",
+        "face": "-6.513",
+        "tet": "-2.2337",
+        "hinge": "-0.13424",
+        "S": "-13.231",
+        "negC": "-12.0",
+        "ame_q0sq": "-86.581",
+        "ame_one": "-83.922",
+        "ame_fcc0.829": "-81.011",
+        "negC_q0sq": "-12.0",
+        "negC_one": "-14.785",
+        "negC_fcc0.829": "-17.834",
+        "post_ladder_leftover_q0sq": "-24.534",
+        "leftover_q0sq": "-24.534",
+        "leftover_one": "-21.972",
+        "leftover_fcc0.829": "-19.167"
+      },
+      "151-250": {
+        "n": 50,
+        "medA": 201,
+        "edge": "-0.77593",
+        "face": "-9.6452",
+        "tet": "-1.0969",
+        "hinge": "-1.119",
+        "S": "-16.095",
+        "negC": "-16.906",
+        "ame_q0sq": "-102.67",
+        "ame_one": "-98.827",
+        "ame_fcc0.829": "-94.617",
+        "negC_q0sq": "-16.906",
+        "negC_one": "-20.829",
+        "negC_fcc0.829": "-25.126",
+        "post_ladder_leftover_q0sq": "-22.891",
+        "leftover_q0sq": "-22.891",
+        "leftover_one": "-19.127",
+        "leftover_fcc0.829": "-15.005"
+      },
+      "65-250": {
+        "n": 93,
+        "medA": 157,
+        "edge": "-1.1274",
+        "face": "-8.8721",
+        "tet": "-2.2337",
+        "hinge": "-0.92226",
+        "S": "-16.036",
+        "negC": "-14.435",
+        "ame_q0sq": "-89.766",
+        "ame_one": "-87.013",
+        "ame_fcc0.829": "-83.998",
+        "negC_q0sq": "-14.435",
+        "negC_one": "-17.785",
+        "negC_fcc0.829": "-21.453",
+        "post_ladder_leftover_q0sq": "-20.185",
+        "leftover_q0sq": "-20.185",
+        "leftover_one": "-18.19",
+        "leftover_fcc0.829": "-15.221"
+      }
+    },
+    "D2_cusp_median": {
+      "edge": "-0.70842",
+      "face": "-4.769",
+      "tet": "-4.3931",
+      "hinge": "-1.1294",
+      "S": "-11.374",
+      "negC": "4.2801e-70",
+      "ame": "-1.7813"
+    },
+    "D2_n": 30,
+    "D4_g_ratio": {
+      "30": {
+        "Dirichlet": "1.21576",
+        "Neumann": "0.768611"
+      },
+      "60": {
+        "Dirichlet": "1.18152",
+        "Neumann": "0.811949"
+      },
+      "90": {
+        "Dirichlet": "1.16211",
+        "Neumann": "0.834012"
+      },
+      "120": {
+        "Dirichlet": "1.14905",
+        "Neumann": "0.848269"
+      },
+      "150": {
+        "Dirichlet": "1.13943",
+        "Neumann": "0.858567"
+      },
+      "200": {
+        "Dirichlet": "1.12771",
+        "Neumann": "0.87091"
+      },
+      "250": {
+        "Dirichlet": "1.11918",
+        "Neumann": "0.879796"
+      }
+    },
+    "D4_vs_leftover": {
+      "16-40": {
+        "leftover": "20.879",
+        "Dirichlet_delta": "-10.151",
+        "Dirichlet_frac_of_leftover": "-0.4862",
+        "Neumann_delta": "10.912",
+        "Neumann_frac_of_leftover": "0.5226"
+      },
+      "41-90": {
+        "leftover": "-9.5394",
+        "Dirichlet_delta": "-8.2932",
+        "Dirichlet_frac_of_leftover": "0.8694",
+        "Neumann_delta": "8.5685",
+        "Neumann_frac_of_leftover": "-0.8982"
+      },
+      "91-150": {
+        "leftover": "-24.534",
+        "Dirichlet_delta": "-6.9427",
+        "Dirichlet_frac_of_leftover": "0.283",
+        "Neumann_delta": "7.0663",
+        "Neumann_frac_of_leftover": "-0.288"
+      },
+      "151-250": {
+        "leftover": "-22.891",
+        "Dirichlet_delta": "-5.9542",
+        "Dirichlet_frac_of_leftover": "0.2601",
+        "Neumann_delta": "6.018",
+        "Neumann_frac_of_leftover": "-0.2629"
+      },
+      "65-250": {
+        "leftover": "-20.185",
+        "Dirichlet_delta": "-6.4212",
+        "Dirichlet_frac_of_leftover": "0.3181",
+        "Neumann_delta": "6.5093",
+        "Neumann_frac_of_leftover": "-0.3225"
+      }
+    }
+  },
+  "scriptFile": "heavy_asymmetry_a_shape_probe.py",
+  "status": "diagnostic scope (a); preregistered; nothing wired; shell excluded; odd A; Coulomb column = corpus c=q0^2 unless stated",
+  "scriptHash": "4de529ff0034",
+  "scriptCommitSha": "806b94e876ee4f2dfb48a7613380fed276a9c041",
+  "commitSha": "bec20aa4e65740e48b3d7453d995270b4db3c203",
+  "engine": "python",
+  "computedAt": "2026-12-06T02:08:59.433564+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluator at q_at, proton pin (rows from binding_error_budget)"
+}

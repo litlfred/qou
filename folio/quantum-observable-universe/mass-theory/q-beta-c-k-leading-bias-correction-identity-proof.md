@@ -1,35 +1,32 @@
-*(One-line ring identity.)*
+The leading bias of $\hat c_k$ is $c_{k+1}^{\mathrm{alg}}\,u_0$, which involves
+the next algebraic coefficient. That coefficient is not known, but its
+extracted value $\hat c_{k+1}$ is, and it differs from
+$c_{k+1}^{\mathrm{alg}}$ only by a term of order $u_0$. Subtracting
+$\hat c_{k+1}\,u_0$ therefore removes the bias up to an error of order
+$u_0 \cdot u_0$. The computation makes this exact.
 
-Substitute the bias hypothesis for both $\hat c_k$ and $\hat c_{k+1}$:
+Write the bias hypothesis, $\hat c_j = c_j^{\mathrm{alg}} + c_{j+1}^{\mathrm{alg}}\,u_0$,
+for $j = k$ and for $j = k+1$, and substitute both into the definition of
+the corrected value:
 
 $$
 \hat c_k^{\mathrm{corr}}
-\;=\; \hat c_k - \hat c_{k+1} \cdot u_0
-\;=\; (c_k^{\mathrm{alg}} + c_{k+1}^{\mathrm{alg}} \cdot u_0)
-    - (c_{k+1}^{\mathrm{alg}} + c_{k+2}^{\mathrm{alg}} \cdot u_0) \cdot u_0
+\;=\; \hat c_k - \hat c_{k+1}\,u_0
+\;=\; \bigl(c_k^{\mathrm{alg}} + c_{k+1}^{\mathrm{alg}}\,u_0\bigr)
+    - \bigl(c_{k+1}^{\mathrm{alg}} + c_{k+2}^{\mathrm{alg}}\,u_0\bigr)\,u_0 .
 $$
 
+Expanding, the two terms $\pm\,c_{k+1}^{\mathrm{alg}}\,u_0$ cancel, which is
+the purpose of the correction, and what is left is
+
 $$
-\;=\; c_k^{\mathrm{alg}} + c_{k+1}^{\mathrm{alg}} \cdot u_0
-    - c_{k+1}^{\mathrm{alg}} \cdot u_0 - c_{k+2}^{\mathrm{alg}} \cdot u_0^2
-\;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}} \cdot u_0^2.
+\hat c_k^{\mathrm{corr}} \;=\; c_k^{\mathrm{alg}} - c_{k+2}^{\mathrm{alg}}\,u_0^2 .
 $$
 
-The cross-talk at order $u_0^2$ remains; modulo $u_0^2$, the
-bias-corrected value equals $c_k^{\mathrm{alg}}$.
-
-## canonical confirmation at $q_0$
-
-The canonical evaluation the canonical formalism
-applies this identity to the SDP-extracted $\hat c_k$ at the proton-pinned
-$q_0$:
-
-| Rung | $\hat c_k$ (SDP extracted) | $\hat c_k^{\mathrm{corr}}$ (this proposition) | Algebraic target |
-|---|---|---|---|
-| $k = 2$ | $-1.0171$ | $-0.9999932$ | $-1$ (canonical, [$c_2 = -1$ in the $\mathfrak{Q}_\beta$ precision ladder is structural](q-beta-c-2-eq-neg-one-structural.md)) |
-| $k = 3$ | $-2.0097$ | $-1.9999968$ | $-2 = J_{\mathrm{Hopf}}(q=1)$ |
-
-The bias correction recovers the canonical $c_2 = -1$ to $7\,\mathrm{ppm}$ and
-the empirical near-match $c_3 = -2 = J_{\mathrm{Hopf}}(q=1)$ to $3\,\mathrm{ppm}$
-— both within the $O(u_0^2)$ residual predicted by this proposition
-(with $u_0 \approx 0.00852$, $u_0^2 \approx 7.3 \times 10^{-5}$). $\blacksquare$
+The remainder $-c_{k+2}^{\mathrm{alg}}\,u_0^2$ is the linear bias of
+$\hat c_{k+1}$ carried along by the factor $u_0$ (vanishing identically when
+the ladder terminates with $c_{k+2}^{\mathrm{alg}} = 0$). Only commutative-ring
+operations are used, so the identity holds for any sequence
+$c^{\mathrm{alg}} \colon \mathbb{N} \to R$ and any $u_0$ in any commutative ring
+$R$; no extracted number enters the argument.
+$\blacksquare$

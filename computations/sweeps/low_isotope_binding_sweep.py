@@ -40,6 +40,9 @@ Notes:
   (re-used from jsj_alpha_clustering fit of ¹²C = Vol(7²_1)·m_e).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 # Path bridge (subdirectory refactor — Phase 2, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -116,28 +119,28 @@ c_alpha_alpha_MEV = M_E_MEV * VOL_7_2_1   # ≈ 2.4269 MeV — derived, not fit 
 AME: list[tuple[str, int, int, float]] = [
     # (symbol, Z, N, B_MeV)
     ("1H",   1, 0,   0.000),   # proton, no binding
-    ("2H",   1, 1,   2.22458),
-    ("3H",   1, 2,   8.4818),
-    ("3He",  2, 1,   7.7180),
+    ("2H",   1, 1,   _NI.AME2020_B_H2_MEV),
+    ("3H",   1, 2,   _NI.AME2020_B_H3_MEV),
+    ("3He",  2, 1,   _NI.AME2020_B_He3_MEV),
     ("4He",  2, 2,  AME_B_HE4_MEV_VALIDATION),
-    ("6Li",  3, 3,  31.9941),
-    ("7Li",  3, 4,  39.2446),
-    ("8Be",  4, 4,  56.4995),  # unstable (10⁻¹⁶ s)
-    ("9Be",  4, 5,  58.1651),
-    ("10Be", 4, 6,  64.9775),
-    ("10B",  5, 5,  64.7512),
-    ("11B",  5, 6,  76.2054),
-    ("12C",  6, 6,  92.1617),
-    ("13C",  6, 7,  97.1081),
-    ("14N",  7, 7, 104.6589),
-    ("15N",  7, 8, 115.4919),
-    ("16O",  8, 8, 127.6193),
-    ("17O",  8, 9, 131.7629),
-    ("18O",  8, 10, 139.8074),
-    ("19F",  9, 10, 147.8013),
-    ("20Ne", 10, 10, 160.6449),
-    ("21Ne", 10, 11, 167.4060),
-    ("22Ne", 10, 12, 177.7700),
+    ("6Li",  3, 3,  _NI.AME2020_B_Li6_MEV),
+    ("7Li",  3, 4,  _NI.AME2020_B_Li7_MEV),
+    ("8Be",  4, 4,  _NI.AME2020_B_Be8_MEV),  # unstable (10⁻¹⁶ s)
+    ("9Be",  4, 5,  _NI.AME2020_B_Be9_MEV),
+    ("10Be", 4, 6,  _NI.AME2020_B_Be10_MEV),
+    ("10B",  5, 5,  _NI.AME2020_B_B10_MEV),
+    ("11B",  5, 6,  _NI.AME2020_B_B11_MEV),
+    ("12C",  6, 6,  _NI.AME2020_B_C12_MEV),
+    ("13C",  6, 7,  _NI.AME2020_B_C13_MEV),
+    ("14N",  7, 7, _NI.AME2020_B_N14_MEV),
+    ("15N",  7, 8, _NI.AME2020_B_N15_MEV),
+    ("16O",  8, 8, _NI.AME2020_B_O16_MEV),
+    ("17O",  8, 9, _NI.AME2020_B_O17_MEV),
+    ("18O",  8, 10, _NI.AME2020_B_O18_MEV),
+    ("19F",  9, 10, _NI.AME2020_B_F19_MEV),
+    ("20Ne", 10, 10, _NI.AME2020_B_Ne20_MEV),
+    ("21Ne", 10, 11, _NI.AME2020_B_Ne21_MEV),
+    ("22Ne", 10, 12, _NI.AME2020_B_Ne22_MEV),
 ]
 
 

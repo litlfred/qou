@@ -341,7 +341,7 @@ left-nondegeneracy alone; the `IsSemisimpleRing Hn` hypothesis is discarded
 because it is not needed.
 
 The semisimplicity engine is NOT proved here — it is
-`QOU.MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate`, which the
+`MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate`, which the
 corpus has carried since brick B3d (epic `qou-hnhg`). What this adds is only
 the adapter: `WenzlTowerStep` states nondegeneracy existentially (`∀ y ≠ 0,
 ∃ z, tr (y * z) ≠ 0`) where that theorem states it as a left-kernel condition
@@ -358,7 +358,7 @@ theorem wenzlTowerStep_regTrace {rank : ℕ}
     WenzlTowerStep R q rank Hn Hn1 σn1 ι
       (fun w => LinearMap.trace R Hn1 (Algebra.lmul R Hn1 w)) where
   semisimple_ascend _ hnd := by
-    refine QOU.MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate (K := R) ?_
+    refine MathlibExt.isSemisimpleRing_of_regTraceForm_nondegenerate (K := R) ?_
     intro x hx
     by_contra hne
     obtain ⟨z, hz⟩ := hnd x hne

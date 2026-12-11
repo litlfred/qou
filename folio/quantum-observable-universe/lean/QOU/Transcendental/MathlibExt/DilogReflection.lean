@@ -30,12 +30,14 @@ Everything is over `ℝ` (archimedean by construction — the reflection is a
 statement about the real dilogarithm's boundary regulator).
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; Euler reflection (Lewin 1981)
+
+Archimedean step: T2 `LiTwo_eq_powerSeries` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Archimedean
+namespace DilogReflection
 
 open scoped Topology
-open QOU.QPochhammer
+open _root_.QPochhammer
 
 /-! ## Brick C — the derivative series closed form -/
 
@@ -430,9 +432,9 @@ range, because that is what turns a product over roots into a single logarithm:
 
     Σⱼ Li₂(yⱼ) = −∫₀¹ log ∏ⱼ(1 − yⱼz) / z dz = −∫₀¹ log(1 − 2z + 3z² − z³)/z dz
 
-the factorisation being `QOU.QBeta.FiveTwo.prod_one_sub_mul_eq`, and the
+the factorisation being `FiveTwo.prod_one_sub_mul_eq`, and the
 resulting integral convergent by
-`QOU.QBeta.FiveTwo.intervalIntegrable_log_recipCubic_div`.
+`FiveTwo.intervalIntegrable_log_recipCubic_div`.
 
 The substitution `t = y·z` is all that separates the two shapes. Note this
 lemma is real and needs `0 < y < 1`, so on its own it covers only the real
@@ -494,4 +496,4 @@ theorem LiTwo_sum_sub_two_LiTwo_half (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
     rw [hrefl, hhalf]
   linarith
 
-end QOU.Archimedean
+end DilogReflection

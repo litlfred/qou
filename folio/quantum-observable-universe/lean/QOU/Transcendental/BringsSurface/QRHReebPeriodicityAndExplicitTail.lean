@@ -2,7 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.BringsSurface.WeilZeta
+import QOU.Transcendental.BringsSurface.WeilZeta
 import QOU.BringsSurface.ReebSpectrum
 import QOU.BringsSurface.QRHExplicitFormulaAndReebPeriodicity
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex

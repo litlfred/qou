@@ -11,9 +11,9 @@ import Mathlib.Tactic.Ring
 # Faddeev `Φ_b` on the fibre saddle — genuine real-integral construction
 
 The **construction** item of the Φ_b program (PR #3544 work item 2): on the fibre
-saddle (real `b`, real `z`) the Faddeev contour integral collapses to a real
-single integral, numerically pinned to `8e-29` against the validated contour
-evaluator (`computations/qbeta/qbeta_phi_b_real_form_pin.py`, P1–P4 gates):
+saddle (real `b`, real `z`) the Faddeev contour integral reduces by residue-free
+real-axis contour deformation to the closed real integral
+(cross-checked in `computations/qbeta/qbeta_phi_b_real_form_pin.py`, P1–P4 gates):
 
   `log Φ_b(z) = i·(−J/2 + πz²/2 + π(b² + b⁻²)/24)`,
   `J(b, z) = ∫₀^∞ [ sin(2zt) / (t·sinh(bt)·sinh(t/b)) − 2z/t² ] dt`.

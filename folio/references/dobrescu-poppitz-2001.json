@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dobrescu-poppitz-2001",
+  "type": "article-journal",
+  "title": "Number of fermion generations derived from anomaly cancellation",
+  "author": [
+    {"family": "Dobrescu", "given": "B. A."},
+    {"family": "Poppitz", "given": "E."}
+  ],
+  "issued": {"date-parts": [[2001]]},
+  "container-title": "Physical Review Letters",
+  "volume": "87",
+  "page": "031801",
+  "URL": "https://arxiv.org/abs/hep-ph/0102010",
+  "note": "arXiv:hep-ph/0102010. Title and authors checked against the arXiv abstract page 2026-12-07; journal volume and page not checked against the publisher. Claim used: with two universal extra dimensions, global anomaly cancellation requires more than one generation, and exactly three if generations share charges and chiralities. Citation only, no full text."
+}

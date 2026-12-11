@@ -1,44 +1,27 @@
-The proof mirrors the ascent
-([jet prolongation](#prop:jet-prolongation)) in reverse, working inside $\mathbf{C}$.
+**Proof.** Descent runs the [jet prolongation](#prop:jet-prolongation) backwards. The prolongation supplies, at each level, a pair of maps $\ell_n$ and $r_n$ with $r_n \circ \ell_n = \mathrm{id}$; every assertion of the lemma is a consequence of that one identity, together with the Hopf property of the two maps where equivariance is concerned. The argument first places the pair inside the tower, then derives the algebraic properties of the compression $\mathfrak{d}_n$, and ends with equivariance.
 
-*Step 1: Hopf restriction.*
-Assume $A$ is commutative, as in the [jet prolongation](#prop:jet-prolongation). The level object $T(A) = \mathrm{Sym}_A(\Omega^1_{A/R})$
-([jet prolongation](#prop:jet-prolongation)) contains $A$ as a direct summand:
-the structure map $\ell_n\colon A \to T(A)$ and the restriction map
-$r_n\colon T(A) \to A$, which kills $\Omega^1_{A/R}$, satisfy
-$r_n \circ \ell_n = \mathrm{id}$.
-For $A = \mathcal{O}(G)$, $T(A) = \mathcal{O}(TG)$ and $r_n$ is the Hopf map given by pull-back
-along the zero section $G \to TG$, so restriction along $r_n$ returns $A$ with its own
-Hopf structure. For noncommutative $A$ the ideal $I^2$ is not available. The
-two-sided jet $A \ltimes \Omega^1_u(A)$ still splits over $A$, but a Hopf structure on it is not
-established in general.
+*Step 1: the split pair at level $n$.* Assume $A$ is commutative, as in the jet prolongation. The tower is built by $A_n = T(A_{n-1}) = \mathrm{Sym}_{A_{n-1}}(\Omega^1_{A_{n-1}/R})$, and each $A_{n-1}$ is again commutative, so the prolongation applies at every level with $A_{n-1}$ in place of $A$. It gives the structure map $\ell_n\colon A_{n-1} \to A_n$ and the restriction $r_n\colon A_n \to A_{n-1}$ that kills the degree-one generators, with $r_n \circ \ell_n = \mathrm{id}$. For $A = \mathcal{O}(G)$, induction on $n$ gives $A_{n-1} = \mathcal{O}(T^{n-1}G)$, the coordinate algebra of an iterated tangent group, and $r_n$, $\ell_n$ are the pull-backs along the zero section $T^{n-1}G \to T^n G$ and the projection $T^n G \to T^{n-1}G$. Both are group homomorphisms of $T^nG \cong T^{n-1}G \ltimes \mathrm{Lie}(T^{n-1}G)$, so $r_n$ and $\ell_n$ are Hopf maps. For noncommutative $A$ the ideal $I^2$ is not available; the two-sided jet $A \ltimes \Omega^1_u(A)$ still splits over $A$, but a Hopf structure on it is not established in general, and the Hopf clauses of the lemma are not claimed there.
 
-*Step 2: Connection restriction.*
-The connection $A_n$ on $\mathcal{S}_n$ is determined by the comultiplication
-$\Delta'$ on $T(A)$ ([jet prolongation](#prop:jet-prolongation)).  Restricting $\Delta'$
-along $r_n$ recovers the original $\Delta$ on $A$, which corresponds to
-the connection $A_{n-1}$ on $\mathcal{S}_{n-1}$.  Hence $A_{n-1}$ satisfies the
-Hermitian Yang--Mills equations on $\mathcal{S}_{n-1}$ as it did at level $n{-}1$.
+*Step 2: the base level.* At $n = 1$ the restriction returns $A_0 = A$ with its own Hopf structure, its Frobenius form and the vanishing condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$, so $(\mathbf{C}, A_0, \tau)$ is the original quantum observable universe. At $n \ge 2$ the object $A_{n-1}$ is a tangent algebra, which carries no Frobenius form required by the jet prolongation, and the lemma claims only its Hopf structure.
 
-*Step 3: The base level.*
-At $n = 1$ the restricted object is $A_0 = A$ itself, so its Frobenius form and the
-vanishing condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ are those of the
-original :refterm[quantum observable universe]{#quantum-observable-universe}. At $n \ge 2$ the object $A_{n-1}$ carries no
-required Frobenius form, and nothing further is claimed.
+*Step 3: the compression and its algebraic properties.* Because $r_n \circ \ell_n = \mathrm{id}$, the map $e_n = \ell_n \circ r_n$ is an idempotent on $A_n$: it projects onto the copy of $A_{n-1}$ and kills the complement. The compression $\mathfrak{d}_n(\varphi) = r_n \circ \varphi \circ \ell_n$ reads off the block of $\varphi$ that maps this copy to itself. Three consequences follow.
 
-*Step 4: The :refterm[descent]{#descent} homomorphism.*
-Since $r_n \circ \ell_n = \mathrm{id}$, the map $e_n = \ell_n \circ r_n$ is an idempotent on $A_n$. For any $\psi \in \mathrm{End}_{\mathbf{C}}(A_{n-1})$ one has
-$\mathfrak{d}_n(\ell_n \circ \psi \circ r_n) = \psi$, so $\mathfrak{d}_n$ is surjective, and $\ell_n \circ \psi \circ r_n$ commutes with $e_n$.
-If $\varphi$ and $\varphi'$ commute with $e_n$, then
-$\mathfrak{d}_n(\varphi \circ \varphi') = r_n \circ \varphi \circ \varphi' \circ \ell_n = r_n \circ \varphi \circ e_n \circ \varphi' \circ \ell_n = \mathfrak{d}_n(\varphi) \circ \mathfrak{d}_n(\varphi')$,
-where the middle step uses $\varphi' \circ \ell_n = \varphi' \circ e_n \circ \ell_n = e_n \circ \varphi' \circ \ell_n$. Also $\mathfrak{d}_n(\mathrm{id}) = \mathrm{id}$. Hence $\mathfrak{d}_n$ restricted to $\mathrm{End}_{\mathbf{C}}(A_n)^{e_n}$ is a surjective algebra homomorphism.
-Without the commutation hypothesis, multiplicativity fails: for $A_n = \mathbf{1}^{\oplus 2}$, $A_{n-1} = \mathbf{1}$ with $\ell_n$ and $r_n$ the first inclusion and projection, the off-diagonal matrix units $E_{12}$ and $E_{21}$ satisfy $\mathfrak{d}_n(E_{12} E_{21}) = 1$ while $\mathfrak{d}_n(E_{12})\,\mathfrak{d}_n(E_{21}) = 0$.
-In the archimedean realisation $r_n = \ell_n^{\dagger}$ with $\ell_n^{\dagger}\ell_n = \mathrm{id}$. Then $\mathfrak{d}_n(\varphi)^{\dagger} = \ell_n^{\dagger}\varphi^{\dagger}\ell_n = \mathfrak{d}_n(\varphi^{\dagger})$, and $e_n = \ell_n\ell_n^{\dagger}$ is self-adjoint, so the commutant of $e_n$ is closed under $\dagger$. The argument above therefore makes $\mathfrak{d}_n$ a surjective $*$-homomorphism on that commutant.
+Surjectivity: for $\psi \in \mathrm{End}_{\mathbf{C}}(A_{n-1})$, the endomorphism $\ell_n \circ \psi \circ r_n$ compresses back to $r_n \ell_n \psi r_n \ell_n = \psi$, and it commutes with $e_n$. So $\mathfrak{d}_n$ is surjective, and remains surjective on the block-diagonal subalgebra $\mathrm{End}_{\mathbf{C}}(A_n)^{e_n}$.
 
-*Step 5: Equivariance.*
-The $\mathrm{SU}(2)$-action on sections at level $n$ is the adjoint
-representation of the Hopf algebra; since $r_n$ is a Hopf algebra
-morphism, $r_n(h_{(1)}\, a\, S(h_{(2)})) = r_n(h)_{(1)}\, r_n(a)\, S(r_n(h)_{(2)})$, using $(r_n \otimes r_n)\Delta = \Delta r_n$ and $r_n S = S r_n$. With $\rho_n(x) = \mathrm{ad}_{\ell_n x}$ and $\rho_{n-1}(x) = \mathrm{ad}_x$ for $x \in A_{n-1}$, and $r_n \ell_n = \mathrm{id}$, this gives $r_n \circ \rho_n(x) = \rho_{n-1}(x) \circ r_n$; the same computation for the Hopf morphism $\ell_n$ gives $\rho_n(x) \circ \ell_n = \ell_n \circ \rho_{n-1}(x)$. For any $a, b$,
-$\mathfrak{d}_n(\rho_n(a) \circ \varphi \circ \rho_n(b)) = r_n \circ \rho_n(a) \circ \varphi \circ \rho_n(b) \circ \ell_n = \rho_{n-1}(a) \circ \mathfrak{d}_n(\varphi) \circ \rho_{n-1}(b)$.
-The adjoint action $\varphi \mapsto \sum \rho_n(h_{(1)}) \circ \varphi \circ \rho_n(S h_{(2)})$ is a finite sum of such terms, so $\mathfrak{d}_n$ intertwines the adjoint actions at levels $n$ and $n{-}1$. Each $\rho_n(h)$ commutes with $e_n$, so the action preserves the block-diagonal subalgebra.
-$\square$
+Multiplicativity on the block-diagonal part: if $\varphi'$ commutes with $e_n$ then $\varphi' \circ \ell_n = \varphi' \circ e_n \circ \ell_n = e_n \circ \varphi' \circ \ell_n$, since $e_n \ell_n = \ell_n$. Hence
+$$
+  \mathfrak{d}_n(\varphi \circ \varphi') = r_n \varphi \varphi' \ell_n = r_n \varphi\, \ell_n r_n\, \varphi' \ell_n = \mathfrak{d}_n(\varphi) \circ \mathfrak{d}_n(\varphi'),
+$$
+and $\mathfrak{d}_n(\mathrm{id}) = r_n \ell_n = \mathrm{id}$. So on $\mathrm{End}_{\mathbf{C}}(A_n)^{e_n}$ the compression is a surjective algebra homomorphism. The commutation is needed because, without it, the product $\varphi\varphi'$ can pass through the complement of $A_{n-1}$ and come back, a contribution the product of the compressions does not see. For $A_n = \mathbf{1}^{\oplus 2}$, $A_{n-1} = \mathbf{1}$, with $\ell_n$, $r_n$ the first inclusion and projection, the matrix units give $\mathfrak{d}_n(E_{12} E_{21}) = 1$ while $\mathfrak{d}_n(E_{12})\,\mathfrak{d}_n(E_{21}) = 0$.
+
+No surjective algebra homomorphism on all of $\mathrm{End}$ in the isotypic case: if $A_n \cong X^{\oplus k}$ and $A_{n-1} \cong X^{\oplus j}$ with $X$ simple, $\mathrm{End}_{\mathbf{C}}(X) = K$ a field and $0 < j < k$, then the endomorphism algebras are $M_k(K)$ and $M_j(K)$. A surjective algebra homomorphism $f\colon M_k(K) \to M_j(K)$ has a two-sided ideal as kernel, proper since $M_j(K) \neq 0$, and $M_k(K)$ is simple, so $f$ would be an isomorphism. The matrix size of a simple Artinian ring is an invariant by the Wedderburn–Artin theorem \cite{wedderburn1908}, so $k = j$, a contradiction. This is why the lemma restricts the compression to the block-diagonal subalgebra.
+
+The archimedean case is the same computation with adjoints. There $\ell_n$ is an isometry and $r_n = \ell_n^{\dagger}$, so $\mathfrak{d}_n(\varphi)^{\dagger} = \ell_n^{\dagger}\varphi^{\dagger}\ell_n = \mathfrak{d}_n(\varphi^{\dagger})$. The idempotent $e_n = \ell_n\ell_n^{\dagger}$ is self-adjoint, so its commutant is closed under $\dagger$ and is a $*$-subalgebra, and the argument above makes $\mathfrak{d}_n$ a surjective $*$-homomorphism from it onto $B(H_{n-1})$. The final sentence of the lemma transfers this to the section algebras $\Gamma(J^1 \mathcal{S}_n, \mathrm{SU}_{q_n}(2))$ through their identification with these operator algebras by the fibre functor; that identification is taken as given and not re-derived.
+
+*Step 4: equivariance.* A Hopf morphism respects the adjoint action because the action is built from multiplication, comultiplication and antipode, all of which it preserves: $r_n(h_{(1)}\, a\, S(h_{(2)})) = r_n(h)_{(1)}\, r_n(a)\, S(r_n(h)_{(2)})$, using $(r_n \otimes r_n)\Delta = \Delta r_n$ and $r_n S = S r_n$. Let $A_{n-1}$ act on $A_n$ through $\ell_n$, $\rho_n(x) = \mathrm{ad}_{\ell_n x}$, and on itself by $\rho_{n-1}(x) = \mathrm{ad}_x$. Then $r_n \ell_n = \mathrm{id}$ turns the displayed identity into $r_n \circ \rho_n(x) = \rho_{n-1}(x) \circ r_n$, and the same computation for $\ell_n$ gives $\rho_n(x) \circ \ell_n = \ell_n \circ \rho_{n-1}(x)$. Sandwiching,
+$$
+  \mathfrak{d}_n\bigl(\rho_n(a) \circ \varphi \circ \rho_n(b)\bigr) = r_n \rho_n(a)\, \varphi\, \rho_n(b) \ell_n = \rho_{n-1}(a) \circ \mathfrak{d}_n(\varphi) \circ \rho_{n-1}(b).
+$$
+The adjoint action on endomorphisms, $\varphi \mapsto \sum \rho_n(h_{(1)}) \circ \varphi \circ \rho_n(S h_{(2)})$, and group conjugation are finite sums of such sandwiches, so $\mathfrak{d}_n$ intertwines them. The two intertwining relations also give $\rho_n(x) e_n = \ell_n \rho_{n-1}(x) r_n = e_n \rho_n(x)$, so each $\rho_n(x)$ commutes with $e_n$ and the actions preserve the block-diagonal subalgebra. $\square$
+
+*Interpretation.* In the gauge-theoretic reading the comultiplication of $A_n$ encodes a connection on $\mathcal{S}_n$, and restricting along $r_n$ recovers the comultiplication of $A_{n-1}$, which corresponds to the connection on $\mathcal{S}_{n-1}$. This reading is not used in the proof.

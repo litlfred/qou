@@ -207,7 +207,7 @@ theorem hecke_not_splits_at_neg_one {R : Type u} [CommRing R] [Nontrivial R]
     extension splits vacuously.
 
     It is **not** an added assumption in the QOU setting.
-    `QOU.GroundRing.instNontrivialR_q` records that `R_q` is not the zero ring,
+    `GroundRing.instNontrivialR_q` records that `R_q` is not the zero ring,
     so the hypothesis is discharged rather than assumed. Cited rather than
     re-derived — the fact has one home, next to `R_q` itself. -/
 
@@ -218,8 +218,8 @@ theorem hecke_not_splits_at_neg_one {R : Type u} [CommRing R] [Nontrivial R]
     than about some ring that might be trivial. It is still a statement about
     normalisation A at a root of unity, which `def:aether-parameter` excludes
     — not about any `q` a QOU admits. -/
-theorem groundRing_not_splits_at_neg_one (q : QOU.GroundRing.R_q) (hq : q = -1) :
-    ¬ Splits q (-1) (1 : QOU.GroundRing.R_q) :=
+theorem groundRing_not_splits_at_neg_one (q : GroundRing.R_q) (hq : q = -1) :
+    ¬ Splits q (-1) (1 : GroundRing.R_q) :=
   hecke_not_splits_at_neg_one q hq
 
 end QOU.Mathlib.HeckeExtOne

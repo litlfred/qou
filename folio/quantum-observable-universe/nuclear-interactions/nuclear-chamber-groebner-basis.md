@@ -9,7 +9,7 @@ $$
 
 indexing the commutative polynomial generators $(x_p, x_n, x_d, x_t, x_h, x_\alpha)$ of :refterm[proton]{#categorical-proton}, :refterm[neutron]{#categorical-neutron}, deuteron, triton, helion, and $\alpha$-particle counts under conservation of $(Z, N)$. Let $I_{A_0} = \langle x^{g^+} - x^{g^-} : A_0 g = 0 \rangle$ denote the associated toric ideal \cite{conti-traverso1991,sturmfels-thomas1997}, and write $c = (0, 0, -B_d, -B_t, -B_h, -B_\alpha) \in R^6$ for the cluster cost vector reduced modulo the row span of $A_0$.
 
-1. **Graver and Gröbner fan structure.** Over $\mathbb{Q}$, the integer kernel $\ker_{\mathbb{Z}}(A_0)$ admits $28$ unsigned primitive Graver binomials \cite{graver1975} ($17$ unsigned circuits), a $27$-element unsigned universal Gröbner basis (excluding only $x_\alpha - x_p x_n x_d$), and $73$ full-dimensional Gröbner fan chambers in $R^6 / \mathrm{row}(A_0) \cong R^4$.
+1. **Graver and Gröbner fan structure.** Over $\mathbb{Q}$, the integer kernel $\ker_{\mathbb{Z}}(A_0)$ admits $28$ unsigned primitive Graver binomials \cite{graver1975} ($17$ unsigned circuits), a $27$-element unsigned universal Gröbner basis (excluding only $x_\alpha - x_p x_n x_d$), and $73$ full-dimensional Gröbner fan chambers in $R^6 / \mathrm{row}(A_0) \cong R^4$; these counts are the output of an exact finite enumeration of $\ker_{\mathbb{Z}}(A_0)$ attached to this proposition.
 
 2. **Physical chamber $\mathcal{C}_{\mathrm{phys}}$ and $11$-rule reduced Gröbner basis.** Whenever $(B_d, B_t, B_h, B_\alpha) \in R^4$ satisfies the five irredundant facet inequalities
 
@@ -38,8 +38,6 @@ $$
     x_h^2 &\to x_p^2 x_\alpha . &
   \end{aligned}
 $$
-
-Both the bare and tower-resummed :refterm[aether]{#aether} binding energies at $q_0$ lie strictly inside $\mathcal{C}_{\mathrm{phys}}$.
 
 3. **Drip-line dissociation and integer parity monomers.** Reduction modulo $\mathcal{G}_{\mathrm{phys}}$ carries ${}^5\mathrm{He}$ ($x_p^2 x_n^3$) deterministically to the irreducible degree-$2$ disconnected normal form $x_\alpha x_n$, while mapping ${}^{12}\mathrm{C}$ ($x_p^6 x_n^6 \mapsto x_\alpha^3$), ${}^{14}\mathrm{N}$ ($x_p^7 x_n^7 \mapsto x_d x_\alpha^3$), ${}^9\mathrm{Be}$ ($x_p^4 x_n^5 \mapsto x_n x_\alpha^2$), and ${}^9\mathrm{B}$ ($x_p^5 x_n^4 \mapsto x_p x_\alpha^2$) to integer cluster normal forms without fractional continuous-relaxation artifacts.
 

@@ -1,4 +1,4 @@
-*Argument sketch.* *The count.* $H^1(\text{Bring}) = 2W$ is a polarised weight-1 Hodge structure.
+*Argument sketch.* *The count.* $H^1(\text{Bring}) = 2(W \otimes \mathrm{sgn})$ ([sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading)) is a polarised weight-1 Hodge structure.
 The $W$-isotypic part is the tensor $W \otimes \mathbb{C}^2$, with the $\mathbb{C}^2$
 the Hodge multiplicity plane ($H^{1,0} \oplus H^{0,1}$). A polarised rank-2
 weight-1 Hodge structure has two real moduli — an overall **scale** and a

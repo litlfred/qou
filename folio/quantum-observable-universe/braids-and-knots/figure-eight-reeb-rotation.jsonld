@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-figure-eight-reeb-rotation",
@@ -32,7 +31,7 @@
     "volume-conjecture",
     "lepton-channel-rotation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.figure_eight_unitary_on_standard",
+  "leanRef": "qou:QOU.BraidsAndKnots.figureEightOp_eigenvalue_unit_modulus",
   "text": "figure-eight-reeb-rotation.md",
   "leanSource": "figure-eight-reeb-rotation.lean",
   "provenance": "authored"

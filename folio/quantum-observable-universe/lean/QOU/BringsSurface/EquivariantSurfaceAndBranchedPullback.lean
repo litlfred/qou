@@ -74,10 +74,10 @@ namespace QOU.BringsSurface.EquivariantSurfaceAndBranchedPullback
 
 open MulAction Equiv Relation
 open QOU.BringRegularMap
-open QOU.RiemannSurface.CombinatorialMapQuotient
-open QOU.RiemannSurface.CombinatorialMapEuler
-open QOU.RiemannSurface.MapGenusNonneg
-open QOU.RiemannSurface.VoltageLift
+open CombinatorialMapQuotient
+open CombinatorialMapEuler
+open MapGenusNonneg
+open VoltageLift
 open QOU.BringsSurface.GenusFourFromEquivariantMap
 open QOU.BringsSurface.A5LeastHyperbolicChi
 
@@ -190,7 +190,9 @@ theorem quotient_orbit_euler_eq (M : OrientableCombinatorialSurface D)
     2 - 2 * ((M.quotient_surface hσ hα hfreeE).genus : ℤ) := by
   rw [card_cycleOrbits_eq hσ, card_cycleOrbits_eq hα, card_cycleOrbits_eq (hσ.mul hα),
     quotPerm_mul hσ hα]
-  exact (M.quotient_surface hσ hα hfreeE).euler_char_eq_two_sub_two_genus
+  simpa only [euler_char, num_vertices, num_edges, num_faces, quotient_surface,
+    numCycles_eq_natCard] using
+    (M.quotient_surface hσ hα hfreeE).euler_char_eq_two_sub_two_genus
 
 end OrientableCombinatorialSurface
 
@@ -572,7 +574,7 @@ variable {D : Type*} [Fintype D] [DecidableEq D]
 /-- `c(bary_sigma σ α) = c(σ) + c(α) + c(σ * α)`. -/
 theorem numCycles_bary_sigma (σ α : Perm D) :
     numCycles (bary_sigma σ α) = numCycles σ + numCycles α + numCycles (σ * α) := by
-  unfold numCycles
+  simp only [numCycles_eq_natCard]
   rw [Nat.card_congr (bary_vertices_equiv σ α), Nat.card_sum, Nat.card_sum]
   dsimp only [Cycles]
   omega
@@ -580,7 +582,7 @@ theorem numCycles_bary_sigma (σ α : Perm D) :
 /-- `c(bary_alpha σ α) = 3 · |D|`. -/
 theorem numCycles_bary_alpha (σ α : Perm D) :
     numCycles (bary_alpha σ α) = 3 * Fintype.card D := by
-  unfold numCycles
+  simp only [numCycles_eq_natCard]
   rw [Nat.card_congr (bary_edges_equiv σ α), Nat.card_prod,
     Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_fin]
   omega
@@ -588,7 +590,7 @@ theorem numCycles_bary_alpha (σ α : Perm D) :
 /-- `c(bary_sigma σ α * bary_alpha σ α) = 2 · |D|`. -/
 theorem numCycles_bary_faces (σ α : Perm D) :
     numCycles (bary_sigma σ α * bary_alpha σ α) = 2 * Fintype.card D := by
-  unfold numCycles
+  simp only [numCycles_eq_natCard]
   rw [Nat.card_congr (bary_faces_equiv σ α), Nat.card_prod,
     Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_bool]
   omega

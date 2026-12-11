@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "turaev2010",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/turaev5.pdf",
+  "sha256": "fbea62977467a9d575d089059a7d118dc9c570019fd06b708ca8ad26f81007f8"
+ },
+ "provenance": {
+  "title": "Quantum Invariants of Knots and 3-Manifolds",
+  "year": 2010
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

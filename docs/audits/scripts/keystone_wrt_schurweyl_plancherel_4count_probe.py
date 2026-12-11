@@ -33,6 +33,9 @@ open object, not a closure.
 
 Float64 is sufficient: W_λ ~ O(0.1), compared to the canonical table at 5 sig figs.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import json
 import os
 
@@ -56,7 +59,7 @@ import os
 # migrated in this commit. Tracked as bean `qou-tekx`; see also `qou-2whe` for
 # why nothing flagged any of them (docs/audits/scripts/ is outside the
 # hardcoded-literal audit's scan root).
-Q0 = 1.1099785955541805  # B (CODATA-2018 muon); pinned to the #2603 witness's
+Q0 = _NI.Q0_MUON_PIN_CODATA2018  # B (CODATA-2018 muon); pinned to the #2603 witness's
                          # frame -- see the block above before changing it
 
 # WRT false-theta colour components Ψ̃₃₀^(a)(1/q₀), from #2603 witness

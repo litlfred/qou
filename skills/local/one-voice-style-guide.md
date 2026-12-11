@@ -8,6 +8,8 @@ triggers:
   - "author voice"
   - "narrative style"
   - "before committing narrative"
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # One-Voice Style Guide — Author Voice Profile
@@ -218,6 +220,24 @@ sentences in scholarly voice — on its current status and possible routes.
 
 Check: `bun run folio/pipeline/paper-commentary-audit.ts <chapter-dir>`.
 
+### Timeless present: never narrate superseded prototypes or older failures of this paper (STRICT, owner 2026-12-01)
+
+Paper prose speaks in the **timeless present** about the live mathematical model and its live comparison with experiment (including live open discrepancies, which anti-fit honesty requires). It **never** narrates deprecated internal approximations, abandoned prototypes, or older failures of *this* paper:
+
+- **Forbidden (internal self-history):** *"improving on an earlier one-dimensional chain that under-predicted heavy binding by $69\%$"*, *"replacing an earlier two-parameter ansatz"*, *"the older muon relation"*, *"unlike the former wrapper"*, *"compared with an earlier calculation in this paper"*. Revision history of this manuscript belongs strictly in `.ts` `authorNotes`, git commits, or `docs/audits/`.
+- **Permitted and distinct (external literature):** Contrasting the model in a scholarly remark or historical paragraph with **external** theories or failures in the published literature, explicitly attributed via `\cite{...}` (for example, Thomson's 1867 vortex-atom programme and its abandonment `\cite{thomson1867vortexatoms,kragh2002vortexatom}`, or semi-empirical liquid-drop fits).
+
+Enforced mechanically by `folio/pipeline/paper-commentary-audit.ts` (`commentary-corpus-history`) and `folio/pipeline/negative-voice-audience-audit.ts` (`voice-no-internal-discussion:agent-to-editor`).
+
+### Opening & key-results approachability rule (STRICT, owner 2026-12-01)
+
+Chapter openings (`lead: true`) and overview / key-results sections are the cold reader's entry point and must satisfy four additional constraints:
+
+1. **Concrete geometric picture before machinery (`H2`, `H3`).** Open on the physical/mathematical question and the strand/knot/network picture in plain language — never on unanchored categorical slogans or tables of *particle words* and *states* before those concepts have been introduced.
+2. **Zero `Status:` / `Class:` audit-log fragments.** Weave derivation status (*proved from the axioms*, *conditional on named premises*, *selected across a finite scan*, *still open*) naturally into complete English sentences.
+3. **Zero undefined forward glyphs or internal slang.** Do not drop raw symbols (`\dim\tau(V) = 2`, `Q = 2/3`, `\tau_0(T_i) = 0`, `z_D`) or internal shorthand (`a selected cell`, `the derived mass tower`) ahead of their definitions.
+4. **Unit-free human context alongside precision figures.** Pair parts-per-million / parts-per-billion figures with plain percentages or experimental standard-deviation context so a mathematician or general scientific reader can gauge every comparison immediately.
+
 ## Title Conventions (chapter / section / subsection)
 
 Titles are the table-of-contents face of the paper's story. Three
@@ -246,8 +266,137 @@ pass) plus an agent coherence pass:
 (` : vs`, ` : generation`, ` : characterisation`, ` : comparison`)
 left by the chapter-restructure migration is meaningless out of context
 and is a hard defect. Run
-`bun run content/pipeline/qa-section-title-audit.ts` before committing
-chapter-manifest changes.
+`bun run cat-harness-tools/pipeline/qa-section-title-audit.ts` before committing
+chapter-manifest changes. (Note: the bilingual Franco-Russian terminal section
+headings below — `Задачи: Worked Problems`, `Notes et remarques: Notes and Remarks`,
+and `Compléments sur <sujet>: Complements on <Topic>` — attach the colon directly
+to the Cyrillic/French prefix with a capitalised multi-word subtitle after `: `,
+so they never match the ` : <lowercase-tag>` auto-split defect.)
+
+## Franco-Russian Pure-Mathematics Chapter Architecture (`Spine → Задачи → Notes et remarques / Compléments`, STRICT, owner 2026-12-08)
+
+Pure-mathematics chapters and pure-mathematics chapter slices follow a three-part
+chapter silhouette uniting the Bourbaki / Grothendieck–Dieudonné (*EGA* / *SGA*)
+deductive spine and end-of-chapter *Compléments* with the Russian *задачник*
+(*Задачи*) tradition of concrete worked instantiations:
+
+```
+1. Deductive Spine      (body sections: def / lem / prop / thm / prf / cor / conj)
+2. Worked Problems      (sec:<chapter>-zadachi:      "Задачи: <locale translation>")
+3. EGA/SGA Commentary   (sec:<chapter>-complements:  "Notes et remarques: ..." or "Compléments sur ...: ...")
+```
+
+### 1. Exact Chapter & Section Scope (`FRANCO_RUSSIAN_MATH_SCOPE` — Physics Excluded)
+
+- **In-scope full pure-mathematics chapters (`10`):**
+  `quantum-universes` (Ch 1), `quantum-observable-universes` (Ch 2),
+  `models-of-qous` (Ch 3), `lifting-and-descent` (Ch 4),
+  `braids-and-knots` (Ch 5), `quantum-networks-and-entanglement` (Ch 6),
+  `brings-surface` (Ch 7), `mass-endomorphism` (Ch 10),
+  `climax-volume-mass` (Ch 11), and `appendix-surreals` (Annex D).
+- **In-scope pure-mathematics section slices of bridge chapters (`3`):**
+  - `knots-particles-confinement` (Ch 8): **only `§§8.1–8.6`**
+    (`sec:interactions-are-pairwise`, `sec:nucleon-derivation`,
+    `sec:hadron-algebra`, `sec:skein-particle-generation`,
+    `sec:borromean-reidemeister`, `sec:confinement-level`). Particle,
+    electroweak, and nuclear-shell sections `§§8.7–8.12` remain inline.
+  - `mass-theory` (Ch 12): **only algebraic/analytic sections `§§12.1–12.47`**
+    (all sections preceding `sec:mass-physical-face`). Both
+    `sec:mass-physical-face` and `sec:mass-open-problems` remain untouched.
+  - `information-theory` (Ch 21): **only pure-mathematics complexity, dynamics,
+    bandwidth, and spectral sections** (`sec:info-time-computation`,
+    `sec:golden-julia-dynamics`, `sec:skein-trace-bandwidth-rigidity`,
+    `sec:q-heat-kernel-analysis`, `sec:incompleteness-horizon`). Physics,
+    thermodynamics, and cosmology sections (`sec:info-emergent-gravity`,
+    `sec:speed-of-light`, `sec:optical-fibre-1d-qou`,
+    `sec:planck-scale-computation`, `sec:stat-mech`, `sec:phase-transitions`,
+    `sec:horizons-aeons`, `sec:swampland-connections`,
+    `sec:info-geometry-variants`) remain inline.
+- **Strictly excluded (`0` `ex:*` or `rem:*` relocated — `"does not apply to phys"`):**
+  All `9` physics, phenomenology, and chemistry chapters (`nuclear-interactions`,
+  `gravity-spacetime`, `predicted-spectra`, `observations`,
+  `molecular-construction`, `organic-chemistry`, `fluid-dynamics`,
+  `stochastic-mechanics`, `measurement-observation`), `eightfold-way` (Ch 9),
+  front matter (`introduction`, `authors-note`), and reference/code annexes
+  (`appendix-knot-periodic-table`, `appendix-mass-binding-algorithms`,
+  `appendix-standard-model`, `appendix-formalisation-notes`, `notation`,
+  `appendix-classical-results`). In excluded chapters, inline `ex:*` and `rem:*`
+  blocks beside empirical tables, residuals, and physical mechanisms remain in
+  place.
+
+### 2. Placement & Spine-Coupling Rules (`0` Forward References)
+
+1. **Deductive Spine (`body sections`).** Body sections in in-scope pure-math
+   chapters/slices carry `introduction` / `prose` openers, `definition`,
+   `lemma`, `proposition`, `theorem`, `proof`, `corollary`, `conjecture`,
+   `algorithm`, and `computation` blocks — plus **only spine-coupled `ex:*` and
+   `rem:*` blocks** that at least one downstream mathematical spine block in the
+   **same chapter** references (`uses[]`, `interprets`, `of`, or `(#ex:...)` /
+   `(#rem:...)`). Keeping spine-coupled `ex:*`/`rem:*` ahead of their dependent
+   theorems (or promoting Lean-backed mathematical remarks to `lemma` /
+   `proposition`) guarantees **`0` intra-chapter forward references (`L4b`)**.
+2. **Worked Instantiations (`sec:<chapter>-zadachi`).** Every sink `example`
+   (`ex:*`) block in an in-scope pure-math chapter/slice (`0` same-chapter
+   spine dependents) is placed in `sec:<chapter>-zadachi` immediately after the
+   deductive spine (and before `Notes et remarques` / `Compléments`), ordered
+   topologically and in chapter reading order:
+   - Single section (`<= 35` blocks): **`Задачи: Worked Problems`**
+   - Sub-split sections or subsections (`> 35` blocks, each `<= 35` blocks and
+     always $\ge 2$ subsections if nested): **`Задачи: Worked Problems on <Topic>`**
+   - **Script discipline (STRICT):** Always write authentic Russian Cyrillic
+     **`Задачи:`** (UTF-8 `U+0417 U+0430 U+0434 U+0430 U+0447 U+0438`),
+     **NEVER** Latin transliteration `"Zadachi:"`.
+3. **EGA/SGA Commentary (`sec:<chapter>-complements`).** Every sink `remark`
+   (`rem:*`) block in an in-scope pure-math chapter/slice (`0` same-chapter
+   spine dependents, and not depended on by a `Задачи` block that appears after
+   it) is placed at the end of the chapter after `Задачи`, ordered
+   topologically so any remark $R_1$ referenced by remark $R_2$ precedes $R_2$:
+   - Single terminal section (`<= 35` remarks):
+     **`Notes et remarques: Notes and Remarks`**
+   - Sub-split topical sections or subsections (`> 35` remarks, each `<= 35`
+     blocks):
+     **`Compléments sur <sujet français accentué>: <locale translation>`**
+     (authentic French accents and articles required — e.g.,
+     *`Compléments sur la surface de Bring: Complements on Bring's Surface`*,
+     *`Compléments sur l'algèbre d'Iwahori–Hecke: Complements on the Iwahori–Hecke Algebra`*;
+     never unaccented `"Complements sur ..."`). Keep titles concise ($\le 1$
+     comma) for `qa-section-title-audit.ts`.
+4. **Explicit sentence-1 back-links (no bare deictics).** Every block placed in
+   `Задачи` or `Notes et remarques` / `Compléments` must stand on its own miles
+   from its parent theorem:
+   - `rem:*` blocks must carry `interprets:` in `.ts` AND open paragraph 1 with
+     an explicit markdown back-link (`In [Theorem 5.4](#thm:jones-markov-trace), …`).
+   - `ex:*` blocks in `Задачи` must carry `uses:` in `.ts` AND open paragraph 1
+     with an explicit markdown back-link (`For [Definition 1.2](#def:quantum-universe), …`).
+   - Unanchored deictic openers (*"In the theorem above"*, *"The preceding
+     definition"*, *"This proposition shows"*, bare *"Here …"*) without a
+     sentence-1 `](#...)` link are flagged by `ega-sga-remarks-audit.ts`.
+
+### 3. Multi-Locale Section-Header Convention (`en, ar, es, fr, ru, zh`)
+
+Across all six locales configured in `index.config.json` (`defaultLocale: "en"`,
+`supportedLocales: ["ar", "es", "fr", "ru", "zh"]`), translators in
+`translations/<locale>/*.po` **preserve the Russian Cyrillic or accented French
+prefix before `:` verbatim** and translate only the `<locale translation>`
+subtitle after `: `:
+
+| Canonical `en` Section Title | `ar` (العربية) | `es` (Español) | `fr` (Français) | `ru` (Русский) | `zh` (中文) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `Задачи: Worked Problems` | `Задачи: مسائل محلولة` | `Задачи: Problemas resueltos` | `Задачи: Problèmes résolus` | `Задачи: Проработанные задачи` | `Задачи: 演算习题` |
+| `Задачи: Worked Problems on <Topic>` | `Задачи: مسائل محلولة حول <الموضوع>` | `Задачи: Problemas resueltos sobre <tema>` | `Задачи: Problèmes résolus sur <sujet>` | `Задачи: Проработанные задачи по теме <тема>` | `Задачи: 关于<主题>的演算习题` |
+| `Notes et remarques: Notes and Remarks` | `Notes et remarques: ملاحظات وتعليقات` | `Notes et remarques: Notas y observaciones` | `Notes et remarques: Notes et commentaires` | `Notes et remarques: Примечания и замечания` | `Notes et remarques: 注记与评注` |
+| `Compléments sur <sujet>: Complements on <Topic>` | `Compléments sur <sujet>: تكميلات حول <الموضوع>` | `Compléments sur <sujet>: Complementos sobre <tema>` | `Compléments sur <sujet>: Compléments et notes sur <sujet>` | `Compléments sur <sujet>: Дополнения: <тема>` | `Compléments sur <sujet>: 关于<主题>的补充与注记` |
+
+**LaTeX (`pdflatex`) & HTML support:** `folio/quantum-observable-universe/latex/layout.tex`
+and `scripts/build-paper-pdf.sh` load `[T2A,T1]{fontenc}` (keeping `T1` as
+`\encodingdefault` while binding Cyrillic LICR commands via
+`\DeclareTextSymbolDefault{...}{T2A}` onto `cm-super` Type 1 vector fonts, with
+`texlive-lang-cyrillic` in `.github/workflows/paper-pdf.yml`), so raw UTF-8
+`Задачи` and accented French `Compléments` render natively in section headers,
+running heads, `\tableofcontents`, and Unicode PDF bookmarks.
+
+**Mechanical check:** `bun run folio/pipeline/ega-sga-remarks-audit.ts` (see
+`one-voice-audit.md`).
 
 ## Chapter Context Snippets
 

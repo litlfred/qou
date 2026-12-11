@@ -12,7 +12,7 @@ Particles are modelled as knots and links in this setting. The
 dictionary is a naming convention for constructions inside the model,
 in the way a topologist calls a particular knot "the trefoil": a loop
 with no crossings is the lightest, most elusive particle, the
-:refterm[neutrino]{#neutrino-knot}; a single over–under knot, the trefoil, is the :refterm[electron]{#electron-knot}; two
+:refterm[neutrino]{#neutrino-knot}; the three-strand braid $\sigma_0\sigma_1\sigma_0$, whose closure is a Hopf link, is the :refterm[electron]{#electron-knot}; two
 loops linked once, the Hopf link, is the strong binding of quarks;
 three loops linked so that no two are directly joined, the Borromean
 rings, is the :refterm[proton]{#categorical-proton} or :refterm[neutron]{#categorical-neutron}. The same objects can be read as
@@ -69,8 +69,8 @@ invariants can be read off closed braids through a Markov trace. Four
 scope boundaries fix what is and is not claimed: every Frobenius object
 used in the construction has finite rank; the proton-to-electron ratio
 $m_{\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes
-the evaluation point $q_0$, not as a derived output (the older muon
-relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is kept as a
+the evaluation point $q_0$, not as a derived output (the figure-eight muon
+relation $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is recorded as a
 labelled calibration, not a derivation;
 [which pin the numbers use](#rem:epistemic-status-of-calibrations)); the overall magnitude
 of nuclear binding energies is open; and a derivation of the
@@ -100,22 +100,24 @@ The :refterm[photon]{#photon} stands apart. It is not a knot but a blend of the 
 simplest operations,
 
 $$
-  \gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1},
+  \gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1} \in H_3(q),
 $$
 
-the identity together with the elementary crossings $\sigma_0$,
-$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. This is what lets light build matter:
+an element of $H_3(q)$, the Iwahori–Hecke algebra of three-strand braids: the identity together with the elementary crossings $\sigma_0$,
+$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. So $\gamma$ lies on the affine
+$3$-plane $1 + W$ through the identity, with $(\varphi_0, \varphi_1, \varphi_{01})$ linear
+coordinates on $W = \mathrm{span}(\sigma_0, \sigma_1, \sigma_0\sigma_1^{-1})$; $W$ is the tangent space at $1$ of the photon family, where infinitesimal photons multiply by adding their weights. This is what lets light build matter:
 when two photons meet, their terms multiply out under the quadratic
 relation and reach every operator of a six-element basis of
 $H_3(q)$ ([pair production](#prop:gamma-gamma-generates-particles)).
 The embeddability bound on the genus-four surface keeps the operator
 content at exactly that six-dimensional algebra, so the list of
 elementary interactions is finite.
-[Table](#tbl:intro-gg-hadron-highlights) summarises the resulting
-two-photon :refterm[hadron]{#hadron} and nuclear-junction invariants evaluated at $q_0$,
-and [Table](#tbl:intro-eightfold-status) records which Eightfold Way and
-first-generation multiplet statements are proved over generic
-commutative rings and which rest on assumed or open inputs.
+Two tables in the section for physicists, which follows this
+section, summarise the resulting two-photon :refterm[hadron]{#hadron} and
+nuclear-junction invariants evaluated at $q_0$, and record which
+Eightfold Way and first-generation multiplet statements are proved
+over generic commutative rings and which rest on assumed or open inputs.
 
 One object recurs at the framework's hardest edges: an obstruction
 class, the precise measure of when local data fails to extend

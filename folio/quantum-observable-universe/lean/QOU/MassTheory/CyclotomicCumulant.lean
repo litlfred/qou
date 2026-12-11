@@ -64,7 +64,18 @@ lemma m2_mul (P Q : ℚ[X]) : m2 (P * Q) = m2 P * m0 Q + 2 * (m1 P * m1 Q) + m0 
   simp only [m2, m1, m0, θ_mul, θ_add, eval_add, eval_mul]; ring
 
 theorem κ2_mul {P Q : ℚ[X]} (hP : m0 P ≠ 0) (hQ : m0 Q ≠ 0) : κ2 (P * Q) = κ2 P + κ2 Q := by
-  unfold κ2; rw [m0_mul, m1_mul, m2_mul]; field_simp; ring
+  unfold κ2; rw [m0_mul, m1_mul, m2_mul]
+  generalize m0 P = A at hP ⊢; generalize m0 Q = B at hQ ⊢
+  generalize m1 P = C; generalize m1 Q = D; generalize m2 P = E; generalize m2 Q = F
+  have eA : A * A⁻¹ = 1 := mul_inv_cancel₀ hP
+  have eB : B * B⁻¹ = 1 := mul_inv_cancel₀ hQ
+  simp only [div_eq_mul_inv, mul_inv]
+  · linear_combination (A^2*B*F*A⁻¹^2*B⁻¹^2 - A^2*F*A⁻¹^2*B⁻¹
+      + A*B^2*C^2*A⁻¹^3*B⁻¹^2 - A*B*E*A⁻¹^2*B⁻¹ + 2*A*B*C*D*A⁻¹^2*B⁻¹^2
+      + A*E*A⁻¹^2 - A*C^2*A⁻¹^3 - 2*A*C*D*A⁻¹^2*B⁻¹ - A*D^2*A⁻¹*B⁻¹^2
+      + B^2*C^2*A⁻¹^2*B⁻¹^2 - B*E*A⁻¹*B⁻¹ + E*A⁻¹ - C^2*A⁻¹^2 - 2*C*D*A⁻¹*B⁻¹ - D^2*B⁻¹^2
+      + F*B⁻¹) * eA + (-A^2*A⁻¹^2*(A*F*A⁻¹*B⁻¹ + B*C^2*A⁻¹^2*B⁻¹ - E*A⁻¹ + C^2*A⁻¹^2
+      + 2*C*D*A⁻¹*B⁻¹ - F*B⁻¹)) * eB
 
 theorem κ2_prod {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → ℚ[X])
     (h : ∀ i ∈ s, m0 (f i) ≠ 0) :
@@ -101,7 +112,11 @@ theorem κ2_geom (k : ℕ) (hk : 0 < k) :
     rw [← sum_range_cast_sq k]; exact sum_congr rfl (fun i _ => by ring)
   refine ⟨e0, ?_⟩
   have hk' : (k : ℚ) ≠ 0 := by exact_mod_cast hk.ne'
-  unfold κ2; rw [e0, e1, e2]; field_simp; ring
+  unfold κ2; rw [e0, e1, e2]
+  generalize (k : ℚ) = K at hk' ⊢
+  have eK : K * K⁻¹ = 1 := mul_inv_cancel₀ hk'
+  simp only [div_eq_mul_inv, mul_inv]
+  · linear_combination (-(K - 1)*(3*K^2*K⁻¹ - 3*K*K⁻¹ - K - 1)/12) * eK
 
 lemma isInt_sum {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → ℚ)
     (h : ∀ i ∈ s, ∃ z : ℤ, f i = z) : ∃ z : ℤ, ∑ i ∈ s, f i = z := by

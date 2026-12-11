@@ -1,0 +1,140 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "$6j$ symbols for $U_q(\\mathfrak{sl}_2)$ and non-Euclidean tetrahedra",
+    "version": "v3",
+    "document_number": "arXiv:math/0305113v3",
+    "date": "2005",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-math-0305113v3.pdf",
+    "sha256": "7b42bc025aa8212ee2880bb0771cc3486ccafab5a798485a8a3b8501eaf86edf",
+    "bytes": 463032,
+    "mtime": "2026-12-04T16:44:21Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2. Background",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "2.1. The quantum group Uq(sl2)",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "2.2. The 6j symbols",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "2.3. Asymptotics for q = 1",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "2.4. Non-Euclidean tetrahedra",
+      "page": 11
+    },
+    {
+      "level": 1,
+      "title": "3. Geometry of conformal blocks",
+      "page": 14
+    },
+    {
+      "level": 1,
+      "title": "4. A non-degenerate tetrahedron",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "title": "4.1. The Schulten-Gordon recursion",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "title": "4.2. Second-order recursion for the asymptotic formula",
+      "page": 20
+    },
+    {
+      "level": 2,
+      "title": "4.3. Euclidean limit of the 6j symbol",
+      "page": 21
+    },
+    {
+      "level": 2,
+      "title": "4.4. Euclidean limit of the asymptotic formula",
+      "page": 22
+    },
+    {
+      "level": 2,
+      "title": "4.5. All edge lengths equal",
+      "page": 22
+    },
+    {
+      "level": 1,
+      "title": "5. A degenerate tetrahedron with non-degenerate faces",
+      "page": 24
+    },
+    {
+      "level": 1,
+      "title": "6. One face degenerate",
+      "page": 28
+    },
+    {
+      "level": 1,
+      "title": "7. Colinear vertices or degenerate edges",
+      "page": 29
+    },
+    {
+      "level": 1,
+      "title": "8. The classically forbidden case",
+      "page": 29
+    },
+    {
+      "level": 1,
+      "title": "9. The hyperbolic case",
+      "page": 29
+    },
+    {
+      "level": 1,
+      "title": "10. Questions",
+      "page": 30
+    },
+    {
+      "level": 1,
+      "title": "Appendix A. Maple code",
+      "page": 31
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 33
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/math/0305113"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld by the owner's fair-use ruling (Carl, 2026-12-04): 'this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source'. Licence not confirmed (export.arxiv.org refused). The KG holds identity, outline, and short excerpts of the results the folio formalises, each linked back to the source."
+  }
+}

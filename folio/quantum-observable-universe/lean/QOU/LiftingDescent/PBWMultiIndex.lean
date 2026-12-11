@@ -24,7 +24,7 @@ No `sorry`, no axiom beyond Lean's three.
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.FormalGroups.PBW
+namespace FormalGroups.PBW
 
 variable {I : Type*} [LinearOrder I] [Fintype I]
 
@@ -41,7 +41,7 @@ def letterOf (J : I →₀ ℕ) (i : I) : Option (Σ _ : I, ℕ+) :=
   if h : J i = 0 then none else some ⟨i, ⟨J i, Nat.pos_of_ne_zero h⟩⟩
 
 /-- The increasing word of a multi-index. -/
-noncomputable def toWord (J : I →₀ ℕ) : List (Σ _ : I, ℕ+) :=
+def toWord (J : I →₀ ℕ) : List (Σ _ : I, ℕ+) :=
   (Finset.univ.sort (· ≤ ·)).filterMap (letterOf J)
 
 /-- The multi-index of a word. -/
@@ -161,4 +161,4 @@ theorem prod_toWord {M : Type*} [Monoid M] (e : I → ℕ → M) (he0 : ∀ i, e
         List.prod_cons]
       rfl
 
-end QOU.FormalGroups.PBW
+end FormalGroups.PBW

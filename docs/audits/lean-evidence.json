@@ -852,7 +852,7 @@
       ],
       "targetBlocks": [
         {
-          "label": "prop:mass-side-kernel-formalize-first-gates",
+          "label": "def:mass-side-kernel-formalize-first-gates",
           "tsPath": "folio/quantum-observable-universe/appendix-formalisation-notes/mass-side-kernel-formalize-first-gates.ts",
           "joinKind": "sibling-path",
           "linkStatus": "authorNotes-and-evidence-ledger"
@@ -868,7 +868,7 @@
           ]
         },
         {
-          "label": "prop:q-beta-bar-even-kernel-typeclass",
+          "label": "def:q-beta-bar-even-kernel-typeclass",
           "tsPath": "folio/quantum-observable-universe/appendix-formalisation-notes/q-beta-bar-even-kernel-typeclass.ts",
           "joinKind": "sibling-path",
           "linkStatus": "authorNotes-and-evidence-ledger"

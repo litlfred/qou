@@ -20,6 +20,9 @@ The ONLY difference: quark 2 has 5 crossings (strange) vs 3 (down).
 The H₆ Wedderburn sum distinguishes these via the 11 partitions of 6.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -42,7 +45,7 @@ try:
     from q_parameter import Q_50_DIGIT_STR  # noqa: E402
     Q0 = float(Q_50_DIGIT_STR[:20])
 except Exception:
-    Q0 = 1.10997859555733
+    Q0 = _NI.Q0_MUON_PIN_LEGACY
 
 
 def partitions_of(n):

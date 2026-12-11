@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "q-Hyperbolic Geometry"
+msgstr "Geometría q-hiperbólica"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Categorical Mobius energy and self-avoidance"
+msgstr "Energía de Möbius categórica y autoevitación"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Crossing energy, skein asymmetry, and the Coulomb–strong ratio"
+msgstr "Energía de cruce, asimetría de madeja y el cociente Coulomb–fuerte"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Lagrange Resolvents and $q$-Deformed Kinematics"
+msgstr "Resolventes de Lagrange y cinemática $q$-deformada"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Knot-operator energy"
+msgstr "Energía de los operadores de nudo"
+
+#: folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts
+msgctxt "title"
+msgid "Braiding Relations and the Spectral Filter"
+msgstr "Relaciones de trenzado y el filtro espectral"

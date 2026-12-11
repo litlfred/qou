@@ -27,7 +27,7 @@ The turn slide is a primitive move here; whether it follows from the other moves
 -- Ref: [kassel2008] Kassel–Turaev, "Braid Groups", GTM 247, §2.5 (closure and Markov moves)
 -/
 
-namespace QOU.MathlibExt.PL.Diagram
+namespace PLDiagram
 
 open Code
 
@@ -1601,4 +1601,4 @@ theorem braidClosure_braid (u v : List (Fin m × Bool)) (i k : Fin m) (hk : k.va
             ((braidClosure_congr (by simp)).trans (braidClosure_append_comm v _))))))
 
 end BraidRel
-end QOU.MathlibExt.PL.Diagram
+end PLDiagram

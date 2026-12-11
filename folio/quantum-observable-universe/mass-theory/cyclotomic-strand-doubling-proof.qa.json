@@ -253,6 +253,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "proof.md:1-3 proves only Φ₈=Φ₄(X²); statement .md:8 'Habiro elements for successive atomic-step pairs—from deuteron to helium—universally extract a Φ₈² cyclotomic prefactor' and .md:10 'failed empirical tests' are computed/empirical claims inside the proposition that no proof addresses",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: exposition"
+      },
+      {
+        "field_hash": {
+          "md": "b5633c412320",
+          "ts": "f15279fe8d92"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:13:52.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "The statement now asserts only Φ8(X) = Φ4(X²) over Z[X]; the empirical Habiro sentences the old verdict cited moved to rem:cyclotomic-strand-doubling-habiro-observation. Proof derives Φ_{2^{k+1}} = X^{2^k}+1 from the prime-power root description, substitutes, and explains the identity by squaring primitive 8th roots onto primitive 4th roots. Matches sorry-free Lean cyclotomic_8_eq_cyclotomic_4_comp_X_sq."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1156,7 +1173,7 @@
           "in_degree": 0,
           "cone_size": 275,
           "depth": 57,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

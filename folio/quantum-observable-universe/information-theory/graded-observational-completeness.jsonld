@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
@@ -49,7 +48,7 @@
     "accuracy-tower",
     "observer-back-action"
   ],
-  "leanRef": "qou:QOU.Information.boolJetTower_graded_completeness_capstone",
+  "leanRef": "qou:QOU.Information.graded_observational_completeness",
   "text": "graded-observational-completeness.md",
   "leanSource": "graded-observational-completeness.lean",
   "provenance": "authored"

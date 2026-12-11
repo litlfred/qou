@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "deprecated", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FALSE (as stated). A curve in a real surface has a rank-1 normal bundle, and an embedded circle in a surface has no knot type. Even with the .md's rank 2 and its own multiplicity-2 eigenvalues, the span of modes ℓ < n has dimension 2(2n−1) = 4n−2, not n² (n = 2: 6 ≠ 4). The 2ℓ+1 count is imported from spherical harmonics, not derived from sections over S¹. Lean proves only Σ(2ℓ+1) = n².", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",
       date: "2026-11-24",

@@ -53,7 +53,7 @@ Sorry-free.
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Tactic
 
-namespace QOU.Mathlib.AlienBridge
+namespace AlienBridge
 
 variable {R A Ω : Type*} [CommSemiring R] [CommRing A] [Algebra R A]
 
@@ -265,4 +265,4 @@ theorem polyEulerSystem_alien_one_X_ne_zero (R : Type*) [CommRing R] [Nontrivial
   have := congrArg (fun p => Polynomial.coeff p 2) h
   simp at this
 
-end QOU.Mathlib.AlienBridge
+end AlienBridge

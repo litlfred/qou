@@ -1,22 +1,10 @@
-[Yekutieli lifting](#prop:yekutieli-lifting) establishes that the constructed
-:refterm[brane]{#brane} tower satisfies the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition}.  One proves each
-structural property in turn.
+**Proof.** The six items rest on different ingredients. Items (2), (3) and (6) are sheaf-cohomology statements about lifting a torsor along a central extension, and they follow from one mechanism: a short exact sequence of sheaves of abelian groups gives a long exact sequence, and its connecting map is the obstruction. Item (4) is the Riemann–Hurwitz formula. Items (1) and (5) concern the descent tower and its end point; item (1) takes the strict drop in dimension as a hypothesis, and item (5) uses the [fibre adjoint involution](#prop:fiber-adjoint-involution).
 
-*Item (1): :refterm[Descent]{#descent} terminates.*
-The centre $Z(\mathrm{End}_{\mathbf{C}}(A))$ is a finitely generated
-commutative $R$-algebra (since $R$ is Noetherian and $\tau$ is faithful),
-hence has finite Krull dimension $d_0$.  Observability forces the
-$G_q$-action on $A$ to be faithful: any $G_q$-invariant element of
-$\mathrm{Ad}(A)$ would give a non-zero element of
-$\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))$.  Each :refterm[descent]{#descent} step strictly
-reduces the Krull dimension of the centre, so after at most $d_0$ steps
-the base becomes a discrete (Artinian) scheme.
+*Item (1): descent terminates.* By hypothesis the Krull dimension $d_0$ of the centre $Z(\mathrm{End}_{\mathbf{C}}(A))$ is finite and drops strictly at each step of the descent tower. The dimensions along the tower then form a strictly decreasing sequence of natural numbers starting at $d_0$, and such a sequence has at most $d_0 + 1$ terms. So after at most $d_0$ steps the centre has dimension $0$, a discrete (Artinian) base, and the tower stops. The hypothesis is where observability would have to enter: observability says that $\mathrm{Ad}(A)$ has no nonzero invariant vector, since an invariant vector is exactly a nonzero map $\mathbf{1} \to \mathrm{Ad}(A)$, and this rules out a trivial summand in the adjoint action, but it does not by itself force the dimension of the centre to drop, nor make $d_0$ finite when $R$ has infinite Krull dimension.
 
-*Item (2): $\kappa_0$ equals the Euler class.*
-On a manifold the sheaf $\underline{\mathbb{R}}$ of smooth real functions is fine, so $H^k(\mathcal{S}, \underline{\mathbb{R}}) = 0$ for $k \geq 1$. Every $\underline{\mathbb{R}}$-torsor is therefore trivial. The connecting map of $1 \to \underline{\mathbb{Z}} \to \underline{\mathbb{R}} \to \underline{\mathrm{U}(1)} \to 1$ is an isomorphism $\delta \colon H^1(\mathcal{S}, \underline{\mathrm{U}(1)}) \to H^2(\mathcal{S}, \mathbb{Z})$, and it sends the class of $\xi$ to $c_1(\xi)$. So $\xi$ lifts along $\underline{\mathbb{R}} \to \underline{\mathrm{U}(1)}$ exactly when $c_1(\xi) = 0$, and the obstruction is $\kappa_0 = c_1(\xi)$. For an oriented circle bundle, $c_1 = e$. When $\xi$ is the unit tangent bundle, $e(\xi)[\mathcal{S}] = \chi(\mathcal{S})$ by Poincaré--Hopf. This is the torsor instance of the lifting theorem for central extensions of gerbes (Yekutieli 2010, Example "torsors" and Theorem 4.17). On :refterm[Bring's surface]{#brings-surface}, $\kappa_0 = -6$.
+*Item (2): $\kappa_0$ is the Euler class.* On a manifold the sheaf $\underline{\mathbb{R}}$ of smooth real functions is fine, so $H^k(\mathcal{S}, \underline{\mathbb{R}}) = 0$ for $k \geq 1$, and every $\underline{\mathbb{R}}$-torsor is trivial. In the long exact sequence of $1 \to \underline{\mathbb{Z}} \to \underline{\mathbb{R}} \to \underline{\mathrm{U}(1)} \to 1$, the groups on either side of the connecting map $\delta \colon H^1(\mathcal{S}, \underline{\mathrm{U}(1)}) \to H^2(\mathcal{S}, \mathbb{Z})$ vanish, so $\delta$ is an isomorphism, and it sends the class of a circle bundle to its first Chern class. A $\underline{\mathrm{U}(1)}$-torsor lifts to an $\underline{\mathbb{R}}$-torsor exactly when its class is in the image of $H^1(\mathcal{S}, \underline{\mathbb{R}}) = 0$, that is, when $\delta[\xi] = c_1(\xi)$ vanishes; so the obstruction is $\kappa_0 = c_1(\xi)$. For an oriented circle bundle $c_1 = e$, and when $\xi$ is the unit tangent bundle, $e(\xi)[\mathcal{S}] = \chi(\mathcal{S})$ by the Poincaré–Hopf theorem \cite{hatcher2002}. This is the torsor case of the lifting theorem for central extensions of gerbes \cite{yekutieli2010}. On :refterm[Bring's surface]{#brings-surface}, which has genus $4$, $\kappa_0 = \chi = -6$.
 
-*Item (3): Kummer persistence.*
-Taking $n$-th powers is a surjection of sheaves $\underline{\mathrm{U}(1)} \to \underline{\mathrm{U}(1)}$, since $n$-th roots exist locally. Its kernel is the constant sheaf $\mu_n$. The long exact sequence contains
+*Item (3): Kummer persistence.* The same mechanism, applied to a different extension, measures the obstruction to an $n$-th root. Taking $n$-th powers is surjective as a map of sheaves $\underline{\mathrm{U}(1)} \to \underline{\mathrm{U}(1)}$, because $n$-th roots of a smooth circle-valued function exist locally, and its kernel is the constant sheaf $\mu_n$. The long exact sequence contains
 $$
   H^1(\mathcal{S}, \underline{\mathrm{U}(1)})
    \xrightarrow{\;n\;}
@@ -26,27 +14,14 @@ $$
    \longrightarrow
   H^2(\mathcal{S}, \underline{\mathrm{U}(1)}).
 $$
-By item (2), $H^1(\mathcal{S}, \underline{\mathrm{U}(1)}) \cong H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$. Similarly $H^2(\mathcal{S}, \underline{\mathrm{U}(1)}) \cong H^3(\mathcal{S}, \mathbb{Z}) = 0$ for a surface. So $H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n$. The obstruction to an $n$-th root of $\xi$ is the image of $c_1(\xi) = \chi(\mathcal{S})$, namely $\chi(\mathcal{S}) \bmod n$. It vanishes exactly when $n \mid \chi(\mathcal{S})$. For $\chi(\mathcal{S}) \neq 0$ that happens for finitely many $n$. On Bring's surface those are $n \in \{1, 2, 3, 6\}$; the case $n = 2$ is a spin structure.
+By item (2), $H^1(\mathcal{S}, \underline{\mathrm{U}(1)}) \cong H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$, and the same argument gives $H^2(\mathcal{S}, \underline{\mathrm{U}(1)}) \cong H^3(\mathcal{S}, \mathbb{Z}) = 0$ for a surface. Exactness then identifies $H^2(\mathcal{S}, \mu_n)$ with the cokernel $\mathbb{Z}/n$ of multiplication by $n$. The class $\xi$ has an $n$-th root exactly when it lies in the image of the first map, that is, when its image $c_1(\xi) \bmod n = \chi(\mathcal{S}) \bmod n$ vanishes, which is when $n \mid \chi(\mathcal{S})$. A nonzero integer has finitely many divisors, so for $\chi(\mathcal{S}) \neq 0$ the obstruction is nonzero for all but finitely many $n$. On Bring's surface the exceptions are $n \in \{1, 2, 3, 6\}$, and $n = 2$ is a spin structure.
 
-*Comparison with the jet-prolongation tower.* On a closed surface such as Bring's surface, no complementary-subgroup decomposition separates $\kappa_0$ from additive jet corrections inside $H^2(\mathcal{S}, \mathcal{B})$:
-- The additive corrections lie in the image of $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) = 0$.
-- The group $H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$ has no non-trivial direct-sum complement.
-- The archimedean band $\mathcal{O}^{\times}$ satisfies $H^2(\mathcal{S}, \mathcal{O}^{\times}) = 0$.
+The Kummer tower, not the jet-prolongation tower, is where $\kappa_0$ persists. On a closed surface such as Bring's surface, the additive jet corrections would land in the image of $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) = 0$, the group $H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$ has no nontrivial direct-sum complement, and $H^2(\mathcal{S}, \mathcal{O}^{\times}) = 0$, so no decomposition separates $\kappa_0$ from the jet levels. The holomorphic extension classes of the tangent bundle along the jet tower are treated in the [remark on jet-tower splitting](#rem:jet-tower-splitting-bring).
 
-Cohomological persistence of $\kappa_0$ therefore holds in the Kummer tower of item (3) rather than at every level of the jet tower. In the jet tower, the holomorphic extension classes of the tangent bundle are non-zero at every level except $n = 3$; see the [remark on jet-tower splitting](#rem:jet-tower-splitting-bring).
+*Item (4): branch point formula.* For a branched covering $\pi \colon S \to \mathbb{P}(V)$ of degree $d$ from a closed surface, the Riemann–Hurwitz formula $\chi(S) = d \cdot \chi(\mathbb{P}(V)) - R_{\mathrm{tot}}$ counts the Euler characteristic of $S$ as $d$ copies of the base minus the points lost at ramification \cite{forster1981}. With $\chi(\mathbb{P}(V)) = 2$ this gives $R_{\mathrm{tot}} = 2d - \chi(S)$. For $S$ of genus at least $1$, $\chi(S) \leq 0$ and this equals $2d + \lvert\chi(S)\rvert$; for $S$ a sphere it is $2d - 2$.
 
-*Item (4): Riemann--Hurwitz.*
-The branched covering $\pi \colon S \to \mathbb{P}(V)$ of degree $d$ has
-total ramification $R_{\mathrm{tot}} = 2d + \lvert\chi(A)\rvert$ by
-Riemann--Hurwitz: $\chi(S) = d \cdot \chi(\mathbb{P}(V)) - R_{\mathrm{tot}}$
-with $\chi(\mathbb{P}(V)) = 2$.
+*Item (5): terminal fibre data.* When descent reaches dimension $0$, the base is a point, and what remains of the quantum observable universe is the data on the fibre: the Frobenius–Hopf algebra $A$ at the value $q(p)$ of the aether parameter, with its fibre functor $\tau$. The [fibre adjoint involution](#prop:fiber-adjoint-involution) applies to this data and supplies $\sigma \colon \mathbb{P}(V) \hookrightarrow \mathrm{Ad}(A)$. The identification of the branch points of item (4) with the terminal steps of descent is part of the construction of the tower, not a consequence derived here.
 
-*Item (5): Terminal fiber data.*
-At a branch point $p$, the Krull dimension of the centre is $0$, so the
-base is a point.  The QOU data reduces to the fiber: the Frobenius--Hopf
-algebra $A$ at parameter $q(p)$, with the involution
-$\sigma \colon \mathbb{P}(V) \hookrightarrow \mathrm{Ad}(A)$ of
-[fibre adjoint involution](#prop:fiber-adjoint-involution).
+*Item (6): lifting criterion.* Let $1 \to \mathcal{B} \to \mathcal{E} \to \mathcal{G} \to 1$ be a central extension of presheaves of groups, exact and central on each group of sections, and let a $\mathcal{G}$-valued 1-cocycle on a cover have local lifts $\xi$ to $\mathcal{E}$ on the overlaps. The failure of $\xi$ to be a cocycle is a $\mathcal{B}$-valued function on triple overlaps; centrality makes it a 2-cocycle, and changing the local lifts changes it by a coboundary, so its class in $\check{H}^2(\mathcal{B})$ is well defined and compatible with refinement. If the class is trivial, correcting $\xi$ by the cochain that bounds it produces an $\mathcal{E}$-valued cocycle lifting the original one; conversely a lift makes the defect a coboundary.
 
-*Item (6): Lifting criterion.*
-This is proved for a central extension of presheaves of groups that is exact and central on every section group, and a cocycle with a local lift on overlaps. The obstruction is a 2-cocycle. Its class does not depend on the local lift, and it is compatible with refinement of the cover. $\square$
+The conclusion that $(\mathbf{C}, A, \tau)$ is a quantum observable universe is the observability hypothesis together with the [quantum lifting condition](#def:yekutieli-lifting-condition) on the tower, which the statement assumes. $\square$

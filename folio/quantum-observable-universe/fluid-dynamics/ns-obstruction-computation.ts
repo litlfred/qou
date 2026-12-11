@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:ns-obstruction-computation",
+export default conjecture({
+  label: "conj:ns-obstruction-computation",
+  renamedFrom: ["prop:ns-obstruction-computation"],
   lean: { ref: "qou:QOU.FluidDynamics.ns_obstruction_computation", validation: "not_checked" },
   title:
     "Conditional decomposition of local Euler-index and jet-divergence terms at a collision locus",
@@ -9,7 +10,7 @@ export default proposition({
   // not cited in the statement or proof. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
   uses: [
-    "prop:ns-obstruction-tower",
+    "conj:ns-obstruction-tower",
     // conj:levi-degeneracy removed (2026-06-08 §3b): the Euler-class / jet-divergence
     // computation is unconditional; Levi-degeneracy is the scenario it illustrates.
   ],

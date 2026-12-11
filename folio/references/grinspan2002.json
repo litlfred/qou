@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grinspan2002",
+  "type": "article-journal",
+  "title": "Measures of simultaneous approximation for quasi-periods of abelian varieties",
+  "author": [
+    {
+      "family": "Grinspan",
+      "given": "Pierre"
+    }
+  ],
+  "container-title": "Journal of Number Theory",
+  "volume": "94",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "note": "Two of pi, Gamma(1/5), Gamma(2/5) are algebraically independent. Cited as the class GrinspanFifths in QOU/Transcendental/Zeta/GammaKnownCases.lean. Title checked via MaRDI portal Item:Q1609540 (2026-12-04); pages not checked."
+}

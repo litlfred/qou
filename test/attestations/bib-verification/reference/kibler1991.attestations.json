@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "kibler1991",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 512,
+      "entry": {
+        "id": "kibler1991",
+        "status": "verified-clean",
+        "verified_at": "2026-11-28T23:00:00Z",
+        "verified_by": {
+          "kind": "agent"
+        },
+        "fixes_applied": 0,
+        "fix_commit": null,
+        "note": "Metadata only. Title, authors, journal, volume 24, issue 22, pages 5283-5289, year 1991 and DOI 10.1088/0305-4470/24/22/012 checked against the Crossref record; arXiv id quant-ph/0408151 (v1, 2004-08-24) checked against the arXiv abstract page. The full text was NOT examined: arxiv.org and api.crossref.org were refused by this session's network policy for direct download, so no library/ entry exists yet.",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1088/0305-4470/24/22/012"
+        },
+        "relevance": {
+          "verdict": "undetermined",
+          "rationale": "Full text not held, so the claim below is the requesting session's summary and is UNVERIFIED against the paper. Requesting session (bean qou-ezhl, the hydrogen 1/n^2 ladder): the paper postulates Pauli's relation E(4C+1) = const and substitutes q-Casimir eigenvalues, giving E_j = E_0/(4[j][j+1]+1), which reduces to the 1/n^2 ladder only at q = 1. The arXiv abstract supports the method ('obtained from a deformation of the Pauli equations'; alternatively from a deformed four-dimensional oscillator via the Kustaanheimo-Stiefel transformation) but states no formula. Expected verdict once the text is read: supporting (prior art for a q-deformed hydrogen spectrum, claim_domain math, evidence_location in-paper).",
+          "keyResults": [],
+          "proposedActions": [
+            {
+              "action": "ingest-full-text",
+              "rationale": "Fetch arXiv quant-ph/0408151 into library/arxiv-quant-ph-0408151v1/ from a session whose network allows arxiv.org, then confirm the E_j formula and its equation number.",
+              "target": "kibler1991"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent"
+          },
+          "assessed_at": "2026-11-28T23:00:00Z"
+        }
+      }
+    }
+  ]
+}

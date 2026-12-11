@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+msgctxt "title"
+msgid "Gravity and Spacetime Emergence"
+msgstr "Gravedad y emergencia del espacio-tiempo"
+
+#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "Introducción"
+
+#: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
+msgctxt "title"
+msgid "Positioning against canonical quantum-gravity programmes"
+msgstr "Posicionamiento frente a los programas canónicos de gravedad cuántica"

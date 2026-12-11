@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:phase-transition-boundary",
+  interprets: "def:phase-transition-boundary",
   label: "rem:molecular-hbond-phase-transition",
   title:
     "Molecular phase transitions: the hydrogen-bond network as the boundary action",
@@ -14,7 +14,7 @@ export default remark({
     ],
   },
   uses: [
-    "prop:phase-transition-boundary",
+    "def:phase-transition-boundary",
     "prop:quantum-ideal-gas-law",
     "prop:symmetric-block-domain-weight",
     "def:covalent-bond-shared-trefoil",

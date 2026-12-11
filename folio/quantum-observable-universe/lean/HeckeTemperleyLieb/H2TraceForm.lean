@@ -30,6 +30,7 @@ whole `det(Gram) = [n]_q!` ⇒ semisimplicity chain realised concretely at
 namespace QOU.Hecke
 
 open Polynomial Algebra QOU.MathlibExt
+open _root_.MathlibExt
 
 variable {K : Type*} [Field K]
 

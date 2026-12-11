@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-spin-involution-lp-dual-invariance",
@@ -32,7 +31,7 @@
     "structural-theorem",
     "generic-framework"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance",
+  "leanRef": "qou:QOU.MassTheory.Backing.SpinInvolutionLPDualInvariance.LPData.dual_var_invariant",
   "text": "spin-involution-lp-dual-invariance.md",
   "leanSource": "spin-involution-lp-dual-invariance.lean",
   "provenance": "authored"

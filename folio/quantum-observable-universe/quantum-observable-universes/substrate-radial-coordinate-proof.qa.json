@@ -1036,6 +1036,36 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes ('we' to impersonal) and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: `ctx.claim_reeb_rotation` is self-assuming. The limits and ℒ_ξZ = JħZ are asserted, not derived, and the proof carries a physical reading (\"primordial fermion\")."
+      },
+      {
+        "field_hash": {
+          "md": "15e669eeae42",
+          "ts": "326e8dc3a7ce"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:17:45.000Z",
+        "reviewed_sha": "8eff04488dbaa3375a74a5b85440893a105d5ef5",
+        "notes": "Rewritten to prove only what follows from Z = alpha_H / iota_xi alpha (origin = purely vertical state, infinity = vanishing Reeb component) and to state plainly that the q-dependence of alpha_H and iota_xi alpha, and the rate hbar_q of the rotation law, are assumed; Lean's aether_radial_coordinate projects the field claim_reeb_rotation and this is said. The physical 'primordial fermion' reading is removed. Gap remains: owner item."
+      },
+      {
+        "field_hash": {
+          "md": "27f7dc66bb29",
+          "ts": "326e8dc3a7ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:48:54.000Z",
+        "reviewed_sha": "1878495ae1a70464ca6dd47cc0e290f515da64ea",
+        "notes": "The statement now takes the q-dependence of alpha_H and iota_xi alpha and the rotation law L_xi Z = J hbar_q Z as hypotheses. The proof derives the geometric part from Z = alpha_H / iota_xi alpha, deduces the two limits from the first hypothesis with explicit bounds, and uses the rotation law as given, matching the Lean field claim_reeb_rotation."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1568,6 +1598,36 @@
         "severity": "major",
         "evidence": "A proof block closed on 'This unifies bosons and fermions geometrically: ...' - an interpretive flourish appended to a two-item limit computation.",
         "notes": "fix applied: 'This unifies bosons and fermions geometrically: $q$ controls the radial position ...' -> 'Thus $q$ controls the radial position ...' (content kept, claim of unification dropped)."
+      },
+      {
+        "field_hash": {
+          "md": "15e669eeae42",
+          "ts": "326e8dc3a7ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:17:45.000Z",
+        "reviewed_sha": "8eff04488dbaa3375a74a5b85440893a105d5ef5",
+        "notes": "The interpretive closer is gone; the proof ends with what the Lean declaration assumes, then the QED box."
+      },
+      {
+        "field_hash": {
+          "md": "27f7dc66bb29",
+          "ts": "326e8dc3a7ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:48:54.000Z",
+        "reviewed_sha": "1878495ae1a70464ca6dd47cc0e290f515da64ea",
+        "notes": "No interpretive closer; the proof ends with what the Lean declaration formalises and assumes, then the QED box."
       }
     ],
     "trap-meta-commentary": [

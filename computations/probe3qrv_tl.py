@@ -29,7 +29,8 @@ t = sp.symbols("t", positive=True)
 qs = sp.symbols("q", positive=True)
 h_of_t = t**2 - 1/t**2
 
-BOR_CROSSINGS = [(0, "sigma"), (1, "sigma_inv")] * 3   # (s_0 s_1^-1)^3
+import named_braid_words as NBW  # noqa: E402
+BOR_CROSSINGS = NBW.borromean_core("gen_name")   # (s_0 s_1^-1)^3
 PARTS = [(3,), (2, 1), (1, 1, 1)]
 
 t0 = sp.sqrt(sp.Float(str(Q0), 50))

@@ -1,4 +1,4 @@
-**Proposition (conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#conj:borromean-quark)).**
+**Proposition (conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark)).**
 Let $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ be the electron word ([electron knot](#def:electron-knot)), whose closure is the Hopf link, Hopf-linked to a :refterm[proton]{#categorical-proton} anchor. For $n \geq 1$ let the level-$n$ word be
 
 $$

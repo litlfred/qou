@@ -426,6 +426,21 @@
         "reviewed_sha": "c8da524af60efd7fb0100edf8b23bd586f1ca0c1",
         "severity": "major",
         "evidence": "Re-read at c8da524af60. Partly resolved: the [leitner2005] char-p citation for a different construction is gone. Still open (pre-existing): Step 2 asserts that Delta restricts to Delta' : J^1 -> J^1 (x) J^1 'by the Frobenius relation' with no computation, and Step 1's 'epsilon o m non-degenerate => Omega^1 is a direct summand of A (x) A' needs a splitting of m (special/separable Frobenius) that is not stated."
+      },
+      {
+        "field_hash": {
+          "md": "6a12a46b1e99",
+          "ts": "bca2fda1cf93"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:16:45.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Objection obsolete: the lemma is now the direct-summand statement for (S x S)/I^2. The proof derives r from m factoring through I^2, r.l = id, ker r = I/I^2, and the splitting j = l(r j) + (j - l(r j)), matching Lean JetModuleSplitting.jetRetract_comp_jetSection and ker_jetRetract; no Frobenius restriction step remains."
       }
     ],
     "da-lean-narrative-divergence": [

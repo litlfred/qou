@@ -35,6 +35,7 @@ $$
   D_q f(z) = \frac{f(qz) - f(q^{-1}z)}{(q - q^{-1})z},
 $$
 
+whose denominator is the two-sided [$q$-step](#def:q-step) $h = q - q^{-1}$ times $z$,
 and $\Delta_q = -zD_q \circ zD_q$ (composing the radial part of the $q$-Casimir). Operating on the monomial $z^k$ yields
 
 $$
@@ -57,7 +58,7 @@ $$
   [k]_q^2 \cdot \frac{\hbar_q}{L_q^2}.
 $$
 
-This precisely matches the formula declared in the [discrete vortex spectrum](#prop:discrete-vortex-spectrum).
+This precisely matches the formula declared in the [discrete vortex spectrum](#conj:discrete-vortex-spectrum).
 
 **Dispersion relation.**
 Inserting $\eta(s,t) = f_k(s)e^{-i\omega t}$ into the linearised equation and applying $\Delta_q f_k = -[k]_q^2 f_k / L_q^2$ yields

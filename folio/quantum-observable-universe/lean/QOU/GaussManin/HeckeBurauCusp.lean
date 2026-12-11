@@ -13,8 +13,8 @@ This file is the algebraic anchor of that route.
 
 which is `q` times the reduced Burau representation of `B₃` at `t = q⁻²`. Proved here:
 
-* `b_braid`: `b₀b₁b₀ = b₁b₀b₁` (for `q ≠ 0`);
-* `b0_hecke`, `b1_hecke`: `(bᵢ − q)(bᵢ + q⁻¹) = 0`, the corpus's Hecke relation (no hypothesis on `q` is needed: at `q = 0` both sides read `0` in Lean's field convention);
+* `b_braid`: `b₀b₁b₀ = b₁b₀b₁` (for every `q`, no hypothesis needed);
+* `b0_hecke`, `b1_hecke`: `(bᵢ − q)(bᵢ + q⁻¹) = 0`, the corpus's Hecke relation (no hypothesis on `q` is needed: the relation holds for every `q`, with `q⁻¹` read as `Ring.inverse q`, which is `0` off the units);
 * `b0_at_cusp`, `b1_at_cusp`: if `q² = −1` then `bᵢ = q · burauGen i`, where `burauGen` is the
   integer Burau representation at `t = −1` on `main`, `σ₀ ↦ [[1,1],[0,1]]`,
   `σ₁ ↦ [[1,0],[−1,1]]`. `QOU.Mass.BorromeanWordForcing.KernelProof` shows that this map
@@ -46,28 +46,28 @@ namespace HeckeBurauCusp
 
 open Matrix
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `σ₀ ↦ q·[[−q⁻², 1], [0, 1]]`. -/
-def b0 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, q; 0, q]
+noncomputable def b0 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-Ring.inverse q, q; 0, q]
 
 /-- `σ₁ ↦ q·[[1, 0], [q⁻², −q⁻²]]`. -/
-def b1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; q⁻¹, -q⁻¹]
+noncomputable def b1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; Ring.inverse q, -Ring.inverse q]
 
-theorem b_braid (q : K) (hq : q ≠ 0) : b0 q * b1 q * b0 q = b1 q * b0 q * b1 q := by
+theorem b_braid (q : K) : b0 q * b1 q * b0 q = b1 q * b0 q * b1 q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [b0, b1, Matrix.mul_apply, Fin.sum_univ_two, hq]
+    simp [b0, b1, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem b0_hecke (q : K) :
-    (b0 q - q • 1) * (b0 q + q⁻¹ • 1) = 0 := by
+    (b0 q - q • 1) * (b0 q + Ring.inverse q • 1) = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [b0, Matrix.mul_apply, Fin.sum_univ_two]
   all_goals ring
 
 theorem b1_hecke (q : K) :
-    (b1 q - q • 1) * (b1 q + q⁻¹ • 1) = 0 := by
+    (b1 q - q • 1) * (b1 q + Ring.inverse q • 1) = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [b1, Matrix.mul_apply, Fin.sum_univ_two]
@@ -78,8 +78,8 @@ open QOU.Mass.BorromeanWordForcing in
 def burauK (i : Fin 2) : Matrix (Fin 2) (Fin 2) K :=
   ((burauGen i : Matrix (Fin 2) (Fin 2) ℤ)).map (Int.castRingHom K)
 
-theorem inv_of_sq_eq_neg_one (q : K) (h : q ^ 2 = -1) : q⁻¹ = -q := by
-  exact inv_eq_of_mul_eq_one_right (by linear_combination -h)
+theorem inv_of_sq_eq_neg_one (q : K) (h : q ^ 2 = -1) : Ring.inverse q = -q :=
+  Ring.inverse_unit (⟨q, -q, by linear_combination -h, by linear_combination -h⟩ : Kˣ)
 
 /-- At `q² = −1`, `b₀ = q · [[1, 1], [0, 1]]`. -/
 theorem b0_at_cusp (q : K) (h : q ^ 2 = -1) : b0 q = q • burauK 0 := by

@@ -1,0 +1,65 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "beck-kunze2025",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 538,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-2505.22900v2/arxiv-2505.22900v2.pdf"
+        },
+        "id": "beck-kunze2025",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-2505.22900v2. Source arXiv page: https://arxiv.org/abs/2505.22900. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Gives the explicit formula behind Chapoton's theorem by Brion's vertex-cone decomposition: the q-Ehrhart polynomial is a sum over vertices v of a rational vertex-cone series times ((q-1)x+1)^{lambda(v)}. The leading coefficient comes from the vertex maximising lambda (Cor 5). That is the polytope form of the q-ILP finding that the ILP optimum is the extreme-q leading term of Z(q): the optimum vertex is one Brion summand, and the others are the 'non-crystal' corrections. Also extends to rational polytopes (quasi-polynomials), which is what a rational cost form gives.",
+          "keyResults": [
+            {
+              "locator": "Thm 2 / Cor 4",
+              "statement": "cha^lambda_P(q,x) = sum over vertices v of rho^lambda_v(q) ((q-1)x+1)^{lambda(v)}, rho_v the specialised integer-point transform of the vertex cone.",
+              "useForFolio": "Decomposes Z(q) into vertex contributions; the ILP optimum vertex is one term.",
+              "targets": [
+                "PR #11348 docs/audits/2026-12-04-q-ilp-partition-function.md (Z(q) of the reading-3 photon-pair chain)"
+              ]
+            },
+            {
+              "locator": "Thm 3",
+              "statement": "Poles of rho_v are n-th roots of unity with n = |lambda(primitive edge direction at v)|.",
+              "useForFolio": "Predicts which cyclotomic denominators can appear in a q-ILP Z(q)."
+            },
+            {
+              "locator": "Cor 5, Cor 6",
+              "statement": "Leading coefficient = (q-1)^{lambda(v_max)} rho_{v_max}(q); value at x = 1/(1-q) (the n -> infinity limit) is rho_0(q) when 0 is a vertex.",
+              "useForFolio": "Leading-term / limit statements usable as exact checks."
+            },
+            {
+              "locator": "Thm 9, Thm 12",
+              "statement": "Rational polytopes: constituent polynomials cha^{lambda,r}_P with cha^{lambda,r}([k]_q) = ehr(q, kp+r), and reciprocity.",
+              "useForFolio": "Covers rational (non-lattice) feasible regions."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "new-remark",
+              "rationale": "A remark in the q-ILP audit identifying 'ILP optimum = leading term' with the Brion summand at the lambda-maximal vertex.",
+              "target": "PR #11348 docs/audits/2026-12-04-q-ilp-partition-function.md (Z(q) of the reading-3 photon-pair chain)"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

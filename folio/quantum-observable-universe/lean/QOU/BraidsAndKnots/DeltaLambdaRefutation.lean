@@ -35,7 +35,7 @@ than the inequality needs. Statements are decidable rational (in)equalities — 
   binding-density sum where the empirical target is *negative*.
 
 Follow-up (per compute-author §3.4): promote to a content-block triple
-`lem:frobenius-cocasimir-refuted-deuteron` beside
+`rem:frobenius-cocasimir-refuted-deuteron` beside
 [`conj:rho-prefactor-structural`](../../../../mass-theory/conj-rho-prefactor-structural.md)
 (GAP-A-4), and add the remaining five refuted ansätze as their clean witnessed
 numbers become available.

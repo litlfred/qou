@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/tbl-crystal-isospin-degeneracy-table-data",
@@ -15,7 +14,7 @@
   "kind": "table",
   "title": "Two-row Wedderburn mass fractions for $\\mathfrak{p}$, $\\mathfrak{n}$, and $D$ at $q_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy"
+    "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy"
   ],
   "tags": [
     "extracted-table"

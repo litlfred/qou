@@ -31,6 +31,7 @@ export LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 
 ## 3. Specialized Audit & Infrastructure Scripts (Active, Scoped Use)
 
+- **Constructive strata:** [`axiom-strata/run.py`](axiom-strata/run.py) — per-declaration S0–S3 stratum (choice, Zorn, propext/Quot.sound), ℝ/ℂ and local-classical flags, and the ratchet against `axiom-strata/baseline.json` (`qou-a4r0`).
 - **Static Parity & Coverage:**
   - [`../lean-static-census.py`](../lean-static-census.py) — Deterministic SHA-256 + declaration FQN + comment-stripped `sorry`/`axiom` census (`--rev`, `--check`).
   - [`../lean-root-coverage-audit.py`](../lean-root-coverage-audit.py) — Transitive import-closure gap from `QOU.lean`.

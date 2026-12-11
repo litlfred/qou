@@ -1,33 +1,11 @@
-The algebra $\mathcal{A}_\infty$ is the direct limit
-$\varinjlim \mathrm{End}_{\mathbf{C}}(A_n)$
-([direct limit algebra](#def:direct-limit-algebra)), and the quantum gauge
-group $G_q = \mathrm{Aut}^{\otimes}(\tau)$
-([quantum gauge group](#def:quantum-gauge-group)) acts on it by conjugation.
+**Proof.** The vacuum functional is built level by level from the unit and counit of the Hopf structure, and the descent maps glue the levels together. This gives existence, normalisation and descent compatibility. Uniqueness then comes from descent compatibility, which ties every level to level zero, together with the hypothesis that $\mathrm{End}_{\mathbf{C}}(A_0)$ is spanned by the identity. Invariance under $G_q$ is automatic, and the last paragraph explains why it could not replace descent compatibility in the uniqueness clause.
 
-*Existence.*
-The fibre functor $\tau \colon \mathbf{C} \to \mathrm{Vect}_R$ is
-$R$-linear and exact, sending $\mathbf{1}$ to $R$ and the
-[Frobenius pairing](#def:frobenius-pairing) on $A$ to a non-degenerate
-$R$-bilinear form on $\tau(A)$.  At each finite level, the unit–counit trace
-$\mathrm{tr}_n(\alpha) = (\varepsilon \circ \alpha \circ \eta)(\mathbf{1})$,
-where $\eta$ and $\varepsilon$ are the unit and counit of the Hopf structure on $A_n$, is
-$G_q$-invariant by naturality (they are morphisms in $\mathbf{C}$,
-hence invariant under monoidal automorphisms of $\tau$).
-The :refterm[descent]{#descent} homomorphisms $\mathfrak{d}_n$ ([:refterm[descent]{#descent}](#lem:descent)) are
-equivariant and satisfy
-$\mathrm{tr}_n \circ \mathfrak{d}_{n+1} = \mathrm{tr}_{n+1}$, so by the
-universal property of the direct limit, the system $\{\mathrm{tr}_n\}$
-determines a $G_q$-invariant $R$-linear functional
-$\varphi \colon \mathcal{A}_\infty \to R$.
+The algebra $\mathcal{A}_\infty$ is the direct limit $\varinjlim \mathrm{End}_{\mathbf{C}}(A_n)$ ([direct limit algebra](#def:direct-limit-algebra)) along the embeddings $\alpha \mapsto \ell_{n+1} \circ \alpha \circ r_{n+1}$, and the quantum gauge group $G_q = \mathrm{Aut}^{\otimes}(\tau)$ ([quantum gauge group](#def:quantum-gauge-group)) acts on it by conjugation. A linear functional on $\mathcal{A}_\infty$ is the same as a family $\psi_n$ on the levels with $\psi_{n+1}(\ell_{n+1} \alpha\, r_{n+1}) = \psi_n(\alpha)$.
 
-*Uniqueness.*
-The vanishing condition $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$
-of the :refterm[quantum observable universe]{#quantum-observable-universe} axioms implies, via Schur's lemma,
-that $\mathrm{End}_{G_q}(\mathbf{1}) \cong R$.  A $G_q$-invariant
-functional $\psi \colon \mathcal{A}_\infty \to R$ must factor through
-the $G_q$-fixed subalgebra $\mathcal{A}_\infty^{G_q}$, and the vanishing
-condition forces this fixed subalgebra to be one-dimensional (any
-non-scalar $G_q$-invariant endomorphism would yield a non-zero element
-of $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A))$).  Hence $\psi$ is
-determined up to scalar by its value on the identity, and normalising
-$\psi(\mathrm{id}) = 1$ gives $\psi = \varphi$.  $\square$
+*Existence and normalisation.* At level $n$ put $\varphi_n(\alpha) = \varepsilon_n \circ \alpha \circ \eta_n \in \mathrm{End}(\mathbf{1}) = R$, where $\eta_n\colon \mathbf{1} \to A_n$ and $\varepsilon_n\colon A_n \to \mathbf{1}$ are the unit and counit. These functionals are compatible with descent, $\varphi_n \circ \mathfrak{d}_{n+1} = \varphi_{n+1}$. Indeed $\varphi_n(r_{n+1}\alpha\,\ell_{n+1}) = \varepsilon_n r_{n+1}\,\alpha\,\ell_{n+1}\eta_n$, and because $\ell_{n+1}$ and $r_{n+1}$ are Hopf maps for $A = \mathcal{O}(G)$ ([descent](#lem:descent)), $\ell_{n+1}\eta_n = \eta_{n+1}$ and $\varepsilon_n r_{n+1} = \varepsilon_{n+1}$. In the tangent-group picture this says that the identity of $T^{n+1}G$ lies on the zero section over the identity of $T^nG$. Descent compatibility implies compatibility with the embeddings, since $\varphi_{n+1}(\ell_{n+1}\alpha\, r_{n+1}) = \varphi_n(r_{n+1}\ell_{n+1}\,\alpha\,r_{n+1}\ell_{n+1}) = \varphi_n(\alpha)$, so the family defines a functional $\varphi$ on $\mathcal{A}_\infty$. It is normalised, $\varphi(\mathrm{id}) = \varepsilon_0 \eta_0 = 1$, because the counit of a Hopf algebra sends the unit to $1$.
+
+*Invariance.* An element of $\mathrm{End}_{\mathbf{C}}(A_n)$ is a morphism of $\mathbf{C}$, and a monoidal automorphism $g$ of $\tau$ is natural, so $g_{A_n} \circ \tau(\alpha) = \tau(\alpha) \circ g_{A_n}$. Conjugation by $g$ therefore fixes $\alpha$, and $\varphi(g \cdot a) = \varphi(a)$ for every $a$.
+
+*Uniqueness.* Let $\psi$ be a functional whose levels satisfy $\psi_n \circ \mathfrak{d}_{n+1} = \psi_{n+1}$. Then $\psi_n = \psi_0 \circ \mathfrak{d}_1 \circ \cdots \circ \mathfrak{d}_n$, so $\psi$ is determined by $\psi_0$. Because $\mathrm{End}_{\mathbf{C}}(A_0)$ is spanned by the identity, every functional on it is a multiple of $\varphi_0$, so $\psi_0 = c\,\varphi_0$, hence $\psi_n = c\,\varphi_n$ at every level, and the normalisation $\psi(\mathrm{id}) = 1$ gives $c = 1$ and $\psi = \varphi$. The hypothesis at level zero is a Schur-type condition.
+
+*Why descent compatibility is needed.* The invariance argument shows that $G_q$ acts trivially on $\mathrm{End}_{\mathbf{C}}(A_n)$, so every functional is $G_q$-invariant and invariance alone cannot single out $\varphi$. At levels $n \ge 1$ the idempotent $e_n = \ell_n r_n$ of the [descent lemma](#lem:descent) is a non-scalar element of $\mathrm{End}_{\mathbf{C}}(A_n)$ whenever the complement of $A_{n-1}$ is nonzero, and invariance places no constraint on the value a functional assigns to it; descent compatibility is the condition that fixes such values. $\square$

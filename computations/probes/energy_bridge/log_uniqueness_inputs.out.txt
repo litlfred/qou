@@ -1,0 +1,10 @@
+E1.1 two-row weights y(n,r) = [n-2r+1]/[2]^n are positive Laurent ratios for n<=12: OK
+distinct paired piece traces tau(a^dag a) at q0:
+   1.50323597644672890326072599358 ['pn:piece0(n=3,len=11)', 'pp:piece0(n=3,len=11)', 'pp:piece2(n=3,len=11)']
+   1.01099963206188984965389899812 ['pn:piece1(n=2,len=1)']
+   1.21920435539866293093322839485 ['pn:piece2(n=3,len=11)', 'nn:piece0(n=3,len=11)', 'nn:piece2(n=3,len=11)']
+   1.128088744114353785593151655 ['pp:piece1(n=2,len=1)']
+   0.915617464418168203808867680678 ['nn:piece1(n=2,len=1)']
+E1.3 PSLQ integer relation among ln tau values (height<=1e6): None
+letter norms: 1+hz = 1.1280887441143537856   1-h(z-h) = 0.91561746441816820381
+one-loop defect z(1+hz-z^2) = 0.461171580324343  z^3 = 0.229994898034101  ratio = 2.00513830639828

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/wakayama-yamasaki2005",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Integral representations of q-analogues of the Hurwitz zeta function",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv math/0503120v2; licence not recorded.",
+    "written_by": "Bost–Connes ingest thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "wakayama-yamasaki2005",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/0503120v2.pdf",
+    "source_sha256": "da42e1ab8805e91492283ba9269606497026a2710a60115f14e912e0633ad1eb",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

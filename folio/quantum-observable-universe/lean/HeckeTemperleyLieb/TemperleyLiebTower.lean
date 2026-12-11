@@ -494,6 +494,21 @@ theorem isConventionD_iff_eq_div {R : Type*} [Field R] [LinearOrder R]
   have hs : (q : R) ^ 2 + 1 ≠ 0 := by positivity
   rw [IsConventionD, eq_div_iff hs]
 
+/-- **`prop:convention-d-kills-antisymmetriser`, assembled.** For the Wedderburn weights of a
+Markov trace on `H₃(q)` normalised by `tr(1) = 1`, `tr(σ) = z`, `tr(σ₀σ₁) = z²`, and `q > 0`:
+`y₍₁³₎ = 0` iff `z = q` or `z(q²+1) = q³`; and `z = q` forces `(y₃, y₂₁, y₁₃) = (1, 0, 0)`. -/
+theorem antisym_vanishes_iff_two_roots (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
+    (h1 : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (h2 : q * y₃ + (q - q⁻¹) * y₂₁ - q⁻¹ * y₁₃ = z)
+    (h3 : q ^ 2 * y₃ - y₂₁ + (q⁻¹) ^ 2 * y₁₃ = z ^ 2) :
+    (y₁₃ = 0 ↔ z = q ∨ z * (q ^ 2 + 1) = q ^ 3) ∧
+      (z = q → y₃ = 1 ∧ y₂₁ = 0 ∧ y₁₃ = 0) := by
+  refine ⟨⟨fun hy => antisym_vanishes_only_at_two_roots q z y₃ y₂₁ y₁₃ hq hy h1 h2 h3, ?_⟩,
+    fun hz => z_eq_q_forces_trivial q z y₃ y₂₁ y₁₃ hq hz h1 h2 h3⟩
+  rintro (hz | hz)
+  · exact (z_eq_q_forces_trivial q z y₃ y₂₁ y₁₃ hq hz h1 h2 h3).2.2
+  · exact conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ (ne_of_gt hq) hz h1 h2 h3
+
 end PinningOrdered
 
 section Characterisation

@@ -32,34 +32,19 @@ export default chapter({
         "nsi-q-deformed-kernel",
         "nsi-q-deformed-kernel-proof",
         "non-self-intersection-proof",
-        "non-self-intersection-interpretation",
       ],
     }),
+    // def:crossing-energy and def:coulomb-charge relocated to
+    // knots-particles-confinement §7 (2026-08-09, decision 5).
     section({
       title: "Crossing energy, skein asymmetry, and the Coulomb–strong ratio",
       label: "sec:crossing-energy",
       blocks: [
-        // def:crossing-energy and def:coulomb-charge relocated to
-        // knots-particles-confinement §7 (2026-08-09, decision 5). They move
-        // as ONE unit — coulomb-charge.ts carries `uses: ["def:crossing-energy"]`
-        // and coulomb-charge.md defines the Coulomb charge as a decomposition
-        // OF the crossing energy — so splitting them across the chapter
-        // boundary would have created a fresh forward edge. The blocks below
-        // still develop both quantities; only the two definitions moved, so
-        // this section's title now names material it consumes rather than
-        // establishes. Title revisit deferred (no section renames this round).
         "crossing-energy-intro",
-        "crossing-energy-categorical-origin",
-        "crossing-energy-trefoil",
-        "commutative-crossing-energy",
-        "commutative-crossing-energy-table1-data",
-        "commutative-crossing-energy-table2-data",
-        "branch-phase-mass-tower-witness",
-        "categorical-coordinate-ring-dedup",
         "coulomb-strong-ratio-q-rational",
         "coulomb-strong-ratio-q-rational-proof",
         "skein-crossing-asymmetry-prop",
-        "skein-crossing-asymmetry",
+        "skein-crossing-asymmetry-prop-proof",
         "skein-bar-antisymmetry",
         "skein-bar-antisymmetry-proof",
       ],
@@ -69,16 +54,13 @@ export default chapter({
       label: "sec:lagrange-q-kinematics",
       blocks: [
         "lagrange-q-kinematics-intro",
-        "lagrange-resolvents",
         "q-momentum",
-        "q-momentum-remark",
-        "q-momentum-building-block-values",
         "q-momentum-properties",
+        "q-momentum-properties-proof",
         "q-angular-momentum",
-        "q-angular-momentum-interpretation",
         "q-energy",
-        "q-energy-terms-and-limits",
-        "noether-theorem-callout",
+        "kinematic-inertia-dispersion-equivalence",
+        "kinematic-inertia-dispersion-equivalence-proof",
       ],
     }),
     section({
@@ -87,20 +69,19 @@ export default chapter({
       blocks: [
         "atom-isotope-confinement-intro",
         "knot-operator-energy",
-        "knot-operator-energy-vanishing",
-        "knot-operator-energy-consumers",
         "knot-operator-energy-exists",
         "knot-operator-energy-unique",
         "local-shadow-ordering",
         "shadow-price-continuity",
+        "shadow-price-continuity-proof",
         "phase-boundary-variety",
+        "phase-boundary-variety-proof",
         "confinement-local-constancy",
-        "shadow-ordering-compute-shortcut",
-        // Re-homed orphans: the per-component selection rule lw(c) — its
-        // c=1 (muon/knot) and c=3 (proton/Borromean 3-link) exact anchors,
-        // and the c=2 prediction proved from them.
+        "confinement-local-constancy-proof",
         "selection-rule-anchors-c1-c3",
+        "selection-rule-anchors-c1-c3-proof",
         "selection-rule-c2-prediction",
+        "selection-rule-c2-prediction-proof",
       ],
     }),
     section({
@@ -108,17 +89,47 @@ export default chapter({
       label: "sec:braiding-relations",
       blocks: [
         "braiding-relations-intro",
-        "skein-archimedean-shadow",
         "vertex-algebra-relations",
+        "vertex-algebra-relations-proof",
         "vertex-algebra-relations-table1-data",
         "vertex-algebra-relations-table2-data",
         "vertex-algebra-relations-table3-data",
         "vertex-algebra-jet-relations",
+        "vertex-algebra-jet-relations-proof",
         "vertex-algebra-jet-relations-table1-data",
         "vertex-algebra-jet-relations-table2-data",
         "vertex-algebra-jet-relations-table3-data",
-        "t211-ideal-annihilation",
         "outro-climax-volume-mass",
+      ],
+    }),
+    section({
+      title: "Задачи: Worked Problems",
+      label: "sec:climax-zadachi",
+      blocks: [
+        "crossing-energy-trefoil",
+        "q-momentum-building-block-values",
+      ],
+    }),
+    section({
+      title: "Notes et remarques: Notes and Remarks",
+      label: "sec:climax-complements",
+      blocks: [
+        "non-self-intersection-interpretation",
+        "crossing-energy-categorical-origin",
+        "commutative-crossing-energy",
+        "commutative-crossing-energy-table1-data",
+        "commutative-crossing-energy-table2-data",
+        "branch-phase-mass-tower-witness",
+        "skein-crossing-asymmetry",
+        "lagrange-resolvents",
+        "q-momentum-remark",
+        "q-angular-momentum-interpretation",
+        "q-energy-terms-and-limits",
+        "noether-theorem-callout",
+        "knot-operator-energy-vanishing",
+        "knot-operator-energy-consumers",
+        "skein-archimedean-shadow",
+        "t211-ideal-annihilation",
       ],
     }),
   ],

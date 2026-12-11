@@ -38,13 +38,13 @@ theorem haarState_cartan_nonpos (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : K
         (leftInvOp q (cinv • ((counit q).toLinearMap - (diagCharAlgHom q (s ^ 2)).toLinearMap)) a *
           leftInvOp q (cinv • ((counit q).toLinearMap -
             (diagCharAlgHom q (s ^ 2)).toLinearMap)) a) ≤ 0 := by
-  rw [haarState_cartan_eq_neg_square q s cinv a ha]
+  rw [haarState, zeroWeight_cartan_eq_neg_square q _ s cinv a ha, ← haarState]
   exact neg_nonpos.2 (haarState_star_mul_self_nonneg q hq0 hq1 _)
 
 theorem haarState_field_pair_nonpos (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s0 sp sm : K)
     (s : Kˣ) (hs : s ^ 2 = q⁻¹) (a : OqSU2 K q) (ha : compactStar q a = a) :
     haarState q (field q s0 sp sm a * field q s0 sm sp a) ≤ 0 := by
-  rw [haarState_field_pair_eq_neg_square q s0 sp sm s hs a ha]
+  rw [haarState, zeroWeight_field_pair_eq_neg_square q _ s0 sp sm s hs a ha, ← haarState]
   exact neg_nonpos.2 (haarState_star_mul_self_nonneg q hq0 hq1 _)
 
 theorem haarState_plusMinus_nonpos (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : Kˣ)

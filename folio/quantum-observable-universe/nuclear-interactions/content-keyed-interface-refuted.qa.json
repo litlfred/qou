@@ -1561,7 +1561,26 @@
         "reviewed_at": "2026-08-24T19:32:59.236Z",
         "reviewed_sha": "5951b6c26fdcf9ae3c4da4cb5904cd0f881e7e30"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "88a359ab67ed",
+          "ts": "b9fe8bef64fe",
+          "lean": "38b9abccdd34",
+          "lean_statement": "aa661bb7be01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:12.188Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Nuclear/InterfaceScalar.lean:379 content_keyed_interface_refuted states exactly the fibre argument of the proof (content : Channel -> Content, B : Content -> R over an ordered field, same content, 0 < B on triplet, B <= 0 on singlet -> False); only signs used, as in the narrative. Finding (not drift): measured values 2.224566 MeV / -0.066 MeV appear in the statement .md:8,:41, and the archimedean boilerplate (.md 'numerical evaluation at q_0') is inapplicable to an ordered-field argument."
+      }
     ]
   },
-  "updated_at": "2026-08-24T19:32:59.236Z"
+  "updated_at": "2026-12-08T00:18:12.188Z"
 }

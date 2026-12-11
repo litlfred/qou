@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "selberg1965",
+  "type": "chapter",
+  "title": "On the estimation of Fourier coefficients of modular forms",
+  "author": [
+    {
+      "family": "Selberg",
+      "given": "Atle"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1965
+      ]
+    ]
+  },
+  "container-title": "Theory of Numbers, Proc. Sympos. Pure Math. 8",
+  "page": "1-15",
+  "publisher": "American Mathematical Society"
+}

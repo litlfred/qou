@@ -37,7 +37,7 @@ $$
   \bigl((2m)!\,z_{2m}\bigr)_{m=1}^4 \;=\; (1,\, 147,\, 155919,\, 627382323).
 $$
 
-3. ***Exponential–cumulant bridge to the unlogged asymptotic series.*** *Exponentiating the scaled cumulant series $\exp\!\bigl(\sum_{k=1}^9 z_k (24 v)^k\bigr) = \sum_{k=0}^9 \frac{A_k}{B_k}\frac{v^k}{k!}$ via the formal differential-equation recurrence $c_0 = 1$, $c_k = \sum_{j=1}^k j \binom{k-1}{j-1} (24^j z_j)\,c_{k-j}$ yields in lowest terms the Garoufalidis numerator and denominator sequences \cite{garoufalidis2018} (OEIS A301732 and A301733):*
+3. ***Exponential–cumulant bridge to the unlogged asymptotic series.*** *Exponentiating the scaled cumulant series $\exp\!\bigl(\sum_{k=1}^9 z_k (24 v)^k\bigr) = \sum_{k=0}^9 \frac{A_k}{B_k}\frac{v^k}{k!}$ via the formal differential-equation recurrence $c_0 = 1$, $c_k = \sum_{j=1}^k j! \binom{k-1}{j-1} (24^j z_j)\,c_{k-j}$ yields in lowest terms the Garoufalidis numerator and denominator sequences \cite{garoufalidis2018} (OEIS A301732 and A301733):*
 
 $$
   (A_0, \dots, A_6) \;=\; (1,\, 11,\, 697,\, 724351,\, 278392949,\, 244284791741,\, 1140363907117019),

@@ -78,12 +78,12 @@ export const meqouVolumes: MeqouVolume[] = [
   {
     number: "II",
     title: "Braids, Hecke Algebras and the Mass Endomorphism",
-    chapters: ["braids-and-knots", "mass-endomorphism", "climax-volume-mass"],
+    chapters: ["braids-and-knots", "quantum-networks-and-entanglement", "mass-endomorphism", "climax-volume-mass"],
   },
   {
     number: "III",
-    title: "Bring's Surface and q-Geometric Langlands",
-    chapters: ["brings-surface", "q-geometric-langlands"],
+    title: "Bring's Surface",
+    chapters: ["brings-surface"],
   },
   {
     number: "IV",
@@ -129,4 +129,5 @@ export const annexes: Record<string, string> = {
   "appendix-surreals": "I",
   "appendix-formalisation-notes": "0",
   notation: "0",
+  "appendix-classical-results": "0",
 };

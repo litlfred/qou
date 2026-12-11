@@ -2,7 +2,7 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.RingTheory.Multiplicity
 
 /-!
-# QOU.MathlibExt.LaurentTwoValuation — the `[2]_q`-adic valuation on `ℤ[q^{±1}]`
+# LaurentTwoValuation — the `[2]_q`-adic valuation on `ℤ[q^{±1}]`
 
 The corpus's `[2]_q`-adic valuation (`QCollatz.qTwoValuation`) is defined only on
 `Polynomial ℤ` (multiplicity of the root `q = -1`). This file fills the
@@ -23,7 +23,7 @@ attractor cycle: `C(1+q⁻¹) = q⁻¹` drops `v_[2]` from `1` to `0`.
 
 Base ring is the fibre-level `ℤ[q^{±1}]` (§7c: no archimedean structure). -/
 
-namespace QOU.MathlibExt.LaurentTwoValuation
+namespace LaurentTwoValuation
 
 open LaurentPolynomial
 
@@ -102,4 +102,4 @@ theorem laurentTwoVal_one_add_qinv : laurentTwoVal (1 + T (-1)) = 1 := by
     emultiplicity_eq_of_dvd_of_not_dvd hdvd hnot
   simpa using h
 
-end QOU.MathlibExt.LaurentTwoValuation
+end LaurentTwoValuation

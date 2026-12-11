@@ -1,4 +1,4 @@
-import MathlibExt.Polylogarithm
+import QOU.Transcendental.MathlibExt.PolylogarithmReal
 
 /-!
 # Im Li_3(ζ_5) = 4π³/125 — Tate-rational, K=5 case
@@ -13,7 +13,7 @@ K = 5 specialisation of the cyclotomic Theorem A closed form.
 
 namespace QOU.BraidKnot.BringTrilogImaginaryTateRational
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- Tate-rational value at K = 5: `4 π³ / 125`. -/
 noncomputable def imLi3Zeta5Value : ℝ := 4 * Real.pi ^ 3 / 125
@@ -25,8 +25,8 @@ noncomputable def imLi3Zeta5Value : ℝ := 4 * Real.pi ^ 3 / 125
     Copilot review: `field_simp` to clear denominators before
     `ring`. -/
 theorem im_li3_zeta5_closed_form :
-    imLi3ZetaPredicted 5 = imLi3Zeta5Value := by
-  unfold imLi3ZetaPredicted imLi3Zeta5Value
+    imLi3ZetaPredictedReal 5 = imLi3Zeta5Value := by
+  unfold imLi3ZetaPredictedReal imLi3ZetaPredicted imLi3Zeta5Value
   field_simp
   ring
 

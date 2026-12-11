@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-y-lambda-cyclotomic-factorization",
@@ -30,7 +29,7 @@
     "q-rational",
     "principal-specialization"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.y_lambda_cyclotomic_factorization",
+  "leanRef": "qou:QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_factorization",
   "text": "y-lambda-cyclotomic-factorization.md",
   "leanSource": "y-lambda-cyclotomic-factorization.lean",
   "provenance": "authored"

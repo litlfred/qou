@@ -31,7 +31,7 @@ Ground ring: generic `Field K` with `q ≠ 0` — the balanced integer carries
 is the weakest correct typeclass; no `ℝ`, no ordering.
 -/
 
-namespace QOU.BalancedQuantumTwist
+namespace BalancedQuantumTwist
 
 open Finset BigOperators
 
@@ -124,4 +124,4 @@ theorem balanced_quantum_twist (q : K) (hq : q ≠ 0)
           rw [cancelB]; ring
     _ = q ^ B * (q ^ (-B) * (q ^ 2 - 1) ^ hooks.card * Ph) * Pc := by ring
 
-end QOU.BalancedQuantumTwist
+end BalancedQuantumTwist

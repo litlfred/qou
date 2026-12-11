@@ -43,7 +43,7 @@ arXiv:0801.0083, §1–2) over an arbitrary Grothendieck site `(C, J)`:
 
 universe w v u
 
-namespace QOU.MathlibExt.StackGerbe
+namespace StackGerbe
 
 open CategoryTheory Opposite
 
@@ -579,4 +579,4 @@ noncomputable def torsorSiteGerbe (J : GrothendieckTopology C) (A : Cᵒᵖ ⥤ 
     torsor_locallyConnected J T₁.torsor T₂.torsor T₁.isMulAction T₂.isMulAction U
   bandEquiv X := trivialTorsorEndEquiv A hA X
 
-end QOU.MathlibExt.StackGerbe
+end StackGerbe

@@ -24,6 +24,9 @@ Refs:
   - content/.../braids-and-knots/jet-tower-convergence.md
   - computations/unified_lift.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -52,7 +55,7 @@ HBAR_Q_SQ = HBAR_Q * HBAR_Q
 
 ATOMS = [
     # (label, Z, N, AME-derived B_total in MeV — for sanity reporting)
-    ("D",    1, 1,  2.22452),
+    ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
     ("T",    1, 2,  float(AME_B_TRITIUM_MEV_VALIDATION)),
     ("3He",  2, 1,  float(AME_B_HE3_MEV_VALIDATION)),
 ]

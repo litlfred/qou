@@ -1,0 +1,42 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  interprets: "lem:hahn-exton-second-order-qdifference",
+  label: "rem:pair-determines-dispersion-lit",
+  title: "Which pair fixes which dispersion family: the literature rule",
+  lean: {
+    ref: "qou:QOU.MassTheory.QBesselHeatTraceSingleMode.ratio_mul_symQInt_neg_q",
+    validation: "not_checked",
+  },
+  uses: [
+    "tbl:braid-operation-dispersion-table-data",
+    "lem:hahn-exton-second-order-qdifference",
+    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
+    "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
+  ],
+  cites: [
+    "koornwinder1984jacobi",
+    "heckman-opdam1987",
+    "koornwinder1990",
+    "koelink1994",
+    "koelink-stokman-2003",
+    "letzter2001",
+    "kolb2014",
+    "cherednik1995",
+    "zhedanov1991",
+    "terwilliger2001",
+    "rosso-jones1993",
+    "garoufalidis-le-2005",
+    "hikami2004torus",
+    "tran2014",
+  ],
+  tags: ["askey-scheme", "dispersion", "symmetric-pair", "coideal", "q-bessel", "torus-knot", "literature"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-03",
+      body:
+        "Owner question 2026-12-03: does the literature say which algebra acting on an embedding gives which heat dispersion (Jacobi vs q-Bessel)? Survey and exact probes in project files algebra-dispersion-survey/, torus-recursion-probe/ and qbessel-heat-criterion/ (each preregistered). The torus-knot recursion orders were checked exactly over two finite fields for T(2,3), T(2,5), T(2,7), T(3,4), T(3,5), 4_1, 5_2; the probe script is not committed. Lean (single-mode criterion) in QOU/MassTheory/QBesselHeatTraceSingleMode.lean. Four new reference entries carry DOIs only where checked.",
+    },
+  ],
+});

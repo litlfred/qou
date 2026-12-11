@@ -31,7 +31,7 @@ Jones-polynomial statement follows from this file alone; that needs the value of
 -- Ref: [turaev1988] Turaev, "The Yang–Baxter equation and invariants of links", Invent. Math. 92
 -/
 
-namespace QOU.MathlibExt.PL.Diagram
+namespace PLDiagram
 
 open Finset
 
@@ -1103,4 +1103,4 @@ theorem idModel_invariant (R : Type*) [CommRing R] (b : ι) : (idModel R b).Inva
 
 end Invariance
 
-end QOU.MathlibExt.PL.Diagram
+end PLDiagram

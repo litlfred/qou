@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-quantum-dilogarithm-volume",
@@ -15,8 +14,12 @@
   "kind": "proof",
   "title": "Derivation of the quantum dilogarithm volume from the topological mass formula",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-quantum-dilogarithm-volume",
-    "papers/quantum-observable-universe/blocks/conj-topological-mass-formula"
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-binding-energy",
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-volume",
+    "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm",
+    "papers/quantum-observable-universe/blocks/prf-topological-mass"
   ],
   "text": "quantum-dilogarithm-volume-derivation.md",
   "provenance": "authored"

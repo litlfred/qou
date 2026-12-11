@@ -13,7 +13,7 @@ magic ladder `{2, 8, 20, 28, 50, 82, 126}`:
   (C) `ShellCondensationConjecture` — homological shell condensation
        (E_∞^{p, q>0} = 0) ([conj:homological-shell-condensation]).
   (F) `BringShellBindingConjecture` — Bring six-torus-knot
-       cumulative shell binding ([prop:torus-knot-shell-binding]).
+       cumulative shell binding ([rem:torus-knot-shell-binding]).
   (G) `DeltaIBoundConjecture` — Δi ≤ 1 LR-fusion compatibility
        ([conj:double-magic-delta-i-bound]).
 
@@ -25,7 +25,7 @@ pairwise equivalent.
 
 - [leitner2026] conj:algebraic-primality-equals-empirical-at-q0
 - [leitner2026] conj:homological-shell-condensation
-- [leitner2026] prop:torus-knot-shell-binding
+- [leitner2026] rem:torus-knot-shell-binding
 - [leitner2026] conj:double-magic-delta-i-bound
 -/
 
@@ -68,7 +68,7 @@ theorem primality_iff_condensation_for_n_ge_2
   rw [A.prime_iff_in_ladder n, C.collapse_iff_magic n]
   -- Goal: n ∈ empiricalMagicLadder ↔ n ∈ magicLadder
   -- For n ≥ 2 these coincide (empiricalMagicLadder = {1} ∪ magicLadder).
-  unfold empiricalMagicLadder magicLadder QOU.Common.magicSet
+  unfold empiricalMagicLadder magicLadder MagicNumbers.magicSet
   constructor
   · intro h
     rcases h with h1 | h_rest

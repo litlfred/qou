@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's Surface"
+msgstr "La superficie de Bring"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Why this universe"
+msgstr "Por qué este universo"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Physical regimes and limiting context"
+msgstr "Regímenes físicos y contexto límite"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's surface algebraic substructure"
+msgstr "Subestructura algebraica de la superficie de Bring"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring's surface as a QOU"
+msgstr "La superficie de Bring como QOU"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Color tube coordinates"
+msgstr "Coordenadas del tubo de color"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Color fibration and elliptic curves"
+msgstr "Fibración de color y curvas elípticas"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bundle structures and smoothness"
+msgstr "Estructuras de fibrado y suavidad"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Spectral resolvents and gauge structures"
+msgstr "Resolventes espectrales y estructuras de gauge"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The Descartes condition $\\\\chi = -6$"
+msgstr "La condición de Descartes $\\\\chi = -6$"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Descartes condition: leptons and chirality"
+msgstr "Condición de Descartes: leptones y quiralidad"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Descartes condition: torus-knot generators and genus completeness"
+msgstr "Condición de Descartes: generadores de nudos tóricos y completitud del género"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The genus-ideal filtration"
+msgstr "La filtración por ideales de género"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The unit particle as a cohomological defect"
+msgstr "La partícula unidad como defecto cohomológico"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "The Descartes theorem"
+msgstr "El teorema de Descartes"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Orbital Symmetry and Cohomological Embedding"
+msgstr "Simetría orbital e inmersión cohomológica"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
+msgstr "Fibras de Bring, el canal entre nucleones y la conjugación de carga"

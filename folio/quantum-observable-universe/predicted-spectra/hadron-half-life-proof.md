@@ -1,3 +1,5 @@
+The [half-life](#def:hadron-half-life) is defined through a rate built from five factors. What needs justification is that each factor is well defined, that the ones fixed by the algebra have the stated closed forms, and that the dependence statement at the end of the definition is correct: the rate depends on $q$ and the unit $\mu_0$, on the strand charges and $c_{\mathrm{em}}$ only through $t_2$, and on nothing else once the nucleus and its phase-space input $f(Q)$ are given. Each factor is examined in turn to record whether it is computed from $q$ or supplied as an input.
+
 ## Decay rate from $q$ and $\mu_0$
 
 The torus knot $T_{3,5}$ mediates beta decay ([beta decay as crossing change](#def:beta-decay-skein), [force identification](#rem:force-knot-identification)). The $T_{3,5}$ braid $(\sigma_1\sigma_2)^5$ inserts at the converting quark. Its $10$ crossings partition into the electron word $e^- = \sigma_0\sigma_1\sigma_0$ ($3$, an explicit braid factor of the vertex), the neutrino unknot ($0$), and the nuclear re-reduction residue ($7$). The fundamental weak coupling is the weak vertex form factor $\mathcal{W}_2(q)$, the two-term Lagrangian trace of the $T_{3,5}$ braid word on three strands.
@@ -16,7 +18,7 @@ $$
   f(Q).
 $$
 
-The parameter $q$ fixes every factor:
+Each factor of the rate is evaluated in sequence.
 
 1. **Weak vertex form factor** $\mathcal{W}_2(q) = t_1 + c_{\mathrm{em}}\,t_2$, the two-term Lagrangian trace of $X = (\sigma_1\sigma_2)^5$ on $V^{\otimes 3}$, $V = \mathrm{span}(u, d)$. With $W_m$ the weight spaces ($m = \#u - \#d$) and $\rho$ the Jimbo representation,
 
@@ -38,20 +40,21 @@ The parameter $q$ fixes every factor:
    - **When the correction vanishes.** If the three vertex strands carry one charge type, $Q$ is constant on each $W_m$, so $\kappa_\pm = 0$ and $\mathcal{W}_2 = \mathcal{W}$ for every $c_{\mathrm{em}}$. It also vanishes for every colouring under the colour-block projection, where only braids that keep quark strands with quark strands enter $E$.
    - **When it does not.** With mixed quark and lepton strands under the $H_3$ projection, $t_2 \neq 0$ and $t_2 \propto q^2 - 1$. It depends on which strand carries which charge. Write Q for a quark strand and L for a lepton strand. With quark charges $(u, d) = (\tfrac23, -\tfrac13)$ and lepton charges $(\nu, e^-) = (0, -1)$:
 
-     | strands $(0, 1, 2)$ | $t_2$ | $2t_2/t_1$ at $q_0$ |
-     |---|---|---|
-     | $(\mathrm{Q}, \mathrm{Q}, \mathrm{Q})$ or $(\mathrm{L}, \mathrm{L}, \mathrm{L})$ | $0$ | $0$ |
-     | $(\mathrm{L}, \mathrm{Q}, \mathrm{Q})$ | $-2q^2(q^2-1)(2q^{10}+1)/\bigl(9(q^2+1)^3\bigr)$ | $\approx -0.0643$ |
-     | $(\mathrm{Q}, \mathrm{L}, \mathrm{L})$ | $+2q^2(q^2-1)(2q^{10}+1)/\bigl(9(q^2+1)^3\bigr)$ | $\approx +0.0643$ |
-     | $(\mathrm{Q}, \mathrm{Q}, \mathrm{L})$ | $\dfrac{q^2(q^2-1)(2q^{10}+1)(q^4+4q^2+1)}{9(q^2+1)^3(q^4+q^2+1)}$ | $\approx +0.0638$ |
-     | $(\mathrm{L}, \mathrm{L}, \mathrm{Q})$ | the negative of $(\mathrm{Q}, \mathrm{Q}, \mathrm{L})$ | $\approx -0.0638$ |
-     | $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ | $\dfrac{q^2(q^2-1)^3(2q^{10}+1)}{9(q^2+1)^3(q^4+q^2+1)}$ | $\approx +0.0005$ |
-     | $(\mathrm{L}, \mathrm{Q}, \mathrm{L})$ | the negative of $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ | $\approx -0.0005$ |
+     | strands $(0, 1, 2)$ | $t_2$ |
+     |---|---|
+     | $(\mathrm{Q}, \mathrm{Q}, \mathrm{Q})$ or $(\mathrm{L}, \mathrm{L}, \mathrm{L})$ | $0$ |
+     | $(\mathrm{L}, \mathrm{Q}, \mathrm{Q})$ | $-2q^2(q^2-1)(2q^{10}+1)/\bigl(9(q^2+1)^3\bigr)$ |
+     | $(\mathrm{Q}, \mathrm{L}, \mathrm{L})$ | $+2q^2(q^2-1)(2q^{10}+1)/\bigl(9(q^2+1)^3\bigr)$ |
+     | $(\mathrm{Q}, \mathrm{Q}, \mathrm{L})$ | $\dfrac{q^2(q^2-1)(2q^{10}+1)(q^4+4q^2+1)}{9(q^2+1)^3(q^4+q^2+1)}$ |
+     | $(\mathrm{L}, \mathrm{L}, \mathrm{Q})$ | the negative of $(\mathrm{Q}, \mathrm{Q}, \mathrm{L})$ |
+     | $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ | $\dfrac{q^2(q^2-1)^3(2q^{10}+1)}{9(q^2+1)^3(q^4+q^2+1)}$ |
+     | $(\mathrm{L}, \mathrm{Q}, \mathrm{L})$ | the negative of $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ |
 
-     The last column is $\partial \ln |\mathcal{W}_2|^2/\partial c_{\mathrm{em}}$ at $c_{\mathrm{em}} = 0$, the change in $\ln \Gamma_\beta$ per unit $c_{\mathrm{em}}$.
+     Each entry has the factor $q^2 - 1$, so the correction vanishes in the classical limit. The relative sensitivity of the rate to $c_{\mathrm{em}}$ at $c_{\mathrm{em}} = 0$ is $2t_2/t_1$.
+     Their numerical values are compared in the half-life comparison.
 
-   The rate therefore depends on three inputs that are not derived here: the coefficient $c_{\mathrm{em}}$, the charges on the three vertex strands, and the projection that defines $E$ once lepton strands are present. No value of any of them is chosen. This full $10$-crossing coupling replaces the single-crossing approximation $s^2 = (q^{1/2} - q^{-1/2})^2$.
-2. **$q$-integer modulation** $[2]_q = q + q^{-1}$. This is the categorical dimension of the $\mathrm{SU}_q(2)$ fundamental representation. It replaces the classical weak-interaction factor of $2$.
+   The rate therefore depends on three inputs: the coefficient $c_{\mathrm{em}}$, the charges on the three vertex strands, and the projection that defines $E$ once lepton strands are present. No value of any of them is chosen. When the three strands carry one charge type, $\mathcal{W}_2 = t_1$ is a rational function of $q$ alone.
+2. **$q$-integer modulation** $[2]_q = q + q^{-1}$. This is the categorical dimension of the $\mathrm{SU}_q(2)$ fundamental representation, a function of $q$ alone. At $q = 1$ it is the classical factor $2$.
 3. **$q$-deformed matrix element** $|\mathcal{M}_q|^2$. This is the Markov trace ratio between parent and daughter Gröbner--Shirshov normal forms ([trace ratio observable](#prop:trace-ratio-observable)):
 
    $$
@@ -65,19 +68,8 @@ The parameter $q$ fixes every factor:
      \right|^2
    $$
 
-   The Markov-traced generator volume is $\hat{V}_i = z \cdot a_i + b_i$ ([factorization theorem](#thm:markov-trace-factorization)).
-4. **Phase-space integral** $f(Q)$. The $Q$-value ([transition energy](#def:Q-value-transition)) is the categorical action difference $Q = \mathfrak{S}_q(\mathrm{par}) - \mathfrak{S}_q(\mathrm{dau}) - \mathfrak{S}_q(e)$. This replaces classical energy conservation ($M_{\mathrm{par}} - M_{\mathrm{dau}} - m_e$). The classical formula assumes $d_q^2 = 0$ and fails for $q \neq 1$. Evaluate the action of each nucleus at $q$ via the skein resolution of its composite link ([skein generation](#prop:skein-generation)) and the pair Skein mass formula ([pair Skein mass formula](#lem:pair-skein-mass-formula)), $\mathcal{S}_{ab}(q) = (q^3\mu_a + q^{-1}\mu_b)/(q^2+1)$. The fifth-power Sargent rule sets $f(Q) \propto Q^5$ for allowed transitions.
-5. **Dimensional scale** $\mu_0$. This single free parameter converts Skein units to physical units (MeV, seconds). It represents a choice of units, not a physical parameter.
+   Here $s^2 = (q^{1/2} - q^{-1/2})^2$, and each Markov-traced generator volume $\hat{V}_i = z \cdot a_i + b_i$ is a rational function of $q$ by the [factorization theorem](#thm:markov-trace-factorization), so this factor depends only on $q$ and on the parent and daughter nuclei. Generators beyond $p$ are shared by parent and daughter and cancel in the ratio, which is why the product stops at $p$.
+4. **Phase-space integral** $f(Q)$. The $Q$-value ([transition energy](#def:Q-value-transition)) is the categorical action difference $Q = \mathfrak{S}_q(\mathrm{par}) - \mathfrak{S}_q(\mathrm{dau}) - \mathfrak{S}_q(e)$. At $q = 1$ it reduces to the classical energy balance $M_{\mathrm{par}} - M_{\mathrm{dau}} - m_e$. The action of each nucleus is evaluated at $q$ via the skein resolution of its composite link ([skein generation](#prop:skein-generation)) and the pair Skein mass formula ([pair Skein mass formula](#lem:pair-skein-mass-formula)), $\mathcal{S}_{ab}(q) = (q^3\mu_a + q^{-1}\mu_b)/(q^2+1)$. The dependence of $f$ on $Q$ is not derived: the classical fifth-power Sargent law $f(Q) \propto Q^5$ is an empirical rule, and the proposition takes $f(Q)$ as an input.
+5. **Dimensional scale** $\mu_0$. This single free parameter converts Skein units to physical units of energy and time. It is a choice of units, so it fixes the scale of $\Gamma_\beta$ and leaves every ratio of rates unchanged.
 
-The sensitivity of the decay rate to $q$ is
-
-$$
-  \frac{\partial \ln \Gamma_\beta}{\partial \ln q}
-  = 
-  \frac{q^2 - 1}{q^2 + 1} +
-  5\frac{q^2 + 1}{q^2 - 1}
-   \approx  48
-  \quad\text{at } q = q_0,
-$$
-
-so a $1\%$ shift in $q$ changes the decay rate by approximately $50\%$. The half-life is derived from the categorical action $\mathfrak{S}_q$ on the nuclear link, using the identical parameter $q$ that dictates the valley of stability.
+**Conclusion.** Collecting the factors, $[2]_q$, $|\mathcal{M}_q|^2$ and, for a uniform charge assignment, $\mathcal{W}_2 = t_1$ are functions of $q$ and the two nuclei; $\mu_0$ sets the units; and $f(Q)$ is an input evaluated at a $Q$-value that is itself computed at $q$. For mixed strands the only further dependence enters through $c_{\mathrm{em}}\,t_2$, which is the dependence the definition states. The rate formula itself is the defining model and is not derived from the categorical action.

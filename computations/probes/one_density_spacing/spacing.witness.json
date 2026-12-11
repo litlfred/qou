@@ -1,0 +1,19 @@
+{
+ "T1_Yhat": "1/(a**2*k**2 + 1)",
+ "T1_Yhat_ok": true,
+ "T1_rho2hat_ok": true,
+ "T2_mass": "1",
+ "T2_mean": "3*a",
+ "T2_ok": true,
+ "T3_phi": "(a*exp(r/a) - a - r/2)*exp(-r/a)/(a*r)",
+ "T3_ok": true,
+ "T4": {
+  "mode": "[2*a]",
+  "inv_mean_inverse": "2*a",
+  "rms": "2*sqrt(3)*a",
+  "median_equation_in_x=r/a": "(-x**2/2 - x + exp(x) - 1)*exp(-x) = 1/2"
+ },
+ "verdict": "reduction",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact sympy tests of the site spacing d = 3a in symbols; no q pin is read"
+}

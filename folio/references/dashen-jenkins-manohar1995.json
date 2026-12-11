@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dashen-jenkins-manohar1995",
+  "type": "article-journal",
+  "title": "Spin-flavor structure of large $N$ baryons",
+  "author": [
+    {
+      "literal": "Dashen, Jenkins, Manohar"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "volume": "51",
+  "page": "3697",
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. hep-ph/9405431. Title and fields from memory, unverified. Cited for the 1/N_c^2 band on the shared axial coupling G (shared-coupling-ledger)."
+}

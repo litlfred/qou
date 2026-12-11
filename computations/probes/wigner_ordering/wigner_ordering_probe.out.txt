@@ -1,0 +1,63 @@
+contact n 1 dim 1 err 2.3e-42 f* (1,) viol 0
+contact n 2 dim 6 err 8.61e-42 f* (2,) viol 0
+contact n 3 dim 10 err 2.3e-41 f* (3,) viol 0
+contact n 4 dim 25 err 4.59e-41 f* (4,) viol 0
+contact n 5 dim 27 err 4.59e-41 f* (4, 1) viol 0
+contact n 6 dim 40 err 1.84e-40 f* (4, 2) viol 0
+contact n 7 dim 27 err 2.76e-40 f* (4, 3) viol 0
+contact n 8 dim 25 err 3.67e-40 f* (4, 4) viol 0
+contact n 9 dim 10 err 7.35e-40 f* (4, 4, 1) viol 0
+contact n 10 dim 6 err 9.18e-40 f* (4, 4, 2) viol 0
+contact n 11 dim 1 err 1.29e-39 f* (4, 4, 3) viol 0
+contact n 12 dim 1 err 1.1e-39 f* (4, 4, 4) viol 0
+PASS W1 contact: H_SU4 = -[alpha n(n-1)/2 + beta sum P^r + gamma/2 (L^2-2n)] as matrices, n=1..12
+PASS W1b contact: spectrum of sum P^r = set of contents of allowed f, n=1..12
+PASS W2 contact: SU(4)-limit ground lies in the most symmetric allowed f, n=1..12
+PASS W3 contact: full dominance ordering E_min(f) < E_min(g) for f > g: 0 reversed pairs
+exchange n 1 dim 1 err 0.0 f* (1,) viol 0
+exchange n 2 dim 6 err 1.15e-41 f* (2,) viol 0
+exchange n 3 dim 10 err 1.15e-41 f* (3,) viol 0
+exchange n 4 dim 25 err 1.15e-41 f* (4,) viol 0
+exchange n 5 dim 27 err 1.15e-41 f* (4, 1) viol 0
+exchange n 6 dim 40 err 1.15e-41 f* (4, 2) viol 0
+exchange n 7 dim 27 err 1.15e-41 f* (4, 3) viol 0
+exchange n 8 dim 25 err 1.15e-41 f* (4, 4) viol 0
+exchange n 9 dim 10 err 1.15e-41 f* (4, 4, 1) viol 0
+exchange n 10 dim 6 err 1.15e-41 f* (4, 4, 2) viol 0
+exchange n 11 dim 1 err 0.0 f* (4, 4, 3) viol 0
+exchange n 12 dim 1 err 0.0 f* (4, 4, 4) viol 0
+PASS W1 exchange: H_SU4 = -[alpha n(n-1)/2 + beta sum P^r + gamma/2 (L^2-2n)] as matrices, n=1..12
+PASS W1b exchange: spectrum of sum P^r = set of contents of allowed f, n=1..12
+PASS W2 exchange: SU(4)-limit ground lies in the most symmetric allowed f, n=1..12
+PASS W3 exchange: full dominance ordering E_min(f) < E_min(g) for f > g: 0 reversed pairs
+r* = 5 at (5, (4, 1), (3, 1, 1)) ; contact -gamma/beta = 1/2
+PASS W2' contact force sits inside the threshold: 1/2 < r*: r* = 5
+model A 5 Tz 0.5 cmax 0.0 su4 ok True fmax weight 1.0
+model A 6 Tz 0.0 cmax 1.0 su4 ok True fmax weight 1.0
+model A 6 Tz 1.0 cmax 1.0 su4 ok True fmax weight 1.0
+model A 7 Tz 0.5 cmax 3.0 su4 ok True fmax weight 0.9619254247
+model A 7 Tz 1.5 cmax 6.88766e-41 su4 ok True fmax weight 1.0
+model A 8 Tz 0.0 cmax 6.0 su4 ok True fmax weight 0.9619254247
+model A 8 Tz 1.0 cmax 2.0 su4 ok True fmax weight 0.993263145
+model A 8 Tz 2.0 cmax 5.73972e-41 su4 ok True fmax weight 1.0
+model A 9 Tz 0.5 cmax 5.0 su4 ok True fmax weight 0.9565957098
+model A 9 Tz 1.5 cmax 2.0 su4 ok True fmax weight 0.9873132567
+model A 9 Tz 2.5 cmax -2.0 su4 ok True fmax weight 1.0
+model A 10 Tz 0.0 cmax 5.0 su4 ok True fmax weight 0.9904651967
+model A 10 Tz 1.0 cmax 5.0 su4 ok True fmax weight 0.9873132567
+model A 10 Tz 2.0 cmax 1.4663e-40 su4 ok True fmax weight 1.0
+model A 10 Tz 3.0 cmax -3.0 su4 ok True fmax weight 1.0
+model A 11 Tz 0.5 cmax 6.0 su4 ok True fmax weight 0.9565957098
+model A 11 Tz 1.5 cmax 3.0 su4 ok True fmax weight 0.9873132567
+model A 11 Tz 2.5 cmax -1.0 su4 ok True fmax weight 1.0
+model A 12 Tz 0.0 cmax 8.0 su4 ok True fmax weight 0.9619254247
+model A 12 Tz 1.0 cmax 4.0 su4 ok True fmax weight 0.993263145
+model A 12 Tz 2.0 cmax 2.0 su4 ok True fmax weight 1.0
+model A 13 Tz 0.5 cmax 6.0 su4 ok True fmax weight 0.9619254247
+model A 13 Tz 1.5 cmax 3.0 su4 ok True fmax weight 1.0
+model A 14 Tz 0.0 cmax 5.0 su4 ok True fmax weight 1.0
+model A 14 Tz 1.0 cmax 5.0 su4 ok True fmax weight 1.0
+model A 15 Tz 0.5 cmax 5.0 su4 ok True fmax weight 1.0
+model A 16 Tz 0.0 cmax 6.0 su4 ok True fmax weight 1.0
+PASS W4 model weights: every sector's ground has f_max weight >= 0.9 and f_max = SU(4)-limit ground f: min weight 0.9565957098
+10/10 pass

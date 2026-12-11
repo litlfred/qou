@@ -1,10 +1,10 @@
 | Particle | Knot | $n_c$ | $\mathrm{Vol}$ | $\mathfrak{E}_{\mathrm{cross}}(q)$ | $\mathfrak{S}_q(K)$ | Mass ($\mu_0$ units) |
 |----------|------|:-----:|:---------------:|:-----------------------:|:---------:|:--------------------:|
 | $\nu$ | $0_1$ | $0$ | $0$ | $0$ | $0$ | $0$ |
-| $e^-$ (alt. $B_2$) | $T_{2,3}$ (primary $2^2_1$) | $3$ | $0$ | $3q = 3.330$ | $3\mathfrak{E}_{\times}$ | $3\mathfrak{E}_{\times}\mu_0$ (CAL-1 unit) |
+| $e^-$ (alt. $B_2$) | $T_{2,3}$ (primary $2^2_1$) | $3$ | $0$ | $3q = 3.330$ | $3\mathfrak{E}_{\times}$ | $3\mathfrak{E}_{\times}\mu_0$ ($m_e$ unit) |
 | $e^+$ (alt. $B_2$) | $T_{2,3}^{\sigma}$ (primary $(2^2_1)^{\sigma}$) | $3$ | $0$ | $3q^{-1} = 2.703$ | $3\mathfrak{E}_{\times}$ | $3\mathfrak{E}_{\times}\mu_0$ |
 | $\mu^-$ | $4^2_1 = T(2,4)$ (alt. $T_{2,5}$) | $4$ (alt. $5$) | $0$ | $5\mathfrak{E}_{\times}$ (alt.) | via $4_1$ Higgs period coupling | $207.1\mu_0$ ($+211\;\mathrm{ppb}$ at :refterm[proton]{#categorical-proton} $q_0$) |
-| $\tau^-$ | $5^2_1$ Whitehead (alt. $T_{2,7}$) | $5$ (alt. $7$) | $3.6639$ (alt. $0$) | $7\mathfrak{E}_{\times}$ (alt.) | conditional Koide $Q=2/3$ resolvent | $3477.44\,m_e$ (conditional) |
+| $\tau^-$ | $5^2_1$ Whitehead (alt. $T_{2,7}$) | $5$ (alt. $7$) | $3.6639$ (alt. $0$) | $7\mathfrak{E}_{\times}$ (alt.) | [post-$\tau$ $\operatorname{tr}_R$ Koide $Q=2/3$ resolvent](#prop:koide-fibre-generation-weight) | $3477.44\,m_e$ (derived) |
 | $u,d$ (quarks) | $T_{2,3}$ | $3$ | $0$ | $3q$ | $3\mathfrak{E}_{\times}$ | (bound; see below) |
 | $c$ | $T_{2,5}$ | $5$ | $0$ | $5q = 5.550$ | $5\mathfrak{E}_{\times}$ | $5\mathfrak{E}_{\times}\mu_0$ |
 | $H$ (Higgs) | $4_1$ | $4$ | $2.0299$ | $4\mathfrak{E}_{\times}$ | $\mathrm{Vol}/\hbar_q^2 + 4\mathfrak{E}_{\times}$ | mass mechanism |

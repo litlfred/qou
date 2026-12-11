@@ -55,7 +55,7 @@ strata, and $E_\infty^{\ell, *}$ is the stable cohomology at depth
 $\ell$, depending only on the curvature-rank-$\ell$ residues.*
 
 **Corollary (six-term mass formula = curvature-rank decomposition).**
-*By [unified knot mass](#thm:knot-mass-formula-unified) the
+*By [unified knot mass](#conj:knot-mass-formula-unified) the
 six-term mass decomposes over $E_\infty^{\ell, *}$, and by the
 proposition each page corresponds to a curvature-rank stratum:*
 

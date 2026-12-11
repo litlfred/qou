@@ -132,6 +132,35 @@ def main():
         source="E_rot(D) = μ₀·ℏ_q·J_q²(3) reproduces B_D to −9% with zero "
                "free parameters (μ₀, ℏ_q, J_q² all derived)",
     )
+    # Deuteron on the counit skein (owner 2026-12-04 23:50Z "Lean proven wire up";
+    # conj:deuteron-counit-skein-binding, Conditional). The skein sigma^2 = h sigma + 1 resolves
+    # the channel word sigma^3 = h + nabla_3(h) sigma, nabla_3 = 1 + h^2 (trefoil Conway, exact,
+    # no tail; QOU.MassTheory.DeuteronConwaySkeinJet). Bar-even part of E_rot is E+ = m_e[3][4]/3.
+    e_plus_d = m_e * br(3) * br(4) / 3
+    nabla3 = 1 + h**2
+    b_skein = e_plus_d * nabla3
+    b_d_ame = mpf(str(AME_B_DEUTERON_MEV_VALIDATION))
+    skein_err = (b_skein - b_d_ame) / b_d_ame * 100
+    wb.add_data("deuteron_counit_skein", {
+        "E_plus_MeV": mp.nstr(e_plus_d, 15),
+        "nabla3_at_h": mp.nstr(nabla3, 15),
+        "B_skein_MeV": mp.nstr(b_skein, 15),
+        "B_AME_MeV": mp.nstr(b_d_ame, 10),
+        "err_pct": mp.nstr(skein_err, 8),
+        "status": "Conditional (conj:deuteron-counit-skein-binding)",
+        "lean": "QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding",
+        "alternative_large_colour_MeV": mp.nstr(e_plus_d / nabla3, 15),
+    })
+    print(f"  D on counit skein: E+·nabla3(h) = {float(b_skein):.6f} MeV "
+          f"({float(skein_err):+.4f}%)  [Conditional]")
+    wb.add_assertion(
+        "deuteron_counit_skein_is_Eplus_times_trefoil_conway",
+        computed=mp.nstr(b_skein / e_plus_d, 30),
+        expected=mp.nstr(q**2 - 1 + q**-2, 30),
+        tolerance=1e-12,
+        source="nabla_3(q - 1/q) = q^2 - 1 + q^-2 (conway_trefoil_at_h)",
+    )
+
     # Lean SDP-uniqueness cross-reference (post-#1537 wiring).
     wb.add_data("lean_uniqueness_ref", {
         "generic": "qou:QOU.BraidKnot.@nucleus_uniqueness_closed (3*A)",

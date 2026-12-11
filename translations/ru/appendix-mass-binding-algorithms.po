@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Computational, Dual-Certificate, and Transfer-Matrix Algorithms"
+msgstr "Вычислительные алгоритмы, алгоритмы двойственных сертификатов и алгоритмы трансфер-матриц"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "$\\mathcal{L}_0\\text{--}\\mathcal{L}_4$ computational and dual-certificate algorithms"
+msgstr "Вычислительные алгоритмы и алгоритмы двойственных сертификатов $\\mathcal{L}_0\\text{--}\\mathcal{L}_4$"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Transfer-matrix notation, general form, and knot-pair operators"
+msgstr "Обозначения трансфер-матриц, общий вид и операторы пар узлов"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses"
+msgstr "Матрицы взаимодействий, индуктивные нормальные формы Грёбнера--Ширшова и свидетели Паули"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Worked light-nucleus transfer-matrix examples"
+msgstr "Разобранные примеры трансфер-матриц для лёгких ядер"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Shell-structure and heavy-atom transfer-matrix examples"
+msgstr "Примеры трансфер-матриц для оболочечной структуры и тяжёлых атомов"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Exact $5_2$ trace-field and Habiro star identities"
+msgstr "Точные тождества для поля следов узла $5_2$ и звёздные тождества Хабиро"

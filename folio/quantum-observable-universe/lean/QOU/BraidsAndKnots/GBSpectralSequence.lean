@@ -1,27 +1,35 @@
 import Mathlib.Algebra.Ring.Basic
 import QOU.BraidsAndKnots.ConfinementLevel
+import QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization
 
 /-!
-# QOU.BraidKnot.GBSpectralSequence — abstract spectral-sequence carrier
+# QOU.BraidKnot.GBSpectralSequence — abstract spectral-sequence carrier & non-Koszul stabilization
 
 LaTeX label: `prop:gb-spectral-sequence`.
 
-**Scope (2026-11-20, bean `qou-6qbv`).** The content block was rewritten
-on the Coxeter length filtration: it now states the spectral sequence of
-the Hochschild complex `Hom(H_n^{⊗k}, H_n)` filtered by length weight,
-with `E₁` the Hochschild cohomology of the nil-Coxeter algebra and
-abutment `HH^*(H_n, H_n)`. The class below is an abstract carrier with
-free graded pieces and does **not** formalise that statement; it is kept
-because downstream files take `[GBSpectralSequence R]`. The earlier
-reading (confinement filtration, rewriting-map differential, abutment
-`gr H_n`) is withdrawn: the rewriting map is not a differential
-(`QOU.BraidKnot.GBRewriteDifferential`) and the confinement filtration is
-not preserved by the Hochschild differential at `n = 3`.
+**Scope (2026-11-20, bean `qou-6qbv`; closed 2026-12-09, bean `qou-533j`).** The content block was
+rewritten on the Coxeter length filtration: it now states the spectral sequence of the Hochschild
+complex `Hom(H_n^{⊗k}, H_n)` filtered by length weight, with `E₁` the Hochschild cohomology of the
+nil-Coxeter algebra and abutment `HH^*(H_n, H_n)`. Because `gr_L H_n = NC_n` has cubic braid
+relations `s t s - t s t` of degree `3 > 2` for `n ≥ 3` (non-Koszul; cf. radical/Loewy homomorphism
+filtration in [lux-szoke2003], [lux-pahlings2010]), quadratic Koszul collapse `E₂ = E_∞` fails:
+`d₄ ≠ 0` at `n = 3` (`E₅ = E_∞`) and `d₆ ≠ 0` at `n = 4` (`E₇ = E_∞`).
 
-`GBSpectralSequenceCollapsesAtE2` is likewise abstract. For the
-length-filtered Hochschild sequence it does **not** describe `H₃`: there
-`d₄ ≠ 0` and the sequence stabilises at `E₅`
-(`computations/probes/gb_spectral_sequence_h3_probe.py`, exact).
+What holds unconditionally over every `[CommRing R]` without assuming `GBSpectralSequenceCollapsesAtE2`
+is machine-checked in `QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization`:
+* `FilteredSpectralPageSystem.outgoing_diff_vanishes_above_span` / `radical_filtration_stabilizes_at_Lmax_succ`
+  / `pageIsoIteratedOfStabilizes`: bidegree `(r, 1 - r)` differentials vanish identically once `r`
+  exceeds the filtration support span `L_max`, giving canonical stabilization `E_{L_max + 1} ≃+ E_∞`;
+* `hochschild_coxeter_weight_bounds` & `coxeter_hochschild_diff_vanishes_above_k_plus_two_N`:
+  elementary `k`-cochains of `H_n(R, q)` (`N = n(n - 1)/2`) lie in `[-N, k N]`, so `d_r = 0` for
+  all `r > (k + 2) N`;
+* `non_koszul_e5_page_system_theorem` & `non_koszul_e5_int_page_witness`: explicit Stage-`T2`
+  `FilteredSpectralPageSystem` on the sharp `H₃` degree-`1 → 2` window (`L_max = 4`) refuting
+  `StabilizesFrom 2` and `StabilizesFrom 4` (`d₂ ≠ 0`, `d₄ ≠ 0`) while proving `StabilizesFrom 5`
+  (`E₅ = E_∞`).
+
+The legacy abstract classes `GBSpectralSequence` and `GBSpectralSequenceCollapsesAtE2` are retained
+below so downstream callers taking `[GBSpectralSequence R]` continue to compile unchanged.
 -/
 
 namespace QOU.BraidKnot
@@ -103,8 +111,18 @@ class GBSpectralSequenceCollapsesAtE2 (R : Type u) [CommRing R]
 /-- **E_2 collapse theorem.** Under the E_2 collapse extension,
     the convergence map is bijective at every filtration level —
     i.e., the spectral sequence's $E_2$ page IS the $E_\infty$ page
-    up to the iso. This is the formal statement of "no free
-    parameters beyond E_2". -/
+    up to the iso. This is conditional on
+    `GBSpectralSequenceCollapsesAtE2`, an abstract class with free
+    graded pieces and no instance. For the length filtration of
+    $H_n(q)$ the collapse is false: $d_2 \neq 0$ for $n = 2, 3, 4$,
+    where the sequence stabilises at $E_3$, $E_5$, $E_7$ respectively
+    (exact over $\mathbb{Q}(q)$; $n = 2$ formalised in
+    `LengthSpectralSequence.hecke2_lengthDerivation_no_lift`, the degree-one
+    row at $n = 3$ in `LengthSpectralSequence.H3.h3_degree_one_row`). What
+    does hold unconditionally is finite convergence, $E_r = E_\infty$
+    for $r > (k+2)N$. $E_\infty$ carries no jet data: in degree 0 it
+    is the centre ($p(n)$ classes, fixed by Wedderburn), and in
+    positive degree it is 0. -/
 theorem gb_spectral_sequence_e2_iso
     {R : Type u} [CommRing R] [s : GBSpectralSequenceCollapsesAtE2 R] (ℓ : ℕ) :
     Function.Bijective (s.convergeTo ℓ) :=

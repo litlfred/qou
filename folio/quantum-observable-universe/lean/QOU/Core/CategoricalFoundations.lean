@@ -38,6 +38,7 @@ LaTeX source: `chapters/quantum-observable-universe.tex`, §1.
 open scoped CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace QOU
+open _root_.MathlibExt
 
 /-! ## §1  Categorical Foundations -/
 
@@ -162,22 +163,13 @@ structure FrobeniusHopfData (C : Type u) [CategoryTheory.Category.{v} C]
   antipode_unit : unit ≫ antipode = unit
   /-- **Antipode axiom 4 — `S` preserves the counit.**  `S ≫ ε = ε`. -/
   antipode_counit : antipode ≫ counit = counit
-  /-- **Antipode axiom 5 — `S` is involutive (unimodular / `q = 1` specialization).**
-      `S ≫ S = 𝟙_A`.
+  /-- **Antipode axiom 5 — `S` preserves the Frobenius form (unimodular specialization).**
 
-      On its own this pins nothing: `S = 𝟙_A` satisfies it, measured on
-      `S₃` and `D₄` as well as on every abelian group tested
-      (`computations/probes/frobenius_hopf_intermediate_axioms_probe.py`).
-      It earns its place only alongside `antipode_anti_mul`, which `𝟙_A`
-      fails whenever `A` is non-commutative.
-
-      **Scope (`TN-1`):** `S² = id` holds at the classical unimodular point
-      (`k[G]`, `O(SU(2))` at `q = 1`), whereas on `O_q(SU(2))` at `q ≠ ±1`
-      one has `S²(β) = q⁻² β ≠ β` (`S² = Ad_K`), and on Taft `H_4` one has
-      `S²(X) = -X`. For general `q ≠ 1` pivotal / non-unimodular substrates,
-      use `TwistedPivotalFrobeniusHopfData` below. -/
-  antipode_involutive : antipode ≫ antipode = 𝟙 obj
-  /-- **Antipode axiom 6 — `S` preserves the Frobenius form (unimodular specialization).**
+      (Until 2026-12-05 this was axiom 6; the old axiom 5, `S ≫ S = 𝟙_A`, was dropped by the
+      owner on that date: it fails on Taft `H₄` and on `O_q(SU(2))`, `u_q(𝔰𝔩₂)` at `q ≠ ±1`, and no
+      result needed it beyond the two embeddings `toTwistedPivotal` and
+      `fiber_adjoint_involution_exists`, which now take it, or its weakening, as a hypothesis.
+      See `FrobeniusHopfData.AntipodeInvolutive`.)
       `S ≫ λ = λ`, so the pairing `⟨a, b⟩ = λ(ab)` is `S`-invariant.
 
       **Scope (`TN-1`):** holds when the Radford distinguished grouplike modulus
@@ -512,7 +504,7 @@ structure QuantumObservableUniverse (R : Type w) [CommRing R]
   twistScalar_mul_inv : twistScalar * twistScalarInv = 1
   /-- `θ_V = s • 𝟙_V`. -/
   twist_fundamental :
-    _root_.QOU.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
+    _root_.MathlibExt.BalancedCategory.twist fundamentalObj = twistScalar • 𝟙 fundamentalObj
   /-- **`Λ²V` is the antisymmetric quotient** (adopted 2026-11-27, proposal
       `docs/audits/2026-11-27-pin-exterior-quotients-proposal.md`): the braiding acts on it by
       `-s⁻¹`.  Without this field `exteriorSquare` could be any quotient of `V ⊗ V`, and
@@ -696,38 +688,65 @@ def rightTrace (f : F.obj ⟶ F.obj) : (𝟙_ C) ⟶ (𝟙_ C) :=
 
 end TwistedPivotalFrobeniusHopfData
 
-/-- Every classical involutive unimodular `FrobeniusHopfData` embeds into
-    `TwistedPivotalFrobeniusHopfData` with trivial pivotal, modular, and
-    Nakayama twists (`pivotalAut = Iso.refl`, `modulusShift = 𝟙`, `nakayama = Iso.refl`). -/
-def FrobeniusHopfData.toTwistedPivotal {C : Type u} [CategoryTheory.Category.{v} C]
+/-- `S ∘ S = 𝟙_A`: the old antipode axiom 5 of `def:frobenius-hopf-aether`, dropped from
+    the structure on 2026-12-05 (owner).  It is now a property a model may have: it holds on
+    `k[G]`, on commutative or cocommutative models and on every witness in `QOU.Core`
+    (each proves it as a theorem), and fails on Taft `H₄` (`S²(X) = -X`) and on `O_q(SU(2))`
+    at `q ≠ ±1` (`S² = Ad_K`). -/
+def FrobeniusHopfData.AntipodeInvolutive {C : Type u} [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    (F : FrobeniusHopfData C) : TwistedPivotalFrobeniusHopfData C where
-  obj := F.obj
-  mul := F.mul
-  unit := F.unit
-  comul := F.comul
-  counit := F.counit
-  antipode := F.antipode
-  frobeniusForm := F.frobeniusForm
-  coevaluation := F.coevaluation
-  pivotalAut := CategoryTheory.Iso.refl F.obj
-  modulusShift := 𝟙 F.obj
-  nakayama := CategoryTheory.Iso.refl F.obj
-  pairing_snake_left := F.pairing_snake_left
-  pairing_snake_right := F.pairing_snake_right
-  frobenius_relation := F.frobenius_relation
-  one_mul := F.one_mul
-  mul_one := F.mul_one
-  mul_assoc := F.mul_assoc
-  counit_comul := F.counit_comul
-  comul_counit := F.comul_counit
-  comul_assoc := F.comul_assoc
-  antipode_anti_mul := F.antipode_anti_mul
-  antipode_anti_comul := F.antipode_anti_comul
-  antipode_unit := F.antipode_unit
-  antipode_counit := F.antipode_counit
-  antipode_sq_eq_pivotal := F.antipode_involutive
-  antipode_frobeniusForm_twisted := by simp [F.antipode_frobeniusForm]
+    (F : FrobeniusHopfData C) : Prop :=
+  F.antipode ≫ F.antipode = 𝟙 F.obj
+
+/-- `S ∘ S` is invertible.  The weakening of `AntipodeInvolutive` that the pivotal
+    embedding `toTwistedPivotal` needs: there the pivotal automorphism is `S²` itself. -/
+def FrobeniusHopfData.AntipodeSqIso {C : Type u} [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    (F : FrobeniusHopfData C) : Prop :=
+  CategoryTheory.IsIso (F.antipode ≫ F.antipode)
+
+theorem FrobeniusHopfData.AntipodeInvolutive.sqIso {C : Type u}
+    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
+    [CategoryTheory.BraidedCategory C] {F : FrobeniusHopfData C}
+    (h : F.AntipodeInvolutive) : F.AntipodeSqIso := by
+  unfold FrobeniusHopfData.AntipodeSqIso
+  rw [h]
+  infer_instance
+
+/-- Every unimodular `FrobeniusHopfData` whose `S²` is invertible embeds into
+    `TwistedPivotalFrobeniusHopfData` with pivotal automorphism `S²` and trivial modular and
+    Nakayama twists (`pivotalAut = S²`, `modulusShift = 𝟙`, `nakayama = Iso.refl`).  For an
+    involutive antipode the pivotal automorphism is `𝟙` (`AntipodeInvolutive.sqIso`). -/
+noncomputable def FrobeniusHopfData.toTwistedPivotal {C : Type u} [CategoryTheory.Category.{v} C]
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    (F : FrobeniusHopfData C) (hS : F.AntipodeSqIso) : TwistedPivotalFrobeniusHopfData C :=
+  haveI : CategoryTheory.IsIso (F.antipode ≫ F.antipode) := hS
+  { obj := F.obj
+    mul := F.mul
+    unit := F.unit
+    comul := F.comul
+    counit := F.counit
+    antipode := F.antipode
+    frobeniusForm := F.frobeniusForm
+    coevaluation := F.coevaluation
+    pivotalAut := CategoryTheory.asIso (F.antipode ≫ F.antipode)
+    modulusShift := 𝟙 F.obj
+    nakayama := CategoryTheory.Iso.refl F.obj
+    pairing_snake_left := F.pairing_snake_left
+    pairing_snake_right := F.pairing_snake_right
+    frobenius_relation := F.frobenius_relation
+    one_mul := F.one_mul
+    mul_one := F.mul_one
+    mul_assoc := F.mul_assoc
+    counit_comul := F.counit_comul
+    comul_counit := F.comul_counit
+    comul_assoc := F.comul_assoc
+    antipode_anti_mul := F.antipode_anti_mul
+    antipode_anti_comul := F.antipode_anti_comul
+    antipode_unit := F.antipode_unit
+    antipode_counit := F.antipode_counit
+    antipode_sq_eq_pivotal := rfl
+    antipode_frobeniusForm_twisted := by simp [F.antipode_frobeniusForm] }
 
 /-- **Nakayama-twisted Quantum Universe** (`TN-2`), replacing untwisted
     `leftTrace f = rightTrace f` with the KMS / Nakayama law
@@ -779,10 +798,12 @@ structure TwistedSemisimpleBlockData {R : Type w} [CommRing R]
 
 end TwistedSemisimpleBlocks
 
-/-- Every symmetric `QuantumUniverse` (`ν = id`) canonically embeds into
-    `TwistedQuantumUniverse`. -/
-def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
-    (QU : QuantumUniverse.{u, v} R) : TwistedQuantumUniverse.{u, v} R :=
+/-- Every symmetric `QuantumUniverse` (`ν = id`) whose antipode has invertible square
+    canonically embeds into `TwistedQuantumUniverse`. -/
+noncomputable def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
+    (QU : QuantumUniverse.{u, v} R)
+    (hS : @FrobeniusHopfData.AntipodeSqIso _ QU.catInst QU.monInst QU.braidedInst QU.frobHopf) :
+    TwistedQuantumUniverse.{u, v} R :=
   letI := QU.catInst
   letI := QU.monInst
   letI := QU.preInst
@@ -790,7 +811,7 @@ def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
   letI := QU.braidedInst
   letI := QU.balancedInst
   { C := QU.C
-    frobHopf := QU.frobHopf.toTwistedPivotal
+    frobHopf := QU.frobHopf.toTwistedPivotal hS
     fibreFunctor := QU.fibreFunctor
     fibreMonoidal := QU.fibreMonoidal
     fibreFaithful := QU.fibreFaithful
@@ -805,9 +826,11 @@ def QuantumUniverse.toTwisted {R : Type*} [CommRing R]
     differentialForms_isLimit := QU.differentialForms_isLimit }
 
 /-- Canonical pushforward of `SemisimpleBlockData` along `QuantumUniverse.toTwisted`. -/
-def SemisimpleBlockData.toTwisted {R : Type*} [CommRing R]
+noncomputable def SemisimpleBlockData.toTwisted {R : Type*} [CommRing R]
     {QU : QuantumUniverse.{u, v} R}
-    (W : SemisimpleBlockData QU) : TwistedSemisimpleBlockData QU.toTwisted :=
+    (W : SemisimpleBlockData QU)
+    (hS : @FrobeniusHopfData.AntipodeSqIso _ QU.catInst QU.monInst QU.braidedInst QU.frobHopf) :
+    TwistedSemisimpleBlockData (QU.toTwisted hS) :=
   letI := QU.catInst
   letI := QU.preInst
   { blocks := W.blocks

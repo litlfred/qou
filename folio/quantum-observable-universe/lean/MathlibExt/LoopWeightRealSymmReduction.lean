@@ -1,7 +1,7 @@
 /-
 # The α_EM B2 wall needs only reality + symmetry — not the Gram/PSD structure
 
-`QOU.Archimedean.HodgeGramLift` tightened the per-loop B2 lift
+`HodgeGramLift` tightened the per-loop B2 lift
 (`TauRhoHodgeLift`) to the single open identification
 
     `LoopWeightIsHodgeGram W  :=  ∃ B : Matrix (Fin g) (Fin g) ℝ, W = complexify (Bᵀ * B)`
@@ -38,11 +38,11 @@ is wired.
 -/
 import MathlibExt.HodgeGramLift
 
-namespace QOU.Archimedean.LoopWeightRealSymmReduction
+namespace LoopWeightRealSymmReduction
 
 open Matrix
-open QOU.Archimedean.HodgeGramLift
-open QOU.Archimedean.TauRhoHodgeLiftInterface
+open HodgeGramLift
+open TauRhoHodgeLiftInterface
 
 variable {g : ℕ}
 
@@ -77,4 +77,4 @@ theorem tauRhoHodgeLift_of_loopWeightIsHodgeGram' {W : Matrix (Fin g) (Fin g) �
     (h : LoopWeightIsHodgeGram W) : Nonempty (TauRhoHodgeLift g W W) :=
   tauRhoHodgeLift_of_realSymm (loopWeightIsHodgeGram_imp_realSymm h)
 
-end QOU.Archimedean.LoopWeightRealSymmReduction
+end LoopWeightRealSymmReduction

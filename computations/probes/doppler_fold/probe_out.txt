@@ -1,0 +1,11 @@
+H0 seminormal rep: relations + JM diagonal + eig q^(2c), n<=5, q in {11/10,13/10}:  True (34 cases)
+H1 adjacent standard-tableau steps with content difference exactly 1 (ratio q^2): 490/1916 = 0.2557
+H1b possible content differences: [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]
+H2 velocity addition = tanh(k ln q), k<=11, exact: True | (1+o)/(1-o)==q^2: True
+H3 mu_{k+1}/mu_k constant? False | first [3.0364462809917354, 2.0364462809917354, 1.7071139274901976, 1.5453947814584374] q^2= 1.21
+H3b branching flow: Delta C = q^(2 content) of added box (exact): True
+H4 ('a=-q', 'plain', True, 'x q^(2k)', False, 'x q^(-2k)', False)
+H4 ('a=q^2', 'plain', False, 'x q^(2k)', False, 'x q^(-2k)', False)
+H4 ('a=1/3', 'plain', False, 'x q^(2k)', False, 'x q^(-2k)', False)
+decoy base q^3: algebraic identity also holds (so H2 is group-law, no discrimination): True
+decoy base 3/2: algebraic identity also holds (so H2 is group-law, no discrimination): True

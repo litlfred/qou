@@ -205,7 +205,7 @@ variable {R : Type*} [Field R]
 /-- **Sign-transpose identity.** `w_{μ'}(q, h − z) = w_μ(q, z)`, `h = q − q⁻¹`. -/
 theorem ocneanuWeight_transpose_reflect (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
     ocneanuWeight q (q - q⁻¹ - z) mu.transpose = ocneanuWeight q z mu := by
-  unfold ocneanuWeight
+  rw [ocneanuWeight_eq_div, ocneanuWeight_eq_div]
   rw [prod_cells_transpose, prod_cells_transpose]
   congr 1
   · refine Finset.prod_congr rfl fun c _ => ?_
@@ -218,7 +218,7 @@ theorem ocneanuWeight_transpose_reflect (q z : R) (hq : q ≠ 0) (mu : YoungDiag
 /-- **Bar identity.** `w_μ(q⁻¹, z − h) = w_μ(q, z)`, `h = q − q⁻¹`. -/
 theorem ocneanuWeight_bar (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
     ocneanuWeight q⁻¹ (z - (q - q⁻¹)) mu = ocneanuWeight q z mu := by
-  unfold ocneanuWeight
+  rw [ocneanuWeight_eq_div, ocneanuWeight_eq_div]
   have hnum : ∀ c : ℕ × ℕ,
       q⁻¹ ^ (2 * c.1) * (q⁻¹ ^ 2 - 1 - q⁻¹ * (z - (q - q⁻¹))) + q⁻¹ ^ (2 * c.2 + 1) * (z - (q - q⁻¹))
         = (-1) * (q⁻¹ ^ 2) ^ (c.1 + c.2 + 1)
@@ -261,7 +261,7 @@ theorem ocneanuWeight_row2 (q z : R) :
           / ((q ^ 4 - 1) * (q ^ 2 - 1)) := by
   have h00 : hookLength row2 (0, 0) = 2 := by decide
   have h01 : hookLength row2 (0, 1) = 1 := by decide
-  unfold ocneanuWeight
+  rw [ocneanuWeight_eq_div]
   show (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) / (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) = _
   rw [Finset.prod_pair (by decide), Finset.prod_pair (by decide), h00, h01]
   ring
@@ -270,7 +270,7 @@ theorem ocneanuWeight_row2_transpose (q z : R) :
     ocneanuWeight q z row2.transpose
       = ((q ^ 2 - 1) * (q ^ 2 * (q ^ 2 - 1 - q * z) + q * z))
           / ((q ^ 4 - 1) * (q ^ 2 - 1)) := by
-  unfold ocneanuWeight
+  rw [ocneanuWeight_eq_div]
   rw [prod_cells_transpose, prod_cells_transpose]
   have h00 : hookLength row2.transpose (0, 0) = 2 := by
     simpa using hookLength_transpose row2 (c := (0, 0)) (by decide)

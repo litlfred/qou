@@ -15,9 +15,11 @@ closes it.  Proved from the continuity of Mathlib's entropy function
 `Real.negMulLog = −t·log t` at `0`.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
+
+Archimedean step: T2 `boundary_term_vanishes` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartBBoundarySeed
 
 open Filter Topology
 
@@ -70,5 +72,5 @@ theorem boundary_term_vanishes {ι : Type*} {l : Filter ι} {w δ : ι → ℝ} 
           mul_le_mul_of_nonneg_right hwle hnlog
       _ = -(1 / c) * (δ i * Real.log (δ i)) := by ring
 
-end QOU.Archimedean
+end DilogPartBBoundarySeed
 

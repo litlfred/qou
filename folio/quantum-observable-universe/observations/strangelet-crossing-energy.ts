@@ -2,13 +2,13 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:strangelet-crossing-energy",
-  lean: { ref: "qou:QOU.Observations.strangelet_crossing_energy", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Observations.strangelet_crossing_energy_unit", validation: "not_checked" },
   title:
-    "Crossing energy of strange quark matter is purely strong",
+    "Crossing energy of strange quark matter is purely antisymmetric",
   // Clause 1 asserts this charge vanishes per baryon-number unit.
   // def:crossing-energy, which clause 2 reduces at Q = 0, is NOT listed:
   // it is reached through def:coulomb-charge.
-  uses: ["def:coulomb-charge", "prop:torus-hopf-stability"],
+  uses: ["def:coulomb-charge", "prop:crossing-energy-decomposition"],
   tags: [
     "strangelet",
     "strange-quark-matter",
@@ -18,6 +18,7 @@ export default proposition({
     "witten",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration strangelet_crossing_energy proves the neutrality and crossing-energy claims by projecting fields of the hypothesis class StrangeletCrossingEnergyConjecture, so it assumes them; the computation from the canonical $n = 3$ word is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-08-29",

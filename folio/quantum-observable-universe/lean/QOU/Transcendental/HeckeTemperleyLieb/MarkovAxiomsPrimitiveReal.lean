@@ -7,6 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 Split from `HeckeTemperleyLieb.MarkovAxiomsPrimitive` (bean `qou-dk7p`). The generic
 `markovZax (u : R)` with `u² = q` stays there; this file keeps the deprecated
 `Real.sqrt` form under its original name.
+
+Archimedean step: T2 markovZax_legacy (the real square root `√q`; the generic form with `u² = q` needs none).
 -/
 
 namespace QOU.BraidKnot

@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
+msgctxt "title"
+msgid "Measurement and Observation"
+msgstr "Mesure et observation"
+
+#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
+msgctxt "title"
+msgid "Introduction"
+msgstr "Introduction"
+
+#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
+msgctxt "title"
+msgid "Bundle Structure and Observation"
+msgstr "Structure de fibré et observation"
+
+#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
+msgctxt "title"
+msgid "Intention and the Energetic Cost of Observation"
+msgstr "Intention et coût énergétique de l'observation"

@@ -4,7 +4,7 @@
   NOTATION (2026-05-17): the structural prefactor previously written
   `ρ` in this block is the SDP-solution multiplicity, integer ∈ ℕ_{>0}.
   Renamed to `ν_SDP` to disambiguate from `ρ_K ∈ ℝ_{>0}` (categorical
-  density) in prop:atomic-mass-gb-nf and from `ρ_λ` (Hoefsmit irrep
+  density) in def:atomic-mass-gb-nf and from `ρ_λ` (Hoefsmit irrep
   representation matrix).
 
   Statement: for a confined particle/atom 𝔥 with canonical Hecke
@@ -12,15 +12,18 @@
        M(𝔥)  :=  ν_SDP · m(𝔥)
               =  ν_SDP · [|tr_M(T_w)| + tower(T_w) + tr_M(C_{dim_q})]
               ∈  ℚ(q)
-  is finite-sum and exact (Yekutieli at finite slice + GB spectral
-  sequence collapse at E_2).  Applying the Archimedean realization
+  is finite-sum and exact (Yekutieli at finite slice).  [2026-12-04:
+  the former second leg, "GB spectral sequence collapse at E_2", is
+  contradicted — the corpus probe finds d₄ ≠ 0, stabilising at E_5
+  (bean qou-6qbv) — and its `2 = 2` encoding is retired; see the
+  note after `YekutieliFiniteSliceMultiplicativeTrace` below.]  Applying the Archimedean realization
   functor:
        B(𝔥)  :=  m_e · M(𝔥) |_{q = q_0}  ∈  ℝ  (MeV)
   is the binding-energy prediction.
 
   Caveat: at q_0 this structural form under-predicts m_p by ~173×;
   closure requires the additional categorical density ρ_K from
-  prop:atomic-mass-gb-nf, whose substrate-only derivation is OPEN.
+  def:atomic-mass-gb-nf, whose substrate-only derivation is OPEN.
 
   No asymptotic content (no Reeb density, no Mostow + Gromov, no
   volume conjecture) enters the derivation.  These appear only as
@@ -33,7 +36,7 @@
         prop:wedderburn-trace-identity, thm:jones-markov-trace,
         conj:alpha-k-derivation-procedure,
         prop:archimedean-realization-functor,
-        prop:recursive-atom-knot-atlas,
+        def:recursive-atom-knot-atlas,
         prop:gb-spectral-sequence,
         prop:spectral-sequence-collapse,
         prop:spectral-sequence-h3-explicit,
@@ -70,7 +73,9 @@ structure MassDerivationCertificate where
   methodology : DerivationMethodology
   filtration_certificate_path : String  -- path to gb-filtration witness
   jet_order_log_path : String           -- path to gb-filtration witness
-  spectral_sequence_collapse_at : ℕ     -- E_r page where collapse occurs (= 2 for generic q)
+  spectral_sequence_collapse_at : ℕ     -- E_r page RECORDED by the certificate; not a proved fact.
+                                        -- 2026-12-04: E_2 collapse is contradicted (d₄ ≠ 0, stabilises
+                                        -- at E_5, bean qou-6qbv); nothing in this file checks this field.
 
 /-- Yekutieli's non-abelian Stokes at finite slice depth: the
     multiplicative line integral along a braid is the finite product
@@ -88,20 +93,29 @@ structure MassDerivationCertificate where
 def YekutieliFiniteSliceMultiplicativeTrace (T_w : Type*) : Prop :=
   Nonempty T_w
 
-/-- The page at which the GB-filtration spectral sequence collapses
-    in the QOU substrate.  `= 2` for generic q (Wedderburn block
-    decomposition coincides with the E_2 page). -/
-def gbSpectralCollapsePage : ℕ := 2
+/-! ## Retired 2026-12-04: `GbSpectralSequenceCollapseAtE2`
 
-/-- GB-filtration spectral-sequence collapse at E_2.
+    This file used to define `gbSpectralCollapsePage : ℕ := 2` and
+    `GbSpectralSequenceCollapseAtE2 : Prop := gbSpectralCollapsePage = 2`,
+    i.e. `2 = 2`, discharged by `rfl` in `gbSpectralSequenceCollapseAtE2_holds`,
+    and threaded it as a hypothesis through `categorical_mass_invariant_finite`,
+    `atom_knot_mass_derivation` and `UnrestrictedS2`. A tautology carried the name
+    of a mathematical claim, and the claim itself is **contradicted**: the
+    length-filtered Hochschild spectral sequence of `H_3` has `d₂, d₄ ≠ 0` and
+    stabilises at `E_5` (`computations/probes/gb_spectral_sequence_h3_probe.py`,
+    bean `qou-6qbv`).
 
-    Concrete predicate: `gbSpectralCollapsePage = 2` — pinning the
-    collapse page to 2 by construction.  Genuine content (E_r-page
-    convergence proof on the GB filtration of `H_n(q)`) awaits
-    Mathlib spectral-sequence support, which is currently limited
-    (Mathlib has abstract homological algebra but not the E_r-page
-    + collapse-criterion library required here). -/
-def GbSpectralSequenceCollapseAtE2 : Prop := gbSpectralCollapsePage = 2
+    Retired to the Recycle Bin on owner consent (card "All 7 fixes",
+    2026-12-04 07:54Z; red-team `docs/audits/2026-12-04-gg-derivation-chain-red-team.md`,
+    step 7): `fsh-guts/retired-decls/2026-12-04-gg-red-team/mass-theory/atom-knot-mass-derivation.lean`,
+    bin commit `e9772f65b`. The three consumers now simply drop the hypothesis —
+    it did no work (it was dischargeable by `rfl`), so no statement below became
+    stronger or weaker in logical content. No collapse claim is made in this file.
+    Unconditional Stage-`T2` `[CommRing R]` finite length/radical-filtration page
+    stabilization (`d_r = 0` for `r > L_max`, `E_{L_max + 1} ≃+ E_∞`, and `r > (k + 2) N`
+    on Hochschild cochain degree `k`, together with the constructive non-Koszul `E₅`
+    higher-arity Massey obstruction `d₄ ≠ 0` refuting `E₂` collapse; bean `qou-533j`) is
+    proved in `QOU.BraidsAndKnots.NonKoszulLengthFiltrationStabilization`. -/
 
 /-- The categorical mass invariant is finite-sum.
 
@@ -112,7 +126,7 @@ def GbSpectralSequenceCollapseAtE2 : Prop := gbSpectralCollapsePage = 2
 def CategoricalMassInvariantFinite (T_w : Type*) : Prop := Nonempty T_w
 
 /-- **Substrate axiom (S1).** Yekutieli's non-abelian Stokes at finite
-    slice depth + GB spectral sequence collapse at E_2 ⇒ the
+    slice depth ⇒ the
     categorical mass invariant `M(𝔥) = ν_SDP · Σ_λ y_λ χ_λ(T_w)` is a
     **finite sum** in `ℚ(q^{1/2})`.
 
@@ -142,11 +156,10 @@ def CategoricalMassInvariantFinite (T_w : Type*) : Prop := Nonempty T_w
           finite slice depth (no Mathlib counterpart today; see
           Yekutieli 2015 for the analytic form).
 
-      (2) `GbSpectralSequenceCollapseAtE2` ⇒ formal spectral-
-          sequence collapse on the GB filtration of `H_n(q)`
-          (requires Mathlib spectral-sequence support, limited
-          today, plus `J^k(q)` concretely as words of Coxeter
-          length ≤ k).
+      (2) [retired 2026-12-04] the former E_2-collapse leg: the
+          collapse claim is contradicted (E_5, bean `qou-6qbv`), so
+          any route through the GB spectral sequence must work with
+          the actual `E_∞` page, not an E_2 one.
 
       (3) The implication is then a standard consequence of the
           Wedderburn decomposition + Wenzl bridge `tr_M(σ_w) =
@@ -154,18 +167,15 @@ def CategoricalMassInvariantFinite (T_w : Type*) : Prop := Nonempty T_w
 
     Status: with the predicate sharpenings above (Yekutieli ⇒
     `Nonempty T_w`, CatFinite ⇒ `Nonempty T_w`), the implication is
-    structurally direct: `Yek → GbCollapse → CatFinite` reduces to
-    `Nonempty T_w → (2 = 2) → Nonempty T_w` which closes by the
-    identity on the first hypothesis.  Now a `theorem`, no longer
+    structurally direct: `Yek → CatFinite` reduces to
+    `Nonempty T_w → Nonempty T_w`, the identity.  Now a `theorem`, no longer
     an `axiom`.  The genuine mathematical content (Yekutieli's
-    finite-slice trace = Markov trace, GB-filtration collapse at
-    E_2, Wedderburn ⇒ finite-sum) remains the upstream-Mathlib
-    target. -/
+    finite-slice trace = Markov trace, Wedderburn ⇒ finite-sum)
+    remains the upstream-Mathlib target. -/
 theorem categorical_mass_invariant_finite (T_w : Type*) :
     YekutieliFiniteSliceMultiplicativeTrace T_w →
-    GbSpectralSequenceCollapseAtE2 →
     CategoricalMassInvariantFinite T_w :=
-  fun h _ => h
+  fun h => h
 
 /-- Mass identity (Archimedean realization), sign part.
 
@@ -218,12 +228,12 @@ universe u
     with `B_pred_MeV = -1` refutes `MassIdentity` outright. A conditional
     theorem on an empty class is vacuous.
 
-    **Its two hypotheses did no work, and that is also proved.**
-    `GbSpectralSequenceCollapseAtE2` unfolds to `2 = 2` and is discharged by
-    `rfl` (`gbSpectralSequenceCollapseAtE2_holds`);
-    `YekutieliFiniteSliceMultiplicativeTrace T_w` is `Nonempty T_w`, discharged
-    by `PUnit`, and `MassIdentity cert` does not mention `T_w` at all. So the
-    old field entailed the unconditional claim.
+    **Its two hypotheses did no work.** The GB-collapse one was `2 = 2`,
+    discharged by `rfl` (retired 2026-12-04, see the note near the top of the
+    file); `YekutieliFiniteSliceMultiplicativeTrace T_w` is `Nonempty T_w`,
+    discharged by `PUnit`, and `MassIdentity cert` does not mention `T_w` at
+    all. So the old field entailed the unconditional claim
+    (`unrestrictedS2_entails_all`).
 
     The class carries a predicate `IsPipelineDerived` marking the
     certificates the categorical chain actually emits, and the realisation
@@ -258,26 +268,19 @@ class AtomKnotMassDerivationConjecture where
     Derived from H1–H3 (`B = m_e · M` with both factors non-negative) rather
     than projecting a field. The `IsPipelineDerived` hypothesis is not
     bookkeeping: without it the claim is false, which `not_unrestrictedS2`
-    proves. The two original hypotheses are retained so the statement still
-    matches the `.md`, and are shown free by
-    `gbSpectralSequenceCollapseAtE2_holds` and `yekutieli_of_inhabited`. -/
+    proves. The Yekutieli hypothesis is retained so the statement still
+    matches the `.md`, and is shown free by `yekutieli_of_inhabited`; the
+    former `2 = 2` collapse hypothesis is retired (2026-12-04). -/
 theorem atom_knot_mass_derivation [h : AtomKnotMassDerivationConjecture]
     (cert : MassDerivationCertificate) (hcert : h.IsPipelineDerived cert)
     (T_w : Type u) :
     YekutieliFiniteSliceMultiplicativeTrace T_w →
-    GbSpectralSequenceCollapseAtE2 →
     MassIdentity cert := by
   -- Ref: [leitner2026] conj:atom-knot-mass-derivation
-  intro _ _
+  intro _
   show cert.B_pred_MeV ≥ 0
   rw [h.realisation cert hcert]
   exact mul_nonneg h.electronMass_nonneg (h.massInvariant_nonneg cert hcert)
-
-/-- The GB-collapse hypothesis is discharged by `rfl`: `gbSpectralCollapsePage`
-    is *defined* to be `2`, so `GbSpectralSequenceCollapseAtE2` is `2 = 2`.
-    Requiring it as a hypothesis therefore constrains nothing. -/
-theorem gbSpectralSequenceCollapseAtE2_holds : GbSpectralSequenceCollapseAtE2 :=
-  rfl
 
 /-- The Yekutieli hypothesis is `Nonempty T_w`, discharged by any inhabited
     type — and `MassIdentity cert` does not mention `T_w`, so it cannot be
@@ -399,7 +402,7 @@ theorem mass_identity_calcium40 : MassIdentity calcium40_cert := by
 
     The substrate-axiom dependencies of this file
     (`YekutieliFiniteSliceMultiplicativeTrace T_w`,
-    `GbSpectralSequenceCollapseAtE2`, `CategoricalMassInvariantFinite T_w`,
+    `CategoricalMassInvariantFinite T_w`,
     `MassIdentity cert`) are now ALSO discharged via the
     upstream `QOU.Mathlib.*` infrastructure.  See
     `folio/quantum-observable-universe/lean/QOU/Mathlib/UpstreamSubstrateBridge.lean`
@@ -433,20 +436,20 @@ def witnessedAtomCount : ℕ := 10
 Recorded rather than asserted, because the old class carried exactly this. -/
 
 /-- The **previous** S2 field shape: the mass identity for *every*
-    certificate, under the two original hypotheses. Kept only as the subject
-    of `not_unrestrictedS2`; do not build on it. -/
+    certificate, under the Yekutieli hypothesis. (It also carried the `2 = 2`
+    GB-collapse hypothesis, retired 2026-12-04; dropping a hypothesis
+    dischargeable by `rfl` changes no logical content.) Kept only as the
+    subject of `not_unrestrictedS2`; do not build on it. -/
 def UnrestrictedS2 : Prop :=
   ∀ (cert : MassDerivationCertificate) (T_w : Type),
     YekutieliFiniteSliceMultiplicativeTrace T_w →
-    GbSpectralSequenceCollapseAtE2 →
     MassIdentity cert
 
-/-- **Its hypotheses do no work.** Both are dischargeable — `PUnit` for the
-    Yekutieli one, `rfl` for the collapse one — so the old shape entails the
-    unconditional claim about every certificate. -/
+/-- **Its hypothesis does no work.** It is dischargeable by `PUnit`, so the
+    old shape entails the unconditional claim about every certificate. -/
 theorem unrestrictedS2_entails_all (h : UnrestrictedS2)
     (cert : MassDerivationCertificate) : MassIdentity cert :=
-  h cert PUnit ⟨PUnit.unit⟩ gbSpectralSequenceCollapseAtE2_holds
+  h cert PUnit ⟨PUnit.unit⟩
 
 /-- A certificate the pipeline would never emit: a negative predicted binding
     energy against a zero reference. It is a well-typed

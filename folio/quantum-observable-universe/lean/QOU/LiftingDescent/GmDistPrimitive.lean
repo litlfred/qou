@@ -28,7 +28,7 @@ Pure algebra, sorry-free. No measured values.
 -- Ref: [leitner2005] background only: Sec. 4.2 (Dist(G) of a formal group) and Ex. 4.1.9 (G_m); the statements here are not stated in the thesis
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open MvPowerSeries
 
@@ -152,9 +152,9 @@ theorem pair_conv_deltaOne (μ : Dist R Unit) (f : PowerSeries R) :
 
 end Ring
 
-section Field
+section RatAlgebra
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 open GmLog in
 /-- **`δ₁` reads the energy series off the formal logarithm:**
@@ -168,14 +168,15 @@ open GmLog in
 /-- **`log(1 + t)` is dual to the primitive `δ₁`:** `⟨δ₁ * μ, log(1 + t)⟩ = μ(0)`. -/
 theorem pair_conv_deltaOne_log (μ : Dist K Unit) :
     pair (conv (multiplicative (R := K)) deltaOne μ) (formalLog (1 + PowerSeries.X)) = μ 0 := by
-  have h1 : PowerSeries.constantCoeff (1 + PowerSeries.X : PowerSeries K) ≠ 0 := by simp
+  have h1 : IsUnit (1 + PowerSeries.X : PowerSeries K) := by
+    rw [PowerSeries.isUnit_iff_constantCoeff]; simp
   rw [pair_conv_deltaOne, derivative_formalLog, map_add, Derivation.map_one_eq_zero, zero_add,
-    PowerSeries.derivative_X, one_mul, PowerSeries.mul_inv_cancel _ h1]
+    PowerSeries.derivative_X, one_mul, Ring.mul_inverse_cancel _ h1]
   rw [show (1 : PowerSeries K) = MvPowerSeries.monomial 0 1 from (monomial_zero_one).symm,
     pair_monomial]
 
-end Field
+end RatAlgebra
 
 end
 
-end QOU.FormalGroups
+end FormalGroups

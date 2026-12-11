@@ -5,6 +5,8 @@ roles:
   - reader
   - collaborator
   - owner
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Sandbox egress — what's open, what's blocked, and the mirror route
@@ -99,10 +101,40 @@ either as the fix.
 | Mathlib olean cache server (`lake exe cache get` 403) | prebuilt oleans | `lake-cache/*` orphan branches in THIS repo, or local mathlib clone |
 | `ptolemy.unhyperbolic.org` | SnapPy `retrieve_solutions()` (403 on CONNECT) | **the snappy wheel itself ships certified magma fixtures** — see below |
 | Arbitrary hosts via WebFetch (MCP) | `EGRESS_BLOCKED` | WebFetch rides the same proxy — do not assume it is out-of-band for data hosts |
-| `arxiv.org` / `export.arxiv.org` | any paper fetch | **no route — escalate.** Measured 2026-09-13: `403 Host not in allowlist: arxiv.org.` |
+| `arxiv.org` | any paper fetch | **use `export.arxiv.org` instead** (re-measured 2026-11-30: `export.arxiv.org` answers 200 for `/api/query`, `/abs/`, `/pdf/` and `/src/`; `arxiv.org` itself still fails). Recipe: §arXiv via export.arxiv.org below. |
 | `www.numdam.org` (and `aif.centre-mersenne.org`) | open-access journal PDFs | **no route — escalate.** Measured 2026-09-13: `403 Host not in allowlist: www.numdam.org.` |
 
-### 🛑 Document intake is NOT possible in this environment — and that is a statement about EVERY paper, not about one host
+### arXiv via export.arxiv.org (owner, 2026-11-30)
+
+The owner directed on 2026-11-30 that document research use `export.arxiv.org`. It was measured
+the same day from a cloud session: `/api/query` 200 (Atom), `/abs/` 200,
+`/pdf/` 200 (application/pdf), `/src/` 200 (application/gzip). **Every
+arXiv paper is therefore fetchable here**; the block below now applies only
+to non-arXiv hosts (journal sites such as NUMDAM). For a journal paper,
+look for its arXiv preprint first (`export.arxiv.org/api/query?search_query=…`).
+
+```bash
+id=math-ph/0202018            # or 2301.12345; keep the version suffix when pinning (v2)
+d=library/arxiv-<id-with-slashes-as-dashes>; mkdir -p "$d"
+curl -sS "https://export.arxiv.org/api/query?id_list=$id" -o "$d/arxiv-meta.xml"   # Atom metadata
+sleep 3; curl -sS "https://export.arxiv.org/pdf/$id"  -o "$d/<id>.pdf"            # PDF
+sleep 3; curl -sSL "https://export.arxiv.org/src/$id" -o "$d/<id>-src.tar.gz"     # LaTeX source (gzip/tar)
+```
+
+Notes:
+- **Use `export.arxiv.org`, never `arxiv.org`.** `arxiv.org` is still blocked
+  (`000`). `/e-print/<id>` answers 301 to `/src/<id>` on the same host, so pass
+  `-L` or call `/src/` directly.
+- Keep to one request every 3 seconds; this is arXiv's API etiquette, and the
+  mirror is for programmatic access.
+- The source is usually a gzipped tarball, sometimes a single gzipped `.tex`.
+  Check it with `file`, and unpack it in its own directory (downloads are
+  untrusted data).
+- Prefer the LaTeX source to the PDF for extraction: theorem numbering and
+  statements come out exactly.
+- Third-party PDFs are removed before commit, as `paper-importer` says.
+
+### 🛑 Document intake is NOT possible in this environment (superseded for arXiv, 2026-11-30; still true for non-arXiv hosts) — and that is a statement about EVERY paper, not about one host
 
 The two rows above were measured together on 2026-09-13, and the pair is what
 matters: **`arxiv.org` is blocked as well**, so there is no such thing here as

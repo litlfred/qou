@@ -6,7 +6,7 @@ export default remark({
   interprets: "conj:qou-p-neq-np",
   uses: [
     "conj:qou-p-neq-np",
-    "quantum-observable-universe:thm:qou-obstruction-reduction",
+    "quantum-observable-universe:conj:qou-obstruction-reduction",
   ],
   tags: ["obstruction", "hochschild", "kummer", "millennium-problem"],
 });

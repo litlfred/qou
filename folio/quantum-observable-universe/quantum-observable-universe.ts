@@ -15,24 +15,47 @@ export default paper({
   title: paperIdentity.title,
   authors: paperIdentity.authors,
   affiliations: [],
+  emails: ["frederick.leitner@gmail.com"],
   date: paperIdentity.date,
   abstract:
-    "This is a work in progress.  Meaningful contributions are welcome: " +
+    // The notice is set in the draft banner's maroon (#b3261e) and in bold.
+    // This string is both LaTeX (the PDF title page, generate-main-tex.ts
+    // abstractToLatex, which converts only Markdown links) and Markdown with
+    // KaTeX (the site, build-document-site.ts frontMatter), so **…** would
+    // print literally in the PDF. Mathematics passes through both unchanged:
+    // KaTeX reads `b3261e` as a hex colour, and latex/macros.tex defines an
+    // xcolor of that name. Each bold span is short, since inline mathematics
+    // does not break across lines.
+    "This is a $\\textcolor{b3261e}{\\textbf{work in progress}}$ " +
+    "(see the [work plan](https://litlfred.github.io/qou/en/beans/)), with its " +
+    "[source on GitHub](https://github.com/litlfred/qou).  " +
+    "$\\textbf{All definitions are provisional}$, and " +
+    "$\\textbf{the material is in a state of flux}$: " +
+    "results, conventions and status labels may change between versions, and open " +
+    "questions and known inconsistencies are flagged in the text.  " +
+    "Meaningful contributions are welcome: " +
     "see the Authors' Note for the contribution policy, the open problems, and " +
     "a summary of how the model's mass, charge, $\\beta$-decay and binding values " +
-    "compare with experiment.  " +
+    "compare with experiment.\n\n" +
     "This monograph develops the mathematical framework of the Quantum Observable " +
-    "Universe (QOU): a rigid braided monoidal category equipped with a " +
-    "Frobenius--Hopf object $A$ and a fibre functor $\\tau$ whose differential " +
-    "geometry is governed by a substrate parameter $q$.  Every observable passes " +
-    "through a five-step categorical trace pipeline: from the categorical action " +
-    "$\\mathfrak{S}_q = \\mathrm{tr}(\\Phi)$, to the Iwahori--Hecke quotient " +
+    "Universe (QOU): a rigid braided monoidal category $\\mathbf{C}$ equipped with a " +
+    "Frobenius--Hopf object $A \\in \\mathbf{C}$ and a fibre functor " +
+    "$\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ whose differential " +
+    "geometry is governed by a substrate parameter $q$.  The dynamics is carried by one " +
+    "endomorphism of $A$, the categorical Lagrangian " +
+    "$\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, " +
+    "built from the categorical Dirac operator " +
+    "$\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ " +
+    "and a state $\\psi \\colon \\mathbf{1} \\to A$; the action is its trace " +
+    "$\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q) \\in \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$.  " +
+    "Every observable passes through a five-step categorical trace pipeline: from " +
+    "$\\mathfrak{S}_q$, to the Iwahori--Hecke quotient " +
     "$H_n(q)$ and its Jones--Markov trace, to hyperbolic knot complements embedded " +
     "in the genus-four Bring surface $\\Sigma_4$ ($\\chi = -6$), to Archimedean " +
     "period evaluations at the substrate parameter $q_0$, and finally to " +
     "dimensionless mass ratios, binding energies, and couplings.  " +
     "Part~I establishes the categorical axioms, the five-step framing arc across " +
-    "Archimedean and non-Archimedean models, and the Yekutieli lifting and descent " +
+    "Archimedean and non-Archimedean models, and the quantum lifting and descent " +
     "tower.  Part~II develops the structural mechanics: braid and Hecke " +
     "representations, the geometry of Bring's surface, the knot--particle and " +
     "confinement hierarchy, the Eightfold Way flavour and octonionic colour " +
@@ -42,7 +65,7 @@ export default paper({
     "the resulting spectra against experimental data and extends the braid " +
     "formalism to molecular and organic chemistry.  Part~IV treats brane fluid " +
     "dynamics, Markov-trace stochastic mechanics, information-theoretic complexity, " +
-    "internalised measurement, and the $q$-geometric Langlands correspondence.",
+    "and internalised measurement.",
   macros: {
     // NOTE: `\pp` is intentionally NOT defined here. The shared preamble
     // (latex/preamble.tex) defines `\pp` = `p` (the p-adic / finite-field
@@ -94,6 +117,7 @@ export default paper({
       dir: "braids-and-knots",
       partTitle: "Structural Mechanics",
     }),                                                       // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
+    chapterRef({ dir: "quantum-networks-and-entanglement" }),  // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
     chapterRef({ dir: "brings-surface" }),                     // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
     chapterRef({ dir: "knots-particles-confinement" }),         // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
     chapterRef({ dir: "eightfold-way" }),                      // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
@@ -126,7 +150,6 @@ export default paper({
     chapterRef({ dir: "stochastic-mechanics" }),               // [NEW Ch 18 — Phase 6 scaffold] Markov-trace stochastic dynamics, Nelson, Itô
     chapterRef({ dir: "information-theory" }),                 // Information-theoretic perspectives
     chapterRef({ dir: "measurement-observation" }),            // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour
-    chapterRef({ dir: "q-geometric-langlands" }),              // q-Geometric Langlands (incl. Tannaka–Krein, Hasse–Weil)
 
     // ── Back matter (6 Consolidated Annexes A–F, beans qou-anx0 & qou-lanx) ──
     chapterRef({ dir: "appendix-knot-periodic-table" }),       // Annex A: Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas (80-dps Jacobian Tables A.1–A.5)
@@ -135,5 +158,6 @@ export default paper({
     chapterRef({ dir: "appendix-surreals" }),                  // Annex D: Surreal and Non-Archimedean Substrate Lift and Continuum Boundary
     chapterRef({ dir: "appendix-formalisation-notes" }),       // Annex E: Lean 4 Formalization Architecture and Reusable Community Libraries (qou-lanx)
     chapterRef({ dir: "notation" }),                           // Annex F: Notation Register, Categorical Glossary, and Index of Definitions
+    chapterRef({ dir: "appendix-classical-results" }),         // Annex G: Classical Results Used by Reference (owner #10666 item 3)
   ],
 });

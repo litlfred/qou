@@ -50,7 +50,7 @@ namespace QOU.BraidKnot.SpechtActionInjective
 open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 open QOU.BraidKnot.SpechtClassification
-open QOU.MathlibExt.OfModuleAsModule
+open OfModuleAsModule
 open Equiv (Perm)
 open Module
 

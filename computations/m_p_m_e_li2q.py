@@ -11,14 +11,17 @@ The mass-tower formula (per mass_endomorphism.py:114, mass_from_tower):
     𝔪 = |∏ V̂_i| + Σ_i F(|V̂_i|) + Σ_{i<j} z² F(|V̂_i V̂_j|)
 
 where F is the q-dilog. We compare F = Phi_q (Faddeev, legacy) vs
-F = Li_2^q (symmetric, per prop:mass-endomorphism-tower SUPERSEDED
+F = Li_2^q (symmetric, per conj:mass-endomorphism-tower SUPERSEDED
 banner).
 
-Ref: prop:mass-endomorphism-tower (SUPERSEDED banner: Li_2^q replaces Φ_q)
+Ref: conj:mass-endomorphism-tower (SUPERSEDED banner: Li_2^q replaces Φ_q)
 Ref: docs/audits/2026-05-19-faddeev-audit-pr801.md
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from _precision import set_compute_dps  # noqa: E402 — raise dps before any mpmath value
@@ -71,7 +74,7 @@ def main() -> int:
     builder = WitnessBuilder("m-p-m-e-li2q")
     builder.set_description(
         "Re-derives m_p/m_e under symmetric Li_2^q (replacing Faddeev "
-        "Φ_q per prop:mass-endomorphism-tower SUPERSEDED banner). "
+        "Φ_q per conj:mass-endomorphism-tower SUPERSEDED banner). "
         "Compares to legacy Faddeev result and CODATA 1836.152."
     )
 
@@ -101,8 +104,8 @@ def main() -> int:
         results[F_name]["m_p/m_e"] = mp_me
         results[F_name]["m_n/m_e"] = mn_me
         results[F_name]["m_n/m_p"] = n_total / p_total
-        codata_mp_me = 1836.152
-        codata_mn_me = 1838.684
+        codata_mp_me = _NI.M_P_OVER_M_E_CODATA2022
+        codata_mn_me = _NI.M_N_OVER_M_E_CODATA2022
         err_mp = abs(mp_me - codata_mp_me) / codata_mp_me * 100
         err_mn = abs(mn_me - codata_mn_me) / codata_mn_me * 100
         results[F_name]["err_pct_mp_me"] = err_mp
@@ -143,7 +146,7 @@ def main() -> int:
     # registry does not import cleanly from here as it stands — so the value
     # is recorded as data and the wiring left to that work.
     builder.add_data("codata_mp_me_reference", {
-        "value": 1836.152,
+        "value": _NI.M_P_OVER_M_E_CODATA2022,
         "source": "CODATA 2022",
         "loaded_from_registry": False,
         "note": "local literal; wiring this to qou-mass's codata_constants "

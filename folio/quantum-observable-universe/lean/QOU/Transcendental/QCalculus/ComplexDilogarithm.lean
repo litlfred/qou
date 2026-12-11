@@ -3,7 +3,7 @@
 
 **Mathlib has no polylogarithm at all** (checked 2026-08-06: no `Polylog`, no
 `dilog`, no `Real.dilog`). QOU already carries a *real* one —
-`QOU.QPochhammer.LiTwo : ℝ → ℝ` with `LiTwo_reflection'` proved sorry-free on
+`QPochhammer.LiTwo : ℝ → ℝ` with `LiTwo_reflection'` proved sorry-free on
 `(0,1)` — but the 5₂ saddle sum rule needs `Li₂` at **complex** arguments, and
 that is what this file starts.
 
@@ -43,7 +43,7 @@ past the disc.
 
 It does **not** provide:
 
-* agreement with the real `QOU.QPochhammer.LiTwo` on ℝ (deliberately: that
+* agreement with the real `QPochhammer.LiTwo` on ℝ (deliberately: that
   import would tie this file to QOU and defeat the upstreaming goal below —
   it lives in `QOU.Archimedean.ComplexDilogBridge` instead, together with the
   complex Euler reflection identity `cLiTwo_reflection`, proved there on
@@ -61,7 +61,7 @@ axiom. The file asserts only what it proves. Remaining work: `qou-ph1k`,
 `qou-gkco`.
 
 This still does **not** discharge `hrefl` in
-`QOU.QBeta.FiveTwo.sum_reflection_of_branch`, which needs the reflection
+`FiveTwo.sum_reflection_of_branch`, which needs the reflection
 identity at `y₁` (`‖y₁‖ = 1.52`) — outside `ball(½,½)`.
 
 ## Upstreaming
@@ -75,6 +75,8 @@ that was never created — corrected 2026-08-06.)
 
 -- Ref: [leitner2026] bean qou-ph1k; docs/coordination/1ppq-qbeta.md 2026-08-02
 -- Ref: [lewin1981] Polylogarithms and Associated Functions, L. Lewin
+
+Archimedean step: T1 `cLiTwo_analyticOnNhd` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
@@ -94,7 +96,7 @@ open Complex
 `Li₂ z = ∑_{k ≥ 0} z^(k+1)/(k+1)²`.
 
 Indexed from `k = 0` with numerator `z^(k+1)` so the `k`-th term is
-`z^(k+1)/(k+1)²`, matching `QOU.QPochhammer.LiTwo` term by term. Outside the
+`z^(k+1)/(k+1)²`, matching `QPochhammer.LiTwo` term by term. Outside the
 closed unit disc the `tsum` is `0` by Mathlib's junk-value convention; the
 lemmas below are all guarded by a disc hypothesis. -/
 noncomputable def cLiTwo (z : ℂ) : ℂ :=
@@ -128,7 +130,7 @@ theorem cLiTwo_summable {z : ℂ} (hz : ‖z‖ < 1) :
 /-! ### Standard power-series indexing
 
 `cLiTwo` is written `∑' k, z^(k+1)/(k+1)²` so that it matches
-`QOU.QPochhammer.LiTwo` term by term (which is what makes `cLiTwo_ofReal`
+`QPochhammer.LiTwo` term by term (which is what makes `cLiTwo_ofReal`
 unconditional). Mathlib's power-series machinery — `FormalMultilinearSeries.
 ofScalars`, whose sum is `∑' n, cₙ • xⁿ` — wants the other indexing.
 

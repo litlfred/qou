@@ -27,7 +27,7 @@ All definitions and theorems below hold over **any `[CommRing R]`** with **zero 
 
 set_option autoImplicit false
 
-namespace QOU.HbarQ
+namespace HbarQ
 
 section CommRing
 
@@ -176,4 +176,4 @@ theorem barOddGen_eq_hbarQ_iff (q : Rˣ) :
 
 end CommRing
 
-end QOU.HbarQ
+end HbarQ

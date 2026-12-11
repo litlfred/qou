@@ -21,6 +21,7 @@ export default remark({
   uses: [
     "prop:a2-from-three-strands",
     "rem:hecke-algebra-from-braiding",
+    "prop:quantum-weight-multiplicities",
   ],
   // The ref now names a DECLARATION, not the module.
   // `cartan_fixed_while_qSerre_moves` is the conjunction the file's own

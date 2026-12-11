@@ -1,48 +1,24 @@
-The paper works over a commutative ring $R$ and not over the real
-numbers. Two reasons lead there. The first is mathematical and holds
-independently of any physical reading. The second concerns what can
-actually be observed.
+Beyond the ontological and observational reasons for transcribing
+through $\tau$ into a commutative counting ring $R$
+([Philosophical Ramblings](#prose:intro-philosophical-ramblings);
+[observation as a cut](#prose:intro-observation-as-cut)), working over
+$R$ rather than $\mathbb{R}$ serves two strictly mathematical purposes.
+It exposes exact invertibility hypotheses, and it preserves algebraic
+error terms.
 
-**The mathematical reason.** Every construction in the paper is
-algebraic: braids, Hecke algebras, Markov traces, Frobenius pairings
-and characters are all defined by finitely many polynomial identities.
-Identities of this kind hold over every commutative ring at once, so a
-proof carried out over a general $R$ proves the statement over
-$\mathbb{Z}[q, q^{-1}]$, over $\mathbb{Q}(q)$, over a finite field,
-over the $h$-adic power series and over $\mathbb{R}$ or $\mathbb{C}$,
-all at the same time ([base-field independence](#rem:base-field-independence);
-[generic ground ring](#rem:q-generic-ground-ring)). Specialising to
-$\mathbb{R}$ early would add nothing to such a proof and would hide
-which hypotheses it actually uses. Where a hypothesis on $R$ is needed,
-for example that $q^2 - 1$ be invertible, the ring makes it visible as
-an explicit unit condition rather than leaving it implicit in "$q \neq 1$".
-
-**The observational reason.** An observer learns about nature by building
-instruments with an intent and using them to make observations. The
-more energy goes into building and running an instrument, the finer the
-observation it returns. No observation so far has met a floor: the
-resolution of nature appears to be unbounded. The capacity to resolve
-it, however, is always finite, and it grows with the energy invested
-in the measurement. An observation is therefore never a real number.
-It is a pair of bounds, "larger than this and smaller than that", and
-a more expensive instrument narrows the window. In mathematical terms
-an observation is a *cut*: a located pair of lower and upper bounds, in
-the sense of Dedekind and Lawvere, and the completed real line is the
-idealisation reached only in the limit of unlimited energy.
-
-Taking the real numbers as the stage is therefore a physical
-assumption, not a neutral convention: it asserts that every quantity
-has infinitely many correct digits. No finite observation can justify
-that assertion. Nature may be finite and bounded, with some very large
-$N$, or it may not. The paper does not decide this, and its models are
-built to work either way. A model is required to give the same answers
-whether it is read in a continuum or in a finite setting, as it would
-be on a computer, and the agreement between the two readings has to be
-a theorem rather than a hope. That requirement is what the extra
-formalism of the paper buys. The categorical computations are carried
-out over a general ring, and an archimedean realisation is applied
-only at the very end. Every number compared with experiment is reported
-as a cut.
+**Explicit unit hypotheses.** Braids, Iwahori–Hecke algebras, Markov
+traces, and Frobenius pairings are defined by finite polynomial
+identities, so a proof over $R$ transfers intact along every ring
+homomorphism $R \to R'$
+([base-field independence](#rem:base-field-independence);
+[generic ground ring](#rem:q-generic-ground-ring)). Working over a
+field such as $\mathbb{R}$ silently turns every non-zero expression
+into an invertible denominator and hides which divisors a theorem
+actually needs. Over $R$, each division must be declared as an explicit
+unit hypothesis, such as $q \in R^\times$, $q^2 - 1 \in R^\times$, or
+$[n]_q \in R^\times$. That declaration separates identities holding
+universally in $\mathbb{Z}[q, q^{-1}]$ from constructions that
+degenerate at cyclotomic roots of unity where $[n]_q$ vanishes.
 
 **Why the surreal numbers.** The usual $\varepsilon$–$\delta$ analysis
 treats an error as a small real number and forgets where it came from.

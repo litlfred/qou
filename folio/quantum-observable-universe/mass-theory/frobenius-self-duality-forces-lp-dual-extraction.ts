@@ -26,6 +26,9 @@ import { proposition } from "../../schema/builders";
  */
 export default proposition({
   label: "prop:frobenius-self-duality-forces-lp-dual-extraction",
+  authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration FrobeniusSelfDualityForcesLPDualExtraction is a structure carrying a cyclic, additive, non-degenerate trace; the radical I_n of the Markov trace at z = q³/(q²+1), the quotient H_n/I_n ≅ TL_n(q) and the extraction of the LP dual by Obs_τ are not formalised." },
+  ],
   uses: ["prop:operator-selection-lp", "prop:wedderburn-trace-identity"],
   title:
     "Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",

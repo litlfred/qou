@@ -57,7 +57,8 @@ noncomputable def ocneanuDenProd (q : R) (mu : YoungDiagram) : R :=
   ∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1)
 
 theorem ocneanuWeight_eq_numProd_div_denProd (q z : R) (mu : YoungDiagram) :
-    ocneanuWeight q z mu = ocneanuNumProd q z mu / ocneanuDenProd q mu := rfl
+    ocneanuWeight q z mu = ocneanuNumProd q z mu / ocneanuDenProd q mu :=
+  ocneanuWeight_eq_div q z mu
 
 /-- **The numerator gains exactly one factor.**  Each factor depends only on its own cell, so
 adding a cell is `Finset.prod_insert` and nothing more. -/

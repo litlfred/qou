@@ -1020,6 +1020,36 @@
         "severity": "critical",
         "evidence": "`ctx.claim_rank_eq_two` is self-assuming. Counterexample: the defining representation ℂ⁴ of Sp(4) is simple and symplectically self-dual (φ^∨ = −φ), with rank 4 ≠ 2, and Λ²ℂ⁴ has dimension 6. The proof never shows rank 2.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "b7a9e19f1051",
+          "ts": "c329626a7c1c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:20:01.000Z",
+        "reviewed_sha": "445d2a5622f0195e2f7514c6badacf67e691b057",
+        "notes": "Objection addressed: the statement and proof are now conditional on conj:fibre-rank-naturality, the proof cites the Sp(4) example to show the alternating condition alone does not fix the rank, and N = 2 is derived from Lambda^2 V iso 1 via C(n,2) = 1 under rank-naturality. Proof also explains why epsilon is an epimorphism; it uses 2 invertible in R for the factorisation through Lambda^2 V."
+      },
+      {
+        "field_hash": {
+          "md": "ffdc8235a9e3",
+          "ts": "c329626a7c1c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:49:26.000Z",
+        "reviewed_sha": "e3a0fa1fdb9ca9f4b31525328dbd0d8f483e9c66",
+        "notes": "Statement now assumes 2 invertible in R, which the factorisation of the alternating pairing through Lambda^2 V uses; rank 2 remains conditional on conj:fibre-rank-naturality as stated."
       }
     ],
     "da-lean-narrative-divergence": [

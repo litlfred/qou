@@ -1,6 +1,7 @@
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import QOU.Core.QStep
 
 /-!
 # QOU.MassTheory.PnBalancePointSpectralGap
@@ -61,8 +62,7 @@ namespace QOU.MassTheory.PnBalancePointSpectralGap
 variable {q : ℝ}
 
 /-- The Hecke `h = q - q⁻¹`. -/
-noncomputable def heckeH (q : ℝ) : ℝ := q - q⁻¹
-
+noncomputable def heckeH (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 /-- The spectral balance offset `d = -h/2`. -/
 noncomputable def balanceOffset (q : ℝ) : ℝ := -(heckeH q) / 2
 

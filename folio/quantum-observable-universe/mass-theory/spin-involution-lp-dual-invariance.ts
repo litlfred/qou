@@ -73,7 +73,7 @@ export default proposition({
   title:
     "Spin involutions on Frobenius algebras leave the LP-dual shadow price invariant: $\\sigma(c) = c \\Rightarrow y_0^*(\\sigma(\\beta)^*) = y_0^*(\\beta)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance",
+    ref: "qou:QOU.MassTheory.Backing.SpinInvolutionLPDualInvariance.LPData.dual_var_invariant",
     validation: "not_checked",
   },
   uses: ["prop:jucys-murphy-central-elements-qou", "def:spin-involution"],
@@ -89,6 +89,7 @@ export default proposition({
     "generic-framework",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration SpinInvolutionLPDualInvariance is a structure carrying the spin involution and trace properties, with the pairing isometry and cost invariance as lemmas; the invariance of the optimal LP dual variable under β ↦ σ(β)* is not formalised." },
     {
       kind: "refined-framing",
       date: "2026-11-21",

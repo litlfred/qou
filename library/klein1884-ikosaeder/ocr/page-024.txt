@@ -1,0 +1,56 @@
+und die Gruppentheorie. 15
+
+weiter behandeln. Ich unterlasse es, zu beweisen, dass eine andere
+Zerlegung der Tetraedergruppe nicht möglich ist, und dass überhaupt
+ausser der Vierergruppe innerhalb der Tetraedergruppe keine anderen
+Untergruppen vorhanden sind, als die einfachen cyclischen Gruppen,
+die durch Wiederholung einer einzelnen Drehung erwachsen *).
+Betrachten wir noch die Art und Weise, wie sich, bei den Te-
+traederdrehungen, die 4 Würfeldiagonalen (die wir kurz als 1, 2,3, 4
+benennen wollen) permutiren. Zunächst haben wir den evidenten Satz,
+dass bei keiner Tetraederdrehung (von der Identität abgesehen) die
+4 Würfeldiagonalen sämmtlich ungeändert bleiben. Es giebt also auch
+keine 2 Tetraederdrehungen, welche dieselbe Permutation der 4 Würfel-
+diagonalen erzeugten. Daher ist die Gruppe der Tetraederdrehungen mit
+der Gruppe der zugehörigen Vertauschungen der Würfeldiagonalen holo-
+edrisch isomorph**). Insbesondere sehen wir, dass den Drehungen der
+ausgezeichneten Vierergruppe die folgenden Anordnungen der 4 Diago-
+nalen entsprechen:
+’ ’
+
+1,2, 3
+2, 1, 4
+3,41
+
+’
+
+I
+
+NR
+
+’ ’ b)
+4, 3, 2, 1.
+Zu ihnen treten, wenn wir zu den übrigen Tetraederdrehungen schreiten,
+noch solche 8 hinzu, die sich jedesmal durch cycelische Vertauschung
+von 3 der 4 Diagonalen ergeben. Wir haben damit, wie wir sehen,
+genau diejenigen 12 Vertauschungen der 4 Diagonalen erzielt, welche
+man als die geraden Vertauschungen zu bezeichnen pflegt.
+
+$ 7. Die Gruppe der Oktaederdrehungen.
+
+Bei der Gruppe der Oktaederdrehungen haben wir, wie bereits
+angedeutet, im Wesentlichen dieselbe Configuration zu Grunde zu legen,
+wie beim Tetraeder. Wir wollen nur noch (auf unserer Kugel) die
+12 Punkte markiren, die den Kantenhalbirungspunkten des Oktaeders
+
+»n "Theoretisch zu reden erzeugt man alle Untergruppen einer gegebenen
+Gruppe, indem man zunächst die im Texte genannten ceyelischen Gruppen alle
+bildet und nun von diesen der Reihe nach je zwei, je drei etc. mit einander
+combinirt. In jedem einzelnen Falle kann ein solches Verfahren natürlich durch
+zweckmässige Ueberlegungen bedeutend abgekürzt werden.
+
+**) Man vergleiche hiermit das Verhalten der 3 Oktaederdiagonalen. Die-
+selben werden, weil sie bei den Operationen der Vierergruppe ungeändert bleiben,
+bei den 12 Tetraederdrehungen nur auf 3 Weisep, nämlich eyelisch, vertauscht.
+Mit der von diesen Vertatschungen gebildeten Gruppe ist dann die Tetraeder-
+gruppe meriedrisch isomorph.

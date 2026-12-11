@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.3",
-  "computedAt": "2026-06-01T13:21:49.609542+00:00",
-  "commitSha": "417e511ad96a7416b3b52d2f93704cd0eee0d8f7",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-05T09:53:01.127243+00:00",
+  "commitSha": "4e09c05d9d0e567148704af0acbcfb2fe89f1d15",
   "assertions": [
     {
       "name": "dominant_partition_predicts_alpha_star",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 3,
   "computation": "alpha-star-dominant-partitions",
   "scriptFile": "alpha_star_dominant_partitions.py",
-  "scriptHash": "2e8301788347",
-  "scriptCommitSha": "134aa60f3f95d344c7a478440dd4dbea889c703d",
+  "scriptHash": "50542be84eeb",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,11 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.3",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_star_dominant_partitions.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_star_dominant_partitions.py"
   },
   "description": "Identifies the partition λ ⊢ n forcing the smallest α* in each canonical atom-braid's Wedderburn-block PSD bisection. Per the α-bisection algebra (α·ε + (1−α) ≥ 0 ⟹ α ≤ 1/(1 − ε_min)), the partition with the most negative min_eig is the dominant constraint. Identifies which Wedderburn irreps the canonical atom-braid is most non-PSD against — structural fingerprint of where the bar-anti-symmetric content lives.",
   "contentBlock": "conj:atom-braid-exterior-algebra",
@@ -46,8 +56,8 @@
           2,
           2
         ],
-        "dominant_min_eig": -4.190337413071618,
-        "predicted_alpha_star_from_min_eig": 0.19266570174831937,
+        "dominant_min_eig": -4.21050564741874,
+        "predicted_alpha_star_from_min_eig": 0.19191995319981953,
         "top_5_most_negative_min_eig": [
           {
             "partition": [
@@ -56,9 +66,9 @@
               2
             ],
             "d_lambda": 5,
-            "min_eig": -4.190337413071618,
-            "max_eig": 0.9597152069581381,
-            "implied_alpha_cap": 0.19266570174831937
+            "min_eig": -4.21050564741874,
+            "max_eig": 0.9620224495482671,
+            "implied_alpha_cap": 0.19191995319981953
           },
           {
             "partition": [
@@ -67,9 +77,9 @@
               1
             ],
             "d_lambda": 16,
-            "min_eig": -3.8656462853253806,
-            "max_eig": 4.8275494478924825,
-            "implied_alpha_cap": 0.20552254343189003
+            "min_eig": -3.883791046131626,
+            "max_eig": 4.847767672597236,
+            "implied_alpha_cap": 0.2047589650241249
           },
           {
             "partition": [
@@ -79,9 +89,9 @@
               1
             ],
             "d_lambda": 9,
-            "min_eig": -3.281853012350072,
-            "max_eig": 1.7246946718087346,
-            "implied_alpha_cap": 0.23354374779230344
+            "min_eig": -3.296595181910931,
+            "max_eig": 1.7295235828903983,
+            "implied_alpha_cap": 0.23274242921699814
           },
           {
             "partition": [
@@ -89,9 +99,9 @@
               2
             ],
             "d_lambda": 9,
-            "min_eig": -3.1828518918763535,
-            "max_eig": 4.223796300008696,
-            "implied_alpha_cap": 0.23907133837134684
+            "min_eig": -3.1960689912352187,
+            "max_eig": 4.2404049848312075,
+            "implied_alpha_cap": 0.23831829316648695
           },
           {
             "partition": [
@@ -101,9 +111,9 @@
               1
             ],
             "d_lambda": 10,
-            "min_eig": -3.1300959135256967,
-            "max_eig": 1.8861261640108649,
-            "implied_alpha_cap": 0.24212512758483137
+            "min_eig": -3.1439381976752543,
+            "max_eig": 1.8909599421794165,
+            "implied_alpha_cap": 0.24131634022944626
           }
         ]
       },
@@ -117,8 +127,8 @@
           2,
           2
         ],
-        "dominant_min_eig": -9.46490066281885,
-        "predicted_alpha_star_from_min_eig": 0.09555752435882536,
+        "dominant_min_eig": -9.530963259857186,
+        "predicted_alpha_star_from_min_eig": 0.09495807509004274,
         "top_5_most_negative_min_eig": [
           {
             "partition": [
@@ -128,9 +138,9 @@
               2
             ],
             "d_lambda": 84,
-            "min_eig": -9.46490066281885,
-            "max_eig": 7.986691800211253,
-            "implied_alpha_cap": 0.09555752435882536
+            "min_eig": -9.530963259857186,
+            "max_eig": 8.040731989870531,
+            "implied_alpha_cap": 0.09495807509004274
           },
           {
             "partition": [
@@ -140,9 +150,9 @@
               1
             ],
             "d_lambda": 168,
-            "min_eig": -9.369294320732745,
-            "max_eig": 9.637841464434286,
-            "implied_alpha_cap": 0.09643857808149621
+            "min_eig": -9.434763364098226,
+            "max_eig": 9.69588972275221,
+            "implied_alpha_cap": 0.09583351007657663
           },
           {
             "partition": [
@@ -151,9 +161,9 @@
               2
             ],
             "d_lambda": 168,
-            "min_eig": -8.944530273772044,
-            "max_eig": 9.176769812427356,
-            "implied_alpha_cap": 0.10055779131543552
+            "min_eig": -9.006525067486471,
+            "max_eig": 9.231333381535606,
+            "implied_alpha_cap": 0.09993479187387765
           },
           {
             "partition": [
@@ -163,9 +173,9 @@
               1
             ],
             "d_lambda": 216,
-            "min_eig": -8.878195779354401,
-            "max_eig": 8.875191872555328,
-            "implied_alpha_cap": 0.10123306141492125
+            "min_eig": -8.93929478234216,
+            "max_eig": 8.927712646252335,
+            "implied_alpha_cap": 0.10061075980728218
           },
           {
             "partition": [
@@ -175,9 +185,9 @@
               1
             ],
             "d_lambda": 216,
-            "min_eig": -8.615476208831616,
-            "max_eig": 9.13695614314361,
-            "implied_alpha_cap": 0.10399900933471404
+            "min_eig": -8.674821690665546,
+            "max_eig": 9.19120377816574,
+            "implied_alpha_cap": 0.10336107806150259
           }
         ]
       },
@@ -191,8 +201,8 @@
           2,
           2
         ],
-        "dominant_min_eig": -9.970953942010889,
-        "predicted_alpha_star_from_min_eig": 0.09114977651767518,
+        "dominant_min_eig": -10.041061928681428,
+        "predicted_alpha_star_from_min_eig": 0.0905709981937783,
         "top_5_most_negative_min_eig": [
           {
             "partition": [
@@ -202,9 +212,9 @@
               2
             ],
             "d_lambda": 84,
-            "min_eig": -9.970953942010889,
-            "max_eig": 7.391098650988652,
-            "implied_alpha_cap": 0.09114977651767518
+            "min_eig": -10.041061928681428,
+            "max_eig": 7.437922688577734,
+            "implied_alpha_cap": 0.0905709981937783
           },
           {
             "partition": [
@@ -214,9 +224,9 @@
               1
             ],
             "d_lambda": 168,
-            "min_eig": -9.913011584458745,
-            "max_eig": 11.82125701118853,
-            "implied_alpha_cap": 0.09163373393867767
+            "min_eig": -9.982834298326452,
+            "max_eig": 11.897632299905501,
+            "implied_alpha_cap": 0.09105117794159732
           },
           {
             "partition": [
@@ -225,9 +235,9 @@
               2
             ],
             "d_lambda": 168,
-            "min_eig": -9.55706479921084,
-            "max_eig": 11.446023675842678,
-            "implied_alpha_cap": 0.09472329847542016
+            "min_eig": -9.623917389765362,
+            "max_eig": 11.519516905613038,
+            "implied_alpha_cap": 0.09412723793987313
           },
           {
             "partition": [
@@ -237,9 +247,9 @@
               1
             ],
             "d_lambda": 216,
-            "min_eig": -9.42381508521375,
-            "max_eig": 11.18997564588365,
-            "implied_alpha_cap": 0.0959341653535764
+            "min_eig": -9.489071441970937,
+            "max_eig": 11.261358732226755,
+            "implied_alpha_cap": 0.09533732375952776
           },
           {
             "partition": [
@@ -249,9 +259,9 @@
               1
             ],
             "d_lambda": 216,
-            "min_eig": -9.197719549355332,
-            "max_eig": 11.406314987232777,
-            "implied_alpha_cap": 0.0980611395675435
+            "min_eig": -9.261205863657473,
+            "max_eig": 11.479440873121298,
+            "implied_alpha_cap": 0.09745443306441598
           }
         ]
       },
@@ -264,8 +274,8 @@
           4,
           4
         ],
-        "dominant_min_eig": -19.835887443514437,
-        "predicted_alpha_star_from_min_eig": 0.04799411605149887,
+        "dominant_min_eig": -20.016868718845743,
+        "predicted_alpha_star_from_min_eig": 0.04758082725726426,
         "top_5_most_negative_min_eig": [
           {
             "partition": [
@@ -274,9 +284,9 @@
               4
             ],
             "d_lambda": 462,
-            "min_eig": -19.835887443514437,
-            "max_eig": 20.735310518978903,
-            "implied_alpha_cap": 0.04799411605149887
+            "min_eig": -20.016868718845743,
+            "max_eig": 20.903953189651634,
+            "implied_alpha_cap": 0.04758082725726426
           },
           {
             "partition": [
@@ -289,9 +299,9 @@
               1
             ],
             "d_lambda": 297,
-            "min_eig": -16.231244728835875,
-            "max_eig": 13.486291956935656,
-            "implied_alpha_cap": 0.058034112783885865
+            "min_eig": -16.36884901176233,
+            "max_eig": 13.598415324584092,
+            "implied_alpha_cap": 0.05757433893994885
           },
           {
             "partition": [
@@ -305,9 +315,9 @@
               1
             ],
             "d_lambda": 275,
-            "min_eig": -15.93232853550146,
-            "max_eig": 13.004603565529907,
-            "implied_alpha_cap": 0.05905862255763184
+            "min_eig": -16.06701529396532,
+            "max_eig": 13.112211646998086,
+            "implied_alpha_cap": 0.058592553107606776
           },
           {
             "partition": [
@@ -319,9 +329,9 @@
               2
             ],
             "d_lambda": 132,
-            "min_eig": -15.813188285295334,
-            "max_eig": 13.329313613257503,
-            "implied_alpha_cap": 0.059477118975381445
+            "min_eig": -15.947631367963005,
+            "max_eig": 13.43937454100601,
+            "implied_alpha_cap": 0.0590052956834046
           },
           {
             "partition": [
@@ -331,9 +341,9 @@
               3
             ],
             "d_lambda": 462,
-            "min_eig": -15.507158369349328,
-            "max_eig": 23.61216612515001,
-            "implied_alpha_cap": 0.06057977864056911
+            "min_eig": -15.641822012320588,
+            "max_eig": 23.8081255759433,
+            "implied_alpha_cap": 0.06008957428217061
           }
         ]
       }

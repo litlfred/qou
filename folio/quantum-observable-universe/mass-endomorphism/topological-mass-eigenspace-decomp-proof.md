@@ -16,7 +16,7 @@ connection--curvature bundle over $\Sigma$, and as such it is an element
 of the section algebra $\Gamma(J^1 \mathcal{S}_{n+1}, \mathrm{SU}_{q_{n+1}}(2))$
 at whatever level $n{+}1$ accommodates the vortex.
 
-The :refterm[descent]{#descent} involution $\hat{\tau}_n$ ([:refterm[descent]{#descent} involution](#def:descent-involution))
+The :refterm[descent projection]{#descent-involution} $\hat{\tau}_n$ ([descent projection](#def:descent-involution))
 decomposes this section algebra into the direct sum
 $\mathcal{A}_{n+1}^{\mathrm{desc}} \oplus \mathcal{A}_{n+1}^{\mathrm{trans}}$
 ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)).  Since $\hat{\tau}_n$ is an
@@ -31,9 +31,8 @@ $$
   \lVert \alpha - \hat{\tau}_n(\alpha) \rVert^2
 $$
 
-for every section $\alpha$.  Applying this to the mass integrand and
-using the additivity of the nonabelian multiplicative integral over
-orthogonal direct sums:
+for every section $\alpha$.  By the factorisation hypothesis of the
+lemma, the multiplicative integral splits over the two summands:
 
 ```tex
 \begin{equation}\label{eq:mi-decomp}

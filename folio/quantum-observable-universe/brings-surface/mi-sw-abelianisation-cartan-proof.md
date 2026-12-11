@@ -1,22 +1,7 @@
-On the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ the principal
-$\mathrm{SU}(2)$-bundle $P$ trivialises (every $\mathrm{SU}(2)$-bundle
-over $S^2$ is classified by $\pi_1(\mathrm{SU}(2)) = 0$).  The
-connection $\nabla_A$ therefore reduces to a $\mathfrak{su}(2)$-valued
-$1$-form $A|_{\mathcal{S}_c}$.  By the weight-space decomposition
-([weight space decomposition](#rem:weight-space-decomposition)), the restriction splits as
+**Proof.** The lemma has three parts of different strength. The first two are general facts about connections on a sphere and about $\mathfrak{sl}_2$. The third identifies one coefficient of the connection with the Seiberg--Witten differential, and it does so under the hypothesis stated in item 3, which supplies the missing link between the connection and the Higgs field.
 
-$$
-  A\big|_{\mathcal{S}_c}
-  = 
-  A^0 \otimes H \;+\;
-  A^+ \otimes E_+ \;+\;
-  A^- \otimes E_-,
-$$
+*Item 1: the bundle is trivial.* Principal $G$-bundles over $S^2$ are classified by clutching functions along the equator, that is by $\pi_1(G)$. For $G=\mathrm{SU}(2)\cong S^3$ this group is trivial, so every principal $\mathrm{SU}(2)$-bundle $P$ over $\mathcal{S}_c\cong\mathbb{P}^1(\mathbb{C})\cong S^2$ is trivial. A global section of $P$ turns the connection $\nabla_A$ into a single $\mathfrak{su}(2)$-valued $1$-form $A|_{\mathcal{S}_c}$ on the :refterm[exceptional divisor]{#exceptional-divisor}. A different section changes $A$ by a gauge transformation, so everything that follows is relative to the chosen trivialisation.
 
-where $H, E_\pm$ are the standard generators of $\mathfrak{sl}_2(\mathbb{C}) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}$ (the decomposition uses the complexified form).
-The Cartan component $A^0$ is a $\mathrm{U}(1)$-valued $1$-form on
-$\mathcal{S}_c$.  Since $\mathcal{S}_c \cong \mathbb{P}^1(\mathbb{C})$ the spectral curve
-([color bundles](#rem:color-bundles)) restricts to a single sheet, and the
-Higgs-field eigenvalue is the color coordinate $X$.  The abelian
-component therefore satisfies $A^0 = X\, dz = \lambda_{\mathrm{SW}}$,
-recovering the Seiberg--Witten differential in the trivialising gauge; $A^0$ is gauge-dependent, so the identity is a statement in that gauge.  $\square$
+*Item 2: the weight-space split.* The elements $H,E_\pm$ span $\mathfrak{sl}_2(\mathbb{C})=\mathfrak{su}(2)\otimes_{\mathbb{R}}\mathbb{C}$, not $\mathfrak{su}(2)$ itself, so the split is made after complexifying. Any $\mathfrak{sl}_2(\mathbb{C})$-valued $1$-form is uniquely a combination $A^0\otimes H+A^+\otimes E_++A^-\otimes E_-$ with complex-valued $1$-forms $A^0,A^\pm$, because $H,E_\pm$ form a basis; these are the weight-$0$ and weight-$\pm2$ parts for the adjoint action of $H$ ([weight space decomposition](#rem:weight-space-decomposition)). For a form that comes from $\mathfrak{su}(2)$, the coefficient $A^0$ is purely imaginary, which is the sense in which it is $\mathfrak{u}(1)$-valued, and $A^-$ is determined by $A^+$.
+
+*Item 3: the Cartan coefficient.* The claim $A^0=X\,dz$ relates two different objects: a coefficient of the connection, and the eigenvalue $X$ of a Higgs field on a sheet of the spectral curve ([color bundles](#rem:color-bundles)). Nothing in items 1 and 2 relates them, which is why item 3 assumes a relation between $\nabla_A$ and the Higgs field (for instance a Hitchin-type equation or a spectral-correspondence construction of $A$ from $X$), together with the choice of one of the three sheets of the colour cubic over $\mathcal{S}_c$, since the cubic does not restrict to a single sheet on its own. Under that hypothesis, in the trivialising gauge of item 1, $A^\pm=0$ and the Cartan coefficient is the eigenvalue on the chosen sheet, so the decomposition of item 2 collapses to one term, and one obtains $A=(X\,dz)\otimes H$ and $A^0=X\,dz=\lambda_{\mathrm{SW}}$. Because $A^0$ changes under gauge transformations while $X\,dz$ does not, the identity can hold only in that gauge. $\square$

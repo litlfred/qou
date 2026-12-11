@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 /-!
 # QOU.Mass.QBetaProxyHReduction — the CAL-2 proxy `1/h`-scale exact reduction
@@ -34,8 +35,7 @@ namespace QOU.Mass.QBetaProxyHReduction
 variable {R : Type*} [Field R]
 
 /-- The bandwidth `h = q − q⁻¹`. -/
-noncomputable def hOf (q : R) : R := q - q⁻¹
-
+noncomputable def hOf (q : R) : R := QStep.stepTwo q q⁻¹
 /-- The categorical scale `E₀ = 1/(q(q−1))` (in `m_e` units). -/
 noncomputable def E0 (q : R) : R := (q * (q - 1))⁻¹
 

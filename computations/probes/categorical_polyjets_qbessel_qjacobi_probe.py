@@ -256,7 +256,10 @@ def measure_kummer_and_transcendence_ledger(q0: mp.mpf) -> dict[str, object]:
     vol_41 = mp.mpf(2) * mp.im(li2_omega6)
     re_li2_omega6_res = abs(mp.re(li2_omega6) - (mp.pi**2) / mp.mpf(36))
     catalan_g = mp.catalan
-    z_52 = mp.findroot(lambda z: z**3 - z**2 + 1, mp.mpc("0.8774388331", "0.7448617666"))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    z_52 = all_roots_mp([1, -1, 0, 1])[1]  # root of z^3 - z^2 + 1 with Im > 0
     vol_52 = mp.mpf(3) * (mp.im(mp.polylog(2, z_52)) + mp.arg(1 - z_52) * mp.log(abs(z_52)))
 
     # Proton-pin algebraic lock (cds1): m_p/m_e = 2 * (Vol(4_1)/(1 - q0^{-1})^2) * F_Bor(q0) - 12

@@ -5,7 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# QOU.ArchimedeanUniverse.brings_riemann_hurwitz
+# QOU.MassTheory.brings_riemann_hurwitz
 
 Content block
 [`lem:brings-riemann-hurwitz`](../../../quantum-observable-universe/brings-surface/brings-riemann-hurwitz.md):
@@ -38,7 +38,7 @@ Riemann–Hurwitz formula: `R_tot = 2g(Σ₄) − 2 − 4(2g(ℙ¹) − 2) = 14`
 - [leitner2026] brings-surface/brings-riemann-hurwitz.md.
 -/
 
-namespace QOU.ArchimedeanUniverse
+namespace QOU.MassTheory
 
 /-- Geometric context for the Riemann–Hurwitz lemma.
 
@@ -299,4 +299,4 @@ theorem brings_riemann_hurwitz_branched_cover :
       (congr_arg (· - F.mults.length) hdeg)
   · exact (brings_cover_ramification_forced bringsCanonicalCover rfl rfl rfl).1
 
-end QOU.ArchimedeanUniverse
+end QOU.MassTheory

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-yekutieli-leading-coefficient",
@@ -15,7 +14,10 @@
   "kind": "proof",
   "title": "Proof that obstruction equals the leading Chebyshev coefficient",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-yekutieli-leading-coefficient"
+    "papers/quantum-observable-universe/blocks/lem-yekutieli-leading-coefficient",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
+    "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes",
+    "papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus"
   ],
   "text": "yekutieli-leading-coefficient-proof.md",
   "provenance": "authored"

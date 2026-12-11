@@ -3,7 +3,7 @@ import Mathlib.RepresentationTheory.Basic
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 /-!
-# QOU.MathlibExt.RegularHom — `Hom_G(k[G], V) ≃ V`
+# RegularHom — `Hom_G(k[G], V) ≃ V`
 
 Third brick of **W1+W3** of the Wedderburn epic (`qou-bxw4`).
 
@@ -27,9 +27,9 @@ Generic `{k : Type*} [Field k]`. No `ℝ`, no ordering. `Field` rather than `Com
 because `homG` is stated over a field in `RepresentationCharacter`.
 -/
 
-namespace QOU.MathlibExt.RegularHom
+namespace RegularHom
 
-open QOU.MathlibExt.RepresentationCharacter
+open RepresentationCharacter
 open Representation Module
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
@@ -115,4 +115,4 @@ theorem finrank_homG_regular (ρ : Representation k G V) :
     finrank k (homG (regular k G) ρ) = finrank k V :=
   (homGRegularEquiv ρ).finrank_eq
 
-end QOU.MathlibExt.RegularHom
+end RegularHom

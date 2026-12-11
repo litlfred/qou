@@ -1,4 +1,4 @@
-The QOU framework predicts that classical Navier--Stokes admits finite-time blow-up ([blowup as lifting obstruction](#prop:blowup-yekutieli)). The mathematical infinity is treated not as a breakdown, but as the moment where the classical approximation $q = 1$ reverts to the underlying quantum :refterm[aether]{#aether} $q > 1$.
+The QOU framework predicts that classical Navier--Stokes admits finite-time blow-up ([blowup as lifting obstruction](#def:blowup-yekutieli)). The mathematical infinity is treated not as a breakdown, but as the moment where the classical approximation $q = 1$ reverts to the underlying quantum :refterm[aether]{#aether} $q > 1$.
 
 ## Physical meaning of a blow-up
 
@@ -40,17 +40,8 @@ The table below pins each qualitative prediction to a concrete observational han
 | CMB non-Gaussianity patches | [CMB $q$-torsion data](#sec:cmb-torsion-data) | Angular cross-correlation with $\chi = -6$ topology; low-$\ell$ quadrupole/octupole anomalies |
 | BEC vortex reconnection signature | [BEC vortex data](#rem:bec-vortex-data) | Transient helicity-conservation violation at reconnection events |
 
-Each row is falsifiable. A null result on the specific observable disconfirms the surreal-squeeze interpretation of the corresponding millennium problem.
+Each row is falsifiable. A null result on the specific observable disconfirms the corresponding surreal-squeeze reading of the $q$-deformed cascade.
 
 ## Physical finiteness of the mathematical blow-up
 
 In classical PDE theory, blow-up means $|\nabla u| \to \infty$. In the QOU framework, this means the classical limit is the wrong asymptotic object and the underlying $q > 1$ aether must be used instead. The surreal inequality $\mathcal{Z}_q > \Delta_q$ is strict in $\mathbb{R}(\varepsilon)$ but becomes a standard-real comparison under the standard-part map only where the cascade has been re-absorbed. Blow-up is the failure of the standard-part map to commute with time evolution.
-
-## Relation to the other millennium problems
-
-The aether-reversion mechanism underlies every physical manifestation of the millennium squeeze:
-- **RH reversion:** A hypothetical drifted zero requires a spectral jump similar to a localised aether reversion. No drifted zero is observed empirically.
-- **Collatz reversion:** The non-existence of rogue cycles is the arithmetic version of the energy-budget bound.
-- **P vs NP reversion:** The loss of $q$-aether efficiency under classical compression is the complexity-theoretic analogue.
-
-In each case, the physical impossibility of the classical pathology is the non-existence of an aether channel capable of carrying the transfinite surplus.

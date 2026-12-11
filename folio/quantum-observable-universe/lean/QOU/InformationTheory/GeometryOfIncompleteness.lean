@@ -126,4 +126,19 @@ theorem horizon_nonempty {Datum : Type u}
     ∃ d : DegreeZeroDatum Datum, Inaccessible FormallyProvable d :=
   ⟨godelDatum, inaccessible_of_unprovable hgodel⟩
 
+/-- **The horizon is nonempty from the physical witness alone (sorry-free).** For any provability
+predicate whatever, a boundary datum whose bandwidth-`B` extractor must read the full `3^{3n}`
+surviving resolution tree is inaccessible, so the horizon contains a point. Unlike
+`horizon_nonempty`, nothing about provability is assumed: the formal (Gödel) witness is not needed,
+and the only hypothesis is the reading model of the device (`hphysical`), as in the statement's
+scope. -/
+theorem horizon_nonempty_of_physical {Datum : Type u}
+    (FormallyProvable : Datum → Prop)
+    (boundaryDatum : DegreeZeroDatum Datum) (B : ℕ) (hB : 0 < B)
+    (hphysical : ∀ n,
+      resolutionTreeSize (3 * n) ≤ boundaryDatum.extractSteps n * B) :
+    ∃ d : DegreeZeroDatum Datum, Inaccessible FormallyProvable d :=
+  ⟨boundaryDatum, inaccessible_of_intractable
+    (qou_physical_intractability_unconditional B hB _ hphysical)⟩
+
 end QOU.Information

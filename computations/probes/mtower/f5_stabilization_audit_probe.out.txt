@@ -1,0 +1,105 @@
+q0 = 1.109978582751380807591669   dps = 70
+z = 0.6126880371464652516   zbar = tau(s^-1) = 1/(q*(q**2 + 1)) = 0.40362773835082593616   [2] = 2.0108968667071222998
+framing check  [2] q^-2 z = 1,  [2] q^2 zbar = 1   (Lean framing_pos_stab / framing_neg_stab)
+  S+ and S- invariance of c^n b^wr tau force [{b: q**(-2), c: (q**2 + 1)/q}]  (c = [2], b = q^-2: the ring mass)
+  S0 additionally needs c = 1, i.e. z*zbar = 1; z*zbar = q**2/(q**2 + 1)**2 = 0.24729788674803459841 != 1  -> no normalisation of this family is invariant under all three moves
+  (a split unknot carries the factor [2]; the component-reduced m/[2]^c, c = #components, is invariant under all three but is not of the form c^n b^wr)
+
+== checks against the corpus ==
+  tau(s0 s1)                = q**6/(q**2 + 1)**2   (z^2 = q**6/(q**2 + 1)**2)
+  tau(s0 s1 s0) - tau_e     = 0
+  eps_flavour(V^3) - fV3    = 0
+  |tau_e(sympy) - exact_atom_trace.tau| = 0.0
+
+== MAP 1: CAL-1  Phi(x) = m_e ln x / ln tau_e  (units of m_e) ==
+  w = e (s0 s1 s0), n=3    tau = q**3*(q**4 + 1)/(q**2 + 1)**2            tau/tau(w) = 1                      m = (q**2 + 1)*(q**4 + 1)/q**6
+  S0: e (x) 1, n=4         tau = q**3*(q**4 + 1)/(q**2 + 1)**2            tau/tau(w) = 1                      m = (q**2 + 1)**2*(q**4 + 1)/q**7
+  S+: e s2, n=4            tau = q**6*(q**4 + 1)/(q**2 + 1)**3            tau/tau(w) = q**3/(q**2 + 1)        m = (q**2 + 1)*(q**4 + 1)/q**6
+  S-: e s2^-1, n=4         tau = q**2*(q**4 + 1)/(q**2 + 1)**3            tau/tau(w) = 1/(q*(q**2 + 1))       m = (q**2 + 1)*(q**4 + 1)/q**6
+  S0: dPhi on tau = 0.0 m_e    dPhi on ring mass (CAL-1 re-pinned on m_e ring) = 0.63488670946432829034 m_e
+  S+: dPhi on tau = 1.3262943276508055276 m_e    dPhi on ring mass (CAL-1 re-pinned on m_e ring) = 0.0 m_e
+  S-: dPhi on tau = 2.4562121022010794934 m_e    dPhi on ring mass (CAL-1 re-pinned on m_e ring) = 0.0 m_e
+  Rc (tau -> c tau, calibration re-pinned on c tau_e): Phi(c tau(w)) = m_e exactly (w = e); for a generic x: Phi_c(x) = m_e (ln c + ln x)/(ln c + ln tau_e)
+  Rc at c = 2, x = 2: Phi_2(2) - Phi(2) = 6.158233969964960454 m_e   [Phi(1) = 0 pins c = 1: Lean additive_eq_log]
+
+== MAP 3: scored Q_beta = |eps_flavour(X)| E_0, X = V^3 = (s0 s1^-1)^3 ==
+  eps(V^3)        = -0.076980534601364172432
+  S0: eps = -0.076980534601364172432   eps/eps(V^3) = 1 = 1.0
+  S+: eps = -0.047165052643395365698   eps/eps(V^3) = q**3/(q**2 + 1) = 0.6126880371464652516
+  S-: eps = -0.031071479078186120751   eps/eps(V^3) = 1/(q*(q**2 + 1)) = 0.40362773835082593616
+
+== MAP 5/6: M_tower (mass_from_tower_safe, cross_mode='full'), deuteron 2H, exact slots ==
+  slots atom = ['1.28242047007', '0.893435280545', '0.508229789377', '1.13370465125', '0.871253096672']
+  slots free = ['1.28242047007', '0.893435280545', '1.0', '1.13370465125', '0.871253096672']
+  exact m_atom = 7.1194342004195735879  production = 7.1194342004195752463
+  exact m_free = 8.6124463225491457769  production = 8.612446322549147308
+  f(1) = -Li2q(-1) = 0.8230513145803342989   f(z) = 0.53831134577556662718   f(zbar) = 0.36902925206372731938
+  S0 atom: ddesc |prod V|                = 0.0  (x 1.0)
+  S0 atom: dsingle Sum f(|V_i|)          = 0.8230513145803342989
+  S0 atom: dcross z^2 Sum f(|V_iV_j|)    = 1.4494797022127224629
+  S0 atom: dM_tower total                = 2.2725310167930567618
+  S0 binding: d(m_free - m_atom) = 0.1380519080073605916   (x E_0 for MeV; desc part 0.0, single part 0.0, cross part 0.1380519080073605916)
+  S+ atom: ddesc |prod V|                = -0.22277109077066428646  (x 0.612688037146)
+  S+ atom: dsingle Sum f(|V_i|)          = 0.53831134577556662718
+  S+ atom: dcross z^2 Sum f(|V_iV_j|)    = 0.9474270875896012272
+  S+ atom: dM_tower total                = 1.2629673425945035679
+  S+ binding: d(m_free - m_atom) = -0.12238292387025920973   (x E_0 for MeV; desc part -0.21555640483689688405, single part 0.0, cross part 0.093173480966637674323)
+  S- atom: ddesc |prod V|                = -0.34301677194307201168  (x 0.403627738351)
+  S- atom: dsingle Sum f(|V_i|)          = 0.36902925206372731938
+  S- atom: dcross z^2 Sum f(|V_iV_j|)    = 0.64935613572022630148
+  S- atom: dM_tower total                = 0.67536861584088160918
+  S- binding: d(m_free - m_atom) = -0.26677562869773244042   (x E_0 for MeV; desc part -0.33190779783416634977, single part 0.0, cross part 0.065132169136433909346)
+  Rc (c = 2): M_tower atom 7.1194342004195735879 -> 33.022252607494876061
+
+== MAP 7: ruled slot sum Sum_k f(R_k) (F3 telescoping ratios), deuteron 2H atom element ==
+  R = ['1.0', '1.07787659527', '3.52130346876', '3.91408959993', '1.05249966548', '5.13125034237']   Sum f(R) = 9.8700719847990828887
+  S0: R = ['1.0', '1.07787659527', '3.52130346876', '3.91408959993', '1.05249966548', '5.13125034237', '1.0']   dSum f(R) = 0.8230513145803342989  (= f(1) = 0.8230513145803342989)
+  S+: R = ['1.0', '1.07787659527', '3.52130346876', '3.91408959993', '1.05249966548', '5.13125034237', '3.0051383064']   dSum f(R) = 1.9439099632165383392   d Sum ln R = 1.1003235923517537419
+  S-: R = ['1.0', '1.07787659527', '3.52130346876', '3.91408959993', '1.05249966548', '5.13125034237', '5.62020373073']   dSum f(R) = 2.9683614147510828359   d Sum ln R = 1.7263679142688708158
+  Rc: R_k (k>=2) = tau_c(..)/tau_c(..) invariant; R_1 = tau_c(E_1^+E_1)/|tau_c(x)|^2 = 1/c with the code's N_0 = |tau(x)|^2, = 1 if N_0 := tau_c(E_0^+E_0).
+
+== ITEM 3: the electron '3': strand count vs writhe vs 3 lk ==
+  raw-trace reading: -log_q tau(w) = -wr + E(y)  (Lean electron_energy_split: wr = 3 for e)
+  ring-mass reading: U(1) = -q d/dq log m |_{q=1}  (Lean RingMassLinkingThreeStrand.uAtOne_eq: = 3 lk)
+  word                  n  wr  lk  U(1) ring  3lk   q d/dq log tau |_1 (raw)
+  e = s0 s1 s0          3   3   1          3    3   3
+  e (x) 1               4   3   1          3    3   3
+  e s2^-1 (Markov)      4   2   1          3    3   1
+  s0^4 s1  T(2,4)       3   5   2          6    6   4
+  (s0 s1^-1)^3 Bor      3   0   0          0    0   0
+
+== VIOLATORS TABLE (d = change of the map's output under the move; dimensionless or units of m_e / E_0) ==
+  map                                      move         verdict                                              d
+  CAL-1 Phi on tau                         S0           invariant                                            0.0
+  CAL-1 Phi on ring mass                   S0           violates                                             0.634886709464328
+  CAL-1 Phi on tau                         S+           violates                                             1.32629432765081
+  CAL-1 Phi on ring mass                   S+           invariant                                            0.0
+  CAL-1 Phi on tau                         S-           violates                                             2.45621210220108
+  CAL-1 Phi on ring mass                   S-           invariant                                            0.0
+  CAL-1 Phi                                Rc           violates (pinned by Phi(1)=0, tau(1)=1)              6.15823396996496
+  E_0 = m_e/(q(q-1)), tower-summed E_0     S0,S+,S-,Rc  n/a: no trace argument                               0.0
+  Q_beta scored |eps_fl(V^3)| E_0          S0           invariant                                            0.0
+  Q_beta scored |eps_fl(V^3)| E_0          S+           violates                                             -0.387311962853535
+  Q_beta scored |eps_fl(V^3)| E_0          S-           violates                                             -0.596372261649174
+  Q_beta scored |eps_fl(V^3)| E_0          Rc           violates (linear in tau: x c)                        1.0
+  Q_beta form A |h(h-2)/2| E_0             S0,S+,S-     n/a: closed form, no word argument                   0.0
+  M_tower desc |prod V|                    S0           invariant                                            0.0
+  M_tower single Sum f(|V_i|)              S0           violates                                             0.823051314580334
+  M_tower cross z^2 Sum f(|V_iV_j|)        S0           violates                                             1.44947970221272
+  M_tower M_tower total                    S0           violates                                             2.27253101679306
+  binding_3A_tower m_free - m_atom         S0           violates                                             0.138051908007361
+  M_tower desc |prod V|                    S+           violates                                             -0.222771090770664
+  M_tower single Sum f(|V_i|)              S+           violates                                             0.538311345775567
+  M_tower cross z^2 Sum f(|V_iV_j|)        S+           violates                                             0.947427087589601
+  M_tower M_tower total                    S+           violates                                             1.2629673425945
+  binding_3A_tower m_free - m_atom         S+           violates                                             -0.122382923870259
+  M_tower desc |prod V|                    S-           violates                                             -0.343016771943072
+  M_tower single Sum f(|V_i|)              S-           violates                                             0.369029252063727
+  M_tower cross z^2 Sum f(|V_iV_j|)        S-           violates                                             0.649356135720226
+  M_tower M_tower total                    S-           violates                                             0.675368615840882
+  binding_3A_tower m_free - m_atom         S-           violates                                             -0.266775628697732
+  M_tower total                            Rc           violates                                             25.9028184070753
+  ruled Sum f(R_k)                         S0           violates (+f(1))                                     0.823051314580334
+  ruled Sum f(R_k)                         S+           violates                                             1.94390996321654
+  ruled Sum f(R_k)                         S-           violates                                             2.96836141475108
+  ruled Sum f(R_k)                         Rc           invariant iff N_0 := tau(E_0^+E_0); else R_1 = 1/c   -0.374428777368265

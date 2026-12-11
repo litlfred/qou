@@ -1,0 +1,77 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T01:58:51.082454+00:00",
+  "commitSha": "a6d45354f0f451a55f1b5fce96302d91b692b632",
+  "assertions": [
+    {
+      "name": "prediction_P39",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION_ISOBAR.md"
+    },
+    {
+      "name": "prediction_P40",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION_ISOBAR.md"
+    },
+    {
+      "name": "prediction_P41",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION_ISOBAR.md"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 4,
+  "computation": "light-band-oes-isobar-slope-split",
+  "scriptFile": "isobar_slope_split_probe.py",
+  "scriptHash": "fadeb284b669",
+  "scriptCommitSha": "a42217859829bbbfc4437911cd93bb9642f1dc66",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/light_band_oes/isobar_slope_split_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/light_band_oes/isobar_slope_split_probe.py"
+  },
+  "description": "D21: pooled within-isobar (N-Z)^2/A slope all/far/near, A 17-56; nothing wired.",
+  "data": {
+    "slopes": {
+      "model_all": "7.04861656576",
+      "n_isobars_model_all": 40,
+      "model_far": "5.91394062503",
+      "n_isobars_model_far": 40,
+      "model_near": "34.4849785157",
+      "n_isobars_model_near": 40,
+      "ame_all": "8.85582036612",
+      "n_isobars_ame_all": 40,
+      "ame_far": "10.3542199099",
+      "n_isobars_ame_far": 40,
+      "ame_near": "19.2507345909",
+      "n_isobars_ame_near": 40
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

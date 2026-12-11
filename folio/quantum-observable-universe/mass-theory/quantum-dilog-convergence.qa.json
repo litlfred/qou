@@ -1260,6 +1260,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "17af59bb9bb2",
+          "ts": "b8fdff3401d5",
+          "lean": "0d5a153fa10b",
+          "lean_statement": "716a719267b8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-qz-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:49.903Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "Narrative proof and Lean quantumDilog_multipliable follow the same route (uniform lower bound c = 1 - |z|/q on the denominators, g_k = a_k/(1 - a_k) bounded by |a_k|/c, geometric comparison, Real.multipliable_one_add_of_summable), and the Lean indexing k+1 matches k >= 1. But the statement says the product converges 'to a well-defined, non-zero real number'; Multipliable only asserts that a limit exists (in Mathlib a product can be multipliable with value 0), and neither the Lean nor the narrative proof shows the limit is non-zero. Fix: add the non-vanishing (e.g. all factors are positive, (1 - a_k)^(-1) >= 1/(1 + |z|/q) > 0... or simply 1 + g_k >= 1 - |g_k| with summable g, giving tprod > 0) in Lean and one sentence in the proof; or drop 'non-zero' from the statement."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -2485,6 +2503,6 @@
       }
     ]
   },
-  "updated_at": "2026-08-22T02:44:27.943Z",
+  "updated_at": "2026-12-07T23:36:49.903Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

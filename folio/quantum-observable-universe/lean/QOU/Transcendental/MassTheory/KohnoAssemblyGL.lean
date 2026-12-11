@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.KohnoAssembly
 import BraidKnotOctonion.TensorEmbeddingGL
+import QOU.Core.KohnoAssemblyGL
 
 /-!
 # Drinfeld–Kohno for `V = ℂ^d`, every `d`
@@ -51,7 +52,7 @@ namespace QOU.Mass.KohnoAssemblyGL
 
 open QOU.IwahoriHecke.TensorEmbedGL
 open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
-open QOU.Mass.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
+open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open QOU.Mass.KohnoAssembly (qC qC_ne_zero qC_zero continuous_qC
   countable_rootOfUnity_couplings conj_of_isPreconnected_hecke)
 open Complex Set
@@ -63,39 +64,6 @@ variable {d : ℕ}
 section Perm
 
 variable {R : Type*} [CommRing R] {k : ℕ}
-
-/-- The permutation representation of `S_k` on `V^{⊗k}`, `V = R^d`, in the coordinate model
-`(Fin k → Fin d) → R`: `permRepN σ a b = 1` iff `b = a ∘ σ`. -/
-def permRepN : Equiv.Perm (Fin k) →* Matrix (Fin k → Fin d) (Fin k → Fin d) R where
-  toFun σ := Matrix.of fun a b => if b = a ∘ σ then 1 else 0
-  map_one' := by
-    ext a b
-    simp only [Equiv.Perm.coe_one, Function.comp_id, Matrix.of_apply, Matrix.one_apply]
-    simp only [eq_comm]
-  map_mul' σ τ := by
-    ext a b
-    simp only [Matrix.of_apply, Matrix.mul_apply, Equiv.Perm.coe_mul, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_eq_single (a ∘ σ)]
-    · simp [Function.comp_assoc]
-    · intro c _ hc; simp [hc]
-    · simp
-
-theorem permRepN_apply (σ : Equiv.Perm (Fin k)) (a b : Fin k → Fin d) :
-    (permRepN σ : Matrix _ _ R) a b = if b = a ∘ σ then 1 else 0 := rfl
-
-/-- At `q = 1` Jimbo's `𝔤𝔩_d` `Ř` is the flip `e_x ⊗ e_y ↦ e_y ⊗ e_x`. -/
-theorem rCheckN_one_apply (a b : Fin d × Fin d) :
-    rCheckN (1 : R) 1 a b = if a = (b.2, b.1) then 1 else 0 := by
-  rw [rCheckN_apply, sub_self]
-  by_cases hab : a = b
-  · subst hab
-    by_cases h : a.1 = a.2
-    · simp [h]
-      intro hne
-      exact absurd (Prod.ext (x := a) (y := (a.2, a.2)) h rfl) hne
-    · have : a ≠ (a.2, a.1) := fun e => h (congrArg Prod.fst e)
-      simp [h, this]
-  · rw [if_neg hab]
 
 /-- **At `q = 1` the `𝔤𝔩_d` Jimbo generator is the permutation matrix of the adjacent
 transposition**, exactly. This is the base-point match with KZ at coupling `0`. -/
@@ -133,24 +101,6 @@ section JimboFamily
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-theorem rCheckN_map (f : R →+* S) (q qi : R) :
-    (rCheckN (d := d) q qi).map f = rCheckN (f q) (f qi) := by
-  ext a b
-  simp only [Matrix.map_apply, rCheckN_apply]
-  split_ifs <;> simp
-
-theorem embedPairN_map (f : R →+* S) {n : ℕ} (i j : Fin n)
-    (M : Matrix (Fin d × Fin d) (Fin d × Fin d) R) :
-    (embedPair i j M).map f = embedPair i j (M.map f) := by
-  ext a b
-  simp only [Matrix.map_apply, embedPair_apply]
-  split_ifs <;> simp
-
-/-- The `𝔤𝔩_d` Jimbo generator commutes with change of coefficients. -/
-theorem strandBraidN_map (f : R →+* S) {m : ℕ} (q qi : R) (j : Fin m) :
-    (strandBraid (d := d) q qi j).map f = strandBraid (f q) (f qi) j := by
-  simp only [strandBraid, braidAt, embedPairN_map, rCheckN_map]
-
 /-- The `𝔤𝔩_d` Jimbo generator is continuous in the coupling: with `q = e^z` every entry is
 `0`, `1`, `q` or `q − q⁻¹`. -/
 theorem continuous_strandBraidN_exp {m : ℕ} (j : Fin m) :
@@ -170,19 +120,10 @@ section JimboHecke
 
 variable {K : Type*} [Field K]
 
-theorem strandBraidN_quad {m : ℕ} {q : K} (hq : q ≠ 0) (j : Fin m) :
-    strandBraid (d := d) q q⁻¹ j * strandBraid q q⁻¹ j =
-      (q - q⁻¹) • strandBraid q q⁻¹ j + (q * q⁻¹) • (1 : Matrix (Fin (m + 1) → Fin d) _ K) := by
-  have h := isHeckeGenerator_braidAt (R := K) (d := d) q q⁻¹ (i := j.castSucc) (j := j.succ)
-    (by simp [Fin.ext_iff]) (mul_inv_cancel₀ hq)
-  have h' : strandBraid (d := d) q q⁻¹ j * strandBraid q q⁻¹ j =
-      algebraMap K _ (q - q⁻¹) * strandBraid q q⁻¹ j + 1 := h
-  rw [h', mul_inv_cancel₀ hq, one_smul, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-
 /-- **The `𝔤𝔩_d` Jimbo action** `H_{m+1}(q) →ₐ End((K^d)^{⊗(m+1)})`, `σ_j ↦ Ř_{j,j+1}`. -/
 noncomputable def jimboRepN (q : K) (hq : q ≠ 0) (m : ℕ) :
     Hecke K q q⁻¹ m →ₐ[K] Matrix (Fin (m + 1) → Fin d) (Fin (m + 1) → Fin d) K :=
-  Hecke.lift K q q⁻¹ m (fun j => strandBraid q q⁻¹ j) (fun j => strandBraidN_quad hq j)
+  Hecke.lift K q q⁻¹ m (fun j => strandBraid q q⁻¹ j) (fun j => strandBraidN_quad (mul_inv_cancel₀ hq) j)
     (fun i hi => braidAt_braid (R := K) (d := d) q q⁻¹ (i := i.castSucc) (j := i.succ)
       (k := (⟨(i : ℕ) + 1, hi⟩ : Fin m).succ)
       (by simp [Fin.ext_iff]) (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff])

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "birkhoff1937",
+  "type": "article-journal",
+  "title": "Rings of sets",
+  "author": [
+    {
+      "family": "Birkhoff",
+      "given": "Garrett"
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "volume": "3",
+  "issue": "3",
+  "page": "443-454",
+  "issued": {
+    "date-parts": [
+      [
+        1937
+      ]
+    ]
+  },
+  "DOI": "10.1215/S0012-7094-37-00334-X",
+  "URL": "https://doi.org/10.1215/S0012-7094-37-00334-X",
+  "note": "Verified 2026-12-10 by web search (doi.org unreachable from the sandbox); DOI matches the bibliographic record. Representation of finite distributive lattices as order ideals of a poset; page range from memory, unverified."
+}

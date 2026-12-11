@@ -8,7 +8,7 @@ closed-shell counts $\mathcal{M} = \{0, 2, 8, 20, 28, 50, 82, 126\}$ —
 creating, breaking, or leaving intact a closure. **Residual** is the
 shell-correction contribution: the fractional discrepancy between the
 leading-order transfer-matrix Q-value prediction and the observed
-(AME 2020) Q-value.
+(AME 2020 \cite{ame2020}) Q-value.
 
 | :refterm[Nucleus]{#stable-nucleus} | $A$ | Transition type | Magic feature | Residual |
 |---------|:---:|----------------|---------------|:--------:|

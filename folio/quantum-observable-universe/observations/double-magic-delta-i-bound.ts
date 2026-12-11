@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "conj:diagrammatic-double-magic-lr-fusion",
-    "prop:torus-knot-shell-binding",
+    "rem:torus-knot-shell-binding",
   ],
   computation: {
     engine: "python",
@@ -34,6 +34,11 @@ export default conjecture({
     "axiom-class",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **FALSE as written; EMPIRICAL-IN-STATEMENT; INTENT-MISMATCH.** \"Every empirically observed doubly-magic isotope has Δi ∈ {0,1}\" fails for ⁴⁸Ni (Z = 28, N = 20, observed 2000, Blank et al., PRL 84, 1116): Δi = −1. The table omits it. The Lean carrier uses |Δi| ≤ 1, which ⁴⁸Ni satisfies, so md and Lean disagree. Either way it is a statement about observed data. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The conjecture is axiomatised as a Lean class. The algebraic-primality verifier ([`sdp-primality-verifier-spec.md`](../../../computations/sdp-primality-verifier-spec.md)). Empirical tests on small-$n$ pairs via `optimised_magic_verifier.py` measure an approximate $16\\times$ speedup." },
   ],
 });

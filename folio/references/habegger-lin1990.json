@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "habegger-lin1990",
+  "type": "article-journal",
+  "title": "The classification of links up to link-homotopy",
+  "author": [
+    {
+      "family": "Habegger",
+      "given": "Nathan"
+    },
+    {
+      "family": "Lin",
+      "given": "Xiao-Song"
+    }
+  ],
+  "container-title": "Journal of the American Mathematical Society",
+  "volume": "3",
+  "issue": "2",
+  "page": "389-419",
+  "DOI": "10.1090/S0894-0347-1990-1026062-0",
+  "URL": "https://doi.org/10.1090/S0894-0347-1990-1026062-0",
+  "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). String links up to link-homotopy via pure braids; Milnor mu-bar invariants as the complete invariants (survey row A4). Metadata checked against ams.org.",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  }
+}

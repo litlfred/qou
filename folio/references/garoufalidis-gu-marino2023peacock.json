@@ -39,5 +39,31 @@
   "page": "29",
   "DOI": "10.1007/s40687-023-00391-1",
   "URL": "https://arxiv.org/abs/2012.00062",
-  "note": "arXiv:2012.00062, Res. Math. Sci. 10 (2023) Paper No. 29. Added 2026-07-17 from library/arxiv-2012.00062v3/2012.00062v3.pdf. Companion to garoufalidis-gu-marino2021: the state-integral partition function $Z_M(u;\\tau)$, its $q$-holonomic module and descendants $W_m(x;q)$ (holomorphic for $|q|\\neq 1$), and the Stokes matrices for real $u$ (§5.6). Key structural fact for the 1ppq $A_\\omega$ target: the Stokes constants are integers equal to the Donaldson–Thomas invariants of the associated $q$-difference structure (eq. 16(d)) — a derived integer count, not a fit."
+  "note": "arXiv:2012.00062, Res. Math. Sci. 10 (2023) Paper No. 29. Added 2026-07-17 from library/arxiv-2012.00062v3/2012.00062v3.pdf. Companion to garoufalidis-gu-marino2021: the state-integral partition function $Z_M(u;\\tau)$, its $q$-holonomic module and descendants $W_m(x;q)$ (holomorphic for $|q|\\neq 1$), and the Stokes matrices for real $u$ (§5.6). Key structural fact for the 1ppq $A_\\omega$ target: the Stokes constants are integers equal to the Donaldson–Thomas invariants of the associated $q$-difference structure (eq. 16(d)) — a derived integer count, not a fit. ERRATUM (found 2026-11-28, bean qou-s5qs): eq. (5.59a) as printed (v3 TeX label S41p) has left factor [[0,-1],[1,1]], which gives S^+(0) = [[-1,-3],[0,1]] and det S^+ = -1, contradicting the paper's own (5.60) and (61). QOU uses [[0,1],[1,1]] (first row's sign flipped), confirmed independently by eq. (21) via the DGG tetrahedral index; see the errata field.",
+  "errata": [
+    {
+      "id": "ggm2023-5.59a-row-sign",
+      "found": "2026-11-28",
+      "foundBy": "agent (thread 'Assess alien calculus for open gaps'), bean qou-s5qs",
+      "location": {
+        "version": "arXiv 2012.00062v3",
+        "equation": "(5.59a)",
+        "texLabel": "S41p",
+        "sourceFile": "library/arxiv-2012.00062v3/source/files/GGM_peacock_20v4.tex",
+        "sourceLine": 1459
+      },
+      "asPrinted": "S^+(q) = (1/2) [[0,-1],[1,1]] W_{-1}(q) [[0,1],[1,0]] W_{-1}(q)^T [[0,-1],[1,2]]",
+      "nature": "Sign error in the first row of the left factor. As printed, S^+(0) = [[-1,-3],[0,1]] and det S^+ = -1, which contradicts the same paper's eq. (5.60) S^+(0) = [[1,3],[0,1]] and eq. (61) S^+_{11} - 1 = -8q - ... (so S^+_{11}(0) = 1).",
+      "qouUses": "S^+(q) = (1/2) [[0,1],[1,1]] W_{-1}(q) [[0,1],[1,0]] W_{-1}(q)^T [[0,-1],[1,2]]",
+      "reason": "Restores (5.60), (61) and det S^+ = 1. Fixed independently of (5.59a) by eq. (21), S^+_{11}(q) = Ind^rot_{4_1}(0,1;q): the rotated 3D index computed from the Dimofte-Gaiotto-Gukov tetrahedral index gives 1 - 8q - 9q^2 + 18q^3 + 46q^4 + 90q^5 + 62q^6 with leading +1. Eq. (5.59b) for S^- is correct as printed.",
+      "evidence": [
+        "computations/probes/figure_eight_stokes_q_series_probe.py",
+        "computations/probes/figure-eight-stokes-q-series.witness.json"
+      ],
+      "usedIn": [
+        "folio/quantum-observable-universe/lean/QCalculus/FigureEightStokesQSeries.lean (twoStokesPlus)"
+      ],
+      "reportedToAuthors": false
+    }
+  ]
 }

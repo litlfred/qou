@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:mass-identity-unique",
   title: "Uniqueness of the inertial mass identity",
-  lean: { ref: "qou:QOU.MassIdentity.unique",
+  lean: { ref: "qou:QOU.MassIdentity.scaling_of_induced_comultiplication",
     validation: "not_checked",
   },
   uses: [
@@ -13,6 +13,7 @@ export default proposition({
   proofs: ["prf:mass-identity-unique"],
   tags: ["uniqueness", "mass-identity"],
   authorNotes: [
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `MassIdentity.unique` proves that rescaling a linear form by $c$ rescales each of its values by $c$ (and `unique_of_agree` that two forms agreeing everywhere are equal); that the mass is this form evaluated on the cycle, and the appeal to uniqueness of the Frobenius pairing, are not formalised." },
     {
       kind: "status",
       date: "2026-11-27",

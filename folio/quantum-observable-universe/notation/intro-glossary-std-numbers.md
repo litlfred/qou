@@ -1,0 +1,1 @@
+Integer partitions, Young diagrams, and binomial or $q$-binomial coefficients index irreducible representations of symmetric groups and Hecke algebras. Number-theoretic invariants—prime factorizations, algebraic number fields, rings of integers, discriminants, and cyclotomic extensions—control trace fields of hyperbolic knots and denominator growth in perturbative expansions.

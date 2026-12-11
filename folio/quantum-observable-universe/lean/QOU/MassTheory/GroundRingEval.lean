@@ -77,7 +77,7 @@ open LaurentPolynomial
 
     `R_q = ℤ[q, q⁻¹] = AddMonoidAlgebra ℤ ℤ`, so a ring map to `ℝ` is exactly a
     monoid map `Multiplicative ℤ →* ℝ`, i.e. a choice of unit. -/
-noncomputable def evalAt (q0 : ℝˣ) : QOU.GroundRing.R_q →+* ℝ :=
+noncomputable def evalAt (q0 : ℝˣ) : GroundRing.R_q →+* ℝ :=
   (AddMonoidAlgebra.lift ℤ ℤ ℝ ((Units.coeHom ℝ).comp (zpowersHom ℝˣ q0))).toRingHom
 
 /-- `ι` substitutes `q₀` for the indeterminate: `T n ↦ q₀ ^ n`.
@@ -91,23 +91,23 @@ theorem evalAt_T (q0 : ℝˣ) (n : ℤ) : evalAt q0 (T n) = (q0 : ℝ) ^ n := by
   simp
 
 /-- `ι q = q₀` on the named generator. -/
-theorem evalAt_q_param (q0 : ℝˣ) : evalAt q0 QOU.GroundRing.q_param = (q0 : ℝ) := by
-  unfold QOU.GroundRing.q_param
+theorem evalAt_q_param (q0 : ℝˣ) : evalAt q0 GroundRing.q_param = (q0 : ℝ) := by
+  unfold GroundRing.q_param
   rw [evalAt_T]
   simp
 
 /-- `ι q⁻¹ = q₀⁻¹` on the named generator. -/
 theorem evalAt_q_inv_param (q0 : ℝˣ) :
-    evalAt q0 QOU.GroundRing.q_inv_param = (q0 : ℝ)⁻¹ := by
-  unfold QOU.GroundRing.q_inv_param
+    evalAt q0 GroundRing.q_inv_param = (q0 : ℝ)⁻¹ := by
+  unfold GroundRing.q_inv_param
   rw [evalAt_T]
   simp
 
 /-- The constructed hom respects the defining relation of `GroundRingCore`:
     the image of the formal inverse is the inverse of the image. -/
 theorem evalAt_q_param_mul_inv (q0 : ℝˣ) :
-    evalAt q0 QOU.GroundRing.q_param * evalAt q0 QOU.GroundRing.q_inv_param = 1 := by
-  rw [← map_mul, QOU.GroundRing.q_param_mul_inv, map_one]
+    evalAt q0 GroundRing.q_param * evalAt q0 GroundRing.q_inv_param = 1 := by
+  rw [← map_mul, GroundRing.q_param_mul_inv, map_one]
 
 /-- **An archimedean realisation of a categorical substrate parameter.**
 
@@ -155,7 +155,7 @@ theorem ArchimedeanRealisation.realised_one {M : Type*}
 noncomputable def constRealisation (M : Type*) (q0 : ℝˣ)
     (h1 : 1 ≤ (q0 : ℝ)) (hroot : ∀ k : ℕ, k ≥ 1 → (q0 : ℝ) ^ k ≠ 1) :
     ArchimedeanRealisation M where
-  sp := ⟨fun _ => QOU.GroundRing.q_param⟩
+  sp := ⟨fun _ => GroundRing.q_param⟩
   q0 := q0
   ge_one := by intro _; rw [evalAt_q_param]; exact h1
   not_root_of_unity := by intro _ k hk; rw [evalAt_q_param]; exact hroot k hk

@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit",
@@ -16,7 +15,8 @@
   "title": "The channel rotation in the Askey scheme: same eigenfunctions rotated, different measures",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-binding-qbeta-complex-volume",
-    "papers/quantum-observable-universe/blocks/prop-q-gaussian-obstruction-at-q0"
+    "papers/quantum-observable-universe/blocks/prop-q-gaussian-obstruction-at-q0",
+    "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-binding-qbeta-complex-volume",
   "cites": [
@@ -25,6 +25,9 @@
     "references/ismail-masson1994",
     "references/zhedanov1991",
     "references/terwilliger2001",
+    "references/hartwig-terwilliger2007",
+    "references/ito-terwilliger2007",
+    "references/ito-rosengren-terwilliger2014",
     "references/ponsot-teschner2001",
     "references/creutzig-milas2014",
     "references/garoufalidis-zagier-2024",

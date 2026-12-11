@@ -20,6 +20,7 @@ export default theorem({
     "prop:vdw-pskew-isolation",
   ],
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-05", body: "Route A (owner card 2026-12-05, \"weights flip\"; user tap \"Reword both blocks\"): crossing reversal is time reversal T, and the antiparticle keeps the word and dualises the whole strand weight (T3, B, Y). The Task 1′ section of the Lean sibling is reworded to T: `cInvariant_iff_writhe_zero` and `evenTwist_not_cInvariant` are statements about T-invariance (amphichirality). The step neutral ⟺ own antiparticle ⟺ T-invariant no longer holds, so the 2026-07-05 conclusion that the neutral Z is necessarily the mixed W³/B state is not forced by this argument (scope (a)). No theorem statement or number changed." },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): At the angle $c = \\cot\\theta_W \\cdot s$ of the [Weinberg-angle conjecture](#conj:weinberg-angle-categorical), $Q(Z) = 0$ holds if and only if $\\cot\\theta_W \\cdot x = y$." },
     {
       kind: "note",

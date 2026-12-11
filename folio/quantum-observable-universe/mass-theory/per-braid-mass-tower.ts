@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:per-braid-mass-tower",
+export default conjecture({
+  label: "conj:per-braid-mass-tower",
   title:
     "Per-braid mass tower",
   tags: [
@@ -15,7 +15,7 @@ export default proposition({
     "wedderburn",
   ],
   uses: [
-    "prop:pentagon-uv-commutation",
+    "conj:pentagon-uv-commutation",
     "rem:markov-moves-brane-tower",
     "prop:pieri-photon-shift",
   ],
@@ -28,6 +28,7 @@ export default proposition({
   },
   lean: { ref: "qou:QOU.BraidKnot.perBraidMassTower" },
   authorNotes: [
+    { kind: "status", date: "2026-11-30", body: "Owner, 2026-11-30: \"be honest in paper. if needs to be a conj. make it so\"; the lead applied option 1 of the F9 card (demote conj:descended-level-zero, audit its users one level down). Was conj:per-braid-mass-tower. CONJECTURE: the Lean `perBraidMassTower` returns the class field `mass_factorisation`, the self-assuming projection shape of qou-lean-rules §3b-cond item 5, so the decomposition is assumed, not derived. It rests on conj:pentagon-uv-commutation, and its descended-at-level-0 clause is conj:descended-level-zero. The pair weight $z^2$ is the disconnected moment (see conj:mass-endomorphism-tower). Its own user conj:lepton-bring-surface-h3-3channel (two levels down) is NOT changed in this pass; it is listed as a follow-up." },
     {
       kind: "note",
       date: "2026-08-07",

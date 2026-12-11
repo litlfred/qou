@@ -117,6 +117,10 @@ from math import factorial  # float64-ok: exact integer factorial, no float path
 from pathlib import Path
 
 from mpmath import mp, mpf, nstr
+import sys as _sys_cfc
+import sympy as sp
+_sys_cfc.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from closed_form_cuts import T, rational_series_exact, to_mpf, u_hat_exact, u_hat_named  # noqa: E402
 
 mp.dps = 30
 
@@ -368,15 +372,17 @@ def main():
     })
 
     # ---- FINDING 4: derive 1/pi from Kerov's CLT ---------------------------
-    S = F(0)
-    for m in range(2, 100001, 2):
-        S += F(m, (m * m - 1) ** 2)
+    # sum_{m even >= 2} m/(m^2-1)^2 EXACTLY: the term is (1/4)[1/(m-1)^2 - 1/(m+1)^2],
+    # so the partial sum telescopes (closed S_M from sympy) to the limit 1/4. Was a
+    # 50,000-term partial sum (series cut without a remainder; bean sdx9).
+    S_lim, _S_M = rational_series_exact(lambda j: (2 * j + 2) / ((2 * j + 2) ** 2 - 1) ** 2)
+    S = F(str(S_lim))
     var_I = (16 / mp.pi ** 2) * qf(S)
     sd_pred = mp.sqrt(var_I) / 2          # sd(A_+)/sqrt(n) = sd(A_+-A_-)/2
     quad_err = mpf(0)
     for m in (2, 3, 4, 5, 6, 7):
-        q = mp.quad(lambda t, m=m: mp.sign(mp.cos(t)) * mp.sin(m * t) * mp.sin(t),
-                    [0, mp.pi / 2, mp.pi])
+        # EXACT antiderivative split at the sign kink (was mp.quad; bean sdx9)
+        q = mp.pi / 2 * u_hat_named("sign_cos", m)
         cf = (mpf(0) if m % 2
               else -2 * mpf((-1) ** (m // 2)) * mpf(m) / (m * m - 1))
         quad_err = max(quad_err, abs(q - cf))

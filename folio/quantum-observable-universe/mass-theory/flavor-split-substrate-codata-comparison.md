@@ -10,7 +10,7 @@ $$
   1.3757 \times 10^{-3},
 $$
 
-against the CODATA value $(m_n - m_p)/M_N \approx 1.2933 / 938.919 \approx 1.3775 \times 10^{-3}$, with $M_N = (m_p + m_n)/2$. The residual is $-0.128\%$.
+against the CODATA \cite{codata2022} value $(m_n - m_p)/M_N \approx 1.2933 / 938.919 \approx 1.3775 \times 10^{-3}$, with $M_N = (m_p + m_n)/2$. The residual is $-0.128\%$.
 
 **Evaluation at $q_0$.**
 

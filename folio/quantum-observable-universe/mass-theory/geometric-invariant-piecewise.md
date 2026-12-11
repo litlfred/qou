@@ -69,14 +69,14 @@ $$
   = 1.
 $$
 
-For torus knots (which are self-dual under the :refterm[descent involution]{#descent-involution}),
+For torus knots (which are self-dual under the :refterm[descent projection]{#descent-involution}),
 the pairing goes through the CS functional, and $\hbar_q^2$ appears
 multiplicatively because the torus knot's phase *is* the pairing.
 
 The figure-eight knot $4_1$ is special: it is **amphicheiral**
 ($K = K^*$), so the self-pairing is manifestly real.  This underlies
 the figure-eight BW modification factors $1 - h^2$ and $h[2]_q$
-([figure-eight BW coefficients](#conj:six-term-mass-formula-complete)),
+([figure-eight BW coefficients](#def:six-term-mass-expression)),
 both of which are real algebraic expressions in $q$.
 
 **5. The unknot: vacuum normalisation.**

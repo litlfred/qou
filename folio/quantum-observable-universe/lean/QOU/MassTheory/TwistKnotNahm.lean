@@ -42,7 +42,7 @@ up to the sign `ε`: Suslin's symbol of the class is `(−1) ∧ Y` for every `p
 `t³ − t² + 2t − 1 = 0` (`fiveTwo_saddle_of_cubic`). With `y = 1 − t` this cubic is
 `y³ − 2y² + 3y − 1 = 0`, the 5₂ saddle cubic already in the corpus
 (`MathlibExt/FiveTwoSaddleSumRule.lean`). Its field has discriminant `−23`, the
-trace field of `5₂`. Nothing here uses a measured value or a volume.
+trace field of `5₂`. Nothing here uses an empirical input or an archimedean volume.
 
 **For `5₂` the sign costs nothing: the class itself is in `B(F)`, over every field
 with `5 ≠ 0`** (`fiveTwo_mem_blochGroup`). The leftover `(−1) ∧ t` vanishes
@@ -178,27 +178,18 @@ def twistClass (X Y : F) : PreBloch F :=
   QuotientAddGroup.mk (3 • gen X - gen (X * Y) - gen (X / Y))
 
 theorem u_pow {a : F} (ha : a ≠ 0) (m : ℕ) : u (a ^ m) = m • u a := by
-  have h : a ^ m ≠ 0 := pow_ne_zero m ha
-  simp only [u, ha, h, ne_eq, not_false_eq_true, dite_true]
-  rw [← ofMul_pow]
-  congr 1
-  ext
-  simp
+  obtain ⟨A, rfl⟩ := isUnit_iff_ne_zero.2 ha
+  rw [← Units.val_pow_eq_pow_val, u_units, u_units, ofMul_pow]
 
 theorem u_zpow {a : F} (ha : a ≠ 0) (m : ℤ) : u (a ^ m) = m • u a := by
-  have h : a ^ m ≠ 0 := zpow_ne_zero m ha
-  simp only [u, ha, h, ne_eq, not_false_eq_true, dite_true]
-  rw [← ofMul_zpow]
-  congr 1
-  ext
-  simp
+  obtain ⟨A, rfl⟩ := isUnit_iff_ne_zero.2 ha
+  rw [← Units.val_zpow_eq_zpow_val, u_units, u_units, ofMul_zpow]
 
 theorem u_one : u (1 : F) = 0 := by
-  simp only [u, ne_eq, one_ne_zero, not_false_eq_true, dite_true]
-  rw [← ofMul_one]
-  congr 1
-  ext
-  simp
+  rw [← Units.val_one, u_units, ofMul_one]
+
+theorem u_div {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) : u (a / b) = u a - u b :=
+  (u_of_mul_eq (isUnit_iff_ne_zero.2 ha) (isUnit_iff_ne_zero.2 hb) (div_mul_cancel₀ a hb)).2
 
 /-- **Suslin's symbol of the twist-knot class is `(−1) ∧ Y`**, for every `p` and
 every solution, and for every alternating pairing `β`. -/
@@ -207,6 +198,7 @@ theorem delta_twistClass {G : Type*} [AddCommGroup G]
     (hanti : ∀ a b, β b a = - β a b) {p : ℤ} {X Y : F} (s : TwistSaddle p X Y) :
     delta β (3 • gen X - gen (X * Y) - gen (X / Y)) = β (u (-1)) (u Y) := by
   obtain ⟨hX, hY, hXY, hXneY, en, ek⟩ := s
+  have hu : ∀ {z : F}, z ≠ 0 → IsUnit z := fun h => isUnit_iff_ne_zero.2 h
   have hXY0 : X * Y ≠ 0 := mul_ne_zero hX hY
   have hXdY0 : X / Y ≠ 0 := div_ne_zero hX hY
   have hXdY1 : X / Y ≠ 1 := fun h => hXneY ((div_eq_one_iff_eq hY).1 h)
@@ -220,12 +212,13 @@ theorem delta_twistClass {G : Type*} [AddCommGroup G]
   have hYp : Y ^ (2 * p + 1) ≠ 0 := zpow_ne_zero _ hY
   -- the two equations, additively
   have un : 3 • u (1 - X) = u (1 - X * Y) + u (1 - X / Y) := by
-    rw [← u_mul hA hB, ← en, u_pow hC]
+    rw [← u_mul (hu hA) (hu hB), ← en, u_pow hC]
   have uk : u (1 - X * Y) = u (-1) + (2 * p + 1) • u Y + u (1 - X / Y) := by
     rw [← ek, neg_mul, neg_eq_neg_one_mul,
-      u_mul (by norm_num) (mul_ne_zero hYp hB), u_mul hYp hB, u_zpow hY, add_assoc]
-  rw [map_sub, map_sub, map_nsmul, delta_gen β hX hX1, delta_gen β hXY0 hXY,
-    delta_gen β hXdY0 hXdY1, u_mul hX hY, u_div hX hY]
+      u_mul (hu (by norm_num)) (hu (mul_ne_zero hYp hB)), u_mul (hu hYp) (hu hB), u_zpow hY, add_assoc]
+  rw [map_sub, map_sub, map_nsmul, delta_gen β (hu hX) (hu hC),
+    delta_gen β (hu hXY0) (hu hA), delta_gen β (hu hXdY0) (hu hB), u_mul (hu hX) (hu hY),
+    u_div hX hY]
   have h3 : 3 • β (u X) (u (1 - X)) = β (u X) (3 • u (1 - X)) := (map_nsmul _ _ _).symm
   rw [h3, un, uk]
   simp only [map_add, map_sub, AddMonoidHom.add_apply, AddMonoidHom.sub_apply, map_zsmul,

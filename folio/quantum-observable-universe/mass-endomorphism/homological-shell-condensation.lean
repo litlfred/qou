@@ -24,10 +24,10 @@ become conditional on `[ShellCondensation n]` instances.
 
 namespace QOU.ShellCondensation
 
--- Single source of truth: QOU.Common.magicSet (see PR #501
+-- Single source of truth: MagicNumbers.magicSet (see PR #501
 -- review). Re-exported as abbreviations for local ergonomics.
-abbrev magicSet : Finset ℕ := QOU.Common.magicSet
-abbrev Saturated (n : ℕ) : Prop := QOU.Common.Saturated n
+abbrev magicSet : Finset ℕ := MagicNumbers.magicSet
+abbrev Saturated (n : ℕ) : Prop := MagicNumbers.Saturated n
 
 /-- The data of a Białynicki-Birula bigraded `E_∞` page at level
     `n`. The conjecture below asks whether this page vanishes above
@@ -36,7 +36,7 @@ abbrev Saturated (n : ℕ) : Prop := QOU.Common.Saturated n
     Concretely the QOU substrate instantiates `EInfty p q` as
     `H^q(gr_F^p A_n)` where `A_n` is the descent-graded brane-tower
     algebra and `F` is the BB-filtration induced by the descent
-    involution `τ̂`. -/
+    projection `τ̂`. -/
 class BBSpectralSequence (n : ℕ) where
   /-- The `E_∞` page entries, abstracted as a function of the
       bigrading. -/

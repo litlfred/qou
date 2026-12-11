@@ -1,16 +1,27 @@
-*Under the hypotheses of the band separation, every admissible interface scalar
-$\mu = z + d$ with $d \in [-h,\,0]$ satisfies*
+*Under the hypotheses of [the band separation](#prop:interface-band-between-isospin-weights)
+(over a strictly linearly ordered field $R$, with $q + q^{-1} > 0$,
+$q - z < (z - h)(q + q^{-1})$, and $z(q + q^{-1}) < z + q^{-1}$), every admissible
+interface scalar $\mu = z + d$ with $-h \le d \le 0$ satisfies*
 
 $$
   \mu \;\ne\; \mu_-
   \qquad\text{and}\qquad
-  \mu \;\ne\; \mu_+ .
+  \mu \;\ne\; \mu_+ ,
 $$
 
-Strict inequalities on both sides give the two non-equalities directly. Stated this
-way the result is the sharpest form of the obstruction: it is not that the interface
-reproduces an isospin weight badly, it is that the interface never reproduces one at
-all.
+*where $\mu_- = (q - z)/(q + q^{-1})$ and $\mu_+ = (z + q^{-1})/(q + q^{-1})$.*
+
+**Proof.** Dividing the two reduced inequalities by $q + q^{-1} > 0$ yields
+$\mu_- = (q - z)/(q + q^{-1}) < z - h$ and $z < (z + q^{-1})/(q + q^{-1}) = \mu_+$.
+Since $-h \le d \le 0$, linear arithmetic gives $z - h \le z + d \le z$, and combining
+with the two endpoint bounds produces the strict chain $\mu_- < z + d < \mu_+$
+([band separation](#prop:interface-band-between-isospin-weights)). Strict inequality in a
+linearly ordered ring implies non-equality on each side, giving $z + d \ne \mu_-$ and
+$z + d \ne \mu_+$. $\square$
+
+Stated this way the result is the sharpest form of the obstruction: it is not that the
+interface reproduces an isospin weight badly, it is that the interface never reproduces
+one at all.
 
 ## Two mechanisms, disjoint ranges
 

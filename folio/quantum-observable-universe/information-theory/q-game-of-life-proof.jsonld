@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prf-q-game-of-life",
@@ -15,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of the quantum Game of Life (q-GoL) as a Toffoli-defined aether automaton",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-game-of-life"
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/prop-toffoli-hadamard-universality",
+    "papers/quantum-observable-universe/blocks/rem-toffoli-q-and"
   ],
   "cites": [
     "references/squier1984",

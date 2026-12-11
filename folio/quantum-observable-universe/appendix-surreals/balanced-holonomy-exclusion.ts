@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:balanced-holonomy-exclusion",
   renamedFrom: ["prop:collatz-no-cycles"],
   lean: {
-    ref: "qou:QOU.AlgebraicSubstrate.balanced_holonomy_excluded",
+    ref: "qou:QOU.AppendixSurreals.BalancedHolonomyExclusion.balanced_holonomy_exclusion_and_classification",
     validation: "leanok",
   },
   title:
@@ -17,5 +17,12 @@ export default proposition({
     "periodic-cycle",
     "coprimality",
     "q-integer",
+  ],
+  authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration balanced_holonomy_excluded proves that in any commutative ring with $[3] = q[2] + 1$ and $[2]$ not a unit, $[3]^{k_{\\mathrm{odd}}} \\neq [2]^k$ for every $k \\geq 1$; the positivity exclusion over $\\mathbb{R}_{>0}$ and the complete cycle classification of item 2 are not formalised.",
+    },
   ],
 });

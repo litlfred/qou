@@ -1,0 +1,9 @@
+[package]
+name = "qou-shaders"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/litlfred/qou"
+description = "Skeleton: WGSL shaders shared by the browser (WebGPU) and native (wgpu) renderers of the GPU engine, with CPU reference kernels that are the shaders' test oracles. No GPU dependency."
+
+[dependencies]

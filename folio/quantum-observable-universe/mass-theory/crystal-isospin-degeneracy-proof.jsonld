@@ -2,21 +2,21 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-crystal-isospin-degeneracy",
+  "@id": "papers/quantum-observable-universe/blocks/rem-crystal-isospin-degeneracy-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:crystal-isospin-degeneracy",
-  "kind": "proof",
-  "title": "Proof of Crystal-limit isospin degeneracy: $S_{\\mathrm{crystal}}$ is invariant under $\\sigma_i \\leftrightarrow \\sigma_i^{-1}$",
+  "label": "rem:crystal-isospin-degeneracy-sketch",
+  "kind": "remark",
+  "title": "Argument sketch for Crystal-limit isospin degeneracy: $S_{\\mathrm{crystal}}$ is invariant under $\\sigma_i \\leftrightarrow \\sigma_i^{-1}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy"
+    "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy",
   "text": "crystal-isospin-degeneracy-proof.md",
   "provenance": "authored"
 }

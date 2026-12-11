@@ -4,6 +4,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration QuantumCharClasses.exists exhibits the zero element of $\\mathbb{Z}$ as an instance of the class structure; the class $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ and its obstruction property for lifting an object of $\\mathfrak{G}_n$ are not formalised.",
+    },
+    {
+      kind: "caveat",
       date: "2026-08-08",
       body:
         "**Lean sibling proves a degenerate witness, and drops the " +
@@ -25,7 +30,7 @@ export default proposition({
   ],
   label: "prop:quantum-characteristic-classes-exists",
   title: "Existence of quantum characteristic classes",
-  lean: { ref: "qou:QOU.QuantumCharClasses.exists",
+  lean: { ref: "qou:QOU.QuantumCharClasses.defect_is_band_cocycle",
     validation: "not_checked",
   },
   uses: ["def:quantum-characteristic-classes"],

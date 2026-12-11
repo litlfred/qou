@@ -1,0 +1,75 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "chapoton2016",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 537,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1301.1844v2/arxiv-1301.1844v2.pdf"
+        },
+        "id": "chapoton2016",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1301.1844v2 (PDF in qou-private uploads/ d98adc5f6db9). Source arXiv page: https://arxiv.org/abs/1301.1844. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "The q-ILP thread sums q^{-cost} over the lattice points of a feasible region. Chapoton's theorem says exactly when such a weighted lattice-point sum over a dilated lattice polytope nQ is a polynomial in the q-integer [n]_q: under positivity and edge-genericity of the linear form. The mechanism is the identity q^n = 1 + (q-1)[n]_q, which turns dilation by n into evaluation at [n]_q. This is the precise algebraic statement behind the owner's question 'q-adic is dilation?'. It is algebraic (Q(q)[x]), so it can enter Lean without any analytic input.",
+          "keyResults": [
+            {
+              "locator": "Thm 2.1",
+              "statement": "W_lambda(nQ,q) = L_{Q,lambda}([n]_q) for a unique L in Q(q)[x] of degree max_Q lambda; coefficients have poles only at roots of unity of order < max lambda.",
+              "useForFolio": "If the q-ILP feasible set is the lattice-point set of a dilated polytope with generic cost, Z(q) at dilation n is a Chapoton polynomial evaluated at [n]_q: one polynomial for the whole tower.",
+              "targets": [
+                "PR #11348 docs/audits/2026-12-04-q-ilp-partition-function.md (Z(q) of the reading-3 photon-pair chain)"
+              ]
+            },
+            {
+              "locator": "eq. (10)",
+              "statement": "(1 + q x - x) at x=[n]_q equals q^n.",
+              "useForFolio": "The dilation-to-q-power dictionary; an elementary CommRing lemma."
+            },
+            {
+              "locator": "Thm 2.5",
+              "statement": "q-Ehrhart reciprocity: L([-n]_q) = (-1)^d W_lambda(Int(nQ), 1/q).",
+              "useForFolio": "Interior/boundary split of a q-weighted count, with q -> 1/q (bar involution)."
+            },
+            {
+              "locator": "Prop 3.5 and Sec 4.4",
+              "statement": "At a primitive N-th root of unity, N > max lambda, n -> L([n]_q) is N-periodic, and empty interiors force cyclotomic factors Phi_N in the values.",
+              "useForFolio": "A source of cyclotomic factors in q-weighted counts, relevant to the cyclotomic-boundary work."
+            },
+            {
+              "locator": "Prop 4.12",
+              "statement": "For the order polytope of A_m x A_n, L = prod_{i,j} ([i+j-1]_q + x q^{i+j-1})/[i+j-1]_q (MacMahon).",
+              "useForFolio": "A closed-form test case for any q-ILP compute."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "cite-in-block",
+              "rationale": "Prior art for the q-ILP partition-function audit: state Z(q) as a Chapoton polynomial where the feasible set is a dilated lattice polytope.",
+              "target": "PR #11348 docs/audits/2026-12-04-q-ilp-partition-function.md (Z(q) of the reading-3 photon-pair chain)"
+            },
+            {
+              "action": "compute-check",
+              "rationale": "Check whether the reading-3 feasible states are the lattice points of a lattice polytope with an edge-generic cost form; if so compute L(x) and compare Z(q) across dilations.",
+              "target": "PR #11348 docs/audits/2026-12-04-q-ilp-partition-function.md (Z(q) of the reading-3 photon-pair chain)"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

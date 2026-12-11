@@ -77,4 +77,14 @@ theorem coulomb_strong_ratio_q_rational (q : ℝ) (hq : 0 < q) :
   rw [tanh_log_eq_qDiffOverSum q hq]
   exact qDiffOverSum_eq_qSqDiff_over_qSqSum q hq_ne
 
+
+/-- **Positive braid closure, ring form** (`prop:coulomb-strong-ratio-q-rational`, second
+sentence). With `n₋ = 0` and `n₊ = n` crossings, the doubled antisymmetric and symmetric
+parts of the crossing energy are `n (q − q⁻¹)` and `n (q + q⁻¹)`; cleared of denominators,
+their ratio is `(q² − 1)/(q² + 1)` over any commutative ring with `q q⁻¹ = 1`. -/
+theorem coulomb_strong_ratio_positive_closure {R : Type*} [CommRing R] (q qi n : R)
+    (hq : q * qi = 1) :
+    (n * (q - qi)) * (q ^ 2 + 1) = (n * (q + qi)) * (q ^ 2 - 1) := by
+  linear_combination (-2 * n * q) * hq
+
 end QOU.Braiding

@@ -28,9 +28,10 @@ This file proves:
   the commutant, is idempotent, preserves the trace, and fixes covariant insertions.
 * **T6** (`E_QPairP`, `E_QPairN`, `E_QPair_Mcoeff_zero`, `trace_twoTerm_E_QPair_diff_word`).
   For the permutation-complete pairwise insertion `Q_pair` the expectation gives `0` on
-  `(2,1)` and `(-1/3) • 1` on `(1,2)`: the `M`-coefficient is exactly `0`, and the two-term
-  splitting is `(q⁻¹ - q - c_em/3) · tr(w)`, word-independent apart from `tr(w)`.
-  By contrast `E(Q₁₂ + Q₂₃)` has `M`-coefficient `q³(q²-1)²/(3(q⁴+q²+1)²)` on `(2,1)`
+  `(2,1)` and `(-3) • 1` on `(1,2)` (ninth-units of `NucleonWeightSpaceTwoTerm` §8; `-1/3` in
+  charge units): the `M`-coefficient is exactly `0`, and the two-term splitting is
+  `(q⁻¹ - q - 3 c_em) · tr(w)` (`c_em` per ninth-unit), word-independent apart from `tr(w)`.
+  By contrast `E(Q₁₂ + Q₂₃)` has `M`-coefficient `3q³(q²-1)²/(q⁴+q²+1)²` on `(2,1)`
   (`E_QAdjp_eq`), nonzero off `q² = 1`: a nonzero `M` term arises only from a pair subset.
 
 No numerical value enters.
@@ -185,65 +186,63 @@ theorem coords_unique (q : R) (a b a' b' : R)
 
 /-! ## T2. The adjacent insertion `Q₁₂ + Q₂₃` is not braid-covariant -/
 
-theorem QAdjp_comm_A₁_defect (q : R) (h3 : (3 : R) ≠ 0) :
+theorem QAdjp_comm_A₁_defect (q : R) :
     (((Q12p + Q23p) * A₁ q - A₁ q * (Q12p + Q23p) : Matrix (Fin 3) (Fin 3) R) 1 2) =
-      (-2 / 3 : R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+      (-6 : R) := by
   simp [Q12p, Q23p, A₁, Matrix.mul_apply, Fin.sum_univ_three]
-  rw [h9]; field_simp; ring
+  ring
 
 /-- **T2.** `Q₁₂ + Q₂₃` on `(2,1)` does not commute with `σ₁`. -/
 theorem QAdjp_not_comm_A₁ (q : R) (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
     (Q12p + Q23p) * A₁ q ≠ A₁ q * (Q12p + Q23p) := by
   intro h
-  have e := QAdjp_comm_A₁_defect q h3
+  have e := QAdjp_comm_A₁_defect q
   rw [sub_eq_zero.mpr h, Matrix.zero_apply] at e
-  exact div_ne_zero (neg_ne_zero.mpr h2) h3 e.symm
+  have h6 : (6 : R) ≠ 0 := by rw [show (6 : R) = 2 * 3 by norm_num]; exact mul_ne_zero h2 h3
+  exact (neg_ne_zero.mpr h6) e.symm
 
-theorem QAdjp_comm_A₂_defect (q : R) (h3 : (3 : R) ≠ 0) :
+theorem QAdjp_comm_A₂_defect (q : R) :
     (((Q12p + Q23p) * A₂ q - A₂ q * (Q12p + Q23p) : Matrix (Fin 3) (Fin 3) R) 0 1) =
-      (2 / 3 : R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+      (6 : R) := by
   simp [Q12p, Q23p, A₂, Matrix.mul_apply, Fin.sum_univ_three]
-  rw [h9]; field_simp; ring
+  ring
 
 /-- **T2.** `Q₁₂ + Q₂₃` on `(2,1)` does not commute with `σ₂`. -/
 theorem QAdjp_not_comm_A₂ (q : R) (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
     (Q12p + Q23p) * A₂ q ≠ A₂ q * (Q12p + Q23p) := by
   intro h
-  have e := QAdjp_comm_A₂_defect q h3
+  have e := QAdjp_comm_A₂_defect q
   rw [sub_eq_zero.mpr h, Matrix.zero_apply] at e
-  exact div_ne_zero h2 h3 e.symm
+  have h6 : (6 : R) ≠ 0 := by rw [show (6 : R) = 2 * 3 by norm_num]; exact mul_ne_zero h2 h3
+  exact h6 e.symm
 
-theorem QAdjn_comm_B₁_defect (q : R) (h3 : (3 : R) ≠ 0) :
+theorem QAdjn_comm_B₁_defect (q : R) :
     (((Q12n + Q23n) * B₁ q - B₁ q * (Q12n + Q23n) : Matrix (Fin 3) (Fin 3) R) 0 1) =
-      (1 / 3 : R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+      (3 : R) := by
   simp [Q12n, Q23n, B₁, Matrix.mul_apply, Fin.sum_univ_three]
-  rw [h9]; field_simp; ring
+  ring
 
 /-- **T2 (neutron).** `Q₁₂ + Q₂₃` on `(1,2)` does not commute with `σ₁`. -/
 theorem QAdjn_not_comm_B₁ (q : R) (h3 : (3 : R) ≠ 0) :
     (Q12n + Q23n) * B₁ q ≠ B₁ q * (Q12n + Q23n) := by
   intro h
-  have e := QAdjn_comm_B₁_defect q h3
+  have e := QAdjn_comm_B₁_defect q
   rw [sub_eq_zero.mpr h, Matrix.zero_apply] at e
-  exact one_div_ne_zero h3 e.symm
+  exact h3 e.symm
 
-theorem QAdjn_comm_B₂_defect (q : R) (h3 : (3 : R) ≠ 0) :
+theorem QAdjn_comm_B₂_defect (q : R) :
     (((Q12n + Q23n) * B₂ q - B₂ q * (Q12n + Q23n) : Matrix (Fin 3) (Fin 3) R) 1 2) =
-      (-1 / 3 : R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+      (-3 : R) := by
   simp [Q12n, Q23n, B₂, Matrix.mul_apply, Fin.sum_univ_three]
-  rw [h9]; field_simp; ring
+  ring
 
 /-- **T2 (neutron).** `Q₁₂ + Q₂₃` on `(1,2)` does not commute with `σ₂`. -/
 theorem QAdjn_not_comm_B₂ (q : R) (h3 : (3 : R) ≠ 0) :
     (Q12n + Q23n) * B₂ q ≠ B₂ q * (Q12n + Q23n) := by
   intro h
-  have e := QAdjn_comm_B₂_defect q h3
+  have e := QAdjn_comm_B₂_defect q
   rw [sub_eq_zero.mpr h, Matrix.zero_apply] at e
-  exact div_ne_zero (neg_ne_zero.mpr one_ne_zero) h3 e.symm
+  exact (neg_ne_zero.mpr h3) e.symm
 
 /-- **T2, commutant form.** `Q₁₂ + Q₂₃` on `(2,1)` is not in `span{1, M q}`. -/
 theorem QAdjp_not_mem_span (q : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
@@ -272,10 +271,11 @@ theorem trace_QAdjp_borromeanV3_eq_neg_Q13p (q : R) :
     trace ((Q12p + Q23p) * borromeanV3A q) = -trace (Q13p * borromeanV3A q) :=
   trace_QAdjp_eq_neg_Q13p _
 
-/-- **T3 (neutron).** `tr((Q₁₂ + Q₂₃) X) = -(1/3) tr X - tr(Q₁₃ X)` on `(1,2)`. -/
-theorem trace_QAdjn_eq (h3 : (3 : R) ≠ 0) (X : Matrix (Fin 3) (Fin 3) R) :
-    trace ((Q12n + Q23n) * X) = (-1 / 3 : R) * trace X - trace (Q13n * X) := by
-  have h := QPairN_eq_sum (R := R) h3
+/-- **T3 (neutron).** `tr((Q₁₂ + Q₂₃) X) = -3 tr X - tr(Q₁₃ X)` on `(1,2)` (ninth-units;
+`-(1/3) tr X` in charge units). -/
+theorem trace_QAdjn_eq (X : Matrix (Fin 3) (Fin 3) R) :
+    trace ((Q12n + Q23n) * X) = (-3 : R) * trace X - trace (Q13n * X) := by
+  have h := QPairN_eq_sum (R := R)
   have h' : (Q12n + Q23n : Matrix (Fin 3) (Fin 3) R) = QPairN - Q13n := eq_sub_of_add_eq h
   rw [h', QPairN, Matrix.sub_mul, Matrix.trace_sub, Matrix.smul_mul, Matrix.one_mul,
     Matrix.trace_smul, smul_eq_mul]
@@ -362,7 +362,7 @@ theorem covariant_trace_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
   rw [M_eq_N_sub]
   simp only [Matrix.add_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul,
     Matrix.trace_add, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul, smul_sub]
-  rw [trace_N_word q hq w, trace_N_wordB q hq w, ← trace_word_eq q hq hq2 w]
+  rw [trace_N_word q hq w, trace_N_wordB q hq w, ← trace_word_eq q hq.isUnit hq2.isUnit w]
   ring
 
 /-! ## T5. Isotypic idempotents and the trace-preserving expectation onto the commutant -/
@@ -516,15 +516,15 @@ theorem E_of_comm (O : Matrix (Fin 3) (Fin 3) R)
 theorem E_QPairP : E q (QPairP : Matrix (Fin 3) (Fin 3) R) = 0 := by
   rw [QPairP, E]; simp
 
-/-- **T6.** On `(1,2)`: `E(Q_pair) = (-1/3) • 1`. -/
-theorem E_QPairN : E q (QPairN : Matrix (Fin 3) (Fin 3) R) = (-1 / 3 : R) • 1 := by
+/-- **T6.** On `(1,2)`: `E(Q_pair) = (-3) • 1` (ninth-units; `-1/3` in charge units). -/
+theorem E_QPairN : E q (QPairN : Matrix (Fin 3) (Fin 3) R) = (-3 : R) • 1 := by
   rw [QPairN, E_smul_one q hq hs h2]
 
 /-- **T6.** In the coordinates of `span{1, M q}` the derived covariant pairwise Coulomb term has
 `M`-coefficient exactly `0` on both weight spaces, and these coordinates are unique. -/
 theorem E_QPair_Mcoeff_zero (a b : R) :
     (E q (QPairP : Matrix (Fin 3) (Fin 3) R) = a • 1 + b • M q → a = 0 ∧ b = 0) ∧
-    (E q (QPairN : Matrix (Fin 3) (Fin 3) R) = a • 1 + b • M q → a = -1 / 3 ∧ b = 0) := by
+    (E q (QPairN : Matrix (Fin 3) (Fin 3) R) = a • 1 + b • M q → a = -3 ∧ b = 0) := by
   constructor
   · intro h
     rw [E_QPairP q hq hs h2] at h
@@ -532,40 +532,36 @@ theorem E_QPair_Mcoeff_zero (a b : R) :
     exact ⟨this.1.symm, this.2.symm⟩
   · intro h
     rw [E_QPairN q hq hs h2] at h
-    have := coords_unique q (-1 / 3) 0 a b (by rw [zero_smul, add_zero]; exact h)
+    have := coords_unique q (-3) 0 a b (by rw [zero_smul, add_zero]; exact h)
     exact ⟨this.1.symm, this.2.symm⟩
 
 /-- **T6.** The derived two-term splitting with the projected permutation-complete Coulomb
-term: `(q⁻¹ - q - c_em/3) · tr(w)` on every positive word `w`. -/
+term: `(q⁻¹ - q - 3 c_em) · tr(w)` on every positive word `w` (`c_em` per ninth-unit). -/
 theorem trace_twoTerm_E_QPair_diff_word (c_em : R) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
     trace ((Kn q + c_em • E q QPairN) * word (B₁ q) (B₂ q) w) -
       trace ((Kp q + c_em • E q QPairP) * word (A₁ q) (A₂ q) w) =
-      (q⁻¹ - q - c_em / 3) * trace (word (A₁ q) (A₂ q) w) := by
+      (q⁻¹ - q - 3 * c_em) * trace (word (A₁ q) (A₂ q) w) := by
   rw [E_QPairN q hq hs h2, E_QPairP q hq hs h2]
-  exact trace_twoTerm_QPair_diff_word q c_em hq hq2 w
+  simpa only [Ring.inverse_eq_inv'] using
+    trace_twoTerm_QPair_diff_word q c_em hq.isUnit hq2.isUnit w
 
 end Expectation
 
 /-! ## T6, contrast: the pair subset `Q₁₂ + Q₂₃` has a nonzero `M`-coefficient -/
 
-theorem trace_QAdjp_P3 (q : R) (hq : q ≠ 0) (hs : q ^ 4 + q ^ 2 + 1 ≠ 0) (h3 : (3 : R) ≠ 0) :
-    trace ((Q12p + Q23p) * P3 q) = 2 * (q ^ 2 - 1) ^ 2 / (9 * (q ^ 4 + q ^ 2 + 1)) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+theorem trace_QAdjp_P3 (q : R) (hq : q ≠ 0) :
+    trace ((Q12p + Q23p) * P3 q) = 2 * (q ^ 2 - 1) ^ 2 / (q ^ 4 + q ^ 2 + 1) := by
   simp [Q12p, Q23p, P3, N, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  rw [h9]; field_simp; ring
+  field_simp; ring
 
 /-- `E(Q₁₂ + Q₂₃)` on `(2,1)`, in the coordinates of `span{1, M q}`. -/
 theorem trace_QAdjp_zero : trace ((Q12p + Q23p : Matrix (Fin 3) (Fin 3) R)) = 0 := by
   rw [Matrix.trace_add, trace_Q12p_zero, trace_Q23p_zero, add_zero]
 
-theorem E_QAdjp_eq (q : R) (hq : q ≠ 0) (hs : q ^ 4 + q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0)
-    (h3 : (3 : R) ≠ 0) :
+theorem E_QAdjp_eq (q : R) (hq : q ≠ 0) (hs : q ^ 4 + q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
     E q (Q12p + Q23p) =
-      ((q - 1) ^ 3 * (q + 1) ^ 3 * (2 * q ^ 2 + 1) / (9 * (q ^ 4 + q ^ 2 + 1) ^ 2)) • 1 +
-      (q ^ 3 * (q ^ 2 - 1) ^ 2 / (3 * (q ^ 4 + q ^ 2 + 1) ^ 2)) • M q := by
-  have h9 : (9 : R) ≠ 0 := by
-    have : (9 : R) = 3 * 3 := by ring
-    rw [this]; exact mul_ne_zero h3 h3
+      ((q - 1) ^ 3 * (q + 1) ^ 3 * (2 * q ^ 2 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2) • 1 +
+      (3 * q ^ 3 * (q ^ 2 - 1) ^ 2 / (q ^ 4 + q ^ 2 + 1) ^ 2) • M q := by
   have hP21 : trace ((Q12p + Q23p) * P21 q) = -trace ((Q12p + Q23p) * P3 q) := by
     rw [P21, Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub, trace_QAdjp_zero, zero_sub]
   have key : E q (Q12p + Q23p) =
@@ -576,7 +572,7 @@ theorem E_QAdjp_eq (q : R) (hq : q ≠ 0) (hs : q ^ 4 + q ^ 2 + 1 ≠ 0) (h2 : (
   have hrhs : ∀ α β : R, α • (1 : Matrix (Fin 3) (Fin 3) R) + β • M q =
       (α - β * q) • 1 + β • N q := by
     intro α β; rw [M_eq_N_sub]; module
-  rw [key, hrhs, trace_QAdjp_P3 q hq hs h3]
+  rw [key, hrhs, trace_QAdjp_P3 q hq]
   congr 2
   · generalize hS : q ^ 4 + q ^ 2 + 1 = S at hs ⊢
     field_simp

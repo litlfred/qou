@@ -31,7 +31,7 @@ instance vdVWhiteheadLemma4_holds : VdVWhiteheadLemma4 :=
 theorem whiteheadLink_volume_conjecture :
     Filter.Tendsto
       (fun N : ℕ => (2 * Real.pi / N) * Real.log ‖whiteheadLinkKashaev N‖)
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) :=
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) :=
   whiteheadLink_volume_of_lemma4
 
 /-- The same limit stated on vdV's generic-`t` tangle formula, evaluated at
@@ -42,7 +42,7 @@ theorem whiteheadLink_volume_conjecture_tangle :
     Filter.Tendsto
       (fun N : ℕ => (2 * Real.pi / N) *
         Real.log ‖vdvWhiteheadLinkJones (Complex.exp (((Real.pi / N : ℝ) : ℂ) * Complex.I)) N‖)
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) := by
   refine whiteheadLink_volume_conjecture.congr' ?_
   filter_upwards [Filter.eventually_ge_atTop 1] with N hN
   rw [vdvWhiteheadLinkJones_at_kashaev_point hN]

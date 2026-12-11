@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Basic
 /-!
 # QOU.Interactions.nuclearOperatorRegimes — three inter-nucleon binding regimes
 
-**Proposition** ([`prop:nuclear-operator-regimes`](nuclear-operator-regimes.md)).
+**Remark** ([`rem:nuclear-operator-regimes`](nuclear-operator-regimes.md)).
 
 The inter-nucleon binding operator `Φ_k` selected at each recorded step is **not fixed** — as the
 nucleus grows it transitions between three discrete regimes:
@@ -45,7 +45,7 @@ classification honestly rather than via a vacuous `True`.
 namespace QOU.Interactions
 
 /-- The three discrete inter-nucleon binding regimes of
-    `prop:nuclear-operator-regimes`. -/
+    `rem:nuclear-operator-regimes`. -/
 inductive NuclearBindingRegime
   /-- Regime I: shell filling — the braid `(σ₀σ₁)²σ₀` (closure `T(2,4)`). -/
   | shellFilling
@@ -64,7 +64,7 @@ def observedRegime : ℕ → NuclearBindingRegime
   | 3 => .magicClosure
   | _ => .openShell
 
-/-- **Three operator regimes for nuclear binding** ([`prop:nuclear-operator-regimes`]).
+/-- **Three operator regimes for nuclear binding** ([`rem:nuclear-operator-regimes`]).
 
     The observed `A ≤ 6` transition sequence is `I, II, II, II, III`: shell
     filling (`(σ₀σ₁)²σ₀`) → magic closure (`L₊`/`L₋`) → open shell (bare

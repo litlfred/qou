@@ -4,7 +4,7 @@ $$
 $$
 with each factor depending only on its own normal-form generator and the Bratteli path it traces through $H_1 \subset H_2 \subset \cdots$. This is not a theorem of the paper. The factors $\widehat{V}_i$ have no definition yet, and the Markov trace is not multiplicative, so no argument from the trace alone gives a product.
 
-What has been checked is the input such a factorisation would rest on. Over $\mathbb{Q}(q)$ at generic $q$, the Wedderburn decomposition
+The input such a factorisation would need is known. Over $\mathbb{Q}(q)$ at generic $q$, the Wedderburn decomposition
 $$
   H_n(R, q) \otimes_R \mathbb{Q}(q) \;\cong\; \bigoplus_{\lambda \vdash n} \mathrm{End}_{\mathbb{Q}(q)}(S^\lambda_q)
 $$

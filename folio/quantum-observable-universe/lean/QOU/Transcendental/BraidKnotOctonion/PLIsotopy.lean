@@ -40,7 +40,7 @@ lemma clamp01_one_sub (t : ℝ) : clamp01 (1 - t) = unitInterval.symm (clamp01 t
       max_eq_left (by linarith : 1 - t ≤ 0)]
     ring
 
-variable {L L' L'' : PolygonalLink E}
+variable {L L' L'' : PolygonalLink ℝ E}
 
 namespace AmbientIsotopy
 
@@ -62,7 +62,7 @@ theorem isPL_trackInv [FiniteDimensional ℝ E] (I : AmbientIsotopy L L') (h : I
   have := (IsPL.snd ℝ).comp hΨ
   simpa [Function.comp_def] using this
 
-lemma track_refl (L : PolygonalLink E) (p : ℝ × E) : (AmbientIsotopy.refl L).track p = p.2 :=
+lemma track_refl (L : PolygonalLink ℝ E) (p : ℝ × E) : (AmbientIsotopy.refl L).track p = p.2 :=
   rfl
 
 lemma track_trans (I : AmbientIsotopy L L') (J : AmbientIsotopy L' L'') (p : ℝ × E) :
@@ -79,7 +79,7 @@ end AmbientIsotopy
 
 /-- Two oriented polygonal links are **PL ambient isotopic**: some ambient isotopy between them
 has a PL track. -/
-def PLAmbientIsotopic (L L' : PolygonalLink E) : Prop :=
+def PLAmbientIsotopic (L L' : PolygonalLink ℝ E) : Prop :=
   ∃ I : AmbientIsotopy L L', IsPL ℝ I.track
 
 namespace PLAmbientIsotopic
@@ -88,7 +88,7 @@ namespace PLAmbientIsotopic
 theorem ambientIsotopic (h : PLAmbientIsotopic L L') : AmbientIsotopic L L' :=
   let ⟨I, _⟩ := h; ⟨I⟩
 
-theorem refl (L : PolygonalLink E) : PLAmbientIsotopic L L :=
+theorem refl (L : PolygonalLink ℝ E) : PLAmbientIsotopic L L :=
   ⟨AmbientIsotopy.refl L, by
     have : (AmbientIsotopy.refl L).track = Prod.snd := funext (AmbientIsotopy.track_refl L)
     rw [this]

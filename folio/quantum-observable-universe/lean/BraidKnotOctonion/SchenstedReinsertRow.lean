@@ -36,7 +36,8 @@ general `n` are past both and are not claimed.
 Pure combinatorics on `ℕ`; nothing archimedean; no fit.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- Setting the final entry rewrites the list as its prefix with that entry replaced. -/
 theorem set_last_eq_take : ∀ (l : List ℕ) {i a : ℕ}, i + 1 = l.length →
@@ -190,4 +191,4 @@ theorem rowIndices_uninsertSteps : ∀ (is : List ℕ) (T : List (List ℕ)),
         insert_uninsert _ i hs' hc' hne' x hx,
         rowIndices_uninsertSteps rest T hs hc hne hcaRest]
 
-end QOU.Mathlib.Schensted
+end Schensted

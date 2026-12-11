@@ -25,7 +25,7 @@
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Tactic.Ring
 
-namespace QOU.Mathlib.QOper
+namespace QOper
 
 variable (K : Type*) [Field K]
 
@@ -113,4 +113,4 @@ def satisfiesEq (A : QOper2 K) (q : K) (y : K → K) : Prop :=
   ∀ x, y (q * (q * x)) - A.trace K x * y (q * x)
     + A.quantumWronskian K x * y x = 0
 
-end QOU.Mathlib.QOper
+end QOper

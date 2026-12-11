@@ -1,0 +1,48 @@
+in functionentheoretischem Sinne behandelt. 75
+
+Wir wollen hier noch berechnen, wie [n], sich ändert, wenn wir
+statt Z eine neue Variable Z, einführen. Sei
+
+’ y _ dZ
+Z=F(Z) Z= 7 ete ++: ,
+so folgt der Reihe nach:
+dan _ My
+an an
+d’n d?n n 7
+a
+dn _ d’n v vn an z".
+az az ZH ZU HG
+‚Daher:
+(23) In, = In, 2Z°+1Z],,
+was die gesuchte Formel ist. Hängt insbesondere Z von Z, linear ab:
+j _AAH+B
+4= 72,0
+so kommt hier [Z], „och in Wegfall und wir haben einfach:
+. 1 u. (AD-BO%
+(24) In, = In, oz
+
+$7. Zusammenhang mit den linearen Differentialgleichungen zweiter
+Ordnung.
+
+Ehe wir weiter gehen, wollen wir den ZERaeere der be-
+sprochenen Differentialgleichungen dritter Ordnung mit den homogenen,
+linearen Differentialgleichungen zweiter Ordnung darlegen, wie der-
+selbe sogleich zur Geltung kommen soll. Sei allgemein eine lineare
+Differentialgleichung mit rationalen Coeffieienten gegeben:
+
+(25) "rryYtay-0.
+Unter y,, y, irgend zwei Particularlösungen derselben verstanden,
+setzen wir: L
+
+Yr
+Wenn wir dann Z in seiner-Ebene irgend welche geschlossene Wege
+beschreiben lassen, so wird dabei 7 immer nur in lineare Functionen
+
+el seiner selbst übergehen können. Denn nach jedem solchen
+
+de Berlin, 1779). Vergleiche übrigens Hrn. Schwarz’ wiederholt genannte Abhand-
+lung in Bd. 75 von Borchardt’s Journal, wo weitere literarische Notizen zusammen-
+gestellt sind. In den Sitzungsberichten der sächsischen Gesellschaft vom Januar
+1883 habe ich darzulegen versucht, welch’ innere Bedeutung eine Differential-
+gleichung dritter Ordnung: [n] = f(«) erhält, wenn man von der im Text be-
+sprochenen Entstehung ‚des Ausdrucks [n] ausgeht.

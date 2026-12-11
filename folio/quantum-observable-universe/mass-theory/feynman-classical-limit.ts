@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:feynman-classical-limit",
+export default conjecture({
+  label: "conj:feynman-classical-limit",
+  renamedFrom: ["prop:feynman-classical-limit"],
   lean: { ref: "qou:QOU.FeynmanPathIntegrals.ClassicalLimitDegeneration",
     validation: "not_checked",
   },
@@ -13,8 +14,8 @@ export default proposition({
     "conj:classical-limit-stpart",
     "rem:hecke-algebra-from-braiding",
   ],
-  proofs: [],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:classical-limit-stpart` (owner: propagation runs both ways). Flip back when `conj:classical-limit-stpart` is proved." },
     {
       kind: "caveat",
       date: "2026-11-24",

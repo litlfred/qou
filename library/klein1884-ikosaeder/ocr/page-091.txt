@@ -1,0 +1,47 @@
+82 1, 3. Die Fundamentalaufgaben, in functionentheoretischem Sinne behandelt.
+
+Jetzt können wir unsere 2,, 2, innerhalb der allgemeinen mit diesem
+Symbol bezeichneten Funetionen noch näher charakterisiren. Eben zu
+
+diesem Zwecke habe ich die Formeln (21) explieite aufgestellt. Wenn
+1 1
+
+wir in denselben 2, mit Z®*, 2, mit Z ?” multiplieiren, so bleiben
+die Producte bei Z= © endlich und von Null verschieden und sind
+überdies in der Umgebung des Punktes Z= oo einändrig. Es be-
+zeichnen also die Formeln (21) genau solche Reihenentwickelungen, wie
+sie Riemann 1. c. unter der Benennung P®, P@) einführt. Nur dass
+Riemann den ersten Coefficienten von P® und P@) unbestimmt lässt.
+Wählen wir denselben insbesondere so, wie es in den Formeln (21)
+geschehen ist, so können wir schliesslich sagen, dass unsere 2,,.2, unter
+den allgemeinen P-Functionen (40) speciell diejenigen sind, die aus den
+‚Reihenentwickelungen P®, PW) durch beliebige analytische Fortsetzung
+erwachsen.
+
+Mit diesem Satze haben wir den. Zielpunkt der Entwickelungen
+des gegenwärtigen Kapitels erreicht. Ich wollte zeigen, dass unsere
+Functionen 2, 2, 4, zu denjenigen gehören, in welche die moderne
+Funetionentheorie sowohl durch ihre geometrischen Anschauungen als
+durch ihre analytischen Hülfsmittel eine sozusagen vollständige Einsicht
+gewährt. Wird Letzteres zugegeben, so haben wir damit zugleich
+einen Gesichtspunkt gewonnen, der im zweiten Abschnitte unserer Dar-
+stellung zur Geltung kommen soll: er erscheint dann nämlich rationell,
+complicirtere algebraische Functionen, sofern es möglich ist, auf unsere
+jetzigen 2, 2,, %, zurückzuführen.
+
+Uebrigens aber können die hier gegebenen Entwickelungen noch
+in höherem Grade, als unsere anderen, nur als Einleitung betrachtet
+werden. In der That hat uns die Absicht, überall die Argumentation
+möglichst elementar zu gestalten, daran gehindert, den eigentlich inter-
+essanten Punkt zu erläutern: wie nämlich .die linearen Substitutionen,
+“ denen wir z, beziehungsweise z, und 2, im vorigen Kapitel unter-
+
+worfen haben, nunmehr zu Stande kommen, indem wir z, 2,, 2, als
+Functionen von Z auffassen und letztere Variable in ihrer Ebene ge-
+“ eignete geschlossene Wege durchlaufen lassen. Auch würden wir, wenn
+wir den im $ 5 gegebenen Ansatz noch ein Weniges weiter verfolgt
+hätten, den unmittelbaren Uebergang zu Riemann’s P-Function haben
+finden können, ohne vorher die Differentialgleichungen explieite for-
+mulirt zu haben. Ich überlasse dem Leser, sich hinsichtlich dieser
+und verwandter Fragen durch eigene Studien und Ueberlegungen zu
+orientiren.

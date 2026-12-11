@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Physical Observations"
+msgstr "الأرصاد الفيزيائية"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "The Aether Consistency Window"
+msgstr "نافذة اتساق الأثير"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Particle Identification Conjectures"
+msgstr "حدسيات تعيين هوية الجسيمات"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Double-slit experiment"
+msgstr "تجربة الشقّين"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Aether Parameter from Lepton Masses"
+msgstr "وسيط الأثير من كتل اللبتونات"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Mass predictions: methodology and validation"
+msgstr "تنبؤات الكتلة: المنهجية والتحقّق"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Mass predictions vs Feynman amplitudes"
+msgstr "تنبؤات الكتلة مقابل سعات فاينمان"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Mass predictions: per-particle derivations"
+msgstr "تنبؤات الكتلة: اشتقاقات لكل جسيم"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Terminal resolution"
+msgstr "التحليل النهائي"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Beta decay as $\\operatorname{Im}\\mathfrak{V}$: $Q$-values, half-life, and tritium"
+msgstr "اضمحلال بيتا بوصفه $\\operatorname{Im}\\mathfrak{V}$: قيم $Q$، وعمر النصف، والتريتيوم"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Half-life regimes and the $N_V$ tower"
+msgstr "أنظمة عمر النصف وبرج $N_V$"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Beta decay: magic-shell structure and complex-volume consequences"
+msgstr "اضمحلال بيتا: بنية القشرات السحرية وعواقب الحجم العقدي"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Magic numbers and the $k=12$ barrier"
+msgstr "الأعداد السحرية وحاجز $k=12$"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Large-Scale Observations"
+msgstr "الأرصاد الواسعة النطاق"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Nuclear Stability"
+msgstr "الاستقرار النووي"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Strangelet Stability and Deconfinement"
+msgstr "استقرار الغريبات وانفكاك الحبس"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Precision Tests"
+msgstr "اختبارات الدقة"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Proton Radius, Gravity Tests and the $W$-Boson Mass"
+msgstr "نصف قطر البروتون، واختبارات الجاذبية، وكتلة البوزون $W$"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Crystal Resonance Experiments"
+msgstr "تجارب الرنين البلّوري"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Breit--Wheeler Pair Creation"
+msgstr "إنتاج الأزواج وفق برايت–ويلر"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Complexity and Interpretation"
+msgstr "التعقيد والتفسير"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
+msgstr "الاحتمالات غير الإبدالية، وq-CLT، والنهاية الماكروسكوبية الأرخميدية"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Transcendence Falsifiability Signatures"
+msgstr "بصمات قابلية الدحض للتسامي"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Interactive Simulations"
+msgstr "المحاكاة التفاعلية"

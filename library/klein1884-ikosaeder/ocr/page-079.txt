@@ -1,0 +1,53 @@
+70 1, 3. Die Fundamentalaufgaben,
+
+Die hiermit gewonnenen Angaben genügen bereits, um die ge-
+suchte conforme Abbildung der Art nach vollkommen zu charakteri-
+siren. Bezeichnen wir als n-Eck jede auf der Kugel gelegene, mit der
+nöthigen Anzahl von Ecken versehene, aber übrigens mit stetig ge-
+krümmten Curven begrenzte Figur, und beachten wir noch, dass Z in 2
+rational ist, und also jedem Z N Werthe von 2, jedem 2 aber nur ein
+Werth von Z zugehört, so haben wir sofort:
+
+Vermöge der binomischen Gleichung (1) werden die beiden Halbebenen
+Z alternirend auf 2N Zweiecke der 2-Kugel abgebildet, welche in den
+
+Polen der z-Kugel (d.h. den Punkten 2,2, = 0) mit Winkeln -=7
+
+zusammenstossen und die z- Kugel vollständig aber nirgends mehrfach
+überdecken.
+
+Genau so werden in den Fällen (2) die Halbebenen Z abwechselnd auf
+2N Dreiecke der A-Kugel abgebildet, die mit Winkeln gleich = re
+ie]
+
+vo’ 9»
+je an einen Punkt von F, = 0, einen Punkt von F, = 0 und einen Punkt
+von F, = 0 hinanreichen.
+
+Wir beachten jetzt, dass alle Wurzeln von (1) oder (2) aus einer
+beliebigen derselben jedesmal durch N lineare Substitutionen, denen
+Drehungen der z-Kugel um den Mittelpunkt entsprechen, aus einander
+hervorgehen. So schliessen wir unmittelbar: .
+
+Die N Zweiecke oder Dreiecke, welche im einzelnen Falle der posi-
+tiven Halbebene Z, sowie die N Zweiecke oder Dreiecke, welche der: nega-
+tiven Halbebene Z entsprechen, sind beziehungsweise unter einander con-
+gruent. ö
+
+Endlich aber erinnern wir uns des Satzes, den wir im Schluss-
+paragraphen des vorigen Kapitels aus der Existenz der erweiterten
+Gruppen ableiteten. Wir: zeigten dort, dass Z reelle Werthe nur
+längs derjenigen grössten Kreise der z-Kugel annimmt, welche’ von
+den Symmetrieebenen der jedesmaligen Configuration ausgeschnitten
+werden. Nun trennen die reellen Werthe von Z innerhalb der
+Z-Ebene die beiden unterschiedenen Halbebenen. Daher haben wir
+schliesslich:
+
+Die Begrenzungslinien der Zweiecke und Dreiecke sind keine anderen,
+als die_erwähnten Symmetriekreise, und cs fallen also unsere Zweiecke
+und Dreiecke mit denjenigen Figuren zusammen, welche wir in $ 11 des
+ersten Kapitels als Fundamentalbereiche der erweiterten Gruppen be-
+zeichnet haben.
+
+Ich bitte den Leser, sich selbst die hiermit bezeichneten gestalt-
+lichen Verhältnisse recht anschaulich machen zu wollen; est ist hier nicht

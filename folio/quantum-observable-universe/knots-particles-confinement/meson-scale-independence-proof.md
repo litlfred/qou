@@ -1,5 +1,7 @@
-*(Representation-theoretic and topological.)*
+**Proof.** A ratio does not change when numerator and denominator are multiplied by the same factor. So any condition that speaks only of ratios is blind to a common rescaling of all the masses, and rescaling moves $m_\pi$.
 
-The baryon mass formula uses $\mathrm{Vol}(\mathcal{B}_3) / \hbar_q^2$ as the geometric normalization. $\mathrm{Vol}(\mathcal{B}_3) = 8G > 0$ is the hyperbolic volume of the Borromean complement. The :refterm[meson]{#categorical-meson}'s binding topology is the Hopf link $L_+$. Its complement is $T^2 \times I$, a Seifert-fibred space rather than a hyperbolic one, so $\mathrm{Vol}(\text{Hopf complement}) = 0$. Without a non-zero hyperbolic volume, there is no geometric invariant to set the meson mass scale from $(m_\mathfrak{e}, q_0)$.
+*Ratio conditions without division.* A condition $m_i/m_j = a/b$ is the same as the relation $b\, m_i = a\, m_j$, which needs no division and makes sense over any commutative ring.
 
-The Hecke character ratios under additional crossings are derived: $\chi^{(3)}(K)/\chi^{(3)}(\pi) = q^2$, $\chi^{(2,1)}(K)/\chi^{(2,1)}(\pi) = 1/(h^2+1)$, $\chi^{(1^3)}(K)/\chi^{(1^3)}(\pi) = q^{-2}$. These determine $m_K/m_\pi$ (given $m_\pi$) but not $m_\pi$ itself. $\square$
+*Rescaling.* Multiply every mass by the same $c$. Both sides of $b\, m_i = a\, m_j$ are multiplied by $c$, so the relation still holds. If $c > 0$ and every mass is positive, every rescaled mass $c\, m_i$ is positive too.
+
+*A different pion mass.* Take $c = 2$. The rescaled assignment satisfies every ratio condition that $m$ satisfies and has pion mass $2 m_\pi$. If $2 m_\pi = m_\pi$, then $m_\pi = 0$, which is impossible for a positive mass. So two positive assignments satisfy the same ratio conditions and differ in $m_\pi$, and the conditions do not determine it. $\square$

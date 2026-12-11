@@ -154,7 +154,7 @@ theorem mulNF_zero_left (h : R) (v : Fin 24 → R) : mulNF h (0 : Fin 24 → R) 
   funext i; simp only [mulNF, mulσ0_zero, mulσ1_zero, mulσ2_zero, Pi.zero_apply]; ring
 
 /-- The standard basis vector `e i = b_i` (the `i`-th NF basis element).
-Definitionally `QOU.Machinery.BilinearTrace.e i` at `ι = Fin 24`. -/
+Definitionally `BilinearTrace.e i` at `ι = Fin 24`. -/
 def e (i : Fin 24) : Fin 24 → R := Pi.single i (1 : R)
 
 /-- **(M2) Cyclicity from Gram symmetry** — the Fin-24-**free** reduction of trace
@@ -166,7 +166,7 @@ theorem trM_cyclic_of_gram_symm (z h : R)
     (hsymm : ∀ i j, trM z h (mulNF h (e i) (e j)) = trM z h (mulNF h (e j) (e i)))
     (u v : Fin 24 → R) :
     trM z h (mulNF h u v) = trM z h (mulNF h v u) :=
-  QOU.Machinery.BilinearTrace.cyclic_of_gram_symm (mulNF h) (trM z h)
+  BilinearTrace.cyclic_of_gram_symm (mulNF h) (trM z h)
     (mulNF_add_left h) (mulNF_add_right h) (mulNF_smul_left h) (mulNF_smul_right h)
     (mulNF_zero_left h) (trM_add z h) (trM_smul z h) hsymm u v
 

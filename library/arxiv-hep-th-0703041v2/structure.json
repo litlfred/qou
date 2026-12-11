@@ -1,0 +1,688 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-hep-th-0703041v2",
+ "source": {
+  "file": "arxiv-hep-th-0703041v2.pdf",
+  "sha256": "6afbc1890e524f7c2091a469b9a0485addb9542939e84ca620d3554c025d2444",
+  "bytes": 507095,
+  "pages": 26,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T18:38:04Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "hep-th/0703041",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "30 Mar 2007"
+  },
+  "doi": null,
+  "title": "Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry",
+  "authors_raw": "Vladimir V. Bazhanov 1, Vladimir V. Mangazeev 2, Sergey M. Sergeev 3",
+  "title_lines": [
+   "Faddeev-Volkov solution of the Yang-Baxter Equation",
+   "and Discrete Conformal Symmetry"
+  ],
+  "abstract": "The Faddeev-Volkov solution of the star-triangle relation is connec ted with the modular double of the quantum group Uq(sl2). It de\ufb01nes an Ising-type lattice model with positive Boltzmann weights where the spin variables take continuous values o n the real line. The free energy of the model is exactly calculated in the thermodynamic limit. T he model describes quantum \ufb02uctuations of circle patterns and the associated discre te conformal transformations connected with the Thurston\u2019s discrete analogue of the Riemann ma ppings theorem. In particular, in the quasi-classical limit the model precisely describe th e geometry of integrable circle patterns with prescribed intersection angles. 1email: Vladimir.Bazhanov@anu.edu.au 2email: Vladimir.Mangazeev@anu.edu.au 3email: Sergey.Sergeev@anu.edu.au 1",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181128060937-05'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "Faddeev-Volkov solution of the Yang-Baxter Equation and Discrete Conformal Symmetry",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "The Faddeev-Volkov model",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "Z-invariant lattices and rhombic tilings",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Quasi-classical limit",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 2,
+   "title": "Star-triangle relation",
+   "page": 13,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "Circle patterns and discrete conformal transformations",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 1,
+   "title": "Conclusion",
+   "page": 19,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The square lattice (solid lines) and its medial lattice (dashed lines)",
+   "page": 3,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Typical horizontal and vertical edges and the corresponding Boltzmann weights",
+   "page": 4,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "A set of directed lines going from the bottom to the top of the \ufb01gure",
+   "page": 6,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "6"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "The graph G formed by shading alternate faced of Fig. 3 and putting sites on the unshaded faces",
+   "page": 7,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "A pictorial representation of the \ufb01rst inversion relation in (13)",
+   "page": 7,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "A pictorial representation of the second inversion relation in (13)",
+   "page": 8,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "A pictorial representation of the star-triangle relation (12)",
+   "page": 8,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "A rhombic embedding of the graph L\u2217",
+   "page": 10,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "Two types of rhombi",
+   "page": 10,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "A star four edges on the square lattice. The \u03c8-variables are placed in the sites of the dual lattice, located in the shaded areas",
+   "page": 12,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "Then, we require that",
+   "page": 12,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "12"
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "The regular square lattice and an associated circle pattern",
+   "page": 15,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "15"
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "A circle pattern with the combinatorics of the square lattice",
+   "page": 16,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "16"
+  },
+  {
+   "kind": "figure",
+   "number": "14",
+   "title": "An isoradial circle pattern obtained from the rhombic tiling of Fig. 8. The symbol \u03a6 denotes the cone angle at an exterior site",
+   "page": 17,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "15",
+   "title": "An integrable circle pattern with combinatorics of the graph G from Fig. 4. The sum of the kite angles at the center of the circle \ufb02ower is equal to 2\u03c0",
+   "page": 18,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "18"
+  },
+  {
+   "kind": "figure",
+   "number": "16",
+   "title": "Two intersecting circles with the centers at the sites j and k. The angle \u03b8jk is assigned to the edge connecting these sites",
+   "page": 18,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "18"
+  },
+  {
+   "kind": "figure",
+   "number": "17",
+   "title": "A hexahedron in the hyperbolic 3-space bounded by four in\ufb01nite vertical planes and two hemispheres",
+   "page": 20,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "20"
+  },
+  {
+   "kind": "figure",
+   "number": "18",
+   "title": "Circle patterns corresponding the star (left) and triangular sides of the Yang-Baxter equation (42)",
+   "page": 21,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "21"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1154,
+   "n_words": 156,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 3761,
+   "n_words": 615,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-the-faddeev-volkov-model",
+   "number": null,
+   "title": "The Faddeev-Volkov model",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 6,
+   "n_chars": 5924,
+   "n_words": 1047,
+   "label_start": "3",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-002-z-invariant-lattices-and-rhombic-tilings",
+   "number": null,
+   "title": "Z-invariant lattices and rhombic tilings",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 11,
+   "n_chars": 9823,
+   "n_words": 1833,
+   "label_start": "6",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-003-quasi-classical-limit",
+   "number": null,
+   "title": "Quasi-classical limit",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 13,
+   "n_chars": 3469,
+   "n_words": 727,
+   "label_start": "11",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-004-star-triangle-relation",
+   "number": null,
+   "title": "Star-triangle relation",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 1793,
+   "n_words": 342,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-005-circle-patterns-and-discrete-conformal-transform",
+   "number": null,
+   "title": "Circle patterns and discrete conformal transformations",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 19,
+   "n_chars": 9870,
+   "n_words": 1741,
+   "label_start": "14",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-006-conclusion",
+   "number": null,
+   "title": "Conclusion",
+   "level": 1,
+   "page_start": 19,
+   "page_end": 26,
+   "n_chars": 16414,
+   "n_words": 2841,
+   "label_start": "19",
+   "label_end": "26"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 7,
+  "toc_inferred_entries": 0,
+  "figure_entries": 18,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 8,
+  "chars_total": 52208,
+  "furniture_lines_stripped": 0
+ }
+}

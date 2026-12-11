@@ -61,6 +61,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
+import sympy as sp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -77,25 +78,55 @@ def cubic_disc(a: int, b: int, c: int, d: int) -> int:
             - 4 * a * c**3 - 27 * a * a * d * d)
 
 
-def recover_monic_cubic(z, dps_guard: int = 30):
-    """Recover the monic integer cubic satisfied by z, or None.
+# Exact replacements for the former PSLQ recoveries (bean qou-sdx8, milestone
+# qou-sdx0). At meridian m = 1 the corpus saddle (4.13),
+#     m^2 x - y - x y = 0,   (m^2 y - 1)(y - 1) = m^2 (m^2 x - y),
+# eliminates to x = y^2 - y + 1 and y^3 - 2y^2 + 3y - 1 = 0 (subtract the two
+# expressions for x). Every quantity below is a rational function of that root,
+# so its minimal polynomial is a resultant, computed over Z with no digits.
+_Y, _T, _U, _W = sp.symbols("y t u w")
+SADDLE_CUBIC = _Y**3 - 2 * _Y**2 + 3 * _Y - 1
 
-    PSLQ on (1, z, z^2, z^3) over the real and imaginary parts jointly.  Returns
-    integer coefficients (1, b, c, d) normalized monic, plus the residual.
-    """
-    rel = mp.pslq([mp.mpf(1), mp.re(z), mp.re(z * z), mp.re(z**3)],
-                  tol=mp.mpf(10) ** -dps_guard, maxcoeff=10**6)
-    if rel is None:
-        return None, None
-    d0, c0, b0, a0 = (int(v) for v in rel)
-    if a0 == 0:
-        return None, None
-    # normalize monic (sign + leading coefficient)
-    if any(v % a0 for v in (b0, c0, d0)):
-        return None, None
-    b, c, d = b0 // a0, c0 // a0, d0 // a0
-    resid = z**3 + b * z * z + c * z + d
-    return (1, b, c, d), abs(resid)
+
+def exact_monic_cubic(g):
+    """Minimal polynomial over Q of g(y), y the saddle root, as (1, b, c, d) if it is
+    a monic integer cubic (else None). Resultant Res_y(cubic, t*den(g) - num(g))."""
+    num, den = sp.fraction(sp.together(g))
+    r = sp.Poly(sp.resultant(SADDLE_CUBIC, _T * den - num, _Y), _T)
+    facs = [f for f, _ in sp.factor_list(r.as_expr())[1] if sp.Poly(f, _T).degree() > 0]
+    if len(facs) != 1:
+        return None
+    f = sp.Poly(facs[0], _T)
+    cs = f.all_coeffs()
+    if f.degree() != 3 or abs(cs[0]) != 1:
+        return None
+    return tuple(int(c * cs[0]) for c in cs)
+
+
+def im_square_minpoly(cubic_t):
+    """Minimal polynomial of (Im z)^2 for the complex roots z of an integer cubic:
+    (Im z)^2 = -(z - conj z)^2 / 4 with z, conj z two roots, so it is a root of
+    Res_u(cubic(u), Res_y(cubic(y), t + (u - y)^2/4)); the factor t^3 is the
+    diagonal u = y. Returns the non-trivial irreducible factor."""
+    cu = cubic_t.subs(_T, _U)
+    cy = cubic_t.subs(_T, _Y)
+    R = sp.resultant(cu, sp.resultant(cy, _T + (_U - _Y) ** 2 / 4, _Y), _U)
+    facs = [f for f, _ in sp.factor_list(R)[1] if sp.Poly(f, _T).degree() > 1]
+    return facs[0]
+
+
+def low_degree_factor(s_poly, k, sign=1):
+    """Is Im(z)/sqrt(k) algebraic of degree <= 3? Exactly: factor s(k w^2) over Q
+    and return the factor of degree <= 3 with a real root of the sign of Im z,
+    as integer coefficients highest first; None when every factor has degree 6."""
+    from exact_algebraic import real_roots
+    for f, _ in sp.factor_list(sp.expand(s_poly.subs(_T, k * _W**2)))[1]:
+        P = sp.Poly(f, _W)
+        if P.degree() <= 3:
+            cs = [int(c) for c in P.all_coeffs()]
+            if any(r.root * sign > 0 for r in real_roots(cs)):
+                return cs
+    return None
 
 
 def _load_saddle():
@@ -122,10 +153,15 @@ def main() -> int:
 
     # ---------------------------------------------------------------- (1)
     # The geometric shapes, from the corpus's own solver.
-    P = _load_saddle()
-    y0 = mp.mpc("0.78492", "1.30714")
-    x1, y1 = P.saddle(mp.mpf(1), y0)
+    # Exact: y1 = the root of y^3 - 2y^2 + 3y - 1 with Im > 0, x1 = y1^2 - y1 + 1.
+    from exact_algebraic import upper_half_root
+    y1 = upper_half_root([1, -2, 3, -1]).approx()
+    x1 = y1 * y1 - y1 + 1
     z1, z2 = y1 / x1, 1 / y1
+    saddle_res = max(abs(x1 - y1 - x1 * y1), abs((y1 - 1) ** 2 - (x1 - y1)))
+    check("exact_root_solves_the_corpus_saddle_at_m_1", saddle_res < mp.mpf(10) ** -45,
+          computed=mp.nstr(saddle_res, 3),
+          source="(4.13) at m = 1 eliminated by hand: x = y^2 - y + 1, y^3 - 2y^2 + 3y - 1 = 0")
 
     print(f"\n corpus saddle (m=1):  x = {mp.nstr(x1, 12)}")
     print(f"                       y = {mp.nstr(y1, 12)}")
@@ -133,8 +169,10 @@ def main() -> int:
     print(f"                      z2 = {mp.nstr(z2, 12)}")
 
     recovered = {}
-    for label, val in (("y", y1), ("x", x1), ("z2 = 1/y", z2)):
-        poly, resid = recover_monic_cubic(val)
+    for label, val, g in (("y", y1, _Y), ("x", x1, _Y**2 - _Y + 1), ("z2 = 1/y", z2, 1 / _Y)):
+        poly = exact_monic_cubic(g)
+        resid = (abs(val**3 + poly[1] * val**2 + poly[2] * val + poly[3])
+                 if poly is not None else None)
         recovered[label] = (poly, resid)
         if poly is None:
             print(f"\n  {label:10s}  no integer cubic recovered")
@@ -158,9 +196,9 @@ def main() -> int:
         "geometric_shapes_satisfy_cubics_of_disc_minus_23",
         all_m23 and tight,
         computed="; ".join(f"{lab}: disc={d}, resid={mp.nstr(r, 3)}" for lab, d, r in discs),
-        source="minimal polynomials of the corpus's own saddle shapes, recovered by "
-               "PSLQ and verified by EXACT integer discriminant -- every one is a "
-               "cubic of discriminant -23",
+        source="minimal polynomials of the corpus's own saddle shapes, computed EXACTLY "
+               "as resultants over Z (no PSLQ, no digits) -- every one is a cubic of "
+               "discriminant -23; the residual is a check of the exact root's cut",
     )
 
     # ---------------------------------------------------------------- (2)
@@ -233,27 +271,30 @@ def main() -> int:
     # negative is calibrated by a positive rather than standing alone.
     TOL = mp.mpf(10) ** -40
 
-    def cubic_rel(v):
-        return mp.pslq([mp.mpf(1), v, v * v, v**3], tol=TOL, maxcoeff=10**6)
-
+    # Exact (qou-sdx8): (Im z1)^2 is a root of s(t) below; Im(z1)/sqrt(k) has
+    # degree <= 3 iff s(k w^2) has a factor of degree <= 3. No PSLQ.
+    z1_cubic = sp.Poly(sp.resultant(SADDLE_CUBIC, _T * (_Y**2 - _Y + 1) - _Y, _Y), _T)
+    s_im2 = im_square_minpoly(z1_cubic.as_expr())
     ratio7 = mp.im(z1) / mp.sqrt(7)
     ratio23 = mp.im(z1) / mp.sqrt(23)
-    ident7 = mp.identify(ratio7)
-    rel7 = cubic_rel(ratio7)
-    rel23 = cubic_rel(ratio23)
-    rel_bare = cubic_rel(mp.im(z1))
+    sg = 1 if mp.im(z1) > 0 else -1  # z1 = y1/x1 lies in the LOWER half-plane
+    rel7 = low_degree_factor(s_im2, 7, sg)
+    rel23 = low_degree_factor(s_im2, 23, sg)
+    rel_bare = low_degree_factor(s_im2, 1, sg)
+    ident7 = None if rel7 is None else rel7  # kept for the witness field name
+    print(f"\n (Im z1)^2 has minimal polynomial {sp.Poly(s_im2, _T).as_expr()}")
 
-    print(f"\n PAIRED CONTROL (same test, both lines; tol 1e-40, deg <= 3)")
-    print(f"   Im(z1)        = {mp.nstr(mp.im(z1), 20)}   pslq -> {rel_bare}")
-    print(f"   Im(z1)/sqrt7  = {mp.nstr(ratio7, 20)}   pslq -> {rel7}   identify -> {ident7}")
-    print(f"   Im(z1)/sqrt23 = {mp.nstr(ratio23, 20)}   pslq -> {rel23}")
+    print(f"\n PAIRED CONTROL (same test, both lines; exact factorisation, deg <= 3)")
+    print(f"   Im(z1)        = {mp.nstr(mp.im(z1), 20)}   factor deg<=3 -> {rel_bare}")
+    print(f"   Im(z1)/sqrt7  = {mp.nstr(ratio7, 20)}   factor deg<=3 -> {rel7}")
+    print(f"   Im(z1)/sqrt23 = {mp.nstr(ratio23, 20)}   factor deg<=3 -> {rel23}")
 
     # The sqrt-23 hit must land back in K, or it is just a coincidence of height.
     resid23 = None
     disc23 = None
     sqfree23 = None
     if rel23 is not None:
-        d0, c0, b0, a0 = (int(v) for v in rel23)
+        a0, b0, c0, d0 = (int(v) for v in rel23)  # highest degree first
         resid23 = abs(a0 * ratio23**3 + b0 * ratio23**2 + c0 * ratio23 + d0)
         disc23 = cubic_disc(a0, b0, c0, d0)
         n = abs(disc23)
@@ -275,7 +316,9 @@ def main() -> int:
         computed=f"Im(z1): {rel_bare}; /sqrt7: {rel7}; /sqrt23: {rel23} "
                  f"(disc {disc23}, squarefree part {sqfree23})",
         source="the check the retracted audit never ran, run against BOTH lines so the "
-               "negative is calibrated. Im(z1) and Im(z1)/sqrt7 satisfy no integer cubic; "
+               "negative is calibrated. Exactly: (Im z1)^2 is a root of an irreducible cubic s; "
+               "s(w^2) and s(7w^2) are irreducible sextics, so Im(z1) and Im(z1)/sqrt7 have "
+               "degree 6 and satisfy no integer cubic; "
                "Im(z1)/sqrt23 satisfies one whose discriminant has squarefree part 23 -- "
                "it lands back in K. So the numerics do not merely fail to support the "
                "sqrt-7 line, they positively select the sqrt-23 one",

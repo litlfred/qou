@@ -1,0 +1,1 @@
+The first matrix given for $\mathfrak{g}_c$ in [Example 6.3.4](#ex:upper-triangular) has determinant $(1+x)^2$ (`E628_det_first`) and $(1+x)^2 \ne 1$ in $k[[x]]$, so it does not lie in $SL_2$; the second has determinant $(1+x)^{-2}$ (`E628_det_second`).

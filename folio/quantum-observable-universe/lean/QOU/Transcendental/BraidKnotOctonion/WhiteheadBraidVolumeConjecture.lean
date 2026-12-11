@@ -208,7 +208,7 @@ theorem whiteheadBraid_volume_conjecture {p : Tot BraidGroupN}
       (∀ N, 1 ≤ N →
         Tendsto (braidJonesRT (N - 1) p) (𝓝[≠] kashaevSigma N) (𝓝 (K N))) ∧
       Tendsto (fun N : ℕ => (2 * Real.pi / N) * Real.log ‖K N‖) atTop
-        (𝓝 (QOU.Archimedean.Vol_Borromean / 2)) :=
+        (𝓝 (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) :=
   ⟨whiteheadLinkKashaev, fun _ hN => tendsto_braidJonesRT_whitehead hN hp,
     whiteheadLink_volume_conjecture⟩
 

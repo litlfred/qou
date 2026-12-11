@@ -1,0 +1,204 @@
+{
+ "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns.",
+ "python": {
+  "computations/mpf_context_dps_audit.py": {
+   "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
+  },
+  "computations/mpf_import_time_dps_audit.py": {
+   "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
+  },
+  "computations/float64_entry_tracer.py": {
+   "*": "QA tool that traces float64 entry points; names the pattern"
+  },
+  "computations/witness_raw_float64_audit.py": {
+   "*": "QA tool auditing raw float64 witnesses; names the pattern"
+  },
+  "tools/qou-substrate/python/qou_substrate/divided_power.py": {
+   "truncation": "exact jet arithmetic in a quotient ring R[x]/(x^(K+1)) with rational/integer coefficients (Lean PowerSeries.trunc); no numeric series is cut (mul_trunc on Z-coefficient jets)"
+  },
+  "computations/deltalambda/boo_bessel_dpp_depoissonization_probe.py": {
+   "truncation": "exact jet arithmetic in a quotient ring R[x]/(x^(K+1)) with rational/integer coefficients (Lean PowerSeries.trunc); no numeric series is cut (TruncPolyQ = Q[theta]/(theta^(d+1)), Fraction coefficients)"
+  },
+  "computations/bar_involution.py": {
+   "truncation": "root_of_unity_truncate = exact sympy specialisation q -> e^(2 pi i/k) (WRT modular truncation), not a series cut"
+  },
+  "computations/test_bar_involution.py": {
+   "truncation": "tests root_of_unity_truncate, an exact sympy specialisation at a root of unity"
+  },
+  "computations/q_spectral_truncation_tower.py": {
+   "truncation": "trunc_val = exact sympy value of [kappa]_q at a root of unity (spectral truncation), not a series cut"
+  },
+  "computations/atlas_render_canonical_table.py": {
+   "truncation": "_truncate_dps formats strings for display; computes nothing"
+  },
+  "tools/qou-substrate/tests/test_vol_4_1_exact.py": {
+   "truncation": "test name: asserts the f64 is correctly rounded from the exact value"
+  },
+  "computations/exact_algebraic.py": {
+   "rootfind": "_self_test line 311: mp.findroot is the independent numeric cross-check of the exact CRootOf cut real_root_in([1,-2,3,-1],0,1); the exact value is produced by the cut, not by findroot"
+  },
+  "qou-mass/src/qou_mass/_internal/exact_algebraic.py": {
+   "rootfind": "generated mirror of computations/exact_algebraic.py (scripts/sync-qou-mass-vendor.py); its self-test uses mp.findroot only as a cross-check of the exact CRootOf cut"
+  },
+  "tools/qou-substrate/tests/test_exact_core.py": {
+   "rootfind": "_mp_q0: mp.findroot (secant at dps+40) is the independent reference the test compares the exact q0_ball enclosure against (test_q0_ball_contains_reference); the exact value is the ball, not this solve"
+  },
+  "computations/probes/octahedral_level_cut/borromean_laplace_series_exact.py": {
+   "truncation": "exact jet arithmetic: trunc() drops monomials of degree > EMAX in the sympy ring QQ[e,u]; rational coefficients, no numeric series is cut"
+  },
+  "computations/probes/octahedral_level_cut/whitehead_laplace_series_exact.py": {
+   "truncation": "exact jet arithmetic: trunc() drops monomials of degree > EMAX in the sympy ring QQ[e,u]; rational coefficients, no numeric series is cut"
+  },
+  "computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py": {
+   "truncation": "exact jet arithmetic: trunc(a, n) is truncation of Fraction-coefficient polynomial jets (quotient ring Q[x]/(x^(n+1))); floats and mpf in the file are display or cross-check only"
+  },
+  "computations/probes/qbeta_d_frame_factor_above_one_probe.py": {
+   "truncation": "calls L.trunc of qbeta_d_frame_ck_ladder_exact_probe: exact Fraction-coefficient jet truncation (Q[x]/(x^(n+1))); no numeric series is cut"
+  },
+  "computations/probes/beta_isospin_step/pairing_remainder_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic ... P is a measurement of the target, not a fit that enters anything'); nothing is wired"
+  },
+  "computations/probes/isospin_bond_classes/isospin_bond_class_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic only. Nothing is wired and no parameter is chosen'); np.polyfit reports the slope of the isospin term vs (N-Z-1)/A"
+  },
+  "computations/probes/shell_sign_test/shell_sign_test_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side detrend of the binding residual against AME2020 and the diagnostic scale s*; scores frozen shell rules, enters no shell rule and no proof (issue 12947)"
+  },
+  "computations/probes/shell_sign_test/sstar_split_exploratory.py": {
+   "fit": "regression diagnostic explicitly not a derivation: comparison-side detrend of the binding residual against AME2020 and the diagnostic scale s*; scores frozen shell rules, enters no shell rule and no proof (issue 12947)"
+  },
+  "computations/probes/shell_coulomb_attribution/frdm_refit_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'labelled diagnostic ... Nothing is wired'); lstsq refits a smooth baseline to residuals vs AME"
+  },
+  "computations/probes/shell_coulomb_attribution/redetrend_shell_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic only; no coefficient enters the compute ... Nothing is wired')"
+  },
+  "computations/probes/shell_coulomb_attribution/shell_energy_scale_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'Nothing is wired; s* is a labelled size diagnostic')"
+  },
+  "computations/probes/coulomb_lattice_strand_sum/lattice_strand_sum_probe.py": {
+   "measured_inverse": "the one solve (d each pair needs vs AME) is already marked '# measured-inverse:' on its line, comparison only; target is a measured split"
+  },
+  "computations/probes/mu_p_positive_dressing_probe.py": {
+   "measured_inverse": "every solve inverts a measured mass (proton, muon) to a pin q, each marked '# measured-inverse:' on its line; comparison only, nothing derived or wired"
+  },
+  "computations/probes/q0_pin_structure_sensitivity_probe.py": {
+   "measured_inverse": "every solve inverts a measured ratio (proton, muon) to a pin q, each marked '# measured-inverse:' on its line; sensitivity diagnostic, nothing derived or wired"
+  },
+  "computations/probes/beta_isospin_step/score.py": {
+   "literal": "DNP_M typed 0.8364328794247058 differs from the producing witness (0.836432879424691707) by 1.4e-14; swapping it would move this probe's output, so it is kept until the owner decides which value governs"
+  },
+  "computations/probes/neutron_phase_space_factor_probe.py": {
+   "quadrature": "the integrand carries the relativistic Fermi function (complex Gamma function); no closed form exists, so the quadrature is the computation"
+  },
+  "computations/probes/fcc_gamow_teller_halflife_selection_probe.py": {
+   "quadrature": "Behrens-Buhring relativistic Dirac-Coulomb Fermi phase-space integral carries |Gamma(gamma + i eta)|^2 over [1, W_0]; no elementary closed form exists (same class as neutron_phase_space_factor_probe.py)"
+  },
+  "computations/probes/facet_capacitor/contact_forward_only_probe.py": {
+   "precision": "ILP cost evaluated at the proton q0 to 60 digits; the cost is an exact algebraic function of q, mpf is the evaluator"
+  },
+  "computations/probes/facet_capacitor/eps_g_probe.py": {
+   "precision": "checks exact algebraic values (1/sqrt2, sqrt2/3, sympy) against corpus candidates; mpf only evaluates them"
+  },
+  "computations/probes/facet_capacitor/facet_capacitor_probe.py": {
+   "precision": "checks exact capacitance identities (sympy antiderivative, closed forms); mpf only evaluates them"
+  },
+  "computations/probes/facet_capacitor/interface_twist_probe.py": {
+   "precision": "evaluates exact algebraic twist factors at the proton q0; mpf is the evaluator"
+  },
+  "computations/probes/facet_capacitor/qplate_probe.py": {
+   "precision": "evaluates exact rational functions of q at the proton q0; mpf is the evaluator"
+  },
+  "computations/probes/facet_capacitor/scale_spring_probe.py": {
+   "precision": "evaluates exact algebraic candidates at the proton q0 against stated targets; mpf is the evaluator"
+  },
+  "computations/probes/beta_residual_shell_locus/mirror_probe.py": {
+   "*": "typed measured/target value the probe compares against (comparison input, not a derived value); owner card 2026-12-06 'exclude all 16 with reasons'; same class as DNP_M"
+  },
+  "computations/probes/beta_residual_shell_locus/probe.py": {
+   "*": "typed measured/target value the probe compares against (comparison input, not a derived value); owner card 2026-12-06 'exclude all 16 with reasons'; same class as DNP_M"
+  },
+  "computations/probes/gg_closure_identification_probe.py": {
+   "*": "tabulated hyperbolic volumes of 6_2 and 8_11 are the comparison targets; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/input_alignment_averaging/input_alignment_probe.py": {
+   "*": "z_D and Q_beta target values are the alignment test's comparison targets; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/pairing_strand_scale/orbit_probe.py": {
+   "*": "typed PDG-style m_pi, m_N and scan constants are measured comparison inputs; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/pairing_strand_scale/rep_probe.py": {
+   "*": "recorded 'needed c' values from earlier results are the probe's comparison inputs; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/qbeta_hypercharge_stokes/probe.py": {
+   "*": "typed tables of recorded prior-probe outputs (traces, d3, deltaRV, R) are its comparison inputs; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/tau_n_rc_gA_matrix/probe.py": {
+   "*": "neutron lifetime, g_A and radiative-correction values are experimental/literature inputs being compared; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bond_length_cell_consistency_all_a/cell_consistency_probe.py": {
+   "*": "float linear fit of upstream float data and a 1.4746 comparison constant; exact rewrite would change printed digits; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/binding_error_budget/budget_analysis.py": {
+   "*": "hand-written least squares on float upstream data; exact rewrite would change printed digits; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bond_length_d_derivation/bond_length_d_probe.py": {
+   "*": "solves a Yukawa ball self-energy for d by bisection; transcendental, no closed-form inverse, and the numerical solve is the probe's question; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bring_flat_twisted_dirac/a5_kernel_action.py": {
+   "*": "inverts the j-invariant at a non-CM point (tau0 transcendental by Schneider); no closed form, enclosure would still be numeric; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bring_flat_twisted_dirac/period_check.py": {
+   "*": "inverts the j-invariant at a non-CM point (tau0 transcendental by Schneider); no closed form, enclosure would still be numeric; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/coulomb_fcc_lgf_site_sum/lgf.py": {
+   "*": "2D quadrature for the FCC lattice Green function at general (x,y,z) after an exact kx integral; no general closed form; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bond_port_count/g_probe.py": {
+   "*": "scipy quad of oscillator-shell integrals and typed hbar*c, m_N, m_pi inputs; exact rewrite would change digits at 1e-16; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/a3_swave_spread/swave_spread_probe.py": {
+   "*": "deliberate cross-check of numeric quadrature against the exact erfc closed form; an exact version would test nothing; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/ho_shell_orbital_grid/ho_shell_orbital_grid_probe.py": {
+   "quadrature": "checks the closed-form oscillator normalisation (integral of R^2 r^2 = 1), an identity, at 50 dps; no result depends on it",
+   "grid": "rendering-only 1D mpmath tables and pixel grid for a figure; no number is a result",
+   "precision": "rendering-only float64 interpolation of the mpmath tables; stated in the figure caption"
+  },
+  "computations/probes/bring_su2_hopf_u1_probe.py": {
+   "rootfind": "scope-(a) check only: polyroots numerically locates branch points / a cubic's roots to compare with closed-form icosahedron data (exact version in bring_rgb_twelve_probe.py and the Lean counts); no root value feeds a result"
+  },
+  "computations/probes/saddle_offset_enclosure_probe.py": {
+   "*": "preregistered numerical check (mpmath 100 dps) of the 5_2 offset signs at the cut ends; the signs and the zero are proved exactly in Lean (FiveTwoOffset.Signs offset_pos_lo/offset_neg_hi, Transcendental FiveTwoOffset.Zero offset_zero_in_cut) with the truncation tails bounded by eSum_facts and tower_facts"
+  },
+  "computations/audits/truncating_open_import_audit.py": {
+   "*": "QA tool that audits truncating open() calls; names the pattern, computes nothing"
+  }
+ },
+ "rust": {
+  "crates/qou-named-inputs/build.rs": {
+   "*": "code generator for computations/named_inputs.json; emits the table digit strings, computes nothing"
+  },
+  "crates/qou-values/src/main.rs": {
+   "truncation": "trunc_str shortens strings for a CLI table; computes nothing"
+  },
+  "crates/gs-basis/src/scalar.rs": {
+   "truncation": "exact jet arithmetic in a quotient ring R[x]/(x^(K+1)) with rational/integer coefficients (Lean PowerSeries.trunc); no numeric series is cut (TruncatedJet<R,K> = R[h]/(h^(K+1)))"
+  },
+  "crates/gs-basis/src/peel/bratteli_two_row.rs": {
+   "truncation": "uses TruncatedJet<BigRational,6>, the exact jet ring Q[h]/(h^7)"
+  },
+  "crates/hecke-engine/src/joint_tower_sdp_certificate.rs": {
+   "truncation": "--truncate-for-repo elides witness LISTS for repo size and records it in the witness; no numeric cut"
+  },
+  "crates/hecke-engine/src/gram_exact.rs": {
+   "float": "f64 appears only at the API boundary: an f64 input is read exactly as a dyadic rational (BigRational::from_float), all arithmetic is exact over Q, and the result is rounded once to the nearest f64 for the existing f64 API in gram.rs; no float arithmetic"
+  },
+  "crates/hecke-engine/src/kg.rs": {
+   "float": "the KG-to-f64 boundary: parses KG decimal strings into exact BigRational, does all arithmetic exactly, and rounds to f64 once for the f64 bins; the only f64 here are the return types of that single rounding (API boundary to the deliberate f64 bins)"
+  },
+  "crates/qou-mesh-wasm/src/lib.rs": {
+   "truncation": "Vec::truncate shortens the potential vector after a Kron / star-mesh elimination; a length cut, not a series truncated at a fixed order"
+  }
+ }
+}

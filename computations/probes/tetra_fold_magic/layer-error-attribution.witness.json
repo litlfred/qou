@@ -1,0 +1,256 @@
+{
+  "schema": "witness/v1",
+  "q0Anchor": "proton",
+  "description": "Attribution of the radial->layers binding-error change and two no-fit within-layer orderings (F1 compact, F2 Cook cylinder); AME comparison only.",
+  "preregistration": "docs/audits/2026-12-04-layer-fold-error-attribution-PREREGISTRATION.md",
+  "data": {
+    "mean_abs_err_pct": {
+      "radial": "30.12",
+      "layers": "31.958",
+      "F1": "30.757",
+      "F2": "33.076"
+    },
+    "split": {
+      "A2-16": {
+        "n": 71,
+        "d_abs_err_pct": "0.0",
+        "dB_E_pct": "0.0",
+        "dB_F_pct": "0.0",
+        "dB_T_pct": "0.0",
+        "dB_H_pct": "0.0",
+        "d_edges_per_A": "0.0",
+        "F1_vs_radial_d_abs_err_pct": "0.0",
+        "F2_vs_radial_d_abs_err_pct": "0.9116"
+      },
+      "A17-56": {
+        "n": 327,
+        "d_abs_err_pct": "1.443",
+        "dB_E_pct": "0.09923",
+        "dB_F_pct": "-0.2545",
+        "dB_T_pct": "-1.109",
+        "dB_H_pct": "-0.2393",
+        "d_edges_per_A": "0.02955",
+        "F1_vs_radial_d_abs_err_pct": "0.0",
+        "F2_vs_radial_d_abs_err_pct": "2.669"
+      },
+      "A57-150": {
+        "n": 1083,
+        "d_abs_err_pct": "2.057",
+        "dB_E_pct": "0.03991",
+        "dB_F_pct": "-0.5861",
+        "dB_T_pct": "-1.136",
+        "dB_H_pct": "-0.3751",
+        "d_edges_per_A": "0.01438",
+        "F1_vs_radial_d_abs_err_pct": "0.6448",
+        "F2_vs_radial_d_abs_err_pct": "3.127"
+      },
+      "A151-420": {
+        "n": 1067,
+        "d_abs_err_pct": "1.857",
+        "dB_E_pct": "0.06107",
+        "dB_F_pct": "-0.7217",
+        "dB_T_pct": "-0.8448",
+        "dB_H_pct": "-0.3519",
+        "d_edges_per_A": "0.02316",
+        "F1_vs_radial_d_abs_err_pct": "0.8654",
+        "F2_vs_radial_d_abs_err_pct": "3.006"
+      },
+      "fill=0 (closed layer)": {
+        "n": 52,
+        "d_abs_err_pct": "1.145",
+        "dB_E_pct": "0.08249",
+        "dB_F_pct": "-0.3015",
+        "dB_T_pct": "-0.6761",
+        "dB_H_pct": "-0.2502",
+        "d_edges_per_A": "0.03369",
+        "F1_vs_radial_d_abs_err_pct": "-0.1025",
+        "F2_vs_radial_d_abs_err_pct": "1.893"
+      },
+      "fill 0-0.2": {
+        "n": 601,
+        "d_abs_err_pct": "1.243",
+        "dB_E_pct": "0.1098",
+        "dB_F_pct": "-0.2739",
+        "dB_T_pct": "-0.7793",
+        "dB_H_pct": "-0.3",
+        "d_edges_per_A": "0.03658",
+        "F1_vs_radial_d_abs_err_pct": "0.5715",
+        "F2_vs_radial_d_abs_err_pct": "1.828"
+      },
+      "fill 0.2-0.8": {
+        "n": 1462,
+        "d_abs_err_pct": "2.082",
+        "dB_E_pct": "0.03408",
+        "dB_F_pct": "-0.6835",
+        "dB_T_pct": "-1.088",
+        "dB_H_pct": "-0.3582",
+        "d_edges_per_A": "0.0133",
+        "F1_vs_radial_d_abs_err_pct": "1.01",
+        "F2_vs_radial_d_abs_err_pct": "3.498"
+      },
+      "fill 0.8-1": {
+        "n": 433,
+        "d_abs_err_pct": "1.92",
+        "dB_E_pct": "0.04795",
+        "dB_F_pct": "-0.7123",
+        "dB_T_pct": "-0.9254",
+        "dB_H_pct": "-0.33",
+        "d_edges_per_A": "0.01562",
+        "F1_vs_radial_d_abs_err_pct": "-0.4443",
+        "F2_vs_radial_d_abs_err_pct": "2.819"
+      },
+      "|N-Z|<=4": {
+        "n": 359,
+        "d_abs_err_pct": "1.177",
+        "dB_E_pct": "0.1179",
+        "dB_F_pct": "0.2347",
+        "dB_T_pct": "-1.232",
+        "dB_H_pct": "-0.2981",
+        "d_edges_per_A": "0.02002",
+        "F1_vs_radial_d_abs_err_pct": "0.2741",
+        "F2_vs_radial_d_abs_err_pct": "2.824"
+      },
+      "|N-Z| 5-20": {
+        "n": 922,
+        "d_abs_err_pct": "1.712",
+        "dB_E_pct": "0.06488",
+        "dB_F_pct": "-0.3812",
+        "dB_T_pct": "-1.072",
+        "dB_H_pct": "-0.3447",
+        "d_edges_per_A": "0.01694",
+        "F1_vs_radial_d_abs_err_pct": "0.7253",
+        "F2_vs_radial_d_abs_err_pct": "2.881"
+      },
+      "|N-Z|>20": {
+        "n": 1267,
+        "d_abs_err_pct": "2.116",
+        "dB_E_pct": "0.03054",
+        "dB_F_pct": "-0.9636",
+        "dB_T_pct": "-0.8392",
+        "dB_H_pct": "-0.3434",
+        "d_edges_per_A": "0.02142",
+        "F1_vs_radial_d_abs_err_pct": "0.6745",
+        "F2_vs_radial_d_abs_err_pct": "3.048"
+      },
+      "magic Z or N": {
+        "n": 238,
+        "d_abs_err_pct": "1.499",
+        "dB_E_pct": "0.07279",
+        "dB_F_pct": "-0.4639",
+        "dB_T_pct": "-0.8417",
+        "dB_H_pct": "-0.2665",
+        "d_edges_per_A": "0.0217",
+        "F1_vs_radial_d_abs_err_pct": "0.2334",
+        "F2_vs_radial_d_abs_err_pct": "3.096"
+      }
+    },
+    "edges_by_A": {
+      "radial": {
+        "20": 63,
+        "28": 96,
+        "32": 114,
+        "40": 150,
+        "50": 192,
+        "60": 241,
+        "80": 330,
+        "100": 426,
+        "120": 532,
+        "140": 624,
+        "180": 828,
+        "208": 961,
+        "224": 1046,
+        "260": 1234
+      },
+      "layers": {
+        "20": 64,
+        "28": 97,
+        "32": 114,
+        "40": 150,
+        "50": 195,
+        "60": 241,
+        "80": 336,
+        "100": 430,
+        "120": 530,
+        "140": 630,
+        "180": 833,
+        "208": 970,
+        "224": 1056,
+        "260": 1238
+      },
+      "F1": {
+        "20": 63,
+        "28": 96,
+        "32": 114,
+        "40": 150,
+        "50": 192,
+        "60": 241,
+        "80": 336,
+        "100": 424,
+        "120": 532,
+        "140": 630,
+        "180": 826,
+        "208": 980,
+        "224": 1056,
+        "260": 1228
+      },
+      "F2": {
+        "20": 60,
+        "28": 88,
+        "32": 110,
+        "40": 150,
+        "50": 185,
+        "60": 228,
+        "80": 336,
+        "100": 408,
+        "120": 522,
+        "140": 630,
+        "180": 810,
+        "208": 971,
+        "224": 1056,
+        "260": 1206
+      }
+    },
+    "S2n_drop_at_magic_N": {
+      "radial": {
+        "8": "1.762",
+        "20": "7.872",
+        "28": "7.531",
+        "50": "2.312",
+        "82": "0.3107",
+        "126": "-0.04451"
+      },
+      "layers": {
+        "8": "0.3612",
+        "20": "16.81",
+        "28": "13.29",
+        "50": "0.4774",
+        "82": "0.124",
+        "126": "-0.3423"
+      },
+      "F1": {
+        "8": "1.762",
+        "20": "7.872",
+        "28": "7.531",
+        "50": "-0.7114",
+        "82": "-0.5622",
+        "126": "3.118"
+      },
+      "F2": {
+        "8": "-2.557",
+        "20": "-5.284",
+        "28": "5.277",
+        "50": "0.6181",
+        "82": "0.4946",
+        "126": "1.386"
+      },
+      "AME": {
+        "8": "7.657",
+        "20": "4.423",
+        "28": "5.173",
+        "50": "4.637",
+        "82": "4.495",
+        "126": "3.595"
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-The **:defterm[Pauli witness]{#witness-8be}** for ${}^8\mathrm{Be}$ ($Z=4$, $N=4$, $A=8$) captures the antisymmetric channel of the reduced configuration. Its weight dilutes as it spreads across the braid generators. It is the exact Gröbner normal form in $H_8(q)$ after quotient ideals $I_8 + I_9$:
+The **:defterm[beryllium-8 Pauli witness]{#witness-8be}**, the :refterm[Pauli witness]{#witness-4he} for ${}^8\mathrm{Be}$ ($Z=4$, $N=4$, $A=8$) captures the antisymmetric channel of the reduced configuration. Its weight dilutes as it spreads across the braid generators. It is the exact Gröbner normal form in $H_8(q)$ after quotient ideals $I_8 + I_9$:
 
 $$
   F_{\mathrm{Pauli}}^{(8)} \approx 0.368

@@ -1,0 +1,99 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-10T18:59:29.898417+00:00",
+  "commitSha": "a6321a8d99f6942d3503966505241fedabeb4757",
+  "assertions": [
+    {
+      "name": "max_identity_residual_within_tolerance",
+      "computed": "7.35e-70",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-60",
+      "source": "printed exact-arithmetic identity residuals"
+    },
+    {
+      "name": "report_reproduces_committed_out_txt_up_to_residual_digits",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "computations/probes/mtower/f3c_framed_colour_tower_probe.out.txt (every value equal; identity residuals masked)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 18632,
+  "computation": "f3c-framed-colour-tower-probe",
+  "scriptFile": "f3c_framed_colour_tower_probe.py",
+  "scriptHash": "1e3991241a6c",
+  "scriptCommitSha": "2f0d97644cdcee8188b9412c0d94deb50459c404",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/mtower/f3c_framed_colour_tower_probe.py",
+      "f3c_framed_colour_tower_probe"
+    ],
+    "reproduce": "python3 -u computations/probes/mtower/f3c_framed_colour_tower_probe.py f3c_framed_colour_tower_probe"
+  },
+  "description": "F3c framed colour tower in the path basis: braid relations, closed colour form J^fr_k for p, n (k = 1..5) against F6b's engine, bond lemma for 2H, and B/A at K = 1..5 for 2H, 3H, 3He, 4He, 12C (single-crossing and gamma-gamma bonds). Exploratory (ran before any committed preregistration); nothing selected, nothing fitted.",
+  "contentBlock": "rem:colour-tower-ladder",
+  "parameters": {
+    "probe": "computations/probes/mtower/f3c_framed_colour_tower_probe.py",
+    "residual_tolerance": "1e-60",
+    "probe_argv": [
+      "5",
+      "/home/claude/ws-acc/computations/probes/mtower"
+    ],
+    "status": "exploratory (no preregistration before the first run)"
+  },
+  "data": {
+    "report_lines": [
+      "q0 = 1.109978582751380807591669  dps = 70  KMAX = 5",
+      "relations in the path basis (k = 1..3, n = 3): braid 5.8e-70, sigma sigma^-1 = 1: 0.0",
+      "dimension check Sum_j (2j+1) dim M_j = (k+1)^3: {1: 8, 2: 27, 3: 64}",
+      "J^fr_k (closed colour form):",
+      "  p: 5.11736888964626  31.7044222499692  518.57280365904  29641.7434507711  5973038.40805252",
+      "  n: 3.86353686026187  12.3737134283306  86.8586165068362  2858.93427776164  620131.40440354",
+      "  max relative deviation from F6b's engine (ribbon chart), k = 1..5: 7.35e-70",
+      "  2H atom, colour 1: direct 6-strand J^fr = 10.048284011718307454  bond lemma = 10.048284011718307454  rel dev 1.44e-70",
+      "  2H atom, colour 2: direct 6-strand J^fr = 155.04229629457034956  bond lemma = 155.04229629457034956  rel dev 2.69e-70",
+      "",
+      "| nucleus | bonds | B/A at K = 1..5 (ribbon, raw, 1/r f) |",
+      "|---|---|---|",
+      "| 2H | single-crossing | 0.166666794746 0.35786949739 0.453108905169 0.476739916375 0.481515626101  (F6b K=5: 0.48151563) |",
+      "| 3H | single-crossing | 0.203832217033 0.434191662365 0.545177433738 0.571077887157 0.575799949397 |",
+      "| 3He | single-crossing | 0.195218334109 0.392268184367 0.478215217494 0.499878646362 0.504717937208 |",
+      "| 4He | single-crossing | 0.210183344452 0.431415921796 0.530355399327 0.55414240144 0.558923108136  (F6b K=5: 0.55892311) |",
+      "| 12C | single-crossing | 0.215243423438 0.438343186591 0.537312329412 0.561099398452 0.565880105234  (F6b K=5: 0.56588011) |",
+      "  gg 2H, colour 1: direct 6-strand J^fr = 19.783227285614804224  by pieces = 19.783227285614804224  rel dev 2.49e-70",
+      "  gg 2H, colour 2: direct 6-strand J^fr = 398.61545299653203088  by pieces = 398.61545299653203088  rel dev 1.16e-71",
+      "| 2H | gamma-gamma V(s)^3 | 0.19028323188 0.388867885176 0.483903755337 0.50749170207 0.512265512336 |",
+      "| 3H | gamma-gamma V(s)^3 | 0.220432085632 0.461046434249 0.572589109814 0.598495793089 0.603217895903 |",
+      "| 3He | gamma-gamma V(s)^3 | 0.202435289649 0.40033573142 0.486245707922 0.507908333763 0.512747618411 |",
+      "| 4He | gamma-gamma V(s)^3 | 0.214608699092 0.437104157748 0.536059085322 0.559846123516 0.564626830271 |",
+      "| 12C | gamma-gamma V(s)^3 | 0.215246390043 0.438346262886 0.537315405707 0.561102474747 0.565883181529 |"
+    ],
+    "report_sha256": "6be379974a82aa916eb76acccef050b92918d4d1bff75b23528a87a8e91aa562",
+    "identity_residual_count": 6,
+    "identity_residual_max": "7.35e-70",
+    "report_matches_committed_out_txt_bytes": true,
+    "report_matches_committed_out_txt_up_to_residual_digits": true,
+    "committed_out_txt_identity_residual_max": "7.35e-70"
+  },
+  "caveats": [
+    "Exploratory probe output: ran before any committed preregistration; no value selected.",
+    "Working precision is the probe's own (40-70 dps), below the 80-dps production floor."
+  ]
+}

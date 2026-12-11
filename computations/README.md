@@ -65,7 +65,7 @@ Per [`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/b
 |---|---|---|
 | [`joint_tower_sdp_solver.py`](./joint_tower_sdp_solver.py) | Phase 3a: H_3 verifier for {quark, electron, proton, neutron} | `joint-tower-sdp-h3.witness.json` |
 | [`joint_tower_sdp_solver_v2.py`](./joint_tower_sdp_solver_v2.py) | Phase 3b: H_3 SDP feasibility for ²H, ³He | `joint-tower-sdp-h6-h9.witness.json` |
-| (Rust) [`tools/hecke-engine/src/bin/joint_tower_sdp.rs`](../../tools/hecke-engine/src/bin/joint_tower_sdp.rs) | R1+R2+R3+R4+R5min in Rust — **not a production consumer**, see below | `joint-tower-sdp-rust.witness.json` |
+| (Rust) [`crates/hecke-engine/src/bin/joint_tower_sdp.rs`](../crates/hecke-engine/src/bin/joint_tower_sdp.rs) | R1+R2+R3+R4+R5min in Rust — **not a production consumer**, see below | `joint-tower-sdp-rust.witness.json` |
 
 H_5+ blocked on Clarabel-rs algorithmic bug (PR #444 `R5_5_BUG_REPORT.md`).
 
@@ -88,17 +88,19 @@ H_5+ blocked on Clarabel-rs algorithmic bug (PR #444 `R5_5_BUG_REPORT.md`).
 >   proposition's own `computation` block is `status: "not_run"`. The
 >   declaration is producer-side only; nothing on the other end reads it.
 > - **Its numbers are shape checks, not values.** The Wedderburn PSD evaluation
->   runs at `q_0 = 1.1097`, which is **251 ppm** from the canonical proton pin
->   `1.1099785827513808` — five orders of magnitude coarser than the L2 ppb
->   targets. The witness carries `precision_tier: "float64"` and a `deprecated`
->   block stating this. Do not quote an eigenvalue, `psd_cone_alpha_star` or
+>   ran at `q_0 = 1.1097` until 2026-12-05, which is **251 ppm** from the
+>   canonical proton pin. Since 2026-12-05 (owner ruling) it defaults to the
+>   solved proton pin `1.1099785827513808`; no PSD verdict changed in the
+>   re-run. The evaluation is still float64: the witness carries
+>   `precision_tier: "float64"` and a `deprecated` block stating this. Do not quote an eigenvalue, `psd_cone_alpha_star` or
 >   `psd_cone_gap` from it as a value.
 > - **What IS trustworthy here is the exact half:** the filtration certificates,
 >   jet logs, Wedderburn shapes and every `coefficient_in_q`, carried as ℚ(q)
 >   strings and unaffected by any of the above. Grepped 2026-08-29, no Python
 >   consumer reads it — it is recorded, not consumed.
 >
-> Regenerate with the thresholds the committed witness was made at:
+> Regenerate with the thresholds the committed witness was made at (run from
+> `crates/hecke-engine/`):
 >
 > ```sh
 > cargo run --release --bin joint-tower-sdp -- \

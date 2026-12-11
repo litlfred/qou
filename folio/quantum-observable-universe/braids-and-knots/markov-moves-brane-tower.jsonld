@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-markov-moves-brane-tower",
@@ -15,12 +14,12 @@
   "kind": "remark",
   "title": "Markov moves as horizontal and vertical components",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
     "papers/quantum-observable-universe/blocks/thm-weight-decomposition-exists",
     "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid",
     "papers/quantum-observable-universe/blocks/def-direct-limit-algebra"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+  "interprets": "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
   "tags": [
     "markov-trace",
     "brane-tower",

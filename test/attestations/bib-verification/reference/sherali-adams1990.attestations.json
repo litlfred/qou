@@ -1,0 +1,52 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "sherali-adams1990",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 531,
+      "entry": {
+        "id": "sherali-adams1990",
+        "source": {
+          "kind": "external",
+          "url": "https://doi.org/10.1137/0403036"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Metadata verified via Crossref REST API (DOI 10.1137/0403036). Full text NOT held: the PDF could not be fetched because this session's egress proxy denies arxiv.org, export.arxiv.org, doi.org, cs.nyu.edu, optimization-online.org and ir.cwi.nl (HTTP 403, measured 2026-11-29). No library/ entry exists yet. Recorded only, as instructed: likely publisher-gated and no open version located. Metadata verified via Crossref.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Original Sherali-Adams LP hierarchy (reformulation-linearisation). Recorded for completeness; Laurent 2003 covers its comparison with Lasserre.",
+          "keyResults": [
+            {
+              "locator": "hierarchy definition (locator not verified; full text not held)",
+              "statement": "Level-k relaxations obtained by multiplying constraints by products of up to k variables and linearising, interpolating between the LP relaxation and the convex hull at level n.",
+              "useForFolio": "Local-marginal-consistency analogue of the pair-only bound.",
+              "targets": []
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Ingest the full text into library/ when a session with arXiv/publisher egress is available, then verify the locators against it.",
+              "target": "sherali-adams1990"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

@@ -65,7 +65,7 @@ The deuteron candidate $T(2, 3)$ is motivated by the following rationale:
    normalisation.
 
 This is the $A\ge3$ analogue of:
-- [`meson-color-tube-uniqueness`](#prop:meson-color-tube-uniqueness)
+- [`meson-color-tube-uniqueness`](#rem:meson-color-tube-uniqueness)
   for $m_K / m_\pi$ (smallest non-trivial pair $\{T(2, 3), T(2, 4)\}$);
 - the $T(2, 2m)$ electroweak torus-link sequence
   ($W$ at $2m = 4$, $Z$ at $2m = 6$, $H$ at $2m = 8$).
@@ -116,4 +116,4 @@ H_{3A}(q)'s Wedderburn block at the binding's smallest non-trivial
 irrep.  The target is a theorem deriving $(p_A, k_A)$ from a Hecke-
 trace minimisation principle, analogous to the still-open meson
 force-carrier derivation in
-[Meson m_K/m_π ratio uniqueness via the α_shift universal chain](#prop:meson-color-tube-uniqueness).
+[Meson m_K/m_π ratio uniqueness via the α_shift universal chain](#rem:meson-color-tube-uniqueness).

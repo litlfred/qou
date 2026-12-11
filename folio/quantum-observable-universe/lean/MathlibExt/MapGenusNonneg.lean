@@ -2,7 +2,7 @@ import MathlibExt.CycleCountSwap
 import Mathlib.Logic.Relation
 
 /-!
-# `QOU.RiemannSurface.MapGenusNonneg` — the genus of a connected combinatorial map is `≥ 0`
+# `MapGenusNonneg` — the genus of a connected combinatorial map is `≥ 0`
 
 Bean `qou-m3tr` (Bring milestone M3, step 2), parent `qou-qhcr`.
 
@@ -38,10 +38,10 @@ Ref: this is Ree's inequality, R. Ree, *A theorem on permutations*, J. Combin. T
 (1971); the cellular reading is [farkas-kra1992] §I.2.
 -/
 
-namespace QOU.RiemannSurface.MapGenusNonneg
+namespace MapGenusNonneg
 
 open Equiv Equiv.Perm Relation
-open QOU.RiemannSurface.CombinatorialMapEuler QOU.RiemannSurface.CycleCountSwap
+open CombinatorialMapEuler CycleCountSwap
 
 set_option linter.unusedSectionVars false
 
@@ -214,7 +214,8 @@ theorem sameCycle_mul {σ τ : Perm D} {x y : D} (h : (σ * τ).SameCycle x y) :
 /-! ### The base case `τ = 1` -/
 
 theorem orbits_one_ge (σ : Perm D) : numCycles σ ≤ orbits σ 1 := by
-  unfold numCycles orbits
+  rw [numCycles_eq_natCard]
+  unfold orbits
   refine card_quot_le_of_le (r := orbitSetoid σ 1) (s := SameCycle.setoid σ) ?_
   intro x y h
   induction h with
@@ -228,8 +229,7 @@ theorem orbits_one_ge (σ : Perm D) : numCycles σ ≤ orbits σ 1 := by
 
 theorem numCycles_one : numCycles (1 : Perm D) = Fintype.card D := by
   unfold numCycles
-  rw [← Nat.card_eq_fintype_card]
-  refine (Nat.card_congr (Equiv.ofBijective (Quotient.mk (SameCycle.setoid 1)) ⟨?_, ?_⟩)).symm
+  refine (Fintype.card_congr (Equiv.ofBijective (Quotient.mk (SameCycle.setoid 1)) ⟨?_, ?_⟩)).symm
   · intro x y hxy
     obtain ⟨i, hi⟩ := Quotient.exact hxy
     simpa using hi
@@ -239,8 +239,7 @@ theorem numCycles_one : numCycles (1 : Perm D) = Fintype.card D := by
 
 theorem numCycles_le (π : Perm D) : numCycles π ≤ Fintype.card D := by
   unfold numCycles
-  rw [← Nat.card_eq_fintype_card]
-  exact Nat.card_le_card_of_surjective (Quotient.mk _)
+  exact Fintype.card_le_of_surjective (Quotient.mk _)
     (fun q => by induction q using Quotient.inductionOn with | h x => exact ⟨x, rfl⟩)
 
 /-! ### Ree's inequality -/
@@ -313,4 +312,4 @@ theorem exists_genus_nonneg (σ α : Perm D) (hinv : α * α = 1) (hfix : ∀ x,
   have : 0 ≤ g := by omega
   rw [Int.toNat_of_nonneg this]
 
-end QOU.RiemannSurface.MapGenusNonneg
+end MapGenusNonneg

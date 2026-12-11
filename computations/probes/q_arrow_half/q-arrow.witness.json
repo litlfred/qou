@@ -1,0 +1,70 @@
+{
+ "O": "(q - 1)*(q + 1)/(2*q)",
+ "E": "(q - 1)**2/(2*q)",
+ "P/T": "q/2 + 1/2",
+ "D+ - D-": "(q - 1)**2/q",
+ "candidates": {
+  "O": {
+   "expr": "(q - 1)*(q + 1)/(2*q)",
+   "identical_to_P": false,
+   "identical_to_T": false,
+   "ratio_to_P": "(q + 1)/q",
+   "ratio_to_P_at_q0": "1.9009183",
+   "limit_ratio_to_P_q_to_1": "2"
+  },
+  "E": {
+   "expr": "(q - 1)**2/(2*q)",
+   "identical_to_P": false,
+   "identical_to_T": false,
+   "ratio_to_P": "(q - 1)/q",
+   "ratio_to_P_at_q0": "0.099081716",
+   "limit_ratio_to_P_q_to_1": "0"
+  },
+  "O-E": {
+   "expr": "(q - 1)/q",
+   "identical_to_P": false,
+   "identical_to_T": false,
+   "ratio_to_P": "2/q",
+   "ratio_to_P_at_q0": "1.8018366",
+   "limit_ratio_to_P_q_to_1": "2"
+  },
+  "E/O": {
+   "expr": "(q - 1)/(q + 1)",
+   "identical_to_P": false,
+   "identical_to_T": true,
+   "ratio_to_P": "2/(q + 1)",
+   "ratio_to_P_at_q0": "0.94787692",
+   "limit_ratio_to_P_q_to_1": "1"
+  },
+  "D+*O/(O+E)": {
+   "expr": "(q - 1)*(q + 1)/(2*q)",
+   "identical_to_P": false,
+   "identical_to_T": false,
+   "ratio_to_P": "(q + 1)/q",
+   "ratio_to_P_at_q0": "1.9009183",
+   "limit_ratio_to_P_q_to_1": "2"
+  },
+  "D+*E/O": {
+   "expr": "(q - 1)**2/(q + 1)",
+   "identical_to_P": false,
+   "identical_to_T": false,
+   "ratio_to_P": "2*(q - 1)/(q + 1)",
+   "ratio_to_P_at_q0": "0.10424616",
+   "limit_ratio_to_P_q_to_1": "0"
+  }
+ },
+ "P_at_q0": "0.05498929138",
+ "T_at_q0": "0.05212308013",
+ "P_over_T_at_q0": "1.054989291",
+ "T_in_window_0.05_0.08": true,
+ "indicators": {
+  "a_Dplus_gt_Dminus": true,
+  "b_q_gt_abs_inv": true,
+  "c_forward_cheaper_in_ILP": false,
+  "c_note": "A- min E < A+ min E in 8 of 9 (n,L) cases of forward-only-h4h5.witness.json; H5 L=2 forward lower"
+ },
+ "H1": "REFUTED as a unique selector",
+ "H2": "only the (q-1)/(q+1) factor: P = T (q+1)/2",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

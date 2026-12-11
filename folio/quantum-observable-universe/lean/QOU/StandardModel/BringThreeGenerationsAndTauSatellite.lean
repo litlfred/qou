@@ -290,6 +290,8 @@ end BranchedCoverConeHolonomy
 
 section QuantumDimensionAndKoideProtection
 
+variable {F : Type*} [Field F]
+
 /-- Balanced quantum integer `[k]_q = (q^k - q^{-k}) / (q - q⁻¹)` for `k : ℕ`. -/
 def qBal {F : Type*} [Field F] (k : ℕ) (q : F) : F :=
   (q ^ k - (q⁻¹) ^ k) / (q - q⁻¹)
@@ -334,12 +336,31 @@ class KoideTopologicalProtectionHypothesis (F : Type*) [Field F] (q vol41 : F) w
   h_muon_vol41 :
     vAmp ^ 2 * (1 - q⁻¹) ^ 2 = vol41 * uAmp ^ 2
 
+/-- **Constructive Discharge of `KoideTopologicalProtectionHypothesis` (`def`, never `instance`):**
+Constructs `KoideTopologicalProtectionHypothesis F q vol41` over any `[Field F] [CharZero F]`
+directly from `[B : KoideSingletDoubletEquipartitionBridge F]` (discharged by open-strand cyclic
+trace uniqueness), non-zero electron amplitude `B.leptonRootMass 0 ≠ 0`, and the figure-eight
+saddle pin `(B.leptonRootMass 1)² (1 - q⁻¹)² = vol41 · (B.leptonRootMass 0)²`. -/
+def koideTopologicalProtection_of_bridge_and_vol41 [CharZero F] (q vol41 : F)
+    [B : KoideSingletDoubletEquipartition.KoideSingletDoubletEquipartitionBridge F]
+    (hu0 : B.leptonRootMass 0 ≠ 0)
+    (hmu : (B.leptonRootMass 1) ^ 2 * (1 - q⁻¹) ^ 2 = vol41 * (B.leptonRootMass 0) ^ 2) :
+    KoideTopologicalProtectionHypothesis F q vol41 where
+  uAmp := B.leptonRootMass 0
+  vAmp := B.leptonRootMass 1
+  xAmp := B.leptonRootMass 2
+  h_u_ne_zero := hu0
+  h_protected_koide :=
+    (KoideSingletDoubletEquipartition.bridge_implies_resolvent_and_quartic
+      (fun z hz => (mul_eq_zero.mp hz).resolve_left (by norm_num))).1
+  h_muon_vol41 := hmu
+
 /-- **Derived Monic $\sqrt{m_\tau / m_e}$ Quadratic Resolvent Welded to $\mathrm{Vol}(4_1)/\hbar_q^2$**:
     Under `[h : KoideTopologicalProtectionHypothesis F q vol41]`, the normalized root ratios
     `r_μ = h.vAmp / h.uAmp` and `r_τ = h.xAmp / h.uAmp` satisfy BOTH `r_μ² = vol41 / (1 - q⁻¹)²`
     AND the parameter-free monic Koide quadratic `r_τ² - 4(1 + r_μ) r_τ + (1 + r_μ² - 4 r_μ) = 0`. -/
 theorem tau_sqrt_ratio_resolvent_from_vol41
-    {F : Type*} [Field F] (q vol41 : F) (hq1 : 1 - q⁻¹ ≠ 0)
+    (q vol41 : F) (hq1 : 1 - q⁻¹ ≠ 0)
     [h : KoideTopologicalProtectionHypothesis F q vol41] :
     let rMu := h.vAmp / h.uAmp
     let rTau := h.xAmp / h.uAmp

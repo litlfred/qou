@@ -1,0 +1,209 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic
+import HeckeTemperleyLieb.OcneanuWeight
+import BraidKnotOctonion.TwoRowDimCatalan
+import BraidKnotOctonion.BorromeanMarkovTrace
+import QOU.Nuclear.WeightedTraceSide
+import QOU.Nuclear.PairTermSectorSymmetry
+import QOU.Nuclear.NeutralExchangeSplit
+import QOU.Nuclear.CoulombNeedsZRemoval
+import QOU.MassTheory.QuarkChargeReduction
+import QOU.Core.CrossNucleonPairWedderburnZRemoval
+
+/-!
+# All-`q` `H₇(q), H₈(q)` Two-Row Wedderburn Pair Identities, Coideal Killing-Norm Hypercharge Slope `1/2`, and Separated-Hadron `Z`-Channel Removal: the field and real-place remainder
+
+The algebraic part of this module lives in `QOU.Core.CrossNucleonPairWedderburnZRemoval` (same
+namespace, same declaration names), over a commutative ring with `q⁻¹ = Ring.inverse q`: the
+two-row Wedderburn accounting (`zD`, `zDBar`, `twoRowWeightD`, the `H₇`/`H₈` weight and generator
+sums), the weighted-trace extension (`rightTrace_*_norm_*`, `rightTrace2_*`, `leftChainOp_*`), the
+pair parameter `alphaSix`, `alphaSix_add_betaSix` and the pinned-`α₆` Coulomb exclusion
+`h7_h8_pinned_alphaSix_not_coulomb` (over a domain), the cross-cluster skein identities, and
+§3, the split-bundle hypercharge traces, the `3/8` mixing ratio, the GMN slope and the anomaly
+cancellation, written without fractions in integer units (`2T₃`, `3Y`, `6Q`; owner ruling
+2026-12-07), and §4, the `Z`-channel residuals on the cleared exchange
+`exchC = 4(g² + g'²)·exch` (per-theorem strangler, `skills/local/qou-lean-rules.md` §7e;
+milestone `qou-tnz0`). The earlier field forms of §3 and §4 are in the Recycle Bin
+(`fsh-guts/retired-lean/nuclear/`).
+
+This file keeps the archimedean Yukawa decoupling bound and the `ℝ` residuals it uses.
+
+Archimedean step: T2 sixty_five_div_twenty_four_le_exp_one
+-/
+
+namespace QOU.QBeta.CrossNucleonPairWedderburnZRemoval
+
+open scoped BigOperators
+open QOU.Mathlib (ballot dimHLF_two_row_sq_sum)
+open QOU.SchurWeyl (ocneanuWeight ocneanuWeight_conventionD_eq_zero_of_three_rows)
+open QOU.QBeta.WeightedTraceSide (Kw R Rinv rightTrace leftTrace rightTrace_R rightTrace_Rinv
+  leftTrace_R)
+open QOU.QBeta.PairTermSectorSymmetry (pairTerm not_coulomb_of_pinned_alpha)
+open QOU.QBeta.CoulombNeedsZRemoval (exch CoulombShape coulombShape_iff_Z_removed)
+open QOU.MassTheory.QuarkChargeReduction (qu qd charges_of_c)
+
+section YukawaZDecouplingArchimedean
+
+/-- The `ℝ` residuals of `CoulombNeedsZRemoval.exch` (the cleared form over a commutative ring
+is `QOU.Core`'s `exch_residuals_exact`, on `exchC = 4(g² + g'²)·exch`). -/
+theorem exch_residuals_exact_real (g2 gp2 lam : ℝ) (hs : g2 + gp2 ≠ 0) :
+    let e2 := g2 * gp2 / (g2 + gp2)
+    exch g2 gp2 lam (-1 / 2) (-1 / 2) = lam * (g2 + gp2) / 4 ∧
+    exch g2 gp2 lam (1 / 2) (-1 / 2) = -lam * (g2 - gp2) / 4 ∧
+    exch g2 gp2 lam (-1 / 2) (1 / 2) = -lam * (g2 - gp2) / 4 ∧
+    exch g2 gp2 lam (1 / 2) (1 / 2) - e2 = lam * (g2 - gp2) ^ 2 / (4 * (g2 + gp2)) := by
+  dsimp only
+  unfold exch QOU.QBeta.CoulombNeedsZRemoval.q
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (field_simp; ring)
+
+/-- Massive-`Z` Yukawa suppression factor `λ(x) = exp(-x)` at dimensionless Compton separation
+`x = M_Z r / (ℏ c)`. -/
+noncomputable def yukawaZ (x : ℝ) : ℝ := Real.exp (-x)
+
+/-- Degree-4 Taylor lower bound `65 / 24 ≤ exp 1`. -/
+theorem sixty_five_div_twenty_four_le_exp_one : (65 / 24 : ℝ) ≤ Real.exp 1 := by
+  have h := Real.sum_le_exp_of_nonneg (by positivity : (0 : ℝ) ≤ 1) 5
+  have hsum : (∑ i ∈ Finset.range 5, (1 : ℝ) ^ i / i.factorial) = 65 / 24 := by
+    simp [Finset.sum_range_succ, Nat.factorial]
+    norm_num
+  linarith
+
+/-- Elementary rational-power certificate `10²⁸² < exp 653` without numerical axioms. -/
+theorem ten_pow_282_lt_exp_653 : (10 : ℝ) ^ (282 : ℕ) < Real.exp 653 := by
+  have he1 : (65 / 24 : ℝ) ≤ Real.exp 1 := sixty_five_div_twenty_four_le_exp_one
+  have h37 : (10 : ℝ) ^ (16 : ℕ) < (65 / 24 : ℝ) ^ (37 : ℕ) := by norm_num
+  have h24 : (10 : ℝ) ^ (10 : ℕ) < (65 / 24 : ℝ) ^ (24 : ℕ) := by norm_num
+  have h629 : ((10 : ℝ) ^ (16 : ℕ)) ^ (17 : ℕ) < ((65 / 24 : ℝ) ^ (37 : ℕ)) ^ (17 : ℕ) :=
+    pow_lt_pow_left₀ h37 (by positivity) (by decide)
+  have h282 : (10 : ℝ) ^ (282 : ℕ) < (65 / 24 : ℝ) ^ (653 : ℕ) := by
+    calc
+      (10 : ℝ) ^ (282 : ℕ) = ((10 : ℝ) ^ (16 : ℕ)) ^ (17 : ℕ) * (10 : ℝ) ^ (10 : ℕ) := by
+            rw [← pow_mul, ← pow_add]
+      _ < ((65 / 24 : ℝ) ^ (37 : ℕ)) ^ (17 : ℕ) * (65 / 24 : ℝ) ^ (24 : ℕ) :=
+            mul_lt_mul'' h629 h24 (by positivity) (by positivity)
+      _ = (65 / 24 : ℝ) ^ (653 : ℕ) := by
+            rw [← pow_mul, ← pow_add]
+  have hexp653 : (65 / 24 : ℝ) ^ (653 : ℕ) ≤ Real.exp 653 := by
+    calc
+      (65 / 24 : ℝ) ^ (653 : ℕ) ≤ (Real.exp 1) ^ (653 : ℕ) :=
+            pow_le_pow_left₀ (by positivity) he1 653
+      _ = Real.exp 653 := by
+            rw [← Real.exp_nat_mul]
+            norm_num
+  exact lt_of_lt_of_le h282 hexp653
+
+/-- **Exponential `Z`-Channel Suppression (`0 < λ(x) < 10⁻²⁸² < 10⁻²⁸⁰` for All `x ≥ 653`):**
+Purely mathematical exponential decay bound for any dimensionless separation `x ≥ 653` (evaluated
+against physical Compton separations strictly in the companion Python probe). -/
+theorem yukawaZ_lt_ten_neg_282 {x : ℝ} (hx : 653 ≤ x) :
+    0 < yukawaZ x ∧ yukawaZ x < (10 : ℝ) ^ (-282 : ℤ) ∧ yukawaZ x < (10 : ℝ) ^ (-280 : ℤ) := by
+  unfold yukawaZ
+  have hpos : 0 < Real.exp (-x) := Real.exp_pos (-x)
+  have hgt : (10 : ℝ) ^ (282 : ℕ) < Real.exp x :=
+    lt_of_lt_of_le ten_pow_282_lt_exp_653 (Real.exp_le_exp.mpr hx)
+  have hlt282 : Real.exp (-x) < (10 : ℝ) ^ (-282 : ℤ) := by
+    have hz : (10 : ℝ) ^ (-282 : ℤ) = ((10 : ℝ) ^ (282 : ℕ))⁻¹ := by
+      rw [show (-282 : ℤ) = -(282 : ℕ) by rfl, zpow_neg, zpow_natCast]
+    rw [Real.exp_neg, hz]
+    exact inv_strictAnti₀ (by positivity) hgt
+  have hp282 : 0 < (10 : ℝ) ^ (-282 : ℤ) := zpow_pos (by positivity) (-282)
+  have h100_eq : (10 : ℝ) ^ (-280 : ℤ) = 100 * (10 : ℝ) ^ (-282 : ℤ) := by
+    rw [show (-280 : ℤ) = -282 + 2 by norm_num, zpow_add₀ (by norm_num)]
+    norm_num
+    ring
+  have h280 : (10 : ℝ) ^ (-282 : ℤ) < (10 : ℝ) ^ (-280 : ℤ) := by linarith
+  exact ⟨hpos, hlt282, lt_trans hlt282 h280⟩
+
+/-- **Separated-Hadron `> 280`-Digit Pure-Coulomb Isolation (`pp : pn : nn = 1 : 0 : 0`):**
+For any electroweak couplings in the cone `(1/4) g² ≤ g'² ≤ g²` (containing the unrenormalized
+`SU(5)` ratio `g'² = (3/5) g²`) and any dimensionless separation `x ≥ 653`, the photon coupling
+`e² = g² g'² / (g² + g'²)` is strictly positive and all neutral-current `Z`-contamination terms in
+`exch g2 gp2 (yukawaZ x)` are suppressed relative to `e²` below `10⁻²⁸⁰`:
+`|(pp - e²)/e²| < 10⁻²⁸⁰`, `|pn/e²| < 10⁻²⁸⁰`, `|nn/e²| < 10⁻²⁸⁰`, and `|(pn - nn)/e²| < 10⁻²⁸⁰`. -/
+theorem nuclear_z_channel_coulomb_isolation_280_digits {g2 gp2 x : ℝ}
+    (hg : 0 < g2) (hlo : (1 / 4) * g2 ≤ gp2) (hhi : gp2 ≤ g2) (hx : 653 ≤ x) :
+    let e2 := g2 * gp2 / (g2 + gp2)
+    let lam := yukawaZ x
+    0 < e2 ∧
+    |exch g2 gp2 lam (1 / 2) (1 / 2) - e2| / e2 < (10 : ℝ) ^ (-280 : ℤ) ∧
+    |exch g2 gp2 lam (1 / 2) (-1 / 2)| / e2 < (10 : ℝ) ^ (-280 : ℤ) ∧
+    |exch g2 gp2 lam (-1 / 2) (-1 / 2)| / e2 < (10 : ℝ) ^ (-280 : ℤ) ∧
+    |exch g2 gp2 lam (1 / 2) (-1 / 2) - exch g2 gp2 lam (-1 / 2) (-1 / 2)| / e2 <
+      (10 : ℝ) ^ (-280 : ℤ) := by
+  dsimp only
+  have hgp : 0 < gp2 := by linarith
+  have hs_pos : 0 < g2 + gp2 := by linarith
+  have hs : g2 + gp2 ≠ 0 := hs_pos.ne'
+  have h2 : (2 : ℝ) ≠ 0 := by norm_num
+  set e2 : ℝ := g2 * gp2 / (g2 + gp2)
+  have he2 : 0 < e2 := div_pos (mul_pos hg hgp) hs_pos
+  obtain ⟨hlam_pos, hlam_lt, -⟩ := yukawaZ_lt_ten_neg_282 hx
+  obtain ⟨hnn, hpn, -, hpp⟩ := exch_residuals_exact_real g2 gp2 (yukawaZ x) hs
+  have hpnsub := QOU.QBeta.CoulombNeedsZRemoval.pn_sub_nn g2 gp2 (yukawaZ x) hs h2
+  have he2_ge : g2 / 8 ≤ e2 := by
+    unfold e2
+    rw [le_div_iff₀ hs_pos]
+    nlinarith
+  have hsum_le : (g2 + gp2) / (4 * e2) ≤ 4 := by
+    rw [div_le_iff₀ (by positivity)]
+    nlinarith
+  have hp282 : 0 < (10 : ℝ) ^ (-282 : ℤ) := zpow_pos (by positivity) (-282)
+  have h100_eq : (10 : ℝ) ^ (-280 : ℤ) = 100 * (10 : ℝ) ^ (-282 : ℤ) := by
+    rw [show (-280 : ℤ) = -282 + 2 by norm_num, zpow_add₀ (by norm_num)]
+    norm_num
+    ring
+  have h100 : 4 * yukawaZ x < (10 : ℝ) ^ (-280 : ℤ) := by linarith
+  have hdiff_nonneg : 0 ≤ g2 - gp2 := by linarith
+  refine ⟨he2, ?_, ?_, ?_, ?_⟩
+  · rw [hpp, abs_of_nonneg (by positivity)]
+    have hle : yukawaZ x * (g2 - gp2) ^ 2 / (4 * (g2 + gp2)) / e2 ≤ 4 * yukawaZ x := by
+      have hsq : (g2 - gp2) ^ 2 ≤ (g2 + gp2) ^ 2 := by nlinarith
+      have hnum_le : yukawaZ x * (g2 - gp2) ^ 2 ≤ yukawaZ x * (g2 + gp2) ^ 2 :=
+        mul_le_mul_of_nonneg_left hsq hlam_pos.le
+      have hstep :
+          yukawaZ x * (g2 - gp2) ^ 2 / (4 * (g2 + gp2)) ≤ yukawaZ x * (g2 + gp2) / 4 := by
+        calc
+          yukawaZ x * (g2 - gp2) ^ 2 / (4 * (g2 + gp2))
+            ≤ yukawaZ x * (g2 + gp2) ^ 2 / (4 * (g2 + gp2)) :=
+                div_le_div_of_nonneg_right hnum_le (by positivity)
+          _ = yukawaZ x * (g2 + gp2) / 4 := by field_simp
+      rw [div_le_iff₀ he2]
+      calc
+        yukawaZ x * (g2 - gp2) ^ 2 / (4 * (g2 + gp2))
+          ≤ yukawaZ x * (g2 + gp2) / 4 := hstep
+        _ = yukawaZ x * ((g2 + gp2) / (4 * e2)) * e2 := by field_simp
+        _ ≤ yukawaZ x * 4 * e2 :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsum_le hlam_pos.le) he2.le
+        _ = 4 * yukawaZ x * e2 := by ring
+    exact lt_of_le_of_lt hle h100
+  · rw [hpn, show -yukawaZ x * (g2 - gp2) / 4 = -(yukawaZ x * (g2 - gp2) / 4) by ring,
+      abs_neg, abs_of_nonneg (by positivity)]
+    have hle : yukawaZ x * (g2 - gp2) / 4 / e2 ≤ 4 * yukawaZ x := by
+      rw [div_le_iff₀ he2]
+      have h2' : yukawaZ x * (g2 - gp2) / 4 ≤ yukawaZ x * (g2 + gp2) / 4 := by nlinarith
+      calc
+        yukawaZ x * (g2 - gp2) / 4 ≤ yukawaZ x * (g2 + gp2) / 4 := h2'
+        _ = yukawaZ x * ((g2 + gp2) / (4 * e2)) * e2 := by field_simp
+        _ ≤ yukawaZ x * 4 * e2 :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsum_le hlam_pos.le) he2.le
+        _ = 4 * yukawaZ x * e2 := by ring
+    exact lt_of_le_of_lt hle h100
+  · rw [hnn, abs_of_nonneg (by positivity)]
+    have hle : yukawaZ x * (g2 + gp2) / 4 / e2 ≤ 4 * yukawaZ x := by
+      rw [div_le_iff₀ he2]
+      calc
+        yukawaZ x * (g2 + gp2) / 4 = yukawaZ x * ((g2 + gp2) / (4 * e2)) * e2 := by field_simp
+        _ ≤ yukawaZ x * 4 * e2 :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsum_le hlam_pos.le) he2.le
+        _ = 4 * yukawaZ x * e2 := by ring
+    exact lt_of_le_of_lt hle h100
+  · rw [hpnsub, abs_neg, abs_of_nonneg (by positivity)]
+    have hle : yukawaZ x * g2 / 2 / e2 ≤ 4 * yukawaZ x := by
+      rw [div_le_iff₀ he2]
+      nlinarith
+    exact lt_of_le_of_lt hle h100
+
+end YukawaZDecouplingArchimedean
+
+end QOU.QBeta.CrossNucleonPairWedderburnZRemoval

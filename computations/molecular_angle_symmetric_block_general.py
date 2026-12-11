@@ -26,6 +26,9 @@ hydrides and compare to observed — NO per-molecule tuning.
 Refs: rem:h2o-c2v-from-projector; h2o_angle_q2_symmetric_block.py.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -46,7 +49,7 @@ from witness_base import WitnessBuilder
 from q_parameter import Q as q0
 
 # observed X–A–X angles (deg) — comparison only, never inputs
-OBSERVED = {"CH4": 109.47, "NH3": 107.0, "H2O": 104.5, "H2S": 92.1}
+OBSERVED = {"CH4": _NI.TETRAHEDRAL_ANGLE_DEG_2DP, "NH3": 107.0, "H2O": _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK, "H2S": 92.1}
 SPEC = {  # (n_bond, n_lone)
     "CH4": (4, 0), "NH3": (3, 1), "H2O": (2, 2), "H2S": (2, 2),
 }
@@ -139,7 +142,7 @@ def main() -> None:
     w.add_data("second_row_max_abs_miss_deg", max_miss_2row)
     w.add_assertion(
         "CH₄ (no lone pairs) reproduces the tetrahedral reference",
-        computed=bool(abs(rows["CH4"]["predicted_deg"] - 109.47) < 0.5),
+        computed=bool(abs(rows["CH4"]["predicted_deg"] - _NI.TETRAHEDRAL_ANGLE_DEG_2DP) < 0.5),
         expected=True,
         source="AX₄E₀: equal weights ⇒ regular tetrahedron 109.47°",
     )

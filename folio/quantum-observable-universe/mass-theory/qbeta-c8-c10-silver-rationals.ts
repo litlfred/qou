@@ -14,7 +14,7 @@ export default proposition({
     "lean",
   ],
   lean: {
-    ref: "qou:QOU.QBeta.qbeta_c10_at_silver",
+    ref: "qou:QOU.MassTheory.Backing.QBetaC8C10SilverRationals.qbeta_c8_c10_silver_rationals",
     validation: "not_checked",
   },
   computation: {
@@ -24,6 +24,7 @@ export default proposition({
     status: "verified",
   },
   uses: [],
+  proofs: ["prf:qbeta-c8-c10-silver-rationals"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The formalization provides three pure-rational identities closed by `norm_num`." },
     {

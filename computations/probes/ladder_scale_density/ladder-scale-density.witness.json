@@ -1,0 +1,75 @@
+{
+ "results": {
+  "all": {
+   "K1_fcc": {
+    "a_MeV": "11.67321301",
+    "SSE": "20537.138",
+    "pct_decoys_worse": "0.716"
+   },
+   "K2_sphere": {
+    "a_MeV": "8.022391591",
+    "SSE": "11632.741",
+    "pct_decoys_worse": "0.9975"
+   },
+   "K3_coulomb_cell": {
+    "a_MeV": "5.285005709",
+    "SSE": "17006.595",
+    "pct_decoys_worse": "0.7785"
+   },
+   "K4_lattice_band": {
+    "a_MeV": "4.790779367",
+    "SSE": "19077.429",
+    "pct_decoys_worse": "0.7405"
+   },
+   "a_star_diagnostic_MeV": "8.078106806",
+   "SSE_zero": "56598.702",
+   "order": [
+    "K2_sphere",
+    "K3_coulomb_cell",
+    "K4_lattice_band",
+    "K1_fcc"
+   ]
+  },
+  "odd_A": {
+   "K1_fcc": {
+    "a_MeV": "11.67321301",
+    "SSE": "10312.606",
+    "pct_decoys_worse": "0.6845"
+   },
+   "K2_sphere": {
+    "a_MeV": "8.022391591",
+    "SSE": "5308.5441",
+    "pct_decoys_worse": "0.9895"
+   },
+   "K3_coulomb_cell": {
+    "a_MeV": "5.285005709",
+    "SSE": "7538.6088",
+    "pct_decoys_worse": "0.7955"
+   },
+   "K4_lattice_band": {
+    "a_MeV": "4.790779367",
+    "SSE": "8487.607",
+    "pct_decoys_worse": "0.751"
+   },
+   "a_star_diagnostic_MeV": "7.844425173",
+   "SSE_zero": "26348.173",
+   "order": [
+    "K2_sphere",
+    "K3_coulomb_cell",
+    "K4_lattice_band",
+    "K1_fcc"
+   ]
+  }
+ },
+ "predictions_held": {
+  "Q1": true,
+  "Q2": true,
+  "Q3": true,
+  "Q4": true
+ },
+ "c_coulomb_cell": "1.2320524541667639313",
+ "inputs_note": "per_row.json float64 comparison rows; candidate scales at 80 dps",
+ "scope": "(a) diagnostic; nothing wired",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

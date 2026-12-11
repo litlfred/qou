@@ -1,6 +1,6 @@
-import { prose } from "../../schema/builders";
+import { introduction } from "../../schema/builders";
 
-export default prose({
+export default introduction({
   label: "sec:double-slit-intro",
   uses: ["rem:knot-basis-color-content"],
   meta: { position: "opening" },

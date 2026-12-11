@@ -1,0 +1,47 @@
+164 II, 2. Geometrische Interpretation.
+
+$ 2. Classification der Curven und Flächen.
+
+Bemerken wir nunmehr, dass wir die Curven und Flächen unseres
+Raumes (oder tiberhaupt die in ihm gelegenen geometrischen Gebilde)
+nach ihrem Verhalten gegen die 120 Collineationen (3) classificiren
+können. Im Allgemeinen wird eine irreducibele Curve oder Fläche
+durch keine der 120 Operationen in sich übergehen: sie erscheint
+dann als eines von 120 gleichberechtigten Gebilden, deren jedes 'an
+sich und mit Bezug auf das Coordinatenpentaeder dieselben Eigen-
+schaften besitzt. Aber sie kann auch durch die n Transformationen
+einer bestimmten, in der Gesammtheit der 120 Transformationen ent-
+haltenen Untergruppe g in sich verwandelt werden. Dann ist die
+
+Anzahl der coordinirten Gebilde nur noch — jedes einzelne bleibt
+
+bei den n» Transformationen einer Untergruppe unverändert, welche
+mit der Gruppe g innerhalb der Gesammtgruppe gleichberechtigt ist.
+Offenbar treten hier genau dieselben Unterscheidungen auf, die wir
+oben, im vierten Kapitel des ersten Abschnitts, als wir von der Theorie
+der Resolventenbildung handelten, kennen gelernt haben.
+
+Wir wollen diesbezüglich eine bestimmte Terminologie einführen.
+Geht ein Gebilde vermöge sämmtlicher 120 Collineationen in sich
+über, so nennen wir es regulär, halbregulär dagegen, wenn dies nur
+in Bezug auf die 60 Collineationen der Fall ist, welche den geraden
+Vertauschungen der x entsprechen und die wir kurz als die geraden
+Collineationen bezeichnen mögen. In allen anderen Fällen werden
+wir von irregulären Gebilden sprechen. Die halbregulären Gebilde
+gruppiren sich natürlich paarweise zusammen: denn die Gruppe der
+60 geraden Collineationen ist innerhalb der Gesammtgruppe ausge-
+zeichnet; geht also ein erstes Gebilde durch die 60 geraden Colli-
+neationen in sich über, so auch das andere, welches aus ihm durch
+eine beliebige ungerade Collineation entsteht.
+
+Die hier bezeichnete Classification wird für die Zwecke der Glei-
+chungstheorie von Wichtigkeit, indem wir jetzt Gleichungen in Be-
+tracht ziehen, welche Parameter enthalten. ‘Wir wollen diese Parameter
+nur so zählen, wie sie die Verhältnisse z,:%,:%,:%,:x, beeinflussen.
+Haben wir dann eine Gleichung mit einem Parameter, so durchlaufen
+die 120 zugehörigen Raumpunkte x bei Veränderlichkeit des Para-
+meters eine Raumeurve, die vermöge der 120 Collineationen in sich
+selbst verwandelt wird, und die wir das Bild der Gleichung nennen
+wollen. Analog erhalten wir als Bild der Gleichung eine Fläche, so-
+bald die Zahl der wesentlichen Parameter zwei beträgt: auch die
+Fläche geht durch die 120 Collineationen in sich selbst über. Offenbar

@@ -13,7 +13,7 @@ export default example({
   ],
   uses: [
     "thm:descartes",
-    "ex:tannaka-krein-su2",
+    "speculative-open-problems:ex:tannaka-krein-su2",
     "prop:vacuum-state",
   ],
   authorNotes: [

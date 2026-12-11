@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/sec-categorical-mass-foundations-intro",
@@ -14,5 +13,8 @@
   "label": "sec:categorical-mass-foundations-intro",
   "kind": "prose",
   "text": "categorical-mass-foundations-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

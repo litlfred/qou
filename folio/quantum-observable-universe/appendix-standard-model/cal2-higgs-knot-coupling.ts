@@ -5,7 +5,7 @@ export default remark({
   label: "rem:cal2-higgs-knot-coupling",
   title: "The muon-ratio aether proxy as a Higgs-knot volume coupling",
   tags: ["appendix", "standard-model", "higgs", "calibration", "mass"],
-  uses: ["rem:epistemic-status-of-calibrations"],
+  uses: ["rem:epistemic-status-of-calibrations", "conj:electroweak-higgs-torus-link-triplet"],
   authorNotes: [
     {
       kind: "note",

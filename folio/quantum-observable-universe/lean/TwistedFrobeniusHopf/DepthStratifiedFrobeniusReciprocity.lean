@@ -25,7 +25,7 @@ to sit on the k = 3 line is dropped: that block defines w_λ and names no
 knot, so it does not source the 4_1 identification.  The 4_1 result is
 PR #826's empirical test, at the textbook weight.
 
-This Lean file follows the QOU.Infra.Polylogarithm pattern:
+This Lean file follows the Polylogarithm pattern:
 - Concrete `noncomputable def` for the FR-pulled-back weight
   formula (no analytic content needed)
 - Verified arithmetic on the FR pullback (e.g. the

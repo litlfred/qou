@@ -184,7 +184,7 @@ theorem gqf_pade_cleared_identity {R : Type*} [CommRing R]
 
 /-- **Exact Sign Alternation of Gaussian Linear-Quadratic Taylor Coefficients.**
 When `α < 0`, `0 < σ`, and `0 < γ`, `(-1)^{m+1} · a_{m+1} = (-α) σ γ^m > 0` for every `m : ℕ`. -/
-theorem gqf_coeff_alternating_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem gqf_coeff_alternating_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {α σ γ : K} (hα : α < 0) (hσ : 0 < σ) (hγ : 0 < γ) (m : ℕ) :
     0 < (-1 : K) ^ (m + 1) * gqfTaylorCoeff α σ γ m := by
   induction m with

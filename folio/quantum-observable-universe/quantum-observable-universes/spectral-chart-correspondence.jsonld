@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-spectral-chart-correspondence",
@@ -13,7 +12,13 @@
   ],
   "label": "prop:spectral-chart-correspondence",
   "kind": "proposition",
-  "title": "Spectral--chart correspondence: Hecke eigenspaces realise the chart-glue of $\\mathbb{P}_q(V)$",
+  "title": "Spectral--chart correspondence: the chart transition of $\\mathbb{P}_q(V)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-spectral-chart-correspondence"
+  ],
   "cites": [
     "references/kassel1995",
     "references/woronowicz1988"
@@ -26,7 +31,7 @@
     "substrate-parameter",
     "categorical"
   ],
-  "leanRef": "qou:QOU.spectral_chart_correspondence",
+  "leanRef": "qou:QOU.SpectralChartCorrespondence.spectral_chart_correspondence",
   "text": "spectral-chart-correspondence.md",
   "leanSource": "spectral-chart-correspondence.lean",
   "provenance": "authored"

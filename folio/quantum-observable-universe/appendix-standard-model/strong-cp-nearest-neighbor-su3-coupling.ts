@@ -1,0 +1,35 @@
+import { conjecture } from "../../schema/builders";
+
+export default conjecture({
+  label: "conj:strong-cp-nearest-neighbor-su3-coupling",
+  title:
+    "Bar-involution Yang--Mills parity, nearest-neighbor Bring-handle chiral quark mass factorization, and radiative Strong-CP stability without an axion",
+  lean: {
+    ref: "qou:QOU.StandardModel.StrongCPNearestNeighborSU3.StrongCPNearestNeighborSU3Class",
+  },
+  uses: [
+    "thm:nearest-neighbor-complex-cayley-su3",
+    "def:gauge-action-groupoid",
+    "prop:even-strand-generation",
+    "prop:strand-slot-separates-gen1",
+  ],
+  cites: [
+    "ellis-gaillard1979",
+    "vafa-witten1984",
+    "jarlskog1985",
+  ],
+  tags: [
+    "appendix",
+    "standard-model",
+    "strong-cp",
+    "su3",
+    "ckm",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "Explicit `[Conditional]` hypothesis carrier (`StrongCPNearestNeighborSU3Class` in `QOU/StandardModel/StrongCPNearestNeighborSU3.lean`, `0` global instances, bean `qou-w6s1`) coupling bar-involution parity vanishing of $\\theta_{\\mathrm{YM}} = 0$ with nearest-neighbor ($z_{13} = 0$) complex skew-Cayley $\\mathrm{SU}(3)$ chiral generation structure of $(M_u, M_d)$, non-zero CKM Jarlskog CP violation, and three-loop Ellis--Gaillard radiative stability $|\\delta\\bar{\\theta}_{\\mathrm{loop}}| \\ll 10^{-10}$ (witness `computations/standard_model/strong-cp-su3-audit.witness.json`). Zero fitted parameters.",
+    },
+  ],
+});

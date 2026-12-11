@@ -41,18 +41,21 @@ corpus-derived): E1 the lepton strand is a spectator the braid `V³` does not to
 4-strand weight space is `W_N ⊗ ℂ_ℓ`; E2 the derived quantum-trace weighting
 `Tr(K^{⊗4} X (V³ ⊗ 1))/[2]_q⁴`, i.e. `NucleonWeightSpaceQTrace`'s rule at `n = 4`. The lepton `K`
 weight is `q` (ν) or `q⁻¹` (e⁻), so both final states carry `K`-weight `q⁻¹·q = q·q⁻¹ = 1`.
+All charges in §C are whole numbers: single strands in third-units `3Q` (the electron is `−3`)
+and pairs in ninth-units `(3Q) ⊗ (3Q)`, as in `NucleonWeightSpaceTwoTerm` §8. Each value is `9`
+times its value in charge units.
 * `Q12p_eq_mul` … `Q23n_eq_mul` : the corpus pair matrices are products of the single-strand
   charge matrices defined here.
-* `allPairs4_nNu`, `allPairs4_pE` : the covariant all-pairs insertion is the scalar `−1/3` on
-  `n ⊗ ν` and `−1` on `p ⊗ e⁻`.
-* `covariant_raw_split` : raw split `= −2P(q)/(3q²(q²+1)⁴)`, `P = q¹²−3q¹⁰+3q⁸−5q⁶+3q⁴−3q²+1`
-  (`= 1/8` at `q = 1`).
+* `allPairs4_nNu`, `allPairs4_pE` : the covariant all-pairs insertion is the scalar `−3` on
+  `n ⊗ ν` and `−9` on `p ⊗ e⁻` (`−1/3` and `−1` in charge units).
+* `covariant_raw_split` : raw split `= −6P(q)/(q²(q²+1)⁴)`, `P = q¹²−3q¹⁰+3q⁸−5q⁶+3q⁴−3q²+1`
+  (`= 9/8` at `q = 1`; `1/8` in charge units).
 * `connTrace_smul_one`, `covariant_connected_split` : the connected subtraction removes every
   scalar insertion, so the connected covariant split is `0`. **The pairwise term that escapes
   the no-go lives entirely in the static part that the scored "connected" convention discards.**
 * `trace_Q3p_borromeanV3`, `adjacent_raw_split` : the non-covariant adjacent `Q₁₂ + Q₂₃ + Q₃₄`
   (labelled comparison, not braid-covariant, #8552) gives
-  `(3q¹⁰ − 10q⁸ + 13q⁶ − 8q⁴ + 4q² − 1)/(3(q²+1)⁴)` raw.
+  `3(3q¹⁰ − 10q⁸ + 13q⁶ − 8q⁴ + 4q² − 1)/(q²+1)⁴` raw.
 
 ## What is NOT claimed
 
@@ -190,47 +193,43 @@ theorem nucleon_em_split_neg {S : Type*} [Field S] [LinearOrder S] [IsStrictOrde
 
 /-! ## §C. The corpus two-term insertion with one spectator lepton strand -/
 
-/-- Single-strand quark charges on the proton `(2,1)` space, basis `uud, udu, duu`. -/
-def Q1p : Matrix (Fin 3) (Fin 3) R := !![2 / 3, 0, 0; 0, 2 / 3, 0; 0, 0, -1 / 3]
-def Q2p : Matrix (Fin 3) (Fin 3) R := !![2 / 3, 0, 0; 0, -1 / 3, 0; 0, 0, 2 / 3]
-def Q3p : Matrix (Fin 3) (Fin 3) R := !![-1 / 3, 0, 0; 0, 2 / 3, 0; 0, 0, 2 / 3]
-/-- Single-strand quark charges on the neutron `(1,2)` space, basis `udd, dud, ddu`. -/
-def Q1n : Matrix (Fin 3) (Fin 3) R := !![2 / 3, 0, 0; 0, -1 / 3, 0; 0, 0, -1 / 3]
-def Q2n : Matrix (Fin 3) (Fin 3) R := !![-1 / 3, 0, 0; 0, 2 / 3, 0; 0, 0, -1 / 3]
-def Q3n : Matrix (Fin 3) (Fin 3) R := !![-1 / 3, 0, 0; 0, -1 / 3, 0; 0, 0, 2 / 3]
+/-- Single-strand quark charges in third-units (`3Q`) on the proton `(2,1)` space, basis
+`uud, udu, duu`; the pair operators of `NucleonWeightSpaceTwoTerm` are in ninth-units
+`(3Q) ⊗ (3Q)`, so `Q₁₂ = Q₁ Q₂` holds with no fraction. -/
+def Q1p : Matrix (Fin 3) (Fin 3) R := !![2, 0, 0; 0, 2, 0; 0, 0, -1]
+def Q2p : Matrix (Fin 3) (Fin 3) R := !![2, 0, 0; 0, -1, 0; 0, 0, 2]
+def Q3p : Matrix (Fin 3) (Fin 3) R := !![-1, 0, 0; 0, 2, 0; 0, 0, 2]
+/-- Single-strand quark charges in third-units (`3Q`) on the neutron `(1,2)` space, basis
+`udd, dud, ddu`. -/
+def Q1n : Matrix (Fin 3) (Fin 3) R := !![2, 0, 0; 0, -1, 0; 0, 0, -1]
+def Q2n : Matrix (Fin 3) (Fin 3) R := !![-1, 0, 0; 0, 2, 0; 0, 0, -1]
+def Q3n : Matrix (Fin 3) (Fin 3) R := !![-1, 0, 0; 0, -1, 0; 0, 0, 2]
 
 section consistency
-variable (h3 : (3 : R) ≠ 0)
-include h3
 
 theorem Q12p_eq_mul : (Q12p : Matrix (Fin 3) (Fin 3) R) = Q1p * Q2p := by
-  have h9 : (9 : R) = 3 * 3 := by ring
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Q12p, Q1p, Q2p, Matrix.mul_apply, Fin.sum_univ_three] <;> rw [h9] <;> field_simp <;> try ring
+    simp [Q12p, Q1p, Q2p, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
 theorem Q23p_eq_mul : (Q23p : Matrix (Fin 3) (Fin 3) R) = Q2p * Q3p := by
-  have h9 : (9 : R) = 3 * 3 := by ring
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Q23p, Q2p, Q3p, Matrix.mul_apply, Fin.sum_univ_three] <;> rw [h9] <;> field_simp <;> try ring
+    simp [Q23p, Q2p, Q3p, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
 theorem Q13p_eq_mul : (Q13p : Matrix (Fin 3) (Fin 3) R) = Q1p * Q3p := by
-  have h9 : (9 : R) = 3 * 3 := by ring
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Q13p, Q1p, Q3p, Matrix.mul_apply, Fin.sum_univ_three] <;> rw [h9] <;> field_simp <;> try ring
+    simp [Q13p, Q1p, Q3p, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
 theorem Q12n_eq_mul : (Q12n : Matrix (Fin 3) (Fin 3) R) = Q1n * Q2n := by
-  have h9 : (9 : R) = 3 * 3 := by ring
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Q12n, Q1n, Q2n, Matrix.mul_apply, Fin.sum_univ_three] <;> rw [h9] <;> field_simp <;> try ring
+    simp [Q12n, Q1n, Q2n, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
 theorem Q23n_eq_mul : (Q23n : Matrix (Fin 3) (Fin 3) R) = Q2n * Q3n := by
-  have h9 : (9 : R) = 3 * 3 := by ring
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Q23n, Q2n, Q3n, Matrix.mul_apply, Fin.sum_univ_three] <;> rw [h9] <;> field_simp <;> try ring
+    simp [Q23n, Q2n, Q3n, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
 theorem Q13n_eq_mul : (Q13n : Matrix (Fin 3) (Fin 3) R) = Q1n * Q3n := by
-  have h9 : (9 : R) = 3 * 3 := by ring
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Q13n, Q1n, Q3n, Matrix.mul_apply, Fin.sum_univ_three] <;> rw [h9] <;> field_simp <;> try ring
+    simp [Q13n, Q1n, Q3n, Matrix.mul_apply, Fin.sum_univ_three] <;> norm_num
 
 end consistency
 
-/-- Covariant all-pairs insertion on `W_N ⊗ ℂ_ℓ`, lepton charge `cl`. -/
+/-- Covariant all-pairs insertion on `W_N ⊗ ℂ_ℓ`, lepton charge `cl` in third-units (the
+electron is `cl = -3`); the whole insertion is in ninth-units. -/
 def allPairs4 (Q12 Q23 Q13 Q1 Q2 Q3 : Matrix (Fin 3) (Fin 3) R) (cl : R) :
     Matrix (Fin 3) (Fin 3) R :=
   Q12 + Q23 + Q13 + cl • (Q1 + Q2 + Q3)
@@ -239,33 +238,32 @@ def allPairs4 (Q12 Q23 Q13 Q1 Q2 Q3 : Matrix (Fin 3) (Fin 3) R) (cl : R) :
 def adjacent4 (Q12 Q23 Q3 : Matrix (Fin 3) (Fin 3) R) (cl : R) : Matrix (Fin 3) (Fin 3) R :=
   Q12 + Q23 + cl • Q3
 
-theorem allPairs4_nNu (h3 : (3 : R) ≠ 0) :
-    allPairs4 Q12n Q23n Q13n Q1n Q2n Q3n (0 : R) = (-1 / 3 : R) • (1 : Matrix (Fin 3) (Fin 3) R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+theorem allPairs4_nNu :
+    allPairs4 Q12n Q23n Q13n Q1n Q2n Q3n (0 : R) = (-3 : R) • (1 : Matrix (Fin 3) (Fin 3) R) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [allPairs4, Q12n, Q23n, Q13n] <;> rw [h9] <;> field_simp <;> try ring
+    simp [allPairs4, Q12n, Q23n, Q13n] <;> norm_num
 
-theorem allPairs4_pE (h3 : (3 : R) ≠ 0) :
-    allPairs4 Q12p Q23p Q13p Q1p Q2p Q3p (-1 : R) = (-1 : R) • (1 : Matrix (Fin 3) (Fin 3) R) := by
-  have h9 : (9 : R) = 3 * 3 := by ring
+theorem allPairs4_pE :
+    allPairs4 Q12p Q23p Q13p Q1p Q2p Q3p (-3 : R) = (-9 : R) • (1 : Matrix (Fin 3) (Fin 3) R) := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [allPairs4, Q12p, Q23p, Q13p, Q1p, Q2p, Q3p] <;> rw [h9] <;> field_simp <;> try ring
+    simp [allPairs4, Q12p, Q23p, Q13p, Q1p, Q2p, Q3p] <;> norm_num
 
 private theorem qdim4 (q : R) (hq : q ≠ 0) : (q + q⁻¹) ^ 4 = (q ^ 2 + 1) ^ 4 / q ^ 4 := by
   field_simp
   try ring
 
 /-- **Raw covariant split** with the spectator lepton (premises E1, E2). -/
-theorem covariant_raw_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem covariant_raw_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     (q⁻¹ * q) * trace (allPairs4 Q12n Q23n Q13n Q1n Q2n Q3n (0 : R) * borromeanV3B q) /
           (q + q⁻¹) ^ 4 -
-        (q * q⁻¹) * trace (allPairs4 Q12p Q23p Q13p Q1p Q2p Q3p (-1 : R) * borromeanV3A q) /
+        (q * q⁻¹) * trace (allPairs4 Q12p Q23p Q13p Q1p Q2p Q3p (-3 : R) * borromeanV3A q) /
           (q + q⁻¹) ^ 4 =
-      -2 * (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) /
-        (3 * q ^ 2 * (q ^ 2 + 1) ^ 4) := by
-  rw [allPairs4_nNu h3, allPairs4_pE h3]
+      -6 * (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) /
+        (q ^ 2 * (q ^ 2 + 1) ^ 4) := by
+  rw [allPairs4_nNu, allPairs4_pE]
   simp only [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
-  rw [trace_borromeanV3B q hq, trace_borromeanV3A q hq, qdim4 q hq]
+  rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit, qdim4 q hq]
+  simp only [Ring.inverse_eq_inv']
   field_simp; ring
 
 /-- Connected trace: the scalar part `tr X / 3` of the insertion removed. -/
@@ -282,28 +280,28 @@ theorem connTrace_smul_one (h3 : (3 : R) ≠ 0) (c : R) (V : Matrix (Fin 3) (Fin
 /-- **The connected covariant split vanishes** (with the spectator lepton). -/
 theorem covariant_connected_split (q : R) (h3 : (3 : R) ≠ 0) :
     (q⁻¹ * q) * connTrace (allPairs4 Q12n Q23n Q13n Q1n Q2n Q3n (0 : R)) (borromeanV3B q) -
-        (q * q⁻¹) * connTrace (allPairs4 Q12p Q23p Q13p Q1p Q2p Q3p (-1 : R)) (borromeanV3A q) =
+        (q * q⁻¹) * connTrace (allPairs4 Q12p Q23p Q13p Q1p Q2p Q3p (-3 : R)) (borromeanV3A q) =
       0 := by
-  rw [allPairs4_nNu h3, allPairs4_pE h3, connTrace_smul_one h3, connTrace_smul_one h3]; ring
+  rw [allPairs4_nNu, allPairs4_pE, connTrace_smul_one h3, connTrace_smul_one h3]; ring
 
-theorem trace_Q3p_borromeanV3 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem trace_Q3p_borromeanV3 (q : R) (hq : q ≠ 0) :
     trace (Q3p * borromeanV3A q) =
-      (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 + 4 * q ^ 6 - 6 * q ^ 4 + 6 * q ^ 2 - 2) / (3 * q ^ 6) := by
+      (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 + 4 * q ^ 6 - 6 * q ^ 4 + 6 * q ^ 2 - 2) / q ^ 6 := by
   simp [Q3p, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three]
   field_simp; ring
 
 /-- **Raw adjacent split** `Q₁₂ + Q₂₃ + Q₃₄` (non-covariant comparison). -/
-theorem adjacent_raw_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem adjacent_raw_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     (q⁻¹ * q) * trace (adjacent4 Q12n Q23n Q3n (0 : R) * borromeanV3B q) / (q + q⁻¹) ^ 4 -
-        (q * q⁻¹) * trace (adjacent4 Q12p Q23p Q3p (-1 : R) * borromeanV3A q) / (q + q⁻¹) ^ 4 =
-      (3 * q ^ 10 - 10 * q ^ 8 + 13 * q ^ 6 - 8 * q ^ 4 + 4 * q ^ 2 - 1) /
-        (3 * (q ^ 2 + 1) ^ 4) := by
+        (q * q⁻¹) * trace (adjacent4 Q12p Q23p Q3p (-3 : R) * borromeanV3A q) / (q + q⁻¹) ^ 4 =
+      3 * (3 * q ^ 10 - 10 * q ^ 8 + 13 * q ^ 6 - 8 * q ^ 4 + 4 * q ^ 2 - 1) /
+        ((q ^ 2 + 1) ^ 4) := by
   simp only [adjacent4, zero_smul, add_zero, Matrix.add_mul, Matrix.smul_mul, Matrix.trace_add,
     Matrix.trace_smul, smul_eq_mul]
-  rw [← Matrix.trace_add, ← Matrix.add_mul, trace_QAdjn_borromeanV3 q hq h3,
-    ← Matrix.trace_add, ← Matrix.add_mul, trace_QAdjp_borromeanV3 q hq h3,
-    trace_Q3p_borromeanV3 q hq h3, qdim4 q hq]
-  have h9 : (9 : R) = 3 * 3 := by ring
-  rw [h9]; field_simp; ring
+  rw [← Matrix.trace_add, ← Matrix.add_mul, trace_QAdjn_borromeanV3 q hq.isUnit,
+    ← Matrix.trace_add, ← Matrix.add_mul, trace_QAdjp_borromeanV3 q hq.isUnit,
+    trace_Q3p_borromeanV3 q hq, qdim4 q hq]
+  simp only [Ring.inverse_eq_inv']
+  field_simp; ring
 
 end QOU.QuarkState.PairwiseChargeEnergyBeta

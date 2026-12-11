@@ -42,6 +42,11 @@ export default conjecture({
   },
   authorNotes: [
     {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **KNOWN-THEOREM (math part).** Every alternating polynomial is the Vandermonde times a symmetric one (classical, any domain of characteristic ≠ 2). The S₃ monodromy is a computation. The identification with a baryon integrand is a definition. Lean proves the Vandermonde expansion. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
       kind: "refined-framing",
       date: "2026-11-20",
       body: "Owner ruling 2026-11-20 (bean `qou-w8cg`): the statement said the product $\\prod_k dc_k/dz$ is the sign-isotype projection. That product is symmetric under sheet exchange, so it lies in the trivial isotype; the sign only appears on $e_1 \\wedge e_2 \\wedge e_3$ before the non-equivariant identification with $R$. Restated with $\\lambda_{\\mathrm{baryon}}$ the Vandermonde in the velocities, which is what the Lean proves. Also removed: the claim that $\\sum_{k \\neq l} (dc_k/dz)(c_l + z)$ projects onto the standard isotype (that sum is symmetric too), and, in the proof sketch, the step $\\prod_k dc_k/dz = \\pm V_3/\\Delta$ with its corollary $(\\prod_k dc_k/dz)^2 = 1/\\Delta$, which do not follow. Whether the physical baryon occupies $\\mathrm{Alt}^3$ remains an input.",

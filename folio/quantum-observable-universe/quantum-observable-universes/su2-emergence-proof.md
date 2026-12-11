@@ -1,22 +1,9 @@
-The argument proceeds in two steps, combined to identify $G$.
+**Proof.** The theorem has two conclusions, and they come from different hypotheses. The rank $N = 2$ is a counting statement about the antisymmetric square of $V$ and uses only the volume hypothesis (1) and the rank-naturality hypothesis (3). The containment $G \subseteq \mathrm{SU}(N)$ is a statement about individual matrices and uses only the realisation hypothesis (2). The proof treats them separately and then puts them together.
 
-By ([volume determinant](#lem:su2-emergence-volume-determinant)), the
-volume constraint $\epsilon \colon \Lambda^2 V \to \mathbf{1}$ together
-with naturality of $g \in G$ forces $\det(g_V) = 1$, restricting the
-natural automorphisms from $\mathrm{GL}(2)$ to $\mathrm{SL}(2)$.
+*The rank.* Hypothesis (1) says that $\Lambda^2 V$ is the unit object, so its fibre has dimension one. To turn this into a constraint on $N$ one needs to know how the dimension of $\tau(\Lambda^2 V)$ depends on $N$. Hypothesis (3), the rank-naturality condition of [`conj:fibre-rank-naturality`](#conj:fibre-rank-naturality), says that the two spectral channels of the braiding on $\tau(V) \otimes \tau(V)$ have the same ranks as for the flip on $\mathbb{C}^N$: they add up to $N^2$ and differ by $N$. Solving these two equations gives the antisymmetric rank $r = \binom{N}{2} = N(N-1)/2$. Setting $r = 1$ gives $N^2 - N - 2 = (N-2)(N+1) = 0$, and since $N$ is a natural number, $N = 2$. This is the only place where hypothesis (3) enters. Without it, the braiding could deform the antisymmetric channel so that a fibre of larger dimension also has a rank-one antisymmetric part, and hypothesis (1) would no longer pin down $N$.
 
-By ([dagger unitarity](#lem:su2-emergence-dagger-unitarity)), the
-non-degenerate Frobenius form $\int_A$ induces a positive-definite
-dagger structure preserved by every $g \in G$, giving $G \subseteq
-\mathrm{U}(2)$.
+*The subgroup.* Hypothesis (2) says that each $g \in G$ is an $N \times N$ complex matrix with $g\,g^{\dagger} = 1$ and $\det g = 1$. The first condition says $g \in \mathrm{U}(N)$, the second that $g \in \mathrm{SL}(N, \mathbb{C})$, and $\mathrm{SU}(N)$ is by definition $\mathrm{U}(N) \cap \mathrm{SL}(N, \mathbb{C})$. So $G \subseteq \mathrm{SU}(N)$. This step is valid at every $N$ and uses nothing about the rank.
 
-Combining both constraints:
+*Putting them together.* Substituting $N = 2$ from the first step into the second gives $G \subseteq \mathrm{SU}(2)$. The volume form contributes the determinant condition and the rank; the Frobenius dagger contributes unitarity, which is what makes the group compact. If the Frobenius pairing is indefinite, condition (2) is replaced by preservation of a Hermitian form of signature $(1,1)$, and the same intersection argument gives $\mathrm{SU}(1,1) \cong \mathrm{SL}(2, \mathbb{R})$; this is the split real form of the remark after the statement, and it is not part of the theorem.
 
-$$
-  G =  \mathrm{SL}(2) \cap \mathrm{U}(2)
-  =  \mathrm{SU}(2).
-$$
-
-The volume constraint provides the special-linear condition
-($\det = 1$); the positive-definite dagger structure provides
-the compactness (unitarity). $\square$
+*What the argument assumes.* Two inputs are hypotheses rather than results. The rank step is conditional on [`conj:fibre-rank-naturality`](#conj:fibre-rank-naturality); it enters as hypothesis (3) on the channel ranks, and the classical count $\dim \Lambda^2 V = \binom{N}{2}$ is the special case in which the braiding is the flip. The subgroup step is conditional on the realisation hypothesis (2), that the tensor automorphisms of $\tau$ act by such matrices; the argument does not derive it. The theorem, and its formal counterpart, cover the positive-definite (unitary) case only. $\square$

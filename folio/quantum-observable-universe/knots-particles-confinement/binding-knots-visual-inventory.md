@@ -100,4 +100,4 @@ The zero-parameter Kashaev law $B = \rho_F \cdot \mathrm{Vol}_{\mathrm{hyp}}(K)$
 
 See [Table 2](#tbl:binding-knots-visual-inventory-table2-data).
 
-These are flagged `census-assigned` in the pipeline. This indicates the assignment was selected via census search to match AME binding energies, rather than derived from first principles.
+These are flagged `census-assigned` in the pipeline. This indicates the assignment was selected via census search to match AME \cite{ame2020} binding energies, rather than derived from first principles.

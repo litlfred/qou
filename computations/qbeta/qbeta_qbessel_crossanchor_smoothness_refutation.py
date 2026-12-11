@@ -128,7 +128,7 @@ Q0_MUON = mpf("1.10997859555418057528159407961")
 # `_LIVE` is the registry pair, `_SUPERSEDED` is retained deliberately so the
 # 4.6e6 figure scattered through the corpus stays *explicable* rather than
 # merely wrong — this file is where it can be seen to come from.
-C3_PROTON = mpf("-2.0693")
+C3_PROTON = __import__("qbeta_utils").c3_proton_extracted(60)
 C3_MUON_LIVE = mpf("-2.0202")        # registry §3 extracted pair (authoritative)
 C3_MUON_SUPERSEDED = mpf("-2.0097")  # pre-#1422; the source of the corpus's 4.6e6
 # Back-compat aliases for the old names, so nothing downstream silently reads

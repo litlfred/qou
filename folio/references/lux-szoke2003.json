@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lux-szoke2003",
+  "type": "article-journal",
+  "title": "Computing Homomorphism Spaces between Modules over Finite Dimensional Algebras",
+  "author": [
+    {
+      "family": "Lux",
+      "given": "Klaus M."
+    },
+    {
+      "family": "Szőke",
+      "given": "Magdolna"
+    }
+  ],
+  "container-title": "Experimental Mathematics",
+  "volume": "12",
+  "issue": "1",
+  "page": "91-98",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "DOI": "10.1080/10586458.2003.10504714",
+  "note": "Radical/Loewy-layer filtration algorithm for computing homomorphism spaces between modules over non-Koszul finite-dimensional algebras without assuming quadratic Koszul E_2 collapse."
+}

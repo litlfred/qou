@@ -1,0 +1,58 @@
+106 I, 4 Ueber den algebraischen Charakter
+
+Wir stellen uns dementsprechend die Aufgabe, für beliebige Werthe
+der 6, r die zugehörige Gleichung fünften Grades auszurechnen. Indem
+die Einzelheiten der Rechnung keinerlei principielles Interesse darbieten,
+theile ich hier gleich das Resultat mit. Man findet:
+
+(a1) YP+5Y?( 8? -o+ T.®r+ 72f%.o®+ FT.)
++5Y (—fH -o6'+18P Ho HT.or-+27f?H- )
++ (6. #06-10fH?.0°7-+45f? Ho + TO )=0.
+Um hieraus eine Resolvente der Ikosaedergleichung herzustellen, recur-
+riren wir einmal auf die Formel (28) und setzen andererseits:
+
+(82) vo HN.
+
+Daun können wir Formel (30) folgendermassen schreiben:
+(33) Y,=m-w+n-wv,
+
+wo: P c-H z.HT
+
+re ie
+gesetzt ist. Indem wir die hieraus resultirenden Werthe von 6, x in
+(31) eintragen, erhalten wir:
+
+a zZ. Y4+ sr (Sm + 12men + eur nr)
+
++15Y (- Amt + 6m? Be Int )
+
+ad-Z) + az
+
+n u 15 +4
++3 er m + Zr) —0,
+
+Es ist dies diejenige Resolvente =. Grades der Ikosaedergleichung,
+welche wir später als Hauptresolvente bezeichnen werden.
+
+$ 13. Zusammenhang der neuen Resolventen mit der Resolvente der r.
+
+Es gilt jetzt, den Zusammenhang unserer neuen Resolventen mit
+der Resolvente der r ($ 10) darzulegen.
+
+Zunächst, was die Uebereinstimmung der functionentheoretischen
+und der invariantentheoretischen Methode angeht, so schreiben wir
+Gleichung (27) etwa a mamen:
+
+(85) —t(ft — 10fE + 452).
+Indem wir hier auadrivn beiderseits durch f dividiren und endlich
+für n wieder r schreiben, kommt:
+— 1728 (Z— 1) =r(r? — 10r + 45),
+eine Gleichung, die in der That mit (21) übereinstimmt.
+Wir werden ferner
+vlt nd v—
+T
+durch r rational auszudrücken haben.
+
+12W-f
+WeaE
+

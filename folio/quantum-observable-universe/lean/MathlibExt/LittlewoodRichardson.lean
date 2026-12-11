@@ -36,16 +36,30 @@ evaluated by `decide` in the kernel (no `native_decide`):
 * `rowSum`, `lrCoeff_rowSum_pos` — `ν = λ + μ` (row lengths added) always
   occurs: `c^{λ+μ}_{λ μ} ≥ 1`, witnessed by the tableau filling row `i` with
   `i`.
+* `colSum`, `lrCoeff_colSum_pos` — `ν = λ ∪ μ = (λ' + μ')'` (column lengths
+  added) always occurs: `c^{λ∪μ}_{λ μ} ≥ 1`, witnessed by the column tableau
+  filling the `k`-th skew cell from the top of each column with `k`.
+* `rowSum_ne_colSum`, `exists_two_constituents` — for nonempty `λ`, `μ` these
+  are two distinct constituents of `s_λ s_μ` (first rows `λ₁ + μ₁` against
+  `max(λ₁, μ₁)`); `colSum_eq_transpose_rowSum` — for self-conjugate `λ`, `μ`
+  the second is `(λ + μ)'`.
 
-## Not proved here
+## Symmetries (proved elsewhere)
 
-The symmetries `c^ν_{λμ} = c^ν_{μλ}` and `c^{ν'}_{λ'μ'} = c^ν_{λμ}` are
-standard theorems of LR theory and are **not** formalised in this file.
+The symmetries `c^ν_{λμ} = c^ν_{μλ}` (`lrCoeff_comm`,
+`MathlibExt/LRSymmetry/Comm.lean`) and `c^{ν'}_{λ'μ'} = c^ν_{λμ}`
+(`lrCoeff_transpose`, `MathlibExt/LRSymmetry/Conj.lean`) are proved for this
+`lrCoeff` by Stembridge's sign-reversing involution, Bender–Knuth involutions and
+super tableaux (Stembridge, EJC 9 (2002) N5; Macdonald I.5 Ex. 23, I.9), without
+jeu de taquin. The column-sum tableau above is the special case the double-magic
+refutation used before those were available.
+
+-- Ref: [fulton1997] Fulton, Young Tableaux, LMS Student Texts 35, CUP 1997, §5.2
 
 -- Ref: [macdonald1995] Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., OUP 1995, I.9
 -/
 
-namespace QOU.Mathlib
+namespace LittlewoodRichardson
 
 open Finset
 
@@ -383,6 +397,146 @@ theorem rowSum_transpose_ne {la mu : YoungDiagram} (hla : la.transpose = la)
       YoungDiagram.mem_iff_lt_colLen.mp (YoungDiagram.mem_iff_lt_rowLen.mpr h0)
     omega
 
+/-! ## The column-sum constituent `λ ∪ μ` -/
+
+/-- The Young diagram `λ ∪ μ = (λ' + μ')'` whose `j`-th column has length
+    `λ.colLen j + μ.colLen j` (its rows are the parts of `λ` and `μ` merged). -/
+def colSum (la mu : YoungDiagram) : YoungDiagram :=
+  (rowSum la.transpose mu.transpose).transpose
+
+theorem mem_colSum {la mu : YoungDiagram} {c : ℕ × ℕ} :
+    c ∈ colSum la mu ↔ c.1 < la.colLen c.2 + mu.colLen c.2 := by
+  rw [colSum, YoungDiagram.mem_transpose, mem_rowSum]
+  simp only [Prod.fst_swap, Prod.snd_swap, YoungDiagram.rowLen_transpose]
+
+theorem le_colSum (la mu : YoungDiagram) : la.cells ⊆ (colSum la mu).cells := by
+  rintro ⟨i, j⟩ hc
+  rw [YoungDiagram.mem_cells] at hc ⊢
+  rw [mem_colSum]
+  have : i < la.colLen j := YoungDiagram.mem_iff_lt_colLen.mp hc
+  simp only
+  omega
+
+theorem mem_skewCells_colSum {la mu : YoungDiagram} {c : ℕ × ℕ} :
+    c ∈ skewCells (colSum la mu) la ↔
+      la.colLen c.2 ≤ c.1 ∧ c.1 < la.colLen c.2 + mu.colLen c.2 := by
+  obtain ⟨i, j⟩ := c
+  rw [skewCells, mem_sdiff, YoungDiagram.mem_cells, YoungDiagram.mem_cells, mem_colSum,
+    YoungDiagram.mem_iff_lt_colLen]
+  simp only
+  omega
+
+/-- The **column tableau** of shape `(λ ∪ μ)/λ`: the `k`-th skew cell from the
+    top of each column is filled with `k`. -/
+def colSumTableau (la mu : YoungDiagram) : LRFilling la mu (colSum la mu) :=
+  fun c => ⟨c.1.1 - la.colLen c.1.2, by
+    have h := mem_skewCells_colSum.mp c.2
+    have hmem : (c.1.1 - la.colLen c.1.2, c.1.2) ∈ mu :=
+      YoungDiagram.mem_iff_lt_colLen.mpr (by omega)
+    exact fst_lt_card hmem⟩
+
+theorem isLRTableau_colSumTableau (la mu : YoungDiagram) :
+    IsLRTableau la mu (colSum la mu) (colSumTableau la mu) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro c d hrow hcol
+    have hc := mem_skewCells_colSum.mp c.2
+    have hd := mem_skewCells_colSum.mp d.2
+    have := la.colLen_anti _ _ hcol
+    simp only [colSumTableau, Fin.le_iff_val_le_val]
+    omega
+  · intro c d hcol hrow
+    have hc := mem_skewCells_colSum.mp c.2
+    have hd := mem_skewCells_colSum.mp d.2
+    simp only [colSumTableau, Fin.lt_iff_val_lt_val]
+    rw [hcol] at hc ⊢
+    omega
+  · intro i
+    rw [card_row]
+    have := card_filter_subtype (s := skewCells (colSum la mu) la)
+      (fun c => c.1 - la.colLen c.2 = (i : ℕ))
+    have hT : (univ.filter fun c : {c // c ∈ skewCells (colSum la mu) la} =>
+        colSumTableau la mu c = i) =
+        univ.filter fun c : {c // c ∈ skewCells (colSum la mu) la} =>
+          c.1.1 - la.colLen c.1.2 = (i : ℕ) := by
+      ext c; simp [colSumTableau, Fin.ext_iff]
+    rw [hT, this]
+    have himg : ((skewCells (colSum la mu) la).filter
+        fun c => c.1 - la.colLen c.2 = (i : ℕ)) =
+        (range (mu.rowLen i)).image fun j => (la.colLen j + i, j) := by
+      ext ⟨a, b⟩
+      simp only [mem_filter, mem_skewCells_colSum, mem_image, mem_range, Prod.mk.injEq]
+      constructor
+      · rintro ⟨⟨h1, h2⟩, h3⟩
+        refine ⟨b, ?_, by omega, rfl⟩
+        rw [← YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_colLen]
+        omega
+      · rintro ⟨j, hj, rfl, rfl⟩
+        rw [← YoungDiagram.mem_iff_lt_rowLen, YoungDiagram.mem_iff_lt_colLen] at hj
+        omega
+    rw [himg, card_image_of_injective _ (fun a b h => (Prod.mk.inj h).2), card_range]
+  · intro c i
+    simp only [colSumTableau, Fin.val_mk]
+    rw [card_filter_subtype (s := skewCells (colSum la mu) la)
+        (fun d => readLE d c.1 ∧ d.1 - la.colLen d.2 = (i : ℕ) + 1),
+      card_filter_subtype (s := skewCells (colSum la mu) la)
+        (fun d => readLE d c.1 ∧ d.1 - la.colLen d.2 = (i : ℕ))]
+    -- the cell directly above a skew cell filled `i + 1` is a skew cell filled `i`,
+    -- read earlier
+    refine card_le_card_of_injOn (fun d => (d.1 - 1, d.2)) ?_ ?_
+    · rintro ⟨a, b⟩ hd
+      simp only [coe_filter, Set.mem_setOf_eq, mem_skewCells_colSum, readLE] at hd ⊢
+      obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hd
+      refine ⟨⟨by omega, by omega⟩, ?_, by omega⟩
+      left; omega
+    · rintro ⟨a, b⟩ hd ⟨a', b'⟩ hd' h
+      simp only [coe_filter, Set.mem_setOf_eq, mem_skewCells_colSum] at hd hd'
+      simp only [Prod.mk.injEq] at h ⊢
+      omega
+
+/-- **`λ ∪ μ` always occurs**: `c^{λ∪μ}_{λ μ} ≥ 1`. -/
+theorem lrCoeff_colSum_pos (la mu : YoungDiagram) : 0 < lrCoeff la mu (colSum la mu) := by
+  rw [lrCoeff, if_pos (le_colSum la mu)]
+  exact card_pos.mpr ⟨colSumTableau la mu,
+    mem_filter.mpr ⟨mem_univ _, isLRTableau_colSumTableau la mu⟩⟩
+
+/-- `|λ ∪ μ| = |λ| + |μ|`. -/
+theorem card_colSum (la mu : YoungDiagram) : (colSum la mu).card = la.card + mu.card :=
+  card_eq_of_lrCoeff_ne_zero (lrCoeff_colSum_pos la mu).ne'
+
+/-- For nonempty `λ`, `μ`, `λ + μ ≠ λ ∪ μ`: the first row of `λ + μ` has
+    `λ₁ + μ₁` cells, that of `λ ∪ μ` only `max(λ₁, μ₁)`. -/
+theorem rowSum_ne_colSum {la mu : YoungDiagram} (hla : 0 < la.card) (hmu : 0 < mu.card) :
+    rowSum la mu ≠ colSum la mu := by
+  intro h
+  have ha := rowLen_zero_pos hla
+  have hb := rowLen_zero_pos hmu
+  set k := la.rowLen 0 + mu.rowLen 0 - 1
+  have hmem : ((0 : ℕ), k) ∈ rowSum la mu := by
+    rw [mem_rowSum]; simp only; omega
+  rw [h, mem_colSum] at hmem
+  simp only at hmem
+  rcases Nat.eq_zero_or_pos (la.colLen k) with h0 | h0
+  · have : k < mu.rowLen 0 :=
+      YoungDiagram.mem_iff_lt_rowLen.mp (YoungDiagram.mem_iff_lt_colLen.mpr (by omega))
+    omega
+  · have : k < la.rowLen 0 :=
+      YoungDiagram.mem_iff_lt_rowLen.mp (YoungDiagram.mem_iff_lt_colLen.mpr h0)
+    omega
+
+/-- For self-conjugate `λ`, `μ`, the column-sum constituent is the conjugate of the
+    row-sum constituent: `λ ∪ μ = (λ + μ)'`. -/
+theorem colSum_eq_transpose_rowSum {la mu : YoungDiagram} (hla : la.transpose = la)
+    (hmu : mu.transpose = mu) : colSum la mu = (rowSum la mu).transpose := by
+  rw [colSum, hla, hmu]
+
+/-- **No LR product of two nonempty diagrams is multiplicity-free with a single
+    constituent**: `λ + μ` and `λ ∪ μ` are two distinct `ν` with `c^ν_{λ μ} ≥ 1`. -/
+theorem exists_two_constituents {la mu : YoungDiagram} (hla : 0 < la.card)
+    (hmu : 0 < mu.card) :
+    ∃ ν₁ ν₂ : YoungDiagram, ν₁ ≠ ν₂ ∧ 0 < lrCoeff la mu ν₁ ∧ 0 < lrCoeff la mu ν₂ :=
+  ⟨rowSum la mu, colSum la mu, rowSum_ne_colSum hla hmu, lrCoeff_rowSum_pos la mu,
+    lrCoeff_colSum_pos la mu⟩
+
 /-! ## Concrete values (kernel `decide`) -/
 
 /-- `(1)` -/
@@ -418,4 +572,4 @@ theorem lrCoeff_two_one_oneOne : lrCoeff yd2 yd1 yd11 = 0 := by decide
 /-- **A coefficient above one**: `c^{(3,2,1)}_{(2,1)(2,1)} = 2`. -/
 theorem lrCoeff_d21_d21_d321 : lrCoeff yd21 yd21 yd321 = 2 := by decide
 
-end QOU.Mathlib
+end LittlewoodRichardson

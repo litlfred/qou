@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/lem-staircase-corner-hook",
@@ -27,7 +26,7 @@
     "combinatorial-lemma",
     "ew-residual"
   ],
-  "leanRef": "qou:QOU.StaircaseCornerHook.staircase_corner_hook_eq_two_k_sub_one",
+  "leanRef": "qou:QOU.MassTheory.Backing.StaircaseCornerHook.staircase_corner_hook",
   "text": "staircase-corner-hook.md",
   "provenance": "authored"
 }

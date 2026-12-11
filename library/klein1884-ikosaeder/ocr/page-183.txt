@@ -1,0 +1,47 @@
+174 II, 2. Geometrische Interpretation.
+
+Verabreden wir zunächst, dass wir allein solche rationale Funetionen
+der x:
+
+(Do) Lyr 2, %y, Du)
+als Wurzeln von Resolventen einführen wollen, die in den x homogen
+sind: multiplieiren wir dann alle x mit demselben Factor A (wobei der
+
+Bildpunkt, den wir x nennen, ungeändert bleibt), so erweisen sich die
+Verhältnisse jener Werthe:
+
+9, Pr" Pn—ı
+welche @ bei unseren Vertauschungen annimmt, ebenfalls invariant
+und wir können also die Resolventenbildung, indem wir die p als
+homogene Coordinaten deuten, in geometrischer Weise interpretiren.
+Es ist dies eine Beschränkung, die wir nur zu Gunsten der geome-
+trischen Interpretation machen; eine tiefer gehende Bedeutung hat sie
+nicht, und kann hinterher immer fallen gelassen werden.
+
+Den Grundsätzen der analytischen Geometrie entsprechend bieten
+sich jetzt für die Interpretation von vorneherein zwei Möglichkeiten:
+entweder wir betrachten die Einführung der p als blosse Umänderung
+des Coordinatensystems oder, im Plücker’schen Sinne, als Wechsel des
+Raumelements. Im ersteren Falle erscheinen die p direct als homogene,
+im allgemeinen krummlinige, Punkteoordinaten, zwischen denen noth-
+wendig (n — 4) Identitäten bestehen. Im zweiten Falle sind uns
+die 9 zuvörderst selbständige Grössen, welche wir als Coordinaten
+irgend eines geometrischen Gebildes deuten; die Auswahl dieses Ge-
+bildes muss nur in solcher Weise erfolgen, dass die Coordinaten des-
+selben bei Eintritt der 120 oder 60 von uns zu betrachtenden Raum-
+collineationen genau dieselben Permutationen erfahren, wie sie die p
+als Functionen der x erleiden. Indem wir sodann die p den betreffenden
+Functionen der x gleich setzen, ordnen wir em derartiges Gebilde den
+Punkte x in covarianter Weise eu. Die Auflösung der Gleichung fünften
+Grades durch Resolventenbildung läuft also darauf hinaus, statt des
+Punktes x zunächst ein anderes, ihm covariantes Gebilde zu suchen
+und dann von diesem auf den Punkt x den Rückschluss zu machen.
+
+Wir werden im Folgenden zumeist an der zweiten, tiefer greifenden
+Deutung der Resolventenbildung festhalten, und zwar so sehr, dass
+wir dieselbe geradezu zum Ausgangspunkte unserer ferneren Betrach-
+tung wählen wollen. Die einfachsten räumlichen Gebilde sind nach
+den Anschauungsweisen der projectiven Geometrie Punkt, Ebene, ge-
+rade Linie: wir können der Reihe nach die Resolventen betrachten,
+welche entstehen, wenn wir gerade diese Gebilde unter Benutzung
+möglich einfacher Coordinatenbestimmung zu Grunde legen.

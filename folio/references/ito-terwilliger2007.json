@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ito-terwilliger2007",
+  "type": "article-journal",
+  "title": "The $q$-tetrahedron algebra and its finite-dimensional irreducible modules",
+  "author": [
+    {
+      "family": "Ito",
+      "given": "Tatsuro"
+    },
+    {
+      "family": "Terwilliger",
+      "given": "Paul"
+    }
+  ],
+  "container-title": "Communications in Algebra",
+  "volume": "35",
+  "issue": "11",
+  "page": "3415-3439",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1080/00927870701509180",
+  "URL": "https://arxiv.org/abs/math/0602199",
+  "note": "Introduces the $q$-tetrahedron algebra $\\boxtimes_q$ via eight standard edge generators on $\\mathbb{Z}_4$, antipodal inversion, equitable $U_q(\\mathfrak{sl}_2)$ face relations, and opposite-edge cubic $q$-Serre ($q$-Onsager) relations, together with the five-edge $U_q(L(\\mathfrak{sl}_2))$ butterfly homomorphism and the classification of finite-dimensional irreducible $\\boxtimes_q$-modules. Referenced source (text withheld, fair use): library/ito-terwilliger2007/ (uploaded copy 0602199v1.pdf). ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

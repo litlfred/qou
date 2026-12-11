@@ -28,6 +28,14 @@
 % rather than abort the build on its two brackets.
 \newunicodechar{⟦}{\ensuremath{[\![}}
 \newunicodechar{⟧}{\ensuremath{]\!]}}
+% Fallback for \llbracket / \rrbracket when stmaryrd is not loaded in paper-preamble.tex.
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
 % notation-collisions names "\Chi" as the uppercase chi that does not exist;
 % show the glyph it would be (a Latin X) instead of an undefined macro.
 \providecommand{\Chi}{\mathrm{X}}
+% The draft banner's maroon (#b3261e, folio-assistant draft-banner.js), named by
+% its hex value so that the same `\textcolor{b3261e}{…}` is valid in the PDF and
+% in KaTeX, which reads a six-digit hex colour without '#'. Used by the
+% abstract's work-in-progress notice (quantum-observable-universe.ts).
+\definecolor{b3261e}{HTML}{B3261E}

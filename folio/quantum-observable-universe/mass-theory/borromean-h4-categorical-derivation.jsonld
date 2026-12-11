@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/prop-borromean-h4-categorical-derivation",
@@ -31,7 +30,7 @@
     "h-expansion",
     "wenzl-weights"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.borromean_h4_numeric_factorisation",
+  "leanRef": "qou:QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation.borromean_h4_categorical_derivation",
   "text": "borromean-h4-categorical-derivation.md",
   "leanSource": "borromean-h4-categorical-derivation.lean",
   "provenance": "authored"

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison-penneys2017",
+  "type": "article-journal",
+  "title": "Monoidal categories enriched in braided monoidal categories",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Penneys",
+      "given": "David"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "number": "arXiv:1701.00567",
+  "note": "ACCESS: arXiv open page; PDF read in full 2026-12-05 from an owner-supplied copy, held in qou-private, not redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages (authors, title and year from the PDF itself). Verdict at full-read depth: classification of braided-enriched categories via braided oplax functors to the Drinfeld centre; no rule for any binding, beta, mass or Coulomb gap (scope a: nothing excluded). Background for strand colour categories only.",
+  "container-title": "International Mathematics Research Notices"
+}

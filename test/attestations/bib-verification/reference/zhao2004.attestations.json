@@ -1,0 +1,64 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "zhao2004",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 522,
+      "entry": {
+        "id": "zhao2004",
+        "source": {
+          "kind": "external",
+          "url": "https://cs.nyu.edu/overton/papers/pdffiles/rdm3index.pdf"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Metadata verified via Crossref REST API (DOI 10.1063/1.1636721). Full text NOT held: the PDF could not be fetched because this session's egress proxy denies arxiv.org, export.arxiv.org, doi.org, cs.nyu.edu, optimization-online.org and ir.cwi.nl (HTTP 403, measured 2026-11-29). No library/ entry exists yet. Locators read through a text rendering of the authors' open preprint (cs.nyu.edu); not checked against a local copy.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "The chemistry analogue of our pair-versus-triple gap: the variational 2-RDM SDP with the two-index P, Q, G conditions gives a lower bound on the ground-state energy, and adding Erdahl's three-index T1 and T2 conditions tightens it substantially. This is the same structure as the collision SDP, where the chained two-particle conditional-expectation bound (18.919) is tightened by the full three-particle positivity test (23.402).",
+          "keyResults": [
+            {
+              "locator": "Sec. 2.2, Eqs. (7)-(13); Sec. 2.4 summary",
+              "statement": "The two-index N-representability conditions P, Q, G as positive-semidefiniteness of the 2-RDM, the two-hole matrix and the particle-hole matrix.",
+              "useForFolio": "Template for the two-particle (pair-only) positivity constraints of the collision SDP.",
+              "targets": []
+            },
+            {
+              "locator": "Sec. 2.3, Eqs. (14)-(15) (T1) and (16)-(17) (T2)",
+              "statement": "Erdahl's three-index conditions T1 and T2, linear in the 2-RDM but derived from three-body operators.",
+              "useForFolio": "Template for a three-particle condition expressed on two-particle data; candidate for a tightening that stays at the pair level.",
+              "targets": []
+            },
+            {
+              "locator": "Abstract; results tables",
+              "statement": "\"the use of the T1 and T2 conditions gives a significant improvement over just the P, Q and G conditions\"; for most molecules PQG+T1T2 errors relative to full CI are about 0.1 mH or less.",
+              "useForFolio": "Literature precedent that the two-to-three-index gap is large and closable by three-index conditions.",
+              "targets": []
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Ingest the full text into library/ when a session with arXiv/publisher egress is available, then verify the locators against it.",
+              "target": "zhao2004"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

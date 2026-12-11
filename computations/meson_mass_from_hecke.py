@@ -166,7 +166,7 @@ err_mu_e_ppb = float(fabs(ratio_mu_e_predicted - MASS_RATIO_MU_E) / MASS_RATIO_M
 #  INSTANCE 2 CHECK: Q_β = m_e · |q² - 2q - 1| · (q+1) / (2q³)
 # ══════════════════════════════════════════════════════════════════
 
-Q_BETA_CODATA = mpf("0.78233341")
+Q_BETA_CODATA = mpf(str(__import__("codata_constants").Q_BETA_MEV))
 Q_beta_pred = m_e * fabs(q0**2 - 2*q0 - 1) * (q0 + 1) / (2 * q0**3)
 err_Qbeta_ppm = float(fabs(Q_beta_pred - Q_BETA_CODATA) / Q_BETA_CODATA * 1e6)
 
@@ -378,7 +378,7 @@ witness = {
             "transition": "proton → neutron flavor flip",
             "connects": "uud → udd (Borromean typed-crossing shift)",
             "predicted_MeV": str(Q_beta_pred),
-            "observed_MeV": "0.78233341",
+            "observed_MeV": str(__import__("codata_constants").Q_BETA_MEV),
             "err_ppm": err_Qbeta_ppm,
         },
         "instance_3_mesonic": {

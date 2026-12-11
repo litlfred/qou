@@ -5,6 +5,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import QOU.BringsSurface.PlanckStepAtomicity
+import QOU.Core.QStep
 
 /-!
 # Unified Layer-I Grain, Thomae–Jackson UV Ceiling, and Atomic Clock Scaling
@@ -33,7 +34,7 @@ section GenericField
 variable {K : Type*} [Field K]
 
 /-- Dimensionless Layer-I substrate grain `ℏ_q = 1 - q⁻¹`. -/
-def hbarQ (q : K) : K := 1 - q⁻¹
+def hbarQ (q : K) : K := QStep.stepBwd q⁻¹
 
 /-- Full-circuit Reeb/Planck tick `t_P(q) = ℏ_q⁻¹`. -/
 def planckTick (q : K) : K := (hbarQ q)⁻¹

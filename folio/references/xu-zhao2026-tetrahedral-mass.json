@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "xu-zhao2026-tetrahedral-mass",
+  "type": "article",
+  "title": "Mass probe of tetrahedral symmetry in atomic nuclei",
+  "author": [
+    {
+      "family": "Xu",
+      "given": "F. F."
+    },
+    {
+      "family": "Zhao",
+      "given": "P. W."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2606.17728",
+  "note": "Referenced source (text withheld, fair use): library/xu-zhao2026-tetrahedral-mass/. Uploaded copy: 2606.17728v1.pdf."
+}

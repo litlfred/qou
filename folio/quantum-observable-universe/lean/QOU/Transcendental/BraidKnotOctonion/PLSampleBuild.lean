@@ -29,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Polygon
 
-variable {Q : Polygon E}
+variable {Q : Polygon ℝ E}
 
 /-- **A separated finite set of times is a sample.** -/
 theorem isSample_of_finset (S : Finset ℝ) {m : ℕ} (hcard : S.card = m + 1) {γ Γ : ℝ}

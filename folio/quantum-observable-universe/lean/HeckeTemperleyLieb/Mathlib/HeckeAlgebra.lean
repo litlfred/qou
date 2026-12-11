@@ -26,14 +26,11 @@ smallest API the QOU substrate consumes:
 
 1. `IwahoriHeckeAlgebra n q` (a `class`) — abstract carrier with
    the braid + Hecke relations as fields.
-2. `MarkovTrace` (a `class`) — the unique trace satisfying the
-   Markov-axiom `tr_M(x · σ_n) = z · tr_M(x)` plus
-   `tr_M(1) = 1`.
-3. `WedderburnDecomposition` (a `class`) — at generic `q`,
-   `H_n(q) ≅ ⊕_{λ ⊢ n} M_{d_λ}(R)`.
-4. `WenzlBridge` (a `class`) — the central-character expansion
-   `tr_M(σ_w) = Σ_λ y_λ · χ_λ(σ_w)` with closed-form
-   `y_λ = dim_q(λ) · d_λ / [n]_q!`.
+2. The abstract `MarkovTrace`, `WedderburnDecomposition` and `WenzlBridge`
+   classes that used to sit here were retired to fsh-guts on 2026-12-07
+   (bean `qou-ar7f`): they shadowed the concrete development
+   (`QOU.SchurWeyl.Hecke`, `SeminormalRep.wtrace`, `QOU.Hecke.WedderburnDecomp`)
+   and their only model was the one-element algebra.
 
 **Class structure**: each is a `class` in AGENTS.md §3b-cond
 form so downstream theorems take `[Instance]` hypotheses and
@@ -101,35 +98,6 @@ class IwahoriHeckeAlgebra (R : Type u) [CommRing R] (n : ℕ) (q : R) where
 
 attribute [instance] IwahoriHeckeAlgebra.carrier_addCommGroup
 
-/-- Abstract Markov trace on `H_n(q)`.  The class wraps the
-    Jones–Wenzl uniqueness theorem: at generic `q`, the unique
-    trace `tr_M : H_n(q) → R` satisfying
-      (i) `tr_M(1) = 1`, and
-      (ii) `tr_M(x · σ_n) = z · tr_M(x)` (Markov axiom)
-    is the Jones–Markov trace.  The class field
-    `markov_axiom_holds` packages both. -/
-class MarkovTrace (R : Type u) [CommRing R] (n : ℕ) (q z : R)
-    [H : IwahoriHeckeAlgebra R n q] where
-  /-- The trace map. -/
-  trace : H.carrier → R
-  /-- Normalisation: `tr_M(1) = 1`. -/
-  trace_one : trace H.one = 1
-  /-- **The Markov axiom**: `tr_M(x · σ_{n-1}) = z · tr_M(x)`, for the LAST
-      generator.
-
-      "Last" is a hypothesis on the underlying naturals (`i + 2 = n`) rather
-      than `Fin` arithmetic, for the reason recorded at `IwahoriHeckeAlgebra.braid`:
-      `n - 1` is truncated subtraction and an on-the-nose top index wraps.  At
-      `n ≤ 1` there is no generator and `Fin (n - 1)` is empty, so the field is
-      vacuously true there — correctly, since `H_0` and `H_1` have no Markov
-      peel to perform.
-
-      Was `markov_axiom : Prop` with a sibling `markov_axiom_holds`, i.e. a
-      proposition the instance CHOSE.  Its own docstring called itself a
-      "placeholder shape". -/
-  markov_axiom : ∀ (x : H.carrier) (i : Fin (n - 1)), (i : ℕ) + 2 = n →
-    trace (H.mul x (H.sigma i)) = z * trace x
-
 /-- **Standard-Young-tableau count** `d_λ = #SYT(λ)`, together with the Burnside/RSK identity
 `∑_{λ ⊢ n} d_λ² = n!`.
 
@@ -166,58 +134,6 @@ class StandardYoungCount (n : ℕ) where
   /-- **Burnside/RSK**: `∑_{λ ⊢ n} d_λ² = n!`, stated rather than nominated. -/
   squares_sum : ∑ lam : Nat.Partition n, (dim lam) ^ 2 = n.factorial
 
-/-- **Wedderburn decomposition** at generic `q`: `H_n(q) ≅
-    ⊕_{λ ⊢ n} M_{d_λ}(R)`.  Encoded as a class hypothesis
-    asserting the existence of block-projection idempotents
-    `p_λ` summing to `1` and pairwise orthogonal. -/
-class WedderburnDecomposition (R : Type u) [CommRing R] (n : ℕ) (q : R)
-    [H : IwahoriHeckeAlgebra R n q] where
-  /-- The block-projection idempotents `p_λ ∈ H_n(q)`.
-
-      Indexed by `Nat.Partition n`, not `ℕ`.  The change is forced by writing
-      the real `blocks_sum` below — a sum over blocks needs a finite index, and
-      `ℕ → H.carrier` cannot express one.  This is the same move the
-      `StandardYoungCount` docstring above records for its own repair; the
-      index is the partition set in both cases because that is what indexes the
-      Wedderburn blocks of `H_n(q)`. -/
-  block_proj : Nat.Partition n → H.carrier
-  /-- **Completeness**: `Σ_λ p_λ = 1`. -/
-  blocks_sum : ∑ lam : Nat.Partition n, block_proj lam = H.one
-  /-- **Pairwise orthogonality**: `p_λ · p_μ = 0` for `λ ≠ μ`. -/
-  blocks_orthogonal : ∀ lam mu : Nat.Partition n, lam ≠ mu →
-    H.mul (block_proj lam) (block_proj mu) = 0
-  /-- **Idempotence**: `p_λ² = p_λ`.  The class docstring called these
-      "idempotents" and nothing said so; now something does. -/
-  blocks_idem : ∀ lam : Nat.Partition n,
-    H.mul (block_proj lam) (block_proj lam) = block_proj lam
-
-/-- The **Wenzl-bridge formula**: `tr_M(T_w) = Σ_λ y_λ ·
-    χ_λ(T_w)` with closed-form `y_λ = dim_q(λ) · d_λ / [n]_q!`.
-
-    This class supplies the concrete `y_λ`-coefficient function
-    plus the bridge identity (as a Prop placeholder; concrete
-    instances at generic `q` discharge it from
-    `WedderburnDecomposition` + `MarkovTrace` uniqueness). -/
-class WenzlBridge (R : Type u) [CommRing R] (n : ℕ) (q z : R)
-    [H : IwahoriHeckeAlgebra R n q]
-    [_M : MarkovTrace R n q z]
-    [W : WedderburnDecomposition R n q] where
-  /-- The Jones-Markov central coefficient `y_λ : R`, indexed by partitions to
-      match `WedderburnDecomposition.block_proj`. -/
-  y_coeff : Nat.Partition n → R
-  /-- The irreducible characters `χ_λ : H_n(q) → R`.
-
-      A new field, and it is what writing the real identity costs: the bridge
-      is a statement ABOUT the characters, and the class named them in its
-      docstring while carrying no way to refer to them. -/
-  chi : Nat.Partition n → H.carrier → R
-  /-- **The Wenzl bridge**: `tr_M(x) = Σ_λ y_λ · χ_λ(x)`.
-
-      Was `bridge_identity : Prop` with a sibling witness — the instance chose
-      the identity.  `_M` is now used rather than merely bound. -/
-  bridge : ∀ x : H.carrier,
-    _M.trace x = ∑ lam : Nat.Partition n, y_coeff lam * chi lam x
-
 /-- **Trivial model of the Hecke class** — every field is filled with the
     structurally-trivial value (`carrier := PUnit`, all three relations
     `:= True`).  Genuine models at `R = ℚ(q)` arrive when Mathlib's
@@ -241,7 +157,7 @@ class WenzlBridge (R : Type u) [CommRing R] (n : ℕ) (q z : R)
     As a `def` the trivial model stays available to anyone who deliberately
     wants it (`letI := triv_hecke R n q`), and nothing is discharged behind
     a caller's back.  Blast radius of the demotion, measured: **one** error,
-    `triv_wedderburn` below, fixed in place.  Nothing else in the corpus
+    `triv_wedderburn` (retired 2026-12-07, bean `qou-ar7f`), fixed in place.  Nothing else in the corpus
     depended on the global resolution.
 
     Probe: `docs/audits/2026-08-23-trivial-global-instance-probe.lean`. -/
@@ -264,108 +180,11 @@ def triv_hecke (R : Type u) [CommRing R] (n : ℕ) (q : R) :
   braid _ _ _ := Subsingleton.elim _ _
   far_commute _ _ _ := Subsingleton.elim _ _
 
-/-- Trivial Wedderburn decomposition over the trivial Hecke carrier.
-
-    Demoted from `instance` to `def` alongside `triv_hecke`, for the same
-    reason and with the same evidence — before the change,
-    `#synth WedderburnDecomposition ℤ 3 1` answered `triv_wedderburn ℤ 3 1`,
-    so this step of the canonical derivation chain also had an inert Lean
-    hypothesis.
-
-    The instance binder is what the demotion cost: `WedderburnDecomposition
-    R n q` takes an `[IwahoriHeckeAlgebra R n q]`, which resolution used to
-    supply from the global `triv_hecke`. It is now a hypothesis, so a caller
-    wanting the fully-trivial pair writes `triv_wedderburn R n q
-    (self := triv_hecke R n q)` and the dependence is visible at the use site
-    rather than inferred behind it.
-
-    (A `letI := triv_hecke R n q` in the *type* does not work: it binds for the
-    ascription but not for the `where` fields, which elaborate against the
-    class and need the instance again.)
-
-    ## 2026-09-07: it is no longer generic in the Hecke model, and that is a
-    ## finding, not an inconvenience
-
-    This used to take an arbitrary `[self : IwahoriHeckeAlgebra R n q]` and set
-    `block_proj _ := self.one`.  It could, because `blocks_sum_to_one` and
-    `blocks_orthogonal` were `Prop` fields it answered with `True`.
-
-    With the real statements it cannot, and the reason is mathematics rather
-    than plumbing: over an arbitrary carrier, `∑_{λ ⊢ n} 1 = 1` says `p(n) · 1
-    = 1`, and `1 · 1 = 0` says `1 = 0`.  Both are false in any Hecke model with
-    more than one element.  **There is no trivial Wedderburn decomposition of a
-    nontrivial algebra** — which is exactly right, and was invisible while the
-    fields were variables.
-
-    So it now carries `[Subsingleton self.carrier]`, which is the precise
-    hypothesis under which a trivial decomposition exists.  The generic form is
-    kept — this is not pinned to `triv_hecke` — but a caller who wants it must
-    now say that their algebra has one element, rather than asserting something
-    false about it without being told.  `triv_hecke` satisfies it; nothing else
-    in the corpus does. -/
-def triv_wedderburn (R : Type u) [CommRing R] (n : ℕ) (q : R)
-    [self : IwahoriHeckeAlgebra R n q] [Subsingleton self.carrier] :
-    WedderburnDecomposition R n q where
-  -- The projector still lands in `self.carrier`, and its unit is the only
-  -- element the class provides — the honest reading of "trivial projector".
-  block_proj _ := self.one
-  blocks_sum := Subsingleton.elim _ _
-  blocks_orthogonal _ _ _ := Subsingleton.elim _ _
-  blocks_idem _ := Subsingleton.elim _ _
-
 /-- The trivial Hecke model does satisfy that hypothesis, so the pair is still
     constructible — and only there.  Recorded as a `def` so the claim is
     checked rather than asserted in a docstring. -/
 def triv_hecke_carrier_subsingleton (R : Type u) [CommRing R] (n : ℕ) (q : R) :
     Subsingleton (triv_hecke R n q).carrier := inferInstanceAs (Subsingleton PUnit)
-
-/-! ### What encoding these three does NOT establish
-
-`IwahoriHeckeAlgebra` got both halves on 2026-09-07: real relations AND
-`H3.heckeAlgebra`, a model on a carrier where `σ₁ ≠ 1`.  **`MarkovTrace`,
-`WedderburnDecomposition` and `WenzlBridge` have only the first half.**
-
-Their only model is the trivial one, and `triv_wedderburn` now says so in its
-type (`[Subsingleton self.carrier]`).  By the `qou-z9ws` inhabitation
-discriminator that means the same thing it meant before: satisfying these
-constraints over a one-element carrier is evidence the axioms are consistent
-and no evidence that they constrain anything, so a `[WedderburnDecomposition
-…]`-conditional theorem is still dischargeable by an algebra with one element.
-
-The encoding is still strictly better than what it replaced — the class now
-*says* which proposition it means, so the statement can be read, cited and
-contradicted, none of which was possible while an instance chose it.  But it is
-half the repair, and calling it done would be the exact over-claim this file's
-own docstrings kept making.
-
-What the missing half needs, concretely:
-
-* **Wedderburn** — the three `H_3` block projectors (`e_[3]`, `e_[2,1]`,
-  `e_[1,1,1]`, the q-symmetrizer family whose formulas are written out below)
-  as elements of `H3Carrier R`, plus `blocks_sum`, `blocks_orthogonal` and
-  `blocks_idem` proved of them in `H3.mul`.  Real work: the projectors carry
-  the Poincaré-polynomial denominators, so it needs `P(q)` invertible.
-* **MarkovTrace** — `H3.markovTrace` already exists in this file with
-  `trace_one` proved; what is missing is the peel identity `tr_M(x · σ₂) = z ·
-  tr_M(x)` for every `x`, which is six coefficient equations.
-* **WenzlBridge** — needs the characters `χ_λ`, so it is downstream of the
-  Wedderburn blocks.
-
-Tracked as bean `qou-9yt9`.  Do not read the tightened fields as a claim that
-these three are now non-vacuous; they are not, and the one carrier that is says
-so by exhibiting a witness rather than by asserting it. -/
-
-/-! **No trivial `MarkovTrace` instance is provided** because over
-    a generic `CommRing R`, the normalisation `tr_M(1) = 1`
-    forbids the constant-zero map (`0 ≠ 1`).  Genuine Markov-trace
-    instances arrive over `ℚ(q)` once Mathlib's Iwahori–Hecke
-    representation theory lands.  Downstream `WenzlBridge` requires
-    a `MarkovTrace` instance, so its trivial form likewise waits.
-
-    Callers that need `[MarkovTrace R n q z]` for a placeholder R
-    can supply a one-off instance over a trivial `Subsingleton`
-    ring; this is the §3b-cond escape hatch documented in
-    AGENTS.md §3b. -/
 
 /-! ### Concrete instance hooks for small n
 
@@ -819,7 +638,7 @@ careful than it is.
 
 What is lost at `q = 0` is not the *relations* but the *algebra* — at a
 non-generic parameter `H_3(q)` is no longer semisimple with the three
-Wedderburn blocks below.  That content lives in `WedderburnDecomposition`, not
+Wedderburn blocks below.  That content lives in the Wedderburn decomposition, not
 in the presentation, so it is correctly absent here. -/
 
 /-- The two generators of `H_3(q)`, as a family indexed by `Fin (3 - 1)`. -/
@@ -1068,7 +887,7 @@ example : (0 : ℚ) < H4.poincare (-3 / 7 : ℚ) := H4.poincare_pos _
 example : H4.poincare (2 : ℝ) ≠ 0 := H4.poincare_ne_zero 2
 
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- Symmetric Wedderburn projector `e_[4]` for `H_4(q)` over `ℝ`:
     the **length-weighted** coefficient function
     `i ↦ q^{ℓ(i)} / P₄(q)` with `ℓ = lengthFn 4` the Coxeter
@@ -1082,7 +901,7 @@ noncomputable def H4.blockSym4 {K : Type u} [Field K] [LinearOrder K] [IsStrictO
   fun i =>
     q ^ (lengthFn 4 i) / H4.poincare q
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- Antisymmetric Wedderburn projector `e_[1^4]` for `H_4(q)`:
     `i ↦ (-q⁻¹)^{ℓ(i)} / P₄(q⁻¹)` — sign-block weights at the
     `-q⁻¹` Hecke eigenvalue, normalized by the Poincaré
@@ -1099,18 +918,18 @@ Stated as the defining identity rather than at a fixed index: per-index values
 depend on the noncomputable basis enumeration, as `blockSym4`'s docstring says, so
 `blockSym4 q 0 = 1 / P(q)` would silently assume the identity permutation sits at
 index `0`. It does not follow from anything here. -/
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 example :
     H4.blockSym4 (2 : ℚ) = fun i => (2 : ℚ) ^ (lengthFn 4 i) / H4.poincare (2 : ℚ) :=
   rfl
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 example :
     H4.blockSym4 (2 : ℝ) = fun i => (2 : ℝ) ^ (lengthFn 4 i) / H4.poincare (2 : ℝ) :=
   rfl
 
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- **`S_4` length distribution**: the number of permutations at
     Coxeter length `0,…,6` is `1, 3, 5, 6, 5, 3, 1` (the
     coefficient row of `P₄`; total `24 = 4!`).  Evaluated by
@@ -1132,7 +951,7 @@ theorem H4.s4_length_card :
       (fun w => coxeterLength w = 6)).card = 1) := by
   decide
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- **Poincaré sum identity** for the `H_4` basis:
     `Σ_{i} q^{2 ℓ(i)} = P₄(q)` — the squared-length weights over
     the 24 basis indices sum to the `S_4` Poincaré polynomial.
@@ -1531,7 +1350,7 @@ action is not a degenerate model of this class; it is not a model at all, and
 the `Prop` fields were the only reason it looked like one.
 
 This is the second time in this file that encoding a relation killed a "trivial
-model" (see `triv_wedderburn`), and the two failures are different in kind.
+model" (see `triv_wedderburn`, retired 2026-12-07), and the two failures are different in kind.
 `triv_wedderburn` survived under a stated hypothesis (`Subsingleton carrier`),
 because the trivial decomposition really does exist over the trivial algebra.
 Here there is no hypothesis to add: `q` is fixed by the class and the carrier is

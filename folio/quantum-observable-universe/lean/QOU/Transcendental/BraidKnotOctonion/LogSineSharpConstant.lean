@@ -22,6 +22,8 @@ singularity is crossed.
 The `sinc` differentiability infra of step 1 therefore stands on its own
 merits as upstreamable Mathlib material rather than as a dependency of this
 file — recorded so nobody infers a false chain of necessity.
+
+Archimedean step: T2 phi_smooth_defect_sharp (the sharp smooth-defect constant).
 -/
 
 /-
@@ -49,12 +51,16 @@ bracket form may still be wanted under the weaker hypotheses of
 `docs/audits/2026-08-19-qou-shrp-duplicated-corpus-euler-maclaurin.md`.
 -/
 
-import BraidKnotOctonion.EulerMaclaurinFirst
+import QOU.Transcendental.BraidKnotOctonion.EulerMaclaurinFirst
 import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart
+import QOU.Core.KashaevLevelProduct
 
 namespace QOU.Knot.FigureEightVolume
 
 open Real
+
+-- `sum_Ico_one_telescope` lives in `QOU.Core.KashaevLevelProduct` (any additive group).
+export QOU.Core.KashaevLevelProduct (sum_Ico_one_telescope)
 
 /-- `φ′` as an explicit function, matching `hasDerivAt_phi`. -/
 noncomputable def phiDeriv (x : ℝ) : ℝ :=
@@ -199,18 +205,6 @@ is `(h/2)·(φ(nh) − φ(h))` — van der Veen's missing `½`.  No limit is tak
 here: the statement is a finite, effective inequality valid for every
 `0 < h` and every `n ≥ 1` with `nh < π`.
 -/
-
-/-- Telescoping a difference over `Finset.Ico 1 n`. -/
-theorem sum_Ico_one_telescope (G : ℕ → ℝ) {n : ℕ} (hn : 1 ≤ n) :
-    ∑ i ∈ Finset.Ico 1 n, (G (i + 1) - G i) = G n - G 1 := by
-  rw [Finset.sum_Ico_eq_sum_range]
-  have hkey := Finset.sum_range_sub (fun j => G (1 + j)) (n - 1)
-  have hshift : (∑ j ∈ Finset.range (n - 1), (G (1 + j + 1) - G (1 + j)))
-      = ∑ j ∈ Finset.range (n - 1), (G (1 + (j + 1)) - G (1 + j)) :=
-    Finset.sum_congr rfl fun j _ => by rw [Nat.add_assoc]
-  rw [hshift, hkey]
-  have hn1 : 1 + (n - 1) = n := by omega
-  rw [hn1]
 
 /-- **MVT bracket for `φ` on one cell** `[a, a+h] ⊆ (0, π)`: the increment is
     trapped between `h·φ′` at the two endpoints, `φ′` being antitone. -/

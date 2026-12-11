@@ -118,7 +118,7 @@ reconciliation paths:
 
 Recommendation: paths (A) and (C) are most concrete.  (A) requires
 auditing the canonical (c, d) tables; (C) requires re-reading
-`prop:mass-endomorphism-tower` and its proof.
+`conj:mass-endomorphism-tower` and its proof.
 
 This script just documents the diagnosis.  It does NOT propose a fix;
 fixing requires a derivation-level change to T2/T3 that is beyond
@@ -206,7 +206,10 @@ set_compute_dps()
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
-from mass_at_3A_proper import per_generator_V_hat_3A  # noqa: E402
+from mass_at_3A_proper import (  # noqa: E402
+    interleaved_block_V_hat_3A,
+    per_generator_V_hat_3A,
+)
 from mass_endomorphism import Phi_q_mp, q0_mp  # noqa: E402
 
 ATOMS = [
@@ -221,26 +224,48 @@ def diagnose_atom(label, Z, N):
     inter = (A >= 2)
     base = {"atom": label, "Z": Z, "N": N, "A": A, "include_inter": inter}
     try:
-        vols = per_generator_V_hat_3A(Z, N, include_inter=inter)
+        # Exercise BOTH the exact mpf H_{3A} seminormal sum (jw_closed_form=False,
+        # which hits ExactSparseMatrix at dim > 500 on helium-4, bean qou-fmoi)
+        # AND the closed-form per-generator formula, plus the order-preserving
+        # interleaved block slots (bean qou-m45w).
+        vols_sem = per_generator_V_hat_3A(
+            Z, N, include_inter=inter, jw_closed_form=False)
+        vols = per_generator_V_hat_3A(
+            Z, N, include_inter=inter, jw_closed_form=True)
+        inter_slots = interleaved_block_V_hat_3A(
+            Z, N, include_inter=inter)["effective_slots"]
     except ValueError as e:
-        # Not a refusal defined by the cone: scipy.sparse rejecting an mpf
-        # matrix.  Report it as a gap; do not fall back to float64.
         return {**base, "computed": False,
                 "gap": f"per_generator_V_hat_3A raised {type(e).__name__}: {e}"}
+    max_sem_vs_closed_diff = max(
+        abs(mp.mpf(vs["full"]) - mp.mpf(vc["full"]))
+        for vs, vc in zip(vols_sem, vols)
+    )
     abs_vols = [abs(mp.mpf(v["full"])) for v in vols]
     phis = [Phi_q_mp(x) for x in abs_vols]
     poles = [i for i, x in enumerate(abs_vols) if x >= q0_mp]
     finite = [p for p in phis if p != mp.inf]
+
+    inter_abs = [abs(mp.mpf(s["full"])) for s in inter_slots]
+    inter_phis = [Phi_q_mp(x) for x in inter_abs]
+    inter_poles = [i for i, x in enumerate(inter_abs) if x >= q0_mp]
     return {
         **base,
         "computed": True,
         "n_generators": len(vols),
+        "seminormal_vs_closed_max_abs_diff": fmt(max_sem_vs_closed_diff),
         "abs_per_gen": [fmt(x) for x in abs_vols],
         "phi_q_per_gen": [fmt(p) for p in phis],
         "generators_at_or_past_pole": poles,
         "sum_phi_q": fmt(mp.fsum(phis)),
         "sum_phi_q_finite_generators": fmt(mp.fsum(finite)),
         "max_abs_v": fmt(max(abs_vols)),
+        "interleaved_block_mode": {
+            "abs_per_slot": [fmt(x) for x in inter_abs],
+            "poles": inter_poles,
+            "sum_phi_q": fmt(mp.fsum(inter_phis)),
+            "max_abs_v": fmt(max(inter_abs)),
+        },
     }
 
 
@@ -305,13 +330,16 @@ def main() -> int:
         "isospin_asymmetry_hecke_units": asym,
         "isospin_asymmetry_note": asym_note,
         "verdict": (
-            "Under the canonical H_{3A} volumes no generator reaches the "
-            "Phi_q pole at q0, but the neutron's second quark generator "
-            "(|V_hat| = 1.08837, about 2 % below q0) gives Phi_q = 2.77e7 and "
-            "dominates every sum it enters.  Sigma Phi_q(3He) - Sigma "
-            "Phi_q(T) = -2.24e7 Hecke units, opposite in sign and ~37x the "
-            "2026-05 H_3 figure.  Helium-4 is not computed (mpf matrices "
-            "rejected by scipy.sparse)."
+            "All 6 species through helium-4 (A=4, 12 strands, ExactSparseMatrix "
+            "at dim > 500; bean qou-fmoi) now compute cleanly in exact mpf, with "
+            "H_{3A} seminormal sums matching closed-form Markov V_hat to < 1e-48. "
+            "Under per-generator grouped V_hat (mode='per_generator_grouped'), "
+            "re-bucketing the neutron block's letters yields |V_{n,1}| = 1.28242 > q0, "
+            "crossing the Phi_q pole on every N >= 1 nucleus; under the order-"
+            "preserving interleaved block traces (mode='interleaved_blocks', "
+            "bean qou-m45w), every slot satisfies |V| <= 0.7933 < q0 with zero "
+            "pole crossings across proton, neutron, deuteron, tritium, helium-3, "
+            "and helium-4."
         ),
     }
     out = HERE / "brane-tower-isospin-diagnosis.witness.json"

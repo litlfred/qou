@@ -22,9 +22,12 @@ Two pieces:
 Archimedean throughout (`ℝ`): `Real.log`, `atTop` limits, Lebesgue `volume`.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md; bean qou-a0li
+
+Archimedean step: T3 `ae_bdry_tendsto_zero` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology MeasureTheory
 open scoped ENNReal

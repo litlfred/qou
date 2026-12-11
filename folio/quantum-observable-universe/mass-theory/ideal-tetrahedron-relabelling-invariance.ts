@@ -15,5 +15,6 @@ export default proposition({
     validation: "leanok",
   },
   uses: ["thm:kummer-bloch-wigner-identity"],
+  proofs: ["prf:ideal-tetrahedron-relabelling-invariance"],
   cites: ["thurston1978", "neumann-zagier1985"],
 });

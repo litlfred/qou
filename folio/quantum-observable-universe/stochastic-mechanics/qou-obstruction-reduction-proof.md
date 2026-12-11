@@ -22,13 +22,8 @@ where $\nu$ is the Nakayama automorphism of $H$: trivial up to an inner automorp
 **Step 3: At the classical point the space is zero.**
 For $H = \mathcal{U}(\mathfrak{g})$ one has $HH^n(\mathcal{U}(\mathfrak{g}), M) \cong H^n(\mathfrak{g}, M)$ with $M$ carrying the adjoint action, and Whitehead's lemmas \cite{weibel1994} give $H^1(\mathfrak{g}, M) = H^2(\mathfrak{g}, M) = 0$ for $\mathfrak{g}$ semisimple in characteristic $0$ and $M$ finite-dimensional, hence for the locally finite $\mathrm{Ad}(A)$. So $\mathrm{Obs} = 0$ at $q = 1$. The one-dimensionality of the obstruction space at $q \neq 1$ is therefore not a consequence of the axioms; it is the first clause of the Wigner axiom, and the identification of its generator with the Euler class is the second.
 
-*Proof of (a).* By the second clause the generator $w(A)$ maps to $e(\xi) = e(TM_0) \in H^2(M_0; \mathbb{Z})$. The Euler class of the tangent bundle of a closed oriented surface integrates to its Euler characteristic (Poincaré–Hopf), so $\langle e(TM_0), [M_0] \rangle = \chi_{\mathrm{eu}}(M_0) = 2 - 2g(M_0)$. Since the obstruction space is one-dimensional by the first clause, the class is determined by this integer. No Hochschild--Kostant--Rosenberg identification is used. $\square$
+*Proof of (a).* Hypothesis (1) at $i = 2$ gives $\dim HH^2(\mathcal{U}_q, \mathrm{Ad}) = \dim HH_1(\mathcal{U}_q, {}_\nu\mathrm{Ad})$, which is $1$ by hypothesis (2). By hypothesis (4), $\varphi_1$ is the trace of the obstruction class and the trace pairing sends $\chi_A$ to $\kappa_0$; since $HH^2$ is one-dimensional, the class and its trace determine each other, and identifying $\chi_A$ with its trace value gives $\varphi_1 = \chi_A = \kappa_0$. $\square$
 
-*Proof of (b).*
-This is the Kummer specialisation
-([Kummer](#prop:ns-kummer-specialisation)): $\kappa_0 \bmod n = 0$
-in $H^2(\mathcal{S}, \mathbb{G}_m) / nH^2(\mathcal{S}, \mathbb{G}_m)$
-iff $n$ divides $\chi_{\mathrm{eu}}(M_0)$. Equivalently, the motivic
-Galois character $\chi^{\mathrm{mot}}_A$ is non-trivial at every
-finite place $p \nmid \chi_{\mathrm{eu}}(M_0)$
-([motivic perpetual obstruction](#thm:motivic-perpetual-obstruction), proved via Route A: prime-ideal collapse, $C = a_0(-1) + 2 \cdot a_1(-1)$). $\square$
+*Proof of (b).* By hypothesis (3) the obstruction vanishes at Kummer level $n$ iff $n \mid \kappa_0$, and $\kappa_0 = \chi_A$ by (a). $\square$
+
+*On the identification $\chi_A = \chi_{\mathrm{eu}}(M_0)$.* If, as the second clause of the Wigner axiom proposes, the generator $w(A)$ maps to $e(\xi) = e(TM_0) \in H^2(M_0; \mathbb{Z})$, then Poincaré–Hopf gives $\langle e(TM_0), [M_0] \rangle = \chi_{\mathrm{eu}}(M_0) = 2 - 2g(M_0)$, and (b) becomes the Kummer specialisation ([Kummer](#conj:ns-kummer-specialisation)): $\kappa_0 \bmod n = 0$ in $H^2(\mathcal{S}, \mathbb{G}_m) / nH^2(\mathcal{S}, \mathbb{G}_m)$ iff $n$ divides $\chi_{\mathrm{eu}}(M_0)$. The corresponding statement at the finite places, that the motivic Galois character $\chi^{\mathrm{mot}}_A$ is non-trivial at every $p \nmid \chi_{\mathrm{eu}}(M_0)$, is the [motivic perpetual obstruction conjecture, Euler form](#conj:motivic-perpetual-obstruction-euler); the [motivic perpetual obstruction theorem](#thm:motivic-perpetual-obstruction) gives non-triviality only at all but finitely many places, under a trace-growth hypothesis. This identification is not used in (a) or (b).

@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
-# QOU.BraidKnot.SpinInvolutionLPDualInvariance
+# QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance
 
 **Canonical declaration** for content block at
 [`quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance-proof.ts`](quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance-proof.ts).
@@ -14,7 +14,7 @@ involution `σ` with `τ∘σ = τ` and cyclic `τ` — is axiomatised as a cont
 class (pure algebra over a generic ring; §7c-clean).
 -/
 
-namespace QOU.BraidKnot
+namespace QOU.BraidsAndKnots
 
 /-- The spin-involution / Frobenius-trace apparatus.
 
@@ -85,4 +85,4 @@ end SpinInvolutionLPDualInvariance
 
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance-proof.ts
 
-end QOU.BraidKnot
+end QOU.BraidsAndKnots

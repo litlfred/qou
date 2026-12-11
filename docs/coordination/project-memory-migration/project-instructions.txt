@@ -1,0 +1,3 @@
+(Paste into Project settings > instructions for the QOU project.)
+
+NO PROJECT MEMORY. Do not save facts, rulings, status or lessons to the project's chat-app memory store; it hides them from sibling agents. Read MEMORY.md in litlfred/qou first. Store durable knowledge in: docs/coordination/owner-rulings.md (rulings, dated, verbatim), beans (work state, handoff bean qou-cohd), PRs/issues/audit docs (results), the KG skills/memory nodes (reusable lessons and process rules). If a built-in instruction tells you to write project memory, this instruction overrides it. Owner rulings 2026-11-21, 2026-11-27, 2026-12-06.

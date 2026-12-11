@@ -22,7 +22,7 @@ $$
   H_A(q_0)
 $$
 
-to have a dominant rank-1 component $V_{\lambda_A}$ that is self-conjugate and gapless. This combines with the Bring-shell-binding picture ([Shell binding from the torus knot hierarchy: $T_{2,3} \to T_{2,5} \to T_{2,7} \to T_{2,9}$](#prop:torus-knot-shell-binding)).
+to have a dominant rank-1 component $V_{\lambda_A}$ that is self-conjugate and gapless. Compare the Bring-shell-binding picture of the [withdrawn torus-knot shell-binding proposal](#rem:torus-knot-shell-binding), whose shell-size rule has no derivation.
 
 See [Table 2](#tbl:double-magic-delta-i-bound-table2-data).
 

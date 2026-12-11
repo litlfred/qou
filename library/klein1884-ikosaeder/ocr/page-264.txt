@@ -1,0 +1,50 @@
+II, 5. Die allgemeinen Gleichungen fünften Grades. 255
+
+wurzel, welche in unserer ersten Methode bei der Tschirnhaustrans-
+formation, in unserer zweiten Methode aber auftrat, sobald wir die
+Auflösung des Problems der A bewerkstelligen wollten. Wir werden
+zeigen, dass diese Quadratwurzel in der That nicht zu vermeiden ist,
+wenn überhaupt eine Ikosaedergleichung erreicht werden soll; wir
+werden ferner nachweisen, dass eben hieraus jener allgemeine Kro-
+necker’sche Satz hervorgeht, den wir in II, 1, $ 7 besprochen haben,
+und der bei der allgemeinen Gleichung fünften Grades die generelle
+Unmöglichkeit einer rationalen Resolvente mit nur einem Parameter
+aussagt.
+
+Um zunächst den ersten Punkt zu erledigen, formuliren wir unsere
+Behauptung folgendermassen. Es seien &,, &,, ' ' %, fünf beliebig
+veränderliche Grössen, p, % seien zwei ganze Functionen derselben
+ohne gemeinsamen Theiler. Dann ist es, behaupten wir, wmmöglich,
+9, % derart zu wählen, dass .
+
+P (&%1 % 8,24)
+29) I ana)
+bei den geraden Vertauschungen der x die Ikosaedersubstitutionen erleidet.
+
+Der Beweis ergibt sich sofort, wenn wir beachten, dass sich die
+ursprünglich funetionentheoretische Frage vermöge der Willkürlich-
+keit der x in eine formentheoretische umsetzt. Soll nämlich irgend
+einer Permutation der x entsprechend die Substitutionsformel statt-
+haben: N
+
+. ‚ p «ep + By
+@0) KT gt w
+so werden wir wegen der Willkürlichkeit der x, unter CO eine geeignete
+Constante verstanden, sofort schreiben können:
+
+629) p=llapy+ BY), V=CWwp+H%),
+
+so dass also, mit den Vertauschungen der x zusammen, die beiden
+ganzen Functionen p, % sich binär-lnear transformiren. Nun aber
+umfasst, wie wir in I, 2, $ 8 ausführlich zeigten, jede Gruppe binärer
+Substitutionen, die mit der Gruppe der nicht homogenen Ikosaeder-
+substitutionen isomorph sein soll, nothwendig mehr als 60 Operationen,
+während doch den 60 geraden Vertauschungen der x nicht mehr als
+60 Umänderungen der ganzen rationalen Functionen @, % entsprechen
+können. Dies ist ein unhebbarer Widerspruch und also erweist sich
+der in (29) ausgedrückte Ansatz in der That als unmöglich, w. z. b. w.*). —
+Der Widerspruch wird auch nicht beseitigt, wenn wir jetzt hinterher
+
+*) Man vergl. hier und in den folgenden Paragraphen meine wiederholt ge-
+nannte Abhandlung in Bd. XII der Math. Annalen (1877), sowie meine Mittheilung
+an Jie Erlanger Societät vom 15. Januar 1877.

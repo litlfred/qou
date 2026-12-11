@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/thm-two-component-seifert-orbital-and-spin-stats",
@@ -43,7 +42,8 @@
     "spin-statistics",
     "selection-rules"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.seifert_orbital_readout_two_component",
+  "leanRef": "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_orbital_and_spin_stats_complete",
   "text": "two-component-seifert-orbital-and-spin-stats.md",
+  "leanSource": "two-component-seifert-orbital-and-spin-stats.lean",
   "provenance": "authored"
 }

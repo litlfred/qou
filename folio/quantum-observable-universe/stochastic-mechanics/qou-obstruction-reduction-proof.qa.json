@@ -936,6 +936,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "58880c0b4452",
+          "ts": "128a59b04bce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:13:13.000Z",
+        "reviewed_sha": "9d8192afdeb1417509679fc28499eada9a599b1e",
+        "notes": "The finite-place statement (chi^mot_A non-trivial at every p not dividing chi_eu(M_0)) is attributed to conj:motivic-perpetual-obstruction-euler; thm:motivic-perpetual-obstruction is cited only for its almost-everywhere form under the trace-growth hypothesis. Parts (a) and (b) do not use it."
       }
     ],
     "da-hidden-dof": [

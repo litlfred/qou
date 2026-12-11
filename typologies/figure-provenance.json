@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-graph-typology/v1",
+  "kind": "figure-provenance",
+  "title": "Figure provenance",
+  "perInstance": true,
+  "renderable": false,
+  "holds": "derived",
+  "validatorNotApplicable": "a node is a `qou-figure-provenance/v1` record (`figures/<slug>.provenance.json`) beside the image it describes, not a content block. `scripts/check-figure-provenance.ts` checks it: the output hash, every hashed generator file, the generator's sim: block and named view, the Lean declarations, the empirical-inputs flag, and that the figure block citing it carries its Generated-with line. `scripts/figure-from-simulator.mjs --check` re-renders a simulator figure and compares the hash.",
+  "summary": "Where a paper figure came from: the simulator or script that drew it, its commit and file hashes, the parameters and seed, the Lean declarations it depends on, the hash of the image and the date. Cited in the figure's caption as a Generated-with line and addressable as a source.",
+  "avatar": {
+    "glyph": "M4 4h16v12H4zM8 20h8M12 16v4M7 12l3-3 3 3 4-5",
+    "tone": 200,
+    "reads": "a figure on a stand: an image with the receipt for how it was made"
+  },
+  "rationale": "Owner, 2026-12-03 (issue #11131): a simulator can be used to make a figure for the paper and be cited as its source (\"Generated with: ...\"), kept general, with infra so the paper can load the simulator panel. The record is JSON-LD with a W3C PROV-O context (prov:Entity, prov:wasAttributedTo, prov:generatedAtTime), the shape RO-Crate and schema.org also use for a generated file, so it reads as a KG node without a new vocabulary. `derived`: the receipt half is written by the generator, never edited by hand. Declared here because no platform layer has a figure-provenance kind; there is no central registry for subgraph types (owner, 2026-10-04)."
+}

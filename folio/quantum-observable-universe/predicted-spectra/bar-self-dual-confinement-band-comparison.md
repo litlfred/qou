@@ -1,0 +1,27 @@
+The interval $\mathcal{B} = (1/\varphi^2, \varphi^2)$ of [the bar-self-dual confinement band](#prop:bar-self-dual-confinement-band) unifies three disjoint phase regimes into a single bar-symmetric structure:
+
+| Side | $q$ regime | Sub-band | Phase | Order parameter |
+|------|------------|----------|-------|-----------------|
+| sub-classical | $q < 1/\varphi^2$ | below $\mathcal{B}$ | low-density deconfined (QGP) | $\Delta(\mathcal{E}_q) > 0$ |
+| classical band | $q \in \mathcal{B}$ | inside $\mathcal{B}$ | confined hadronic | $\Delta(\mathcal{E}_q) < 0$ |
+| super-classical | $q > \varphi^2$ | above $\mathcal{B}$ | high-density deconfined (CFL/strangelet limit) | $\Delta(\mathcal{E}_{1/q}) > 0$ |
+
+Both deconfined regimes are governed by the same algebraic threshold $s^2 - s - 1 = 0$, applied directly on the super-classical side and via $\iota$ on the sub-classical side.
+
+The observed universe sits at $q_0 \approx 1.1100 \in \mathcal{B}$, with margins
+
+$$
+  d_-(q_0)  :=  q_0 - 1/\varphi^2 \approx 0.728,
+  \qquad
+  d_+(q_0)  :=  \varphi^2 - q_0 \approx 1.508.
+$$
+
+The bar-image $\iota(q_0) = 1/q_0 \approx 0.901$ also lies in $\mathcal{B}$, with margins
+
+$$
+  d_-\bigl(\iota(q_0)\bigr) \approx 0.519,
+  \qquad
+  d_+\bigl(\iota(q_0)\bigr) \approx 1.717.
+$$
+
+The pair $(q_0, \iota(q_0))$ defines a bar-orbit in $\mathcal{B}$. Confinement statements holding at $q_0$ automatically hold at $\iota(q_0)$. Any phase-boundary argument is stated once for $\mathcal{B}$ and applied to both endpoints by bar symmetry.

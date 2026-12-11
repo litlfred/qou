@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-sci": "https://litlfred.github.io/folio-assistant-sci/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
@@ -26,7 +25,7 @@
     "level",
     "tilting"
   ],
-  "leanRef": "qou:QOU.Core.exists_axiom_3_chern",
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Axiom3.exists_axiom_3_chern",
   "text": "qou-exists-axiom-3.md",
   "leanSource": "qou-exists-axiom-3.lean",
   "provenance": "authored"

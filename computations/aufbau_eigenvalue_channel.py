@@ -29,9 +29,10 @@ Perron-dominance makes it the *leading* Frobenius term, but whether ℓ enters a
 """
 from __future__ import annotations
 import sys
+import mpmath as mp
 sys.path.insert(0, "substrate"); sys.path.insert(0, ".")
-from q_parameter import Q as q0, Q_INV as qi0
-q0, qi0 = float(q0), float(qi0)
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0
+mp.mp.dps = 50
 
 LET = "spdfghi"
 NMAX = 6
@@ -53,8 +54,10 @@ def fmt(seq, k=12):
 
 def main() -> int:
     ref = aufbau_reference()
-    print(f"  AUFBAU ORDER FROM THE EIGENVALUE CHANNEL   q₀={q0:.5f}  "
-          f"λ₊={0.5*((q0-qi0)+((q0-qi0)**2+4)**.5):.5f}  λ₋={0.5*((q0-qi0)-((q0-qi0)**2+4)**.5):.5f}\n")
+    lam_p = ((q0 - qi0) + mp.sqrt((q0 - qi0) ** 2 + 4)) / 2
+    lam_m = ((q0 - qi0) - mp.sqrt((q0 - qi0) ** 2 + 4)) / 2
+    print(f"  AUFBAU ORDER FROM THE EIGENVALUE CHANNEL   q₀={mp.nstr(q0, 6)}  "
+          f"λ₊={mp.nstr(lam_p, 6)}  λ₋={mp.nstr(lam_m, 6)}\n")
     print(f"  empirical Aufbau ref:  {fmt(ref)}\n")
     channels = [
         ("(A) λ₋ sub-dominant via ratio   K=n−2ℓ  a=−2  [#2531, non-Perron]", lambda n, l: n - 2 * l),
@@ -85,8 +88,7 @@ def main() -> int:
     print("    (vs the loop-trace C); Perron-dominance makes it leading, not proven.")
 
     # ── √-q-dim test at the REAL q₀ (refutes the "half-dimension" bridge) ──────
-    import math
-    lnq = math.log(q0)
+    lnq = mp.log(q0)
     def qint(m): return (q0 ** m - q0 ** (-m)) / (q0 - qi0)
     def real_order(ang):
         seq = sorted(ORB, key=lambda o: (o[0] * lnq + ang(o[1]), o[0]))
@@ -94,12 +96,12 @@ def main() -> int:
         return seq, ("MATCHES ✓" if div is None else
                      f"diverges #{div}: {seq[div][0]}{LET[seq[div][1]]} vs {ref[div][0]}{LET[ref[div][1]]}")
     print("\n### √-q-dim test at the REAL q₀ (is the '2ℓ+1→ℓ half' the bridge?)")
-    print(f"  q₀={q0:.4f} is NEAR 1 ⇒ [2ℓ+1]_q≈2ℓ+1 (classical), NOT q^{{2ℓ}}.")
-    print(f"  radial n·lnq₀ (n=1..4) = {[round(n*lnq,3) for n in range(1,5)]}")
+    print(f"  q₀={mp.nstr(q0, 5)} is NEAR 1 ⇒ [2ℓ+1]_q≈2ℓ+1 (classical), NOT q^{{2ℓ}}.")
+    print(f"  radial n·lnq₀ (n=1..4) = {[mp.nstr(n*lnq, 3) for n in range(1,5)]}")
     for lab, ang in [
         ("λ₊^ℓ = q₀^ℓ      (ang=ℓ·lnq₀)", lambda l: l * lnq),
-        ("√-q-dim          (ang=½ln[2ℓ+1]_q)", lambda l: 0.5 * math.log(qint(2 * l + 1))),
-        ("q-dim loop-trace (ang=ln[2ℓ+1]_q)", lambda l: math.log(qint(2 * l + 1))),
+        ("√-q-dim          (ang=½ln[2ℓ+1]_q)", lambda l: mp.log(qint(2 * l + 1)) / 2),
+        ("q-dim loop-trace (ang=ln[2ℓ+1]_q)", lambda l: mp.log(qint(2 * l + 1))),
     ]:
         seq, verd = real_order(ang)
         print(f"    {lab}:  {' '.join(f'{n}{LET[l]}' for n,l in seq[:8])}  → {verd}")

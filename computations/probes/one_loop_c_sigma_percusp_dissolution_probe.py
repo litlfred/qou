@@ -77,6 +77,9 @@ be ABSENT between c = 1 and c = 2.
 Audit-only. No float64 enters the witness.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import sys
@@ -108,7 +111,7 @@ def tau_old(name):
 
     M = snappy.Manifold(name)
     N, c = M.num_tetrahedra(), M.num_cusps()
-    bits = int(mp.mp.dps * 3.3219) + 16
+    bits = int(mp.mp.dps * _NI.LOG2_10) + 16
     z = [mp.mpc(mp.mpf(str(s.real()).replace(" ", "")),
                 mp.mpf(str(s.imag()).replace(" ", "")))
          for s in M.tetrahedra_shapes("rect", bits_prec=bits)]

@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brown1960-schoenflies",
+  "type": "article-journal",
+  "title": "A proof of the generalized Schoenflies theorem",
+  "author": [
+    {
+      "family": "Brown",
+      "given": "Morton"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1960
+      ]
+    ]
+  },
+  "container-title": "Bulletin of the American Mathematical Society",
+  "DOI": "10.1090/S0002-9904-1960-10400-4",
+  "note": "Referenced source (text withheld, fair use): library/brown1960-schoenflies/. Uploaded copy: S0002-9904-1960-10400-4.pdf."
+}

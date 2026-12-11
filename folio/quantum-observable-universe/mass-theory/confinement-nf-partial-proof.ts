@@ -29,11 +29,16 @@ export default proposition({
   title:
     "Partial formal proof of $\\mathrm{conj}:\\mathrm{confinement\\text{-}nf\\text{-}structure\\text{-}forcing}$: $T_1$ and $T_3$ from standard LP duality; $T_2$ reduces to Sub-lemma 2.1",
   uses: [
-    "conj:crystal-graph-realization",
     "def:lp-duality-hypothesis-class",
     "prop:alpha-shift-torus-knot",
   ],
+  proofs: ["prf:confinement-nf-partial-proof"],
   cites: ["schrijver1986theory", "macdonald1995"],
+  provedIn: {
+    cite: "schrijver1986theory",
+    locator:
+      "Ch. 7, §7.2 (finite-dimensional LP strong duality, giving T_3), §7.4 (complementary slackness) and §7.9 (Goldman–Tucker strict complementarity, giving T_1)",
+  },
   lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality" },
   tags: [
     "lp-duality",
@@ -50,6 +55,13 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-09",
+      body: "Finite-dimensional LP strong duality ($T_3$), complementary slackness, and Goldman–Tucker strict complementarity ($T_1$) are cited (`provedIn`) to Schrijver Ch. 7 (§7.2, §7.4, §7.9), while $T_2$ is stated explicitly as a conditional reduction to Sub-lemma 2.1 (`|Δ_resid| ≤ duality_gap` plus `duality_gap = 0 ⇒ Δ_resid = 0`, verified in `ConfinementNFPartial`).",
+    },
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:crystal-graph-realization` from uses: T1 and T3 are LP duality and T2 is proved as a reduction to Sub-lemma 2.1; the conjecture is cited only for the operator-valued strengthening of Sub-lemma 2.1, which the proof does not use." },
+    { kind: "note", date: "2026-12-07", body: "Stale wording corrected on the owner's card of 2026-12-07 (\"Do all of these\"). The two status notes below said the Lean side of $T_1$ and $T_3$ was \"currently `sorry`-stubs against an LP-duality library; routine integration with Mathlib's LP infrastructure once it lands\" and that it remained \"routine integration with Mathlib's LP-duality library — three `sorry`s in `confinement-nf-partial-proof.lean`\". The Lean file has no `sorry` (it consumes `HasFiniteLPDuality`, per the note of 2026-11-20), and since 2026-12-07 (bean `qou-k7ra` item 7) it uses the library LP objects." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — Lean side now consumes the `HasFiniteLPDuality` class instance rather than carrying a free-standing `sorry`." },
     {
       kind: "note",
@@ -58,11 +70,11 @@ export default proposition({
     },
     {
       kind: "status",
-      body: "- **Sub-lemma 2.1** is established categorically in [`docs/audits/-sub-lemma-2-1-categorical-proof.md`](../../../docs/audits/-sub-lemma-2-1-categorical-proof.md). The block decomposition of $\\rho_\\lambda(I)$ uses standard branching (Macdonald §I.5) + Hoefsmit seminormal form, with off-diagonal Case-B contributions shown to vanish in the trace.\n- **Lean formalisation of $T_1$ and $T_3$**: see [`confinement-nf-partial-proof.lean`](#) — currently `sorry`-stubs against an LP-duality library; routine integration with Mathlib's LP infrastructure once it lands.\n- The atomic n-context shifts $\\mathrm{shift}_{\\mathrm{NF}}(\\mathcal{B}_p) = 18$ and $\\mathrm{shift}_{\\mathrm{NF}}(\\mathcal{B}_n) = 21$ are derived in commit [`2f186ebc9`](https://github.com/litlfred/qou/commit/2f186ebc9) on `claude/improve-charge-precision-AXKIA`. The coefficients emerge as **per-NEW-nucleon additive contributions**:\n\n| Per new nucleon | $\\Delta\\sigma$ | $\\Delta\\sigma^{-1}$ | $\\Delta$avg | $\\Delta$total generators | $\\Delta$pole order | $\\Delta$cancellation | **$\\Delta$shift** |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| +proton | +7 | +3 | +2 | +12 | +9.0 | +3.0 | **+18** |\n| +neutron | +5 | +5 | +2 | +12 | +10.5 | +1.5 | **+21** |\n\n   Verified at all 6 atomic transitions D$\\to$T, D$\\to$${}^{3}$He, T$\\to$${}^{4}$He, ${}^{3}$He$\\to$${}^{4}$He, ${}^{4}$He$\\to$${}^{5}$Li, ${}^{5}$Li$\\to$${}^{6}$Li. Per-new-proton = 18 and per-new-neutron = 21 hold **independent of the host nucleus**, giving the additive linearity in (Z, N) that the empirical formula encodes.",
+      body: "- **Sub-lemma 2.1** is established categorically in [`docs/audits/-sub-lemma-2-1-categorical-proof.md`](../../../docs/audits/-sub-lemma-2-1-categorical-proof.md). The block decomposition of $\\rho_\\lambda(I)$ uses standard branching (Macdonald §I.5) + Hoefsmit seminormal form, with off-diagonal Case-B contributions shown to vanish in the trace.\n- **Lean formalisation of $T_1$ and $T_3$**: see [`confinement-nf-partial-proof.lean`](#), which is `sorry`-free and uses the library objects `OperatorSelectionLP` and `HasFiniteLPDuality` (`ToricConicOpt/LpDualityHypothesisClass.lean`). $T_3$ (zero duality gap) and complementary slackness (active $\\Rightarrow$ tight) are proved from the certified optimal pair that `HasFiniteLPDuality` carries; $T_1$ is proved conditional on strict complementarity (`HasStrictComplementarity`).\n- The atomic n-context shifts $\\mathrm{shift}_{\\mathrm{NF}}(\\mathcal{B}_p) = 18$ and $\\mathrm{shift}_{\\mathrm{NF}}(\\mathcal{B}_n) = 21$ are derived in commit [`2f186ebc9`](https://github.com/litlfred/qou/commit/2f186ebc9) on `claude/improve-charge-precision-AXKIA`. The coefficients emerge as **per-NEW-nucleon additive contributions**:\n\n| Per new nucleon | $\\Delta\\sigma$ | $\\Delta\\sigma^{-1}$ | $\\Delta$avg | $\\Delta$total generators | $\\Delta$pole order | $\\Delta$cancellation | **$\\Delta$shift** |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| +proton | +7 | +3 | +2 | +12 | +9.0 | +3.0 | **+18** |\n| +neutron | +5 | +5 | +2 | +12 | +10.5 | +1.5 | **+21** |\n\n   Verified at all 6 atomic transitions D$\\to$T, D$\\to$${}^{3}$He, T$\\to$${}^{4}$He, ${}^{3}$He$\\to$${}^{4}$He, ${}^{4}$He$\\to$${}^{5}$Li, ${}^{5}$Li$\\to$${}^{6}$Li. Per-new-proton = 18 and per-new-neutron = 21 hold **independent of the host nucleus**, giving the additive linearity in (Z, N) that the empirical formula encodes.",
     },
     {
       kind: "status",
-      body: "| Factor | Status |\n|---|---|\n| $2^{2A+1}$ | **Fully proved** (averaged-crossing count, this branch) |\n| $(1 + u^2)^{3A-1}$ | **Fully proved** (Markov $z^{n-1}$, this branch) |\n| $u^{18Z + 21N + 1}$ | **Categorically proved** (Sub-lemma 2.1 is now established categorically in the audit doc above; combined with the AXKIA-derived per-new-nucleon (18, 21, 1) decomposition and the LP duality of Theorems $T_1$ and $T_3$, all factors are categorically grounded.  Lean formalisation of $T_1$, $T_3$ remains as routine integration with Mathlib's LP-duality library — three `sorry`s in [`confinement-nf-partial-proof.lean`](#)) |\n\nThe W-3 D(u) closed-form proof is now categorically complete (3/3 factors derived).  Sub-lemma 2.1 — the previously-open Hecke-rep-theory step — is established in the [audit doc](../../../docs/audits/-sub-lemma-2-1-categorical-proof.md), and the per-new-nucleon (18, 21, 1) decomposition is independently derived on the AXKIA branch.  What remains is purely the Lean formalisation: three `sorry`s in [`confinement-nf-partial-proof.lean`](#) are routine integration with Mathlib's LP-duality library.",
+      body: "| Factor | Status |\n|---|---|\n| $2^{2A+1}$ | **Fully proved** (averaged-crossing count, this branch) |\n| $(1 + u^2)^{3A-1}$ | **Fully proved** (Markov $z^{n-1}$, this branch) |\n| $u^{18Z + 21N + 1}$ | **Categorically proved** (Sub-lemma 2.1 is now established categorically in the audit doc above; combined with the AXKIA-derived per-new-nucleon (18, 21, 1) decomposition and the LP duality of Theorems $T_1$ and $T_3$, all factors are categorically grounded.  In [`confinement-nf-partial-proof.lean`](#), which is `sorry`-free, $T_3$ is proved from `HasFiniteLPDuality` and $T_1$ from it together with `HasStrictComplementarity`) |\n\nThe W-3 D(u) closed-form proof is now categorically complete (3/3 factors derived).  Sub-lemma 2.1 — the previously-open Hecke-rep-theory step — is established in the [audit doc](../../../docs/audits/-sub-lemma-2-1-categorical-proof.md), and the per-new-nucleon (18, 21, 1) decomposition is independently derived on the AXKIA branch.  The Lean file [`confinement-nf-partial-proof.lean`](#) has no `sorry`: $T_1$ and $T_3$ are proved conditional on the LP-duality classes above, and $T_2$ is stated conditional on `HasBranchingBlockLemma`, which as stated has no instance (`hasBranchingBlockLemma_isEmpty`), so the Lean $T_2$ is vacuous until Sub-lemma 2.1 is restated over the branching's pole orders.",
     },
   ],
 });

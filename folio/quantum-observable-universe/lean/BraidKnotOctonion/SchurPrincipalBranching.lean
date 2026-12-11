@@ -39,7 +39,8 @@ LaTeX label: `thm:schur-principal-branching`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset QOU.Mathlib QOU.Mathlib.SYTBeta
+open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.Mathlib.SYTBeta
+open _root_.VandermondeUpdateRatio
 
 /-- Offset indexing (`∏_{k < r−(i+1)}`) and interval indexing (`∏_{j ∈ Ico (i+1) r}`) agree. -/
 theorem prod_offset_eq_prod_Ico {M : Type*} [CommMonoid M] (r : ℕ) (g : ℕ → ℕ → M) :
@@ -91,7 +92,7 @@ theorem betaPairProd_addCell (Q : F) {r : ℕ} {μ : YoungDiagram} {s : ℕ × �
 Dividing (where the factors are invertible) gives
 `s_ν/s_μ = Q^a · (row·col)_ν/(row·col)_μ`, and `QRatioBetaFactors` identifies that right-hand side
 with `∏_{j ≠ a}(Q·x_a − x_j)/(x_a − x_j)` at `x_i = Q^{β_i}` — the hypothesis
-`QOU.Mathlib.sum_eq_bracket_mul_of_qratio_scaling` is waiting on. -/
+`LagrangeCoeffSum.sum_eq_bracket_mul_of_qratio_scaling` is waiting on. -/
 theorem schurPrincipal_addCell_mul (Q : F) {r : ℕ} {μ : YoungDiagram} {s : ℕ × ℕ}
     (hs : IsAddableCell μ s) (ha : s.1 < r)
     (hrμ : μ.colLen 0 ≤ r) (hrν : (addCell μ s hs).colLen 0 ≤ r)
@@ -135,7 +136,7 @@ theorem qratio_prod_eq_rowColProd (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDi
     rw [betaR_addCell hs, if_pos rfl]
   have hνj : ∀ j, j ≠ s.1 → betaR r (addCell μ s hs) j = betaR r μ j := fun j hj => by
     rw [betaR_addCell hs j, if_neg hj, Nat.add_zero]
-  rw [QOU.Mathlib.prod_erase_range_split r s.1 ha]
+  rw [VandermondeUpdateRatio.prod_erase_range_split r s.1 ha]
   -- rows above `a`: one `Q` each
   have hup : ∀ j ∈ Finset.range s.1,
       (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j) / (Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
@@ -163,7 +164,7 @@ theorem qratio_prod_eq_rowColProd (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDi
 `s_{μ+□ at row a}(1,…,Q^{r−1}) = (∏_{j ≠ a} (Q·x_a − x_j)/(x_a − x_j)) · s_μ(1,…,Q^{r−1})`,
 `x_i = Q^{β_i}`.
 
-This is `hw` of `QOU.Mathlib.sum_eq_bracket_mul_of_qratio_scaling` for `schurPrincipal`, so with it
+This is `hw` of `LagrangeCoeffSum.sum_eq_bracket_mul_of_qratio_scaling` for `schurPrincipal`, so with it
 `∑_a s_{μ+□ at a} = [r]_Q · s_μ` — general-`r` branching for the corpus weight.
 
 The two extra hypotheses over the cross-multiplied form are the price of dividing: `levelConst` and
@@ -198,7 +199,7 @@ satisfy `β_{a−1} = β_a + 1`, so `Q·x_a = x_{a−1}` and the `j = a−1` fac
 numerator is zero.
 
 This is what lets a sum over **all `r` rows** stand in for a sum over the **addable** ones — the
-`schurPrincipal`-level counterpart of `QOU.Mathlib.vandPairProd_update_eq_zero`, and the reason the
+`schurPrincipal`-level counterpart of `VandermondeUpdateRatio.vandPairProd_update_eq_zero`, and the reason the
 `r = 2` chain's `rowLen_two_addCell_row2` needs no general-`r` analogue. -/
 theorem qratio_prod_eq_zero_of_not_addable (Q : F) {r a : ℕ} {μ : YoungDiagram}
     (hpos : 0 < a) (ha : a < r) (heq : μ.rowLen (a - 1) = μ.rowLen a) :

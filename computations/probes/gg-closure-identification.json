@@ -1,0 +1,69 @@
+{
+ "2H free (V3 x V3)": {
+  "strands": 6,
+  "components": 6,
+  "n_split_pieces": 2,
+  "prime_pieces": [
+   {
+    "components": 3,
+    "crossings": 6,
+    "geometric_fraction": 1.0,
+    "volume": 7.327724753417753,
+    "identify": [
+     "t12067(0,0)(0,0)(0,0)",
+     "6^3_2(0,0)(0,0)(0,0)",
+     "L6a4(0,0)(0,0)(0,0)",
+     "ooct02_00005(0,0)(0,0)(0,0)"
+    ]
+   },
+   {
+    "components": 3,
+    "crossings": 6,
+    "geometric_fraction": 1.0,
+    "volume": 7.327724753417753,
+    "identify": [
+     "t12067(0,0)(0,0)(0,0)",
+     "6^3_2(0,0)(0,0)(0,0)",
+     "L6a4(0,0)(0,0)(0,0)",
+     "ooct02_00005(0,0)(0,0)(0,0)"
+    ]
+   }
+  ]
+ },
+ "2H atom, bond V(1)^3": {
+  "strands": 6,
+  "components": 6,
+  "n_split_pieces": 1,
+  "prime_pieces": [
+   {
+    "components": 6,
+    "crossings": 16,
+    "geometric_fraction": 0.0
+   }
+  ]
+ },
+ "2H atom, bond V(2)^3": {
+  "strands": 6,
+  "components": 6,
+  "n_split_pieces": 1,
+  "prime_pieces": [
+   {
+    "components": 6,
+    "crossings": 16,
+    "geometric_fraction": 0.0
+   }
+  ]
+ },
+ "3H/3He atom, bonds V^3": {
+  "strands": 9,
+  "components": 9,
+  "n_split_pieces": 1,
+  "prime_pieces": [
+   {
+    "components": 9,
+    "crossings": 26,
+    "geometric_fraction": 0.0
+   }
+  ]
+ }
+}

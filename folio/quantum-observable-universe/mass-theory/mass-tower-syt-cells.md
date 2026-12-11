@@ -89,7 +89,7 @@ $$
 with $\mu_T$ = normalised SYT Plancherel weight.
 
 The pair weight $z^2$ in the cross sum matches the generator-indexed
-form of [the mass-endomorphism tower](#prop:mass-endomorphism-tower)
+form of [the mass-endomorphism tower](#conj:mass-endomorphism-tower)
 and is justified universally (all $k_1 < k_2$, not just adjacent
 pairs) by the
 [Markov-trace factorization theorem](#thm:markov-trace-factorization):
@@ -104,7 +104,7 @@ factorization theorem.
 1. **All pairs automatic.** $[L_i, L_j] = 0$ gives a symmetric
  pair sum with no adjacent/far distinction — consistent with the
  empirical $\beta(d) = 1$.
-2. **:refterm[Descent]{#descent} structure visible.** The :refterm[descent]{#descent} involution acts on
+2. **:refterm[Descent]{#descent} structure visible.** The :refterm[descent projection]{#descent-involution} acts on
  SYT shapes by box-removal: a jet-$(n+1)$ transient supported
  on a shape $\lambda \vdash n+1$ descends to jet-$n$ when the
  shape's removable corner is vacated. This is the formal
@@ -130,7 +130,7 @@ Direct evaluation computes
 $\hat V_k^{\mathrm{JM}}$ for $k = 1, \ldots, 3A$ on the atom braid
 word and assembles the tower of
 [the cell-tower equation](#eq:syt-cell-tower). Against the scalar all-pairs form
-of [the mass-endomorphism tower](#prop:mass-endomorphism-tower),
+of [the mass-endomorphism tower](#conj:mass-endomorphism-tower),
 with $E_0$ calibrated per path on the proton:
 
 | Atom | scalar all-pairs | JM all-pairs |
@@ -140,14 +140,14 @@ with $E_0$ calibrated per path on the proton:
 | 3He | 60.1% | **0.219%** |
 
 The scalar path suffers a pair-pathology on T and 3He even after
-[mass-endomorphism-tower.md](#prop:mass-endomorphism-tower)'s
+[mass-endomorphism-tower.md](#conj:mass-endomorphism-tower)'s
 all-pairs form is used; the JM path closes the residual by carrying
 the per-SYT content structure missing from a scalar factorization.
 
 ## Open question
 
 Does the SYT-cell form reproduce the generator-indexed form at
-each $n$, or only up to a :refterm[descent]{#descent} involution? Naively the two
+each $n$, or only up to a :refterm[descent projection]{#descent-involution}? Naively the two
 should agree at the per-irrep level (change of basis within each
 $V_\lambda$), but the *pair-count* and *independence-claim*
 structure may differ, since JM pairs are always commuting and

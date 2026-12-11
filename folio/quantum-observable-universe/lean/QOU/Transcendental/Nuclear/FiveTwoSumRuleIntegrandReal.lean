@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
 
-namespace QOU.QBeta.FiveTwo
+namespace FiveTwo
 
 open Complex
 
@@ -214,4 +214,4 @@ theorem sum_re_cLiTwoExt_eq_integral {y₁ y₂ y₃ : ℂ}
   rw [← add_div, ← add_div,
     sum_re_log_one_sub_eq_log_recipCubic e1 e2 e3 hz.1 hz.2]
 
-end QOU.QBeta.FiveTwo
+end FiveTwo

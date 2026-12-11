@@ -330,7 +330,27 @@
         "reviewed_sha": "e6d36f212c78a12543a1351d1db4ce025309166b",
         "evidence": "Reads aloud cleanly."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "32d3d997a1ec",
+          "ts": "19a831f4f4eb",
+          "lean": "836d4513b1d6",
+          "lean_statement": "612759dda5ff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:16:15.829Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "kummer: for every z with 0 < Im z, BlochWigner_lob z (= Lob θ1 + Lob θ2 + Lob θ3) = Im cLiTwoExt z + log‖z‖ arg(1-z), with cLiTwoExt the integral-defined principal Li2. Proof by the radial derivative (law of sines) plus the unit-circle case, as in the narrative. Standard axioms only."
+      }
     ]
   },
-  "updated_at": "2026-08-22T05:05:04.475Z"
+  "updated_at": "2026-12-07T19:16:15.829Z"
 }

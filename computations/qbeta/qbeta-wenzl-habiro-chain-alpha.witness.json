@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-21T02:50:44.620968+00:00",
-  "commitSha": "28488bb4f7c533dea5ff310ea41d0cc4c50c6bd8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T04:46:26.741091+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "family_alpha_literal_wenzl_markov_trace_at_least_one_passes_10_ppm",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 34,
   "computation": "qbeta-wenzl-habiro-chain-alpha",
   "scriptFile": "qbeta_wenzl_habiro_chain_alpha.py",
-  "scriptHash": "522311372bed",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "dbcbb9b7c303",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,15 +25,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -44,7 +41,7 @@
   "data": {
     "targets": {
       "2": "-1.0",
-      "3": "-2.06934257711516783787971951725",
+      "3": "-1.76045485833244113729941248538",
       "4": "0.0"
     },
     "conventions_tested": [
@@ -66,8 +63,8 @@
           },
           "3": {
             "computed": "0.328546821370823183297163796762",
-            "target": "-2.06934257711516783787971951725",
-            "err_ppm": 1158768.6954321717,
+            "target": "-1.76045485833244113729941248538",
+            "err_ppm": 1186626.098258511,
             "err_ppm_undefined_reason": null,
             "passed": false
           },
@@ -80,7 +77,7 @@
           }
         },
         "all_passed": false,
-        "max_err_ppm": 1158768.6954321717
+        "max_err_ppm": 1186626.098258511
       },
       "Symmetric (Schur-Weyl)": {
         "convention": "Symmetric (Schur-Weyl)",
@@ -94,8 +91,8 @@
           },
           "3": {
             "computed": "0.223435033655381889541162632506",
-            "target": "-2.06934257711516783787971951725",
-            "err_ppm": 1107973.9218273219,
+            "target": "-1.76045485833244113729941248538",
+            "err_ppm": 1126918.9224579304,
             "err_ppm_undefined_reason": null,
             "passed": false
           },
@@ -122,8 +119,8 @@
           },
           "3": {
             "computed": "0.11947132360297174386450977397",
-            "target": "-2.06934257711516783787971951725",
-            "err_ppm": 1057733.9513158447,
+            "target": "-1.76045485833244113729941248538",
+            "err_ppm": 1067863.894968678,
             "err_ppm_undefined_reason": null,
             "passed": false
           },
@@ -150,8 +147,8 @@
           },
           "3": {
             "computed": "2.71515938716169880610485553892",
-            "target": "-2.06934257711516783787971951725",
-            "err_ppm": 2312087.9148714235,
+            "target": "-1.76045485833244113729941248538",
+            "err_ppm": 2542305.6003455743,
             "err_ppm_undefined_reason": null,
             "passed": false
           },
@@ -164,7 +161,7 @@
           }
         },
         "all_passed": false,
-        "max_err_ppm": 2513606.3211022066
+        "max_err_ppm": 2542305.6003455743
       }
     },
     "any_convention_passes_10_ppm": false,

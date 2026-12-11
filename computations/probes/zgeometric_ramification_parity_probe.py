@@ -44,11 +44,15 @@ P = X**3 + (z + 1)*X**2 + (z**2 + z + 1)*X + (z**3 + z**2 + z + 1)
 def ramification_point():
     """A genuine simple ramification z_c of P(.,z) (root of disc_X P), with its
     colliding double root X0 (checked: P(X0,z_c)=P_X(X0,z_c)=0)."""
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
     d = sp.Poly(sp.discriminant(P, X), z)
-    cs = [mp.mpc(*[float(x) for x in (sp.re(c), sp.im(c))]) for c in d.all_coeffs()]
-    zc = mp.polyroots(cs, maxsteps=200, extraprec=80)[0]
+    zc = all_roots_mp([int(c) for c in d.all_coeffs()])[0]
     a = [mp.mpf(1), zc + 1, zc**2 + zc + 1, zc**3 + zc**2 + zc + 1]
-    rts = mp.polyroots(a, maxsteps=200, extraprec=80)
+    # double root = zero of the first subresultant of (P, P_X), a rational
+    # function of z; the simple root by Vieta. Exact at the exact z_c.
+    S1 = sp.Poly(sp.subresultants(P, sp.diff(P, X), X)[2], X)
+    x0 = sp.lambdify(z, sp.cancel(-S1.all_coeffs()[1] / S1.all_coeffs()[0]), "mpmath")(zc)
+    rts = [x0, x0, -(zc + 1) - 2 * x0]
     Pp = lambda r: 3*a[0]*r**2 + 2*a[1]*r + a[2]
     X0 = min(rts, key=lambda r: abs(Pp(r)))
     return zc, X0, abs(Pp(X0))

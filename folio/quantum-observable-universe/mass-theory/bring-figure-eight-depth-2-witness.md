@@ -47,7 +47,7 @@ match, by construction of the Bloch–Wigner regulator
 The figure-8 knot is the canonical knot-theoretic witness for
 Bring's surface in this paper
 ([Non-commutative coordinate ring of Bring's curve](#def:brings-coordinate-ring)). Its
-4-strand braid word $\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}$
+3-strand braid word $\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}$
 realises inside the genus-4 handlebody, and amphichirality
 $4_1 \cong 4_1^{\,\mathrm{mirror}}$ pins it as a *mass invariant*
 rather than a chirality invariant. Two structural facts already in

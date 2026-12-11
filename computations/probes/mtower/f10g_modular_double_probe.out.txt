@@ -1,0 +1,33 @@
+q0 = 1.109978582751380807591669  dps = 70
+
+== (5a) w_k = tau(P_k) = [k+1]/[2]^k, Sum_k w_k = [2]^2 ==
+  Sum w_k = 4.04370620853252198940201933568   [2]^2 = 4.04370620853252198940201933568   diff 0.0
+  bar-invariant: [k+1] and [2] are symmetric in q <-> 1/q (exact).
+
+== (5b) modular double at real q ==
+  b^2 = ln q/(i pi) = (0.0 - 0.033212682809241j);  q~ = e^(i pi/b^2) = (8.3180159794949e-42 + 0.0j);  e^(-pi^2/ln q) = 8.3180159794949e-42
+  -> q~ is exactly F10f's dual nome: the q~-sector of the modular double is the dual-nome theta
+     correction, ~1e-41 at q0. It cannot carry an O(1) colour measure at real q0.
+
+== (5c) Markov block weights mu_n(k) = m_(n,k) [k+1]/[2]^n ==
+  r = 5, n = 40: Sum mu = 1.0;  max |mu_n(k) - Plancherel(k | parity)| = 1.38e-17
+  r = 5, n = 41: Sum mu = 1.0;  max |mu_n(k) - Plancherel(k | parity)| = 5.28e-18
+  r = 7, n = 40: Sum mu = 1.0;  max |mu_n(k) - Plancherel(k | parity)| = 3.16e-7
+  r = 7, n = 41: Sum mu = 1.0;  max |mu_n(k) - Plancherel(k | parity)| = 2.19e-7
+  -> at roots of unity the Markov block weights converge to Plancherel [k+1]^2/D^2 (classical).
+  real q0: mass of mu_n by level k (n = 40), and its mean level:
+    Sum = 1.0 (= tau(1) = 1);  mean level <k> = 9.8547847 at n = 40
+    n = 80: mean level <k> = 15.274917  (<k>/n = 0.190936)
+    n = 160: mean level <k> = 24.568486  (<k>/n = 0.153553)
+  -> at real q the mean level grows without bound (here ~ n^0.65): no normalisable n -> oo limit over k.
+     w_k = tau(P_k) = mu_k(k) is the top block at its own level (m_(k,k) = 1), not a limit of mu_n.
+  Plancherel continued to real q: [k+1]^2 grows like q^(2k), Sum diverges (no D^2).
+  w_k is linear in [k+1] with the [2]^-k damping: the level-k top block of the Markov state.
+
+== verdicts ==
+  (5a) exact + Lean: Sum tau(P_k) = [2]^2.
+  (5b) exact: the modular-double dual q~ = e^(-pi^2/ln q) IS F10f's dual nome (~1e-41 at q0).
+  (5c) refuted-(a): the modular double / Plancherel continuation does not give w_k. Plancherel is the
+       root-of-unity n -> oo limit of the Markov block weights; at real q that limit does not exist
+       (the mean level <k> grows without bound). w_k is the top-block weight tau(P_k) at level k: derived from the Markov
+       trace directly, not from a Plancherel continuation.

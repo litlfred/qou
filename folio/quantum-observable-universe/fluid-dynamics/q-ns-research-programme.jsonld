@@ -2,8 +2,7 @@
   "@context": [
     "https://litlfred.github.io/qou/ns/context/v1.jsonld",
     {
-      "@base": "https://litlfred.github.io/qou/v0/",
-      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+      "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
   "@id": "papers/quantum-observable-universe/blocks/rem-q-ns-research-programme",
@@ -17,11 +16,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli",
     "papers/quantum-observable-universe/blocks/rem-vortex-reconnection",
-    "papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions",
+    "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions",
     "papers/quantum-observable-universe/blocks/conj-regularity-breakdown",
     "papers/quantum-observable-universe/blocks/conj-levi-degeneracy"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/thm-q-ns-wellposedness",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-q-ns-wellposedness",
   "tags": [
     "research-programme",
     "navier-stokes",

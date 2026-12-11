@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.GroupWithZero.Commute
 import Mathlib.Tactic.Ring
 
 /-!
@@ -33,49 +34,55 @@ No measured value enters, and nothing here fixes a mass.
 
 namespace QOU.Observations.LeptonColouredBurau
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
+
+/-! Over a commutative ring, `t⁻¹` is `Ring.inverse t` and `a / b` is `a * Ring.inverse b`; over a
+field these are the usual inverse and quotient. A colour `t` is a unit (over a field: `t ≠ 0`). -/
 
 /-- `σᵢ^{±1}` in the coloured Burau action, with over-strand colour `t`. -/
-def cb (i : Fin 2) (t : F) (pos : Bool) : Matrix (Fin 3) (Fin 3) F :=
+noncomputable def cb (i : Fin 2) (t : F) (pos : Bool) : Matrix (Fin 3) (Fin 3) F :=
   match i, pos with
   | 0, true => !![1 - t, t, 0; 1, 0, 0; 0, 0, 1]
-  | 0, false => !![0, 1, 0; t⁻¹, 1 - t⁻¹, 0; 0, 0, 1]
+  | 0, false => !![0, 1, 0; Ring.inverse t, 1 - Ring.inverse t, 0; 0, 0, 1]
   | 1, true => !![1, 0, 0; 0, 1 - t, t; 0, 1, 0]
-  | 1, false => !![1, 0, 0; 0, 0, 1; 0, t⁻¹, 1 - t⁻¹]
+  | 1, false => !![1, 0, 0; 0, 0, 1; 0, Ring.inverse t, 1 - Ring.inverse t]
 
-theorem cb_inv (i : Fin 2) {t : F} (ht : t ≠ 0) : cb i t true * cb i t false = 1 := by
+theorem cb_inv (i : Fin 2) {t : F} (ht : IsUnit t) : cb i t true * cb i t false = 1 := by
+  have h : t * Ring.inverse t = 1 := Ring.mul_inverse_cancel _ ht
   fin_cases i <;> ext a b <;> fin_cases a <;> fin_cases b <;>
-    simp [cb, Matrix.mul_apply, Fin.sum_univ_three, ht, mul_sub]
+    simp [cb, Matrix.mul_apply, Fin.sum_univ_three, h, mul_sub]
 
 /-- The `(0,0)` minor of `I − M`. -/
 def minor00 (M : Matrix (Fin 3) (Fin 3) F) : F :=
   (1 - M 1 1) * (1 - M 2 2) - M 1 2 * M 2 1
 
 /-- Electron `σ₀σ₁σ₀`; colours `t₂, t₁, t₁` (later letters multiply on the left). -/
-def Be (t₁ t₂ : F) := cb 0 t₁ true * cb 1 t₁ true * cb 0 t₂ true
+noncomputable def Be (t₁ t₂ : F) := cb 0 t₁ true * cb 1 t₁ true * cb 0 t₂ true
 
 /-- Muon `σ₀⁴σ₁⁻¹`; colours `t₂, t₁, t₂, t₁, t₂`. -/
-def Bmu (t₁ t₂ : F) :=
+noncomputable def Bmu (t₁ t₂ : F) :=
   cb 1 t₂ false * cb 0 t₁ true * cb 0 t₂ true * cb 0 t₁ true * cb 0 t₂ true
 
 /-- Tau `σ₀²σ₁⁻¹σ₀σ₁⁻¹`; colours `t₂, t₁, t₂, t₁, t₁`. -/
-def Btau (t₁ t₂ : F) :=
+noncomputable def Btau (t₁ t₂ : F) :=
   cb 1 t₁ false * cb 0 t₁ true * cb 1 t₂ false * cb 0 t₁ true * cb 0 t₂ true
 
 theorem e_minor (t₁ t₂ : F) : minor00 (Be t₁ t₂) = 1 - t₂ := by
   simp [minor00, Be, cb, Matrix.mul_apply, Fin.sum_univ_three]
 
-theorem mu_minor {t₁ t₂ : F} (h₂ : t₂ ≠ 0) :
-    minor00 (Bmu t₁ t₂) = (1 - t₂) * (1 + t₁ * t₂) / t₂ := by
+theorem mu_minor {t₁ t₂ : F} :
+    minor00 (Bmu t₁ t₂) = (1 - t₂) * (1 + t₁ * t₂) * Ring.inverse t₂ := by
   simp [minor00, Bmu, cb, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
   ring
 
-theorem tau_minor {t₁ t₂ : F} (h₁ : t₁ ≠ 0) (h₂ : t₂ ≠ 0) :
-    minor00 (Btau t₁ t₂) = (1 - t₂) * ((t₁ - 1) * (t₂ - 1)) * (-1 / (t₁ * t₂)) := by
+theorem tau_minor {t₁ t₂ : F} (h₁ : IsUnit t₁) (h₂ : IsUnit t₂) :
+    minor00 (Btau t₁ t₂) =
+      (1 - t₂) * ((t₁ - 1) * (t₂ - 1)) * (-1 * Ring.inverse (t₁ * t₂)) := by
+  have e1 : t₁ * Ring.inverse t₁ = 1 := Ring.mul_inverse_cancel _ h₁
+  have e2 : t₂ * Ring.inverse t₂ = 1 := Ring.mul_inverse_cancel _ h₂
   simp [minor00, Btau, cb, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp
-  ring
+  rw [Ring.mul_inverse_rev]
+  linear_combination (-(Ring.inverse t₂)*t₂^2 + (Ring.inverse t₂)*t₂ - (Ring.inverse t₂) + t₂) * e1 + ((Ring.inverse t₁)*t₂ - (Ring.inverse t₁) - t₂) * e2
 
 /-- The two-variable Alexander polynomials read off above. -/
 def De (_ _ : F) : F := 1

@@ -1,0 +1,42 @@
+{
+ "schema": "witness/v1",
+ "producer": "computations/probes/boost_tiering_gap_uses/joint_probe.py",
+ "audit_only": true,
+ "free_parameters": 0,
+ "q0Anchor": "proton",
+ "result": {
+  "J1": {
+   "jump_1/(2zD)": "0.816076",
+   "(1+o)^-2": "0.820522",
+   "F_req": "0.824947",
+   "jump_vs_F_pct": "-1.08",
+   "v2_vs_F_pct": "-0.536",
+   "jump_vs_v2_pct": "-0.542",
+   "eta": "0.104341",
+   "decoys_1-2eta+c*eta^2_pct_vs_F": {
+    "-2": "-6.72",
+    "-1": "-5.4",
+    "0": "-4.08",
+    "1": "-2.76",
+    "2": "-1.44",
+    "3": "-0.117",
+    "4": "1.2",
+    "5": "2.52",
+    "6": "3.84"
+   },
+   "decoy_hits_within_1pct": 1
+  },
+  "J2": {
+   "s*": "0.5296 (fit, size only)",
+   "hits_within_1pct": [],
+   "n_forms": 25,
+   "null_expected_hits_per_target": "0.7085"
+  },
+  "J3": {
+   "q_req_for_vertex": "1.10665822936",
+   "q0": "1.10997858275",
+   "rel_diff": "-0.002991",
+   "pin_sigmas": "2.49e+6"
+  }
+ }
+}

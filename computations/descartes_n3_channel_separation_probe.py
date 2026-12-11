@@ -74,7 +74,7 @@ import json
 import sys
 from pathlib import Path
 
-from mpmath import mp, mpf, findroot
+from mpmath import mp, mpf
 
 import pyhecke_native as pn
 
@@ -131,7 +131,11 @@ def chi_pair(q_str: str, word: list[tuple[int, int]]) -> tuple[mpf, mpf]:
 def main() -> int:
     # The coincidence point, re-derived here rather than quoted: the Lean
     # reduces jonesSymmetric = jonesMixed to this quintic over q > 0.
-    qstar = findroot(lambda q: q ** 5 - q ** 4 + q ** 3 + q ** 2 - 1, mpf("0.78"))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import real_root_in  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    # the quintic's only real root; unique in [0, 1] by exact isolation
+    qstar = real_root_in([1, -1, 1, 1, 0, -1], 0, 1).approx()
     qstar_str = mp.nstr(qstar, 50)
 
     # Sanity: the two Jones values really do coincide there.
@@ -217,7 +221,7 @@ def main() -> int:
         "q0Anchor": "independent",
         "q0AnchorReason": (
             "every value is evaluated at q* ~ 0.7795, the root of "
-            "jonesSymmetric(q) = jonesMixed(q) found by findroot, and the "
+            "jonesSymmetric(q) = jonesMixed(q) isolated exactly (CRootOf), and the "
             "closed forms are checked pointwise at eight sample q (one of "
             "them a typed copy of the muon pin, used only as a sample point "
             "for an identity that holds at every q); no substrate pin is "

@@ -79,6 +79,14 @@ set_compute_dps()
 #: `docs/audits/2026-05-31-c-3-categorical-derivation-attempt.md`.
 C3_MUON_STALE = mp.mpf("-2.0097397609790")
 
+#: The Q_beta(n) target the published 2.98 % / 2.88 % figures were extracted
+#: against: the AME-2020 direct value 0.78233341 MeV (the committed
+#: `qbeta-ck-cache` `data.Q_codata` before the 2026-11-20 CODATA-2022 ruling,
+#: git c0a50e538). The live `Q_BETA_MEV` is CODATA 2022 (0.78233355931), which
+#: moves c_3 proton to -1.7605; reproducing a PUBLISHED figure needs the
+#: dataset it was published on.
+Q_BETA_AME2020_DIRECT = mp.mpf("0.78233341")
+
 
 def main() -> int:
     me = mp.mpf(M_E_MEV)
@@ -100,7 +108,9 @@ def main() -> int:
         return abs(x) / abs(denom) * 100
 
     cur_p, cur_2 = pct(cp - cm, cp), pct(cp - cm, 2)
-    old_p, old_2 = pct(cp - C3_MUON_STALE, cp), pct(cp - C3_MUON_STALE, 2)
+    cp_ame = c3_target_at(qp, Q_BETA_AME2020_DIRECT, me)   # proton c_3 as published
+    old_p, old_2 = (pct(cp_ame - C3_MUON_STALE, cp_ame),
+                    pct(cp_ame - C3_MUON_STALE, 2))
 
     print(f"\n  {'swing':<34}{'/|c_p|':>12}{'/2':>12}")
     print("  " + "-" * 58)
@@ -180,7 +190,7 @@ def main() -> int:
         "pct_normalised_by_candidate_2": fmt(cur_2),
     })
     wb.add_data("swing_stale_as_published", {
-        "absolute": fmt(abs(cp - C3_MUON_STALE)),
+        "absolute": fmt(abs(cp_ame - C3_MUON_STALE)),
         "pct_normalised_by_c3_proton": fmt(old_p),
         "pct_normalised_by_candidate_2": fmt(old_2),
     })
@@ -206,7 +216,7 @@ def main() -> int:
         expected="1", tolerance=0,
         source=f"against the pre-#1422 muon c_3 = {mp.nstr(C3_MUON_STALE, 12)} the "
                f"gap is {mp.nstr(old_2, 6)} % normalised by 2 and "
-               f"{mp.nstr(old_p, 6)} % normalised by |c_3 proton| — i.e. exactly "
+               f"{mp.nstr(old_p, 6)} % normalised by |c_3 proton| (proton extracted on the AME-2020 direct Q) — i.e. exactly "
                "the corpus's 2.98 % and 2.88 %. They are one stale gap under two "
                "normalisations, not two measurements.",
     )

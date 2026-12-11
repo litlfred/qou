@@ -36,11 +36,4 @@ $$
 
 Multiplying the second equation by $q^{-2}$ yields the first. Hence $\partial_t G_q = -\Delta_q G_q$. The initial-data condition $G_q(t,\cdot) \to \delta_0$ as $t \downarrow 0$ follows from standard properties of the Gaussian heat kernel.
 
-**Existence at arbitrary $q > 0$.** The formula for $G_q$ defines a classical Gaussian with variance $\sigma^2 = t/q^2$. It is convergent and strictly positive for every $q > 0$ and $t > 0$. At the physical :refterm[aether]{#aether} value $q_0 \approx 1.11$ ([local aether $q$](#prop:local-aether-q)), the $q$-Gaussian
-
-$$
-  G_{q_0}(t, x) \;=\; \bigl(4\pi t / q_0^2\bigr)^{-n/2}
-  \exp\!\left(-\frac{q_0^2  |x|^2}{4t}\right)
-$$
-
-is a strict density with variance $\sigma^2 \approx 0.81\,t$. This is narrower than the classical Gaussian by a factor of $q_0^{-2} \approx 0.81$. No convergence obstruction appears in the archimedean realisation of the $q$-heat kernel at $q_0 > 1$. $\square$
+**Existence at arbitrary $q > 0$.** The formula for $G_q$ defines a classical Gaussian, $\exp(-q^2|x|^2/4t) = \exp(-|x|^2/2\sigma^2)$, with variance $\sigma^2 = 2t/q^2$ in each coordinate. It is convergent and strictly positive for every $q > 0$ and $t > 0$. $\square$

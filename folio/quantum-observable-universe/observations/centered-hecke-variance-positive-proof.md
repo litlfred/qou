@@ -50,7 +50,7 @@ $$
   \qquad \text{for all } q > 0,
 $$
 
-with equality on the left only at $q = 1$. At $q_0$ the value is $0.75270211325196540159$.
+with equality on the left only at $q = 1$.
 
 **Identification.** The closed form is not a new quantity. Since $[2]_q = (q^2+1)/q$ and $[4]_q = [2]_q(q^2+q^{-2})$,
 

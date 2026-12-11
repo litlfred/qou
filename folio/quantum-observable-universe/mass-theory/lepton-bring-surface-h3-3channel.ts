@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:lepton-bring-surface-h3-3channel",
+export default conjecture({
+  label: "conj:lepton-bring-surface-h3-3channel",
   lean: {
     ref: "qou:QOU.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_h3_3channel",
     validation: "not_checked",
@@ -10,9 +10,10 @@ export default proposition({
     "Lepton Bring-surface representation via three-sheet $H_3$ Wedderburn channels for $\hat{V}_\ell$",
   uses: [
     "def:bar-involution",
-    "prop:per-braid-mass-tower",
+    "conj:per-braid-mass-tower",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-30", body: "Owner, 2026-11-30: \"be honest in paper. if needs to be a conj. make it so\" (applied by the M_tower lead, cascade from conj:per-braid-mass-tower). Was conj:lepton-bring-surface-h3-3channel. CONJECTURE: no narrative proof; the lean.ref `lepton_V_hat_h3_3channel` is a definition, not a theorem (the file proves only the Hecke recursion `hecke_ab_correct` and the electron instance `lepton_V_hat_electron_formula`); no block defines $\\hat V^{\\mathrm{full}}_\\ell$ independently, so the evaluation is not proved against a definition; and it uses conj:per-braid-mass-tower. Bean: qou-3d49 (cascade)." },
     {
       kind: "status",
       date: "2026-05-25",

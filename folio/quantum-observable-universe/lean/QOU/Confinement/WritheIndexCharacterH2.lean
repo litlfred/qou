@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # Excitation in `H₂(q)`: what the Gröbner–Shirshov normal form keeps
@@ -33,8 +34,7 @@ variable {R : Type*} [Field R]
   a : R
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : R) : R := q - q⁻¹
-
+def hh (q : R) : R := QStep.stepTwo q q⁻¹
 /-- Right multiplication by `σ`, using `σ² = h·σ + 1`:
 `(b + aσ)·σ = a + (b + h·a)σ`. -/
 def mulS (q : R) (x : H2 R) : H2 R := ⟨x.a, x.b + hh q * x.a⟩

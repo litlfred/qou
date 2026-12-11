@@ -2,17 +2,15 @@ Baryon number conservation prevents adding a quark to a :refterm[meson]{#categor
 
 ## Meson instability at $q_0$
 
-The meson lacks stability at $q_0$. The normal form of the $\mathfrak{u}\bar{\mathfrak{d}}$ meson ($\sigma_0 \cdot L_+ \cdot \sigma_0^{-1}$) in $H_3(q)$ is:
+The meson word is the Hopf class $\sigma_0^{\pm 2}$ ([meson](#def:categorical-meson)), with normal forms
 
 $$
-  \mathrm{NF}(\mathfrak{M}_+)
-  =
-  -0.209\sigma_1 - 0.044 L_+ + 1.000 L_- + 0.209 e^-
+  \mathrm{NF}(\pi^+) = \mathbf{1} + h\,\sigma_0 \approx \mathbf{1} + 0.209\,\sigma_0,
+  \qquad
+  \mathrm{NF}(\pi^-) = (1 + h^2)\,\mathbf{1} - h\,\sigma_0 \approx 1.044\,\mathbf{1} - 0.209\,\sigma_0 ,
 $$
 
-This yields $\mathrm{net}(\mathfrak{M}_+) \approx +0.956$ and demand profile $\{\sigma_1 = -0.209, L_+ = -0.044\}$. Two negative normal form coefficients demand crossing content ($\sigma_1$) and $L_+$ content from the environment.
-
-This demand renders the meson a transient intermediate rather than a stable endpoint. Observations align with this property. The charged pion decays in $\sim 26$ ns. Borromean topology $\mathcal{B}_3$ confinement provides genuine 3-body binding. This produces the only stable hadronic states, the proton and neutron.
+with nets $\approx +1.209$ and $\approx +0.835$. Only $\pi^-$ has a negative coefficient, so a demand-profile argument does not make both chiralities unstable. The meson's instability is an observed input, not a consequence of the normal form: it is the observed fact that the meson is not confined by a three-component Borromean closure. Observations align with this property. The charged pion decays in $\sim 26$ ns. Borromean topology $\mathcal{B}_3$ confinement provides genuine 3-body binding. This produces the only stable hadronic states, the proton and neutron.
 
 ## Three pair productions yield one proton
 
@@ -41,7 +39,7 @@ The three antiquarks ($\bar{\mathfrak{u}}_1$, $\bar{\mathfrak{u}}_2$, $\bar{\mat
 
 ## Typed crossings: the physical proton and neutron
 
-Untyped composition yields $\mathrm{net} \approx 1.506$. The CODATA proton net is $\approx 0.999$. Typed crossings close this gap. Quark flavor determines the crossing eigenvalue in $H_3(q)$.
+Untyped composition yields $\mathrm{net} \approx 1.506$. The CODATA \cite{codata2022} proton net is $\approx 0.999$. Typed crossings close this gap. Quark flavor determines the crossing eigenvalue in $H_3(q)$.
 
 | Crossing type | Hecke eigenvalue |
 |:---|:---|

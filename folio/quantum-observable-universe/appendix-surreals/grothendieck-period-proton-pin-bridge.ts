@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:grothendieck-period-proton-pin-bridge",
   title:
-    "Unconditional proton-anchor transcendence equivalence and conditional " +
+    "Unconditional transcendence transfer through a rational volume relation and conditional " +
     "Grothendieck period independence across the Kummer–Bloch tuple",
   tags: [
     "transcendental-accounting",
@@ -14,12 +14,13 @@ export default theorem({
     "tate-motives",
   ],
   lean: {
-    ref: "qou:QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge.unconditional_cds1_transcendental_iff",
+    ref: "qou:QOU.AppendixSurreals.grothendieck_period_proton_pin_bridge",
     validation: "leanok",
   },
-  uses: ["rem:transcendental-accounting"],
+  uses: [],
   cites: ["kontsevich1995", "zagier1986", "bloch2000", "thurston1978"],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:transcendental-accounting` from uses: the ledger is cited for context; parts 1-2 are unconditional (Lean `unconditional_cds1_transcendental_iff`) and part 3 is conditional only on the Grothendieck period conjecture, stated as an explicit antecedent (owner: propagation runs both ways)." },
     {
       kind: "note",
       date: "2026-11-28",

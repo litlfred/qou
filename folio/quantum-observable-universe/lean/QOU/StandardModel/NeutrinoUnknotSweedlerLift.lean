@@ -69,7 +69,7 @@ namespace QOU.StandardModel.NeutrinoUnknotSweedlerLift
 
 open QOU.Archimedean (Neutrino Antineutrino R_q)
 open QOU.QuarkState.WeakScaleFactorisation (volumeMass)
-open QOU.StandardModel (IsElectroweakVevFixedPoint ewFixedPointCubic ewFixedPoint_iff_cubic
+open QOU.StandardModel (IsElectroweakVevFixedPointP ewFixedPointCubicP ewFixedPoint_iff_cubicP
   no_lepton_number_on_amphichiral_carrier chiral_carrier_admits_lepton_number)
 open QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
   (sweedlerMassLift sweedlerMassLift_eq sweedlerMassLift_pos sweedlerMassLift_strictAnti
@@ -333,9 +333,9 @@ end StabilizationFramingParity
 section RadiativeLiftHypothesis
 
 /-- Content-bearing `§3b-cond` hypothesis class (`0` global instances, `0` `True` fields) coupling
-the Bring–Schwinger electroweak fixed point `IsElectroweakVevFixedPoint q α_v` to the non-zero
-neutrino mass scale `mNu` inside `[sweedlerMassLift 12 me q, ewCrossingMassLift 3 me α_v]`. -/
-class NeutrinoRadiativeLiftClass (q me αv mNu : ℝ) : Prop where
+the symbolic-period Bring–Schwinger electroweak fixed point `IsElectroweakVevFixedPointP p q α_v`
+to the non-zero neutrino mass scale `mNu` inside `[sweedlerMassLift 12 me q, ewCrossingMassLift 3 me α_v]`. -/
+class NeutrinoRadiativeLiftClass (p q me αv mNu : ℝ) : Prop where
   /-- Substrate parameter lies above the classical `q = 1` point. -/
   q_gt_one : 1 < q
   /-- Substrate parameter lies in the convergent Sweedler window `q² < 2` (`q < √2`). -/
@@ -343,7 +343,7 @@ class NeutrinoRadiativeLiftClass (q me αv mNu : ℝ) : Prop where
   /-- Positive CAL-1 electron mass scale. -/
   me_pos : 0 < me
   /-- Inverse electroweak crossing count `α_v = 1 / N_v` satisfies the Bring–Schwinger fixed point. -/
-  ew_fixed_point : IsElectroweakVevFixedPoint q αv
+  ew_fixed_point : IsElectroweakVevFixedPointP p q αv
   /-- Sub-unit positive electroweak crossing ratio `0 < α_v < 1`. -/
   alpha_v_mem_Ioo : 0 < αv ∧ αv < 1
   /-- Neutrino mass scale lies in the zero-parameter Sweedler-12 to Bring–Schwinger-`α_v³` band. -/
@@ -351,17 +351,17 @@ class NeutrinoRadiativeLiftClass (q me αv mNu : ℝ) : Prop where
     sweedlerMassLift 12 me q ≤ mNu ∧ mNu ≤ ewCrossingMassLift 3 me αv
 
 /-- **Conditional consequences of `NeutrinoRadiativeLiftClass`.** Under `[NeutrinoRadiativeLiftClass]`:
-1. `α_v` is a root of `ewFixedPointCubic q α_v = 0`,
+1. `α_v` is a root of `ewFixedPointCubicP p q α_v = 0`,
 2. `mNu` is strictly positive above the `0₁` tree-level volume mass `0`, and
 3. `mNu` is strictly smaller than the charged-lepton anchor `me` (`mNu < me`). -/
-theorem neutrino_radiative_lift_consequences (q me αv mNu : ℝ)
-    [inst : NeutrinoRadiativeLiftClass q me αv mNu] :
-    ewFixedPointCubic q αv = 0 ∧
+theorem neutrino_radiative_lift_consequences (p q me αv mNu : ℝ)
+    [inst : NeutrinoRadiativeLiftClass p q me αv mNu] :
+    ewFixedPointCubicP p q αv = 0 ∧
     0 < mNu ∧
     mNu < me := by
   have hα_ne : αv ≠ 0 := ne_of_gt inst.alpha_v_mem_Ioo.1
-  have hcub : ewFixedPointCubic q αv = 0 :=
-    (ewFixedPoint_iff_cubic q αv hα_ne).mp inst.ew_fixed_point
+  have hcub : ewFixedPointCubicP p q αv = 0 :=
+    (ewFixedPoint_iff_cubicP p q αv hα_ne).mp inst.ew_fixed_point
   have hsw_pos : 0 < sweedlerMassLift 12 me q :=
     sweedlerMassLift_pos 12 inst.me_pos inst.q_gt_one
   have hm_pos : 0 < mNu := lt_of_lt_of_le hsw_pos inst.mass_in_radiative_band.1

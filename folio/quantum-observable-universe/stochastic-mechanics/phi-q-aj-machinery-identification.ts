@@ -1,14 +1,15 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:phi-q-aj-machinery-identification",
+export default conjecture({
+  label: "conj:phi-q-aj-machinery-identification",
+  renamedFrom: ["prop:phi-q-aj-machinery-identification"],
   title: "$\\Phi_q$ / $\\mathrm{Li}_2^q$ machinery is the AJ-conjecture machinery",
   lean: {
     ref: "qou:QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj",
     validation: "not_checked",
   },
   uses: [
-    "conj:quantum-langlands-dual",
+    "speculative-open-problems:conj:quantum-langlands-dual",
     "conj:dim-master-pentagon",
     "rem:dilog-saddle-regime",
   ],
@@ -30,5 +31,9 @@ export default proposition({
     "quantum-a-polynomial",
     "minimal-archimedean",
     "conditional-class-3b-cond",
+  ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [details note](#rem:phi-q-aj-machinery-identification-details)" },
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:quantum-langlands-dual` (owner: propagation runs both ways). Flip back when `conj:quantum-langlands-dual` is proved." },
   ],
 });

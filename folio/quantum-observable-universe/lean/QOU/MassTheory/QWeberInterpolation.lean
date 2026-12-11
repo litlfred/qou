@@ -40,7 +40,7 @@ formula); [atakishiyev-suslov1990] https://doi.org/10.1007/BF01017247 (q-oscilla
 
 namespace QOU.Mass.QWeberInterpolation
 
-open QOU.Mass.BindingQHermiteOscillator
+open _root_.BindingQHermiteOscillator
 
 variable {K : Type*} [Field K]
 

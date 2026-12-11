@@ -33,7 +33,7 @@ open TensorProduct Friedrichs
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-! ### The two missing pieces -/
 

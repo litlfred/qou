@@ -9,6 +9,8 @@ description: >-
   bib-photo-ingestion watcher. Use when auditing bib human-review status,
   ingesting an uploaded paper's results, or preparing a physical-review issue.
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # bib-human-review

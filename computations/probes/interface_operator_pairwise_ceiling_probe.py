@@ -45,6 +45,9 @@ of the term-side ℓ¹ ceiling.
 Producer for: computations/probes/interface-operator-pairwise-ceiling.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 # Path bridge (probes/ subdirectory → flat compute namespace).
 import sys as _sys
@@ -77,7 +80,7 @@ from codata_constants import (
 
 set_compute_dps()
 
-M_E_MEV = 0.51099895069  # CODATA 2022 CAL-1
+M_E_MEV = _NI.M_E_MEV_11DP  # CODATA 2022 CAL-1
 
 # name : (B_AME MeV, Z, N)   — AME2020 total nuclear binding (matches the prune)
 ISOTOPES = {
@@ -85,7 +88,7 @@ ISOTOPES = {
     "T":   (AME_B_TRITIUM_MEV_VALIDATION, 1, 2),
     "3He": (AME_B_HE3_MEV_VALIDATION, 2, 1),
     "4He": (AME_B_HE4_MEV_VALIDATION, 2, 2),
-    "6Li": (31.994564, 3, 3),  # A-scaling trend check (chain n=3A consistent)
+    "6Li": (_NI.AME2020_B_Li6_MEV, 3, 3),  # A-scaling trend check (chain n=3A consistent)
 }
 
 

@@ -612,7 +612,7 @@
           "in_degree": 0,
           "cone_size": 127,
           "depth": 28,
-          "pagerank": 0.000079,
+          "pagerank": 7.9e-05,
           "edge_span_max": 3,
           "edge_span_mean": 2.5,
           "worst_target": ""
@@ -938,6 +938,40 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "proof:14-17 'By the link invariance of the Markov trace … tr_M(ρ(β_1)) = tr_M(ρ(β_2))' — unnormalised tr_M is not a link invariant (σ₁ ∈ B_2 vs 1 ∈ B_1, both unknot: z ≠ 1); proof:2-7 and proof:31-37 rely on the vertex-product peeling that fails for adjacent generators",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "81384676929a",
+          "ts": "ee03542ffb0a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:48.000Z",
+        "reviewed_sha": "e9e844841b80df5e2f5415ec24a2af4263db9857",
+        "evidence": "Objection resolved: the statement now uses the writhe-normalised trace, and the proof checks each Markov move explicitly (conjugation: trace and factor unchanged; positive/negative stabilisation: trace times z or z_-, factor times z^{-1} or z_-^{-1}). Part (3) no longer relies on vertex-product peeling: evaluation-order independence follows from rho being a homomorphism into an associative algebra; different words reduce to part (2). Part (1) cites lem:tmli-constituent-composite-agreement and notes cyclic rotation is conjugation. Lean caveat: transfer_matrix_level_independence_of_derived takes the composite-product equality as a structure field."
+      },
+      {
+        "field_hash": {
+          "md": "65bc68390f8b",
+          "ts": "bb7df3bca229"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T17:33:43.000Z",
+        "reviewed_sha": "fd6edde87bb271b6a16867e3e92746bc2dcf6449",
+        "evidence": "Re-stamped after merging main: the cited result is now conj:vertex-is-exceptional-divisor, and the proof says it is conditional on it; argument otherwise unchanged."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1372,6 +1406,40 @@
         "severity": "major",
         "evidence": "Section (2) closed on a quip: 'This is the content of \"what happens in the exceptional divisor stays in the exceptional divisor\" --- the blow-down map pi collapses S_p to p, erasing the internal history.' The quoted line carries no mathematical content and is an informal register break in a proof block (also a clarity-grad-style violation).",
         "notes": "FIXED inline: 'This is the content of \"what happens in the exceptional divisor stays in the exceptional divisor\" --- the blow-down map $\\pi$ collapses $\\mathcal{S}_p$ to $p$, erasing the internal history.' -> 'The blow-down map $\\pi$ collapses $\\mathcal{S}_p$ to $p$, erasing the internal history.' The substantive clause is kept verbatim. Math delimiters rechecked (no $$ in this file; inline $ balanced)."
+      },
+      {
+        "field_hash": {
+          "md": "81384676929a",
+          "ts": "ee03542ffb0a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:48.000Z",
+        "reviewed_sha": "e9e844841b80df5e2f5415ec24a2af4263db9857",
+        "evidence": "The quoted 'what happens in the exceptional divisor stays in the exceptional divisor' line is gone; part (2) closes on the mathematical statement that only the isotopy class of the final configuration enters."
+      },
+      {
+        "field_hash": {
+          "md": "65bc68390f8b",
+          "ts": "bb7df3bca229"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T17:33:43.000Z",
+        "reviewed_sha": "fd6edde87bb271b6a16867e3e92746bc2dcf6449",
+        "evidence": "Re-stamped after merging main: the cited result is now conj:vertex-is-exceptional-divisor, and the proof says it is conditional on it; argument otherwise unchanged."
       }
     ],
     "trap-meta-commentary": [

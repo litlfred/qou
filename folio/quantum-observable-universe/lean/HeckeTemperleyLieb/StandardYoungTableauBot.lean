@@ -31,7 +31,7 @@ has no cells) + `Nonempty` (the all-zero `highestWeight ⊥`, whose `BijOn` onto
 `Set.Icc 1 (⊥.cells.card) = Set.Icc 1 0 = ∅` is `Set.bijOn_empty`), then
 `Nat.card_eq_one_iff_unique`. -/
 theorem numStandardYoungTableaux_bot : numStandardYoungTableaux (⊥ : YoungDiagram) = 1 := by
-  rw [numStandardYoungTableaux, Nat.card_eq_one_iff_unique]
+  rw [numStandardYoungTableaux_eq_natCard, Nat.card_eq_one_iff_unique]
   refine ⟨⟨fun T1 T2 => ?_⟩, ⟨?_⟩⟩
   · -- Subsingleton: two standard tableaux over `⊥` agree.
     obtain ⟨s1, h1⟩ := T1

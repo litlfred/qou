@@ -20,6 +20,9 @@ closure and not numerology.
 
 deps: mpmath; computations/substrate/knot_volumes.py for the corpus VOL_BORROMEAN.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import os
 import sys
 
@@ -57,10 +60,10 @@ except Exception as e:  # pragma: no cover
     print(f"  (knot_volumes import skipped: {type(e).__name__})")
 
 # the assembly + residual
-me = 0.51099895069   # CODATA m_e (MeV)
+me = _NI.M_E_MEV_11DP   # CODATA m_e (MeV)
 rho_F, A = 2, 4
 B_magic = rho_F * me * A * float(eightG)
-B_AME = 28.2957       # ⁴He AME2020 binding (MeV)
+B_AME = _NI.AME2020_B_He4_MEV       # ⁴He AME2020 binding (MeV)
 ratio = B_AME / B_magic
 print()
 print("=" * 66)
@@ -73,7 +76,7 @@ print("  modelled inputs: Vol(⁴He)=A·8G (per-nucleon Borromean), rho_F=2 (dou
 print("  => DERIVED-PREFACTOR NEAR-MATCH (8G derived, residual +5.7%); NOT a")
 print("     closure (residual + ⁴He-magic-specific; A>=6 fails) and NOT numerology.")
 
-assert abs(float(eightG) - 7.327724753417752) < 1e-9, "8G must equal Vol(Borromean)=7.32772..."
+assert abs(float(eightG) - _NI.VOL_BORROMEAN_15DP) < 1e-9, "8G must equal Vol(Borromean)=7.32772..."
 assert corpus_ok in (True, None), "8G must match corpus VOL_BORROMEAN when available"
 assert 0.93 < ratio < 0.96, "⁴He B_magic ratio must be ~0.945"
 print("\n8G-PROVENANCE ASSERTIONS VERIFIED (8G = Borromean volume, derived).")

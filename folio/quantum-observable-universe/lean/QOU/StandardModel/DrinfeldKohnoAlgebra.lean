@@ -37,7 +37,7 @@ def Gen (n : ℕ) := {p : Fin n × Fin n // p.1 < p.2}
 variable (R : Type*) [CommRing R] (n : ℕ)
 
 /-- The generator `t_{ij}` in the free algebra, symmetric in `i, j` and `0` on the diagonal. -/
-noncomputable def ft (i j : Fin n) : FreeAlgebra R (Gen n) :=
+def ft (i j : Fin n) : FreeAlgebra R (Gen n) :=
   if h : i < j then FreeAlgebra.ι R ⟨(i, j), h⟩
   else if h' : j < i then FreeAlgebra.ι R ⟨(j, i), h'⟩ else 0
 
@@ -52,10 +52,10 @@ inductive Rel : FreeAlgebra R (Gen n) → FreeAlgebra R (Gen n) → Prop
 abbrev UT := RingQuot (Rel R n)
 
 /-- The quotient map from the free algebra. -/
-noncomputable def mk : FreeAlgebra R (Gen n) →ₐ[R] UT R n := RingQuot.mkAlgHom R (Rel R n)
+def mk : FreeAlgebra R (Gen n) →ₐ[R] UT R n := RingQuot.mkAlgHom R (Rel R n)
 
 /-- The generator `t_{ij}` of `U(𝔱ₙ)`. -/
-noncomputable def ut (i j : Fin n) : UT R n := mk R n (ft R n i j)
+def ut (i j : Fin n) : UT R n := mk R n (ft R n i j)
 
 theorem ft_symm (i j : Fin n) : ft R n i j = ft R n j i := by
   unfold ft
@@ -80,7 +80,7 @@ variable {R n}
 variable {A : Type*} [Ring A] [Algebra R A]
 
 /-- The free-algebra lift of a family `s`. -/
-noncomputable def freeLift (s : Fin n → Fin n → A) : FreeAlgebra R (Gen n) →ₐ[R] A :=
+def freeLift (s : Fin n → Fin n → A) : FreeAlgebra R (Gen n) →ₐ[R] A :=
   FreeAlgebra.lift R fun g => s g.1.1 g.1.2
 
 theorem freeLift_ft (s : Fin n → Fin n → A) (hs : IsInfPureBraid s) (hdiag : ∀ i, s i i = 0)
@@ -93,7 +93,7 @@ theorem freeLift_ft (s : Fin n → Fin n → A) (hs : IsInfPureBraid s) (hdiag :
 
 /-- **Universal property.**  A family satisfying the Drinfeld–Kohno relations (and vanishing on
 the diagonal) extends to an algebra map out of `U(𝔱ₙ)`. -/
-noncomputable def lift (s : Fin n → Fin n → A) (hs : IsInfPureBraid s) (hdiag : ∀ i, s i i = 0) :
+def lift (s : Fin n → Fin n → A) (hs : IsInfPureBraid s) (hdiag : ∀ i, s i i = 0) :
     UT R n →ₐ[R] A :=
   RingQuot.liftAlgHom R ⟨freeLift s, by
     intro x y h
@@ -158,6 +158,18 @@ theorem toPerm_ut {i j : Fin n} (hij : i ≠ j) :
   unfold permFamily
   rw [if_neg hij]
   rfl
+
+/-- **`prop:drinfeld-kohno-enveloping-algebra`, assembled.** A family `s` satisfying the
+Drinfeld–Kohno relations (taken to vanish on the diagonal) extends to a unique algebra map
+`U(𝔱ₙ) → A` with `t_{ij} ↦ s_{ij}`; and the transpositions give `t_{ij} ↦ (i j)` into `R[Sₙ]`. -/
+theorem enveloping_universal (s : Fin n → Fin n → A) (hs : IsInfPureBraid s)
+    (hdiag : ∀ i, s i i = 0) :
+    (∃! f : UT R n →ₐ[R] A, ∀ i j, f (ut R n i j) = s i j) ∧
+      ∀ i j : Fin n, i ≠ j →
+        toPerm (R := R) (ut R n i j) = MonoidAlgebra.of R _ (Equiv.swap i j) :=
+  ⟨⟨lift s hs hdiag, lift_ut s hs hdiag, fun f hf =>
+      lift_unique f _ fun i j => by rw [hf, lift_ut]⟩,
+    fun _ _ hij => toPerm_ut hij⟩
 
 /-! ## Three and four strands: the `RationalAssociator` relations -/
 

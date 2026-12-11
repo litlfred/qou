@@ -10,7 +10,7 @@ export default proposition({
     "idempotent",
     "memoryless",
   ],
-  lean: { ref: "qou:QOU.Braiding.SpectralIdempotentData",
+  lean: { ref: "qou:QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition",
     validation: "not_checked",
   },
   cites: ["diaconis-ram2000", "bufetov2020"],
@@ -22,6 +22,11 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-29",
+      body: "The Lean declaration SpectralIdempotentData is a structure, and the same file proves $p_+ + p_- = 1$, positivity of $p_\\pm$ and related scalar facts; the idempotent identities of (i), the stochastic operator $K_i$ and the trace computations of (iii) and (iv) are not formalised.",
+    },
     {
       kind: "caveat",
       date: "2026-11-16",

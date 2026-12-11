@@ -1,82 +1,76 @@
 /-
-  Locality on the exceptional divisor from spin-coherent overlaps.
-
-  The exceptional divisor `𝒮_p ≅ ℙ¹ ≅ S²` (`def:exceptional-divisor`) is also the
-  coadjoint orbit of `SU(2)` of radius `j`, i.e. the sphere of spin-`j`
-  coherent states.  Two states at directions separated by the angle `γ` have
-  overlap probability
-
-      p_n(γ) = cos(γ/2)^(2n),     n = 2j  (a standard identity, Perelomov).
-
-  This file proves the decay that makes the pre-collision interaction LOCAL on
-  the divisor, with a neighbourhood that shrinks as the label grows:
-
-  * `overlap_zero`   : `p_n(0) = 1`;
-  * `overlap_le`     : `p_n(γ) ≤ (1 + γ²/4)^{-n}` for `|γ| ≤ π`;
-  * `overlap_le_inv` : `p_n(γ) ≤ 1 / (1 + n γ²/4)`, so `p_n(γ) ≤ ε` as soon as
-    `γ² ≥ 4 (1/ε − 1) / n` — the interaction lives within an angle
-    `O(1/√n)` of coincidence.
-
-  The overlap is fibre data on the divisor: it is not a base-level observable
-  (`virtual-particles-exceptional-divisor`), which is the precise sense of
-  "non-directly-observable behaviour before the collision".  The identity
-  `p = cos^{2n}(γ/2)` is cited, not re-derived here.
-
-  Archimedean (ℝ): real trigonometry.
+Copyright (c) 2026 QOU Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
-namespace QOU.Archimedean.EDCoherentLocality
+/-!
+# Ordered-Field Coherent Overlap Decay (`overlapFromCos`)
 
-open Real
+Pure strict-linear-ordered-field skeleton of spin-coherent overlap decay (`qou-dk7p`): given any
+base overlap amplitude `c : K` satisfying the rational Padé bound `c² ≤ 1 / (1 + γ²/4)`, the
+`2n`-th power `overlapFromCos n c = c^(2n)` satisfies `(1 + γ²/4)^(-n)` and `1 / (1 + n γ²/4)`
+locality bounds with zero trigonometric or real-completion imports. The `Real.cos` specialization
+lives in `QOU/Transcendental/MathlibExt/EDCoherentLocalityReal.lean`.
 
-/-- Spin-coherent overlap probability at angle `γ`, label `n = 2j`. -/
-noncomputable def overlap (n : ℕ) (γ : ℝ) : ℝ := (Real.cos (γ / 2)) ^ (2 * n)
+TODO upstream: `Mathlib.Algebra.Order.Ring.Pow` — Bernoulli rational-decay helper.
+-/
 
-theorem overlap_zero (n : ℕ) : overlap n 0 = 1 := by
-  simp [overlap]
+set_option autoImplicit false
 
-/-- `cos² x ≤ 1/(x² + 1)` for `|x| ≤ π/2`. -/
-theorem cos_sq_le {x : ℝ} (hx : |x| ≤ π / 2) : Real.cos x ^ 2 ≤ 1 / (x ^ 2 + 1) := by
-  have h1 : -(3 * π / 2) ≤ x := by
-    have := neg_abs_le x; linarith [Real.pi_pos]
-  have h2 : x ≤ 3 * π / 2 := by
-    have := le_abs_self x; linarith [Real.pi_pos]
-  have hc := Real.cos_le_one_div_sqrt_sq_add_one h1 h2
-  have hc0 : 0 ≤ Real.cos x := by
-    apply Real.cos_nonneg_of_neg_pi_div_two_le_of_le
-    · have := neg_abs_le x; linarith
-    · have := le_abs_self x; linarith
-  have hpos : 0 < x ^ 2 + 1 := by positivity
-  have hs : (1 / Real.sqrt (x ^ 2 + 1)) ^ 2 = 1 / (x ^ 2 + 1) := by
-    rw [div_pow, one_pow, Real.sq_sqrt hpos.le]
-  calc Real.cos x ^ 2 ≤ (1 / Real.sqrt (x ^ 2 + 1)) ^ 2 := pow_le_pow_left₀ hc0 hc 2
-    _ = 1 / (x ^ 2 + 1) := hs
+namespace EDCoherentLocality
 
-/-- **Gaussian-type decay**: `p_n(γ) ≤ (1 + γ²/4)^{-n}` for `|γ| ≤ π`. -/
-theorem overlap_le (n : ℕ) {γ : ℝ} (hγ : |γ| ≤ π) :
-    overlap n γ ≤ (1 / (1 + γ ^ 2 / 4)) ^ n := by
-  have hx : |γ / 2| ≤ π / 2 := by
-    rw [abs_div, abs_two]; linarith
-  have h := cos_sq_le hx
-  have e : (γ / 2) ^ 2 + 1 = 1 + γ ^ 2 / 4 := by ring
-  rw [e] at h
-  unfold overlap
+section OrderedField
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Algebraic spin-coherent overlap `c ^ (2 * n)` from a single-half-step amplitude `c`. -/
+def overlapFromCos (n : ℕ) (c : K) : K := c ^ (2 * n)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Coincidence normalisation `overlapFromCos n 1 = 1`. -/
+@[simp] theorem overlapFromCos_one (n : ℕ) : overlapFromCos n (1 : K) = 1 := by
+  simp [overlapFromCos]
+
+/-- Nonnegativity of `c ^ (2 * n)` over any strict linear ordered field. -/
+theorem overlapFromCos_nonneg (n : ℕ) (c : K) : 0 ≤ overlapFromCos n c := by
+  unfold overlapFromCos; rw [pow_mul]; exact pow_nonneg (sq_nonneg c) n
+
+/-- Rational power decay from a single-step quadratic bound `c² ≤ 1 / (1 + γ²/4)`. -/
+theorem overlapFromCos_le (n : ℕ) {c γ : K} (hc : c ^ 2 ≤ 1 / (1 + γ ^ 2 / 4)) :
+    overlapFromCos n c ≤ (1 / (1 + γ ^ 2 / 4)) ^ n := by
+  unfold overlapFromCos
   rw [pow_mul]
-  exact pow_le_pow_left₀ (sq_nonneg _) h n
+  exact pow_le_pow_left₀ (sq_nonneg c) hc n
 
-/-- **Locality with an explicit radius**: `p_n(γ) ≤ 1 / (1 + n γ²/4)`. -/
-theorem overlap_le_inv (n : ℕ) {γ : ℝ} (hγ : |γ| ≤ π) :
-    overlap n γ ≤ 1 / (1 + n * (γ ^ 2 / 4)) := by
-  have h := overlap_le n hγ
+/-- Nonnegative Bernoulli inequality `1 + n · a ≤ (1 + a) ^ n` over any strict linear ordered field. -/
+theorem one_add_nat_mul_le_pow {a : K} (ha : 0 ≤ a) (n : ℕ) :
+    1 + (n : K) * a ≤ (1 + a) ^ n := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    have h1 : 0 ≤ 1 + a := by linarith
+    have hstep := mul_le_mul_of_nonneg_right ih h1
+    have hnn : 0 ≤ (k : K) * a ^ 2 := by positivity
+    have hexp : (1 + (k : K) * a) * (1 + a) = 1 + ((k : K) + 1) * a + (k : K) * a ^ 2 := by ring
+    rw [pow_succ, Nat.cast_add, Nat.cast_one]
+    linarith
+
+/-- Explicit rational locality radius `overlapFromCos n c ≤ 1 / (1 + n · γ²/4)` via Bernoulli. -/
+theorem overlapFromCos_le_inv (n : ℕ) {c γ : K} (hc : c ^ 2 ≤ 1 / (1 + γ ^ 2 / 4)) :
+    overlapFromCos n c ≤ 1 / (1 + (n : K) * (γ ^ 2 / 4)) := by
+  have h := overlapFromCos_le n hc
   have ha : 0 ≤ γ ^ 2 / 4 := by positivity
-  have hb : 1 + n * (γ ^ 2 / 4) ≤ (1 + γ ^ 2 / 4) ^ n :=
-    one_add_mul_le_pow (by linarith) n
-  have hpos : 0 < 1 + n * (γ ^ 2 / 4) := by positivity
-  calc overlap n γ ≤ (1 / (1 + γ ^ 2 / 4)) ^ n := h
+  have hb : 1 + (n : K) * (γ ^ 2 / 4) ≤ (1 + γ ^ 2 / 4) ^ n :=
+    one_add_nat_mul_le_pow ha n
+  have hpos : 0 < 1 + (n : K) * (γ ^ 2 / 4) := by positivity
+  calc overlapFromCos n c ≤ (1 / (1 + γ ^ 2 / 4)) ^ n := h
     _ = 1 / (1 + γ ^ 2 / 4) ^ n := by rw [div_pow, one_pow]
-    _ ≤ 1 / (1 + n * (γ ^ 2 / 4)) := one_div_le_one_div_of_le hpos hb
+    _ ≤ 1 / (1 + (n : K) * (γ ^ 2 / 4)) := one_div_le_one_div_of_le hpos hb
 
-end QOU.Archimedean.EDCoherentLocality
+end OrderedField
+
+end EDCoherentLocality

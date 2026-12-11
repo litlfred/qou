@@ -29,7 +29,7 @@ is a free $R$-module of rank $2$ with the following structure.*
      c_{A,A} \;=\; q^{1/2}\, e_+ \;-\; q^{-1/2}\, e_-,
    $$
    *and $\{q^{1/2},\, -q^{-1/2}\}$ are the only eigenvalues of
-   $c_{A,A}$ on $A \otimes A$. Equivalently, the rescaled generator $\sigma := q^{1/2}\,c_{A,A} = q\,e_+ - q^{-1}\,e_-$ satisfies the monograph's integer-power Iwahori--Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$ with eigenvalues $\{q,\, -q^{-1}\}$ and identical central idempotents $e_\pm$.*
+   $c_{A,A}$ on $A \otimes A$. The integer-power Iwahori--Hecke relation $\sigma^2 = (q - q^{-1})\sigma + 1$, with eigenvalues $\{q,\, -q^{-1}\}$ and the same central idempotents $e_\pm$, is obtained from this one by the substitution $q^{1/2} \mapsto q$; no rescaling of $c_{A,A}$ produces it, since a rescaling preserves the eigenvalue ratio $-q$.*
 4. *(Trace completeness.) With $\dim_q V_+ = [3]_q$ and $\dim_q V_- = 1$,
    the normalised categorical traces of the idempotents*
    $$

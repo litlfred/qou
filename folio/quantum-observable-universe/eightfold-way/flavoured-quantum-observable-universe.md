@@ -1,6 +1,6 @@
 *A :defterm[flavoured quantum observable universe]{#flavoured-quantum-observable-universe} is a
 [quantum observable universe](#def:quantum-observable-universe) together with a second object
-$W$ of its category, the :defterm[flavour fundamental]{#flavour-fundamental}, and the following
+$W$ of its category, the :defterm[colour fundamental]{#colour-fundamental}, and the following
 data:*
 
 1. *an antisymmetrisation $\pi_3 \colon W \otimes W \otimes W \twoheadrightarrow \Lambda^3 W$,
@@ -12,9 +12,12 @@ data:*
 is kept unchanged for the fundamental $V$.*
 
 > **Scope.** This is an **axiom datum**, not a derivation. Nothing in the framework produces
-> $W$; the block postulates it. Every flavour-$\mathrm{SU}(3)$ statement proved from it ---
+> $W$; the block postulates it. Every $\mathrm{SU}(3)$ statement proved from it ---
 > the :refterm[meson]{#categorical-meson} octet, the baryon octet and decuplet, the split-bundle hypercharge relations ---
-> is a consequence of the *extended* axioms, and is labelled that way.
+> is a consequence of the *extended* axioms, and is labelled that way. In this paper
+> $W$ is read as the colour triple, so the octet and decuplet statements are the arithmetic of a
+> three-dimensional object with these weights and apply to the derived, approximate flavour triple;
+> they count colour monomials when read on $W$ itself.
 
 **Why each clause is there.** At the level of a fibre of dimension $n$, the volume constraint
 $\Lambda^3 W \cong \mathbf{1}$ forces $n = 3$, exactly as $\Lambda^2 V \cong \mathbf{1}$ forces
@@ -29,7 +32,7 @@ genuinely new structure, which is the content of the $N = 3$ problem.
 **A model of clause 3.** The octonionic colour triple realises clause 3 at the level of linear
 algebra: the stabilizer $\mathfrak{su}(3) \subset \mathrm{Der}(\mathbb{O})$ of a unit imaginary
 leaves no nonzero bilinear pairing $\mathbf{3} \otimes \mathbf{3} \to \mathbf{1}$ invariant.
-Whether the flavour triple and the colour triple coincide is a separate open problem.
+One object $W$ serves both roles: it is read as the colour fundamental and as the carrier of the light flavour weights, and the two readings are not separated. With antisymmetric matter strands, three quarks on $W$ span only $\Lambda^3 W$, a single state; the decuplet as a colour singlet in $\mathrm{Sym}^3 F \otimes \Lambda^3 C$ \cite{greenberg1964} needs a separate flavour triple $F$, so the multiplet statements here count colour monomials on $W$ and an exact flavour object stays Open. Flavour $\mathrm{SU}(3)$ is approximate.
 
 **Clause 3 from a central phase.** Clause 3 can be traded for a reason. Let $z$ be a
 monoidal natural automorphism of the identity functor that acts on $W$ by a scalar $\omega$.

@@ -37,7 +37,7 @@ variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing �
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
 /-- Each positive ray from `p` over `𝕜` meets `S` at most once. -/
-def RaysMeetOnce (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+def RaysMeetOnce (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {E : Type*} [AddCommGroup E] [Module 𝕜 E] (p : E) (S : Set E) : Prop :=
   ∀ x ∈ S, ∀ y ∈ S, ∀ t : 𝕜, 0 < t → x - p = t • (y - p) → x = y
 

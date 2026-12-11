@@ -1,0 +1,102 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-05T22:15:25.110028+00:00",
+  "commitSha": "317116d9fb13fc87e4098f86f86e9ad81f11abab",
+  "assertions": [
+    {
+      "name": "S4_zD",
+      "computed": "0.6127",
+      "expected": "0.6127",
+      "passed": true,
+      "source": "z_D = q^3/(q^2+1) at proton pin"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 7,
+  "computation": "alpha-followup",
+  "scriptFile": "alpha_followup_probe.py",
+  "scriptHash": "09b78aed3ed3",
+  "scriptCommitSha": "33eaff90e6b0a80bb78bd5f2a16af82702b02792",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/edge_share_isolated_edges/alpha_followup_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/edge_share_isolated_edges/alpha_followup_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): alpha-multiple D under degree cap, cells off, flat share solve; nothing wired.",
+  "results": {
+    "AME": {
+      "8": "-0.09184",
+      "12": "7.2747",
+      "16": "14.437",
+      "20": "19.167"
+    },
+    "T1": {
+      "S0": {
+        "8": "4.3866",
+        "12": "12.882",
+        "16": "37.03",
+        "20": "40.72"
+      },
+      "T1a_min(1/2,3/d)": {
+        "8": "4.3866",
+        "12": "8.7988",
+        "16": "25.372",
+        "20": "24.6"
+      },
+      "T1b_min(1,3/d)": {
+        "8": "-6.4776",
+        "12": "-7.7823",
+        "16": "4.1682",
+        "20": "-5.3695"
+      }
+    },
+    "T2_cells_off": {
+      "8": "4.4736",
+      "12": "9.952",
+      "16": "19.386",
+      "20": "19.028"
+    },
+    "T3": {
+      "8": "0.14748",
+      "12": "0.31286",
+      "16": "0.13494",
+      "20": "0.21227"
+    },
+    "T4": {
+      "4": {
+        "max_node_share_weight": "1.5",
+        "mean_node_share_weight": "1.5",
+        "mean_node_degree": "3.0"
+      },
+      "8": {
+        "max_node_share_weight": "1.811",
+        "mean_node_share_weight": "1.4658",
+        "mean_node_degree": "4.5"
+      },
+      "16": {
+        "max_node_share_weight": "1.8416",
+        "mean_node_share_weight": "1.4708",
+        "mean_node_degree": "6.0"
+      }
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

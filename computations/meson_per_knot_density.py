@@ -143,7 +143,7 @@ geom_ratio = float(geom_baryon * m_e / M_PI)
 #  Q_β CROSS-CHECK (derived from CAL-1 + CAL-2)
 # ══════════════════════════════════════════════════════════════════
 Q_beta_pred = m_e * fabs(q0**2 - 2*q0 - 1) * (q0 + 1) / (2 * q0**3)
-Q_BETA_CODATA = mpf('0.78233341')
+Q_BETA_CODATA = mpf(str(__import__("codata_constants").Q_BETA_MEV))
 err_Qbeta = float(fabs(Q_beta_pred - Q_BETA_CODATA) / Q_BETA_CODATA * 1e6)
 
 # ══════════════════════════════════════════════════════════════════

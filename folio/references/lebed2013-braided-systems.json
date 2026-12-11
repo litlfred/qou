@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lebed2013-braided-systems",
+  "type": "article",
+  "title": "Braided Systems: a Unified Treatment of Algebraic Structures with Several Operations",
+  "author": [
+    {
+      "family": "Lebed",
+      "given": "Victoria"
+    }
+  ],
+  "URL": "https://arxiv.org/abs/1305.0944",
+  "note": "arXiv:1305.0944. Associativity, Leibniz, self-distributivity and bialgebra compatibility as (mixed) braid relations.",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  }
+}

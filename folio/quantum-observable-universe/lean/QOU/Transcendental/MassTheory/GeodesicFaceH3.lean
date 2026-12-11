@@ -83,10 +83,10 @@ theorem mem_verticalPlane {n : ℝ × ℝ} {d : ℝ} {p : Fin 3 → ℝ} :
 `√(n.1² + n.2²) = 1`. -/
 theorem norm_verticalPlaneNormal {n : ℝ × ℝ} (hn : n.1 ^ 2 + n.2 ^ 2 = 1) :
     ‖verticalPlaneNormal n‖ = 1 := by
-  rw [EuclideanSpace.norm_eq]
-  have : ∑ i, ‖verticalPlaneNormal n i‖ ^ 2 = 1 := by
+  have : ‖verticalPlaneNormal n‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.norm_sq_eq]
     simp [verticalPlaneNormal, Fin.sum_univ_three, Real.norm_eq_abs, sq_abs]; linarith
-  rw [this, Real.sqrt_one]
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 this
 
 /-! ### Hemispheres
 
@@ -110,14 +110,14 @@ hemisphere (radius `R > 0`): `‖p / R‖ = ‖p‖ / R = R / R = 1`. -/
 theorem norm_hemisphereNormal {R : ℝ} (hR : 0 < R) {p : Fin 3 → ℝ}
     (hp : (p 0) ^ 2 + (p 1) ^ 2 + (p 2) ^ 2 = R ^ 2) :
     ‖hemisphereNormal R p‖ = 1 := by
-  rw [EuclideanSpace.norm_eq]
-  have hsum : ∑ i, ‖hemisphereNormal R p i‖ ^ 2 = 1 := by
+  have hsum : ‖hemisphereNormal R p‖ ^ 2 = 1 := by
+    rw [EuclideanSpace.norm_sq_eq]
     have hR2 : R ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt hR)
     simp only [hemisphereNormal, Fin.sum_univ_three, Real.norm_eq_abs, sq_abs,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
       Matrix.tail_cons, div_pow]
     field_simp
     linarith [hp]
-  rw [hsum, Real.sqrt_one]
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 hsum
 
 end QOU.Archimedean

@@ -1,0 +1,12 @@
+deg 2 #sol 1
+deg 3 #sol 1
+deg 4 #sol 1
+deg 5 #sol 1
+deg 6 #sol 1
+deg 7 #sol 1
+2 mu**2/24
+3 -c_ABB
+4 -mu**4/1440
+5 -c_ABBBB
+6 mu**6/60480
+7 -c_ABBBBBB

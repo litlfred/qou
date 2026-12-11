@@ -1,42 +1,9 @@
-Suppose $q, q' \in \mathrm{End}(\mathbf{1})$ are both :refterm[aether]{#aether}
-parameters for the same QOU $(\mathbf{C}, A, \tau)$.  Each extracts
-from the same braiding $c_{V,V}$ via the spectral decomposition
-of [existence](#thm:aether-parameter-exists).
+**Proof.** The braiding $c_{V,V}$ has two eigenvalues, and the [existence argument](#thm:aether-parameter-exists) names one of them $q$. Uniqueness asks whether that naming involves a choice. It would if both eigenvalues were equally good candidates; the point of the proof is that the Hecke normalisation makes their product negative, so exactly one of them is positive, and asking for the positive one leaves nothing to choose.
 
-**Step 1 (spectral data is intrinsic).**  The rigid monoidal
-structure and the volume constraint
-$\epsilon \colon \Lambda^2 V \twoheadrightarrow \mathbf{1}$
-determine the canonical splitting
-$V \otimes V = S^2 V \oplus \Lambda^2 V$ uniquely as the eigenspace
-decomposition of $c_{V,V}$ under the induced
-$H_2(q)$-action (the braiding generates the two-strand
-Iwahori--Hecke algebra, the $q$-deformation of $S_2$); neither
-summand involves a choice.  Hence
-the eigenvalues $\lambda_+, \lambda_- \in \mathrm{End}(\mathbf{1})$
-of $c_{V,V}$ on $S^2 V$ and $\Lambda^2 V$ are intrinsic invariants.
+*The eigenvalue pair is intrinsic.* The volume constraint $\epsilon \colon \Lambda^2 V \to \mathbf{1}$ singles out the antisymmetric summand of $V \otimes V$, and its complement is the symmetric summand; the braiding preserves both, because it is natural. Neither summand depends on a choice of coordinates or of fibre functor, so the scalars $\lambda_+$ and $\lambda_-$ by which $c_{V,V}$ acts on $S^2 V$ and $\Lambda^2 V$ are invariants of the quantum observable universe. (That $c_{V,V}$ acts on $S^2 V$ by a scalar uses the simplicity of $S^2 V$, as in the existence argument.)
 
-**Step 2 (Hecke relation pins eigenvalue pair).**  By
-[braiding eigenvalue extraction](#prop:braiding-eigenvalue-extraction),
-$c_{V,V}$ satisfies $(T - \lambda_+)(T - \lambda_-) = 0$ with
-$\lambda_+ \lambda_- = -1$.  Thus the unordered pair
-$\{\lambda_+, \lambda_-\} = \{q, -q^{-1}\}$ is determined by the
-QOU, so $q \in \{\lambda_+, -\lambda_-^{-1}\}$, and the same for
-$q'$.
+*The Hecke normalisation leaves two candidates.* By [braiding eigenvalue extraction](#prop:braiding-eigenvalue-extraction), $c_{V,V}$ satisfies $(T - \lambda_+)(T - \lambda_-) = 0$ with $\lambda_+ \lambda_- = -1$. A scalar $q$ for which the eigenvalue pair has the form $\{q, -q^{-1}\}$ must therefore be one of the two eigenvalues: either $q = \lambda_+$, or $q = \lambda_-$, in which case $-q^{-1} = \lambda_+$. So there are at most two candidates, $\lambda_+$ and $\lambda_- = -\lambda_+^{-1}$.
 
-**Step 3 (positivity pins the sign).**  The
-[positive-definite dagger structure](#prop:positive-definite-dagger)
-induced by $(\int_A, S)$ forces $q \in \mathbb{R}_{>0}$: the
-$q$-eigenvalue of the symmetric braiding channel must be strictly
-positive because
-$\langle \cdot, \cdot \rangle_q = \int_A \circ \mu \circ (S \otimes
-c_{V,V})$ is positive definite only when the $S^2 V$-eigenvalue
-is positive.  The same constraint applies to $q'$.
+*Positivity selects one.* By hypothesis the eigenvalues are real, that is, they lie in an ordered field such as $\mathbb{R}$. Their product is $-1 < 0$, so one is positive and the other negative. The requirement $q > 0$ therefore selects exactly one candidate, and any two parameters $q, q'$ satisfying it coincide. In the archimedean realisation the same argument applies at each point of $M$, so the field $q \colon M \to \mathbb{R}_{>0}$ is determined pointwise by the braiding data.
 
-**Step 4 (conclusion).**  From Step 2, $q, q' \in
-\{\lambda_+, -\lambda_-^{-1}\}$; from Step 3 both are positive.
-Since $\lambda_+ > 0$ and $-\lambda_-^{-1} = q$ (from
-$\lambda_+ \lambda_- = -1$), the two candidates coincide:
-$q = q' = \lambda_+$.  In the archimedean realisation, the same
-argument applies pointwise on $M$, so the aether field
-$q \colon M \to \mathbb{R}_{>0}$ is uniquely determined by the
-QOU data.  $\square$
+*The role of the hypotheses.* The selection uses the reality of the eigenvalues, which is a hypothesis of the theorem, and the requirement $q > 0$, which is part of what the aether parameter is asked to satisfy. The [positive-definite dagger](#prop:positive-definite-dagger) takes positivity of the Frobenius form as a hypothesis and does not relate it to the sign of a braiding eigenvalue, so it motivates the requirement $q > 0$ without deriving it. $\square$

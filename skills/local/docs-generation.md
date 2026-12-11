@@ -5,6 +5,8 @@ description: >
   Generate and deploy documentation artifacts: TypeDoc schema docs,
   Lean doc-gen4, dependency graphs, schema manifests, and per-paper
   HTML/PDF/Markdown outputs.
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Documentation Generation Skill

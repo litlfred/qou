@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bloch-kerr-vanhove2016",
+  "library": {
+    "docId": "arxiv-1601.08181v3",
+    "dir": "library/arxiv-1601.08181v3",
+    "pdf": "library/arxiv-1601.08181v3/arxiv-1601.08181v3.pdf",
+    "stage": "candidates",
+    "pages": 71,
+    "sections": 33,
+    "arxiv": "1601.08181v3"
+  },
+  "type": "article",
+  "title": "Local mirror symmetry and the sunset Feynman integral",
+  "author": [
+    {
+      "family": "Bloch",
+      "given": "Spencer"
+    },
+    {
+      "family": "Kerr",
+      "given": "Matt"
+    },
+    {
+      "family": "Vanhove",
+      "given": "Pierre"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1601.08181",
+  "note": "arXiv:1601.08181v3. The M_tower bibliography pairs this title with arXiv:1406.2664 and ATMP 19 (2015); 1406.2664 is a different paper of the same authors, so the journal data there is not this paper's. Published-version data not verified here. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1601.08181v3.pdf); PDF stays in qou-private."
+}

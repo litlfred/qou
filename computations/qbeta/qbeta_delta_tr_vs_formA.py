@@ -135,7 +135,7 @@ def main() -> int:
     # --- numerical substitution test at q₀ ---
     q0 = Q_MP
     me = mpf(M_E_MEV)
-    Q_codata = mpf("0.78233341")
+    Q_codata = mpf(str(__import__("codata_constants").Q_BETA_MEV))
 
     def num(expr):
         return mpf(str(sp.N(expr.subs(q, sp.Float(str(q0), 60)), 50)))

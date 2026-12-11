@@ -69,7 +69,7 @@ CAVEATS:
     (Z protons followed by N neutrons); other orderings should give
     same result by S_n invariance of the unsigned Wedderburn average
 
-Ref: prop:mass-endomorphism-tower
+Ref: conj:mass-endomorphism-tower
 Ref: def:ew-interface-knot
 Ref: prop:atomic-mass-gb-nf
 Ref: _precision.py (COMPUTE_DPS / OUTPUT_DPS / PRECISION_GUARD)
@@ -246,6 +246,58 @@ def load_block_factors_from_witness() -> dict:
         "v_p_grouped": v_p_grouped, "v_n_grouped": v_n_grouped,
         "v_p_factors": (v_p_0, v_p_1),
         "v_n_factors": (v_n_0, v_n_1),
+    }
+
+
+def load_interleaved_convention_d_factors(
+    q: mp.mpf | None = None,
+    *,
+    pn_convention: str = "bring_color_weighted",
+) -> dict:
+    """Pure Convention-D interleaved nucleon-block and single-interface Markov
+    factors at arbitrary working precision (bean ``qou-m45w``).
+
+    Unlike ``load_block_factors_from_witness`` (which still reads grouped
+    Plancherel ``v_p_factors`` / ``V_*_inter`` from
+    ``binding-via-interface-knot.witness.json`` for ``T2_diff`` and ``T3_diff``),
+    every factor here comes from the exact Convention-D Markov trace of the
+    interleaved ``qou-hu1f`` word:
+      * ``v_p = tr(w_p)``, ``v_n = tr(w_n)`` (with ``sqrt(v_p), sqrt(v_n)``
+        symmetric intra-block pair factors so ``v_B,0 * v_B,1 == tr(w_B)``
+        without re-bucketing ``σ_{3k}`` and ``σ_{3k+1}``);
+      * ``V_pp_inter = z``, ``V_nn_inter = z - h``, and
+        ``V_pn_inter = z - h(1/2 - δ/4)`` (or ``z - h/2`` under ``strict_averaged``).
+    Every factor lies strictly inside ``(0, 1) < q_0``, eliminating the
+    grouped ``|V_{n,1}^D| = 1.28242 > q_0`` pole divergence across all ``A``.
+    """
+    from _li_2_q_util import flavor_split_leading
+    from mass_at_3A_proper import nucleon_block_trace_closed_form
+    if q is None:
+        q, _, _ = load_q_50dps()
+    q = mp.mpf(q)
+    h = q - mp.mpf(1) / q
+    z = q ** 3 / (q ** 2 + 1)
+    delta_fl = flavor_split_leading(q)
+    v_p, v_n = nucleon_block_trace_closed_form(q)
+    v_p_half = mp.sqrt(v_p)
+    v_n_half = mp.sqrt(v_n)
+    v_pp = z
+    v_nn = mp.fabs(z - h)
+    if pn_convention == "bring_color_weighted":
+        v_pn = mp.fabs(z - h * (mp.mpf(1) / 2 - delta_fl / 4))
+    elif pn_convention == "strict_averaged":
+        v_pn = mp.fabs(z - h / 2)
+    else:
+        raise ValueError(f"unknown pn_convention: {pn_convention!r}")
+    return {
+        "v_p": v_p,
+        "v_n": v_n,
+        "V_pp_inter": v_pp,
+        "V_nn_inter": v_nn,
+        "V_pn_inter": v_pn,
+        "v_p_factors": (v_p_half, v_p_half),
+        "v_n_factors": (v_n_half, v_n_half),
+        "factor_mode": f"interleaved_convention_d:{pn_convention}",
     }
 
 

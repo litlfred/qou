@@ -20,6 +20,12 @@ export default table({
     "prop:fermi-pair-wedge",
     "prop:even-strand-generation",
     "prop:strand-slot-separates-gen1",
+    "prop:slot-from-even-shape",
+    "conj:weinberg-angle-categorical",
+    "sec:introduction-named-choices",
   ],
   tags: ["introduction", "eightfold-way", "standard-model", "summary-table"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Breaking spurion m_s/m_hat audit reference: PR #11808." },
+  ],
 });

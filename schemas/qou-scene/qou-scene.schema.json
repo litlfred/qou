@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/litlfred/qou/schemas/qou-scene/qou-scene.schema.json",
+  "title": "qou-scene/v1",
+  "description": "Scene for the QOU GPU engine (design note docs/design/2026-12-03-gpu-3d-visualization-engine.md §3.1, issue #11112). A scene names corpus objects, never raw geometry. Every object carries a status: Proved needs a qou:-prefixed Lean name (resolved by scripts/lean-ref-check.py), Conditional needs the conjecture labels it depends on, DrawnOnly needs a note. Twin of crates/qou-scene.",
+  "type": "object",
+  "required": ["$schema", "q", "objects"],
+  "properties": {
+    "$schema": { "const": "qou-scene/v1" },
+    "q": {
+      "type": "object",
+      "required": ["exact"],
+      "properties": {
+        "exact": { "type": "string", "description": "Named exact pin (e.g. q0-proton) or an exact rational such as 3/2." },
+        "display": { "type": "number", "description": "Value shown on screen; never a source of a proved value." }
+      }
+    },
+    "objects": { "type": "array", "items": { "$ref": "#/$defs/object" } },
+    "encoding": { "type": "object" }
+  },
+  "$defs": {
+    "object": {
+      "type": "object",
+      "required": ["id", "kind", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["qTetrahedron", "foldingWord", "towerGraph", "knotOperator", "mesh", "subdivision", "path"] },
+        "status": { "enum": ["Proved", "Conditional", "DrawnOnly", "byStep"] },
+        "lean": { "type": "string", "pattern": "^qou:[A-Za-z0-9_.']+$" },
+        "conditionalOn": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string", "minLength": 1 },
+        "source": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "Proved" } } }, "then": { "required": ["lean"] } },
+        { "if": { "properties": { "status": { "const": "Conditional" } } }, "then": { "required": ["conditionalOn"], "properties": { "conditionalOn": { "minItems": 1 } } } },
+        { "if": { "properties": { "status": { "const": "DrawnOnly" } } }, "then": { "required": ["note"] } },
+        { "if": { "properties": { "status": { "const": "byStep" } } }, "then": { "required": ["steps"] } }
+      ]
+    }
+  }
+}

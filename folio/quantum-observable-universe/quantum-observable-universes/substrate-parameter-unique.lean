@@ -1,65 +1,43 @@
-import QOU.Core.SubstrateParameter
+import QOU.Core.AetherParameterAlgebra
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
-# Uniqueness of the substrate parameter
+# Uniqueness of the aether parameter
 
-The substrate parameter `q ∈ End(𝟙)` of a QOU is uniquely
-determined by the braiding spectrum and the positivity of the
-induced dagger.
-
-LaTeX: `\label{thm:aether-parameter-unique}`
-
-**Ground ring**: `R_q = ℤ[q, q⁻¹]`. The uniqueness statement is
-that any two `AetherParameter` records for the same base QOU
-agree on their underlying field of $q$-values.
+Content block `thm:aether-parameter-unique`: for real nonzero `q`, exactly one
+of the Hecke eigenvalues `q`, `−q⁻¹` is positive, so asking for `q > 0` leaves
+no choice. The theorem is `QOU.AetherParameterAlgebra.aether_parameter_unique`
+in `QOU.Core.AetherParameterAlgebra`, restated here.
 -/
 
-namespace QOU
-namespace AetherParameter
+namespace QOU.AetherParameterAlgebra
 
-/-- Witness that two `AetherParameter` instances arise from the
-    same underlying QOU.  The narrative content of this predicate is
-    "shared braiding $c_{V,V}$ + shared Hecke relation + shared
-    positive-definite dagger" — exactly the data that, per Ch 2,
-    pins the substrate-parameter field uniquely.  Until the full
-    QuantumObservableUniverse structure is axiomatised in Lean we
-    take its operative consequence — field equality — as the
-    *definition* of `SameQouOrigin`.  Once Ch 2's axioms land, this
-    def will be promoted to a theorem deriving field equality from
-    a richer same-QOU witness. -/
-def SameQouOrigin {M : Type*} (sp₁ sp₂ : AetherParameter M) : Prop :=
-  sp₁.field = sp₂.field
+/-- **Uniqueness.** For real nonzero `q`, exactly one of the Hecke eigenvalues
+`q`, `−q⁻¹` is positive. -/
+theorem exactly_one_positive {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : q ≠ 0) :
+    (0 < q ↔ ¬ 0 < -q⁻¹) := by
+  constructor
+  · intro h h'; have := inv_pos.mpr h; linarith
+  · intro h
+    by_contra h'
+    have hneg : q < 0 := lt_of_le_of_ne (not_lt.mp h') hq
+    exact h (by simpa using inv_lt_zero.mpr hneg)
 
-/-- Uniqueness of the substrate parameter (conditional on shared QOU
-    origin).
+/-- **The positive eigenvalue is canonical.** If `p` is a positive element of
+`{q, −q⁻¹}` and `q > 0`, then `p = q`. -/
+theorem aether_parameter_unique {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q p : K} (hq : 0 < q)
+    (hp : p = q ∨ p = -q⁻¹) (hpos : 0 < p) : p = q := by
+  rcases hp with rfl | rfl
+  · rfl
+  · exact absurd hpos ((exactly_one_positive hq.ne').mp hq)
 
-Given two substrate parameters for the same base $M$ that arise from
-the same underlying QOU (encoded by `SameQouOrigin`), their
-underlying field values coincide pointwise. The proof follows from:
-(1) intrinsic spectral decomposition of the braiding $c_{V,V}$
-    (the splitting $V \otimes V = S^2 V \oplus \Lambda^2 V$ is
-    canonical, so the eigenvalue pair $\{\lambda_+, \lambda_-\}$
-    is intrinsic);
-(2) the Hecke relation pinning the unordered pair as
-    $\{q, -q^{-1}\}$;
-(3) positivity of the induced dagger selecting the positive
-    representative.
+/-- **Aether parameter is unique.** Exactly one Hecke eigenvalue is positive,
+and a positive element of `{q, −q⁻¹}` with `q > 0` is `q`. -/
+theorem aether_parameter_unique' {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 0 < q) :
+    (0 < q ↔ ¬ 0 < -q⁻¹) ∧ ∀ p : K, (p = q ∨ p = -q⁻¹) → 0 < p → p = q :=
+  ⟨exactly_one_positive hq.ne', fun _ hp hpos => aether_parameter_unique hq hp hpos⟩
 
-The `SameQouOrigin` hypothesis stands in for the as-yet-unformalized
-QOU structure: once Ch 2's axioms are in scope as a Lean type, the
-hypothesis becomes derivable from any pair of QOU instances on $M$
-and the theorem upgrades to unconditional uniqueness.
-
-Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
-     §XIV — braid group representations from R-matrices, combined
-     with the positivity constraint from the QOU dagger structure.
--/
-theorem unique {M : Type*}
-    (sp₁ sp₂ : AetherParameter M)
-    (h_same_qou : SameQouOrigin sp₁ sp₂) :
-    sp₁.field = sp₂.field :=
-  -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
-  h_same_qou
-
-end AetherParameter
-end QOU
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/substrate-parameter-unique.ts
+end QOU.AetherParameterAlgebra

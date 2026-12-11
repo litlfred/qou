@@ -45,7 +45,7 @@ theorem Partition.ext' {n : ℕ} {Λ Λ' : Partition n} (h : Λ.parts = Λ'.part
 
 /-- **Custom `Partition n` ≃ `Nat.Partition n`.** The forward map coerces the sorted parts list
 to a multiset; the inverse sorts the multiset into a weakly-decreasing list. -/
-noncomputable def partitionEquivNatPartition (n : ℕ) :
+def partitionEquivNatPartition (n : ℕ) :
     Partition n ≃ Nat.Partition n where
   toFun Λ :=
     { parts := (Λ.parts : Multiset ℕ)

@@ -1,0 +1,58 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "laurent2003",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 529,
+      "entry": {
+        "id": "laurent2003",
+        "source": {
+          "kind": "external",
+          "url": "https://optimization-online.org/2001/06/354/"
+        },
+        "status": "partial",
+        "verified_at": "2026-11-29T12:00:00Z",
+        "verified_by": {
+          "kind": "agent",
+          "model": "claude-opus-5-5"
+        },
+        "note": "Metadata verified via Crossref REST API (DOI 10.1287/moor.28.3.470.16391). Full text NOT held: the PDF could not be fetched because this session's egress proxy denies arxiv.org, export.arxiv.org, doi.org, cs.nyu.edu, optimization-online.org and ir.cwi.nl (HTTP 403, measured 2026-11-29). No library/ entry exists yet. Abstract read via the optimization-online landing page (no PDF linked there); MOR metadata verified via Crossref.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Places Sherali-Adams, Lov\u00e1sz-Schrijver and Lasserre in one framework and proves that the Lasserre construction gives the tightest relaxation at each level. Gives the vocabulary for whether the collision SDP's pair conditions are Sherali-Adams-like (local consistency of marginals) or Lasserre-like (global PSD moment matrix).",
+          "keyResults": [
+            {
+              "locator": "main comparison result (theorem number not verified; full text not held)",
+              "statement": "\"the Lasserre construction provides the tightest relaxations of P\" (abstract, optimization-online preprint).",
+              "useForFolio": "Decides which hierarchy the chained conditional-expectation bound corresponds to.",
+              "targets": []
+            },
+            {
+              "locator": "framework section",
+              "statement": "The three methods presented in a common elementary framework, with a direct proof of convergence of Lasserre's hierarchy.",
+              "useForFolio": "Elementary proof route usable in a Lean or prose argument.",
+              "targets": []
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Ingest the full text into library/ when a session with arXiv/publisher egress is available, then verify the locators against it.",
+              "target": "laurent2003"
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-11-29T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

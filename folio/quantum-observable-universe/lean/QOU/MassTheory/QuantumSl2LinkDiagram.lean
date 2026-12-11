@@ -28,7 +28,7 @@ remaining identities, and Reidemeister invariance of `rModel` for every `N`, are
 namespace QOU.Mass.QuantumSl2.LinkDiagram
 
 open Matrix
-open QOU.MathlibExt.PL.Diagram
+open PLDiagram
 open QOU.Mass.QuantumSl2.BraidAction
 open QOU.Mass.QuantumSl2.MarkovTrace
 open QOU.Mass.QuantumSl2.Markov (rCheckInv rCheck_mul_inv theta)
