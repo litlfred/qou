@@ -462,6 +462,8 @@ def _resolve_q(q=None, anchor: str = "proton") -> mp.mpf:
         return _q_0()
     if isinstance(q, (mp.mpf, Fraction)):
         return q  # an exact rational passes through (certified cuts, bean qou-sdx10)
+    if type(q).__name__ == "arb":
+        return q  # an Arb ball passes through (certified cuts, bean qou-sdx10)
     with mp.workdps(max(50, mp.mp.dps)):
         return mp.mpf(str(q))
 
