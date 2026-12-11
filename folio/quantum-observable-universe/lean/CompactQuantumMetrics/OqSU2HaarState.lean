@@ -188,7 +188,7 @@ theorem mem_of_gens (S : Subalgebra R (OqSU2 R q)) (hα : α q ∈ S) (hβ : β 
   rwa [e] at hx
 
 /-- Intertwining `φ(x) T = T ψ(x)` propagates from generators to all of `O_q(SU(2))`. -/
-theorem intertwine_of_gens {B : Type*} [Ring B] [Algebra R B] (φ ψ : OqSU2 R q →ₐ[R] B) (T : B)
+theorem intertwine_of_gens {B : Type*} [Semiring B] [Algebra R B] (φ ψ : OqSU2 R q →ₐ[R] B) (T : B)
     (hα : φ (α q) * T = T * ψ (α q)) (hβ : φ (β q) * T = T * ψ (β q))
     (hγ : φ (γ q) * T = T * ψ (γ q)) (hδ : φ (δ q) * T = T * ψ (δ q)) (x : OqSU2 R q) :
     φ x * T = T * ψ x := by
@@ -447,8 +447,7 @@ theorem zeroWeightFunctional_modular (lam : ℕ → R) (hlam : IsModularMoments 
   · refine modular_of_gen q lam _ (qz q (-2) • rA q) (fun y => ?_) ?_ ?_
     · rw [mul_smul_comm, smul_mul_assoc, monoRep_comm_rA q]
     · simp [modularAut, torusScaleAlgHom, monoRep, mA_e, rA_e, qz]
-      rw [← Units.val_pow_eq_pow_val, inv_pow]
-      rfl
+      try (rw [← Units.val_pow_eq_pow_val, inv_pow]; rfl)
     · refine zeroRead_comp_ext lam fun a b c => ?_
       simp only [monoRep, liftQuadruple_alpha, LinearMap.smul_apply, mA_e, rA_e]
       by_cases ha : a = -1
@@ -481,8 +480,7 @@ theorem zeroWeightFunctional_modular (lam : ℕ → R) (hlam : IsModularMoments 
     · rw [mul_smul_comm, smul_mul_assoc,
         monoRep_comm_rD q]
     · simp [modularAut, torusScaleAlgHom, monoRep, mD_e, rD_e, qz]
-      rw [← Units.val_pow_eq_pow_val]
-      rfl
+      try (rw [← Units.val_pow_eq_pow_val]; rfl)
     · refine zeroRead_comp_ext lam fun a b c => ?_
       simp only [monoRep, liftQuadruple_delta, LinearMap.smul_apply, mD_e, rD_e]
       by_cases ha : a = 1

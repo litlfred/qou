@@ -54,7 +54,7 @@ theorem divided_power_corpus_bridges_and_recurrences {A : Type*} [CommRing A] {I
           PowerSeries.C a * PowerSeries.X + PowerSeries.C (hI.dpow 2 a) * PowerSeries.X ^ 2 ∧
         PowerSeries.derivative (qGaussianClassicalDPExponent hI a) =
           PowerSeries.C a + PowerSeries.C (a ^ 2) * PowerSeries.X ∧
-        PowerSeries.derivative A
+        PowerSeries.derivative (R := A)
             (DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a) =
           PowerSeries.derivative (qGaussianClassicalDPExponent hI a) *
             DividedPowers.dpSeries hI (fun m => (DividedPowers.involution m : A)) a)) ∧

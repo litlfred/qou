@@ -79,7 +79,7 @@ theorem negPolylog_rational (k : ℕ) :
     · simp [negPolylog, sub_mul, eulerianNum]
     · simp [negPolylog, sub_mul, eulerianNum, coeff_X]
   | succ k ih =>
-    have h := congrArg (d⁄dX K) ih
+    have h := congrArg ((PowerSeries.derivative (R := K))) ih
     simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, Derivation.map_one_eq_zero,
       derivative_X, smul_eq_mul, nsmul_eq_mul, derivative_coe, Nat.add_sub_cancel,
       Nat.cast_add, Nat.cast_one] at h
@@ -171,7 +171,7 @@ theorem tower_eulerian (k : ℕ) :
     simp only [tower, eulerianNum, map_one, zero_add, pow_one, mul_one]
     linear_combination expNeg K * hB - bernoulliPowerSeries K * hE
   | succ k ih =>
-    have h := congrArg (d⁄dX K) ih
+    have h := congrArg ((PowerSeries.derivative (R := K))) ih
     simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, Derivation.map_one_eq_zero,
       derivative_X, smul_eq_mul, nsmul_eq_mul, Derivation.map_aeval, derivative_expNeg,
       Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one] at h
@@ -298,7 +298,7 @@ theorem twistLi_eulerian (z : K) (hz : z ≠ 1) (k : ℕ) :
     simp only [twistLi, eulerianNum, map_one, zero_add, pow_one, mul_one]
     linear_combination twistExp K z * hinv
   | succ k ih =>
-    have h := congrArg (d⁄dX K) ih
+    have h := congrArg ((PowerSeries.derivative (R := K))) ih
     simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, Derivation.map_one_eq_zero,
       derivative_twistExp, smul_eq_mul, nsmul_eq_mul, Derivation.map_aeval,
       Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one] at h

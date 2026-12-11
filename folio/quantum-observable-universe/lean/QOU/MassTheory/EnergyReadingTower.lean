@@ -176,10 +176,10 @@ theorem binding_tower_eq_ratio {mA mB r mAB : K[T;T⁻¹]} (h : mAB = mA * mB * 
 theorem energyTower_C_mul_T (c : K) (hc : IsUnit c) (k : ℤ) :
     energyTower (LaurentPolynomial.C c * T k : K[T;T⁻¹]) = PowerSeries.C (k : K) := by
   have hC : IsUnit (valueAtOne (LaurentPolynomial.C c : K[T;T⁻¹])) := by
-    simpa [valueAtOne, tangentSeries, eval₂_C] using hc
+    simpa [valueAtOne, tangentSeries, LaurentPolynomial.eval₂_C] using hc
   rw [energyTower_mul hC (by rw [valueAtOne_T]; exact isUnit_one), energyTower_T]
   have : energyTower (LaurentPolynomial.C c : K[T;T⁻¹]) = 0 := by
-    simp [energyTower, invLogDeriv, tangentSeries, eval₂_C]
+    simp [energyTower, invLogDeriv, tangentSeries, LaurentPolynomial.eval₂_C]
   rw [this, zero_add]
 
 /-- **Integer binding to all orders.** If `m_AB = m_A · m_B · c qᵏ`, the binding series is the
@@ -190,7 +190,7 @@ theorem binding_tower_integer_of_unit {mA mB mAB : K[T;T⁻¹]} (c : K) (hc : Is
     energyTower mAB - energyTower mA - energyTower mB = PowerSeries.C (k : K) := by
   have hr : IsUnit (valueAtOne (LaurentPolynomial.C c * T k : K[T;T⁻¹])) := by
     rw [valueAtOne_mul, valueAtOne_T, mul_one]
-    simpa [valueAtOne, tangentSeries, eval₂_C] using hc
+    simpa [valueAtOne, tangentSeries, LaurentPolynomial.eval₂_C] using hc
   rw [binding_tower_eq_ratio h hA hB hr, energyTower_C_mul_T c hc]
 
 end

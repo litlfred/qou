@@ -177,7 +177,7 @@ theorem cost_rothOpFamily_le {n : ℕ} (d : σ → ℕ) (z : σ) (L : Fin n → 
     ((rothOpFamily z L μ ν).map (fun k => (1 : ℚ) / (d k : ℚ))).sum
       ≤ t + (ν : ℚ) / (d z : ℚ) := by
   rw [cost_rothOpFamily]
-  exact add_le_add_right (ht μ) _
+  exact add_le_add (ht μ) le_rfl
 
 /-- **The multi-index form**, recovered as a corollary.  Given row multi-indices of bounded
 weight, a family of the required shape exists.

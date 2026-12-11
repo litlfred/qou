@@ -191,7 +191,7 @@ theorem elevate_eq (n N : ℕ) (hn : n ≤ N) (a : ℕ → K) (j : ℕ) (hj : j 
   have hCk : (0 : K) < (N.choose k : K) := by exact_mod_cast Nat.choose_pos (by omega)
   unfold ratio
   split_ifs with hkj
-  · have h := Nat.choose_mul (n := N) (k := j) (s := k) hj hkj
+  · have h := Nat.choose_mul (n := N) (k := j) (s := k) hkj
     have h' : (N.choose j : K) * (j.choose k : K) = (N.choose k : K) * ((N - k).choose (j - k) : K) := by
       exact_mod_cast h
     field_simp; linear_combination a k * h'.symm
