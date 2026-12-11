@@ -2219,6 +2219,7 @@ import QOU.Nuclear.UnifiedHamiltonianDifferenceLaws
 import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
 import QOU.Nuclear.UqSU4CasimirContentIdentity
+import QOU.Nuclear.UqSU4CasimirFromFullTwist
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
 import QOU.Nuclear.VertexAverageIdentities
 import QOU.Nuclear.WeakVertexTwoTerm

@@ -24,6 +24,10 @@ polynomial at t = -1 (calibrated on the trefoil against the KRSS worked example)
 """
 import datetime
 from fractions import Fraction
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401 — puts tools/qou-substrate/python on sys.path for qou_substrate.witness
 
 from pathlib import Path as _PathW  # noqa: E402 — witness output root
 _HERE_W = _PathW(__file__).resolve().parent

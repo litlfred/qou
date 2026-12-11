@@ -27,8 +27,8 @@ export default chapter({
       blocks: [
         "intro-sm-hecke-realization",
         "gauge-hecke-realization",
-        "sm-gauge-truncation",
         "sm-hypercharge-invariant",
+        "sm-gauge-truncation",
         "hypercharge-fermat-cubic",
         "hypercharge-fermat-cubic-proof",
         "exact-two-loop-qcd-upward-compression",
@@ -84,6 +84,7 @@ export default chapter({
         "intro-sm-seesaw-pmns-orbital-gates",
         "chirality-sign-is-hypercharge-sign",
         "linking-does-not-fix-charge",
+        "linking-words-particle-reading",
         "lepton-word-gauge-ledger",
         "bring-a4-seesaw-pmns-weinberg-lock",
         "bring-a4-seesaw-pmns-weinberg-lock-proof",
