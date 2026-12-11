@@ -4,13 +4,14 @@ export default proposition({
   label: "prop:weak-vertex-left-projector",
   title: "The weak vertex insertion is proportional to the left projector",
   lean: {
-    ref: "qou:QOU.QuarkState.WeakVertexLeftProjector.weakVertex_sub_letter",
+    ref: "qou:QOU.QuarkState.WeakVertexLeftProjector.weak_vertex_left_projector",
     validation: "not_checked",
   },
   uses: ["rem:force-knot-identification"],
   cites: ["jones1987"],
   tags: ["weak", "chirality", "hecke-letter", "skein", "left-line", "scope-a"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "lean.ref is the sibling bundle `weak_vertex_left_projector` (boxed identity and consequences 1–3, over an ordered field). The statement now names the ordered field, the $|q| = 1$ convention and the hypothesis $P_L \\neq 0$ of consequence 1 (standing rule 2). The knot-level scope and the provenance of $W$ are in `rem:weak-vertex-left-projector-scope` (rule 3)." },
     {
       kind: "note",
       date: "2026-11-15",

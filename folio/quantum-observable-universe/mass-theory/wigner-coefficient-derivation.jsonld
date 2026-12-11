@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-derivation",
+  "@id": "papers/quantum-observable-universe/blocks/conj-wigner-coefficient-derivation",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:wigner-coefficient-derivation",
-  "kind": "proposition",
+  "label": "conj:wigner-coefficient-derivation",
+  "kind": "conjecture",
   "title": "Wigner coefficient $[5]_q! \\cdot m_e$ from Frobenius reciprocity",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-q-integer-mass-formula",

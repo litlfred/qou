@@ -91,3 +91,37 @@ theorem gauge_coupling_uniqueness (S : SpectralRing)
     _ = d.phi 1 * (↑u⁻¹ : S.R) * (r * d.psi 1) := by ring
 
 end QOU.Archimedean
+
+namespace QOU.Archimedean
+
+/-! ### The two-strand coupling space
+
+By `thm:em-spectral-completeness` the two-strand algebra `E` is free of rank two over `R`
+on the central idempotents `e₊, e₋`; write `x = x₊ e₊ + x₋ e₋` as the pair `(x₊, x₋)`.
+A scalar coupling is an `R`-linear map `φ : E → R`. The reference coupling is
+`ψ(x) = tr_τ(e₋) · x₋`, i.e. `tr_τ(e₋) · e₋` read as a functional. -/
+
+/-- **Corollary (gauge coupling uniqueness), on the coupling space.** If `φ : R × R →ₗ R`
+vanishes on the symmetric summand (`φ(e₊) = 0`) and `t = tr_τ(e₋)` is a unit, then
+`φ = λ · ψ` with `ψ(x) = t · x₋` and `λ = φ(e₋) · t⁻¹`; and `λ` is the only such scalar. -/
+theorem gauge_coupling_uniqueness_two_strand {R : Type*} [CommRing R]
+    (φ : (R × R) →ₗ[R] R) (hsym : φ (1, 0) = 0) (t : Rˣ) :
+    (∀ x : R × R, φ x = (φ (0, 1) * ↑t⁻¹) * ((t : R) * x.2)) ∧
+    ∀ lam : R, (∀ x : R × R, φ x = lam * ((t : R) * x.2)) → lam = φ (0, 1) * ↑t⁻¹ := by
+  have hx : ∀ x : R × R, φ x = x.2 * φ (0, 1) := by
+    intro x
+    have hdec : x = x.1 • ((1 : R), (0 : R)) + x.2 • ((0 : R), (1 : R)) := by
+      ext <;> simp
+    rw [hdec, map_add, map_smul, map_smul, hsym, smul_zero, zero_add, smul_eq_mul]
+    simp
+  have htt : (↑t⁻¹ : R) * (t : R) = 1 := t.inv_mul
+  refine ⟨fun x => ?_, fun lam h => ?_⟩
+  · rw [hx x]
+    calc x.2 * φ (0, 1) = φ (0, 1) * ((↑t⁻¹ : R) * (t : R)) * x.2 := by rw [htt]; ring
+      _ = _ := by ring
+  · have h1 := h (0, 1)
+    simp only [mul_one] at h1
+    calc lam = lam * ((t : R) * ↑t⁻¹) := by rw [t.mul_inv, mul_one]
+      _ = φ (0, 1) * ↑t⁻¹ := by rw [h1]; ring
+
+end QOU.Archimedean
