@@ -2434,10 +2434,6 @@
    "field-class": 2,
    "field-tactic": 2
   },
-  "QOU/Core/NSymSlotDerivation.lean": {
-   "field-class": 1,
-   "field-tactic": 13
-  },
   "QOU/Core/NSymTraceAlgebra.lean": {
    "field-class": 3
   },
@@ -4093,8 +4089,8 @@
    "field-tactic": 3
   },
   "QOU/StandardModel/PhotonAssertions.lean": {
-   "field-class": 2,
-   "field-tactic": 12
+   "field-class": 1,
+   "field-tactic": 3
   },
   "QOU/StandardModel/PhotonAudibility.lean": {
    "field-class": 1,
@@ -4132,8 +4128,7 @@
    "field-class": 1
   },
   "QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean": {
-   "field-class": 3,
-   "field-tactic": 9
+   "field-class": 3
   },
   "QOU/StandardModel/T35TenLinchpinFromH3.lean": {
    "field-class": 1,
