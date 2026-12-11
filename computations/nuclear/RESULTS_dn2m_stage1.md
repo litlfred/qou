@@ -271,3 +271,7 @@ Each line gives D_F, then the top level of the Fermi shell in MeV, with stage 6'
 - **Protons.** Proton D_F runs higher, 0.020–0.039. Several proton Fermi shells sit at positive energy, but below the Coulomb barrier: at ²⁰⁸Pb, V_C ≈ 14 MeV at the well edge, so the +5 MeV level is quasi-bound. The preregistered W1 test (top < 0) does not separate quasi-bound from free for charged particles. It is reported as failed, as written, and is not redefined after the fact.
 - **W1 and W2 fail as preregistered.**
 - **Finding.** The corpus well gives a shell- and species-dependent l² strength whose Fermi-shell values bracket 11/500, but no single clean A-law. Nothing is scored or adopted.
+
+## Stage 6″ (superseded): barrier + box-stability test
+
+The run is recorded in `dn2m-stage6second-quasibound.result.json`. Carl, 20:47Z: "need to derive, not adhoc rules". The test's 0.05 MeV box-stability threshold, and the bound test itself, are ad hoc. The run is kept as a record only; no conclusion is drawn from it. For reference, W1″ failed for ⁴⁸Ca N, ¹²⁰Sn Z, ²⁰⁸Pb N and ²³⁸U N. In ²⁰⁸Pb, the neutron 3s and 2d levels shift by 0.5 MeV with the box, so they are continuum states in this well. Replaced by stage 6‴: resonance energies from the phase shift (Beth–Uhlenbeck), with no threshold.
