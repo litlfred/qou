@@ -1065,6 +1065,7 @@ import QOU.Core.LadderFactorBound
 import QOU.Core.LadderUniformBound
 import QOU.Core.LagrangeSpectralWeight
 import QOU.Core.LatticeBasisChange
+import QOU.Core.LatticeOrbitalMoment
 import QOU.Core.LaurentBoundedness
 import QOU.Core.LawvereCut
 import QOU.Core.LevelWeightSignAlgebra
@@ -1078,6 +1079,7 @@ import QOU.Core.LogCutAdd
 import QOU.Core.LogCutMulPos
 import QOU.Core.LogCutOrder
 import QOU.Core.LogDetThreeBodySignAlgebra
+import QOU.Core.LogFormUniqueness
 import QOU.Core.LogSinCut
 import QOU.Core.MagicNumbersBring
 import QOU.Core.MarginalRatioExtensivity
@@ -1302,6 +1304,14 @@ import QOU.EightfoldWay.LinkingDoesNotFixCharge
 import QOU.EightfoldWay.MarkovTraceKeepsBothChannels
 import QOU.EightfoldWay.MesonEmEndpointNotQDim
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
+import QOU.EightfoldWay.MesonGammaGammaRatioEquivalence
+import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
+import QOU.EightfoldWay.StrangeDownRatioAnyWord
+import QOU.EightfoldWay.StrangeDownRatioSumOfWords
+import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
+import QOU.EightfoldWay.KaonChannelRangeFromStrands
+import QOU.EightfoldWay.PionOffsetFusionRules
+import QOU.EightfoldWay.MesonCableAverageReadings
 import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
@@ -1621,6 +1631,7 @@ import QOU.MassTheory.ConjugationSymmetricDeltaExcluded
 import QOU.MassTheory.ConvolutionFlowParity
 import QOU.MassTheory.CoulombFromCrossingCounts
 import QOU.MassTheory.CouplerChartCancellation
+import QOU.MassTheory.ClosingCellCrossingSkein
 import QOU.MassTheory.CrossTermFixedPointCount
 import QOU.MassTheory.CrossTermOrderZeroComponentCount
 import QOU.MassTheory.CrossingCountAffine
@@ -2129,6 +2140,7 @@ import QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb
 import QOU.Nuclear.RadicalPairingIsSignRep
 import QOU.Nuclear.RationalCoeffRecurrence
 import QOU.Nuclear.ReadingThreeCapParity
+import QOU.Nuclear.CupCapCycleTerm
 import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.Nuclear.ReadingsExchangeSignNoGo
 import QOU.Nuclear.ReebTensorSpinOrbitReading
