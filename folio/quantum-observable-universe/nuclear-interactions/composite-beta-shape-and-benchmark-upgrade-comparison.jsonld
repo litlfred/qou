@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-composite-beta-shape-and-benchmark-upgrade-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:composite-beta-shape-and-benchmark-upgrade-comparison",
+  "kind": "remark",
+  "title": "Empirical comparison of finite-nuclear-size and radiatively dressed composite $\\beta^-$ half-lives and three-dimensional Wigner--Sylvester / radial-star $Q_{\\beta^-}$ benchmarks",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+    "papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+    "papers/quantum-observable-universe/blocks/rem-fcc-gamow-teller-halflife-benchmarks",
+    "papers/quantum-observable-universe/blocks/rem-borromean-diquark-quadrupole-split-comparison"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
+  "cites": [
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/behrens-buhring1971",
+    "references/behrens-buhring1982",
+    "references/wilkinson1982",
+    "references/rose1936",
+    "references/sirlin1967",
+    "references/wigner1937",
+    "references/mayer1949"
+  ],
+  "tags": [
+    "beta-decay",
+    "half-life",
+    "shape-factor",
+    "finite-nuclear-size",
+    "radiative-corrections",
+    "ame2020",
+    "benchmark",
+    "wigner-su4",
+    "radial-star"
+  ],
+  "text": "composite-beta-shape-and-benchmark-upgrade-comparison.md",
+  "provenance": "authored"
+}

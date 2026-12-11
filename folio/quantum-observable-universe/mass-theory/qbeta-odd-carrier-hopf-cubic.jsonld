@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "The $\\mathfrak{Q}_\\beta$ odd-channel obstruction is an irreducible cubic in the trace variable, sourced by the Hopf (double-crossing) sector",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-c-k-recursion-from-habiro-q-difference"
+    "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-q-beta-c-k-recursion-from-habiro-q-difference",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
   "tags": [
     "q-beta",
     "precision-ladder",

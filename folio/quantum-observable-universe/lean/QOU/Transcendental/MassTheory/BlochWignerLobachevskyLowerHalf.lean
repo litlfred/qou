@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochWignerLobachevskyLowerHalf.BlochDEqNegLobConj
 
 /-!
 # The Λ-sum on the lower half plane (bean `qou-kifs`)
@@ -15,21 +15,15 @@ statement on the lower half plane, so that `D` is given by the Λ-sum on all of
 
 -- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7
 
-Archimedean step: T2 `blochD_eq_lob_signed` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
+The earlier steps of this file are a chain of modules under `BlochWignerLobachevskyLowerHalf/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 blochD_eq_lob_signed
 -/
 
 open Complex
-
 namespace QOU.Archimedean.FiveTermProof
 open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
-
-/-- Below the real axis, `D` is minus the Λ-sum at the conjugate point. -/
-theorem blochD_eq_neg_lob_conj {z : ℂ} (hz : z.im < 0) :
-    blochD z = -BlochWigner_lob ((starRingEnd ℂ) z) := by
-  have hc : 0 < ((starRingEnd ℂ) z).im := by rw [conj_im]; linarith
-  have h := blochD_conj ((starRingEnd ℂ) z)
-  rw [Complex.conj_conj] at h
-  rw [h, blochD_eq_lob hc]
 
 /-- Off the real axis, `D` is the Λ-sum on the upper half plane and minus the Λ-sum
     of the conjugate on the lower half plane. -/

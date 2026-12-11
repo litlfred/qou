@@ -14,6 +14,10 @@ $$
   = \Delta_{\max} \cdot \frac{\hbar_q^{2(N+1)}}{1 - \hbar_q^{2}}.
 $$
 
-Multiplying by $E_0$ and solving $E_0 \cdot \Delta_{\max} \cdot
-\hbar_q^{2(N+1)} / (1 - \hbar_q^2) \leq \varepsilon_B$ for $N$
-gives the stated count.  $\square$
+For the precision claim, clear the denominator in the tail bound: the truncation error $e$ satisfies $\lvert e\rvert\,(1 - \hbar_q^2) \le \Delta_{\max}\,\hbar_q^{2(N+1)}$. Multiplying by $E_0 \ge 0$ and using the depth condition gives
+
+$$
+  E_0\,\lvert e\rvert\,(1 - \hbar_q^2) \;\le\; E_0\,\Delta_{\max}\,\hbar_q^{2(N+1)} \;\le\; \varepsilon_B\,(1 - \hbar_q^2),
+$$
+
+and since $1 - \hbar_q^2 > 0$ it can be cancelled, leaving $E_0 \lvert e\rvert \le \varepsilon_B$. The condition on $N$ is checked by multiplying powers of $\hbar_q^2$, with no logarithm: because $\hbar_q^{2(N+1)}$ decreases to $0$, it holds for all large $N$. $\square$

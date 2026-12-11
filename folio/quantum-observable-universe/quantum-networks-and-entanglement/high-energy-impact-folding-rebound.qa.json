@@ -1,0 +1,95 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "30f841302576",
+          "ts": "18e8eaf82a64",
+          "lean": "d6c5eb63b184",
+          "lean_statement": "0c2889bc1cab"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-B-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:46.208Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "high-energy-impact-folding-rebound.lean:26-240 sorry-free, many clauses substantive (Yekutieli Stokes, Frobenius bounds, K4 conductances, pleat_effRes_le, Hecke split). Not in Lean though claimed in md: item 3 pullback Dirichlet identity <psi,Delta_fold psi> = <psi o pi, Delta(psi o pi)> and 'surjective pleating preserves connectivity and the Liouville property'; tau_rebound^2/tau_approach^2 = 1/S and x_min ratio = e^2/S; item 4 W_in - W_out = DeltaE_fold = E_emit and outward force -Phi'(s_min) > 0; item 1 DeltaE_hinge(1) = 0 at q=1. Sub-threshold 'e_fold^2 = 1' is definitional: foldRestitutionSq := if E_cm < dE then 1 else 1 - dE/E_cm (TopologicalFoldingRebound.lean:528). Class B. Fix: add the pullback identity, Liouville preservation and q=1 case to the conjunction, and narrow the dynamic-observable and hysteresis sentences to the proved iff/arithmetic (or move them to a remark)."
+      },
+      {
+        "field_hash": {
+          "md": "69ff6995f2e2",
+          "ts": "18e8eaf82a64",
+          "lean": "cb4e761bb983",
+          "lean_statement": "bbd49dbede89"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R3-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:33:36.111Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Class C, severity major. .md item 1 asserts unconditionally for orthogonal transports 'Delta E_hinge >= 1/4 ||I - H1 H2^T||_F^2, which is strictly positive whenever H1 != H2'; the lean.ref high_energy_impact_folding_rebound (high-energy-impact-folding-rebound.lean:42-48) proves the bound only under extra hypotheses 'U12*U20*U01 != U12*U23*U31' and 'hingeFoldEnergy .. < E_cm' (from qTetrahedron_hinge_restitution_from_stokes), so the H1 = H2 case of the bound is not stated. The unconditional lemma qTetrahedron_hinge_frob_stokes_bound (QOU/Core/ElectricalFoldingRebound.lean:654) exists but is not in the ref. Also .md item 5 (md:53) asserts 'Along Huygens's tautochronous cycloid gradient (s^2 = 8 R y), two approaching excitations arrive isochronously' with no clause in the ref theorem (a cycloid lemma exists at ElectricalFoldingRebound.lean:1150 but is not packaged). All other clauses (Yekutieli Stokes, kite product, wing frustration identity, unit-K4 (1,2,2), anisotropy 3/2 and 4/3, chiral q stiffening, peak-force threshold, Hecke split, restitution/staircase, Cayley 128h^2/[2]^4, tail invariance, bipyramid 1+[2]_q/3>5/3) match and are sorry-free. Fix: add a clause 'forall orthogonal U.., (1/4)*frobNormSq(1 - H1*H2^T) <= hingeFoldEnergy K_L K_R and (H1 != H2 -> 0 < hingeFoldEnergy ..)' from qTetrahedron_hinge_frob_stokes_bound, and either package the cycloid clause or move the isochronous-arrival sentence into the Remark."
+      },
+      {
+        "field_hash": {
+          "md": "a42ae8a71119",
+          "ts": "18e8eaf82a64",
+          "lean": "e79674e1a9fe",
+          "lean_statement": "ebad1c8058ca"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R4-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:41:53.734Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Severity major (Class B, Lean and narrative prove less than the .md). high-energy-impact-folding-rebound.md item 5 'Forward cellular unfolding' asserts that resolving p0 'unfolds p0 into an iota-fixed amphichiral q-triangle (offset = 0)', 'matching the stationary RL ideal bipyramid at the cyclotomic parameter X = 1/16', and that each equatorial edge stores 'the chiral/anti-chiral lens holonomy K_{+,ij} K_{-,ij}^{-1}'. None is a conjunct of high_energy_impact_folding_rebound (.lean:24-220), and high-energy-impact-folding-rebound-proof.md item (5) does not argue them. The library lemmas exist (QOU/Core/ElectricalFoldingRebound.lean:1157 huygens_contact_origin_zero_and_amphichiral_offset_zero, :1404 huygens_equilateral_fig8_RL_bridge, :1193 bipyramid_yekutieli_holonomy_split) but are not in the sibling statement. Weaker point: item 2 'merged conductance 4/3, weight 1/4' is .lean clause unitK4_kron_apex_harmonic_weights with beta_tent := '1 * 1 / (1 + 1 + 1)' plugged in, not derived from Kron reduction of unit K4. The equatorial zero-current clause 'c_eq i j * (phi_eq - phi_eq) = 0' assumes the equipotential and only checks KCL. Everything else (items 1-4, the bipyramid conductances 3/[2]_q, (3+[2]_q)/[2]_q, ratio > 5/3) agrees; sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "5862a6fc6f43",
+          "ts": "693e885e22c1",
+          "lean": "482c4ec7b7df",
+          "lean_statement": "162dc848d189"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R5-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:02:55.551Z",
+        "reviewed_sha": "270a998f6036f3bef0db085ec5eef73c3a5c0188",
+        "severity": "major",
+        "evidence": "Lean (high-energy-impact-folding-rebound.lean, 27 clauses) builds sorry-free (lean-verify LEAN_VERIFY_NO_SORRY=1 exit 0), no axiom/True stubs; defs genuine (holonomy=List.prod, hingeFoldEnergy=1/2(F(1-K_L)+F(1-K_R)), effCond=effRes^-1 via Laplacian, chiralQTetNet/hingeFoldMap labels match md). Items 1,3,4 and most of 2,5 agree; narrative proof is explanatory. Drift (Class B): (a) md item 5 asserts the factorization '(W_1 H_1 W_1^{-1})(W_2 H_2 W_2^{-1}) = W_1(H_1(U_12 H_2 U_12^{-1}))W_1^{-1}', but Lean lines 83-86 state only the iff; proof line 223 takes '(two_colliding_kites_relative_tail_alignment ...).2' and drops .1, which is exactly that identity. (b) md item 2 asserts 'Delta E_apex >= 1/12 ||I - K_base||_F^2' without defining Delta E_apex; Lean apexFoldEnergy = 1/4 * sum ||1-K_ij||_F^2 (QOU/Core/ElectricalFoldingRebound.lean:829), recoverable only from the proof's '12 Delta E_apex'. Fix: add clause .1 to the item-5 conjunct; define Delta E_apex = 1/4 sum_ij ||I-K_ij||_F^2 (orthogonal transports) in item 2 of the .md."
+      },
+      {
+        "field_hash": {
+          "md": "dd5b9470d772",
+          "ts": "693e885e22c1",
+          "lean": "43c93357e19f",
+          "lean_statement": "9ea7ff6b3f60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R6-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:05:27.361Z",
+        "reviewed_sha": "270a998f6036f3bef0db085ec5eef73c3a5c0188",
+        "evidence": "Lean high-energy-impact-folding-rebound.lean:26-284 (25-clause conjunction, sorry-free per LEAN_VERIFY_NO_SORRY=1 lean-verify exit 0; cone QOU.Core.ElectricalFoldingRebound up to date) covers every numbered claim at the .md's generality: item 1 Yekutieli hinge relation in any [Group G] (H1 = K_R_v1*H2*K_L^-1); wing frustration identity for any bilinear B over CommRing R (more general than 'bilinear-form-preserving', identity holds for all B); K4 fold (1,2,2) conductances; Stokes bound '(1/4)*frobNormSq(1 - H1*H2^T) <= hingeFoldEnergy' for all IsOrthMatrix transports with '0 < hingeFoldEnergy' when H1 != H2 (lines 92-101); Cayley closed form 128*h^2/[2]_q^4 > 0 for 1<q and =0 at t=0. Item 2: kite cyclic product, ring telescoping u_r=1-K_r and commutator, Kron apex with 3*dinv=1 giving 3*starMesh=4, 4w=1, KCL agreement for psi harmonic at v0 (lines 130-143), apex bound (1/12)||I-K_base||^2 <= apexFoldEnergy (def = 1/4 sum). Item 3: Dirichlet pullback over CommRing, pleat preserves Connected/Liouville, effRes/effCond monotone under N.Liouville + surjective pi (matches 'finite Liouville network' hypothesis), anisotropy 8/3->4, 2->8/3, 2->2, chiral q-tet closed forms and S_perp(q)>3/2, peak-force iff for S>1, E_cm>0. Item 4: Hecke T^2 = stepTwo•T+1 in R-algebra; foldRestitutionSq (def 1-dE/E) =0 at threshold, in (0,1) above, reboundKinetic+dE=E, open channel 0; staircase with StrictMono positive thresholds. Item 5: tail holonomy (holonomy = List.prod) =1, tracial star-ring invariance, series-tail cancellation, two-kite composition iff, amphichiral offset clauses with Invertible 2, equatorial KCL/zero current for arbitrary c_eq, bipyramid kite products = H_eq and lens formula L12 = b12(g+2^-1 g+1)(g-1^-1 g-2)b12^-1, effCond 3/[2]_q and (3+[2]_q)/[2]_q, ratio > 5/3. Narrative proof explains each step (cancellations, completion of squares, parallelogram + orthogonal invariance, Kron harmonic substitution, Thomson push-forward), not a Lean list. Remark is framed as a model reading ('decided by this model, not proved here'; 'a reading, not part of the statement'), no proof claim. Minor, non-blocking: Euler-count parenthetical is checked only as integer arithmetic '(5:Z)-9+7-2=1 and 5-10+9-3=1' (cell counts not derived from a complex); the S=3/2 -> 3, S=4/3 -> 4 threshold specialisations are left as arithmetic instances of the proved iff. No measured values in the proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T01:05:27.361Z"
+}

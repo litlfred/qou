@@ -78,6 +78,78 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Sibling `.lean:103` (ref resolves only there) proves the three relations σ⁴=id, τ²=id, (στ)²=id on ℂ^× (correct). \"Faithful action of D₄ of order 8\" and the golden-octet orbit are not encoded (relations only give a quotient of D₄; the faithfulness argument is in a docstring). md:1 calls σ an \"involution\"; it has order 4. Core proof (prf:2-10) is correct: orbit of φ has 8 points so the action is faithful; (z⁴−3z²+1)(z⁴+3z²+1)=z⁸−7z⁴+1. The rest of the proof block has false statements (sympy): M = [[−1,4],[4,3]] has det −19, so M ∉ GL₂(ℤ) and ∉ GL₂(ℤ[i]) (prf:28,45); M^σ = S⁻¹MS fixes {iφ, −i/φ}, not {i/φ, −iφ} as written (prf:39); \"each matrix fixes exactly one coset of G₈\" contradicts each fixing two points; \"G₈ ∪ ζ₈-orbit form the full D₄-fixed locus on ℂ^×\" (prf:55): D₄ has no fixed point on ℂ^× (σq=q forces q=0)"
+      },
+      {
+        "field_hash": {
+          "md": "677d524eae45",
+          "ts": "8319921119fb",
+          "lean": "8d90e4ade616",
+          "lean_statement": "074579d221b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:40:35.956Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Added sorry-free QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_faithful in moduli-symmetry-d4.lean: the three dihedral relations and injectivity of (k,e) -> sigma^k tau^e (phi) on Fin 4 x Bool (eight distinct orbit points, hence faithful and free), via d4Act_eq (d4Act is the composite sigma^k o tau^e) and d4_orbit_injective (any real x>0, x!=1). Matches the proof's relations and faithfulness steps; the octic and small-orbit paragraphs are not formal. Requires lean.ref repoint."
+      },
+      {
+        "field_hash": {
+          "md": "6fd8ca3554c7",
+          "ts": "8319921119fb",
+          "lean": "8d90e4ade616",
+          "lean_statement": "074579d221b0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:45:30.845Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "moduli-symmetry-d4.lean:150 moduli_symmetry_d4_faithful (sorry-free) proves sigma^4=id, tau^2=id, (sigma tau)^2=id on C^x and injectivity of (k,e) -> sigma^k tau^e (phi) on Fin 4 x Bool, i.e. the D4 relations and faithfulness via a free orbit of size 8; the narrative proof argues the same. But the statement (md:37-62) also asserts G8 intersect R = golden quartet, G8 intersect iR = iQ, and that G8 is the root set of (z^4-3z^2+1)(z^4+3z^2+1)=z^8-7z^4+1; none of these is in the Lean. Also .ts caveat (2026-11-29) still says faithfulness and the octet are not formalised, and the module docstring calls sigma an involution.",
+        "notes": "Add to the bundle: the ring identity (z^4-3z^2+1)(z^4+3z^2+1)=z^8-7z^4+1 and that each d4Act k e phi is a root of it (phi^2=phi+1), plus the real/imaginary split; or move the octic and intersections out of the statement into a remark. Refresh the stale .ts caveat."
+      },
+      {
+        "field_hash": {
+          "md": "6fd8ca3554c7",
+          "ts": "23abbee3c987",
+          "lean": "add33719b6d6",
+          "lean_statement": "7e3be1e817cd"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:19.153Z",
+        "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
+        "severity": "minor",
+        "evidence": "lean.ref ModuliSymmetryD4.moduli_symmetry_d4_statement (moduli-symmetry-d4.lean:244), lean-verify exit 0 sorry-free, axioms clean. States: sigma^4=tau^2=(sigma tau)^2=id on C^x; d4Act k e = sigma^k o tau^e; injectivity of (k,e) -> sigma^k tau^e(phi) on Fin 4 x Bool (8 distinct points, hence faithful action of order 8 and |G8|=8); sigma moves along each row and tau sends row 1 to row 2; Im=0 iff k in {0,2} (G8 cap R = {+-phi,+-phi^-1} = golden quartet) and Re=0 iff k in {1,3} (G8 cap iR = iQ); P(z)P(z/i) = (z^4-3z^2+1)(z^4+3z^2+1) = z^8-7z^4+1; every point of G8 is a root of z^8-7z^4+1. Octic and golden-quartic lemmas are ring-first (any CommRing with i^2=-1). One claim short: md says the octet contains THE eight roots of P_C (roots subset of G8); the Lean proves G8 subset of roots and |G8|=8 but not that z^8-7z^4+1 has at most 8 roots, though the docstring asserts 'so the eight distinct points are its eight roots'. Narrative proof argues the same result.",
+        "notes": "No statement change: add the converse via Polynomial.card_roots' (degree 8) or directly: z^8-7z^4+1=0 -> exists k e, z = d4Act k e phi (factor as prod over the 8 points). Housekeeping (not agreement): .ts caveat 2026-11-29 still says faithfulness and the octet are not formalised; module docstring calls sigma an involution."
+      },
+      {
+        "field_hash": {
+          "md": "6fd8ca3554c7",
+          "ts": "23abbee3c987",
+          "lean": "b24ca1007cee",
+          "lean_statement": "071dad990d10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:27:22.617Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Extended QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_statement (moduli-symmetry-d4.lean, verified exit 0, sorry-free) with the converse iff z^8 - 7*z^4 + 1 = 0 <-> exists k e, z = d4Act k e phi alongside the D4 relations, 8-point faithfulness on phi = (1+sqrt(5))/2, row action, real/imaginary quartet split, and quartic product factorisation."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -2146,6 +2218,6 @@
       }
     ]
   },
-  "updated_at": "2026-11-15T21:55:59.292Z",
+  "updated_at": "2026-12-09T23:27:22.617Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

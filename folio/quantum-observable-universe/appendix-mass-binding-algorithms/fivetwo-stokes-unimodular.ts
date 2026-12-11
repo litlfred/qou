@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-stokes-unimodular",
   lean: {
-    ref: "qou:QOU.QBeta.FiveTwoStokes.Splus0_transpose_mul_Sminus0",
+    ref: "qou:QOU.QBeta.FiveTwoStokes.fiveTwo_stokes_unimodular",
     validation: "not_checked",
   },
   title:
@@ -43,8 +43,9 @@ export default proposition({
       body:
         "**Proved sorry-free** — Lean namespace `QOU.QBeta.FiveTwoStokes`: " +
         "`Splus0_det`, `Sminus0_det` ($= 1$), " +
-        "`Splus0_transpose_mul_Sminus0` (the inversion relation, cited as " +
-        "the block's `lean.ref`), `Wminus1_0_det` ($= -2$) with " +
+        "`Splus0_transpose_mul_Sminus0` (the inversion relation), " +
+        "`Wminus1_0_det` ($= -2$; the four bundled as " +
+        "`fiveTwo_stokes_unimodular`, the block's `lean.ref`) with " +
         "`Wminus1_0_det_abs`, and `inversion_coeff0` through " +
         "`inversion_coeff3` carrying the relation to the first four orders in " +
         "$q$. All finite decidable identities about concrete matrices — no " +

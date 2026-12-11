@@ -22,7 +22,7 @@
     "fold-level",
     "casimir"
   ],
-  "leanRef": "qou:QOU.Nuclear.FoldLevelLadder.closure_mul_spacing",
+  "leanRef": "qou:QOU.Nuclear.FoldLevelLadder.fold_level_ladder_scaling",
   "text": "fold-level-ladder-scaling.md",
   "provenance": "authored"
 }

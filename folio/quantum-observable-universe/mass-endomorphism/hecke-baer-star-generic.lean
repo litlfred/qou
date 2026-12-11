@@ -10,6 +10,7 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.RingTheory.SimpleModule.Basic
 
 
 /-!
@@ -134,10 +135,9 @@ projection onto the orthogonal complement of the column span `W` of `S`,
 instead of a projection along an arbitrary complement. Proved 2026-11-20
 (bean `qou-n2un`, carrier M3 `qou-jgp2` of epic `qou-d8c7`).
 
-This is the matrix-block half of the prose proof only. The Hecke statement
-still needs a `*`-isomorphism `H_n(q) ≅ ⊕_λ M_{d_λ}(𝕜)` carrying the bar
-involution to the conjugate transpose on every block, which is not
-formalised here; the proposition stays open. -/
+This is a special case of `hecke_baer_star_generic` at the end of the file,
+which proves the proposition for any semisimple ring with a proper involution
+and so needs no Wedderburn `*`-isomorphism. -/
 
 open Matrix in
 /-- **`M_n(𝕜)` with the conjugate transpose is a Baer-*-ring** for every
@@ -294,9 +294,8 @@ with that row space, `!![1,1;1,1]`, squares to `0`. So no self-adjoint
 idempotent generates it. `not_hecke_baer_star_generic_sketch` below proves
 this.
 
-The manuscript claim needs a star that is positive (e.g. complex
-conjugation, where `M_d(ℂ)` is a C*-algebra and is Baer-*). A repaired
-statement with that hypothesis is recorded as open in bean `qou-n2un`. -/
+The manuscript claim needs a star that is proper (`x^* x = 0 ⇒ x = 0`);
+with that hypothesis it is `hecke_baer_star_generic` below. -/
 
 instance fact_prime_two_baer : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
 
@@ -335,5 +334,148 @@ theorem not_hecke_baer_star_generic_sketch :
   letI : StarRing (ZMod 2) := starRingOfComm
   obtain ⟨hb⟩ := h (R := ZMod 2) 0 0 2
   exact not_baerStarRing_matrix_zmod_two hb
+
+/-! ## The proposition: semisimple + proper involution ⇒ Baer-*
+
+Ring-first: the argument below uses only a ring with an involution, semisimplicity (every left
+ideal is a direct summand) and properness.  No field, no dimension count, no Wedderburn
+isomorphism, and no inner product: the self-adjoint projection comes from the splitting
+`A = L ⊕ l(L^*)`, whose two halves meet in `0` by properness. -/
+
+section Semisimple
+
+variable {A : Type*} [Ring A]
+
+/-- **Every left ideal of a semisimple ring is `A·e` for an idempotent `e`.** -/
+theorem exists_idempotent_generator [IsSemisimpleRing A] (L : Submodule A A) :
+    ∃ e : A, IsIdempotentElem e ∧ ∀ x : A, x ∈ L ↔ x * e = x := by
+  obtain ⟨M, hc⟩ := exists_isCompl L
+  have h1 : (1 : A) ∈ L ⊔ M := by rw [hc.sup_eq_top]; trivial
+  obtain ⟨e, he, f, hf, hef⟩ := Submodule.mem_sup.mp h1
+  have key : ∀ x ∈ L, x * e = x := by
+    intro x hx
+    have hxf : x * f ∈ M := M.smul_mem x hf
+    have hxf' : x * f ∈ L := by
+      have : x * f = x - x * e := by
+        rw [eq_sub_of_add_eq' hef, mul_sub, mul_one]
+      rw [this]; exact L.sub_mem hx (L.smul_mem x he)
+    have h0 : x * f = 0 := (Submodule.disjoint_def.mp hc.disjoint) _ hxf' hxf
+    calc x * e = x * e + x * f := by rw [h0, add_zero]
+      _ = x * (e + f) := (mul_add _ _ _).symm
+      _ = x := by rw [hef, mul_one]
+  refine ⟨e, key e he, fun x => ⟨key x, fun h => ?_⟩⟩
+  rw [← h]; exact L.smul_mem x he
+
+/-- The left annihilator of a subset, as a left ideal. -/
+def lann (S : Set A) : Submodule A A where
+  carrier := {x | ∀ s ∈ S, x * s = 0}
+  add_mem' := fun ha hb s hs => by rw [add_mul, ha s hs, hb s hs, add_zero]
+  zero_mem' := fun s _ => zero_mul s
+  smul_mem' := fun c x hx s hs => by rw [smul_eq_mul, mul_assoc, hx s hs, mul_zero]
+
+variable [StarRing A]
+
+/-- **A semisimple ring with a proper involution is a Baer-*-ring.**  Ring-first: no field,
+no dimension count.  For `L = l(S)`, put `L^⊥ = l(L^*)`.  Then `L ∩ L^⊥ = 0` (an `x` in both
+has `x x^* = 0`, so `x = 0` by properness) and `L + L^⊥ = A` (its idempotent generator `h`
+has `y = 1 − h` with `e y = 0` and `y = e^* y`, so `y^* y = (e y)^* y = 0`).  Splitting
+`1 = p + (1 − p)` along `L ⊕ L^⊥` gives `L = A p`, and `(1 − p) p^* = 0` makes `p` self-adjoint. -/
+theorem baerStarRing_of_semisimple_proper [IsSemisimpleRing A]
+    (hP : ∀ x : A, star x * x = 0 → x = 0) : BaerStarRing A := by
+  have hP' : ∀ x : A, x * star x = 0 → x = 0 := fun x hx => by
+    have := hP (star x) (by rwa [star_star])
+    simpa using congrArg star this
+  refine ⟨fun S => ?_⟩
+  set L := lann S
+  obtain ⟨e, he, hL⟩ := exists_idempotent_generator L
+  let Lp : Submodule A A := lann (star '' (L : Set A))
+  have hdisj : ∀ x, x ∈ L → x ∈ Lp → x = 0 := by
+    intro x hx hxp
+    exact hP' x (hxp (star x) ⟨x, hx, rfl⟩)
+  have hsup : (1 : A) ∈ L ⊔ Lp := by
+    obtain ⟨h, -, hN⟩ := exists_idempotent_generator (L ⊔ Lp)
+    have heL : e ∈ L := (hL e).mpr he
+    have hey : e * (1 - h) = 0 := by
+      rw [mul_sub, mul_one, (hN e).mp (Submodule.mem_sup_left heL), sub_self]
+    have hLp : (1 - star e) ∈ Lp := by
+      rintro _ ⟨l, hl, rfl⟩
+      have hl' : l * e = l := (hL l).mp hl
+      calc (1 - star e) * star l = star l - star e * star l := by rw [sub_mul, one_mul]
+        _ = star l - star (l * e) := by rw [star_mul]
+        _ = 0 := by rw [hl', sub_self]
+    have hy : (1 - star e) * (1 - h) = 0 := by
+      rw [mul_sub, mul_one, (hN _).mp (Submodule.mem_sup_right hLp), sub_self]
+    set y := 1 - h
+    have hy' : y = star e * y := by
+      have : y - star e * y = 0 := by rw [← hy, sub_mul, one_mul]
+      exact (sub_eq_zero.mp this)
+    have hy0 : y = 0 := hP y (by
+      calc star y * y = star y * (star e * y) := by rw [← hy']
+        _ = star (e * y) * y := by rw [star_mul, mul_assoc]
+        _ = 0 := by rw [hey, star_zero, zero_mul])
+    have h1 : h = 1 := by
+      have : (1 : A) - h = 0 := hy0
+      exact (sub_eq_zero.mp this).symm
+    rw [(hN 1), one_mul, h1]
+  obtain ⟨p, hp, r, hr, hpr⟩ := Submodule.mem_sup.mp hsup
+  have hr' : r = 1 - p := eq_sub_of_add_eq' hpr
+  have hgen : ∀ x, x ∈ L → x * p = x := by
+    intro x hx
+    have h1 : x * r ∈ Lp := Lp.smul_mem x hr
+    have h2 : x * r ∈ L := by
+      rw [hr', mul_sub, mul_one]; exact L.sub_mem hx (L.smul_mem x hp)
+    have h0 := hdisj _ h2 h1
+    rw [hr', mul_sub, mul_one, sub_eq_zero] at h0
+    exact h0.symm
+  have hidem : IsIdempotentElem p := hgen p hp
+  have hself : star p = p := by
+    have h0 : r * star p = 0 := hr (star p) ⟨p, hp, rfl⟩
+    rw [hr', sub_mul, one_mul, sub_eq_zero] at h0
+    -- h0 : star p = p * star p
+    calc star p = p * star p := h0
+      _ = star (p * star p) := by rw [star_mul, star_star]
+      _ = star (star p) := by rw [← h0]
+      _ = p := star_star p
+  refine ⟨p, hidem, hself, fun x => ⟨fun hx => ⟨x, (hgen x hx).symm⟩, ?_⟩⟩
+  rintro ⟨y, rfl⟩
+  exact L.smul_mem y hp
+
+
+/-- The right-annihilator form: `r(S) = p·A` for a projection `p`.  Apply the left form to
+`S^*` and take adjoints, since `s x = 0` exactly when `x^* s^* = 0`. -/
+theorem baer_left_of_baerStarRing [hB : BaerStarRing A] (S : Set A) :
+    ∃ p : A, IsIdempotentElem p ∧ star p = p ∧
+      (∀ x : A, (∀ s ∈ S, s * x = 0) ↔ ∃ y : A, x = p * y) := by
+  obtain ⟨p, hid, hst, hiff⟩ := hB.baer_right (star '' S)
+  refine ⟨p, hid, hst, fun x => ?_⟩
+  have h1 : (∀ s ∈ S, s * x = 0) ↔ ∀ t ∈ star '' S, star x * t = 0 := by
+    constructor
+    · rintro h _ ⟨s, hs, rfl⟩
+      rw [← star_mul, h s hs, star_zero]
+    · intro h s hs
+      have := h (star s) ⟨s, hs, rfl⟩
+      rw [← star_mul, star_eq_zero] at this
+      exact this
+  rw [h1, hiff]
+  constructor
+  · rintro ⟨y, hy⟩
+    refine ⟨star y, ?_⟩
+    rw [← star_star x, hy, star_mul, hst]
+  · rintro ⟨y, rfl⟩
+    exact ⟨star y, by rw [star_mul, hst]⟩
+
+/-- **`prop:hecke-baer-star-generic`.**  Let `A` be a ring with an involution `*` that is
+proper (`x^* x = 0 ⇒ x = 0`, hypothesis (P)) and semisimple (hypothesis (S)).  Then every left
+annihilator is `A·p` and every right annihilator is `p'·A` for projections `p, p'`, so `A` is a
+Baer-*-ring.  `H_n(q)` with `σ_i^* = σ_i^{-1}` is the case of the proposition: (S) holds at
+generic `q`, (P) is assumed.  The antilinearity of `*` over `R` is not used. -/
+theorem hecke_baer_star_generic [IsSemisimpleRing A]
+    (hP : ∀ x : A, star x * x = 0 → x = 0) :
+    BaerStarRing A ∧ ∀ S : Set A, ∃ p : A, IsIdempotentElem p ∧ star p = p ∧
+      (∀ x : A, (∀ s ∈ S, s * x = 0) ↔ ∃ y : A, x = p * y) := by
+  haveI := baerStarRing_of_semisimple_proper hP
+  exact ⟨inferInstance, baer_left_of_baerStarRing⟩
+
+end Semisimple
 
 end QOU.BraidKnot.HeckeBaerStarGeneric

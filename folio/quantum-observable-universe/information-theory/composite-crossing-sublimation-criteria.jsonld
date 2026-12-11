@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Sublimation, crossing parity, and the full phase criterion",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-phase-transition-boundary",
+    "papers/quantum-observable-universe/blocks/def-phase-transition-boundary",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-composite-crossing-parity",

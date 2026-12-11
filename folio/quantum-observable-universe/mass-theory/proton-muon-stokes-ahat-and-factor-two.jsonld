@@ -36,7 +36,7 @@
     "plancherel",
     "nuclear-binding"
   ],
-  "leanRef": "qou:QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge.proton_muon_stokes_ahat_and_factor_two_bridge",
+  "leanRef": "qou:QOU.MassTheory.proton_muon_stokes_ahat_and_factor_two",
   "text": "proton-muon-stokes-ahat-and-factor-two.md",
   "leanSource": "proton-muon-stokes-ahat-and-factor-two.lean",
   "provenance": "authored"

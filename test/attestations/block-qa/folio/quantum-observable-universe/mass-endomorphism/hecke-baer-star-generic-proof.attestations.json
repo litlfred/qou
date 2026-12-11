@@ -257,6 +257,40 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: label refs removed or replaced by titles, 'we' to 'one'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:hecke-baer-star-generic row) Main: ref `…HeckeBaerStarGeneric.hecke_baer_star_generic` names no declaration (library file is \"intentionally empty\"; the sibling has `hecke_baer_star_generic_sketch`), and that sketch rests on axioms. Under open PR #7915: the PR proves `matrix_algebra_baer_right`, removes the false axiom `hecke_baer_star_generic_sketch_axiom` (refuted over 𝔽₂ with transpose) and repoints the ref to the refutation `not_hecke_baer_star_generic_sketch` — so after merge the statement is still unbacked (the PR's own note says the positive-star version is open). Proof/statement errors the PR does not touch: (1) Step 1 is false: bar(e_(2)) = e_(2), not e_(1,1). In H₂, e_(2) = (σ+q⁻¹)/(q+q⁻¹) and e_(1,1) = (q−σ)/(q+q⁻¹) are each bar-fixed (sympy, using σ⁻¹ = σ − (q−q⁻¹)). (2) The boxed failure locus is wrong both ways. It includes q = ±1 (q⁴ = 1), where H_n(±1) is semisimple in char 0. It also says \"equivalently primitive 2k-th roots\", which drops q = ζ₃: there [3]_q = ζ₃⁻²+1+ζ₃² = 0, so H₃(ζ₃) is not semisimple, yet ζ₃ is not a primitive 2k-th root for any k. (3) Step 3, \"every idempotent is similar to a self-adjoint one\", needs a positive (proper) involution. The bar involution is not shown to be one, and PR #7915's 𝔽₂ counterexample shows the step fails without it. (4) For an arbitrary char-0 field R there is no antilinear q ↦ q⁻¹ (e.g. R = ℚ, q = 2). (5) The converse (\"fails exactly where non-semisimple\") is not proved"
+      },
+      {
+        "field_hash": {
+          "md": "a6ac95886e53",
+          "ts": "b9af13fdc308"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:20.000Z",
+        "reviewed_sha": "2e4631e5967977ccfa37819046961036a5903665",
+        "evidence": "Gaps confirmed on the live text and not fixable without new mathematics or a statement change. (1) Step 1 is false: in H_2 the bar map fixes e_(2) = (σ+q^-1)/(q+q^-1) and e_(1,1) separately (checked by hand: σ^-1 = σ - h, h -> -h); it does not send e_λ to e_λ'. (2) Step 3 asserts that idempotents in each block can be chosen self-adjoint; this is equivalent to the bar involution being proper (the block hermitian forms anisotropic), which is not shown. A route exists (for R = Q(q), q transcendental, specialise q -> e^{iθ}, θ small, where the seminormal form is positive definite by continuity from q = 1, so the form is anisotropic) but it is new mathematics and needs Lean. (3) An antilinear q -> q^-1 need not exist on an arbitrary char-0 field R (R = Q, q = 2). (4) The converse 'fails exactly where non-semisimple' is not proved. Lean ref is a refutation of an over-general sketch only. Statement change needed (owner card)."
+      },
+      {
+        "field_hash": {
+          "md": "fcf31b31f920",
+          "ts": "b9af13fdc308"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:49:46.000Z",
+        "reviewed_sha": "feb904e0c74fe834e3e142e14e20ca8c1c13ffd5",
+        "evidence": "Statement restated with an antilinear anti-involution over a field with q-bar = q^{-1}, (P) properness and (S) semisimplicity; converse dropped. Proof: semisimple => annihilators eA; with s = e e*, (P) gives r(s) = r(e*), hence l(s) = l(e) and sA = eA by double annihilator; (P) gives sA + r(s) direct, so A = sA (+) r(s), the idempotent p onto sA is self-adjoint since (sA)* r(s) = 0. Each step justified; false bar-swap step removed."
       }
     ],
     "da-lean-narrative-divergence": [

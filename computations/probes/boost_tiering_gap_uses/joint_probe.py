@@ -2,9 +2,11 @@
 """Joint vertex plus edge-share test (PREREGISTRATION_JOINT.md, committed first)."""
 import json, random
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import mpmath as mp
 set_compute_dps(50)
-q = mp.mpf("1.109978582751380807591669095610768879874")
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
+q = Q_MP
 eta = mp.log(q); o = mp.tanh(eta); zD = q**3/(q**2+1)
 F = mp.mpf("0.824946708"); SSTAR = mp.mpf("0.5296")
 out = {}
@@ -32,6 +34,6 @@ for _ in range(170):
 qr = (lo+hi)/2
 out["J3"] = {"q_req_for_vertex": mp.nstr(qr, 12), "q0": mp.nstr(q, 12), "rel_diff": mp.nstr(qr/q-1, 4),
              "pin_sigmas": mp.nstr(abs(qr/q-1)/mp.mpf("1.2e-9"), 3)}
-print(json.dumps(out, indent=1))
-json.dump({"schema": "witness/v1", "producer": "computations/probes/boost_tiering_gap_uses/joint_probe.py", "audit_only": True,
-           "free_parameters": 0, "q0Anchor": "proton", "result": out}, open("boost-tiering-joint.witness.json", "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpfj))
+_awj("boost-tiering-joint.witness.json", {"schema": "witness/v1", "producer": "computations/probes/boost_tiering_gap_uses/joint_probe.py", "audit_only": True,
+           "free_parameters": 0, "q0Anchor": "proton", "result": out}, indent=1)

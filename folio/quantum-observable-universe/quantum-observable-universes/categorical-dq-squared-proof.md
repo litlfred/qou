@@ -1,27 +1,21 @@
-The deformed derivative $d_q$ is a combination of $d$ and its vertical part $\pi_V d$. Squaring it produces cross terms, and only $d^2 = 0$ is available to remove them. The argument below shows which terms survive, so that the failure of $d_q^2 = 0$ is located in a single expression, $\pi_V d\alpha$; the two vanishing cases and the reduction on $\xi$-invariant horizontal forms then follow.
+The deformed derivative $d_q$ is a combination of $d$ and its vertical part $\pi_V d$. Squaring it produces four terms, and the only relation available is $d^2 = 0$, which removes the two terms in which $d$ is applied twice in a row. What survives is linear in $\beta = \pi_V d\alpha$ and carries a factor $1 - q^{-1}$, so the failure of $d_q^2 = 0$ is located in that single expression; the two vanishing cases are then read off. Nothing is used about $\pi_V$ beyond linearity, which is why the identity holds for an arbitrary endomorphism $\pi_V$.
 
-**The expansion.** Write $a = q^{-1}$ and $b = 1 - q^{-1}$, so $d_q = a\,d + b\,\pi_V d$. Since $a$ and $b$ are scalars,
+**The expansion.** Write $a = q^{-1}$ and $b = 1 - q^{-1}$, so $d_q = a\,d + b\,\pi_V d$. Composing $d_q$ with itself and using that $d$ and $\pi_V$ are $R$-linear, so the scalars $a$, $b$ pass through them,
 
 $$
   d_q^2\alpha = a^2\, d(d\alpha) + ab\, d(\pi_V d\alpha) + ab\, \pi_V d(d\alpha) + b^2\, \pi_V d(\pi_V d\alpha).
 $$
 
-The first and third terms contain $d\circ d$ and vanish because $d^2 = 0$ in the non-commutative de Rham complex. Using $a + b = 1$ in the remaining two,
+The identity is first proved for the operator $d_q \circ d_q$ and then applied to $\alpha$.
+
+**Removing the $d^2$ terms.** The first and third terms contain $d(d\alpha)$, which is zero because $d^2 = 0$; the linear map $\pi_V$ sends that zero to zero. Factoring $b$ out of the remaining two terms,
 
 $$
-  d_q^2\alpha = (1 - q^{-1})\bigl(q^{-1}\, d\beta + (1 - q^{-1})\, \pi_V d\beta\bigr), \qquad \beta = \pi_V d\alpha .
+  d_q^2\alpha = b\bigl(a\, d\beta + b\, \pi_V d\beta\bigr) = (1 - q^{-1})\bigl(q^{-1}\, d\beta + (1 - q^{-1})\, \pi_V d\beta\bigr), \qquad \beta = \pi_V d\alpha .
 $$
 
-So $d_q^2$ is controlled by the vertical part $\beta$ of $d\alpha$, the part of $d\alpha$ along the contact form $\varTheta_A$, and by the deformation factor $1 - q^{-1}$.
+So $d_q^2$ is controlled by the vertical part $\beta$ of $d\alpha$ and by the deformation factor $1 - q^{-1}$.
 
-**The two vanishing cases.** If $q = 1$ the factor $1 - q^{-1}$ is zero, $d_q = d$, and $d_q^2 = d^2 = 0$. If $\beta = 0$, both surviving terms vanish whatever $q$ is. For the second paragraph of the statement, take $\pi_V$ to be the vertical projection of the Reeb decomposition $\Omega^k(A) = \Omega^k_H(A) \oplus \varTheta_A \wedge \Omega^{k-1}_H(A)$. It is $\pi_V = \varTheta_A \wedge \iota_\xi$: this is the identity on $\varTheta_A \wedge \Omega^{k-1}_H(A)$ because $\varTheta_A(\xi) = 1$, and zero on horizontal forms because $\iota_\xi$ kills them. For a horizontal form $\alpha$, Cartan's formula $\mathcal{L}_\xi = \iota_\xi d + d\,\iota_\xi$ gives $\iota_\xi d\alpha = \mathcal{L}_\xi\alpha = [\xi, \alpha]$, so
+**The two vanishing cases.** If $q = 1$ then $q^{-1} = 1$, the prefactor $1 - q^{-1}$ is zero, and the right-hand side vanishes. If $\beta = \pi_V d\alpha = 0$, then $d\beta = 0$ and $\pi_V d\beta = 0$ by linearity, so both surviving terms vanish whatever $q$ is. $\square$
 
-$$
-  \beta = \pi_V d\alpha = \varTheta_A \wedge [\xi, \alpha].
-$$
-
-This is where the Lie derivative enters: on horizontal forms the obstruction is a function of $[\xi, \alpha]$ alone, and $[\xi, \alpha] = 0$ forces $d_q^2\alpha = 0$.
-
-**$\xi$-invariant horizontal forms.** Let $\alpha$ be horizontal with $[\xi, \alpha] = 0$. Then $\pi_V d\alpha = 0$ by the display above, so $d_q\alpha = q^{-1} d\alpha$. The form $d\alpha$ is again horizontal, since $\iota_\xi d\alpha = 0$, and again $\xi$-invariant, since $\mathcal{L}_\xi$ commutes with $d$. Applying the same reasoning to $d\alpha$ gives $d_q^2\alpha = q^{-2} d^2\alpha = 0$. This is the last sentence of the statement.
-
-**Relation to the curvature conjecture and to Lean.** The expansion leaves $d_q^2\alpha$ as two terms in $\beta$. Combining them into the single curvature term $q^{-1}(1 - q^{-1})\,\omega_V \wedge_q [\xi, \alpha]$, and showing that $d_q^2\alpha \neq 0$ when $q \neq 1$ and $[\xi, \alpha] \neq 0$, would need a formula for $d\beta$ and $\pi_V d\beta$ in terms of $\omega_V$; that is the content of the [curvature conjecture](#conj:categorical-dq-squared-curvature) and is not used here. The Lean theorem `QOU.categorical_dq_squared` in the core library proves the case $q = 1$, through the ring-generic lemma `dq_sq_eq_zero_of_scalar_one`; the expansion and the case $\pi_V d\alpha = 0$ are not formalised there. $\square$
+For the exterior derivative and the contact projection, the expansion locates the obstruction in $\pi_V d\alpha$, the component of $d\alpha$ along the contact form $\varTheta_A$. Expressing that component through the Lie derivative along $\xi$, and combining the two surviving terms into a single curvature term, are the subjects of the [horizontal-form conjecture](#conj:categorical-dq-squared-horizontal) and the [curvature conjecture](#conj:categorical-dq-squared-curvature).

@@ -270,6 +270,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "critical",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: one cross-reference label replaced by its title. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: CRITICAL: S↔L: the ref resolves to the library file lean/QOU/BraidKnot/eigenvalue_product_expansion.lean:45. There `lambdaSym` is *defined* as the closed form (l.37-40) and the theorem restates the definition (claimed value taken as a definition, a tautology). The log expansion is not in the library at all. The sibling .lean differs: it proves only `crossing_exponent` and `four_term_expansion` (lean:70-73), a ring identity in free reals with ℓ, ℓ₂ and T not linked to q, Z, N. The ℝ is gratuitous. S↔P: **the statement is false as written.** md:8 defines T = |Z−N|/2 (unsigned), but the terms ℓ·T·A − ℓ·T come from q^{(Z−N)(A−1)/2}, which needs the signed T = (Z−N)/2 that the prf uses (prf:60, \"signed isospin\"). Counterexample (³H, Z=1, N=2): ln Λ = −ℓ + 2ℓ₂, but the md formula gives +ℓ + 2ℓ₂. At q = 1.10998 these are −0.09347 and +0.11521; the exact difference is 2·ln q ≠ 0. They agree only for Z ≥ N. The prf also says (prf:30-33) that the factorisation holds only in the δ = 0 convention, which the statement omits."
+      },
+      {
+        "field_hash": {
+          "md": "368b1dd05e37",
+          "ts": "f510c190ecff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:04.000Z",
+        "reviewed_sha": "a2014a42012adc2ea5c7ac5630547bf36e3a4e1e",
+        "evidence": "Statement now uses the signed T = (Z-N)/2, so the 3H counterexample no longer applies; the proof explains why the sign matters. Each step justified: eigenvalues from the diagonal Hoefsmit generator; nn from sigma^{-1} = sigma - h; crossing counts from one crossing per nucleon pair; difference factorised; ZN = A^2/4 - T^2. The proof says plainly that it is stated for the delta = 0 pn convention (owner: statement should name it). Lean divergence: the library ref defines lambdaSym as the closed form; the sibling proves the four-term ring identity in free reals."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -693,6 +710,23 @@
         "reviewed_sha": "b63c71817791166942ff3637416b991911c9be29",
         "severity": "major",
         "evidence": "folio/quantum-observable-universe/mass-theory/eigenvalue-product-expansion-proof.md:30: So the exact antisymmetry $\\lambda_{\\mathrm{anti}} = -\\lambda_{\\mathrm{sym}}$"
+      },
+      {
+        "field_hash": {
+          "md": "368b1dd05e37",
+          "ts": "f510c190ecff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:04.000Z",
+        "reviewed_sha": "a2014a42012adc2ea5c7ac5630547bf36e3a4e1e",
+        "evidence": "Rewritten in plain mathematical prose: opening states the idea, each step says why it follows; no agent talk, no audit history."
       }
     ],
     "voice-title-scholarly": [
@@ -1180,7 +1214,7 @@
           "in_degree": 0,
           "cone_size": 95,
           "depth": 25,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

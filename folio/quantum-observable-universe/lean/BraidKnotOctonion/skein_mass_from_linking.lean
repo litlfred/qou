@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Real.Basic
 import MathlibExt.QStep
+import Mathlib.Algebra.Module.LinearMap.Defs
 
 /-!
 # QOU.BraidsKnots.skein_mass_from_linking
@@ -154,5 +155,26 @@ counterexample. -/
 theorem not_skeinMassDecomposition_of_free_data :
     ¬ skein_mass_from_linking 2 1 0 0 0 (fun _ => 0) := by
   simp [skein_mass_from_linking]
+
+/-- **`lem:skein-mass-from-linking` from its hypotheses (T), (L), (V).**
+
+    Links are elements of a real skein module `M`.
+    * (T) `hT`: the terminal Skein resolution of `H` is
+      `Q · L_Hopf + Σ_{i<n} K_i`, Hopf-linked pairs collected with the Skein
+      polynomial `Q = Q(q)` and the constituents left unresolved;
+    * (L) the mass functional is linear on `M` (`mass : M →ₗ[ℝ] ℝ`);
+    * (V) `hV`: `𝔪(K_i) = Vol(K_i) / ℏ_q²`.
+
+    Then the decomposition `skein_mass_from_linking` holds for `𝔪(H)`. -/
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/skein-mass-from-linking.md
+theorem skein_mass_from_linking_of_resolution
+    {M : Type*} [AddCommGroup M] [Module ℝ M] (mass : M →ₗ[ℝ] ℝ)
+    (q Q : ℝ) (H L_Hopf : M) (n : ℕ) (K : ℕ → M) (Vol_K : ℕ → ℝ)
+    (hT : H = Q • L_Hopf + (Finset.range n).sum K)
+    (hV : ∀ i, mass (K i) = Vol_K i / hbarQ q ^ 2) :
+    skein_mass_from_linking q (mass H) Q (mass L_Hopf) n Vol_K := by
+  unfold skein_mass_from_linking
+  rw [hT, map_add, map_smul, map_sum, smul_eq_mul]
+  simp only [hV]
 
 end QOU.BraidsKnots

@@ -7,6 +7,7 @@ sys.path[:0] = [COMP, os.path.join(COMP, "substrate"), os.path.join(os.path.dirn
 import _path_bridge  # noqa: F401
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps(40)
 from flint import arb, ctx
 ctx.prec = 256
@@ -52,5 +53,5 @@ out["I3"] = {"n": len(cus), "AME_mean": mp.nstr(mean([W(Bame, k) for k in cus]),
 g = lambda s, k: mp.mpf(out[s][k])
 V1 = g("D4_S3", "after_P") < g("D4_S3", "before_T"); V2 = g("I3", "after_P") < g("I3", "before_T"); V3 = g("D4_S2", "after_P") <= g("D4_S2", "before_T")
 out["predictions"] = {"V1": bool(V1), "V2": bool(V2), "V3": bool(V3)}; out["passes_difference_score"] = bool(V1 and V2 and V3)
-json.dump(out, open(os.path.join(H, "diff-score.json"), "w"), indent=1)
+_awj(os.path.join(H, "diff-score.json"), out, indent=1)
 for k, v in out.items(): print(k, v)

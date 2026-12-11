@@ -145,7 +145,6 @@ SCOPE. Scope-(a). Nothing derived here is wired, proposed or readmitted; no
 convention adjudicated; no c_k value asserted. Anchor: experimental (proton) pin.
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -436,16 +435,20 @@ def main() -> int:  # noqa: C901 — one linear narrative, deliberately not spli
         "durationMs": int((time.monotonic() - t_start) * 1000),
     }
     out_p = HERE / "qbeta-bond-decay-rates-from-transfer-spectrum.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="sympy+mpmath",
-            q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
-        # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
-        # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="sympy+mpmath",
+        q0_anchor="proton", q0_value=mp.nstr(Q0, 30))
+    # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
+    # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

@@ -199,7 +199,7 @@ def tau_trans (d : PentagonInterLevelDescent R A) (x : A) : A :=
 def tau_hat (d : PentagonInterLevelDescent R A) (x : A) : A :=
   d.tau_desc x - d.tau_trans x
 
-/-- **Step 2 (Descent involution proved from projection idempotence).**
+/-- **Step 2 (Descent projection proved from projection idempotence).**
     Over any `[CommRing R]` (without needing `2` invertible), the reflection
     `τ̂_n(x) = τ_desc(x) - τ_trans(x)` squares to the identity:
     `τ̂_n(τ̂_n(x)) = x`. -/

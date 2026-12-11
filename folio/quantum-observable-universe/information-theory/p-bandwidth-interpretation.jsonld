@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "P-class as a sub-horizon information funnel",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound",
+    "papers/quantum-observable-universe/blocks/conj-p-bandwidth-bound",
     "papers/quantum-observable-universe/blocks/def-information-bandwidth",
     "papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck",
     "papers/quantum-observable-universe/blocks/def-operational-entropy"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-p-bandwidth-bound",
   "tags": [
     "P-class",
     "bandwidth",

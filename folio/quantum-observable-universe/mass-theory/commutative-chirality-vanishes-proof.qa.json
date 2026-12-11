@@ -1156,7 +1156,7 @@
           "in_degree": 0,
           "cone_size": 82,
           "depth": 27,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1698,6 +1698,23 @@
         "severity": "minor",
         "evidence": "'canonical scan\\n(the formal derivation) confirms that the proton--neutron mass splitting *vanishes* ...' -- two token substitutions in one subject phrase ('canonical scan' for a numerical scan, '(the formal derivation)' where a script name stood), leaving the sentence without an identifiable agent.",
         "notes": "proposed: 'A numerical scan (`computations/...py`) confirms that ...'. Not applied: the producer name is not recoverable from the text."
+      },
+      {
+        "field_hash": {
+          "md": "15a88a26e61b",
+          "ts": "19f33e41ef96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:29:19.000Z",
+        "reviewed_sha": "1596d79e62cb1cd6f65d221f8b3559cd89076804",
+        "evidence": "The 'canonical scan (the formal derivation) confirms' fragment is gone, and the ungrammatical 'and that the wrong-sign binding ...' tail of the diagnostic paragraph is rewritten as complete sentences. The proof sketch still states its gap (finite q->1 limit of Phi_3) up front."
       }
     ],
     "wall-base-ring-minimal": [

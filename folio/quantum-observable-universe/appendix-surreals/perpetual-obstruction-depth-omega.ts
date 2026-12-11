@@ -8,7 +8,7 @@ export default remark({
     "conj:motivic-perpetual-obstruction-euler",
     "def:surreal-blowup-calculus",
     "rem:conway-normal-form",
-    "prop:cs-evaluation-faithfulness",
+    "conj:cs-evaluation-faithfulness",
   ],
   authorNotes: [
     {

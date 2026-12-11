@@ -1,8 +1,8 @@
 {
   "engine": "python-flint arb, certified cuts",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T08:34:42.866241+00:00",
-  "commitSha": "3f678198e5f2e87277439a64997ee45d4d203e1b",
+  "computedAt": "2026-12-07T21:09:23.154865+00:00",
+  "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
-  "scriptHash": "9ac962514256",
-  "scriptCommitSha": "f7dcd936e99e95343f5b60d4c5b2e0a8bc3e006d",
+  "scriptHash": "093c09fc4e04",
+  "scriptCommitSha": "ace8c0ec65c5fb91ba7229442fd8adb314686865",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,8 +52,13 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -163,8 +168,8 @@
             "A_57_to_150": "58.92",
             "A_151_plus": "206.94"
           },
-          "decoy_pct_qbeta": 99.5,
-          "decoy_pct_binding": 100.0
+          "decoy_pct_qbeta": "99.5",
+          "decoy_pct_binding": "100.0"
         },
         "radius*F_harm": {
           "bind_mean_pct": "8.85028",
@@ -177,8 +182,8 @@
             "A_57_to_150": "40.808",
             "A_151_plus": "116.51"
           },
-          "decoy_pct_qbeta": 34.0,
-          "decoy_pct_binding": 11.0
+          "decoy_pct_qbeta": "34.0",
+          "decoy_pct_binding": "11.0"
         },
         "radius*F_arith": {
           "bind_mean_pct": "9.12353",
@@ -191,8 +196,8 @@
             "A_57_to_150": "38.574",
             "A_151_plus": "109.31"
           },
-          "decoy_pct_qbeta": 24.0,
-          "decoy_pct_binding": 19.5
+          "decoy_pct_qbeta": "24.0",
+          "decoy_pct_binding": "19.5"
         }
       },
       "null_range": {

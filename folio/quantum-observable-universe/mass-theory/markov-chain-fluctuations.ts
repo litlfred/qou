@@ -17,7 +17,7 @@ export default remark({
   uses: [
     "rem:markov-lambda-knot-operations",
     "conj:jet-convergence-classical-limit",
-    "prop:hecke-convergence-bound",
+    "rem:hecke-convergence-bound",
     "prop:q-gaussian-obstruction-at-q0",
   ],
 });

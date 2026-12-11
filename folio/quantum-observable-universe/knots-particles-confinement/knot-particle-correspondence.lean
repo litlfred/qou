@@ -4,23 +4,22 @@ import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Tactic
 
 /-!
-# QOU.Braiding — knot–particle correspondence (corrected 2026-11-15)
+# QOU.Braiding — knot–particle correspondence (`prop:knot-particle-correspondence`)
 
-The old file asserted, as an axiom over opaque types, that the Markov trace
-gives a **bijection** between the irreducible summands of `V^{⊗n}` and the
-link types of `n`-strand braid closures. That is false: for `V` the
-fundamental `U_q(sl₂)` module there are `⌊n/2⌋ + 1` summands, while for
-`n ≥ 2` the closures include infinitely many link types (the torus links
-`T(2, k)`). The axioms are removed.
+For `V` the fundamental `U_q(sl₂)` module, the irreducible summands of `V^{⊗n}` are labelled
+by the two-row partitions of `n` (q-Schur–Weyl duality, [jimbo1986]; an input, not formalised
+here). There are `⌊n/2⌋ + 1` of them, while for `n ≥ 2` the closures of `n`-strand braids
+realise infinitely many link types (the torus links `T(2, k)` are pairwise distinct; an input,
+not formalised here). So no labelling of link types by summands exists.
 
-What holds, and is stated in the `.md`: the Markov trace is a weighted sum of
-the irreducible characters, `tr_M = Σ_λ y_λ χ_λ`, so every summand contributes
-to the invariant of every closure.
+Proved here: the two-row partitions of `n`, as the pairs `(a, b)` with `a + b = n`, `b ≤ a`,
+number `⌊n/2⌋ + 1` (`card_twoRowPartitions`), and no map from them onto an infinite type is
+surjective (`knot_particle_correspondence`). `TwoRowPartition n` is the same index set as a
+`Fin` type, indexed by the second row.
+
+The Markov trace is a weighted sum of the irreducible characters, `tr_M = Σ_λ y_λ χ_λ`, so every
+summand contributes to the invariant of every closure.
 -- Ref: [jones1987] §3–§4
-
-Proved here: the summands are counted by two-row partitions
-(`card_twoRowPartition`), and no map from them onto an infinite type is
-surjective (`no_surjection_onto_infinite`).
 -/
 
 namespace QOU.Braiding
@@ -52,5 +51,45 @@ theorem card_twoRowPartition (n : ℕ) : Fintype.card (TwoRowPartition n) = n / 
 theorem no_surjection_onto_infinite (n : ℕ) (K : Type*) [Infinite K]
     (f : TwoRowPartition n → K) : ¬ Function.Surjective f := fun hf =>
   haveI := Finite.of_surjective f hf; not_finite K
+
+/-- The two-row partitions of `n`, as pairs `(a, b)` with `a + b = n` and `b ≤ a`. -/
+def twoRowPartitions (n : ℕ) : Finset (ℕ × ℕ) :=
+  (Finset.antidiagonal n).filter (fun p => p.2 ≤ p.1)
+
+/-- **Counting the two-row partitions.** `(n - j, j)` for `0 ≤ j ≤ ⌊n/2⌋` are exactly the
+    two-row partitions of `n`, so there are `⌊n/2⌋ + 1` of them. -/
+theorem card_twoRowPartitions (n : ℕ) : (twoRowPartitions n).card = n / 2 + 1 := by
+  rw [← Finset.card_range (n / 2 + 1)]
+  symm
+  apply Finset.card_nbij' (fun j => (n - j, j)) (fun p => p.2)
+  · intro j hj
+    simp only [Finset.coe_range, Set.mem_Iio] at hj
+    simp only [twoRowPartitions, Finset.coe_filter, Finset.mem_antidiagonal, Set.mem_setOf_eq]
+    omega
+  · intro p hp
+    simp only [twoRowPartitions, Finset.coe_filter, Finset.mem_antidiagonal,
+      Set.mem_setOf_eq] at hp
+    simp only [Finset.coe_range, Set.mem_Iio]
+    omega
+  · intro j _
+    rfl
+  · intro p hp
+    simp only [twoRowPartitions, Finset.coe_filter, Finset.mem_antidiagonal,
+      Set.mem_setOf_eq] at hp
+    ext
+    · simp only; omega
+    · rfl
+
+/-- **`prop:knot-particle-correspondence`.** There are `⌊n/2⌋ + 1` two-row partitions of `n`,
+    and no map from them onto an infinite type `K` is surjective. Read with `K` the link types
+    of `n`-strand closures (infinite for `n ≥ 2`, an input) and the partitions as labels of the
+    summands of `V^{⊗n}` (q-Schur–Weyl duality, an input), it says no summand labelling of link
+    types exists. -/
+theorem knot_particle_correspondence (n : ℕ) :
+    (twoRowPartitions n).card = n / 2 + 1 ∧
+      ∀ (K : Type*) [Infinite K] (f : twoRowPartitions n → K), ¬ Function.Surjective f := by
+  refine ⟨card_twoRowPartitions n, fun K _ f hf => ?_⟩
+  haveI := Finite.of_surjective f hf
+  exact not_finite K
 
 end QOU.Braiding

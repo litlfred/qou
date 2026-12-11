@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-lp-duality-hypothesis-class",
     "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-confinement-nf-partial-proof"
+  ],
   "cites": [
     "references/schrijver1986theory",
     "references/macdonald1995"

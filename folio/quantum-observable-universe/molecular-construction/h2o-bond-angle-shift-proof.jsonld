@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of Bent angle as a quadratic-well shift",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-h2o-bond-angle-shift"
+    "papers/quantum-observable-universe/blocks/prop-h2o-bond-angle-shift",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-hbond-directions",
+    "papers/quantum-observable-universe/blocks/def-h2o-molecular-braid"
   ],
   "text": "h2o-bond-angle-shift-proof.md",
   "provenance": "authored"

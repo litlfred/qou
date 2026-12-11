@@ -114,9 +114,10 @@ theorem jordan_sq_zero_bar (D : DescentStructure W) (w : W → ℂ) :
 `H^{1,0}` model that kills the nilpotent — factoring through the
 semisimple quotient, the local-to-global monodromy step — together with a
 ρ-partner map and the conjugation intertwining law. Content-bearing (four
-quantified laws, no `True`); NO instance is declared: inhabiting this with
-functorial provenance (the map arising from the framework's τ on the
-T1–T3 geometric side) IS the remaining wall content. -/
+quantified laws, no `True`). Concrete inhabitants are `tauAssignmentH3`
+and `tauAssignmentH4` (one per rung); an inhabitant with functorial
+provenance (the map arising from the framework's τ on the T1–T3
+geometric side, for every rung) is the remaining wall content. -/
 structure TauAssignmentData (D : DescentStructure W) where
   /-- The assignment onto the `H^{1,0}` model. -/
   toFun : (W → ℂ) → (Fin 4 → ℂ)

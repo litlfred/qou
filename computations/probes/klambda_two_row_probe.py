@@ -21,6 +21,7 @@ Run:  QOU_H3A_MPF=1 python3 computations/probes/klambda_two_row_probe.py
 from __future__ import annotations
 
 import itertools
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import json
 import os
 import sys
@@ -221,7 +222,7 @@ def main() -> int:
     for rec in out["atoms"].values():
         for e in rec["E"]:
             for key in ("admissible_k", "separating_admissible"):
-                full = json.dumps(e.pop(key))
+                full = json.dumps(e.pop(key), default=_mpfj)
                 e[key + "_sha256"] = hashlib.sha256(full.encode()).hexdigest()
                 e[key + "_count"] = len(json.loads(full))
             e["two_row_restrictions_admissible"] = len(e["two_row_restrictions_admissible"])
@@ -232,7 +233,7 @@ def main() -> int:
                 d[k] = {"count": len(d[k]), "first": d[k][:40]}
     out["post_hoc_sizes"] = post_sizes
     dst = HERE / "klambda-two-row.witness.json"
-    dst.write_text(json.dumps(out, indent=1) + "\n")
+    _awj(dst, q0_stamped(out, "proton"), indent=1)
     print(f"\nwrote {dst}")
     return 0
 

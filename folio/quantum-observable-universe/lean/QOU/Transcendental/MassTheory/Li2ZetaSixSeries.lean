@@ -1,6 +1,4 @@
-import Mathlib.NumberTheory.ZetaValues
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
-import QOU.Core.BernoulliTwoEvalOneSixth
+import QOU.Transcendental.MassTheory.Li2ZetaSixSeries.HasSumSinPiDivThree
 
 /-!
 # `Li₂(ζ₆) = π²/36 + i·Vol(4₁)/2`, as a series
@@ -17,50 +15,15 @@ Closes a cited step of the complex-volume split (`Fig8MotivicPeriodMap.li2Zeta6R
 The real part is a rational multiple of `π²` (the area/Chern–Simons sector, `D₂ = 0`); the
 imaginary part is the volume. Both are now proved, not cited.
 
+The earlier steps of this file are a chain of modules under `Li2ZetaSixSeries/`, one
+archimedean step each (issue #12834).
+
 Archimedean step: T2 hasSum_li2_zeta6
 -/
 
 namespace QOU.Archimedean.Fig8Motive
 
 open Real Complex
-
-/-- **Real part.** `Σ_{n≥1} cos(nπ/3)/n² = π²/36`. -/
-theorem hasSum_cos_pi_div_three :
-    HasSum (fun n : ℕ => 1 / (n : ℝ) ^ 2 * Real.cos (n * (π / 3))) (π ^ 2 / 36) := by
-  have h := hasSum_one_div_nat_pow_mul_cos (k := 1) one_ne_zero
-    (x := 1 / 6) ⟨by norm_num, by norm_num⟩
-  rw [bernoulli_two_eval_one_sixth] at h
-  convert h using 1
-  · ext n; congr 1; ring_nf
-  · norm_num [Nat.factorial]; ring
-
-theorem summable_sin_div_sq (θ : ℝ) :
-    Summable (fun n : ℕ => 1 / (n : ℝ) ^ 2 * Real.sin (n * θ)) := by
-  refine Summable.of_norm_bounded (g := fun n : ℕ => 1 / (n : ℝ) ^ 2)
-    (Real.summable_one_div_nat_pow.mpr one_lt_two) (fun n => ?_)
-  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (by positivity)]
-  exact mul_le_of_le_one_right (by positivity) (Real.abs_sin_le_one _)
-
-/-- **Imaginary part.** `Σ_{n≥1} sin(nπ/3)/n² = Vol(4₁)/2`. -/
-theorem hasSum_sin_pi_div_three :
-    HasSum (fun n : ℕ => 1 / (n : ℝ) ^ 2 * Real.sin (n * (π / 3)))
-      (QOU.Knot.FigureEightVolume.VOL_4_1 / 2) := by
-  set g : ℕ → ℝ := fun n => 1 / (n : ℝ) ^ 2 * Real.sin (n * (π / 3)) with hg
-  have hshift : (fun k : ℕ => g (k + 1))
-      = fun k : ℕ => Real.sin ((k + 1) * (π / 3)) / ((k : ℝ) + 1) ^ 2 := by
-    ext k; simp only [hg]; push_cast; ring
-  have hsum : Summable (fun k : ℕ => g (k + 1)) :=
-    (summable_nat_add_iff 1).mpr (summable_sin_div_sq (π / 3))
-  have h1 : HasSum (fun k : ℕ => g (k + 1)) (ClausenFunctionMathlibFiller.Cl_2 (π / 3)) := by
-    unfold ClausenFunctionMathlibFiller.Cl_2
-    rw [← hshift]
-    exact hsum.hasSum
-  have hv : QOU.Knot.FigureEightVolume.VOL_4_1 / 2 = ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
-    rw [QOU.Knot.FigureEightVolume.VOL_4_1]; ring
-  rw [hv]
-  have h0 : ∑ i ∈ Finset.range 1, g i = 0 := by simp [hg]
-  have := (hasSum_nat_add_iff' 1).mp (by rw [h0, sub_zero]; exact h1)
-  exact this
 
 /-- **`Li₂(ζ₆) = π²/36 + i·Vol(4₁)/2`**, with `Li₂(z) = Σ zⁿ/n²` and `ζ₆ = e^{iπ/3}`. -/
 theorem hasSum_li2_zeta6 :

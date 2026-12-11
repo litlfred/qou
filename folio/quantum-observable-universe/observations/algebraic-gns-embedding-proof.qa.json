@@ -680,7 +680,7 @@
           "in_degree": 0,
           "cone_size": 10,
           "depth": 9,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1228,6 +1228,21 @@
         "reviewed_at": "2026-11-24T09:18:02.135Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "52820fcb678e",
+          "ts": "9261fcb4e119"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:27:34Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Objection no longer applies: the statement now asserts uniqueness only among normalised traces compatible with the inclusions AND satisfying the Markov condition (Ocneanu), which is what the proof uses. Fix: the proof now says so explicitly (with the one-dimensional sigma_i -> q trace as the reason the Markov condition is needed), the codomain matches the statement (R tensor R, not R tensor Q), separability cites the reduced-word basis, and the Ocneanu citation uses the bracket syntax. Checked z = q^3/(q^2+1) is the TL (sl_2 quantum-trace) Markov parameter for sigma^2 = (q - q^-1)sigma + 1."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -2298,8 +2313,26 @@
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "unchanged since origin/main"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "52820fcb678e",
+          "ts": "9261fcb4e119"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:39:14Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Partial. lean.ref QOU.Observations.AlgebraicGnsEmbedding.markov_gns_null_ideal proves, for any positive tracial real functional on a star-algebra, that the null set is closed under addition and under left and right multiplication: the 'N is an ideal' step of the GNS paragraph. Not formalised: the Ocneanu/Jones-Markov trace on the Hecke tower, its positivity at z = q^3/(q^2+1) (TL factorisation, delta = [2]_q >= 2), the Hilbert completion, boundedness of left multiplication and faithfulness on the quotient. A full formalisation is large; left as a gap.",
+        "notes": "Partial. lean.ref QOU.Observations.AlgebraicGnsEmbedding.markov_gns_null_ideal proves, for any positive tracial real functional on a star-algebra, that the null set is closed under addition and under left and right multiplication: the 'N is an ideal' step of the GNS paragraph. Not formalised: the Ocneanu/Jones-Markov trace on the Hecke tower, its positivity at z = q^3/(q^2+1) (TL factorisation, delta = [2]_q >= 2), the Hilbert completion, boundedness of left multiplication and faithfulness on the quotient. A full formalisation is large; left as a gap."
+      }
     ]
   },
-  "updated_at": "2026-11-24T09:18:02.135Z",
+  "updated_at": "2026-12-07T18:39:14Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }

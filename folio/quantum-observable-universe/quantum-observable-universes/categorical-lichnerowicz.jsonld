@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-expansion",
     "papers/quantum-observable-universe/blocks/def-q-hodge-star",
     "papers/quantum-observable-universe/blocks/def-categorical-instanton",
-    "papers/quantum-observable-universe/blocks/thm-categorical-reeb-exists",
+    "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
     "papers/quantum-observable-universe/blocks/ex-categorical-reeb-brings",
     "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap"
   ],
@@ -36,7 +36,7 @@
     "self-duality",
     "clifford"
   ],
-  "leanRef": "qou:QOU.Lichnerowicz.qDirac",
+  "leanRef": "qou:QOU.CategoricalLichnerowicz.categorical_lichnerowicz",
   "text": "categorical-lichnerowicz.md",
   "leanSource": "categorical-lichnerowicz.lean",
   "provenance": "authored"

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8c13aa68742e",
+          "ts": "add8b2fa48ea",
+          "lean": "42c06604be77",
+          "lean_statement": "3407ca17ac7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:47.534Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: U(𝔱_n) over a commutative ring is the free algebra on t_ij = t_ji modulo the infinitesimal pure braid relations; every family s_ij satisfying them extends uniquely; transpositions give U(𝔱_n) → R[S_n]. Lean enveloping_universal (IsInfPureBraid s, with s i i = 0 encoding that only i ≠ j generators exist): ∃! algebra map with ut i j ↦ s i j, and toPerm (ut i j) = swap i j for i ≠ j. Inline proof is the same quotient universal property plus the conjugation check.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:37:47.534Z"
+}

@@ -9,6 +9,7 @@ for p in ("computations", "computations/qbeta", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
 import derived_masses as dm
 import qou_substrate.constants as C
@@ -35,4 +36,4 @@ out = {"F_req": mp.nstr(Fr, 9), "o": mp.nstr(o, 8), "n": len(D), "null_hits_expe
        "hits_within_1pct": sum(1 for r in rows if r[0] < mpf("0.01")),
        "ranked": [{"cand": k, "mult": mp.nstr(v, 6), "dev_pct": mp.nstr(d * 100, 4)} for d, k, v in rows],
        "best_cells": best, "current_scored_per_state": cell(Qs), "current_markov": cell(Qm)}
-(HERE / "result.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+_awj(HERE / "result.json", out, indent=1); print(json.dumps(out, indent=1, default=_mpfj))

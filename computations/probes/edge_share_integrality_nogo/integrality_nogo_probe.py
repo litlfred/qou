@@ -5,6 +5,7 @@ Criterion (Gauss lemma): write v = N/D with N, D in Z[q], gcd over Q[q] equal to
 Then v is in R iff content(D) = 1 and the leading coefficient of D is +-1.
 """
 import os, json, math
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import sympy as sp
 
 H = os.path.dirname(os.path.abspath(__file__))
@@ -66,5 +67,5 @@ out["stop_rule_triggered"] = any(pred_in[k] and sp.simplify(v - sp.Rational(1, 2
 out["jump_factor"] = str(sp.factor(zD - sp.Rational(1, 2)))
 out["all_predictions_hold"] = ok
 assert ok and not out["stop_rule_triggered"]
-print(json.dumps(out, indent=1))
-json.dump(out, open(os.path.join(H, "integrality-nogo.witness.json"), "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpfj))
+_awj(os.path.join(H, "integrality-nogo.witness.json"), q0_stamped(out, "independent", 'exact sympy membership test in Z[q, q^-1][S^-1]; q stays a symbol and no pin is read'), indent=1)

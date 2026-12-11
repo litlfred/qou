@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "528669c0594b",
+          "ts": "19170876cdd9",
+          "lean": "11af09b93213",
+          "lean_statement": "25f04d56c38c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sibling4-w8a7",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T22:57:31.114Z",
+        "reviewed_sha": "1754dc683ff6ca0016ca371ebea0dbe8044dd241",
+        "evidence": "Verified exact 1-to-1 correspondence between Items 1-4 of thm:qou-operator-exhaustion-vs-physics-sm and QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_operator_exhaustion_vs_physics_sm_package against updated Lean module (0 sorry, 0 axioms)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-09T22:57:31.114Z"
+}

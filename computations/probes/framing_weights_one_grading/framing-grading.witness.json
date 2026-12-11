@@ -49,5 +49,7 @@
   "z_D/(1/2)-1": "0.225376",
   "z_D*[2]=q^2": "1.232052454"
  },
- "twist_ratio_exponent_is_4_l_dot_s": true
+ "twist_ratio_exponent_is_4_l_dot_s": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

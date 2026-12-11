@@ -968,6 +968,21 @@
         "reviewed_at": "2026-12-07T14:49:47.000Z",
         "reviewed_sha": "333fc06eb793175bd02979708272ae5104a8ea9c",
         "notes": "Statement now assumes the realisation hypothesis tau o pi_V = (Theta wedge iota_xi) o tau; the proof derives the square from it via the splitting of forms and Cartan's formula, and the horizontal restriction for d_q, so nothing beyond the statement's hypothesis is assumed."
+      },
+      {
+        "field_hash": {
+          "md": "6d3d0d2cc14e",
+          "ts": "d66adfa96623"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T15:45:16.000Z",
+        "reviewed_sha": "9c4af644b5e92d602daee39c1876d677dd467173",
+        "notes": "With pi_V the contact projection Theta_A wedge iota_xi, tau o pi_V = (Theta wedge iota_xi) o tau is derived from the stated hypothesis that tau carries the Reeb data to the Reeb data compatibly with wedge, contraction and d; the square and the horizontal d_q then follow from the splitting and Cartan's formula. Lean assumes the square itself, as the proof says."
       }
     ],
     "da-lean-narrative-divergence": [

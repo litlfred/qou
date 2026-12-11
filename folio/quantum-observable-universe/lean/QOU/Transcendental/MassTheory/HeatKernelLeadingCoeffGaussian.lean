@@ -1,6 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Prod
-import QOU.Transcendental.MassTheory.EmPerLoopMeasureConditionalReal
+import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian.LeadingCoeffEq
 
 /-!
 # Clause A of the per-loop measure, proved: `a₀ = 1/(4π)` from the Gaussian integral
@@ -26,8 +24,12 @@ The open identification Φ is untouched: it is the owner-gated 08a2 Gauss–Mani
 
 -- Ref: [minakshisundaram-pleijel1949] S. Minakshisundaram, Å. Pleijel, Canad. J. Math. 1 (1949), 242–256.
 -- Ref: [berline-getzler-vergne1992] N. Berline, E. Getzler, M. Vergne, Heat Kernels and Dirac Operators, Springer (1992), Ch. 2.
--/
 
+The earlier steps of this file are a chain of modules under `HeatKernelLeadingCoeffGaussian/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 perLoop_eq_inv_eight_pi_of_share
+-/
 set_option autoImplicit false
 
 namespace QOU.Archimedean
@@ -36,37 +38,6 @@ namespace HeatKernelLeadingCoeffGaussian
 open Real MeasureTheory
 open QOU.MassTheory.EmPerLoopMeasureConditional
 open QOU.Archimedean.EmPerLoopMeasureConditionalReal
-
-/-- The Gaussian mass on `ℝ²` at time `t`: `M(t) = ∫ exp(−(x² + y²)/(4t))`. -/
-noncomputable def gaussMass (t : ℝ) : ℝ :=
-  ∫ p : ℝ × ℝ, Real.exp (-(1 / (4 * t)) * p.1 ^ 2) * Real.exp (-(1 / (4 * t)) * p.2 ^ 2)
-
-/-- The integrand is the radial Gaussian `exp(−|z|²/(4t))`. -/
-theorem gaussMass_integrand (t : ℝ) (p : ℝ × ℝ) :
-    Real.exp (-(1 / (4 * t)) * p.1 ^ 2) * Real.exp (-(1 / (4 * t)) * p.2 ^ 2) =
-      Real.exp (-(p.1 ^ 2 + p.2 ^ 2) / (4 * t)) := by
-  rw [← Real.exp_add]; congr 1; ring
-
-/-- **`M(t) = 4πt`.** -/
-theorem gaussMass_eq (t : ℝ) (ht : 0 < t) : gaussMass t = 4 * π * t := by
-  unfold gaussMass
-  have hp := integral_prod_mul (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))
-    (fun x : ℝ => Real.exp (-(1 / (4 * t)) * x ^ 2))
-    (fun y : ℝ => Real.exp (-(1 / (4 * t)) * y ^ 2))
-  rw [Measure.volume_eq_prod, hp, integral_gaussian]
-  have hb : 0 < 1 / (4 * t) := by positivity
-  rw [← sq, Real.sq_sqrt (by positivity)]
-  field_simp
-
-/-- The leading coefficient `t · K_t(x, x) = t / M(t)`. -/
-noncomputable def leadingCoeff (t : ℝ) : ℝ := t / gaussMass t
-
-/-- **Clause A.** `t / M(t) = 1/(4π)` for every `t > 0`. -/
-theorem leadingCoeff_eq (t : ℝ) (ht : 0 < t) : leadingCoeff t = 1 / (4 * π) := by
-  unfold leadingCoeff
-  rw [gaussMass_eq t ht]
-  have : π ≠ 0 := pi_ne_zero
-  field_simp
 
 /-- The flat leading coefficient at `t = 1`. -/
 noncomputable def flatLeadingCoeff : ℝ := leadingCoeff 1

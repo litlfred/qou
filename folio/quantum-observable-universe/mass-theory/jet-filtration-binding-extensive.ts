@@ -17,6 +17,7 @@ export default proposition({
   uses: [
     // conj:binding-manybody-eq-jet-filtration removed (qou-tm3c): the claim is monotonicity of a finite non-negative sum; the conjecture only names B.
   ],
+  proofs: ["prf:jet-filtration-binding-extensive"],
   tags: [
     "binding",
     "jet-filtration",

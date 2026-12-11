@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:multi-link-jones-q1-extension",
-  interprets: "prop:q-beta-categorical-precision-ladder",
+  interprets: "rem:q-beta-categorical-precision-ladder",
   title:
     "Multi-link classical Jones values at $q=1$ as candidate $c_5, c_6$ inputs and mismatch with empirical ladder coefficients",
   uses: ["rem:ck-extraction-from-algebraic-rules"],

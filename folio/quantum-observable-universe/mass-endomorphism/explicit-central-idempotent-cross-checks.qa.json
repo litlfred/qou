@@ -291,6 +291,40 @@
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "severity": "major",
         "evidence": "folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent-cross-checks.md:20: status-section-header: ## Status"
+      },
+      {
+        "field_hash": {
+          "md": "b04cda05cd7a",
+          "ts": "27a2cdd4580b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:52:14.000Z",
+        "reviewed_sha": "4d62aa53014262e02a7b25db4513dda46fed4233",
+        "evidence": "The '## Status' section (proof-status list) and the inline '## Proof' are removed; the proof lives in prf:explicit-central-idempotent-cross-checks. What remains under '## Remarks' is mathematics: ground field, which involution pairs lambda with lambda', content range."
+      },
+      {
+        "field_hash": {
+          "md": "b04cda05cd7a",
+          "ts": "8637147ae105"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "framework-canonical": [
@@ -475,6 +509,23 @@
         "reviewed_at": "2026-11-24T09:17:14.347Z",
         "reviewed_tree": "56ed367f0de87ab064bc798e7ff0147e3d938bb8",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "b04cda05cd7a",
+          "ts": "bf3c2545a863",
+          "lean": "767d598c0555",
+          "lean_statement": "c18a8722dec8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-hecke-markov-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:13:49.192Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "notes": "lean.ref explicit_central_idempotent_cross_checks_all: cross-checks 1-4, centrality, e_λ ≠ 0, primitivity, and # fixes e_λ iff λ = λ'. Cross-check 3 is proved for every map with the bar properties (IsBar: ring endomorphism, τ-semilinear with τ q = q⁻¹, σ_i ↦ σ_i⁻¹), matching the narrative's 'any map with these properties'; no bar map is constructed. Sign twist hashMap is constructed. Sorry-free, axioms propext/Classical.choice/Quot.sound."
       }
     ],
     "proof-substantive": [
@@ -1912,5 +1963,5 @@
       }
     ]
   },
-  "updated_at": "2026-11-24T09:17:14.347Z"
+  "updated_at": "2026-12-07T19:13:49.192Z"
 }

@@ -1,0 +1,22 @@
+check GM ok
+bulk {'GM': {'bulk_MeV': '14.824904', 'surface_MeV': '16.086168'}, 'MIN': {'bulk_MeV': '14.606574', 'surface_MeV': '20.350421'}, 'PROD': {'bulk_MeV': '6.7712734', 'surface_MeV': '5.8596623'}, 'NONE': {'bulk_MeV': '39.945412', 'surface_MeV': '68.578504'}}
+progress 0 2542 270 110
+progress 200 2542 227 91
+progress 400 2542 206 83
+progress 600 2542 187 73
+progress 800 2542 171 78
+progress 1000 2542 156 69
+progress 1200 2542 141 61
+progress 1400 2542 125 57
+progress 1600 2542 108 47
+progress 1800 2542 92 44
+progress 2000 2542 73 34
+progress 2200 2542 51 20
+progress 2400 2542 27 11
+GM {"mean_abs_pct": "7.21041", "weighted_abs_pct": "7.47373", "signed_mean_pct_by_band": {"A_2_to_16": "-7.8689", "A_17_to_56": "-2.2823", "A_57_to_150": "-6.3208", "A_151_plus": "-8.1852"}}
+MIN {"mean_abs_pct": "18.6816", "weighted_abs_pct": "18.6093", "signed_mean_pct_by_band": {"A_2_to_16": "-22.323", "A_17_to_56": "-18.025", "A_57_to_150": "-18.539", "A_151_plus": "-18.731"}}
+PROD {"mean_abs_pct": "73.8112", "weighted_abs_pct": "77.7877", "signed_mean_pct_by_band": {"A_2_to_16": "-52.194", "A_17_to_56": "-59.132", "A_57_to_150": "-71.674", "A_151_plus": "-81.796"}}
+NONE {"mean_abs_pct": "157.217", "weighted_abs_pct": "171.744", "signed_mean_pct_by_band": {"A_2_to_16": "45.035", "A_17_to_56": "106.09", "A_57_to_150": "150.28", "A_151_plus": "185.8"}}
+{"bulk_N_eq_Z": {"GM": {"bulk_MeV": "14.824904", "surface_MeV": "16.086168"}, "MIN": {"bulk_MeV": "14.606574", "surface_MeV": "20.350421"}, "PROD": {"bulk_MeV": "6.7712734", "surface_MeV": "5.8596623"}, "NONE": {"bulk_MeV": "39.945412", "surface_MeV": "68.578504"}}, "P1_MIN_le_GM_all": true, "pass": false}
+✓ Witness: strong-cell-cap.witness.json  (1 assertions, all passed)
+/home/claude/qou/computations/probes/strong_cell_cap/strong-cell-cap.witness.json

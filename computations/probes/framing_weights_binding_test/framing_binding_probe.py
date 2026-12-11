@@ -4,7 +4,9 @@ H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.j
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
 sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
+from codata_constants import U_MEV  # noqa: E402  (CODATA 2022 atomic mass unit, MeV)
 HBAR_C_MEV_FM = mp.mpf("197.3269804152"); R0_FM = HBAR_C_MEV_FM / mp.mpf("139.57039")  # as coulomb_energy.py (import blocked by qou_substrate)
 class PL:  # verbatim from pauli_ladder_conditional.py
     @staticmethod
@@ -29,7 +31,7 @@ br = lambda n: (q0**n - q0**-n) / (q0 - 1 / q0)
 bases = {"zD": zD, "1/[2]": 1 / br(2) * 1, "1/2": mp.mpf(1) / 2}
 b2 = q0 + 1 / q0; bases["1/[2]"] = 1 / b2
 ball = {"3/5": mp.mpf(3) / 5, "[3]/[5]": br(3) / br(5), "Jackson": q0**-2 * br(3) / br(5)}
-U = mp.mpf("931.494")
+U = U_MEV
 def run(base, m, cond_cc):
     e = []; ep = []; bs = []; dm = mp.mpf(0)
     for r in rows:
@@ -53,7 +55,7 @@ for k, m in ball.items():
         mx = max(abs(e[i] - ec[i]) / ((rows[i]["Z"] + rows[i]["N"]) * U) for i in range(len(rows)))
         res[f"B:{k}|{nm}"] = s + (mx,)
 out["tests"] = {k: [mp.nstr(x, 5) for x in v] for k, v in res.items()}
-json.dump(out, open(os.path.join(H, "framing-binding.witness.json"), "w"), indent=1)
+_awj(os.path.join(H, "framing-binding.witness.json"), q0_stamped(out, "proton"), indent=1)
 print("columns: mean|err|%, weighted|err|%, mean signed err%, (max rel mass shift)")
 print("control zD,3/5:", out["control"])
 for k, v in out["tests"].items(): print(k, v)

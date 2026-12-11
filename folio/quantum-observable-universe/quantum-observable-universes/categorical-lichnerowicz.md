@@ -11,4 +11,6 @@ $$
 
 and on any background where in addition $\mathrm{Sc}_q = 0$, the identity simplifies to $\Delta_\nabla^q = \mathfrak{D}_\nabla^2$.
 
-That the two assumptions hold for every categorical connection, with $\mathrm{Sc}_q$ defined independently of them, and that $\mathrm{Sc}_q = 0$ on the Bring background, is the [categorical Lichnerowicz conjecture](#conj:categorical-lichnerowicz).
+That the two assumptions hold for every categorical connection, with $\mathrm{Sc}_q$ defined independently of them, is the [categorical Lichnerowicz conjecture](#conj:categorical-lichnerowicz).
+
+The Dolbeault reading of $\mathfrak{D}_\nabla$ on the hyperbolic metric of :refterm[Bring's surface]{#brings-surface} is described in [a remark](#rem:categorical-lichnerowicz-dolbeault).

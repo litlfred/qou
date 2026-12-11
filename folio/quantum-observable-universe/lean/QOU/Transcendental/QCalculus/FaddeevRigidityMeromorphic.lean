@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
-import QOU.Transcendental.MathlibExt.PeriodicDenseReal
+import QOU.Transcendental.QCalculus.FaddeevRigidityMeromorphic.RatioConstMeromorphic
 
 /-!
 # Route-B assembly (brick d): meromorphic Faddeev rigidity from the entire ratio
@@ -39,50 +38,16 @@ needed for the assembly — it enters only in the step-2 justification of the
 periodicity input.
 
 Ref: [leitner2026] docs/audits/2026-07-18-endowment-scope-meromorphic-wall.md §2
--/
 
+The earlier steps of this file are a chain of modules under `FaddeevRigidityMeromorphic/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 uniqueUpToScalar_of_ratio_dense_periodic
+-/
 open Complex Module
 open DoublyPeriodicLiouville
 
 namespace QOU.QBeta.FaddeevRigidityMeromorphic
-
-/-- **Route-B brick (d): meromorphic rigidity assembly from the entire ratio.**
-Let `Φ, Ψ : ℂ → ℂ` be the two meromorphic solutions and `r` their ratio
-(`r z = Ψ z / Φ z` wherever `Φ z ≠ 0`). If
-
-* `r` is **entire** (`hr_entire`) — the open divisor-rigidity input (bricks b/c),
-  *not* derivable from the difference equations (the elliptic ratio can be
-  nonconstant); and
-* `r` is periodic under both vectors of an `ℝ`-basis `bas` of `ℂ` (`hper`) — the
-  double periodicity from route-B step 2 plus the dense-extension core,
-
-then `∃ c, Ψ z = c · Φ z` for every `z` with `Φ z ≠ 0`. The doubly-periodic-entire
-Liouville lemma supplies the constancy of `r`; proportionality is derived. -/
-theorem uniqueUpToScalar_meromorphic
-    {Φ Ψ r : ℂ → ℂ} {bas : Basis (Fin 2) ℝ ℂ}
-    (hr_entire : Differentiable ℂ r)
-    (hr_ratio : ∀ z, Φ z ≠ 0 → r z = Ψ z / Φ z)
-    (hper : ∀ i, ∀ z, r (z + bas i) = r z) :
-    ∃ c, ∀ z, Φ z ≠ 0 → Ψ z = c * Φ z := by
-  obtain ⟨c, hc⟩ := const_of_doublyPeriodic hr_entire hper
-  refine ⟨c, fun z hz => ?_⟩
-  have hratio : Ψ z / Φ z = c := by rw [← hr_ratio z hz, hc z]
-  exact (div_eq_iff hz).mp hratio
-
-/-- **Corollary — proportionality of the entire ratio itself.** Under the same
-hypotheses the ratio `r` is the constant `c`, so on the nonvanishing locus of `Φ`
-the two solutions agree up to that one scalar. This is the form fed back into the
-`FaddeevPhi` rigidity statement once bricks (b/c) pin `hr_entire` for `Φ_b`. -/
-theorem ratio_const_meromorphic
-    {Φ Ψ r : ℂ → ℂ} {bas : Basis (Fin 2) ℝ ℂ}
-    (hr_entire : Differentiable ℂ r)
-    (hr_ratio : ∀ z, Φ z ≠ 0 → r z = Ψ z / Φ z)
-    (hper : ∀ i, ∀ z, r (z + bas i) = r z) :
-    ∃ c, (∀ z, r z = c) ∧ (∀ z, Φ z ≠ 0 → Ψ z = c * Φ z) := by
-  obtain ⟨c, hc⟩ := const_of_doublyPeriodic hr_entire hper
-  refine ⟨c, hc, fun z hz => ?_⟩
-  have hratio : Ψ z / Φ z = c := by rw [← hr_ratio z hz, hc z]
-  exact (div_eq_iff hz).mp hratio
 
 /-- **Sharper reduction — periodicity only on a dense set (bricks b/c internalized).**
 The existing `FaddeevPhi` ratio lemmas (`CyclicDilogPentagon.ratio_ib_periodic`,

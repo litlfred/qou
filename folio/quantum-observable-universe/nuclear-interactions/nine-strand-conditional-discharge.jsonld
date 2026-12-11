@@ -30,7 +30,7 @@
     "references/wenzl1988",
     "references/jimbo1986",
     "references/schwinger1948",
-    "references/thurston",
+    "references/thurston1978",
     "references/faddeev1995"
   ],
   "tags": [
@@ -43,7 +43,7 @@
     "kirchhoff",
     "schwinger"
   ],
-  "leanRef": "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_package",
+  "leanRef": "qou:QOU.Nuclear.NineStrandConditionalDischarge.nine_strand_conditional_discharge_full_package",
   "text": "nine-strand-conditional-discharge.md",
   "leanSource": "nine-strand-conditional-discharge.lean",
   "provenance": "authored"

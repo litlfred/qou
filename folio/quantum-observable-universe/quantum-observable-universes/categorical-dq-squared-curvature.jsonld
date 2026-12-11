@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
     "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
-    "papers/quantum-observable-universe/blocks/def-weight-decomposition"
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "tags": [
     "exterior-derivative",

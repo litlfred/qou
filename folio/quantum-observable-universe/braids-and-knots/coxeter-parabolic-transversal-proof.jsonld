@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-coxeter-parabolic-transversal",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coxeter-parabolic-transversal",
+  "kind": "proof",
+  "title": "Proof of the dihedral parabolic transversal",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal",
+    "papers/quantum-observable-universe/blocks/prop-coxeter-strong-exchange"
+  ],
+  "cites": [
+    "references/humphreys1990",
+    "references/bjornerbrenti2005"
+  ],
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.braid_at_pair",
+  "text": "coxeter-parabolic-transversal-proof.md",
+  "provenance": "authored"
+}

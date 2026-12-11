@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fritzsch-xing1995",
+  "type": "article-journal",
+  "title": "A symmetry pattern of maximal CP violation and a determination of the unitarity triangle",
+  "author": [
+    {
+      "family": "Fritzsch",
+      "given": "Harald"
+    },
+    {
+      "family": "Xing",
+      "given": "Zhi-zhong"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1995,
+        6
+      ]
+    ]
+  },
+  "volume": "353",
+  "issue": "1",
+  "page": "114-118",
+  "DOI": "10.1016/0370-2693(95)00545-V",
+  "URL": "https://doi.org/10.1016/0370-2693(95)00545-V"
+}
