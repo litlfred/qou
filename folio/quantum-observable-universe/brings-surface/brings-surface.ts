@@ -104,6 +104,7 @@ export default chapter({
         "bring-cone-tetraplectic-structure",
         "bring-cone-reeb-quaternionic-twist",
         "bring-cone-reeb-quaternionic-twist-proof",
+        "bring-cone-link-unit-tangent-bundle",
         "tetraplectic-askey-localisation",
         "tetraplectic-sw-localisation-bridge",
         "mi-sw-abelianisation",
@@ -199,6 +200,7 @@ export default chapter({
         "bring-discrete-sunset-proof",
         "bring-orbifold-signatures",
         "bring-orbifold-signatures-proof",
+        "bring-orbifold-reflection-quotients",
       ],
     }),
     section({
