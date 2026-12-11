@@ -37,7 +37,6 @@ theorem monomial_eq_single (x : R) (k : ℤ) :
 
 theorem monomial_apply (x : R) (k j : ℤ) :
     (T k * C x : R[T;T⁻¹]).coeff j = if j = k then x else 0 := by
-  classical
   rw [monomial_eq_single, AddMonoidAlgebra.coeff_single_apply]; simp [eq_comm]
 
 theorem algebraMap_apply' (r : R) (j : ℤ) :
@@ -50,7 +49,6 @@ def rees (𝓕 : IdealFiltration R) : Subalgebra R R[T;T⁻¹] where
   carrier := {f | ∀ k : ℤ, f.coeff k ∈ 𝓕.F (-k)}
   mul_mem' := by
     intro f g hf hg k
-    classical
     rw [AddMonoidAlgebra.coeff_mul]
     refine Submodule.sum_mem _ fun a _ => Submodule.sum_mem _ fun b _ => ?_
     beta_reduce

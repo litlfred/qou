@@ -153,7 +153,7 @@ abbrev CurveHochschildSpace (K : Type*) (g : ℕ) (k : Fin 3) : Type _ :=
 
 /-- `finrank` of the model space is its rank (Lean v4.35: `simp` no longer sees
 through the `CurveHochschildSpace` abbreviation inside the module instance). -/
-theorem finrank_curveHochschildSpace (K : Type*) [Field K] (g : ℕ) (k : Fin 3) :
+theorem finrank_curveHochschildSpace (K : Type*) [CommRing K] [Nontrivial K] (g : ℕ) (k : Fin 3) :
     Module.finrank K (CurveHochschildSpace K g k) = hochschildRank g k :=
   Module.finrank_fin_fun K
 
@@ -200,8 +200,9 @@ theorem finrank_curveHochschildSpace_eq_card (K : Type*) [Ring K] [StrongRankCon
 -- Ref: [leitner2026] brings-surface/brings-euler-characteristic-proof.md
 theorem hochschild_euler_eq_two_sub_two_genus (K : Type*) [Field K] (g : ℕ) :
     hochschildEulerChar K g = 2 - 2 * (g : ℤ) := by
-  simp [hochschildEulerChar, hochschildDegreeSign,
-    hochschildRank, Fin.sum_univ_three]
+  have hcard : ∀ n : ℕ, Fintype.card (Fin n) = n := fun n => by convert Fintype.card_fin n
+  simp only [hochschildEulerChar, hcard]
+  simp [hochschildDegreeSign, hochschildRank, Fin.sum_univ_three]
   ring
 
 /-- **Lemma** ([`lem:brings-euler-characteristic`]):
