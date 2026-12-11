@@ -1,4 +1,4 @@
-**(1) Markov locality.** Part (1) of the proposition is the
+**Markov locality.** The positive clause of the proposition is the
 definition of the Markov trace. By
 [Jones–Markov trace](#thm:jones-markov-trace), the unique
 $R$-linear trace
