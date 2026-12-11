@@ -15,7 +15,7 @@
   "title": "$\\mathrm{tr}_M^{V_\\lambda}(\\beta) = \\mathrm{Tr}\\,\\rho_\\lambda(\\beta) \\cdot \\cos(\\alpha_\\lambda - b_\\lambda\\hbar_q^2/2) \\cdot \\prod_k(1 + c_k^{(\\lambda)} u_\\lambda^k)$: canonical $u$-ladder of the Markov-traced character",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-V21-cos-symmetrization",
-    "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence",
+    "papers/quantum-observable-universe/blocks/conj-habiro-residue-sum-equivalence",
     "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
     "papers/quantum-observable-universe/blocks/prop-q-beta-cos-resummation",
     "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",

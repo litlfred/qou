@@ -1,5 +1,6 @@
 import MathlibExt.GammaRationalRelations
 import QOU.Transcendental.Zeta.GammaMultiplication
+import QOU.Transcendental.Zeta.GammaMultiplication.GaussMultiplication
 import QOU.Core.AlgebraicNatCastCpowRat
 import QOU.Core.GammaStandardAlgebra
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta

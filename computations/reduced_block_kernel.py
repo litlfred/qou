@@ -18,7 +18,7 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from chi_monotone_transfer import _addable, _add, _alpha_beta, word_to_mpfr, chi_all_lambda
+from chi_monotone_transfer import _addable, _add, _alpha_beta, word_to_mpfr, chi_all_lambda, _is_exact
 from mass_at_3A_proper import atom_braid_word_3A
 from q_parameter import Q_50_DIGIT_STR, Q_MP
 import time
@@ -51,6 +51,12 @@ _H3_TRANSITION_CACHE = {}
 
 def _q_key(q):
     """Stable hashable identity for `q` + the ambient working precision."""
+    if _is_exact(q):
+        # exact rational or Arb ball (bean qou-sdx10): its own exact identity;
+        # a ball's key carries its radius, so two different balls never share
+        if type(q).__name__ == "arb":
+            return ("arb", q.mid().man_exp(), q.rad().man_exp())
+        return (type(q).__name__, str(q))
     return (mp.nstr(q, 50), mp.mp.dps)
 
 
@@ -61,8 +67,10 @@ def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc):
     TOGETHER WITH `q`, which the body below uses via `hq` and `D` — see the
     cache comment above for why leaving `q` out of the key was a live defect.
     """
-    key = (_q_key(q), ab0, ab1, ab2, shape_in, c_in)
-    if key in _H3_TRANSITION_CACHE:
+    # An Arb ball is not hashable (its alpha/beta are balls too), so a ball q
+    # computes the block fresh; every other q keeps the cache.
+    key = None if type(q).__name__ == "arb" else (_q_key(q), ab0, ab1, ab2, shape_in, c_in)
+    if key is not None and key in _H3_TRANSITION_CACHE:
         return _H3_TRANSITION_CACHE[key]
 
     hq = q - qi
@@ -101,7 +109,8 @@ def get_h3_transitions(ab0, ab1, ab2, q, qi, shape_in, c_in, Dc):
 
     # Filter out exact zeros to keep sparsity
     result = {k: v for k, v in amp3.items() if v != 0}
-    _H3_TRANSITION_CACHE[key] = result
+    if key is not None:
+        _H3_TRANSITION_CACHE[key] = result
     return result
 
 def chi_all_lambda_reduced_block(word, n: int, *, dps: int = 50, q=None):

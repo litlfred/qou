@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1088",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "lean: MassDerivation symbolic in the mass ratio; retire CODATA m_μ/m_e windows",
+  "decides": "Should PR #13514 land: lean: MassDerivation symbolic in the mass ratio; retire CODATA m_μ/m_e windows?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13514",
+      "url": "https://github.com/litlfred/qou/pull/13514"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:58:51Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:58:51Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "lean: MassDerivation symbolic in the mass ratio; retire CODATA m_μ/m_e windows",
+  "createdAt": "2026-12-11T15:58:51Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13514",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13514",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
