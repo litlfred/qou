@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import re
 import subprocess
@@ -71,8 +72,40 @@ def latest(entries: list) -> dict | None:
     return entries[-1] if entries else None
 
 
-def is_fresh(e: dict) -> bool:
-    return bool(e.get("field_hash")) and not str(e.get("notes", "")).startswith("[EXPIRED")
+_HASHES: dict = {}
+
+
+def _h(path) -> str | None:
+    """sha256[:12] of a file, cached; None when the file does not exist."""
+    if path not in _HASHES:
+        try:
+            _HASHES[path] = hashlib.sha256(Path(path).read_bytes()).hexdigest()[:12]
+        except OSError:
+            _HASHES[path] = None
+    return _HASHES[path]
+
+
+def is_fresh(e: dict, base: Path | None = None) -> bool:
+    """A verdict is fresh when it carries a `field_hash`, is not `[EXPIRED-...]`
+    and, for an agent or human verdict, the hashes it recorded still match the
+    files on disk: the `.md`, the sibling `.lean` when there is one, else the
+    library file named by `lean_path`. Script verdicts are recomputed by
+    qa-sweep, so only the first two conditions apply to them. Before
+    2026-12-11 the hash comparison was missing, so a verdict on an edited block
+    read as fresh."""
+    fh = e.get("field_hash")
+    if not fh or str(e.get("notes", "")).startswith("[EXPIRED"):
+        return False
+    if base is None or (e.get("reviewer") or {}).get("kind") not in ("agent", "human"):
+        return True
+    if fh.get("md") and fh["md"] != _h(Path(f"{base}.md")):
+        return False
+    sib = Path(f"{base}.lean")
+    if fh.get("lean"):
+        live = _h(sib) if sib.exists() else (_h(ROOT / fh["lean_path"]) if fh.get("lean_path") else fh["lean"])
+        if fh["lean"] != live:
+            return False
+    return True
 
 
 def main() -> int:
@@ -96,7 +129,7 @@ def main() -> int:
             if not e:
                 continue
             res = e.get("result", "unknown")
-            fresh = is_fresh(e)
+            fresh = is_fresh(e, ROOT / f[: -len(".qa.json")])
             rev = (e.get("reviewer") or {}).get("kind", "unknown")
             shown = res if fresh else "unknown"
             crit[c][shown] += 1
