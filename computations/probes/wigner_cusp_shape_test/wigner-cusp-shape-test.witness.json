@@ -1,8 +1,8 @@
 {
   "engine": "python fractions",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T14:57:52.793407+00:00",
-  "commitSha": "29b96ccb9a7f22ef60279d868b831f2e0d878c5f",
+  "computedAt": "2026-12-11T14:58:18.561118+00:00",
+  "commitSha": "c20ea11a24e0ab0cada5ede73c7980482fc8a469",
   "assertions": [
     {
       "name": "pairs_available",
@@ -18,7 +18,7 @@
   "computation": "wigner-cusp-shape-test",
   "scriptFile": "wigner_cusp_shape_test.py",
   "scriptHash": "a1ae93c2c4a2",
-  "scriptCommitSha": "093fa84cdcc8c1ef7fcf85fb9fc46df6366b8318",
+  "scriptCommitSha": "c20ea11a24e0ab0cada5ede73c7980482fc8a469",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
