@@ -33,8 +33,9 @@ Tensors in `V^{⊗2}` and `V^{⊗3}` are functions on index tuples. Jimbo's brai
 
 **Bundle.** `colour_singlet_flavour_generator` conjoins the above with the sector identity and
 the trace scaling of `HopfColourTensorBraid` (`singlet_sector`, `trace_word_scale`): the statement of
-`prop:colour-singlet-flavour-generator`. NOT proved: the braiding on `(K³)^{⊗n}` for `n ≥ 4`, and
-that the joint kernel of `Δ²E_i`, `Δ²F_i` in `V^{⊗3}` is the line `K·ε_q` (for generic `q`).
+`prop:colour-singlet-flavour-generator`. Not here: the braiding on `(K³)^{⊗n}` for `n ≥ 4`
+(`JimboCoproductCommute`, in the reversed colour order, over a commutative ring), and that the joint
+kernel of `Δ²E_i`, `Δ²F_i` in `V^{⊗3}` is the line `K·ε_q` (`JimboGl3Invariants`).
 
 What is **not** claimed: anything about flavour, masses or measurement. Those enter downstream
 of `HopfColourTensorBraid`, never here.

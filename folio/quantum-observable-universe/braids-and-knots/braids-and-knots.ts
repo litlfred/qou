@@ -29,6 +29,8 @@ export default chapter({
         "colour-singlet-flavour-generator-proof",
         "colour-singlet-invariants",
         "colour-singlet-invariants-proof",
+        "jimbo-braiding-commutes-with-coproducts",
+        "jimbo-braiding-commutes-with-coproducts-proof",
         "colour-singlet-flavour-generator-scope",
         "colour-singlet-exterior-flavour-symmetric",
         "colour-singlet-exterior-flavour-symmetric-proof",
