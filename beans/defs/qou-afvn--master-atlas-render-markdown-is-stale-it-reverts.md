@@ -9,7 +9,7 @@ tags:
     - stability
     - annex-a
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-11T19:55:00Z
+updated_at: 2026-12-11T21:00:00Z
 parent: qou-5vkl
 ---
 
@@ -28,3 +28,5 @@ Fix: either port the hand edits back into `render_annex_a_tables` / `scrub_regis
 Done when: `--render-markdown` on main produces no diff, or the flag is retired.
 
 Claimed 2026-12-11T19:55:00Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977`, via a background sibling. Owner: 'do all. launch sibling'.
+
+- 2026-12-11T21:00:00Z (thread 'Drain the strangulation milestones'): Done on PR #13529: sibling commit 95d542e309 ports main's hand edits into render_annex_a_tables (aether, :refterm links, muon/tau/electron rows, A.5 split sigma); commit b5b9574d24 regenerates the 8 stale cells and computes the two labels from the witness (fails ×1.023, residual −18.35 ppm), owner card 'Regenerate + fix labels (Recommended)'. --render-markdown on the branch now gives zero diff. KG PASS. Close when #13529 lands.

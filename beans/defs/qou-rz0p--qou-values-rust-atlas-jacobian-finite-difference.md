@@ -9,7 +9,7 @@ tags:
     - precision
     - nonexact-compute
 created_at: 2026-12-11T19:05:00Z
-updated_at: 2026-12-11T19:55:00Z
+updated_at: 2026-12-11T21:00:00Z
 parent: qou-sdx0
 ---
 
@@ -20,3 +20,5 @@ Done when: the Rust Jacobian agrees with master-atlas-80dps.witness.json to its 
 Filed 2026-12-11 by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe).
 
 Claimed 2026-12-11T19:55:00Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977`, via a background sibling. Owner: 'do all. launch sibling'.
+
+- 2026-12-11T21:00:00Z (thread 'Drain the strangulation milestones'): Done on PR #13529 (sibling commit 41efb97211): crates/qou-values ports the verified two-pass 4th-order stencil (MPFR); all 21 atlas rows × 3 Jacobian entries string-identical to master-atlas-80dps.witness.json at 80 digits; q0_proton_sigma < 1e-79. Also ported the owner-ruled Q_β (per-state [2]³/3, covariant n–p unit, reading R2), fixing the atlas test that already failed on main. cargo test -p qou-values 4/4. Follow-up: per-observable-100x-status witness still holds the pre-2026-12-07 Q_β (its Q_beta/m_n/Delta_pn cross-check is dropped in Rust). Close when #13529 lands.
