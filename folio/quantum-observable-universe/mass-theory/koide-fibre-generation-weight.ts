@@ -3,13 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:koide-fibre-generation-weight",
   lean: {
-    ref: "qou:QOU.StandardModel.KoideQVersion.koide_classical_match_forces_two",
-    validation: "validated",
+    ref: "qou:QOU.MassTheory.Backing.KoideFibreGenerationWeight.koide_fibre_generation_weight",
   },
   title: "The post-transcription module trace fixes the Koide quotient at two thirds",
   uses: ["def:quantum-observable-universe", "prop:spin-labels"],
   tags: ["koide", "tau-lepton", "fibre-functor", "derived", "schur-weyl"],
   authorNotes: [
+    { kind: "status", date: "2026-12-08", body: "Lean `QOU.MassTheory.Backing.KoideFibreGenerationWeight` formalises steps 1, 2, 3 and 5 ring-first: the projection algebra (`balance_expand`, `three_normSq_sub_sq`, ordered floor `sq_sum_le_three_normSq`), a cyclic functional on the full matrix algebra is $c\\,\\mathrm{tr}$ (reusing `tracial_eq_smul_trace`), $\\binom{n}{2} = 1 \\Rightarrow n = 2$, and the balance at the dimension weights then gives $3\\lVert u\\rVert^2 = 2S^2$ (`koide_fibre_generation_weight`). Owner card answer \"Apply all 9\" (2026-12-08)." },
     {
       kind: "status",
       date: "2026-12-01",

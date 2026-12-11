@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KohnoWeighted
+import QOU.Core.KohnoIntertwiner
 
 /-!
 # One weight-preserving intertwiner between the KZ and Jimbo representations
@@ -18,6 +19,9 @@ conjugators. This file does:
 * **Weighted traces by conjugation** (`weighted_trace_kz_eq_jimbo_of_intertwiner`): any operator
   `D = diag(f(cnt a))` commutes with such a `U`, so `Tr(D · Jimbo(h)) = Tr(D · KZ(h))` follows
   from the conjugation alone.
+
+The block assembly and the weighted-trace lemma live in `QOU.Core.KohnoIntertwiner`, same
+namespace, same names, over a commutative ring.
 -/
 
 namespace QOU.Mass.KohnoIntertwiner
@@ -26,93 +30,6 @@ open QOU.Mass.KohnoWeighted QOU.Mass.KohnoAssembly QOU.IwahoriHecke.TensorEmbed
 open QOU.IwahoriHecke.RMatrix QOU.SchurWeyl _root_.KZHolonomy QOU.Mass.BraidHeckeFactor
 open QOU.MathlibExt.Braid Matrix
 
-section Assemble
-
-variable {N : ℕ}
-
-/-- Two weight-preserving matrices with the same restriction to every weight space are equal. -/
-theorem eq_of_res_eq {X Y : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ} (hX : WP X) (hY : WP Y)
-    (h : ∀ k, res k X = res k Y) : X = Y := by
-  ext a b
-  by_cases hab : cnt a = cnt b
-  · have e := congrFun (congrFun (h (cnt a)) ⟨a, rfl⟩) ⟨b, hab.symm⟩
-    simpa [res] using e
-  · rw [hX a b hab, hY a b hab]
-
-/-- The block-diagonal matrix with block `B k` on the weight space `V_k`. -/
-def asm (B : ∀ k, Matrix (Wt N k) (Wt N k) ℂ) : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=
-  fun a b => if h : cnt b = cnt a then B (cnt a) ⟨a, rfl⟩ ⟨b, h⟩ else 0
-
-theorem WP_asm (B : ∀ k, Matrix (Wt N k) (Wt N k) ℂ) : WP (asm B) := by
-  intro a b hab
-  simp only [asm, dif_neg (Ne.symm hab)]
-
-theorem res_asm (B : ∀ k, Matrix (Wt N k) (Wt N k) ℂ) (k : ℕ) : res k (asm B) = B k := by
-  ext ⟨a, ha⟩ ⟨b, hb⟩
-  subst ha
-  simp only [res, Matrix.submatrix_apply, asm, dif_pos hb]
-
-theorem asm_mul (B C : ∀ k, Matrix (Wt N k) (Wt N k) ℂ) :
-    asm (fun k => B k * C k) = asm B * asm C :=
-  eq_of_res_eq (WP_asm _) ((wpSub N).mul_mem (WP_asm B) (WP_asm C)) fun k => by
-    rw [res_mul k (WP_asm B), res_asm, res_asm, res_asm]
-
-theorem asm_one : asm (fun k => (1 : Matrix (Wt N k) (Wt N k) ℂ)) = 1 :=
-  eq_of_res_eq (WP_asm _) (wpSub N).one_mem fun k => by
-    rw [res_asm]
-    ext a b
-    simp [res, Matrix.one_apply, Subtype.ext_iff]
-
-/-- Units on the weight spaces assemble to a unit on `V^{⊗N}`. -/
-def asmUnit (U : ∀ k, (Matrix (Wt N k) (Wt N k) ℂ)ˣ) : (Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)ˣ where
-  val := asm fun k => (U k : Matrix (Wt N k) (Wt N k) ℂ)
-  inv := asm fun k => ((U k)⁻¹ : (Matrix (Wt N k) (Wt N k) ℂ)ˣ)
-  val_inv := by rw [← asm_mul]; simp_rw [Units.mul_inv]; exact asm_one
-  inv_val := by rw [← asm_mul]; simp_rw [Units.inv_mul]; exact asm_one
-
-theorem WP_asmUnit (U : ∀ k, (Matrix (Wt N k) (Wt N k) ℂ)ˣ) :
-    WP ((asmUnit U : (Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)ˣ) :
-      Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ) :=
-  WP_asm (fun k => (U k : Matrix (Wt N k) (Wt N k) ℂ))
-
-theorem asmUnit_val (U : ∀ k, (Matrix (Wt N k) (Wt N k) ℂ)ˣ) :
-    ((asmUnit U : (Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)ˣ) :
-      Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ) = asm fun k => (U k : Matrix (Wt N k) (Wt N k) ℂ) :=
-  rfl
-
-/-- Blockwise intertwiners assemble to an intertwiner of weight-preserving matrices. -/
-theorem asm_intertwines {X Y : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ} (hX : WP X) (hY : WP Y)
-    (U : ∀ k, (Matrix (Wt N k) (Wt N k) ℂ)ˣ)
-    (h : ∀ k, (U k : Matrix (Wt N k) (Wt N k) ℂ) * res k X = res k Y * U k) :
-    ((asmUnit U : (Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)ˣ) :
-      Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ) * X =
-      Y * ((asmUnit U : (Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)ˣ) :
-        Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ) := by
-  rw [asmUnit_val]
-  exact eq_of_res_eq ((wpSub N).mul_mem (WP_asm _) hX) ((wpSub N).mul_mem hY (WP_asm _))
-    fun k => by rw [res_mul k (WP_asm _), res_mul k hY, res_asm, h k]
-
-/-- A weight-diagonal operator `diag(f(cnt a))` is weight-preserving. -/
-theorem WP_diag_cnt (f : ℕ → ℂ) : WP (Matrix.diagonal fun a : Fin N → Fin 2 => f (cnt a)) := by
-  intro a b hab
-  exact Matrix.diagonal_apply_ne _ fun h => hab (h ▸ rfl)
-
-/-- A weight-preserving matrix commutes with every weight-diagonal operator. -/
-theorem commute_diag_cnt_of_WP {X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ} (hX : WP X)
-    (f : ℕ → ℂ) : Commute (Matrix.diagonal fun a : Fin N → Fin 2 => f (cnt a)) X := by
-  show Matrix.diagonal _ * X = X * Matrix.diagonal _
-  ext a b
-  rw [Matrix.diagonal_mul, Matrix.mul_diagonal]
-  by_cases hab : cnt a = cnt b
-  · rw [hab]; ring
-  · rw [hX a b hab]; ring
-
-/-- Weight-preservation is equivalent to commuting with every weight projector. -/
-theorem WP_iff_commute_wproj (X : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ) :
-    WP X ↔ ∀ k, Commute (wproj N k) X :=
-  ⟨fun h k => commute_wproj_of_WP h k, WP_of_commute_wproj⟩
-
-end Assemble
 
 section Main
 
@@ -145,18 +62,6 @@ theorem kz_jimbo_intertwiner (c κ : ℂ) (hκ : GenericParameter.NotRootOfUnity
   choose U hU using hk
   exact ⟨asmUnit U, WP_asmUnit U, fun x =>
     asm_intertwines (WP_kzHeckeC c κ x) (WP_jimboRep _ _ x) U fun k => hU k x⟩
-
-/-- **Weighted traces from the intertwiner.** If a weight-preserving unit `U` intertwines two
-matrices, every weight-diagonal operator has the same weighted trace against both. -/
-theorem weighted_trace_eq_of_intertwiner {N : ℕ}
-    (U : (Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ)ˣ) (hU : WP (U : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ))
-    {X Y : Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ}
-    (h : (U : Matrix _ _ ℂ) * X = Y * (U : Matrix _ _ ℂ))
-    (f : ℕ → ℂ) :
-    (Matrix.diagonal (fun a => f (cnt a)) * X).trace =
-      (Matrix.diagonal (fun a => f (cnt a)) * Y).trace := by
-  refine trace_eq_of_conj U ?_
-  rw [← mul_assoc, ← (commute_diag_cnt_of_WP hU f).eq, mul_assoc, h, mul_assoc]
 
 /-- `weighted_trace_kz_eq_jimbo` recovered by conjugation with the single intertwiner. -/
 theorem weighted_trace_kz_eq_jimbo_of_intertwiner (c κ : ℂ)

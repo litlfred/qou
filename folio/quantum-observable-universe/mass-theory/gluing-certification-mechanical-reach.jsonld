@@ -12,7 +12,7 @@
   ],
   "label": "thm:gluing-certification-mechanical-reach",
   "kind": "theorem",
-  "title": "The exact gluing verification is mechanical to degree 14 and 14 tetrahedra: neither predicted ceiling exists",
+  "title": "Edge equations of twenty-seven census triangulations, to shape-field degree 14 and 14 tetrahedra, hold at every root of the shape-field polynomial",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-gluing-equations-do-not-detect-hyperbolicity"
   ],
@@ -32,7 +32,7 @@
     "codegen",
     "certificates"
   ],
-  "leanRef": "qou:QOU.Knot.GeneratedCertifiedHigh.Cert10100.satisfiesEdgeEquations",
+  "leanRef": "qou:QOU.MassTheory.Backing.GluingCertificationMechanicalReach.gluing_certification_mechanical_reach",
   "text": "gluing-certification-mechanical-reach.md",
   "provenance": "authored"
 }

@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "297850e3840c",
+          "ts": "14a3d7d11cac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:38:19.269Z",
+        "reviewed_sha": "024bbd4c46cfc6df73403ffa24cd47f7771e0d78",
+        "notes": "Narrative vs QOU.PreTranscription.T0FullTwist: Twist = natural iso θ of 𝟭 C with θ_{X⊗Y} = (θ_X⊗θ_Y) ≫ β_{X,Y} ≫ β_{Y,X} (narrative balancing written in ∘ order); cyc A B D = α ≫ β_{A,B⊗D} = R_{A,B,C}; full_twist_on_hom: (R_{ABC} ≫ R_{BCA} ≫ R_{CAB}) ≫ f = ((θ_A⁻¹⊗θ_B⁻¹)⊗θ_C⁻¹) ≫ f ≫ θ_D, the narrative's second formula; the first is full_twist_eq_twists (f = id) in the same module, and cyclic_braid_cube is the braid part of the proof."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "297850e3840c",
+          "ts": "14a3d7d11cac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T00:38:22.254Z",
+        "reviewed_sha": "024bbd4c46cfc6df73403ffa24cd47f7771e0d78",
+        "notes": "Genuine braided-category identity (hexagons, Yang-Baxter, balancing); no True/sorry/axiom; compiled v4.24.0 single-threaded, standard axioms only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T00:38:22.254Z"
+}

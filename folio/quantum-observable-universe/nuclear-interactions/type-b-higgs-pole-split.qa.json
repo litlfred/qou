@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "36d66b3d179d",
+          "ts": "c6c17300a431",
+          "lean": "eef73b660597",
+          "lean_statement": "82c251b35bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T19:53:38.729Z",
+        "reviewed_sha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:type-b-higgs-pole-split (and prf:type-b-higgs-pole-split) and the four conjuncts of QOU.Nuclear.TypeBHiggsPoleSplit.type_b_higgs_pole_split_package over [CommRing R] (0 sorry, 0 custom axioms, 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "36d66b3d179d",
+          "ts": "275d514877dc",
+          "lean": "eef73b660597",
+          "lean_statement": "82c251b35bf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:writer-a3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T20:48:23.888Z",
+        "reviewed_sha": "35f59e555b86b97bedb9a8b4197dcc327777aede",
+        "evidence": "Verified 1-to-1 correspondence between Items 1-4 of prop:type-b-higgs-pole-split (and prf:type-b-higgs-pole-split) and the four conjuncts of QOU.Nuclear.TypeBHiggsPoleSplit.type_b_higgs_pole_split_package over [CommRing R] (0 sorry, 0 custom axioms, 0 R, 0 [Field])."
+      }
+    ]
+  },
+  "updated_at": "2026-12-08T20:48:23.888Z"
+}

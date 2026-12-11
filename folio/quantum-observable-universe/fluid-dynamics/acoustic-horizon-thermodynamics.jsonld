@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Surface gravity, Hawking temperature, and horizon types in the brane fluid",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions"
+    "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions",
   "tags": [
     "acoustic-metric",
     "horizon",

@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:gluing-certification-mechanical-reach",
   title:
-    "The exact gluing verification is mechanical to degree 14 and 14 tetrahedra: neither predicted ceiling exists",
+    "Edge equations of twenty-seven census triangulations, to shape-field degree 14 and 14 tetrahedra, hold at every root of the shape-field polynomial",
   computation: {
     engine: "sympy",
     script:
@@ -22,7 +22,7 @@ export default theorem({
     "certificates",
   ],
   lean: {
-    ref: "qou:QOU.Knot.GeneratedCertifiedHigh.Cert10100.satisfiesEdgeEquations",
+    ref: "qou:QOU.MassTheory.Backing.GluingCertificationMechanicalReach.gluing_certification_mechanical_reach",
     validation: "leanok",
   },
   uses: ["thm:gluing-equations-do-not-detect-hyperbolicity"],

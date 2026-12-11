@@ -20,8 +20,15 @@ workflow WAY TOO SLOW"*). Recorded in
 
 - **Before a merge, only three things can block it:** the merge guard run by the
   merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
-  advisory on a non-release merge), and the JSON-LD KG publication check
-  (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
+  advisory on a non-release merge), the JSON-LD KG publication check
+  (`gen-block-jsonld --check` on the PR head), and a NEW strangler crossing
+  (third bullet below; owner card 2026-12-04). Nothing else is a red gate.
+- **Merges go through the merge steward.** A thread whose PR is ready sends its
+  head SHA to the session holding the merge-steward lane (today the thread
+  "Take over the swarm"), never merges it itself, and pushes nothing more
+  unless the steward sends it back. The steward merges under the owner's grant
+  recorded in `docs/coordination/owner-rulings.md`; axiom, core-definition and
+  held PRs still need the owner's own tap.
 - **Every agent updates the KG; the check is a skill with a contract**
   (owner, 2026-12-04): [`kg-update`](kg-update.md). Siblings regenerate and
   commit their `.jsonld` nodes and paste the `KG-UPDATE: PASS` line from
@@ -30,8 +37,6 @@ workflow WAY TOO SLOW"*). Recorded in
   line in the merge report. The `preview` label (staging preview, owner card
   2026-12-04) is review help, set by the author or reviewer per that skill,
   and never a merge gate.
-  (`gen-block-jsonld --check` on the PR head), plus new strangler crossings
-  (next bullet but one; owner card 2026-12-04). Nothing else is a red gate.
 - **The merging agent also runs the Recycle Bin deletion guard, as a WARNING,
   not a merge block** (owner card 2026-12-03, "Warn only").
   `python3 scripts/fsh-guts-deletion-guard.py --base origin/main` on the PR
@@ -88,6 +93,14 @@ dispatchable route is `build.yml`, which calls the platform's
 - **Small-moderate fixes for related bugs ride on the active PR.** When working on PR X surfaces a bug in adjacent code (a sibling probe, an upstream stale witness, a producer-vs-manifest mismatch, an invalid Hecke representation in a related script, etc.), default to fixing it inline on PR X — do **not** spawn a new branch / PR Y unless the fix is large or in a clearly unrelated domain. The reviewer is already loaded on the area; an extra 1-3 commit fix is far cheaper to review than a separate PR that re-establishes the context. State the bug + chosen scope in the PR description or a top comment so the reviewer sees the rationale; file the lower-priority leftover (e.g. "centralise the Hoefsmit utility module") as a follow-up. This rule complements "combine related work into one branch" above, applying it specifically to bugs surfaced mid-review.
 ## Branch + PR workflow (STRICT — supersedes default "no auto-PR" guidance for this repo)
 
+**Ask before any math PR (owner card, 2026-12-07 18:47Z, *"Ask before any math PR"*).**
+A math PR is one that changes paper content (`folio/`), Lean, or a computed or
+scored result. Before opening one, post a decision card offering the PR (what it
+adds, what moves), and open it only on the owner's tap. This replaces the
+2026-12-03 rule that every new result opens a PR without asking. Branches,
+commits and pushes stay pre-authorised, and a PR that changes only process,
+tooling or docs (skills, scripts, ledgers, audits) still opens without asking.
+
 **Always create a branch and open a PR at the start of every work
 tranche.** Don't accumulate uncommitted work on `main` or on a stale
 branch — push intent visibility to the PR layer from the first
@@ -118,7 +131,7 @@ ephemeral.
    `claude/laurent-q-trace-optimization-2026-05-20`, not
    `claude/respond-to-user-2026-05-20`.
 
-2. **Open the PR FIRST — ASAP, and NEVER ask permission.** The PR
+2. **Open the PR FIRST — ASAP; for a math PR, after the owner's tap (box above).** The PR
    is the very first action after the first commit — before any
    further work. Create the branch, make the first commit (even a
    stub), open the PR immediately. Then continue working. The PR body
@@ -126,9 +139,10 @@ ephemeral.
    accumulate multiple commits before opening the PR** — the PR is
    the visibility artifact, not the code.
 
-   **Do NOT ask "want me to open the PR?" / "should I open a PR?".**
-   Asking is itself a policy violation: branch + PR creation carries a
-   standing authorization (supersession note above), so just do it.
+   **For a non-math PR, do NOT ask "want me to open the PR?".**
+   Branch + PR creation for process, tooling and docs carries a standing
+   authorization (supersession note above), so just do it. A math PR is
+   offered on a decision card first (owner card 2026-12-07).
    The branch, the commits, the push, and the PR are **all
    pre-authorized** — the only git action that ever requires explicit
    user permission is the **merge** (rule 7). If you catch yourself
@@ -206,30 +220,38 @@ ephemeral.
      terminates cleanly; future readers see the work, not the
      branch ceremony.
 
-   Exceptions (require explicit user instruction at merge time):
-   - **Squash** — **NEVER squash onto main unless the user gives
-     explicit per-PR permission** (owner directive, 2026-07-29).
-     "The branch looks noisy" is NOT sufficient justification —
-     clean the branch locally with `git rebase -i` and
-     rebase-merge the cleaned-up history instead. The only
-     acceptable trigger for squash is an explicit user message
-     like "squash this one" or "squash OK" on the specific PR.
-   - **Create a merge commit** when the PR is a sub-merge of
-     several already-merged sibling branches and the merge
-     commit serves as a navigable boundary marker.
+   Exceptions:
+   - **Merge commit when the rebase is refused** (owner card
+     2026-11-29, *"Land them with merge commits"*). GitHub refuses
+     rebase-merge once `main` has been merged into the branch; then
+     use `merge_method: "merge"`. Never force-push a linear rebase
+     onto another session's branch to avoid this. A merge commit is
+     also fine for a sub-merge of already-merged sibling branches.
+   - **Squash: never.** The swarm merge grants (2026-11-30 onward,
+     latest 2026-12-07) say "never squash"; no per-PR exception
+     remains. A noisy branch is cleaned by its own author before it
+     is handed over, not squashed at merge.
 
-   The standing-authorization rule for ALWAYS-PR (above) applies
-   here too: agents do not need to ask "which merge method?" each
-   time — default to rebase-merge. Do NOT auto-squash.
+   Agents do not ask "which merge method?": rebase-merge, a merge
+   commit when the rebase is refused, never squash.
 
    **Supersedes older guidance.** This rule overrides any
    conflicting merge-method recommendation that appears in
    `.claude/skills/local/*.md` skill documents. Where a skill
    (e.g. `integration-backlog.md`) historically suggested
-   `merge_method: "merge"` or `"squash"` as a default, those
-   options now apply only as the exceptions described above.
+   `merge_method: "merge"` or `"squash"` as a default: merge applies
+   only as the exception above, and squash never.
    Skill authors updating skill docs should refer to this rule
    rather than restating the policy in their own words.
+
+8b. **Generated indices are regenerated, never merged by hand.** On a
+   conflict in `folio/quantum-observable-universe/notation/definition-index.md`,
+   `volume-index-*.md` or `notation-sources.md`, resolve the conflict, then run
+   `bun scripts/gen-volume-indices.ts` and commit its output;
+   `bun scripts/gen-volume-indices.ts --check` must exit 0 before the head
+   goes to the merge steward. The same holds for every other generated file
+   (block `.jsonld` nodes: [`kg-update`](kg-update.md); ACCURACY.md:
+   [`accuracy-scorecard`](accuracy-scorecard.md)).
 
 8a. **Draft → ready: ONE REST CALL, and READ THE STATUS CODE — a 403
    never clears, a 503 does. Never close-and-reopen a PR to get past

@@ -5,19 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-q-logarithm-unique",
+  "@id": "papers/quantum-observable-universe/blocks/conj-q-logarithm-unique",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:q-logarithm-unique",
-  "kind": "proposition",
-  "title": "Uniqueness of the $q$-logarithm primitive (conditional)",
+  "label": "conj:q-logarithm-unique",
+  "kind": "conjecture",
+  "title": "Uniqueness of the $q$-logarithm primitive",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-logarithm-exists"
-  ],
-  "proofs": [
-    "papers/quantum-observable-universe/blocks/prf-q-logarithm-unique"
+    "papers/quantum-observable-universe/blocks/def-q-logarithm",
+    "papers/quantum-observable-universe/blocks/def-q-exponential",
+    "papers/quantum-observable-universe/blocks/conj-q-logarithm-exists"
   ],
   "tags": [
     "uniqueness",

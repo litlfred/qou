@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Sorting deposits energy $q + q^{-1}$ per crossing in the colour fibre",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-sorting-color-energy"
+    "papers/quantum-observable-universe/blocks/prop-sorting-color-energy",
+    "papers/quantum-observable-universe/blocks/def-sorting-color-energy-gap"
   ],
   "text": "sorting-color-energy-proof.md",
   "provenance": "authored"

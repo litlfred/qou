@@ -29,7 +29,7 @@ one — so the `t⁻¹` coefficient of a derivative is `0·f(0) = 0`
 composes this with the residue-sum shape of `prop:sw-period-residue-sum`
 (period = `2πi · Σ residues`), taken as an explicit hypothesis exactly as in the
 sibling `sw_period_eq_residue_sum`; nothing concludes from a conclusion-typed
-field. Numerical companion (exact sympy verification at `z = ∞`, sheets
+field. Symbolic companion (exact sympy Laurent-residue check over `ℚ(i)` at `z = ∞`, sheets
 `c ∈ {−1, ±i}`): `computations/lever1_saddle_action_jet_residue_probe.py`.
 
 ## References

@@ -19,9 +19,9 @@
   remainder is genuinely research-grade and NOT closed here: (i) the Riemann
   sum `(1/N)∑ⱼ log(2 sin(πj/N)) → −Λ(·)/π` (Lobachevsky; Mathlib has
   `∫ log sin` in `LogTrigonometric`, not the Lobachevsky function); (ii) the
-  saddle/extremum over `k` giving `Vol(4₁) = 6Λ(π/3)`; (iii) the
-  `log(∑) ≈ max log-term` step (the sum is dominated by its largest term to
-  leading exponential order). Each is a separate brick; the full theorem is the
+  saddle/extremum over `k` at `θ = 5π/3` (`k* = ⌊5N/6⌋`) giving `Vol(4₁) = 2Cl₂(π/3)`; (iii) the
+  two-sided finite-sum sandwich `log(max_k P_k) ≤ log ⟨4₁⟩_N ≤ log N + log(max_k P_k)`
+  (`log_sup_le_log_kashaev` and `log_kashaev_le_log_add`). Each is a separate brick; the full theorem is the
   Andersen–Hansen/Ohtsuki analysis. Scoped in bean bca6 / el8w-saddle.
 
   Archimedean (ℝ).
@@ -184,8 +184,8 @@ theorem log_sup_le_log_kashaev (N : ℕ) (hN : 1 ≤ N) :
 /-- **Saddle brick E1, upper half (sorry-free).** `log kashaev` exceeds the max
     log-term by at most `log N`: the sum of `N` terms is at most `N · max`.
     Together with the lower half, `(2π/N)·log kashaev` and `(2π/N)·max log-term`
-    differ by at most `(2π/N)·log N → 0` — the `log(Σ) ≈ max log-term` step of
-    the saddle asymptotic at exponential scale (bean qou-3g69). -/
+    differ by at most `(2π/N)·log N → 0` — the exact two-sided finite-sum sandwich
+    of the saddle squeeze at exponential scale (bean qou-3g69). -/
 theorem log_kashaev_le_log_add (N : ℕ) (hN : 1 ≤ N) :
     Real.log (kashaev N)
       ≤ Real.log N + Real.log ((Finset.range N).sup'

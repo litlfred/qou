@@ -90,6 +90,40 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "cc9d8bf2b0d0",
+          "ts": "06ec3da59af0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "87a1690eb88d1ea7ddaa41daa15989597788075f",
+        "evidence": "No sorry/admit/TODO in the proof; the Lean target QOU.Confinement.operator_selection_lp is sorry-free (the two 'sorry' hits are in its docstring history). Proof re-read: every claim (feasibility under t_j >= 0, boundedness, weak duality, strong duality, complementary slackness, degeneracy on the TL_n quotient) is proved or stated as a hypothesis. The earlier claim that the quotient makes the optimal vertex well defined is removed; the proof now says the face of minimisers persists there."
+      },
+      {
+        "field_hash": {
+          "md": "cc9d8bf2b0d0",
+          "ts": "ce4386bc1ea2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. No sorry/admit/TODO in the proof; the Lean target QOU.Confinement.operator_selection_lp is sorry-free (the two 'sorry' hits are in its docstring history). Proof re-read: every claim (feasibility under t_j >= 0, boundedness, weak duality, strong duality, complementary slackness, degeneracy on the TL_n quotient) is proved or stated as a hypothesis. The earlier claim that the quotient makes the optimal vertex well defined is removed; the proof now says the face of minimisers persists there."
       }
     ],
     "da-vacuous": [
@@ -278,6 +312,40 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "cc9d8bf2b0d0",
+          "ts": "06ec3da59af0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "87a1690eb88d1ea7ddaa41daa15989597788075f",
+        "evidence": "The three gaps in the 2026-11-21 warn are closed: (1) feasibility now rests on the stated hypothesis t_j >= 0, proved for positive words with q >= 1, z >= 0, and otherwise named as a hypothesis; (2) complementary slackness display includes w_j*(x_j*+M)=0 and is derived from equality in the weak-duality chain; (3) the higher-strand table drops the physical-regime column and the text no longer contradicts the degeneracy (the face persists on TL_n). Each step names the constraint it uses."
+      },
+      {
+        "field_hash": {
+          "md": "cc9d8bf2b0d0",
+          "ts": "ce4386bc1ea2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. The three gaps in the 2026-11-21 warn are closed: (1) feasibility now rests on the stated hypothesis t_j >= 0, proved for positive words with q >= 1, z >= 0, and otherwise named as a hypothesis; (2) complementary slackness display includes w_j*(x_j*+M)=0 and is derived from equality in the weak-duality chain; (3) the higher-strand table drops the physical-regime column and the text no longer contradicts the degeneracy (the face persists on TL_n). Each step names the constraint it uses."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -496,6 +564,40 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "cc9d8bf2b0d0",
+          "ts": "06ec3da59af0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "87a1690eb88d1ea7ddaa41daa15989597788075f",
+        "evidence": "Rewritten proof: key idea (identity row G_1j = t_j gives a dual certificate) stated up front; feasibility, boundedness, weak duality derived term by term from the three primal constraints; strong duality from the LP duality theorem with both hypotheses checked; complementary slackness now includes the box multipliers w_j(x_j+M)=0; higher-strand section no longer claims a distinguished minimiser on the quotient. Agrees with the statement's degeneracy section and the sorry-free Lean certificate lemmas."
+      },
+      {
+        "field_hash": {
+          "md": "cc9d8bf2b0d0",
+          "ts": "ce4386bc1ea2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:27.000Z",
+        "reviewed_sha": "0c464f86b45ef7c54ab5f8fc8f1d3fae97490fa1",
+        "evidence": "Re-stamped after removing construction-history notes. Rewritten proof: key idea (identity row G_1j = t_j gives a dual certificate) stated up front; feasibility, boundedness, weak duality derived term by term from the three primal constraints; strong duality from the LP duality theorem with both hypotheses checked; complementary slackness now includes the box multipliers w_j(x_j+M)=0; higher-strand section no longer claims a distinguished minimiser on the quotient. Agrees with the statement's degeneracy section and the sorry-free Lean certificate lemmas."
       }
     ],
     "voice-status-leak": [
@@ -1237,7 +1339,7 @@
           "in_degree": 0,
           "cone_size": 14,
           "depth": 11,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

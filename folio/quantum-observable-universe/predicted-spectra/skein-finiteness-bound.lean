@@ -3,7 +3,9 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic
 import HeckeTemperleyLieb.QIntegerCanonical
+import QOU.MassTheory.skein_finiteness_bound
 
 
 /-!
@@ -169,6 +171,92 @@ theorem A_max_vanishes_strong_deformation :
   rw [div_lt_iff₀ (hpe.trans hs)]
   calc Real.pi = ε * (Real.pi / ε) := by field_simp
     _ < ε * Real.sqrt (4 * Real.log q) := by gcongr
+
+/-! ### The boxed inequality for every `A` (`prop:skein-finiteness-bound`)
+
+`[A−1]_q! > [2]_q^{A−1}` holds exactly when `A ≥ 5`, for every `q > 1`:
+the cases `A = 2, 3, 4` fail, `A = 5` holds (`q_factorial_exceeds_at_5`), and
+each further step multiplies the left side by `[A]_q` and the right side by
+`[2]_q < [A]_q`. -/
+
+theorem qFactorial_succ (q : ℝ) (n : ℕ) :
+    qFactorial q (n + 1) = qFactorial q n * qInt q (n + 1) := by
+  simp [qFactorial, List.range_succ, List.foldl_append]
+
+/-- `[n]_q` is strictly increasing in `n` for `q > 1`. -/
+theorem qInt_lt_succ (q : ℝ) (hq : 1 < q) (n : ℕ) : qInt q n < qInt q (n + 1) := by
+  have hq0 : 0 < q := by linarith
+  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0
+  have hd : 0 < q - q⁻¹ := by linarith
+  simp only [qInt, QOU.QInteger.qIntBal_def]
+  rw [div_lt_div_iff_of_pos_right hd]
+  have h1 : q ^ n ≤ q ^ (n + 1) := pow_le_pow_right₀ hq.le (Nat.le_succ n)
+  have h1' : q ^ n < q ^ (n + 1) := by
+    rw [pow_succ]; nlinarith [pow_pos hq0 n]
+  have h2 : q⁻¹ ^ (n + 1) < q⁻¹ ^ n := by
+    rw [pow_succ]; nlinarith [pow_pos hqi0 n]
+  simp only [inv_pow] at h2 ⊢
+  linarith
+
+theorem qInt_two_lt (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 3 ≤ A) : qInt q 2 < qInt q A := by
+  induction A, hA using Nat.le_induction with
+  | base => exact qInt_lt_succ q hq 2
+  | succ n hn ih => exact ih.trans (qInt_lt_succ q hq n)
+
+theorem qInt_two_pos (q : ℝ) (hq : 1 < q) : 0 < qInt q 2 := by
+  rw [(qInt_small_closed q hq).2.1]; have : 0 < q := by linarith
+  positivity
+
+/-- For `A ≥ 5`, `[A−1]_q! > [2]_q^{A−1}`. -/
+theorem q_factorial_exceeds (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 5 ≤ A) :
+    qFactorial q (A - 1) > qInt q 2 ^ (A - 1) := by
+  obtain ⟨m, rfl⟩ : ∃ m, A = m + 5 := ⟨A - 5, by omega⟩
+  induction m with
+  | zero => exact q_factorial_exceeds_at_5 q hq
+  | succ k ih =>
+    have e : k + 1 + 5 - 1 = (k + 5 - 1) + 1 := by omega
+    rw [e, qFactorial_succ, pow_succ]
+    have h2 := qInt_two_pos q hq
+    have hlt : qInt q 2 < qInt q (k + 5 - 1 + 1) := qInt_two_lt q hq _ (by omega)
+    have hp : 0 < qInt q 2 ^ (k + 5 - 1) := pow_pos h2 _
+    calc qInt q 2 ^ (k + 5 - 1) * qInt q 2
+        < qFactorial q (k + 5 - 1) * qInt q 2 := by gcongr; exact ih (by omega)
+      _ < qFactorial q (k + 5 - 1) * qInt q (k + 5 - 1 + 1) := by
+          gcongr; exact hp.trans (ih (by omega))
+
+/-- **`prop:skein-finiteness-bound`, the boxed inequality.** For `q > 1` and
+    `A ≥ 2`, `[A−1]_q! > [2]_q^{A−1}` iff `A ≥ 5`. -/
+theorem q_factorial_exceeds_iff (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 2 ≤ A) :
+    qFactorial q (A - 1) > qInt q 2 ^ (A - 1) ↔ 5 ≤ A := by
+  refine ⟨fun h => ?_, q_factorial_exceeds q hq A⟩
+  by_contra hlt
+  have h1 := (qInt_small_closed q hq).1
+  have h2gt : 1 < qInt q 2 := by
+    rw [h1.symm]; exact qInt_lt_succ q hq 1
+  have f0 : qFactorial q 0 = 1 := by simp [qFactorial]
+  have f1 : qFactorial q 1 = 1 := by rw [qFactorial_succ, f0, h1, one_mul]
+  have f2 : qFactorial q 2 = qInt q 2 := by rw [qFactorial_succ, f1, one_mul]
+  interval_cases A
+  · have h' : qInt q 2 ^ 1 < qFactorial q 1 := h
+    rw [f1, pow_one] at h'
+    linarith
+  · have h' : qInt q 2 ^ 2 < qFactorial q 2 := h
+    rw [f2] at h'
+    nlinarith
+  · exact absurd h (not_lt.mpr (q_factorial_bounded_below_5 q hq).le)
+
+/-- **Statement of `prop:skein-finiteness-bound`.** For `q > 1` and `A ≥ 2`:
+    (i) the Skein polynomial is the product of the traced volumes, `P = ∏ᵢ V̂ᵢ`;
+    (ii) positivity of every traced volume `V̂ᵢ` (`i = 0, …, A−2`) gives `P > 0`;
+    (iii) the boxed inequality `[A−1]_q! > [2]_q^{A−1}` holds exactly when `A ≥ 5`.
+    The comparison with the sign change of the trace of the full normal form is
+    heuristic and is not part of this statement. -/
+theorem skein_finiteness_bound_statement (q : ℝ) (hq : 1 < q) (A : ℕ) (hA : 2 ≤ A) :
+    (∀ V : Fin (A - 1) → ℝ, skeinPoly V = Finset.univ.prod V) ∧
+    (∀ V : Fin (A - 1) → ℝ, (∀ i, 0 < V i) → 0 < skeinPoly V) ∧
+    (qFactorial q (A - 1) > qInt q 2 ^ (A - 1) ↔ 5 ≤ A) :=
+  ⟨skeinPoly_eq_prod, skeinPoly_pos, q_factorial_exceeds_iff q hq A hA⟩
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Transfer matrix eigenvalue ratio = q²

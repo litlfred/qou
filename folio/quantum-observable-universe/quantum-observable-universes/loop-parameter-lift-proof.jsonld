@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-loop-parameter-lift",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:loop-parameter-lift",
+  "kind": "proof",
+  "title": "Proof of the loop-parameter lift",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-loop-parameter-lift"
+  ],
+  "text": "loop-parameter-lift-proof.md",
+  "provenance": "authored"
+}

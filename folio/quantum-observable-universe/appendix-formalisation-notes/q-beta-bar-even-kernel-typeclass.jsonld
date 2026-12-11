@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/conj-q-beta-radius-of-convergence-gate",
     "papers/quantum-observable-universe/blocks/prop-q-beta-q-eq-one-shadow-gate",
     "papers/quantum-observable-universe/blocks/rem-q-beta-direction-sanity-gate",
-    "papers/quantum-observable-universe/blocks/prop-q-beta-c-k-recursion-from-habiro-q-difference"
+    "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference"
   ],
   "cites": [
     "references/jones1987",

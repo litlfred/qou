@@ -12,7 +12,7 @@
   ],
   "label": "prop:magnetic-axial-joint-closure",
   "kind": "proposition",
-  "title": "When one spin-isospin element matches the magnetic ratio and the axial coupling",
+  "title": "Joint closure of the magnetic ratio and the axial coupling",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-constituent-magnetic-moment"
   ],

@@ -252,18 +252,23 @@ def main(argv: list[str]) -> int:
             "count": total_files,
             "witnesses": {k: v["count"] for k, v in sorted(found.items())},
         }
-        with open(BASELINE, "w", encoding="utf-8") as fh:
-            # Provenance stamp (bean qou-4un2): this producer writes its
-            # witness directly, so nothing else records which script made
-            # it -- and a re-run of an unstamped producer DELETES the
-            # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-            import os as _os  # noqa: E402 -- provenance stamp
-            from qou_substrate.witness import WitnessBuilder as _WB
-            payload.setdefault("scriptFile", _os.path.basename(__file__))
-            _WB.stamp_staleness_metadata(
-                payload, script_path=__file__, engine=None, q0_anchor=False)
-            json.dump(payload, fh, indent=2, sort_keys=True)
-            fh.write("\n")
+        # Provenance stamp (bean qou-4un2): this producer writes its
+        # witness directly, so nothing else records which script made
+        # it -- and a re-run of an unstamped producer DELETES the
+        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+        import os as _os  # noqa: E402 -- provenance stamp
+        from qou_substrate.witness import WitnessBuilder as _WB
+        from qou_substrate.witness import atomic_write_json as _atomic_write_json
+        payload.setdefault("scriptFile", _os.path.basename(__file__))
+        _WB.stamp_staleness_metadata(
+            payload, script_path=__file__, engine=None, q0_anchor=False)
+        # sort_keys via a sorted round-trip: atomic_write_json keeps dict order.
+        _atomic_write_json(
+            BASELINE,
+            json.loads(json.dumps(payload, sort_keys=True)),
+            indent=2,
+            ensure_ascii=True,
+        )
         print(f"wrote baseline: {total_files} witnesses, "
               f"{total_asserts} failed assertion(s)")
         return 0

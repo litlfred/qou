@@ -77,8 +77,10 @@ jobs:
           # COPYs lean-toolchain, lakefile.toml, content/<paper>/lean/*
           # and tools/hecke-engine/ from the context root — all of which
           # exist in THIS repo and none of which exist in the platform.
-          # folio-assistant is expected at ./folio-assistant.
-          file: folio-assistant/cat-harness/adapters/mcp-server/Dockerfile
+          # The platform layers are mounted at the repository root
+          # (index.lock.json); the Dockerfile lives in cat-harness-tools
+          # (qou-s12u; the old cat-harness/adapters path no longer exists).
+          file: cat-harness-tools/adapters/mcp-server/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

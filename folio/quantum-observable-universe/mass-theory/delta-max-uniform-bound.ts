@@ -13,7 +13,7 @@ export default proposition({
     "legacy-phi-q-tower",
   ],
   lean: {
-    ref: "qou:QOU.MassEndomorphism.delta_max_uniform_bound",
+    ref: "qou:QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound.delta_max_uniform_bound",
     validation: "not_checked",
   },
   uses: [
@@ -27,6 +27,7 @@ export default proposition({
     "thm:markov-trace-factorization",
   ],
   cites: ["kassel1995", "leitner2026"],
+  proofs: ["prf:delta-max-uniform-bound"],
   computation: {
     engine: "mpmath",
     script: "computations/gram-matrix-dual.py",

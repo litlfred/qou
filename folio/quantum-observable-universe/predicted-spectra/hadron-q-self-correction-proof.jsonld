@@ -14,8 +14,8 @@
   "kind": "proof",
   "title": "Net signed crossing and magnitude of the self-deformation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction",
-    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action",
+    "papers/quantum-observable-universe/blocks/prop-hadron-q-self-correction-sign",
+    "papers/quantum-observable-universe/blocks/def-hadron-q-self-correction",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
   ],
   "text": "hadron-q-self-correction-proof.md",

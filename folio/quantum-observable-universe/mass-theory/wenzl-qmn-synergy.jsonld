@@ -12,7 +12,7 @@
   ],
   "label": "prop:wenzl-qmn-synergy",
   "kind": "proposition",
-  "title": "Wenzl-bridge + q-Murnaghan-Nakayama synergy: $\\mathrm{tr}_M$ on canonical braids in $O(p(n)(\\max\\text{hooks} + n^2))$",
+  "title": "Wenzl-bridge + q-Murnaghan-Nakayama synergy: the character expansion of $\\mathrm{tr}_M$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-recipe-from-partition"
   ],
@@ -32,7 +32,7 @@
     "atom-knot-id",
     "synergy"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.wenzl_qmn_synergy",
+  "leanRef": "qou:QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion",
   "text": "wenzl-qmn-synergy.md",
   "leanSource": "wenzl-qmn-synergy.lean",
   "provenance": "authored"

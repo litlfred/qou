@@ -1,0 +1,5 @@
+{
+  "schema": "ega-sga-remarks-baseline/v1",
+  "note": "Draining ratchet baseline for Franco-Russian pure-mathematics chapters (Spine -> Задачи -> Notes et remarques / Compléments). Lower via --shrink as Batches 1–4 land; never raise counts manually.",
+  "chapters": {}
+}

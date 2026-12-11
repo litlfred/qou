@@ -8,6 +8,7 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
+import QOU.PreTranscription.T2BraidedPreFibre
 
 /-!
 # The square of a Dolbeault–Dirac operator is block-diagonal
@@ -152,5 +153,9 @@ theorem skew_adjoint_of_closed (τ : A →ₗ[K] K) (δ : A →ₗ[K] A)
   rw [trace_ibp τ δ hleib hclosed]; ring
 
 end TraceDuality
+
+export QOU.PreTranscription.T2BraidedPreFibre
+  (biprodOddDirac biprodOddDirac_sq biprodOddDirac_sq_degree_zero
+   scaled_biprodOddDirac_sq_degree_zero)
 
 end QOU.Lichnerowicz.DolbeaultDirac

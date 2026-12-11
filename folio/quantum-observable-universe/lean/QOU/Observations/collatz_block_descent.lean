@@ -3,8 +3,8 @@ import QOU.Observations.QCollatz
 /-!
 # Block descent: the per-step formulation is the wrong shape for `q`-Collatz
 
-Every termination lemma in the corpus — `reaches_cycle_of_descent`,
-`reaches_of_descent_of_forward`, `reaches_cycle_of_descent_domainStable` — demands
+Every per-step termination lemma — `reaches_of_descent_of_forward`, and the
+`QCollatz`-class forms retired on 2026-12-07 — demands
 a measure that descends at **every single step**:
 
     ∀ P, S P → P ≠ attractor → μ (C P) < μ P.
@@ -35,9 +35,8 @@ still follows, by strong induction on `μ`. `reaches_of_descent_of_forward` is t
 `n = 1` case, proved here as `per_step_is_block_descent`, so this is strictly
 weaker rather than merely different.
 
-`reaches_cycle_of_block_descent_domainStable` specialises it to `D∞`, exactly as
-the per-step version does — forward-invariance is again free, since `D∞` is
-closed under iteration (`domainStable_iterate`).
+Its specialisation to the domain-stable cone `D∞` was stated over the conjecture
+class `QCollatz` and was retired with that class on 2026-12-07 (see below).
 
 ## What it does NOT do — and one thing it explicitly does not rescue
 
@@ -130,41 +129,14 @@ theorem block_descent_measure_pos_off_target {α : Type*} (f : α → α) (targe
   obtain ⟨n, _, hlt⟩ := hblock x hx hne
   omega
 
-/-! ## Specialisation to the domain-stable cone -/
+/-! ## Specialisation to the domain-stable cone: retired (2026-12-07)
 
-/-- **`D∞` is closed under iteration**, not merely under one step — the
-    iterated form of `QCollatz.domainStable_forward`. -/
-theorem domainStable_iterate {Skein : Type u} [CommRing Skein]
-    [QCollatz Skein] (P : Skein)
-    (h : QCollatz.domainStable P) (n : ℕ) :
-    QCollatz.domainStable (QCollatz.C^[n] P) := by
-  intro k
-  rw [← Function.iterate_add_apply]
-  exact h (k + n)
-
-/-- **Convergence over `D∞` reduces to BLOCK descent.** The domain-stable
-    counterpart of `reaches_cycle_of_descent_domainStable`, with the weaker
-    hypothesis. Forward-invariance is free, as in the per-step version, because
-    `D∞` is closed under iteration.
-
-    This is the sharpest reduction of the `q`-Collatz convergence half currently
-    in the corpus: the open content is now the existence of a measure that drops
-    *somewhere ahead*, rather than at every step — which is the form the
-    contact-boundary condition `⟨v_[2]⟩ ≥ 2` actually takes. It supplies no such
-    measure. -/
-theorem reaches_cycle_of_block_descent_domainStable {Skein : Type u}
-    [CommRing Skein] [QCollatz Skein] [DecidableEq Skein] (μ : Skein → ℕ)
-    (hblock : ∀ P : Skein, QCollatz.domainStable P →
-      P ≠ QCollatz.attractor →
-      ∃ n : ℕ, μ (QCollatz.C^[n] P) < μ P) :
-    ∀ P : Skein, QCollatz.domainStable P →
-      ∃ k : ℕ, QCollatz.C^[k] P = QCollatz.attractor :=
-  reaches_of_block_descent QCollatz.C QCollatz.attractor
-    QCollatz.domainStable μ
-    (fun P hP hne =>
-      let ⟨n, hn⟩ := hblock P hP hne
-      ⟨n, domainStable_iterate P hP n, hn⟩)
-
+`domainStable_iterate` and `reaches_cycle_of_block_descent_domainStable` stated this
+reduction over the conjecture class `QCollatz`, which was retired to the Recycle Bin
+on the owner's card of 2026-12-07 ("Do all of these"); both declarations are kept at
+`fsh-guts/retired-decls/2026-12-07-owner-proposals/` on the branch
+`cat/cat-harness/fsh-guts`.  The generic `reaches_of_block_descent` above applies to
+any forward-invariant cone, the domain-stable one included. -/
 
 /-! ## What actually follows an odd step — the block picture made precise
 

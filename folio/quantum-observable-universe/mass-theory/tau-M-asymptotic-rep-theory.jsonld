@@ -16,9 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-V21-cos-symmetrization",
     "papers/quantum-observable-universe/blocks/prop-habiro-residue-sum-equivalence",
-    "papers/quantum-observable-universe/blocks/prop-q-beta-categorical-precision-ladder",
+    "papers/quantum-observable-universe/blocks/rem-q-beta-categorical-precision-ladder",
     "papers/quantum-observable-universe/blocks/prop-q-beta-cos-resummation",
-    "papers/quantum-observable-universe/blocks/prop-q-beta-c-k-recursion-from-habiro-q-difference",
+    "papers/quantum-observable-universe/blocks/conj-q-beta-c-k-recursion-from-habiro-q-difference",
     "papers/quantum-observable-universe/blocks/prop-hecke-1d-irrep-closed-form-character"
   ],
   "cites": [

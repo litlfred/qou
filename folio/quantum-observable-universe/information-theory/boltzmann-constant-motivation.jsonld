@@ -12,7 +12,7 @@
   ],
   "label": "rem:boltzmann-constant-motivation",
   "kind": "remark",
-  "title": "Why the Boltzmann constant is set to unity",
+  "title": "Units with the Boltzmann constant equal to one",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-boltzmann-constant",
     "papers/quantum-observable-universe/blocks/def-quantum-temperature"

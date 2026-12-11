@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "20083bbf01af",
+          "ts": "21890d7734df",
+          "lean": "246c3f769d01",
+          "lean_statement": "f4530f8e9dae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-observations-drain-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:57:20.272Z",
+        "reviewed_sha": "590d8293eba90fc9bf27dd6d95c8fdce86d280b5",
+        "notes": "Independent review (observations drain, bean qou-dtrs). Narrative proof: (i) cited surface topology, null-homologous iff separating and separating curve essential iff neither side a disk (Epstein 1966), reduces the embedding to two one-boundary complements of genera h1, h2; (ii) Euler additivity gives 4 = (k-1) + h1 + h2, essential iff h1, h2 >= 1, so 1 <= k <= 3; (iii) element orders of S5 are {1,...,6}, even ones 2k with k in {1,2,3}. Lean three_generations_even_ladder proves (ii) as ConfigBEssential 4 k <-> k in {1,2,3} (configB_euler, configB_iff) and (iii) as ConfigBEssential 4 k <-> exists sigma in S5 of order 2k (via perm_five_orderOf), sorry-free. Step (i) is the same cited input on both sides (stated in the Lean docstring), not a hidden gap. The final 'hence three generations' is conditional on SeparatingEssentialGenerationBridge, matching the md's 'if'."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T23:57:20.272Z"
+}

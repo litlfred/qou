@@ -1,19 +1,7 @@
-**(1)** From the cyclotomic factorisation
-$X^8 - 1 \;=\; \prod_{k=0}^{7}\,(X - \zeta_8^k)$,
-dividing by $(X - 1)$ gives
-$X^7 + X^6 + \cdots + 1 \;=\; \prod_{k=1}^{7}\,(X - \zeta_8^k).$
-Evaluating at $X = 1$: LHS $= 8$ and RHS $= \prod_{k=1}^{7}\,(1 - \zeta_8^k)
-= (\zeta_8;\zeta_8)_7$, so $(\zeta_8;\zeta_8)_7 = 8$. ∎
+All three identities come from one fact: a primitive 8th root of unity $\zeta$ is a root of $X^8 - 1$ and of no $X^k - 1$ with $1 \le k \le 7$. Item (1) evaluates the factorisation of $X^8 - 1$ at $X = 1$, item (2) reads the order of $\sigma_i$ off its two eigenvalues, and item (3) uses $\zeta^4 = -1$. Only these properties of $\zeta$ are used, so the argument holds in any field $R$ containing a primitive 8th root of unity, and in particular for $\zeta_8 = e^{i\pi/4}$.
 
-**(2)** Since $\zeta_8 = e^{2\pi i / 8}$ is a primitive 8th root of unity,
-$\zeta_8^k = 1$ iff $8 \mid k$, so $\zeta_8^k \neq 1$ for $1 \leq k \leq 7$.
-The Hecke quadratic relation $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ at
-$q = \zeta_8$ gives eigenvalues $\sigma_i \in \{\zeta_8, -\zeta_8^{-1}\}$.
-Both eigenvalues have order $8$: $\zeta_8$ directly, and
-$-\zeta_8^{-1} = \zeta_8^4 \cdot \zeta_8^{-1} = \zeta_8^3$ which is also
-a primitive 8th root of unity. The order of $\sigma_i$ is therefore
-$\mathrm{lcm}(8, 8) = 8$. ∎
+**(1)** The eight powers $\zeta^k$, $0 \le k \le 7$, are distinct roots of $X^8 - 1$, so $X^8 - 1 = \prod_{k=0}^{7}(X - \zeta^k)$. Dividing by the factor $X - 1$ leaves $X^7 + X^6 + \cdots + 1 = \prod_{k=1}^{7}(X - \zeta^k)$. At $X = 1$ the left side is $8$ and the right side is $\prod_{k=1}^{7}(1 - \zeta^k) = (\zeta;\zeta)_7$, so $(\zeta;\zeta)_7 = 8$.
 
-**(3)** At $q = \zeta_8$, $q^4 = (e^{i\pi/4})^4 = e^{i\pi} = -1$, so
-$q^4 = -1 = q^{-4}$, giving $q^4 - q^{-4} = 0$. Since $q - q^{-1} \neq 0$
-(as $\zeta_8 \neq \pm 1$), $[4]_q = 0/(q - q^{-1}) = 0$. ∎
+**(2)** Primitivity means $\zeta^k = 1$ exactly when $8 \mid k$, so $\zeta^k \neq 1$ for $1 \le k \le 7$. In any $R$-algebra $A$, let $\sigma \in A$ satisfy $\sigma^2 = h\,\sigma + 1$ with $h := \zeta - \zeta^{-1}$. Since $\zeta^4 = -1$ (from $(\zeta^4)^2 = \zeta^8 = 1$ and $\zeta^4 \neq 1$), it follows that $h^2 = (\zeta^4 - 2\zeta^2 + 1)/\zeta^2 = -2$, so $\sigma^4 = (h\,\sigma + 1)^2 = (h^3 + 2h)\sigma + (h^2 + 1) = -1$ and hence $\sigma^8 = (\sigma^4)^2 = 1$. Conversely, given an $R$-algebra homomorphism $\varphi \colon A \to R$ with $\varphi(\sigma) = \zeta$ (for $A = H_n(\zeta)$, $n \ge 2$, the trivial one-dimensional representation sending $\sigma_i \mapsto \zeta$), evaluating $\varphi$ gives $\varphi(\sigma^k) = \zeta^k \neq 1$ for $1 \le k \le 7$, so no smaller positive power of $\sigma$ is $1$. Thus $\mathrm{ord}(\sigma) = 8$.
+
+**(3)** Since $(\zeta^4)^2 = 1$ and $\zeta^4 \neq 1$, it follows that $\zeta^4 = -1$, and so also $\zeta^{-4} = -1$. Thus $q^4 - q^{-4} = 0$ at $q = \zeta$, while $q - q^{-1} \neq 0$ because $\zeta^2 \neq 1$. Hence $[4]_q = 0$ at $q = \zeta$. $\square$

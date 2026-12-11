@@ -39,7 +39,7 @@
     "right-hand-rule",
     "temperley-lieb"
   ],
-  "leanRef": "qou:QOU.Core.Suq2NetworkElectrodynamics.suq2_network_electrodynamics_package",
+  "leanRef": "qou:QOU.Core.Suq2NetworkElectrodynamics.suq2_network_electrodynamics_full",
   "text": "suq2-kirchhoff-gyrator-right-hand-rule.md",
   "provenance": "authored"
 }

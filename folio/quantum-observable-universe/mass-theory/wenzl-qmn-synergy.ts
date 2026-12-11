@@ -6,9 +6,9 @@ export default proposition({
   ],
   label: "prop:wenzl-qmn-synergy",
   title:
-    "Wenzl-bridge + q-Murnaghan-Nakayama synergy: $\\mathrm{tr}_M$ on canonical braids in $O(p(n)(\\max\\text{hooks} + n^2))$",
+    "Wenzl-bridge + q-Murnaghan-Nakayama synergy: the character expansion of $\\mathrm{tr}_M$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.wenzl_qmn_synergy",
+    ref: "qou:QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion",
     validation: "not_checked",
   },
   uses: ["prop:y-lambda-recipe-from-partition"],

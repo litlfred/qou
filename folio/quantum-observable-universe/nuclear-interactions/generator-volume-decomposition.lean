@@ -230,4 +230,94 @@ theorem generator_volume_decomposition_log {A : Type*} [Ring A] [Algebra ℝ A]
   intro i hi
   exact abs_ne_zero.mpr (hV i hi)
 
+/-- **Non-ordered counterexample (`σ₀ σ₁ σ₀`).** For any cyclic linear trace `tr` on an `R`-algebra
+`A` satisfying `tr(x y) = tr(y x)`, Hecke quadratic `s₀ * s₀ = h • s₀ + 1`, `tr s₁ = z`, and
+`tr (s₀ * s₁) = z ^ 2`, returning to `s₀` after `s₁` yields `tr (s₀ * s₁ * s₀) = h * z ^ 2 + z`,
+which differs from `z ^ 3` whenever `z * (1 + h * z - z ^ 2) ≠ 0` (in particular at the canonical
+Markov weight `z = q ^ 3 / (q ^ 2 + 1)` for every `q > 0`). -/
+theorem non_ordered_sigma010_trace {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (tr : A →ₗ[R] R) (s₀ s₁ : A) (h z : R)
+    (hcyc : ∀ x y : A, tr (x * y) = tr (y * x))
+    (hs₀ : s₀ * s₀ = h • s₀ + 1)
+    (htr_s₁ : tr s₁ = z)
+    (htr_s₀s₁ : tr (s₀ * s₁) = z ^ 2) :
+    tr (s₀ * s₁ * s₀) = h * z ^ 2 + z ∧
+      (h * z ^ 2 + z) - z ^ 3 = z * (1 + h * z - z ^ 2) := by
+  refine ⟨?_, by ring⟩
+  have h1 : tr (s₀ * s₁ * s₀) = tr (s₀ * (s₀ * s₁)) := by
+    simpa [mul_assoc] using hcyc (s₀ * s₁) s₀
+  have h2 : s₀ * (s₀ * s₁) = (h • s₀ + 1) * s₁ := by
+    rw [← mul_assoc, hs₀]
+  rw [h1, h2, add_mul, smul_mul_assoc, one_mul, map_add, map_smul, htr_s₀s₁, htr_s₁, smul_eq_mul]
+
+/-- At the canonical Markov weight `z = q³/(q² + 1)` with `h = q - q⁻¹` and `q > 0`,
+`h z² + z ≠ z³` (`(h z² + z) - z³ = q³(q⁴ + q² + 1) / (q² + 1)³ > 0`). -/
+theorem non_ordered_sigma010_ne_cube_at_zD {q : ℝ} (hq : 0 < q) :
+    let h := q - q⁻¹
+    let z := q ^ 3 / (q ^ 2 + 1)
+    h * z ^ 2 + z ≠ z ^ 3 := by
+  dsimp only
+  have hq0 : q ≠ 0 := hq.ne'
+  have hd : q ^ 2 + 1 ≠ 0 := by positivity
+  intro heq
+  have hdiff : ((q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) ^ 2 + q ^ 3 / (q ^ 2 + 1)) -
+      (q ^ 3 / (q ^ 2 + 1)) ^ 3 = q ^ 3 * (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 3 := by
+    field_simp [hq0, hd]
+    ring
+  have hpos : 0 < q ^ 3 * (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 3 := by positivity
+  linarith
+
+/-- **Total crossing step count across `A` generators matches `binom(A, 2)`.** -/
+theorem total_crossing_steps_eq_choose_two (n : ℕ) :
+    (∑ i ∈ Finset.range n, (n - 1 - i)) = n.choose 2 := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+      rw [Finset.sum_range_succ', Nat.choose_succ_succ, Nat.choose_one_right]
+      have hconv : (∑ x ∈ Finset.range k, (k + 1 - 1 - (x + 1))) =
+          ∑ x ∈ Finset.range k, (k - 1 - x) := by
+        refine Finset.sum_congr rfl fun x _ => ?_
+        omega
+      have h0 : k + 1 - 1 - 0 = k := by omega
+      rw [hconv, h0, ih]
+      exact Nat.add_comm (k.choose 2) k
+
+/-- **Complete Package (`prop:generator-volume-decomposition`):**
+Conjoins `2 × 2` Hecke transfer reduction, `[CommRing R]` ordered-word Markov-trace factorisation,
+logarithmic volume sum over `ℝ`, non-ordered `σ₀ σ₁ σ₀` counterexample `tr_M(σ₀σ₁σ₀) = h z² + z ≠ z³`,
+and exact total step count `∑_{i < n} (n - 1 - i) = binom(n, 2)`. -/
+theorem generator_volume_decomposition_complete :
+    (∀ {R A : Type} [CommRing R] [Ring A] [Algebra R A] (s : A) (h a b c d : R),
+      s * s = h • s + 1 →
+        (a • s + b • (1 : A)) * (c • s + d • (1 : A)) =
+          (a * c * h + a * d + b * c) • s + (a * c + b * d) • (1 : A)) ∧
+    (∀ {R A : Type} [CommRing R] [Ring A] [Algebra R A]
+      (tr : A →ₗ[R] R) (s : ℕ → A) (z : R),
+      tr 1 = 1 →
+      (∀ n, ∀ x ∈ Algebra.adjoin R (s '' {i | i < n}), tr (x * s n) = z * tr x) →
+      ∀ (a b : ℕ → R) (m : ℕ),
+        tr (orderedWord s a b m) = ∏ i ∈ Finset.range m, (z * a i + b i)) ∧
+    (∀ {A : Type} [Ring A] [Algebra ℝ A]
+      (tr : A →ₗ[ℝ] ℝ) (s : ℕ → A) (z : ℝ),
+      tr 1 = 1 →
+      (∀ n, ∀ x ∈ Algebra.adjoin ℝ (s '' {i | i < n}), tr (x * s n) = z * tr x) →
+      ∀ (a b : ℕ → ℝ) (m : ℕ),
+        (∀ i ∈ Finset.range m, z * a i + b i ≠ 0) →
+        Real.log |tr (orderedWord s a b m)| = ∑ i ∈ Finset.range m, Real.log |z * a i + b i|) ∧
+    (∀ {R A : Type} [CommRing R] [Ring A] [Algebra R A]
+      (tr : A →ₗ[R] R) (s₀ s₁ : A) (h z : R),
+      (∀ x y : A, tr (x * y) = tr (y * x)) →
+      s₀ * s₀ = h • s₀ + 1 → tr s₁ = z → tr (s₀ * s₁) = z ^ 2 →
+      tr (s₀ * s₁ * s₀) = h * z ^ 2 + z) ∧
+    (∀ q : ℝ, 0 < q →
+      (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) ^ 2 + (q ^ 3 / (q ^ 2 + 1)) ≠
+        (q ^ 3 / (q ^ 2 + 1)) ^ 3) ∧
+    (∀ n : ℕ, (∑ i ∈ Finset.range n, (n - 1 - i)) = n.choose 2) :=
+  ⟨fun s h a b c d hs => hecke_transfer_step s h a b c d hs,
+   fun tr s z h1 hm a b m => generator_volume_decomposition_ordered tr s z h1 hm a b m,
+   fun tr s z h1 hm a b m hV => generator_volume_decomposition_log tr s z h1 hm a b m hV,
+   fun tr s₀ s₁ h z hc hs h1 h2 => (non_ordered_sigma010_trace tr s₀ s₁ h z hc hs h1 h2).1,
+   fun _ hq => non_ordered_sigma010_ne_cube_at_zD hq,
+   total_crossing_steps_eq_choose_two⟩
+
 end QOU.Archimedean

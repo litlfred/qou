@@ -1,0 +1,5 @@
+Evaluating the Markov trace on the longest three-strand word $\sigma_0 \sigma_1 \sigma_0$ requires a quadratic Hecke reduction that departs from naive multiplicative power laws. Equipping $H_3(q)$ with the bilinear pairing $\langle x, y \rangle = \mathrm{tr}_M(xy)$ produces a six-by-six Frobenius Gram matrix whose dual basis $K^\vee$ extracts individual normal-form coordinates from traced braid closures.
+
+Over a generic commutative base ring, two-strand spectral idempotents exhaust the electromagnetic sub-channel without leaving phantom nilpotent residuals. On three strands, the Borromean braid $\beta_{\mathrm{Bor}}$ factors into two commuting pure-braid squares, permitting a closed-form Markov evaluation.
+
+Cyclic invariance of $\mathrm{tr}_M$ simultaneously imposes a sharp algebraic obstruction: no trace functional on $H_3(q)$ can distinguish conjugate flavor embeddings that share identical cycle spectra. Separating such states requires either representation-projected weights or non-cyclic boundary pairings.

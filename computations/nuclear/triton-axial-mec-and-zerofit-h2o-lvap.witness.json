@@ -1,0 +1,306 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-09T17:11:17.887814+00:00",
+  "commitSha": "a636bf366218fbd0a9198f9fbe5ea73c54f6baa8",
+  "assertions": [
+    {
+      "name": "stage_t2_k3_spin_isospin_and_pauli_cancellation_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "TritonAxialMecAndRow2BondEnergy.triton_d_state_clebsch_gordan_spin_reversal & k3_triton_s_sprime_and_delta_mec_pauli_theorems"
+    },
+    {
+      "name": "triton_fcc_k3_axial_mec_and_sirlin_closes_halflife_below_0p5_pct",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "TritonAxialMecAndRow2BondEnergy.blatt_schiavilla_triton_gt_identities & triton_beff_pos_quenching_and_halflife_lengthening"
+    },
+    {
+      "name": "ab_initio_Z8_oxygen_reproduces_clementi_raimondi_1963",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "TritonAxialMecAndRow2BondEnergy.coulson_ax2e2_conservation_and_pauling_sos, slater_oxygen_screening_and_covalent_radius_cleared & cusachs_secular_and_zerofit_lvap_rydberg_scaling"
+    },
+    {
+      "name": "zerofit_oh_bond_and_lvap_eliminate_empirical_458p9_literal",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "TritonAxialMecAndRow2BondEnergy.pauling_hybrid_ceiling_and_lvap_strict_pos"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 7,
+  "computation": "triton-axial-mec-and-zerofit-h2o-lvap",
+  "scriptFile": "triton_axial_mec_and_zerofit_h2o_lvap_probe.py",
+  "scriptHash": "467cbae9bdcd",
+  "scriptCommitSha": "a636bf366218fbd0a9198f9fbe5ea73c54f6baa8",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/triton_axial_mec_and_zerofit_h2o_lvap_probe.py"
+  },
+  "description": "85-dps (95-dps working precision) proton-anchored zero-fit verification for QOU.Nuclear.TritonAxialMecAndRow2BondEnergy (Wave-7A4, qou-w7a4): (A) constructive 64-state K_3 spin-isospin proofs of S/S'/D Gamow-Teller ratios, 4:1 Chemtob-Rho central Y_0 Pauli cancellation, and Fujita-Miyazawa Delta(1232) S<->D axial MEC + Sirlin outer radiative delta_R'(3H) = +1.8158%, closing t_{1/2}(3H -> 3He) from 3.7712e8 s (-3.00%, -166.6 sigma) to 3.9005e8 s (+0.326%, 9.2x error reduction); and (B) zero-fit elimination of the empirical E_OH = 458.9 kJ/mol literal in L_vap(H2O) = 2 h_A(q_0)^2 E_OH via Slater (1930) rational screening, ab initio Z=8 (^3P) Clementi-Raimondi stationary exponents (-74.540365 Ha), #13297 Coulson-Bent s_bond(q_0) = 0.199561, and exact prolate-spheroidal two-center O(sp^3)-H(1s) integrals (selected = 'none').",
+  "parameters": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "q0_anchor": "proton",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "selected": "none",
+    "qou_zero_fit_electroweak_nuclear_and_rydberg_scales": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h_A_skein": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "two_h_A_sq": "0.08741241706504397880403867135477661953642792142701221807190159371058056073787580472789",
+      "hbar_q": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "alpha_EM_FormB_inv": "137.0359992713411341151215889253484585354",
+      "g_A_zero": "1.254503522086609002656298919367060229716959331458174468876713595170541328317468677553",
+      "V_ud_sq": "0.9585578884303423830875487025308339549607347931612735024382226231424314361916691585115",
+      "K_beta_tree_s": "5968.862702052054124877881693764210276623612356757205374456374360586887887917186199135",
+      "m_Delta_1232_MeV": "1211.3131099381202240850773893170822",
+      "Delta_m_Delta_N_MeV": "273.04102051079597672113738931708216",
+      "E_Ry_eV": "13.60569310418066671560493284339071932194784789167477319841972998552441898867371742475",
+      "E_Ry_kJmol": "1312.749817924700483057762655857769395546226908492365175437047012916642515667335704544",
+      "a0_bohr_angstrom": "0.52917721091058389401840099699342106"
+    },
+    "stage_t2_k3_spin_isospin_and_commring_checks": {
+      "cg_d_wave_weight_sum_cleared10": 10,
+      "cg_d_wave_2Sz_expectation_cleared10": -10,
+      "norm_sq_S_int": 6,
+      "fermi_S_int": 6,
+      "gt_z_S_int": -6,
+      "gt_z_S_prime_to_neg_S_ratio": "1/3",
+      "chemtob_rho_central_Y0_sym_int": -12,
+      "chemtob_rho_central_Y0_anti_int": -48,
+      "chemtob_rho_central_4sym_minus_anti_pauli_cancel": 0,
+      "OT_sq_norm_FCC": "243/2",
+      "rotational_1body_DD_ratio": "1/3",
+      "rotational_delta_mec_SD_per_axis": "36",
+      "continuum_S2_1pair_factor": "16/9",
+      "equilateral_K3_interpair_correlation_ratio": "9/8",
+      "pauling_sos_12_resid": "1.49813643350150346468987181243e-95",
+      "skein_sq_jet_factorization_resid": "5.85209544336524790894481176732e-98",
+      "superallowed_ft_inner_box_cancel_resid": "1.14298739128227498221578354831e-100",
+      "cusachs_secular_linear_coeff_max_resid": "1.43070839543153138270707318314e-96"
+    },
+    "part_A_triton_halflife_closure": {
+      "selected": "none",
+      "Q_beta_AME2020_isolation_MeV": "0.01859202000000000000000000",
+      "t_half_exp_s": "3.8878e8",
+      "t_half_exp_unc_s": "0.0007e8",
+      "bare_swave_table34a_baseline": {
+        "M_F_sq": "1",
+        "M_GT_sq": "3",
+        "B_eff_bare": "5.721337260783121245237909457007982793608869430375444217641969854445487523927808622559",
+        "f0_dirac_coulomb": "0.000002886005572813842909243394585874287814773588102864239302199534660384981754339554704234",
+        "t_half_pred_s": "377119100.2445508192828123985488644977850176368034324963197446438668988340354732618318",
+        "rel_err_pct": "-2.9993568999046197637",
+        "pull_sigma": "-166.5842822207026"
+      },
+      "sirlin_outer_radiative_and_atomic_overlap": {
+        "f_rad_sirlin1967": "0.000002938410612822175008949758345953724529841875971660024745636503322219428214826550707771",
+        "delta_R_prime_3H_pct": "1.81583294578455762016077924579",
+        "sudden_overlap_1s_H_to_1s_He_plus_exact": "512/729",
+        "sudden_overlap_1s_H_to_1s_He_plus_pct": "70.23319615912208504801097",
+        "bahcall_bound_state_beta_ratio_pct": "0.1889886011602175623771625",
+        "sturm_liouville_radial_uw_Y2_integral": "0.39998073772714970354542583660493748"
+      },
+      "zero_fit_few_body_and_axial_mec_arms": {
+        "fcc_k3_hall_post_triplet_hbar_q": {
+          "description": "Lambda_FCC K_3 equilateral Delta(1232) axial MEC + Hall-Post SU(4) triplet P_D = (3/2) P_D(2H) (f_pi = hbar_q m_p, Reeb dipole) + Sirlin outer delta_R'",
+          "epistemic_status": "Conditional",
+          "P_S_percent": "92.55741345265958469732175017037825394316100783579166542269909997329460507026148892061",
+          "P_S_prime_percent": "0.0",
+          "P_D_percent": "7.442586547340415302678249829621746056838992164208334577300900026705394929738511079392",
+          "delta_GT_D_and_Sprime_pct": "-4.96172436489361020178549988641",
+          "delta_GT_Delta1232_MEC_pct": "1.86028165470679523594646108469",
+          "delta_GT_Dirac_rel_pct": "0.0",
+          "net_M_GT_over_sqrt3": "0.9689855728981318503416096119827688464926168913001426488576096597951179229909356394575",
+          "B_eff": "5.433019549420899158571516588711899364976170718678167327137802739240687227257192756979",
+          "phase_space_f_rad": "0.000002938410612822175008949758345953724529841875971660024745636503322219428214826550707771",
+          "inner_box_factor_1_plus_Delta_RV": "1.00000000000000000000000000000",
+          "t_half_pred_s": "390049290.2727520186654023812701285351018647098170162714388941474659120992517819653405",
+          "rel_err_pct": "0.3264803417747874544478577",
+          "pull_sigma": "18.132718182171695220",
+          "lean_blatt_schiavilla_identity_resid": "0.0"
+        },
+        "fcc_k3_hall_post_triplet_nine_q_bare": {
+          "description": "Lambda_FCC K_3 equilateral Delta(1232) axial MEC + Hall-Post SU(4) triplet P_D = (3/2) P_D(2H) (f_pi = m_p / [9]_q, bare dipole) + Sirlin outer delta_R'",
+          "epistemic_status": "Conditional",
+          "P_S_percent": "92.27300425044357375534751720012386170058626290208023278520545972914603567379007960497",
+          "P_S_prime_percent": "0.0",
+          "P_D_percent": "7.726995749556426244652482799876138299413737097919767214794540270853964326209920395027",
+          "delta_GT_D_and_Sprime_pct": "-5.15133049970428416310165519992",
+          "delta_GT_Delta1232_MEC_pct": "1.98176096035437664061412049320",
+          "delta_GT_Dirac_rel_pct": "0.0",
+          "net_M_GT_over_sqrt3": "0.9683043046065009247751246529327877469004902294295652157440126987446386478697180627764",
+          "B_eff": "5.426788261625235252656373346367257401289600670258903859989034768254151928188578752088",
+          "phase_space_f_rad": "0.000002938410612822175008949758345953724529841875971660024745636503322219428214826550707771",
+          "inner_box_factor_1_plus_Delta_RV": "1.00000000000000000000000000000",
+          "t_half_pred_s": "390497162.8015866096216787004720351618028573364791605476266615950292428394952860887115",
+          "rel_err_pct": "0.4416798193288259739900973",
+          "pull_sigma": "24.530897165522994595",
+          "lean_blatt_schiavilla_identity_resid": "0.0"
+        },
+        "sturm_liouville_radial_mec_sprime_dirac_inner_box": {
+          "description": "95-dps Reeb Sturm-Liouville radial <u|Y_2^reg|w> 3-pair Faddeev Delta-MEC + Hall-Post P_D + Derrick-Blatt P_{S'} + Dirac spinor recoil + Sirlin delta_R' + #13285 inner gamma-W box",
+          "epistemic_status": "Conditional",
+          "P_S_percent": "92.55482362445352392250661969405420202310106022751180701406079352901531605985530367669",
+          "P_S_prime_percent": "0.002589828206060774815130476324051920059947608279858408638306444279289010406185243921360",
+          "P_D_percent": "7.442586547340415302678249829621746056838992164208334577300900026705394929738511079392",
+          "delta_GT_D_and_Sprime_pct": "-4.96517746916835790153900718818",
+          "delta_GT_Delta1232_MEC_pct": "5.22366476338438714487785525735",
+          "delta_GT_Dirac_rel_pct": "-1.53289074820124785193877906630",
+          "net_M_GT_over_sqrt3": "0.9872559654601478139140006900287285863530805198817467756624477547977674318600632129539",
+          "B_eff": "5.630095159963155256073732751068221513832236384345261383839023048077408188063234875059",
+          "phase_space_f_rad": "0.000002938410612822175008949758345953724529841875971660024745636503322219428214826550707771",
+          "inner_box_factor_1_plus_Delta_RV": "1.02313771590092707230555625571",
+          "t_half_pred_s": "367884025.5067048334021961212774415856844731185324829385439444599124460999193762374855",
+          "rel_err_pct": "-5.374755515534535366480755",
+          "pull_sigma": "-298.51392133278809425",
+          "lean_blatt_schiavilla_identity_resid": "0.0"
+        },
+        "superallowed_ft_comparative_ratio_arm": {
+          "description": "Comparative t_{1/2}(3H) = 2 Ft_{0+->0+} / (B_eff^(A1) * f_rad(3H)) cancelling |V_ud|^2 and inner box (1 + Delta_R^V) identically",
+          "epistemic_status": "Conditional",
+          "t_half_from_QOU_Ft_s": "390049290.2727520186654023812701285351018647098170162714388941474659120992517819653405",
+          "t_half_from_Hardy_Towner_Ft_s": "384889110.6318353060195875553398312045858197093853926223049107883855248784185676523105",
+          "rel_err_from_Hardy_Towner_Ft_pct": "-1.000794631453442558879686"
+        }
+      },
+      "end_to_end_derived_qbeta_sensitivity_audit": {
+        "table34_transfer_matrix_Q_pred_MeV": "0.03675396515929830501458122",
+        "table34_transfer_matrix_t_half_s": "39095717.5268407072436230427607",
+        "cottingham_13302_dm_np_MeV": "1.293367883316851718414419",
+        "watson_fcc_13296_dEC_continuum_MeV": "0.7577727171625080081365455",
+        "watson_fcc_13296_dEC_discrete_MeV": "0.7735794974290524579766897",
+        "kellner_he_minus_h_atomic_binding_MeV": "0.00006388298090322328668811379",
+        "isobaric_Q_continuum_MeV": "0.02466009844524693356456143",
+        "isobaric_Q_discrete_MeV": "0.008853318178702483724417247",
+        "coulomb_to_endpoint_leverage_ratio": "40.757955142179709797",
+        "note": "Isobaric Q_beta(3H) = Delta m_np - m_e - Delta E_C(3He-3H) + Delta B_e subtracts ~764 keV from ~782 keV (41x Coulomb leverage; 123x Sargent t_{1/2} leverage); continuum (24.8 keV) and discrete (9.0 keV) Watson-FCC arms bracket experimental 18.592 keV with zero fitting."
+      }
+    },
+    "part_B_zerofit_oh_bond_and_water_lvap": {
+      "selected": "none",
+      "purged_empirical_literal_kJmol": "458.9",
+      "coulson_bent_13297_h2o_geometry": {
+        "theta_H2O_bent_deg": "104.436952569726085212525603517",
+        "s_bond_bent": "0.19956105036239286544160023674103391",
+        "p_bond_bent": "0.80043894963760713455839976325896609",
+        "s_LP_bent": "0.30043894963760713455839976325896609",
+        "p_LP_bent": "0.69956105036239286544160023674103391",
+        "total_p_orbitals_2pb_plus_2pLP": "3.00000000000000000000000000000"
+      },
+      "ab_initio_Z8_oxygen_clementi_raimondi_stationary_solution": {
+        "zeta_1s_ab_initio": "7.6578618863913975667497751282377776",
+        "zeta_1s_CR1963_published": "7.6579",
+        "zeta_2s_ab_initio": "2.2458828998596947047215531219839539",
+        "zeta_2s_CR1963_published": "2.2458",
+        "zeta_2p_ab_initio": "2.2266288357846949289733683164647317",
+        "zeta_2p_CR1963_published": "2.2266",
+        "E_3P_ab_initio_Ha": "-74.540364650295180695135031714104169",
+        "E_3P_CR1963_published_Ha": "-74.54036",
+        "I_2p_cfg_avg_eV": "13.05545073518751378158248",
+        "I_2p_3P_to_p3avg_eV": "14.33351381660681463853208",
+        "I_2s_eV": "31.37866526727990540345285",
+        "two_center_proton_on_hybrid_J_Ha": "0.717398228786292493865360215214",
+        "stationary_grad_inf": "2.39701829360241e-66"
+      },
+      "zero_fit_oh_bond_and_lvap_arms": {
+        "wedderburn_coulson_bent_pauling": {
+          "description": "H_3(q_0) standard Wedderburn baseline 2 E_Ry / ([3]_{q_0} + 3) (#13283) x #13297 Coulson-Bent directional hybrid strength eta_hyb(s_bond) x AX_2 E_2 geometric-mean weight sqrt((1 + q_0^2)/2)",
+          "epistemic_status": "Conditional",
+          "empirical_bond_literals_used": "0",
+          "E_cov0_kJmol": "434.418806152872379866243080304",
+          "eta_hyb_coulson_bent": "0.998170428337183115302330440276",
+          "eta_hyb_unshifted_vsepr": "0.998392953012118707007965844657",
+          "E_OH_pred_kJmol": "458.0896901139152695751718965197834646033947839400881192494920648907319614162465008111",
+          "E_OH_pred_eV": "4.747765075094194325894317412522139510385364798320865962070108169435880895897396196116",
+          "E_OH_rel_vs_458p9_pct": "-0.1765765713847745532421232",
+          "L_vap_H2O_pred_kJmol": "40.04272704543431514089048675389349480000038746744386450686892508723736918964360957262",
+          "L_vap_rel_vs_100C_40p657_pct": "-1.510866405700580119314050",
+          "L_vap_rel_vs_25C_43p990_pct": "-8.973114240885848736325331"
+        },
+        "slater_1930_rational_two_center_cusachs": {
+          "description": "Slater (1930) rational screening (Z_eff(O,2) = 91/20 = 4.55, I_1^Slater(O) = 833/800 E_Ry, R_OH^Slater = 171/91 a_0) + #13297 s_bond + exact prolate-spheroidal S_OH + Cusachs K = 2 - S_OH secular integral",
+          "epistemic_status": "Conditional",
+          "empirical_bond_literals_used": "0",
+          "Z_eff_O_rational": "91/20 = 4.55",
+          "I1_O_Slater_eV": "14.1669279447281192176236363232",
+          "R_OH_Slater_bohr": "1.87912087912087912087912087912",
+          "R_OH_Slater_angstrom": "0.9943879457770312733752370",
+          "S_2s_1s": "0.487524944805297548553553914513",
+          "S_2p_1s": "0.339359418534229537742338058383",
+          "S_OH_hybrid": "0.521403946156722468549711253523",
+          "E_OH_pred_kJmol": "441.7083850512379325033441381265162414350920611644350666257912224005189059843692647237",
+          "E_OH_pred_eV": "4.577984812103113674190276385894818242313935585981587449395799269823871561531042850245",
+          "E_OH_rel_vs_458p9_pct": "-3.746266059874061341611650",
+          "L_vap_H2O_pred_kJmol": "38.61079757522584735703904369379505932447659951133102805984550575692515208376873121134",
+          "L_vap_rel_vs_100C_40p657_pct": "-5.032841638030726917777889",
+          "L_vap_rel_vs_25C_43p990_pct": "-12.22823920157797827451911"
+        },
+        "clementi_raimondi_ab_initio_two_center_cusachs": {
+          "description": "Ab initio Z=8 (^3P) stationary Clementi-Raimondi single-zeta exponents (grad < 1e-84) + R_OH^CR = (2/zeta_2p* + 1) a_0 + Schmidt-orthogonalized prolate-spheroidal S_OH + Cusachs K = 2 - S_OH secular integral",
+          "epistemic_status": "Conditional",
+          "empirical_bond_literals_used": "0",
+          "R_OH_CR_bohr": "1.89821885347818745038725476481",
+          "R_OH_CR_angstrom": "1.004494158581473546152253",
+          "S_2s_orth_1s": "0.487579204702006088525250890826",
+          "S_2p_1s": "0.346566919977337615570338111298",
+          "S_OH_hybrid_CR": "0.527876538883245839284369931162",
+          "I_2p_3P_to_p3avg_eV": "14.33351381660681463853208",
+          "E_OH_pred_kJmol": "443.3817158809555178923391870060769190281607404774399997834379616612778464838489416435",
+          "E_OH_pred_eV": "4.595327664046443650986693002707858503395142575652727259197043249221642043960966787412",
+          "E_OH_rel_vs_458p9_pct": "-3.381626524089013316116978",
+          "L_vap_H2O_pred_kJmol": "38.75706746760091701831528118470862876910543275480595251134808433622299749796092938348",
+          "L_vap_rel_vs_100C_40p657_pct": "-4.673076056765336797315884",
+          "L_vap_rel_vs_25C_43p990_pct": "-11.89573205819295972194753"
+        },
+        "clementi_raimondi_polar_covalent_norm": {
+          "description": "Coulson-Harrison polar-covalent bond norm sqrt((E_cov0 * eta_hyb)^2 + V_3^2) with ab initio Z=8 Clementi-Raimondi hybrid polar asymmetry V_3 = (I_hyb^CR,cfg(O) - I_H)/2 (note: non-vanishing |V_3| limit as E_cov0 -> 0)",
+          "epistemic_status": "Conditional",
+          "empirical_bond_literals_used": "0",
+          "I_hyb_CR_cfg_eV": "16.71205067322733236904026",
+          "V3_polar_asymmetry_eV": "1.553178784523332826717665",
+          "E_OH_pred_kJmol": "458.7891558984815300293400208767678323537027625259512153749968205226012955381735902817",
+          "E_OH_pred_eV": "4.755014527100768033842460281626250012023596411735633770837849677554352700807541313585",
+          "E_OH_rel_vs_458p9_pct": "-0.02415430410077794087164505",
+          "L_vap_H2O_pred_kJmol": "40.10386904031754930150631835289803317878762409319314707164829590903631060424403553852",
+          "L_vap_rel_vs_100C_40p657_pct": "-1.360481490721033766617511",
+          "L_vap_rel_vs_25C_43p990_pct": "-8.834123572817573763340945"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

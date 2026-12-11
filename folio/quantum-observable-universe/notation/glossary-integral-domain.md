@@ -1,1 +1,1 @@
-**:defterm[Integral domain]{#integral-domain}.** An integral domain is a nontrivial ring ($0 \neq 1$) with no zero divisors: $ab = 0$ implies $a = 0$ or $b = 0$. Mathlib's `IsDomain` does not require commutativity; in this paper the rings so named are commutative.
+**:defterm[Integral domain]{#integral-domain}.** An integral domain is a nontrivial ring ($0 \neq 1$) with no zero divisors: $ab = 0$ implies $a = 0$ or $b = 0$. In this paper every integral domain is taken to be commutative.

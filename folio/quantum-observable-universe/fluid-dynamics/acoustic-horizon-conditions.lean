@@ -93,7 +93,13 @@ theorem acoustic_horizon_conditions [ctx : AcousticHorizonContext] :
     ctx.mach = 1 :=
   (acoustic_horizon_criterion_iff).mp ctx.transonic
 
-/-- **Non-degeneracy + energy condition** hold on the horizon surface. -/
+/-- **Non-degeneracy + energy condition** hold on the horizon surface.
+
+    Not derived here: this returns the class fields
+    `AcousticHorizonContext.nondegenerate` and
+    `AcousticHorizonContext.energy_condition` as they are, so the content
+    is carried by that hypothesis. A derivation is pending (§3b
+    placeholder). -/
 -- Ref: [leitner2026] prop:acoustic-horizon-conditions
 def acoustic_horizon_regularity [ctx : AcousticHorizonContext] :
     ctx.gradMachSq ≠ 0 ∧ 0 ≤ ctx.T00 :=

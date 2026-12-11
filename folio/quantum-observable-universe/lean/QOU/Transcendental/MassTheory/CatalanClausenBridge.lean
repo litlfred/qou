@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
-import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.CatalanClausenBridge.SummableCatalanSummand
 
 /-!
 # QOU.Archimedean.CatalanClausenBridge — the two Catalan definitions agree
@@ -37,43 +36,17 @@ improper integrand, and still correctly classified External by
 the *other* half of that identity's bridge, so the residual gap is now exactly the
 integral representation and nothing else.
 
-Archimedean step: T2 `catalan_G_eq_Cl_2_pi_div_two` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
--/
+The earlier steps of this file are a chain of modules under `CatalanClausenBridge/`, one
+archimedean step each (issue #12834).
 
+Archimedean step: T1 catalan_G_eq_Cl_2_pi_div_two
+-/
 open Real QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
 open _root_.ClausenFunctionMathlibFiller
 
 namespace QOU.Archimedean
 open _root_.BlochWignerLobachevsky _root_.DilogReflection _root_.ConstantOffOnePoint
 open _root_.ClausenFunctionMathlibFiller
-
-
-theorem cos_nat_mul_pi' (k : Nat) : Real.cos ((k : Real) * Real.pi) = (-1)^k := by
-  induction k with
-  | zero => simp
-  | succ n ih =>
-      have : ((n+1 : Nat) : Real) * Real.pi = (n : Real) * Real.pi + Real.pi := by
-        push_cast; ring
-      rw [this, Real.cos_add_pi, ih]; ring
-
--- summability of the Catalan summand, as its own step
-theorem summable_catalan_summand :
-    Summable (fun k : Nat => (-1 : Real)^k / (2*(k : Real)+1)^2) := by
-  have hbase : Summable (fun n : Nat => 1 / ((n + 1 : Nat) : Real) ^ 2) :=
-    (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr one_lt_two)
-  refine Summable.of_abs ?_
-  refine Summable.of_nonneg_of_le (fun k => abs_nonneg _) (fun k => ?_) hbase
-  have hk : (0 : Real) <= (k : Real) := k.cast_nonneg
-  have hpos : (0 : Real) < ((k : Real) + 1)^2 := by positivity
-  have h1 : |(-1 : Real)^k / (2*(k : Real)+1)^2| = 1 / (2*(k : Real)+1)^2 := by
-    rw [abs_div, abs_pow, abs_neg, abs_one, one_pow,
-        abs_of_nonneg (by positivity : (0:Real) <= (2*(k : Real)+1)^2)]
-  rw [h1]
-  have h2 : (1 : Real) / (((k : Nat) + 1 : Nat) : Real)^2 = 1 / ((k : Real)+1)^2 := by
-    push_cast; ring
-  rw [h2]
-  apply one_div_le_one_div_of_le hpos
-  nlinarith [hk]
 
 theorem catalan_G_eq_Cl_2_pi_div_two : catalan_G = Cl_2 (Real.pi / 2) := by
   set f : Nat -> Real := fun k => Real.sin (((k : Real) + 1) * (Real.pi/2)) / ((k : Real) + 1)^2

@@ -41,6 +41,11 @@ output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.sc
 > §"Delegate the install to a sub-agent" near the foot of this file) so the
 > main task is not blocked on a multi-minute toolchain fetch + mathlib build.
 
+> **Warm cache first** (owner, 2026-12-07): before compiling paper modules, check
+> the newest `lake-cache/qou-v4-24-0*` branch is warm for your files; if not, claim
+> the refresh on a bean with an ETA and a failure deadline, build, and publish it.
+> Recipe: [`qou-environment`](qou-environment.md) §"Step −1".
+
 ## Architecture
 
 All MCP functionality — including Lean tools — is served through a single

@@ -5,16 +5,21 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-q-logarithm-unique",
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-logarithm-unique-argument",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:q-logarithm-unique",
-  "kind": "proof",
-  "title": "Proof of uniqueness of the $q$-logarithm primitive",
+  "label": "rem:q-logarithm-unique-argument",
+  "kind": "remark",
+  "title": "Uniqueness of the $q$-logarithm: what additivity gives, and the one-variable model",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-logarithm-unique"
+    "papers/quantum-observable-universe/blocks/conj-q-logarithm-unique",
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-exists"
+  ],
+  "tags": [
+    "partial-results",
+    "conjecture-support"
   ],
   "text": "q-logarithm-unique-proof.md",
   "provenance": "authored"

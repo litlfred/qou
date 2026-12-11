@@ -20,5 +20,6 @@ export default remark({
       body:
         "The dual Laplace spectrum is now proved in Lean: `dual_min_poly`, `dual_min_poly_minimal`, `trace_pow` and `multiplicities_unique` in `QOU/BringsSurface/BringDualLaplacianSpectrum.lean`, on the face Laplacian `lap2` of `BringAmpereWire.lean` (standard axioms only). The step from minimal polynomial and traces to multiplicities uses the spectral theorem for a real symmetric matrix and the rationality of the characteristic polynomial, stated not re-proved. The S5 types of the dual eigenspaces are an exact computation (`docs/audits/2026-12-07-bring-tower-exact-spectrum/isotypic.py`), not yet in Lean. The matrix-tree step to the two spanning-tree counts is cited, not formalised. PR #12788.",
     },
+    { kind: "note", date: "2026-12-09", body: "Relocated from the block prose by the one-voice drain (qou-6dtd): Matches the dimension of $H^1(\\text{Bring}; \\mathbb{R})$ proved in Lean." },
   ],
 });

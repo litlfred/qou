@@ -1,0 +1,807 @@
+{
+  "$schema": "qou-simulators-index/v1",
+  "generatedBy": "bun scripts/simulators-index.ts (do not edit by hand)",
+  "contract": "simulators/lib/qou-sim.js",
+  "docs": "simulators/README.md",
+  "simulators": [
+    {
+      "ref": "sim:beta-decay-braid",
+      "title": "Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices",
+      "page": "simulators/beta_decay_braid.html",
+      "block": "folio/quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.ts",
+      "uses": [
+        "def:categorical-neutron",
+        "def:transfer-matrix-operator"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Neutron $\\beta^-$ decay braid insertion",
+          "params": {
+            "q": 1.11,
+            "view": "full",
+            "decay": "-",
+            "labels": true
+          }
+        }
+      ],
+      "url": "simulators/beta_decay_braid.html?q=1.11&view=full&decay=-&labels=true",
+      "contract": true,
+      "figure": "#braid-svg",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:beta-decay-halflife",
+      "title": "Beta-Decay Half-Life Simulator",
+      "page": "simulators/beta_decay_halflife.html",
+      "block": "folio/quantum-observable-universe/observations/beta-decay-simulator.ts",
+      "uses": [
+        "cor:spectral-decomposition-qvalue",
+        "def:transfer-matrix-operator"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Tritium $\\beta^-$ decay at canonical $q$",
+          "params": {
+            "q": 1.11,
+            "nucleus": "3H",
+            "mode": "from-q",
+            "showShellCorrection": false
+          }
+        },
+        {
+          "name": "carbon-14",
+          "title": "Carbon-14 $\\beta^-$ decay",
+          "params": {
+            "q": 1.11,
+            "nucleus": "14C",
+            "mode": "from-q",
+            "showShellCorrection": true
+          }
+        },
+        {
+          "name": "experimental-q",
+          "title": "Experimental $Q$-values (all benchmarks)",
+          "params": {
+            "q": 1.11,
+            "nucleus": "3H",
+            "mode": "from-Qexp",
+            "showShellCorrection": false
+          }
+        }
+      ],
+      "url": "simulators/beta_decay_halflife.html?q=1.11&nucleus=3H&mode=from-q&showShellCorrection=false",
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": true,
+      "engine": "JavaScript in the page",
+      "fetches": [
+        "computations/codata-masses.witness.json"
+      ],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:braid-closure",
+      "title": "Closed braid in the solid torus: components, period and rotor geometry",
+      "page": "simulators/braid_closure.html",
+      "block": "folio/quantum-observable-universe/braids-and-knots/braid-closure-sim.ts",
+      "uses": [
+        "prop:braid-closure-geometry"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Proton lift word (11 letters, B_3)",
+          "params": {
+            "word": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0"
+          }
+        }
+      ],
+      "url": "simulators/braid_closure.html?word=s0+s1%5E-1+s0+s1%5E-1+s0+s1%5E-1+s0+s0+s1+s0+s0",
+      "contract": false,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:brings-surface",
+      "title": "Bring's Surface Simulator",
+      "page": "simulators/brings_surface.html",
+      "block": "folio/quantum-observable-universe/observations/brings-surface-simulator.ts",
+      "uses": [
+        "def:quaternionic-spectral-resolvents"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Standard resolvent view",
+          "params": {
+            "rMin": 0.12,
+            "rMax": 2.5,
+            "deltaR": 0.14,
+            "deltaZeta": 0.09,
+            "N": 18,
+            "projection": "omega",
+            "showSurface": true,
+            "showGrid": true,
+            "autoRotate": true
+          }
+        },
+        {
+          "name": "high-precision",
+          "title": "High-precision ($N = 28$)",
+          "params": {
+            "rMin": 0.05,
+            "rMax": 4,
+            "deltaR": 0.06,
+            "deltaZeta": 0.04,
+            "N": 28,
+            "projection": "omega",
+            "showSurface": true,
+            "showGrid": true,
+            "autoRotate": false
+          }
+        },
+        {
+          "name": "wide-range",
+          "title": "Wide radial range",
+          "params": {
+            "rMin": 0.02,
+            "rMax": 6,
+            "deltaR": 0.14,
+            "deltaZeta": 0.09,
+            "N": 18,
+            "projection": "omega",
+            "showSurface": true,
+            "showGrid": true,
+            "autoRotate": true
+          }
+        }
+      ],
+      "url": "simulators/brings_surface.html?rMin=0.12&rMax=2.5&deltaR=0.14&deltaZeta=0.09&N=18&projection=omega&showSurface=true&showGrid=true&autoRotate=true",
+      "contract": false,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:descent-rate-probe",
+      "title": "Empirical descent-rate probe (SYT-cell pairs)",
+      "page": "simulators/descent_rate_probe.html",
+      "block": "folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts",
+      "uses": [
+        "rem:mass-tower-syt-cells"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "β(d) across distances",
+          "params": {
+            "atom": "proton",
+            "n_max": 12
+          }
+        }
+      ],
+      "url": null,
+      "contract": false
+    },
+    {
+      "ref": "sim:double-slit-analytical",
+      "title": "Double-Slit Analytical Simulator",
+      "page": "simulators/double_slit_simulator.html",
+      "block": "folio/quantum-observable-universe/observations/double-slit-analytical.ts",
+      "uses": [
+        "prop:local-aether-q",
+        "def:categorical-dirac-operator",
+        "prop:variational-equations"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Bach 2013 electrons (600 eV)",
+          "params": {
+            "q": 1,
+            "a": 50,
+            "d": 280,
+            "lambda": 50,
+            "reebRatio": 0,
+            "showStandard": true,
+            "showEnvelope": false,
+            "showBachData": true
+          }
+        },
+        {
+          "name": "fullerene",
+          "title": "$\\mathrm{C}_{60}$ fullerene",
+          "params": {
+            "q": 1.15,
+            "a": 50,
+            "d": 280,
+            "lambda": 2.5,
+            "reebRatio": 0.25,
+            "showStandard": true,
+            "showEnvelope": true,
+            "showBachData": false
+          }
+        },
+        {
+          "name": "classical",
+          "title": "Classical limit ($q = 1$)",
+          "params": {
+            "q": 1,
+            "a": 50,
+            "d": 280,
+            "lambda": 50,
+            "reebRatio": 0,
+            "showStandard": true,
+            "showEnvelope": false,
+            "showBachData": false
+          }
+        },
+        {
+          "name": "visible-photon",
+          "title": "Visible photon ($\\lambda = 500\\,\\mathrm{nm}$)",
+          "params": {
+            "q": 1.005,
+            "a": 100,
+            "d": 500,
+            "lambda": 500,
+            "reebRatio": 0.05,
+            "showStandard": true,
+            "showEnvelope": true,
+            "showBachData": false
+          }
+        }
+      ],
+      "url": "simulators/double_slit_simulator.html?q=1&a=50&d=280&lambda=50&reebRatio=0&showStandard=true&showEnvelope=false&showBachData=true",
+      "contract": true,
+      "figure": "#plot",
+      "capture": null,
+      "empiricalInputs": true,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:facet-split-net",
+      "title": "Facet split net",
+      "page": "simulators/facet_split_net.html",
+      "block": "folio/quantum-observable-universe/quantum-networks-and-entanglement/facet-split-net-sim.ts",
+      "uses": [
+        "prop:facet-stellar-area-split"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "All three views, depth 1, Kennelly q-barycentre, $q = 1.1$",
+          "params": {
+            "view": "all",
+            "depth": 1,
+            "centre": "qbary",
+            "q": 1.1
+          }
+        },
+        {
+          "name": "net-depth-2",
+          "title": "Unfolded net, depth 2, Kennelly q-barycentre, $q = 1.1$",
+          "params": {
+            "view": "net",
+            "depth": 2,
+            "centre": "qbary",
+            "q": 1.1
+          }
+        }
+      ],
+      "url": "simulators/facet_split_net.html?view=all&depth=1&centre=qbary&q=1.1",
+      "contract": true,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/probes/facet-subdivision/sqrt3_tet_probe.py"
+      ]
+    },
+    {
+      "ref": "sim:knot-atom-diagrams",
+      "title": "Knot Diagrams of Light Atoms ($Z \\leq 4$)",
+      "page": "simulators/knot_atom_diagrams.html",
+      "block": "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-atom-diagrams-sim.ts",
+      "uses": [
+        "rem:knot-atom-diagrams"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Light atom knot diagrams (H, He, Li, Be)",
+          "params": {
+            "display": "all"
+          }
+        }
+      ],
+      "url": "simulators/knot_atom_diagrams.html?display=all",
+      "contract": false,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:knot-periodic-table",
+      "title": "Knot-Centric Periodic Table with Beta Decay",
+      "page": "simulators/knot_periodic_table.html",
+      "block": "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table-sim.ts",
+      "uses": [
+        "prop:shell-structure-eigenvalues",
+        "prop:knot-particle-correspondence",
+        "prop:fermion-boson-knot-link"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Sub-shell layout, coloured by electron block",
+          "params": {
+            "layout": "standard",
+            "color": "block",
+            "columns": 18,
+            "filter": "none",
+            "q": 1.11
+          }
+        },
+        {
+          "name": "magic-numbers",
+          "title": "Magic numbers highlighted",
+          "params": {
+            "layout": "standard",
+            "color": "shell",
+            "filter": "magic",
+            "q": 1.11
+          }
+        },
+        {
+          "name": "binding-energy",
+          "title": "Binding energy gradient",
+          "params": {
+            "layout": "standard",
+            "color": "binding",
+            "filter": "none",
+            "q": 1.11
+          }
+        },
+        {
+          "name": "alpha-clusters",
+          "title": "Alpha sub-link count",
+          "params": {
+            "layout": "standard",
+            "color": "alpha",
+            "filter": "none",
+            "q": 1.11
+          }
+        },
+        {
+          "name": "transfer-matrix",
+          "title": "Transfer matrix complexity (Skein polynomial degree)",
+          "params": {
+            "layout": "standard",
+            "color": "skein-deg",
+            "filter": "all",
+            "q": 1.11
+          }
+        },
+        {
+          "name": "shell-eigenvalues",
+          "title": "Shell eigenvalue $\\lambda_+^n$ at outermost shell",
+          "params": {
+            "layout": "knot-centric",
+            "color": "lambda",
+            "filter": "all",
+            "q": 1.11
+          }
+        }
+      ],
+      "url": "simulators/knot_periodic_table.html?layout=standard&color=block&columns=18&filter=none&q=1.11",
+      "contract": false,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
+      "engine": "JavaScript in the page",
+      "fetches": [
+        "computations/ame-2020-binding-energies.witness.json"
+      ],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:multi-level-jet-sum",
+      "title": "Multi-level jet-sum visualiser",
+      "page": "simulators/multi_level_jet_sum.html",
+      "block": "folio/quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.ts",
+      "uses": [
+        "rem:mass-tower-syt-cells"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Jet-sum levels for light atoms",
+          "params": {
+            "atom": "deuteron",
+            "levels": 6
+          }
+        }
+      ],
+      "url": null,
+      "contract": false
+    },
+    {
+      "ref": "sim:q-double-slit",
+      "title": "q-Deformed Double-Slit Simulator",
+      "page": "simulators/q_double_slit.html",
+      "block": "folio/quantum-observable-universe/observations/q-double-slit.ts",
+      "uses": [
+        "prop:local-aether-q",
+        "def:categorical-dirac-operator",
+        "def:localized-knot"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Default: moderate q-deformation",
+          "params": {
+            "q": 1.1099785827513808,
+            "D": 0.5,
+            "d": 100,
+            "w": 50,
+            "lambda": 500,
+            "w0": 1,
+            "volK": 7.327724,
+            "torsion": 1,
+            "rate": 10,
+            "speed": 4
+          }
+        },
+        {
+          "name": "classical",
+          "title": "Classical limit (q = 1)",
+          "params": {
+            "q": 1,
+            "D": 0.5,
+            "d": 100,
+            "w": 50,
+            "lambda": 500,
+            "w0": 1,
+            "volK": 0,
+            "torsion": 0,
+            "rate": 10,
+            "speed": 4
+          }
+        },
+        {
+          "name": "heavy-atom",
+          "title": "Heavy atom: large q-deformation",
+          "params": {
+            "q": 1.35,
+            "D": 0.5,
+            "d": 100,
+            "w": 50,
+            "lambda": 500,
+            "w0": 1,
+            "volK": 12,
+            "torsion": 2.5,
+            "rate": 10,
+            "speed": 4
+          }
+        }
+      ],
+      "url": "simulators/q_double_slit.html?q=1.1099785827513808&D=0.5&d=100&w=50&lambda=500&w0=1&volK=7.327724&torsion=1&rate=10&speed=4",
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": true,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:quantum-brings-surface",
+      "title": "Quantum Bring's Surface Simulator",
+      "page": "simulators/quantum_brings_surface.html",
+      "block": "folio/quantum-observable-universe/observations/quantum-brings-surface.ts",
+      "uses": [
+        "def:quaternionic-spectral-resolvents",
+        "prop:color-elliptic",
+        "def:color-tube-coordinates"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Chiral tube overview",
+          "params": {
+            "rMin": 0.12,
+            "rMax": 2.5,
+            "deltaR": 0.14,
+            "deltaZeta": 0.09,
+            "N": 18,
+            "projection": "omega",
+            "showSurface": true,
+            "showGrid": true,
+            "showChiral": true,
+            "autoRotate": true
+          }
+        },
+        {
+          "name": "julia-set",
+          "title": "Julia set analysis",
+          "params": {
+            "rMin": 0.12,
+            "rMax": 2.5,
+            "deltaR": 0.14,
+            "deltaZeta": 0.09,
+            "N": 18,
+            "projection": "omega",
+            "showSurface": true,
+            "showGrid": false,
+            "showChiral": false,
+            "showJulia": true,
+            "autoRotate": false
+          }
+        },
+        {
+          "name": "weierstrass",
+          "title": "Weierstrass invariants",
+          "params": {
+            "rMin": 0.12,
+            "rMax": 2.5,
+            "deltaR": 0.14,
+            "deltaZeta": 0.09,
+            "N": 18,
+            "projection": "omega",
+            "showSurface": true,
+            "showGrid": true,
+            "showChiral": false,
+            "showWeierstrass": true,
+            "autoRotate": false
+          }
+        }
+      ],
+      "url": "simulators/quantum_brings_surface.html?rMin=0.12&rMax=2.5&deltaR=0.14&deltaZeta=0.09&N=18&projection=omega&showSurface=true&showGrid=true&showChiral=true&autoRotate=true",
+      "contract": false,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:ring-mesh-stepper",
+      "title": "Ring Mesh Stepper",
+      "page": "simulators/qou_ring_mesh.html",
+      "block": "folio/visualizer/overview/ring-mesh-stepper-sim.ts",
+      "uses": [
+        "prop:kron-reduction"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Square grid, integers mod 101, $q = 3$",
+          "params": {
+            "scene": "grid",
+            "model": "step",
+            "mod": 101,
+            "q": 3
+          }
+        },
+        {
+          "name": "slit-60-steps",
+          "title": "Double slit after 60 pressure steps, integers mod 101, $q = 3$",
+          "params": {
+            "scene": "slit",
+            "model": "step",
+            "mod": 101,
+            "q": 3,
+            "rule": "pressure",
+            "steps": 60
+          }
+        },
+        {
+          "name": "bring-kirchhoff",
+          "title": "Bring map graph as an electrical network, integers mod 101",
+          "params": {
+            "scene": "bring",
+            "model": "kirchhoff",
+            "mod": 101,
+            "q": 3
+          }
+        }
+      ],
+      "url": "simulators/qou_ring_mesh.html?scene=grid&model=step&mod=101&q=3",
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "qou-mesh (wasm, crates/qou-mesh)",
+      "fetches": [],
+      "mirrors": [
+        "crates/qou-mesh",
+        "crates/qou-mesh-wasm"
+      ]
+    },
+    {
+      "ref": "sim:valley-stability",
+      "title": "Valley of stability: beta-stability curve vs integer lattice",
+      "page": "simulators/valley_stability.html",
+      "block": "folio/quantum-observable-universe/predicted-spectra/valley-stability.ts",
+      "uses": [
+        "rem:valley-table"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Default: valley of stability",
+          "params": {
+            "q": 1.1099785827513808,
+            "view": "pn"
+          }
+        }
+      ],
+      "url": "simulators/valley_stability.html?q=1.1099785827513808&view=pn",
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": true,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "ref": "sim:viz-double-slit",
+      "title": "Double slit on a finite-ring mesh (Rust/WASM)",
+      "page": "simulators/qou_ring_mesh.html",
+      "block": "folio/visualizer/overview/viz-double-slit-sim.ts",
+      "uses": [
+        "quantum-observable-universe:prop:discrete-quantum-pressure"
+      ],
+      "views": [
+        {
+          "name": "slit-mod-101",
+          "title": "Two openings, integers mod 101, pressure step",
+          "params": {
+            "scene": "slit",
+            "mod": 101,
+            "q": 3
+          }
+        },
+        {
+          "name": "slit-mod-12",
+          "title": "Two openings, integers mod 12 (zero divisors)",
+          "params": {
+            "scene": "slit",
+            "mod": 12,
+            "q": 5
+          }
+        },
+        {
+          "name": "slit-kirchhoff",
+          "title": "Two openings as an electrical network",
+          "params": {
+            "scene": "slit",
+            "mod": 101,
+            "model": "kirchhoff"
+          }
+        }
+      ],
+      "url": "simulators/qou_ring_mesh.html?scene=slit&mod=101&q=3",
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "qou-mesh (wasm, crates/qou-mesh)",
+      "fetches": [],
+      "mirrors": [
+        "crates/qou-mesh",
+        "crates/qou-mesh-wasm"
+      ]
+    },
+    {
+      "ref": "sim:viz-particle-network",
+      "title": "Networks and braid-word reconnection on a finite ring (Rust/WASM)",
+      "page": "simulators/qou_ring_mesh.html",
+      "block": "folio/visualizer/overview/viz-particle-network-sim.ts",
+      "uses": [
+        "quantum-observable-universe:def:electrical-network",
+        "quantum-observable-universe:prop:discrete-quantum-pressure"
+      ],
+      "views": [
+        {
+          "name": "borromean-flip",
+          "title": "Borromean braid word, third letter flipped",
+          "params": {
+            "scene": "bring",
+            "model": "kirchhoff",
+            "word": "1 -2 1 -2 1 -2",
+            "strands": 3,
+            "flip": 2
+          }
+        },
+        {
+          "name": "hopf",
+          "title": "Hopf link: one linking number",
+          "params": {
+            "scene": "k4",
+            "model": "kirchhoff",
+            "word": "1 1",
+            "strands": 2
+          }
+        },
+        {
+          "name": "bring-network",
+          "title": "Bring's graph as a network (edge resistance 29/60)",
+          "params": {
+            "scene": "bring",
+            "model": "kirchhoff"
+          }
+        }
+      ],
+      "url": "simulators/qou_ring_mesh.html?scene=bring&model=kirchhoff&word=1+-2+1+-2+1+-2&strands=3&flip=2",
+      "contract": true,
+      "figure": "#cv",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "qou-mesh (wasm, crates/qou-mesh)",
+      "fetches": [],
+      "mirrors": [
+        "crates/qou-mesh",
+        "crates/qou-mesh-wasm"
+      ]
+    }
+  ],
+  "pagesWithoutBlock": [
+    {
+      "page": "simulators/hadron_fold_stepper.html",
+      "contract": false,
+      "registers": null,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    },
+    {
+      "page": "simulators/q_tetrahedra.html",
+      "contract": false,
+      "registers": null,
+      "figure": null,
+      "capture": null,
+      "empiricalInputs": null,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": []
+    }
+  ],
+  "findings": [
+    "sim:braid-closure: simulators/braid_closure.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
+    "sim:brings-surface: simulators/brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
+    "sim:descent-rate-probe: page simulators/descent_rate_probe.html does not exist (folio/quantum-observable-universe/mass-theory/descent-rate-probe-sim.ts)",
+    "sim:knot-atom-diagrams: simulators/knot_atom_diagrams.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
+    "sim:knot-periodic-table: simulators/knot_periodic_table.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
+    "sim:multi-level-jet-sum: page simulators/multi_level_jet_sum.html does not exist (folio/quantum-observable-universe/mass-theory/multi-level-jet-sum-sim.ts)",
+    "sim:quantum-brings-surface: simulators/quantum_brings_surface.html does not speak the QouSim contract (no QouSim.register / lib/qou-sim.js)",
+    "simulators/hadron_fold_stepper.html: no sim: block names this page",
+    "simulators/q_tetrahedra.html: no sim: block names this page"
+  ]
+}
