@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-prime-tests-are-frobenius-tests",
+  "cites": [
+    "references/bailliewagstaff1980"
+  ],
   "tags": [
     "primality",
     "frobenius-test",

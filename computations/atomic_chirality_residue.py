@@ -156,6 +156,73 @@ def _process(args):
     return (lam_t, depth, w_lam, chi, log_abs_chi, sign_chi, is_chir)
 
 
+# ── Optional checkpoint / resume (owner card 2026-12-11) ─────────────────────
+# Set QOU_ACR_CHECKPOINT=/path/file.jsonl to record every finished partition
+# and to skip, on a re-run, the partitions already recorded. An environment
+# variable rather than a flag, so the witness `invocation.argv` is unchanged.
+# Each record stores the worker's return value EXACTLY: every mpf as its
+# (sign, mantissa, exponent, bitcount) tuple, so a resumed value is the same
+# number bit for bit. A record is reused only when the isotope, the partition,
+# the signed word, the working precision and the q0 string all match. Results
+# are put back in job order before aggregation, which is the order a
+# one-worker pool returns them in; so a resumed run aggregates the same list.
+import os as _os  # noqa: E402
+
+_CKPT_PATH = _os.environ.get("QOU_ACR_CHECKPOINT")
+
+
+def _mpf_to_rec(x):
+    sign, man, exp, bc = x._mpf_
+    return [sign, str(man), exp, bc]
+
+
+def _rec_to_mpf(r):
+    sign, man, exp, bc = r
+    return mp.mp.make_mpf((sign, int(man), exp, bc))
+
+
+def _ckpt_key(name, lam, signed_word, dps, q0_str):
+    return json.dumps([name, list(lam), signed_word, dps, q0_str])
+
+
+def _ckpt_encode(r):
+    if r is None:
+        return None
+    lam_t, depth, w, chi, lac, sgn, is_chir = r
+    return [list(lam_t), depth, _mpf_to_rec(w), _mpf_to_rec(chi),
+            _mpf_to_rec(lac), sgn, bool(is_chir)]
+
+
+def _ckpt_decode(e):
+    if e is None:
+        return None
+    lam_t, depth, w, chi, lac, sgn, is_chir = e
+    return (tuple(lam_t), depth, _rec_to_mpf(w), _rec_to_mpf(chi),
+            _rec_to_mpf(lac), sgn, is_chir)
+
+
+def _ckpt_load():
+    done = {}
+    if _CKPT_PATH and Path(_CKPT_PATH).is_file():
+        for line in Path(_CKPT_PATH).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                done[rec["key"]] = rec["result"]
+    return done
+
+
+def _ckpt_append(fh, key, r):
+    fh.write(json.dumps({"key": key, "result": _ckpt_encode(r)}) + "\n")
+    fh.flush()
+    _os.fsync(fh.fileno())
+
+
+def _indexed_job(arg):
+    """Pool wrapper: carry the job index through `imap_unordered`."""
+    idx, job = arg
+    return idx, _process(job)
+
+
 def main():
     print("=" * 100)
     print("ATOMIC CHIRALITY RESIDUE SCANNER")
@@ -212,15 +279,35 @@ def main():
         # prevent. Order does not matter: every consumer below re-derives the
         # partition from the returned tuple.
         t_iso = time.time()
-        results = []
-        with Pool(n_workers) as pool:
-            for i, r in enumerate(pool.imap_unordered(_process, jobs), 1):
-                results.append(r)
-                if i % 5 == 0 or i == len(jobs):
-                    el = time.time() - t_iso
-                    eta = el / i * (len(jobs) - i)
-                    print(f"    [{name} n={n}] {i}/{len(jobs)} partitions  "
-                          f"{el:6.1f}s elapsed, ~{eta:6.1f}s left", flush=True)
+        keys = [_ckpt_key(name, j[0], signed_word, j[4], j[3]) for j in jobs]
+        done = _ckpt_load()
+        by_index = {}
+        for idx, k in enumerate(keys):
+            if k in done:
+                by_index[idx] = _ckpt_decode(done[k])
+        todo = [idx for idx in range(len(jobs)) if idx not in by_index]
+        if by_index:
+            print(f"    [{name} n={n}] resumed {len(by_index)}/{len(jobs)} "
+                  f"partitions from {_CKPT_PATH}", flush=True)
+
+        ckpt_fh = open(_CKPT_PATH, "a", encoding="utf-8") if _CKPT_PATH else None
+        try:
+            with Pool(n_workers) as pool:
+                for i, (idx, r) in enumerate(pool.imap_unordered(_indexed_job, [(idx, jobs[idx]) for idx in todo]), 1):
+                    by_index[idx] = r
+                    is_err = r is not None and r[0] == "__error__"
+                    if ckpt_fh is not None and not is_err:
+                        _ckpt_append(ckpt_fh, keys[idx], r)
+                    if i % 5 == 0 or i == len(todo):
+                        el = time.time() - t_iso
+                        eta = el / i * (len(todo) - i)
+                        print(f"    [{name} n={n}] {len(by_index)}/{len(jobs)} partitions  "
+                              f"{el:6.1f}s elapsed, ~{eta:6.1f}s left", flush=True)
+        finally:
+            if ckpt_fh is not None:
+                ckpt_fh.close()
+        # Job order (= a one-worker pool's return order), resumed or not.
+        results = [by_index[idx] for idx in range(len(jobs))]
 
         # Per-depth aggregation, with chirality vs. non-chirality split
         per_depth = {}  # depth -> {'chir': [...], 'non_chir': [...]}

@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0760",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Retire the abstract `MarkovTrace` / `WedderburnDecomposition` / `WenzlBridge` trio of `QOU.Mathlib.HeckeAlgebra` to fsh-guts; drop the Lean ref of `rem:no-goedel-closed-chains`…",
+  "decides": "Apply the three content changes the sweep left for you?",
+  "statement": "Retire the abstract `MarkovTrace` / `WedderburnDecomposition` / `WenzlBridge` trio of `QOU.Mathlib.HeckeAlgebra` to fsh-guts; drop the Lean ref of `rem:no-goedel-closed-chains`; point `prop:aether-massive-regime` at `QOU.OneDim.one_lt_anisotropy`.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Apply all three",
+      "chosen": true
+    },
+    {
+      "label": "Only the two Lean refs",
+      "chosen": false
+    },
+    {
+      "label": "None for now",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L68",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L68",
+      "quote": "Apply all three"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-ar7f"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-4nlc"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mhzl"
+    },
+    {
+      "kind": "file",
+      "ref": "beans qou-ar7f, qou-4nlc, qou-mhzl; fsh-guts `retired-lean/HeckeTemperleyLieb`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 68"
+    }
+  ],
+  "summary": "Retire the abstract `MarkovTrace` / `WedderburnDecomposition` / `WenzlBridge` trio of `QOU.Mathlib.HeckeAlgebra` to fsh-guts; drop the Lean ref of `rem:no-goedel-closed-chains`…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L68",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

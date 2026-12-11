@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-photon-threading-mass",
+  "@id": "papers/quantum-observable-universe/blocks/conj-photon-threading-mass",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:photon-threading-mass",
-  "kind": "proposition",
+  "label": "conj:photon-threading-mass",
+  "kind": "conjecture",
   "title": "Mass as photon threading cost",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mass-identity",
@@ -26,7 +26,7 @@
     "yekutieli",
     "speed-of-light"
   ],
-  "leanRef": "qou:QOU.InformationTheory.photon_threading_mass",
+  "leanRef": "qou:QOU.Information.PhotonThreadingMassContext",
   "text": "photon-threading-mass.md",
   "provenance": "authored"
 }

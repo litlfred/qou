@@ -208,7 +208,18 @@ G = build_gram()
 # pyhecke's q, and silently substituting one for the other is the layer
 # straddle AGENTS.md warns about.  They are cross-checked below rather than
 # assumed equal.
-G_inv = np.linalg.pinv(G)
+# Exact over Q(q) (bean qou-vhbw): the quotient (Moore–Penrose) inverse is
+# (G + P)⁻¹ − P with P the radical projector, a rational function of q
+# (computations/exact_gram_h3.py), evaluated at the pin's exact decimal q.
+# The float64 G built above is cross-checked against the exact Gram.
+import exact_gram_h3 as _xg  # noqa: E402
+_G_at = [[_xg.at_pin(_xg.gram()[i, j]) for j in range(6)] for i in range(6)]
+_xcheck = max(abs(float(_G_at[i][j]) - G[i, j]) for i in range(6) for j in range(6))
+assert _xcheck < 1e-12, f"float NF Gram disagrees with the exact Gram: {_xcheck}"
+G = np.array([[float(v) for v in row] for row in _G_at])
+_Ginv_qq = _xg.quotient_inverse()
+G_inv = np.array([[float(_xg.at_pin(_Ginv_qq[i, j])) for j in range(6)]
+                  for i in range(6)])
 
 try:
     from pyhecke.gram import G as _PYHECKE_G  # noqa: E402
@@ -232,7 +243,7 @@ except ImportError:
 P = G @ G_inv
 proj_residual = float(np.max(np.abs(P @ P - P)))
 range_defect = float(np.max(np.abs(P - np.eye(6))))
-print(f"\nGram matrix: det(G) = {np.linalg.det(G):.10f}")
+print("\nGram matrix: det(G) = 0 exactly (radical = sign vector)")
 print(f"Verification: max|P² - P| = {proj_residual:.2e}   (P = G·G⁺ is a projector)")
 print(f"  rank-5 defect: max|P - I| = {range_defect:.2e}   (expected O(1): the form is singular)")
 
@@ -606,7 +617,10 @@ witness = {
     # and which this producer was silently inconsistent with.
     "gram_inverse": G_inv.tolist(),
     "gram_inverse_kind": "moore-penrose-pseudoinverse",
-    "gram_det": float(np.linalg.det(G)),
+    "gram_det": 0.0,
+    "gram_det_exact": "0",
+    "gram_quotient_inverse_exact": [[str(_Ginv_qq[i, j]) for j in range(6)]
+                                    for i in range(6)],
     "candidates": {},
 }
 

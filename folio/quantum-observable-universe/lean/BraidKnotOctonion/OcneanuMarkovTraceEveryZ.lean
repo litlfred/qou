@@ -63,6 +63,78 @@ namespace QOU.SchurWeyl
 open YoungDiagram Finset QOU.QBeta.WenzlWeight QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 open Polynomial (C X eval eval_mul eval_C)
 
+section RingForm
+
+open QOU.QInteger
+
+variable {R : Type*} [CommRing R]
+
+/-- The level-`r` Markov parameter over a commutative ring: `z_r = Q^r · (q · [r]_Q)⁻¹`,
+`Q = q²`, with the ring inverse. Over a field it is `wenzlZ` (`wenzlZ_eq_wenzlZR`). -/
+noncomputable def wenzlZR (q : R) (r : ℕ) : R := (q ^ 2) ^ r * Ring.inverse (q * levelBracket r (q ^ 2))
+
+/-- Per-cell `schurPrincipal` numerator at level `r`, for a unit `q`:
+`Q^i · (1 − Q^{r + c(i,j)}) = Q^i − Q^{r+j}` with `Q = q²`. -/
+theorem schurPrincipalNumFactor_level_ring (q : R) (hq : IsUnit q) (r i j : ℕ) :
+    (q ^ 2) ^ i * (1 - ringZpow (q ^ 2) ((r : ℤ) + content (i, j)))
+      = (q ^ 2) ^ i - (q ^ 2) ^ (r + j) := by
+  have hQ : IsUnit (q ^ 2) := hq.pow 2
+  have hc : (r : ℤ) + content (i, j) = ((r + j : ℕ) : ℤ) - i := by unfold content; push_cast; ring
+  rw [hc]
+  rcases le_or_gt i (r + j) with hij | hij
+  · obtain ⟨d, hd⟩ : ∃ d, r + j = i + d := ⟨r + j - i, by omega⟩
+    have : ((r + j : ℕ) : ℤ) - i = (d : ℕ) := by omega
+    rw [this, ringZpow_natCast, mul_sub, mul_one, ← pow_add, ← hd]
+  · obtain ⟨d, rfl⟩ : ∃ d, i = r + j + d + 1 := ⟨i - (r + j) - 1, by omega⟩
+    have hneg : ¬ (0 : ℤ) ≤ ((r + j : ℕ) : ℤ) - ((r + j + d + 1 : ℕ) : ℤ) := by push_cast; omega
+    have htn : (-(((r + j : ℕ) : ℤ) - ((r + j + d + 1 : ℕ) : ℤ))).toNat = d + 1 := by
+      push_cast; omega
+    have hinv : q ^ 2 * Ring.inverse (q ^ 2) = 1 := Ring.mul_inverse_cancel _ hQ
+    unfold ringZpow
+    rw [if_neg hneg, htn]
+    have e : (q ^ 2) ^ (r + j + d + 1) * Ring.inverse (q ^ 2) ^ (d + 1)
+        = (q ^ 2) ^ (r + j) * (q ^ 2 * Ring.inverse (q ^ 2)) ^ (d + 1) := by ring
+    rw [mul_sub, mul_one, e, hinv, one_pow, mul_one]
+
+/-- Per-cell Ocneanu numerator at `z = z_r`, ring form: `(Q^{r+j} − Q^i) · [r]_Q⁻¹`, for a
+unit `q` and a unit level bracket. -/
+theorem ocneanuNumFactor_wenzlZR (q : R) (hq : IsUnit q) {r : ℕ}
+    (hB : IsUnit (levelBracket r (q ^ 2))) (i j : ℕ) :
+    q ^ (2 * i) * (q ^ 2 - 1 - q * wenzlZR q r) + q ^ (2 * j + 1) * wenzlZR q r
+      = ((q ^ 2) ^ (r + j) - (q ^ 2) ^ i) * Ring.inverse (levelBracket r (q ^ 2)) := by
+  have hq1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hb : levelBracket r (q ^ 2) * Ring.inverse (levelBracket r (q ^ 2)) = 1 :=
+    Ring.mul_inverse_cancel _ hB
+  have hlev := one_sub_pow_eq_mul_levelBracket r (q ^ 2)
+  unfold wenzlZR
+  rw [Ring.mul_inverse_rev]
+  linear_combination (norm := ring1)
+    ((q ^ 2) ^ r * Ring.inverse (levelBracket r (q ^ 2)) * (q ^ (2 * j) - q ^ (2 * i))) * hq1
+      + (q ^ (2 * i) * Ring.inverse (levelBracket r (q ^ 2))) * hlev
+      - (q ^ (2 * i) * (q ^ 2 - 1)) * hb
+
+/-- **The bridge off convention D, over a commutative ring.** At `z = z_r` the Ocneanu weight
+is the level-`r` Wenzl weight, for every Young diagram, given a unit `q` and a unit level
+bracket `[r]_{q²}`. The field form is `ocneanuWeight_wenzlZ`. -/
+theorem ocneanuWeight_wenzlZR (q : R) (hq : IsUnit q) {r : ℕ}
+    (hB : IsUnit (levelBracket r (q ^ 2))) (mu : YoungDiagram) :
+    ocneanuWeight q (wenzlZR q r) mu = wenzlWeightR r (q ^ 2) mu := by
+  rw [ocneanuWeight, wenzlWeightR, schurPrincipal, nPart, ← Finset.prod_pow_eq_pow_sum,
+    QOU.QInteger.inverse_pow, ← Finset.prod_const, QOU.QInteger.inverse_prod, ← Finset.prod_mul_distrib,
+    ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl ?_
+  rintro ⟨i, j⟩ hx
+  have hhk : hookLength mu (i, j) = hook mu (i, j) := hookLength_eq_hook hx
+  rw [ocneanuNumFactor_wenzlZR q hq hB i j, hhk]
+  have hsch := schurPrincipalNumFactor_level_ring q hq r i j
+  have hneg : (1 : R) - (q ^ 2) ^ hook mu (i, j) = -(q ^ (2 * hook mu (i, j)) - 1) := by
+    rw [← pow_mul]; ring
+  rw [hneg, QOU.QInteger.inverse_neg]
+  linear_combination (norm := ring1)
+    (Ring.inverse (q ^ (2 * hook mu (i, j)) - 1) * Ring.inverse (levelBracket r (q ^ 2))) * hsch
+
+end RingForm
+
 variable {K : Type*} [Field K]
 
 /-! ## The weight as a polynomial in `z` -/
@@ -79,6 +151,10 @@ noncomputable def wPoly (q : K) (mu : YoungDiagram) : Polynomial K :=
 
 /-- The level-`r` Markov parameter `z_r = Q^r / (q · [r]_Q)`, `Q = q²`. -/
 noncomputable def wenzlZ (q : K) (r : ℕ) : K := (q ^ 2) ^ r / (q * levelBracket r (q ^ 2))
+
+/-- Over a field the ring form of the level-`r` Markov parameter is `wenzlZ`, for every `q`. -/
+theorem wenzlZ_eq_wenzlZR (q : K) (r : ℕ) : wenzlZ q r = wenzlZR q r := by
+  rw [wenzlZ, wenzlZR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- One cell of the bridge: at `z = z_r` the Ocneanu cell factor over its hook factor is the
 hook-content cell factor of `s_μ(1, Q, …, Q^{r−1})`, divided by `[r]_Q`. -/

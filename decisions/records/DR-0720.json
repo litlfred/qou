@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0720",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "`neutrino-knot.md`: the gravitational-anomaly argument for Q(ν) = 0 is scoped to Standard Model content without a right-handed neutrino; on Λ^even(V ⊕ W*) every anomaly cancels…",
+  "decides": "`neutrino-knot.md`: the gravitational-anomaly argument for Q(ν) = 0 is scoped to Standard Model content without a right-handed neutrino; on Λ^even(V ⊕ W*) every anomaly cancels…",
+  "statement": "`neutrino-knot.md`: the gravitational-anomaly argument for Q(ν) = 0 is scoped to Standard Model content without a right-handed neutrino; on Λ^even(V ⊕ W*) every anomaly cancels for every hypercharge scale.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Correct the wording",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L848",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L848",
+      "quote": "Correct the wording"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-v42n"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 848"
+    }
+  ],
+  "summary": "`neutrino-knot.md`: the gravitational-anomaly argument for Q(ν) = 0 is scoped to Standard Model content without a right-handed neutrino; on Λ^even(V ⊕ W*) every anomaly cancels…",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L848",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

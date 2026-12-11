@@ -15,7 +15,7 @@
   "title": "Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-pentagon-uv-commutation",
-    "papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean",
+    "papers/quantum-observable-universe/blocks/conj-q-rogers-pentagon-archimedean",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified",
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation",
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",

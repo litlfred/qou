@@ -125,7 +125,7 @@ theorem pair_factor_pos (q : ℝ) (hq : 1 < q) (m : ℕ) (hm : 2 ≤ m) :
   have hq4 : q ^ 2 < q ^ 4 := by nlinarith
   have hX1 : 1 < X := by linarith
   have hXq : q ^ 2 < X := by linarith
-  simp only [seminormalParam, e1, e2]
+  simp only [seminormalParam_eq_div, e1, e2]
   have hX0 : X ≠ 0 := by positivity
   have hXm : X - 1 ≠ 0 := by linarith
   have h1X : 1 - X ≠ 0 := by linarith
