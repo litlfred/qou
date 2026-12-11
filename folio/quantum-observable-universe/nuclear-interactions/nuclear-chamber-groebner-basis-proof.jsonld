@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis"
   ],
+  "cites": [
+    "references/sturmfels-thomas1997"
+  ],
   "tags": [
     "nuclear-binding",
     "toric-ideal",

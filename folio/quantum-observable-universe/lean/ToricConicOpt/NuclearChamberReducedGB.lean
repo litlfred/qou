@@ -361,7 +361,8 @@ end ShellConfluence
     it is the strict unique cost minimum of its fiber, the leading monomials of `G_phys` are
     exactly the non-minimal monomials (`⟨in_c G_phys⟩ = in_c(I_{A₀})`, fiber form), and `G_phys`
     is minimal and reduced; and the adjacent shell promotions are globally confluent on the
-    capacitated shell fibers with all `C_s ≥ 1`, in particular for the Mayer–Jensen capacities. -/
+    capacitated shell fibers with all `C_s ≥ 1`, with one normal form per total occupation (the
+    bottom-up filling), in particular for the Mayer–Jensen capacities. -/
 theorem nuclear_chamber_reduced_gb_statement
     {R : Type*} [AddCommGroup R] [LinearOrder R] [IsOrderedAddMonoid R]
     {Bd Bt Bh Ba : R} (hC : inPhysicalChamber Bd Bt Bh Ba) :
@@ -375,10 +376,12 @@ theorem nuclear_chamber_reduced_gb_statement
     (∀ C : List ℕ, (∀ x ∈ C, 1 ≤ x) → ∀ u v₁ v₂ : List ℕ, ShellFits C u →
       Relation.ReflTransGen (ShellStep C) u v₁ → Relation.ReflTransGen (ShellStep C) u v₂ →
       ∃ w, Relation.ReflTransGen (ShellStep C) v₁ w ∧ Relation.ReflTransGen (ShellStep C) v₂ w) ∧
+    (∀ C n₁ n₂ : List ℕ, (∀ x ∈ C, 1 ≤ x) → ShellFits C n₁ → ShellFits C n₂ →
+      ShellNormal C n₁ → ShellNormal C n₂ → n₁.sum = n₂.sum → n₁ = n₂) ∧
     (∀ x ∈ mayerJensenCaps, 1 ≤ x) :=
   ⟨existsUnique_standard, standard_strict_min_of_chamber hC, gPhys_lead_iff_not_fiber_min hC,
     gPhys_reduced, fun C hC' _ _ _ hu h₁ h₂ => shell_promotion_confluent C hC' hu h₁ h₂,
-    by decide⟩
+    shellNormal_unique, by decide⟩
 
 /-- **`prop:nuclear-chamber-groebner-basis`, items 1–5** (resolving declaration): items 1–3 are the
     `NuclearChamberGS` lemmas (as in `QOU.Nuclear.NuclearChamberGroebnerBasis.nuclear_chamber_groebner_basis`);
@@ -417,6 +420,8 @@ theorem nuclear_chamber_groebner_basis_full_statement
     (∀ C : List ℕ, (∀ x ∈ C, 1 ≤ x) → ∀ u v₁ v₂ : List ℕ, ShellFits C u →
       Relation.ReflTransGen (ShellStep C) u v₁ → Relation.ReflTransGen (ShellStep C) u v₂ →
       ∃ w, Relation.ReflTransGen (ShellStep C) v₁ w ∧ Relation.ReflTransGen (ShellStep C) v₂ w) ∧
+    (∀ C n₁ n₂ : List ℕ, (∀ x ∈ C, 1 ≤ x) → ShellFits C n₁ → ShellFits C n₂ →
+      ShellNormal C n₁ → ShellNormal C n₂ → n₁.sum = n₂.sum → n₁ = n₂) ∧
     (∀ x ∈ mayerJensenCaps, 1 ≤ x) :=
   ⟨⟨gPhys_in_kernel_A0, fun _ _ _ _ hC => gPhys_strict_cost_decrease_of_chamber hC,
     he5_normal_form_eq_alpha_neutron, light_nuclide_normal_forms,

@@ -16,8 +16,25 @@
         "reviewed_at": "2026-12-11T15:36:59.203Z",
         "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
         "evidence": "tl_bratteli_walk (QStepIdentities.lean:329): items 1-3 and uniform bound p_down >= 1/[2]^2 behind item 4; a.s. step cited (mathlib2020, conditional Borel-Cantelli), bean qou-lkpr exists; old item 5 moved to rem. Axioms standard. Minor: the bundled theorem states item 1 only at t=[2] in an ordered field; walk_sum is the general lemma."
+      },
+      {
+        "field_hash": {
+          "md": "8374b25015e5",
+          "ts": "2dc8988e5683",
+          "lean": "91a43f0c82f0",
+          "lean_statement": "08399f934951"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R4-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:59:14.599Z",
+        "reviewed_sha": "48548fdf7fa3a6b15cace26a38455bbb070204d4",
+        "evidence": "QOU/Transcendental/Probability/TLBratteliWalkReversals.lean tl_bratteli_walk_statement (compiled with privately built Mathlib IonescuTulcea/Martingale oleans; axioms standard): at real q>1 items 1-3 (specialisation of the ordered-field tl_bratteli_walk, whose general versions the .ts note names) and item 4: walkKernel has weights pDown/pUp, walkMeasure = Kernel.traj from vertex 0 is a probability measure, and a.e. path has infinitely many n with omega(n+1)+1 = omega n. Clipping dn is removed by the kernel identity conjunct. Hypothesis q>1 real is stated in item 4. Proof explains uniform bound p_down >= 1/[2]^2, Ionescu-Tulcea, Levy conditional Borel-Cantelli, the 0->1 step: matches the Lean route. One archimedean decl in Transcendental."
       }
     ]
   },
-  "updated_at": "2026-12-11T15:36:59.203Z"
+  "updated_at": "2026-12-11T20:59:14.599Z"
 }

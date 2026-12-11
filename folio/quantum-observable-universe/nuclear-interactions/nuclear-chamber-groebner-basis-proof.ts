@@ -10,5 +10,6 @@ export default proof({
     validation: "not_checked",
   },
   uses: ["prop:nuclear-chamber-groebner-basis"],
+  cites: ["sturmfels-thomas1997"],
   tags: ["nuclear-binding", "toric-ideal", "groebner-fan"],
 });
