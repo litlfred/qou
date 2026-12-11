@@ -4,92 +4,19 @@
 #
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#. verbatim quotation q:cantor-1867, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:5
 msgid "— Georg Cantor, doctoral thesis (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 msgstr "——格奥尔格·康托尔（Georg Cantor），博士论文（1867）：In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:8
-msgid "$-0.37$ ppb ($2.4\\sigma$)"
-msgstr "$-0.37$ ppb（$2.4\\sigma$）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:9
-msgid "$-29$ ppb ($0.1\\sigma$)"
-msgstr "$-29$ ppb（$0.1\\sigma$）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:10
-msgid "$-486$ ppm"
-msgstr "$-486$ ppm"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:13
-msgid "$\\beta^-$ decays of nuclei, exothermic"
-msgstr "原子核的 $\\beta^-$ 衰变，放热型"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:5
-msgid "$+211$ ppb ($9.7\\sigma$)"
-msgstr "$+211$ ppb（$9.7\\sigma$）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:7
-msgid "$+51$ ppb"
-msgstr "$+51$ ppb"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:6
-msgid "$+61$ ppm ($0.9\\sigma$)"
-msgstr "$+61$ ppm（$0.9\\sigma$）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:13
-msgid "$1009$ of $1009$"
-msgstr "$1009$ 中的 $1009$"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:18
-msgid "AME2020"
-msgstr "AME2020"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:18
-msgid "Binding, all $2542$ nuclides with $A \\ge 2$"
-msgstr "结合能，全部 $2542$ 个 $A \\ge 2$ 的核素"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:18
-msgid "chain proxy"
-msgstr "链代理"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:6
-msgid "Conditional"
-msgstr "有条件"
-
 #: folio/quantum-observable-universe/authors-note/authors-note-contributions.md:1
 msgid "Corrections and contributions are welcome through <a0>the repository</a0>. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's <a1>contributing guide</a1>. A contributor whose pull request is merged into the paper's source is listed among its authors."
 msgstr "欢迎通过<a0>代码仓库</a0>提交更正与贡献。为使报告可供核查，每个议题（issue）必须附有一个 Lean 反例、一个失败的 Python 测试，或一条注明定理或方程编号及页码的引文；相关政策载于代码仓库的<a1>贡献指南</a1>。其拉取请求（pull request）被合并入本文源文件的贡献者，将列为本文作者之一。"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:5
-msgid "Derived"
-msgstr "导出"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:20
-msgid "Derived means computed from the three inputs with no unproved hypothesis; selected means an object (a pair, a grid cell, a chart) was chosen because it lands near the measured value, which counts as a fit; conditional means the value rests on a stated conjecture or an unproved step; open means the model does not yet reproduce the quantity. Two of the close agreements carry further qualifications: the fine-structure value is conditional on an open step in the Lean formalisation, and the kaon-to-pion ratio rests on a fusion pair chosen from a scan and includes a truncated correction series. The deuteron and helium-4 binding energies are the grid cell nearest the measured deuteron out of several few-body models and energy charts compared in the full scorecard. The ruled trace pipeline (a γγ-selected bond between the two nucleons, the tower energy scale and the logarithmic binding law) is shown beside them: it binds the deuteron by about $6\\;\\mathrm{keV}$, $99.7\\%$ short. Beyond the lightest nuclei the binding energies come from a chain proxy whose saturation is open, and they fall short by a median of $69\\%$. The $\\beta$-decay values and the binding energies are the clearest places where the model, as it stands, does not yet work."
-msgstr "“导出”指由三个输入量计算得出、不依赖任何未经证明的假设；“选定”指某个对象（一个配对、一个网格单元、一张图表）因其结果接近测量值而被选中，这算作一种拟合；“有条件”指该数值依赖于一个已声明的猜想或一个未经证明的步骤；“未决”指模型目前尚不能重现该量。其中两项较为接近的符合还附带进一步的限定：精细结构常数的数值以 Lean 形式化中一个未决步骤为条件，而 K 介子与 π 介子质量之比依赖于从一次扫描中选出的一个融合配对，并含有一个截断的修正级数。氘核与氦-4 的结合能取自若干少体模型与能量图表中最接近氘核测量值的网格单元，完整的评分表对这些模型和图表作了比较。旁边列出的是既定的迹流程（两核子之间一个经 γγ 选定的键、塔能标与对数结合律）：它给出的氘核结合能约为 $6\\;\\mathrm{keV}$，相差 $99.7\\%$。在最轻的原子核之外，结合能来自一个其饱和性尚未决的链代理，其偏低的中位数为 $69\\%$。$\\beta$ 衰变的数值与结合能是该模型在现阶段最明显尚不奏效之处。"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:14
-msgid "Deuteron binding (MeV)"
-msgstr "氘核结合能（MeV）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:15
-msgid "Deuteron binding, ruled trace pipeline (MeV)"
-msgstr "氘核结合能，既定迹流程（MeV）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Difference"
-msgstr "差值"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:9
-msgid "Electroweak scale (GeV)"
-msgstr "电弱能标（GeV）"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:9
 msgid "Every numerical value carries a witness: a record of the script that produced it, its inputs, and its precision, so that a figure in the text can be traced to a computation and recomputed. Mathematics and measurement are kept apart: quantities inside the model are mathematical objects, and the empirical claims of the paper are located only at the points where a model quantity is compared with a measured one, against three declared calibration inputs."
@@ -104,90 +31,21 @@ msgstr "本文中的每一个证明都配有一个在 Lean 4 中经机器验证�
 msgid "Expensive results are cached in the repository. Numerical witnesses are committed alongside the scripts that produce them, and prebuilt Lean libraries are kept on dedicated branches of the repository, so that the formalisation can be checked without rebuilding its dependencies from source."
 msgstr "代价高昂的结果缓存于代码仓库中。数值见证与生成它们的脚本一同提交，预构建的 Lean 库保存在代码仓库的专用分支上，因而无需从源代码重新构建其依赖即可检验形式化。"
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Experiment"
-msgstr "实验"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:16
-msgid "Helium-4 binding (MeV)"
-msgstr "氦-4 结合能（MeV）"
-
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:3
 msgid "In mathematics the art of proposing a question must be held of higher value than solving it."
 msgstr "在数学中，提出问题的艺术应比解决问题更受重视。"
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:8
-msgid "Inverse fine-structure constant"
-msgstr "精细结构常数的倒数"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:17
-msgid "Iron-56 binding (MeV)"
-msgstr "铁-56 结合能（MeV）"
-
-#. verbatim quotation q:pascal-1657, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:7
 msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
 msgstr "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. ——布莱兹·帕斯卡（Blaise Pascal），《致外省人信札》（Lettres provinciales，XVI，1657）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:7
-msgid "Kaon-to-pion mass ratio"
-msgstr "K 介子与 π 介子质量之比"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:5
 msgid "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. Human adjudication remains incomplete."
 msgstr "大型语言模型协助了本文的起草与形式化验证，此举系因作者身体残疾、无法持续打字所需。人工审定尚未完成。"
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:18
-msgid "median $69\\%$ low"
-msgstr "中位数偏低 $69\\%$"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:13
-msgid "median $93\\%$ in $Q$"
-msgstr "$Q$ 的中位数 $93\\%$"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Model"
-msgstr "模型"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:5
-msgid "Muon mass (MeV)"
-msgstr "μ 子质量（MeV）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:12
-msgid "Neutron $\\beta$-decay $Q$-value (MeV)"
-msgstr "中子 $\\beta$ 衰变 $Q$ 值（MeV）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:10
-msgid "Neutron mass (MeV)"
-msgstr "中子质量（MeV）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:11
-msgid "Neutron–proton mass difference (MeV)"
-msgstr "中子–质子质量差（MeV）"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:13
-msgid "Open"
-msgstr "未决"
-
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:7
 msgid "Open-access articles and books cited by the paper are ingested into a library that forms part of the same knowledge graph. The library is used to verify that a citation says what the paper claims it says, and to extract the statements of prior results so that they can be formalised in Lean and cross-referenced."
 msgstr "本文所引用的开放获取论文与书籍被收入一个文献库，该文献库是同一知识图谱的组成部分。文献库用于核实一条引文确实陈述了本文所称的内容，并用于提取既有结果的陈述，以便将其在 Lean 中形式化并加以交叉引用。"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Quantity"
-msgstr "物理量"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:7
-msgid "Selected"
-msgstr "选定"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:3
-msgid "Status"
-msgstr "状态"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:6
-msgid "Tau-to-electron mass ratio"
-msgstr "τ 子与电子质量之比"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-compute.md:1
 msgid "The computations rest on a purpose-built stack. The core is a Rust library for Hecke algebras (Gröbner–Shirshov reduction to normal form, seminormal representations, Markov traces), with bindings to Python and WebAssembly. Semidefinite and linear programs are solved with <a0>a fork of the Clarabel interior-point solver</a0> extended to higher-precision arithmetic, so that the dual variables, which carry structural information here, are certified rather than read from double-precision output. Markov traces of long braid words are computed by peeling: the word is multiplied into the Hecke algebra one crossing at a time, reduced to Gröbner–Shirshov normal form after each step so the number of terms stays bounded, and the top generator is then removed with the Markov property, recursing down the tower $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$, so no matrix representation of the algebra is ever built. The confinement structure of the bound states restricts the remaining work to the blocks it leaves active. The Markov property and normal-form reduction are standard, and these are engineering choices: no claim of novelty is made for them relative to the computer-algebra literature."
@@ -196,10 +54,6 @@ msgstr "这些计算依托于一套专门构建的软件栈。其核心是一个
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:5
 msgid "The current comparison with experiment is in the <a0>accuracy dashboard</a0>."
 msgstr "当前与实验的比较见<a0>精度仪表盘</a0>。"
-
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.md:1
-msgid "The model takes three measured inputs: the electron mass, the proton-to-electron mass ratio (which fixes $q_0$), and the charged-pion mass. Every other entry below is computed from those three and compared with experiment. The full scorecard, with every observable, its uncertainty and its source, is <a0>ACCURACY.md</a0> in the repository; this table is generated from the same computations and changes when they do."
-msgstr "该模型采用三个测量输入：电子质量、质子与电子质量之比（它确定 $q_0$），以及带电 π 介子质量。下面的其余每一项都由这三者计算得出，并与实验相比较。完整的评分表，包括每个可观测量及其不确定度与来源，见代码仓库中的 <a0>ACCURACY.md</a0>；本表由相同的计算生成，并随其变化而变化。"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:1
 msgid "The paper was written with <a0>folio-assistant-sci</a0>, the scientific-publication layer of the Folio Assistant platform, whose knowledge-graph tooling and validation rules are documented at <a1>folio-assistant-core</a1>. The paper is held as a knowledge graph of atomic blocks (definitions, propositions, proofs, remarks) joined by explicit dependency edges, from which the typeset text is generated. Each mathematical result is a triple: a narrative statement, a narrative proof, and a Lean declaration with its proof. Mechanical validators check the structure of the graph, the references, the rendering, and that the Lean compiles without unproved steps; separate language-model reviewers, each blind to the others' conclusions, check in both directions that the narrative statement and the Lean statement say the same thing and that the proof proves it."
@@ -213,43 +67,12 @@ msgstr "本文的源文件、形式化证明以及 Rust 与 Python 实现均位�
 msgid "This monograph is a work in progress. Many of its results are proved, some are conditional on stated conjectures, and several of its comparisons with experiment are far from closed. It is released so that others can check it, correct it and build on it. Meaningful contributions are welcome. The contribution policy is in <a0>Contributions and authorship</a0>."
 msgstr "本专著仍在撰写之中。其中许多结果已获证明，有些以已声明的猜想为条件，而若干与实验的比较还远未完成。发布本书是为了让他人能够检验、更正并在其基础上继续工作。欢迎有意义的贡献。贡献政策见<a0>贡献与作者身份</a0>。"
 
-#: folio/quantum-observable-universe/authors-note/accuracy-dashboard.ts:11
-#. Title of prose block "prose:accuracy-dashboard"
-msgctxt "title"
-msgid "Accuracy dashboard"
-msgstr "精度仪表盘"
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts:10
 #. Title of chapter block "chap:authors-note"
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:16
 msgctxt "title"
-msgid "Authors' Note"
-msgstr "作者说明"
+msgid "Author's Note"
+msgstr "作者按语"
 
 #: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
 msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
 msgstr "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。"
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Status: a work in progress"
-msgstr "现状：尚在进行中的工作"
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Verification and source"
-msgstr "验证与源代码"
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Authoring method"
-msgstr "撰写方法"
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Compute infrastructure"
-msgstr "计算基础设施"
-
-#: folio/quantum-observable-universe/authors-note/authors-note.ts
-msgctxt "title"
-msgid "Contributions and authorship"
-msgstr "贡献与作者身份"

@@ -1,0 +1,48 @@
+#
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md:3
+msgid "Hyperbolisation and rigidity. A hyperbolic knot complement carries a unique complete hyperbolic structure, so its volume is a topological invariant \\cite{thurston1978, mostow1968, prasad1973}. The paper uses this whenever a hyperbolic volume is treated as an invariant of the knot rather than of a chosen geometry, for instance near the exceptional divisor (<a0>approach to the exceptional divisor</a0>) and in the depth-$\\omega$ obstruction (<a1>perpetual obstruction</a1>)."
+msgstr "الزائدية والصلابة. يحمل متمّم العقدة الزائدية بنية زائدية تامة وحيدة، ولذا فحجمه لامتغير طوبولوجي \\cite{thurston1978, mostow1968, prasad1973}. وتستعمل الورقة هذا كلما عومل حجم زائدي بوصفه لامتغيرًا للعقدة لا لهندسة مختارة، كما في الاقتراب من المقسوم الاستثنائي (<a0>الاقتراب من المقسوم الاستثنائي</a0>) وفي العائق من العمق $\\omega$ (<a1>العائق الدائم</a1>)."
+
+#: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md:5
+msgid "Kazhdan–Lusztig theory. The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, and the positivity of its structure constants \\cite{kazhdan-lusztig1979}, are used for the Borromean observable (<a0>Borromean observable</a0>) and in the modular and positivity conjectures (<a1>p-modular Hecke</a1>, <a2>Wenzl positivity</a2>)."
+msgstr "نظرية كاجدان–لوستيغ. تُستعمَل قاعدةُ كاجدان–لوستيغ والتفافُ البار لجبر هيكه، وموجبيةُ ثوابت بنيته \\cite{kazhdan-lusztig1979}، للمرصود البورومي (<a0>المرصود البورومي</a0>) وفي الحدسيات المعيارية وحدسيات الموجبية (<a1>هيكه المعياري-p</a1>، <a2>موجبية فنتسل</a2>)."
+
+#: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md:13
+msgid "Kirchhoff's matrix-tree theorem. The number of spanning trees of a graph is any cofactor of its Laplacian, and the weighted version expresses effective conductances through spanning-tree sums \\cite{biggs1993}. It is used for the electrical network (<a0>electrical network</a0>), the tree–cotree split on Bring's surface (<a1>tree and cotree</a1>) and the log-determinant of the colour ladder (<a2>ladder log-determinant</a2>)."
+msgstr "مبرهنة المصفوفة-الشجرة لكيرشهوف. عدد الأشجار الممتدة لمخطط هو أي عامل مرافق للابلاسيه، والصيغة الموزونة تعبّر عن الموصليات الفعّالة عبر مجاميع على الأشجار الممتدة \\cite{biggs1993}. وتُستعمَل للشبكة الكهربائية (<a0>الشبكة الكهربائية</a0>)، وانقسام الشجرة–الشجرة المرافقة على سطح برينغ (<a1>الشجرة والشجرة المرافقة</a1>)، واللوغاريتم-المحدِّد لسلّم الألوان (<a2>اللوغاريتم-المحدِّد للسلّم</a2>)."
+
+#: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md:9
+msgid "The Cauchy–Schwarz inequality. For a positive state, $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}. It is used in the GNS embedding (<a0>GNS embedding</a0>) and in the Sobolev estimates of the fluid chapter (<a1>spectral Sobolev</a1>, <a2>proof details</a2>)."
+msgstr "متباينة كوشي–شفارتز. لحالة موجبة، $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}. وتُستعمَل في غمر GNS (<a0>غمر GNS</a0>) وفي تقديرات سوبوليف في فصل الموائع (<a1>سوبوليف الطيفي</a1>، <a2>تفاصيل البرهان</a2>)."
+
+#: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md:7
+msgid "The Littlewood–Richardson rule. Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities \\cite{macdonald1995}. The fusion process uses the rule in this form (<a0>fusion process</a0>, <a1>double-magic fusion</a1>)."
+msgstr "قاعدة ليتلوود–ريتشاردسون. تتفكك الجداءات الموترية للتمثيلات غير القابلة للاختزال بتعدديات ليتلوود–ريتشاردسون \\cite{macdonald1995}. وتستعمل عملية الانصهار القاعدة بهذه الصيغة (<a0>عملية الانصهار</a0>، <a1>الانصهار السحري المضاعف</a1>)."
+
+#: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md:11
+msgid "The Perron–Frobenius theorem. A nonnegative irreducible matrix has a simple positive eigenvalue of largest modulus with a positive eigenvector \\cite{horn-johnson-2013}. It underlies the numerical fallback for the heat kernel (<a0>computational fallback</a0>), the Gaussian obstruction at $q_0$ (<a1>Gaussian obstruction</a1>) and the fluctuation analysis of the Markov chain (<a2>Markov fluctuations</a2>)."
+msgstr "مبرهنة بيرون–فروبينيوس. للمصفوفة غير السالبة غير القابلة للاختزال قيمة ذاتية موجبة بسيطة ذات أكبر مقياس ومتجه ذاتي موجب \\cite{horn-johnson-2013}. وهي أساس البديل العددي لنواة الحرارة (<a0>البديل الحسابي</a0>)، والعائق الغاوسي عند $q_0$ (<a1>العائق الغاوسي</a1>)، وتحليل التقلبات لسلسلة ماركوف (<a2>تقلبات ماركوف</a2>)."
+
+#. Title of prose block "prose:classical-results-background"
+#: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts:5
+msgctxt "title"
+msgid "Background theorems cited, not restated"
+msgstr "مبرهنات الخلفية المستشهَد بها، دون إعادة صياغتها"
+
+#. Title of chapter block "app:classical-results"
+#: folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts:11
+msgctxt "title"
+msgid "Classical Results Used by Reference"
+msgstr "النتائج الكلاسيكية المستعملة بالإحالة"
+
+#: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md:1
+msgid "Two kinds of classical mathematics appear in this paper. Results that a derivation of the framework rests on are stated in the body as propositions and proved where they enter. The results collected here are of the other kind: standard background that the text uses in passing, where restating a proof would add length without adding to the argument. Each entry names the result, a standard source, and where the paper uses it."
+msgstr "يظهر في هذه الورقة نوعان من الرياضيات الكلاسيكية. فالنتائج التي يستند إليها اشتقاق الإطار تُصاغ في المتن بوصفها قضايا وتُبرهَن حيث تدخل. أما النتائج المجموعة هنا فمن النوع الآخر: خلفية قياسية يستعملها النص عرضًا، حيث تضيف إعادة صياغة البرهان طولًا دون أن تضيف إلى الحجة. ويسمّي كل مدخل النتيجة، ومصدرًا قياسيًا، وموضع استعمالها في الورقة."
