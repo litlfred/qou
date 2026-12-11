@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse",
     "papers/quantum-observable-universe/blocks/prop-markov-gram-star-positive",
-    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix"
+    "papers/quantum-observable-universe/blocks/prop-frobenius-gram-matrix",
+    "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse-convention-d"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-t-beta-markov-frobenius-collapse",
   "cites": [

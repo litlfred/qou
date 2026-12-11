@@ -172,6 +172,8 @@ export default chapter({
         "t-beta-markov-frobenius-collapse",
         "t-beta-markov-frobenius-collapse-proof",
         "t-beta-markov-frobenius-collapse-context",
+        "t-beta-markov-frobenius-collapse-convention-d",
+        "t-beta-markov-frobenius-collapse-convention-d-proof",
         "t-beta-markov-frobenius-collapse-general",
         "t-beta-markov-frobenius-collapse-general-proof",
         "explicit-alpha-k-h4",

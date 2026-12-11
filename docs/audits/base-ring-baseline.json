@@ -901,8 +901,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/WtraceTwistedPositivity.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "BraidKnotOctonion/YLambdaRecipeNormaliser.lean": {
    "field-class": 1
