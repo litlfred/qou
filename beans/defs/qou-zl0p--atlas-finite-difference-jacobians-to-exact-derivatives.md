@@ -2,14 +2,14 @@
 # qou-zl0p
 $schema: bean/1.0.0
 title: 'master_atlas_jacobian_80dps: replace finite-difference Jacobians (≈45–50 good digits of 80) with exact derivatives'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T05:08:17Z
-updated_at: 2026-12-11T05:08:17Z
+updated_at: 2026-12-11T17:35:00Z
 parent: qou-n72n
 ---
 
@@ -20,3 +20,5 @@ Route: analytic derivatives (closed forms differentiated symbolically, or implic
 ## Done when
 
 Every Jacobian entry in `master-atlas-80dps.witness.json` is exact to its serialized width, checked at two working precisions.
+
+Claimed 2026-12-11T17:35Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977` (joins PR #13529). Owner picked this slice on a card the same day. Precision increase.
