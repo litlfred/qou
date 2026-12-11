@@ -2664,7 +2664,7 @@
    "field-tactic": 20
   },
   "QOU/MassTheory/BlochRigidity/ComplexAlgebra.lean": {
-   "field-tactic": 5
+   "field-tactic": 3
   },
   "QOU/MassTheory/BlochRigidity/LinearSections.lean": {
    "field-class": 1
@@ -2721,9 +2721,6 @@
   "QOU/MassTheory/BringSchwingerNormalizationDerivation.lean": {
    "field-class": 3,
    "field-tactic": 8
-  },
-  "QOU/MassTheory/BrunnianDeficitRecursion.lean": {
-   "field-tactic": 4
   },
   "QOU/MassTheory/BrunnianWordN3TwoRow.lean": {
    "field-class": 1,
@@ -2787,8 +2784,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/ConcaveDeficitNonExclusion.lean": {
-   "field-class": 2,
-   "field-tactic": 4
+   "field-class": 2
   },
   "QOU/MassTheory/ConvolutionFlowParity.lean": {
    "field-class": 2,
@@ -2806,7 +2802,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/CyclotomicBoundaryKeystone.lean": {
-   "field-tactic": 5
+   "field-tactic": 4
   },
   "QOU/MassTheory/DeficitRecursionReduction.lean": {
    "field-class": 3,
@@ -2900,10 +2896,10 @@
   },
   "QOU/MassTheory/GammaGammaSelectorH3.lean": {
    "field-class": 2,
-   "field-tactic": 5
+   "field-tactic": 4
   },
   "QOU/MassTheory/GammaGammaTraceFloor.lean": {
-   "field-tactic": 4
+   "field-tactic": 3
   },
   "QOU/MassTheory/GammaGammaVertexOrder.lean": {
    "field-class": 1,
@@ -2976,7 +2972,7 @@
   },
   "QOU/MassTheory/IsospinBondCompositionOrientation.lean": {
    "field-class": 2,
-   "field-tactic": 6
+   "field-tactic": 5
   },
   "QOU/MassTheory/KeystoneBridgeC1Binding.lean": {
    "field-class": 1,
