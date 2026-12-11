@@ -156,3 +156,15 @@ The step from fusion to mass is not derived. Read m_X²/m_π² as the fused dime
 5. the channel count, normalised.
 
 `PionOffsetFusionRules.lean` evaluates each rule at (3,4). At q = 1 the five rules give 4/3, 2, 6/5, 12/5 and 1, and none of these is 12. So no derived pion offset makes the fusion reading return [3][4]. Choosing a weight per channel to reach [3][4] would be a fit, and that is excluded. Scope (a): the row stays **Selected**. The value [3][4] comes only from the unnormalised product [h_π][h_K], and that product fails at the pion.
+
+## 12. Cabling, relabelling average, cups and caps (2026-12-11)
+
+Carl asked at 15:34Z about strand cabling, averaging and cups and caps. The readings were preregistered before evaluation in `computations/eightfold_way/PREREGISTRATION_meson_cable_and_average.md` (commit 1a153cf3fec), and `MesonCableAverageReadings.lean` evaluates them.
+
+**Cable chain.** `ColourCableChart` (PR 13461) shows that gluing along an n-strand cable multiplies the chart by [n+1] per interface. Read a meson as a quark piece and an antiquark piece glued along a cable of width set by its half-sum: interface [3] for the pion and [4] for the kaon. The kaon chart is then [3][4] times the pion chart if and only if the strange piece is [3]² times the down piece (`cable_ratio_iff`). The cable supplies only [4]/[3], and the remaining [3]² is again an independent strange input. This is the same shape as the γγ and GMOR equivalences.
+
+**Relabelling average.** This is the corpus technique of bean qou-3q7t, used in PR 13472. On three strands the trace mass at q = 1 is 2^c with 1 ≤ c ≤ 3, so it lies in [2, 8] (`three_strand_mass_at_one_bounds`). Any average with non-negative weights summing to 1 stays in [2, 8] (`average_mem_two_eight`). Two such averages are never in ratio 12, the value of [3][4] at q = 1 (`average_ratio_ne_twelve`).
+
+**Cups and caps.** On the two-row representation σ = q − e, so both readings are already cup–cap evaluations.
+
+Scope (a): the row stays **Selected**.
