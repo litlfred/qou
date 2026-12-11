@@ -732,7 +732,7 @@
   "QOU/Transcendental/Nuclear/Qsqrt3SaddleArithmetic.lean": 12,
   "QOU/Transcendental/Nuclear/SilverRatioCounitExclusionReal.lean": 8,
   "QOU/Transcendental/Nuclear/SingleCrossingAlwaysBinds.lean": 6,
-  "QOU/Transcendental/Nuclear/SpectatorEnergyMap.lean": 18,
+  "QOU/Transcendental/Nuclear/SpectatorEnergyMap.lean": 11,
   "QOU/Transcendental/Nuclear/Stokes3LargeOrderAmplitude.lean": 4,
   "QOU/Transcendental/Nuclear/TensorCouplingCannotUnbindSingletReal.lean": 4,
   "QOU/Transcendental/Nuclear/ThetaKAV5DefinitionReal.lean": 2,
