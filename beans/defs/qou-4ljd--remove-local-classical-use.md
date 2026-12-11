@@ -1,5 +1,6 @@
 ---
 # qou-4ljd
+$schema: bean/1.0.0
 title: Remove local classical use (722 declarations whose own term is classical)
 status: completed
 type: epic

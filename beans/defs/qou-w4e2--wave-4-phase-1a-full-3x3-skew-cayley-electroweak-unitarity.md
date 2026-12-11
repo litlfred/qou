@@ -1,5 +1,6 @@
 ---
 # qou-w4e2
+$schema: bean/1.0.0
 title: Wave-4 Phase 1A — Full 3×3 Skew-Cayley Electroweak Unitarity, Correlated (V_ud^★, g_A^★, Δ_R^V) (Ft, τ_n) Evaluation, & Two-Coupling Projective GQW Weinberg Running (RT-02, RT-03)
 status: completed
 type: task

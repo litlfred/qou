@@ -1,5 +1,6 @@
 ---
 # qou-5p5s
+$schema: bean/1.0.0
 title: 'Package P5 — Woronowicz 3D zero-drift q-Kostant/q-Levi-Civita Dirac spectrum (radical-free squared form) & End_C(A) spinor projector (unifying PodlesSpinorDirac & draft PR #13051)'
 status: completed
 type: task

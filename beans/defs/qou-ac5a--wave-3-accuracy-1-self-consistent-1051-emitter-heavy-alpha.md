@@ -1,5 +1,6 @@
 ---
 # qou-ac5a
+$schema: bean/1.0.0
 title: 'Wave-3 Accuracy 1 — Self-consistent 1,051-emitter heavy α-decay Q_α on #13272 radial-star B★(Z,N) & Fröman quadrupole-deformed prolate actinide WKB barrier thinning (222Rn, 226Ra, 238U)'
 status: completed
 type: task

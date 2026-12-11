@@ -1,5 +1,6 @@
 ---
 # qou-ihvf
+$schema: bean/1.0.0
 title: Rank two of the fibre rests on a hypothesis in neither the axioms nor the N-table
 status: completed
 type: task

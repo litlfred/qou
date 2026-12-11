@@ -1,5 +1,6 @@
 ---
 # qou-ca1y
+$schema: bean/1.0.0
 title: Compute Accelerator 1 — Karapetiants–Samko bar-involution 2x basis folding + Yudovich cosymmetry analytic face quotient in 85-dps LP/SDP solvers (all_nuclides_sdp_admissibility_mp.py & joint_tower_sdp.rs)
 status: completed
 type: task

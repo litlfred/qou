@@ -1,5 +1,6 @@
 ---
 # qou-pt01
+$schema: bean/1.0.0
 title: Tranche 0+1 — Move upfront T0..T5 functor-boundary architecture into paper (Ch. 0 / Ch. 2 / App. G citing Bruguières & Bressler–Gorokhovsky–Nest–Tsygan), wire pre-transcription 12th strict ratchet in lean-qa.py/strangler-ratchet-diff.py, split FunctorialQOUModelsAndNaturality.lean across T0..T4, lift pre-fibre Dirac modules, & generate 3,529-module triage
 status: completed
 type: task

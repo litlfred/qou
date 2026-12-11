@@ -1,5 +1,6 @@
 ---
 # qou-w5m4
+$schema: bean/1.0.0
 title: Wave-5B Gap-Closure 4 — Dispersive Inelastic T₁(0, Q²) Magnetic-Polarizability Subtraction & Breit–Darwin Recoil Closing Δm_np < 2.5 keV (< 0.20%) and Q_{β⁻}(n) < 0.30% (CottinghamInelasticPolarizability.lean)
 status: completed
 type: task

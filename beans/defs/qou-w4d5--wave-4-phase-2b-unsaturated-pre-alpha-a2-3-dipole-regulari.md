@@ -1,5 +1,6 @@
 ---
 # qou-w4d5
+$schema: bean/1.0.0
 title: Wave-4 Phase 2B — Unsaturated Pre-α (A = 2, 3) Dipole-Regularized Coupled ³S₁–³D₁ Deuteron System (G = diag(8,1) Self-Adjoint) & Hall–Post K_3 Triton Identity (RT-08, RT-09, RT-10)
 status: completed
 type: task

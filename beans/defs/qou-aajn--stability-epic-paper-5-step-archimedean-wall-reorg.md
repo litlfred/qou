@@ -1,5 +1,6 @@
 ---
 # qou-aajn
+$schema: bean/1.0.0
 title: 'Stability Epic: Paper 5-Step / Archimedean-Wall Reorganization, Remark Purge, & Unwired-Lean Exposition Drain'
 status: todo
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-ylm8
+$schema: bean/1.0.0
 title: 'Q2-Rec-2: Retire construction-history & lab-log remarks to fsh-guts across 1,541 remark blocks (2026-12-07 one-voice rule)'
 status: todo
 type: task

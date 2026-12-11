@@ -1,5 +1,6 @@
 ---
 # qou-pt02
+$schema: bean/1.0.0
 title: Tranche 2 — Reorganize QOU/ Lean namespaces and domain modules (Core, BraidsAndKnots, HeckeTemperleyLieb, QuantumGroup, MassTheory, Nuclear) cleanly along T0..T4 and T5 Transcendental functor boundaries
 status: todo
 type: task

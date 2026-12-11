@@ -1,5 +1,6 @@
 ---
 # qou-ca4f
+$schema: bean/1.0.0
 title: Compute Accelerator 4 — Exact h_A^m / (q-1)^{N+1} Folded-Walk Integer DP Engine & Certified [l_N, u_N] Rational Interval Pruner (QOU/PreTranscription/FoldedWalkJetCutoff.lean + computations/hecke/folded_walk_jet_engine.py, benchmarked against _exact_trace_engine.py & _habiro_coefficient_extract.py, citing ram2006, schwer2006, kapovich-leeb-millson2008)
 status: completed
 type: task

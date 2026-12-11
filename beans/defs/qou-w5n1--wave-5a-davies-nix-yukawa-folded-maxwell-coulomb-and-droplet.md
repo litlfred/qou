@@ -1,5 +1,6 @@
 ---
 # qou-w5n1
+$schema: bean/1.0.0
 title: Wave-5A Gap-Closure 1 — Davies–Nix Yukawa-Folded 1/r Maxwell Coulomb, FCC Droplet Surface-Symmetry Stiffening, & Nilsson–Strutinsky Prolate ΔB_def(β₂) (DropletIsobaricAndSlopeLaws.lean)
 status: completed
 type: task

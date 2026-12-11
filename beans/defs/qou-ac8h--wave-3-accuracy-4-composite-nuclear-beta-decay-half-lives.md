@@ -1,5 +1,6 @@
 ---
 # qou-ac8h
+$schema: bean/1.0.0
 title: Wave-3 Accuracy 4 — Composite nuclear β-decay half-lives t_{1/2} (3H -3.0%, 137Cs +9.5%) with inner radiative box Δ_R^V & finite-size shape factors, plus 3D radial-star/Sylvester upgrade of the 6 [Unclassified] Table 3.4a Q_{β⁻} rows (71.7% median)
 status: completed
 type: task

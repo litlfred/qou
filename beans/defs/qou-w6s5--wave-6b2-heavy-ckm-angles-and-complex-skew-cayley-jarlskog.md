@@ -1,5 +1,6 @@
 ---
 # qou-w6s5
+$schema: bean/1.0.0
 title: 'Wave-6B-2 L_SM Sector V Ops #25–#26B — Heavy CKM (|V_cb|, |V_ub|), δ_CKM, & Jarlskog J_CP ≠ 0 from Common-Scale Complex Nearest-Neighbor Skew-Cayley U_u† U_d ∈ SU(3) with θ̄_QCD = 0 (ComplexSkewCayleyJarlskog.lean + ckm_full_3gen_jarlskog_probe.py)'
 status: completed
 type: task

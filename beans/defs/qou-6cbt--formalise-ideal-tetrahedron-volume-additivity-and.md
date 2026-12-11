@@ -1,0 +1,21 @@
+---
+# qou-6cbt
+$schema: bean/1.0.0
+title: Formalise ideal-tetrahedron volume additivity and the Bloch–Wigner volume formula in Lean (prop:thurston-volume-additivity, provedIn thurston1978)
+status: todo
+type: task
+tags:
+    - result-completeness
+    - lean-formalisation
+    - citation-lean
+created_at: 2026-12-11T20:16:45Z
+updated_at: 2026-12-11T20:16:45Z
+---
+
+prop:thurston-volume-additivity is case (c): provedIn thurston1978 Ch. 4 and Ch. 7 (Milnor's appendix), triangulation independence francaviglia2003 §2. Its lean.ref QOU.ParticleInteractions.thurstonVolumeAdditivity encodes only the finite-sum skeleton; it is a wrapper. Steps 3–4 of the proof (D = 0 on real shapes, maximum at e^{iπ/3}) are elementary analysis and could be formalised first.
+
+Owner card 2026-12-11, verbatim option: "Cite + Lean bean (Recommended)" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Block: folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.
+
+## Done when
+
+Lean proves the elementary steps (Lobachevsky-function boundary vanishing, maximum at the regular shape) and states the cited volume formula; lean.ref points at the proved part with the geometric input as a named hypothesis.

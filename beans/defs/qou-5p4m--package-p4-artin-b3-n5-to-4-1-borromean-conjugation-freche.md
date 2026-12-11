@@ -1,5 +1,6 @@
 ---
 # qou-5p4m
+$schema: bean/1.0.0
 title: Package P4 — Artin B_3 N5-to-4_1/Borromean conjugation (sigma_0^-2 beta_mu beta_e^-1 sigma_0^2 = V), analytical Frechet J_{mu,12} & [Conditional] 2-loop benchmark probe
 status: completed
 type: task

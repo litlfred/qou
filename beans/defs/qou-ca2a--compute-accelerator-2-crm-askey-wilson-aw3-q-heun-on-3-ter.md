@@ -1,5 +1,6 @@
 ---
 # qou-ca2a
+$schema: bean/1.0.0
 title: Compute Accelerator 2 — CRM Askey–Wilson AW(3) / q-Heun O(N) 3-term Miller recurrence & Habiro rational pre-folding in _li_2_q_util.py / connector probes
 status: completed
 type: task

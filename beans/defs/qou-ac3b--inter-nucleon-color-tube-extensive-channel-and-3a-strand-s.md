@@ -1,5 +1,6 @@
 ---
 # qou-ac3b
+$schema: bean/1.0.0
 title: 'Inter-nucleon color-tube extensive channel (conj:inter-nucleon-color-tube) and 3A-strand state-sum derivation of q_0 M_1(q_0⁻¹) (qou-0c19, qou-h1e0: heavy binding volume deficit 5.8% -> <2% & nuclear rest mass 0.058% -> <0.02%)'
 status: completed
 type: task

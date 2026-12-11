@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-20T09:10:00Z
-updated_at: 2026-11-29T10:25:11Z
+updated_at: 2026-12-11T20:49:32Z
 parent: qou-ncxf
 ---
 
@@ -99,3 +99,7 @@ Not a closure of anything here. Proved (sorry-free, `QOU/Torsion/TopologicalMass
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+2026-12-11 (owner card "Apply all", worker R1): conj:force-carrier-intertwining-correspondence now defines 'dominant non-trivial channel' (channel weight W_lambda(x) = |w_lambda chi_lambda(x)| for the Markov trace at q_0; strict maximiser over lambda != (n)). Its Lean still proves only the partition-sum fact; evidence is n = 4 only.

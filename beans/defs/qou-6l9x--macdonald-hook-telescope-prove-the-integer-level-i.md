@@ -1,0 +1,14 @@
+---
+# qou-6l9x
+$schema: bean/1.0.0
+title: 'Macdonald hook telescope: prove the integer-level identity Z_n(Q^r) = ((1-Q^r)/(1-Q))^n'
+status: todo
+type: task
+tags:
+    - lean
+    - formalise-now
+created_at: 2026-12-11T20:59:29Z
+updated_at: 2026-12-11T20:59:29Z
+---
+
+Block prop:macdonald-hook-telescope (mass-theory). On 2026-12-11 Z_n was defined from the partitions, standard-tableau counts, contents and hook lengths (QOU.BraidsAndKnots.MacdonaldGenuine.wenzlZ), replacing the opaque Z_n := 0 that made the old Lean vacuous; Steps 1, 4 and 5 are proved (macdonald_hook_telescope_genuine). Remaining hypothesis hInt: the identity at the integer levels X = Q^r, i.e. the hook-content formula for s_mu(1, Q, ..., Q^(r-1)) and p_1^n = sum_mu f^mu s_mu (Stanley EC2 Cor. 7.12.5; Macdonald I.3 Ex. 1). Mathlib has no Schur polynomials. A direct route: prove the specialised Pieri step (1-X)/(1-Q) s_{mu,X} = sum over mu + box of s_{lambda,X} by induction on n.

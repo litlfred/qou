@@ -1,5 +1,6 @@
 ---
 # qou-nt01
+$schema: bean/1.0.0
 title: 'N-table A: Orientation — derive the Reeb root ζ (N29)'
 status: completed
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-5p2n
+$schema: bean/1.0.0
 title: Package P2 — Radical-free Hoefsmit/Specht H_3(q) Borromean V^3 diquark polarization & trace-free charge quadrupole Q_iso (0 fitted CG/QED)
 status: completed
 type: task

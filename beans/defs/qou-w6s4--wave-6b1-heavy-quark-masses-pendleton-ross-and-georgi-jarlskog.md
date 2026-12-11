@@ -1,5 +1,6 @@
 ---
 # qou-w6s4
+$schema: bean/1.0.0
 title: 'Wave-6B-1 L_SM Sector V Ops #25–#26A — Heavy Quark Masses (m_t, m_b, m_c) via Λ^{even} K⁵ Gauge–Yukawa Pendleton–Ross IR Focusing (y_t = g_U), 5̄ y_b = y_τ Lock, & Trace-Free B-L Georgi–Jarlskog Clebsch 3(+1)+1(-3)=0 (HeavyQuarkGeorgiJarlskogClebsch.lean + heavy_quark_unification_rg_probe.py)'
 status: completed
 type: task

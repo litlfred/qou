@@ -10,7 +10,7 @@ tags:
     - conjecture
     - mass-endomorphism
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-11T21:00:00Z
+updated_at: 2026-12-11T20:49:34Z
 ---
 
 Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (owner standing rule 2026-12-11, rule 1). prop:chirality-from-frobenius-self-pairing is now conj:chirality-from-frobenius-self-pairing. The block had no proof. Its Lean (QOU.BraidKnot.ChiralityFrobenius) proves only the Laurent identities 2 - [3]_q = -1 - h^2 and 1 - h^2 = 4 - [3]_q over a commutative ring with q a unit; it never evaluates the self-pairing of def:frobenius-self-pairing-chirality on a braid. Items 1 (chiral, writhe term) and 3 (Borromean product) have no derivation, and the figure-eight value a = 1 - h^2 rests on the Fricke character 2 - [3]_q, which is not computed.
@@ -18,3 +18,7 @@ Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (
 ## Done when
 
 A Lean computation of tau(beta beta*)/tau(1) for the figure-eight braid in H_3 (and a precise meaning of O(h^2) for items 1-2), with proofs or counterexamples for items 1 and 3; then restore a proposition for what is proved.
+
+
+
+2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).

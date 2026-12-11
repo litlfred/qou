@@ -1,5 +1,6 @@
 ---
 # qou-mqfl
+$schema: bean/1.0.0
 title: 'Route 3: Bring [[60,8]] homological code; logical space = H^1 = the 8 harmonic modes (generalise HaPPY)'
 status: todo
 type: task

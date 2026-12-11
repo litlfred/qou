@@ -1,5 +1,6 @@
 ---
 # qou-wsnq
+$schema: bean/1.0.0
 title: Formalize relational quantum pressure gradient 1-cochain and reduced Burau chiral q-spiroid dichotomy
 status: completed
 type: task

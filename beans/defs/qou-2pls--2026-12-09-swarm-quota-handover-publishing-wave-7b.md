@@ -1,5 +1,6 @@
 ---
 # qou-2pls
+$schema: bean/1.0.0
 title: '2026-12-09 Swarm Quota Handover: Publishing, Wave-7B Accuracy Closures, Draft PRs #13318-#13324, Paper Detangle, & Chemistry Toolbox'
 status: todo
 type: task

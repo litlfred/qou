@@ -1,5 +1,6 @@
 ---
 # qou-egb4
+$schema: bean/1.0.0
 title: 'Batch 4: EGA/SGA End-of-Chapter Complements rollout (Chapter 21 [math] & Appendix D, sequenced after ws2+ws3)'
 status: completed
 type: task

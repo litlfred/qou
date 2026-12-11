@@ -1,5 +1,6 @@
 ---
 # qou-ac9f
+$schema: bean/1.0.0
 title: 'Wave-3 Accuracy 5 — Few-body light cluster binding (A=2..12: 2H, 3H, 6Li halo, 12C 3α) & touching-dumb-bell 2α 8Be -> 2α Gamow resonance width Γ(8Be) (-87.0%)'
 status: completed
 type: task

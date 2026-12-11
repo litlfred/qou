@@ -1,5 +1,6 @@
 ---
 # qou-w5l6
+$schema: bean/1.0.0
 title: Wave-5A Gap-Closure 6 — Unconditional Stage-T2 [CommRing R] N_c = 3 Z/3Z Color-Singlet Equipartition Discharge of TypeBMuonCountertermClass (+211.21 ppb -> -1.025 ppb [Derived], TypeBMuonEquipartitionDischarge.lean)
 status: completed
 type: task

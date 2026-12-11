@@ -1,5 +1,6 @@
 ---
 # qou-w4s4
+$schema: bean/1.0.0
 title: 'Wave-4 Phase 1C — Closing Spacetime [OPEN] Interfaces: TL_3/H_3 (2,1) AW(3) q-Heun Accessory Map, Unimodular T_d Cometric O(h) Viscosity Cancellation, & 2 ↔ 3 Pachner Regge Cocycle (RT-06, RT-07)'
 status: completed
 type: task

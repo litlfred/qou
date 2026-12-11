@@ -1,5 +1,6 @@
 ---
 # qou-ac4d
+$schema: bean/1.0.0
 title: Purge empirical E_OH = 458.9 kJ/mol literal from L_vap(H_2O) (wire QOU derived O–H bond energy), derive row-3 sp^3 -> pure-p braid-gap switch for θ(H_2S), and attack AlphaEmTwoLoopBlochSchwingerClass Bloch-B_3 two-loop [Derived] discharge
 status: completed
 type: task

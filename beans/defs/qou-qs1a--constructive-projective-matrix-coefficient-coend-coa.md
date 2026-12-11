@@ -1,5 +1,6 @@
 ---
 # qou-qs1a
+$schema: bean/1.0.0
 title: Constructive projective matrix-coefficient coend coalgebra and flat kite-span observer colimit
 status: completed
 type: task

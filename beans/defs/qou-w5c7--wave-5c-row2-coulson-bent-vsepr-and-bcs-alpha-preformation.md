@@ -1,5 +1,6 @@
 ---
 # qou-w5c7
+$schema: bean/1.0.0
 title: 'Wave-5C Gap-Closure 7 — Row-2 Lack-of-1p-Core Coulson–Bent 2s–2p VSEPR Rehybridization (NH₃, H₂O ±0.05° in 1 : 4/3 Ratio) & BCS Kramers u_m² v_m² α-Preformation (0.125 -> < 0.08 dex, CoulsonBentRow2Hybridization.lean)'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ac7c
+$schema: bean/1.0.0
 title: Wave-3 Accuracy 3 — Cabibbo |V_us| (-9.24% / -24.4σ) SU(3)_F Ademollo–Gatto flavor-breaking Cayley dressing & μ_p/μ_n (-2.26%) vs. g_A^(0) (-0.67%) two-body pion-exchange magnetic-current split
 status: completed
 type: task

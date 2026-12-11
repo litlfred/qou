@@ -1,5 +1,6 @@
 ---
 # qou-w5e5
+$schema: bean/1.0.0
 title: Wave-5C Gap-Closure 5 — Two-Stage Projective GQW Electroweak Threshold RG (N_H = 2 Type-B Higgs & Bar-Chiral M_R(q₀)) + Bottle-vs-Beam τ_n(q₀) Discriminator (TwoStageWeinbergThresholdRG.lean)
 status: completed
 type: task

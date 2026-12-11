@@ -1,5 +1,6 @@
 ---
 # qou-w6s1
+$schema: bean/1.0.0
 title: 'Wave-6A-1 L_SM Sector I Op #4 — Strong CP (θ̄_tree = 0 Eliminating θ = π) Coexisting with J_CP ≠ 0 via Complex Nearest-Neighbor (z₁₃ = 0) Skew-Cayley SU(3) over GaussPair R (StrongCPNearestNeighborSU3.lean + strong_cp_su3_audit.py)'
 status: completed
 type: task

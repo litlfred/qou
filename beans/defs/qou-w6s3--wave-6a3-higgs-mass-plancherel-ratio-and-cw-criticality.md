@@ -1,5 +1,6 @@
 ---
 # qou-w6s3
+$schema: bean/1.0.0
 title: 'Wave-6A-3 L_SM Sector IV Ops #22–#23 — Higgs Mass m_H & Quartic λ via U_{q₀}(su₂) Spin-1 Plancherel Ratio [3]_{q₀}/6 = 1/2 + h_A²/6 (124.903 GeV) & 2-Loop Coleman–Weinberg Criticality at M_R(q₀) (HiggsPlancherelAndSpectralTrace.lean + higgs_quartic_plancherel_rg_probe.py)'
 status: completed
 type: task

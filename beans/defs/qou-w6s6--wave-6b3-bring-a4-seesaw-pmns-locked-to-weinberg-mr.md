@@ -1,5 +1,6 @@
 ---
 # qou-w6s6
+$schema: bean/1.0.0
 title: 'Wave-6B-3 L_SM Sector V Op #27 — Sub-eV Neutrino Splittings (Δm²₃₁, Δm²₂₁) & U_PMNS (θ₁₂, θ₂₃, θ₁₃, δ_CP) Locking Majorana M_R Strictly to qou-w5e5 Weinberg B-L Scale M_R(q₀) + A₄ ⊂ Aut(Σ₄) TBM Frame Dressed by U_e† (BringA4SeesawPMNS.lean + seesaw_pmns_weinberg_lock_probe.py)'
 status: completed
 type: task

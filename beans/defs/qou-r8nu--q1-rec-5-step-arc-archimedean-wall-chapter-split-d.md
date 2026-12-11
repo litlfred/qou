@@ -1,5 +1,6 @@
 ---
 # qou-r8nu
+$schema: bean/1.0.0
 title: 'Q1-Rec: 5-Step Arc + Archimedean-Wall Chapter Split (decompose 1074-block mass-theory into 12A/12B + Part III post-wall moves + split 79 dense sections)'
 status: todo
 type: task

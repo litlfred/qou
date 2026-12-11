@@ -1,5 +1,6 @@
 ---
 # qou-5p3j
+$schema: bean/1.0.0
 title: Package P3 — Jucys-Murphy [k^4] A=16 exact zero-crossing, general 4-row nuclide trace & q-Wigner SU(4) supermultiplet cusp + Coester floor (0 post-hoc 2H midpoint, 0 tuned k_sat)
 status: completed
 type: task

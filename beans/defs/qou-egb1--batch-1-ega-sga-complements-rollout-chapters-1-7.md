@@ -1,5 +1,6 @@
 ---
 # qou-egb1
+$schema: bean/1.0.0
 title: 'Batch 1: EGA/SGA End-of-Chapter Complements rollout (Chapters 1–7, sequenced after ws2+ws3)'
 status: completed
 type: task

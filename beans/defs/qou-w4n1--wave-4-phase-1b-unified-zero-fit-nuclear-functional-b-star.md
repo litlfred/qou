@@ -1,5 +1,6 @@
 ---
 # qou-w4n1
+$schema: bean/1.0.0
 title: Wave-4 Phase 1B — Unified Zero-Fit Nuclear Functional B★★(Z, N) & Exact Mirror/Isobaric/Alpha Finite-Difference Laws (RT-01, 0 Bulk Double-Count)
 status: completed
 type: task

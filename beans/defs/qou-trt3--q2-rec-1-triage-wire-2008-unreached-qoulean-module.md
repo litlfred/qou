@@ -1,5 +1,6 @@
 ---
 # qou-trt3
+$schema: bean/1.0.0
 title: 'Q2-Rec-1: Triage & wire 2,008 unreached QOU/*.lean modules into paper exposition (L6 reachability ratchet)'
 status: todo
 type: task

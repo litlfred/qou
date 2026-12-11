@@ -1,7 +1,7 @@
 ---
 # qou-0744
 $schema: bean/1.0.0
-title: 'Prove or refute the averaging-resonant rung selection k_res = floor(n/2) + wrap (conj:averaging-resonance-rule)'
+title: Prove or refute the averaging-resonant rung selection k_res = floor(n/2) + wrap (conj:averaging-resonance-rule)
 status: todo
 type: task
 priority: normal
@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:19:31Z
-updated_at: 2026-12-11T14:19:31Z
+updated_at: 2026-12-11T20:49:36Z
 ---
 
 Demoted from thm:averaging-resonance-rule by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The Lean (averaging-resonance-rule.lean) only defines kRes n w := n/2 + w and proves it by rfl, with the wrap indicator a free parameter; the resonance of sigma_avg, the cancellation above the half-fill floor, the uniqueness of the resonant rung and the magnitude 1/2 are not encoded or proved anywhere.
@@ -17,3 +17,7 @@ Demoted from thm:averaging-resonance-rule by the result-completeness drain 2026-
 ## Done when
 
 A definition of sigma_avg-resonance of a rung in the Markov-trace expansion of a typed B_3 braid, a definition of the wrap indicator from the braid, and a Lean proof that the resonant rung is unique and equals floor(n_total/2) + wrap; or a counterexample and retirement to fsh-guts with the owner consent.
+
+
+
+2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).

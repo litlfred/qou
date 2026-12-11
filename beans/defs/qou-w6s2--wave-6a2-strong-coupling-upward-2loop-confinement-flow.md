@@ -1,5 +1,6 @@
 ---
 # qou-w6s2
+$schema: bean/1.0.0
 title: 'Wave-6A-2 L_SM Sector III Ops #3, #11–#13 — α_s(M_Z) via Upward IR→UV 2-Loop Confinement Flow from m_p/[3]_{q₀} Across N_f = 3 → 4 → 5 (StrongCouplingBetaCascade.lean + QCDTwoLoopExactIntegralReal.lean + strong_coupling_upward_rg_probe.py)'
 status: completed
 type: task

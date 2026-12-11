@@ -1,5 +1,6 @@
 ---
 # qou-ac2t
+$schema: bean/1.0.0
 title: TF-CG half-twist skein framing proof (s = q^(2-k/2)/[2]_q, 3.79% mean / 2.26% weighted binding) + K2 sphere-density (r_0 = λ̄_π, a_kin = 8.0224 MeV) Pauli-ladder scale unification across 2,542 nuclides and 1,009 Q_{β⁻} transitions (qou-8d6i)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-w5n3
+$schema: bean/1.0.0
 title: Wave-5B Gap-Closure 3 — Zero-Fit Otsuka Monopole Tensor (1f_{7/2} Iron-Peak) Spin-Saturation Law & T = 0 N ≈ Z Deuteron Condensate (OtsukaMonopoleTensor.lean, A = 17..56 3.81% -> < 1.8%, 56Fe < 0.8%)
 status: completed
 type: task

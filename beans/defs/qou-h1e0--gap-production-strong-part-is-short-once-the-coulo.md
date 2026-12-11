@@ -1,5 +1,6 @@
 ---
 # qou-h1e0
+$schema: bean/1.0.0
 title: 'GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)'
 status: completed
 type: task

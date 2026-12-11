@@ -1,5 +1,6 @@
 ---
 # qou-hs4q
+$schema: bean/1.0.0
 title: Hardouin-Singer & Hendriks-Singer algebraic q-difference hypertranscendence and qou-tnz0 strangulation
 status: completed
 type: task

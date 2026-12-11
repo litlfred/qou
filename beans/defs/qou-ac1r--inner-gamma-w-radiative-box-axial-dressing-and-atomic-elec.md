@@ -1,5 +1,6 @@
 ---
 # qou-ac1r
+$schema: bean/1.0.0
 title: Inner γW radiative box Δ_R^V(α(q_0), v_weak), axial dressing δ_RC^λ, and atomic electron-binding boundary shift ΔB_e(Z) for free-neutron lifetime τ_n (+4.29% -> <1%) and superallowed Ft (+1.34% -> <0.5%; closes qou-serz)
 status: completed
 type: task

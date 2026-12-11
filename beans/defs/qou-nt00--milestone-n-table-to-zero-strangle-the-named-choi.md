@@ -1,5 +1,6 @@
 ---
 # qou-nt00
+$schema: bean/1.0.0
 title: 'Milestone: N-table to zero — strangle the named-choice register'
 status: todo
 type: milestone

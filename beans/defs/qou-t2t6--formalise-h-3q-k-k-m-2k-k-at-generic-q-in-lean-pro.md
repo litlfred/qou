@@ -1,0 +1,21 @@
+---
+# qou-t2t6
+$schema: bean/1.0.0
+title: Formalise H_3(q) ⊗ k ≅ k ⊕ M_2(k) ⊕ k at generic q in Lean (prop:three-parameters-wedderburn, provedIn geckpfeiffer2000)
+status: todo
+type: task
+tags:
+    - result-completeness
+    - lean-formalisation
+    - citation-lean
+created_at: 2026-12-11T20:16:45Z
+updated_at: 2026-12-11T20:16:45Z
+---
+
+prop:three-parameters-wedderburn is case (c): provedIn geckpfeiffer2000 Ch. 7–8 (Wedderburn–Artin decomposition of split semisimple Iwahori–Hecke algebras; general theorem wedderburn1908). The narrative proof is elementary (two characters, one 2-dimensional irreducible, density theorem). Its lean.ref HeckeTemperleyLieb.three_parameters_wedderburn does not construct the isomorphism; it is a wrapper.
+
+Owner card 2026-12-11, verbatim option: "Cite + Lean bean (Recommended)" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Block: folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.
+
+## Done when
+
+Lean constructs the algebra map H_3(q) ⊗ k → k × M_2(k) × k and proves it bijective when (q²+1)(q⁴+q²+1) is invertible, ring-first; lean.ref points at it.

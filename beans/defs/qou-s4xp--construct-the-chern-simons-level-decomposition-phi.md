@@ -1,0 +1,16 @@
+---
+# qou-s4xp
+$schema: bean/1.0.0
+title: 'Construct the Chern–Simons level decomposition Phi_n(K) of hyperbolic volume so conj:cs-evaluation-faithfulness can be stated'
+status: todo
+type: task
+priority: normal
+created_at: 2026-12-11T20:30:00Z
+updated_at: 2026-12-11T20:30:00Z
+---
+
+The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the toy inhabitants `csFaithfulOfGeometric`, `csFaithful_4_1`, `csFaithful_5_2`, `csFaithful_B3` (a hand-chosen geometric series (vol/2)(1/2)^n) made the conjecture look settled; they are in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/partial-sources/`. The structure `CSEvaluationFaithful` stays (TowerHeightAttack uses it) but its decomposition is arbitrary data. Open-work work item: qou-w23g; related defect: qou-1vu3.
+
+Missing object: the level-n Chern–Simons period contribution Phi_n(K) attached to the Yekutieli obstruction tower, as a definition.
+
+Done when: faithfulness (kappa_n nonzero implies Phi_n(K) nonzero) is a named Prop on that decomposition.

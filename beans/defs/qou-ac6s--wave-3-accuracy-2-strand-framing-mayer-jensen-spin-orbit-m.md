@@ -1,5 +1,6 @@
 ---
 # qou-ac6s
+$schema: bean/1.0.0
 title: Wave-3 Accuracy 2 — Strand-framing Mayer–Jensen spin–orbit magic-shell closures (0.58 MeV/step kink), A10 StrongChargeSymmetric mirror placement, and Yukawa surface-diffuseness 36-mirror-pair Coulomb (23.2% -> 1.78% median)
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ac0w
+$schema: bean/1.0.0
 title: Wave-3 Accuracy 6 — De-select scan-chosen kaon-to-pion ratio m_{K±}/m_{π±} ([Selected] -> [Conditional]/[Derived]) & zero-fit 1-loop electroweak RG running sin^2 θ_W(0) = 3/8 -> sin^2 θ_W(M_Z) = 0.23122 with M_W, M_Z predictions
 status: completed
 type: task

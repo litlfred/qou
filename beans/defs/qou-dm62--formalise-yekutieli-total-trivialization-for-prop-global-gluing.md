@@ -1,7 +1,7 @@
 ---
 # qou-dm62
 $schema: bean/1.0.0
-title: 'Formalise Yekutieli Thm 7.2 / Cor 7.5 (smooth case) in Lean (prop:global-gluing, provedIn)'
+title: Formalise Yekutieli Thm 7.2 / Cor 7.5 (smooth case) in Lean (prop:global-gluing, provedIn)
 status: todo
 type: task
 priority: normal
@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T19:33:21Z
-updated_at: 2026-12-11T19:33:21Z
+updated_at: 2026-12-11T20:17:02Z
 ---
 
 prop:global-gluing (folio/quantum-observable-universe/lifting-and-descent/global-gluing.ts) is provedIn yekutieli2015-twisted-dq (arXiv:0905.0488), Thm 7.2 (total trivialization) and Cor 7.5, with Ex. 2.5 (on a differentiable manifold every open set is O-acyclic), branch claude/rc-drain-oth3-2026-12-11. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". The current Lean QOU.Torsion.global_gluing only reads a ring structure off a structure field and does not formalise the statement.
@@ -21,3 +21,5 @@ Formalise, for a twisted R-deformation of a sheaf of commutative algebras whose 
 ## Done when
 
 Lean proves items 1 and 2 of prop:global-gluing as stated, and lean.ref points at it.
+
+2026-12-11 (owner card "Cite + Lean bean", class-C apply on branch claude/zealous-hamilton-52mnnf): prop:global-gluing given provedIn yekutieli2015-twisted-dq (Thm 7.2, Cor 7.5, Ex. 2.5) and tracking [qou-dm62]; the apply TSV proposed yekutieli2010 (Central Extensions of Gerbes), which does not prove the gluing, so the key above was used. lean.ref QOU.Torsion.global_gluing relabelled a wrapper.

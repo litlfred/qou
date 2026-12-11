@@ -9,7 +9,7 @@ tags:
     - lean-foundations
     - devacuify
 created_at: 2026-11-15T14:05:00Z
-updated_at: 2026-11-29T10:24:47Z
+updated_at: 2026-12-11T20:49:31Z
 parent: qou-6qbv
 ---
 
@@ -115,3 +115,7 @@ The declaration was vacuous: `∃ (𝒮_par E_dau : ℝ), E_dau < 𝒮_par` with
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+2026-12-11 (owner card "Apply all", worker R1): braids-and-knots/q-casimir-unique restated as uniqueness of C_q among F*E + rho(phi) with prescribed highest-weight eigenvalues (Lean QOU.QCasimir.unique, generic domain R, sorry-free); the unconstrained refutation kept as QCasimir.not_unique_unconstrained.

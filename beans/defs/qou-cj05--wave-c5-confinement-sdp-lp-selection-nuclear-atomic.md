@@ -6,8 +6,12 @@ status: open
 type: task
 priority: high
 created_at: 2026-11-19T19:55:00Z
-updated_at: 2026-11-19T19:55:00Z
+updated_at: 2026-12-11T20:49:32Z
 parent: qou-cj90
 ---
 
 Attack the 16 confinement, SDP/LP selection, and nuclear/atomic shell conjectures: `conj:active-set-trace-concentration`, `conj:confinement-nf-structure-forcing`, `conj:atom-braid-exterior-algebra`, `conj:canonical-knot-id-sdp`, `conj:psd-trace-orthogonality`, `conj:kashaev-density-equals-sdp-multiplicity`, `conj:q-integer-mass-formula`, `conj:reeb-linking-cwf-normalization`, `conj:z-eq-n-rho-correction`, `conj:wigner-su4-from-spin-isospin`, `conj:spin-from-so3-fiber`, `conj:isospin-from-canonical-bowtie`, `conj:diagrammatic-double-magic-lr-fusion`, `conj:double-magic-delta-i-bound`, `conj:magic-numbers-bring`, `conj:magic-numbers-from-q`.
+
+
+
+2026-12-11 (owner card "Apply all", worker R1): the benchmark paragraph of conj:confinement-nf-structure-forcing moved to rem:confinement-nf-structure-forcing-benchmark; the free-carrier Lean class ConfinementNfStructureForcing and its only consumer WedderburnCatalanConfinementBridge were retired to fsh-guts. Remaining work: define NF shift, active LP set and duality gap on real compound braids, then state and prove or refute.

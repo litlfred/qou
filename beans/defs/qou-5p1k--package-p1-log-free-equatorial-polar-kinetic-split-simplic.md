@@ -1,5 +1,6 @@
 ---
 # qou-5p1k
+$schema: bean/1.0.0
 title: 'Package P1 — Log-free equatorial polar kinetic split, nu_{q0}/nu_1 = 1.004537 ratio & glued simplicial Hodge-2 trace 16 N_alpha - 3 F_int (reconciled with #13259 & T3 valence cap, 0 kappa_SV fit)'
 status: completed
 type: task

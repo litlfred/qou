@@ -1,5 +1,6 @@
 ---
 # qou-w5n2
+$schema: bean/1.0.0
 title: Wave-5A Gap-Closure 2 — Proved Topological Simplicial + 4-Row Jucys–Murphy [k⁴] 2k(k-4) Zero-Crossing (A = 16) Regime Splice for A = 2..16 (SimplicialRegimeBoundary.lean, 11.19% -> < 2.0%)
 status: completed
 type: task

@@ -1,7 +1,7 @@
 ---
 # qou-d7x7
 $schema: bean/1.0.0
-title: 'Prove or refute that the 25 Hecke relations present the QOU vertex algebra (conj:vertex-algebra-presentation)'
+title: Prove or refute that the 25 Hecke relations present the QOU vertex algebra (conj:vertex-algebra-presentation)
 status: todo
 type: task
 priority: normal
@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T19:32:15Z
-updated_at: 2026-12-11T19:32:15Z
+updated_at: 2026-12-11T20:49:38Z
 ---
 
 Split from prop:vertex-algebra-relations by the result-completeness drain (owner standing rule 2026-12-11, verbatim "Yes, standing rule (Recommended)", rules 1 and 4). The proposition keeps QUO-2 (observability, both directions) and QUO-3a (skein balance of a linear trace), proved in Lean as QOU.VertexAlgebra.vertex_algebra_relations_proved. The catalogue of all 25 relations is rem:vertex-algebra-relations-catalogue. Its old Lean reference, descartes_genus, was the arithmetic identity 2 - 2*4 = -6.
@@ -19,3 +19,7 @@ Claim: the vertex operator algebra of a QUO is the quotient of the free algebra 
 ## Done when
 
 Each catalogued relation is derived from the QU/QUO axioms (in Lean where the objects exist), and completeness is proved; or a relation is refuted (for example C-4b, tr_M(id) = -6, or the naive QUO-3a form) and the conjecture is restated or retired to fsh-guts with the owner's consent.
+
+
+
+2026-12-11: the content block now cites this work item as its tracking work item (owner card "Apply all", worker R1).

@@ -1,5 +1,6 @@
 ---
 # qou-b7w0
+$schema: bean/1.0.0
 title: 'GAP: E0 energy scale underived, three sites call it derived'
 status: completed
 type: task

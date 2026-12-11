@@ -1,5 +1,6 @@
 ---
 # qou-eg00
+$schema: bean/1.0.0
 title: EGA/SGA End-of-Chapter Complements (sec:<chapter>-complements) Rollout Across Pure-Math Chapters/Sections — 678 sink remarks, 0 physics chapters touched
 status: completed
 type: milestone

@@ -1,5 +1,6 @@
 ---
 # qou-egb0
+$schema: bean/1.0.0
 title: 'Batch 0: authoring-skill Complements rule + ega-sga-remarks-audit.ts'
 status: completed
 type: task

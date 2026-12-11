@@ -1,5 +1,6 @@
 ---
 # qou-w4m3
+$schema: bean/1.0.0
 title: 'Wave-4 Phase 2A — First-Principles Δm_np Closure: Corrected Relativistic Elastic Born Cottingham (I_0, I_2) + SU(6) Diquark Q_iso + #13260 Type-B Strong Split (RT-04, RT-05)'
 status: completed
 type: task
