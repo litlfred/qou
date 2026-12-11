@@ -12,9 +12,9 @@
   ],
   "label": "prf:full-pole-structure-mass-trace",
   "kind": "proof",
-  "title": "Proof of Cyclotomic expansion of the cleared mass trace",
+  "title": "Proof sketch (the claim is a conjecture): Cyclotomic expansion of the cleared mass trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-full-pole-structure-mass-trace"
+    "papers/quantum-observable-universe/blocks/conj-full-pole-structure-mass-trace"
   ],
   "text": "full-pole-structure-mass-trace-proof.md",
   "provenance": "authored"

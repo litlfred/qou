@@ -2,11 +2,11 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:habiro-residue-sum-equivalence",
-  title: "Proof of the Habiro / residue-sum equivalence (Mittag-Leffler form)",
+  title: "Proof sketch (the claim is a conjecture): the Habiro / residue-sum equivalence (Mittag-Leffler form)",
   uses: [
-    "prop:habiro-residue-sum-equivalence",
-    "prop:full-pole-structure-mass-trace",
-    "prop:gb-residue-spectral-sum",
+    "conj:habiro-residue-sum-equivalence",
+    "conj:full-pole-structure-mass-trace",
+    "conj:gb-residue-spectral-sum",
   ],
   cites: ["habiro2004", "jones1987"],
 });
