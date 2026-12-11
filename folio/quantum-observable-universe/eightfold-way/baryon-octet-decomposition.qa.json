@@ -1548,8 +1548,23 @@
         "reviewed_at": "2026-12-08T00:03:02.638Z",
         "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
         "notes": "Re-review after statement scoping. Both earlier findings are fixed. The .md now reads 'whose traces match the 3 × 3 baryon weight-space sub-projectors on σ1 and σ2', and the ratio is now 1.02876. The Scope note says the decomposition is cited (jimbo1986) and that 'What is machine-checked about the weights starts from that table'. That matches the Lean: octetWeights is a literal list (OctetWeightDegeneracy.lean:105), and its facts (not_nodup, only-at-origin, isospin_not_a_function_of_weight, decuplet nodup) are decided on it. The referenced theorem is rfl-level ('rintro wLam wSig rfl rfl; rfl'), but the scope is honest. I recomp"
+      },
+      {
+        "field_hash": {
+          "md": "26faa7c02dfa",
+          "ts": "2f5ef13d3386"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T23:33:22.946Z",
+        "reviewed_sha": "f15f660ded7fd5d814343ebf69925f2782300a07",
+        "notes": "Re-review after SM-0 cut (#13372): only the pointer sentence to prop:borromean-decuplet was removed (now rem:baryon-decuplet-pointer). Statement, scope note and weight table unchanged; the 2026-12-07 re-review pass (scoped statement vs OctetWeightDegeneracy) still applies."
       }
     ]
   },
-  "updated_at": "2026-12-08T00:03:02.638Z"
+  "updated_at": "2026-12-10T23:33:22.946Z"
 }

@@ -175,6 +175,8 @@ export default chapter({
         "jucys-murphy-four-row-wigner-cusp",
         "jucys-murphy-four-row-wigner-cusp-proof",
         "jucys-murphy-four-row-wigner-cusp-benchmark",
+        "uqsu4-casimir-from-full-twist",
+        "uqsu4-casimir-from-full-twist-proof",
         "otsuka-monopole-tensor-iron-peak",
         "otsuka-monopole-tensor-iron-peak-proof",
         "otsuka-monopole-tensor-iron-peak-comparison",
