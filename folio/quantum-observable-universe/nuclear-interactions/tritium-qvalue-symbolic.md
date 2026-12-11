@@ -1,4 +1,4 @@
-The $Q$-value for tritium :refterm[beta decay]{#beta-decay-skein} ${}^3\mathrm{H} \to {}^3\mathrm{He} + e^- + \bar\nu_e$ admits an exact closed form as a rational function of $q$.
+Under the parity-offset identification $Q = (\Sigma_{\mathrm{char}} + \delta_A)\,m_e$ of the [parity offset](#rem:positron-correction), and assuming $\delta_3 = 0$ (not derived; tracked in bean `qou-ue9e`), the $Q$-value for tritium :refterm[beta decay]{#beta-decay-skein} ${}^3\mathrm{H} \to {}^3\mathrm{He} + e^- + \bar\nu_e$ admits an exact closed form as a rational function of $q$.
 
 ## Statement
 

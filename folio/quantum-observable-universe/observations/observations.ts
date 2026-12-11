@@ -540,6 +540,7 @@ export default chapter({
         "non-comm-probability-intro",
         "algebraic-gns-embedding",
         "algebraic-gns-embedding-proof",
+        "algebraic-gns-completion",
         "algebraic-gns-embedding-interpretation",
         "non-commutative-probability-dictionary",
         "non-commutative-probability-dictionary-table-data",

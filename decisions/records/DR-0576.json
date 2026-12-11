@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0576",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The official `markovZ` for APIs and schemas is `QOU.MathlibExt.MarkovBondRule.markovZ`; it is stated over a commutative ring with the weakest assumption",
+  "decides": "Which Lean markovZ should APIs and schemas point to?",
+  "statement": "The official `markovZ` for APIs and schemas is `QOU.MathlibExt.MarkovBondRule.markovZ`; it is stated over a commutative ring with the weakest assumption.",
+  "topics": [
+    "lean",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "MathlibExt.MarkovBondRule",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L734",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L734",
+      "quote": "MathlibExt.MarkovBondRule … Comm ring, q2+1 a unit … do it propoerly w/ dividied powers as needed and such.. be general. … be correct. … weakest assumption"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11069",
+      "url": "https://github.com/litlfred/qou/pull/11069"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 734"
+    }
+  ],
+  "summary": "The official `markovZ` for APIs and schemas is `QOU.MathlibExt.MarkovBondRule.markovZ`; it is stated over a commutative ring with the weakest assumption",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L734",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11069",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

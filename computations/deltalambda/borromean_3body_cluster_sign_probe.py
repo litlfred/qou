@@ -72,6 +72,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 from _precision import set_compute_dps  # noqa: E402
 
 # q0 read BY NAME (bean qou-9ugp, 2026-09-04). This was a hardcoded PROTON
@@ -108,17 +109,8 @@ def tau_borromean(h):
 def li_2_q(x, q, qi):
     """Rogers q-dilogarithm Li₂^q(x) = Σ_{n≥1} x^n / (n·[n]_q),
     [n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹). Matches computations/_li_2_q_util.li_2_q."""
-    hh = q - qi
-    s = mp.mpf(0)
-    xn = mp.mpf(1)
-    for n in range(1, 400):
-        xn *= x
-        nq = (q**n - qi**n) / hh
-        term = xn / (n * nq)
-        s += term
-        if abs(term) < mp.mpf(10) ** (-45):
-            break
-    return s
+    # Was a local loop stopping at |t| < 1e-45 (< 400 terms); now the certified series.
+    return _li_2_q_cert(x, q, qi)
 
 
 def main() -> int:

@@ -34,6 +34,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import mpmath as mp
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
@@ -126,14 +127,9 @@ def main() -> int:
     #   m(W) = − Σ Li_2^q(−|V̂_i|) − z² Σ Li_2^q(−|V̂_i V̂_j|)
     # For single-generator lepton: just − Li_2^q(−|V̂|), no pair sum.
     def li2q(z_arg, max_terms=500):
-        s = mp.mpf(0)
-        for n in range(1, max_terms + 1):
-            qint = (q0**n - q0**(-n)) / h
-            t = z_arg**n / (n * qint)
-            s += t
-            if mp.fabs(t) < mp.mpf(10)**(-50):
-                break
-        return s
+        # Was a local loop stopping at |t| < 1e-50; now the certified series
+        # (h = q0 - 1/q0 above).
+        return _li_2_q_cert(z_arg, q0)
 
     print(f"=== Mass dimensions via Li_2^q (descended-dropped, single-gen) ===")
     m_dims = {}
@@ -197,7 +193,7 @@ def main() -> int:
             name: {
                 "ratio": str(m_dims[name] / m_e),
                 "codata": str(cal2_target if "muon" in name else (cal_tau_e if "tau" in name else mp.mpf(0))),
-                "relative_error_percent": float((m_dims[name] / m_e - (cal2_target if "muon" in name else cal_tau_e)) / (cal2_target if "muon" in name else cal_tau_e) * 100) if "muon" in name or "tau" in name else 0,
+                "relative_error_percent": str((m_dims[name] / m_e - (cal2_target if "muon" in name else cal_tau_e)) / (cal2_target if "muon" in name else cal_tau_e) * 100) if "muon" in name or "tau" in name else "0",
             }
             for name in V_hats if "electron" not in name
         },

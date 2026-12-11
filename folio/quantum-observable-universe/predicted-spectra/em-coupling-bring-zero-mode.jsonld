@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-em-coupling-bring-zero-mode",
+  "@id": "papers/quantum-observable-universe/blocks/conj-em-coupling-bring-zero-mode",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:em-coupling-bring-zero-mode",
-  "kind": "proposition",
+  "label": "conj:em-coupling-bring-zero-mode",
+  "kind": "conjecture",
   "title": "Additive Bring zero-mode form $1/\\alpha_{EM} = q\\cdot[9]_q\\cdot[10]_q + 2g/(4\\pi(g-1))$ (conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-exterior-square-borromean",

@@ -54,10 +54,12 @@ permissions:
 jobs:
   # Hourly, only when main changed (owner, 2026-12-04: "republish main site,
   # pdf once an hour (if changed)"). A scheduled run stops here when
-  #   - a preview (a run of this workflow on any other branch) is queued or
-  #     running: the reusable workflow's concurrency group keeps one waiting
-  #     run per repository, so a queued main run would cancel the preview
+  #   - a preview (a run of this workflow on any other branch) is queued:
+  #     the reusable workflow's concurrency group keeps one waiting run per
+  #     repository, so a queued main run would cancel the preview
   #     (PR 11446's preview was lost twice that way). Main waits an hour.
+  #     Only a WAITING preview counts: a running one cannot be cancelled by
+  #     a pending main run, so main queues behind it.
   #   - main's head equals the head of the last run whose publish job
   #     actually ran (success or failure). Runs that stopped here do not
   #     count, so a skipped hour is picked up by the next one.
@@ -77,7 +79,11 @@ jobs:
           say() { echo "run=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
           [ "$GITHUB_EVENT_NAME" = schedule ] || { say true "$GITHUB_EVENT_NAME: always runs"; exit 0; }
           api="repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs"
-          for st in queued waiting pending requested in_progress; do
+          # Only a preview that is still WAITING can be cancelled by a queued main run
+          # (the concurrency group keeps one pending run). A preview already running is
+          # never cancelled by a pending one, so it does not hold main back: waiting on
+          # running previews starved main for 4 hours on 2026-12-11 (bean qou-uist).
+          for st in queued waiting pending requested; do
             p=$(gh api "$api?status=$st&per_page=50" \
               --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.head_branch != \"main\")][0] | select(.) | \"\\(.head_branch) (run \\(.id))\"")
             [ -z "$p" ] || { say false "preview $p is $st: main waits for the next hour so it is not cancelled"; exit 0; }
@@ -96,6 +102,6 @@ jobs:
   publish:
     needs: changed
     if: needs.changed.outputs.run == 'true'
-    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@3641e0f0d50c074c921017ab540351c1f36229f0 # index.lock.json
+    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@e1e250c0e751e2b0364ea1949995fb53bf621e2d # index.lock.json
     with:
       plan: ${{ inputs.plan == true }}

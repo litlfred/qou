@@ -28,11 +28,12 @@ For `4₁` this is unconditional (`fig8_linear_relation_iff_rate`, `fig8_irratio
 `5₂` it is conditional on Ohtsuki (A) and (D) (`fiveTwo_linear_relation_iff_rate`,
 `fiveTwo_irrational_iff_rate`). Nothing here proves any relation holds or fails.
 
-Archimedean step: T2 fig8_linear_relation_iff_rate
+Archimedean step: T2 linear_relation_iff_tendsto (the marker formerly named `fig8_linear_relation_iff_rate`, now in the chain)
+
+The other archimedean statements of this file are one per module in the `KnotRateRelations/` chain; import `QOU.Transcendental.MassTheory.KnotRateRelations.FiveTwoIrrationalIffRate` for all of them.
 -/
 
 namespace QOU.Archimedean.KnotRateRelations
-
 open Real Filter
 
 /-- **A relation fixes the rate, exactly.** For any sequence `s → v`, a linear relation
@@ -50,70 +51,5 @@ theorem linear_relation_iff_tendsto {s : ℕ → ℝ} {v : ℝ} (hs : Tendsto s 
   constructor
   · intro h; rwa [← h]
   · intro h; exact tendsto_nhds_unique hs h
-
-/-- **Rationality of the limit, exactly.** `v ∈ ℚ` iff the rate tends to a rational. -/
-theorem rational_iff_tendsto {s : ℕ → ℝ} {v : ℝ} (hs : Tendsto s atTop (nhds v)) :
-    (∃ r : ℚ, v = r) ↔ ∃ r : ℚ, Tendsto s atTop (nhds (r : ℝ)) := by
-  constructor
-  · rintro ⟨r, rfl⟩; exact ⟨r, hs⟩
-  · rintro ⟨r, hr⟩; exact ⟨r, tendsto_nhds_unique hs hr⟩
-
-theorem irrational_iff_tendsto {s : ℕ → ℝ} {v : ℝ} (hs : Tendsto s atTop (nhds v)) :
-    Irrational v ↔ ¬ ∃ r : ℚ, Tendsto s atTop (nhds (r : ℝ)) := by
-  rw [← rational_iff_tendsto hs]
-  unfold Irrational
-  constructor
-  · rintro h ⟨r, hr⟩; exact h ⟨r, hr.symm⟩
-  · rintro h ⟨r, hr⟩; exact h ⟨r, hr.symm⟩
-
-/-! ## 4₁: unconditional -/
-
-open QOU.Knot.FigureEightVolume in
-/-- **4₁, exact.** `a + bπ + c·Vol(4₁) = 0` iff the folded-tetrahedra tower grows at the
-circle-only rate `−a/c − (b/c)π`. -/
-theorem fig8_linear_relation_iff_rate {a b c : ℚ} (hc : c ≠ 0) :
-    (a : ℝ) + (b : ℝ) * π + (c : ℝ) * VOL_4_1 = 0 ↔
-      Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log (kashaev N)) atTop
-        (nhds (-(a : ℝ) / c - ((b : ℝ) / c) * π)) :=
-  linear_relation_iff_tendsto tendsto_log_kashaev_vol hc
-
-open QOU.Knot.FigureEightVolume in
-/-- **4₁, exact.** `Vol(4₁)` is irrational iff the rate of the tower is not a rational number. -/
-theorem fig8_irrational_iff_rate :
-    Irrational VOL_4_1 ↔
-      ¬ ∃ r : ℚ, Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log (kashaev N)) atTop
-        (nhds (r : ℝ)) :=
-  irrational_iff_tendsto tendsto_log_kashaev_vol
-
-/-! ## 5₂: conditional on Ohtsuki (A) and the triangulation (D) -/
-
-open QOU.Archimedean.FiveTwoOhtsukiBridge _root_.BlochWignerLobachevsky
-
-/-- **5₂, exact (conditional).** Under Ohtsuki's asymptotic and the triangulation, a relation
-`a + bπ + c·Vol(5₂) = 0` holds iff the `5₂` tower grows at the circle-only rate. -/
-theorem fiveTwo_linear_relation_iff_rate
-    (Li₂ : ℂ → ℂ) (kashaev : ℕ → ℂ) (y ζ ω : ℂ) (vol : ℝ)
-    [OhtsukiAsymptotic kashaev y ζ ω]
-    [FiveTwoTriangulation ((starRingEnd ℂ) (1 / y)) vol]
-    (hbw : IsKummerAtOhtsukiArgs Li₂ y) (hone : (Li₂ 1).im = 0)
-    (hζ : ζ = ohtsukiSum Li₂ y / (2 * (Real.pi : ℂ) * Complex.I))
-    {a b c : ℚ} (hc : c ≠ 0) :
-    (a : ℝ) + (b : ℝ) * π + (c : ℝ) * vol = 0 ↔
-      Tendsto (fun N : ℕ => (2 * π / N) * Real.log ‖kashaev N‖) atTop
-        (nhds (-(a : ℝ) / c - ((b : ℝ) / c) * π)) :=
-  linear_relation_iff_tendsto
-    (volume_conjecture_five_two_wired Li₂ kashaev y ζ ω vol hbw hone hζ) hc
-
-/-- **5₂, exact (conditional).** `Vol(5₂)` is irrational iff the `5₂` rate is not rational. -/
-theorem fiveTwo_irrational_iff_rate
-    (Li₂ : ℂ → ℂ) (kashaev : ℕ → ℂ) (y ζ ω : ℂ) (vol : ℝ)
-    [OhtsukiAsymptotic kashaev y ζ ω]
-    [FiveTwoTriangulation ((starRingEnd ℂ) (1 / y)) vol]
-    (hbw : IsKummerAtOhtsukiArgs Li₂ y) (hone : (Li₂ 1).im = 0)
-    (hζ : ζ = ohtsukiSum Li₂ y / (2 * (Real.pi : ℂ) * Complex.I)) :
-    Irrational vol ↔
-      ¬ ∃ r : ℚ, Tendsto (fun N : ℕ => (2 * π / N) * Real.log ‖kashaev N‖) atTop
-        (nhds (r : ℝ)) :=
-  irrational_iff_tendsto (volume_conjecture_five_two_wired Li₂ kashaev y ζ ω vol hbw hone hζ)
 
 end QOU.Archimedean.KnotRateRelations

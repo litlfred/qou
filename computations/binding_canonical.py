@@ -595,55 +595,80 @@ def binding_observe_last(Z: int, N: int, *, dps: int = 50):
     NO FLOAT (owner ruling 2026-06-09): all mpmath at the 50-dps floor; values
     returned as full-precision decimal strings.
     """
-    import mpmath as mp
-    # Monotone -> the O(A) block transfer; non-monotone -> the general-word
-    # kernel. The atom word became non-monotone on 2026-09-05 (`7db032fb48`),
-    # which the transfer correctly refuses; bean `qou-wdij`.
+    # CERTIFIED (bean qou-sdx10; docs/audits/2026-12-07-sdx10-interval-cut-design.md):
+    # no working precision is set. q₀ is the pinned 50-digit string read as the
+    # rational it is, Q_β and y_λ are exact rationals, χ_λ comes from the transfer
+    # in Arb balls (chi_general_word at a ball q), θ_λ is an Arb arccos/arccosh, and
+    # every returned string is `certified_cut.nstr` at `dps` digits (it raises if
+    # the ball does not fix them). The branch |χ/d| ≤ 1 is decided on the ball.
+    # (Was: a global working-precision raise as a side effect on the caller, and mpf
+    # throughout.)
+    from fractions import Fraction
+    from flint import arb, ctx, fmpq
+    from certified_cut import nstr as _cnstr, fr as _fr
+    from q_parameter import Q_50_DIGIT_STR
+    # Monotone -> the O(A) block transfer; non-monotone -> the window transfer
+    # (`chi_general_word.chi_all_lambda_any`); the atom word is non-monotone
+    # since 2026-09-05 (`7db032fb48`), bean `qou-wdij`.
     from chi_general_word import chi_all_lambda_any
     from wedderburn_jones_markov import y_lambda_at
     from hecke_characters import specht_dim
 
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     n = 3 * (Z + N)
     A = Z + N
-    qb = mp.mpf(str(_Q_BETA_N))
-    q0v = mp.mpf(str(q0))
-
-    def _theta(chi, d):
-        r = chi / d
-        return mp.acos(r) if abs(r) <= 1 else mp.acosh(abs(r))
-
-    y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, q0).items()}
-    chi_atom = chi_all_lambda_any(
-        atom_braid_word_3A(Z, N, include_inter=True), n)
-    chi_free = chi_all_lambda_any(
-        atom_braid_word_3A(Z, N, include_inter=False), n)
-    parts = list(y.keys())
-    tr_atom = mp.fsum(y[l] * chi_atom.get(l, mp.mpf(0)) for l in parts)
-    tr_free = mp.fsum(y[l] * chi_free.get(l, mp.mpf(0)) for l in parts)
-    B_pred = qb * (abs(tr_free) - abs(tr_atom))                 # observe-early
-
-    dim = {l: mp.mpf(specht_dim(l)) for l in parts}
-    th = {l: (_theta(chi_free.get(l, mp.mpf(0)), dim[l]),
-              _theta(chi_atom.get(l, mp.mpf(0)), dim[l])) for l in parts}
-    B_late = qb * mp.fsum(y[l] * (th[l][0] - th[l][1]) for l in parts)  # REFUTED
-
+    q0f = Fraction(Q_50_DIGIT_STR)
+    qbf = _fr(_Q_BETA_N)            # the 80-dps mpf read as the binary rational it is
     resid_exp = 5 * (2 * A - 1)            # 10A−5 = per-object (A nucleons + A−1 bonds)
-    return {
-        "Z": Z, "N": N, "A": A, "n_strands": n,
-        "Q_beta_n_MeV": str(qb),
-        "B_pred_observe_early_MeV": str(B_pred),
-        "B_observe_last_additive_MeV": str(B_late),    # refuted: small/neg/shrinks
-        "per_lambda_theta": {str(list(l)): {"theta_free": str(th[l][0]),
-                                            "theta_atom": str(th[l][1])}
-                             for l in parts},
-        "residual_law_exponent_10A_5": resid_exp,      # reference only (NOT applied)
-        "residual_law_factor_q0pow": str(q0v ** resid_exp),
-        "status": "DIAGNOSTIC: additive observe-last refuted; per-object q₀⁵ "
-                  "closure OPEN (held); carrier infra for the 9b H1 derivation. "
-                  "NOT a production binding closure.",
-    }
+
+    def _ar(f):
+        f = Fraction(f)
+        return arb(fmpq(f.numerator, f.denominator))
+
+    with ctx.workprec(4 * dps + 256):
+        qb = _ar(qbf)
+        y = {tuple(k): _ar(Fraction(int(v.p), int(v.q)))
+             for k, v in y_lambda_at(n, q0f, exact=True).items()}
+        qball = _ar(q0f)
+        chi_atom = chi_all_lambda_any(
+            atom_braid_word_3A(Z, N, include_inter=True), n, q=qball)
+        chi_free = chi_all_lambda_any(
+            atom_braid_word_3A(Z, N, include_inter=False), n, q=qball)
+        parts = list(y.keys())
+        zero = arb(0)
+        tr_atom = sum((y[l] * chi_atom.get(l, zero) for l in parts), zero)
+        tr_free = sum((y[l] * chi_free.get(l, zero) for l in parts), zero)
+        B_pred = qb * (abs(tr_free) - abs(tr_atom))                 # observe-early
+
+        def _theta(chi, d):
+            r = chi / d
+            if abs(r) < 1:
+                return r.acos()
+            if abs(r) > 1:
+                return abs(r).acosh()
+            raise ArithmeticError("|χ/d| = 1 not decided on the ball")
+
+        dim = {l: specht_dim(l) for l in parts}
+        th = {l: (_theta(chi_free.get(l, zero), dim[l]),
+                  _theta(chi_atom.get(l, zero), dim[l])) for l in parts}
+        B_late = qb * sum((y[l] * (th[l][0] - th[l][1]) for l in parts), zero)  # REFUTED
+
+        def S(x):
+            return _cnstr(x, dps, dps=dps + 20)
+
+        return {
+            "Z": Z, "N": N, "A": A, "n_strands": n,
+            "Q_beta_n_MeV": S(qbf),
+            "B_pred_observe_early_MeV": S(B_pred),
+            "B_observe_last_additive_MeV": S(B_late),    # refuted: small/neg/shrinks
+            "per_lambda_theta": {str(list(l)): {"theta_free": S(th[l][0]),
+                                                "theta_atom": S(th[l][1])}
+                                 for l in parts},
+            "residual_law_exponent_10A_5": resid_exp,      # reference only (NOT applied)
+            "residual_law_factor_q0pow": S(q0f ** resid_exp),
+            "status": "DIAGNOSTIC: additive observe-last refuted; per-object q₀⁵ "
+                      "closure OPEN (held); carrier infra for the 9b H1 derivation. "
+                      "NOT a production binding closure.",
+        }
 
 
 if __name__ == "__main__":
