@@ -504,7 +504,7 @@ PRODUCTION_NUCLEAR_ARM = (
     "arm_4_combined_ln_shared_hf_pauli_y1",
 )
 _PROD_WITNESS_LINK = f"[witness]({PRODUCTION_NUCLEAR_ARM[0]})"
-_PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit; " + _PROD_WITNESS_LINK + " `arm_4`):"
+_PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, selected constants N50–N54 (owner card 2026-12-11); " + _PROD_WITNESS_LINK + " `arm_4`):"
 _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
     ("Table 3.1b", "**Production arm", f"Nuclear rest masses, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
     ("Table 3.2b", "**Production arm", f"Nuclear binding energy, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
@@ -4613,25 +4613,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # (Recommended)", "Add Qα 18.44% column", "Production arm only (Recommended)": "One β⁻ row at
         # 9.63%, with its conditions; legacy arms leave the dashboard"). Every number reads
         # PRODUCTION_NUCLEAR_ARM (#13354 arm_4); the legacy arms stay in the ACCURACY §3 tables.
+        # Owner card 2026-12-11 ("Named choices, no number change"): the arm's typed constants are
+        # registered as named choices N50–N54 and every row says so.
         (
             f"| Binding, all $2{{,}}548$ measured nuclides, production arm | Lipkin--Nogami + shared-$A$-core + Pauli $4N$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['binding_2548_median_pct']), 3)}\\%$ (${_fmt_fixed(_m(prod_arm['binding_2548_mean_pct']), 3)}\\%$ mean) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| Nuclear rest masses, all $2{{,}}548$ measured nuclides, production arm | $Z m_p + N m_n - B$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['rest_mass_2548_median_pct']), 4)}\\%$ (${_fmt_fixed(_m(prod_arm['rest_mass_2548_mean_pct']), 4)}\\%$ mean) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\beta^-$ decays of nuclei, production arm | ${int(prod_arm['qbeta_1013_exothermic_count'])}$ of $1{{,}}013$ exothermic | "
             f"$1{{,}}009$ $Q_{{\\beta^-}}${_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 2)}\\%$ in $Q$ (${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_abs_keV']), 0)}\\;\\mathrm{{keV}}$ median) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\alpha$-decays of $1{{,}}051$ nuclei & $6$-emitter WKB half-lives, production arm | $^{{208}}\\mathrm{{Pb}}$ stable (${_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}}$) | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}\\%$ in $Q_\\alpha$ (${_fmt_fixed(_m(prod_arm['wkb_6_emitter_median_abs_dex']), 3)}\\;\\mathrm{{dex}}$ $6$-emitter WKB) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), selected constants [N50](#named-choice-n50)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
         ),
     ]
     dash_replacements: dict[str, str] = {
