@@ -3,6 +3,8 @@ import Mathlib.LinearAlgebra.BilinearForm.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Associator
 import Mathlib.LinearAlgebra.Prod
 
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+
 /-!
 # Metric compatibility of the prolonged connection (`cor:jet-prolongation-C`)
 
@@ -27,7 +29,7 @@ Proved here:
   tensor product of connections are connections (Leibniz rule);
 * `isCompatible_sum`, `isCompatible_tensor`: they are compatible with
   `g₁ ⊕ g₂` and `g₁ ⊗ g₂`;
-* `jet_prolongation_C_metric`: the prolonged connection `∇'` is compatible
+* `jet_prolongation_metric`: the prolonged connection `∇'` is compatible
   with `g ⊕ (h ⊗ g)`.
 
 Not formalised (narrative and citation, see the block): the jet splitting
@@ -40,7 +42,7 @@ LaTeX label: `cor:jet-prolongation-C`
 
 open TensorProduct
 
-namespace QOU.Torsion
+namespace MathlibExt.DerivationConnection
 
 variable {k A : Type*} [CommRing k] [CommRing A] [Algebra k A]
 
@@ -186,12 +188,12 @@ theorem isCompatible_tensor {c₁ : DerivConnection D E} {c₂ : DerivConnection
         h₁ s t, h₂ u v, smul_eq_mul]
       ring
 
-/-- **`cor:jet-prolongation-C`, metric compatibility of `∇'`.**
+/-- **Metric compatibility of the prolonged connection `∇'` (`cor:jet-prolongation-C`).**
 On `𝒮 ⊕ (T ⊗ 𝒮)` (with `T` standing for `T*M`), if `∇^A` preserves the fibre
 metric `g` on `𝒮` and `∇^g` preserves the metric `h` on `T` (for `T*M`,
 `h = g_M⁻¹`), then the prolonged connection
 `∇' = ∇^A ⊕ (∇^g ⊗ 1 + 1 ⊗ ∇^A)` preserves `g ⊕ (h ⊗ g)`. -/
-theorem jet_prolongation_C_metric {S T : Type*} [AddCommGroup S] [Module A S]
+theorem jet_prolongation_metric {S T : Type*} [AddCommGroup S] [Module A S]
     [AddCommGroup T] [Module A T]
     {cA : DerivConnection D S} {cg : DerivConnection D T}
     {g : LinearMap.BilinForm A S} {h : LinearMap.BilinForm A T}
@@ -199,4 +201,4 @@ theorem jet_prolongation_C_metric {S T : Type*} [AddCommGroup S] [Module A S]
     (sum cA (tensor cg cA)).IsCompatible (sumForm g (tensorForm h g)) :=
   isCompatible_sum hA (isCompatible_tensor hg hA)
 
-end QOU.Torsion
+end MathlibExt.DerivationConnection
