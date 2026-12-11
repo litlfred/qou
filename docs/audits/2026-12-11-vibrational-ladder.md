@@ -106,3 +106,9 @@ H2 word = product of the six pair crossings (corpus table), length 10 in H4; qua
 - (a) q-spiral, factor q0 per reduction: r_e = q0^4 a0 = 1.518 a0 vs 1.401 (+8.3 %) PASS, heavily contaminated (q0 and r_e known; L >= 4 seen before computing). Unadopted candidate.
 - (b) covalent ratio q0^2 = 1.232 a0 (−12 %) FAIL. (c) Brocard pitch: not definable without a new choice.
 - Info: Delta with Wang k and r_e from (a) = 2.35 vs 1.994 (+18 %): the length alone does not rescue the shape number.
+
+## Addendum J: R18, h-weight bond curve (preregistered, Carl tap 20:36Z)
+Energy E(s) = -c x (h-weights of S-polynomial reductions) for the H2 word at strand separation s = 0, 1, 2 (corpus table pair crossings), atoms = intra-atomic crossings only.
+- Leading-branch count L = 5, 4, 4 (s = 0, 1, 2), atoms 0; top h-degree the same; all-branch count 21, 14, 11.
+- T0 (well at the corpus ordering s = 1): FAIL for all three weightings. The h-weight grows as the protons come together, so the curve has no minimum and no repulsive wall; Delta is not read (formally −1/8, −1/7).
+- Reading: S-polynomial weights behave like attraction only. The wall has to come from a term with the opposite sign (the inter-nuclear crossing p1p2 carries d = 0 in the corpus table, so it adds no h-weight).
