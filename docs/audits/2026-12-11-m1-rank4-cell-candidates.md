@@ -45,9 +45,10 @@ four-nucleon cell is O₄ − 4O₃ + 6O₂ − 4O₁ + O₀ (`cellTerm`, PR 135
 | T6 Jones–Wenzl top channel p₄ | ln([5][3]⁶/[4]⁴) − 4 ln[2] | −0.1167 | **−0.49** |
 | T7 q-Casimir | not run: non-adjacent subsets need a braiding choice | | |
 
-Both are negative, as predicted. A channel weight of four lines is a fusion probability, and the data-processing
-inequality of `CentreFusionDataProcessing` (M1, PR #11613) makes such weights lose under fusion. So no central idempotent
-of the four nucleon lines can give a positive rank-4 cell in this log-trace reading. Together with C1–C4, a positive
+Both are negative, as predicted. A channel weight of four lines is a fusion probability. The negative sign is
+consistent with the data-processing inequality of `CentreFusionDataProcessing` (M1, PR #11613), under which such weights
+lose under fusion, but no general sign theorem for the rank-4 Möbius term is proved here. Neither tested central
+idempotent of the four nucleon lines gives a positive rank-4 cell in this log-trace reading. Together with C1–C4, a positive
 four-nucleon cell has to come from something other than bonds, Brunnian letters, 6j weights, Casimirs, or channel
 weights of the nucleon lines. The open candidates are an internal (quark-level, 12-strand) object, or a different
 energy reading than E₀ · ln τ.
