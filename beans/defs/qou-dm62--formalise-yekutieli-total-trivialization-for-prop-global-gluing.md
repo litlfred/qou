@@ -1,0 +1,23 @@
+---
+# qou-dm62
+$schema: bean/1.0.0
+title: 'Formalise Yekutieli Thm 7.2 / Cor 7.5 (smooth case) in Lean (prop:global-gluing, provedIn)'
+status: todo
+type: task
+priority: normal
+tags:
+    - result-completeness
+    - lean-formalisation
+created_at: 2026-12-11T19:33:21Z
+updated_at: 2026-12-11T19:33:21Z
+---
+
+prop:global-gluing (folio/quantum-observable-universe/lifting-and-descent/global-gluing.ts) is provedIn yekutieli2015-twisted-dq (arXiv:0905.0488), Thm 7.2 (total trivialization) and Cor 7.5, with Ex. 2.5 (on a differentiable manifold every open set is O-acyclic), branch claude/rc-drain-oth3-2026-12-11. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". The current Lean QOU.Torsion.global_gluing only reads a ring structure off a structure field and does not formalise the statement.
+
+## Task
+
+Formalise, for a twisted R-deformation of a sheaf of commutative algebras whose gauge gerbe is pronilpotent with layers banded by O-modules, that H^2 = 0 gives a global object and H^1 = 0 makes the groupoid of global objects connected; specialise to fine sheaves (smooth manifolds). Mathlib has sheaf cohomology only in part; a Cech-level version over a fixed acyclic cover is acceptable.
+
+## Done when
+
+Lean proves items 1 and 2 of prop:global-gluing as stated, and lean.ref points at it.
