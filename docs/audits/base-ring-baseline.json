@@ -2176,8 +2176,7 @@
    "field-class": 2
   },
   "QOU/Confinement/AtomicityLieRank.lean": {
-   "field-class": 10,
-   "field-tactic": 7
+   "field-class": 10
   },
   "QOU/Confinement/BalancedIndexCharacter.lean": {
    "field-class": 1
@@ -2253,8 +2252,7 @@
    "field-class": 1
   },
   "QOU/Confinement/LeptonStrandPremise.lean": {
-   "field-class": 2,
-   "field-tactic": 6
+   "field-class": 1
   },
   "QOU/Confinement/NuclearRegimeShellRule.lean": {
    "field-class": 1
@@ -3618,10 +3616,6 @@
   "QOU/Nuclear/GluonVertexPsdParity.lean": {
    "field-class": 2
   },
-  "QOU/Nuclear/GluonVertexPurePower.lean": {
-   "field-class": 3,
-   "field-tactic": 6
-  },
   "QOU/Nuclear/GramSignature.lean": {
    "field-class": 6,
    "field-tactic": 3
@@ -3798,10 +3792,6 @@
   "QOU/Nuclear/QPochhammerPoles.lean": {
    "field-class": 3
   },
-  "QOU/Nuclear/QuantumTraceFamilyCoth.lean": {
-   "field-class": 1,
-   "field-tactic": 7
-  },
   "QOU/Nuclear/QuarkWeightTrace.lean": {
    "field-class": 1,
    "field-tactic": 3
@@ -3847,10 +3837,6 @@
   "QOU/Nuclear/SuperBerezinianA3Magnitude.lean": {
    "field-class": 8,
    "field-tactic": 3
-  },
-  "QOU/Nuclear/SweedlerChargedCurrentBridge.lean": {
-   "field-class": 2,
-   "field-tactic": 7
   },
   "QOU/Nuclear/SweedlerWeakDegreeCount.lean": {
    "field-class": 1,
