@@ -2220,6 +2220,7 @@ import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
 import QOU.Nuclear.SpinIsospinEdgeChannelSplit
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
+import QOU.Nuclear.PauliKineticSymmetryShape
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirOfYoungShape
 import QOU.Nuclear.VertexAverageIdentities

@@ -23,3 +23,35 @@ MeV of asymmetry. The `Q_α` bands improve (mid-band bias from −0.82 to −0.0
 keep `D` almost fixed and feel the weaker isovector curvature. That is not evidence for the arms while
 `B` and `Q_β⁻` fail. Among the three shapes at this one κ_W, `4T(T+2)` does least damage, because it is the
 largest `f`.
+
+## Decision and baseline (owner card 2026-12-11: "No, none (Recommended)")
+
+**No Wigner arm is promoted.** This is a negative result: the derived κ_W, with the like/pn edge classes as
+its only input, is far too small to carry the isovector interaction.
+
+**Baseline.** The arms are stacked on `arm_4_strutinsky_2h_table_and_k4_quartet` of
+`computations/nuclear/surface_symmetry_skin_and_alpha_quartet_probe.py`, witness
+`computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json` (#13355), hence 0.754 / 10.37 /
+15.59. That is **not** the production headline (0.556 / 9.63 / 18.44), which comes from
+`arm_4_combined_ln_shared_hf_pauli_y1` of `computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`,
+witness `lipkin-nogami-shared-core-qbeta-qalpha.witness.json`. **Does the conclusion carry to production?**
+Qualitatively yes. Both producers use the same symmetry term,
+`−2 a_kin^FCC / (1 + κ_ss A^{−1/3}) · D(D+2)/A` (production line 1025; this producer, `w8a5`). Replacing its
+`D(D+4)` half by `κ_W f(T)/A` removes the same ≈ 11.7·D(D+4)/A there and puts the same ≈ 1·D²/A in its
+place. The production numbers were not recomputed, so the size of the loss there is not measured.
+
+## The `a_kin` link and the Pauli shape (owner card 2026-12-11: "Record a_kin link + derive D(D+4) shape from Pauli (Recommended)")
+
+- Production's isovector prefactor ≈ 11.7 MeV is the derived Fermi-gas kinetic symmetry coefficient
+  **`a_kin = ε_F/3 = 11.6732 MeV` at `r₀^FCC`** (`docs/audits/2026-12-10-second-cumulant-double-row.md`,
+  #13387; 8.0224 MeV at `λ̄_π` is the same quantity at another radius). In production it multiplies
+  `[D² + D(D+4)]/A`. The `D²` half is the kinetic term; the `D(D+4)` half reuses the prefactor by the
+  virial reading.
+- `QOU/Nuclear/PauliKineticSymmetryShape.lean` (ring-first, 0 `sorry`). Filling equally spaced, spin-degenerate
+  levels separately for neutrons and protons gives exactly
+  `8(E_N + E_Z) = d((N+Z)² + (N−Z)² − 4(N+Z) + 2[N odd] + 2[Z odd])`. At fixed `A` and parity class the
+  shape is **pure `D²`**, with **no `|D|`-linear term** (`pauli_no_linear_term`). With `d = 8ε_F/(3A)` this is
+  `a_kin D²/A`.
+- **So the `D(D+4)` shape is not derived from Pauli filling.** Its linear part `4|D|` needs an interaction.
+  The derived contact interaction gives `T(T+1) = D(D+2)/4`, with linear part `2|D|`, at the small derived
+  κ_W. No step used data, and nothing is wired.
