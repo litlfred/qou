@@ -931,6 +931,16 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                 f"z_{{\\mathrm{{comb}}}} = {_sci_tex(m['z_comb'], 3)})$"
             )
 
+        # Labels derived from the witness, not typed in (bean qou-afvn, owner
+        # card 2026-12-11 "Regenerate + fix labels"): the Q_beta calibration
+        # cross-check factor max(exp/pred, pred/exp), and the m_n residual.
+        _qb = obs["q_beta_base_MeV"]["_mpf"]
+        _qb_ratio = abs(_qb["exp"] / _qb["pred"])
+        _qb_factor = mp.nstr(max(_qb_ratio, 1 / _qb_ratio), 4)
+        XCHECK = f"Calibration cross-check, fails $\\times {_qb_factor}$"
+        _mn = obs["m_n_MeV"]["_mpf"]
+        MN_RESID_PPM = mp.nstr(_mn["delta"] / abs(_mn["exp"]) * mpf("1e6"), 4)
+
         # ── Table A.1: Elementary Particles & Gauge Couplings ──
         t1_rows = [
             (
@@ -1055,7 +1065,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{n}$ (:refterm[neutron]{#categorical-neutron}, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{udd}$)",
-                "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
+                "$m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional (C1--C3, base only)* " + XCHECK + " ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_m_n_MeV", "m_n_MeV", "MeV"),
                 "$939.56542194 \\pm 4.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("m_n_MeV", "ppm"),
@@ -1063,7 +1073,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\Delta m_{np} = m_{\\mathfrak{n}} - m_{\\mathfrak{p}}$ ($\\mathcal{L}_1$)",
                 "Pivotal $T^3$ weight-space trace difference on $\\mathcal{B}_3$",
-                "$m_e + |\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$; *Conditional (C1--C3, base only)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
+                "$m_e + |\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$; *Conditional (C1--C3, base only)* " + XCHECK + " ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_delta_m_np_MeV", "delta_m_np_MeV", "MeV"),
                 "$1.29333251 \\pm 3.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("delta_m_np_MeV", "pct"),
@@ -1093,7 +1103,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{n} \\to \\mathfrak{p} e^- \\bar\\nu_e$ ($\\mathcal{L}_1$ free $\\beta^-$)",
                 "$\\mathcal{B}_3$ ($\\gamma\\gamma$ Borromean $V^3$), pivotal $K^{\\otimes 3}/[2]_{q_0}^3$",
-                "$|\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$ (zero $c_k$ rungs); *Conditional (C1--C3)* Calibration cross-check, fails $\\times 2.404$ ([calibration inputs](#rem:calibration-inputs)).",
+                "$|\\varepsilon_{\\mathfrak{n}} - \\varepsilon_{\\mathfrak{p}}|\\,\\mathfrak{E}_0^{\\mathrm{full}}$ (zero $c_k$ rungs); *Conditional (C1--C3)* " + XCHECK + " ([calibration inputs](#rem:calibration-inputs)).",
                 _pred_cell("atlas_q_beta_base_MeV", "q_beta_base_MeV", "MeV"),
                 "$0.78233356 \\pm 3.8 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("q_beta_base_MeV", "pct"),
@@ -1153,7 +1163,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
                     "$B = 0$; $m_{\\mathfrak{n}} = m_{\\mathfrak{p}} + m_e + \\mathfrak{Q}_\\beta^{\\mathrm{base}}$; *Conditional*",
                     f"$M = {mp.nstr(nm['M_constit'], 9)} \\pm {_sci_unsigned_tex(nm['sigma_pred_MeV'], 2)}\\;\\mathrm{{MeV}}$ ($\\pm {mp.nstr(nm['sigma_pred_ppb'], 3)}\\;\\mathrm{{ppb}}$)",
                     f"$M = {mp.nstr(nm['M_AME_MeV'], 9)} \\pm {_sci_unsigned_tex(nm['M_AME_sigma_MeV'], 2)}\\;\\mathrm{{MeV}}$ ([ame2020tables](#cite:ame2020tables))",
-                    "Inherits $\\mathfrak{Q}_\\beta^{\\mathrm{base}}$ residual ($-486.3\\;\\mathrm{ppm}$)",
+                    f"Inherits $\\mathfrak{{Q}}_\\beta^{{\\mathrm{{base}}}}$ residual (${MN_RESID_PPM}\\;\\mathrm{{ppm}}$)",
                 ))
             else:
                 layer = "\\mathcal{L}_2" if aa <= 4 else "\\mathcal{L}_3"
