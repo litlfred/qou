@@ -20,7 +20,14 @@ Exact identities behind the table "dispersion per braid operation"
    some mode has `ε · q · [n]_q · [n+1]_q > 1`. So a bound that needs
    `ħ_q² λ_n < 1` cannot hold uniformly in `n` if `λ_n` is this eigenvalue.
 
-Items 1–3 are over a generic field (AGENTS.md §7c). Item 4 needs the order on `ℝ`.
+5. **Vertex-operator modes.** The vacuum mode trace `E(s^m)` is a two-atom sum on `q` and
+   `-q⁻¹` with weights fixed by the Markov value `z` alone (`voTrace_two_atom`); the even modes
+   are Chebyshev at `2t = q² + q⁻²` (`voTrace_even_chebyshev`); at the Jones–Ocneanu value both
+   weights are positive (`voWeights_jonesOcneanu`); on a two-row block the branching weights sum
+   to one (`twoRow_weights_sum`) and the addable contents differ by one Casimir step
+   (`twoRow_content_gap`).
+
+Items 1–3 and 5 are over a commutative ring (AGENTS.md §7c). Item 4 needs the order on `ℝ`.
 -/
 
 namespace QOU.BraidsAndKnots.BraidDispersion
@@ -173,5 +180,77 @@ theorem greenFunction_uniform_weight {R : Type*} [CommRing R] {n : Type*} [Finty
   simpa [Units.smul_def] using this
 
 end EdgeWeight
+
+section VertexOperatorModes
+
+variable {R : Type*} [CommRing R]
+
+/-- The vacuum trace of the vertex-operator modes, `e m = E (s ^ m)`: `e 0 = 1`, `e 1 = z`
+(the Markov value), and `e (m+2) = (q - qi) e (m+1) + e m` from the Hecke quadratic
+`s² = (q - qi) s + 1`.  Here `qi` plays `q⁻¹`. -/
+def voTrace (q qi z : R) : ℕ → R
+  | 0 => 1
+  | 1 => z
+  | m + 2 => (q - qi) * voTrace q qi z (m + 1) + voTrace q qi z m
+
+/-- **Vertex-operator mode row.** The mode trace is a two-atom sum on the Hecke eigenvalues
+`q` and `-qi`, with weights fixed by the Markov value `z` alone, cleared of `[2] = q + qi`:
+`[2] · E(s^m) = (z + qi) q^m + (q - z) (-qi)^m`. -/
+theorem voTrace_two_atom (q qi z : R) (hq : q * qi = 1) (m : ℕ) :
+    (q + qi) * voTrace q qi z m = (z + qi) * q ^ m + (q - z) * (-qi) ^ m := by
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    match m, ih with
+    | 0, _ => simp [voTrace]; ring
+    | 1, _ => simp [voTrace]; ring
+    | m + 2, ih =>
+      have h1 := ih (m + 1) (by omega)
+      have h0 := ih m (by omega)
+      simp only [voTrace]
+      linear_combination (q - qi) * h1 + h0
+        - ((z + qi) * q ^ m + (q - z) * (-qi) ^ m) * hq
+
+/-- **Even modes are Chebyshev.** The even mode traces satisfy the Chebyshev recurrence at
+`2t = q² + qi²`: `E(s^(m+4)) = (q² + qi²) E(s^(m+2)) - E(s^m)`.  This is the pure-braid letter
+`s²` (eigenvalues `q²`, `qi²`, `sq_letter_eigenvalues`) in the growth branch of the
+Jacobi–Anger recurrence. -/
+theorem voTrace_even_chebyshev (q qi z : R) (hq : q * qi = 1) (m : ℕ) :
+    voTrace q qi z (m + 4)
+      = (q ^ 2 + qi ^ 2) * voTrace q qi z (m + 2) - voTrace q qi z m := by
+  have r2 : voTrace q qi z (m + 2) = (q - qi) * voTrace q qi z (m + 1) + voTrace q qi z m := rfl
+  have r3 : voTrace q qi z (m + 3)
+      = (q - qi) * voTrace q qi z (m + 2) + voTrace q qi z (m + 1) := rfl
+  have r4 : voTrace q qi z (m + 4)
+      = (q - qi) * voTrace q qi z (m + 3) + voTrace q qi z (m + 2) := rfl
+  linear_combination r4 + (q - qi) * r3 - r2 - (2 : R) * voTrace q qi z (m + 2) * hq
+
+/-- **Weights at the Jones–Ocneanu value.** If `z (q² + 1) = q³`, the weight numerators
+`z + qi` and `q - z` (of `[2] w₊` and `[2] w₋`) satisfy `(q - z)(q² + 1) = q` and
+`(z + qi)(q² + 1) q = q⁴ + q² + 1`; with `q > 0` both weights are positive. -/
+theorem voWeights_jonesOcneanu (q qi z : R) (hq : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    (q - z) * (q ^ 2 + 1) = q ∧ (z + qi) * (q ^ 2 + 1) * q = q ^ 4 + q ^ 2 + 1 := by
+  constructor
+  · linear_combination (-1 : R) * hz
+  · linear_combination q * hz + (q ^ 2 + 1) * hq
+
+/-- **Two-row branching weights sum to one.** On a two-row block of spin `m` the two
+branching weights `[m+2]/([2][m+1])` and `[m]/([2][m+1])` sum to `1`; cleared of
+denominators, `[m+2] + [m] = [2][m+1]` with `[n] = (q^n - qi^n)/(q - qi)`. -/
+theorem twoRow_weights_sum (q qi : R) (hq : q * qi = 1) (m : ℕ) :
+    (q ^ (m + 2) - qi ^ (m + 2)) + (q ^ m - qi ^ m)
+      = (q + qi) * (q ^ (m + 1) - qi ^ (m + 1)) := by
+  linear_combination (qi ^ m - q ^ m) * hq
+
+/-- **Content gap on a two-row block.** For the block `(n - k, k)` with `k ≤ n - k`, the addable
+box in row one has content `n - k` and the one in row two has content `k - 1`; their
+Jucys–Murphy eigenvalues `q^(2c)` differ by the factor `q^(2(m+1))`, `m = n - 2k`, one step
+of the Casimir. -/
+theorem twoRow_content_gap (q : R) (n k : ℕ) (hk : 1 ≤ k) (hkn : 2 * k ≤ n) :
+    q ^ (2 * (n - k)) = q ^ (2 * (n - 2 * k + 1)) * q ^ (2 * (k - 1)) := by
+  rw [← pow_add]
+  congr 1
+  omega
+
+end VertexOperatorModes
 
 end QOU.BraidsAndKnots.BraidDispersion

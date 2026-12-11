@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9352d9d0a2f9",
+          "ts": "85944b3e5d5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T19:05:54.864Z",
+        "reviewed_sha": "3fbf7b77c207e84659dbf895bf25952ddd9e42de",
+        "evidence": "Lemma 6.2.11: for a product of one-dimensional formal groups, δ_I·δ_J = δ_{I+J} when I is supported on the first i₀ coordinates and J on the rest. product_lemma: for IsProductLaw G, hI (I i = 0 for i ≥ i₀) and hJ (J i = 0 for i < i₀), conv G (single I 1) (single J 1) = single (I+J) 1. Same statement.",
+        "notes": "Narrative–Lean review for PR #11218, 2026-12-11."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T19:05:54.864Z"
+}

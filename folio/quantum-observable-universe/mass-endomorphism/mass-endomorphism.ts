@@ -76,6 +76,7 @@ export default chapter({
       blocks: [
         "gb-spectral-sequence-intro",
         "gb-spectral-sequence",
+        "gb-spectral-sequence-first-page",
         "gb-spectral-sequence-table-data",
         "spectral-sequence-collapse",
         "homological-shell-condensation",
@@ -256,6 +257,7 @@ export default chapter({
         "explicit-central-idempotent",
         "explicit-central-idempotent-proof",
         "t-from-trace-cyclicity",
+        "t-from-trace-cyclicity-proof",
         "dt-spectrum-bar-eigenspace",
         "dt-spectrum-bar-eigenspace-proof",
         "frobenius-self-pairing-chirality",

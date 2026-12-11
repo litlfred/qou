@@ -1,0 +1,31 @@
+{
+ "id": "alpha-radial-overlap",
+ "prereg": "PREREGISTRATION.md",
+ "data": {
+  "hbar_omega_MeV": "7.295644452",
+  "b_fm": "2.385010202",
+  "rows": {
+   "R0_half_density": {
+    "r_s_fm": "6.944447195",
+    "rho": "0.9299188625",
+    "dex": {
+     "212Po": "-0.24031868",
+     "214Po": "-0.24706032"
+    }
+   },
+   "touching": {
+    "r_s_fm": "8.804976715",
+    "rho": "1.895068693",
+    "dex": {
+     "212Po": "0.068861224",
+     "214Po": "0.062119579"
+    }
+   }
+  },
+  "checks": {
+   "K1_rho_in_1p2_3": false,
+   "K2_both_within_0p15dex": false,
+   "K3_touching_rho_larger": true
+  }
+ }
+}

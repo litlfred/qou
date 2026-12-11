@@ -74,3 +74,55 @@ split of H_n at generic q. Ring-first Lean would carry that split as a named hyp
 Constraints kept: the weights are quantum dimensions; nothing assumes that modes commute with each
 other or with 6j data; G = Aut^⊗(τ) is not pulled back to the aether; the Lean is ring-first (T2)
 and has no fractions.
+
+## Dec 11: the joining statement at every level, under one named hypothesis
+
+Lean: `QOU/QuantumObservableUniverses/VertexOperatorTowerStar.lean` (ring-first, no division, no
+sorry; axioms ⊆ {propext, Quot.sound}).
+
+The argument is the literature route made explicit. Write `f_λ` for the central idempotents of
+`H_{n+1}` and `e_μ` for a central idempotent of `H_n`.
+
+1. `pivot_on_block`: a pivot `α = a + bJ`, with `J` commuting with `H_n` and acting on the block
+   `e_μ f_λ` by `κ_{μλ}`, commutes with that block and acts on it by `Δ_{μλ} = a + bκ_{μλ}`.
+2. `block_pivot_inverse`: so `e_μ f_λ α⁻¹ = Δ_{μλ}⁻¹ e_μ f_λ`.
+3. `expect_central_commutes`: `E_n(f_λ)` commutes with all of `H_n` (bimodule property only).
+4. `edge_weight_exists`: under the named hypothesis `BlockCentreScalar` (a central element cut
+   down by `e_μ` is a scalar multiple of `e_μ`; Schur's lemma for the centre of a simple block),
+   `E_n(e_μ f_λ) = w_{μλ} e_μ`.
+5. `star_formula`: summing over `λ` with `Σ f_λ = 1` gives
+   `E_n(e_μ α⁻¹) = (Σ_λ Δ_{μλ}⁻¹ w_{μλ}) e_μ`.
+6. `edge_weight_trace`, `edge_weight_mul_markov`: if the trace is compatible (`τ ∘ E_n = τ`) and
+   takes the Markov values `τ(e_μ) = d_μ y_μ`, `τ(e_μ f_λ) = d_μ y_λ` (multiplicity-free
+   branching), then `w_{μλ} y_μ = y_λ`, so `w_{μλ} = y_λ / y_μ`.
+
+What stays assumed, all of it standard for the Hecke tower at generic `q` (Wenzl 1988;
+Goodman–de la Harpe–Jones 1989 §2.7–2.9): the split semisimple block decomposition
+(`BlockCentreScalar`, the `f_λ`), the conditional expectation as a trace-compatible bimodule map,
+and the Markov values on blocks. No value of `q` enters, and no measured value enters. With these
+hypotheses the conjecture's display is a theorem; promoting the block to a conditional proposition
+is a restatement and waits for the owner's card.
+
+### BlockCentreScalar discharged from matrix units
+
+`blockCentreScalar_of_matrixUnits`: if a central idempotent `e` of `H_n` has its corner
+`e H_n e` spanned by a system of matrix units `u_{ij}` (`u_{ij} u_{ln} = δ_{jl} u_{in}`,
+`e = Σ u_{ii}`), then `BlockCentreScalar` holds. Sandwiching a central `X = e z` by `u_{aa}`
+and `u_{bb}` reads off its coefficients. Commuting with `u_{b0}` shows that the diagonal
+coefficients agree, so `X = c_{00} e`. The proof uses no field and no linear independence. What
+remains assumed for the joining statement at generic `q` is the existence of the Wedderburn matrix
+units on each block (Wenzl 1988, the path idempotents), the trace-compatible expectation, and the
+Markov values on blocks.
+
+### New-strand pivots σ_n (n ≥ 2): the defect in closed form
+
+The Hecke relation `σ² = hσ + 1` gives `(a + bσ)⁻¹ = N⁻¹((a + bh) − bσ)` with
+`N = a² + abh − b² = (a + bq)(a − bq⁻¹)` (`newStrand_pivot_inverse`). With the Markov property
+`E_n(xσ_n) = z x`, the traced inverse is `N⁻¹(a + bh − bz)` times `x`, the same on every block
+(`newStrand_traced_inverse`). The star value on block μ, with leaf pivots `Δ₊ = a + bq`,
+`Δ₋ = a − bq⁻¹` and edge weights `w₊ + w₋ = 1`, differs from it by exactly
+`N⁻¹ b ((q + q⁻¹) w₊ − (z + q⁻¹))` (`newStrand_star_defect`, a polynomial identity). So the star
+formula holds for σ_n on a block iff `(q + q⁻¹) w_{μ,+} = z + q⁻¹`. At the Jones–Ocneanu value
+this says `w_{μ,+} = [3]/[2]²`, the level-one weight. Since `w_{μ,+} = [d+1]/([2][d])` on the
+two-row block with `d − 1` the difference of row lengths, this holds only at `d = 2`. That is the
+obstruction of the section above, now with the exact size of the defect on every block.

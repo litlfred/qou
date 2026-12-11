@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Feedback issue, filed",
+  "description": "What filing a qou feedback kind gives back: the prefilled issue URL a page or agent opens, or the record read back off its issue with who filed it (the filer from GitHub, never from the body).",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "mode",
+        "url",
+        "title"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "url",
+            "paste"
+          ]
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "record",
+        "issue"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "math-citation"
+          ]
+        },
+        "record": {
+          "type": "object"
+        },
+        "issue": {
+          "type": "object",
+          "required": [
+            "number",
+            "login",
+            "association"
+          ],
+          "properties": {
+            "number": {
+              "type": "integer"
+            },
+            "login": {
+              "type": "string"
+            },
+            "association": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

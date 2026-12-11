@@ -1,32 +1,19 @@
-The idea is that the mass is the modulus of one rational function, and a rational function is the sum of its principal parts and a remainder without poles at the roots of unity. Everything therefore reduces to knowing where the Markov trace can have poles. Jones's description of the trace gives the denominator $(q^2+1)^{n-1}$ up to a power of $q$, so in $u = q^{1/2}$ the only roots of unity at which the trace can blow up are the four primitive eighth roots, with order at most $n-1$. The decomposition of the [cyclotomic principal parts](#def:cyclotomic-principal-part) then gives the formula, and evaluation at $u_0 > 0$ turns it into an identity of numbers.
+The idea is that the mass is the modulus of one rational function, and the only denominators the Markov trace can produce are powers of $u$ and of $u^4+1$. Because these two are coprime already over the integers, the function splits into a Laurent polynomial and a cyclotomic term with integer coefficients, and evaluation at $u_0 > 0$ turns that identity into an identity of real numbers.
 
-**Step 1: the mass is the modulus of the trace evaluated at $q_0$.** By the [single-level categorical mass](#prop:categorical-mass-markov), $\mathfrak{m}_{q_0,\mathcal{K}} = \bigl|\int_A \rho(\beta_\mathcal{K})\bigr|$, and $\int_A$ is the Markov trace descended to the quotient by its radical, so $\int_A \rho(\beta_\mathcal{K}) = \mathrm{tr}_M(T_w)$ computed in $H_n(\mathbb{R}, q_0)$. The trace of $T_w$ is computed by the Markov rules: $\mathrm{tr}_M(1) = 1$, $\mathrm{tr}_M(x\,\sigma_{k}\,y) = z\,\mathrm{tr}_M(xy)$ for $x, y \in H_k(q)$, cyclicity, and the quadratic relation $\sigma_i^2 = h\,\sigma_i + 1$ with $h = q - q^{-1}$ \cite{jones1987}. These rules have coefficients in $\mathbb{Z}[q^{\pm1}, z]$, so they produce the same polynomial in $q^{\pm 1}$ and $z$ whether $q$ is an indeterminate or the number $q_0$. With $z = q^3/(q^2+1)$, whose denominator does not vanish at $q_0 > 0$, the value in $H_n(\mathbb{R}, q_0)$ is the evaluation of the generic trace $\mathrm{tr}_M(T_w) \in \mathbb{Q}(q)$. Hence $\mathfrak{m}_{q_0,\mathcal{K}} = |f_w(u_0)|$.
+**Step 1: the mass is the modulus of the trace evaluated at $q_0$.** By the [single-level categorical mass](#prop:categorical-mass-markov), $\mathfrak{m}_{q_0,\mathcal{K}} = \bigl|\int_A \rho(\beta_\mathcal{K})\bigr|$, and $\int_A$ is the Markov trace descended to the quotient by its radical, so $\int_A \rho(\beta_\mathcal{K}) = \mathrm{tr}_M(T_w)$ computed in $H_n(\mathbb{R}, q_0)$. The Markov rules ($\mathrm{tr}_M(1) = 1$, cyclicity, $\mathrm{tr}_M(x\,\sigma_k\,y) = z\,\mathrm{tr}_M(xy)$, and $\sigma_i^2 = h\,\sigma_i + 1$ with $h = q - q^{-1}$ \cite{jones1987}) have coefficients in $\mathbb{Z}[q^{\pm1}, z]$, so the value at $q_0$ is the evaluation of the generic trace. Hence $\mathfrak{m}_{q_0,\mathcal{K}} = |f_w(u_0)|$.
 
-**Step 2: the trace has poles only at $u = 0$ and at the roots of $u^4 + 1$.** Induct on $n$ using the coset decomposition $T_w = T_x\,\sigma_{n-1}\,T_y$ with $x, y \in S_{n-1}$ for $w \notin S_{n-1}$: the Markov rule gives $\mathrm{tr}_M(T_w) = z\,\mathrm{tr}_M(T_y T_x)$, and $T_y T_x$ expands in the standard basis of $H_{n-1}(q)$ with coefficients in $\mathbb{Z}[h]$ \cite{jones1987}. So $\mathrm{tr}_M(T_w)$ is a polynomial of degree at most $n-1$ in $z$ with coefficients in $\mathbb{Z}[h]$, and by linearity the same holds for the image $T_w = \rho(\beta_\mathcal{K})$ of any braid. Substituting $q = u^2$,
-
+**Step 2: clearing denominators.** By the [pole structure of the mass trace](#prop:full-pole-structure-mass-trace), $\mathrm{tr}_M(T_w)$ is a polynomial of degree at most $n-1$ in $z$ with coefficients in $\mathbb{Z}[h]$; this covers the image of any braid, since $\sigma_i^{-1} = \sigma_i - h$. With $q = u^2$,
 $$
-  z \;=\; \frac{u^{6}}{u^{4}+1}, \qquad h \;=\; \frac{u^{4}-1}{u^{2}},
+  u^{2}\,h \;=\; u^{4} - 1, \qquad (u^{4}+1)\,z \;=\; u^{6},
 $$
+so multiplying a monomial $h^i z^k$, $k \le n-1$, by $u^{2i}(u^4+1)^{n-1}$ gives the integer polynomial $(u^4-1)^i\,u^{6k}\,(u^4+1)^{n-1-k}$. Adding up, $u^{e}(u^4+1)^{n-1} f_w = N(u)$ for some $e \ge 0$ and $N \in \mathbb{Z}[u]$.
 
-so every monomial $h^i z^k$ with $k \le n-1$ is a rational function whose denominator divides $u^{2i}(u^4+1)^{n-1}$. Therefore $f_w = \widetilde N / \bigl(c\,u^{e}(u^4+1)^{n-1}\bigr)$ with $\widetilde N \in \mathbb{Z}[u]$, $c$ a nonzero integer and $e \ge 0$. Its only possible poles are $u = 0$, which is not a root of unity, and the four roots of $u^4 + 1$, which are the primitive eighth roots of unity; at each of the latter the pole order is at most $n-1$. This is the first half of claim 1.
-
-**Step 3: the regular part is a Laurent polynomial.** The factors $u^{e}$ and $(u^4+1)^{n-1}$ are coprime in $\mathbb{Q}[u]$, so division with remainder and Bézout's identity give the partial-fraction decomposition \cite{lang2002algebra}
-
+**Step 3: partial fractions over the integers.** The polynomials $u$ and $u^4+1$ are coprime in $\mathbb{Z}[u]$, since $(u^4+1) - u \cdot u^3 = 1$; so are their powers, and Bézout gives $a\,u^{e} + b\,(u^4+1)^{n-1} = 1$ with $a, b \in \mathbb{Z}[u]$. Multiply by $N$, and divide $Na$ by $(u^4+1)^{n-1}$ and $Nb$ by $u^{e}$; both divisors are monic, so division with remainder stays in $\mathbb{Z}[u]$ \cite{lang2002algebra}. The remainders $B$ and $A$ have $\deg B < 4(n-1)$ and $\deg A < e$, and collecting the quotients into $P$,
 $$
-  f_w(u) \;=\; L(u) \;+\; \frac{B(u)}{(u^4+1)^{n-1}},
-  \qquad L \in \mathbb{Q}[u^{\pm 1}],\quad B \in \mathbb{Q}[u],\quad \deg B < 4(n-1).
+  N \;=\; P\,u^{e}(u^4+1)^{n-1} \;+\; A\,(u^4+1)^{n-1} \;+\; B\,u^{e}.
 $$
+Dividing by $u^{e}(u^4+1)^{n-1}$ gives $f_w = P + A\,u^{-e} + B/(u^4+1)^{n-1}$, which is claim 1. The poles of the last term are roots of $u^4+1$, of order at most $n-1$; the roots of $u^4 + 1$ are the four primitive eighth roots of unity.
 
-The second term is regular at $u = 0$ and vanishes at infinity, and $L$ has no pole at any root of unity. So at each $\zeta$ with $\zeta^4 = -1$ the principal part of $f_w$ is the principal part of $B/(u^4+1)^{n-1}$. The difference $B/(u^4+1)^{n-1} - \sum_{\zeta^4=-1} \mathrm{PP}_\zeta f_w$ then has no poles at all and vanishes at infinity, so it is zero. Hence
+**Step 4: evaluation at $u_0$.** Steps 2 and 3 are identities in any commutative ring in which $u$ and $u^4+1$ are invertible, so they hold in particular for the real number $u_0 = q_0^{1/2} > 0$, where $u_0^4 + 1 > 0$. Step 1 then gives $\mathfrak{m}_{q_0,\mathcal{K}} = |L(u_0) + B(u_0)/(u_0^4+1)^{n-1}|$, and $B$ has integer coefficients, so the cyclotomic term is real. This is claim 2.
 
-$$
-  \sum_{\zeta^4 = -1} r_\zeta(T_w; u) \;=\; \frac{B(u)}{(u^4+1)^{n-1}},
-  \qquad
-  f_w^{\mathrm{reg}} \;=\; f_w - \sum_{\zeta^4=-1} r_\zeta(T_w;u) \;=\; L,
-$$
-
-which is the second half of claim 1: the cyclotomic-regular part is the Laurent polynomial $L$, with rational coefficients.
-
-**Step 4: evaluation at $u_0$.** The identity $f_w = f_w^{\mathrm{reg}} + \sum_\zeta r_\zeta(T_w; u)$ holds in $\mathbb{Q}(\zeta_8)(u)$, and $u_0 = q_0^{1/2}$ is a positive real number, which is neither $0$ nor a primitive eighth root of unity. Evaluation at $u_0$ is a ring map on the rational functions regular there, so $f_w(u_0) = f_w^{\mathrm{reg}}(u_0) + \sum_\zeta r_\zeta(T_w; u_0)$, and Step 1 turns this into the displayed formula for $\mathfrak{m}_{q_0,\mathcal{K}}$. The explicit form of $r_\zeta(T_w; u_0)$ is the defining formula of the principal part, with the Laurent coefficients written as residues and the sum truncated at the pole order bound of Step 2 \cite{ahlfors1979}. The sum of the four residue terms is $B(u_0)/(u_0^4+1)^{n-1}$ with $B$ rational, so it is real. This is claim 2.
-
-**Step 5: the case $n = 2$.** For $n = 2$ the bound of Step 2 is $1$, so every cyclotomic pole is simple and the principal part is the residue times the Cauchy kernel, $r_\zeta(T_w; u_0) = \mathrm{Res}_{u=\zeta} f_w/(u_0 - \zeta)$. For example, $\mathrm{tr}_M(\sigma_1) = z = u^6/(u^4+1) = u^2 - u^2/(u^4+1)$, so $f^{\mathrm{reg}} = u^2$ and $r_\zeta = \zeta^{3}/\bigl(4(u-\zeta)\bigr)$ at each root of $u^4 + 1$. This is claim 3. ∎
+**Step 5: the case $n = 2$.** For $n = 2$ the exponent $n - 1$ is $1$: the cyclotomic term is $B/(u^4+1)$, and $u^4+1$ has four distinct roots, so each pole is simple. For $\sigma_1$, $(u^4+1)z = u^6 = u^2(u^4+1) - u^2$ gives $z = u^2 - u^2/(u^4+1)$. This is claim 3. ∎
