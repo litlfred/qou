@@ -3154,6 +3154,7 @@ import QOU.Transcendental.MathlibExt.MultipleZetaSum
 import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
 import QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
+import QOU.Transcendental.MathlibExt.OneLoopPrefactorProvenance
 import QOU.Transcendental.MathlibExt.ParallelogramContour
 import QOU.Transcendental.MathlibExt.PathLebesgue
 import QOU.Transcendental.MathlibExt.PeriodicDenseReal
