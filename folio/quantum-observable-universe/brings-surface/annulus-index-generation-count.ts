@@ -10,6 +10,7 @@ export default conjecture({
     "prop:lepton-ladder-annulus-index",
     "rem:knot-particle-dictionary",
   ],
+  tracking: ["qou-zqp4"],
   authorNotes: [
     {
       kind: "caveat",
