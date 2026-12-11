@@ -30,7 +30,7 @@
     "topology-transition",
     "dominant-normal-form"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.knot_operator_transition",
+  "leanRef": "qou:QOU.MassTheory.Backing.KnotOperatorTransition.knot_operator_nf",
   "text": "knot-operator-transition.md",
   "provenance": "authored"
 }

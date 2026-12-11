@@ -140,6 +140,7 @@ export default chapter({
         "skein-generation-proof",
         "skein-mass-from-linking",
         "skein-mass-from-linking-proof",
+        "skein-mass-linking-coefficient",
         "skein-generation-hadron-reading",
       ],
     }),
@@ -1060,6 +1061,7 @@ export default chapter({
         "sigma-shell-from-beta-chain-derivation-table-data",
         "knot-operator-transition",
         "knot-operator-transition-proof",
+        "knot-operator-transition-closures",
       ],
     }),
     section({
