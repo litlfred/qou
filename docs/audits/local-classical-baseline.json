@@ -1532,7 +1532,7 @@
    "tactic": 1
   },
   "lean/QOU/Transcendental/MathlibExt/RothAuxiliaryInt.lean": {
-   "tactic": 3
+   "tactic": 2
   },
   "lean/QOU/Transcendental/MathlibExt/RothFinalAssembly.lean": {
    "tactic": 6,

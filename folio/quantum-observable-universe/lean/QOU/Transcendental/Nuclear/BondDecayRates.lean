@@ -11,7 +11,7 @@ import QOU.Core.BondDecayRates
 The algebraic part of this module lives in `QOU.Core.BondDecayRates` (same namespace, same
 declaration names). This file keeps what needs the real place.
 
-The real place enters through `tanh_log_eq` (kept with it, because their statements or proofs are analytic or use it: `rate_pp`, `rate_nn`, `rate_pn`, `like_nucleon_rates_coincide`, `pn_departure_exact`, `pn_departure_in_q`). Every declaration whose statement and proof are algebraic lives in Core.
+The real place enters through `tanh_log_eq` (kept with it, because their statements or proofs are analytic or use it: `rate_pp`, `rate_nn`, `rate_pn`, `like_nucleon_rates_coincide`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 tanh_log_eq
 -/
@@ -94,32 +94,5 @@ theorem tanh_log_eq {q : ℝ} (hq : 0 < q) :
   have h2 : q ^ 2 + 1 > 0 := by positivity
   field_simp
   try ring
-
-/-- The colour-weighted p–n bond's departure from `−1`, exactly. With
-`x = (q + 1/q)/2` and `y = hδ/4`, `|r| = (x − y)/(x + y)` and the departure is
-`2y/(x + y)`. -/
-theorem pn_departure_exact {x y : ℝ} (h : x + y ≠ 0) :
-    1 - (x - y) / (x + y) = 2 * y / (x + y) := by
-  field_simp
-  ring
-
-/-- Its leading coefficient in `δ` is `(q² − 1)/(q² + 1) = tanh(ln q)`: the
-departure is `tanh(ln q)·δ + O(δ²)`. Stated as the exact rational form whose
-`δ → 0` limit gives that coefficient. -/
-theorem pn_departure_in_q {q δ : ℝ} (hq : q ≠ 0)
-    (hD : δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2 ≠ 0) :
-    2 * ((q - 1 / q) * δ / 4) / ((q + 1 / q) / 2 + (q - 1 / q) * δ / 4)
-      = 2 * δ * (q ^ 2 - 1) / (δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2) := by
-  have hx : (q + 1 / q) / 2 + (q - 1 / q) * δ / 4
-      = (δ * (q ^ 2 - 1) + 2 * q ^ 2 + 2) / (4 * q) := by
-    field_simp; ring
-  have hy : 2 * ((q - 1 / q) * δ / 4) = (2 * δ * (q ^ 2 - 1)) / (4 * q) := by
-    field_simp
-    try ring
-  have h4 : (4 : ℝ) * q ≠ 0 := by
-    intro hc
-    exact hq (by linarith [hc] : q = 0)
-  rw [hx, hy, div_div_div_eq]
-  field_simp
 
 end QOU.QBeta

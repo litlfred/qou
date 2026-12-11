@@ -58,6 +58,11 @@ for _p in (str(_HERE),
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
 from q_parameter import Q as q0
+import os as _os_h3a  # noqa: E402
+# Cited producer: build the H_3A seminormal blocks at full mpf precision,
+# not from the float64 npz cache (bean qou-ugh9; coordinator pick 2026-12-11).
+# Must be set before mass_at_3A_proper is imported (it reads the flag once).
+_os_h3a.environ.setdefault("QOU_H3A_MPF", "1")
 from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
 
 

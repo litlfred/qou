@@ -1,3 +1,5 @@
+The idea is to test a would-be skein relation on one crossing of the figure-eight knot. Changing or smoothing that crossing produces links with no hyperbolic volume, so a volume-proportional mass vanishes on them and the relation collapses to a multiple of the mass of $4_1$ alone. Since $4_1$ does have volume, the relation can only hold with zero coefficients.
+
 Take any volume-proportional ansatz $\mathfrak{m}(K) = m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2$ (including $\rho \equiv 1$),
 with $m_e \neq 0$ and $\rho(4_1) \neq 0$, and suppose a relation
 
@@ -26,7 +28,7 @@ $b\,\mathfrak{m}(4_1) = 0$.
 Since $(a, b) \neq (0, 0)$, $\mathfrak{m}(4_1) = 0$. But the complement of
 $4_1$ is hyperbolic with $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) > 0$,
 and $m_e$, $\rho(4_1)$ are non-zero, so $\mathfrak{m}(4_1) \neq 0$. Hence no
-such relation exists.
+such relation exists. In Lean this step is `QOU.Experimental.no_skein_relation_volume`, over any field, with the three volumes as inputs.
 
 For $\mathfrak{m} = |\mathrm{tr}_M(\cdot)|$, the Hecke skein relation gives
 $\mathrm{tr}_M(L_+) - \mathrm{tr}_M(L_-) = (q - q^{-1})\,\mathrm{tr}_M(L_0)$ up

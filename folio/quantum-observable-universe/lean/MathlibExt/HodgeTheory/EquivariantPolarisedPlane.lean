@@ -193,18 +193,29 @@ noncomputable def jmat (τ : ℍ) : Matrix (Fin 2) (Fin 2) ℝ :=
 
 /-- `jmat τ` is a complex structure. -/
 theorem jmat_sq (τ : ℍ) : jmat τ * jmat τ = -1 := by
-  have := τ.im_pos.ne'
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  have e : τ.im * τ.im⁻¹ = 1 := mul_inv_cancel₀ τ.im_pos.ne'
+  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, mul_apply, Fin.sum_univ_two, div_eq_mul_inv]
+  · linear_combination (-τ.im*τ.im⁻¹ - 1) * e
+  · ring
+  · ring
+  · linear_combination (-τ.im*τ.im⁻¹ - 1) * e
 
 /-- `jmat τ` preserves the area form. -/
 theorem jmat_symp (τ : ℍ) : (jmat τ)ᵀ * eps * jmat τ = eps := by
-  have := τ.im_pos.ne'
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, eps, mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  have e : τ.im * τ.im⁻¹ = 1 := mul_inv_cancel₀ τ.im_pos.ne'
+  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, eps, mul_apply, Fin.sum_univ_two,
+    div_eq_mul_inv]
+  · ring
+  · linear_combination (τ.im*τ.im⁻¹ + 1) * e
+  · linear_combination (-τ.im*τ.im⁻¹ - 1) * e
+  · ring
 
 /-- `eps * jmat τ` is the positive-definite matrix `gmat`. -/
 theorem eps_jmat (τ : ℍ) : eps * jmat τ = gmat τ.re τ.im := by
-  have := τ.im_pos.ne'
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, eps, gmat, mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+  have e : τ.im * τ.im⁻¹ = 1 := mul_inv_cancel₀ τ.im_pos.ne'
+  ext i j; fin_cases i <;> fin_cases j <;> simp [jmat, eps, gmat, mul_apply,
+    Fin.sum_univ_two, div_eq_mul_inv]
+  · ring
 
 /-- The sign of a nonzero real number. -/
 noncomputable def sgn (l : ℝˣ) : ℝ := if 0 < (l : ℝ) then 1 else -1
