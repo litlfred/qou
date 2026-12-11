@@ -159,6 +159,7 @@ export default chapter({
         "jvw-tractable-orders-proof",
         "geometry-of-incompleteness",
         "geometry-of-incompleteness-proof",
+        "geometry-of-incompleteness-horizon-reading",
       ],
     }),
     section({
