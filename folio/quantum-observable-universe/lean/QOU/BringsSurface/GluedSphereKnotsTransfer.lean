@@ -62,32 +62,32 @@ namespace QOU.Brings.GluedSphere
 open QOU.QTetrahedron.PhotonSixJ Matrix
 
 section T
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 def Dg (d : K) : Matrix (Fin 3) (Fin 3) K := diagonal ![1, d ^ 2 - 1, d ^ 4 - 3 * d ^ 2 + 1]
 
-theorem F_selfadjoint (d : K) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0) :
+theorem F_selfadjoint (d : K) (h1 : IsUnit (d ^ 2 - 1)) (h2 : IsUnit (d ^ 2 - 2)) :
     F d * Dg d = Dg d * (F d).transpose := by
-  have e1 := mul_inv_cancel₀ h1
+  have e1 := Ring.mul_inverse_cancel _ h1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [F, Dg, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, div_eq_mul_inv,
-      mul_inv] <;>
-    first
-      | ring1
-      | linear_combination e1
-      | linear_combination (-1 : K) * e1
-      | linear_combination (d ^ 4 - 3 * d ^ 2 + 1) * (d ^ 2 - 2)⁻¹ * e1
-      | linear_combination -(d ^ 4 - 3 * d ^ 2 + 1) * (d ^ 2 - 2)⁻¹ * e1
+    simp [F, Dg, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal]
+  · linear_combination e1
+  · ring
+  · linear_combination -e1
+  · ring
+  · linear_combination (Ring.inverse (d ^ 2 - 2)*(d^2 - d - 1)*(d^2 + d - 1)) * e1
+  · linear_combination (-Ring.inverse (d ^ 2 - 2)*(d^2 - d - 1)*(d^2 + d - 1)) * e1
+  · ring
 
-theorem transfer_conj (d : K) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0)
+theorem transfer_conj (d : K) (h1 : IsUnit (d ^ 2 - 1)) (h2 : IsUnit (d ^ 2 - 2))
     (Θ : Matrix (Fin 3) (Fin 3) K) : F d * (F d * Θ * F d) * F d = Θ := by
   have h := F_sq d h1 h2
   calc F d * (F d * Θ * F d) * F d = (F d * F d) * Θ * (F d * F d) := by
         simp only [Matrix.mul_assoc]
     _ = Θ := by rw [h, Matrix.one_mul, Matrix.mul_one]
 
-theorem transfer_D (d : K) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0) (θ : Fin 3 → K) :
+theorem transfer_D (d : K) (h1 : IsUnit (d ^ 2 - 1)) (h2 : IsUnit (d ^ 2 - 2)) (θ : Fin 3 → K) :
     F d * diagonal θ * F d * Dg d = F d * (diagonal θ * Dg d) * (F d).transpose := by
   rw [Matrix.mul_assoc (F d * diagonal θ), F_selfadjoint d h1 h2]
   simp only [Matrix.mul_assoc]
@@ -99,7 +99,8 @@ theorem transfer_form (d : ℝ) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0) (�
     (x : Fin 3 → ℝ) :
     x ⬝ᵥ ((F d * diagonal θ * F d * Dg d) *ᵥ x) =
       ∑ i, θ i * ![1, d ^ 2 - 1, d ^ 4 - 3 * d ^ 2 + 1] i * ((F d).transpose *ᵥ x) i ^ 2 := by
-  rw [transfer_D d h1 h2, Dg, diagonal_mul_diagonal, ← Matrix.mulVec_mulVec,
+  rw [transfer_D d (isUnit_iff_ne_zero.mpr h1) (isUnit_iff_ne_zero.mpr h2), Dg,
+    diagonal_mul_diagonal, ← Matrix.mulVec_mulVec,
     ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
   simp only [dotProduct, Matrix.mulVec_diagonal]
   exact Finset.sum_congr rfl fun i _ => by ring
