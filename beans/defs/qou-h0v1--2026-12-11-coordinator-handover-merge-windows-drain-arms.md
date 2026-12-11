@@ -182,3 +182,13 @@ None are open. Every card asked today has an answer, recorded in the PR it belon
   2. In a shallow clone, `precision-gates.sh --changed` skips with `origin/main` unresolved (a false all-clear). Point `origin/main` at the merge base with `update-ref`.
   3. `strangler-ratchet-diff.py` without `--base` runs an unbounded `fetch --deepen`, so pass `--base`.
   4. Holding `heavy.lock` idle with `flock … sleep` was refused by a safety check; run only the real job under the lock.
+
+## Sibling: reviewer
+Reviewer id `agent:independent-review-2026-12-11` (reviewer 2); verdicts via `folio/pipeline/qa-agent-entry.ts`, pushed in `qa:` commits.
+- **Ready:** #13400 (72dfec30ba66), #13402 (64b2b373cdf4): main merged in, narrative and Lean agree, KG check PASS, strangler diff clean.
+- **Pass verdict pushed, held:** #13407 (c3f1d4e8b02e) was T4 (`Matrix`); the restated head 4026759 is unreviewed, then merge it into #13413. #13397 (2d12ded717fa, item 6 = `twist_comp_contraction_central`): base retargeted to main (#13361 merged); it conflicts with main, and I could not merge (depth-1 fetches leave no merge base; a safety check refused the deeper fetch). Next: author or steward merges main, then KG check, strangler, ready.
+- **#13404** (c8c04eb6d86b): main merged; Lean, ACCURACY `--check` and KG PASS; no block, so no verdict. Next: strangler under `flock /home/claude/coord/strangler.lock`, then ready.
+- **Unreviewed:** #13413, #13409, #13410, #13419, drain stack #13403→#13408→#13412→#13414→#13417, #13415, #13416, #13037, #13059, #13103.
+- **KG check in a sparse worktree:** `cp -al` (hardlink) `cat-harness`, `cat-harness-tools`, `folio-assistant-core`, `folio-assistant-sci`, `bootstrap`, `bootstrap-tools`, and `cp -a` the `folio-assistant` shim. Symlinks resolve to /home/claude/qou and write the default `@context` into all 5,016 nodes. Sparse set adds `typologies tool-defs processes glossary figures uploads folio/{schema,pipeline,references,values,visualizer}`, plus an empty `computations/`.
+- **Lean, lean-direct:** LEAN_PATH = overlay, then root-lake packages, then `qou-lake/build/lib/lean`. Lean uses the first entry holding the package dir, so make the overlay a `cp -as` symlink tree of the cache and `rm` each `-o` target first (never write through into the shared cache). Build missing oleans depth-first.
+- **Traps:** the shared `/tmp` strangler cache was deleted or truncated mid-run ("0 -> n" on base-ring files = truncated cache): use a private TMPDIR under the lock and delete it after. `ACCURACY.md --check` needs `PYTHONPATH=tools/qou-substrate/python` with `computations/` and `tools/qou-substrate` checked out.
