@@ -70,4 +70,4 @@ $S^1 \times S^1$. Under a surreal lift (see
 and $\lim_{q \to 1}$ becomes $\mathrm{st} \circ \text{eval}_{q = 1 + \varepsilon}$;
 the right-hand side remains in $\mathbb{R}$ as an external anchor.
 
-From the two kernel reductions, (R) with its constant $c$, and (N), linearity of the integration functional rewrites the limiting integrand as $\tfrac14$ times the classical one plus the remainder and yields $\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + c$ with the same $c$ for every curve, under the hypothesis that the limit passes under the integral. $\square$
+From the two kernel reductions, (R) with its constant $c$, and (N), linearity of the integration functional rewrites the limiting integrand as $\tfrac14$ times the classical one plus the remainder and yields $\lim_{q \to 1} E_{\mathrm{cat}}(\varrho) = \tfrac14 E(\varrho) + c$ with the same $c$ for every curve; hypothesis (L) is what lets the limit be taken inside the integral. $\square$

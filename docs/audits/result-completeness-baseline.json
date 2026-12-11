@@ -1,7 +1,7 @@
 {
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<paper>|<block label>, so a moved block keeps its entry; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
-  "structural": 22,
+  "structural": 20,
   "agreement": 172
  },
  "baseline": {
@@ -193,8 +193,6 @@
   "structural|quantum-observable-universe|prop:hoefsmit-V21-cos-symmetrization": "no-narrative-proof,cites-but-no-provedIn",
   "structural|quantum-observable-universe|prop:operator-valued-combiner-convergence": "no-narrative-proof,cites-but-no-provedIn",
   "structural|quantum-observable-universe|prop:photon-threading-mass": "no-narrative-proof",
-  "structural|quantum-observable-universe|prop:qbeta-toroidal-harmonics-basis": "no-lean",
-  "structural|quantum-observable-universe|prop:volume-tower-decomposition": "no-narrative-proof",
   "structural|quantum-observable-universe|thm:averaging-resonance-rule": "no-narrative-proof,cites-but-no-provedIn",
   "structural|speculative-open-problems|cor:spectral-half-line": "no-narrative-proof",
   "structural|speculative-open-problems|prop:cyclotomic-l-value-decomposition": "no-narrative-proof,cites-but-no-provedIn",

@@ -1,7 +1,12 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Reclassified from a proposition to a conjecture (owner card 2026-12-11, Q1 \"Yes (Recommended)\"): $\\Phi_n(K)$ is not yet defined and the Lean structure assumes the summation it would prove. Tracking bean qou-hj1p.",
+    },
     {
       kind: "note",
       date: "2026-08-09",
@@ -40,7 +45,9 @@ export default proposition({
       see: "folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean",
     },
   ],
-  label: "prop:volume-tower-decomposition",
+  label: "conj:volume-tower-decomposition",
+  renamedFrom: ["prop:volume-tower-decomposition"],
+  tracking: ["qou-hj1p"],
   title:
     "Tower-level decomposition of hyperbolic volume",
   tags: [

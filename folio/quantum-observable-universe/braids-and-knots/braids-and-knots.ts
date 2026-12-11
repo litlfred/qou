@@ -219,6 +219,7 @@ export default chapter({
         "braid-stiffness-damping-proof",
         "pontryagin-dual-coxeter-character",
         "pontryagin-dual-coxeter-character-proof",
+        "pontryagin-sign-bar-involution",
       ],
     }),
 

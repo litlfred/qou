@@ -25,7 +25,7 @@ export default conjecture({
         "makes it a faithfulness claim rather than a tautology about " +
         "obstruction classes.\n\n" +
         "The real side is inherited, not introduced here: it arrives through " +
-        "`VolumeTowerDecomposition` (`prop:volume-tower-decomposition`), whose " +
+        "`VolumeTowerDecomposition` (`conj:volume-tower-decomposition`, a conjecture), whose " +
         "`levelContribution : ℕ → ℝ` is constrained by `Summable` and " +
         "`HasSum` against a positive real `totalVolume`. The shared file " +
         "`QOU/Archimedean/HyperbolicVolumeTranscendence.lean` supplies those " +
@@ -51,7 +51,7 @@ export default conjecture({
     "brane-tower",
   ],
   uses: [
-    "prop:volume-tower-decomposition",
+    "conj:volume-tower-decomposition",
     "prop:yekutieli-lifting",
   ],
   lean: { ref: "qou:QOU.Archimedean.CSEvaluationFaithful",
