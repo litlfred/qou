@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-field-sum-quantum-pressure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:field-sum-quantum-pressure",
+  "kind": "proposition",
+  "title": "The field-sum quantum pressure: finite, causally truncated, and exact under Kron reduction",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-kron-groebner-elimination",
+    "papers/quantum-observable-universe/blocks/def-quantum-pressure"
+  ],
+  "cites": [
+    "references/doyle-snell1984",
+    "references/lyons-peres2016",
+    "references/dorfler-bullo2013",
+    "references/jones1985"
+  ],
+  "tags": [
+    "quantum-pressure",
+    "fluid-dynamics",
+    "electrical-network",
+    "kron-reduction",
+    "divided-powers",
+    "causal-cone"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.FieldSumPressure.causal_truncation",
+  "text": "field-sum-quantum-pressure.md",
+  "provenance": "authored"
+}

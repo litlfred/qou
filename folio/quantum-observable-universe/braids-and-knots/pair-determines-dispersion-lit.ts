@@ -13,6 +13,8 @@ export default remark({
     "lem:hahn-exton-second-order-qdifference",
     "conj:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
+    "def:vertex-operator",
+    "prop:vertex-operator-tower-graph",
   ],
   cites: [
     "koornwinder1984jacobi",
@@ -32,6 +34,12 @@ export default remark({
   ],
   tags: ["askey-scheme", "dispersion", "symmetric-pair", "coideal", "q-bessel", "torus-knot", "literature"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body:
+        "Owner card 2026-12-11 (\"Yes: PR with text and Lean\"): subsection on the vertex operator as a pair (H_{n+1}, H_n). The identities it states are proved in `QOU/BraidsAndKnots/BraidDispersion.lean` (`voTrace_two_atom`, `voTrace_even_chebyshev`, `voWeights_jonesOcneanu`, `twoRow_weights_sum`, `twoRow_content_gap`); the multiplicity-free restriction and the Jacobi–Anger generating function are cited facts, not re-proved.",
+    },
     {
       kind: "status",
       date: "2026-12-03",
