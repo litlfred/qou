@@ -931,7 +931,7 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/sorting_color_energy.lean": {
-   "field-class": 14
+   "field-class": 1
   },
   "BraidKnotOctonion/symbolic_character_table.lean": {
    "field-class": 1
@@ -2433,7 +2433,7 @@
    "field-class": 2
   },
   "QOU/Core/FeffermanLorentzianHorizonEntropy.lean": {
-   "field-class": 18,
+   "field-class": 17,
    "field-tactic": 13
   },
   "QOU/Core/HeckeGoldmanIwahori.lean": {
@@ -4079,11 +4079,11 @@
    "field-tactic": 2
   },
   "QOU/StandardModel/BringGenerationSplitAndCKMTexture.lean": {
-   "field-class": 24,
+   "field-class": 23,
    "field-tactic": 28
   },
   "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
-   "field-class": 10,
+   "field-class": 8,
    "field-tactic": 5
   },
   "QOU/StandardModel/BringThreeGenerationsAndTauSatellite.lean": {
@@ -4172,7 +4172,7 @@
    "field-tactic": 3
   },
   "QOU/StandardModel/S3CirculantKoideTraceIdentity.lean": {
-   "field-class": 17,
+   "field-class": 16,
    "field-tactic": 20
   },
   "QOU/StandardModel/SixStrandClusterChargeGellMannNishijima.lean": {

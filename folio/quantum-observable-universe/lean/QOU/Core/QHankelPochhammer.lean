@@ -247,4 +247,140 @@ theorem norm_phiKernel_le {Q B₁ B₂ b z : R} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hu 
 
 end EulerTerm
 
+/-! ### The zigzag enumeration `ℕ ≃ ℤ` and symmetric windows -/
+
+/-- Zigzag bijection `ℕ → ℤ` mapping `2n ↦ n` and `2n + 1 ↦ -(n + 1)`. -/
+def intZigzag (m : ℕ) : ℤ :=
+  if m % 2 = 0 then ((m / 2 : ℕ) : ℤ) else -((m / 2 + 1 : ℕ) : ℤ)
+
+/-- Inverse of `intZigzag`. -/
+def intZigzagInv (z : ℤ) : ℕ :=
+  if 0 ≤ z then 2 * z.toNat else 2 * (-z - 1).toNat + 1
+
+/-- Explicit zigzag equivalence `ℕ ≃ ℤ` aligning `Finset.range (2 * M)` with `[-M, M - 1]`. -/
+def intZigzagEquiv : ℕ ≃ ℤ where
+  toFun := intZigzag
+  invFun := intZigzagInv
+  left_inv m := by
+    unfold intZigzag intZigzagInv
+    by_cases hm : m % 2 = 0
+    · have h0 : 0 ≤ ((m / 2 : ℕ) : ℤ) := Nat.cast_nonneg _
+      simp only [hm, h0, ↓reduceIte, Int.toNat_natCast]
+      omega
+    · have hneg : ¬(0 ≤ -((m / 2 + 1 : ℕ) : ℤ)) := by omega
+      have hsub : -(-((m / 2 + 1 : ℕ) : ℤ)) - 1 = ((m / 2 : ℕ) : ℤ) := by omega
+      simp only [hm, hneg, ↓reduceIte, hsub, Int.toNat_natCast]
+      omega
+  right_inv z := by
+    unfold intZigzag intZigzagInv
+    by_cases hz : 0 ≤ z
+    · simp only [hz, ↓reduceIte]
+      have hmod : (2 * z.toNat) % 2 = 0 := by omega
+      have hdiv : (2 * z.toNat) / 2 = z.toNat := by omega
+      simp only [hmod, hdiv, ↓reduceIte]
+      omega
+    · simp only [hz, ↓reduceIte]
+      have hmod : ¬((2 * (-z - 1).toNat + 1) % 2 = 0) := by omega
+      have hdiv : (2 * (-z - 1).toNat + 1) / 2 = (-z - 1).toNat := by omega
+      simp only [hmod, hdiv, ↓reduceIte]
+      omega
+
+theorem sum_range_intZigzag_eq_window {M' : Type*} [AddCommMonoid M'] (f : ℤ → M') (M : ℕ) :
+    ∑ m ∈ range (2 * M), f (intZigzagEquiv m) =
+      ∑ i ∈ range (2 * M), f (-(M : ℤ) + i) := by
+  apply Finset.sum_nbij (fun m => if m % 2 = 0 then M + m / 2 else M - 1 - m / 2)
+  · intro m hm
+    simp only [mem_range] at hm ⊢
+    by_cases hpar : m % 2 = 0 <;> simp [hpar] <;> omega
+  · intro m₁ hm₁ m₂ hm₂ heq
+    simp only [mem_coe, mem_range] at hm₁ hm₂
+    dsimp only at heq
+    by_cases h1 : m₁ % 2 = 0 <;> by_cases h2 : m₂ % 2 = 0 <;> simp [h1, h2] at heq <;> omega
+  · intro i hi
+    simp only [mem_coe, mem_range] at hi
+    by_cases hge : M ≤ i
+    · refine ⟨2 * (i - M), ?_, ?_⟩
+      · simp only [mem_coe, mem_range]; omega
+      · dsimp only
+        have hpar : (2 * (i - M)) % 2 = 0 := by omega
+        simp only [hpar, ↓reduceIte]; omega
+    · refine ⟨2 * (M - 1 - i) + 1, ?_, ?_⟩
+      · simp only [mem_coe, mem_range]; omega
+      · dsimp only
+        have hpar : ¬((2 * (M - 1 - i) + 1) % 2 = 0) := by omega
+        simp only [hpar, ↓reduceIte]; omega
+  · intro m hm
+    simp only [mem_range] at hm
+    change f (intZigzag m) = _
+    unfold intZigzag
+    by_cases hpar : m % 2 = 0
+    · simp only [hpar, ↓reduceIte]
+      congr 1; omega
+    · simp only [hpar, ↓reduceIte]
+      congr 1; omega
+
+/-! ### Consequences of the analytic functional equations, over a commutative ring
+
+Each lemma takes the analytic identity it rests on as a hypothesis (Euler's `q`-difference
+equation, the symmetry and left contiguity of `Φ`), so the real file supplies the one
+archimedean input and the algebra lives here. -/
+
+section FunctionalEquations
+
+variable {R : Type*} [CommRing R]
+
+/-- Iterating Euler's `q`-difference equation `E(w) = (1 − w)·E(Q w)` `r` times:
+`E(w) = (w; Q)_r · E(w Q^r)`. -/
+theorem qExpEuler_iter {Q : R} {E : R → R} (hE : ∀ w, E w = (1 - w) * E (Q * w))
+    (w : R) (r : ℕ) : E w = qPoch w Q r * E (w * Q ^ r) := by
+  induction r with
+  | zero => simp
+  | succ k ih =>
+      rw [ih, hE (w * Q ^ k), qPoch_succ]
+      have hmul : Q * (w * Q ^ k) = w * Q ^ (k + 1) := by rw [pow_succ]; ring
+      rw [hmul]
+      ring
+
+/-- A solution of Euler's `q`-difference equation vanishes at every `Q^{−s}`: the factor
+`1 − Q^{−s}·Q^s` of `(Q^{−s}; Q)_{s+1}` is zero. -/
+theorem qExpEuler_neg_pow_zero {Q : R} {E : R → R} (hE : ∀ w, E w = (1 - w) * E (Q * w))
+    (hu : IsUnit Q) (s : ℕ) : E (Ring.inverse Q ^ s) = 0 := by
+  rw [qExpEuler_iter hE _ (s + 1)]
+  have hp0 : qPoch (Ring.inverse Q ^ s) Q (s + 1) = 0 := by
+    unfold qPoch
+    refine Finset.prod_eq_zero (Finset.mem_range.mpr (Nat.lt_succ_self s)) ?_
+    rw [← mul_pow, Ring.inverse_mul_cancel Q hu, one_pow, sub_self]
+  rw [hp0, zero_mul]
+
+/-- **Second Darboux contiguity from the first and symmetry:** if `Φ(b, z) = Φ(z, b)` and
+`Φ(b Q, z) − Φ(b, z) = b Φ(b Q, Q z)`, then `Φ(b, Q z) − Φ(b, z) = z Φ(b Q, Q z)`. -/
+theorem hahnExtonPhi_contiguity_right {Q : R} {Φ : R → R → R}
+    (hsymm : ∀ b z, Φ b z = Φ z b)
+    (hleft : ∀ b z, Φ (b * Q) z - Φ b z = b * Φ (b * Q) (Q * z)) (b z : R) :
+    Φ b (Q * z) - Φ b z = z * Φ (b * Q) (Q * z) := by
+  rw [hsymm b (Q * z), hsymm b z, hsymm (b * Q) (Q * z), mul_comm Q z, mul_comm b Q]
+  exact hleft z b
+
+/-- **The three-term Jacobi recurrence from the two Darboux contiguities.** If a lattice family
+`F` (at `t`) and `G` (at `p t`) satisfy the lowering relation `F_k − t F_{k−1} = p^k G_k` and the
+raising relation `F_k = p^{−k} G_k − p^{1−k} t G_{k+1}`, then
+`t (F_{k+1} + F_{k−1}) − (1 + t²) F_k = −(p²)^k F_k`. Here `p` is a unit and `p^k` its
+integer power. -/
+theorem qBesselLattice_jacobi_eq {u : Rˣ} {t : R} {F G : ℤ → R}
+    (hd1 : ∀ k : ℤ, F k - t * F (k - 1) = ((u ^ k : Rˣ) : R) * G k)
+    (hd2 : ∀ k : ℤ, F k = ((u ^ (-k) : Rˣ) : R) * G k - ((u ^ (1 - k) : Rˣ) : R) * t * G (k + 1))
+    (k : ℤ) :
+    t * (F (k + 1) + F (k - 1)) - (1 + t ^ 2) * F k = -(((u ^ 2) ^ k : Rˣ) : R) * F k := by
+  have h1 := hd1 k
+  have h1n := hd1 (k + 1)
+  rw [show k + 1 - 1 = k by ring] at h1n
+  have h2 := hd2 k
+  have e1 : (((u ^ 2) ^ k : Rˣ) : R) * ((u ^ (-k) : Rˣ) : R) = ((u ^ k : Rˣ) : R) := by
+    rw [← Units.val_mul]; congr 1; group
+  have e2 : (((u ^ 2) ^ k : Rˣ) : R) * ((u ^ (1 - k) : Rˣ) : R) = ((u ^ (k + 1) : Rˣ) : R) := by
+    rw [← Units.val_mul]; congr 1; group
+  linear_combination t * h1n - h1 + (((u ^ 2) ^ k : Rˣ) : R) * h2 + G k * e1 - t * G (k + 1) * e2
+
+end FunctionalEquations
+
 end QOU.Transcendental.Nuclear.QHankelReal

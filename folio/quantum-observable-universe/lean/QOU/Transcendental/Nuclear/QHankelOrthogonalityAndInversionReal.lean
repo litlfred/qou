@@ -64,76 +64,6 @@ open QOU.Nuclear.QHankel
 
 /-! ## §1. Base Reciprocity (`Q = p² = q₀⁻²`), Zigzag `ℕ ≃ ℤ`, & Symmetric Windows -/
 
-/-- Zigzag bijection `ℕ → ℤ` mapping `2n ↦ n` and `2n + 1 ↦ -(n + 1)`. -/
-def intZigzag (m : ℕ) : ℤ :=
-  if m % 2 = 0 then ((m / 2 : ℕ) : ℤ) else -((m / 2 + 1 : ℕ) : ℤ)
-
-/-- Inverse of `intZigzag`. -/
-def intZigzagInv (z : ℤ) : ℕ :=
-  if 0 ≤ z then 2 * z.toNat else 2 * (-z - 1).toNat + 1
-
-/-- Explicit zigzag equivalence `ℕ ≃ ℤ` aligning `Finset.range (2 * M)` with `[-M, M - 1]`. -/
-def intZigzagEquiv : ℕ ≃ ℤ where
-  toFun := intZigzag
-  invFun := intZigzagInv
-  left_inv m := by
-    unfold intZigzag intZigzagInv
-    by_cases hm : m % 2 = 0
-    · have h0 : 0 ≤ ((m / 2 : ℕ) : ℤ) := Nat.cast_nonneg _
-      simp only [hm, h0, ↓reduceIte, Int.toNat_natCast]
-      omega
-    · have hneg : ¬(0 ≤ -((m / 2 + 1 : ℕ) : ℤ)) := by omega
-      have hsub : -(-((m / 2 + 1 : ℕ) : ℤ)) - 1 = ((m / 2 : ℕ) : ℤ) := by omega
-      simp only [hm, hneg, ↓reduceIte, hsub, Int.toNat_natCast]
-      omega
-  right_inv z := by
-    unfold intZigzag intZigzagInv
-    by_cases hz : 0 ≤ z
-    · simp only [hz, ↓reduceIte]
-      have hmod : (2 * z.toNat) % 2 = 0 := by omega
-      have hdiv : (2 * z.toNat) / 2 = z.toNat := by omega
-      simp only [hmod, hdiv, ↓reduceIte]
-      omega
-    · simp only [hz, ↓reduceIte]
-      have hmod : ¬((2 * (-z - 1).toNat + 1) % 2 = 0) := by omega
-      have hdiv : (2 * (-z - 1).toNat + 1) / 2 = (-z - 1).toNat := by omega
-      simp only [hmod, hdiv, ↓reduceIte]
-      omega
-
-theorem sum_range_intZigzag_eq_window (f : ℤ → ℝ) (M : ℕ) :
-    ∑ m ∈ range (2 * M), f (intZigzagEquiv m) =
-      ∑ i ∈ range (2 * M), f (-(M : ℤ) + i) := by
-  apply Finset.sum_nbij (fun m => if m % 2 = 0 then M + m / 2 else M - 1 - m / 2)
-  · intro m hm
-    simp only [mem_range] at hm ⊢
-    by_cases hpar : m % 2 = 0 <;> simp [hpar] <;> omega
-  · intro m₁ hm₁ m₂ hm₂ heq
-    simp only [mem_coe, mem_range] at hm₁ hm₂
-    dsimp only at heq
-    by_cases h1 : m₁ % 2 = 0 <;> by_cases h2 : m₂ % 2 = 0 <;> simp [h1, h2] at heq <;> omega
-  · intro i hi
-    simp only [mem_coe, mem_range] at hi
-    by_cases hge : M ≤ i
-    · refine ⟨2 * (i - M), ?_, ?_⟩
-      · simp only [mem_coe, mem_range]; omega
-      · dsimp only
-        have hpar : (2 * (i - M)) % 2 = 0 := by omega
-        simp only [hpar, ↓reduceIte]; omega
-    · refine ⟨2 * (M - 1 - i) + 1, ?_, ?_⟩
-      · simp only [mem_coe, mem_range]; omega
-      · dsimp only
-        have hpar : ¬((2 * (M - 1 - i) + 1) % 2 = 0) := by omega
-        simp only [hpar, ↓reduceIte]; omega
-  · intro m hm
-    simp only [mem_range] at hm
-    change f (intZigzag m) = _
-    unfold intZigzag
-    by_cases hpar : m % 2 = 0
-    · simp only [hpar, ↓reduceIte]
-      congr 1; omega
-    · simp only [hpar, ↓reduceIte]
-      congr 1; omega
-
 /-- **Symmetric window convergence on `ℤ`:** for any `Summable` sequence `f : ℤ → ℝ`,
 `∑_{i < 2M} f(-M + i)` converges to `∑'_{k : ℤ} f k` as `M → ∞`. -/
 theorem tendsto_symmetric_window_tsum {f : ℤ → ℝ} (hf : Summable f) :
@@ -411,29 +341,6 @@ theorem qExpEuler_qdiff {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
   rw [qExpEulerTerm_zero] at h0a h0b
   linarith
 
-/-- Cut form at rational `0 < Q < 1`: `QOU.Core.QExpEulerStep.euler_iter_agree`. -/
-theorem qExpEuler_iter {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) (r : ℕ) :
-    qExpEuler Q w = qPoch w Q r * qExpEuler Q (w * Q ^ r) := by
-  induction r with
-  | zero => simp
-  | succ k ih =>
-      rw [ih, qExpEuler_qdiff hQ0 hQ1 (w * Q ^ k), qPoch_succ]
-      have hmul : Q * (w * Q ^ k) = w * Q ^ (k + 1) := by rw [pow_succ]; ring
-      rw [hmul]
-      ring
-
-/-- **Zeroes of `qExpEuler` at `w = Q^{-s}` (`s : ℕ`).** Cut form at rational `0 < Q < 1`:
-`QOU.Core.QExpEulerStep.euler_zero_agree`. -/
-theorem qExpEuler_neg_pow_zero {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (s : ℕ) :
-    qExpEuler Q (Q ^ (-(s : ℤ))) = 0 := by
-  rw [qExpEuler_iter hQ0 hQ1 _ (s + 1)]
-  have hp0 : qPoch (Q ^ (-(s : ℤ))) Q (s + 1) = 0 := by
-    unfold qPoch
-    refine Finset.prod_eq_zero (mem_range.mpr (Nat.lt_succ_self s)) ?_
-    have hne : Q ≠ 0 := ne_of_gt hQ0
-    rw [← zpow_natCast, ← zpow_add₀ hne, neg_add_cancel, zpow_zero, sub_self]
-  rw [hp0, zero_mul]
-
 /-- Lipschitz bound `|qExpEuler Q w - 1| ≤ |w| * C` on `|w| ≤ 1`, giving continuity at `0`. -/
 theorem abs_qExpEuler_sub_one_le {Q w : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (hw : |w| ≤ 1) :
     |qExpEuler Q w - 1| ≤ |w| * ((1 - Q)⁻¹ * ∑' i : ℕ, eulerMajorant Q 1 i) := by
@@ -497,7 +404,7 @@ theorem qExpEuler_self_pos_and_qPoch_lower_bound {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : 
     have := abs_sub_le_iff.mp (hclose.trans hr)
     linarith
   have hpos_E : 0 < qExpEuler Q Q := by
-    rw [qExpEuler_iter hQ0 hQ1 Q r, show Q * Q ^ r = Q ^ (r + 1) by rw [← pow_succ']]
+    rw [qExpEuler_iter (qExpEuler_qdiff hQ0 hQ1) Q r, show Q * Q ^ r = Q ^ (r + 1) by rw [← pow_succ']]
     exact mul_pos (qPoch_self_bounds hQ0 hQ1 r).2.1 (by linarith)
   refine ⟨hpos_E, ?_⟩
   set M₁ := ∑' i : ℕ, eulerMajorant Q 1 i
@@ -510,7 +417,7 @@ theorem qExpEuler_self_pos_and_qPoch_lower_bound {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : 
     change 0 < ∑' i : ℕ, eulerMajorant Q 1 i
     linarith
   refine ⟨qExpEuler Q Q / M₁, div_pos hpos_E hM1_pos, fun n => ?_⟩
-  have hiter := qExpEuler_iter hQ0 hQ1 Q n
+  have hiter := qExpEuler_iter (qExpEuler_qdiff hQ0 hQ1) Q n
   have hQn1 : |Q * Q ^ n| ≤ 1 := by
     rw [abs_of_pos (by positivity), ← pow_succ']
     exact pow_le_one₀ (le_of_lt hQ0) (le_of_lt hQ1)
@@ -664,7 +571,7 @@ theorem qExpEuler_mul_hahnExtonSeries {Q a : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
   rw [← tsum_mul_left]
   congr 1; ext j
   rw [hahnExtonCoeff_closed Q a j, Ring.inverse_eq_inv', ← div_eq_mul_inv,
-    qExpEuler_iter hQ0 hQ1 a j]
+    qExpEuler_iter (qExpEuler_qdiff hQ0 hQ1) a j]
   have hp_ne : qPoch a Q j ≠ 0 := by
     unfold qPoch
     rw [prod_ne_zero_iff]
@@ -690,13 +597,6 @@ theorem hahnExtonPhi_contiguity_left {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z 
   rw [hmul] at heul
   rw [heul, mul_pow Q z j]
   ring
-
-/-- **Second Darboux contiguity on `hahnExtonPhi`: `Φ(b, Q z) - Φ(b, z) = z Φ(b Q, Q z)`.** -/
-theorem hahnExtonPhi_contiguity_right {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (b z : ℝ) :
-    hahnExtonPhi Q b (Q * z) - hahnExtonPhi Q b z = z * hahnExtonPhi Q (b * Q) (Q * z) := by
-  rw [hahnExtonPhi_symm hQ0 hQ1 b (Q * z), hahnExtonPhi_symm hQ0 hQ1 b z,
-    hahnExtonPhi_symm hQ0 hQ1 (b * Q) (Q * z), mul_comm Q z, mul_comm b Q]
-  exact hahnExtonPhi_contiguity_left hQ0 hQ1 z b
 
 /-! ## §4. Lattice `q`-Bessel State, Orthogonality, Unit Normalization, & `q`-Hankel Inversion -/
 
@@ -731,7 +631,7 @@ theorem qBesselLattice_darboux_lower {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
   have hne_p : p ≠ 0 := ne_of_gt hp0
   have hne_t : t ≠ 0 := ne_of_gt ht0
   have hne_Q : p ^ 2 ≠ 0 := ne_of_gt hQ0
-  have hcont := hahnExtonPhi_contiguity_right hQ0 hQ1 (p ^ 2 * t ^ 2) ((p ^ 2) ^ k)
+  have hcont := hahnExtonPhi_contiguity_right (hahnExtonPhi_symm hQ0 hQ1) (hahnExtonPhi_contiguity_left hQ0 hQ1) (p ^ 2 * t ^ 2) ((p ^ 2) ^ k)
   have hz1 : p ^ 2 * (p ^ 2) ^ k = (p ^ 2) ^ (k + 1) := by
     rw [zpow_add_one₀ hne_Q, mul_comm]
   have hb1 : p ^ 2 * t ^ 2 * p ^ 2 = p ^ 2 * (p * t) ^ 2 := by ring
@@ -787,33 +687,6 @@ theorem qBesselLattice_darboux_raise {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
   rw [hphi, ← mul_div_assoc, ← mul_div_assoc, ← sub_div, ← mul_assoc (p ^ (-k)), hp1_id,
     ← mul_assoc (p ^ (1 - k) * t), hp2_id]
   ring
-
-/-- **Symmetric Jacobi lattice equation (`QHankelGreenIdentity` hypothesis) for all `p, t > 0`.** -/
-theorem qBesselLattice_jacobi_eq {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
-    (ht0 : 0 < t) (k : ℤ) :
-    t * (qBesselLattice p t (k + 1) + qBesselLattice p t (k - 1)) -
-      (1 + t ^ 2) * qBesselLattice p t k = -((p ^ 2) ^ k * qBesselLattice p t k) := by
-  have hd1 := qBesselLattice_darboux_lower hp0 hp1 ht0 k
-  have hd1_next := qBesselLattice_darboux_lower hp0 hp1 ht0 (k + 1)
-  rw [show k + 1 - 1 = k by ring] at hd1_next
-  have hd2 := qBesselLattice_darboux_raise hp0 hp1 ht0 k
-  have hne_p : p ≠ 0 := ne_of_gt hp0
-  have hp_sq1 : (p ^ 2) ^ k * p ^ (-k) = p ^ k := by
-    rw [sq, mul_zpow, mul_assoc, ← zpow_add₀ hne_p, add_neg_cancel, zpow_zero, mul_one]
-  have hp_sq2 : (p ^ 2) ^ k * p ^ (1 - k) = p ^ (k + 1) := by
-    rw [sq, mul_zpow, ← zpow_add₀ hne_p, ← zpow_add₀ hne_p]
-    congr 1; ring
-  have hmul_d2 : (p ^ 2) ^ k * qBesselLattice p t k =
-      p ^ k * qBesselLattice p (p * t) k -
-        t * (p ^ (k + 1) * qBesselLattice p (p * t) (k + 1)) := by
-    calc (p ^ 2) ^ k * qBesselLattice p t k
-        = (p ^ 2) ^ k * (p ^ (-k) * qBesselLattice p (p * t) k -
-            p ^ (1 - k) * t * qBesselLattice p (p * t) (k + 1)) := by rw [hd2]
-      _ = ((p ^ 2) ^ k * p ^ (-k)) * qBesselLattice p (p * t) k -
-            t * (((p ^ 2) ^ k * p ^ (1 - k)) * qBesselLattice p (p * t) (k + 1)) := by ring
-      _ = p ^ k * qBesselLattice p (p * t) k -
-            t * (p ^ (k + 1) * qBesselLattice p (p * t) (k + 1)) := by rw [hp_sq1, hp_sq2]
-  linear_combination t * hd1_next - hd1 + hmul_d2
 
 /-- **Uniform two-sided decay of `p^k qBesselLattice p τ k` across all `0 < τ ≤ 1` (`qou-t3nx`).** -/
 theorem qBesselLattice_uniform_bounds {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
@@ -908,7 +781,10 @@ theorem qBesselLattice_uniform_bounds {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
       have hpow_eq : Q ^ (-(r : ℤ)) * Q ^ j = Q ^ (-((r - j : ℕ) : ℤ)) := by
         rw [← zpow_natCast, ← zpow_add₀ (ne_of_gt hQ0)]
         congr 1; omega
-      rw [hpow_eq, qExpEuler_neg_pow_zero hQ0 hQ1 (r - j)]
+      rw [hpow_eq, show qExpEuler Q (Q ^ (-((r - j : ℕ) : ℤ))) = 0 by
+        rw [zpow_neg, zpow_natCast, ← inv_pow, ← Ring.inverse_eq_inv']
+        exact qExpEuler_neg_pow_zero (qExpEuler_qdiff hQ0 hQ1)
+          (isUnit_iff_ne_zero.mpr (ne_of_gt hQ0)) (r - j)]
       ring
     have hsplit_sum : ∑' j : ℕ, g j = ∑' idx : ℕ, g (idx + (r + 1)) := by
       have hadd := hg_sum.sum_add_tsum_nat_add (r + 1)
@@ -1283,8 +1159,15 @@ theorem qhankel_orthogonality_int {p t : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
     intro M
     have hw := QOU.Nuclear.QHankel.qhankel_window Qu t (qBesselLattice p t)
       (fun k => by
-        simpa only [Qu, Units.val_zpow_eq_zpow_val, Units.val_mk0] using
-          qBesselLattice_jacobi_eq hp0 hp1 ht0 k)
+        simpa only [Qu, Q, Units.val_zpow_eq_zpow_val, Units.val_pow_eq_pow_val, Units.val_mk0,
+            neg_mul] using
+          qBesselLattice_jacobi_eq (u := Units.mk0 p (ne_of_gt hp0))
+            (fun j => by
+              simpa only [Units.val_zpow_eq_zpow_val, Units.val_mk0] using
+                qBesselLattice_darboux_lower hp0 hp1 ht0 j)
+            (fun j => by
+              simpa only [Units.val_zpow_eq_zpow_val, Units.val_mk0] using
+                qBesselLattice_darboux_raise hp0 hp1 ht0 j) k)
       m n (-(M : ℤ)) (2 * M)
     have htop : -(M : ℤ) + ((2 * M : ℕ) : ℤ) - 1 = (M : ℤ) - 1 := by omega
     rw [htop] at hw
