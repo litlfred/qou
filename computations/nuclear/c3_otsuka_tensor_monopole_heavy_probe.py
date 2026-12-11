@@ -1463,7 +1463,7 @@ def main() -> int:
         "c3a_qalpha_150_179_below_arm4": bool(band_raw["arm_c3a_named_heavy_doublets"]["q150_179"] < band_raw["arm_4_production_reference"]["q150_179"]),
         "c3a_binding_rise_le_0p05_points": bool(mp.mpf(ac3a["binding_2548_median_pct"]) - mp.mpf(a4["binding_2548_median_pct"]) <= mp.mpf("0.05")),
     })
-    out_path = wb.save()
+    out_path = wb.save({"q0Anchor": "proton"})
     print(f"witness -> {out_path} ({duration_ms} ms)")
     for arm_name, *_ in arm_specs:
         d = clean_arms_out[arm_name]
