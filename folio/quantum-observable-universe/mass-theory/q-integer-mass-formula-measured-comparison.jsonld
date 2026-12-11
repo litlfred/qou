@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-integer-mass-formula-measured-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-integer-mass-formula-measured-comparison",
+  "kind": "remark",
+  "title": "Measured comparison: the $q$-integer mass-formula coefficients at $q_0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-q-integer-mass-formula"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-q-integer-mass-formula",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "mass-formula",
+    "q-integer",
+    "measured-comparison"
+  ],
+  "text": "q-integer-mass-formula-measured-comparison.md",
+  "provenance": "authored"
+}

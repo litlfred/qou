@@ -12,14 +12,11 @@
   ],
   "label": "conj:n-v-leading-order-derivation",
   "kind": "conjecture",
-  "title": "Leading-order $N_v = |S_5| \\cdot q_0^{90}$ ($= 120 \\cdot q_0^{90}$)",
+  "title": "Leading-order $N_v = |S_5| \\cdot q^{90}$ ($= 120 \\cdot q^{90}$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-n-v-bring-action",
     "papers/quantum-observable-universe/blocks/conj-n-v-tower-depth-ninety",
     "papers/quantum-observable-universe/blocks/ex-hadron-half-life-verification"
-  ],
-  "cites": [
-    "references/codata2022"
   ],
   "tags": [
     "n-v",

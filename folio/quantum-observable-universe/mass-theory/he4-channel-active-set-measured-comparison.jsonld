@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-he4-channel-active-set-measured-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:he4-channel-active-set-measured-comparison",
+  "kind": "remark",
+  "title": "Measured comparison: the $^4\\mathrm{He}$ channel LP at the measured channel residuals",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-he4-channel-active-set"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-he4-channel-active-set",
+  "tags": [
+    "he4",
+    "operator-selection-lp",
+    "active-set",
+    "measured-comparison"
+  ],
+  "text": "he4-channel-active-set-measured-comparison.md",
+  "provenance": "authored"
+}

@@ -21,18 +21,23 @@ This file **operationalises** that rule per the *formalize-the-refutation* disci
 machine-checked inequality `tol < |prediction − target|`, not a prose warning, so the
 dead ansatz cannot be silently re-proposed and slip past review.
 
-The numbers are 12-figure truncations of the 50-dps witness
-`computations/rho-k-h3a-co-casimir.witness.json` (`allPassed: true`); the refutation
-holds with enormous margin (gap ≈ 4.526 m_e units vs tol 1), so 12 figures is far more
-than the inequality needs. Statements are decidable rational (in)equalities — sorry-free,
-`norm_num`-discharged over `ℚ`.
+**Symbolic since 2026-12-11** (owner ruling, verbatim option "Symbolic + remark
+(Recommended)"): no measured number appears in this file. The predicted sum `p`,
+the target `t` and the tolerance `tol` are variables over any linearly ordered
+commutative ring. The comparison with the measured deuteron target
+(`−B_D/m_e ≈ −4.353`) and the computed co-Casimir sum (`≈ +0.173`, witness
+`computations/rho-k-h3a-co-casimir.witness.json`) is the remark
+`rem:frobenius-cocasimir-refuted-deuteron-measured-comparison`, outside any proof.
+The former `ℚ` literals `coCasimirSum`, `targetSigned`, `closureGap`, `tol` and the
+`norm_num` lemma `coCasimir_closureGap_eq` are retired (Recycle Bin).
 
 ## Lemmas
 
-- `coCasimir_closureGap_eq` — the closure gap equals `|prediction − target|` exactly.
-- `coCasimir_refuted_deuteron` — **magnitude** refutation: the ansatz misses by > tol.
-- `coCasimir_wrong_sign` — **sign** refutation: the ansatz predicts a *positive*
-  binding-density sum where the empirical target is *negative*.
+- `coCasimir_refuted_deuteron` — **magnitude** refutation, symbolic: a prediction
+  `p ≥ 0` misses any target `t` with `t + tol < 0` by more than `tol`.
+- `coCasimir_wrong_sign` — **sign** refutation, symbolic: for every positive
+  normalisation `ρ`, a positive prediction `ρ·p` differs from a negative target, and
+  the miss is at least `|t|`.
 
 Follow-up (per compute-author §3.4): promote to a content-block triple
 `rem:frobenius-cocasimir-refuted-deuteron` beside
@@ -48,53 +53,35 @@ numbers become available.
 
 namespace QOU.BraidKnot.DeltaLambdaRefutation
 
-/-- Frobenius co-Casimir predicted `Σ_λ y_λ χ^λ Δ_λ` at the deuteron (in `m_e` units).
-12-figure truncation of `/data/co_casimir_prediction/sum_contributions_signed`
-(50 dps value `0.17312047167782761…`; the witness was regenerated 2026-10-05 at the
-proton pin, and this figure was updated 2026-11-15 from the stale `0.144959224127`).
--- Ref: [leitner2026] computations/rho-k-h3a-co-casimir.witness.json -/
-def coCasimirSum : ℚ := 173120471677 / 1000000000000
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Empirical `−B_D/m_e` (in `m_e` units), the deuteron binding-density target.
-12-figure truncation of `/data/target_signed` (50 dps value `−4.35336749125644…`).
--- Ref: [leitner2026] computations/rho-k-h3a-co-casimir.witness.json -/
-def targetSigned : ℚ := -4353367491256 / 1000000000000
+/-- A prediction of nonnegative sign misses a negative target by at least the
+target's size: `0 ≤ p`, `t < 0` give `−t ≤ |p − t|`. -/
+theorem miss_ge_of_wrong_sign {p t : R} (hp : 0 ≤ p) (ht : t < 0) :
+    -t ≤ |p - t| := by
+  rw [abs_of_nonneg (by linarith : (0 : R) ≤ p - t)]
+  linarith
 
-/-- Closure gap `|prediction − target|`, witness `/data/.../closure_gap_LHS_minus_RHS`
-(50 dps value `4.52648796293427…`). -/
-def closureGap : ℚ := 4526487962933 / 1000000000000
+/-- **Refutation (magnitude), symbolic.** Let `p ≥ 0` be the binding-density sum
+predicted by a `Δ_λ` closure ansatz and `t` the deuteron target. If the target lies
+more than `tol` below zero (`t + tol < 0`), the prediction misses it by more than
+`tol`: `tol < |p − t|`. The Frobenius co-Casimir sum is such a `p`; the comparison
+with the measured target is the measured-comparison remark. -/
+theorem coCasimir_refuted_deuteron {p t tol : R} (hp : 0 ≤ p) (ht : t + tol < 0) :
+    tol < |p - t| := by
+  rcases le_or_gt 0 tol with h0 | h0
+  · have h := miss_ge_of_wrong_sign (t := t) hp (by linarith)
+    linarith
+  · exact lt_of_lt_of_le h0 (abs_nonneg _)
 
-/-- Viability tolerance: a candidate `Δ_λ` closure must land the deuteron
-binding-density sum within `1` `m_e` unit of the empirical target to be viable.
-The co-Casimir ansatz misses by ≈ 4.5, so the verdict is insensitive to `tol`. -/
-def tol : ℚ := 1
-
-/-- The recorded closure gap equals `|prediction − target|` exactly (rational identity);
-this ties the `closureGap` literal to the predicted/target literals so they cannot drift
-apart independently. -/
-theorem coCasimir_closureGap_eq : |coCasimirSum - targetSigned| = closureGap := by
-  have h : coCasimirSum - targetSigned = closureGap := by
-    unfold coCasimirSum targetSigned closureGap; norm_num
-  rw [h]
-  exact abs_of_pos (by unfold closureGap; norm_num)
-
-/-- **Refutation (magnitude).** The Frobenius co-Casimir `Δ_λ` ansatz misses the
-deuteron binding-density target by more than the viability tolerance (gap ≈ 4.526
-`m_e` units > `tol = 1`). This is the machine-checked face of the witness's
-`closure_gap_LHS_minus_RHS`; it makes "the co-Casimir ansatz is refuted" a theorem,
-not a prose warning. -/
-theorem coCasimir_refuted_deuteron : tol < |coCasimirSum - targetSigned| := by
-  rw [coCasimir_closureGap_eq]
-  unfold tol closureGap; norm_num
-
-/-- **Refutation (sign).** A stronger, scale-free defect: the co-Casimir ansatz predicts
-a *positive* binding-density sum (`coCasimirSum > 0`) where the empirical target is
-*negative* (`targetSigned < 0`). The wrong sign cannot be repaired by any positive
-normalisation `ρ > 0`, so the refutation survives the (separately gated) overall-scale
-freedom. -/
-theorem coCasimir_wrong_sign : 0 < coCasimirSum ∧ targetSigned < 0 := by
-  unfold coCasimirSum targetSigned
-  refine ⟨by norm_num, by norm_num⟩
+/-- **Refutation (sign), symbolic.** A positive prediction `p` against a negative
+target `t` cannot be repaired by any positive overall normalisation `ρ`: `ρ·p` stays
+positive, so it never equals `t`, and it misses `t` by at least `|t|`. -/
+theorem coCasimir_wrong_sign {p t ρ : R} (hp : 0 < p) (ht : t < 0) (hρ : 0 < ρ) :
+    0 < ρ * p ∧ ρ * p ≠ t ∧ -t ≤ |ρ * p - t| := by
+  have hρp : 0 < ρ * p := mul_pos hρ hp
+  exact ⟨hρp, fun h => absurd (h ▸ hρp) (not_lt.mpr ht.le),
+    miss_ge_of_wrong_sign hρp.le ht⟩
 
 /-! ## The six refuted Δ_λ closure ansätze — landscape (anti-re-walk index)
 
@@ -107,7 +94,7 @@ into a miss-shaped lemma they do not fit (which would misrepresent them).
 
 | # | ansatz | refutation mechanism | where |
 |---|--------|----------------------|-------|
-| B | Frobenius co-Casimir `1/dim_q(λ)` | clean numeric **miss + wrong sign** (gap ≈ 4.526 m_e; pred > 0, target < 0) | **this file** (`coCasimir_*`) |
+| B | Frobenius co-Casimir `1/dim_q(λ)` | **wrong sign**, hence a miss beyond tolerance (pred > 0, target < 0; numbers in the measured-comparison remark) | **this file** (`coCasimir_*`, symbolic) |
 | C | Demazure-fibre `y_λ·D_w/D_{w₀}` | **tautological** — `Δ_λ ~ 10⁻⁵`, reproduces `M_LO`, vortex-blind | `2026-05-18-delta-lambda-gating-context.md` row C |
 | D-Plancherel | LP shadow price `min Σ\|Δ_λ\|·w_λ` | **under-determined** (not a miss) — reproduces Occam exactly, `L∞ = 1.9e-15`; shifts the freedom to the cost choice | gating-context row D-Plancherel |
 | D-Frobenius | LP alt cost | under-determined — picks a different singleton (`λ=[6]`, `Δ=−47.16`); same defect | gating-context row D-Frobenius |

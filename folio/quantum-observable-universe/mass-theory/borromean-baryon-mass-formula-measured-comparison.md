@@ -1,0 +1,5 @@
+**Measured comparison.** The [Borromean baryon mass formula](#conj:borromean-baryon-mass-formula) is tested here against the measured proton and neutron masses (CODATA \cite{codata2022}); these are inputs, not results.
+
+In the volume form, the common term is written $\mathfrak{m}_{\mathcal{B}_3}(q_0)/m_e = \mathrm{Vol}(\mathcal{B}_3)/\hbar_{q_0}^2 \cdot \lambda_\mathrm{scale}$ with $\hbar_q = 1 - q^{-1}$ and $\mathrm{Vol}(\mathcal{B}_3) \approx 7.32772$. Solving for $\lambda_\mathrm{scale}$ from each nucleon separately gives $\lambda_\mathrm{scale} \approx 2.4599527869$ from the proton and $\approx 2.4633436333$ from the neutron. The common-scale hypothesis asks for one value; the two agree to about $0.14\%$.
+
+Equivalently, the cancellation predicts the splitting $\mathfrak{m}(n) - \mathfrak{m}(p) = m_e\,\Delta S(n - p)$; evaluated with the model's $Q_\beta$ formula this matches the measured beta-decay residual to within $1015$ ppm. Both closure targets were obtained from the measured masses, so they test the hypothesis; they do not determine the common term.

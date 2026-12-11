@@ -288,6 +288,7 @@ export default chapter({
         "n-v-bring-action",
         "n-v-tower-depth-ninety",
         "n-v-leading-order-derivation",
+        "n-v-leading-order-measured-comparison",
         "half-life-shell-worked",
         "half-life-shell-worked-table-data",
         "half-life-as-q-probe",

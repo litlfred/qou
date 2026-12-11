@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
   "tags": [
     "he4",
     "doubly-magic",
@@ -25,9 +26,9 @@
     "compositional-channels",
     "f1-fingerprint",
     "deuteron-pairing",
-    "verified-empirically"
+    "symbolic"
   ],
-  "leanRef": "qou:QOU.BraidKnot.He4ChannelActiveSet.HasHe4ChannelActiveSet",
+  "leanRef": "qou:QOU.BraidKnot.He4ChannelActiveSet.he4_channel_active_set",
   "text": "he4-channel-active-set.md",
   "leanSource": "he4-channel-active-set.lean",
   "provenance": "authored"

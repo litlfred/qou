@@ -43,6 +43,11 @@ export default definition({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Measured values removed from the definition (owner ruling 2026-12-11, verbatim option \"Symbolic + remark (Recommended)\"). The Lean record `AtlasEntry` no longer carries `m_pred_MeV`, `m_AME_MeV`, `err_pct` or `err_ppb`; the comparison with AME 2020 / CODATA stays in rem:recursive-atom-knot-atlas-registry, which already held it. The §7c note below is superseded: the only `ℝ` field left is `vol_hyp`, a geometric invariant. Open, not changed here: the Lean seed entries give the proton word `σ_1 σ_2 σ_1` with trefoil closure, while the registry gives the Borromean `(σ_1 σ_2^{-1})^3`; the strings are not yet Hecke elements (statement-integrity finding).",
+    },
+    {
       kind: "note",
       date: "2026-05-31",
       body: "SDP-uniqueness wiring: `NucleusEmptySDPUniqueness` landed via PR #1537; the per-stable-isotope `StableIsotopeUniqueness.lean` was pending PR #1542.",

@@ -6,8 +6,13 @@
   1. A canonical Hecke element T_w in H_{n_0}(q_0) expressed in
      σ_* generators (GB-NF source of truth, def:confined-particle).
   2. The Markov closure of T_w as a knot/link in S^3.
-  3. The mass-formula prediction B_pred = ρ · m_e · Vol_hyp(K).
-  4. The AME residual.
+  3. The prefactor ρ of the mass formula B_pred = ρ · m_e · Vol_hyp(K)
+     and the hyperbolic volume of the closure.
+
+  No measured value enters this file (owner ruling 2026-12-11, verbatim
+  option "Symbolic + remark (Recommended)"). The predicted and measured
+  masses, and the residuals, that the record used to carry are a
+  measured comparison, kept in rem:recursive-atom-knot-atlas-registry.
 
   The atlas is structurally recursive: composite particles
   ([K_1, ..., K_n]_p notation) reference their constituents at lower
@@ -74,16 +79,13 @@ structure AtlasEntry where
   closure_knot : String  -- Markov closure (e.g. "T_{2,3} = 3_1")
   rho_factor : ℕ    -- prefactor in B = ρ · m_e · Vol_hyp
   binding_link : String  -- "L_H" or knot name etc.
-  vol_hyp : ℝ       -- hyperbolic volume of closure
-  m_pred_MeV : ℝ    -- predicted mass in MeV
-  m_AME_MeV : ℝ     -- experimental mass / binding (AME 2020)
-  err_pct : ℝ       -- relative error %
-  err_ppb : ℝ       -- relative error ppb
+  vol_hyp : ℝ       -- hyperbolic volume of closure (geometric, not measured)
   methodology : Methodology  -- how the identification was obtained
 
 /-- The recursive atom-knot atlas: list of all confined particles and
-    atoms at q_0 with their Hecke-NF braid words, knot closures, and
-    mass predictions.  The `principledAtlas` filter excludes any entry
+    atoms at q_0 with their Hecke-NF braid words, knot closures, mass
+    prefactors and closure volumes. Masses and residuals are not part of
+    the record; they are the measured comparison in the atlas registry.  The `principledAtlas` filter excludes any entry
     tagged `deprecatedVolumeMatch`; statistical summaries cite the
     filtered list.
 
@@ -103,11 +105,6 @@ def atomKnotAtlas : List AtlasEntry := [
     rho_factor := 3,
     binding_link := "trefoil",
     vol_hyp := 0,                -- torus knot, hyperbolic volume 0
-    m_pred_MeV := 938.7228,       -- archived literal, no live producer (issue #8118);
-                                  -- the live convention-D tower is ≈ 944.404 MeV
-    m_AME_MeV := 938.27208943,    -- CODATA 2022
-    err_pct := 0.048,             -- 0.05% — tower mass slightly above CODATA
-    err_ppb := 480_000,
     methodology := Methodology.principledDerivation },
   { name := "neutron",
     ell := 1, n_0 := 3,
@@ -116,10 +113,6 @@ def atomKnotAtlas : List AtlasEntry := [
     rho_factor := 3,
     binding_link := "trefoil-mirror",
     vol_hyp := 0,
-    m_pred_MeV := 411.227,        -- six_term_consumer.py witness
-    m_AME_MeV := 939.56542194,    -- CODATA 2022
-    err_pct := 56.2,              -- ~528 MeV undershoot — open neutron-tower gap
-    err_ppb := 562_000_000,
     methodology := Methodology.principledDerivation }
 ]
 

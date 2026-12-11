@@ -12,7 +12,7 @@
   ],
   "label": "conj:borromean-baryon-mass-formula",
   "kind": "conjecture",
-  "title": "Borromean baryon mass formula with common Borromean term $\\mathfrak{m}_{\\mathcal{B}_3}(q_0)$",
+  "title": "Borromean baryon mass formula with common Borromean term $\\mathfrak{m}_{\\mathcal{B}_3}(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
@@ -21,8 +21,7 @@
   "cites": [
     "references/thurston1978",
     "references/kashaev1997",
-    "references/murakami-murakami2001",
-    "references/codata2022"
+    "references/murakami-murakami2001"
   ],
   "tags": [
     "tier:E",
