@@ -375,6 +375,7 @@ export default chapter({
         "palatini-trace-reversal",
         "variational-equations",
         "variational-equations-proof",
+        "variational-einstein-yang-mills",
       ],
     }),
 

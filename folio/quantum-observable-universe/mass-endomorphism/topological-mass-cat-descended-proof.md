@@ -1,14 +1,15 @@
-**Proof sketch.** The trace identity $\mathrm{tr}(\hat{\tau}_n(\alpha)) = \mathrm{tr}_n(\mathfrak{d}_{n+1}(\alpha))$ is proved below; the identification $\mathfrak{d}_{n+1}(\alpha) = \alpha_0$ of the descended mass integrand with the mass integrand of the base-level cycle is not proved, and requires that the base-level descent $\varrho_0$ be defined so that compression by $r_n$, $\ell_n$ commutes with $(\int_A \otimes \mathrm{id}) \circ \Delta$.
+The descended term lives at level $n+1$ but is built from level $n$ data, and the trace cannot tell the difference: moving the outer factor $r_n$ of $\hat{\tau}_n(\alpha)$ round to the front collapses $r_n \circ \ell_n$ to the identity.
 
-By definition ([descent projection](#def:descent-involution)), $\hat{\tau}_n(\alpha) = \ell_n \circ \mathfrak{d}_{n+1}(\alpha) \circ r_n$, where $\mathfrak{d}_{n+1}(\alpha) = r_n \circ \alpha \circ \ell_n$ and $r_n \circ \ell_n = \mathrm{id}_{A_n}$. Cyclicity of the categorical trace for the pair of morphisms $\ell_n \circ \mathfrak{d}_{n+1}(\alpha) \colon A_n \to A_{n+1}$ and $r_n \colon A_{n+1} \to A_n$ gives
+By definition $\hat{\tau}_n(\alpha) = (\ell_n \circ \mathfrak{d}_{n+1}(\alpha)) \circ r_n$, a composite of $\ell_n \circ \mathfrak{d}_{n+1}(\alpha) \colon A_n \to A_{n+1}$ and $r_n \colon A_{n+1} \to A_n$. For linear maps $f \colon M \to N$ and $g \colon N \to M$ between finite free modules, $\mathrm{tr}_N(f \circ g) = \mathrm{tr}_M(g \circ f)$. With $f = \ell_n \circ \mathfrak{d}_{n+1}(\alpha)$ and $g = r_n$ this gives
 
 $$
-  \mathrm{tr}(\hat{\tau}_n(\alpha))
+  \mathrm{tr}_{n+1}(\hat{\tau}_n(\alpha))
   =
   \mathrm{tr}_n\bigl(r_n \circ \ell_n \circ \mathfrak{d}_{n+1}(\alpha)\bigr)
   =
-  \mathrm{tr}_n(\mathfrak{d}_{n+1}(\alpha)).
+  \mathrm{tr}_n(\mathfrak{d}_{n+1}(\alpha)),
 $$
 
-If $\mathfrak{d}_{n+1}(\alpha) = \alpha_0$, where $\alpha_0 = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho_0$ is the :refterm[mass integrand]{#mass-identity} of the base-level cycle, then $\lVert \mathrm{tr}(\hat{\tau}_n(\alpha)) \rVert = \lVert \mathrm{tr}_n(\alpha_0) \rVert = \mathfrak{m}(\varrho_0)$.
-$\square$
+where the last step is $r_n \circ \ell_n = \mathrm{id}_{A_n}$. Both sides are elements of the ground ring $R$; no norm is taken. If $\mathfrak{d}_{n+1}(\alpha) = \alpha_0$, substituting gives $\mathrm{tr}_{n+1}(\hat{\tau}_n(\alpha)) = \mathrm{tr}_n(\alpha_0)$.
+
+The trace $\mathrm{tr}_n(\alpha_0)$ is not the mass $\mathfrak{m}(\varrho_0)$. By [the mass identity](#def:mass-identity), $\mathfrak{m}(\varrho_0) = \int_A (u \cdot \varrho_0)$ takes no trace, while the trace of left multiplication by $u \cdot \varrho_0$ is $\int_A (u \cdot \varrho_0 \cdot c)$ with $c$ the Casimir element of the self-duality. $\square$
