@@ -50,7 +50,9 @@ before any clock is introduced.
 
 Other patterns keep turning up under observation. Three colours mix to make
 white, and threes recur too insistently to be coincidence: three
-colours, three generations of matter, three-fold handedness. Many
+colours, three generations of matter, three-fold handedness. Later
+chapters trace these threes back to five strands split as three plus
+two ([colour strand count](#prop:colour-strand-count)). Many
 observers share one world rather than each lighting up a private one.
 Things take up room, so the world has *volume*. Observers experience choosing
 what to look at and when; whether that reflects something in the
@@ -71,7 +73,8 @@ and is observed afterwards, or is observed first and then allowed to
 proceed; the two accounts agree. Move to another
 vantage point, then another, and the two moves combine into one; step
 back, and the original vantage point returns; and across every local view, there is
-a part that every observer agrees on. The paper calls this shared
+a part that every observer agrees on. Moves that combine and undo like
+this form a *symmetry group*, written $G$. The paper calls this shared
 medium the :refterm[aether]{#aether}. It is not the nineteenth-century
 medium that light was supposed to wave in, which experiment ruled out:
 it has no state of rest and does not push anything around. It is what
@@ -92,7 +95,10 @@ How does that change the mechanics of observation? That is the question
 this paper asks, and the variation enters through a single number, the
 :refterm[aether parameter]{#aether-parameter} $q$. Here is the twist it
 brings. When $q$ is exactly $1$ the shared aether is an ordinary
-symmetry: there really is a vantage point for every rotation. When $q$
+symmetry group $G$: there really is a vantage point for every element
+of $G$. Later chapters show that, given one named assumption, $G$ is
+$\mathrm{SU}(2)$, the symmetry of a spinning electron
+([rank two](#prop:transcription-fibre-rank-two)). When $q$
 moves away from $1$, almost all of those vantage points disappear, yet
 the aether still holds the observations together consistently. The
 agreement between observers survives even though most of the places to
@@ -124,11 +130,12 @@ coexistences. And two processes that no observation could ever tell
 apart are counted as the same process. That is why category theory
 is the natural language here: it describes structure and
 transformation without committing to any picture of what things
-"really are". A first example is familiar from
-any course on symmetry: the representations of the rotation group, how
-they combine, and how each can be written down as a list of numbers.
-From that information alone the group itself can be rebuilt
-\cite{tannaka1939}. The symmetry is recovered from how its pieces
+"really are". The first example is the
+symmetry group $G$ itself. Know only its representations, how they
+combine, and how each can be written down as a list of numbers, and the
+group can be rebuilt from that information alone \cite{tannaka1939};
+for the rotations of space this is familiar from any course on
+symmetry. The symmetry is recovered from how its pieces
 combine, rather than assumed in advance.
 
 Notice what has *not* happened yet: nothing has been counted. So far
@@ -166,7 +173,10 @@ infinite precision from the start
 ([aether transcription into counting rings](#thm:ontological-transcription-counting-ring)).
 None of time, distance, mass, or energy is assumed in advance as an
 infinitely resolved continuum: every observable enters through $\tau$
-over $R$ and sharpens coherently as precision increases.
+over $R$ and sharpens coherently as precision increases. The paper aims
+to keep the real numbers to one marked step in each result, the step
+where an exact answer meets a measurement; everything before it is
+exact algebra.
 
 Once the universe is written down, the everyday observations come back
 as precise requirements. Strands can be turned back on themselves,
@@ -186,7 +196,8 @@ survives being written down. A written-down universe meeting all of
 these requirements is called a
 :refterm[quantum observable universe]{#quantum-observable-universe}
 (QOU). The claim of the paper is that the observations *determine* the
-requirements; nothing else is added by hand.
+requirements. Where something is still added by hand, it is listed by
+name among the [named choices](#sec:introduction-named-choices).
 
 Not every difference survives transcription, and this is where the
 strands that leave no trace come back. Braid three strands together

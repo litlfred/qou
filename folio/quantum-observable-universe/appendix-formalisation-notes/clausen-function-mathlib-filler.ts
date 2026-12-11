@@ -5,7 +5,7 @@ export default remark({
   title:
     "Clausen function $\\mathrm{Cl}_2$ as repo-internal Mathlib filler",
   interprets: "rem:figure-8-archimedean-illustration",
-  uses: ["prop:em-coupling-bring-zero-mode"],
+  uses: ["conj:em-coupling-bring-zero-mode"],
   cites: ["thurston1978", "zagier1986"],
   computation: {
     engine: "mpmath",

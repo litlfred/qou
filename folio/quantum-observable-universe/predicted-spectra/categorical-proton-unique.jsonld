@@ -12,7 +12,7 @@
   ],
   "label": "prop:categorical-proton-unique",
   "kind": "proposition",
-  "title": "Uniqueness of the categorical proton up to braid isotopy",
+  "title": "Uniqueness of the Hecke normal form of the categorical proton",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-proton",
     "papers/quantum-observable-universe/blocks/prop-categorical-proton-exists",
