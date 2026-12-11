@@ -43,41 +43,38 @@ theorem kaon_pion_share_word :
     QOU.StandardModel.Particles.kaonPlus.word = QOU.StandardModel.Particles.pionPlus.word :=
   QOU.StandardModel.Particles.kaon_pion_same_word.1
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The ratio is an equivalence on the strange scale.** With
-`w₋ = z_D − h ≠ 0`, `S_{us} = r·S_{ud}` iff `μ_s = r·μ_d + (r − 1)·μ_u·z_D/w₋`. -/
-theorem pair_ratio_iff (q μu μd μs r : K) (hw : zD q - hD q ≠ 0) :
+/-- **The ratio is an equivalence on the strange scale.** With `w₋ = z_D − h` a unit,
+`S_{us} = r·S_{ud}` iff `μ_s = r·μ_d + (r − 1)·μ_u·z_D·w₋⁻¹`. -/
+theorem pair_ratio_iff (q μu μd μs r : K) (hw : IsUnit (zD q - hD q)) :
     pairMassD q μu μs = r * pairMassD q μu μd ↔
-      μs = r * μd + (r - 1) * μu * zD q / (zD q - hD q) := by
+      μs = r * μd + (r - 1) * μu * zD q * Ring.inverse (zD q - hD q) := by
+  have e : (zD q - hD q) * Ring.inverse (zD q - hD q) = 1 := Ring.mul_inverse_cancel _ hw
   rw [pairMassD_eq, pairMassD_eq]
   constructor
   · intro h
-    field_simp
-    linear_combination h
+    linear_combination Ring.inverse (zD q - hD q) * h - (μs - r * μd) * e
   · intro h
     rw [h]
-    field_simp
-    ring
+    linear_combination (r - 1) * μu * zD q * e
 
 /-- At `q = 1`: `S_{us} = r·S_{ud}` iff `μ_s = r·μ_d + (r − 1)·μ_u`. -/
-theorem pair_ratio_iff_at_one (μu μd μs r : K) (h2 : (2 : K) ≠ 0) :
+theorem pair_ratio_iff_at_one (μu μd μs r : K) (h2 : IsUnit (2 : K)) :
     pairMassD (1 : K) μu μs = r * pairMassD (1 : K) μu μd ↔
       μs = r * μd + (r - 1) * μu := by
-  have hu : IsUnit (2 : K) := isUnit_iff_ne_zero.mpr h2
-  rw [pairMassD_at_one _ _ hu, pairMassD_at_one _ _ hu, Ring.inverse_eq_inv]
+  have e : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  rw [pairMassD_at_one _ _ h2, pairMassD_at_one _ _ h2]
   constructor
   · intro h
-    field_simp at h
-    linear_combination h
+    linear_combination 2 * h - (μu + μs - r * (μu + μd)) * e
   · intro h
     rw [h]
-    field_simp
     ring
 
 /-- Isospin limit at `q = 1`: with `μ_u = μ_d`, the ratio `r` holds iff
 `μ_s = (2r − 1)·μ_d`. -/
-theorem isospin_strange_ratio_at_one (μd μs r : K) (h2 : (2 : K) ≠ 0) :
+theorem isospin_strange_ratio_at_one (μd μs r : K) (h2 : IsUnit (2 : K)) :
     pairMassD (1 : K) μd μs = r * pairMassD (1 : K) μd μd ↔ μs = (2 * r - 1) * μd := by
   rw [pair_ratio_iff_at_one μd μd μs r h2]
   constructor <;> intro h <;> linear_combination h
