@@ -1,6 +1,6 @@
 # qou-zf3c result: anharmonic vibrational ladder (Dec 11 2026)
 
-Preregistrations and run outputs: docs/audits/2026-12-11-vibrational-ladder/. Scripts: computations/probes/zero-fit/. Lean: QOU/Molecular/VibrationalLadder.lean (sign theorem, BM ladder, twist ladder shape; axioms propext, Classical.choice, Quot.sound).
+Preregistrations and run outputs: docs/audits/2026-12-11-vibrational-ladder/. Scripts: computations/probes/zero-fit/. Lean: QOU/Molecular/VibrationalLadder.lean.
 
 ## Verdict per route (every preregistered route reported)
 | Route | O1 sign of D2(0) | O2 shape S = D2(1)/D2(0) (obs H2 0.979, D2 0.982) |
@@ -13,7 +13,7 @@ Preregistrations and run outputs: docs/audits/2026-12-11-vibrational-ladder/. Sc
 O3 isotopologue (Born–Oppenheimer hypothesis, masses): anharmonic ratio D2/H2 pred 0.5002 obs 0.5062 (+1.2 %), fundamental ratio pred 0.7073 obs 0.7194 (+1.7 %). Both PASS the 2 % test. This tests BO, not QOU masses.
 O4 water: R3 local-mode gives (4−20r)/(1−2r) < 4 for every j (sign PASS); the value needs j, which nothing derives. Not computed as a prediction.
 
-## Mathematics (sign and twist-ladder shape now in Lean)
+## Mathematics (proved by hand, Lean pending Carl's tap)
 1. Sign theorem. For real q > 0, q != 1, x -> [x]_q = sinh(xh)/sinh(h) is strictly convex on x >= 0, so any ladder E_v = f([v]_q, [v+1]_q) that is a positive sum of q-numbers has D2 > 0. So no real-q deformation (q0 included) gives the observed sign. For q = e^{i theta}, [x] = sin(x theta)/sin(theta) is strictly concave on [0, pi/theta], so the sign is right.
 2. Shape theorem. The unit-circle ladder sin((v+1/2)theta) has no quadratic term; its second difference grows like (v+3/2), so S -> 5/3 for every small theta. The observed S ~ 0.98 says the ladder is quadratic in v to 2 %, i.e. a Casimir / weight-squared ladder (R3), not a q-number ladder.
 3. Scaling no-go. O3 passing means the anharmonicity ratio scales as mu^(-1/2). So the depth j of R3 cannot be a pure topological integer: j + 1/2 must carry sqrt(mu/m_e) times a number from the electronic potential (sqrt(2 D_e)/a in atomic units). A zero-fit j needs a derived bond potential (depth D_e/E_h and range a·a0) plus QOU's m_p/m_e.
@@ -57,3 +57,16 @@ Depth D from QOU (H-H 4.50243 eV, O-H 4.74119 eV, Conditional). Range a NOT deri
 - M1 a = 1/a0: H2 omega +5.7 % FAIL, x −3.9 % PASS, D2(0)/(E1−E0) −7.1 % PASS; OH omega +19.9 % FAIL, x +11.5 % FAIL; D2O/H2O nu3 +0.131 % PASS (was +1.29 %). Depth n: H2 32.9, OH 47.1.
 - M2 a = 2/a0: fails every test (−40 to −56 %).
 Neither range is promoted; no choice is made by miss. Next target: derive the Morse range a (equivalently the bond curvature k = 2 D a^2) from QOU.
+
+## Addendum D: deriving the shape number a r_e (all preregistered, all FAIL; nothing adopted)
+Target omega_e x_e/B_e = (a r_e)^2, free of mass and length (H2 1.994). Files preregistration-R5..R11*.md, R*-output.txt.
+- R5 q-power stiffness asymmetry: mass-free, so it fails the isotope scaling (x must go as mu^-1/2).
+- R6 production H2 Phi_1 per ordering: flat in proton separation (adjacent pairs only).
+- R7 all-pair crossing words T(c,d)^L: equilibrium at s = 1 emerges; (a r_e)^2 = 0.024 (min), 0.009 (mean).
+- R8 chirality (mirror words on one side): right direction when the compress side is mirrored; 0.17 / 0.71.
+- R9 quantum pressure U = E - Q(a) (prop:discrete-quantum-pressure (d)): standard amplitudes give a q-free unit wall with no well; bond amplitude e^-Phi gives 0.65 / 1.23 (R8b), 0.027 / 0.004 (R7).
+- R10 one strand = one Jackson q-lattice step: closest 2.52 (R9 on R7 mean), others 3.7 or 24-138 or wrong-side.
+- R11 fold-rebound pleat stiffening of the chiral q-tetrahedron as V''(0)/V''(r_e): S = 1.0027, prediction ~1e-6.
+- Kratzer (sibling benchmarks thread): fixed 3 for every diatomic, median deviation 1.34.
+- Coulomb q-lattice length (structural, no computation): E_q(2) has a q^Z dilation symmetry and the Coulomb pair energy has degree −1 (docs/audits/2026-11-27-coulomb-shape-factor-qbessel.md, 2026-11-28-coulomb-block-size.md), so the lattice fixes only energy·length products. It gives r_e only if an equilibrium Coulomb energy is known, and it cannot give the dilation-invariant a r_e at all.
+Structural lessons: bar-even quantities (flip coefficient lambda(q) = lambda(1/q)) feed only the harmonic part; the asymmetry must be bar-odd (chirality). At q0 ~ 1.11, each q-step changes things by ~10 %, while a real bond's compress wall is ~17x steeper than its stretch side over one bond length, so it needs ~ln 17 / ln q0 ~ 27 chirally aligned crossings per bond step (information only). Open: a derived crossing count per bond step, or a derived equilibrium Coulomb energy.
