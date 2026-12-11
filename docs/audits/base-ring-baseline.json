@@ -649,8 +649,7 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/QuantumSl2Fundamental.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/QuantumSl2HalfTurn.lean": {
    "field-class": 1,
@@ -660,12 +659,10 @@
    "field-class": 1
   },
   "BraidKnotOctonion/QuantumSl2HighestWeight.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "BraidKnotOctonion/QuantumSl2Irrep.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "BraidKnotOctonion/QuantumSl2Loop.lean": {
    "field-class": 1,
@@ -693,8 +690,7 @@
    "field-tactic": 1
   },
   "BraidKnotOctonion/QuantumSl2RMatrix.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "BraidKnotOctonion/QuantumSl2TwistClaspTrace.lean": {
    "field-class": 1
