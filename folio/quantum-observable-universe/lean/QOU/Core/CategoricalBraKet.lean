@@ -97,11 +97,11 @@ def braTensor {X Y : C} (φ : Bra C X) (η : Bra C Y) : Bra C (X ⊗ Y) :=
   (φ ⊗ₘ η) ≫ (λ_ (𝟙_ C)).hom
 
 /-- Scalar inner bracket `⟨φ | ψ⟩ := ⟨φ| ∘ |ψ⟩ ∈ End_C(𝟏)`. -/
-def braKet {X : C} (φ : Bra C X) (ψ : Ket C X) : End (𝟙_ C) :=
+def braKet {X : C} (φ : Bra C X) (ψ : Ket C X) : (𝟙_ C ⟶ 𝟙_ C) :=
   ψ ≫ φ
 
 /-- Three-slot matrix element `⟨φ | f | ψ⟩ := ⟨φ| ∘ f ∘ |ψ⟩ ∈ End_C(𝟏)`. -/
-def matrixElem {X Y : C} (φ : Bra C Y) (f : X ⟶ Y) (ψ : Ket C X) : End (𝟙_ C) :=
+def matrixElem {X Y : C} (φ : Bra C Y) (f : X ⟶ Y) (ψ : Ket C X) : (𝟙_ C ⟶ 𝟙_ C) :=
   ψ ≫ f ≫ φ
 
 /-- Outer product / rank-one morphism `|ψ⟩⟨φ| := |ψ⟩ ∘ ⟨φ| ∈ Hom_C(Y, X)`. -/
@@ -246,26 +246,26 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- Left-fixed slot operator `⟨φ | -⟩ : Ket C X → End (𝟙_ C)` (covariant Hom post-composition
 `Hom_C(𝟏, ⟨φ|)`). -/
-def slotLeft {X : C} (φ : Bra C X) : Ket C X → End (𝟙_ C) :=
+def slotLeft {X : C} (φ : Bra C X) : Ket C X → (𝟙_ C ⟶ 𝟙_ C) :=
   fun ψ => braKet φ ψ
 
 /-- Right-fixed slot operator `⟨- | ψ⟩ : Bra C X → End (𝟙_ C)` typed on **bras** (contravariant Hom
 pre-composition `Hom_C(|ψ⟩, 𝟏)`, i.e., canonical double-dual evaluation `ev_{|ψ⟩}`). -/
-def slotRightOnBras {X : C} (ψ : Ket C X) : Bra C X → End (𝟙_ C) :=
+def slotRightOnBras {X : C} (ψ : Ket C X) : Bra C X → (𝟙_ C ⟶ 𝟙_ C) :=
   fun φ => braKet φ ψ
 
 /-- Right-fixed slot operator `⟨- | ψ⟩ : Ket C X → End (𝟙_ C)` typed on **kets** via `(-)†`:
 factors through `Ket.toBra`, isolating why physics inner products are dagger-semilinear
 (`q̄ = q⁻¹`) in the left ket argument and covariant in the right ket argument. -/
-def slotRightViaDagger [DaggerCategory C] {X : C} (ψ : Ket C X) : Ket C X → End (𝟙_ C) :=
+def slotRightViaDagger [DaggerCategory C] {X : C} (ψ : Ket C X) : Ket C X → (𝟙_ C ⟶ 𝟙_ C) :=
   fun φ => braKet (Ket.toBra φ) ψ
 
 /-- Rank-one ket-valued slot operator `|χ⟩⟨φ | -⟩ : Ket C X → Ket C Y`. -/
 def rankOneSlot {X Y : C} (χ : Ket C Y) (φ : Bra C X) : Ket C X → Ket C Y :=
   ketAct (ketBra χ φ)
 
-/-- Operator expectation / matrix-element slot functional `⟨φ | - | ψ⟩ : (X ⟶ Y) → End (𝟙_ C)`. -/
-def expectSlot {X Y : C} (φ : Bra C Y) (ψ : Ket C X) : (X ⟶ Y) → End (𝟙_ C) :=
+/-- Operator expectation / matrix-element slot functional `⟨φ | - | ψ⟩ : (X ⟶ Y) → (𝟙_ C ⟶ 𝟙_ C)`. -/
+def expectSlot {X Y : C} (φ : Bra C Y) (ψ : Ket C X) : (X ⟶ Y) → (𝟙_ C ⟶ 𝟙_ C) :=
   fun f => matrixElem φ f ψ
 
 /-- Left partial bra contraction `⟨φ|_X ⊗ id_Y : X ⊗ Y ⟶ Y`. -/
@@ -295,7 +295,7 @@ theorem ketAct_partialBraLeft_ketTensor {X Y : C}
     (φ : Bra C X) (ψ : Ket C X) (χ : Ket C Y) :
     ketAct (partialBraLeft φ Y) (ketTensor ψ χ) = braKet φ ψ ≫ χ := by
   unfold ketAct partialBraLeft ketTensor braKet
-  have hu_eq : (λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom := by coherence
+  have hu_eq : (λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom := by monoidal
   have hfact : (ψ ⊗ₘ χ) ≫ (φ ▷ Y) = ((ψ ≫ φ) ▷ (𝟙_ C)) ≫ ((𝟙_ C) ◁ χ) := by
     rw [← tensorHom_id, tensorHom_comp_tensorHom, Category.comp_id, tensorHom_def]
   have hunit : ((ψ ≫ φ) ▷ (𝟙_ C)) ≫ (λ_ (𝟙_ C)).hom = (λ_ (𝟙_ C)).hom ≫ (ψ ≫ φ) := by
@@ -323,7 +323,7 @@ section FrobeniusAndTraceEquivalence
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- Comma-form bilinear pairing `⟨x, y⟩_p ∈ End_C(𝟏)` induced by `p : X ⊗ Y ⟶ 𝟙_ C`. -/
-def commaPairing {X Y : C} (p : X ⊗ Y ⟶ 𝟙_ C) (x : Ket C X) (y : Ket C Y) : End (𝟙_ C) :=
+def commaPairing {X Y : C} (p : X ⊗ Y ⟶ 𝟙_ C) (x : Ket C X) (y : Ket C Y) : (𝟙_ C ⟶ 𝟙_ C) :=
   ketTensor x y ≫ p
 
 /-- Curried Frobenius costate (bra) `⟨x|_p := p ∘ (|x⟩ ⊗ id_Y) ∘ λ_Y⁻¹ ∈ Hom_C(Y, 𝟏)`. -/
@@ -387,7 +387,7 @@ structure BraidedDualPair {C : Type u} [Category.{v} C] [MonoidalCategory C] (Y 
 
 /-- Braided categorical trace `tr_C(g) := η ≫ (Y ◁ g) ≫ β_{Y,X} ≫ ε ∈ End_C(𝟏)` (Turaev 1994). -/
 def BraidedDualPair.braidedTrace [BraidedCategory C] {Y X : C}
-    (P : BraidedDualPair Y X) (g : X ⟶ X) : End (𝟙_ C) :=
+    (P : BraidedDualPair Y X) (g : X ⟶ X) : (𝟙_ C ⟶ 𝟙_ C) :=
   P.coev ≫ (Y ◁ g) ≫ (β_ Y X).hom ≫ P.ev
 
 /-- **Turaev Rank-One Categorical Trace Identity (`tr_C(|ψ⟩⟨φ|) = ⟨φ | ψ⟩`):**
@@ -397,7 +397,7 @@ theorem BraidedDualPair.braidedTrace_ketBra_eq_braKet [BraidedCategory C] {Y X :
     (P : BraidedDualPair Y X) (ψ : Ket C X) (φ : Bra C X) :
     P.braidedTrace (ketBra ψ φ) = braKet φ ψ := by
   unfold BraidedDualPair.braidedTrace ketBra braKet
-  have hu_eq : (λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom := by coherence
+  have hu_eq : (λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom := by monoidal
   let u : 𝟙_ C ⟶ Y := P.coev ≫ (Y ◁ φ) ≫ (ρ_ Y).hom
   have hbr : (Y ◁ ψ) ≫ (β_ Y X).hom = (ρ_ Y).hom ≫ (λ_ Y).inv ≫ (ψ ▷ Y) := by
     rw [BraidedCategory.braiding_naturality_right Y ψ]
@@ -427,7 +427,7 @@ theorem BraidedDualPair.braidedTrace_ketBra_eq_braKet [BraidedCategory C] {Y X :
       have ha : (X ◁ (Y ◁ φ)) ≫ (α_ X Y (𝟙_ C)).inv = (α_ X Y X).inv ≫ ((X ⊗ Y) ◁ φ) :=
         MonoidalCategory.associator_inv_naturality_right X Y φ
       have hr : (X ◁ (ρ_ Y).hom) = (α_ X Y (𝟙_ C)).inv ≫ (ρ_ (X ⊗ Y)).hom := by
-        coherence
+        monoidal
       have hev : ((X ⊗ Y) ◁ φ) ≫ (ρ_ (X ⊗ Y)).hom ≫ P.ev =
           (P.ev ▷ X) ≫ (λ_ X).hom ≫ φ := by
         have h1 : (ρ_ (X ⊗ Y)).hom ≫ P.ev = (P.ev ▷ (𝟙_ C)) ≫ (ρ_ (𝟙_ C)).hom :=
@@ -469,7 +469,7 @@ def unitBraidedDualPair (C : Type u) [Category.{v} C] [MonoidalCategory C] :
     BraidedDualPair (𝟙_ C) (𝟙_ C) where
   coev := (λ_ (𝟙_ C)).inv
   ev := (λ_ (𝟙_ C)).hom
-  snake := by coherence
+  snake := by monoidal
 
 /-- **Master Stage-`T0`/`T1` Categorical Bra–Ket Package (`categorical_bra_ket_master`):**
 Bundles three-slot associativity, rank-one outer-product contraction, partial bra contraction on

@@ -479,11 +479,11 @@ structure MarkovTrace where
 -- Ref: [jones1987] V.F.R. Jones, Annals of Mathematics 126 (1987)
 structure KnotEigenbasisComplete where
   /-- Part 1: the q-Schur–Weyl decomposition. -/
-  decomposition : SchurWeylDecomposition.{u, v, w, x}
+  decomposition : SchurWeylDecomposition.{v, w, x}
   /-- Part 2: Alexander surjectivity. -/
   alexander : AlexanderSurjectivity.{y, z}
   /-- Part 3: the Markov trace detects every irreducible summand. -/
-  markov : MarkovTrace.{u}
+  markov : MarkovTrace
   /-- Consistency: the Markov trace is on the same Hecke algebra
       as the decomposition. -/
   consistent : markov.hecke = decomposition.hecke

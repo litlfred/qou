@@ -221,9 +221,18 @@ theorem trivialModel_holds : PeriodicTableDemandConjecture trivialContextInt whe
       exact nfDemandMag_nonneg _
   nf_shell_closed := by
     intro i
-    simp [trivialContextInt]
+    show (0 : ℤ) ≤ (if (2 : ℕ) = 2 ∧ (2 : ℕ) = 2 then 1 else if i = 5 then -1 else 1)
+    norm_num
   is_doubly_magic := by
-    simp [trivialContextInt]
+    show (((2 : ℕ) : ℤ) - 2) ^ 2 + (((2 : ℕ) : ℤ) - 2) ^ 2 ≤
+          (((2 + 1 : ℕ) : ℤ) - 2) ^ 2 + (((2 : ℕ) : ℤ) - 2) ^ 2 ∧
+        (((2 : ℕ) : ℤ) - 2) ^ 2 + (((2 : ℕ) : ℤ) - 2) ^ 2 ≤
+          (((2 - 1 : ℕ) : ℤ) - 2) ^ 2 + (((2 : ℕ) : ℤ) - 2) ^ 2 ∧
+        (((2 : ℕ) : ℤ) - 2) ^ 2 + (((2 : ℕ) : ℤ) - 2) ^ 2 ≤
+          (((2 : ℕ) : ℤ) - 2) ^ 2 + (((2 + 1 : ℕ) : ℤ) - 2) ^ 2 ∧
+        (((2 : ℕ) : ℤ) - 2) ^ 2 + (((2 : ℕ) : ℤ) - 2) ^ 2 ≤
+          (((2 : ℕ) : ℤ) - 2) ^ 2 + (((2 - 1 : ℕ) : ℤ) - 2) ^ 2
+    norm_num
 
 end QOU.Confinement
 

@@ -245,15 +245,10 @@ theorem spin1_slq2_no_quadratic_hecke :
     rw [hpoly] at hvand
     rw [← LaurentPolynomial.T_add, ← LaurentPolynomial.T_add, ← LaurentPolynomial.T_add,
       ← LaurentPolynomial.T_add, ← LaurentPolynomial.T_add] at hvand
-    have hc4 := congrArg (fun f : LaurentPolynomial ℤ => f.toFun 4) hvand
-    change (Finsupp.single (2 + 2 : ℤ) (1 : ℤ) 4 +
-        Finsupp.single (2 + (2 + -4) : ℤ) (1 : ℤ) 4 +
-        Finsupp.single (2 : ℤ) (1 : ℤ) 4 -
-        Finsupp.single (-4 : ℤ) (1 : ℤ) 4 -
-        Finsupp.single (2 + -4 + -4 : ℤ) (1 : ℤ) 4 -
-        Finsupp.single (-4 + -4 : ℤ) (1 : ℤ) 4) = 0 at hc4
-    simp only [Finsupp.single_apply] at hc4
-    omega
+    have hc4 := congrArg (fun f : LaurentPolynomial ℤ => f.coeff 4) hvand
+    have h1c : (1 : LaurentPolynomial ℤ).coeff 4 = 0 := by
+      rw [← LaurentPolynomial.T_zero, LaurentPolynomial.T_apply]; decide
+    simp [LaurentPolynomial.T_apply, h1c] at hc4
 
 end AlgebraicPivotalTraceAndHecke
 
@@ -573,9 +568,9 @@ def symSquare2EquivFin3 : SymSquare2 R ≃ₗ[R] (Fin 3 → R) :=
       apply LinearMap.ext
       intro q
       refine Submodule.Quotient.induction_on (symRel2 R) q fun t => ?_
-      refine TensorProduct.induction_on t ?_ ?_ ?_
-      · rw [← Submodule.mkQ_apply, map_zero, map_zero]; rfl
-      · intro u v
+      induction t using TensorProduct.induction_on with
+      | zero => rw [← Submodule.mkQ_apply, map_zero, map_zero]; rfl
+      | tmul u v =>
         have hswap_eq :
             Submodule.mkQ (symRel2 R) (stdBasis2 (R := R) 1 ⊗ₜ[R] stdBasis2 0) =
               Submodule.mkQ (symRel2 R) (stdBasis2 0 ⊗ₜ[R] stdBasis2 1) := by
@@ -595,7 +590,7 @@ def symSquare2EquivFin3 : SymSquare2 R ≃ₗ[R] (Fin 3 → R) :=
           TensorProduct.tmul_smul, map_add, map_smul, hswap_eq, add_smul, smul_add, smul_smul]
         rw [mul_comm (v 0) (u 0), mul_comm (v 0) (u 1), mul_comm (v 1) (u 0), mul_comm (v 1) (u 1)]
         abel
-      · intro x y hx hy
+      | add x y hx hy =>
         rw [← Submodule.mkQ_apply, map_add]
         rw [← Submodule.mkQ_apply] at hx hy
         rw [map_add, map_add, hx, hy])
@@ -616,9 +611,9 @@ def extSquare2EquivRing : ExtSquare2 R ≃ₗ[R] R :=
       apply LinearMap.ext
       intro q
       refine Submodule.Quotient.induction_on (extRel2 R) q fun t => ?_
-      refine TensorProduct.induction_on t ?_ ?_ ?_
-      · rw [← Submodule.mkQ_apply, map_zero, map_zero]; rfl
-      · intro u v
+      induction t using TensorProduct.induction_on with
+      | zero => rw [← Submodule.mkQ_apply, map_zero, map_zero]; rfl
+      | tmul u v =>
         have h00 : Submodule.mkQ (extRel2 R) (stdBasis2 (R := R) 0 ⊗ₜ[R] stdBasis2 0) = 0 := by
           rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
           exact Submodule.subset_span ⟨stdBasis2 0, rfl⟩
@@ -643,7 +638,7 @@ def extSquare2EquivRing : ExtSquare2 R ≃ₗ[R] R :=
           smul_zero, smul_neg, zero_add, add_zero, sub_smul, smul_add, smul_smul]
         rw [mul_comm (v 0) (u 1), mul_comm (v 1) (u 0)]
         abel
-      · intro x y hx hy
+      | add x y hx hy =>
         rw [← Submodule.mkQ_apply, map_add]
         rw [← Submodule.mkQ_apply] at hx hy
         rw [map_add, map_add, hx, hy])
