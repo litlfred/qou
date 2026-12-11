@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3634ac1c9137",
+          "ts": "1f7f78604220",
+          "lean": "b644556562e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T04:27:57.313Z",
+        "reviewed_sha": "085152b4dd6a8cff52d087d024d53ae0728f5207",
+        "evidence": "Item 1 = force4_eq_su4_plus_split (any R-algebra); item 2 = trace_force4_pn / trace_phys_pn / trace_force4_like / trace_phys_like on explicit Kronecker matrices (tLike = 1); item 3 = channel_split under the cleared mean-weight hypotheses 2 tr(1-st) w = tr F4, the reading the statement names as an assumption. Arithmetic re-derived by hand. Module + sibling compile rc=0, 0 sorry.",
+        "notes": "Commentary on SU(4) Casimir / T(T+4) shape is explicitly outside the proposition. Strangler: new module is post-transcription T4 (Matrix) under QOU/Nuclear, a NEW pre-transcription crossing -> PR held."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T04:27:57.313Z"
+}
