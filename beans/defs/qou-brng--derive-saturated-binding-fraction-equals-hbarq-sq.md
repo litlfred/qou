@@ -1,14 +1,14 @@
 ---
 # qou-brng
 title: 'OPEN KERNEL: derive that the saturated nuclear binding fraction = ℏ_q² (mass/binding rung)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-08-21T15:05:00Z
-updated_at: 2026-12-04T09:50:00Z
+updated_at: 2026-12-11T15:40:00Z
 parent: qou-v2om
 ---
 
@@ -3627,3 +3627,17 @@ Above A=40 the residual is 0.567–0.573 MeV per uncapped FCC contact (2484 rows
 
 ## 2026-12-04 13:50Z — W6 reading, Conditional row (PR #11260)
 Bonds on one fundamental port of the 6-port density web (cap min(1,6/deg) on edges; cells keep the strand-pair cap): mean 30.1% → 8.1%, median 6.0%, 2218/2548 within 10%. Light +49% (|N−Z|≥2 +66%, N≈Z +12%), heavy +5.3%. Lean: QOU/Nuclear/BondFundamentalPortConjecture.lean (class BondUsesOneFundamentalPort, no instance) + StrandPairCapHalfBudget.lean (strand-pair rule ≤ 3A/2 = half the density-web budget), both sorry-free. Open: derive which port count a bond uses (do not close on the reading).
+
+## 2026-12-04/05 — strand routing and the reading-3 cap (PRs #11454 … #11734, all merged)
+Merges do not cap binding at q0 (#11710). Reading 3 gives a length-free cap: readout ≤ A·log₂(τ₃(V³)[2]³) − log₂[3A+1] (`ReadingThreeTraceFloor`, #11711). At q = 1 the cap needs an odd merge count, which bond words never have (`ReadingThreeCapParity`, #11734). No positive basis expands V(s) (#11703). The M4 thread used the cap to show that bonds and cycles grow binding per nucleon by at most ×1.28 against the ×1.53 needed. **All of this concerns the V³ bond word, which the owner ruling of 2026-12-07 superseded.**
+
+## 2026-12-11 — CLOSED: the cup–cap cycle term, exactly (PR #13472; owner cards 14:23Z, 15:15Z, 15:18Z)
+Under the ruled bond e = q − σ (`docs/audits/2026-12-11-cupcap-cycle-term.md`, Lean `QOU.Nuclear.CupCapCycleTerm`):
+- Trees and matchings are additive: exactly one ln[2]_q per bond (connected sums).
+- On the corpus K3 route only the middle nucleon matters, through Y = e₁ + e₂ − q e₂e₁ − q⁻¹ e₁e₂. That route breaks port rule P1 and over-binds ³H by 12–20 %.
+- The bare ⁴He K4 route closes into a Hopf link and costs binding.
+- Under P1, with the relabelling average (qou-3q7t weights; over/under is the χ bit, reported, not chosen; all preregistered):
+  - ³H is +4.8 % and charge symmetric (Δ 0.02 MeV);
+  - ⁴He is −38 %;
+  - the cycle and cell corrections are ≤ 0.1 ln[2]_q.
+**Answer: the bond network supplies no positive many-body term.** About 10.6 MeV at ⁴He (AME B(⁴He)/B(³H) = 3.34 against 2 from bonds) must come from outside the pair bonds; see qou-h1e0 and the M1 four-body coupler. The title kernel (saturated fraction = ℏ_q²) is not derived here and stays with qou-h1e0. The bean is closed on owner card "Check 4He, then close bean".
