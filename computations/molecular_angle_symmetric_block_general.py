@@ -24,6 +24,11 @@ hydrides and compare to observed — NO per-molecule tuning.
     H₂S  AX₂E₂ : 2 lone (third row — expected to deviate; flagged)
 
 Refs: rem:h2o-c2v-from-projector; h2o_angle_q2_symmetric_block.py.
+
+ARITHMETIC (2026-12-11, bean qou-7k0l, epic qou-n72n "exact solutions"). No
+numpy, no scipy, no random restarts: each angle is a closed form from
+molecular_angle_master_table, evaluated with mpmath at 100 dps, and
+prop:weighted-repulsion-global-minimum proves it is the unique global minimum.
 """
 from __future__ import annotations
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
@@ -33,8 +38,6 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -46,84 +49,65 @@ for _p in (str(_HERE),
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
-from q_parameter import Q as q0
+import mpmath as mp  # noqa: E402
+from mpmath import mpf  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from molecular_angle_master_table import vsepr_bond_angles_deg, _s, WORK_DPS  # noqa: E402
 
 # observed X–A–X angles (deg) — comparison only, never inputs
-OBSERVED = {"CH4": _NI.TETRAHEDRAL_ANGLE_DEG_2DP, "NH3": 107.0, "H2O": _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK, "H2S": 92.1}
+OBSERVED = {"CH4": str(_NI.TETRAHEDRAL_ANGLE_DEG_2DP), "NH3": "107.0",
+            "H2O": _NI.entry("ANGLE_H2O_HOH_DEG_TEXTBOOK")["value"], "H2S": "92.1"}
 SPEC = {  # (n_bond, n_lone)
     "CH4": (4, 0), "NH3": (3, 1), "H2O": (2, 2), "H2S": (2, 2),
 }
 
 
-def _pts(x):
-    v = x.reshape(-1, 3)
-    nrm = np.linalg.norm(v, axis=1, keepdims=True)
-    return v / np.maximum(nrm, 1e-12)
-
-
-def bond_angle(n_bond, n_lone, w_lone, n_kernel=1.0, restarts=24, seed=0):
-    N = n_bond + n_lone
-    if N < 2:
-        return float("nan")
-    wts = np.array([1.0] * n_bond + [w_lone] * n_lone)
-
-    def energy(x):
-        p = _pts(x)
-        E = 0.0
-        for i in range(N):
-            for j in range(i + 1, N):
-                d = np.linalg.norm(p[i] - p[j])
-                if d < 1e-6:
-                    return 1e9
-                E += wts[i] * wts[j] / d ** n_kernel
-        return E
-
-    rng = np.random.default_rng(seed)
-    best = None
-    for _ in range(restarts):
-        x0 = rng.normal(size=3 * N)
-        r = minimize(energy, x0, method="Nelder-Mead",
-                     options={"xatol": 1e-7, "fatol": 1e-11, "maxiter": 6000})
-        if best is None or r.fun < best.fun:
-            best = r
-    p = _pts(best.x)
-    # bond-bond angles: average over all bonding pairs (equal by symmetry)
-    angs = []
-    for i in range(n_bond):
-        for j in range(i + 1, n_bond):
-            c = np.clip(np.dot(p[i], p[j]), -1, 1)
-            angs.append(np.degrees(np.arccos(c)))
-    return float(np.mean(angs)) if angs else float("nan")
+def bond_angle(n_bond, n_lone, q):
+    """Bond–bond angle (deg) of the weighted-repulsion global minimum with bond
+    weight 1 and lone weight q² (the same minimiser as q and q³). Closed forms
+    from molecular_angle_master_table (CH₄ arccos(−1/3); NH₃ and H₂O Cardano
+    roots of cubics over Q(q)); no search. AX₂E₂ is the H₂O geometry."""
+    key = {(4, 0): "CH4", (3, 1): "NH3", (2, 2): "H2O"}[(n_bond, n_lone)]
+    return vsepr_bond_angles_deg(q)[key]
 
 
 def main() -> None:
+    with mp.workdps(WORK_DPS):
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("molecular-angle-symmetric-block-general", engine="python")
-    q = float(q0)
+    q = q_at(WORK_DPS)
     w_lone = q ** 2   # DERIVED ratio (trivial-rep q³/q); same for every molecule
 
     print("=" * 72)
     print("General symmetric-block bond angles — one derived ratio q², "
           "geometry varies")
     print("=" * 72)
-    print(f"  q={q:.6f}  w_lone/w_bond = q² = {w_lone:.6f} (derived, no fit)")
+    print(f"  q={mp.nstr(q, 10)}  w_lone/w_bond = q² = {mp.nstr(w_lone, 10)} (derived, no fit)")
     print(f"  {'molecule':>9}{'AX_nE_m':>10}{'predicted':>12}{'observed':>11}"
           f"{'miss':>9}")
     rows = {}
     for mol, (nb, nl) in SPEC.items():
-        pred = bond_angle(nb, nl, w_lone)
+        pred = bond_angle(nb, nl, q)
         obs = OBSERVED[mol]
-        rows[mol] = {"n_bond": nb, "n_lone": nl, "predicted_deg": pred,
-                     "observed_deg": obs, "miss_deg": pred - obs}
-        print(f"  {mol:>9}{f'AX{nb}E{nl}':>10}{pred:>11.2f}°{obs:>10.1f}°"
-              f"{pred-obs:>+8.2f}°")
+        miss = pred - mpf(obs)
+        rows[mol] = {"n_bond": nb, "n_lone": nl, "predicted_deg": _s(pred),
+                     "observed_deg": obs, "miss_deg": _s(miss), "_miss": miss}
+        print(f"  {mol:>9}{f'AX{nb}E{nl}':>10}{mp.nstr(pred, 8):>14}°{obs:>8}°"
+              f"{mp.nstr(miss, 4):>9}°")
 
     # second-row trend (CH4, NH3, H2O) is the clean test; H2S is third-row
     second_row = ["CH4", "NH3", "H2O"]
-    max_miss_2row = max(abs(rows[m]["miss_deg"]) for m in second_row)
+    max_miss_2row = max(abs(rows[m]["_miss"]) for m in second_row)
+    h2s_miss = rows["H2S"]["_miss"]
+    for r in rows.values():
+        del r["_miss"]
     print()
     print(f"  second-row hydrides (CH₄,NH₃,H₂O): max |miss| = "
-          f"{max_miss_2row:.2f}° with ONE derived ratio + domain counts.")
-    print(f"  H₂S (third row): miss {rows['H2S']['miss_deg']:+.1f}° — the q² "
+          f"{mp.nstr(max_miss_2row, 4)}° with ONE derived ratio + domain counts.")
+    print(f"  H₂S (third row): miss {mp.nstr(h2s_miss, 3)}° — the q² "
           f"second-row electron structure under-narrows; heavier-atom (less "
           f"hybridised) lone effect is a separate correction.")
 
@@ -136,13 +120,19 @@ def main() -> None:
         "deviates as expected. Generalises h2o_angle_q2_symmetric_block.py."
     )
     w.set_content_block("prop:h2o-bond-angle-shift")
-    w.add_parameter("q", q)
-    w.add_parameter("w_lone_over_w_bond_q2", w_lone)
+    w.add_parameter("q", _s(q))
+    w.add_parameter("q_pin", "proton: qou_substrate.constants.q_at(dps)")
+    w.add_parameter("work_dps", WORK_DPS)
+    w.add_parameter("w_lone_over_w_bond_q2", _s(w_lone))
     w.add_data("molecules", rows)
-    w.add_data("second_row_max_abs_miss_deg", max_miss_2row)
+    w.add_data("second_row_max_abs_miss_deg", _s(max_miss_2row))
+    w.add_data("method", "closed forms of molecular_angle_master_table "
+               "(vsepr_bond_angles_deg: CH4 arccos(-1/3), NH3 and H2O real Cardano "
+               "roots of cubics over Q(q)); global minimum by "
+               "prop:weighted-repulsion-global-minimum; no optimiser, no restarts")
     w.add_assertion(
         "CH₄ (no lone pairs) reproduces the tetrahedral reference",
-        computed=bool(abs(rows["CH4"]["predicted_deg"] - _NI.TETRAHEDRAL_ANGLE_DEG_2DP) < 0.5),
+        computed=bool(abs(mpf(rows["CH4"]["predicted_deg"]) - mpf(OBSERVED["CH4"])) < mpf("0.5")),
         expected=True,
         source="AX₄E₀: equal weights ⇒ regular tetrahedron 109.47°",
     )
@@ -155,10 +145,10 @@ def main() -> None:
     w.add_data(
         "finding",
         f"The q² lone/bond ratio derived for H₂O generalises: with ONE derived "
-        f"ratio (q²={w_lone:.4f}) and only the domain counts, the weighted "
+        f"ratio (q²={mp.nstr(w_lone, 5)}) and only the domain counts, the weighted "
         f"VSEPR predicts the second-row hydride angles CH₄/NH₃/H₂O within "
-        f"{max_miss_2row:.1f}° (CH₄ exact by symmetry). H₂S (third row) misses "
-        f"by {rows['H2S']['miss_deg']:+.1f}° — the q² second-row electron "
+        f"{mp.nstr(max_miss_2row, 2)}° (CH₄ exact by symmetry). H₂S (third row) misses "
+        f"by {mp.nstr(h2s_miss, 2)}° — the q² second-row electron "
         "structure does not capture the heavier-atom, less-hybridised lone-pair "
         "effect, which is a separate (honest) correction, not a fit knob.",
     )

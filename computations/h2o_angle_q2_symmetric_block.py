@@ -33,6 +33,15 @@ q² was a −0.98% near-match to r* that the kernel scan demoted to
 0.22° (104.72° vs 104.5°) carries the VSEPR-kernel + points-on-a-sphere
 approximation. The lever the owner named is now a derivation, not a fit.
 
+ARITHMETIC (2026-12-11, bean qou-7k0l, epic qou-n72n "exact solutions"). No
+numpy, no scipy, no optimiser. The block traces are computed SYMBOLICALLY in
+Q(q) (sympy, seminormal matrices built at a Symbol) and the ratios checked as
+identities of rational functions. The angle is the closed form of
+molecular_angle_master_table (h2o_X: Cardano root of an explicit cubic over
+Q(q)), evaluated with mpmath at 100 dps. Weights (1, q²) and (q, q³) differ by
+a constant factor, so they have the same minimiser, and
+prop:weighted-repulsion-global-minimum proves it is the unique global minimum.
+
 Refs: rem:h2o-c2v-from-projector (S₂ stabiliser = C₂ᵥ); def:h2o-molecular-braid
 (projector selects the Wedderburn block pairing each H with O); prop:h2o-bond-
 angle-shift (the b/(2a) model this feeds).
@@ -45,8 +54,6 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -58,67 +65,74 @@ for _p in (str(_HERE),
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
-from q_parameter import Q as q0
-from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
+import mpmath as mp  # noqa: E402
+import sympy as sp  # noqa: E402
+from mpmath import mpf  # noqa: E402
+from mass_at_3A_proper import _cached_seminormal  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from molecular_angle_master_table import h2o_X, _s, WORK_DPS  # noqa: E402
 
-THETA0 = _NI.TETRAHEDRAL_ANGLE_DEG_4DP
-THETA_OBS = _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK
+THETA_OBS_STR = _NI.entry("ANGLE_H2O_HOH_DEG_TEXTBOOK")["value"]  # comparison only
+THETA_OBS = mpf(THETA_OBS_STR)
+Q_SYM = sp.Symbol("q", positive=True)
 
 
-def vsepr_angle(wH, wL, theta0: float, n: float = 1.0) -> float:
-    def E(x):
-        th, ph = x
-        sH, cH = np.sin(th / 2), np.cos(th / 2)
-        sL, cL = np.sin(ph / 2), np.cos(ph / 2)
-        dHH, dLL = 2 * sH, 2 * sL
-        dHL = np.sqrt(sH ** 2 + sL ** 2 + (cH + cL) ** 2)
-        if min(dHH, dLL, dHL) < 1e-6:
-            return 1e9
-        return wH * wH / dHH ** n + wL * wL / dLL ** n + 4 * wH * wL / dHL ** n
-    r = minimize(E, [np.radians(theta0)] * 2, method="Nelder-Mead",
-                 options={"xatol": 1e-8, "fatol": 1e-13})
-    return float(np.degrees(r.x[0]))
+def h2o_angle_deg(q):
+    """∠HOH (degrees) of the weighted-repulsion global minimum, bonds 1 and
+    lone pairs q² (same minimiser as q and q³): 2·arccos √X with X = h2o_X(q)."""
+    X, _ = h2o_X(q)
+    return mp.acos(2 * X - 1) * 180 / mp.pi
 
 
 def main() -> None:
+    with mp.workdps(WORK_DPS):
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("h2o-angle-q2-symmetric-block", engine="python")
-    q = float(q0)
+    q = q_at(WORK_DPS)
 
     print("=" * 72)
     print("H₂O angle — q² lone/bond ratio from the SYMMETRIC Wedderburn block")
     print("=" * 72)
-    print(f"  q = {q:.8f}   q² = {q**2:.8f}")
-    print(f"  {'block λ⊢3':>14}{'dim':>5}{'σ ↦':>12}{'e⁻=σ₀σ₁σ₀ ↦':>18}"
+    print(f"  q = {mp.nstr(q, 30)}   q² = {mp.nstr(q ** 2, 30)}")
+    print(f"  {'block λ⊢3':>14}{'dim':>5}{'tr σ':>14}{'tr e⁻=σ₀σ₁σ₀':>18}"
           f"{'lone/bond':>12}")
 
+    # SYMBOLIC traces in Q(q): seminormal matrices built at a sympy Symbol.
     block_ratios = {}
     for shape, name in [((3,), "sym V(3)"), ((2, 1), "std V(2,1)"),
                         ((1, 1, 1), "alt V(1,1,1)")]:
-        sig, dim, _ = _cached_seminormal(shape, Q0_PROTON)
-        s0, s1 = sig[0], sig[1]
-        bond, lone = s0, s0 @ s1 @ s0
-        tb, tl = complex(np.trace(bond)), complex(np.trace(lone))
-        ratio = (tl / tb).real if abs(tb) > 1e-12 else 0.0
+        sig, dim, _ = _cached_seminormal(shape, Q_SYM)
+        s0, s1 = sp.Matrix(sig[0]), sp.Matrix(sig[1])
+        tb = sp.simplify(s0.trace())
+        tl = sp.simplify((s0 * s1 * s0).trace())
+        ratio = sp.simplify(tl / tb) if tb != 0 else sp.Integer(0)
         block_ratios[name] = {"dim": int(dim),
-                              "sigma_trace": tb.real,
-                              "e_minus_trace": tl.real,
-                              "lone_over_bond": ratio}
-        print(f"  {name:>14}{dim:>5}{tb.real:>12.5f}{tl.real:>18.5f}"
-              f"{ratio:>12.5f}")
+                              "sigma_trace": str(tb),
+                              "e_minus_trace": str(tl),
+                              "lone_over_bond": str(ratio),
+                              "lone_over_bond_at_pin": _s(mpf(sp.lambdify(Q_SYM, ratio, "mpmath")(q)))}
+        print(f"  {name:>14}{dim:>5}{str(tb):>14}{str(tl):>18}{str(ratio):>12}")
 
-    r_sym = block_ratios["sym V(3)"]["lone_over_bond"]
-    exact = abs(r_sym - q ** 2) < 1e-9
-    theta_q2 = vsepr_angle(1.0, q ** 2, THETA0, n=1.0)
+    sym_ratio = sp.sympify(block_ratios["sym V(3)"]["lone_over_bond"], locals={"q": Q_SYM})
+    alt_ratio = sp.sympify(block_ratios["alt V(1,1,1)"]["lone_over_bond"], locals={"q": Q_SYM})
+    std_ratio = sp.sympify(block_ratios["std V(2,1)"]["lone_over_bond"], locals={"q": Q_SYM})
+    exact = sp.simplify(sym_ratio - Q_SYM ** 2) == 0
+    only_sym = sp.simplify(alt_ratio - Q_SYM ** -2) == 0 and std_ratio == 0
+    theta_q2 = h2o_angle_deg(q)
+    with mp.workdps(120):
+        theta_hi = h2o_angle_deg(q_at(120))
+    stab = abs(theta_q2 - theta_hi)
 
     print()
     print(f"  SYMMETRIC block (C₂ᵥ projector selects it): σ↦q, e⁻↦q³ ⇒ "
-          f"lone/bond = q³/q = q² = {q**2:.6f}")
-    print(f"  numerical sym ratio {r_sym:.8f}  =? q² {q**2:.8f}  → EXACT: {exact}")
-    print(f"  VSEPR angle at the DERIVED r=q² (Coulomb n=1): θ = {theta_q2:.3f}° "
-          f"(observed {THETA_OBS}°, miss {theta_q2-THETA_OBS:+.3f}°)")
-    print(f"  → ratio q² is kernel-INDEPENDENT (a Hecke-eigenvalue ratio); only "
-          f"the {theta_q2-THETA_OBS:+.2f}° residual is kernel/geometry.")
-
+          f"lone/bond = q³/q = q² as an identity in Q(q): {exact}")
+    print(f"  VSEPR angle at the DERIVED r=q² (Coulomb n=1, global minimum): θ = "
+          f"{mp.nstr(theta_q2, 25)}° (observed {THETA_OBS}°, miss "
+          f"{mp.nstr(theta_q2 - THETA_OBS, 6)}°)")
+    print(f"  100 vs 120 dps: {mp.nstr(stab, 3)}")
     w.set_description(
         "H₂O lone/bond weight ratio = q² DERIVED from the symmetric Wedderburn "
         "block. The C₂ᵥ assembly projector (S₂ H-exchange stabiliser, "
@@ -131,36 +145,45 @@ def main() -> None:
         "residual carries the VSEPR-kernel/geometry approximation. No fit."
     )
     w.set_content_block("prop:h2o-bond-angle-shift")
-    w.add_parameter("q", q)
-    w.add_data("q_squared", q ** 2)
+    w.add_parameter("q", _s(q))
+    w.add_parameter("q_pin", "proton: qou_substrate.constants.q_at(dps)")
+    w.add_parameter("work_dps", WORK_DPS)
+    w.add_data("q_squared", _s(q ** 2))
     w.add_data("block_ratios", block_ratios)
-    w.add_data("sym_block_ratio", r_sym)
+    w.add_data("sym_block_ratio", str(sym_ratio))
     w.add_data("sym_ratio_equals_q2_exact", bool(exact))
-    w.add_data("theta_at_r_eq_q2_deg", theta_q2)
-    w.add_data("observed_deg", THETA_OBS)
-    w.add_data("residual_deg", theta_q2 - THETA_OBS)
+    w.add_data("theta_at_r_eq_q2_deg", _s(theta_q2))
+    w.add_data("theta_method", "closed form: cos^2(HOH/2) = X, the real Cardano root of "
+               "48Q^2 X^3 + (-136Q^2+40Q-1) X^2 + (123Q^2+12Q) X - 36Q^2, Q = q^4 "
+               "(molecular_angle_master_table.h2o_X); global minimum by "
+               "prop:weighted-repulsion-global-minimum; no optimiser")
+    w.add_data("theta_100_vs_120_dps", mp.nstr(stab, 5))
+    w.add_data("observed_deg", THETA_OBS_STR)
+    w.add_data("residual_deg", _s(theta_q2 - THETA_OBS))
     w.add_assertion(
         "symmetric-block lone/bond ratio = q² exactly",
         computed=bool(exact), expected=True,
         source="trivial rep σ_i↦q ⇒ e⁻=σ₀σ₁σ₀↦q³, σ↦q, ratio q³/q=q²; "
-               "numerically matched to 1e-9 via the Hoefsmit seminormal block",
+               "checked as an identity in Q(q) on the symbolic seminormal block",
     )
     w.add_assertion(
         "only the symmetric block (the C₂ᵥ-selected one) gives q²",
-        computed=bool(abs(block_ratios["alt V(1,1,1)"]["lone_over_bond"]
-                          - q ** -2) < 1e-6
-                      and abs(block_ratios["std V(2,1)"]["lone_over_bond"])
-                      < 1e-9),
+        computed=bool(only_sym),
         expected=True,
-        source="alt→q⁻², std→0; the symmetric block is singled out",
+        source="alt→q⁻², std→0 as identities in Q(q); the symmetric block is singled out",
+    )
+    w.add_assertion(
+        "H₂O angle stable between 100 and 120 dps to 1e-85 deg",
+        computed=bool(stab < mpf("1e-85")), expected=True,
+        source="h2o_X closed form at q_at(100) vs q_at(120)",
     )
     w.add_data(
         "finding",
-        f"DERIVED: w_lone/w_bond = q² = {q**2:.6f} on the symmetric Wedderburn "
+        f"DERIVED: w_lone/w_bond = q² = {mp.nstr(q ** 2, 7)} on the symmetric Wedderburn "
         "block that the C₂ᵥ assembly projector selects (σ↦q ⇒ e⁻↦q³). This is "
         "a ratio of Hecke eigenvalues — kernel-independent, not fitted. The "
-        f"VSEPR angle at r=q² is {theta_q2:.2f}° vs observed {THETA_OBS}° "
-        f"({theta_q2-THETA_OBS:+.2f}°); the residual is the VSEPR-kernel + "
+        f"VSEPR angle at r=q² is {mp.nstr(theta_q2, 5)}° vs observed {THETA_OBS}° "
+        f"({mp.nstr(theta_q2 - THETA_OBS, 3)}°); the residual is the VSEPR-kernel + "
         "points-on-a-sphere approximation, not the ratio. Promotes the "
         "owner's q² lever from a Coulomb-conditional near-match to a derivation.",
     )

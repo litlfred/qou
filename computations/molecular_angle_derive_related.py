@@ -29,6 +29,14 @@ slightly. Estimated against an orbital-restoring stiffness; the sign and scale
 (a couple of degrees) are right, the exact value needs the p-orbital
 directional stiffness (a separate, non-angle input).
 
+ARITHMETIC (2026-12-11, bean qou-7k0l, epic qou-n72n "exact solutions"). No
+numpy, no scipy, no random restarts. Three coplanar domains with weights
+(r·w, w, w) have s = sin(ψ/4) equal to the real Cardano root of
+4r s³ + 2s² − 1 (molecular_angle_master_table.ax3_planar_s); r = q for C₂H₄,
+r = 1 (s = 1/2, ψ = 120°) for the equal-weight control. Evaluated with mpmath
+at 100 dps; prop:weighted-repulsion-global-minimum proves it is the unique
+global minimum.
+
 Refs: prop:symmetric-block-domain-weight; molecular_braid_angle_table.py.
 """
 from __future__ import annotations
@@ -39,8 +47,6 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import minimize
 
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -52,65 +58,55 @@ for _p in (str(_HERE),
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
 from witness_base import WitnessBuilder
-from q_parameter import Q as q0
+import mpmath as mp  # noqa: E402
+from mpmath import mpf  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from molecular_angle_master_table import ax3_planar_s, _s, WORK_DPS  # noqa: E402
 
 
-def planar_AX3_angle(weights, restarts=40, seed=5):
-    """Trigonal-planar AX₃: 3 coplanar unit vectors, weighted Coulomb.
-    weights = (w0, w1, w2); returns the angle between domains 1 and 2 (deg)."""
-    w = np.array(weights)
-
-    def E(a):  # a = (a1, a2); a0 = 0 fixed
-        ang = np.array([0.0, a[0], a[1]])
-        p = np.stack([np.cos(ang), np.sin(ang)], axis=1)
-        s = 0.0
-        for i in range(3):
-            for j in range(i + 1, 3):
-                d = np.linalg.norm(p[i] - p[j])
-                if d < 1e-6:
-                    return 1e9
-                s += w[i] * w[j] / d
-        return s
-    rng = np.random.default_rng(seed)
-    best = None
-    for _ in range(restarts):
-        a0 = rng.uniform(0.5, 2 * np.pi - 0.5, size=2)
-        r = minimize(E, a0, method="Nelder-Mead",
-                     options={"xatol": 1e-8, "fatol": 1e-12, "maxiter": 8000})
-        if best is None or r.fun < best.fun:
-            best = r
-    a1, a2 = best.x
-    ang12 = abs(((a1 - a2 + np.pi) % (2 * np.pi)) - np.pi)
-    return float(np.degrees(ang12))
+def planar_AX3_angle(r):
+    """Trigonal-planar AX₃ with weights (r·w, w, w): the angle (deg) between the
+    two w-domains at the weighted-repulsion global minimum, 4·arcsin s with s
+    the real root of 4r s³ + 2s² − 1 (closed form, no search)."""
+    s, _ = ax3_planar_s(r)
+    return 4 * mp.asin(s) * 180 / mp.pi
 
 
 def main() -> None:
+    with mp.workdps(WORK_DPS):
+        _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("molecular-angle-derive-related", engine="python")
-    q = float(q0)
+    q = q_at(WORK_DPS)
+    obs_c2h4 = _NI.entry("ANGLE_C2H4_HCH_DEG_TEXTBOOK")["value"]  # comparison only
     print("=" * 76)
     print("Derive-related: double bonds · sp³↔pure-p flip · H₂S residual")
     print("=" * 76)
-    print(f"  q={q:.5f}  bond orders on the symmetric block: single σ→q, "
-          f"double σ²→q²={q**2:.4f}, triple σ³→q³={q**3:.4f}")
+    print(f"  q={mp.nstr(q, 10)}  bond orders on the symmetric block: single σ→q, "
+          f"double σ²→q²={mp.nstr(q ** 2, 6)}, triple σ³→q³={mp.nstr(q ** 3, 6)}")
 
     # ── ITEM 2: ethylene C₂H₄, trigonal C with C=C (q²) + 2 C–H (q) ──
     print("\n  [2] DOUBLE BONDS — ethylene C₂H₄ (each C: AX₃, C=C double):")
-    hch_eq = planar_AX3_angle((q, q, q))            # all single → 120 control
-    hch = planar_AX3_angle((q ** 2, q, q))          # C=C heavier
-    cch = (360.0 - hch) / 2.0
-    print(f"      control (3 equal single bonds): H–C–H = {hch_eq:.2f}° "
+    hch_eq = planar_AX3_angle(mpf(1))               # all single → 120 control
+    hch = planar_AX3_angle(q)                       # C=C (q²) vs C–H (q): r = q
+    cch = (360 - hch) / 2
+    with mp.workdps(120):
+        stab = abs(hch - planar_AX3_angle(q_at(120)))
+    print(f"      control (3 equal single bonds): H–C–H = {mp.nstr(hch_eq, 25)}° "
           f"(must be 120°)")
-    print(f"      C=C weight q² (double), 2×C–H weight q: H–C–H = {hch:.2f}°  "
-          f"(obs 116.6°),  C–C–H = {cch:.2f}° (obs 121.3°)")
+    print(f"      C=C weight q² (double), 2×C–H weight q: H–C–H = {mp.nstr(hch, 25)}°  "
+          f"(obs 116.6°),  C–C–H = {mp.nstr(cch, 10)}° (obs 121.3°)")
 
     # ── ITEM 1: group-16 trend = DISCRETE flip at n=2→3 ──
     print("\n  [1] sp³↔pure-p FLIP IS DISCRETE — group-16 hydrides:")
-    grp16 = {"H2O (O,n2)": (_NI.ANGLE_H2O_HOH_DEG_TEXTBOOK, "sp³ hybrid."),
-             "H2S (S,n3)": (92.1, "pure-p"),
-             "H2Se (Se,n4)": (91.0, "pure-p"),
-             "H2Te (Te,n5)": (90.0, "pure-p")}
+    grp16 = {"H2O (O,n2)": (_NI.entry("ANGLE_H2O_HOH_DEG_TEXTBOOK")["value"], "sp³ hybrid."),
+             "H2S (S,n3)": ("92.1", "pure-p"),
+             "H2Se (Se,n4)": ("91.0", "pure-p"),
+             "H2Te (Te,n5)": ("90.0", "pure-p")}
     for m, (obs, base) in grp16.items():
-        print(f"      {m:>14}: {obs:6.1f}°   {base}")
+        print(f"      {m:>14}: {obs:>6}°   {base}")
     print("      → O hybridises (104.5°); S/Se/Te SATURATE at ~90° (flat) — a "
           "discrete base flip, not a smooth q^k drift.")
 
@@ -146,20 +142,27 @@ def main() -> None:
         "Derive-related extensions of prop:symmetric-block-domain-weight, all "
         "from the q^ℓ weight rule, no new fit. [2] Double bond = σ² ⇒ weight "
         "q²; ethylene C₂H₄ trigonal C with C=C(q²)+2C–H(q) predicts H–C–H "
-        f"≈ {hch:.1f}° (obs 116.6°). [1] The sp³↔pure-p base flip is DISCRETE "
+        f"≈ {mp.nstr(hch, 4)}° (obs 116.6°). [1] The sp³↔pure-p base flip is DISCRETE "
         "at n=2→3: group-16 hydrides O 104.5° (sp³) vs S/Se/Te ~90° (pure-p, "
         "flat) — a base flip, not a smooth weight drift. [3] H₂S +2° residual "
         "is bond-pair repulsion opening the pure-p 90° (right sign+scale; exact "
         "value needs the p-orbital stiffness)."
     )
     w.set_content_block("prop:symmetric-block-domain-weight")
-    w.add_parameter("q", q)
+    w.add_parameter("q", _s(q))
+    w.add_parameter("q_pin", "proton: qou_substrate.constants.q_at(dps)")
+    w.add_parameter("work_dps", WORK_DPS)
     w.add_data("bond_order_weights",
-               {"single_q": q, "double_q2": q ** 2, "triple_q3": q ** 3})
-    w.add_data("ethylene_HCH_control_equal_deg", hch_eq)
-    w.add_data("ethylene_HCH_pred_deg", hch)
-    w.add_data("ethylene_HCH_obs_deg", _NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK)
-    w.add_data("ethylene_CCH_pred_deg", cch)
+               {"single_q": _s(q), "double_q2": _s(q ** 2), "triple_q3": _s(q ** 3)})
+    w.add_data("ethylene_HCH_control_equal_deg", _s(hch_eq))
+    w.add_data("ethylene_HCH_pred_deg", _s(hch))
+    w.add_data("ethylene_HCH_obs_deg", obs_c2h4)
+    w.add_data("ethylene_CCH_pred_deg", _s(cch))
+    w.add_data("ethylene_method", "closed form: s = sin(HCH/4) is the real Cardano root of "
+               "4r s^3 + 2s^2 - 1 (r = q; control r = 1 gives s = 1/2), "
+               "molecular_angle_master_table.ax3_planar_s; global minimum by "
+               "prop:weighted-repulsion-global-minimum; no optimiser")
+    w.add_data("ethylene_HCH_100_vs_120_dps", mp.nstr(stab, 5))
     w.add_data("group16_trend", {k: v[0] for k, v in grp16.items()})
     w.add_data("active_sets_by_size", {
         "O_n2": {"strands": 16, "active_set": "{s,p}", "base": "sp3_109.47",
@@ -169,19 +172,19 @@ def main() -> None:
     })
     w.add_assertion(
         "double-bond control: 3 equal single bonds give trigonal 120°",
-        computed=bool(abs(hch_eq - 120.0) < 0.5), expected=True,
-        source="AX₃ equal weights ⇒ 120°",
+        computed=bool(abs(hch_eq - 120) < mpf("1e-90")), expected=True,
+        source="AX₃ equal weights ⇒ s = 1/2 ⇒ 120° (closed form)",
     )
     w.add_assertion(
         "C=C double bond (weight q²) compresses H–C–H below 120° toward obs",
-        computed=bool(hch < 120.0 and abs(hch - _NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK) < 3.0), expected=True,
+        computed=bool(hch < 120 and abs(hch - mpf(obs_c2h4)) < 3), expected=True,
         source="heavier C=C(q²) vs C–H(q) on the trigonal base",
     )
     w.add_data(
         "finding",
         f"[2] Double bond = σ² ⇒ weight q² (one q per bond order): ethylene "
-        f"C₂H₄ predicts H–C–H ≈ {hch:.1f}° (obs 116.6°) and C–C–H "
-        f"≈ {cch:.1f}° (obs 121.3°) from q²-vs-q domain weights on the trigonal "
+        f"C₂H₄ predicts H–C–H ≈ {mp.nstr(hch, 4)}° (obs 116.6°) and C–C–H "
+        f"≈ {mp.nstr(cch, 4)}° (obs 121.3°) from q²-vs-q domain weights on the trigonal "
         "base — no new fit. [1+3] The H₂S correction is an ACTIVE-SET change "
         "AMPLIFIED BY CENTRAL-ATOM SIZE: the active set is the bonding orbital "
         "channels; whether the s-channel is in it is set by the s–p promotion "
